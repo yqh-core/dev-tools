@@ -8,6 +8,7 @@ class MemoryStorage {
     this.tail = Promise.resolve();
     this.alarm = null;
     this.activeAlarm = undefined;
+    this.failSetAlarm = false;
   }
 
   async get(key) {
@@ -23,6 +24,9 @@ class MemoryStorage {
   }
 
   async setAlarm(timestamp) {
+    if (this.failSetAlarm) {
+      throw new Error('Durable Object spending limit rejected setAlarm.');
+    }
     if (this.activeAlarm !== undefined) {
       this.activeAlarm = timestamp;
     }
@@ -221,6 +225,35 @@ describe('API relay Durable Object rate limiter', () => {
     expect(storage.values.size).toBe(1);
     expect(storage.alarm).toBe(Date.now() + 15_000);
     // The cleanup alarm follows the earliest active lease expiry.
+  });
+
+  it('fails closed and rolls back limiter state when the spending cap rejects setAlarm', async () => {
+    storage.failSetAlarm = true;
+
+    const blocked = await acquire();
+
+    expect(blocked.response.status).toBe(503);
+    expect(blocked.body).toEqual({ allowed: false, reason: 'limiter_unavailable' });
+    expect(storage.values.has('rate-limit-state')).toBe(false);
+    expect(storage.alarm).toBeNull();
+  });
+
+  it('re-arms cleanup and removes expired leases after a held alarm is deleted beyond seven days', async () => {
+    const first = await acquire();
+    expect(first.response.status).toBe(200);
+    await release(first.leaseId);
+    expect(storage.alarm).not.toBeNull();
+
+    // Cloudflare may delete an alarm held by an account spending-limit block for more than seven days.
+    storage.alarm = null;
+    await vi.advanceTimersByTimeAsync(8 * 24 * 60 * 60 * 1000);
+
+    const recovered = await acquire();
+    expect(recovered.response.status).toBe(200);
+    expect(storage.alarm).toBe(Date.now() + 20_000);
+    const state = await storage.get('rate-limit-state');
+    expect(state.timestamps).toEqual([Date.now()]);
+    expect(state.leases).toHaveLength(1);
   });
 
   it('keeps counters when the Durable Object is reconstructed', async () => {
