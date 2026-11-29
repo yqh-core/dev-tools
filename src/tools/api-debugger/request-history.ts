@@ -87,11 +87,14 @@ interface RedactedJsonValue {
   changed: boolean
 }
 
-function redactSensitiveJsonValue(value: unknown): RedactedJsonValue {
+function redactSensitiveJsonValue(value: unknown, depth = 0): RedactedJsonValue {
+  if (depth > 64) {
+    return { value, changed: false };
+  }
   if (Array.isArray(value)) {
     let changed = false;
     const items = value.map((item) => {
-      const result = redactSensitiveJsonValue(item);
+      const result = redactSensitiveJsonValue(item, depth + 1);
       changed ||= result.changed;
       return result.value;
     });
@@ -102,7 +105,7 @@ function redactSensitiveJsonValue(value: unknown): RedactedJsonValue {
   }
 
   let changed = false;
-  const result: Record<string, unknown> = {};
+  const result: Record<string, unknown> = Object.create(null) as Record<string, unknown>;
   for (const [key, child] of Object.entries(value)) {
     if (CREDENTIAL_BODY_KEY.test(normalizeCredentialBodyKey(key))) {
       if (typeof child === 'string' && isPlaceholder(child)) {
@@ -115,7 +118,7 @@ function redactSensitiveJsonValue(value: unknown): RedactedJsonValue {
       continue;
     }
 
-    const nested = redactSensitiveJsonValue(child);
+    const nested = redactSensitiveJsonValue(child, depth + 1);
     result[key] = nested.value;
     changed ||= nested.changed;
   }
@@ -146,13 +149,13 @@ function redactSensitiveJsonBody(value: string): string {
     return value;
   }
 
-  const leading = value.match(/^\\s*/)?.[0] ?? '';
-  const trailing = value.match(/\\s*$/)?.[0] ?? '';
+  const leading = value.match(/^\s*/)?.[0] ?? '';
+  const trailing = value.match(/\s*$/)?.[0] ?? '';
   const core = value.slice(leading.length, value.length - trailing.length);
-  const indent = /(?:\\r\\n|\\n)([ \\t]+)\\S/.exec(core)?.[1] ?? 0;
+  const indent = /(?:\r\n|\n)([ \t]+)\S/.exec(core)?.[1] ?? 0;
   let formatted = JSON.stringify(redacted.value, null, indent);
-  if (value.includes('\\r\\n')) {
-    formatted = formatted.replace(/\\n/g, '\\r\\n');
+  if (value.includes('\r\n')) {
+    formatted = formatted.replace(/\n/g, '\r\n');
   }
   return `${leading}${formatted}${trailing}`;
 }
