@@ -529,7 +529,7 @@ test('authorization guide explains supported modes and credential boundaries wit
     await expect(page.getByRole('heading', { level: 1, name: 'Configure API request authorization' })).toBeVisible();
     await expect(page.getByText('Base64 is encoding, not encryption.')).toBeVisible();
     await expect(page.getByText(/Query-string credentials can appear in URLs/i)).toBeVisible();
-    await expect(page.getByText(/localStorage.*not encrypted at rest/i)).toBeVisible();
+    await expect(page.locator('.guide-note')).toContainText(/localStorage.*not encrypted at rest/i);
     await expect(page.getByText(/does not acquire or refresh OAuth 2.0 tokens/i)).toBeVisible();
     await expect(page.getByText(/does not send it/i)).toBeVisible();
     await expect(page.getByRole('link', { name: /Open API Studio workspace/i })).toHaveAttribute('href', '/app/');
