@@ -1,6 +1,6 @@
 # DigDevBox portfolio state review — 2026-11-29
 
-This is a repository/issue review, not a new production test. The baseline is \`yqh-core/dev-tools\` main SHA \`82fc98d31a968b5071056bc74377941d2503e9de\`, the current mainline workflow runs, open issue records and the supplied API Studio evidence package.
+This is a repository/issue review, not a new production test. The baseline is `yqh-core/dev-tools` main SHA `82fc98d31a968b5071056bc74377941d2503e9de`, the current mainline workflow runs, open issue records and the supplied API Studio evidence package.
 
 ## What is working in the execution model
 
@@ -12,12 +12,12 @@ This is a repository/issue review, not a new production test. The baseline is \`
 ## What needs correction
 
 1. The current product README still says the independent Pages project and shared limiter are pending, even though the latest #214/#221 comments report successful account-side deployment and activation on the API Studio project.
-2. The README links an operator runbook under \`ops/runbooks/\` which is not present in the reviewed main tree. A dead operational link must not be treated as an available procedure.
-3. The #214 production comment is an earlier checkpoint: it records local limiter mode and misspells the setting as \`API_RELAY_LIMIT_MODE\`. Later #221 evidence records shared mode on \`apistudio\` and the correct setting \`API_RELAY_RATE_LIMIT_MODE\`.
+2. The README links an operator runbook under `ops/runbooks/` which is not present in the reviewed main tree. A dead operational link must not be treated as an available procedure.
+3. The #214 production comment is an earlier checkpoint: it records local limiter mode and misspells the setting as `API_RELAY_LIMIT_MODE`. Later #221 evidence records shared mode on `apistudio` and the correct setting `API_RELAY_RATE_LIMIT_MODE`.
 4. The old parent strategy issue #212 contains contradictory historical text below its current owner-confirmed decision. Always follow its latest top-level decision: existing DigDevBox subdomain is accepted; do not revive a separate registrable domain requirement.
 5. The old workspace issue #213 also contains historical text describing a separate registrable domain. Its old wording is superseded by the owner-confirmed #212/#214 decision.
-6. The proposed audit-gate note cannot be reconciled with current main: the seven active workflow files do not include \`audit-gate.yml\`, code search finds no \`audit-gate\` reference, and the latest main CI/Verify/SEO runs are completed successfully. This is not a reason to lower any audit threshold; the exact source repository, branch, workflow ID and queued run IDs are needed before importing the claim.
-7. Current GitHub PR listing shows no open PR. The actual \`yqh-core/dev-tools\` PR #24 is an unrelated SEO/CSP change merged on 2026-11-19. Do not conflate it with an unidentified audit-gate PR in another branch/repository.
+6. The proposed audit-gate note cannot be reconciled with current main: the seven active workflow files do not include `audit-gate.yml`, code search finds no `audit-gate` reference, and the latest main CI/Verify/SEO runs are completed successfully. This is not a reason to lower any audit threshold; the exact source repository, branch, workflow ID and queued run IDs are needed before importing the claim.
+7. Current GitHub PR listing shows no open PR. The actual `yqh-core/dev-tools` PR #24 is an unrelated SEO/CSP change merged on 2026-11-19. Do not conflate it with an unidentified audit-gate PR in another branch/repository.
 
 ## Evidence-led portfolio priorities
 
