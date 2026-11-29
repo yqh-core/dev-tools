@@ -84,7 +84,7 @@ At the reviewed main SHA, `.github/workflows/` contains `ci.yml`, `e2e-tests.yml
 
 The current main CI/Verify/SEO runs listed above were completed successfully. The uploaded draft note's “20+ audit-gate runs queued” claim cannot be matched to the current main workflow inventory. Preserve the original threshold; do not relax it. Before merging a note about that queue, attach the exact repository, workflow file, run IDs, branch/commit SHAs and both worktree command outputs.
 
-The GitHub API currently shows no open PRs in this repository. PR #297 is the latest merged PR in the retrieved history. The actual `yqh-core/dev-tools` PR #24 (“SEO/security: add prerendered main landmarks and CSP”) was merged on 2026-11-19; it is not the unmerged audit-gate work described in the uploaded draft. If a different PR #24 or another repository was intended, map its full repository/PR URL before updating status. Do not infer identity from a number alone.
+At the initial review there were no open PRs; this documentation reconciliation has now been opened as PR #298, based on the reviewed main SHA, and is awaiting its own exact-head checks. PR #297 was the latest merged PR before this docs PR. The actual `yqh-core/dev-tools` PR #24 (“SEO/security: add prerendered main landmarks and CSP”) was merged on 2026-11-19; it is not the unmerged audit-gate work described in the uploaded draft. If a different PR #24 or another repository was intended, map its full repository/PR URL before updating status. Do not infer identity from a number alone.
 
 ## 5. Status vocabulary
 
