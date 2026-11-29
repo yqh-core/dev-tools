@@ -1,41 +1,45 @@
-# LIVE HANDOFF — 2026-11-29 (latest mainline state)
+# FINAL LIVE HANDOFF — 2026-11-29 post-deploy verification
 
-**Current main SHA:** `61c7f62cdd3ca062dd5ed8b9f69242906e378e60`
+**Main code SHA:** `61c7f62cdd3ca062dd5ed8b9f69242906e378e60`
 
-## API Studio first-request UX — MERGED
+## API Studio first-request/mobile UX — MERGED
 
 - PR [#288](https://github.com/yqh-core/dev-tools/pull/288) MERGED; Issue #288 CLOSED.
 - Merge SHA: `61c7f62cdd3ca062dd5ed8b9f69242906e378e60`.
-- Accepted feature head: `33350ae8311f964a231f9a1c0af4664ca24fa202`.
-- Exact feature-head CI #46216972430 SUCCESS: 130 test files / 1,490 unit tests; 188 Chromium E2E passed.
-- Exact feature-head API Studio Verify/Build #46216972440 SUCCESS, including standalone product build, dedicated Chromium suite and screenshot artifact.
-- Cloudflare Pages branch Preview SUCCESS: https://2999a897.coderkit.pages.dev
-- Visual artifact #15291529117 manually inspected at 1440×900, 390×844, 360×800 and 320×844. The 360px sidebar clipping was corrected and the first request row visibility assertion passed.
-- Feature adds a secondary local-only sample GET request to reserved `https://api.example.test/v1/users`; no Relay request is sent until explicit Send. Copy tells users to replace the reserved URL. Empty-state actions are 44px minimum and stack on narrow screens.
-- Mobile collection sidebar uses `min(36dvh, 280px)` to keep the first request row visible at 360×800.
+- Feature head: `33350ae8311f964a231f9a1c0af4664ca24fa202`.
+- Feature-head CI #46216972430 SUCCESS: 130 test files / 1,490 unit tests; 188 Chromium E2E.
+- Feature-head dedicated API Studio Verify/Build #46216972440 SUCCESS; Pages Preview SUCCESS.
+- Artifact #15291529117 manually reviewed at 320×844, 360×800, 390×844 and 1440×900. The 360px collection row clipping was fixed with `height: min(36dvh, 280px)` and covered by a passing row-bound regression assertion.
+- The new sample GET request is local-only, uses reserved `https://api.example.test/v1/users`, instructs users to replace the reserved URL and makes no Relay call before explicit Send. Empty-state actions have 44px minimum touch height and stack on narrow screens.
 
-## Merge-SHA verification — IN PROGRESS at this checkpoint
+## Merge-SHA and production verification — ALL SUCCESS
 
-- Main CI #46217875410.
-- Dedicated Verify/Build #46217875383.
-- Cloudflare Pages Main deployment check is attached to merge SHA above.
-- Re-poll all three exact merge-SHA checks. Do not claim post-merge deployment or production smoke until Pages and required smoke/crawl checks are terminal-success.
+- Merge-SHA CI #46217875410 SUCCESS: 130 test files / 1,490 unit tests and 188 Chromium E2E.
+- Dedicated Verify/Build #46217875383 SUCCESS, including standalone API Studio product build, Chromium acceptance and artifact upload.
+- Cloudflare Pages Main deployment SUCCESS; wait-for-deploy #46218085694 SUCCESS; Main-site production smoke #46218085666 SUCCESS.
+- Main homepage production visual #46218085666 SUCCESS; artifact #15292727705 manually reviewed at 1440×900 and 390×844, light/dark modes.
+- Nine-site technical crawl and evidence/quality gate #46218085694 SUCCESS for Main, DigImg, StreamPlay, TTS Reader, ImageForge, IP Locator, Forge Notes, Fangdai and Geek Typing.
 
-## API Studio next release gates
+## Production homepage visual measurements
 
-- #214 OPEN: independent Pages Production project and selected hostname `https://apistudio.digdevbox.com`; host-specific canonical/robots/sitemap/OpenGraph/JSON-LD; direct refresh for /, /app/, /docs/ and guide routes; asset/Functions/Relay/origin checks; reversible migration and rollback. Shared Pages Preview is not independent Production.
-- #221 OPEN: Production Relay still uses local rate-limit mode. Code-side Durable Object implementation exists, but separate Worker deployment, Production namespace binding, HMAC secret, WAF/capacity review and real deployed cross-isolate/restart/429/fail-closed evidence remain.
-- #220 backup/restore is CLOSED/merged; retain legacy `/api-studio/` as fallback until #214 migration/rollback acceptance.
-- #219 focused name/trademark risk screen remains OPEN/preliminary; no legal clearance claim.
-- No Cloudflare account connector/write access was available during this run. No DNS, Production DO binding, HMAC secret, WAF, billing or Production mode was changed.
+- Desktop 1440×900: hero y=120–510; preview CTA y=424–468 (44px); inline privacy panel y=536–654. No consent/preview or consent/featured-card overlap.
+- Mobile 390×844: hero y=120–832; preview CTA y=758–802 (44px); privacy panel starts y=850 after the hero; document width is 390px with no horizontal overflow.
+- Light-first neutral/lavender surface, violet action color, task-led hero, local sample preview and primary “Open API Studio” path remain intact. Dark-mode captures were also reviewed.
 
-## Portfolio and automation handoff
+## Remaining API Studio release gates — OPEN
 
-- API Studio is the tenth independent product; preserve the owner-confirmed nine-site priority order and each site's distinct art direction.
-- Low-sample SEO/GSC/AdSense remains monitor-only; prioritize product function, task completion, professional concise copy, accessibility and visual quality.
-- Automation Product Execution `6b07931a698c8191a5a948c912d627ba` and Weekday Product UX QA `6b07931b2678819186ee54e818945c69` prompts were refreshed with the latest code/launch state; IDs, enabled states, America/Chicago timezone and existing schedules preserved.
+- #214: independent Pages Production project and `https://apistudio.digdevbox.com`; host-specific canonical/robots/sitemap/OpenGraph/JSON-LD; direct route refresh for `/`, `/app/`, `/docs/` and guide routes; asset/Functions/Relay/origin checks; reversible migration and rollback. Main-site production smoke validates DigDevBox Main and existing `/api-studio/`, **not** this independent host.
+- #221: shared Relay Production remains disabled; `API_RELAY_RATE_LIMIT_MODE=local`. Worker deploy, Production Durable Object binding, HMAC secret, WAF/capacity review and deployed cross-isolate/restart/429/fail-closed evidence remain.
+- #220 backup/restore is CLOSED. #219 naming/trademark screen remains OPEN/preliminary; no legal clearance is claimed.
+- No Cloudflare account connector/write access was available during this run. No DNS, Production DO binding, HMAC secret, WAF, billing or Production mode was changed. Keep `/api-studio/` as reversible fallback.
+
+## Automation and long-term handoff
+
+- Product Execution `6b07931a698c8191a5a948c912d627ba` and Weekday Product UX QA `6b07931b2678819186ee54e818945c69` prompts refreshed to this final state. IDs, enabled states, schedules and America/Chicago timezone preserved.
 - Historical runs: Product Execution `b20049ed-ffc4-832a-9279-b7d663fbf534` (2026-11-28) predates #287/#288; Weekday UX QA `e7fcdae2-5814-8329-9901-01c6c9be6b2f` (2026-11-27) covered ETA Calculator #250 only. Weekly SEO automation remains UNKNOWN.
-- Cross-conversation long-term source of truth: `yqh-core/digdevbox-design-system` main. PR #20 merged at `224f1b92b1c7f7a3cfd59ae9214a74b5a403e7d0`; PR #21 merged at `90e519d0d1c66322e042999a6a0ad3b1548bae2b`. Its `START_HERE.md`, execution board and dated logs should be updated after merge-SHA checks finish.
+- Cross-conversation source of truth: `yqh-core/digdevbox-design-system` main. PR #20 merged at `224f1b92b1c7f7a3cfd59ae9214a74b5a403e7d0`, #21 at `90e519d0d1c66322e042999a6a0ad3b1548bae2b`, and #22 at `1b763903f8ea24930c49da6ecafa89a45ccb844a`.
+- Keep low-sample SEO/GSC/AdSense monitor-only; post-deploy technical crawls are release safety checks. Preserve the nine-site investment order and independent art directions. API Studio remains the tenth product.
+- Next: resolve #221 and #214 account-side gates; only after first-request, Relay and independent-host flows are stable, produce the 45–75 second captioned/transcript-backed walkthrough video.
 
 ---
 
