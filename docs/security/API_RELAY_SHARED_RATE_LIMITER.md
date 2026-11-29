@@ -54,8 +54,8 @@ Before a main-site rollout or a larger production load test:
 
 1. Read the actual account-level Durable Objects request, duration, SQLite row-write and storage usage from Cloudflare Analytics. Record the snapshot time and any other namespace/Worker usage.
 2. Configure an account-level Durable Objects spending limit and alerts, understand exactly what they block, and record the rollback/recovery steps. A spend limit is not a guaranteed maximum invoice; see the official limits below.
-3. From a second, genuinely independent network, exercise the same test client IP through distinct edge paths and record `cf-ray`, colo, timestamps and admission results. Do not call a Worker restart test a two-isolate test.
-4. Run a bounded multi-IP test only after setting a request ceiling and watching account usage. Record per-IP admission, aggregate throughput and p50/p95/p99 latency. Do not capture API request/response bodies or credentials.
+3. **Same-IP cross-isolate proof:** the Pages Function reads the actual `cf-connecting-ip`, HMACs it and uses that identity as the Durable Object name. To prove one client's counter is shared across execution paths, preserve the same source egress IP for all requests and establish that requests traversed distinct Worker execution contexts/edge paths. Record timestamps, `cf-ray`/colo and a privacy-safe one-way client-identity fingerprint; never log the raw IP or HMAC secret. A different `cf-ray`/colo is evidence of different edge paths, not by itself a documented isolate ID; instrument/observe the execution context in a non-production test harness if direct isolate identity is required. Do not spoof `cf-connecting-ip` or add a production identity override.
+4. **Separate multi-IP/second-network test:** a genuinely independent egress network normally changes `cf-connecting-ip`, hence the HMAC-derived Durable Object identity. This tests per-IP object distribution and cross-IP isolation, not same-IP counter continuity across isolates. Run only with a declared request ceiling and account-usage monitoring; record per-IP admission, edge colo, aggregate throughput and p50/p95/p99 latency. The WAF is separately keyed by `ip.src` + `cf.colo.id`, so its counters can differ by colo; keep WAF and Durable Object outcomes distinct. Do not capture API request/response bodies or credentials.
 5. The Worker unit suite already asserts four in-flight leases, idempotent release, 20-second expiry, concurrent serialization, rolling/burst windows, reconstruction and fail-closed storage errors. Add/perform separate **deployed production** assertions for the lease cap/expiry; local unit coverage is not production acceptance.
 6. Review whether `apistudio` and `coderkit` should intentionally share the same HMAC-derived per-IP quota. If they should, document cross-product throttling and rollout/rollback behavior; if not, design deliberate project-scoped identities/namespaces before enabling main.
 7. Only then canary the main-site binding/secret/mode change, re-run CoderKit API Debugger and existing first-party relay flows, and retain a tested rollback to local mode.
@@ -112,7 +112,7 @@ Completed on the independent `apistudio` Production project:
 
 Still outstanding:
 - account usage snapshot and verified spend-limit/alert/usage boundary;
-- direct second-network/two-isolate proof;
+- same-source-IP cross-isolate proof (not inferred from a different network); separately bounded second-network/multi-IP distribution test;
 - bounded multi-IP capacity/latency test;
 - deployed production assertions for four concurrent leases and 20-second expiry;
 - separate CoderKit rollout decision, including cross-product per-IP quota semantics and rollback.
