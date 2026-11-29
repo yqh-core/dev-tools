@@ -199,6 +199,29 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .guide-steps li h2 { margin: 0 0 8px; color: #edf4f5; font-size: 18px; }
 .guide-steps li p { margin: 0; color: #a9bac4; font-size: 14px; line-height: 1.75; }
 .docs-article code { padding: 3px 6px; border-radius: 4px; background: rgba(255,255,255,.07); color: #b8ddcf; font: 12px var(--mono); overflow-wrap: anywhere; }
+.docs-article pre {
+  max-width: 100%;
+  margin: 14px 0 18px;
+  padding: 14px 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #0e1b28;
+  color: #d7e6e8;
+  font: 13px/1.65 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.docs-article pre code {
+  display: block;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: inherit;
+  overflow-wrap: inherit;
+}
 .docs-article a:not(.docs-brand):not(.docs-back) { color: var(--mint); }
 .guide-note { margin-top: 34px !important; padding: 16px 18px; border-left: 3px solid #c2a16a; border-radius: 7px; background: rgba(194,161,106,.07); color: #cbb995 !important; font-size: 13px !important; }
 @media (max-width: 1040px) {
