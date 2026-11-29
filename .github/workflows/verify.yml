@@ -55,6 +55,8 @@ jobs:
       # The independent API Studio product site is a separate build output.
       # This validates /, /app/, and task guides without changing DigDevBox Main's dist/.
       - name: 构建独立 API Studio 产品站
+        env:
+          API_STUDIO_SITE_URL: https://apistudio.digdevbox.com
         run: pnpm run build:api-studio
 
       - name: 安装 Chromium（API Studio 产品站）
