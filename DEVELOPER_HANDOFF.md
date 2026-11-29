@@ -652,3 +652,13 @@ Cloudflare's current DO spend-cap docs say held alarms can be deleted if held mo
 - #221 shared Relay Production Worker/DO/HMAC/WAF/capacity/spend-alert/cross-isolate/restart/fail-closed validation still requires authorized Cloudflare account access; Production stays API_RELAY_RATE_LIMIT_MODE=local.
 - #214 second Pages Production project/host DNS/TLS/routes/metadata/Functions/origin migration/rollback/Production Smoke still requires authorized account action. Keep legacy /api-studio/ fallback.
 - #219 official manual trademark register review and counsel remains preliminary; no legal clearance.
+
+## Latest execution checkpoint — 2026-11-29 13:05 Asia/Singapore (supersedes earlier PR #297 pending-CI notes)
+
+- PR #297 merged successfully by squash: https://github.com/yqh-core/dev-tools/pull/297; merge SHA `dbd1f92436bb8ae0f270008e3626aeac85da3823`. Exact head `0e602ec53919d523203ce0d455e7c8e09c42d9e0`; one documentation file changed: `product-api-studio/README.md`.
+- Exact-head Generic CI #46226881740 completed SUCCESS; dedicated API Studio Verify #46226881752 SUCCESS (19/19); Cloudflare API Studio branch Preview #141235121934 SUCCESS. PR was marked Ready only after terminal CI success, then merged with expected-head SHA guard.
+- Main branch README verified after merge (blob `2d120a9ade6d658702e9a66b1418956acf8e151d`): selected identity API Studio — by DigDevBox; host `https://apistudio.digdevbox.com`; no separate registrable domain requirement; Guide 05 and exact Pages root/build/output/Functions setup; explicit Preview vs Production boundary.
+- Post-merge workflow runs / commit statuses for merge SHA were not surfaced by the available GitHub status endpoint at this check. Do not claim merge-SHA CI/deployment success; re-poll if/when checks appear. PR merge and exact-head checks are confirmed.
+- PR #296 remains merged at `67cd3794f4139bc2dc87f21406eef061ddc6d3ee`; its feature and merge-SHA validation had already passed as recorded above.
+- #214 independent Pages Production host and #221 shared Relay Production hardening remain open account-side gates. Production Relay remains `API_RELAY_RATE_LIMIT_MODE=local`; retain `/api-studio/` fallback. #219 trademark review remains preliminary; no legal clearance. No Cloudflare DNS/Pages/Worker/DO/HMAC/WAF/billing/Production changes were made.
+- Existing Product Execution and Weekday UX QA automations were refreshed with this latest checkpoint. Both remain enabled with original IDs, daily / weekday-flexible schedules and America/Chicago timezone. No duplicate automation was created.
