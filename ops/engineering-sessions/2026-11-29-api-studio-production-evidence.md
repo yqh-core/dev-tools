@@ -109,7 +109,7 @@ This is a stress-envelope scenario, not a traffic forecast or proof of current u
 1. **Spend and capacity:** the exact spend limit, alert thresholds, current DO storage/CPU quotas and usage, Worker CPU/subrequest limits and alerting setup were not captured. Obtain and record them from the account console before a larger load test.
 2. **Second network / two-isolate proof:** a separate egress/network test is required. The earlier runs observed a constant Cloudflare colo, so the evidence must not be upgraded to a two-isolate test.
 3. **Multi-IP capacity:** the recorded host had one egress IP (`211.72.38.97`). Per-IP object distribution, throughput and p50/p95/p99 latency over a realistic set of client IPs remain unmeasured. Run only with an explicit request/cost ceiling and monitoring.
-4. **Lease semantics:** separately assert the four-concurrent-lease cap, release behavior and 20-second expiry; the issue says these were only exercised incidentally in burst tests.
+4. **Lease semantics:** the repository unit suite (`tests/workers/api-relay-limiter.test.mjs`) explicitly asserts four concurrent leases, idempotent release, 20-second expiry and concurrent serialization. The remaining gap is to assert those conditions directly against the deployed Production Worker; local unit coverage is not production acceptance.
 5. **Main CoderKit:** the `coderkit` Pages project was not changed. Its production setting must remain a separate decision after traffic-impact, cross-product quota semantics, spend-control, canary and rollback review.
 
 ### Decision for the next release window
