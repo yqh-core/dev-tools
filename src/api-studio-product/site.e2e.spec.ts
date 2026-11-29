@@ -517,6 +517,8 @@ test('privacy guide explains the manual legacy-origin migration without relay ca
     if (new URL(request.url()).pathname === '/api/apiproxy') relayCalls += 1;
   });
 
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto('/docs/privacy/');
   const storageBefore = await page.evaluate(() => JSON.stringify(Object.entries(localStorage).sort(([a], [b]) => a.localeCompare(b))));
   for (const viewport of [
     { width: 320, height: 844, name: '320' },
@@ -525,7 +527,6 @@ test('privacy guide explains the manual legacy-origin migration without relay ca
     { width: 1440, height: 900, name: '1440' },
   ]) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
-    await page.goto('/docs/privacy/');
     await expect(page.getByRole('heading', { level: 2, name: 'Move an existing workspace to the independent API Studio site' })).toBeVisible();
     const steps = page.getByTestId('origin-migration-steps').locator('li');
     await expect(steps).toHaveCount(4);
