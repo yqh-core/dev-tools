@@ -54,14 +54,14 @@ const isDemoPlaying = ref(false);
 let demoTimer: ReturnType<typeof setInterval> | undefined;
 
 const currentDemoStep = computed(() => demoSteps[activeDemoStep.value] ?? demoSteps[0]);
-const stopDemoPlayback = () => {
+function stopDemoPlayback(): void {
   isDemoPlaying.value = false;
   if (demoTimer) {
     clearInterval(demoTimer);
     demoTimer = undefined;
   }
 };
-const advanceDemoStep = () => {
+function advanceDemoStep(): void {
   if (activeDemoStep.value >= demoSteps.length - 1) {
     stopDemoPlayback();
     return;
@@ -71,7 +71,7 @@ const advanceDemoStep = () => {
     stopDemoPlayback();
   }
 };
-const toggleDemoPlayback = () => {
+function toggleDemoPlayback(): void {
   if (isDemoPlaying.value) {
     stopDemoPlayback();
     return;
@@ -82,11 +82,11 @@ const toggleDemoPlayback = () => {
   isDemoPlaying.value = true;
   demoTimer = setInterval(advanceDemoStep, 3200);
 };
-const selectDemoStep = (index: number) => {
+function selectDemoStep(index: number): void {
   stopDemoPlayback();
   activeDemoStep.value = index;
 };
-const pauseDemoWhenHidden = () => {
+function pauseDemoWhenHidden(): void {
   if (document.hidden) {
     stopDemoPlayback();
   }
