@@ -514,7 +514,9 @@ test('all task guides are directly addressable and have a clear task heading', a
 test('privacy guide explains the manual legacy-origin migration without relay calls or storage mutation', async ({ page }, testInfo) => {
   let relayCalls = 0;
   page.on('request', (request) => {
-    if (new URL(request.url()).pathname === '/api/apiproxy') relayCalls += 1;
+    if (new URL(request.url()).pathname === '/api/apiproxy') {
+      relayCalls += 1;
+    }
   });
 
   await page.setViewportSize({ width: 320, height: 844 });
