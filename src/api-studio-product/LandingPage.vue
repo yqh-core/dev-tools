@@ -60,7 +60,7 @@ function stopDemoPlayback(): void {
     clearInterval(demoTimer);
     demoTimer = undefined;
   }
-};
+}
 function advanceDemoStep(): void {
   if (activeDemoStep.value >= demoSteps.length - 1) {
     stopDemoPlayback();
@@ -70,7 +70,7 @@ function advanceDemoStep(): void {
   if (activeDemoStep.value >= demoSteps.length - 1) {
     stopDemoPlayback();
   }
-};
+}
 function toggleDemoPlayback(): void {
   if (isDemoPlaying.value) {
     stopDemoPlayback();
@@ -81,11 +81,11 @@ function toggleDemoPlayback(): void {
   }
   isDemoPlaying.value = true;
   demoTimer = setInterval(advanceDemoStep, 3200);
-};
+}
 function selectDemoStep(index: number): void {
   stopDemoPlayback();
   activeDemoStep.value = index;
-};
+}
 function pauseDemoWhenHidden(): void {
   if (document.hidden) {
     stopDemoPlayback();
