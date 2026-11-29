@@ -11,7 +11,7 @@ This is a repository/issue review, not a new production test. The baseline is `y
 
 ## What needs correction
 
-1. The current product README still says the independent Pages project and shared limiter are pending, even though the latest #214/#221 comments report successful account-side deployment and activation on the API Studio project.
+1. The current product README and `docs/security/API_RELAY_SHARED_RATE_LIMITER.md` still say the independent Pages project/shared limiter are pending, even though the latest #214/#221 comments report successful account-side deployment and activation on the API Studio project. This PR updates both to the measured 2026-11-29 state.
 2. The README links an operator runbook under `ops/runbooks/` which is not present in the reviewed main tree. A dead operational link must not be treated as an available procedure.
 3. The #214 production comment is an earlier checkpoint: it records local limiter mode and misspells the setting as `API_RELAY_LIMIT_MODE`. Later #221 evidence records shared mode on `apistudio` and the correct setting `API_RELAY_RATE_LIMIT_MODE`.
 4. The old parent strategy issue #212 contains contradictory historical text below its current owner-confirmed decision. Always follow its latest top-level decision: existing DigDevBox subdomain is accepted; do not revive a separate registrable domain requirement.
