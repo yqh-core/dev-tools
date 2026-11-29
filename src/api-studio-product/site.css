@@ -299,6 +299,52 @@ button, a { -webkit-tap-highlight-color: transparent; }
   background: linear-gradient(145deg, rgba(19,38,52,.98), rgba(12,24,36,.98));
   box-shadow: 0 22px 60px rgba(0,0,0,.2);
 }
+.guided-demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.guided-demo-play {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 14px;
+  border: 1px solid rgba(108,227,196,.3);
+  border-radius: 8px;
+  background: rgba(108,227,196,.1);
+  color: #dff8ef;
+  font: 650 12px var(--display);
+  cursor: pointer;
+}
+.guided-demo-play:hover { background: rgba(108,227,196,.16); }
+.guided-demo-play:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+.guided-demo-play > span { color: var(--mint); font-size: 11px; }
+.guided-demo-progress {
+  flex: 1 1 90px;
+  min-width: 72px;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(154,190,210,.18);
+}
+.guided-demo-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--mint);
+  transition: width .22s ease;
+}
+.guided-demo-progress-label {
+  color: #8da3b0;
+  font: 9px var(--mono);
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
 .guided-demo-steps {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -839,6 +885,18 @@ body { background: var(--page); color: #19172a; }
   background: #ffffff;
   box-shadow: 0 22px 60px rgba(42,32,91,.09);
 }
+.guided-demo-controls { border-bottom-color: rgba(39,32,73,.1); }
+.guided-demo-play {
+  border-color: rgba(118,85,232,.24);
+  background: rgba(118,85,232,.08);
+  color: #33265f;
+}
+.guided-demo-play:hover { background: rgba(118,85,232,.13); }
+.guided-demo-play > span { color: #7655e8; }
+.guided-demo-play:focus-visible { outline-color: #7655e8; }
+.guided-demo-progress { background: rgba(39,32,73,.11); }
+.guided-demo-progress > span { background: #7655e8; }
+.guided-demo-progress-label { color: #77738a; }
 .guided-demo-steps { border-bottom-color: rgba(39,32,73,.1); }
 .guided-demo-step {
   color: #625f76;
