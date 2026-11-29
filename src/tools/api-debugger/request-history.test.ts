@@ -52,6 +52,64 @@ describe('API Studio private request history', () => {
     expect(redactMarkedSecrets('item123 and value 1234', ['123'])).toBe('item123 and value 1234');
   });
 
+  it('redacts conventional sensitive fields recursively in valid JSON history bodies', () => {
+    const body = `{
+  "userName": "demo-user",
+  "accessToken": "unmarked-access-token",
+  "password": "private-password",
+  "nested": {
+    "refreshToken": "refresh-token-value",
+    "x-api-key": "nested-api-key-value",
+    "secret": "{{serviceSecret}}",
+    "note": "keep this",
+    "tokenizer": "ordinary-tokenizer-value"
+  },
+  "items": [
+    { "clientSecret": "client-secret-value" },
+    { "privateKey": "private-key-value" },
+    { "session": "session-value" }
+  ]
+}`;
+    const input: ApiRequestState = { method: 'POST', url: 'https://api.example.test/items', headers: [], body };
+    const safe = sanitizeApiStudioHistoryRequest(input);
+    const parsed = JSON.parse(safe.body);
+
+    expect(parsed.userName).toBe('demo-user');
+    expect(parsed.accessToken).toBe(API_STUDIO_HISTORY_REDACTED);
+    expect(parsed.password).toBe(API_STUDIO_HISTORY_REDACTED);
+    expect(parsed.nested.refreshToken).toBe(API_STUDIO_HISTORY_REDACTED);
+    expect(parsed.nested['x-api-key']).toBe(API_STUDIO_HISTORY_REDACTED);
+    expect(parsed.nested.secret).toBe('{{serviceSecret}}');
+    expect(parsed.nested.note).toBe('keep this');
+    expect(parsed.nested.tokenizer).toBe('ordinary-tokenizer-value');
+    expect(parsed.items).toEqual([
+      { clientSecret: API_STUDIO_HISTORY_REDACTED },
+      { privateKey: API_STUDIO_HISTORY_REDACTED },
+      { session: API_STUDIO_HISTORY_REDACTED },
+    ]);
+    expect(safe.body).toContain('\\n  "userName"');
+    expect(input.body).toBe(body);
+  });
+
+  it('leaves malformed JSON and non-sensitive JSON body text unchanged', () => {
+    const malformed = '{"password": "secret",';
+    const plainText = 'password=secret&note=keep this';
+    const safeMalformed = sanitizeApiStudioHistoryRequest({
+      method: 'POST', url: '', headers: [], body: malformed,
+    });
+    const safeText = sanitizeApiStudioHistoryRequest({
+      method: 'POST', url: '', headers: [], body: plainText,
+    });
+    const ordinaryJson = ' { "name" : "demo", "tokenizer": "keep" } ';
+    const safeOrdinaryJson = sanitizeApiStudioHistoryRequest({
+      method: 'POST', url: '', headers: [], body: ordinaryJson,
+    });
+
+    expect(safeMalformed.body).toBe(malformed);
+    expect(safeText.body).toBe(plainText);
+    expect(safeOrdinaryJson.body).toBe(ordinaryJson);
+  });
+
   it('uses short-secret token boundaries instead of replacing characters inside words', () => {
     expect(redactMarkedSecrets('a token: a, value: abc', ['a'])).toBe('[REDACTED] token: [REDACTED], value: abc');
   });
