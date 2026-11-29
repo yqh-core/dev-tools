@@ -227,7 +227,6 @@ describe('API relay Durable Object rate limiter', () => {
     // The cleanup alarm follows the earliest active lease expiry.
   });
 
-
   it('fails closed and rolls back limiter state when the spending cap rejects setAlarm', async () => {
     storage.failSetAlarm = true;
 
@@ -256,6 +255,7 @@ describe('API relay Durable Object rate limiter', () => {
     expect(state.timestamps).toEqual([Date.now()]);
     expect(state.leases).toHaveLength(1);
   });
+
   it('keeps counters when the Durable Object is reconstructed', async () => {
     for (let index = 0; index < 10; index += 1) {
       const result = await acquire();
