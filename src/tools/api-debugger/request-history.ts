@@ -24,7 +24,7 @@ interface HistoryInput {
 const CREDENTIAL_HEADER = /authorization|(?:^|[-_])auth(?:$|[-_])|cookie|token|secret|password|passwd|credential|api[-_]?key|access[-_]?key|signature|(?:^|[-_])sig(?:$|[-_])|session/i;
 const CREDENTIAL_QUERY = /(?:^|[-_])(?:auth(?:orization)?|token|secret|password|passwd|credential|api[-_]?key|access[-_]?key|client[-_]?secret|signature|sig|session|cookie)(?:$|[-_])/i;
 // This is a deliberately bounded JSON field-name heuristic, not comprehensive secret detection.
-const CREDENTIAL_BODY_KEY = /(?:^|_)(?:auth(?:orization)?|bearer|token|secret|password|passwd|credential|api_key|access_key|private_key|signature|sig|session|cookie)(?:_|$)/i;
+const CREDENTIAL_BODY_KEY = /(?:^|_)(?:auth(?:orization|entication)?|bearer|token|secret|password|passwd|credential|api_key|access_key|private_key|signature|sig|session|cookie)(?:_|$)/i;
 const VARIABLE_PLACEHOLDER = /(\{\{\s*[A-Za-z_][A-Za-z0-9_.-]*\s*\}\})/g;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -77,6 +77,7 @@ export function redactMarkedSecrets(value: string, secretValues: string[] = []):
 
 function normalizeCredentialBodyKey(value: string): string {
   return value
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1_$2')
     .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
     .replace(/[^A-Za-z0-9]+/g, '_')
     .replace(/_+/g, '_');
