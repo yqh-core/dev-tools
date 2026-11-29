@@ -135,6 +135,15 @@ test('first-request sample stays local and usable from 320px through desktop', a
     await expect(page.getByTestId('send-request')).toBeEnabled();
     await expect(page.getByText('Sample request loaded locally. Replace the reserved .test URL with your API endpoint before selecting Send.')).toBeVisible();
     await expect(page.getByTestId('tree-row')).toHaveCount(1);
+    const sidebarGeometry = await page.evaluate(() => {
+      const sidebar = document.querySelector('.api-sidebar')?.getBoundingClientRect();
+      const row = document.querySelector('[data-test-id="tree-row"]')?.getBoundingClientRect();
+      return {
+        sidebarBottom: sidebar?.bottom ?? 0,
+        rowBottom: row?.bottom ?? 0,
+      };
+    });
+    expect(sidebarGeometry.rowBottom).toBeLessThanOrEqual(sidebarGeometry.sidebarBottom + 1);
     expect(relayRequests).toEqual([]);
 
     await page.screenshot({ path: testInfo.outputPath(`first-request-sample-${viewport.name}.png`), fullPage: true });
