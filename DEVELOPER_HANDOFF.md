@@ -495,3 +495,16 @@ Older #241 failure/IN_PROGRESS notes above are historical and superseded by this
 - Actual scheduled run history reviewed: Product Execution b20049ed (Nov 28) predates #287/#288/#294; Weekday UX QA e7fcdae2 (Nov 27) covered Main ETA Calculator #250. Both automations remain enabled with original IDs, flexible schedules and America/Chicago timezone. Weekly SEO automation remains UNKNOWN.
 - Current release gates: #221 shared Relay Production enforcement, #214 independent Pages Production host, #219 manual official trademark searches/counsel. Keep legacy /api-studio/ fallback.
 - Detailed execution evidence: https://github.com/yqh-core/digdevbox-design-system/blob/main/ops/engineering-sessions/2026-11-29-api-studio-authorization-guide-05.md
+
+
+---
+
+## Cloudflare release preflight — 2026-11-29
+
+- Source-verified operator runbook: https://github.com/yqh-core/digdevbox-design-system/blob/main/ops/runbooks/API_STUDIO_CLOUDFLARE_RELEASE_RUNBOOK_2026-11-29.md
+- Important monorepo correction: Pages Function is repository-root functions/api/apiproxy.js. The product build script sets the Vite app root internally to product-api-studio and emits dist-api-studio/. The independent Cloudflare Pages project must keep Root directory at the repository root, Build command pnpm run build:api-studio, Build output dist-api-studio. Do not set Pages Root directory to product-api-studio or dist-api-studio, or the root Functions directory may be excluded.
+- Pages supports multiple projects from one repository. Default build watch paths trigger all connected Pages projects for any file change; keep broad/default until a complete dependency map exists, then optimize without excluding shared src/scripts/functions/package/lockfile inputs.
+- Custom subdomain sequence: associate apistudio.digdevbox.com in the new Pages project's Custom domains UI first, then verify CNAME to that project's pages.dev host. A manual CNAME without project association may return 522. No second registrable domain or parent-zone nameserver migration is required for this subdomain.
+- Workers Rate Limiting API is approximate/eventually consistent and per-location; strict global limits should use the existing SQLite-backed Durable Object. Keep API_RELAY_RATE_LIMIT_MODE=local until Worker deployment, Production binding, HMAC secret, WAF/capacity, cross-isolate/restart/429/fail-closed proofs are recorded.
+- Official Cloudflare docs reviewed: Pages Functions, Pages monorepos, build watch paths, custom domains, Rate Limiting, Durable Objects and Workers limits. No Cloudflare-specific ChatGPT connector was found; no account-side changes were performed.
+- Current release gates #214 and #221 remain open; #219 remains preliminary. API Studio Guide 05 PR #294 is merged and Issue #293 closed. Preserve the legacy /api-studio/ fallback.
