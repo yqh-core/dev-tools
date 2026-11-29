@@ -1,8 +1,23 @@
 # DigDevBox execution control board
 
+## 2026-11-30 long-term execution roadmap and featured-tool decision
+
+The current 90-day portfolio plan is [`strategy/DIGDEVBOX_LONG_TERM_EXECUTION_ROADMAP_2026-11-30.md`](DIGDEVBOX_LONG_TERM_EXECUTION_ROADMAP_2026-11-30.md); detailed API Studio execution is [Issue #303](https://github.com/yqh-core/dev-tools/issues/303), and scheduled-run evidence is [the 2026-11-30 automation audit](../ops/engineering-sessions/2026-11-30-long-term-roadmap-and-automation-audit.md).
+
+**Main homepage decision (source-verified in `src/pages/Home.page.vue`):** preserve the existing five groups—API, JSON, JWT, Conversion and Network. API Studio is the API flagship; API Debugger remains quick one-off. The JSON/JWT/Regex demos execute local sample functions; the JWT sample explicitly says signature not verified. `/tools` retains the full directory. Do not add another Popular grid or broad homepage redesign; select recommendations by task utility, reliability, demo clarity, responsiveness, privacy boundary and maintainability—not unverified popularity metrics.
+
+**Automation result correction:** Product Execution's last run `87c53430-1df0-8330-9bf2-bc2b93c7624c` failed with generic error/no deliverable. Weekday UX QA's last completed run `e7fcdae2-5814-8329-9901-01c6c9be6b2f` covered Main ETA Calculator #250, not API Studio. Weekly SEO Growth Review is absent from the current live task list (existence/state UNKNOWN); its 2026-11-23 historical run failed without SEO output. Existing automation prompts were refreshed on 2026-11-30; IDs, enabled states, schedules and America/Chicago timezone were preserved. Do not treat these historical runs as current QA.
+
+**API Studio:** Production host `apistudio.digdevbox.com` is live; shared DO Relay is on `apistudio` only. Issue #221 was reopened 2026-11-30 because account spend/capacity, same-real-IP cross-path, bounded multi-IP and deployed lease/expiry evidence remained incomplete. Main `coderkit` stays local mode. The new competitor-informed 90-day plan is documented in #303 and `docs/api-studio/COMPETITOR_REVIEW_2026-11-30.md`.
+
+Governance repo entrypoints still contain stale API Studio/automation statements. Do not directly push around audit-gate C18/#25; the product repo records and issue #13 comments are the safe current correction until a normal governance PR is possible.
+
+---
+
+
 **Snapshot date:** 2026-11-30  
 **Repository:** `yqh-core/dev-tools`  
-**Main SHA reviewed:** `d5f8497a0f9e0c468ea26503d8d4d821c5bd9f84`
+**Main SHA reviewed:** `b540ebbfb7368026a50e3d4cceb8a57d87b4d4cd`
 
 This is a decision and sequencing board, not a claim that every workstream is green. It records the strongest state supported by current mainline files and GitHub evidence as of 2026-11-30. Owner-side Windows Runner and Cloudflare account evidence remain externally controlled; re-read the linked issues before any host or Production action.
 
