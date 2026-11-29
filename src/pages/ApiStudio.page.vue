@@ -324,7 +324,7 @@ function addSampleRequest() {
   if (r.node) {
     selectNode(r.node.id);
   }
-  banner.value = 'Sample request loaded locally. Review the endpoint, then select Send when ready.';
+  banner.value = 'Sample request loaded locally. Replace the reserved .test URL with your API endpoint before selecting Send.';
 }
 
 function addFolderTo(parentId: string | null) {
