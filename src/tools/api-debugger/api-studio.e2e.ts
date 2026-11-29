@@ -74,6 +74,8 @@ test('creates a blank first request from the empty state without sending it', as
   for (const viewport of [
     { name: 'desktop', width: 1440, height: 900 },
     { name: 'mobile', width: 390, height: 844 },
+    { name: 'mobile-360', width: 360, height: 800 },
+    { name: 'mobile-320', width: 320, height: 844 },
   ]) {
     const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } });
     const page = await context.newPage();
@@ -130,6 +132,56 @@ test('creates a blank first request from the empty state without sending it', as
     expect(relayRequests).toEqual([]);
 
     await page.screenshot({ path: join(SHOTS, `04-first-request-created-${viewport.name}.png`), fullPage: true });
+    await context.close();
+  }
+});
+
+test('loads a local sample request without sending it at narrow and standard viewports', async ({ browser }, testInfo) => {
+  const baseUrl = String(testInfo.project.use.baseURL ?? process.env.BASE_URL ?? 'http://127.0.0.1:5050');
+
+  for (const viewport of [
+    { name: 'desktop', width: 1440, height: 900 },
+    { name: 'mobile', width: 390, height: 844 },
+    { name: 'mobile-360', width: 360, height: 800 },
+    { name: 'mobile-320', width: 320, height: 844 },
+  ]) {
+    const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } });
+    const page = await context.newPage();
+    const relayRequests: string[] = [];
+    page.on('request', (request) => {
+      if (new URL(request.url()).pathname === '/api/apiproxy') {
+        relayRequests.push(request.url());
+      }
+    });
+
+    await page.goto(new URL('/api-studio', baseUrl).toString());
+    const sampleButton = page.getByTestId('load-sample-request');
+    await expect(sampleButton).toBeVisible();
+    await expect(sampleButton).toBeEnabled();
+
+    const dimensions = await page.evaluate(() => ({
+      viewportWidth: document.documentElement.clientWidth,
+      documentWidth: document.documentElement.scrollWidth,
+      actionButtons: [...document.querySelectorAll('.api-first-request-actions button')].map((button) => {
+        const rect = button.getBoundingClientRect();
+        return { left: rect.left, right: rect.right, height: rect.height };
+      }),
+    }));
+    expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+    expect(dimensions.actionButtons.length).toBe(2);
+    for (const button of dimensions.actionButtons) {
+      expect(button.left).toBeGreaterThanOrEqual(0);
+      expect(button.right).toBeLessThanOrEqual(dimensions.viewportWidth);
+      expect(button.height).toBeGreaterThanOrEqual(44);
+    }
+
+    await sampleButton.click();
+    await expect(page.getByTestId('editor-url')).toHaveValue('https://api.example.test/v1/users');
+    await expect(page.getByTestId('send-request')).toBeEnabled();
+    await expect(page.getByTestId('tree-row')).toHaveCount(1);
+    expect(relayRequests).toEqual([]);
+
+    await page.screenshot({ path: join(SHOTS, `05-sample-request-${viewport.name}.png`), fullPage: true });
     await context.close();
   }
 });

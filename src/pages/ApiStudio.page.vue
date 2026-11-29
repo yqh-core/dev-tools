@@ -306,6 +306,27 @@ function addRequestTo(parentId: string | null) {
   }
 }
 
+function addSampleRequest() {
+  const r = addRequest(tree.value, null, {
+    name: 'Sample · List users',
+    request: {
+      method: 'GET',
+      url: 'https://api.example.test/v1/users',
+      headers: [],
+      body: '',
+    },
+  });
+  if (r.error) {
+    banner.value = r.error;
+    return;
+  }
+  applyTree(r.tree);
+  if (r.node) {
+    selectNode(r.node.id);
+  }
+  banner.value = 'Sample request loaded locally. Replace the reserved .test URL with your API endpoint before selecting Send.';
+}
+
 function addFolderTo(parentId: string | null) {
   const r = addFolder(tree.value, parentId, 'New folder');
   if (r.error) {
@@ -2638,14 +2659,24 @@ function onMenuSelect(key: string, node: TreeNode) {
         <p class="api-editor-sub">
           Create a blank request, add your endpoint URL, then select Send. New requests start as GET; you can change the method any time.
         </p>
-        <button
-          class="api-tool-btn api-run-btn api-first-request-btn"
-          type="button"
-          data-test-id="create-first-request"
-          @click="addRequestTo(null)"
-        >
-          Create your first request
-        </button>
+        <div class="api-first-request-actions">
+          <button
+            class="api-tool-btn api-run-btn api-first-request-btn"
+            type="button"
+            data-test-id="create-first-request"
+            @click="addRequestTo(null)"
+          >
+            Create your first request
+          </button>
+          <button
+            class="api-tool-btn api-sample-request-btn"
+            type="button"
+            data-test-id="load-sample-request"
+            @click="addSampleRequest"
+          >
+            Load sample request
+          </button>
+        </div>
         <p class="api-editor-tip">
           Group related calls into folders, then run the collection in order when you're ready.
         </p>
@@ -3882,14 +3913,18 @@ function onMenuSelect(key: string, node: TreeNode) {
 }
 
 .api-editor-empty {
+  width: min(100%, 520px);
   margin: auto;
-  max-width: 520px;
+  padding: 8px 4px;
   text-align: center;
 }
 
 .api-editor-mark {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 100%;
   gap: var(--api-gap-sm);
   padding: 8px 12px;
   margin-bottom: var(--api-gap-lg);
@@ -3900,6 +3935,8 @@ function onMenuSelect(key: string, node: TreeNode) {
 }
 
 .api-url-ghost {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-family: var(--api-font-mono);
   font-size: var(--api-fs);
   color: var(--api-text-faint);
@@ -3920,11 +3957,26 @@ function onMenuSelect(key: string, node: TreeNode) {
   color: var(--api-text-soft);
 }
 
-.api-first-request-btn {
-  min-height: 40px;
-  padding: 0 16px;
+.api-first-request-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
   margin-bottom: var(--api-gap);
+}
+
+.api-first-request-btn,
+.api-sample-request-btn {
+  min-height: 44px;
+  padding: 0 16px;
   font-weight: 650;
+}
+
+.api-sample-request-btn {
+  border: 1px solid var(--api-border-strong);
+  background: var(--api-surface-2);
+  color: var(--api-text);
 }
 
 .api-editor-tip {
@@ -4546,7 +4598,7 @@ function onMenuSelect(key: string, node: TreeNode) {
   .api-sidebar {
     flex: 0 0 auto;
     width: 100%;
-    height: 32dvh;
+    height: min(36dvh, 280px);
     min-height: 180px;
     max-height: 280px;
     overflow: hidden;
@@ -4618,6 +4670,31 @@ function onMenuSelect(key: string, node: TreeNode) {
   .api-editor-form {
     width: 100%;
     min-width: 0;
+  }
+}
+@media (max-width: 360px) {
+  .api-editor-empty {
+    padding: 8px 2px;
+  }
+
+  .api-editor-title {
+    font-size: clamp(18px, 6vw, 21px);
+  }
+
+  .api-first-request-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .api-first-request-actions .api-tool-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .api-editor-sub,
+  .api-editor-tip,
+  .api-editor-note {
+    overflow-wrap: anywhere;
   }
 }
 </style>
