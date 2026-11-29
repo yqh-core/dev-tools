@@ -631,3 +631,24 @@ Cloudflare's current DO spend-cap docs say held alarms can be deleted if held mo
 - PR #297 remains Draft / mergeable. Exact-head CI #46226881740 and Verify #46226881752 are IN_PROGRESS at last poll (CI through unit tests, Verify through typecheck/build); Cloudflare Pages API Studio branch Preview also IN_PROGRESS. Keep draft; do not merge until all checks terminal-success and preview reviewed.
 - This is a docs-only cleanup; no runtime/UI/Relay/Production changes. Preserve legacy /api-studio/ fallback.
 - PR #296 now merged at 67cd3794f4139bc2dc87f21406eef061ddc6d3ee; exact feature CI/Verify and Studio Preview passed. Merge-SHA CI #46226705169, Verify #46226705155 and Pages were still in progress at last poll; re-check separately. This Pages result is the shared Main project, not the independent Studio Production host.
+
+## PR #296 merge-SHA terminal verification + PR #297 exact-head state — 2026-11-29 14:40 UTC+8
+
+### PR #296 merged alarm test suite — merge-SHA complete
+- Merge SHA: 67cd3794f4139bc2dc87f21406eef061ddc6d3ee.
+- Merge-SHA generic CI #46226705169: SUCCESS, 27/27 steps.
+- Merge-SHA dedicated API Studio Verify #46226705155: SUCCESS, 19/19 steps.
+- Merge-SHA Cloudflare Pages Main #141235? (use actual check-run) is terminal SUCCESS. This validates the shared DigDevBox Main build only, not the independent API Studio Pages project or selected host.
+- Test-only PR #296 exact head CI/Verify/Studio Preview passed; 130 files / 1,493 unit tests and 188 Chromium E2E; DO setAlarm failure rollback + Relay 503/no upstream + eight-day deleted-alarm recovery tests are merged.
+
+### PR #297 product handoff docs cleanup — current sole WIP
+- Draft docs-only PR #297; head 0e602ec53919d523203ce0d455e7c8e09c42d9e0; file product-api-studio/README.md only.
+- Dedicated API Studio Verify #46226881752 SUCCESS 19/19; API Studio branch Preview #141235121934 SUCCESS at https://feat-api-studio-product-hand.coderkit.pages.dev.
+- Generic CI #46226881740: 12 prior steps success; broad Chromium E2E is still IN_PROGRESS; no failures. Do not merge until the E2E step is terminal-success.
+- PR #297 corrects stale branding/domain guidance to owner-selected API Studio — by DigDevBox / apistudio.digdevbox.com; no separate registrable domain; includes Guide 05, root Pages project settings, build command/output, root Functions, five project cap, custom-domain association and Preview/Production distinction.
+- Because the file is README only, it does not change product output. Preview is supporting build evidence, not a production claim.
+
+### Independent launch boundaries remain
+- #221 shared Relay Production Worker/DO/HMAC/WAF/capacity/spend-alert/cross-isolate/restart/fail-closed validation still requires authorized Cloudflare account access; Production stays API_RELAY_RATE_LIMIT_MODE=local.
+- #214 second Pages Production project/host DNS/TLS/routes/metadata/Functions/origin migration/rollback/Production Smoke still requires authorized account action. Keep legacy /api-studio/ fallback.
+- #219 official manual trademark register review and counsel remains preliminary; no legal clearance.
