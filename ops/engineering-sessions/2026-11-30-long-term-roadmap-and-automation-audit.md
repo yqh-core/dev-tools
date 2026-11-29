@@ -91,9 +91,9 @@ The 2026-11-29 historical register lists these former task identities as absent 
 ## 6. Automation prompt updates completed
 
 On 2026-11-30 the saved prompts for the two live automations were updated with a new authoritative override:
-- Product Execution updated successfully; same ID, enabled state, daily schedule and `America/Chicago` timezone confirmed by the update result.
-- Weekday Product UX QA updated successfully; same ID, enabled state, weekday schedule and `America/Chicago` timezone confirmed.
-- New instructions correct the API Studio Production status, #221 residual gate, Main featured group hierarchy, DigImg Runner hold, product-level investment restrictions, competitor findings, automation run/result reconciliation and GitHub long-term memory contract.
+- Product Execution prompt was replaced with a concise current execution contract; returned prompt length 5,855 characters. Same ID, enabled state, daily recurrence and `America/Chicago` timezone confirmed by the update result.
+- Weekday Product UX QA prompt was replaced with a concise current QA contract; returned prompt length 5,160 characters. Same ID, enabled state, Mon–Fri recurrence and `America/Chicago` timezone confirmed.
+- New instructions correct the API Studio Production status, #221 residual gate, Main featured group hierarchy, DigImg Runner hold, product-level investment restrictions, competitor findings, automation run/result reconciliation and GitHub long-term memory contract. Historical outcomes remain in this audit; obsolete 80–90 KB prompt history was not kept in active instructions.
 - No manual runs were triggered; no schedule/timezone/ID/enabled-state changes; no replacement/duplicate automation was created.
 
 ## 7. GitHub memory and governance synchronization status
