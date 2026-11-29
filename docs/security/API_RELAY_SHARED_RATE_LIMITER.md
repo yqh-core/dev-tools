@@ -1,6 +1,6 @@
 # API relay shared rate limiting
 
-Status: implementation is merged into main; production enforcement is **not enabled**. The existing Pages app has been redeployed with the compatibility default `API_RELAY_RATE_LIMIT_MODE=local`. The separate Worker, Production Pages binding and HMAC secret have not yet been provisioned.
+Status (2026-11-29): the shared Durable Object limiter is deployed and enforced on the independent API Studio `apistudio` Pages Production project. The main `coderkit` Pages project remains unchanged and has not been switched to shared mode. See the Production update below for measured deployment evidence and remaining rollout gates.
 
 ## Production update — 2026-11-29
 
