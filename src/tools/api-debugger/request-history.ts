@@ -74,7 +74,6 @@ export function redactMarkedSecrets(value: string, secretValues: string[] = []):
     .join('');
 }
 
-
 function normalizeCredentialBodyKey(value: string): string {
   return value
     .replace(/([A-Z]+)([A-Z][a-z])/g, '$1_$2')
