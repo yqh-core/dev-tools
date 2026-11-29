@@ -578,3 +578,12 @@ Poll exact-head #295 CI, Verify and Pages Preview. Fix reproducible failures wit
 - This merge adds no app runtime/UI/Relay changes and makes no Cloudflare Production, DNS, TLS, Worker, DO, HMAC, WAF, billing or independent Pages configuration change.
 - Remaining launch blockers: #221 shared Relay Production setup/DO binding/HMAC/WAF/many-IP/cross-isolate/restart/fail-closed/spending-limit validation; #214 independent Pages project/host/TLS/routes/metadata/Functions/origin migration/rollback; #219 manual official mark register searches and qualified counsel.
 - Next: verify merge-SHA runs #46225431964/#46225431981 and Pages Main result separately; then proceed with authorized #221/#214 account-side work when available. Preserve legacy `/api-studio/` fallback.
+
+## Latest relay alarm spend-cap regression coverage — 2026-11-29
+
+- New test-only PR [#296](https://github.com/yqh-core/dev-tools/pull/296), branch `feat/api-studio-relay-spend-cap-recovery-20261129`, head `32312fe76973a9768f9f1f7f58eb91cc39a1266e). Only two test files changed: `tests/workers/api-relay-limiter.test.mjs` and `tests/functions/apiproxy.test.mjs`.
+- Adds coverage for Durable Object `setAlarm()` rejection during acquisition (503, no committed limiter state), Pages Relay 503 before upstream fetch, and self-recovery after a simulated >7-day alarm deletion: the next successful acquire prunes expired state and re-arms cleanup.
+- Exact-head CI #46225916418 and Verify #46225916432 were IN_PROGRESS at latest poll; Pages API Studio branch Preview was also in progress. Do not merge until terminal-success and inspect exact test output. Simulation is not a live Production spend-cap exercise.
+- #221 clarification comment #7250816705: there is no separate admin recovery endpoint. Existing `ensureCleanupAlarm()` calls `getAlarm()` and, if null, calls `setAlarm()` during the next successful acquire, after pruning expired timestamps and leases.
+- Post-merge PR #295 validation contract mainline checks: CI #46225431964 SUCCESS; Verify #46225431981 SUCCESS; Cloudflare Pages Main #141229312120 was still IN_PROGRESS at last check. Pages Main is not independent API Studio host Production.
+- Independent-host #214 and shared Relay #221 account-side gates remain. No Cloudflare account changes.
