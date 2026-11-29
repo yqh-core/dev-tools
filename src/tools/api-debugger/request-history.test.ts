@@ -91,6 +91,33 @@ describe('API Studio private request history', () => {
     expect(input.body).toBe(body);
   });
 
+  it('re-sanitizes legacy JSON history and remains idempotent after reload', () => {
+    const now = 100_000;
+    const raw = {
+      version: 1,
+      entries: [{
+        id: 'legacy-json',
+        at: now - 1,
+        request: {
+          method: 'POST',
+          url: 'https://api.example.test/items',
+          headers: [],
+          body: '{"clientSecret":"legacy-secret","note":"keep"}',
+        },
+        status: 200,
+        elapsedMs: 12,
+      }],
+    };
+    const firstRead = parseApiStudioHistory(raw, now);
+    const secondRead = parseApiStudioHistory({ version: 1, entries: firstRead }, now);
+
+    expect(JSON.parse(firstRead[0].request.body)).toEqual({
+      clientSecret: '[REDACTED]',
+      note: 'keep',
+    });
+    expect(secondRead).toEqual(firstRead);
+  });
+
   it('leaves malformed JSON and non-sensitive JSON body text unchanged', () => {
     const malformed = '{"password": "secret",';
     const plainText = 'password=secret&note=keep this';
