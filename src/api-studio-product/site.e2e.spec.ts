@@ -277,7 +277,7 @@ test('request history stores a sanitized template and loads it as a new request 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.addInitScript(() => {
     localStorage.setItem('api-debugger:env', JSON.stringify({
-      active: 'Default', envs: { Default: { accessToken: 'super-secret-value' } }, secrets: ['accessToken'],
+      active: 'Default', envs: { Default: { accessToken: 'super-secret-value', serviceSecret: 'plain-service-secret' } }, secrets: ['accessToken'],
     }));
   });
   let relayCalls = 0;
@@ -330,7 +330,12 @@ test('request history stores a sanitized template and loads it as a new request 
   expect(serialized).not.toContain('refresh-secret-value');
   expect(serialized).not.toContain('nested-api-key-value');
   expect(relayBodies).toHaveLength(1);
-  expect(JSON.parse(relayBodies[0])).toEqual(JSON.parse(requestBody));
+  const expectedRelayBody = JSON.parse(requestBody);
+  expectedRelayBody.nested.placeholder = 'plain-service-secret';
+  expect(JSON.parse(relayBodies[0])).toEqual(expectedRelayBody);
+  expect(relayBodies[0]).toContain('private-password');
+  expect(relayBodies[0]).toContain('refresh-secret-value');
+  expect(relayBodies[0]).toContain('nested-api-key-value');
   expect(entry.request.url).toContain('access_token={{accessToken}}');
   expect(entry.request.url).toContain('page=2');
   expect(entry.request.headers.some((header: { name: string }) => /api-key|authorization|token/i.test(header.name))).toBe(false);
