@@ -508,3 +508,11 @@ Older #241 failure/IN_PROGRESS notes above are historical and superseded by this
 - Workers Rate Limiting API is approximate/eventually consistent and per-location; strict global limits should use the existing SQLite-backed Durable Object. Keep API_RELAY_RATE_LIMIT_MODE=local until Worker deployment, Production binding, HMAC secret, WAF/capacity, cross-isolate/restart/429/fail-closed proofs are recorded.
 - Official Cloudflare docs reviewed: Pages Functions, Pages monorepos, build watch paths, custom domains, Rate Limiting, Durable Objects and Workers limits. No Cloudflare-specific ChatGPT connector was found; no account-side changes were performed.
 - Current release gates #214 and #221 remain open; #219 remains preliminary. API Studio Guide 05 PR #294 is merged and Issue #293 closed. Preserve the legacy /api-studio/ fallback.
+
+## API Studio live release preflight — 2026-11-29 12:40 UTC+8
+- Guide 05 PR #294 merged at f9051d1b39d049fb56d2e6e6cc04b5b285755d5f; #293 closed. Exact feature CI #46221241765, Verify/Build #46221241763 and Preview passed; artifact #15293983119 inspected at 320/360/390/1440.
+- Brand: retain API Studio — by DigDevBox. IBM API Studio is a current adjacent-category use; make DigDevBox prominent as source identifier. No legal clearance; USPTO serial-numbered record set not retrieved, WIPO manual search and counsel remain.
+- Relay: HMAC-SHA256 per-IP identity; 30/min, 10/10s burst, 4 concurrent, 20s leases; 12s upstream timeout; shared-mode errors fail-closed. Production remains API_RELAY_RATE_LIMIT_MODE=local.
+- Independent Pages: root directory repository root (to include functions/api/apiproxy.js), build pnpm run build:api-studio, output dist-api-studio/, host apistudio.digdevbox.com. Associate Custom Domain through Pages first; then verify CNAME/TLS.
+- Cloudflare docs require many-identity load/capacity/spending-limit tests; in-memory test simulation does not prove deployed cross-isolate/restart. No Cloudflare connector/account control found; no DNS/Production mutation made. Keep the old /api-studio/ fallback.
+- Automation history: Product Execution b20049ed (Nov 28) predates #287/#288/#294; UX QA e7fcdae2 (Nov 27) covered Main ETA Calculator #250. Both enabled IDs/cadences/timezones unchanged; Weekly SEO remains UNKNOWN.
