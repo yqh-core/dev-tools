@@ -493,6 +493,8 @@ test('request history remains usable on a 390px workspace without horizontal ove
 });
 
 test('all task guides are directly addressable and have a clear task heading', async ({ page }) => {
+  await page.goto('/docs/');
+  await expect(page.getByRole('link', { name: /Configure authorization/i })).toHaveAttribute('href', '/docs/authorization/');
   const guides = [
     ['/docs/', 'Get from first request to repeatable tests.'],
     ['/docs/first-request/', 'Send your first request'],
