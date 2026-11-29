@@ -511,6 +511,44 @@ test('all task guides are directly addressable and have a clear task heading', a
   }
 });
 
+test('privacy guide explains the manual legacy-origin migration without relay calls or storage mutation', async ({ page }, testInfo) => {
+  let relayCalls = 0;
+  page.on('request', (request) => {
+    if (new URL(request.url()).pathname === '/api/apiproxy') {
+      relayCalls += 1;
+    }
+  });
+
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto('/docs/privacy/');
+  const storageBefore = await page.evaluate(() => JSON.stringify(Object.entries(localStorage).sort(([a], [b]) => a.localeCompare(b))));
+  for (const viewport of [
+    { width: 320, height: 844, name: '320' },
+    { width: 360, height: 800, name: '360' },
+    { width: 390, height: 844, name: '390' },
+    { width: 1440, height: 900, name: '1440' },
+  ]) {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await expect(page.getByRole('heading', { level: 2, name: 'Move an existing workspace to the independent API Studio site' })).toBeVisible();
+    const steps = page.getByTestId('origin-migration-steps').locator('li');
+    await expect(steps).toHaveCount(4);
+    await expect(page.getByRole('link', { name: 'existing API Studio workspace on DigDevBox' })).toHaveAttribute('href', 'https://www.digdevbox.com/api-studio/');
+    await expect(page.getByRole('link', { name: 'new API Studio workspace' })).toHaveAttribute('href', '/app/');
+    await expect(page.getByText(/Nothing is automatically copied, synced or uploaded/i)).toBeVisible();
+    await expect(page.getByText(/Backup with secrets/i)).toBeVisible();
+    await expect(page.getByText(/Request history is not included in the portable backup/i)).toBeVisible();
+    const dimensions = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: document.documentElement.clientWidth,
+    }));
+    expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+    await page.screenshot({ path: testInfo.outputPath(`privacy-origin-migration-${viewport.name}.png`), fullPage: true });
+  }
+  const storageAfter = await page.evaluate(() => JSON.stringify(Object.entries(localStorage).sort(([a], [b]) => a.localeCompare(b))));
+  expect(storageAfter).toBe(storageBefore);
+  expect(relayCalls).toBe(0);
+});
+
 test('authorization guide explains supported modes and credential boundaries without sending a request', async ({ page }, testInfo) => {
   let relayCalls = 0;
   await page.route('**/api/apiproxy', async (route) => {
