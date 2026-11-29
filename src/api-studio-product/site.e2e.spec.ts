@@ -82,6 +82,66 @@ test('workspace opens at /app and keeps the app shell out of search indexing', a
   await page.screenshot({ path: testInfo.outputPath('workspace-desktop-first-fold.png') });
 });
 
+test('first-request sample stays local and usable from 320px through desktop', async ({ browser }, testInfo) => {
+  const baseUrl = String(testInfo.project.use.baseURL ?? 'http://127.0.0.1:5051');
+
+  for (const viewport of [
+    { name: 'desktop', width: 1440, height: 900 },
+    { name: 'mobile-390', width: 390, height: 844 },
+    { name: 'mobile-360', width: 360, height: 800 },
+    { name: 'mobile-320', width: 320, height: 844 },
+  ]) {
+    const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } });
+    const page = await context.newPage();
+    const relayRequests: string[] = [];
+    page.on('request', (request) => {
+      if (new URL(request.url()).pathname === '/api/apiproxy') {
+        relayRequests.push(request.url());
+      }
+    });
+
+    await page.goto(new URL('/app/', baseUrl).toString());
+    await expect(page.locator('.api-editor-empty')).toBeVisible();
+    await expect(page.getByTestId('env-select')).toBeVisible();
+    const sampleButton = page.getByTestId('load-sample-request');
+    await expect(sampleButton).toBeVisible();
+    await expect(sampleButton).toBeEnabled();
+
+    const geometry = await page.evaluate(() => {
+      const header = document.querySelector('.api-topbar')?.getBoundingClientRect();
+      const buttons = [...document.querySelectorAll('.api-first-request-actions button')].map((button) => {
+        const rect = button.getBoundingClientRect();
+        return { left: rect.left, right: rect.right, height: rect.height };
+      });
+      return {
+        viewportWidth: document.documentElement.clientWidth,
+        documentWidth: document.documentElement.scrollWidth,
+        headerRight: header?.right ?? 0,
+        buttons,
+      };
+    });
+    expect(geometry.documentWidth).toBeLessThanOrEqual(geometry.viewportWidth);
+    expect(geometry.headerRight).toBeLessThanOrEqual(geometry.viewportWidth);
+    expect(geometry.buttons).toHaveLength(2);
+    for (const button of geometry.buttons) {
+      expect(button.left).toBeGreaterThanOrEqual(0);
+      expect(button.right).toBeLessThanOrEqual(geometry.viewportWidth);
+      expect(button.height).toBeGreaterThanOrEqual(44);
+    }
+
+    await sampleButton.click();
+    await expect(page.getByTestId('editor-url')).toHaveValue('https://api.example.test/v1/users');
+    await expect(page.getByTestId('editor-method')).toContainText('GET');
+    await expect(page.getByTestId('send-request')).toBeEnabled();
+    await expect(page.getByText('Sample request loaded locally. Replace the reserved .test URL with your API endpoint before selecting Send.')).toBeVisible();
+    await expect(page.getByTestId('tree-row')).toHaveCount(1);
+    expect(relayRequests).toEqual([]);
+
+    await page.screenshot({ path: testInfo.outputPath(`first-request-sample-${viewport.name}.png`), fullPage: true });
+    await context.close();
+  }
+});
+
 test('task guides are directly addressable and link back to the workspace', async ({ page }) => {
   await page.goto('/docs/first-request/');
 
