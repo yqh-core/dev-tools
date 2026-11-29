@@ -91,6 +91,19 @@ Because the characteristics include `cf.colo.id`, treat this as a per-IP/per-col
 
 The account was reported as Cloudflare Free Plan. The DO is SQLite-backed. The zone's rate-limit rule was read but not changed; the operator reported that the available token/dashboard write path returned errors, so no blind mutation was attempted.
 
+## Free-plan capacity envelope — source-verified, not account-usage measured
+
+Cloudflare's official Durable Objects pricing page (last updated 2026-11-13) lists, for Workers Free, 100,000 DO requests/day, 13,000 GB-seconds/day, 100,000 SQLite rows written/day and 5 GB SQLite storage per account. The limits page confirms Free-plan SQLite-backed DO requirements. The spending-limit page says limits are account-wide and can block new DO stub requests, SQL operations and alarms; it excludes stored data and is not a guaranteed maximum invoice.
+
+Sources:
+- https://developers.cloudflare.com/durable-objects/platform/pricing/
+- https://developers.cloudflare.com/durable-objects/platform/limits/
+- https://developers.cloudflare.com/durable-objects/platform/spend-management/
+
+The relay makes one DO `/acquire` call and one `/release` call for each admitted request. At 30 admitted relay requests/minute from one continuously active IP for 24 hours, the arithmetic is 43,200 admitted relay requests/day × 2 DO calls = approximately **86,400 DO requests/day**, before denied attempts, alarm invocations, any other IPs or other account workloads. Acquire/release also persist state, so SQLite row-write usage is material and must be measured in account analytics.
+
+This is a stress-envelope scenario, not a traffic forecast or proof of current usage. It demonstrates that the Free daily quota has limited headroom under sustained per-IP saturation. A multi-IP load test must not start until current usage, other account workloads, alerting and the intended spend boundary are known. If a quota/spending limit blocks the DO, this relay is designed to fail closed and can return 503.
+
 ## 3. Remaining #221 gates — NOT CLOSED
 
 1. **Spend and capacity:** the exact spend limit, alert thresholds, current DO storage/CPU quotas and usage, Worker CPU/subrequest limits and alerting setup were not captured. Obtain and record them from the account console before a larger load test.
