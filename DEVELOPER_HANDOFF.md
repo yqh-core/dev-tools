@@ -1,3 +1,44 @@
+# LIVE HANDOFF — 2026-11-29 (latest mainline state)
+
+**Current main SHA:** `61c7f62cdd3ca062dd5ed8b9f69242906e378e60`
+
+## API Studio first-request UX — MERGED
+
+- PR [#288](https://github.com/yqh-core/dev-tools/pull/288) MERGED; Issue #288 CLOSED.
+- Merge SHA: `61c7f62cdd3ca062dd5ed8b9f69242906e378e60`.
+- Accepted feature head: `33350ae8311f964a231f9a1c0af4664ca24fa202`.
+- Exact feature-head CI #46216972430 SUCCESS: 130 test files / 1,490 unit tests; 188 Chromium E2E passed.
+- Exact feature-head API Studio Verify/Build #46216972440 SUCCESS, including standalone product build, dedicated Chromium suite and screenshot artifact.
+- Cloudflare Pages branch Preview SUCCESS: https://2999a897.coderkit.pages.dev
+- Visual artifact #15291529117 manually inspected at 1440×900, 390×844, 360×800 and 320×844. The 360px sidebar clipping was corrected and the first request row visibility assertion passed.
+- Feature adds a secondary local-only sample GET request to reserved `https://api.example.test/v1/users`; no Relay request is sent until explicit Send. Copy tells users to replace the reserved URL. Empty-state actions are 44px minimum and stack on narrow screens.
+- Mobile collection sidebar uses `min(36dvh, 280px)` to keep the first request row visible at 360×800.
+
+## Merge-SHA verification — IN PROGRESS at this checkpoint
+
+- Main CI #46217875410.
+- Dedicated Verify/Build #46217875383.
+- Cloudflare Pages Main deployment check is attached to merge SHA above.
+- Re-poll all three exact merge-SHA checks. Do not claim post-merge deployment or production smoke until Pages and required smoke/crawl checks are terminal-success.
+
+## API Studio next release gates
+
+- #214 OPEN: independent Pages Production project and selected hostname `https://apistudio.digdevbox.com`; host-specific canonical/robots/sitemap/OpenGraph/JSON-LD; direct refresh for /, /app/, /docs/ and guide routes; asset/Functions/Relay/origin checks; reversible migration and rollback. Shared Pages Preview is not independent Production.
+- #221 OPEN: Production Relay still uses local rate-limit mode. Code-side Durable Object implementation exists, but separate Worker deployment, Production namespace binding, HMAC secret, WAF/capacity review and real deployed cross-isolate/restart/429/fail-closed evidence remain.
+- #220 backup/restore is CLOSED/merged; retain legacy `/api-studio/` as fallback until #214 migration/rollback acceptance.
+- #219 focused name/trademark risk screen remains OPEN/preliminary; no legal clearance claim.
+- No Cloudflare account connector/write access was available during this run. No DNS, Production DO binding, HMAC secret, WAF, billing or Production mode was changed.
+
+## Portfolio and automation handoff
+
+- API Studio is the tenth independent product; preserve the owner-confirmed nine-site priority order and each site's distinct art direction.
+- Low-sample SEO/GSC/AdSense remains monitor-only; prioritize product function, task completion, professional concise copy, accessibility and visual quality.
+- Automation Product Execution `6b07931a698c8191a5a948c912d627ba` and Weekday Product UX QA `6b07931b2678819186ee54e818945c69` prompts were refreshed with the latest code/launch state; IDs, enabled states, America/Chicago timezone and existing schedules preserved.
+- Historical runs: Product Execution `b20049ed-ffc4-832a-9279-b7d663fbf534` (2026-11-28) predates #287/#288; Weekday UX QA `e7fcdae2-5814-8329-9901-01c6c9be6b2f` (2026-11-27) covered ETA Calculator #250 only. Weekly SEO automation remains UNKNOWN.
+- Cross-conversation long-term source of truth: `yqh-core/digdevbox-design-system` main. PR #20 merged at `224f1b92b1c7f7a3cfd59ae9214a74b5a403e7d0`; PR #21 merged at `90e519d0d1c66322e042999a6a0ad3b1548bae2b`. Its `START_HERE.md`, execution board and dated logs should be updated after merge-SHA checks finish.
+
+---
+
 ## Main #258 exact-head status update — 2026-11-28T13:55:01.478Z
 
 - Branch/head `feat/home-task-story-demo-20261128` / `52d0db6b4bcf5b6bdbb0bc443f4c822090d7dc0e`; PR #258 OPEN; latest mergeable observation true.
