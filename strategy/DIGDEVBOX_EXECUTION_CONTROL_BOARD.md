@@ -80,11 +80,23 @@ Use structured task-based acceptance and small real-user sessions to learn where
 
 ## 4. CI, workflow and PR-state integrity
 
-At the reviewed main SHA, `.github/workflows/` contains `ci.yml`, `e2e-tests.yml`, `gsc-redirect-audit.yml`, `mobile-nav-preview-check.yml`, `post-deploy-seo-smoke.yml`, `seo-production-crawl.yml` and `verify.yml`. It does **not** contain `audit-gate.yml`, and repository code search did not find an `audit-gate` reference.
+At the reviewed `yqh-core/dev-tools` main SHA, `.github/workflows/` contains `ci.yml`, `e2e-tests.yml`, `gsc-redirect-audit.yml`, `mobile-nav-preview-check.yml`, `post-deploy-seo-smoke.yml`, `seo-production-crawl.yml` and `verify.yml`. It does **not** contain `audit-gate.yml`. This is expected: the governance gate lives in the separate `yqh-core/digdevbox-design-system` repository, not in the product-code repository.
 
-The current main CI/Verify/SEO runs listed above were completed successfully. The uploaded draft note's “20+ audit-gate runs queued” claim cannot be matched to the current main workflow inventory. Preserve the original threshold; do not relax it. Before merging a note about that queue, attach the exact repository, workflow file, run IDs, branch/commit SHAs and both worktree command outputs.
+The relevant open governance PR is [`digdevbox-design-system#24`](https://github.com/yqh-core/digdevbox-design-system/pull/24), branch `docs/api-studio-release-evidence-20261129`, head `d337bc56027531cce5ed9f9eb7571d49f48aacd8`. This is the PR described in the uploaded note. It is distinct from the unrelated `yqh-core/dev-tools#24` SEO/CSP PR, which merged on 2026-11-19.
 
-At the initial review there were no open PRs; this documentation reconciliation has now been opened as PR #298, based on the reviewed main SHA, and is awaiting its own exact-head checks. PR #297 was the latest merged PR before this docs PR. The actual `yqh-core/dev-tools` PR #24 (“SEO/security: add prerendered main landmarks and CSP”) was merged on 2026-11-19; it is not the unmerged audit-gate work described in the uploaded draft. If a different PR #24 or another repository was intended, map its full repository/PR URL before updating status. Do not infer identity from a number alone.
+### Governance audit-gate queue — measured 2026-11-29 15:40 UTC
+
+GitHub Actions reported **230 queued `audit-gate` workflow runs** in `yqh-core/digdevbox-design-system`. PR #24's branch alone had 10 queued runs across five pushed commit SHAs; its latest SHA had two separate queued runs, one for `push` and one for `pull_request`.
+
+The current `.github/workflows/audit-gate.yml` listens to `push.branches: ['**']` **and** unfiltered `pull_request`, with no concurrency group. Four independent jobs (`unit-tests`, `gate-fixture-clean`, `selfcheck-selftest`, `enforce-gate`) target the same self-hosted Windows/X64/`design-system-ci` labels. A completed historical run shows runner ID 21 / `design-system-win11-x64-01` executing those jobs sequentially. This is trigger amplification plus constrained runner throughput, not evidence that the gate ran green. Runner-list permissions were unavailable, so this review does not assert the account has exactly one registered runner.
+
+A main-branch run (`#2630`, SHA `f48bdeb4505a`) eventually completed: the three preliminary checks passed, `enforce-gate` failed with exit 1, and `release` was skipped as configured. Its JSON reported 19 candidates, one confirmed blocker, and `unknownDisposition=block`. The confirmed baseline item is `C18 / BASE-01` in `审稿-批次二-技术方案-2026-10-10.md`; the 2026-10-12 adjudication records the underlying scope as the T4′ and T5 negative-test executions lacking a pre-load clean-baseline assertion (the table summary line itself is not the substantive violation). The uploaded dual-tree comparison reports the same baseline outcome on pristine `origin/main` and the PR branch, with no candidate pointing to a file changed by PR #24. This supports “PR did not introduce the baseline finding”; it does **not** make the existing mainline gate green. UNKNOWN candidates remain blocked by policy. Do not relax the threshold or turn UNKNOWN into PASS to merge documentation.
+
+The recommended queue remediation is a **separate** workflow-operations change: deduplicate PR push/pull-request execution, add per-PR concurrency that supersedes stale PR-head runs while preserving main-branch audit history, and verify runner capacity. Keep all four substantive checks, fail-closed semantics, confirmed ledger and UNKNOWN blocking unchanged. This is tracked in [governance issue #14](https://github.com/yqh-core/digdevbox-design-system/issues/14).
+
+The current main CI/Verify/SEO runs listed in section 3 were completed successfully; those product-repository checks are independent of the governance audit gate. Preserve this distinction.
+
+At the initial review there were no open PRs; this documentation reconciliation has now been opened as PR #298, based on the reviewed main SHA, and is awaiting its own exact-head checks. PR #297 was the latest merged PR before this docs PR. Do not infer a PR's identity from its number without the full repository URL.
 
 ## 5. Status vocabulary
 
