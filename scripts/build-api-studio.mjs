@@ -31,6 +31,7 @@ await build({
         collections: resolve(productRoot, 'docs/collections/index.html'),
         scriptsAndAssertions: resolve(productRoot, 'docs/scripts-and-assertions/index.html'),
         privacy: resolve(productRoot, 'docs/privacy/index.html'),
+        authorization: resolve(productRoot, 'docs/authorization/index.html'),
       },
     },
   },

@@ -493,12 +493,15 @@ test('request history remains usable on a 390px workspace without horizontal ove
 });
 
 test('all task guides are directly addressable and have a clear task heading', async ({ page }) => {
+  await page.goto('/docs/');
+  await expect(page.getByRole('link', { name: /Configure authorization/i })).toHaveAttribute('href', '/docs/authorization/');
   const guides = [
     ['/docs/', 'Get from first request to repeatable tests.'],
     ['/docs/first-request/', 'Send your first request'],
     ['/docs/collections/', 'Organize requests and environments'],
     ['/docs/scripts-and-assertions/', 'Turn a response into a test'],
     ['/docs/privacy/', 'Know where your API data goes'],
+    ['/docs/authorization/', 'Configure API request authorization'],
   ] as const;
 
   for (const [route, heading] of guides) {
@@ -506,6 +509,40 @@ test('all task guides are directly addressable and have a clear task heading', a
     await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
     await expect(page.getByRole('link', { name: /API Studio/i }).first()).toHaveAttribute('href', '/');
   }
+});
+
+test('authorization guide explains supported modes and credential boundaries without sending a request', async ({ page }, testInfo) => {
+  let relayCalls = 0;
+  await page.route('**/api/apiproxy', async (route) => {
+    relayCalls += 1;
+    await route.abort();
+  });
+
+  for (const viewport of [
+    { width: 320, height: 844, name: '320' },
+    { width: 360, height: 800, name: '360' },
+    { width: 390, height: 844, name: '390' },
+    { width: 1440, height: 900, name: '1440' },
+  ]) {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await page.goto('/docs/authorization/');
+    await expect(page.getByRole('heading', { level: 1, name: 'Configure API request authorization' })).toBeVisible();
+    await expect(page.getByText('Base64 is encoding, not encryption.')).toBeVisible();
+    await expect(page.getByText(/Query-string credentials can appear in URLs/i)).toBeVisible();
+    await expect(page.locator('.guide-note')).toContainText(/localStorage.*not encrypted at rest/i);
+    await expect(page.getByText(/does not acquire or refresh OAuth 2.0 tokens/i)).toBeVisible();
+    await expect(page.getByText(/does not send it/i)).toBeVisible();
+    await expect(page.getByRole('link', { name: /Open API Studio workspace/i })).toHaveAttribute('href', '/app/');
+    await expect(page.getByRole('link', { name: /All guides/i })).toHaveAttribute('href', '/docs/');
+
+    const dimensions = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: document.documentElement.clientWidth,
+    }));
+    expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+    await page.screenshot({ path: testInfo.outputPath(`authorization-guide-${viewport.name}.png`), fullPage: true });
+  }
+  expect(relayCalls).toBe(0);
 });
 
 test('workspace remains within the mobile viewport and theme control works', async ({ page }, testInfo) => {

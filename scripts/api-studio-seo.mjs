@@ -9,6 +9,7 @@ const publicRoutes = [
   '/docs/collections/',
   '/docs/scripts-and-assertions/',
   '/docs/privacy/',
+  '/docs/authorization/',
 ];
 const pageRoutes = [...publicRoutes, '/app/'];
 
