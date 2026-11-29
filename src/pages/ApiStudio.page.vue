@@ -4598,7 +4598,7 @@ function onMenuSelect(key: string, node: TreeNode) {
   .api-sidebar {
     flex: 0 0 auto;
     width: 100%;
-    height: 32dvh;
+    height: min(36dvh, 280px);
     min-height: 180px;
     max-height: 280px;
     overflow: hidden;
