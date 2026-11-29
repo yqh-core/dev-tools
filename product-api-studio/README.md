@@ -75,12 +75,10 @@ These facts are the operator-reported measurements linked from [Issue #214](http
 
 For all Production settings, rollback and remaining release limitations, see [the dated evidence record](../ops/engineering-sessions/2026-11-29-api-studio-production-evidence.md). Do not treat a branch Preview as Production evidence.
 
-## Data and trust boundaries
-
-Collections and environment values remain in origin-scoped browser storage. API requests pass through the first-party relay. Secret masking is not encryption at rest. See `/docs/privacy/` and `/docs/authorization/` for user-facing explanations.## Release gates
+## Release gates
 
 - **Issue #214 — Production host:** the separate Pages project and selected hostname are deployed and have passed the route, metadata, responsive-browser and basic relay checks recorded above. Keep the old main-site route available while migration/rollback is still supported; a production walkthrough video is a post-release enhancement, not a deployment blocker.
-- **Issue #221 — Relay protection:** the SQLite-backed Durable Object Worker, Pages binding and HMAC secret are deployed; `API_RELAY_RATE_LIMIT_MODE=shared` is enabled on the independent `apistudio` project. The issue remains open for second-network/two-isolate proof, bounded multi-IP capacity, explicit lease-cap/expiry tests, and account spend/alert/storage/CPU review. The `coderkit` main project remains unchanged and in its existing local mode pending a separate release decision. Do not enable shared mode on main based on the API Studio result alone.
+- **Issue #221 — Relay protection:** the SQLite-backed Durable Object Worker, Pages binding and HMAC secret are deployed; `API_RELAY_RATE_LIMIT_MODE=shared` is enabled on the independent `apistudio` project. Repository unit tests already cover four concurrent leases, idempotent release and 20-second expiry. The remaining production gap is to verify those semantics directly against the deployed Worker, plus second-network/two-isolate proof, bounded multi-IP capacity and account spend/alert/storage/CPU limits. The `coderkit` main project remains unchanged and in local mode pending a separate release decision. Do not enable shared mode on main based on the API Studio result alone.
 - **Issue #219 — product name:** preliminary USPTO/WIPO/EUIPO searches are recorded, but there is no legal clearance. IBM's official “IBM API Studio” product-name use is a relevant adjacent-category prior-use risk; the `IBM API CONNECT` registration is not itself a registration for `API STUDIO`. CNIPA remains UNKNOWN and qualified counsel review is outstanding. Keep the owner-selected label, lead with DigDevBox, and make no availability/clearance claim.
 
 ## Data and trust boundaries
