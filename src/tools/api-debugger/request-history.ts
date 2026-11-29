@@ -23,6 +23,8 @@ interface HistoryInput {
 
 const CREDENTIAL_HEADER = /authorization|(?:^|[-_])auth(?:$|[-_])|cookie|token|secret|password|passwd|credential|api[-_]?key|access[-_]?key|signature|(?:^|[-_])sig(?:$|[-_])|session/i;
 const CREDENTIAL_QUERY = /(?:^|[-_])(?:auth(?:orization)?|token|secret|password|passwd|credential|api[-_]?key|access[-_]?key|client[-_]?secret|signature|sig|session|cookie)(?:$|[-_])/i;
+// This is a deliberately bounded JSON field-name heuristic, not comprehensive secret detection.
+const CREDENTIAL_BODY_KEY = /(?:^|_)(?:auth(?:orization|entication)?|bearer|token|secret|password|passwd|credential|api_key|access_key|private_key|signature|sig|session|cookie)(?:_|$)/i;
 const VARIABLE_PLACEHOLDER = /(\{\{\s*[A-Za-z_][A-Za-z0-9_.-]*\s*\}\})/g;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -70,6 +72,92 @@ export function redactMarkedSecrets(value: string, secretValues: string[] = []):
   return value.split(VARIABLE_PLACEHOLDER)
     .map((part, index) => index % 2 === 0 ? part.replace(matcher, API_STUDIO_HISTORY_REDACTED) : part)
     .join('');
+}
+
+function normalizeCredentialBodyKey(value: string): string {
+  return value
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1_$2')
+    .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
+    .replace(/[^A-Za-z0-9]+/g, '_')
+    .replace(/_+/g, '_');
+}
+
+interface RedactedJsonValue {
+  value: unknown
+  changed: boolean
+}
+
+function redactSensitiveJsonValue(value: unknown, depth = 0): RedactedJsonValue {
+  if (depth > 64) {
+    return { value, changed: false };
+  }
+  if (Array.isArray(value)) {
+    let changed = false;
+    const items = value.map((item) => {
+      const result = redactSensitiveJsonValue(item, depth + 1);
+      changed ||= result.changed;
+      return result.value;
+    });
+    return { value: items, changed };
+  }
+  if (!isRecord(value)) {
+    return { value, changed: false };
+  }
+
+  let changed = false;
+  const result: Record<string, unknown> = Object.create(null) as Record<string, unknown>;
+  for (const [key, child] of Object.entries(value)) {
+    if (CREDENTIAL_BODY_KEY.test(normalizeCredentialBodyKey(key))) {
+      if (typeof child === 'string' && isPlaceholder(child)) {
+        result[key] = child;
+      }
+      else {
+        result[key] = API_STUDIO_HISTORY_REDACTED;
+        changed = true;
+      }
+      continue;
+    }
+
+    const nested = redactSensitiveJsonValue(child, depth + 1);
+    result[key] = nested.value;
+    changed ||= nested.changed;
+  }
+  return { value: result, changed };
+}
+
+/**
+ * Redact common credential-like field names in valid JSON request bodies.
+ * Only the history copy is changed; the request editor and outbound payload
+ * are never passed through this function. Unknown names and free-form text
+ * remain outside this best-effort heuristic.
+ */
+function redactSensitiveJsonBody(value: string): string {
+  if (!value.trim()) {
+    return value;
+  }
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(value);
+  }
+  catch {
+    return value;
+  }
+
+  const redacted = redactSensitiveJsonValue(parsed);
+  if (!redacted.changed) {
+    return value;
+  }
+
+  const leading = value.match(/^\s*/)?.[0] ?? '';
+  const trailing = value.match(/\s*$/)?.[0] ?? '';
+  const core = value.slice(leading.length, value.length - trailing.length);
+  const indent = /(?:\r\n|\n)([ \t]+)\S/.exec(core)?.[1] ?? 0;
+  let formatted = JSON.stringify(redacted.value, null, indent);
+  if (value.includes('\r\n')) {
+    formatted = formatted.replace(/\n/g, '\r\n');
+  }
+  return `${leading}${formatted}${trailing}`;
 }
 
 function stripUrlUserInfo(value: string): string {
@@ -131,7 +219,7 @@ export function sanitizeApiStudioHistoryRequest(
     method: request.method,
     url,
     headers,
-    body: redactMarkedSecrets(request.body, secretValues),
+    body: redactSensitiveJsonBody(redactMarkedSecrets(request.body, secretValues)),
   };
 }
 

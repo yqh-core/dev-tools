@@ -2693,7 +2693,7 @@ function onMenuSelect(key: string, node: TreeNode) {
           </button>
         </div>
         <p class="api-field-hint">
-          Browser-local only; not encrypted or uploaded. Credential fields are removed or redacted. Unmarked secrets in free-form text may remain.
+          Browser-local only; not encrypted or uploaded. Common credential fields and sensitive keys in valid JSON bodies are removed or redacted; custom, deeply nested or free-form secrets may remain.
         </p>
         <p v-if="historyNotice" class="api-field-hint" role="status" data-test-id="request-history-notice">
           {{ historyNotice }}

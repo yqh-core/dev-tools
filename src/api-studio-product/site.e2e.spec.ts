@@ -277,12 +277,14 @@ test('request history stores a sanitized template and loads it as a new request 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.addInitScript(() => {
     localStorage.setItem('api-debugger:env', JSON.stringify({
-      active: 'Default', envs: { Default: { accessToken: 'super-secret-value' } }, secrets: ['accessToken'],
+      active: 'Default', envs: { Default: { accessToken: 'super-secret-value', serviceSecret: 'plain-service-secret' } }, secrets: ['accessToken'],
     }));
   });
   let relayCalls = 0;
+  const relayBodies: string[] = [];
   await page.route('**/api/apiproxy', async (route) => {
     relayCalls += 1;
+    relayBodies.push((route.request().postDataJSON() as { body: string }).body);
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
@@ -299,7 +301,18 @@ test('request history stores a sanitized template and loads it as a new request 
   await page.goto('/app/');
   await page.getByTestId('create-first-request').click();
   await page.getByTestId('editor-url').fill('https://api.example.test/v1/items?access_token={{accessToken}}&page=2');
-  await page.getByTestId('editor-body').fill('{"accessToken":"super-secret-value","note":"keep this"}');
+  const requestBody = JSON.stringify({
+    accessToken: 'super-secret-value',
+    password: 'private-password',
+    nested: {
+      refreshToken: 'refresh-secret-value',
+      apiKey: 'nested-api-key-value',
+      note: 'keep this',
+      placeholder: '{{serviceSecret}}',
+      tokenizer: 'ordinary-tokenizer-value',
+    },
+  });
+  await page.getByTestId('editor-body').fill(requestBody);
   await page.getByTestId('add-header').click();
   await page.getByTestId('header-name').last().fill('X-API-Key');
   await page.getByTestId('header-value').last().fill('private-api-key');
@@ -313,11 +326,27 @@ test('request history stores a sanitized template and loads it as a new request 
   const serialized = JSON.stringify(entry);
   expect(serialized).not.toContain('private-api-key');
   expect(serialized).not.toContain('super-secret-value');
+  expect(serialized).not.toContain('private-password');
+  expect(serialized).not.toContain('refresh-secret-value');
+  expect(serialized).not.toContain('nested-api-key-value');
+  expect(relayBodies).toHaveLength(1);
+  const expectedRelayBody = JSON.parse(requestBody);
+  expectedRelayBody.nested.placeholder = 'plain-service-secret';
+  expect(JSON.parse(relayBodies[0])).toEqual(expectedRelayBody);
+  expect(relayBodies[0]).toContain('private-password');
+  expect(relayBodies[0]).toContain('refresh-secret-value');
+  expect(relayBodies[0]).toContain('nested-api-key-value');
   expect(entry.request.url).toContain('access_token={{accessToken}}');
   expect(entry.request.url).toContain('page=2');
   expect(entry.request.headers.some((header: { name: string }) => /api-key|authorization|token/i.test(header.name))).toBe(false);
-  expect(entry.request.body).toContain('[REDACTED]');
-  expect(entry.request.body).toContain('keep this');
+  const historyBody = JSON.parse(entry.request.body);
+  expect(historyBody.accessToken).toBe('[REDACTED]');
+  expect(historyBody.password).toBe('[REDACTED]');
+  expect(historyBody.nested.refreshToken).toBe('[REDACTED]');
+  expect(historyBody.nested.apiKey).toBe('[REDACTED]');
+  expect(historyBody.nested.note).toBe('keep this');
+  expect(historyBody.nested.placeholder).toBe('{{serviceSecret}}');
+  expect(historyBody.nested.tokenizer).toBe('ordinary-tokenizer-value');
   expect(entry).not.toHaveProperty('response');
   expect(entry).not.toHaveProperty('error');
   await page.reload();
