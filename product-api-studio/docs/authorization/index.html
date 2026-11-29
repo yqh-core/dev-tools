@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f8fc" />
+    <meta name="description" content="Configure Bearer, Basic and API key authorization in API Studio, use environment variables and understand credential exposure." />
+    <link rel="icon" type="image/svg+xml" href="/api-studio-mark.svg" />
+    <title>Configure API request authorization — API Studio</title>
+    <link rel="stylesheet" href="../../../src/api-studio-product/site.css" />
+  </head>
+  <body class="docs-page">
+    <main class="docs-article">
+      <a class="docs-brand" href="/">API Studio <span>by DigDevBox</span></a>
+      <p class="eyebrow">GUIDE 05 · AUTHENTICATION</p>
+      <h1>Configure API request authorization</h1>
+      <p class="docs-intro">Choose how a request supplies credentials, check where they will be sent, and keep reusable values out of hard-coded request text.</p>
+
+      <h2>Choose an authorization mode</h2>
+      <ol class="guide-steps">
+        <li>
+          <h2>No Auth</h2>
+          <p>API Studio adds no generated authorization credentials. Any Authorization or API-key headers you entered manually remain part of the request.</p>
+        </li>
+        <li>
+          <h2>Bearer Token</h2>
+          <p>API Studio generates an Authorization header in this form:</p>
+          <pre><code>Authorization: Bearer &lt;token&gt;</code></pre>
+          <p>Use the token exactly as issued by the API. Do not add the word <code>Bearer</code> to the token field; the prefix is added for you.</p>
+        </li>
+        <li>
+          <h2>Basic Auth</h2>
+          <p>Enter a username and password. API Studio joins them as <code>username:password</code>, encodes the UTF-8 bytes with Base64 and generates:</p>
+          <pre><code>Authorization: Basic &lt;base64-credentials&gt;</code></pre>
+          <p><strong>Base64 is encoding, not encryption.</strong> It does not protect the username or password. Send credentials only to an endpoint you trust, preferably over HTTPS.</p>
+        </li>
+        <li>
+          <h2>API Key in a header</h2>
+          <p>Set the header name (for example <code>X-API-Key</code>) and its value. API Studio adds that header to the outgoing request.</p>
+        </li>
+        <li>
+          <h2>API Key in a query parameter</h2>
+          <p>Set the parameter name (for example <code>api_key</code>) and value. API Studio adds it to the request URL. Query-string credentials can appear in URLs, server and proxy logs, monitoring systems, copied links and browser history. Prefer a header when the API supports one.</p>
+        </li>
+      </ol>
+
+      <h2>Use an environment variable</h2>
+      <p>Instead of typing a reusable credential into every request, create a variable in <strong>Manage</strong> beside the Environment selector. For example, name it <code>accessToken</code> and reference it in the authorization value as <code>{{accessToken}}</code>. Keep separate values in your development and staging environments.</p>
+      <p>Mark a variable as <strong>Secret</strong> to mask it in the editor and omit it from the safe backup export. Secret marking is a display and export safeguard, not encryption: workspace values are stored in this browser's <code>localStorage</code> for this website origin and are not encrypted at rest. Anyone with access to the same browser profile may be able to inspect them. Unmarked credentials in free-form text may remain in an export.</p>
+
+      <h2>Check the destination before sending</h2>
+      <p>The <strong>Generated destination</strong> preview shows the header or query parameter API Studio will add, with credential values masked. Use <strong>Show value</strong> only when you need to inspect a value on screen, then hide it again.</p>
+      <p>If a manual header or query parameter already uses the same name, API Studio does not overwrite it silently. Choose <strong>Use auth value for this send</strong> or <strong>Keep manual field</strong>. The original manual field remains saved either way; the choice controls how the current send is assembled.</p>
+      <p>Changing authorization settings saves the request configuration but does not send it. API Studio sends credentials only after you explicitly choose <strong>Send</strong> or <strong>Run</strong>. Review the destination, URL, headers and body first.</p>
+
+      <h2>Understand common authorization errors</h2>
+      <ul>
+        <li><strong>401 Unauthorized:</strong> the server or gateway did not accept the authentication credentials, or credentials were missing. Check the token, username/password, API-key name and environment selected.</li>
+        <li><strong>403 Forbidden:</strong> the server understood the request but is refusing the operation. The identity may lack a required role, scope, subscription or resource permission. A valid credential does not guarantee access.</li>
+      </ul>
+      <p>Exact behavior depends on the API. Check its authentication documentation and response body without sharing credentials in screenshots or support messages.</p>
+
+      <h2>Current limits</h2>
+      <p>API Studio currently supports No Auth, Bearer Token, Basic Auth, API Key in Header and API Key in Query on an individual request. It does not acquire or refresh OAuth 2.0 tokens, sign JWTs, configure client certificates, or inherit authorization from a collection or folder. Configure supported credentials on each request that needs them.</p>
+
+      <p class="guide-note">Credentials are saved in this browser's localStorage and are not encrypted at rest. Requests pass through the first-party API relay. Do not send secrets to an endpoint unless you trust that endpoint and understand its data-handling policy.</p>
+      <a class="docs-back" href="/docs/">← All guides</a>
+      <a class="docs-back" href="/app/">Open API Studio workspace →</a>
+    </main>
+  </body>
+</html>
