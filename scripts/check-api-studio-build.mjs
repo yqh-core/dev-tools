@@ -12,6 +12,7 @@ const required = [
   'docs/collections/index.html',
   'docs/scripts-and-assertions/index.html',
   'docs/privacy/index.html',
+  'docs/authorization/index.html',
   'api-studio-mark.svg',
   'robots.txt',
 ];
@@ -29,6 +30,7 @@ const routes = [
   ['/docs/collections/', 'docs/collections/index.html'],
   ['/docs/scripts-and-assertions/', 'docs/scripts-and-assertions/index.html'],
   ['/docs/privacy/', 'docs/privacy/index.html'],
+  ['/docs/authorization/', 'docs/authorization/index.html'],
 ];
 
 for (const [route, file] of routes) {
@@ -54,6 +56,7 @@ assert.ok(!landing.includes('google-adsense-account') && !landing.includes('adsb
 assert.ok(app.includes('noindex,nofollow'));
 assert.ok(!app.includes('rel="canonical"'));
 assert.ok(docs.includes('Send your first request'));
+assert.ok(docs.includes('/docs/authorization/'), 'Docs index must link to the authorization guide.');
 
 if (isPreview) {
   assert.ok(!siteUrl, 'A PR Preview must not receive a production canonical origin.');
@@ -74,6 +77,10 @@ else if (siteUrl) {
     assert.ok(html.includes('rel="canonical" href="' + canonical + '"'), 'Incorrect canonical for ' + route);
   }
   const sitemap = await readFile(sitemapPath, 'utf8');
+  for (const [route] of routes.filter(([route]) => route !== '/app/')) {
+    const expectedUrl = new URL(route, origin + '/').href;
+    assert.ok(sitemap.includes('<loc>' + expectedUrl + '</loc>'), 'Sitemap is missing public route: ' + route);
+  }
   assert.ok(!sitemap.includes('/app/'), 'The noindex workspace must not enter sitemap.xml');
   assert.ok(robots.includes('Disallow: /app/'));
 }
