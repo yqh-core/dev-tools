@@ -87,7 +87,7 @@ describe('API Studio private request history', () => {
       { privateKey: API_STUDIO_HISTORY_REDACTED },
       { session: API_STUDIO_HISTORY_REDACTED },
     ]);
-    expect(safe.body).toContain('\\n  "userName"');
+    expect(safe.body.startsWith('{\n  "userName"')).toBe(true);
     expect(input.body).toBe(body);
   });
 
