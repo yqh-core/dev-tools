@@ -6,7 +6,7 @@ Independent product site for API Studio, the tenth product in the DigDevBox port
 **Selected public host:** https://apistudio.digdevbox.com  
 **Transition / fallback route:** https://www.digdevbox.com/api-studio/
 
-The selected host is a subdomain of the existing DigDevBox domain zone. A separately registrable domain is not required and must not be treated as a launch prerequisite. The Pages project, DNS/custom-domain association, TLS and production deployment are still account-side release tasks; the chosen hostname does not mean the site is already live.
+The selected host is a subdomain of the existing DigDevBox domain zone. A separately registrable domain is not required and must not be treated as a launch prerequisite. **Production is live as of 2026-11-29:** the independent Pages project, custom hostname and DNS were read back from Cloudflare; the deployment stage reported success; all public routes and `/app/` passed direct-navigation/browser checks at 1440×900 and 390×844. The measured evidence and remaining limitations are recorded in [the production release evidence](../ops/engineering-sessions/2026-11-29-api-studio-production-evidence.md) and [Issue #214](https://github.com/yqh-core/dev-tools/issues/214).
 
 The source and request engine remain in this monorepo so the existing DigDevBox Main route and independent product build do not fork request or security logic.
 
@@ -49,33 +49,39 @@ API Studio branch Preview is a rendered product preview only. It forces `noindex
 
 ## Independent Cloudflare Pages Production project
 
-The owner-selected Production host is `apistudio.digdevbox.com`. When an authorized Cloudflare account operator provisions the independent Pages project, use:
+The independent Production project is already provisioned and serving the selected host. The following values were read back from the Cloudflare account on 2026-11-29:
 
-| Setting | Value |
+| Setting | Verified Production value |
 |---|---|
-| GitHub repository | `yqh-core/dev-tools` |
+| Pages project | `apistudio` |
+| Custom hostname | `apistudio.digdevbox.com` (active and verified) |
+| Pages hostname | `apistudio-7a6.pages.dev` |
+| GitHub repository / branch | `yqh-core/dev-tools` / `main` |
 | Project root directory | Repository root (blank/default) |
-| Production branch | `main` |
 | Build command | `pnpm run build:api-studio` |
 | Build output directory | `dist-api-studio` |
 | Product origin variable | `API_STUDIO_SITE_URL=https://apistudio.digdevbox.com` |
+| Recorded successful deployment | `f75fb49a-1205-4bc7-8894-da7032bdcb02` |
 
-**Do not set the Pages project root to `product-api-studio` or `dist-api-studio`.** The Pages Function lives at repository-root `functions/api/apiproxy.js`; narrowing the project root would remove the function from the project's scope. The Vite app root is configured internally by the build script.
+**Do not set the Pages project root to `product-api-studio` or `dist-api-studio`.** The Pages Function lives at repository-root `functions/api/apiproxy.js`; narrowing the project root would remove the Function from the project's scope. The Vite app root is configured internally by the build script.
 
-Cloudflare supports multiple Pages projects from one repository, subject to its current five-project-per-repository limit. Before project creation, count existing projects connected to this repository. By default, repository changes trigger builds for every connected Pages project; keep watch paths broad until all shared dependencies are mapped.
+### Production acceptance evidence
 
-For the selected subdomain, associate `apistudio.digdevbox.com` through the Pages project's **Custom domains** workflow first, then verify the CNAME points to that project's `pages.dev` hostname and confirm TLS. A standalone CNAME before Pages hostname association can fail.
+The following paths were reported HTTP 200 on direct navigation/hard refresh: `/`, `/app/`, `/docs/`, all five task guides, `/robots.txt` and `/sitemap.xml`. Public canonical/OG URLs use the independent origin; `/app/` is `noindex,nofollow` and absent from the sitemap. The sitemap lists seven public routes. Ten headless Chromium page loads across 1440×900 and 390×844 reported no horizontal overflow, console errors or page errors.
 
-The independent host must pass direct navigation and refresh for `/`, `/app/`, `/docs/` and every guide; selected-host canonical/robots/sitemap/OG/JSON-LD; assets and functions; CORS/CSP/SSRF/Relay; 1440×900 and 390×844 visuals; data migration, rollback and production smoke. Keep the Main route as fallback until acceptance passes.
+The relay was exercised on the independent host: a valid public HTTPS target returned 200, a loopback target returned 403 before upstream access, and a browser workspace request returned a rendered 200 response. The old `https://www.digdevbox.com/api-studio/` route was rechecked at 200 and remains the fallback.
 
-This repository/documentation does not authorize DNS, Cloudflare project creation, billing, secret, WAF or Production mutations. Use an authorized account-side operator path and record exact deployed settings and evidence. See the operator runbook:
-`ops/runbooks/API_STUDIO_CLOUDFLARE_RELEASE_RUNBOOK_2026-11-29.md`.
+These facts are the operator-reported measurements linked from [Issue #214](https://github.com/yqh-core/dev-tools/issues/214#issuecomment-7256670464). They are not a guarantee of traffic capacity, Google indexing or trademark clearance.
 
-## Release gates
+For all Production settings, rollback and remaining release limitations, see [the dated evidence record](../ops/engineering-sessions/2026-11-29-api-studio-production-evidence.md). Do not treat a branch Preview as Production evidence.
 
-- Issue #221 — shared Relay Production abuse protection. SQLite-backed Durable Object limiter code and spend-cap regression tests are in source, but Production Worker deployment, Production DO binding, HMAC secret, WAF/capacity/spend review and deployed cross-isolate/restart/fail-closed evidence are still required. Keep `API_RELAY_RATE_LIMIT_MODE=local` until all account-side checks pass.
-- Issue #214 — independent Pages project and selected host; routes, metadata, Functions, TLS, origin migration, rollback and Production smoke.
-- Issue #219 — preliminary product-name collision screen and manual official register/counsel review. This does not reopen the owner-selected product name or host and is not legal clearance.
+## Data and trust boundaries
+
+Collections and environment values remain in origin-scoped browser storage. API requests pass through the first-party relay. Secret masking is not encryption at rest. See `/docs/privacy/` and `/docs/authorization/` for user-facing explanations.## Release gates
+
+- **Issue #214 — Production host:** the separate Pages project and selected hostname are deployed and have passed the route, metadata, responsive-browser and basic relay checks recorded above. Keep the old main-site route available while migration/rollback is still supported; a production walkthrough video is a post-release enhancement, not a deployment blocker.
+- **Issue #221 — Relay protection:** the SQLite-backed Durable Object Worker, Pages binding and HMAC secret are deployed; `API_RELAY_RATE_LIMIT_MODE=shared` is enabled on the independent `apistudio` project. The issue remains open for second-network/two-isolate proof, bounded multi-IP capacity, explicit lease-cap/expiry tests, and account spend/alert/storage/CPU review. The `coderkit` main project remains unchanged and in its existing local mode pending a separate release decision. Do not enable shared mode on main based on the API Studio result alone.
+- **Issue #219 — product name:** preliminary USPTO/WIPO/EUIPO searches are recorded, but there is no legal clearance. IBM's official “IBM API Studio” product-name use is a relevant adjacent-category prior-use risk; the `IBM API CONNECT` registration is not itself a registration for `API STUDIO`. CNIPA remains UNKNOWN and qualified counsel review is outstanding. Keep the owner-selected label, lead with DigDevBox, and make no availability/clearance claim.
 
 ## Data and trust boundaries
 
