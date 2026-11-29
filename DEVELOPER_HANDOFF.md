@@ -482,3 +482,16 @@ Older #241 failure/IN_PROGRESS notes above are historical and superseded by this
 - PR #245 guide corrects supported `pm.*` subset, CSV/JSON data file semantics, data sent through relay when used in requests, storage/secret limits and unsupported methods. No runtime feature changes.
 - After #245: audit Main's five existing flagship groups and target pages, starting with JSON/structured data, then JWT, calculations, HTTP/network.
 - Scheduler remains enabled; last actual run records still Nov26 at 13:26 live peek; no Nov27 execution claimed.
+
+
+---
+
+## API Studio Guide 05 — latest handoff, 2026-11-29
+
+- Guide 05 PR #294 MERGED at f9051d1b39d049fb56d2e6e6cc04b5b285755d5f; Issue #293 CLOSED.
+- Feature head fbfd205d6513bf3d26be5a080093e5f56dc3b4a3: CI #46221241765 SUCCESS; dedicated Verify/Build #46221241763 SUCCESS; Cloudflare Preview SUCCESS; artifact #15293983119 reviewed at 320/360/390/1440 with no overflow/overlap and zero Relay calls when viewing guide.
+- Public route /docs/authorization/ documents five implemented auth modes, exact destinations, environment placeholders, masking/reveal, collision choices, explicit Send, 401/403, localStorage limits and unsupported modes. Basic Auth Base64 is not encryption; query-key exposure is disclosed.
+- No runtime Relay or Cloudflare Production account settings changed. Preview is not the independent API Studio Production host.
+- Actual scheduled run history reviewed: Product Execution b20049ed (Nov 28) predates #287/#288/#294; Weekday UX QA e7fcdae2 (Nov 27) covered Main ETA Calculator #250. Both automations remain enabled with original IDs, flexible schedules and America/Chicago timezone. Weekly SEO automation remains UNKNOWN.
+- Current release gates: #221 shared Relay Production enforcement, #214 independent Pages Production host, #219 manual official trademark searches/counsel. Keep legacy /api-studio/ fallback.
+- Detailed execution evidence: https://github.com/yqh-core/digdevbox-design-system/blob/main/ops/engineering-sessions/2026-11-29-api-studio-authorization-guide-05.md
