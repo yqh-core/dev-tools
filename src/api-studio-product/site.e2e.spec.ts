@@ -96,6 +96,57 @@ test('guided homepage walkthrough supports controlled playback and manual naviga
   await page.screenshot({ path: testInfo.outputPath('homepage-guided-demo-playback-mobile.png'), fullPage: true });
   await context.close();
 });
+test('guided demo playback controls fit mobile and desktop viewports', async ({ browser }, testInfo) => {
+  for (const viewport of [
+    { name: 'mobile-320', width: 320, height: 844 },
+    { name: 'mobile-360', width: 360, height: 800 },
+    { name: 'mobile-390', width: 390, height: 844 },
+    { name: 'desktop-1440', width: 1440, height: 900 },
+  ]) {
+    const context = await browser.newContext({
+      viewport: { width: viewport.width, height: viewport.height },
+      reducedMotion: 'reduce',
+    });
+    const page = await context.newPage();
+    await page.goto('/');
+    const play = page.getByTestId('guided-demo-play');
+    await expect(play).toBeVisible();
+    await expect(play).toHaveAttribute('aria-pressed', 'false');
+    const geometry = await page.evaluate(() => {
+      const panel = document.querySelector('.guided-demo-panel')?.getBoundingClientRect();
+      const controls = document.querySelector('.guided-demo-controls')?.getBoundingClientRect();
+      const button = document.querySelector('[data-test-id="guided-demo-play"]')?.getBoundingClientRect();
+      const progress = document.querySelector('.guided-demo-progress')?.getBoundingClientRect();
+      const label = document.querySelector('.guided-demo-progress-label')?.getBoundingClientRect();
+      return {
+        viewportWidth: document.documentElement.clientWidth,
+        documentWidth: document.documentElement.scrollWidth,
+        panelLeft: panel?.left ?? 0,
+        panelRight: panel?.right ?? 0,
+        controlsLeft: controls?.left ?? 0,
+        controlsRight: controls?.right ?? 0,
+        buttonLeft: button?.left ?? 0,
+        buttonRight: button?.right ?? 0,
+        buttonHeight: button?.height ?? 0,
+        progressRight: progress?.right ?? 0,
+        labelRight: label?.right ?? 0,
+      };
+    });
+    expect(geometry.documentWidth).toBeLessThanOrEqual(geometry.viewportWidth);
+    expect(geometry.controlsLeft).toBeGreaterThanOrEqual(geometry.panelLeft);
+    expect(geometry.controlsRight).toBeLessThanOrEqual(geometry.panelRight);
+    expect(geometry.buttonLeft).toBeGreaterThanOrEqual(geometry.controlsLeft);
+    expect(geometry.buttonRight).toBeLessThanOrEqual(geometry.controlsRight);
+    expect(geometry.buttonHeight).toBeGreaterThanOrEqual(44);
+    expect(geometry.progressRight).toBeLessThanOrEqual(geometry.controlsRight);
+    expect(geometry.labelRight).toBeLessThanOrEqual(geometry.controlsRight);
+    await page.screenshot({
+      path: testInfo.outputPath(`guided-demo-controls-${viewport.name}.png`),
+      fullPage: true,
+    });
+    await context.close();
+  }
+});
 test('homepage remains usable at 390px without horizontal overflow', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
