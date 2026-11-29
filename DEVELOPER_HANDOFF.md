@@ -528,3 +528,30 @@ Older #241 failure/IN_PROGRESS notes above are historical and superseded by this
 - Independent Pages: root directory repository root (to include functions/api/apiproxy.js), build pnpm run build:api-studio, output dist-api-studio/, host apistudio.digdevbox.com. Associate Custom Domain through Pages first; then verify CNAME/TLS.
 - Cloudflare docs require many-identity load/capacity/spending-limit tests; in-memory test simulation does not prove deployed cross-isolate/restart. No Cloudflare connector/account control found; no DNS/Production mutation made. Keep the old /api-studio/ fallback.
 - Automation history: Product Execution b20049ed (Nov 28) predates #287/#288/#294; UX QA e7fcdae2 (Nov 27) covered Main ETA Calculator #250. Both enabled IDs/cadences/timezones unchanged; Weekly SEO remains UNKNOWN.
+
+## Live continuation — 2026-11-29 13:05 UTC+8 — validator regression PR #295 + Cloudflare account constraints
+
+### API Studio code-quality delivery
+- Found a real gap in `scripts/check-api-studio-build.mjs`: Authorization Guide 05 had been added to Vite input and SEO route generation, but the standalone output validator did not require `docs/authorization/index.html`, validate its route metadata/canonical, or require it in the sitemap.
+- Created sole current code WIP [PR #295](https://github.com/yqh-core/dev-tools/pull/295), branch `fix/api-studio-authorization-build-contract-20261129`, exact head `bc596cf14b4a7f79a433bed870d145def21138e1`, one file and 7 additions. It adds the guide output requirement, route contract, docs-index link assertion and checks every public route is present in a configured-origin sitemap while /app/ remains excluded.
+- Exact-head Actions started: Verify #46224375067 and CI #46224375114. At last poll both remained IN_PROGRESS. Verify had passed dependency install, example coverage gate and SEO crawl self-check; typecheck/build was running. CI had passed setup, dependency install, main lint, relay lint and Worker bundle; unit tests were running. Pages Preview check had not yet surfaced. No merge until both Actions and Preview succeed and exact build outputs are verified.
+- This PR changes no UI, runtime, Relay behavior, secrets or Production config.
+
+### Stale branch cleanup
+- Design-system documentation PR #23 was closed as superseded after live compare showed 37 commits ahead / 21 behind (diverged), while its audit-gate run #46220774971 remained queued with four queued jobs and no artifacts. Its body still incorrectly described Guide 05 as draft and CI in progress.
+- The useful current state already lives on main in START_HERE, control board, product plan, automation register, release runbook, dated execution log and dev-tools DEVELOPER_HANDOFF.
+- Old commercial-overhaul PR #1 and its linked issue #1 are already CLOSED; branch comparison was 4 ahead / 513 behind. Not current API Studio work.
+
+### New official Cloudflare constraints / issue updates
+- Cloudflare Pages current monorepo docs (updated 2026-11-28) confirm maximum **5 Pages projects per repository**; each needs a unique project name. Any repository file change triggers each connected project by default unless build-watch-path/branch configuration excludes it. Existing connection count for `yqh-core/dev-tools` is UNKNOWN pending account access. Added to #214 comment #7250607744.
+- Durable Objects spending-limit docs (updated 2026-11-13) state that once the account-wide cap takes effect, new DO stub requests, SQL reads/writes/storage growth and new setAlarm() calls are rejected; pending alarms are held while blocked. The limit does not guarantee an exact maximum invoice because enforcement/reporting is delayed and ongoing charges can continue. Added recovery/alert/fail-closed acceptance to #221 comment #7250608126.
+- Official docs: https://developers.cloudflare.com/pages/configuration/monorepos/ ; https://developers.cloudflare.com/durable-objects/platform/spend-management/ ; https://developers.cloudflare.com/durable-objects/platform/limits/ ; https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/
+- No Cloudflare account control is available; project count, Pages project, DNS, TLS, Worker, DO production binding, HMAC secret, WAF and spend cap remain unverified/unmodified.
+
+### Automation state
+- Product Execution and Weekday UX QA prompts updated to PR #295, exact head, current runs and stale branch cleanup. Both enabled states, original IDs, daily/weekday flexible schedules and America/Chicago timezone preserved.
+- Last actual task runs remain stale: Product Execution b20049ed (Nov 28) predates #295; UX QA e7fcdae2 (Nov 27) covered Main ETA Calculator #250 only. Weekly SEO automation existence/status UNKNOWN.
+- No manual or duplicate automation was triggered.
+
+### Next action
+Poll exact-head #295 CI, Verify and Pages Preview. Fix reproducible failures without weakening assertions; inspect exact artifact; then merge and independently verify merge SHA. Keep #214/#221 account-side release gates and #219 manual mark/counsel review separate.
