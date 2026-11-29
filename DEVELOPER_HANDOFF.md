@@ -1,3 +1,15 @@
+# CURRENT DEVELOPER HANDOFF — 2026-11-29 12:45 UTC+8
+
+- Product: API Studio — by DigDevBox. Target: https://apistudio.digdevbox.com. Legacy Main path remains fallback.
+- Latest merged guide: PR #294 / Issue #293 completed. Merge SHA f9051d1b39d049fb56d2e6e6cc04b5b285755d5f. Exact-head CI #46221241765 + dedicated Verify/Build #46221241763 passed; Cloudflare Preview succeeded; artifact #15293983119 reviewed at 320/360/390/1440.
+- Account-side launch gates #221 and #214 are still open. No Cloudflare-specific app or account path is connected. Do not attempt/claim DNS, Pages project, Worker, DO Production binding, HMAC, WAF, billing or Production mode changes without authorized account-side access.
+- Relay Production remains API_RELAY_RATE_LIMIT_MODE=local. Shared DO architecture and source-level tests are present but real Production cross-isolate/restart/fail-closed/capacity/spending tests remain unverified.
+- Independent Pages: repository-root project, pnpm run build:api-studio, dist-api-studio output, preserve root functions/api/apiproxy.js. Configure Custom Domain in Pages before CNAME.
+- Brand: retain/qualify API Studio — by DigDevBox; IBM has adjacent product use; official candidate-specific USPTO record set not retrieved, WIPO manual query/counsel required; no legal clearance.
+- Detailed continuation: yqh-core/digdevbox-design-system/ops/engineering-sessions/2026-11-29-api-studio-release-gate-preflight.md and ops/runbooks/API_STUDIO_CLOUDFLARE_RELEASE_RUNBOOK_2026-11-29.md.
+
+---
+
 # FINAL LIVE HANDOFF — 2026-11-29 post-deploy verification
 
 **Main code SHA:** `61c7f62cdd3ca062dd5ed8b9f69242906e378e60`
