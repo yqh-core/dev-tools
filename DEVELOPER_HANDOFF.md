@@ -555,3 +555,16 @@ Older #241 failure/IN_PROGRESS notes above are historical and superseded by this
 
 ### Next action
 Poll exact-head #295 CI, Verify and Pages Preview. Fix reproducible failures without weakening assertions; inspect exact artifact; then merge and independently verify merge SHA. Keep #214/#221 account-side release gates and #219 manual mark/counsel review separate.
+
+
+## Latest continuation — 2026-11-29 13:35 UTC+8 — PR #295 formal-origin build contract
+
+- API Studio validation-only PR [#295](https://github.com/yqh-core/dev-tools/pull/295), branch `fix/api-studio-authorization-build-contract-20261129`, exact head `df9f3d8169be7d97725d22ae67fdb9004763995b`; two files only: `scripts/check-api-studio-build.mjs` and `.github/workflows/verify.yml`.
+- Fix: validator now requires `docs/authorization/index.html`, checks Guide 05 route metadata, docs-index link and every public route in Sitemap; keeps `/app/` noindex and out of sitemap. Dedicated Verify build injects the owner-selected origin `https://apistudio.digdevbox.com` so the production-origin branch is exercised.
+- Exact-head dedicated Verify #46224803076: **SUCCESS (19/19 steps)**. Product build and Chromium browser acceptance passed; output validator and artifacts upload passed.
+- Exact artifact #15295157467 inspected: seven sitemap URLs all use the selected host; all seven public route HTML files have matching canonical, OpenGraph URL and JSON-LD. `/app/` has noindex,nofollow, no canonical and is excluded from sitemap. `robots.txt` disallows /app/ and points to selected sitemap.
+- Visual artifact #15295691236 inspected at 320×844 and 1440×900; Authorization guide readable, mobile code examples wrap, no clipping/horizontal overflow.
+- Latest generic CI #46224803115 is still **IN_PROGRESS** at broad Chromium E2E; prior Lint, Relay/Worker lint+bundle, unit tests, typecheck and Main build passed. Do not mark PR complete/merge before CI terminal-success. Previous branch commit #bc596cf run is superseded by df9f3d8.
+- Cloudflare Pages bot comment for this `fix/` branch is a Main-site preview, not an API Studio standalone preview: the Pages routing script only emits Studio preview for `feat/api-studio-*`. This PR only alters test/Verify config; exact standalone product build + artifact from dedicated Verify is the correct validation. Do not conflate the bot's preview URL with independent-host Production.
+- Fixed stale portfolio map wording: `docs/PROJECT_PORTFOLIO_AND_REPOSITORY_MAP.md` now confirms owner-selected **API Studio — by DigDevBox** / `https://apistudio.digdevbox.com`, no separate registrable domain, while retaining nine-site `sites.json` until actual host Production is verified. Portfolio map commit: `c45792a85e3f6c9910260531721e6f8a6fe054f7`.
+- Current independent launch gates remain #221 shared Relay Production setup and #214 Pages project/domain/DNS/TLS/functions/origin/migration/rollback. #219 official register/counsel check remains preliminary. No Cloudflare account access; no DNS/Production mutations.
