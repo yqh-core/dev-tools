@@ -621,3 +621,13 @@ Cloudflare's current DO spend-cap docs say held alarms can be deleted if held mo
 ### Automation integrity
 - Product Execution and Weekday UX QA remain enabled; original IDs, flexible schedules, America/Chicago timezone preserved.
 - Historic run IDs `b20049ed-ffc4-832a-9279-b7d663fbf534` (Product Execution) and `e7fcdae2-5814-8329-9901-01c6c9be6b2f` (UX QA) remain stale; do not attribute them to this work. Weekly SEO automation existence/state remains UNKNOWN.
+
+
+## Latest product-handoff cleanup — docs PR #297 — 2026-11-29 14:30 UTC+8
+
+- Found stale product-api-studio/README.md: it still claimed that the final product brand / primary domain were pending and required a separate registrable domain, despite the owner-confirmed decision to use **API Studio — by DigDevBox** at https://apistudio.digdevbox.com. Its route list also omitted Guide 05.
+- Opened documentation-only [PR #297](https://github.com/yqh-core/dev-tools/pull/297), branch feat/api-studio-product-handoff-20261129, exact head 0e602ec53919d523203ce0d455e7c8e09c42d9e0, one file only, 57 additions / 22 deletions.
+- New README documents the settled identity/host, /docs/authorization/, independent Pages project settings (repository-root project root, pnpm run build:api-studio, dist-api-studio/), root Pages Function inclusion, five-project-per-repository cap, Preview-vs-Production boundary, Custom Domains association before CNAME and open #214/#221/#219 release gates.
+- PR #297 remains Draft / mergeable. Exact-head CI #46226881740 and Verify #46226881752 are IN_PROGRESS at last poll (CI through unit tests, Verify through typecheck/build); Cloudflare Pages API Studio branch Preview also IN_PROGRESS. Keep draft; do not merge until all checks terminal-success and preview reviewed.
+- This is a docs-only cleanup; no runtime/UI/Relay/Production changes. Preserve legacy /api-studio/ fallback.
+- PR #296 now merged at 67cd3794f4139bc2dc87f21406eef061ddc6d3ee; exact feature CI/Verify and Studio Preview passed. Merge-SHA CI #46226705169, Verify #46226705155 and Pages were still in progress at last poll; re-check separately. This Pages result is the shared Main project, not the independent Studio Production host.
