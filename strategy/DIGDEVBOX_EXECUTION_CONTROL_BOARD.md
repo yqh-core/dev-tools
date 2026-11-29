@@ -17,7 +17,7 @@ Governance repo entrypoints still contain stale API Studio/automation statements
 
 **Snapshot date:** 2026-11-30  
 **Repository:** `yqh-core/dev-tools`  
-**Main SHA reviewed:** `d5f8497a0f9e0c468ea26503d8d4d821c5bd9f84`
+**Main SHA reviewed:** `b540ebbfb7368026a50e3d4cceb8a57d87b4d4cd`
 
 This is a decision and sequencing board, not a claim that every workstream is green. It records the strongest state supported by current mainline files and GitHub evidence as of 2026-11-30. Owner-side Windows Runner and Cloudflare account evidence remain externally controlled; re-read the linked issues before any host or Production action.
 
