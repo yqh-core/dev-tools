@@ -747,4 +747,36 @@ describe('API relay Pages Function + actual Durable Object limiter handler', () 
     expect(failingStateReads).toBe(1);
     expect(upstream).not.toHaveBeenCalled();
   });
+
+  it('fails closed before upstream fetch when the Durable Object spending cap rejects cleanup alarms', async () => {
+    vi.stubGlobal('crypto', webcrypto);
+    let alarmAttempts = 0;
+    const namespace = makeNamespace(new Map(), [], () => {
+      const storage = new PersistentLimiterStorage();
+      storage.setAlarm = async () => {
+        alarmAttempts += 1;
+        throw new Error('Exceeded the account spending cap for Durable Objects.');
+      };
+      return storage;
+    });
+    const upstream = vi.fn();
+    vi.stubGlobal('fetch', upstream);
+
+    const response = await onRequestPost({
+      request: relayRequest('198.51.100.45'),
+      env: {
+        API_RELAY_RATE_LIMIT_MODE: 'shared',
+        API_RELAY_LIMITER: namespace,
+        API_RELAY_RATE_LIMIT_HMAC_KEY: 'integration-test-hmac-secret-at-least-32-bytes',
+      },
+    });
+
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({
+      error: 'The API relay is temporarily unavailable because shared abuse protection could not be reached.',
+    });
+    expect(alarmAttempts).toBe(1);
+    expect(upstream).not.toHaveBeenCalled();
+  });
+
 });
