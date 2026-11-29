@@ -587,3 +587,37 @@ Poll exact-head #295 CI, Verify and Pages Preview. Fix reproducible failures wit
 - #221 clarification comment #7250816705: there is no separate admin recovery endpoint. Existing `ensureCleanupAlarm()` calls `getAlarm()` and, if null, calls `setAlarm()` during the next successful acquire, after pruning expired timestamps and leases.
 - Post-merge PR #295 validation contract mainline checks: CI #46225431964 SUCCESS; Verify #46225431981 SUCCESS; Cloudflare Pages Main #141229312120 was still IN_PROGRESS at last check. Pages Main is not independent API Studio host Production.
 - Independent-host #214 and shared Relay #221 account-side gates remain. No Cloudflare account changes.
+
+## PR #296 merged — Durable Object alarm spend-cap regression tests — 2026-11-29 14:15 UTC+8
+
+### Delivery / exact evidence
+- Test-only PR [#296](https://github.com/yqh-core/dev-tools/pull/296) MERGED at `67cd3794f4139bc2dc87f21406eef061ddc6d3ee`; Issue #296 CLOSED.
+- Feature head `32312fe76973a9768f9f1f7f58eb91cc39a1266e`.
+- Exact-head generic CI #46225916418 SUCCESS, **27/27 workflow steps**.
+- Exact-head API Studio Verify #46225916432 SUCCESS, **19/19 workflow steps**.
+- Exact API Studio branch Preview SUCCESS: `https://feat-api-studio-relay-spend.coderkit.pages.dev`. This is Preview, not Production.
+- Unit summary in CI: **130 test files / 1,493 unit tests passed**.
+- Browser summary in CI: **188 Chromium E2E passed**.
+- Product dist artifact #15296102469, visual artifact #15295913210, and general CI screenshot artifacts uploaded. Product output was manually checked unchanged: Guide 05 present; all seven public routes canonical/OG/JSON-LD use the selected host; sitemap has all seven; /app/ is noindex/no canonical/no sitemap; robots points to selected-host sitemap.
+- Two test files only: `tests/workers/api-relay-limiter.test.mjs`, `tests/functions/apiproxy.test.mjs`. No relay production logic, UI, Cloudflare config, secret, DNS, WAF, billing or Production mode change.
+
+### New test behavior
+1. DO unit test forces `setAlarm()` to reject during acquire. The storage transaction returns 503 `limiter_unavailable`; limiter state is not committed and no alarm is scheduled.
+2. Pages Relay integration test forces DO `setAlarm()` to reject and proves the Relay returns 503 before upstream fetch (fetch spy remains untouched).
+3. Seven-day recovery test simulates Cloudflare deleting an alarm held beyond seven days, advances the clock by eight days and makes a new acquire. The existing `ensureCleanupAlarm()` drops expired timestamps/leases and re-arms cleanup for the newly admitted request.
+
+Cloudflare's current DO spend-cap docs say held alarms can be deleted if held more than seven days. This code does not have a separate admin recovery endpoint; the next successful acquire performs recovery by observing `getAlarm() === null` then calling `setAlarm()`. If the spend cap still blocks DO operations, requests remain fail-closed 503. The tests are deterministic simulations—not a live account spend-cap drill.
+
+### Mainline post-merge checks
+- Merge-SHA CI #46226705169 and Verify #46226705155 started after merge; at latest poll both were IN_PROGRESS (CI had 5 completed steps; Verify 7). Re-poll before claiming post-merge terminal status.
+- Cloudflare Pages check for this merge SHA was IN_PROGRESS at last poll. This is the shared Main Pages project; not independent API Studio Production.
+
+### Release gates unchanged
+- #221 stays OPEN until authorized Cloudflare Worker/Production DO binding/HMAC/WAF/capacity/spend-alert configuration and real cross-isolate/restart/429/Retry-After/fail-closed/no-upstream tests are attached. Production remains `API_RELAY_RATE_LIMIT_MODE=local`.
+- #214 stays OPEN until independent Pages project, custom domain/DNS/TLS, Functions, host metadata/routes, origin migration, rollback and independent-host Production Smoke all pass.
+- #219 remains preliminary pending manual USPTO/WIPO/national-register searches and counsel. Owner-approved name/host remains API Studio — by DigDevBox / `apistudio.digdevbox.com`; no separate registrable domain.
+- No Cloudflare account authority was available, so no account-side mutation.
+
+### Automation integrity
+- Product Execution and Weekday UX QA remain enabled; original IDs, flexible schedules, America/Chicago timezone preserved.
+- Historic run IDs `b20049ed-ffc4-832a-9279-b7d663fbf534` (Product Execution) and `e7fcdae2-5814-8329-9901-01c6c9be6b2f` (UX QA) remain stale; do not attribute them to this work. Weekly SEO automation existence/state remains UNKNOWN.
