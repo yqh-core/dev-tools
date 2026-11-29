@@ -2,9 +2,9 @@
 
 **Snapshot date:** 2026-11-30  
 **Repository:** `yqh-core/dev-tools`  
-**Main SHA reviewed:** `073c4861b9e5421f5c7e0c4362572f3bd28be976`
+**Main SHA reviewed:** `d5f8497a0f9e0c468ea26503d8d4d821c5bd9f84`
 
-This is a decision and sequencing board, not a claim that every workstream is green. It records the strongest state supported by current mainline files, GitHub issue comments and the supplied 2026-11-29 production evidence. GitHub issue comments remain the detailed evidence record; refresh them before changing production.
+This is a decision and sequencing board, not a claim that every workstream is green. It records the strongest state supported by current mainline files and GitHub evidence as of 2026-11-30. Owner-side Windows Runner and Cloudflare account evidence remain externally controlled; re-read the linked issues before any host or Production action.
 
 ## 1. Portfolio intent and non-negotiable direction
 
@@ -38,67 +38,74 @@ See [the production evidence record](../ops/engineering-sessions/2026-11-29-api-
 - [#221 WAF/capacity addendum](https://github.com/yqh-core/dev-tools/issues/221#issuecomment-7257455711)
 - [#219 trademark screen](https://github.com/yqh-core/dev-tools/issues/219#issuecomment-7256893732)
 
-## 3. Priority order — do less, close the right things
+## 3. Priority order — current WIP, blockers and next action
 
-### P0 — reconcile authoritative release records
+### P0 — DigImg PR #41: owner-side Windows Runner security gate
 
-This PR does that documentation-only correction: update the product README, preserve production measurements in a durable evidence file, distinguish API Studio shared mode from CoderKit local mode, and publish this control board. Do not treat this documentation PR as an application release or production mutation.
+DigImg is ACTIVE · Tier A and remains the first product reliability WIP. [DigImg PR #41](https://github.com/yqh-core/digimg/pull/41) is OPEN / DRAFT, exact head `4b68d21259fa60b4ccd2390afdecdcd0083acdf7`, six files changed, and must stay Draft until full repository and browser acceptance pass.
 
-### P0 — finish Relay safety proof before main-site rollout
+Evidence at this checkpoint:
+- The 2026-11-28/29 branch comparison recorded 14 commits ahead / 3 behind current DigImg `main` (`2cb0721d61451e9509dcba1a511e3f109da6cea8`). PR #41's branch still predates PR #43's `digimg-ci` runner routing.
+- Exact-head CI [#45720486018](https://github.com/yqh-core/digimg/actions/runs/45720486018) ended before any step: `steps=[]`, `runner_id=0`, no runner name/log. This is NOT a product test failure or pass.
+- Main CI [#45778357216](https://github.com/yqh-core/digimg/actions/runs/45778357216) completed all 14 named steps SUCCESS on main SHA `2cb0721d61451e9509dcba1a511e3f109da6cea8`. This proves that main run executed; it does not prove the persistent Runner is safely isolated or that PR #41 passed.
+- Exact PR head Preview check [#139579130319](https://github.com/yqh-core/digimg/runs/139579130319) succeeded. Preview is not real-browser, mobile-download, production or Network/privacy acceptance.
+- Isolated exact-source ZIP contract tests were 6/6 PASS; browser resolver tests 7/7 PASS; synthetic ZIP serializer checks passed CRC/`unzip -t`/Python `zipfile`. These are focused harnesses, not clean-checkout `npm ci`, full `npm test`, typecheck/build, actual browser download, mobile or egress acceptance.
 
-1. Read and record Cloudflare Workers/DO spend limits, alert thresholds, storage/CPU/request quotas and current usage from the account console.
-2. Confirm the production binding and secret read-back for the independent project; do not print or store secret values.
-3. For same-IP cross-isolate proof, preserve the same actual `cf-connecting-ip` (the Worker HMACs this value into the Durable Object name) while observing requests through distinct Worker execution contexts/edge paths; record timestamps, `cf-ray`/colo and a privacy-safe identity fingerprint, not the raw IP or secret. `cf-ray`/colo indicates edge path, not necessarily an isolate ID. A second egress network normally changes the IP and DO identity, so classify that separately as a multi-IP distribution/isolation test, not same-IP counter continuity. The WAF is independently keyed by IP+colo; distinguish its burst responses from DO decisions. Do not spoof the production client-IP header.
-4. Run a bounded multi-IP distribution test only after setting an explicit test ceiling and monitoring cost. Record per-IP outcomes, throughput and p50/p95/p99 latency; avoid request/response-body capture.
-5. Separately assert the four-concurrent-lease cap, lease release and 20-second expiry behavior.
-6. Only after those tests, decide whether to bind shared mode to main `coderkit`. Review current traffic patterns, cross-product quota semantics, user-facing 429/503 behavior and rollback first.
+**Blocking security condition (owner-side; do not bypass):** the 2026-11-26 host audit attributes unresolved items A–D to the Windows deployment report: (A) Runner sharing the daily Administrator identity; (B) that profile has a GitHub CLI OAuth credential with `repo`/`workflow` scopes; (C) temporary OAuth/registration/device-code files were moved to recoverable Recycle Bin rather than permanently removed; (D) the proposed Windows service conversion instructions require correction. These local host facts are owner-reported, not independently queryable from GitHub.
 
-**Decision for this snapshot:** do **not** change `coderkit` to shared mode yet. The API Studio deployment is a meaningful success, but the direct isolate/multi-IP and spend-control proof is not complete, and main-site impact has not been assessed. This is a reversible hold, not an indefinite rejection.
+Before any PR #41 branch update, rebase, push or workflow dispatch, the owner must complete the audit's controlled steps: isolate the Runner under a dedicated standard `ghrunner` identity; ensure no personal browser/email/GitHub CLI/cloud credentials are available to that identity; revoke the daily profile's GitHub CLI OAuth token and clean only the identified temporary credential files; remove/reconfigure the repository Runner using a fresh GitHub-generated removal/configuration flow and service mode; ensure proxy port 7897 readiness; verify the GitHub Runner is Idle and Windows service `StartName` is `ghrunner`. Never request or store passwords/tokens in chat or GitHub. See [dated security audit](https://github.com/yqh-core/digdevbox-design-system/blob/main/ops/automation-runs/2026-11-26-digimg-windows-runner-security-audit.md).
 
-### P1 — close the actual product/customer gap
+Only after owner evidence closes A–D: do a real full-worktree merge/rebase of current main into PR #41 (no Contents API file overwrite), inspect all conflicts and changed files, then run clean `npm ci`, full `npm test`, typecheck, privacy/consent checks, build, `npm run verify`, actual browser ZIP download/extraction/CRC/payload checks, duplicate-click/failure retry/per-file fallback, mobile download and production Network egress. Keep PR Draft until those gates are exact-head verified.
 
-API Studio already has a substantial personal workflow: request editing/sending, collections, environments/variables, authorization, assertions/scripts, history, Postman/OpenAPI import and a conflict-aware local OpenAPI refresh. The next step is not broad feature-count parity.
+**Single next action:** owner completes and evidences Windows Runner security items A–D. Until then, do not push/rebase PR #41 or execute PR-controlled code on that persistent host. Safe read-only investigation and work in other repositories may continue.
 
-Use structured task-based acceptance and small real-user sessions to learn where users fail in the sequence above. Prioritize reliability, clear error recovery, data portability, secret-handling clarity and accurate documentation. Keep the homepage demo explicitly illustrative; do not imply it sends a live request or invent user, customer, uptime or usage metrics. A product walkthrough video is a post-release enhancement, not a security/release gate.
+### P0 — API Studio Relay: keep the main CoderKit project in local mode
 
-### P1 — protect the main DigDevBox site and accessibility
+Independent API Studio Pages project `apistudio` uses shared Durable Object enforcement; main Pages project `coderkit` remains in `local` mode. Do not change it until actual account usage/spend/alerts/quotas are captured, same-real-IP cross-execution-path continuity is proven, a separately bounded multi-IP/second-network test is measured, deployed Worker four-lease/20-second expiry is verified, and cross-product quota semantics plus rollback are agreed. The WAF is `ip.src + cf.colo.id`; its 429 responses are not proof of the DO's HMAC-derived per-IP counter.
 
-- [#259](https://github.com/yqh-core/dev-tools/issues/259): production-crawl CSP/CORS and accessibility follow-up. Trace the wildcard CORS source and actual consumers before changing it; preserve ads/consent, browser tools and API relay behavior.
-- [#195](https://github.com/yqh-core/dev-tools/issues/195): CSP/CORS source and legacy active mixed-content audit. Keep legacy noindex; do not blindly add/remove headers or broaden policies. Coordinate with #259 to avoid duplicate work and conflicting header changes.
-- Main CI and Verify are separate from production crawling. Current main snapshot `82fc98d` has CI #46232911416 and Verify #46232911432 SUCCESS; post-deploy SEO smoke #46233191313 and production crawl #46233191340 SUCCESS. These runs do not close #259/#195.
+Cloudflare Workers Free's included Durable Objects quota makes capacity a first-class gate: one admitted relay request uses acquire+release (two DO calls); 30 admitted requests/minute continuously from one IP is approximately 86,400 calls/day before denied attempts, alarms and other workloads. This is a stress envelope, not observed usage. No multi-IP load test before account usage/spend controls are known. Full scope and official pricing links are in [Relay security runbook](docs/security/API_RELAY_SHARED_RATE_LIMITER.md) and [Issue #221](https://github.com/yqh-core/dev-tools/issues/221).
 
-### P1 — restore evidence-led organic acquisition
+### P0 — governance audit gate: resolve C18, then fix queue amplification
 
-- [#64](https://github.com/yqh-core/dev-tools/issues/64): the recorded route map has 115 primary records plus five aliases for 120 routes; 78 records are landed/title-locked and 37 remain candidate-only in the issue's 2026-11-25 snapshot. Refresh GSC data before making page or title changes. Advance only genuine tool-intent gaps; no doorway pages or fabricated search-volume claims.
-- [#197](https://github.com/yqh-core/dev-tools/issues/197): Percentage Calculator had a 224-impression/0-click page-family diagnostic subtotal in a 2026-11-25 cached 90-day GSC report. Verify current HTTP/canonical/snippet and current GSC before changing copy; do not infer CTR lift from deployment.
-- [#58](https://github.com/yqh-core/dev-tools/issues/58) / [#59](https://github.com/yqh-core/dev-tools/issues/59): the 411 excluded-URL total is from a 2026-11-21 snapshot, not 411 defects. Of 411, URL-level details remain absent for 124 rows in the recorded drilldown. Obtain the missing exports and classify URLs before changing canonical/noindex/redirect behavior. Do not optimize toward zero excluded URLs or request bulk indexing.
+- [Governance issue #26](https://github.com/yqh-core/digdevbox-design-system/issues/26) owns C18 / BASE-01 evidence recovery/reconstruction and independent adjudication. The historical scripts are not in the reviewed GitHub tree, run artifacts or Library search result; owner-side backup recovery is still unknown. The historical consumer gate is pinned to `digttsreader@58a0023b0830c5525b1771cdef72831dbf436930` (`scripts/check-dd-tokens.mjs` blob `1dadf9de8cf4476fc0e5e21dc6a6bdc3d0dcc05b`). A full-source baseline must explicitly use valid `--src` and `--dest`; do not confuse this gate with `audit-selfcheck --enforce` or upstream `sync-design-tokens.mjs`.
+- [Governance issue #25](https://github.com/yqh-core/digdevbox-design-system/issues/25) separately owns audit-gate trigger/concurrency remediation. A read-only query on 2026-11-30 returned 218 queued runs repo-wide; governance PR #24 still had 10 queued runs across five SHAs. This is a dated queue snapshot, not proof of recovery.
+- The workflow currently triggers for all branch pushes and all PRs, with no concurrency group; four real jobs share the same self-hosted Windows/X64/`design-system-ci` labels. Preserve all jobs, C18, confirmed ledger, `unknownDisposition=block`, three-ring proof and release dependency. No mass-cancel, threshold relaxation, forced FALSE_POSITIVE or billing/runner change.
+- Main audit-gate run #2630 had three preliminary jobs PASS, `enforce-gate` exit 1 for one confirmed C18 blocker, and `release` SKIPPED. The PR #24 dual-tree evidence says it did not introduce that baseline finding; it does not make mainline enforcement green.
 
-### P2 — commercial readiness with owner-side evidence
+**Sequence:** first resolve/reconstruct and independently adjudicate C18; then make the isolated scheduler PR for main-only push + pull_request checks + per-PR stale-run concurrency, retaining main history. Queue improvement alone does not resolve C18.
 
-- [#196](https://github.com/yqh-core/dev-tools/issues/196): AdSense reports returning no rows is not proof of no earnings or approval state. Owner-side current Sites and Policy Center evidence is required. Do not claim readiness or request review from empty reports alone.
-- [#57](https://github.com/yqh-core/dev-tools/issues/57): the historic commercial-overhaul PR #1 is closed and unmerged; its 2026-11-21 comparison said 4 commits ahead / 52 behind and mergeable=false. Do not merge or restore the old branch as-is. Reconcile only the still-useful changes against current main with current build, crawl and browser checks.
+### P0 — design-token governance and zero-step diagnostics remain read-only
 
-## 4. CI, workflow and PR-state integrity
+- [Governance issue #11](https://github.com/yqh-core/digdevbox-design-system/issues/11): main `dd-tokens.css` v1.1 vs control source v1.2 remains documented, but D-11 A-stage approval is still pending. Do NOT run `sync-design-tokens.mjs --apply`, manually copy tokens, change target mappings or overwrite site-specific shell CSS. Safe mass-sync is NOT APPROVED.
+- [Governance issue #12](https://github.com/yqh-core/digdevbox-design-system/issues/12): zero-step failures must be diagnosed per repository and exact run. No blind reruns, empty commits, runner-label changes, added runners or paid compute. Owner-side usage/billing evidence remains necessary; do not infer one global cause.
 
-At the reviewed `yqh-core/dev-tools` main SHA, `.github/workflows/` contains `ci.yml`, `e2e-tests.yml`, `gsc-redirect-audit.yml`, `mobile-nav-preview-check.yml`, `post-deploy-seo-smoke.yml`, `seo-production-crawl.yml` and `verify.yml`. It does **not** contain `audit-gate.yml`. This is expected: the governance gate lives in the separate `yqh-core/digdevbox-design-system` repository, not in the product-code repository.
+### P1 — product and portfolio work
 
-The relevant open governance PR is [`digdevbox-design-system#24`](https://github.com/yqh-core/digdevbox-design-system/pull/24), branch `docs/api-studio-release-evidence-20261129`, head `d337bc56027531cce5ed9f9eb7571d49f48aacd8`. This is the PR described in the uploaded note. It is distinct from the unrelated `yqh-core/dev-tools#24` SEO/CSP PR, which merged on 2026-11-19.
+- API Studio is the tenth independent product, `API Studio — by DigDevBox`, at `https://apistudio.digdevbox.com`; the old route remains a fallback. Guide 04 now documents manual old-origin export → independent-origin restore. PR #301's exact-head CI/Verify/Preview passed and merged, but the independent Production copy of the updated guide is UNKNOWN because post-merge/Pages Production evidence was not returned.
+- DigDevBox Main remains the main discovery/acquisition surface: keep quick API Debugger, a clear API Studio CTA and full tool directory. Promote only a small number of mature/high-utility tools using task reliability and truthful demos; preserve each brand's design language.
+- StreamPlay/IP Locator maintain/selective growth; Forge Notes supports content/discovery; ImageForge and DigTTSReader HOLD; Fangdai MAINTAIN ONLY; Geek Typing FROZEN. Do not add feature scope to held/frozen products.
+- Keep GSC/AdSense monitor-only while samples are too small; reopen only on concrete technical, policy or decision-driving evidence.
 
-### Governance audit-gate queue — refreshed 2026-11-30
+## 4. CI, workflow, PR and release-state integrity
 
-The latest GitHub Actions query returned **222 queued `audit-gate` workflow runs**, down from the 230-run snapshot measured on 2026-11-29. Governance PR #24 still has **10 queued runs** across five commit SHAs; its latest head `d337bc560275` still has separate `push` and `pull_request` runs. The count change is a queue snapshot, not proof that the scheduler has recovered.
+### Product repository (`yqh-core/dev-tools`)
 
-The current `.github/workflows/audit-gate.yml` listens to `push.branches: ['**']` **and** unfiltered `pull_request`, with no concurrency group. Four independent jobs (`unit-tests`, `gate-fixture-clean`, `selfcheck-selftest`, `enforce-gate`) target the same self-hosted Windows/X64/`design-system-ci` labels. A completed historical run shows runner ID 21 / `design-system-win11-x64-01` executing those jobs sequentially. This is trigger amplification plus constrained runner throughput, not evidence that the gate ran green. Runner-list permissions were unavailable, so this review does not assert the account has exactly one registered runner.
+- Current main SHA reviewed for this board: `d5f8497a0f9e0c468ea26503d8d4d821c5bd9f84`.
+- [PR #298](https://github.com/yqh-core/dev-tools/pull/298) merged at `073c4861b9e5421f5c7e0c4362572f3bd28be976`; exact-head CI #46280707624 and Verify #46280707617 SUCCESS.
+- [PR #299](https://github.com/yqh-core/dev-tools/pull/299) merged at `b3dc9627508d59a7b7ba4e7f696f28c12e3c6d93`; exact-head CI #46283062452 and Verify #46283062441 SUCCESS.
+- [PR #301](https://github.com/yqh-core/dev-tools/pull/301) merged at `d5f8497a0f9e0c468ea26503d8d4d821c5bd9f84`; exact-head CI #46283785032 (27 steps) and API Studio Verify #46283784988 (19 steps) SUCCESS; Cloudflare branch Preview succeeded for exact head `901e7eb9`. Issue #300 CLOSED. The merge SHA returned no post-merge workflow/status and the independent `apistudio` Production host could not be verified; post-merge/Production status is UNKNOWN, not PASS.
+- #214 was already closed by the owner before PR #301; it was not reopened. A handoff comment points to the new manual migration guide. #219 and #221 remain OPEN for legal and Relay acceptance.
 
-A main-branch run (`#2630`, SHA `f48bdeb4505a`) completed: the three preliminary checks passed, `enforce-gate` failed with exit 1, and `release` was skipped as configured. Its JSON reported 19 candidates, one confirmed blocker, and `unknownDisposition=block`. The confirmed baseline item is `C18 / BASE-01` in `审稿-批次二-技术方案-2026-10-10.md`; the 2026-10-12 adjudication (§C18) limits it to T4′ and T5 negative-test executions lacking a pre-load clean-baseline assertion. The adjudication explicitly excludes T1 and does not claim every T4′/T5 comparison is false. The dual-tree comparison for governance PR #24 reports the same baseline outcome on pristine `origin/main` and the PR branch, with no candidate pointing to a file changed by that PR. This supports “PR did not introduce the baseline finding”; it does **not** make the mainline gate green. UNKNOWN candidates remain blocked by policy.
+### Governance repository (`yqh-core/digdevbox-design-system`)
 
-**C18 evidence/remediation is now tracked separately in [governance issue #26](https://github.com/yqh-core/digdevbox-design-system/issues/26).** It requires recovery or explicitly labeled reconstruction of the historical Windows test scripts, clean-state exit 0 before payload, a targeted exit 1 after each payload, clean restoration exit 0, and independent adjudication. The historical finding and ledger must not be deleted or converted to FALSE_POSITIVE to force a green gate.
+- Governance PR #24 (`Docs/api studio release evidence 20261129`) remains OPEN; exact current branch head from its PR record is `d337bc56027531cce5ed9f9eb7571d49f48aacd8`; its branch still had 10 queued audit-gate runs in the latest inspected snapshot.
+- Read-only queued-run count: 218 (2026-11-30 snapshot). This is not a successful audit run and does not establish scheduler recovery.
+- Governance #25 = queue/concurrency remediation; #26 = C18 historical evidence recovery/reconstruction and independent adjudication. Both OPEN.
+- Governance #13 has a top-of-issue superseding owner decision for API Studio's independent tenth-product status and existing-zone subdomain; historical later paragraphs are retained for history only.
 
-Queue remediation remains a separate workflow-operations change in [governance issue #25](https://github.com/yqh-core/digdevbox-design-system/issues/25): deduplicate PR push/pull-request execution, add per-PR concurrency to supersede stale PR-head runs, preserve main history, and review runner capacity. Keep all four substantive checks, fail-closed semantics, confirmed ledger, UNKNOWN blocking and release dependency unchanged. **Sequencing: resolve/independently adjudicate C18 first; then land the scheduler improvement.** Scheduling throughput alone does not resolve the enforce blocker.
+### General release discipline
 
-The product-repository CI/Verify/SEO checks are independent of the governance audit gate. Do not substitute one repository's green checks for the other's enforcement state.
-
-The product documentation reconciliation [dev-tools PR #298](https://github.com/yqh-core/dev-tools/pull/298) is now **MERGED** at `073c4861b9e5421f5c7e0c4362572f3bd28be976`. Exact PR-head CI [#46280707624](https://github.com/yqh-core/dev-tools/actions/runs/46280707624) and Verify [#46280707617](https://github.com/yqh-core/dev-tools/actions/runs/46280707617) both completed SUCCESS; its Cloudflare branch Preview succeeded. The merge was documentation-only. GitHub returned no post-merge workflow run for the merge SHA, so post-merge checks are UNKNOWN rather than assumed green.
+Product CI/Verify, governance `audit-gate`, Cloudflare branch Preview, Pages production deploy, browser task acceptance and post-merge runs are different evidence classes. A zero-step failure is UNKNOWN; a Preview is not Production; a merged PR is not automatically Production Verified. Keep every status tied to exact commit/run/deployment IDs.
 
 ## 5. Status vocabulary
 
