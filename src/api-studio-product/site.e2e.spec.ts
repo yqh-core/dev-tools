@@ -36,6 +36,58 @@ test('product homepage explains the task and shows one primary workspace action'
   await page.screenshot({ path: testInfo.outputPath('homepage-desktop-first-fold.png') });
 });
 
+test('guided homepage walkthrough supports controlled playback and manual navigation', async ({ browser }, testInfo) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    reducedMotion: 'reduce',
+  });
+  const page = await context.newPage();
+  const relayRequests: string[] = [];
+  page.on('request', (request) => {
+    if (new URL(request.url()).pathname === '/api/apiproxy') {
+      relayRequests.push(request.url());
+    }
+  });
+  await page.goto('/');
+
+  const steps = page.locator('.guided-demo-step');
+  const play = page.getByTestId('guided-demo-play');
+  const progress = page.getByRole('progressbar', { name: 'Walkthrough progress' });
+  await expect(steps).toHaveCount(4);
+  await expect(play).toHaveAttribute('aria-pressed', 'false');
+  await expect(progress).toHaveAttribute('aria-valuenow', '1');
+
+  await steps.nth(2).click();
+  await expect(progress).toHaveAttribute('aria-valuenow', '3');
+  await play.click();
+  await expect(play).toHaveAttribute('aria-pressed', 'true');
+  await expect(play).toContainText('Pause walkthrough');
+  await page.waitForTimeout(3300);
+  await expect(steps.nth(3)).toHaveAttribute('aria-pressed', 'true');
+  await expect(play).toHaveAttribute('aria-pressed', 'false');
+  await expect(progress).toHaveAttribute('aria-valuenow', '4');
+
+  await steps.nth(0).click();
+  await expect(progress).toHaveAttribute('aria-valuenow', '1');
+  await play.click();
+  await expect(play).toHaveAttribute('aria-pressed', 'true');
+  await play.click();
+  await expect(play).toHaveAttribute('aria-pressed', 'false');
+  await expect(steps.nth(0)).toHaveAttribute('aria-pressed', 'true');
+
+  await play.click();
+  await page.waitForTimeout(3300);
+  await expect(steps.nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await expect(play).toHaveAttribute('aria-pressed', 'true');
+  await steps.nth(2).click();
+  await expect(play).toHaveAttribute('aria-pressed', 'false');
+  await expect(progress).toHaveAttribute('aria-valuenow', '3');
+  await expect(page.getByText('FIXTURE DATA · NOT EXECUTED')).toBeVisible();
+  expect(relayRequests).toEqual([]);
+
+  await page.screenshot({ path: testInfo.outputPath('homepage-guided-demo-playback-mobile.png'), fullPage: true });
+  await context.close();
+});
 test('homepage remains usable at 390px without horizontal overflow', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
