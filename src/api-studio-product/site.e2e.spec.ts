@@ -36,6 +36,117 @@ test('product homepage explains the task and shows one primary workspace action'
   await page.screenshot({ path: testInfo.outputPath('homepage-desktop-first-fold.png') });
 });
 
+test('guided homepage walkthrough supports controlled playback and manual navigation', async ({ browser }, testInfo) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    reducedMotion: 'reduce',
+  });
+  const page = await context.newPage();
+  const relayRequests: string[] = [];
+  page.on('request', (request) => {
+    if (new URL(request.url()).pathname === '/api/apiproxy') {
+      relayRequests.push(request.url());
+    }
+  });
+  await page.goto('/');
+
+  const steps = page.locator('.guided-demo-step');
+  const play = page.getByTestId('guided-demo-play');
+  const progress = page.getByRole('progressbar', { name: 'Walkthrough progress' });
+  await expect(steps).toHaveCount(4);
+  await expect(play).toHaveAttribute('aria-pressed', 'false');
+  await expect(progress).toHaveAttribute('aria-valuenow', '1');
+
+  await steps.nth(2).click();
+  await expect(progress).toHaveAttribute('aria-valuenow', '3');
+  await play.click();
+  await expect(play).toHaveAttribute('aria-pressed', 'true');
+  await expect(play).toContainText('Pause walkthrough');
+  await page.waitForTimeout(3700);
+  await expect(steps.nth(3)).toHaveAttribute('aria-pressed', 'true');
+  await expect(play).toHaveAttribute('aria-pressed', 'false');
+  await expect(progress).toHaveAttribute('aria-valuenow', '4');
+
+  await steps.nth(0).click();
+  await expect(progress).toHaveAttribute('aria-valuenow', '1');
+  await play.click();
+  await expect(play).toHaveAttribute('aria-pressed', 'true');
+  await play.click();
+  await expect(play).toHaveAttribute('aria-pressed', 'false');
+  await expect(steps.nth(0)).toHaveAttribute('aria-pressed', 'true');
+
+  await play.click();
+  await page.waitForTimeout(3700);
+  await expect(steps.nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await expect(play).toHaveAttribute('aria-pressed', 'true');
+  await steps.nth(2).click();
+  await expect(play).toHaveAttribute('aria-pressed', 'false');
+  await expect(progress).toHaveAttribute('aria-valuenow', '3');
+  await expect(page.getByText('FIXTURE DATA · NOT EXECUTED')).toBeVisible();
+
+  await play.click();
+  await expect(play).toHaveAttribute('aria-pressed', 'true');
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await expect(play).toHaveAttribute('aria-pressed', 'false');
+  expect(relayRequests).toEqual([]);
+
+  await page.screenshot({ path: testInfo.outputPath('homepage-guided-demo-playback-mobile.png'), fullPage: true });
+  await context.close();
+});
+test('guided demo playback controls fit mobile and desktop viewports', async ({ browser }, testInfo) => {
+  for (const viewport of [
+    { name: 'mobile-320', width: 320, height: 844 },
+    { name: 'mobile-360', width: 360, height: 800 },
+    { name: 'mobile-390', width: 390, height: 844 },
+    { name: 'desktop-1440', width: 1440, height: 900 },
+  ]) {
+    const context = await browser.newContext({
+      viewport: { width: viewport.width, height: viewport.height },
+      reducedMotion: 'reduce',
+    });
+    const page = await context.newPage();
+    await page.goto('/');
+    const play = page.getByTestId('guided-demo-play');
+    await expect(play).toBeVisible();
+    await expect(play).toHaveAttribute('aria-pressed', 'false');
+    const geometry = await page.evaluate(() => {
+      const panel = document.querySelector('.guided-demo-panel')?.getBoundingClientRect();
+      const controls = document.querySelector('.guided-demo-controls')?.getBoundingClientRect();
+      const button = document.querySelector('[data-test-id="guided-demo-play"]')?.getBoundingClientRect();
+      const progress = document.querySelector('.guided-demo-progress')?.getBoundingClientRect();
+      const label = document.querySelector('.guided-demo-progress-label')?.getBoundingClientRect();
+      return {
+        viewportWidth: document.documentElement.clientWidth,
+        documentWidth: document.documentElement.scrollWidth,
+        panelLeft: panel?.left ?? 0,
+        panelRight: panel?.right ?? 0,
+        controlsLeft: controls?.left ?? 0,
+        controlsRight: controls?.right ?? 0,
+        buttonLeft: button?.left ?? 0,
+        buttonRight: button?.right ?? 0,
+        buttonHeight: button?.height ?? 0,
+        progressRight: progress?.right ?? 0,
+        labelRight: label?.right ?? 0,
+      };
+    });
+    expect(geometry.documentWidth).toBeLessThanOrEqual(geometry.viewportWidth);
+    expect(geometry.controlsLeft).toBeGreaterThanOrEqual(geometry.panelLeft);
+    expect(geometry.controlsRight).toBeLessThanOrEqual(geometry.panelRight);
+    expect(geometry.buttonLeft).toBeGreaterThanOrEqual(geometry.controlsLeft);
+    expect(geometry.buttonRight).toBeLessThanOrEqual(geometry.controlsRight);
+    expect(geometry.buttonHeight).toBeGreaterThanOrEqual(44);
+    expect(geometry.progressRight).toBeLessThanOrEqual(geometry.controlsRight);
+    expect(geometry.labelRight).toBeLessThanOrEqual(geometry.controlsRight);
+    await page.screenshot({
+      path: testInfo.outputPath(`guided-demo-controls-${viewport.name}.png`),
+      fullPage: true,
+    });
+    await context.close();
+  }
+});
 test('homepage remains usable at 390px without horizontal overflow', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');

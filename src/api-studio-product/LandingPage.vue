@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 
 const workflows = [
   {
@@ -50,7 +50,55 @@ const demoSteps = [
 ];
 
 const activeDemoStep = ref(0);
+const isDemoPlaying = ref(false);
+let demoTimer: ReturnType<typeof setInterval> | undefined;
+
 const currentDemoStep = computed(() => demoSteps[activeDemoStep.value] ?? demoSteps[0]);
+function stopDemoPlayback(): void {
+  isDemoPlaying.value = false;
+  if (demoTimer) {
+    clearInterval(demoTimer);
+    demoTimer = undefined;
+  }
+}
+function advanceDemoStep(): void {
+  if (activeDemoStep.value >= demoSteps.length - 1) {
+    stopDemoPlayback();
+    return;
+  }
+  activeDemoStep.value += 1;
+  if (activeDemoStep.value >= demoSteps.length - 1) {
+    stopDemoPlayback();
+  }
+}
+function toggleDemoPlayback(): void {
+  if (isDemoPlaying.value) {
+    stopDemoPlayback();
+    return;
+  }
+  if (activeDemoStep.value >= demoSteps.length - 1) {
+    activeDemoStep.value = 0;
+  }
+  isDemoPlaying.value = true;
+  demoTimer = setInterval(advanceDemoStep, 3200);
+}
+function selectDemoStep(index: number): void {
+  stopDemoPlayback();
+  activeDemoStep.value = index;
+}
+function pauseDemoWhenHidden(): void {
+  if (document.hidden) {
+    stopDemoPlayback();
+  }
+};
+
+onMounted(() => {
+  document.addEventListener('visibilitychange', pauseDemoWhenHidden);
+});
+onBeforeUnmount(() => {
+  stopDemoPlayback();
+  document.removeEventListener('visibilitychange', pauseDemoWhenHidden);
+});
 </script>
 
 <template>
@@ -139,6 +187,30 @@ const currentDemoStep = computed(() => demoSteps[activeDemoStep.value] ?? demoSt
           <p>Choose a step to see how a simple API check grows into a repeatable workflow. This walkthrough is illustrative; it does not send a request.</p>
         </div>
         <div class="guided-demo-panel">
+          <div class="guided-demo-controls">
+            <button
+              class="guided-demo-play"
+              type="button"
+              data-test-id="guided-demo-play"
+              :aria-pressed="isDemoPlaying"
+              @click="toggleDemoPlayback"
+            >
+              <span aria-hidden="true">{{ isDemoPlaying ? 'Ⅱ' : '▶' }}</span>
+              {{ isDemoPlaying ? 'Pause walkthrough' : 'Play walkthrough' }}
+            </button>
+            <div
+              class="guided-demo-progress"
+              role="progressbar"
+              aria-label="Walkthrough progress"
+              :aria-valuemin="1"
+              :aria-valuemax="demoSteps.length"
+              :aria-valuenow="activeDemoStep + 1"
+              :aria-valuetext="`Step ${activeDemoStep + 1} of ${demoSteps.length}`"
+            >
+              <span :style="{ width: `${((activeDemoStep + 1) / demoSteps.length) * 100}%` }"/>
+            </div>
+            <span class="guided-demo-progress-label">STEP {{ currentDemoStep.number }} / 04</span>
+          </div>
           <div class="guided-demo-steps" role="group" aria-label="Guided demo steps">
             <button
               v-for="(item, index) in demoSteps"
@@ -147,13 +219,13 @@ const currentDemoStep = computed(() => demoSteps[activeDemoStep.value] ?? demoSt
               type="button"
               :aria-pressed="activeDemoStep === index"
               aria-controls="guided-demo-detail guided-demo-preview"
-              @click="activeDemoStep = index"
+              @click="selectDemoStep(index)"
             >
               <span class="guided-demo-index">{{ item.number }}</span>
               <span class="guided-demo-label">{{ item.label }}</span>
             </button>
           </div>
-          <div id="guided-demo-detail" class="guided-demo-detail" aria-live="polite" aria-atomic="true">
+          <div id="guided-demo-detail" class="guided-demo-detail" :aria-live="isDemoPlaying ? 'off' : 'polite'" aria-atomic="true">
             <div class="guided-demo-detail-meta">
               <span>STEP {{ currentDemoStep.number }}</span>
               <span>ILLUSTRATIVE · NO LIVE REQUEST</span>
@@ -163,7 +235,7 @@ const currentDemoStep = computed(() => demoSteps[activeDemoStep.value] ?? demoSt
             <a class="guided-demo-link" href="/app/">Open the real workspace <span aria-hidden="true">→</span></a>
           </div>
 
-          <div id="guided-demo-preview" class="guided-demo-preview" data-test-id="guided-demo-preview" aria-live="polite" aria-atomic="false">
+          <div id="guided-demo-preview" class="guided-demo-preview" data-test-id="guided-demo-preview" :aria-live="isDemoPlaying ? 'off' : 'polite'" aria-atomic="false">
             <div class="guided-demo-preview-bar">
               <div class="guided-demo-preview-context">
                 <span class="guided-demo-preview-mark" aria-hidden="true">⌁</span>
