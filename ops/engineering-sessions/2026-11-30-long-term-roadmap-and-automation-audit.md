@@ -62,7 +62,33 @@ Product implication: preserve a focused no-account browser workflow. Keep safe l
 - The historical design-system log `ops/automation-runs/2026-11-23-weekly-seo-growth-review-failure.md` documents run `ade0917c-4d2c-832a-a089-299479899fc3` as failed with the same generic scheduler message and no crawl/GSC/GA4 outputs, URLs or artifacts. No SEO analysis can be claimed for that run.
 - The GitHub Actions `seo-production-crawl.yml` workflow is separate technical release automation; it must not be described as a successful Weekly SEO Growth Review.
 
-## 5. Automation prompt updates completed
+## 5. Older scheduled-task history recovered from the historical automation register
+
+The older entries below explain why current task cards must not be used to erase prior work. They are historical IDs/results, not evidence that those tasks are currently enabled.
+
+### Weekday Site & Tool Test → Weekday Product UX QA
+
+- Prior title: `Weekday Site & Tool Test`; same continuing ID `6b07931b2678819186ee54c912d627ba` (now titled Weekday Product UX QA).
+- Actual older run: `3831f5e8-8a18-8323-8697-d84c8e89ed33`, 2026-11-26 21:17:42–21:26:00 UTC. It tested the API Studio single-request flow on PR #215 exact head `5f06924`.
+- Reported 1,363/1,363 unit tests, typecheck, build, 132/132 Chromium E2E, Verify/Build and exact-head Pages Preview success. This was **Preview**, not Production; the browser request was intercepted/mocked, not a live external relay request.
+- The useful finding was that password inputs masked visible values, but request-header values remained in origin-scoped browser `localStorage`; masking is not encryption. Current public Guide 04 / Guide 05 accurately state that workspace storage is not encrypted at rest and same-browser-profile users may inspect it. Do not claim encryption or absolute browser-profile isolation.
+- Detailed original report: `ops/automation-runs/2026-11-26-api-studio-single-request-e2e.md` in the governance repo.
+
+### Daily Product UX Execution → API Studio Product Execution
+
+- Prior title: `Daily Product UX Execution`; same continuing ID `6b07931a698c8191a5a948c912d627ba` (now API Studio Product Execution).
+- Matching completed historical run/result: `dc61c254-6270-8332-a315-da77675202f1`, 2026-11-26 14:15:05–14:25:23 UTC.
+- Its actual content was a DigImg PR #41 security/CI/competitor audit—not an API Studio feature implementation. It left PR #41 open and did not execute PR-controlled code on the unsafe Windows Runner. Delivery/notification was UNKNOWN. Do not count the output as Studio work.
+- The next Nov 27 run `41bb4e78-aabc-8324-bc7e-71e431dbbc0f` failed; its surfaced `latest_result.run_id` still pointed to the earlier `dc61...` result. A mismatched old result is not the outcome of the failed run.
+
+### Earlier legacy automations no longer surfaced by the current scheduler
+
+The 2026-11-29 historical register lists these former task identities as absent from the live peek. The current 2026-11-30 live peek returns only the two current tasks documented in §4; absence does not prove deletion.
+- `DigDevBox 产品增长与研发`, ID `6b003542d89c8191821124b3db25c2a1`: last known completion 2026-11-24; CSP script-hash inventory was prepared, but Production CSP was not changed. It was operationally superseded by the newer Product Execution task.
+- `工作日工具实测与内容包`, ID `6afb0e87fd0c81918c328b06fa4353cd`: last known completion 2026-11-25; DigImg homepage source-contract tests 13/13, but no actual browser/ZIP/mobile/Network acceptance. Earlier runs included IP Locator derived tests and a StreamPlay manifest audit. It was operationally superseded by the newer Weekday UX QA task.
+- `Weekly SEO Growth Review`, former ID `6affb09dc9048191bd65fe0f50817158`: 2026-11-23 attempt failed with generic scheduler error; no crawl/GSC/GA4 report, artifact or diagnostic. Not present in current live task list. Do not revive or duplicate it without a new explicit request.
+
+## 6. Automation prompt updates completed
 
 On 2026-11-30 the saved prompts for the two live automations were updated with a new authoritative override:
 - Product Execution updated successfully; same ID, enabled state, daily schedule and `America/Chicago` timezone confirmed by the update result.
@@ -70,7 +96,7 @@ On 2026-11-30 the saved prompts for the two live automations were updated with a
 - New instructions correct the API Studio Production status, #221 residual gate, Main featured group hierarchy, DigImg Runner hold, product-level investment restrictions, competitor findings, automation run/result reconciliation and GitHub long-term memory contract.
 - No manual runs were triggered; no schedule/timezone/ID/enabled-state changes; no replacement/duplicate automation was created.
 
-## 6. GitHub memory and governance synchronization status
+## 7. GitHub memory and governance synchronization status
 
 - PR #302 merged at `b540ebbfb7368026a50e3d4cceb8a57d87b4d4cd`. Its exact-head CI #46285204779 and Verify #46285204766 were terminal SUCCESS.
 - Main merge-SHA Verify #46286409985 was SUCCESS at this checkpoint. Main merge-SHA CI #46286409998 was still IN_PROGRESS; post-deploy SEO smoke #46286793569 and production crawl #46286793497 were also IN_PROGRESS. Do not report all merge-SHA gates complete until re-polled.
@@ -78,6 +104,6 @@ On 2026-11-30 the saved prompts for the two live automations were updated with a
 - The governance repo's `README.md`, `START_HERE.md`, `ops/AUTOMATION_REGISTER.md` and issue #13 have old claims that are superseded by current dev-tools/#214/#221 source-of-truth. Its audit gate is blocked by C18/#25. No direct push or bypass was made. This run's product-repo memory update does not imply the governance entrypoints are already reconciled.
 - PR #302's 2026-11-30 board/log remains on main; this roadmap and audit record add the longer-term plan and task run inventory.
 
-## 7. One next action
+## 8. One next action
 
 Continue the API Studio task-based product evaluation under #303 while #221 account capacity/evidence is gathered; keep Main `coderkit` in local Relay mode. DigImg PR #41 remains frozen before branch write/dispatch until owner confirms Runner audit items A–D. Re-poll the merge-SHA main CI and post-deploy crawl/smoke runs before marking the post-#302 release checkpoint complete.
