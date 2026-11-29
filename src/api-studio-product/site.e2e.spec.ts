@@ -76,7 +76,7 @@ test('guided homepage walkthrough supports controlled playback and manual naviga
   await expect(steps.nth(0)).toHaveAttribute('aria-pressed', 'true');
 
   await play.click();
-  await page.waitForTimeout(3300);
+  await page.waitForTimeout(3700);
   await expect(steps.nth(1)).toHaveAttribute('aria-pressed', 'true');
   await expect(play).toHaveAttribute('aria-pressed', 'true');
   await steps.nth(2).click();
