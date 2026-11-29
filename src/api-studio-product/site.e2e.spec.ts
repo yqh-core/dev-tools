@@ -62,7 +62,7 @@ test('guided homepage walkthrough supports controlled playback and manual naviga
   await play.click();
   await expect(play).toHaveAttribute('aria-pressed', 'true');
   await expect(play).toContainText('Pause walkthrough');
-  await page.waitForTimeout(3300);
+  await page.waitForTimeout(3700);
   await expect(steps.nth(3)).toHaveAttribute('aria-pressed', 'true');
   await expect(play).toHaveAttribute('aria-pressed', 'false');
   await expect(progress).toHaveAttribute('aria-valuenow', '4');
@@ -83,6 +83,14 @@ test('guided homepage walkthrough supports controlled playback and manual naviga
   await expect(play).toHaveAttribute('aria-pressed', 'false');
   await expect(progress).toHaveAttribute('aria-valuenow', '3');
   await expect(page.getByText('FIXTURE DATA · NOT EXECUTED')).toBeVisible();
+
+  await play.click();
+  await expect(play).toHaveAttribute('aria-pressed', 'true');
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await expect(play).toHaveAttribute('aria-pressed', 'false');
   expect(relayRequests).toEqual([]);
 
   await page.screenshot({ path: testInfo.outputPath('homepage-guided-demo-playback-mobile.png'), fullPage: true });
