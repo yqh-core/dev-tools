@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { decodeLink } from '../json-workspace/workspace-link';
-import { buildProxyPayload, isRequestAuthConfig, redactAuthQueryUrl, redactAuthSensitiveText, responseToWorkspaceLink, sanitizeForShare, substituteVars } from './engine';
+import { buildProxyPayload, inspectRequestReadiness, isRequestAuthConfig, redactAuthQueryUrl, redactAuthSensitiveText, responseToWorkspaceLink, sanitizeForShare, substituteVars } from './engine';
 
 describe('substituteVars', () => {
   it('replaces known variables and lists missing ones', () => {
@@ -262,5 +262,83 @@ describe('response → WS-2 handoff', () => {
 
   it('returns null over the 8KB limit instead of truncating (negative control)', () => {
     expect(responseToWorkspaceLink('x'.repeat(9000), 'https://digdevbox.com')).toBeNull();
+  });
+});
+
+
+describe('inspectRequestReadiness (local-only and payload-free)', () => {
+  it('reports a blank URL without treating upstream response status as a setup issue', () => {
+    expect(inspectRequestReadiness({
+      method: 'GET', url: '   ', headers: [], body: '',
+    }, {})).toEqual({
+      needsAttention: true,
+      reasonCodes: ['blank-url'],
+      missingVariables: [],
+    });
+  });
+
+  it('collects unresolved URL, header, body and auth variable names once', () => {
+    expect(inspectRequestReadiness({
+      method: 'POST',
+      url: 'https://{{host}}/users/{{userId}}',
+      headers: [{ name: 'Authorization', value: 'Bearer {{token}}' }, { name: 'X-Region', value: '{{region}}' }],
+      body: '{"owner":"{{userId}}"}',
+      auth: { type: 'api-key-query', key: '{{keyName}}', value: '{{keyValue}}' },
+    }, { host: 'api.example.test' })).toEqual({
+      needsAttention: true,
+      reasonCodes: ['missing-variables'],
+      missingVariables: ['userId', 'token', 'region', 'keyName', 'keyValue'],
+    });
+  });
+
+  it('marks empty auth configuration as incomplete and malformed auth as invalid', () => {
+    const incomplete = inspectRequestReadiness({
+      method: 'GET', url: 'https://api.example.test', headers: [], body: '',
+      auth: { type: 'bearer', token: '' },
+    }, {});
+    expect(incomplete.reasonCodes).toEqual(['auth-incomplete']);
+
+    const invalid = inspectRequestReadiness({
+      method: 'GET', url: 'https://api.example.test', headers: [], body: '',
+      auth: { type: 'api-key-header', key: 'Bad Header Name', value: 'private-key-value' },
+    }, {});
+    expect(invalid.reasonCodes).toEqual(['auth-invalid']);
+  });
+
+  it('reports manual Authorization and API-key query collisions without choosing a resolution', () => {
+    const header = inspectRequestReadiness({
+      method: 'GET', url: 'https://api.example.test', headers: [{ name: 'authorization', value: 'manual-secret' }], body: '',
+      auth: { type: 'bearer', token: 'generated-secret' },
+    }, {});
+    expect(header.reasonCodes).toEqual(['auth-collision']);
+
+    const query = inspectRequestReadiness({
+      method: 'GET', url: 'https://api.example.test?client_key=manual', headers: [], body: '',
+      auth: { type: 'api-key-query', key: 'client_key', value: 'generated-secret' },
+    }, {});
+    expect(query.reasonCodes).toEqual(['auth-collision']);
+  });
+
+  it('returns only safe reason metadata and never resolved credentials or a proxy payload', () => {
+    const result = inspectRequestReadiness({
+      method: 'POST',
+      url: 'https://api.example.test/{{path}}',
+      headers: [{ name: 'X-Client-Key', value: '{{headerSecret}}' }],
+      body: '{"password":"{{bodySecret}}"}',
+      auth: { type: 'bearer', token: '{{apiSecret}}' },
+    }, {
+      path: 'users',
+      headerSecret: 'resolved-header-secret',
+      bodySecret: 'resolved-body-secret',
+      apiSecret: 'resolved-api-secret',
+    });
+    const serialized = JSON.stringify(result);
+    expect(Object.keys(result).sort()).toEqual(['missingVariables', 'needsAttention', 'reasonCodes']);
+    expect(result.missingVariables).toEqual([]);
+    expect(serialized).not.toContain('resolved-header-secret');
+    expect(serialized).not.toContain('resolved-body-secret');
+    expect(serialized).not.toContain('resolved-api-secret');
+    expect(serialized).not.toContain('payload');
+    expect(serialized).not.toContain('{"password"');
   });
 });
