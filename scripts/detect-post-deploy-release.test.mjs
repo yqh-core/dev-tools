@@ -57,7 +57,8 @@ describe('post-deploy release source detection', () => {
   it('does wait for build scripts and locale/product source changes', async () => {
     for (const path of [
       'scripts/build-main-or-api-studio.mjs',
-      'scripts/build-dd-tokens.mjs',
+      'scripts/build-seo.mjs',
+      'scripts/build-main-or-api-studio.mjs',
       'scripts/build-dd-tokens.mjs',
       'locales/zh.yml',
       'src/App.vue',
