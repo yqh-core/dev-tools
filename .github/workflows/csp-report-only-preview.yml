@@ -58,7 +58,7 @@ jobs:
           exit 1
 
       - name: Install Chromium and runtime dependencies
-        run: pnpm exec playwright install --with-deps chromium
+        run: pnpm exec playwright install chromium
 
       - name: Observe CSP violations and prove core flows remain usable
         run: >-
