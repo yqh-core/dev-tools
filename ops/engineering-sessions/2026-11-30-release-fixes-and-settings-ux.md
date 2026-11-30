@@ -39,3 +39,24 @@ Two enabled automations only: Product Execution last result generic failure/no d
 3. Complete PR #351 CI/Verify/Preview, inspect screenshots, then merge and run exact API Studio host smoke.
 4. Close #340 only when both Main privacy and API Studio environment/settings acceptance are verified.
 5. Continue next site from ten-site matrix; keep all HOLD/FROZEN/owner-side gates intact.
+
+## API Studio settings and privacy entry follow-up — 2026-11-30
+- PR #353 / Issue #340 adds the first in-workbench Settings disclosure: keyboard-accessible Light/Dark choices persist under the existing `api-studio:theme` key; a direct Data & privacy link opens the existing guide.
+- Dedicated four-viewport acceptance covers 320/360/390/1440, 44px trigger, actual disclosure bounds, Enter/Space behavior, persisted theme, privacy guide content and zero Relay requests.
+- The first exact-head runs revealed a real 320px panel overflow despite no document horizontal scroll. The measured failure was `panelBounds.x = -18` / `-20`, not a speculative visual concern. The correction makes panel box sizing explicit and narrows the mobile popup to keep its full border/padding box inside the viewport.
+- Latest head at this handoff: `d6777a9a5fdefda89202aa136a778ff19878de54`. Exact CI #46414067706, Verify/Build #46414067729 and Pages `apistudio` #141832117565 were in progress at the 20:02 checkpoint. Do not mark PR #353 tested/merged/Production until those exact gates and post-merge smoke are complete.
+- Reusable rule: popup geometry assertions must test the rendered box, not only document scroll width; fixed workbench changes must also preserve the first-request area and its vertical bounds.
+
+
+## Exact-head settings acceptance update — 2026-11-30 20:06 Asia/Tokyo
+- Current PR #353 head `d6777a9`: API Studio Verify/Build #46414067729 is SUCCESS (36/36 Chromium; 58 output-contract checks). Screenshots #15374459604 were manually reviewed at 320/360/390/1440; the fixed popup stays within the viewport.
+- The previous -20px 320px failure was corrected by explicit border-box sizing plus a narrower mobile width. Preserve geometry tests.
+- Broad CI #46414067706 and `apistudio` Pages Preview #141832117565 were still running. No merge/Production claim until terminal success and post-merge smoke.
+
+
+## Merge-SHA / Production verification checkpoint — 2026-11-30 20:16 Asia/Tokyo
+- PR #353 merged as `ea207eb675ac4145be071379a5f5d0936708db1b`.
+- Exact feature-head evidence: CI #46414067706 PASS (28/28), API Studio Verify/Build #46414067729 PASS (58 output-contract checks, 36/36 Chromium), and both Pages Previews PASS. Settings screenshots artifact #15374459604 manually reviewed at 320/360/390/1440.
+- Merge-SHA Verify #46415410992 PASS (19/19). Merge-SHA generic CI #46415411025 and exact `Cloudflare Pages: apistudio` deployment were still pending at this checkpoint.
+- Post-merge Production smoke #46416073732 is explicitly waiting for the exact `ea207eb` Pages deploy. Do not close #340 or report Production until the custom host marker checks and Production Playwright complete successfully.
+- Portfolio visual method now records bot.abacus.ai as the user's preferred palette/typography coordination benchmark, while preserving each site's own art direction and information architecture.

@@ -1,25 +1,29 @@
-## Latest ten-product state — 2026-11-30 11:40 UTC
+## Latest ten-product state — 2026-11-30 20:16 Asia/Tokyo
 
-| Product | Current evidence-backed state | Next scoped action |
+| Product | Current state | Next scoped action |
 |---|---|---|
-| DigDevBox Main | HEAD `7b17f76` includes PR #351; merge-SHA CI/Verify and Pages `apistudio` deployment are running | Complete release proof; then focus tool usability, first-use paths and featured-tool curation |
-| API Studio (tenth product) | PR #351 merged; feature CI pass, Verify 36/36, both Pages Previews pass; actual post-merge Production smoke pending | Verify custom-host Production, then finish #340 settings/privacy audit and #303 P2 work |
-| Forge Notes | Editorial support | Publish original, tested task-completing technical guides |
+| DigDevBox Main | Main `ea207eb`; PR #353 merged; Verify 19/19 PASS | Finish exact merge CI/deploy smoke; then preserve accepted task-first homepage and fix only proven issues |
+| API Studio (tenth product) | Independent host; #351 Environment Manage production verified; #353 Settings/Privacy merged; feature tests and preview pass; merge-SHA CI/Pages/Production smoke pending | Complete exact post-merge CI + custom-host Production smoke, then #303 P2 |
+| Forge Notes | Editorial support | Publish original, reproducible guides tied to real product tasks |
 | DigImg | Tier A, owner-gated | Windows Runner security audit A–D; no bypass |
-| StreamPlay | Selective maintenance | Fix reproducible playback/device/reliability problems |
-| IP Locator | Selective maintenance | Fix reproducible issues; preserve precision/provenance |
-| ImageForge / Draw | HOLD | Critical security/availability fixes only unless priority reset |
-| DigTTSReader | HOLD | Critical reliability fixes only unless priority reset |
-| Fangdai | MAINTAIN ONLY | Preserve local assumptions and professional terminology |
+| StreamPlay | Selective maintenance | Reproducible playback/device/reliability fixes |
+| IP Locator | Selective maintenance | Reproduced issues; maintain precision/provenance |
+| ImageForge / Draw | HOLD | Critical security/availability only unless priority reset |
+| DigTTSReader | HOLD | Critical reliability only unless priority reset |
+| Fangdai | MAINTAIN ONLY | Keep local assumptions and professional terminology |
 | Geek Typing | FROZEN | Critical security/availability/compatibility only |
 
-### Shared portfolio rules
-- Ten products share research, UX writing, accessibility and release methods—not a shared brand skin.
-- Main keeps its task-led hero, five categories, API Studio flagship, API Debugger one-request path and complete `/tools` catalogue. No duplicate Popular grid.
-- API Studio keeps its independent visual identity: neutral/violet product marketing surface and dense dark-capable workbench. Its one-row compact mobile environment bar is screenshot-verified at 320/360/390/1440 on the feature Preview; Production verification follows the merge.
-- Every tool explanation identifies task, accepted input, action, output and material limits. Tutorials use current UI labels, realistic reproducible examples and precise terms.
-- Low-sample GSC/GA4/AdSense remains monitor-only; technical crawl/build/browser/production checks are QA, not growth outcomes.
+### Shared quality and visual rules
+- Ten products share research, UX writing, accessibility and release acceptance, not one forced brand template.
+- bot.abacus.ai is the agreed modern color/font coordination reference: restrained violet/blue/teal accents, readable high contrast and clean surfaces. Apply thoughtfully per brand; do not copy the exact skin.
+- Main retains task-first hero, five categories, API Studio flagship, API Debugger one-request route, search and full `/tools` catalogue.
+- API Studio keeps independent marketing/workbench identity; Settings groups Appearance and Data & privacy without request side effects.
+- Every tool explanation covers task, accepted input, action, output, key limits and recovery. Guides use current UI terms and precise protocol language.
+- Low-sample analytics stays monitor-only; technical checks are release QA.
 
+---
+---
+---
 ---
 
 ---
