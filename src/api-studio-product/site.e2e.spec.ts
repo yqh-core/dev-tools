@@ -1717,7 +1717,6 @@ test('collection tree supports managed keyboard navigation and exposes its hiera
   expect(relayCalls).toEqual([]);
 });
 
-
 test('environment management stays touch-accessible and responsive at narrow widths', async ({ page }, testInfo) => {
   await page.goto('/app/');
   const manage = page.getByTestId('manage-environments');
