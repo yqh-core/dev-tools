@@ -297,45 +297,6 @@ const treeItemIds = computed(() => [tree.value.id, ...rows.value.map(row => row.
 let treeTypeaheadBuffer = '';
 let treeTypeaheadTimer: ReturnType<typeof setTimeout> | undefined;
 
-function treeItemLabel(id: string): string {
-  const node = id === tree.value.id ? tree.value : findInTree(tree.value, id);
-  if (!node) {
-    return '';
-  }
-  if (isFolderNode(node)) {
-    const count = readinessCounts.value.get(id) ?? 0;
-    return count
-      ? `${node.name}, ${count} ${count === 1 ? 'request needs' : 'requests need'} attention`
-      : node.name;
-  }
-  const label = `${node.request.method} ${node.name}`;
-  const readiness = requestReadinessById.value.get(node.id);
-  if (!readiness?.needsAttention) {
-    return label;
-  }
-  const reasons = readiness.reasonCodes.map(reason => reason === 'missing-variables' && readiness.missingVariables.length
-    ? `Missing variables: ${readiness.missingVariables.join(', ')}`
-    : readinessReasonLabel(reason));
-  return `${label}. Needs attention: ${reasons.join('; ')}`;
-}
-
-function readinessReasonLabel(reason: RequestReadiness['reasonCodes'][number]): string {
-  switch (reason) {
-    case 'blank-url':
-      return 'URL is empty';
-    case 'missing-variables':
-      return 'Missing variables';
-    case 'auth-incomplete':
-      return 'Authentication is incomplete';
-    case 'auth-invalid':
-      return 'Authentication settings are invalid';
-    case 'auth-collision':
-      return 'Authentication conflicts with a manual field';
-    default:
-      return 'Request setup needs attention';
-  }
-}
-
 function focusTreeItem(id: string): void {
   if (!treeItemIds.value.includes(id)) {
     return;
@@ -1571,6 +1532,45 @@ const readinessCounts = computed(() => countRequestsNeedingAttention(
   tree.value,
   request => requestReadinessById.value.get(request.id)?.needsAttention ?? false,
 ));
+
+function treeItemLabel(id: string): string {
+  const node = id === tree.value.id ? tree.value : findInTree(tree.value, id);
+  if (!node) {
+    return '';
+  }
+  if (isFolderNode(node)) {
+    const count = readinessCounts.value.get(id) ?? 0;
+    return count
+      ? `${node.name}, ${count} ${count === 1 ? 'request needs' : 'requests need'} attention`
+      : node.name;
+  }
+  const label = `${node.request.method} ${node.name}`;
+  const readiness = requestReadinessById.value.get(node.id);
+  if (!readiness?.needsAttention) {
+    return label;
+  }
+  const reasons = readiness.reasonCodes.map(reason => reason === 'missing-variables' && readiness.missingVariables.length
+    ? `Missing variables: ${readiness.missingVariables.join(', ')}`
+    : readinessReasonLabel(reason));
+  return `${label}. Needs attention: ${reasons.join('; ')}`;
+}
+
+function readinessReasonLabel(reason: RequestReadiness['reasonCodes'][number]): string {
+  switch (reason) {
+    case 'blank-url':
+      return 'URL is empty';
+    case 'missing-variables':
+      return 'Missing variables';
+    case 'auth-incomplete':
+      return 'Authentication is incomplete';
+    case 'auth-invalid':
+      return 'Authentication settings are invalid';
+    case 'auth-collision':
+      return 'Authentication conflicts with a manual field';
+    default:
+      return 'Request setup needs attention';
+  }
+}
 
 const authPreview = computed(() => buildProxyPayload({
   method: edMethod.value,
