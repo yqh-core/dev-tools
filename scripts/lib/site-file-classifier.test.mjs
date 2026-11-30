@@ -31,7 +31,7 @@ describe('shared production deployment boundary', () => {
       'src/pages/Home.page.vue',
       'locales/en.yml',
       'locales/zh.yml',
-      'product-api-studio/docs/first-request/index.html',
+      'scripts/build-main-or-api-studio.mjs',
       'scripts/build-seo.mjs',
       'scripts/build-main-or-api-studio.mjs',
       'scripts/build-dd-tokens.mjs',
