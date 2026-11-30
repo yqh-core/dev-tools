@@ -1,14 +1,18 @@
 ## MAIN MERGE UPDATE — 2026-12-01 (Asia/Tokyo)
 
-- API Studio readiness PR [#366](https://github.com/yqh-core/dev-tools/pull/366) merged at **`d4d5a7c4742a6091e275affcee0f9d2a81f49`**. Exact pre-merge head `7d5a4450b8b6a21f227af634ac566ed2b372c66c` passed CI [#46467062155](https://github.com/yqh-core/dev-tools/actions/runs/46467062155) 28/28, Verify [#46467062181](https://github.com/yqh-core/dev-tools/actions/runs/46467062181) 19/19, and both Cloudflare Pages `coderkit` + `apistudio` Previews.
-- Main merge-SHA `d4d5a7c` CI [#46468778695](https://github.com/yqh-core/dev-tools/actions/runs/46468778695) and Verify [#46468778729](https://github.com/yqh-core/dev-tools/actions/runs/46468778729) were IN_PROGRESS at the latest poll. Cloudflare Pages `apistudio` production deployment check was IN_PROGRESS. The fresh custom-host API Studio Production smoke had not yet surfaced; do not close Issue #363 before it passes.
-- The SEO production crawl audit [#46468776965](https://github.com/yqh-core/dev-tools/actions/runs/46468776965) for the merge SHA completed overall SUCCESS, but `Crawl`, `wait-for-deploy` and final quality gate were all explicitly SKIPPED by the detector. This is **not** a new nine-site crawl. The latest actual full 9/9 crawl remains #46446667609; the current code changes are product UI, not an SEO crawl deliverable.
-- Issue #356 remains CLOSED from the successful Main Post-deploy workflow #46462441616; it is not reopened by this API Studio merge. Issue #363 remains OPEN until the exact independent `apistudio.digdevbox.com` Production smoke for the merged source passes.
-- The feature adds local-only request readiness badges and unique affected-request counts to folders/root; selected request uses live draft, other requests saved tree, selected environment. Unit + API Studio browser tests passed exact PR head; tests include zero relay calls, payload/credential-safe output, variable add/remove, nested/collapsed count aggregation, accessibility and responsive widths.
+- **Current Main:** `d4d5a7c4742a6091e275affcee0f9d2a81f49` (API Studio readiness PR [#366](https://github.com/yqh-core/dev-tools/pull/366) merged). Exact pre-merge head `7d5a4450b8b6a21f227af634ac566ed2b372c66c` passed CI [#46467062155](https://github.com/yqh-core/dev-tools/actions/runs/46467062155) 28/28 and Verify [#46467062181](https://github.com/yqh-core/dev-tools/actions/runs/46467062181) 19/19; both `coderkit` and `apistudio` Pages Preview checks succeeded.
+- **Production acceptance complete:** Main merge-SHA Verify [#46468778729](https://github.com/yqh-core/dev-tools/actions/runs/46468778729) SUCCESS; `Cloudflare Pages: coderkit` and `Cloudflare Pages: apistudio` deployment checks SUCCESS. Independent API Studio smoke [#46469660419](https://github.com/yqh-core/dev-tools/actions/runs/46469660419) SUCCESS on the exact merge SHA and `https://apistudio.digdevbox.com`: exact deployment wait, homepage release/title marker, privacy-page boundary markers, `/app/` noindex marker, and **5/5 production Chromium tests**. Screenshots/traces artifact: `15402991339`. Issue [#363](https://github.com/yqh-core/dev-tools/issues/363) is CLOSED / completed. This does not certify Relay account capacity, billing or owner-only live Relay checks under #221.
+- **Main post-deploy smoke:** [#46469661014](https://github.com/yqh-core/dev-tools/actions/runs/46469661014) completed SUCCESS: deployment/route smoke and live homepage visual capture at 390px + 1440px both passed.
+- **Main CI:** [#46468778695](https://github.com/yqh-core/dev-tools/actions/runs/46468778695) was still IN_PROGRESS in the broad Chromium E2E step at the latest poll. Lint, Relay/DO lint+bundle, unit tests and typecheck had passed; do not call full Main CI complete until this run is terminal-success.
+- **Nine-site production technical crawl:** [#46469660407](https://github.com/yqh-core/dev-tools/actions/runs/46469660407) is the actual fresh post-deploy matrix; exact deploy wait passed. At the latest poll DigImg, TTS Reader, StreamPlay and IP Locator were SUCCESS; Main and ImageForge were IN_PROGRESS; Geek Typing, Forge Notes and Fangdai were QUEUED. The earlier #46468776965 run was a no-change detector path with crawl matrix SKIPPED; it is not evidence of a fresh crawl. This release QA is technical health, not SEO traffic or revenue analysis.
+- **Long-term memory PR:** [#365](https://github.com/yqh-core/dev-tools/pull/365) carries this handoff/board/roadmap/ten-product matrix/session log. This commit updates the exact production result and archive labels. Re-run exact-head CI, Verify and `apistudio` Preview; merge only after current-head checks are terminal-success.
+- **Portfolio next sequence:** after the current docs PR and Main CI/crawl finish, continue one bounded product/code WIP at a time. Next technical hardening is a coordinated evidence-led CSP/CORS + accessibility audit under #195/#259; the wildcard ACAO source remains unresolved and is absent from repo `public/_headers`, so do not mutate Cloudflare/header policy by assumption. The five named noindex legacy pages (htmlfromcsv, textflip, formatruby, htmltable, useragent) already no longer load the old `apps.bdimg.com`/HTTP compatibility scripts. Preserve their noindex disposition.
+- Keep portfolio gates unchanged: DigImg owner-side Windows Runner audit A–D remains a hard stop; Issue #221 account/Relay cost checks stay owner-gated; Issue #219 naming/CNIPA remains UNKNOWN; design-system #28 stays fail-closed. Main GSC/GA4/AdSense low-sample metrics remain monitor-only. Preserve per-site brand identity rather than forcing one shared theme.
 
 ---
+---
 
-## LATEST ACTIVE PRODUCT WIP — 2026-12-01 00:57 Asia/Tokyo
+## HISTORICAL PRODUCT-WIP SNAPSHOT — 2026-12-01 00:57 Asia/Tokyo (superseded by MAIN MERGE UPDATE above)
 
 - Current Main remains `7b9483141a65d47392f76a27a578f18ba4b0e70b`; its production post-deploy smoke #46462441616 passed all three jobs, and Issue #356 is CLOSED.
 - The next API Studio P2 is in [PR #366](https://github.com/yqh-core/dev-tools/pull/366), Issue #363 remains OPEN. **Latest exact head:** `7d5a4450b8b6a21f227af634ac566ed2b372c66c`.
@@ -19,9 +23,9 @@
 
 ---
 
-## CURRENT AUTHORITATIVE HANDOFF — 2026-12-01 (Asia/Tokyo)
+## HISTORICAL HANDOFF SNAPSHOT — 2026-12-01 (Asia/Tokyo; superseded by MAIN MERGE UPDATE above)
 
-This block supersedes all older snapshots below. Current Main is **7b9483141a65d47392f76a27a578f18ba4b0e70b**.
+Historical snapshot only: Main was **7b9483141a65d47392f76a27a578f18ba4b0e70b** at that checkpoint. The current Main SHA and later acceptance evidence are recorded in the MAIN MERGE UPDATE at the top of this file.
 
 ### Production acceptance completed
 
