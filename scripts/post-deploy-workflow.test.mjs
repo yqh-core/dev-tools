@@ -48,3 +48,30 @@ it('fails fast if Main advances after classification, including during either po
   expect(productionJob).toContain('Main advanced after release classification');
   expect(productionJob).toContain("error?.message?.startsWith('Main advanced after release classification')");
 });
+
+
+describe('post-deploy live marker lineage contract', () => {
+  it('imports the fail-closed lineage verifier and compares target, live and current Main SHAs', () => {
+    expect(productionJob).toContain('inspectProvenDescendantDeploymentIdentity');
+    expect(productionJob).toContain('/compare/');
+    expect(productionJob).toContain('/check-runs?per_page=100');
+    expect(productionJob).toContain('Cloudflare Pages: coderkit');
+    expect(productionJob).toContain('no deployable Main changes');
+  });
+
+  it('uses proven lineage for superseded, later-live and docs/control-only production paths', () => {
+    expect(productionJob).toContain('requireTargetAncestor: true');
+    expect(productionJob).toContain('requireTargetAncestor: false');
+    expect(productionJob).toContain('proven-descendant-live-build-marker');
+    expect(productionJob).toContain('Docs/control-only Verify commit cannot prove the current Production marker');
+    expect(productionJob).toContain('assertMainIsStillCurrent');
+  });
+
+  it('does not accept an arbitrary different build marker without ancestry and exact Pages evidence', () => {
+    expect(productionJob).toContain('liveSha: identity.liveSha');
+    expect(productionJob).toContain('lineage.matches');
+    expect(productionJob).toContain('both ancestry ranges contain no deployable Main changes');
+    expect(productionJob).not.toContain('homepageBuildSha > targetSha');
+    expect(productionJob).not.toContain('liveSha > targetSha');
+  });
+});
