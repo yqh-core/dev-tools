@@ -1961,6 +1961,35 @@ async function copyRunReport() {
   }
 }
 
+async function copyResponseText(content: string, label: 'Response body' | 'Response headers') {
+  if (!navigator.clipboard?.writeText) {
+    banner.value = 'Clipboard access is unavailable in this browser context. Select the response text and copy it manually.';
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(content);
+    banner.value = `${label} copied.`;
+  }
+  catch {
+    banner.value = `Could not copy ${label.toLowerCase()}. Check clipboard permissions or select the response text manually.`;
+  }
+}
+
+async function copySingleResponseBody() {
+  if (!singleResponse.value) {
+    return;
+  }
+  // Copy the complete formatted, already-redacted body; do not copy the active search filter.
+  await copyResponseText(singleResponseBodyText.value, 'Response body');
+}
+
+async function copySingleResponseHeaders() {
+  if (!singleResponse.value) {
+    return;
+  }
+  await copyResponseText(JSON.stringify(singleResponse.value.headers, null, 2), 'Response headers');
+}
+
 function downloadRunReport() {
   if (!runOutput.value) {
     banner.value = 'No report is available yet. Run the collection to generate one.';
@@ -2837,11 +2866,21 @@ function onMenuSelect(key: string, node: TreeNode) {
               <span>Redirect target: <code>{{ singleResponse.redirect }}</code></span>
               <button class="api-mini-action" type="button" data-test-id="use-redirect-target" @click="useRedirectTarget">Use target</button>
             </div>
-            <details class="api-response-headers">
-              <summary>Response headers ({{ Object.keys(singleResponse.headers).length }})</summary>
-              <pre>{{ JSON.stringify(singleResponse.headers, null, 2) }}</pre>
-            </details>
-            <div class="api-response-body-tools" role="group" aria-label="Response body search">
+            <div class="api-response-headers-row">
+              <details class="api-response-headers">
+                <summary>Response headers ({{ Object.keys(singleResponse.headers).length }})</summary>
+                <pre>{{ JSON.stringify(singleResponse.headers, null, 2) }}</pre>
+              </details>
+              <button
+                class="api-mini-action api-response-copy-action"
+                type="button"
+                data-test-id="copy-response-headers"
+                @click="copySingleResponseHeaders"
+              >
+                Copy headers
+              </button>
+            </div>
+            <div class="api-response-body-tools" role="group" aria-label="Response body tools">
               <label class="api-response-search-label" for="api-studio-response-search">Find in body</label>
               <input
                 id="api-studio-response-search"
@@ -2852,6 +2891,14 @@ function onMenuSelect(key: string, node: TreeNode) {
                 placeholder="Search response body"
                 data-test-id="response-body-search"
               >
+              <button
+                class="api-mini-action api-response-copy-action"
+                type="button"
+                data-test-id="copy-response-body"
+                @click="copySingleResponseBody"
+              >
+                Copy body
+              </button>
               <span
                 v-if="singleResponseBodyQuery.trim() && singleResponseBodyView"
                 class="api-response-search-count"
@@ -3916,6 +3963,28 @@ function onMenuSelect(key: string, node: TreeNode) {
   font-size: var(--api-fs-xs);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+.api-response-headers-row {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.api-response-headers-row .api-response-headers {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.api-response-copy-action {
+  min-height: 44px;
+  padding-inline: 12px;
+}
+
+.api-response-copy-action:focus-visible {
+  outline: 2px solid var(--api-primary);
+  outline-offset: 2px;
 }
 
 .api-response-body-tools {
