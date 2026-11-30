@@ -1,3 +1,18 @@
+## Latest execution checkpoint — 2026-11-30, response-inspection P2
+
+**Production baseline:** `8fc1ec7f643f7349a68400e1f3557dd129cef458` (PR #316 fully merged + custom-host Production smoke green).  
+**Active next slice:** [Issue #318](https://github.com/yqh-core/dev-tools/issues/318) / [PR #319](https://github.com/yqh-core/dev-tools/pull/319), feature head `e4e3d14c185a51af34b91ba854a16b4260a6cb6d`.  
+**Exact-head gate:** CI #46342683952 and API Studio Verify #46342683958 were in progress at last observation; lint, Relay/DO checks, unit tests and type-check passed; build/browser acceptance not terminal. Do not merge before latest-head CI/Verify both green and post-merge Production smoke.
+- Reuses tested response helpers; search only formatted redacted body; line/occurrence counts; explicit no-match; clear restores full content; query resets on new response/request selection; size label refers to redacted shown-body UTF-8 bytes, not wire Content-Length.
+- Desktop/mobile first-request tests exercise 503 → search → retry 200 → reset → match/no-match/clear, with zero extra Relay calls.
+- Guide `product-api-studio/docs/first-request/index.html` updated.
+- #305 is a verified duplicate of completed #306/#307, closed as duplicate.
+- #317 documentation memory PR is open; prior-head Verify #46341875693 passed, CI #46341875659 was in progress. This checkpoint update creates fresh runs, so only new exact-head checks authorize merge.
+- Automation truth unchanged: Product Execution last run failed with no deliverable; UX QA only Main ETA #250; Weekly SEO Growth Review absent from live inventory/unknown; no reruns/schedule changes.
+- Next: finish #319 → merge + custom-host production verification → next API Studio response/error and concise tutorial improvements → one active non-API site at a time. #221 remains owner-gated. No repetitive small-sample SEO/GSC/AdSense analysis.
+
+---
+
 # DigDevBox execution control board
 
 ## Current execution snapshot — 2026-11-30 post API Studio keyboard-navigation merge
