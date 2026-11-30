@@ -1,5 +1,34 @@
 # DigDevBox long-term execution roadmap — 2026-11-30
 
+## Production-verified checkpoint — API Studio response-inspection release
+
+- **Main / Production-verified product-code baseline:** `bf4102e8657c31e87827c93c6266088a88df0b6d`.
+- Main generic CI [#46346710339](https://github.com/yqh-core/dev-tools/actions/runs/46346710339) SUCCESS; Main Verify [#46346710370](https://github.com/yqh-core/dev-tools/actions/runs/46346710370) SUCCESS.
+- API Studio exact custom-host Production smoke [#46347176944](https://github.com/yqh-core/dev-tools/actions/runs/46347176944) SUCCESS (exact Pages deployment SHA, `/`, `/docs/privacy/`, `/app/`, production Chromium 4/4, screenshots/traces).
+- Main Post-deploy + production homepage visual [#46347176933](https://github.com/yqh-core/dev-tools/actions/runs/46347176933) SUCCESS (390px/1440px).
+- Nine-site production crawl [#46347176935](https://github.com/yqh-core/dev-tools/actions/runs/46347176935) and aggregate quality gate [#46347487817](https://github.com/yqh-core/dev-tools/actions/runs/46347487817) SUCCESS, all nine site jobs complete. This remains release QA only, not a growth-reporting workstream.
+- **Current docs PR:** [#320](https://github.com/yqh-core/dev-tools/pull/320), based on this Main SHA. Verify #46347046379 SUCCESS; CI #46347046364 still running its existing targeted tool-page E2E at the time of the refresh.
+
+## Product sequence
+
+1. API Studio #303 P2/P3: improve response/error comprehension, recoverable failure states and retry clarity; keep guides task-led, concise and protocol-accurate.
+2. After #320 merges, choose one other ACTIVE portfolio product for a bounded real-task improvement. Preserve each product's own art direction and information architecture.
+3. Maintain shared method: inspect actual user task → compare relevant competitor patterns → scope one reproducible change → implement in the current product aesthetic → add unit/type/build/responsive/keyboard/browser tests → exact-head CI/Verify → merge → Production smoke → update handoff.
+4. Keep #221 operational work owner-gated. Do not mutate Cloudflare secrets/WAF/billing, load-test, or switch Main `coderkit` to shared limiter before explicit account capacity and same-IP/cross-path, multi-IP and lease/rollback evidence.
+
+## Portfolio and measurement
+
+- Ten sites are not one brand. Share usability and release methods, not color palette, page template or visual density.
+- Main broad homepage redesign is closed; #257 and #258 remain complete. API Studio maintains its own workbench aesthetic.
+- DigImg #41 remains security-blocked; ImageForge/Draw/TTS Reader HOLD; Fangdai maintenance-only; Geek Typing frozen; StreamPlay/IP Locator selective; Forge Notes editorial support.
+- GSC/AdSense small samples remain monitor-only. Use production crawls to catch technical regressions, not as repeated growth reports.
+- Automation audit: Product Execution generic failure/no deliverable; weekday UX QA only Main ETA #250; Weekly SEO Growth Review absent from live inventory and state unknown. Do not claim a successful result or invent a schedule.
+
+---
+## Historical roadmap
+
+Earlier planning snapshots and strategy details are preserved below; they do not override this latest checkpoint.
+
 **Owner direction:** build a portfolio of task-focused, dependable products with a deliberate discovery surface, not ten simultaneous redesigns.  
 **Source-of-truth product/code baseline:** `yqh-core/dev-tools@67e5f1f6321dba8028b603005ec4d63b13f12f84` (latest site code and production checks; API Studio custom-host smoke #46332596012 passed 15/15 and Issue #308 is closed).  
 **Current repository main SHA:** `yqh-core/dev-tools@748316475dfd1debef05a29cc6dcda3c002209d8` (documentation-only PR #310 merge; no app/site code changed after the product baseline).  

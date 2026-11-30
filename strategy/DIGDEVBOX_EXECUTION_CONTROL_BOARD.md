@@ -1,6 +1,39 @@
 # DigDevBox execution control board
 
-## Current execution snapshot — 2026-11-30 post API Studio privacy merge
+## AUTHORITATIVE LIVE STATUS — 2026-11-30
+
+**Main / Production-verified code SHA:** `bf4102e8657c31e87827c93c6266088a88df0b6d`.
+
+| Release gate | Result |
+|---|---|
+| Main generic CI [#46346710339](https://github.com/yqh-core/dev-tools/actions/runs/46346710339) | SUCCESS |
+| Main Verify [#46346710370](https://github.com/yqh-core/dev-tools/actions/runs/46346710370) | SUCCESS |
+| API Studio custom-host Production smoke [#46347176944](https://github.com/yqh-core/dev-tools/actions/runs/46347176944) | SUCCESS · 4/4 browser checks |
+| Main Post-deploy / responsive visual [#46347176933](https://github.com/yqh-core/dev-tools/actions/runs/46347176933) | SUCCESS · 390px / 1440px |
+| Nine-site production crawl and aggregate quality gate [#46347487817](https://github.com/yqh-core/dev-tools/actions/runs/46347487817) | SUCCESS · 9/9 site jobs |
+
+### Delivered
+- API Studio #315/#316: keyboard/ARIA navigation for Collection/Folder/Request tree, merged and Production verified.
+- API Studio #318/#319: searchable response-body inspection, post-redaction display-only filtering, counts/no-match/clear, full-body UTF-8 size label, resets on response/request changes, merged and Production verified at `bf4102e8657c31e87827c93c6266088a88df0b6d`.
+- Main #257 consent/privacy layout and #258 task-led homepage walkthrough are already merged; do not restart broad homepage redesign.
+
+### Next priorities
+1. Merge durable handoff PR #320 after its exact-head generic CI E2E completes; Verify already passed. Stale PR #317 has been closed as superseded.
+2. API Studio #303 P2/P3: response/error comprehension, recoverable failure states, retry semantics and concise professional task tutorials.
+3. #221 Relay account spend/capacity/cross-path/multi-IP/lease/rollback acceptance remains separately owner-gated. Do not switch Main `coderkit` to shared limiter before those gates pass.
+4. Select the next ACTIVE site one at a time; preserve ten distinct visual identities.
+
+### Portfolio operating guardrails
+- DigImg #41 owner-side Windows Runner security block; ImageForge/Draw/TTS Reader HOLD; Fangdai MAINTAIN ONLY; Geek Typing FROZEN; StreamPlay/IP Locator selective; Forge Notes editorial support.
+- Low-sample GSC/AdSense monitor-only. Nine-site crawl is a technical release gate and has passed for this baseline.
+- Product Execution automation latest run generic failure/no deliverable; UX QA covered Main ETA #250 only; Weekly SEO Growth Review absent from live inventory/unknown. No manual reruns or schedule changes.
+
+---
+## Historical control-board snapshots
+
+Older dated snapshots below are retained for chronology; current status and priorities are authoritative above.
+
+## Historical snapshot — 2026-11-30 pre PR #316 merge
 
 **Main SHA:** `748316475dfd1debef05a29cc6dcda3c002209d8` (docs-only PR #310; deployed site-code baseline remains `67e5f1f6321dba8028b603005ec4d63b13f12f84`)  
 **Feature:** [API Studio request-history JSON redaction PR #307](https://github.com/yqh-core/dev-tools/pull/307) — MERGED. [Issue #306](https://github.com/yqh-core/dev-tools/issues/306) CLOSED.  

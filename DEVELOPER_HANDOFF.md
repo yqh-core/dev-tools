@@ -1,3 +1,54 @@
+# AUTHORITATIVE DEVELOPER HANDOFF — 2026-11-30
+
+## Current production baseline
+
+- **Main SHA / Production-verified product-code SHA:** `bf4102e8657c31e87827c93c6266088a88df0b6d`.
+- **Main generic CI:** [#46346710339](https://github.com/yqh-core/dev-tools/actions/runs/46346710339) SUCCESS — lint, Relay/DO lint + no-deploy bundle, unit tests, typecheck, Main build, targeted tool-page E2E and screenshot/artifact uploads all passed.
+- **Main independent Verify:** [#46346710370](https://github.com/yqh-core/dev-tools/actions/runs/46346710370) SUCCESS — build/typecheck, independent API Studio product build, 29/29 product browser acceptance and artifacts passed.
+- **API Studio production smoke:** [#46347176944](https://github.com/yqh-core/dev-tools/actions/runs/46347176944) SUCCESS for exact SHA `bf4102e8657c31e87827c93c6266088a88df0b6d`; exact `Cloudflare Pages: apistudio` deployment passed, custom host homepage/privacy/noindex workspace markers passed, Production Chromium browser checks **4/4**, screenshots/traces artifact [#15344751501](https://github.com/yqh-core/dev-tools/actions/runs/46347176944/artifacts/15344751501).
+- **Main post-deploy smoke + homepage visual:** [#46347176933](https://github.com/yqh-core/dev-tools/actions/runs/46347176933) SUCCESS, including live 390px/1440px captures and geometry checks.
+- **Nine-site production technical crawl:** [#46347176935](https://github.com/yqh-core/dev-tools/actions/runs/46347176935) SUCCESS; all nine site crawl jobs and the aggregate evidence/quality gate passed. This is technical release acceptance, not a growth metric or reason to resume low-sample SEO reporting.
+
+## Latest product deliveries
+
+### API Studio — Collection tree keyboard navigation
+- [PR #316](https://github.com/yqh-core/dev-tools/pull/316), [Issue #315](https://github.com/yqh-core/dev-tools/issues/315), merged at `8fc1ec7` and Production verified. Collection/Folder/Request tree supports managed focus, arrow/Home/End, Left/Right expand/collapse, Enter/Space, type-ahead and ARIA hierarchy/sibling metadata. Existing storage/request model unchanged; navigation sends no Relay request.
+
+### API Studio — searchable response-body inspection
+- [PR #319](https://github.com/yqh-core/dev-tools/pull/319), [Issue #318](https://github.com/yqh-core/dev-tools/issues/318), merged at `bf4102e8657c31e87827c93c6266088a88df0b6d` and Production verified.
+- Reuses tested shared `searchBody`, `utf8Bytes`, `formatBytes`; case-insensitive line search; matched/total lines and occurrence count; no-match; clear-to-restore; query resets on new response/request selection.
+- `full body` size is the UTF-8 byte count of the complete formatted, post-redaction response body, not wire `Content-Length`. Search only reads content after `redactAuthSensitiveText`; assertions continue using the original response. Filtering does not mutate request/response/history/assertions or send a Relay request.
+- Feature-head CI [#46345561829](https://github.com/yqh-core/dev-tools/actions/runs/46345561829) and standalone Verify [#46345561821](https://github.com/yqh-core/dev-tools/actions/runs/46345561821) SUCCESS; 29/29 browser tests. Exact Main merge-SHA CI/Verify and Production smoke also passed above.
+
+## Long-term execution memory
+
+- **Current handoff branch/PR:** [PR #320](https://github.com/yqh-core/dev-tools/pull/320), branch `docs/2026-11-30-handoff-after-response-search-merge`, based on current Main `bf4102e8657c31e87827c93c6266088a88df0b6d`. Its Verify [#46347046379](https://github.com/yqh-core/dev-tools/actions/runs/46347046379) SUCCESS; CI [#46347046364](https://github.com/yqh-core/dev-tools/actions/runs/46347046364) was still running its existing targeted tool-page E2E at the time of this refresh. Re-read this exact head before merge.
+- Stale-base PR #317 was closed as superseded by #320; content was carried forward on a clean branch based on current Main.
+- Main broad homepage redesign is closed. #257 privacy/consent layout fix and #258 task-led homepage walkthrough are merged; production responsive visual baseline passed. Do not repeat a broad reskin.
+- Ten products share one evidence-led UX/release method, not one visual template. Preserve each brand's typography, color, information density and audience.
+- Portfolio guardrails: DigImg #41 blocked on owner-side Windows Runner security A–D; ImageForge/Draw/TTS Reader HOLD; Fangdai maintenance-only; Geek Typing frozen; StreamPlay/IP Locator selective; Forge Notes editorial support.
+- Automation reality: Product Execution latest run `87c53430-1df0-8330-9bf2-bc2b93c7624c` failed generically with no deliverable; weekday Product UX QA latest run `e7fcdae2-5814-8329-9901-01c6c9be6b2f` covered Main ETA #250 only; Weekly SEO Growth Review absent from current live inventory (existence/state unknown). No manual reruns or schedule changes.
+- SEO/GSC/AdSense low samples remain monitor-only. Production technical crawls are release gates, not recurring low-value growth reporting.
+
+## Next work sequence
+
+1. Finish PR #320 exact-head CI; merge only when its latest CI/Verify are terminal-success.
+2. Continue API Studio #303 P2/P3 from reproduced user tasks: response/error comprehension, clear recoverable failure states, retry semantics and concise protocol-accurate tutorials. Avoid feature-count expansion without a clear user task.
+3. Keep #221 Relay account spend/capacity, same-real-IP cross-path, separate multi-IP distribution, four-lease/20-second expiry and rollback decisions separate and owner-gated. Main `coderkit` remains local mode until those gates pass.
+4. Then choose one other ACTIVE portfolio product for one scoped product-quality improvement; inspect current branch/issues/deployment SHA first.
+5. After every material change, record exact Main/feature SHA, CI/Verify, Preview vs Production, regression artifacts, remaining blockers and next owner action.
+
+---
+## Historical handoff snapshots
+
+All older dated snapshots below are retained for chronology. They do not supersede the authoritative production baseline or current execution order above.
+
+Historical handoff snapshots below are retained for chronology; they do not override this checkpoint.
+
+---
+
+---
+
 # LIVE DEVELOPER HANDOFF — 2026-11-30 (authoritative over older snapshots below)
 
 - **Current repository main SHA:** `748316475dfd1debef05a29cc6dcda3c002209d8` (includes the documentation-only PR #310 merge). **Latest deployed product/code baseline:** `67e5f1f6321dba8028b603005ec4d63b13f12f84`; PR #310 changed only long-term operating memory, not site code or production assets.
