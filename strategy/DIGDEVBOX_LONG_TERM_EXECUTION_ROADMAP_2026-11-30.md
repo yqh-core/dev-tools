@@ -1,3 +1,18 @@
+## Continuation — 2026-11-30 after UX method merge
+
+- Main repository HEAD: `03e7dd5b40414a09a8f7c1ecc10d0eb0b15c8706` (docs-only PR #326); production product-code SHA `8ac81527a9de87f6de8d5e4c87ce3604445019c8`.
+- PR #324 merged 163-page legacy HTTP polyfill cleanup. Main merge CI/Verify and production smoke passed; nine-site production technical crawl #46356523036 passed 9/9 and aggregate gate.
+- PR #326 merged the reusable UX/content method and ten-product matrix. Issue #325 is the active portfolio program.
+- PR #328 fixed docs-only false waits in API Studio smoke detection; after merge, run #46357796782 succeeded and correctly skipped production-smoke for unrelated exact-SHA changes.
+- PR #330 adds `src/themes/api-studio.ts` to API Studio changed-path detection. Its Verify passed; CI E2E pending at checkpoint; synchronize branch to latest Main before merge.
+- Issue #332 is the next bounded Main homepage task: bilingual task-first H1 copy, preserving SEO metadata, supporting text, layout, five groups and full catalogue.
+- Issue #331 is the separate next API Studio mobile task: clipped Collection empty-state helper at 320/390px; preserve keyboard semantics, 44px actions and zero auto-send.
+- Cross-repo control PR `digdevbox-design-system#27` upgrades the v1.4 UX acceptance standard but remains blocked by pre-existing A0/A4/A5/P0 audit-gate evidence violations. Unit test, fixture-clean and selfcheck passed. Do not bypass enforcement.
+- Low-sample GSC/GA4/AdSense monitor-only. Automation prompts updated but schedules unchanged; no manual tasks. Product Execution failed/no deliverable; UX QA old ETA-only; weekly SEO task absent.
+
+Next: finish #330, deliver #332 Main copy, then #331 API Studio mobile polish, then choose the next product/site task using #325. Preserve distinct brand directions and portfolio investment boundaries.
+
+---
 ## Continuation — 2026-11-30 after Main legacy merge
 
 - Main repository HEAD: `8ac81527a9de87f6de8d5e4c87ce3604445019c8`; PR #324 merged the 163-page legacy IE<9 HTTP polyfill cleanup. Archive-wide test remains enabled.
