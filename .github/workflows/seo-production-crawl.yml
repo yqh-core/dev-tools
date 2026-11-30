@@ -25,12 +25,12 @@ jobs:
   detect-site-changes:
     runs-on: ubuntu-latest
     outputs:
-      should_run: \${{ steps.detect.outputs.should_run }}
-      wait_for_deploy: \${{ steps.detect.outputs.wait_for_deploy }}
+      should_run: ${{ steps.detect.outputs.should_run }}
+      wait_for_deploy: ${{ steps.detect.outputs.wait_for_deploy }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: \${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       - uses: actions/setup-node@v4
         with:
@@ -39,7 +39,7 @@ jobs:
       - name: Classify the exact Verify commit before waiting for deployment
         id: detect
         env:
-          GITHUB_TOKEN: \${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/detect-seo-production-crawl.mjs
 
   wait-for-deploy:
