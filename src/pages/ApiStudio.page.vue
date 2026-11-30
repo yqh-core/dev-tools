@@ -2115,7 +2115,8 @@ function onMenuSelect(key: string, node: TreeNode) {
 </script>
 
 <template>
-  <div class="api-workspace">
+  <main class="api-workspace" aria-labelledby="api-studio-workspace-title">
+  <h1 id="api-studio-workspace-title" class="api-workspace-visually-hidden">API Studio request workspace</h1>
     <!-- 集合树侧栏 -->
     <aside class="api-sidebar" aria-label="Collections">
       <div class="api-sidebar-head">
@@ -3187,10 +3188,22 @@ function onMenuSelect(key: string, node: TreeNode) {
         Delete “{{ delTarget.name }}”? This can’t be undone.
       </p>
     </n-modal>
-  </div>
+  </main>
 </template>
 
 <style scoped>
+.api-workspace-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .api-workspace {
   display: flex;
   height: 100%;
