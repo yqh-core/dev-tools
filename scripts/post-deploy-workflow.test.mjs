@@ -16,3 +16,27 @@ describe('post-deploy production checkout contract', () => {
     expect(productionJob).toMatch(/TARGET_SHA: \$\{\{ needs\.detect-site-changes\.outputs\.deploy_sha \}\}/);
   });
 });
+
+describe('post-deploy superseded-trigger contract', () => {
+  it('passes the classifier-proven current Main identity into Production smoke', () => {
+    expect(workflow).toMatch(/current_main_sha: \$\{\{ steps\.detect\.outputs\.current_main_sha \}\}/);
+    expect(workflow).toMatch(/trigger_sha: \$\{\{ steps\.detect\.outputs\.trigger_sha \}\}/);
+    expect(workflow).toMatch(/superseded_trigger: \$\{\{ steps\.detect\.outputs\.superseded_trigger \}\}/);
+    expect(productionJob).toMatch(/CURRENT_MAIN_SHA: \$\{\{ needs\.detect-site-changes\.outputs\.current_main_sha \}\}/);
+    expect(productionJob).toMatch(/SUPERSEDED_TRIGGER: \$\{\{ needs\.detect-site-changes\.outputs\.superseded_trigger \}\}/);
+  });
+
+  it('rechecks Main and bounds superseded-trigger recovery to six live-marker probes', () => {
+    expect(productionJob).toContain('/commits/main');
+    expect(productionJob).toContain('Main advanced after release classification');
+    expect(productionJob).toContain('attempts: 6');
+    expect(productionJob).toContain('assertLiveDeploymentIdentity');
+    expect(productionJob).toContain('current Main Production marker');
+  });
+
+  it('keeps the exact coderkit SHA check and rejects any non-matching live marker', () => {
+    expect(productionJob).toContain("item.head_sha === targetSha && item.name === 'Cloudflare Pages: coderkit'");
+    expect(productionJob).toContain('homepageBuildSha === targetSha');
+    expect(productionJob).toContain('readBuildSha(homepageHtml)');
+  });
+});
