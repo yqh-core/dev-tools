@@ -1288,7 +1288,6 @@ test('keeps API Studio helper text readable on desktop and mobile', async ({ pag
   await expect(privacyHint).toBeVisible();
 });
 
-
 test('shows local request readiness in the Collection tree without contacting the relay', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   const treeSeed = {
@@ -1331,15 +1330,21 @@ test('shows local request readiness in the Collection tree without contacting th
   const envSeed = { active: 'Default', envs: { Default: {} } };
   await page.addInitScript(
     ([treeKey, treeValue, envKey, envValue]) => {
-      if (localStorage.getItem(treeKey) === null) localStorage.setItem(treeKey, treeValue);
-      if (localStorage.getItem(envKey) === null) localStorage.setItem(envKey, envValue);
+      if (localStorage.getItem(treeKey) === null) {
+        localStorage.setItem(treeKey, treeValue);
+      }
+      if (localStorage.getItem(envKey) === null) {
+        localStorage.setItem(envKey, envValue);
+      }
     },
     [TREE_KEY, JSON.stringify(treeSeed), ENV_KEY, JSON.stringify(envSeed)] as [string, string, string, string],
   );
 
   const relayRequests: string[] = [];
   page.on('request', (request) => {
-    if (new URL(request.url()).pathname === '/api/apiproxy') relayRequests.push(request.url());
+    if (new URL(request.url()).pathname === '/api/apiproxy') {
+      relayRequests.push(request.url());
+    }
   });
 
   await page.goto('/api-studio');
