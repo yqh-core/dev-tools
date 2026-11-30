@@ -92,16 +92,64 @@ function assertLegacyNoindexPolicy() {
 assertLegacyNoindexPolicy();
 
 
+function parseExactRedirectRules(text) {
+  const rules = new Map();
+  for (const [index, line] of text.split(/\r?\n/).entries()) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const [source, target, status] = trimmed.split(/\s+/);
+    if (!source || !target || !/^(301|302|307|308)$/.test(status ?? '')) continue;
+    // Exact path rules are deterministic. Wildcard/query rules need separate pattern semantics.
+    if (/[?*:]/.test(source)) continue;
+    try {
+      const pathname = new URL(source, origin + '/').pathname;
+      rules.set(pathname, { target, status, line: index + 1 });
+    } catch {
+      // Ignore malformed redirect rules; Cloudflare's own deploy validation remains authoritative.
+    }
+  }
+  return rules;
+}
+
+const redirectsPath = path.join(root, '_redirects');
+if (!fs.existsSync(redirectsPath)) {
+  throw new Error('[internal redirect links] dist/_redirects is missing; cannot verify direct internal destinations');
+}
+const exactRedirectRules = parseExactRedirectRules(fs.readFileSync(redirectsPath, 'utf8'));
+const redirectLinkFailures = [];
+let internalLinksScannedForRedirects = 0;
+
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) walk(full);
     else if (entry.isFile() && entry.name.endsWith('.html')) {
-      // Legacy archive pages are intentionally noindex and are not part of the current indexed route set.
-      // Their outbound links are retained for visitors, but they are outside this current-site route gate.
       const relativeFile = path.relative(root, full).split(path.sep).join('/');
-      if (relativeFile.startsWith('legacy/')) continue;
       const html = fs.readFileSync(full, 'utf8');
+      // Check every page, including noindex legacy pages: their links can still send crawlers
+      // through a redirect before they reach a current canonical destination.
+      for (const match of html.matchAll(/\bhref\s*=\s*(["'])(.*?)\1/gi)) {
+        const raw = match[2].trim();
+        if (!raw || raw.startsWith('#') || raw.startsWith('?')) continue;
+        let url;
+        try {
+          url = new URL(raw, origin + '/');
+        } catch {
+          continue;
+        }
+        if (url.origin !== origin) continue;
+        internalLinksScannedForRedirects += 1;
+        const redirect = exactRedirectRules.get(url.pathname);
+        if (redirect) {
+          redirectLinkFailures.push(
+            relativeFile + ': ' + raw + ' -> ' + redirect.target
+            + ' (' + redirect.status + ', _redirects line ' + redirect.line + ')',
+          );
+        }
+      }
+
+      // Legacy archive pages remain outside the current indexed route/link-graph set.
+      if (relativeFile.startsWith('legacy/')) continue;
       graphPages.push({ file: relativeFile, html });
       for (const match of html.matchAll(/\bhref\s*=\s*(["'])(.*?)\1/gi)) {
         const raw = match[2].trim();
@@ -127,6 +175,17 @@ function walk(dir) {
 }
 if (!fs.existsSync(root)) throw new Error('dist/ is missing; run the production build first');
 walk(root);
+
+if (redirectLinkFailures.length) {
+  console.error('[internal redirect links] FAIL: ' + redirectLinkFailures.length + ' same-origin links target exact redirect sources');
+  for (const failure of redirectLinkFailures.slice(0, 100)) console.error(' - ' + failure);
+  if (redirectLinkFailures.length > 100) console.error(' ... and ' + (redirectLinkFailures.length - 100) + ' more');
+  process.exit(1);
+}
+console.log(
+  '[internal redirect links] PASS: ' + internalLinksScannedForRedirects
+  + ' same-origin links avoid ' + exactRedirectRules.size + ' exact redirect source(s)',
+);
 
 if (failures.length) {
   console.error('[internal canonical links] FAIL: ' + failures.length + ' internal page links omit the canonical trailing slash');
