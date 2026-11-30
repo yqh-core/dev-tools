@@ -32,7 +32,7 @@ test('renders the task-first hero headline in both supported locales', async ({ 
     expect(width).toBeLessThanOrEqual(item.width);
 
     const screenshot = await page.screenshot({ animations: 'disabled', fullPage: false });
-    await testInfo.attach('homepage-hero-' + item.name, {
+    await testInfo.attach(`homepage-hero-${item.name}`, {
       body: screenshot,
       contentType: 'image/png',
     });
