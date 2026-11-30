@@ -314,6 +314,7 @@ export function buildProxyPayload(
       payload: { url, method: req.method, headers, body: b.text },
       missing,
       error: 'Enter an API key name and value or reference an environment variable before sending.',
+      errorCode: 'auth-incomplete',
     };
   }
   if (/[\r\n]/.test(name) || (auth.type === 'api-key-header' && /[\r\n]/.test(value))) {
