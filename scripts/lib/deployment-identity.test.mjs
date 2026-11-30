@@ -1,9 +1,20 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+
 import {
   assertLiveDeploymentIdentity,
   inspectLiveDeploymentIdentity,
   inspectProvenDescendantDeploymentIdentity,
 } from './deployment-identity.mjs';
+
+
+describe('post-deploy smoke harness source', () => {
+  it('loads smoke helpers from current Main while validating the deployable marker SHA separately', () => {
+    const workflow = readFileSync(new URL('../../.github/workflows/post-deploy-seo-smoke.yml', import.meta.url), 'utf8');
+    expect(workflow).toMatch(/production-smoke:[\\s\\S]*?ref:\\s*\\$\\{\\{\\s*needs\\.detect-site-changes\\.outputs\\.current_main_sha\\s*\\}\\}/);
+    expect(workflow).toMatch(/TARGET_SHA:\\s*\\$\\{\\{\\s*needs\\.detect-site-changes\\.outputs\\.deploy_sha\\s*\\}\\}/);
+  });
+});
 
 describe('production deployment identity', () => {
   const currentSha = 'a'.repeat(40);
