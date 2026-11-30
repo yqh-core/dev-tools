@@ -1,9 +1,9 @@
 # API Studio collection tree keyboard-navigation delivery — 2026-11-30
 
-**Repository Main at checkpoint:** `45453a854d745564b19e7eb478bef6345519b8ed` (docs-only PR #314 merge)  
+**Repository Main after merge:** `8fc1ec7f643f7349a68400e1f3557dd129cef458` (PR #316 merge)  
 **Product code baseline before this WIP:** `67e5f1f6321dba8028b603005ec4d63b13f12f84`  
-**Feature PR:** [#316](https://github.com/yqh-core/dev-tools/pull/316)  
-**Tracking issue:** [#315](https://github.com/yqh-core/dev-tools/issues/315)  
+**Merged feature PR:** [#316](https://github.com/yqh-core/dev-tools/pull/316), MERGED  
+**Tracking issue:** [#315](https://github.com/yqh-core/dev-tools/issues/315), CLOSED  
 **Parent API Studio roadmap:** [#303](https://github.com/yqh-core/dev-tools/issues/303)  
 **Feature head at checkpoint:** `b04e2e80844897c5842b59fd7e8c5570c3ea63a8`
 
@@ -86,7 +86,10 @@ The same method applies to each of ten sites, but not one shared design template
 - Weekly SEO Growth Review was absent from the current live automation listing; existence/enabled state UNKNOWN; historical Nov 23 run failed with no useful output.
 - No manual automation rerun, schedule change or recreation was performed.
 
-## 8. Handoff
+## 8. Merge and handoff
 
-Next operator should first re-read PR #316 and exact run #46339864018. If green, merge with exact expected head, verify new Main SHA, merge-SHA CI/Verify, and check the custom-host production smoke before marking deployed. If the run fails, read its logs, repair the root cause, and rerun; do not bypass.
+- PR #316 merged successfully at `8fc1ec7f643f7349a68400e1f3557dd129cef458` after exact-head CI #46339864018 SUCCESS and API Studio Verify #46339863956 SUCCESS.
+- The merge-SHA general CI #46340923720 and Verify #46340923689 were still IN PROGRESS when this checkpoint was refreshed. Production verification for the custom host must be checked separately; previous deployed baseline remains `67e5f1f6` until those checks are terminal-success.
+- [PR #317](https://github.com/yqh-core/dev-tools/pull/317) records this live handoff and must pass its documentation-only CI/Verify before merge.
+- Next operator: re-read merge-SHA CI/Verify, API Studio Production smoke and deployment run; then update deployed-code baseline and add a final verification entry. Do not treat feature Preview as Production or bypass terminal checks.
 
