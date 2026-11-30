@@ -1,3 +1,16 @@
+## Latest verified checkpoint — 2026-11-30
+
+- Production baseline remains `8fc1ec7f643f7349a68400e1f3557dd129cef458`, with API Studio keyboard tree navigation #316 fully merged and custom-host production verified.
+- Current API Studio P2 WIP: [Issue #318](https://github.com/yqh-core/dev-tools/issues/318) / [PR #319](https://github.com/yqh-core/dev-tools/pull/319), exact feature head `838e62fab0d028c5eee25f605ba0bdf945d3b278`.
+- Scope: reuses the tested shared `searchBody`, `utf8Bytes`, and `formatBytes` helpers; searches only the formatted, already-redacted response body; shows match line count/occurrences, no-match, clear-to-restore, and complete-body UTF-8 size labelled `full body`; it does not claim wire Content-Length.
+- Tests cover 503 body search followed by retry to 200 (query reset), case-insensitive matching, counts, no-match, clear/full-body restore, and the selected-request lifecycle at desktop/mobile. Switching requests clears the old response panel; switching back does not send Relay; only explicit Send triggers the next attempt.
+- Previous exact-head #319 Verify failure on `2c7151e` was a test assertion defect: the test expected the request editor draft to update when a tree node is renamed. Existing product behavior intentionally keeps editor draft separate; the correct assertion checks the renamed tree node. This was corrected in head `838e62fab0d028c5eee25f605ba0bdf945d3b278`; latest CI [#46345561829](https://github.com/yqh-core/dev-tools/actions/runs/46345561829) and Verify [#46345561821](https://github.com/yqh-core/dev-tools/actions/runs/46345561821) are running. Do not merge until both latest-head runs pass.
+- PR #319 is not merged or production. The Production baseline stays `8fc1ec7` until exact-head checks, merge-SHA checks and API Studio custom-host Production smoke succeed.
+- Documentation PR #317 has earlier exact-head CI [#46343758908](https://github.com/yqh-core/dev-tools/actions/runs/46343758908) and Verify [#46343758887](https://github.com/yqh-core/dev-tools/actions/runs/46343758887) SUCCESS, but this live checkpoint refresh creates new runs. Merge #317 only when the current docs head checks are green.
+- Historical duplicate #305 was closed as duplicate of completed #306/#307. Product Execution automation last failed generically without a deliverable; weekday UX QA covered Main ETA #250 only; Weekly SEO Growth Review was absent from live automation inventory (state unknown). No manual reruns or schedule changes were made.
+- Next sequence: complete #319 → merge/Production smoke → resume API Studio result/error comprehension and concise professional tutorials → choose one other ACTIVE product at a time. Keep #221 Relay spend/capacity and abuse controls owner-gated. Preserve ten distinct brands; no unified visual template; small-sample GSC/AdSense monitor-only.
+
+---
 ## Current WIP — response inspection follow-up (2026-11-30)
 
 - PR [#319](https://github.com/yqh-core/dev-tools/pull/319) / Issue [#318](https://github.com/yqh-core/dev-tools/issues/318) remains OPEN. Latest feature branch head at this checkpoint: `2c7151e3f18b3c973aba2ecb612771e31c5956f6`.
