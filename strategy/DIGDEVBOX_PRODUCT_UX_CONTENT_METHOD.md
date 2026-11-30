@@ -1,6 +1,6 @@
 # DigDevBox product UX and content method
 
-**Version:** 1.0 · **Updated:** 2026-11-30  
+**Version:** 1.1 · **Updated:** 2026-11-30  
 **Applies to:** the ten DigDevBox product/site experiences, including the independent API Studio product.
 
 This is the shared working method for improving product quality, homepage presentation, tool layouts, settings, tutorials and editorial content. It is a method standard, **not a shared visual template**. Each product keeps its own audience, brand, typography, color language, density and interaction model.
@@ -285,3 +285,17 @@ Low-sample GSC, GA4 and AdSense data should not be repeatedly summarized. Keep t
 - Bruno changelog: https://www.usebruno.com/changelog
 
 Competitor pages were reviewed on 2026-11-30. Re-check live releases and behavior before any future pricing, feature or compatibility decision.
+
+## 13. Contextual output actions and copy/export acceptance (v1.1 addendum, 2026-11-30)
+
+Developer tools are judged by how quickly users can act on a result. Put high-frequency actions next to the object they affect rather than adding a global toolbar.
+
+- **Contextual placement:** place Copy body near the response body, Copy headers beside the headers disclosure, and collection actions beside the selected collection/folder/request. Keep global navigation for global tasks only.
+- **Full-source semantics:** an action named Copy body copies the complete formatted response source, not merely the currently filtered/search-visible fragment. Preserve the same formatting and already-applied redaction used by the response viewer. Make partial-copy behavior explicit when it is intentionally offered.
+- **Data boundaries:** a copy action is a deliberate local user action. It must not resend a request, cause an additional API/Relay call, mutate a collection or request-history record, or persist response data unless a separate product decision explicitly introduces that behavior.
+- **Feedback and failure recovery:** show concise success feedback; when Clipboard API support is missing or permission is denied, explain how to select and copy manually. Do not crash, clear the result or hide the response.
+- **Accessible control contract:** use visible text labels, semantic buttons, keyboard focus/Enter/Space, persistent focus indication, adequate contrast and at least 44px touch height for high-frequency actions. Let toolbars wrap/reflow at 320px instead of forcing horizontal scrolling.
+- **Acceptance tests:** assert clipboard payload contents (including full output while search is active), complete headers, no extra network requests, no persistence side effects, permission-denied behavior, keyboard activation, 320/390/1440 geometry and light/dark screenshots where supported.
+- **Keep copy and export distinct:** clipboard is for immediate reuse; download/export is for a named local artifact or portable project data. Do not use ambiguous labels such as Save when the action only copies text.
+
+Reference patterns: [Hoppscotch response actions](https://github.com/hoppscotch/hoppscotch), [Postman response inspection](https://learning.postman.com/docs/use/send-requests/response-data/responses/), [JetBrains HTTP Client](https://www.jetbrains.com/help/idea/http-client-in-product-code-editor.html), and [GitHub Primer accessibility](https://github.com/primer/design/blob/main/content/guides/accessibility/guidelines.mdx).
