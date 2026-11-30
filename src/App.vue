@@ -23,7 +23,8 @@ if (typeof window !== 'undefined') {
   if (isLocaleCode(storedLocale.value)) {
     // 先恢复用户上次选择；不能只把它当成「禁止自动检测」的标记，否则刷新后 UI 会回落英语。
     locale.value = storedLocale.value;
-  } else {
+  }
+  else {
     const detected = detectLocale(navigator.languages);
     if (detected !== DEFAULT_LOCALE) {
       locale.value = detected; // 触发下面的 watcher 落库 + 同步 html lang
