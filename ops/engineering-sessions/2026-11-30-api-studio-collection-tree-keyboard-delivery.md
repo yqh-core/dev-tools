@@ -1,7 +1,7 @@
 # API Studio collection tree keyboard-navigation delivery — 2026-11-30
 
 **Repository Main after merge:** `8fc1ec7f643f7349a68400e1f3557dd129cef458` (PR #316 merge)  
-**Product code baseline before this WIP:** `67e5f1f6321dba8028b603005ec4d63b13f12f84`  
+**Previous product code baseline before this WIP:** `67e5f1f6321dba8028b603005ec4d63b13f12f84`; **new Production-verified baseline:** `8fc1ec7f643f7349a68400e1f3557dd129cef458`  
 **Merged feature PR:** [#316](https://github.com/yqh-core/dev-tools/pull/316), MERGED  
 **Tracking issue:** [#315](https://github.com/yqh-core/dev-tools/issues/315), CLOSED  
 **Parent API Studio roadmap:** [#303](https://github.com/yqh-core/dev-tools/issues/303)  
@@ -89,7 +89,7 @@ The same method applies to each of ten sites, but not one shared design template
 ## 8. Merge and handoff
 
 - PR #316 merged successfully at `8fc1ec7f643f7349a68400e1f3557dd129cef458` after exact-head CI #46339864018 SUCCESS and API Studio Verify #46339863956 SUCCESS.
-- The merge-SHA general CI #46340923720 and Verify #46340923689 were still IN PROGRESS when this checkpoint was refreshed. Production verification for the custom host must be checked separately; previous deployed baseline remains `67e5f1f6` until those checks are terminal-success.
+- Merge-SHA general CI #46340923720 and Verify #46340923689 both completed SUCCESS. API Studio custom-host Production smoke [#46341367526](https://github.com/yqh-core/dev-tools/actions/runs/46341367526) completed SUCCESS: exact Cloudflare Pages deployment check, `/`, `/docs/privacy/`, `/app/` markers, Playwright Production browser verification and screenshot/trace upload. Main post-deploy smoke #46341367418 also completed SUCCESS. The deployed baseline is now `8fc1ec7`; `67e5f1f6` is superseded.
 - [PR #317](https://github.com/yqh-core/dev-tools/pull/317) records this live handoff and must pass its documentation-only CI/Verify before merge.
 - Next operator: re-read merge-SHA CI/Verify, API Studio Production smoke and deployment run; then update deployed-code baseline and add a final verification entry. Do not treat feature Preview as Production or bypass terminal checks.
 
@@ -107,3 +107,8 @@ Geometry assertions:
 - Hero title, search, preview CTA and relevant content remain inside the viewport. First featured-card content naturally continues below the first fold.
 
 This confirms the existing Main homepage and #257 consent fix as a current regression baseline; it does not justify another broad reskin. API Studio's custom-host Production smoke for the same merge SHA remains a separate check.
+
+
+## 10. Final Production verification for API Studio merge SHA
+
+Production smoke [#46341367526](https://github.com/yqh-core/dev-tools/actions/runs/46341367526) passed for exact merge SHA `8fc1ec7f643f7349a68400e1f3557dd129cef458`. The workflow confirmed the exact `Cloudflare Pages: apistudio` deployment check succeeded, then verified the custom host `https://apistudio.digdevbox.com/`, `/docs/privacy/`, and `/app/` release markers. The `playwright.api-studio-production.config.ts` Chromium suite passed against the custom host; production screenshots and traces were uploaded. This closes the deployment acceptance for this product slice. Main Post-deploy SEO smoke #46341367418 passed separately, including responsive homepage screenshot/geometry checks.
