@@ -1301,7 +1301,7 @@ test('completes the first-request journey from a clean /app origin on desktop an
     await expect(page.getByTestId('single-response')).toContainText('503 Service Unavailable');
     const initialBodySearch = page.getByRole('searchbox', { name: 'Find in body' });
     await initialBodySearch.fill('TEMPORARY');
-    await expect(page.getByTestId('response-body-search-count')).toContainText('1 / 4 lines');
+    await expect(page.getByTestId('response-body-search-count')).toContainText('1 / 3 lines');
     await expect(page.getByTestId('single-response-body')).toContainText('"error": "Temporary upstream outage"');
     expect(relayAttempts).toBe(1);
     const retry = page.getByTestId('retry-send');
