@@ -1,3 +1,18 @@
+## Continuation — 2026-11-30 after UX method merge
+
+- Main repository HEAD: `7c03653556d1d4c4a036256b9eb4ea90ad192709` (CI-only detector allowlist follow-up); production product-code SHA `8ac81527a9de87f6de8d5e4c87ce3604445019c8`.
+- PR #324 merged 163-page legacy HTTP polyfill cleanup. Main merge CI/Verify and production smoke passed; nine-site production technical crawl #46356523036 passed 9/9 and aggregate gate.
+- PR #326 merged the reusable UX/content method and ten-product matrix. Issue #325 is the active portfolio program.
+- PR #328 fixed docs-only false waits in API Studio smoke detection; after merge, run #46357796782 succeeded and correctly skipped production-smoke for unrelated exact-SHA changes.
+- PR #330 merged at `7c03653`; Issue #329 closed. It adds `src/themes/api-studio.ts` to the exact path allowlist and test. CI/Verify passed; merge-SHA API Studio detector run #46358590418 SUCCESS and correctly skipped production smoke for the scripts-only commit.
+- Issue #332 is the next bounded Main homepage task: bilingual task-first H1 copy, preserving SEO metadata, supporting text, layout, five groups and full catalogue.
+- Issue #331 is the separate next API Studio mobile task: clipped Collection empty-state helper at 320/390px; preserve keyboard semantics, 44px actions and zero auto-send.
+- Cross-repo control PR `digdevbox-design-system#27` upgrades the v1.4 UX acceptance standard but remains blocked by pre-existing A0/A4/A5/P0 audit-gate evidence violations. Unit test, fixture-clean and selfcheck passed. Do not bypass enforcement.
+- Low-sample GSC/GA4/AdSense monitor-only. Automation prompts updated but schedules unchanged; no manual tasks. Product Execution failed/no deliverable; UX QA old ETA-only; weekly SEO task absent.
+
+Next: complete merge-SHA Main CI/Verify and post-deploy, deliver #332 Main copy, then #331 API Studio mobile polish, then choose the next product/site task using #325. Preserve distinct brand directions and portfolio investment boundaries.
+
+---
 ## Continuation — 2026-11-30 after Main legacy merge
 
 - Main repository HEAD: `8ac81527a9de87f6de8d5e4c87ce3604445019c8`; PR #324 merged the 163-page legacy IE<9 HTTP polyfill cleanup. Archive-wide test remains enabled.
