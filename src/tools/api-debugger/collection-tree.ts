@@ -175,7 +175,6 @@ export function countRequests(tree: CollectionNode): number {
   return n;
 }
 
-
 /**
  * Count affected request leaves for each collection/folder node. The callback
  * runs once per request, so a request with multiple reasons is counted once.
