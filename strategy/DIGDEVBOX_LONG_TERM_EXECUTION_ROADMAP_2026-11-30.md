@@ -1,29 +1,27 @@
-## AUTHORITATIVE CONTINUATION — 2026-11-30 11:40 UTC
+## AUTHORITATIVE CONTINUATION — 2026-11-30 20:02 Asia/Tokyo
 
 ### Release reconciliation
-- Main HEAD is `7b17f76aa2d4708d9b14c2fc5bab3f45e242acc7`, the squash merge of PR #351.
-- PR #351 is merged. Exact feature CI #46407321147 and API Studio Verify #46407321177 passed; the latter completed 36/36 Chromium tests. Both the API Studio Preview and Main Preview completed successfully on the PR head `07b2f0b`. Screenshots at 320/360/390/1440 were reviewed.
-- The accepted mobile Environment layout is a compact one-row four-column grid (Env label, shrinkable selector, 44px Manage/Close button, variable count). A temporary two-row attempt was rejected because it increased fixed sidebar height and clipped first-request content. Geometry assertions test both sibling overlap and parent boundaries.
-- Main merge-SHA CI #46411066474, Verify #46411066275 and Cloudflare `apistudio` deployment check #141821787398 were running at the latest snapshot.
-- API Studio Production is not yet proven for #351. Older runs #46389182262 and #46394553672 had the Production job skipped. Wait for the post-merge source-change workflow to run the actual Production smoke.
+- Main HEAD `7b17f76aa2d4708d9b14c2fc5bab3f45e242acc7` includes PR #351.
+- PR #351 Environment Manage is merged and independently Production-verified. Feature CI #46407321147 PASS; API Studio Verify #46407321177 PASS (36/36); Pages `apistudio` deploy #141824274923 PASS; Production smoke #46411611373 PASS against `apistudio.digdevbox.com` (4/4 Chromium); Main smoke #46411611461 PASS.
+- PR #353 adds Workspace Settings (Light/Dark persistence) and a Data & privacy entry. Latest observed head `d6777a9a5fdefda89202aa136a778ff19878de54`; exact CI #46414067706, Verify/Build #46414067729 and Pages `apistudio` #141832117565 were running at this checkpoint. An earlier head exposed a 320px panel-boundary defect; the newest width/box-sizing correction needs its own test and screenshot proof.
+- The 320/360/390/1440 test must check actual panel bounding boxes as well as page overflow. No-preview/no-skipped-check is not a release success.
 
-### Near-term sequence
-1. **Complete Main merge checks/deployment** on `7b17f76`.
-2. **Production-verify API Studio**: exact deployment SHA, Pages project `apistudio`, custom hostname, public routes, `/app/`, mobile/desktop layout, console/page errors and basic Relay behavior. A Preview or skipped job is not Production.
-3. **Finish #340** by auditing API Studio theme/appearance settings and standalone privacy/data-boundary discoverability. Main privacy responsive/keyboard work is complete via #350; API Studio entry accessibility is complete via #351.
-4. **Continue API Studio P2 #303**: response/result diagnosis and reuse, recoverable errors, first-use success and concise protocol-accurate docs. One feature slice with a measurable task and bounded acceptance.
-5. **Resume ten-site sequence** per matrix, prioritizing user-facing function and homepage first impressions; maintain per-site typography, palette, navigation and layout distinctions.
-6. Keep #221's Relay real-IP/cross-isolate/capacity/lease/rollback work owner-gated. Never extrapolate API Studio shared limiter proof to Main.
+### Near-term execution order
+1. Finish PR #353 on exact head; inspect fresh settings screenshots at 320/360/390/1440, and require CI, API Studio Verify/Build and Page Preview terminal success.
+2. Merge only after exact checks pass; verify exact merge-SHA Pages deployment and standalone `https://apistudio.digdevbox.com` Production smoke. Close #340 only with that proof.
+3. Continue API Studio #303: response/result comprehension, copying/reuse, recovery paths and accurate docs. Respect `docs/api-studio/PM_SUPPORT_MATRIX.md`.
+4. Keep the shared code WIP at one. Next portfolio work follows the ten-product matrix; DigImg remains owner-gated by Windows Runner security audit A–D.
+5. Preserve Relay #221 owner gates and naming #219 UNKNOWN. No account configuration changes or legal-clearance claims.
 
-### Reusable method update
-- For narrow controls, test both document overflow and actual sibling bounding-box intersection. A no-scroll page can still have overlapping controls.
-- Rebalance fixed workbench containers before increasing control height. A second toolbar row can fix horizontal collision but steal vertical space from a first-request tree; use a shrinkable selector and compact same-row layout when status metadata fits legibly.
-- Keep secondary counts readable; do not hide them or weaken tests. Review screenshots after exact test completion, not only automated green status.
+### Reusable mobile-panel lesson
+A page can have no horizontal document scroll while a popup is clipped. Assert the panel's measured bounding box is fully inside the viewport at narrow widths; explicitly include borders and padding in the width model (`box-sizing: border-box`). For fixed mobile workbenches, avoid compensating by adding toolbar/sidebar height if that pushes the first-use task below the fold.
 
-### Automation and analytics
-- Exactly two enabled live automations were observed: Product Execution (latest generic scheduler failure/no deliverable) and Weekday UX QA (latest completed only covered Main ETA #250). Weekly SEO Growth Review was not present in live inventory.
-- Low-sample GSC/GA4/AdSense remains monitor-only. Technical crawl and post-deploy checks remain release gates.
+### Portfolio and measurement
+- Ten product identities remain visually distinct; share acceptance criteria, not palettes or templates.
+- Main broad homepage redesign stays closed. Preserve task-first content and ship improvements only for a reproduced discovery/task problem.
+- Low-sample GSC/GA4/AdSense stays monitor-only; technical crawls, build gates and Production smoke are product QA, not growth reports.
 
+---
 ---
 
 ---

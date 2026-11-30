@@ -39,3 +39,10 @@ Two enabled automations only: Product Execution last result generic failure/no d
 3. Complete PR #351 CI/Verify/Preview, inspect screenshots, then merge and run exact API Studio host smoke.
 4. Close #340 only when both Main privacy and API Studio environment/settings acceptance are verified.
 5. Continue next site from ten-site matrix; keep all HOLD/FROZEN/owner-side gates intact.
+
+## API Studio settings and privacy entry follow-up — 2026-11-30
+- PR #353 / Issue #340 adds the first in-workbench Settings disclosure: keyboard-accessible Light/Dark choices persist under the existing `api-studio:theme` key; a direct Data & privacy link opens the existing guide.
+- Dedicated four-viewport acceptance covers 320/360/390/1440, 44px trigger, actual disclosure bounds, Enter/Space behavior, persisted theme, privacy guide content and zero Relay requests.
+- The first exact-head runs revealed a real 320px panel overflow despite no document horizontal scroll. The measured failure was `panelBounds.x = -18` / `-20`, not a speculative visual concern. The correction makes panel box sizing explicit and narrows the mobile popup to keep its full border/padding box inside the viewport.
+- Latest head at this handoff: `d6777a9a5fdefda89202aa136a778ff19878de54`. Exact CI #46414067706, Verify/Build #46414067729 and Pages `apistudio` #141832117565 were in progress at the 20:02 checkpoint. Do not mark PR #353 tested/merged/Production until those exact gates and post-merge smoke are complete.
+- Reusable rule: popup geometry assertions must test the rendered box, not only document scroll width; fixed workbench changes must also preserve the first-request area and its vertical bounds.

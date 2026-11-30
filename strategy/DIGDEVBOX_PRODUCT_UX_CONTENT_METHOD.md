@@ -1,6 +1,6 @@
 # DigDevBox product UX and content method
 
-**Version:** 1.3 · **Updated:** 2026-11-30  
+**Version:** 1.4 · **Updated:** 2026-11-30  
 **Applies to:** the ten DigDevBox product/site experiences, including the independent API Studio product.
 
 This is the shared working method for improving product quality, homepage presentation, tool layouts, settings, tutorials and editorial content. It is a method standard, **not a shared visual template**. Each product keeps its own audience, brand, typography, color language, density and interaction model.
@@ -354,3 +354,11 @@ The accepted API Studio Environment row at widths up to 420px uses one compact f
 Do not move the variable count to a second row in this fixed-height sidebar: that intermediate design removed horizontal collision but increased the vertical budget and clipped first-request/tree content at 320px and 390px. Do not shrink the 44px action or hide the count. Keep the toolbar on one row, let the selector absorb width pressure and assert sibling rectangles do not intersect or escape the parent.
 
 The exact API Studio Verify for merged feature PR #351 passed 36/36 Chromium tests, including first-request 320px, data-tools disclosure 390px, keyboard activation and environment-row geometry at 320/360/390/1440. Record exact production evidence separately after post-merge custom-host smoke.
+
+
+## 15. Responsive popovers and settings surfaces — measured geometry
+- Treat page `scrollWidth` as necessary but insufficient. A fixed/absolute disclosure can extend beyond a mobile viewport without creating document-level horizontal scroll.
+- For popovers, menus and dialogs, assert the actual rendered rectangle: `x >= 0`, `y >= 0`, `right <= viewportWidth`, `bottom <= viewportHeight`; include border and padding in the sizing model with `box-sizing: border-box`.
+- Re-test the real interaction path at 320/360/390/1440px, including keyboard open/close, focus, selection state and destination navigation. Preserve 44px touch targets.
+- Do not fix a horizontal popup defect by adding a second toolbar row to a fixed-height workbench if that steals vertical space from the first-request/tree area. Prefer viewport anchoring and a width that includes the full box model.
+- Settings should group by user goal (e.g. Appearance, Data & privacy), explain where data stays/goes, and avoid new tracking, consent walls or network calls as incidental side effects. Each product keeps its own visual identity.
