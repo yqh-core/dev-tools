@@ -5,6 +5,8 @@ import { expect, test } from '@playwright/test';
 const CONSENT_KEY = 'digdevbox.analytics-consent.v1';
 
 test('captures a non-blocking homepage first fold at mobile and desktop viewports', async ({ page }, testInfo) => {
+  // Make the production baseline deterministic even when the runner's browser language is Chinese.
+  await page.addInitScript(() => localStorage.setItem('locale', 'en'));
   const cases = [
     { name: 'mobile-390x844', width: 390, height: 844 },
     { name: 'desktop-1440x900', width: 1440, height: 900 },
