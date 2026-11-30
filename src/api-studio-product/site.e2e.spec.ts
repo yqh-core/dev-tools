@@ -335,6 +335,25 @@ test('Collection readiness stays local, aggregates collapsed folders and updates
         JSON.stringify(envStore),
       ] as [string, string, string, string],
     );
+    await page.addInitScript(() => {
+      const trackedKeys = new Set(['api-studio:tree', 'api-debugger:env']);
+      const writes: string[] = [];
+      Object.defineProperty(window, '__apiStudioReadinessStorageWrites', { value: writes });
+      const originalSetItem = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (key, value) {
+        if (trackedKeys.has(key)) {
+          writes.push(`set:${key}`);
+        }
+        return originalSetItem.call(this, key, value);
+      };
+      const originalRemoveItem = Storage.prototype.removeItem;
+      Storage.prototype.removeItem = function (key) {
+        if (trackedKeys.has(key)) {
+          writes.push(`remove:${key}`);
+        }
+        return originalRemoveItem.call(this, key);
+      };
+    });
 
     await page.goto('/app/');
 
@@ -366,6 +385,10 @@ test('Collection readiness stays local, aggregates collapsed folders and updates
     await expect(usersRequestRow).toBeFocused();
     await page.keyboard.press('ArrowDown');
     await expect(adminRow).toBeFocused();
+    const readReadinessStorageWrites = () => page.evaluate(
+      () => (window as Window & { __apiStudioReadinessStorageWrites: string[] }).__apiStudioReadinessStorageWrites,
+    );
+    expect(await readReadinessStorageWrites()).toEqual([]);
 
     const geometry = await page.evaluate(() => {
       const badges = Array.from(document.querySelectorAll<HTMLElement>('.api-readiness-badge'));
@@ -408,6 +431,18 @@ test('Collection readiness stays local, aggregates collapsed folders and updates
     await expect(readinessCount('collection-readiness')).toHaveText('1 request needs attention');
     await expect(readinessCount('folder-users')).toHaveText('1 request needs attention');
     await expect(readinessCount('folder-admin')).toHaveText('1 request needs attention');
+    expect(await readReadinessStorageWrites()).toContain('set:api-debugger:env');
+    expect(relayRequests).toEqual([]);
+
+    // Removing the variable restores the readiness warning for the dependent request.
+    const baseUrlVariable = page.locator('[data-test-id="var-row"][data-var-name="baseUrl"]');
+    await baseUrlVariable.getByTestId('remove-variable').click();
+    await expect(usersRequestRow.getByTestId('readiness-badge')).toBeVisible();
+    await expect(readinessCount('collection-readiness')).toHaveText('2 requests need attention');
+    await expect(readinessCount('folder-users')).toHaveText('2 requests need attention');
+    await expect(readinessCount('folder-admin')).toHaveText('1 request needs attention');
+    const persistedTree = await page.evaluate(() => JSON.parse(localStorage.getItem('api-studio:tree') || '{}'));
+    expect(persistedTree.items[0].items[0].request.url).toBe('{{baseUrl}}/users');
     expect(relayRequests).toEqual([]);
 
     await page.screenshot({
