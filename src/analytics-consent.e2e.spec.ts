@@ -11,8 +11,10 @@ test.describe('DigDevBox Main consent and privacy settings', () => {
     ] as const;
 
     for (const viewport of [
-      { name: 'mobile', width: 390, height: 844 },
-      { name: 'desktop', width: 1440, height: 900 },
+      { name: 'small-320', width: 320, height: 844 },
+      { name: 'small-360', width: 360, height: 844 },
+      { name: 'mobile-390', width: 390, height: 844 },
+      { name: 'desktop-1440', width: 1440, height: 900 },
     ] as const) {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
 
@@ -83,7 +85,7 @@ test.describe('DigDevBox Main consent and privacy settings', () => {
     }
   });
 
-  test('Reject leaves tools usable; preferences can be reopened, accepted and revoked', async ({ page }) => {
+  test('Reject leaves tools usable; preferences can be reopened, accepted and revoked', async ({ page }, testInfo) => {
     const analyticsRequests: string[] = [];
     page.on('request', (request) => {
       if (/googletagmanager\.com|google-analytics\.com/i.test(request.url())) {
@@ -111,6 +113,54 @@ test.describe('DigDevBox Main consent and privacy settings', () => {
     const dialog = page.getByRole('dialog', { name: 'Privacy settings' });
     await expect(dialog).toBeVisible();
     await expect(dialog).toContainText('Current choice: optional analytics is disabled.');
+    // Keep the preference surface inside narrow viewports and preserve touch-sized actions.
+    for (const viewport of [
+      { name: '320', width: 320 },
+      { name: '360', width: 360 },
+      { name: '390', width: 390 },
+      { name: '1440', width: 1440 },
+    ] as const) {
+      await page.setViewportSize({ width: viewport.width, height: 844 });
+      const geometry = await dialog.evaluate((element) => {
+        const rect = element.getBoundingClientRect();
+        const buttons = Array.from(element.querySelectorAll('button'));
+        return {
+          left: rect.left,
+          right: rect.right,
+          width: rect.width,
+          height: rect.height,
+          viewportWidth: document.documentElement.clientWidth,
+          documentWidth: document.documentElement.scrollWidth,
+          buttonHeights: buttons.map(button => button.getBoundingClientRect().height),
+        };
+      });
+      expect(geometry.left).toBeGreaterThanOrEqual(0);
+      expect(geometry.right).toBeLessThanOrEqual(geometry.viewportWidth);
+      expect(geometry.documentWidth).toBeLessThanOrEqual(geometry.viewportWidth);
+      expect(geometry.height).toBeLessThanOrEqual(844);
+      expect(geometry.buttonHeights).toHaveLength(3);
+      geometry.buttonHeights.forEach(height => expect(height).toBeGreaterThanOrEqual(44));
+      await page.screenshot({
+        path: testInfo.outputPath(`privacy-settings-dialog-${viewport.name}.png`),
+        fullPage: false,
+      });
+    }
+
+    // Native dialog focus must cycle inside the preference surface.
+    const closeButton = dialog.getByRole('button', { name: 'Close' });
+    const acceptButton = dialog.getByRole('button', { name: 'Accept analytics' });
+    // Verify the DOM's sequential focus order without relying on a browser-specific
+    // wrap behavior when Tab reaches the last control in a native modal dialog.
+    const rejectButton = dialog.getByRole('button', { name: 'Reject analytics' });
+    await acceptButton.focus();
+    await expect(acceptButton).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(rejectButton).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(closeButton).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(rejectButton).toBeFocused();
+
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
     await expect(settingsButton).toBeFocused();
