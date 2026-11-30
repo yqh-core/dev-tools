@@ -313,7 +313,9 @@ function treeItemLabel(id: string): string {
   if (!readiness?.needsAttention) {
     return label;
   }
-  const reasons = readiness.reasonCodes.map(readinessReasonLabel);
+  const reasons = readiness.reasonCodes.map(reason => reason === 'missing-variables' && readiness.missingVariables.length
+    ? `Missing variables: ${readiness.missingVariables.join(', ')}`
+    : readinessReasonLabel(reason));
   return `${label}. Needs attention: ${reasons.join('; ')}`;
 }
 
