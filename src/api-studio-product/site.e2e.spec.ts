@@ -1804,6 +1804,28 @@ test('response copy actions copy the complete body and headers without sending a
     });
   }
 
+  // The same response tools must retain clear contrast and usable targets in dark mode.
+  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
+  await expect(page.locator('.api-studio-shell')).toHaveAttribute('data-api-theme', 'dark');
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const dimensions = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: document.documentElement.clientWidth,
+    }));
+    expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+    for (const id of ['copy-response-body', 'copy-response-headers']) {
+      const button = page.getByTestId(id);
+      const bounds = await button.boundingBox();
+      expect(bounds?.height).toBeGreaterThanOrEqual(44);
+      await expect(button).toBeVisible();
+    }
+    await page.screenshot({
+      path: testInfo.outputPath(`response-copy-dark-${width}.png`),
+      fullPage: true,
+    });
+  }
+
   // Keyboard focus and activation are supported for both contextual actions.
   const copyBody = page.getByTestId('copy-response-body');
   await copyBody.focus();
