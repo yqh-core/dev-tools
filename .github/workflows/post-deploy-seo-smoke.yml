@@ -164,7 +164,8 @@ jobs:
                     + triggerSha + ', current Main SHA=' + currentMainSha + ', expected deployable SHA='
                     + targetSha + '; ' + inspected.failures.join('; '));
                 } catch (error) {
-                  if (error?.message?.startsWith('Production deployment identity mismatch:')) throw error;
+                  if (error?.message?.startsWith('Production deployment identity mismatch:')
+                      || error?.message?.startsWith('Main advanced after release classification')) throw error;
                   lastIdentity = { ...lastIdentity, failures: [String(error?.message || error)] };
                   console.log('Current Main Production probe unavailable (' + attempt + '/6): '
                     + String(error?.message || error));
