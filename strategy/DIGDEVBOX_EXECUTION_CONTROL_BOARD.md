@@ -1,3 +1,15 @@
+## LATEST UX QA UPDATE — 2026-12-01 06:45 Asia/Tokyo / 2026-11-30 15:45 America/Chicago
+
+- **Focused task:** API Studio Collection readiness preflight on Main `d4d5a7c4742a6091e275affcee8ce0f9d2a81f49`. The exact browser test in `src/api-studio-product/site.e2e.spec.ts` exercises missing `baseUrl` + incomplete Bearer auth, nested/collapsed counts, draft/environment updates, keyboard navigation, 320/390/1440 geometry and zero relay calls. Source/test evidence is in [the dated QA log](ops/engineering-sessions/2026-11-30-ux-qa.md).
+- **Exact Main checks:** CI [#46468778695](https://github.com/yqh-core/dev-tools/actions/runs/46468778695) SUCCESS; Verify [#46468778729](https://github.com/yqh-core/dev-tools/actions/runs/46468778729) SUCCESS. Independent Production smoke [#46469660419](https://github.com/yqh-core/dev-tools/actions/runs/46469660419) SUCCESS 5/5, artifact [#15402991339](https://github.com/yqh-core/dev-tools/actions/runs/46469660419/artifacts/15402991339). Production smoke verifies routes, privacy, homepage, Guide 03 and empty/no-auto-send workspace; it does **not** test readiness badges or explicit Send.
+- **Production limitation:** direct browser access was unavailable to this QA runtime. Live readiness UI and explicit Send remain UNKNOWN, not pass. Screenshot artifacts exist but were not visually inspected here. No product defect was reproduced in the source/automated path.
+- **Issue #221 state correction:** live GitHub had the issue CLOSED while the recorded production acceptance gates remained incomplete. It has been restored to OPEN; owner/account gates remain. No Cloudflare/Worker/DO/WAF/billing/secret/DNS change or load test was performed.
+- **Automation evidence:** current run `81ac3d01-4118-8328-a735-03bab4bd105d` was IN_PROGRESS at inspection; surfaced result `e7fcdae2-5814-8329-9901-01c6c9be6b2f` belongs to the older ETA run and is not attributed to this run.
+- **One next action:** browser-capable Production first-request journey at 390×844 and 1440×900, correcting a sample request and then performing one explicit Send to inspect status/timing/body; no load or account changes.
+- **Docs branch state:** PR #365 is the existing docs-only vehicle for this run log/board update. Its previous head `9922054c5724ed59c5da45d41e8bd776afafed59` had CI, Verify and both Pages checks SUCCESS; this new documentation commit requires fresh exact-head checks.
+
+---
+
 ## MAIN MERGE UPDATE — 2026-12-01 (Asia/Tokyo)
 
 - **Current Main:** `d4d5a7c4742a6091e275affcee0f9d2a81f49`. API Studio readiness PR [#366](https://github.com/yqh-core/dev-tools/pull/366) merged; Issue [#363](https://github.com/yqh-core/dev-tools/issues/363) CLOSED after exact merge-SHA Production smoke [#46469660419](https://github.com/yqh-core/dev-tools/actions/runs/46469660419): custom host `https://apistudio.digdevbox.com`, homepage/release marker, privacy boundary, workspace noindex and 5/5 Production Chromium tests (artifact `15402991339`). This does not certify owner-gated live Relay capacity/cost under #221.
