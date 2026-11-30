@@ -19,58 +19,16 @@ jobs:
       deploy_sha: ${{ steps.detect.outputs.deploy_sha }}
       wait_for_deploy: ${{ steps.detect.outputs.wait_for_deploy }}
     steps:
+      - name: Check out the exact Verify commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
       - name: Detect whether the exact commit changes API Studio
         id: detect
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const { owner, repo } = context.repo;
-            if (context.eventName === 'workflow_dispatch') {
-              core.setOutput('should_smoke', 'true');
-              core.setOutput('deploy_sha', context.sha);
-              core.setOutput('wait_for_deploy', 'false');
-              core.info('Manual API Studio production smoke against the currently served custom host.');
-              return;
-            }
-
-            const source = context.payload.workflow_run;
-            if (source.conclusion !== 'success') {
-              core.setOutput('should_smoke', 'false');
-              core.setOutput('deploy_sha', source.head_sha);
-              core.setOutput('wait_for_deploy', 'false');
-              core.info('Verify did not succeed; API Studio production smoke is skipped.');
-              return;
-            }
-
-            const isApiStudioFile = (filename) =>
-              filename.startsWith('product-api-studio/') ||
-              filename.startsWith('src/api-studio-product/') ||
-              filename.startsWith('src/tools/api-debugger/') ||
-              filename === 'src/pages/ApiStudio.page.vue' ||
-              filename === 'src/styles/api-studio-tokens.css' ||
-              filename.startsWith('scripts/api-studio-seo') ||
-              filename.startsWith('scripts/build-api-studio') ||
-              filename === 'functions/api/apiproxy.js' ||
-              filename.startsWith('functions/api/relay-limiter');
-
-            let cursor = source.head_sha;
-            let deploySha = cursor;
-            let shouldSmoke = false;
-            for (let depth = 0; depth < 20 && cursor; depth++) {
-              const { data } = await github.rest.repos.getCommit({ owner, repo, ref: cursor });
-              const names = (data.files || []).map(file => file.filename);
-              core.info('Inspecting commit ' + cursor + ': ' + names.join(', '));
-              if (names.some(isApiStudioFile)) {
-                deploySha = cursor;
-                shouldSmoke = true;
-                core.info('API Studio release change detected at ' + deploySha);
-                break;
-              }
-              cursor = data.parents?.[0]?.sha || '';
-            }
-            core.setOutput('should_smoke', shouldSmoke ? 'true' : 'false');
-            core.setOutput('deploy_sha', deploySha);
-            core.setOutput('wait_for_deploy', shouldSmoke ? 'true' : 'false');
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/detect-api-studio-smoke.mjs
 
   production-smoke:
     needs: detect-api-studio-change
