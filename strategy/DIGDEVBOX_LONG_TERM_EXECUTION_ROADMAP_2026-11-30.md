@@ -1,3 +1,31 @@
+## AUTHORITATIVE LIVE CONTINUATION — 2026-11-30
+
+- **Main:** `2793762` is the latest Main HEAD and exact Production smoke #46389184783 passed. Main CI #46388600527 and Verify #46388600452 passed; homepage H1, exact build marker, canonical, robots, sitemap, selected routes, six social cards and 390/1440 visual states passed.
+- **API Studio:** PR #347 Copy body/headers merged as `117eb`, 35/35 Chromium Verify and CI passed. Its exact Production job was later skipped (#46389182262) because the triggering Main commit did not change API Studio code; therefore Production verification remains open. PR #351 adds the 44px environment Manage control and accessible panel relationship.
+- **PR #342** merged `7c2c55b`: API Studio app-shell noindex/sitemap exclusion and current-page redirect audit scope. **PR #349** merged `2793762`: Production smoke checks out the classified deployable SHA rather than a docs-only trigger.
+
+### Open work
+- PR #350 Main privacy prompt/dialog geometry at 320/360/390/1440, no-overlap/44px buttons, sequential keyboard order/Escape/focus restoration. Exact Verify #46392704371 passed; CI #46392704335 running.
+- PR #351 API Studio Manage 44px/focus/ARIA and mobile tree bounds. Current head `b742a21`; CI #46393292782, Verify #46393292870 and Pages Preview were running. The mobile envbar vertical padding is now 3px, preserving the tree row within the fixed mobile sidebar while retaining 44px Manage touch target.
+- PR #352 refreshes this handoff and competitor UX method; previous CI #46389933346/Verify #46389933284 passed, but latest doc update requires exact rerun.
+- Issue #340 remains open until both product settings surfaces are tested and API Studio custom-host Production smoke passes.
+
+### Next
+1. Finish #350 CI and merge after screenshot review.
+2. Finish #351 CI/Verify/Pages Preview and screenshot review; merge after mobile tree bounds pass.
+3. Trigger and verify exact API Studio Production deploy/smoke after #351. This proves #347 and #351 together.
+4. Close #340 only after all evidence passes.
+5. Resume ten-site sequence one scoped, user-value-driven task at a time.
+
+### Portfolio and competitor method
+- Main is task-first, five categories plus API Studio flagship/API Debugger fast path; keep `/tools` catalogue and do not reopen broad homepage redesign.
+- Abacus AI Bot contributes task-first hero, concrete action groups and output previews; GitHub Primer contributes foundations/components/accessibility; JetBrains contributes docked named tool windows and compact mode; Postman/Hoppscotch contribute contextual response inspection/copy/download patterns. Apply interaction principles, not a shared skin.
+- Keep DigImg owner-side runner gate; ImageForge/Draw/DigTTSReader HOLD; Fangdai MAINTAIN ONLY; Geek Typing FROZEN; StreamPlay/IP Locator selective; Forge Notes original editorial.
+
+### Automation and measurement
+- Product Execution scheduled run failed generically/no deliverable. Weekday QA only covered ETA #250. Weekly SEO Growth Review absent. Low-sample GSC/GA4/AdSense monitor-only; exact production technical SEO checks remain release gates.
+
+---
 ## AUTHORITATIVE CONTINUATION — 2026-11-30 (current release and UX work)
 
 ### Live state
