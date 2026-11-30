@@ -46,6 +46,7 @@ describe('shared production deployment boundary', () => {
   it('distinguishes crawler-only changes from deployment-producing build changes', () => {
     expect(isCrawlControlFile('.github/workflows/seo-production-crawl.yml')).toBe(true);
     expect(isCrawlControlFile('scripts/detect-seo-production-crawl.mjs')).toBe(true);
+    expect(isCrawlControlFile('scripts/lib/site-file-classifier.mjs')).toBe(true);
     expect(isCrawlControlFile('scripts/build-seo.mjs')).toBe(false);
     expect(isCrawlControlFile('scripts/lib/build-marker.mjs')).toBe(false);
   });
