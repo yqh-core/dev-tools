@@ -172,7 +172,7 @@ describe('proven descendant Production build markers', () => {
     for (const comparison of [
       { status: 'ahead', total_commits: 2, commits: [{ sha: liveSha }], files: [] },
       { status: 'ahead', total_commits: 1, commits: [{ sha: liveSha }], files: Array.from({ length: 300 }, () => ({ filename: 'README.md' })) },
-      { status: 'ahead', total_commits: 251, commits: [], files: [] },
+      { status: 'ahead', total_commits: 250, commits: [], files: [] },
     ]) {
       const result = inspectProvenDescendantDeploymentIdentity({
         ...baseIdentity,
