@@ -1,6 +1,6 @@
 ## AUTHORITATIVE CONTINUATION — 2026-11-30 (after UX method PR #326)
 
-**Main repository HEAD:** `03e7dd5b40414a09a8f7c1ecc10d0eb0b15c8706` (docs-only). **Production product-code SHA:** `8ac81527a9de87f6de8d5e4c87ce3604445019c8`.
+**Main repository HEAD:** `7c03653556d1d4c4a036256b9eb4ea90ad192709` (CI-only detector follow-up). **Production product-code SHA:** `8ac81527a9de87f6de8d5e4c87ce3604445019c8`.
 
 | Item | State |
 |---|---|
@@ -10,13 +10,13 @@
 | Nine-site Production technical crawl | #46356523036 SUCCESS; 9/9 and aggregate quality gate passed |
 | Ten-product UX method | #325 active; #326 MERGED at `03e7dd5`; method and matrix in Main |
 | API Studio smoke detector | #328 MERGED at `ef6b8ba`; #327 CLOSED; docs-only smoke correctly skipped in #46357796782 |
-| Theme path follow-up | #329 / #330 OPEN; Verify passed, CI E2E pending; sync branch to latest Main before merge |
+| Theme path follow-up | #330 MERGED at `7c03653`; #329 CLOSED; CI/Verify passed; exact merge-SHA API Studio detector SUCCESS with product smoke skipped |
 | Main homepage hero copy | #332 OPEN; propose narrow bilingual H1 only |
 | API Studio mobile empty state | #331 OPEN; fix clipped Collection helper text on 320/390px |
 | Design-system control PR #27 | OPEN; audit gate fails on pre-existing historical docs A0/A4/A5/P0; no bypass |
 
 ### Next execution order
-1. Sync and finish #330, then merge on exact-head green checks.
+1. Finish merge-SHA Main CI/Verify and post-deploy confirmation for #330.
 2. Implement #332 as the next Main product-code WIP: only bilingual H1, preserve metadata/layout/search/demo/five groups/catalogue.
 3. Implement #331 after Main copy release as API Studio's next separate WIP.
 4. Keep #195/#259 open until CORS provenance and CSP runtime consumer mapping are proven; no blind header edits.
