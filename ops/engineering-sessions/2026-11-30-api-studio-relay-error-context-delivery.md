@@ -34,7 +34,7 @@ No change to the Relay payload/Worker/DO, Cloudflare configuration, secret handl
 
 ## Deployment note
 
-A duplicate Cloudflare Pages `apistudio` check-run for the same merge SHA (`141625603320`) appeared at 04:09:16 UTC after the production deployment and 4/4 smoke had already passed. It was still in progress at this log refresh. Check its terminal state before a subsequent release; it does not represent a different source SHA.
+A duplicate Cloudflare Pages `apistudio` check-run for the same merge SHA (`141625603320`) appeared at 04:09:16 UTC and completed SUCCESS at 04:16:01 UTC. The duplicate was for the identical source SHA and introduced no code change; exact-SHA production smoke had already passed 4/4.
 
 ## Next action
 
