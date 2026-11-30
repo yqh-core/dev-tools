@@ -1,0 +1,108 @@
+import { expect, test } from '@playwright/test';
+
+type CspObservation = {
+  disposition: string;
+  effectiveDirective: string;
+  blockedURI: string;
+  sourceFile: string;
+  lineNumber: number;
+  candidateReportOnly: boolean;
+};
+
+declare global {
+  interface Window {
+    __digdevboxCspObservations?: CspObservation[];
+  }
+}
+
+test('observes the script-only Report-Only policy without blocking real tool flows', async ({ page }, testInfo) => {
+  await page.addInitScript(() => {
+    const safeLocation = (value: string): string => {
+      if (!value || ['inline', 'eval', 'wasm-eval', 'self', 'data', 'blob'].includes(value)) {
+        return value;
+      }
+
+      try {
+        const url = new URL(value, window.location.href);
+        return `${url.origin}${url.pathname}`;
+      } catch {
+        return value.slice(0, 160);
+      }
+    };
+
+    window.__digdevboxCspObservations = [];
+    window.addEventListener('securitypolicyviolation', (rawEvent) => {
+      const event = rawEvent as SecurityPolicyViolationEvent;
+      const policy = event.originalPolicy ?? '';
+      window.__digdevboxCspObservations?.push({
+        disposition: event.disposition,
+        effectiveDirective: event.effectiveDirective,
+        blockedURI: safeLocation(event.blockedURI),
+        sourceFile: safeLocation(event.sourceFile),
+        lineNumber: event.lineNumber,
+        candidateReportOnly: policy.includes('script-src')
+          && !policy.includes("'unsafe-inline'"),
+      });
+    });
+  });
+
+  const observations: Array<CspObservation & { route: string; viewport: number }> = [];
+  const viewports = [
+    { width: 390, height: 844 },
+    { width: 1440, height: 900 },
+  ] as const;
+  const routes = ['/', '/json-workspace/', '/jwt-parser/'] as const;
+
+  for (const viewport of viewports) {
+    await page.setViewportSize(viewport);
+
+    for (const route of routes) {
+      const response = await page.goto(route);
+      expect(response, `Expected a document response for ${route}`).not.toBeNull();
+      expect(response!.status(), `Unexpected HTTP status for ${route}`).toBe(200);
+
+      const headers = response!.headers();
+      const reportOnly = headers['content-security-policy-report-only'] ?? '';
+      const enforcing = headers['content-security-policy'] ?? '';
+
+      expect(reportOnly).toContain("script-src 'self'");
+      expect(reportOnly).not.toContain("'unsafe-inline'");
+      expect(enforcing).toContain('Content-Security-Policy');
+      expect(enforcing).toContain("'unsafe-inline'");
+
+      if (route === '/') {
+        await expect(page.locator('.home-hero-preview')).toBeVisible();
+        const consent = page.locator('#digdevbox-analytics-consent');
+        if (await consent.isVisible()) {
+          await consent.getByRole('button', { name: 'Reject analytics' }).click();
+        }
+        await page.getByTestId('home-demo-run').click();
+        await expect(page.locator('.home-hero-preview pre code')).toContainText('OUT');
+      } else if (route === '/json-workspace/') {
+        await expect(page.getByTestId('workflow-disclosure')).toBeVisible();
+        await expect(page.getByTestId('step-0-next')).toBeVisible();
+      } else {
+        await expect(page.getByTestId('jwt-unverified')).toContainText('signature is not verified');
+        await expect(page.getByText('JOSE Header', { exact: true })).toBeVisible();
+      }
+
+      // Let asynchronous external-script decisions and browser violation events settle.
+      await page.waitForTimeout(350);
+      const current = await page.evaluate(() => window.__digdevboxCspObservations ?? []);
+      observations.push(...current.map(item => ({ ...item, route, viewport: viewport.width })));
+    }
+  }
+
+  await testInfo.attach('csp-report-only-observations.json', {
+    body: Buffer.from(JSON.stringify(observations, null, 2)),
+    contentType: 'application/json',
+  });
+
+  const enforcedViolations = observations.filter(item => item.disposition === 'enforce');
+  const candidateViolations = observations.filter(item => item.candidateReportOnly);
+
+  // Report-Only violations are the evidence under study. They must remain reports,
+  // while the already-enforced production policy must not block these core workflows.
+  expect(enforcedViolations).toEqual([]);
+  expect(candidateViolations.every(item => item.disposition === 'report')).toBe(true);
+});
