@@ -1,6 +1,6 @@
 ## CURRENT CONTINUATION OVERRIDE — 2026-11-30 (after portfolio UX method merge)
 
-**Main repository HEAD:** `03e7dd5b40414a09a8f7c1ecc10d0eb0b15c8706` (docs-only portfolio UX method merge).
+**Main repository HEAD:** `7c03653556d1d4c4a036256b9eb4ea90ad192709` (CI-only detector allowlist follow-up).
 **Main Production-verified product-code SHA:** `8ac81527a9de87f6de8d5e4c87ce3604445019c8`.
 
 ### Main production delivery
@@ -22,7 +22,7 @@
 - API Studio is live independently at `https://apistudio.digdevbox.com`. Issue #214 CLOSED. Latest product-code Production smoke #46350825292 passed 4/4 on product SHA `951790f0b12089bd65b10f2ff0f286177aed45f8`.
 - Shared SQLite-backed Relay limiter is enabled on independent `apistudio` only; Main `coderkit` remains local mode. Issue #221 remains open for account capacity/spend, second-network cross-path, bounded multi-IP, deployed lease/expiry and rollback evidence.
 - Workflow false-wait bug: [PR #328](https://github.com/yqh-core/dev-tools/pull/328) merged at `ef6b8bae63d71196d7fd26ea8a861a6d6114c50e`; Issue #327 CLOSED. Detector now inspects the exact Verify commit. API smoke run [#46357796782](https://github.com/yqh-core/dev-tools/actions/runs/46357796782) completed SUCCESS with `production-smoke` skipped, confirming an unrelated CI/workflow commit no longer waits for a historical product SHA.
-- Follow-up [Issue #329](https://github.com/yqh-core/dev-tools/issues/329) / [PR #330](https://github.com/yqh-core/dev-tools/pull/330) adds `src/themes/api-studio.ts` to the changed-file allowlist. Verify #46357598683 passed; CI #46357598708 was still in Chromium E2E. Branch is one commit behind latest Main due docs PR #326; rebase/sync before final merge and rerun exact-head checks.
+- Follow-up [Issue #329](https://github.com/yqh-core/dev-tools/issues/329) / [PR #330](https://github.com/yqh-core/dev-tools/pull/330) **MERGED** at `7c03653556d1d4c4a036256b9eb4ea90ad192709`; Issue #329 CLOSED. It adds `src/themes/api-studio.ts` to the exact changed-file allowlist and adds a regression assertion. Exact-head Verify #46357598683 and CI #46357598708 passed. The Pages preview check was still pending at merge, but no product UI/build asset or production setting changed. Merge-SHA API Studio detector run #46358590418 SUCCESS; `production-smoke` correctly SKIPPED for this scripts-only commit.
 - Production screenshot issue [#331](https://github.com/yqh-core/dev-tools/issues/331): Collection sidebar empty-state text clipped at 320/390px. Preserve 44px controls, keyboard tree semantics and no automatic Relay dispatch.
 
 ### Automation and analytics
@@ -37,7 +37,7 @@
 - Its audit-gate `enforce-gate` failed on pre-existing A0/A4/A5/P0 historical evidence documents (BASE-01/SCOPE-01/STR-01). Unit tests, gate fixture clean and selfcheck passed. None of those historical files is changed by PR #27; do not bypass the gate. The new v1.4 standard and current handoff should remain reviewable; resolve the separate historical evidence wording before merging that PR.
 
 ### Current next actions
-1. Complete PR #330 after synchronizing its branch with latest Main and rerunning exact-head CI/Verify.
+1. Finish merge-SHA CI/Verify #46358569882 / #46358569795 and post-deploy smoke #46358590485; confirm API Studio skip behavior remains green.
 2. Implement Main homepage H1 copy #332 as a narrow bilingual copy-only slice; preserve SEO title/description/canonical, search, demo, featured groups and catalogue.
 3. Implement API Studio mobile Collection empty-state clipping #331 as a separate product-code WIP after #330.
 4. Continue #195/#259 source-backed CSP/CORS/accessibility work only with a proven response source and compatible browser regression matrix.
