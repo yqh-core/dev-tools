@@ -47,10 +47,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # Use the exact latest deployable ancestor returned by the classifier.
-          # The triggering Verify SHA may be a docs/control-only commit without the
-          # deploy-time helper modules needed by the production smoke script.
-          ref: ${{ needs.detect-site-changes.outputs.deploy_sha }}
+          # Check out the current Main source for the smoke harness and its helper modules.
+          # The deployable production marker is a separate TARGET_SHA input below; do not
+          # load workflow helper code from an older site build that predates this workflow.
+          ref: ${{ needs.detect-site-changes.outputs.current_main_sha }}
 
       - uses: actions/setup-node@v4
         with:
