@@ -151,93 +151,13 @@ jobs:
               break;
             }
 
-            // GitHub's Cloudflare status can lag the edge rollout. The exact
-            // production SEO marker is a stronger fallback: it proves the new
-            // deployable commit is already serving the approved metadata.
-            const [homepageResponse, percentageResponse, htpasswdResponse, safeLinksResponse, etaResponse] = await Promise.all([
-              fetch(origin + '/', {
-                redirect: 'follow',
-                headers: { 'user-agent': ua, 'cache-control': 'no-cache' },
-                signal: AbortSignal.timeout(10000),
-              }),
-              fetch(origin + '/percentage-calculator/', {
-                redirect: 'follow',
-                headers: { 'user-agent': ua, 'cache-control': 'no-cache' },
-                signal: AbortSignal.timeout(10000),
-              }),
-              fetch(origin + '/htpasswd-generator/', {
-                redirect: 'follow',
-                headers: { 'user-agent': ua, 'cache-control': 'no-cache' },
-                signal: AbortSignal.timeout(10000),
-              }),
-              fetch(origin + '/safelink-decoder/', {
-                redirect: 'follow',
-                headers: { 'user-agent': ua, 'cache-control': 'no-cache' },
-                signal: AbortSignal.timeout(10000),
-              }),
-              fetch(origin + '/eta-calculator/', {
-                redirect: 'follow',
-                headers: { 'user-agent': ua, 'cache-control': 'no-cache' },
-                signal: AbortSignal.timeout(10000),
-              }),
-            ]);
-            const [homepageHtml, percentageHtml, htpasswdHtml, safeLinksHtml, etaHtml] = await Promise.all([
-              homepageResponse.text(),
-              percentageResponse.text(),
-              htpasswdResponse.text(),
-              safeLinksResponse.text(),
-              etaResponse.text(),
-            ]);
-            const percentageMarkerReady = percentageResponse.ok &&
-              percentageResponse.url === origin + '/percentage-calculator/' &&
-              percentageHtml.includes('<title>Percentage Calculator — 7 Modes - DigDevBox</title>') &&
-              percentageHtml.includes('content="Calculate percentages, discounts, percentage change, reverse percentages and percentage points. Seven modes plus batch CSV/TSV export and worked formulas."') &&
-              percentageHtml.includes('Can I calculate a list of percentage problems at once?') &&
-              percentageHtml.includes('Sequential adjustments apply each rate to the previous intermediate amount') &&
-              percentageHtml.includes('28% off overall, not 30%') &&
-              percentageHtml.includes('Batch mode uses two numeric columns per row') &&
-              percentageHtml.includes('href="' + origin + '/percentage-calculator/"');
-            const htpasswdMarkerReady = htpasswdResponse.ok &&
-              htpasswdResponse.url === origin + '/htpasswd-generator/' &&
-              htpasswdHtml.includes('content="Build multi-user Apache/Nginx .htpasswd files with bcrypt or apr1. Copy, download or verify a username:hash line locally. Passwords stay in your browser."') &&
-              htpasswdHtml.includes('Build a complete .htpasswd file with one line per user for Apache or Nginx Basic Auth') &&
-              htpasswdHtml.includes('href="' + origin + '/htpasswd-generator/"');
-            const safeLinksMarkerReady = safeLinksResponse.ok &&
-              safeLinksResponse.url === origin + '/safelink-decoder/' &&
-              safeLinksHtml.includes('<title>Outlook Safe Links Batch Decoder — Reveal Original URLs - DigDevBox</title>') &&
-              safeLinksHtml.includes('content="Batch-decode Microsoft Outlook Safe Links one wrapper per line. Unwrap up to five layers, inspect destination scheme and host, and copy valid URLs; local parsing only, no safety scan."') &&
-              safeLinksHtml.includes('Outlook Safe Links Batch Decoder') &&
-              safeLinksHtml.includes('one wrapper per line') &&
-              safeLinksHtml.includes('href="' + origin + '/safelink-decoder/"');
-            const etaMarkerReady = process.env.CHECK_ETA_RELEASE !== 'true' || (
-              etaResponse.ok &&
-              etaResponse.url === origin + '/eta-calculator/' &&
-              etaHtml.includes('<title>ETA Calculator — Software Build & Task Completion - DigDevBox</title>') &&
-              etaHtml.includes('Estimate when a download, build or batch job may finish from a known processing rate or manually entered progress. Label your work units, add a planning buffer and choose continuous or weekday hours.') &&
-              etaHtml.includes('Calculate from elapsed time') &&
-              etaHtml.includes('href="' + origin + '/eta-calculator/"')
-            );
-            const homepageHeroReady = homepageResponse.ok &&
-              homepageResponse.url === origin + '/' &&
-              extractHeroTitle(homepageHtml) === expectedHeroTitle;
-            const productionMarkerReady = homepageHeroReady && percentageMarkerReady && htpasswdMarkerReady && safeLinksMarkerReady && etaMarkerReady;
-            if (productionMarkerReady) {
-              cloudflareReady = true;
-              console.log('Production SEO marker confirms the exact release is serving, despite a pending/stale Cloudflare check');
-              break;
-            }
             if (check?.status === 'completed' && check.conclusion !== 'success') {
               throw new Error('Cloudflare Pages deployment concluded ' + check.conclusion +
-                ' and the production marker is not live: ' + (check.details_url || 'no details URL'));
+                ': ' + (check.details_url || 'no details URL'));
             }
             console.log('Waiting for exact Cloudflare deployment (' + attempt + '/90): ' +
               (check ? check.name + ' ' + check.status : 'check not created for ' + targetSha +
-                ' (expected Cloudflare Pages: coderkit)') +
-              '; production markers: percentage=' + percentageMarkerReady +
-              ', htpasswd=' + htpasswdMarkerReady +
-              ', safeLinks=' + safeLinksMarkerReady +
-              ', eta=' + etaMarkerReady +
-              ', homepageH1=' + homepageHeroReady);
+                ' (expected Cloudflare Pages: coderkit)'));
             await sleep(10000);
           }
           if (!cloudflareReady) throw new Error('Exact Cloudflare Pages deployment did not complete within 15 minutes');
