@@ -13,7 +13,7 @@
 | Main Post-deploy + production visual [#46350825163](https://github.com/yqh-core/dev-tools/actions/runs/46350825163) | SUCCESS — live smoke and 390px/1440px geometry/screenshots |
 | Nine-site production technical crawl [#46350825207](https://github.com/yqh-core/dev-tools/actions/runs/46350825207) | SUCCESS — 9/9 site jobs and aggregate quality gate |
 | Cloudflare Pages `coderkit` | SUCCESS — exact Main SHA |
-| Cloudflare Pages `apistudio` | One exact-SHA deployment succeeded and production smoke passed; a second same-SHA check-run `141625603320` appeared at 04:09:16 UTC and was still pending at handoff refresh. Monitor terminal result; do not treat it as a source change. |
+| Cloudflare Pages `apistudio` | Exact-SHA deployment, 4/4 production smoke, and duplicate same-SHA check-run `141625603320` all SUCCESS. Duplicate check completed 04:16:01 UTC; no source SHA change. |
 
 ### Delivered
 - API Studio Issue #321 / [PR #322](https://github.com/yqh-core/dev-tools/pull/322): transient in-memory classification for network, Relay HTTP and unreadable response failures; local validation separated from Relay errors; upstream status remains a normal response; manual retry only; no history/backup persistence change.
