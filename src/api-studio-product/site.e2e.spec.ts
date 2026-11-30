@@ -1372,7 +1372,7 @@ test('completes the first-request journey from a clean /app origin on desktop an
     await expect(page.getByTestId('single-response-body')).toContainText('"id": 42');
     const responseSearch = page.getByRole('searchbox', { name: 'Find in body' });
     await expect(responseSearch).toHaveValue('');
-    await expect(page.getByTestId('single-response-meta')).toContainText('33 B shown');
+    await expect(page.getByTestId('single-response-meta')).toContainText('33 B full body');
 
     // Search filters only the formatted, already-redacted display; it never replays the request.
     await responseSearch.fill('ID');
