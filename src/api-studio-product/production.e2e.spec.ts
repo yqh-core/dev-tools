@@ -131,7 +131,7 @@ test('scripts and assertions guide explains runnable examples and the supported 
     const geometry = await page.evaluate(() => ({
       documentWidth: document.documentElement.scrollWidth,
       viewportWidth: document.documentElement.clientWidth,
-      codeBlocks: [...document.querySelectorAll('pre')].map(node => {
+      codeBlocks: [...document.querySelectorAll('pre')].map((node) => {
         const rect = node.getBoundingClientRect();
         return { left: rect.left, right: rect.right };
       }),
