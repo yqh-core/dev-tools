@@ -107,6 +107,15 @@ describe('DigDevBox Main violet palette', () => {
     expect(componentTheme).toContain('mainPalette.dark.link');
   });
 
+  test('keeps the sidebar brand header aligned to the Main violet palette', () => {
+    const hero = readSource('./assets/hero-gradient.svg');
+
+    expect(hero).toContain(`stop-color="${mainPalette.light.linkPressed}"`);
+    expect(hero).toContain(`stop-color="${mainPalette.light.linkHover}"`);
+    expect(hero).toContain(`stop-color="${mainPalette.light.link}"`);
+    expect(hero).not.toMatch(/#(?:25636c|3b956f|14a058)/i);
+  });
+
   test('uses the new brand color in the Main PWA manifest', () => {
     const viteConfig = readSource('../vite.config.ts');
     expect(viteConfig).toMatch(/theme_color: '#814EE8'/);
