@@ -17,6 +17,7 @@ import {
   addRequest,
   chainSources,
   countRequests,
+  countRequestsNeedingAttention,
   findNode,
   findRequestNode,
   folderMoveOptions,
@@ -33,9 +34,12 @@ import {
   updateRequestNode,
 } from '@/tools/api-debugger/collection-tree';
 import {
+  type ApiRequestState,
   type KV,
   type RequestAuthConfig,
+  type RequestReadiness,
   buildProxyPayload,
+  inspectRequestReadiness,
   redactAuthQueryUrl,
   redactAuthSensitiveText,
 } from '@/tools/api-debugger/engine';
@@ -298,7 +302,36 @@ function treeItemLabel(id: string): string {
   if (!node) {
     return '';
   }
-  return isFolderNode(node) ? node.name : `${node.request.method} ${node.name}`;
+  if (isFolderNode(node)) {
+    const count = readinessCounts.value.get(id) ?? 0;
+    return count
+      ? `${node.name}, ${count} ${count === 1 ? 'request needs' : 'requests need'} attention`
+      : node.name;
+  }
+  const label = `${node.request.method} ${node.name}`;
+  const readiness = requestReadinessById.value.get(node.id);
+  if (!readiness?.needsAttention) {
+    return label;
+  }
+  const reasons = readiness.reasonCodes.map(readinessReasonLabel);
+  return `${label}. Needs attention: ${reasons.join('; ')}`;
+}
+
+function readinessReasonLabel(reason: RequestReadiness['reasonCodes'][number]): string {
+  switch (reason) {
+    case 'blank-url':
+      return 'URL is empty';
+    case 'missing-variables':
+      return 'Missing variables';
+    case 'auth-incomplete':
+      return 'Authentication is incomplete';
+    case 'auth-invalid':
+      return 'Authentication settings are invalid';
+    case 'auth-collision':
+      return 'Authentication conflicts with a manual field';
+    default:
+      return 'Request setup needs attention';
+  }
 }
 
 function focusTreeItem(id: string): void {
@@ -1501,6 +1534,42 @@ const selectedEnvStore = computed<EnvStore>(() => ({
   active: envStore.value.envs[selectedEnv.value] ? selectedEnv.value : envStore.value.active,
 }));
 const env = computed<Record<string, string>>(() => environmentEngine.activeVars(selectedEnvStore.value));
+
+// Use the editor draft for the selected request; persisted tree data can lag
+// while a user is correcting a URL/header/body/auth field. Other rows use the
+// saved request. Diagnostics are recomputed locally and never persisted.
+const editorReadinessRequest = computed<ApiRequestState>(() => ({
+  method: edMethod.value,
+  url: buildUrlWithQuery(edUrl.value, edQueryParams.value),
+  headers: edHeaders.value.filter(header => header.name.trim()),
+  body: edBody.value,
+  auth: edAuth.value,
+}));
+
+const requestReadinessById = computed(() => {
+  const result = new Map<string, RequestReadiness>();
+  const walk = (node: CollectionNode) => {
+    for (const item of node.items) {
+      if (isFolderNode(item)) {
+        walk(item);
+      }
+      else {
+        const request = selectedRequest.value?.id === item.id
+          ? editorReadinessRequest.value
+          : item.request;
+        result.set(item.id, inspectRequestReadiness(request, env.value));
+      }
+    }
+  };
+  walk(tree.value);
+  return result;
+});
+
+const readinessCounts = computed(() => countRequestsNeedingAttention(
+  tree.value,
+  request => requestReadinessById.value.get(request.id)?.needsAttention ?? false,
+));
+
 const authPreview = computed(() => buildProxyPayload({
   method: edMethod.value,
   url: buildUrlWithQuery(edUrl.value, edQueryParams.value),
@@ -2364,7 +2433,7 @@ function onMenuSelect(key: string, node: TreeNode) {
           aria-setsize="1"
           aria-expanded="true"
           :aria-selected="selectedId === tree.id"
-          :aria-label="tree.name"
+          :aria-label="treeItemLabel(tree.id)"
           data-test-id="api-studio-root"
           :data-tree-node-id="tree.id"
           @keydown="onTreeItemKeydown($event, tree.id)"
@@ -2374,6 +2443,13 @@ function onMenuSelect(key: string, node: TreeNode) {
           <span class="api-caret-spacer" aria-hidden="true" />
           <span class="api-folder-ico" aria-hidden="true">◈</span>
           <span class="api-row-name">{{ tree.name }}</span>
+          <span
+            v-if="(readinessCounts.get(tree.id) ?? 0) > 0"
+            class="api-readiness-badge"
+            aria-hidden="true"
+            data-test-id="readiness-count"
+            :data-node-id="tree.id"
+          >{{ readinessCounts.get(tree.id) }} need attention</span>
           <span class="api-root-tag">collection</span>
         </div>
 
@@ -2438,6 +2514,13 @@ function onMenuSelect(key: string, node: TreeNode) {
             <span v-else class="api-row-name" data-test-id="tree-name" @dblclick="startRename(row.node.id)">
               {{ row.node.name }}
             </span>
+            <span
+              v-if="(readinessCounts.get(row.node.id) ?? 0) > 0"
+              class="api-readiness-badge"
+              aria-hidden="true"
+              data-test-id="readiness-count"
+              :data-node-id="row.node.id"
+            >{{ readinessCounts.get(row.node.id) }} need attention</span>
 
             <div class="api-row-actions">
               <button class="api-mini-btn" type="button" title="Add request here" data-test-id="add-request-into" @click.stop="addRequestTo(row.node.id)">
@@ -2469,6 +2552,14 @@ function onMenuSelect(key: string, node: TreeNode) {
             <span v-else class="api-row-name" data-test-id="tree-name" @dblclick="startRename(row.node.id)">
               {{ row.node.name }}
             </span>
+            <span
+              v-if="requestReadinessById.get(row.node.id)?.needsAttention"
+              class="api-readiness-badge"
+              aria-hidden="true"
+              data-test-id="readiness-badge"
+              :data-node-id="row.node.id"
+              :title="treeItemLabel(row.node.id)"
+            >Needs attention</span>
 
             <div class="api-row-actions">
               <button class="api-mini-btn" type="button" title="Move up" @click.stop="reorder(row.node.id, -1)">
@@ -3579,6 +3670,24 @@ function onMenuSelect(key: string, node: TreeNode) {
   font-size: var(--api-fs);
   cursor: pointer;
 }
+
+.api-readiness-badge {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 104px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 2px 6px;
+  border: 1px solid var(--api-border);
+  border-radius: 999px;
+  background: var(--api-elevated);
+  color: var(--api-text-soft);
+  font-size: var(--api-fs-xs);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
 
 .api-rename {
   flex: 1 1 auto;
@@ -5171,6 +5280,12 @@ function onMenuSelect(key: string, node: TreeNode) {
 }
 
 @media (max-width: 360px) {
+  .api-readiness-badge {
+    max-width: 76px;
+    padding-inline: 4px;
+    font-size: 9px;
+  }
+
   .api-editor-empty {
     padding: 8px 2px;
   }
