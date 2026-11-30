@@ -23,6 +23,7 @@ declare global {
 
 test('observes the script-only Report-Only policy without blocking real tool flows', async ({ page }, testInfo) => {
   await page.addInitScript(() => {
+    const unsafeInlineToken = String.fromCharCode(39) + 'unsafe-inline' + String.fromCharCode(39);
     const safeLocation = (value: string): string => {
       if (!value || ['inline', 'eval', 'wasm-eval', 'self', 'data', 'blob'].includes(value)) {
         return value;
@@ -47,12 +48,12 @@ test('observes the script-only Report-Only policy without blocking real tool flo
         blockedURI: safeLocation(event.blockedURI),
         sourceFile: safeLocation(event.sourceFile),
         lineNumber: event.lineNumber,
-        candidateReportOnly: policy.includes('script-src')
-          && !policy.includes('\u005c'unsafe-inline\u005c''),
+        candidateReportOnly: policy.includes('script-src') && !policy.includes(unsafeInlineToken),
       });
     });
   });
 
+  const unsafeInlineToken = String.fromCharCode(39) + 'unsafe-inline' + String.fromCharCode(39);
   const observations: CapturedObservation[] = [];
   const viewports = [
     { width: 390, height: 844 },
@@ -73,10 +74,10 @@ test('observes the script-only Report-Only policy without blocking real tool flo
       const enforcing = headers['content-security-policy'] ?? '';
 
       expect(reportOnly).toContain('script-src \'self\'');
-      expect(reportOnly).not.toContain('\u005c'unsafe-inline\u005c'');
+      expect(reportOnly).not.toContain(unsafeInlineToken);
       expect(enforcing).toContain('default-src \'self\'');
       expect(enforcing).toContain('script-src \'self\'');
-      expect(enforcing).toContain('\u005c'unsafe-inline\u005c'');
+      expect(enforcing).toContain(unsafeInlineToken);
       expect(reportOnly.split(';').map(directive => directive.trim().split(' ')[0])).toEqual(['script-src']);
 
       if (route === '/') {
