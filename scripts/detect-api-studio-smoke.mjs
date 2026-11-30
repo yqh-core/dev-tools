@@ -6,7 +6,6 @@ const API_STUDIO_PATH_PREFIXES = [
   'src/tools/api-debugger/',
   'scripts/api-studio-seo',
   'scripts/build-api-studio',
-  'scripts/build-main-or-api-studio.mjs',
   'functions/api/relay-limiter',
 ];
 
