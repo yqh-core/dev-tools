@@ -25,6 +25,8 @@ const NON_DEPLOYABLE_FILES = new Set([
 
 const CRAWL_CONTROL_FILES = new Set([
   '.github/workflows/seo-production-crawl.yml',
+  'scripts/lib/site-file-classifier.mjs',
+  'scripts/lib/site-file-classifier.test.mjs',
   'scripts/detect-seo-production-crawl.mjs',
   'scripts/detect-seo-production-crawl.test.mjs',
   'scripts/seo-crawl-gate.mjs',
