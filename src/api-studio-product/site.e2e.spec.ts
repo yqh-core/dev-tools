@@ -1716,3 +1716,167 @@ test('collection tree supports managed keyboard navigation and exposes its hiera
   await expect(root).toBeFocused();
   expect(relayCalls).toEqual([]);
 });
+
+test('response copy actions copy the complete body and headers without sending another request', async ({ page }, testInfo) => {
+  let relayAttempts = 0;
+  const responseHeaders = {
+    'content-type': 'application/json',
+    'x-request-id': 'copy-action-123',
+  };
+  await page.addInitScript(() => {
+    const writes: string[] = [];
+    Object.defineProperty(window, '__clipboardWrites', {
+      configurable: true,
+      get: () => writes,
+    });
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: {
+        writeText: async (value: string) => {
+          writes.push(value);
+        },
+      },
+    });
+  });
+  await page.route('**/api/apiproxy', async (route) => {
+    relayAttempts += 1;
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        url: 'https://api.example.test/copy',
+        status: 200,
+        statusText: 'OK',
+        headers: responseHeaders,
+        body: JSON.stringify({
+          id: 42,
+          message: 'needle value',
+          details: 'complete formatted response',
+          tail: 'keep me',
+        }),
+        elapsedMs: 9,
+      }),
+    });
+  });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/app/');
+  await page.getByTestId('create-first-request').click();
+  await page.getByTestId('editor-url').fill('https://api.example.test/copy');
+  await page.getByTestId('send-request').click();
+  await expect(page.getByTestId('single-response')).toBeVisible();
+  expect(relayAttempts).toBe(1);
+
+  // Search narrows the visible body, but Copy body must use the full formatted source.
+  await page.getByTestId('response-body-search').fill('needle');
+  await expect(page.getByTestId('single-response-body')).toContainText('needle value');
+  await expect(page.getByTestId('single-response-body')).not.toContainText('"tail"');
+  await page.getByTestId('copy-response-body').click();
+  await expect(page.getByText('Response body copied.')).toBeVisible();
+
+  await page.getByTestId('copy-response-headers').click();
+  await expect(page.getByText('Response headers copied.')).toBeVisible();
+
+  const copied = await page.evaluate(() => Reflect.get(window, '__clipboardWrites') as string[]);
+  expect(copied).toHaveLength(2);
+  expect(copied[0]).toContain('"message": "needle value"');
+  expect(copied[0]).toContain('"tail": "keep me"');
+  expect(copied[1]).toBe(JSON.stringify(responseHeaders, null, 2));
+  expect(relayAttempts).toBe(1);
+
+  // Both actions remain touch-sized and the response panel reflows down to 320px.
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const dimensions = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: document.documentElement.clientWidth,
+    }));
+    expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+    for (const id of ['copy-response-body', 'copy-response-headers']) {
+      const button = page.getByTestId(id);
+      const bounds = await button.boundingBox();
+      expect(bounds?.height).toBeGreaterThanOrEqual(44);
+      await expect(button).toBeVisible();
+    }
+    await page.screenshot({
+      path: testInfo.outputPath(`response-copy-${width}.png`),
+      fullPage: true,
+    });
+  }
+
+  // The same response tools must retain clear contrast and usable targets in dark mode.
+  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
+  await expect(page.locator('.api-studio-shell')).toHaveAttribute('data-api-theme', 'dark');
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const dimensions = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: document.documentElement.clientWidth,
+    }));
+    expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+    for (const id of ['copy-response-body', 'copy-response-headers']) {
+      const button = page.getByTestId(id);
+      const bounds = await button.boundingBox();
+      expect(bounds?.height).toBeGreaterThanOrEqual(44);
+      await expect(button).toBeVisible();
+    }
+    await page.screenshot({
+      path: testInfo.outputPath(`response-copy-dark-${width}.png`),
+      fullPage: true,
+    });
+  }
+
+  // Keyboard focus and activation are supported for both contextual actions.
+  const copyBody = page.getByTestId('copy-response-body');
+  await copyBody.focus();
+  await expect(copyBody).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Response body copied.')).toBeVisible();
+  const copyHeaders = page.getByTestId('copy-response-headers');
+  await copyHeaders.focus();
+  await expect(copyHeaders).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(page.getByText('Response headers copied.')).toBeVisible();
+  expect(relayAttempts).toBe(1);
+});
+
+test('response copy actions show actionable feedback when clipboard permission is denied', async ({ page }) => {
+  let relayAttempts = 0;
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: {
+        writeText: async () => {
+          throw new DOMException('Permission denied', 'NotAllowedError');
+        },
+      },
+    });
+  });
+  await page.route('**/api/apiproxy', async (route) => {
+    relayAttempts += 1;
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        url: 'https://api.example.test/clipboard-denied',
+        status: 200,
+        statusText: 'OK',
+        headers: {},
+        body: '{"ok":true}',
+        elapsedMs: 5,
+      }),
+    });
+  });
+
+  await page.goto('/app/');
+  await page.getByTestId('create-first-request').click();
+  await page.getByTestId('editor-url').fill('https://api.example.test/clipboard-denied');
+  await page.getByTestId('send-request').click();
+  await expect(page.getByTestId('single-response')).toBeVisible();
+  await page.getByTestId('copy-response-body').click();
+  await expect(page.getByText(
+    'Could not copy response body. Check clipboard permissions or select the response text manually.',
+  )).toBeVisible();
+  await expect(page.getByTestId('single-response')).toBeVisible();
+  expect(relayAttempts).toBe(1);
+});
