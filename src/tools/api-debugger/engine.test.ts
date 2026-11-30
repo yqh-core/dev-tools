@@ -303,6 +303,12 @@ describe('inspectRequestReadiness (local-only and payload-free)', () => {
       auth: { type: 'api-key-header', key: 'Bad Header Name', value: 'private-key-value' },
     }, {});
     expect(invalid.reasonCodes).toEqual(['auth-invalid']);
+
+    const missingApiKey = inspectRequestReadiness({
+      method: 'GET', url: 'https://api.example.test', headers: [], body: '',
+      auth: { type: 'api-key-header', key: '', value: '' },
+    }, {});
+    expect(missingApiKey.reasonCodes).toEqual(['auth-incomplete']);
   });
 
   it('reports manual Authorization and API-key query collisions without choosing a resolution', () => {
