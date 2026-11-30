@@ -1131,7 +1131,7 @@ try {
 
     // App shells remain directly reachable, but must not be indexed or canonicalized as landing pages.
     const problems = [];
-    if ((out.match(/<title[\\s>]/gi) ?? []).length !== 1) { problems.push('title 数量异常'); }
+    if ((out.match(/<title[\s>]/gi) ?? []).length !== 1) { problems.push('title 数量异常'); }
     if (!out.includes(`<meta name="robots" content="${route.robots}" />`)) { problems.push('robots noindex,follow 缺失'); }
     if (/rel=["']canonical["']/i.test(out)) { problems.push('应用空壳不应输出 canonical'); }
     if (/hreflang=/i.test(out)) { problems.push('应用空壳不应输出 hreflang'); }
