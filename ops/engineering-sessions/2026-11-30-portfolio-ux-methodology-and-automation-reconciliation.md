@@ -1,11 +1,11 @@
 # Update — 2026-11-30 after PR #326 merge
 
 ## Current refs
-- Main repo HEAD `03e7dd5b40414a09a8f7c1ecc10d0eb0b15c8706` (docs-only); last Product code / Production verified Main SHA `8ac81527a9de87f6de8d5e4c87ce3604445019c8`.
+- Main repo HEAD `7c03653556d1d4c4a036256b9eb4ea90ad192709` (CI-only detector follow-up); last Product code / Production verified Main SHA `8ac81527a9de87f6de8d5e4c87ce3604445019c8`.
 - Main PR #324 merged; 163 legacy HTML pages cleaned; Main CI/Verify, post-deploy smoke, homepage visual and nine-site technical crawl 9/9 passed.
 - UX method PR #326 merged; Issue #325 remains the live program.
 - API Studio detector PR #328 merged; Issue #327 closed; post-merge smoke #46357796782 SUCCESS and `production-smoke` skipped for the detector-only SHA, confirming docs/unrelated changes no longer wait on historical deployment checks.
-- API Studio smoke path follow-up #329/#330: `src/themes/api-studio.ts` now included on branch; Verify SUCCESS; general CI targeted Chromium E2E still running at checkpoint. Branch must sync with latest Main before merge.
+- API Studio smoke path follow-up #329/#330: PR #330 MERGED at `7c03653`, Issue #329 CLOSED; `src/themes/api-studio.ts` included in the detector allowlist with a regression assertion. Exact-head CI/Verify passed. Merge-SHA detector run #46358590418 SUCCESS with `production-smoke` skipped, demonstrating the current-commit-only decision for this CI-only commit.
 - Main homepage copy candidate #332; API Studio mobile Collection empty state #331.
 - Control repo `digdevbox-design-system` PR #27 audit gate failed on historical A0/A4/A5/P0 documents; not among changed files; do not bypass.
 
