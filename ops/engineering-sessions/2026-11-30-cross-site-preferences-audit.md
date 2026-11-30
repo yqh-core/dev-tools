@@ -1,3 +1,11 @@
+## Latest reconciliation — 2026-11-30
+
+- StreamPlay PR #40 is merged. Exact branch Verify passed and Cloudflare coderkit Preview succeeded; independent live Production verification remains UNKNOWN. Preserve site-local consent and >=44px mobile privacy actions.
+- IP Locator issue #28 was closed as a duplicate of canonical #29. Source inspection confirmed mobile Accept/Reject controls are 36px and the saved-state Privacy choices button lacks an explicit minimum. #29 now has an implementation-ready plan for >=44px at 320/360/390/640px, with the existing local consent key, no-GA-before-accept, path-only page_view, and no lookup IP/result/query telemetry preserved. No IP Locator code has yet been changed.
+- Other sites' settings/consent surfaces and HOLD/FROZEN / owner-gated tiers remain as recorded below. No universal theme or broad redesign is authorized.
+
+---
+
 # Cross-site consent touch targets and preference-surface audit — 2026-11-30
 
 ## StreamPlay
