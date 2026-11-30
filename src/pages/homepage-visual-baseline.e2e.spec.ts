@@ -4,6 +4,43 @@ import { expect, test } from '@playwright/test';
 
 const CONSENT_KEY = 'digdevbox.analytics-consent.v1';
 
+test('renders the task-first hero headline in both supported locales', async ({ browser }, testInfo) => {
+  const cases = [
+    { name: 'english-mobile', locale: 'en-US', htmlLang: 'en', title: 'Tools for real developer tasks.', width: 390, height: 844 },
+    { name: 'english-desktop', locale: 'en-US', htmlLang: 'en', title: 'Tools for real developer tasks.', width: 1440, height: 900 },
+    { name: 'chinese-mobile', locale: 'zh-CN', htmlLang: 'zh-CN', title: '面向真实开发任务的工具。', width: 390, height: 844 },
+    { name: 'chinese-desktop', locale: 'zh-CN', htmlLang: 'zh-CN', title: '面向真实开发任务的工具。', width: 1440, height: 900 },
+  ] as const;
+
+  for (const item of cases) {
+    const baseUrl = String(testInfo.project.use.baseURL ?? 'http://localhost:5050');
+    const context = await browser.newContext({
+      locale: item.locale,
+      viewport: { width: item.width, height: item.height },
+    });
+    const page = await context.newPage();
+    await page.goto(new URL('/', baseUrl).toString());
+
+    const heading = page.locator('h1.home-hero-title');
+    await expect(heading).toHaveText(item.title);
+    await expect(page.locator('html')).toHaveAttribute('lang', item.htmlLang);
+    if (item.locale === 'en-US') {
+      // The SEO title deliberately remains unchanged; the visible H1 is a separate assertion.
+      await expect(page).toHaveTitle(/Free Online Developer Tools/);
+    }
+
+    const width = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(width).toBeLessThanOrEqual(item.width);
+
+    const screenshot = await page.screenshot({ animations: 'disabled', fullPage: false });
+    await testInfo.attach(`homepage-hero-${item.name}`, {
+      body: screenshot,
+      contentType: 'image/png',
+    });
+    await context.close();
+  }
+});
+
 test('captures a non-blocking homepage first fold at mobile and desktop viewports', async ({ page }, testInfo) => {
   const cases = [
     { name: 'mobile-390x844', width: 390, height: 844 },
