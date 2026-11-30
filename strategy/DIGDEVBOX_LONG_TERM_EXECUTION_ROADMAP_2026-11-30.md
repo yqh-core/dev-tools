@@ -1,6 +1,32 @@
 # DigDevBox long-term execution roadmap — 2026-11-30
 
-## Production-verified checkpoint — API Studio response-inspection release
+## AUTHORITATIVE PRODUCTION CHECKPOINT — API Studio Relay error-context delivery (2026-11-30)
+
+- **Main / Production-verified code SHA:** `951790f0b12089bd65b10f2ff0f286177aed45f8`.
+- [PR #322](https://github.com/yqh-core/dev-tools/pull/322) merged; [Issue #321](https://github.com/yqh-core/dev-tools/issues/321) closed. The feature classifies local validation, browser-to-Relay connection failures, Relay HTTP errors and unreadable Relay responses; upstream HTTP responses remain in the Response panel. Retry is manual and uses the existing retryability policy. Diagnostic origin metadata is transient; history/backup schema and Relay payload unchanged.
+- Feature head `338e87f5d07e34e7a5833cec122fb25bd7560f9f): CI [#46349729728](https://github.com/yqh-core/dev-tools/actions/runs/46349729728) and Verify [#46349729737](https://github.com/yqh-core/dev-tools/actions/runs/46349729737) SUCCESS; API Studio 33/33 browser checks.
+- Merge SHA Main CI [#46350435910](https://github.com/yqh-core/dev-tools/actions/runs/46350435910) SUCCESS — 188/188 targeted Chromium E2E, lint, Worker checks/bundle, unit tests, typecheck and build.
+- Merge SHA Main Verify [#46350435890](https://github.com/yqh-core/dev-tools/actions/runs/46350435890) SUCCESS — Main build/typecheck, independent API Studio build, 33/33 browser checks and artifact verification.
+- API Studio custom-host Production smoke [#46350825292](https://github.com/yqh-core/dev-tools/actions/runs/46350825292) SUCCESS, 4/4 on `https://apistudio.digdevbox.com`; production artifact [#15346510670](https://github.com/yqh-core/dev-tools/actions/runs/46350825292/artifacts/15346510670).
+- Main post-deploy smoke and 390px/1440px responsive visual checks [#46350825163](https://github.com/yqh-core/dev-tools/actions/runs/46350825163) SUCCESS; visual artifact [#15346480806](https://github.com/yqh-core/dev-tools/actions/runs/46350825163/artifacts/15346480806).
+- Nine-site production technical crawl and aggregate gate [#46350825207](https://github.com/yqh-core/dev-tools/actions/runs/46350825207) SUCCESS — 9/9 jobs. This is a release QA signal, not organic traffic measurement.
+- Both CoderKit and API Studio exact-SHA Pages deployments were observed successful before the corresponding production smoke. A duplicate same-SHA `Cloudflare Pages: apistudio` check-run `141625603320` was seen starting at 04:09:16 UTC and remained pending at this edit; keep monitoring its terminal result without treating it as a code change.
+
+## Next product execution
+
+1. Select [Issue #195](https://github.com/yqh-core/dev-tools/issues/195) as the next single Main WIP. First produce an endpoint/resource-level CORS/CSP source map and compatibility inventory, then remove or replace the three known plain-HTTP compatibility script references on intentionally noindex legacy pages after source verification. No wildcard header additions/removals, CSP loosening/tightening or Cloudflare setting change without exact evidence and browser regression coverage.
+2. Coordinate, do not parallelize, the accessibility findings from [Issue #259](https://github.com/yqh-core/dev-tools/issues/259): form labels, heading sequence, main landmark and legacy route H1/noindex decision.
+3. Keep Relay cost/abuse/capacity gates in [Issue #221](https://github.com/yqh-core/dev-tools/issues/221) owner-gated; do not change Main `coderkit` from local Relay mode.
+4. Continue API Studio #303 P2/P3 only from reproducible user tasks; preserve the product-specific workbench visual identity, no broad redesign and no unsupported protocol feature expansion.
+5. Follow the shared method: inspect task evidence → scope one reproducible improvement → implement within product identity → unit/type/build/keyboard/responsive/E2E → exact-head CI/Verify → merge → exact-SHA production smoke → update the handoff.
+
+---
+
+## Historical checkpoint — API Studio response-inspection release, pre PR #322
+
+
+
+## Historical checkpoint — API Studio response-inspection release, pre PR #322
 
 - **Main / Production-verified product-code baseline:** `bf4102e8657c31e87827c93c6266088a88df0b6d`.
 - Main generic CI [#46346710339](https://github.com/yqh-core/dev-tools/actions/runs/46346710339) SUCCESS; Main Verify [#46346710370](https://github.com/yqh-core/dev-tools/actions/runs/46346710370) SUCCESS.
