@@ -1428,7 +1428,6 @@ test('completes the first-request journey from a clean /app origin on desktop an
   }
 });
 
-
 test('collection tree supports managed keyboard navigation and exposes its hierarchy', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   const relayCalls: string[] = [];
