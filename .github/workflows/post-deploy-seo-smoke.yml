@@ -94,14 +94,11 @@ jobs:
           const triggerSha = process.env.TRIGGER_SHA || '';
           const currentMainSha = process.env.CURRENT_MAIN_SHA || '';
 
-          if (supersededTrigger) {
-            if (!triggerSha || !currentMainSha || !/^[a-f0-9]{40}$/i.test(targetSha)) {
-              throw new Error('Superseded Verify run is missing a proven trigger, current Main, or deployable SHA; refusing Production smoke.');
-            }
-
-            // The branch may advance again after the classifier proved ancestry.
-            // Refuse to validate an out-of-date target rather than chase moving Main.
-            const mainResponse = await fetch(
+          // Catch a second Main advance after classification for every workflow_run,
+          // not just when the Verify trigger was already stale at detection time.
+          async function assertMainIsStillCurrent() {
+            if (!currentMainSha) return;
+            const response = await fetch(
               'https://api.github.com/repos/' + process.env.GITHUB_REPOSITORY + '/commits/main',
               {
                 headers: {
@@ -112,16 +109,25 @@ jobs:
                 signal: AbortSignal.timeout(10000),
               },
             );
-            if (!mainResponse.ok) {
-              throw new Error('Cannot revalidate current Main SHA before superseded-trigger smoke (GitHub HTTP ' + mainResponse.status + ').');
+            if (!response.ok) {
+              throw new Error('Cannot revalidate current Main SHA (GitHub HTTP ' + response.status + ').');
             }
-            const mainPayload = await mainResponse.json();
-            if (mainPayload.sha !== currentMainSha) {
+            const payload = await response.json();
+            if (payload.sha !== currentMainSha) {
               throw new Error('Main advanced after release classification: classified Main SHA=' + currentMainSha
-                + ', observed Main SHA=' + (mainPayload.sha || 'missing')
+                + ', observed Main SHA=' + (payload.sha || 'missing')
                 + '; rerun verification for the current Main head.');
             }
+          }
 
+          await assertMainIsStillCurrent();
+
+          if (supersededTrigger) {
+            if (!triggerSha || !currentMainSha || !/^[a-f0-9]{40}$/i.test(targetSha)) {
+              throw new Error('Superseded Verify run is missing a proven trigger, current Main, or deployable SHA; refusing Production smoke.');
+            }
+
+            // Main is revalidated before the branch and before each identity decision.
             let lastIdentity = { liveSha: '', actualH1: '', actualUrl: '', httpOk: false, failures: ['homepage has not been probed'] };
             const currentReleasePoll = await pollUntil({
               attempts: 6,
@@ -129,6 +135,7 @@ jobs:
               sleep,
               probe: async (attempt) => {
                 try {
+                  await assertMainIsStillCurrent();
                   const homepageResponse = await fetch(origin + '/', {
                     redirect: 'follow',
                     headers: { 'user-agent': ua, 'cache-control': 'no-cache' },
@@ -147,6 +154,7 @@ jobs:
                   const inspected = inspectLiveDeploymentIdentity(identity);
                   lastIdentity = { ...identity, failures: inspected.failures };
                   if (inspected.matches) {
+                    await assertMainIsStillCurrent();
                     assertLiveDeploymentIdentity(identity);
                     console.log('PASS: superseded Verify trigger is an ancestor of current Main; Production serves the exact current deployable Main SHA '
                       + targetSha + ' (Main head ' + currentMainSha + ').');
@@ -184,6 +192,7 @@ jobs:
                 intervalMs: 10_000,
                 sleep,
                 probe: async (attempt) => {
+                  await assertMainIsStillCurrent();
                   const response = await fetch(checksUrl, {
                     headers: {
                       authorization: 'Bearer ' + process.env.GITHUB_TOKEN,
@@ -199,6 +208,7 @@ jobs:
                   );
 
                   if (check?.status === 'completed' && check.conclusion === 'success') {
+                    await assertMainIsStillCurrent();
                     console.log('Cloudflare Pages deployment succeeded for exact commit ' + targetSha);
                     return { done: true, source: 'exact-pages-check' };
                   }
@@ -222,6 +232,7 @@ jobs:
                     homepageBuildSha === targetSha &&
                     homepageH1 === expectedH1;
                   if (exactHomepageReady) {
+                    await assertMainIsStillCurrent();
                     console.log('PASS: production homepage serves exact build SHA ' + homepageBuildSha +
                       ' with expected H1: ' + expectedH1);
                     return { done: true, source: 'exact-live-build-marker' };
