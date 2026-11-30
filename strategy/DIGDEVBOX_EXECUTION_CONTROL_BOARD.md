@@ -1,3 +1,42 @@
+## AUTHORITATIVE CONTINUATION — 2026-11-30 (after PR #334 and #335)
+
+Main / Production deployed SHA: f0aa00b83befc790e50974ac120e53f7dbdd5c5a.
+Main merge CI/Verify: #46362317559 SUCCESS / #46362317639 SUCCESS.
+Coderkit deployment: exact SHA #335 check SUCCESS; Main Post-deploy smoke + homepage visual #46362638454 SUCCESS.
+API Studio deployment + production smoke: #46362638411 SUCCESS (4/4).
+Nine-site technical crawl: #46362638424 still in progress at the checkpoint; wait for aggregate result before claiming 9/9.
+
+| Work item | State |
+|---|---|
+| Main bilingual task-first H1 | PR #334 MERGED at 948cde3; visible in post-deploy 390px/1440px screenshots after Coderkit completion |
+| API Studio Collection empty state | PR #335 MERGED at f0aa00b; #331 CLOSED; 4 viewport geometry checks and production 320px/390px screenshots pass |
+| Exact release/H1 production gate | Issue #338 OPEN; implementation on fix/release-verification-and-crawl-detection-20261130, PR pending |
+| Docs-only nine-site crawl detection | Issue #336 OPEN; shared classifier/workflow/self-test on same branch, PR pending |
+| Ten-product UX program | #325 ACTIVE; method + ten-site matrix are source of truth |
+| Design-system PR #27 | OPEN; audit gate has pre-existing historical evidence failures; do not bypass |
+
+### Important release lesson
+PR #334 source, locale and built artifact were correct. The first production smoke ran before the exact Coderkit deploy completed, and its legacy old-page marker fallback incorrectly allowed success. At 05:48:43 UTC the exact #334 Coderkit check completed; a later post-#335 production capture (after exact Coderkit deployment at 05:56:45 UTC) visibly shows the new H1. The WIP removes the stale-marker fallback and requires exact project check + visible H1 before success.
+
+### API Studio mobile delivery
+The real 320px/390px clipped Collection helper was fixed without changing sidebar height, editor, storage, tree keyboard semantics, Relay or auto-send. New geometry tests 320/360/390/1440 plus screenshot artifact all passed. Production API Studio smoke for the #335 merge SHA passed 4/4; inspect artifact #15351615623.
+
+### Current WIP
+Branch fix/release-verification-and-crawl-detection-20261130:
+- exact coderkit check and expected homepage H1 in post-deploy script; no stale release-marker fallback;
+- production Playwright first-fold exact H1 assertion + geometry text evidence;
+- shared scripts/seo-production-change-classifier.mjs (11 self-test cases);
+- exact Verify commit changed paths passed to crawler classifier; docs-only/control docs skip, product code/build scripts wait exact SHA, crawler controls run against current production without wait;
+- Verify runs the classifier self-test.
+Open PR after inspecting exact branch changes; require CI/Verify then merge, then verify Main Post-deploy, API Studio smoke (if its files changed), and nine-site crawl.
+
+### Portfolio guardrails
+- Main/API Studio high priority, DigImg blocked on owner Windows Runner security gate; StreamPlay/IP Locator selective; Forge Notes editorial support; ImageForge/TTS Reader HOLD; Fangdai maintenance-only; Geek Typing frozen.
+- Distinct art direction per product. GitHub Primer, JetBrains and Abacus AI are references for principles, not templates to clone.
+- GSC/GA4/AdSense low samples remain monitor-only. Technical crawl is release QA, not a growth claim.
+- Automation Product Execution and UX QA exist and remain enabled with unchanged IDs/schedules/timezone; latest outputs were failure/no deliverable and ETA #250-only, respectively. Weekly SEO Growth Review was absent from live inventory (unknown), do not recreate.
+
+---
 ## AUTHORITATIVE CONTINUATION — 2026-11-30 (after UX method PR #326)
 
 **Main repository HEAD:** `7c03653556d1d4c4a036256b9eb4ea90ad192709` (CI-only detector follow-up). **Production product-code SHA:** `8ac81527a9de87f6de8d5e4c87ce3604445019c8`.
