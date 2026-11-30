@@ -53,6 +53,22 @@ describe('SEO production crawl change classification', () => {
     expect(decision.crawlControlChanged).toBe(true);
   });
 
+  it('waits for deployment-producing build scripts and build-marker helpers', () => {
+    const decision = classifyProductionCrawl({
+      eventName: 'workflow_run',
+      source: { conclusion: 'success', head_branch: 'main' },
+      changedFiles: [
+        'scripts/build-seo.mjs',
+        'scripts/build-api-studio.mjs',
+        'scripts/lib/build-marker.mjs',
+      ],
+    });
+
+    expect(decision.shouldRun).toBe(true);
+    expect(decision.waitForDeploy).toBe(true);
+    expect(decision.deployableFiles).toHaveLength(3);
+  });
+
   it('waits when crawler controls and deployable product files change together', () => {
     const decision = classifyProductionCrawl({
       eventName: 'workflow_run',
