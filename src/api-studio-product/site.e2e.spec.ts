@@ -169,6 +169,9 @@ test('workspace opens at /app and keeps the app shell out of search indexing', a
 
   await expect(page.getByRole('link', { name: 'API Studio overview' })).toHaveAttribute('href', '/');
   await expect(page.getByRole('link', { name: 'Guides' })).toHaveAttribute('href', '/docs/');
+  await expect(page.getByRole('main')).toHaveCount(1);
+  await expect(page.getByRole('main')).toHaveAttribute('aria-labelledby', 'api-studio-workspace-title');
+  await expect(page.getByRole('heading', { level: 1, name: 'API Studio request workspace' })).toBeVisible();
   await expect(page.getByText('No requests yet')).toBeVisible();
   await expect(page.locator('.api-editor-note')).toHaveText('Saved collections and environment values stay in this browser. Requests pass through our first-party API relay.');
 
