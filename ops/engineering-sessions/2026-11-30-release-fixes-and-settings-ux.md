@@ -68,3 +68,21 @@ Two enabled automations only: Product Execution last result generic failure/no d
 - Standalone custom-host Production smoke #46416073732 PASS on the exact SHA. The job's exact Pages deployment wait succeeded; custom host `apistudio.digdevbox.com` served homepage, privacy guide and noindex workspace; production Chromium passed 4/4; screenshots/traces artifact #15376533114.
 - Issue #340 closed after this evidence. Feature acceptance/screenshots remain #46414067706 (28/28), #46414067729 (58 contract checks + 36/36 browser), and artifact #15374459604 reviewed at 320/360/390/1440.
 - Next code slice is PR #355: deeper, accurate Guide 03 scripts/assertions tutorial with tested examples and documented support limits.
+
+
+## Final API Studio Settings and Production acceptance — 2026-11-30 20:30 Asia/Taipei
+
+- PR #353 merged to Main as `ea207eb675ac4145be071379a5f5d0936708db1b`.
+- Feature CI #46414067706 PASS; API Studio Verify #46414067729 PASS (36/36 Chromium; 58 output-contract checks); exact branch `apistudio` and CoderKit Previews passed; screenshot artifact #15374459604 was reviewed at 320/360/390/1440.
+- Main merge-SHA CI #46415411025 PASS; Verify #46415410992 PASS (19/19).
+- Actual independent API Studio Production run #46416073732 SUCCESS. The workflow checked out exact Main merge SHA `ea207eb`, waited for the exact product deployment, verified `https://apistudio.digdevbox.com` homepage/privacy/noindex markers, and passed **4/4 Production Playwright checks**. Artifact #15376533114.
+- New Settings has native keyboard-operable disclosure, Light/Dark choices persisted under existing `api-studio:theme`, direct Data & privacy guide link, 44px trigger/choices and visible focus. No new analytics, cookie wall, Relay call, request behavior or storage schema changes.
+- The earlier 320px panel overflow was traced to the <=520px media query overriding base panel width. Final fix applied to the mobile override to keep the full padding/border box inside the viewport; geometry test stays strict.
+- Main post-deploy crawler smoke #46416073469 had reached its deployment-wait step and was not yet recorded as a completed page crawl at this checkpoint.
+
+## Cross-site consent follow-ups — 2026-11-30
+
+- StreamPlay Issue #39 / PR #40: mobile Accept/Reject controls and saved-state Privacy choices target are now 44px. Runtime checks continue to verify no GA4 before consent, explicit accept/reject, withdrawal cookie deletion, noindex suppression and path-only page_view. The existing static gate was upgraded from 36px to 44px (not removed). Exact Verify #46417224411 passed. Current PR head `c15ff33d19e8ba48de264497b921558a22634975`; Cloudflare Pages Preview was still building.
+- IP Locator Issue #29: separate 44px mobile consent touch-target follow-up opened. No code change yet.
+- Read-only surface scan: DigTTSReader has a Preferences form + reader Settings drawer; ImageForge has editor Settings; Draw/dev-toolbox has auto/light/dark; Geek Typing has theme/practice preferences. DigImg, StreamPlay and IP Locator have separate consent/privacy scripts. Respect HOLD/FROZEN and DigImg owner-side security gates. Never unify these into a single consent or settings component.
+

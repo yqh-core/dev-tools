@@ -362,3 +362,12 @@ The exact API Studio Verify for merged feature PR #351 passed 36/36 Chromium tes
 - Re-test the real interaction path at 320/360/390/1440px, including keyboard open/close, focus, selection state and destination navigation. Preserve 44px touch targets.
 - Do not fix a horizontal popup defect by adding a second toolbar row to a fixed-height workbench if that steals vertical space from the first-request/tree area. Prefer viewport anchoring and a width that includes the full box model.
 - Settings should group by user goal (e.g. Appearance, Data & privacy), explain where data stays/goes, and avoid new tracking, consent walls or network calls as incidental side effects. Each product keeps its own visual identity.
+
+
+## 17. Site-local consent and settings acceptance — 2026-11-30
+
+- Treat each site's consent manager and Settings as a product surface with its own state key, privacy disclosure and identity. Reuse interaction principles (44px primary touch targets, visible keyboard focus, non-blocking prompts, no-overlap/responsive geometry), not the markup, palette or storage mechanism.
+- On mobile consent prompts, Accept and Reject must be equally clear and at least 44px high; a saved-state Privacy choices reopen control should also be 44px. At 320/360/390/640px the choices must wrap without overlap or page overflow.
+- Preserve the original privacy boundary in tests: no analytics before affirmative consent, reject/withdrawal behavior and cookie deletion, noindex page suppression, and exact page-only payload constraints. Never include query strings, private IP lookup inputs/results, M3U8/MP4 stream URLs, playback content or tool payloads in analytics.
+- Workspace Settings should offer grouped choices and a direct data/privacy explanation. Theme persistence must use the existing key; opening or changing Settings must not call a Relay or trigger tracking.
+- Do not override product investment tiers: DigImg remains owner-gated; HOLD/FROZEN products receive critical fixes only. Record actual open settings surfaces and defer broad visual work when no priority reset exists.

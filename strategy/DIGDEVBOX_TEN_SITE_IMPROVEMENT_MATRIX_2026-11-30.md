@@ -1,3 +1,26 @@
+## Latest ten-product state — 2026-11-30 20:30 Asia/Taipei
+
+| Product | Current state | Next scoped action |
+|---|---|---|
+| DigDevBox Main | HEAD `ea207eb`; CI and Verify pass; CoderKit Pages deploy succeeded; post-deploy crawl wait still pending | Preserve task-first homepage, five categories and curated lead tools; next focus useful tool journeys and clear tutorials |
+| API Studio (tenth product) | #351 Environment Manage and #353 Workspace Settings both merged; exact production smoke #46416073732 4/4 passed on `apistudio.digdevbox.com` | Continue #355 Guide 03, then API Studio P2 #303 |
+| Forge Notes | Editorial support | Original, reproducible task-completing guides |
+| DigImg | Tier A, owner-gated | Windows Runner security audit A–D; don't bypass |
+| StreamPlay | Selective maintenance; #40 44px mobile consent PR Verify pass; Pages Preview still building | Finish preview/screenshot, merge and verify live site |
+| IP Locator | Selective maintenance; #29 opened for 44px consent targets | Separate small implementation after StreamPlay |
+| ImageForge / Draw | HOLD; real editor settings surfaces identified | Critical problems only unless priority reset |
+| DigTTSReader | HOLD; reader Settings drawer and Preferences form identified | Critical reliability/accessibility issues only unless priority reset |
+| Fangdai | MAINTAIN ONLY | Preserve local assumptions and professional terminology |
+| Geek Typing | FROZEN; theme/practice settings identified | Critical security/availability/compatibility only |
+
+### Shared portfolio rules
+- Main keeps API Studio as flagship, API Debugger one-request path, full `/tools` catalogue and category leads: JSON Workspace, JWT Parser, Percentage Calculator, HTTP Status Checker. Do not add duplicate Popular grids.
+- Ten products share research/content/accessibility/release methods, **not** a universal brand skin.
+- API Studio keeps its own neutral/violet marketing surface and dense dark-capable workbench; its new Settings panel is viewport bounded, keyboard accessible and points to its exact privacy boundary.
+- StreamPlay and IP Locator keep their own consent state/storage and page-only analytics boundaries; mobile consent actions should be 44px.
+- Low-sample GSC/GA4/AdSense remains monitor-only; technical crawl/build/browser/production checks are QA, not growth outcomes.
+
+---
 ## Latest ten-product state — 2026-11-30 20:22 Asia/Tokyo
 
 | Product | Current state | Next scoped action |

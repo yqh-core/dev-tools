@@ -1,3 +1,30 @@
+## AUTHORITATIVE LIVE STATE — 2026-11-30 20:30 Asia/Taipei
+
+| Workstream | Verified state | Next action |
+|---|---|---|
+| Main | HEAD `ea207eb`; CI #46415411025 PASS; Verify #46415410992 PASS (19/19); `coderkit` Pages deployment #141843060943 PASS | Post-deploy crawl/smoke #46416073469 was still awaiting exact deployment marker; don't claim it ran |
+| API Studio Environment | #351 merged `7b17f76`; feature Verify 36/36; independent Production smoke #46411611373 PASS (4/4) | Baseline accepted |
+| API Studio Settings/Privacy | #353 merged `ea207eb`; feature Verify 36/36, 58 output-contract checks, both Previews; production smoke #46416073732 PASS (4/4) | Baseline accepted; #340 remains open for other site surfaces |
+| API Studio Pages | Exact merged Production browser run #46416073732 tested `apistudio.digdevbox.com`, seven public routes, privacy, noindex workspace and desktop/mobile homepage | Production verified |
+| API Studio Guide 03 | PR #355 open, reproducible script/assertion tutorial | Review PM support matrix examples and exact-head checks |
+| StreamPlay consent | Issue #39; PR #40, head `c15ff33`; Verify #46417224411 PASS; 44px mobile consent and Privacy choices controls; Cloudflare Preview still building | Inspect preview/screenshots; merge only after terminal success |
+| IP Locator consent | Issue #29 opened for same 44px touch-target problem | Implement after StreamPlay release, preserving safe page-only analytics |
+| Portfolio UX #340 | Main #350 and API Studio #351/#353 complete; read-only scan identified DigTTSReader, ImageForge, Geek Typing and Draw settings; StreamPlay/IP Locator/DigImg privacy consent | Disposition per investment tier; no universal skin |
+| DigImg | Tier A, owner-gated | Windows Runner security audit A–D; no bypass |
+| Relay safety #221 | Owner-gated; Main stays local mode | No account/security/capacity changes without separate evidence/authorization |
+| Naming #219 | Not legally cleared; CNIPA UNKNOWN | No availability claim |
+
+### Portfolio priorities
+- Main: task-led hero, five categories, featured API Studio, API Debugger one-request path, full catalogue; keep curated category leaders and no duplicate Popular grid.
+- API Studio: independent tenth product at `apistudio.digdevbox.com`; request workflow, response diagnosis, environments, history/import/export, honest local/Relay boundaries and concise guides.
+- Forge Notes original editorial; StreamPlay/IP Locator selective; DigImg Tier A with owner gate; ImageForge/Draw/DigTTSReader HOLD; Fangdai MAINTAIN ONLY; Geek Typing FROZEN.
+- Every site retains its own color/type/layout and interaction design. Share QA/method, not the same component skin.
+
+### Measurement and automation
+- Product Execution and Weekday UX QA are the only two enabled automations; latest Product Execution generic failure/no deliverable, latest Weekday QA only ETA #250. Weekly SEO Growth Review absent/UNKNOWN.
+- GSC/GA4/AdSense low-sample reporting remains monitor-only; technical crawls and production smoke are release QA.
+
+---
 ## AUTHORITATIVE LIVE STATE — 2026-11-30 20:22 Asia/Tokyo
 
 | Workstream | Verified state | Next action |

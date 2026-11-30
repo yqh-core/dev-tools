@@ -1,3 +1,39 @@
+## ABSOLUTE LATEST CONTINUATION — 2026-11-30 20:30 Asia/Taipei
+
+This block supersedes prior snapshots below. Use exact merge SHA, workflow IDs and deployment evidence; never infer Production from Preview.
+
+### Main and API Studio — latest verified state
+- **Current Main `main` SHA:** `ea207eb675ac4145be071379a5f5d0936708db1b` (PR #353 merge).
+- **PR #353 / Issue #340:** Workspace Settings now groups Appearance (Light/Dark) and direct Data & privacy guidance in the API Studio workbench. It preserves the existing `api-studio:theme` key, request/Relay behavior, storage schema, credential treatment and separate privacy boundary. No cookie wall, analytics or new network call.
+- **PR #353 feature evidence:** exact-head Verify #46414067729 PASS (36/36 Chromium); generic CI #46414067706 PASS; output-contract checks PASS (58); API Studio and Main/CoderKit Previews passed. Artifact #15374459604 was reviewed at 320/360/390/1440px. The 320px overflow was traced to a stale mobile media-query override; the final override accounts for full border/padding box, and the viewport-boundary assertion remains.
+- **PR #353 merge-SHA evidence:** Main CI #46415411025 PASS; Main Verify #46415410992 PASS (19/19).
+- **Independent API Studio Production:** run #46416073732 SUCCESS on merge SHA `ea207eb`, exact Pages deployment confirmed; custom host `https://apistudio.digdevbox.com` served the expected homepage/privacy/noindex markers and **4/4 Chromium Production checks passed**. Those checks cover seven public routes/sitemap, real privacy-guide storage/redaction disclosures, `/app/` noindex/no automatic request/320px, and the homepage at desktop/mobile. Production artifact #15376533114.
+- PR #351 Environment Manage is already Production-verified: merge `7b17f76`, Verify 36/36, independent Production run #46411611373 4/4.
+- Main `coderkit` Pages deployment for `ea207eb` succeeded (#141843060943). The post-deploy SEO smoke #46416073469 was still waiting for the classifier-selected Main Pages deployment marker at this snapshot; do not convert a completed classifier into a claimed homepage crawl.
+
+### Current bounded follow-ups
+- **StreamPlay Issue #39 / PR #40:** mobile analytics consent Accept/Reject controls raised from 36px to 44px; saved-state Privacy choices reopen control also 44px. Existing opt-in/out/withdrawal and path-only page_view boundaries are unchanged. The first exact Verify exposed a static gate still requiring `min-height:36px`; the gate was deliberately upgraded to require 44px and check the reopen control, not removed. Latest branch head `c15ff33d19e8ba48de264497b921558a22634975`; Verify #46417224411 PASS. Cloudflare Pages Preview was still Building. Do not merge or call it Production until that Preview reaches terminal success and screenshots are reviewed.
+- **IP Locator Issue #29:** same mobile touch-target audit queued independently. Preserve its site-local consent key, no-GA-before-consent, path-only telemetry and never send lookup IP/results/query values. No code PR yet.
+- **Other preference surfaces found by read-only scan:** DigTTSReader reader drawer + Preferences form; ImageForge canvas Settings; Geek Typing theme/practice preferences; Draw/dev-toolbox auto/light/dark theme; StreamPlay/IP Locator/DigImg site-local consent. Keep per-site brand/persistence/privacy semantics. DigTTSReader, ImageForge and DigTTSReader remain HOLD; Geek Typing FROZEN; DigImg remains Tier A but owner-gated by Windows Runner security A–D. Do not create broad restyles or bypass gates.
+- **API Studio Guide 03:** PR #355 is open to turn Scripts & assertions into a reproducible validation tutorial. Review examples against `docs/api-studio/PM_SUPPORT_MATRIX.md`; no full Postman compatibility or malicious-code sandbox claim.
+
+### Ten-site priorities and governance
+- Main stays task-first with five task categories, API Studio as the flagship API workspace, API Debugger as the one-request fast path and the complete `/tools` catalogue. Preserve curated leads and don't add a duplicate Popular grid.
+- Ten products share research/content/accessibility/release method, not one visual skin. Bot Abacus remains the user's preferred color/font coordination reference, translated into each product's own palette and type system.
+- Issue #340 remains OPEN while StreamPlay/IP Locator equivalent privacy surfaces and lower-investment settings are dispositioned; Main (#350) and API Studio (#351/#353) work are complete.
+- Issue #221 remains owner-gated: do not change Main Relay mode, Worker/DO bindings, secrets, WAF, capacity, billing or spending controls without measured proof and separate authorization.
+- Issue #219 is not legal clearance; CNIPA remains UNKNOWN.
+- Two enabled automations only: Product Execution last produced generic scheduler failure/no deliverable; Weekday UX QA last covered only Main ETA Calculator #250; no Weekly SEO Growth Review was present. GSC/GA4/AdSense low-sample reporting remains monitor-only.
+
+### Immediate continuation
+1. Finish StreamPlay #40 exact Preview/screenshot check, then merge and verify its public production host.
+2. Complete IP Locator #29 as an independent narrow consent-touch-target PR and verify its own Privacy/GA4 boundaries.
+3. Review PR #355 script tutorial for protocol-accurate examples and compatibility limits; merge on exact checks.
+4. Continue API Studio P2 #303 only after the above bounded releases; one product-code WIP at a time.
+5. Continue the portfolio matrix in priority order; keep DigImg owner gate and HOLD/FROZEN investments intact.
+
+---
+
 ## ABSOLUTE LATEST CONTINUATION — 2026-11-30 20:22 Asia/Tokyo
 
 This snapshot supersedes older continuation notes. Exact merged SHA and production proof are now recorded.

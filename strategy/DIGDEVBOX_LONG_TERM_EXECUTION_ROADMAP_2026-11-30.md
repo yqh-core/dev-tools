@@ -1,3 +1,30 @@
+## AUTHORITATIVE CONTINUATION — 2026-11-30 20:30 Asia/Taipei
+
+### Release reconciliation
+- Main `ea207eb675ac4145be071379a5f5d0936708db1b` contains PR #353. Main CI #46415411025 and Verify #46415410992 passed.
+- API Studio Settings/Privacy PR #353 feature Verify #46414067729 PASS (36/36) and CI #46414067706 PASS. Preview #141842042688 (`apistudio`) plus CoderKit Preview succeeded; four-width screenshots #15374459604 reviewed. The 320px overflow was fixed in the mobile media-query override itself.
+- Exact merge-SHA API Studio Production smoke #46416073732 SUCCESS: waited for the actual Pages deployment, verified `https://apistudio.digdevbox.com`, and passed 4/4 Production Chromium tests. Artifact #15376533114.
+- Environment Manage PR #351 is also independently Production verified by #46411611373 (4/4).
+- Main/CoderKit Pages deployment #141843060943 succeeded. Main post-deploy crawl/smoke #46416073469 remained in its exact deployment-wait step at this timestamp; don't claim the homepage smoke passed until it has actual route/visual assertions.
+
+### Near-term sequence
+1. Finish StreamPlay PR #40: exact Verify pass, 44px touch targets for Accept/Reject/Privacy choices, and current Cloudflare Preview screenshot; only then merge and verify its live host.
+2. Implement IP Locator #29 as a separate 44px consent target fix; preserve query/IP/result privacy and local consent semantics.
+3. Review API Studio Guide 03 PR #355: examples must use only supported `pm.*` APIs; keep fail-closed unsupported claims precise; merge after CI/Verify/Preview.
+4. Finish the broader Issue #340 preferences inventory based on actual surfaces, not universal design: DigTTSReader, ImageForge, Draw and Geek Typing are read-only-audited; respect HOLD/FROZEN tiers. DigImg's owner-side security gate is unchanged.
+5. Continue API Studio P2 #303 and then ten-site matrix work with one active code WIP at a time.
+
+### Reusable settings/consent methodology
+- Group in-app settings by user goal (Appearance, Data & privacy); give 44px primary touch targets, visible keyboard focus, selected-state semantics, persistence tests and viewport-bounded popup geometry.
+- Use each product's own privacy guide and exact data model. Do not introduce new analytics or request/Relay calls from incidental Settings navigation.
+- Consent Accept/Reject/Privacy choices controls should be >=44px on mobile; test 320/360/390/640px, no overlap/no horizontal overflow, and all original consent/withdrawal/no-pre-consent GA4 semantics.
+- Do not copy a Main consent component or color skin into separate products. Preserve page-only analytics, local query data and product-specific disclosures. A cookie wall or dark pattern is never an accessibility fix.
+
+### Automation and analytics
+- Exactly two enabled live automations: Product Execution last generic failed/no deliverable; Weekday UX QA last successful run only covered ETA #250. Weekly SEO Growth Review absent from live inventory.
+- GSC/GA4/AdSense low-sample reporting remains monitor-only; technical crawl and Production smoke stay release gates.
+
+---
 ## AUTHORITATIVE CONTINUATION — 2026-11-30 20:22 Asia/Tokyo
 
 ### Release acceptance
