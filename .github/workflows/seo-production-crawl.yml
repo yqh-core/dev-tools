@@ -1,14 +1,6 @@
 name: SEO production crawl audit
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - .github/workflows/seo-production-crawl.yml
-      - scripts/seo-crawl-gate.mjs
-      - scripts/detect-seo-production-crawl.mjs
-      - scripts/lib/site-file-classifier.mjs
-      - scripts/lib/site-file-classifier.test.mjs
   workflow_dispatch:
   schedule:
     - cron: "23 3 * * 1"
