@@ -1,3 +1,73 @@
+## Latest ten-product state — 2026-11-30 11:40 UTC
+
+| Product | Current evidence-backed state | Next scoped action |
+|---|---|---|
+| DigDevBox Main | HEAD `7b17f76` includes PR #351; merge-SHA CI/Verify and Pages `apistudio` deployment are running | Complete release proof; then focus tool usability, first-use paths and featured-tool curation |
+| API Studio (tenth product) | PR #351 merged; feature CI pass, Verify 36/36, both Pages Previews pass; actual post-merge Production smoke pending | Verify custom-host Production, then finish #340 settings/privacy audit and #303 P2 work |
+| Forge Notes | Editorial support | Publish original, tested task-completing technical guides |
+| DigImg | Tier A, owner-gated | Windows Runner security audit A–D; no bypass |
+| StreamPlay | Selective maintenance | Fix reproducible playback/device/reliability problems |
+| IP Locator | Selective maintenance | Fix reproducible issues; preserve precision/provenance |
+| ImageForge / Draw | HOLD | Critical security/availability fixes only unless priority reset |
+| DigTTSReader | HOLD | Critical reliability fixes only unless priority reset |
+| Fangdai | MAINTAIN ONLY | Preserve local assumptions and professional terminology |
+| Geek Typing | FROZEN | Critical security/availability/compatibility only |
+
+### Shared portfolio rules
+- Ten products share research, UX writing, accessibility and release methods—not a shared brand skin.
+- Main keeps its task-led hero, five categories, API Studio flagship, API Debugger one-request path and complete `/tools` catalogue. No duplicate Popular grid.
+- API Studio keeps its independent visual identity: neutral/violet product marketing surface and dense dark-capable workbench. Its one-row compact mobile environment bar is screenshot-verified at 320/360/390/1440 on the feature Preview; Production verification follows the merge.
+- Every tool explanation identifies task, accepted input, action, output and material limits. Tutorials use current UI labels, realistic reproducible examples and precise terms.
+- Low-sample GSC/GA4/AdSense remains monitor-only; technical crawl/build/browser/production checks are QA, not growth outcomes.
+
+---
+
+---
+
+## Latest ten-product state — 2026-11-30
+
+| Product | Evidence-backed state | Next scoped action |
+|---|---|---|
+| DigDevBox Main | `2793762` exact Production smoke success #46389184783; homepage/SEO technical gates and screenshots pass; #338 closed | PR #350 completes 4-width privacy settings acceptance |
+| API Studio | #347 Copy body/headers merged; 35/35 CI/Verify pass; Production pending exact product deploy | PR #351 44px Environment Manage + panel ARIA and mobile tree layout, then custom-host smoke |
+| Forge Notes | Editorial support | Original, tested task-completing guides |
+| StreamPlay / IP Locator | Selective | Reproduced user problem only |
+| DigImg | Tier A, owner-side gate | Windows Runner security A–D; do not bypass |
+| ImageForge / Draw / DigTTSReader | HOLD | Critical fixes only unless reset |
+| Fangdai | MAINTAIN ONLY | Local-market assumptions and terminology |
+| Geek Typing | FROZEN | Critical security/availability/compatibility only |
+
+### Current cross-cutting release items
+- PR #342 `7c2c55b` merged: API Studio app shell remains `noindex,follow`, no sitemap/canonical/hreflang; archive URL redirect audit scoped to current indexed pages.
+- PR #349 `2793762` merged: post-deploy smoke checks out the classifier-selected deployable SHA.
+- PR #350 open: Main privacy dialog 320/360/390/1440 acceptance, exact Verify green, CI active.
+- PR #351 open: API Studio environment Manage 44px, visible keyboard focus and stable ARIA panel link. Current mobile envbar uses 3px vertical padding to preserve tree/sidebar bounds.
+- API Studio #347 exact Production proof still awaited; the #279 API Studio smoke was skipped because no API product source changed in that particular Main commit. #351 source merge must produce fresh exact host smoke.
+- Issue #340 stays open until #350 + #351 + exact API Studio Production smoke all pass.
+
+## Delivery reconciliation — 2026-11-30
+
+| Product | Current state | Next action |
+|---|---|---|
+| DigDevBox Main | H1 / homepage verified in Production at `ebba379`; Issue #338 closed. Main app shell/index boundary update `7c2c55b` is in post-deploy smoke #46388535376. | Finish exact smoke; PR #350 extends privacy settings test coverage across 320/360/390/1440. |
+| API Studio | PR #347 response Copy body/headers merged `117eb`; exact Verify 35/35 and CI passed. Production smoke #46387500136 still pending exact deployment. | PR #351 makes Environment Manage entry 44px and improves accessible state/focus; test 4 viewports. |
+| Forge Notes | Editorial support | Continue original, tested task-completing guides. |
+| StreamPlay / IP Locator | Selective maintenance | Only scoped changes from reproduced user problems. |
+| DigImg | Tier A but gated | Keep owner-side Windows Runner security A–D gate; no bypass. |
+| ImageForge / Draw / DigTTSReader | HOLD | Critical fixes only unless priorities reset. |
+| Fangdai | MAINTAIN ONLY | Preserve localized financial assumptions and terminology. |
+| Geek Typing | FROZEN | Critical security/availability/compatibility only. |
+
+## Main release / privacy work
+- PR #346 `ebba379`: locale persistence, deploy input classifier and real polling delay; exact Main Production smoke passed and #338 closed.
+- PR #342 `7c2c55b`: client app shell `noindex,follow`, sitemap exclusion and archive redirect check scope; Main post-deploy smoke active.
+- PR #349 `2793762`: production smoke checks out the latest deployable ancestor selected by classifier, not a docs-only trigger commit.
+- PR #350 open, Main privacy prompt/dialog tests 320/360/390/1440; Verify passed, CI pending E2E.
+
+## API Studio work
+- PR #347 merged `117eb`, Copy body / Copy headers, full-source copy despite search filter, clipboard failure feedback, no additional Relay requests, responsive keyboard/touch tests. Exact standalone host Production smoke was still in progress at handoff.
+- PR #351 open, Manage action from 28px to 44px, focus ring and ARIA linkage, four-width environment-manager E2E; current exact CI/Verify in progress.
+
 ## Live delivery reconciliation — 2026-11-30
 
 | Product | Current verified state | Active next step |

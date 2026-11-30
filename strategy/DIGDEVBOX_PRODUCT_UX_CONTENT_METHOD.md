@@ -1,6 +1,6 @@
 # DigDevBox product UX and content method
 
-**Version:** 1.1 · **Updated:** 2026-11-30  
+**Version:** 1.3 · **Updated:** 2026-11-30  
 **Applies to:** the ten DigDevBox product/site experiences, including the independent API Studio product.
 
 This is the shared working method for improving product quality, homepage presentation, tool layouts, settings, tutorials and editorial content. It is a method standard, **not a shared visual template**. Each product keeps its own audience, brand, typography, color language, density and interaction model.
@@ -299,3 +299,58 @@ Developer tools are judged by how quickly users can act on a result. Put high-fr
 - **Keep copy and export distinct:** clipboard is for immediate reuse; download/export is for a named local artifact or portable project data. Do not use ambiguous labels such as Save when the action only copies text.
 
 Reference patterns: [Hoppscotch response actions](https://github.com/hoppscotch/hoppscotch), [Postman response inspection](https://learning.postman.com/docs/use/send-requests/response-data/responses/), [JetBrains HTTP Client](https://www.jetbrains.com/help/idea/http-client-in-product-code-editor.html), and [GitHub Primer accessibility](https://github.com/primer/design/blob/main/content/guides/accessibility/guidelines.mdx).
+## 14. Competitor pattern translation — product-specific, evidence-led
+
+Use competitor research as a source of proven interaction patterns, not as a mandate to clone the same visual skin across products. Every adoption must solve a real user task and preserve the host site's information architecture, brand and performance constraints.
+
+### Task-oriented homepages
+- [Abacus AI Bot](https://bot.abacus.ai/) leads with a concrete task question, categorized task choices (for example Website, App, Game, Automate, Research), prompt examples and an actual session/output preview. Translate this as: put the user's job in the hero, give a small set of understandable task entry points, show a real tool/result example, and make the next action obvious. Avoid generic taglines without proof of what the tool does.
+- Main DigDevBox keeps its five task groups (API, JSON, JWT, Conversion, Network), its full `/tools` catalogue, API Studio as the primary API flagship and API Debugger as the one-request fast path. Promote a tool only when it is stable, demonstrable and useful; do not create another duplicate Popular section.
+
+### Mature developer-workbench structure
+- [JetBrains IntelliJ UI](https://www.jetbrains.com/help/idea/guided-tour-around-the-user-interface.html) separates navigation, project/tool windows, editor, toolbar, context menus and status feedback. [Tool-window guidance](https://www.jetbrains.com/help/idea/tool-windows.html) uses a clear header/content model, named window controls and contextual actions. [Appearance settings](https://www.jetbrains.com/help/idea/settings-appearance.html) supports light/dark/high-contrast themes, adjustable typography and compact mode for small displays. Translate into stable sidebar/editor/result zones, contextual actions at the relevant pane, persistent state feedback, explicit theme controls and density responsive to viewport—not a literal clone of desktop IDE chrome.
+- API Studio's Collections sidebar, Request editor, response result area and local Environment manager are the right product concepts. Keep the `Manage` entry 44px, keyboard-focusable and linked to its panel. Do not hide essential controls behind hover or assume users have a mouse.
+
+### Design-system and accessibility
+- [GitHub Primer](https://primer.github.io/design/) organizes design around foundations, patterns and components. [Primer interface guidelines](https://github.com/primer/design/blob/main/docs/content.md) call out accessibility, color, spacing, typography, responsive layout, empty/loading/error states, progressive disclosure and messaging. Translate into per-site tokens and reusable acceptance checks while keeping different product identities (color, typography and hero composition) separate.
+- High-frequency controls need semantic names, keyboard operation, persistent visible focus, readable contrast and predictable 320/360/390/1440 geometry. Use 44px as the default touch target for primary/contextual controls; smaller controls are acceptable only when they are clearly secondary and remain keyboard accessible.
+
+### API response workflow benchmarks
+- [Postman response viewer](https://learning.postman.com/docs/use/send-requests/response-data/responses/) structures the response around body, headers, cookies, status, size, response time and test results, with search/filter and a way to re-evaluate tests without resending a request.
+- [Hoppscotch](https://github.com/hoppscotch/hoppscotch) emphasizes response copy/download, headers and raw/preview modes for HTML, image, JSON and XML.
+- API Studio's next-step priority is **diagnosis and safe reuse**: status, timing, size, searchable full body, assertions, headers, body/header copy, clear network errors, redacted history and local-only environment controls. Add body/response format preview or cookie inspection only after a concrete workflow need and security contract are written. Copy actions must not resend requests or persist response payloads.
+
+### How to use the benchmark
+1. Name the user task and current friction before proposing a visual or feature change.
+2. Capture the existing UI at narrow and desktop widths; inspect both light and dark themes where supported.
+3. Identify the smallest proven competitor pattern that solves the friction; map it to the product's own tokens and layout.
+4. Implement one bounded change; test semantics, keyboard, focus, mobile reflow, privacy/network side effects and failure states.
+5. Review screenshots before merge; verify the exact production host and commit after deploy. Record the pattern in this method only when it generalizes to the next site.
+
+
+## 15. Touch-target changes must preserve container geometry
+
+Raising a high-frequency control to a 44px touch target is necessary but does not end the responsive review. In a fixed-height mobile workbench, the control's vertical growth is borrowed from neighboring content unless the container is rebalanced.
+
+- **Measure the adjacent region:** record the first/selected tree row, list root, status strip and primary toolbar against the parent scrollport at 320/360/390px. Check both horizontal document overflow and vertical content clipping; they are different failures.
+- **Preserve the high-value control:** do not revert a needed 44px Manage/Send/Copy action simply because a neighboring tree becomes clipped. First reclaim unnecessary decorative spacing around the control; in the API Studio environment bar, reducing mobile top/bottom padding from 6px to 3px releases 6px while keeping the Manage button 44px high.
+- **Avoid global compensation:** do not blindly enlarge a bounded sidebar if doing so steals too much space from the main editor. Prefer local spacing adjustments and verify the primary editor remains usable.
+- **Keep real boundaries in assertions:** verify the first tree row or collection-root bottom is within the sidebar; verify the viewport has no horizontal overflow; verify the touch control height and visible focus ring. Do not weaken the failing boundary assertion to silence the test.
+- **Assert sibling geometry, not only page overflow:** compare the bounding boxes of adjacent controls and visible metadata (for example Environment selector, Manage/Close action and variable count). Fail on intersecting rectangles or controls outside their parent. A page can have `scrollWidth === clientWidth` while two flex children visibly overlap because of shrink/min-content behavior.
+- **Preserve secondary status text:** when a 44px action competes for a narrow row, move secondary counts/hints to a second row or a deliberate compact layout; do not truncate or hide status text to preserve a one-line toolbar. Keep the primary control obvious and the metadata readable.
+- **Check collapsed and expanded states:** data import/export disclosures, OpenAPI preview and environment manager panels change the vertical content budget. Test the full state, not just the initial empty view.
+- **Evidence:** capture screenshots at 320, 360, 390 and 1440px (light/dark when supported); record the exact check SHA. Re-run the custom-host smoke after merge when workbench code changes.
+
+
+
+## 16. Final mobile environment-bar acceptance — 2026-11-30
+
+The accepted API Studio Environment row at widths up to 420px uses one compact four-column grid:
+1. Environment label;
+2. flexible, shrinkable environment selector;
+3. 44px Manage/Close action;
+4. readable variable count.
+
+Do not move the variable count to a second row in this fixed-height sidebar: that intermediate design removed horizontal collision but increased the vertical budget and clipped first-request/tree content at 320px and 390px. Do not shrink the 44px action or hide the count. Keep the toolbar on one row, let the selector absorb width pressure and assert sibling rectangles do not intersect or escape the parent.
+
+The exact API Studio Verify for merged feature PR #351 passed 36/36 Chromium tests, including first-request 320px, data-tools disclosure 390px, keyboard activation and environment-row geometry at 320/360/390/1440. Record exact production evidence separately after post-merge custom-host smoke.

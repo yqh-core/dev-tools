@@ -1,3 +1,88 @@
+## AUTHORITATIVE LIVE STATE — 2026-11-30 11:40 UTC
+
+| Workstream | Current state | Next proof/action |
+|---|---|---|
+| DigDevBox Main | `main` HEAD `7b17f76` (PR #351 merge); Main CI #46411066474 and Verify #46411066275 running | Complete merge-SHA checks and post-deploy smoke |
+| API Studio Environment Manage | PR #351 merged `7b17f76`; exact feature CI #46407321147 PASS; Verify #46407321177 PASS, 36/36 Chromium; both Pages Previews PASS | Verify actual independent Production deploy/smoke on `apistudio.digdevbox.com` |
+| API Studio homepage/workbench | Product homepage task-led, desktop/390px first fold reviewed; environment row is now four columns at <=420px without added sidebar height | Continue response/result comprehension, first-use recovery and protocol-correct docs |
+| API Studio Production | Old smoke runs #46389182262 and #46394553672 skipped their production-smoke jobs; not evidence for #351 | Require new post-merge exact Production job and route/browser/Relay proof |
+| Main consent | PR #350 merged; non-blocking, equal-choice behavior preserved; 320/360/390/1440 keyboard and visual acceptance | Keep semantics; no consent wall |
+| Portfolio UX #340 | OPEN; Main work done; API Studio Manage entry done in #351 | Finish API Studio theme/settings and standalone privacy-boundary discoverability |
+| Handoff/method #352 | OPEN docs PR; latest branch includes exact merged #351 status and final one-row layout | Run exact checks; merge only after terminal success |
+| API Studio P2 #303 | OPEN roadmap | One bounded task-quality slice at a time; review PM support matrix before script claims |
+| Relay safety #221 | Owner-gated; Main stays local mode | No account/security/capacity changes without separate evidence and approval gate |
+| Naming #219 | Not cleared; CNIPA UNKNOWN | No legal-availability claim |
+
+### Portfolio priorities
+- Main: task-led hero, five categories, featured API Studio, API Debugger fast path and full catalogue.
+- API Studio: independent tenth product at `apistudio.digdevbox.com`; emphasize reliable request workflow, response diagnosis, environments, history/import/export, local-data clarity and concise professional tutorials.
+- DigImg: Tier A but Windows Runner security A–D gate remains mandatory.
+- Forge Notes: original tested editorial support. StreamPlay/IP Locator: selective reproduced-problem fixes.
+- ImageForge/Draw/DigTTSReader: HOLD. Fangdai: MAINTAIN ONLY. Geek Typing: FROZEN.
+- All ten sites keep distinct art direction; share method and tests, not one forced visual skin.
+
+### Automation and measurement
+- Product Execution and Weekday UX QA are the only two enabled automations. Latest Product Execution was a generic platform failure with no deliverable; Weekday QA last covered only ETA #250. Weekly SEO Growth Review is absent/UNKNOWN.
+- GSC/GA4/AdSense low-sample reporting stays monitor-only. Production crawl is technical release QA, not growth or revenue evidence.
+
+---
+
+---
+
+## AUTHORITATIVE LIVE STATE — 2026-11-30 (supersedes earlier state rows)
+
+| Workstream | Current state | Next proof/action |
+|---|---|---|
+| Main | HEAD `2793762`; exact Production smoke #46389184783 success; CI #46388600527 and Verify #46388600452 success | Issue #338 closed; no broad homepage redesign |
+| API Studio #347 | Copy body/headers merged `117eb`; 35/35 browser Verify + CI passed | Exact production smoke not yet proven; #46389182262 was skipped by API-source classifier |
+| App-shell indexing #342 | Merged `7c2c55b`; app shell noindex/sitemap contract and legacy audit scope fixed | Main Production smoke for `279` confirms latest release |
+| Production smoke checkout #349 | Merged `2793762`; check out classified deployable SHA | Main exact smoke passed on `279` |
+| Main privacy acceptance #350 | OPEN; head `5029da4`; Verify #46392704371 success; CI #46392704335 in progress | Review four-width prompt/dialog visuals and finish CI, then merge |
+| API Studio Manage UX #351 | OPEN; head `b742a21`; CI #46393292782, Verify #46393292870 and `apistudio` Preview in progress | Verify mobile environment bar leaves tree rows inside sidebar; then merge and exact custom-host smoke |
+| Handoff/method #352 | OPEN; branch refreshed with current exact states; previous CI/Verify passed before latest docs update | Rerun latest exact-head checks, then merge |
+| Issue #340 | OPEN | Close only after both #350 and #351 plus API Studio Production smoke pass |
+
+### Production evidence
+- Main `279`: #46389184783 SUCCESS; exact live build SHA + H1 + canonical/robots/sitemap/routes/social cards and 390/1440 visual proof. Artifact #15362736464.
+- API Studio `117eb`: exact Verify 35/35 and CI green; Production still not proven because later API Studio job #46389182262 skipped when no API product source changed.
+- The next API Studio source merge (#351) must trigger exact Pages build and custom-host smoke. A green Preview alone is not Production.
+
+### Automation and analytics
+- Two live automations only. Product Execution generic failure/no result; Weekday UX QA only covered Main ETA #250; Weekly SEO Growth Review absent.
+- GSC/GA4/AdSense low sample monitor-only; technical route/deploy checks remain release gates.
+
+---
+## AUTHORITATIVE CONTINUATION — 2026-11-30
+
+| Workstream | State | Required proof |
+|---|---|---|
+| Main `main` | `279376286f4ba3b471f5048bda90412df500e3fd`; Main verify passed after PR #349; latest product source target `7c2c55b` | Post-deploy smoke #46388535376 still running; latest source not Production-verified yet |
+| Last Main Production baseline | `ebba379`; exact build marker, H1, canonical/routes/social cards and visual #15360937394 passed; #338 closed | Preserve proof; don't reopen without regression |
+| API Studio Copy body/headers | PR #347 merged at `117eb8c2`; Verify 35/35 and CI passed | Exact standalone API Studio Production smoke #46387500136 still running; don't claim production yet |
+| App-shell indexing | PR #342 merged at `7c2c55b`; CI/Verify and Preview passed | Main smoke #46388535376 is current delivery gate |
+| Deploy checkout fix | PR #349 merged at `2793762`; CI/Verify/Preview passed | Main follow-on exact smoke validates docs-only trigger fix |
+| Main privacy settings | PR #350 open, head `4fc2d18`; Verify passed, CI active E2E | Finish CI, inspect 320/360/390/1440 dialog screenshots and merge on current base |
+| API Studio environment entry | PR #351 open, head `8b07ef4`; CI/Verify running | Confirm 44px control, focus ring, panel visibility, four viewport geometry and standalone Pages Preview |
+| Issue #340 | OPEN | Close only when Main + API Studio settings audits pass |
+| Ten-site UX | #325 active, method/matrix maintained | Continue in portfolio matrix order, keep individual art direction |
+
+### Recent merged work
+- #346 `ebba379`: shared deploy-input classifier, locale restoration, true 10-second poll.
+- #347 `117eb8c`: response body and response headers copy; full-source semantics; 35/35 Chromium Verify and CI green.
+- #342 `7c2c55b`: app shell noindex/sitemap exclusion; legacy archive excluded from current redirect audit; CI/Verify/Preview green.
+- #349 `2793762`: production smoke checks out classifier-selected deploy SHA; protects docs-only workflow triggers.
+
+### Current release gate details
+- Main `ebba379` exact production smoke #46386442540 passed. Main homepage title is `Tools for real developer tasks.`; current screenshot #15360937394 shows 390/1440 geometry, inline consent card, 44px Accept/Reject with no overlap. #338 closed.
+- Main product source commit `7c2c55b` run #46388535376 active; Main CI #46388034531 success and Verify #46388034537 success.
+- API Studio feature source commit `117eb` production smoke #46387500136 active; exact Pages check `8b410e2a-1421-4b20-9ee7-fc6568fa893a` active. A later API smoke for #342 had production job skipped, not proof for #347.
+- PR #350 and #351 exact runs/heads and acceptance are recorded in DEVELOPER_HANDOFF authoritative block.
+
+### Automation truth
+- Two enabled tasks only: Product Execution latest run `87c53430-1df0-8330-9bf2-bc2b93c7624c` generic failure/no deliverable; Weekday UX QA `e7fcdae2-5814-8329-9901-01c6c9be6b2f` covered ETA #250 only. Weekly SEO Growth Review absent.
+- Low-sample GSC/GA4/AdSense monitor-only; technical crawl and release smoke remain engineering gates.
+
+---
 ## AUTHORITATIVE CONTINUATION — 2026-11-30 (live reconciliation after Main `97fa9bb`)
 
 | Workstream | Live state | Required next proof |
