@@ -1,0 +1,118 @@
+import { appendFileSync, readFileSync } from 'node:fs';
+
+const API_STUDIO_PATH_PREFIXES = [
+  'product-api-studio/',
+  'src/api-studio-product/',
+  'src/tools/api-debugger/',
+  'scripts/api-studio-seo',
+  'scripts/build-api-studio',
+  'functions/api/relay-limiter',
+];
+
+const API_STUDIO_EXACT_PATHS = new Set([
+  'src/pages/ApiStudio.page.vue',
+  'src/styles/api-studio-tokens.css',
+  'functions/api/apiproxy.js',
+]);
+
+export function isApiStudioFile(filename) {
+  return API_STUDIO_EXACT_PATHS.has(filename)
+    || API_STUDIO_PATH_PREFIXES.some(prefix => filename.startsWith(prefix));
+}
+
+export function classifyApiStudioSmoke({
+  eventName,
+  currentSha,
+  source,
+  changedFiles = [],
+}) {
+  if (eventName === 'workflow_dispatch') {
+    return {
+      shouldSmoke: true,
+      deploySha: currentSha,
+      waitForDeploy: false,
+      reason: 'Manual smoke against the currently served custom host.',
+    };
+  }
+
+  if (!source || source.conclusion !== 'success') {
+    return {
+      shouldSmoke: false,
+      deploySha: source?.head_sha ?? currentSha,
+      waitForDeploy: false,
+      reason: 'Verify did not succeed; skip API Studio production smoke.',
+    };
+  }
+
+  const shouldSmoke = changedFiles.some(isApiStudioFile);
+  return {
+    shouldSmoke,
+    deploySha: source.head_sha,
+    waitForDeploy: shouldSmoke,
+    reason: shouldSmoke
+      ? 'The exact Verify commit changed API Studio code or product assets.'
+      : 'The exact Verify commit did not change API Studio; skip the product-specific smoke.',
+  };
+}
+
+async function main() {
+  const eventName = process.env.GITHUB_EVENT_NAME;
+  const currentSha = process.env.GITHUB_SHA;
+  const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+  const source = event.workflow_run ?? null;
+  let changedFiles = [];
+
+  if (eventName === 'workflow_run' && source?.conclusion === 'success') {
+    if (!source.head_sha) {
+      throw new Error('The completed Verify event did not contain a head SHA.');
+    }
+
+    const repository = process.env.GITHUB_REPOSITORY;
+    const token = process.env.GITHUB_TOKEN;
+    const response = await fetch(
+      `https://api.github.com/repos/${repository}/commits/${source.head_sha}`,
+      {
+        headers: {
+          authorization: `Bearer ${token}`,
+          accept: 'application/vnd.github+json',
+          'x-github-api-version': '2022-11-28',
+        },
+        signal: AbortSignal.timeout(15000),
+      },
+    );
+
+    if (!response.ok) {
+      throw new Error(`GitHub commit API returned HTTP ${response.status} for ${source.head_sha}.`);
+    }
+
+    const commit = await response.json();
+    changedFiles = (commit.files ?? []).map(file => file.filename);
+    console.log(`Inspecting exact Verify commit ${source.head_sha} (${changedFiles.length} files).`);
+    console.log('Changed files: ' + changedFiles.join(', '));
+  }
+
+  const decision = classifyApiStudioSmoke({
+    eventName,
+    currentSha,
+    source,
+    changedFiles,
+  });
+
+  console.log(decision.reason);
+  const output = [
+    `should_smoke=${decision.shouldSmoke}`,
+    `deploy_sha=${decision.deploySha}`,
+    `wait_for_deploy=${decision.waitForDeploy}`,
+  ].join('\n') + '\n';
+  appendFileSync(process.env.GITHUB_OUTPUT, output);
+}
+
+const isDirectExecution = process.argv[1]
+  && new URL(import.meta.url).pathname === process.argv[1];
+
+if (isDirectExecution) {
+  main().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}
