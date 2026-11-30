@@ -1,5 +1,18 @@
 # DigDevBox long-term execution roadmap — 2026-11-30
 
+## Live execution update — API Studio collection tree accessibility (2026-11-30)
+
+- **Repository Main:** `yqh-core/dev-tools@45453a854d745564b19e7eb478bef6345519b8ed` (PR #314 docs-only merge).
+- **Deployed product-code baseline:** `67e5f1f6321dba8028b603005ec4d63b13f12f84`. Do not advance this pointer until product code is merged and Production-verified.
+- **Active product WIP:** [PR #316](https://github.com/yqh-core/dev-tools/pull/316), [Issue #315](https://github.com/yqh-core/dev-tools/issues/315), feature head `b04e2e80844897c5842b59fd7e8c5570c3ea63a8`. API Studio standalone Verify [#46339863956](https://github.com/yqh-core/dev-tools/actions/runs/46339863956) SUCCESS; browser acceptance 29/29. Generic exact-head CI [#46339864018](https://github.com/yqh-core/dev-tools/actions/runs/46339864018) had all lint/unit/type/build stages green, with the existing Main tool-page Playwright group still running at last observation. Keep PR open until terminal success.
+- **Scope:** keyboard navigation and semantic accessibility for the current Collection / Folder / Request tree; no visual reskin, schema changes or Relay/Cloudflare changes. This is a targeted workbench quality improvement, not a broad feature-count expansion.
+- **Preview status:** CoderKit branch Preview for this head succeeded at `https://7e50f3d2.coderkit.pages.dev`. Preview is not Production.
+- **Existing decisions preserved:** Main broad homepage redesign is closed; the five task groups, full catalogue and API Studio flagship remain. Main consent/Privacy panel fix #257 and task-led homepage walkthrough #258 are already merged. Ten sites retain their own art direction and visual hierarchy.
+- **Automation reality:** Product Execution latest run failed generically with no deliverable; Weekday Product UX QA covered Main ETA #250 only; Weekly SEO Growth Review is absent from live inventory and its state is unknown. No manual runs or schedule changes were made. Low-sample GSC/AdSense reporting remains monitor-only.
+- **Next order:** finish #316 exact-head CI → merge only on success → verify merge SHA/Production smoke → continue API Studio #303 workflow reliability and professional docs → move to one other ACTIVE site with the same evidence-led method. #221 Relay account spend/capacity and deployment gates remain owner-authorized P0 work; do not weaken them.
+
+---
+
 **Owner direction:** build a portfolio of task-focused, dependable products with a deliberate discovery surface, not ten simultaneous redesigns.  
 **Source-of-truth product/code baseline:** `yqh-core/dev-tools@67e5f1f6321dba8028b603005ec4d63b13f12f84` (latest site code and production checks; API Studio custom-host smoke #46332596012 passed 15/15 and Issue #308 is closed).  
 **Current repository main SHA:** `yqh-core/dev-tools@748316475dfd1debef05a29cc6dcda3c002209d8` (documentation-only PR #310 merge; no app/site code changed after the product baseline).  
