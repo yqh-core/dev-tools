@@ -38,14 +38,49 @@ const methods = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'];
 
         <nav class="api-topbar-actions" aria-label="Workspace links">
           <a class="api-iconbtn api-back" href="/docs/">Guides</a>
-          <button
-            class="api-iconbtn"
-            type="button"
-            :aria-label="apiTheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
-            @click="apiTheme = apiTheme === 'dark' ? 'light' : 'dark'"
-          >
-            {{ apiTheme === 'dark' ? 'Light theme' : 'Dark theme' }}
-          </button>
+          <details class="api-settings-menu" data-test-id="workspace-settings">
+            <summary class="api-iconbtn api-settings-trigger" data-test-id="settings-trigger">
+              <svg class="api-settings-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M8.2 2.5h3.6l.45 1.8c.48.17.92.42 1.32.74l1.78-.55 1.8 3.12-1.34 1.25c.08.5.08 1 0 1.5l1.34 1.25-1.8 3.12-1.78-.55c-.4.32-.84.57-1.32.74l-.45 1.8H8.2l-.45-1.8a5.8 5.8 0 0 1-1.32-.74l-1.78.55-1.8-3.12 1.34-1.25a5 5 0 0 1 0-1.5L2.85 7.61l1.8-3.12 1.78.55c.4-.32.84-.57 1.32-.74L8.2 2.5Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+                <circle cx="10" cy="10" r="2.35" stroke="currentColor" stroke-width="1.35"/>
+              </svg>
+              <span>Settings</span>
+            </summary>
+            <div class="api-settings-panel" role="group" aria-label="Workspace settings" data-test-id="settings-panel">
+              <section class="api-settings-section" aria-labelledby="api-settings-appearance">
+                <p class="api-settings-heading" id="api-settings-appearance">Appearance</p>
+                <div class="api-theme-options" role="group" aria-label="Color theme">
+                  <button
+                    class="api-theme-choice"
+                    type="button"
+                    data-test-id="theme-light"
+                    aria-label="Switch to light theme"
+                    :aria-pressed="apiTheme === 'light'"
+                    @click="apiTheme = 'light'"
+                  >
+                    <span class="api-theme-swatch api-theme-swatch-light" aria-hidden="true"/>
+                    <span>Light</span>
+                  </button>
+                  <button
+                    class="api-theme-choice"
+                    type="button"
+                    data-test-id="theme-dark"
+                    aria-label="Switch to dark theme"
+                    :aria-pressed="apiTheme === 'dark'"
+                    @click="apiTheme = 'dark'"
+                  >
+                    <span class="api-theme-swatch api-theme-swatch-dark" aria-hidden="true"/>
+                    <span>Dark</span>
+                  </button>
+                </div>
+              </section>
+              <a class="api-settings-privacy" href="/docs/privacy/" data-test-id="settings-privacy-link">
+                <span class="api-settings-privacy-title">Data &amp; privacy</span>
+                <span class="api-settings-privacy-copy">Browser storage, request routing and credential handling</span>
+                <span class="api-settings-privacy-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </details>
           <span class="api-version">v{{ version }}</span>
         </nav>
       </header>
@@ -137,6 +172,131 @@ const methods = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'];
   gap: var(--api-gap-sm);
   margin-left: auto;
 }
+.api-settings-menu {
+  position: relative;
+}
+.api-settings-trigger {
+  min-height: 44px;
+  gap: 8px;
+  list-style: none;
+}
+.api-settings-trigger::-webkit-details-marker {
+  display: none;
+}
+.api-settings-icon {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+}
+.api-settings-trigger:focus-visible,
+.api-theme-choice:focus-visible,
+.api-settings-privacy:focus-visible {
+  outline: 2px solid var(--api-primary);
+  outline-offset: 2px;
+}
+.api-settings-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  display: grid;
+  gap: 14px;
+  width: min(320px, calc(100vw - 20px));
+  padding: 14px;
+  border: 1px solid var(--api-border);
+  border-radius: 12px;
+  background: var(--api-surface);
+  color: var(--api-text);
+  box-shadow: 0 18px 48px rgba(14, 22, 38, .2);
+}
+.api-settings-section {
+  display: grid;
+  gap: 9px;
+}
+.api-settings-heading {
+  margin: 0;
+  color: var(--api-text-muted);
+  font-size: var(--api-fs-xs);
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.api-theme-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.api-theme-choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--api-border);
+  border-radius: var(--api-radius-sm);
+  background: var(--api-surface-2);
+  color: var(--api-text-soft);
+  font: inherit;
+  font-size: var(--api-fs-sm);
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+.api-theme-choice:hover,
+.api-settings-privacy:hover {
+  border-color: var(--api-primary-line);
+  color: var(--api-text);
+}
+.api-theme-choice[aria-pressed="true"] {
+  border-color: var(--api-primary);
+  background: var(--api-primary-soft);
+  color: var(--api-primary);
+  box-shadow: inset 0 0 0 1px var(--api-primary-line);
+}
+.api-theme-swatch {
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--api-border);
+  border-radius: 4px;
+}
+.api-theme-swatch-light {
+  background: linear-gradient(135deg, #ffffff 50%, #e9e6f3 50%);
+}
+.api-theme-swatch-dark {
+  background: linear-gradient(135deg, #172236 50%, #080d18 50%);
+}
+.api-settings-privacy {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 11px 32px 11px 12px;
+  border: 1px solid var(--api-border);
+  border-radius: var(--api-radius-sm);
+  color: var(--api-text);
+  text-decoration: none;
+  transition: border-color .15s ease, background .15s ease;
+}
+.api-settings-privacy:hover {
+  background: var(--api-primary-soft);
+}
+.api-settings-privacy-title {
+  font-size: var(--api-fs-sm);
+  font-weight: 650;
+}
+.api-settings-privacy-copy {
+  color: var(--api-text-muted);
+  font-size: var(--api-fs-xs);
+  line-height: 1.45;
+}
+.api-settings-privacy-arrow {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  color: var(--api-primary);
+  transform: translateY(-50%);
+}
 .api-iconbtn {
   display: inline-flex;
   align-items: center;
@@ -175,5 +335,7 @@ const methods = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'];
   .api-brand-tag, .api-version { display: none; }
   .api-topbar-actions { gap: 5px; }
   .api-iconbtn { padding: 0 8px; }
+  .api-settings-trigger { min-height: 44px; gap: 6px; }
+  .api-settings-panel { right: -1px; }
 }
 </style>
