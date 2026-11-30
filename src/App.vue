@@ -4,7 +4,7 @@ import { NGlobalStyle, NMessageProvider, NNotificationProvider, darkTheme } from
 import { darkThemeOverrides, lightThemeOverrides } from './themes';
 import { layouts } from './layouts';
 import { useStyleStore } from './stores/style.store';
-import { DEFAULT_LOCALE, detectLocale, localeDef } from './i18n/languages';
+import { DEFAULT_LOCALE, detectLocale, isLocaleCode, localeDef } from './i18n/languages';
 
 const route = useRoute();
 const layout = computed(() => route?.meta?.layout ?? layouts.base);
@@ -16,12 +16,14 @@ const themeOverrides = computed(() => (styleStore.isDarkTheme ? darkThemeOverrid
 const { locale } = useI18n();
 
 // 语言持久化 + 首访自动检测。存储 key 沿用既有的 'locale'（向后兼容老用户的手动选择）。
-// 语义变更：null = 从未手动选过 → 按浏览器语言检测；字符串 = 用户显式选过 → 尊重，不再覆盖。
+// 有效字符串 = 用户显式选过 → 启动时恢复；null / 无效值 = 首访或旧数据 → 按浏览器语言检测。
 const storedLocale = useStorage<string | null>('locale', null);
 
 if (typeof window !== 'undefined') {
-  // 只有「没有手动选择记录」时才自动切换：已显式选过 en 的用户不该被浏览器语言再次改写。
-  if (!storedLocale.value) {
+  if (isLocaleCode(storedLocale.value)) {
+    // 先恢复用户上次选择；不能只把它当成「禁止自动检测」的标记，否则刷新后 UI 会回落英语。
+    locale.value = storedLocale.value;
+  } else {
     const detected = detectLocale(navigator.languages);
     if (detected !== DEFAULT_LOCALE) {
       locale.value = detected; // 触发下面的 watcher 落库 + 同步 html lang
