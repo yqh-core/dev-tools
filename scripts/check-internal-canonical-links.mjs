@@ -132,9 +132,11 @@ function walk(dir) {
     else if (entry.isFile() && entry.name.endsWith('.html')) {
       const relativeFile = path.relative(root, full).split(path.sep).join('/');
       const html = fs.readFileSync(full, 'utf8');
-      const servedPath = relativeFile.endsWith('index.html')
-        ? '/' + relativeFile.slice(0, -'index.html'.length)
-        : '/' + relativeFile;
+      const servedPath = relativeFile === 'index.html'
+        ? '/'
+        : relativeFile.endsWith('/index.html')
+          ? '/' + relativeFile.slice(0, -'index.html'.length)
+          : '/' + relativeFile;
       // A redirect-source HTML file is never served; its _redirects rule takes precedence.
       if (exactRedirectRules.has(servedPath)) continue;
       // Check every served page, including noindex legacy pages: their links can still send crawlers
