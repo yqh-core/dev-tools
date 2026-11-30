@@ -16,6 +16,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 import markdown from 'vite-plugin-vue-markdown';
 import svgLoader from 'vite-svg-loader';
 import { configDefaults } from 'vitest/config';
+import { injectBuildMarker } from './scripts/lib/build-marker.mjs';
 
 const baseUrl = process.env.BASE_URL ?? '/';
 const isApiStudioProductBuild = process.env.API_STUDIO_PRODUCT_BUILD === '1';
@@ -33,6 +34,17 @@ const lodashEsDir = dirname(
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
+    {
+      name: 'digdevbox-cloudflare-build-marker',
+      transformIndexHtml: {
+        order: 'pre',
+        handler(html: string) {
+          // Cloudflare Pages exposes the exact Git commit SHA at build time.
+          // Do not fall back to a local placeholder or an unrelated Actions SHA.
+          return injectBuildMarker(html, process.env.CF_PAGES_COMMIT_SHA);
+        },
+      },
+    },
     // [B3-experiment E1b] figue（3.7KB dist）里 `import _ from 'lodash'` 全量默认导入，
     // 实际只用 10 个函数；不改 node_modules，在构建层把它的默认导入展开为具名，
     // 让 lodash-es 细粒度模块按用分享。可逆：删除本插件对象即回退。
