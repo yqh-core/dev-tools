@@ -1,3 +1,22 @@
+## Live delivery reconciliation — 2026-11-30
+
+| Product | Current verified state | Active next step |
+|---|---|---|
+| DigDevBox Main | Main source HEAD `97fa9bb`; task-first H1 is in source; Issue #332 closed, but exact Production proof remains open in #338 | Finish PR #346 polling/locale/classifier, verify exact Main release, then #340 consent/settings polish |
+| API Studio | Independent product at `apistudio.digdevbox.com`; Issue #331 mobile empty-state fix closed; last recorded custom-host smoke #46350825292 passed 4/4 | PR #347 Copy body/Copy headers is open at `d6ae834`; CI/Verify pending at handoff; Production proof must follow merge |
+| Forge Notes | Editorial support | Publish original, tested task-completing guides; avoid thin-content production |
+| StreamPlay / IP Locator | Selective maintenance/growth | Only scoped changes from reproduced user problems |
+| DigImg | Tier A but gated | No PR #41 rebase/push until owner-side Windows Runner security A–D is proven |
+| ImageForge / Draw / DigTTSReader | HOLD | Critical fixes only unless priorities are explicitly reset |
+| Fangdai | MAINTAIN ONLY | Preserve Chinese-market financial assumptions and terminology |
+| Geek Typing | FROZEN | Critical security/availability/compatibility only |
+
+## API Studio response workflow — new WIP
+
+- Issue/PR #347 adds contextual Copy body and Copy headers, including complete source semantics independent of search filtering, clipboard failure feedback, 44px controls, keyboard activation and responsive tests.
+- Exact branch head: `d6ae834912f125fe0128812429a9b4af63852bcc`; Verify run #46384972933 and CI run #46384972936 were in progress at the time of this matrix update.
+- The change must not add Relay calls, auto-send/retry, response persistence, collection/history mutation or changes to auth redaction. Do not mark delivered until exact-head checks and post-merge custom-host Production smoke pass.
+
 # DigDevBox ten-product UX improvement matrix
 
 **Updated:** 2026-11-30  
