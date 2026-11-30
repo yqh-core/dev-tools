@@ -1746,6 +1746,25 @@ test('environment management stays touch-accessible and responsive at narrow wid
     await expect(panel).toBeVisible();
     await expect(panel).toContainText('Environments & variables');
     await expect(manage).toHaveAttribute('aria-expanded', 'true');
+    const helperTexts = panel.locator('.api-env-manager-section-title .api-field-hint');
+    await expect(helperTexts).toHaveCount(2);
+    for (let index = 0; index < 2; index += 1) {
+      const helper = helperTexts.nth(index);
+      await expect(helper).toBeVisible();
+      const helperGeometry = await helper.evaluate((element) => {
+        const rect = element.getBoundingClientRect();
+        return {
+          right: rect.right,
+          parentRight: element.parentElement?.getBoundingClientRect().right ?? rect.right,
+          scrollWidth: element.scrollWidth,
+          clientWidth: element.clientWidth,
+          whiteSpace: getComputedStyle(element).whiteSpace,
+        };
+      });
+      expect(helperGeometry.whiteSpace).toBe('normal');
+      expect(helperGeometry.scrollWidth).toBeLessThanOrEqual(helperGeometry.clientWidth + 1);
+      expect(helperGeometry.right).toBeLessThanOrEqual(helperGeometry.parentRight + 1);
+    }
     const panelBounds = await panel.boundingBox();
     expect(panelBounds?.width).toBeGreaterThan(0);
     const after = await page.evaluate(() => ({
