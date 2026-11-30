@@ -1449,6 +1449,19 @@ test('completes the first-request journey from a clean /app origin on desktop an
     await page.keyboard.press('Enter');
     await expect(page.getByTestId('single-response')).toContainText('200 OK');
     expect(relayAttempts).toBe(4);
+
+    // A selected-request change must discard the previous response's transient search.
+    const finalResponseSearch = page.getByRole('searchbox', { name: 'Find in body' });
+    await finalResponseSearch.fill('created');
+    await page.getByTestId('add-request').click();
+    await page.locator('.api-rename').fill('Read health');
+    await page.locator('.api-rename').press('Enter');
+    await expect(page.getByTestId('editor-name')).toHaveValue('Read health');
+    await page.locator('[data-test-id="tree-row"][data-node-name="Create user"]').getByTestId('tree-name').click();
+    await expect(page.getByTestId('editor-name')).toHaveValue('Create user');
+    await expect(finalResponseSearch).toHaveValue('');
+    expect(relayAttempts).toBe(4);
+
     await page.screenshot({ path: testInfo.outputPath(`first-request-${viewport.name}-keyboard-send.png`), fullPage: true });
     await context.close();
   }
