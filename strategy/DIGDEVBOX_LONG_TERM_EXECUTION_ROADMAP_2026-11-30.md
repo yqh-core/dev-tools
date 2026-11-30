@@ -1,7 +1,7 @@
 # DigDevBox long-term execution roadmap — 2026-11-30
 
 **Owner direction:** build a portfolio of task-focused, dependable products with a deliberate discovery surface, not ten simultaneous redesigns.  
-**Source-of-truth code baseline:** `yqh-core/dev-tools@b540ebbfb7368026a50e3d4cceb8a57d87b4d4cd`  
+**Source-of-truth code baseline:** `yqh-core/dev-tools@67e5f1f6321dba8028b603005ec4d63b13f12f84` (API Studio request-history privacy, Main sidebar violet-header alignment, Main production-gate repair, and API Studio custom-host smoke workflow merged 2026-11-30; the first API Studio custom-host production smoke remains pending)  
 **Current control board:** [strategy/DIGDEVBOX_EXECUTION_CONTROL_BOARD.md](DIGDEVBOX_EXECUTION_CONTROL_BOARD.md)  
 **API Studio 90-day execution issue:** [dev-tools #303](https://github.com/yqh-core/dev-tools/issues/303)  
 **Latest portfolio reconciliation:** [2026-11-30 run record](../ops/engineering-sessions/2026-11-30-long-term-roadmap-and-automation-audit.md)
@@ -92,6 +92,8 @@ Run a small, consented task-based evaluation with API developers when participan
 Record participant count, task script, observed failure, severity and a regression test. Do not invent adoption, satisfaction, quote or conversion metrics.
 
 ### P2 — choose small improvements, one implementation WIP at a time
+
+**Delivered 2026-11-30:** PR [#307](https://github.com/yqh-core/dev-tools/pull/307) merged the conservative JSON request-history redaction slice at `10ec572bc42e2341e86ca70fb57d005634dd0af6`. It masks common credential-like keys in valid JSON history snapshots only; outbound values remain unchanged. Exact feature-head CI #46288434705 and API Studio Verify #46288434714 passed. Merge-SHA CI and production deployment must be checked in `DEVELOPER_HANDOFF.md` before claiming post-deploy verification. Full scope/limitations are in [the dated execution record](../ops/engineering-sessions/2026-11-30-api-studio-request-history-privacy-delivery.md).
 
 The product already has request editing/sending, response inspection, collections/folders, environments/variables, authorization, assertions/scripts, collection-run progress/cancel, Request History, Postman/OpenAPI import, conflict-aware local OpenAPI refresh, data backup/restore and five task guides. The marketing page already has an illustrative four-step walkthrough, clearly labelled as sample-only and non-sending.
 
