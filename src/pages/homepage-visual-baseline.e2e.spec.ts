@@ -162,7 +162,7 @@ test('renders the approved Chinese homepage hero copy when Chinese is selected',
     const metrics = await page.evaluate(() => ({
       viewport: { width: window.innerWidth, height: window.innerHeight },
       documentWidth: document.documentElement.scrollWidth,
-      heroTitle: document.querySelector('.home-hero-title')?.textContent?.replace(/[\\s\\u00A0]+/g, ' ').trim() ?? null,
+      heroTitle: document.querySelector('.home-hero-title')?.textContent?.replace(/[\s\u00A0]+/g, ' ').trim() ?? null,
       language: document.documentElement.lang,
     }));
 
