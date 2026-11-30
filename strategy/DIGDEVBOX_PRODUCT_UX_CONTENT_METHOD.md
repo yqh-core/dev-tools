@@ -341,3 +341,16 @@ Raising a high-frequency control to a 44px touch target is necessary but does no
 - **Check collapsed and expanded states:** data import/export disclosures, OpenAPI preview and environment manager panels change the vertical content budget. Test the full state, not just the initial empty view.
 - **Evidence:** capture screenshots at 320, 360, 390 and 1440px (light/dark when supported); record the exact check SHA. Re-run the custom-host smoke after merge when workbench code changes.
 
+
+
+## 16. Final mobile environment-bar acceptance — 2026-11-30
+
+The accepted API Studio Environment row at widths up to 420px uses one compact four-column grid:
+1. Environment label;
+2. flexible, shrinkable environment selector;
+3. 44px Manage/Close action;
+4. readable variable count.
+
+Do not move the variable count to a second row in this fixed-height sidebar: that intermediate design removed horizontal collision but increased the vertical budget and clipped first-request/tree content at 320px and 390px. Do not shrink the 44px action or hide the count. Keep the toolbar on one row, let the selector absorb width pressure and assert sibling rectangles do not intersect or escape the parent.
+
+The exact API Studio Verify for merged feature PR #351 passed 36/36 Chromium tests, including first-request 320px, data-tools disclosure 390px, keyboard activation and environment-row geometry at 320/360/390/1440. Record exact production evidence separately after post-merge custom-host smoke.

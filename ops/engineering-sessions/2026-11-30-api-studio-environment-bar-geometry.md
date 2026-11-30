@@ -1,33 +1,24 @@
 # API Studio environment bar geometry — 2026-11-30
 
-## Scope
-PR #351, fix/api-studio-environment-entry-accessibility, improves the API Studio Environment manager entry and its panel relationship. The change is restricted to src/pages/ApiStudio.page.vue and its dedicated standalone product E2E suite.
+## Delivered
+PR #351, `fix(api-studio): improve environment management entry accessibility`, merged to Main as `7b17f76aa2d4708d9b14c2fc5bab3f45e242acc7`.
 
-## Screenshot diagnosis
-The first exact Preview artifact (#15365499776, source SHA d525f1c) showed that increasing Manage from 28px to a 44px target made the Environment selector, Close action and 0 var(s) count collide at 320, 360 and 390px. The document still reported no horizontal overflow. This proves that documentElement.scrollWidth <= clientWidth alone is not a sufficient layout assertion.
+## Visual diagnosis and rejected intermediate
+The first 44px Manage implementation caused the Environment selector, action and variable count to collide at 320/360/390px although the document had no horizontal overflow. Moving the count to a second row removed the collision, but increased the fixed-height sidebar and clipped the first-request/tree region on 320px and 390px. That intermediate design was rejected.
 
-The desktop 1440px layout was balanced. The API Studio product homepage passed the visual intent: specific task-oriented hero, single primary workspace action, secondary walkthrough action and a recognizable workspace preview. At 390px the copy and CTA reflow cleanly above the preview.
+## Final accepted layout
+At widths <=420px, a four-column one-row grid keeps Env, the shrinkable selector, 44px Manage/Close and variable count visible. The selector absorbs width pressure. The row does not consume extra vertical space. Desktop behavior remains in its original row layout.
 
-## Correction added to PR #351
-- Keep the Environment label, selector and 44px action together in the first row at <=420px.
-- Move the secondary variable count to a second row so it remains readable rather than being overlaid or clipped.
-- Preserve existing selector, localStorage, environment selection, variable scopes, secret flags, request flow and Relay semantics.
-- Add explicit geometry checks for intersecting sibling rectangles and controls escaping the Environment bar, both before and after panel expansion, at 320/360/390/1440px.
-- Retain keyboard Space activation, aria-expanded, aria-controls, persistent panel ID/label and visible focus.
+The Manage button now has a 44px minimum target, visible focus style, state-aware accessible name and a stable `aria-controls` relationship to the Environment panel. The panel has a persistent ID and heading relationship. Existing localStorage keys, selected environment, scopes, secret flags and request/Relay behavior are unchanged.
 
-## Exact release status at handoff
-- Latest feature branch head: 81c67391a70dbd17f84812f977f6c9cb4ebfddda.
-- Exact-head CI #46406237760 and API Studio Verify #46406237662 were in progress; API Studio Pages Preview check #141805150870 was in progress.
-- Earlier exact head d15e952 failed lint due to five formatting errors in the newly added test helper. Those style errors were corrected in the later head; only the later exact-head checks count.
-- The new exact-head screenshot artifact has not yet been inspected. Once Verify completes, inspect fresh 320/360/390/1440 screenshots and read the geometry test result. Do not merge on the old artifact.
-- API Studio Production smoke #46394553672 skipped the Production job on its docs/test-only trigger. After this product-source PR merges, verify that the API Studio source-change workflow produces an actual, successful custom-host Production smoke at https://apistudio.digdevbox.com. A Cloudflare branch Preview is not Production.
+## Verification evidence
+- Feature branch head: `07b2f0bb87f27aa99ff5ccef74258a9affbdbb8f`.
+- Main CI: [#46407321147](https://github.com/yqh-core/dev-tools/actions/runs/46407321147) SUCCESS.
+- API Studio Verify: [#46407321177](https://github.com/yqh-core/dev-tools/actions/runs/46407321177) SUCCESS, **36/36 Chromium tests**.
+- API Studio Pages Preview and Main/CoderKit Pages Preview both succeeded for the exact feature head.
+- Visual artifact #15372912067 reviewed at 320/360/390/1440px. First-request flow and data-tools disclosure remained visible and usable.
+- Merge SHA: `7b17f76aa2d4708d9b14c2fc5bab3f45e242acc7`.
+- Main merge-SHA CI #46411066474, Verify #46411066275 and the API Studio Pages check #141821787398 were running at the latest reconciliation. No post-merge Production smoke success is recorded yet. Earlier runs #46389182262 and #46394553672 skipped their production-smoke job and are not proof.
 
-## Methodology update
-The shared UX method now requires both:
-1. page/viewport overflow checks; and
-2. bounding-box intersection / parent-boundary checks for adjacent controls and metadata.
-
-At narrow widths, secondary status text may move to a deliberate second row. Never hide metadata or shrink an essential action solely to retain a one-line toolbar.
-
-## Next
-Finish exact checks, inspect updated screenshots, merge only the accepted current head, and record exact Production SHA/run evidence. Then finish the remaining API Studio appearance/privacy entry-point review under portfolio Issue #340.
+## Reusable rule
+Always test page overflow **and** actual sibling bounding-box intersection. In fixed-height mobile workbenches, rebalancing a row vertically can break a different high-value workflow even when the collision disappears. Use a shrinkable secondary field rather than adding a row or stealing space from the primary task surface.

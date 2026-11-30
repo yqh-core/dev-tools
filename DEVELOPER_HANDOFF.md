@@ -1,43 +1,44 @@
-## ABSOLUTE LATEST CONTINUATION — 2026-11-30 11:10 UTC (19:10 Asia/Taipei)
+## ABSOLUTE LATEST CONTINUATION — 2026-11-30 11:40 UTC (19:40 Asia/Taipei)
 
-This block supersedes older state snapshots below. Re-read the exact commit/check records before taking the next merge or Production action.
+This block supersedes the previous continuation snapshot. Use exact run IDs and commit SHAs; never infer Production from Preview or a skipped job.
 
-### Current release and code state
-- **Main main-branch HEAD:** 2f9ae335da313cb56ef29d07105c8aaf0523b471.
-- **PR #350** (Main privacy prompt/dialog responsive acceptance) merged at 2f9ae335 on 2026-11-30 09:48:50 UTC. Exact-head Main CI #46394082361 and Verify #46394082261 passed. Main post-deploy technical smoke #46394553687 completed successfully. This PR primarily strengthened the test contract; it did not replace the consent implementation.
-- **PR #347** merged as 117eb: API Studio Copy body / Copy headers, full response body semantics despite active search, full JSON headers, clipboard failure fallback, no additional Relay call or storage side effect; 35/35 Chromium Verify passed.
-- **PR #346** merged as ebba379: deploy-input classification, locale restoration and exact Pages poll timing.
-- **PR #342** merged as 7c2c55b: API Studio app shell remains noindex,follow, no canonical/hreflang and excluded from public sitemap.
-- **PR #349** merged as 2793762: post-deploy smoke checks out the deployable source SHA selected by the classifier, rather than blindly testing a docs-only trigger commit.
-- **Main Production evidence:** #46389184783 passed against deployable Main SHA 2793762; it checked the task-led hero H1, build marker, canonical/robots/sitemap, selected tool/tutorial paths, six social cards and 390/1440 visual states. #350 is test-only follow-up. Keep Production and test evidence labelled separately.
+### Main and API Studio delivery
+- **Current Main HEAD:** `7b17f76aa2d4708d9b14c2fc5bab3f45e242acc7` (PR #351 squash merge).
+- **PR #351 merged:** [Environment management accessibility and responsive layout](https://github.com/yqh-core/dev-tools/pull/351), merge SHA `7b17f76`. The accepted implementation provides a 44px Manage/Close target, visible keyboard focus, accessible panel relationships and a compact four-column mobile environment row. It preserves existing environment storage/selection, variable scopes, secret flags, request sending and Relay behavior.
+- **Exact feature checks:** CI #46407321147 SUCCESS; API Studio Verify #46407321177 SUCCESS (36/36 Chromium tests); Cloudflare `apistudio` Preview and `coderkit` Preview both SUCCESS for head `07b2f0b`. The 320/360/390/1440 screenshots were reviewed; the first-request flow and data-tools disclosure remain within the fixed mobile sidebar.
+- **Screenshot diagnosis/method:** the first two-row attempt removed overlap but enlarged the fixed-height sidebar and clipped first-request content. The accepted one-row grid lets only the selector shrink; adjacent bounding-box assertions reject overlap and parent-boundary escape. See the dated geometry record below.
+- **Post-merge Main runs:** CI #46411066474 and Verify #46411066275 are running on merge SHA `7b17f76`; Cloudflare Pages check `apistudio` #141821787398 is running. The API Studio Production smoke still needs a new, actual successful post-merge run. Older runs #46389182262 and #46394553672 had their `production-smoke` job **skipped**; neither proves #351 on Production.
+- Product host remains `https://apistudio.digdevbox.com`; Main fallback remains `https://www.digdevbox.com/api-studio/`. A successful Branch Preview is not Production verification.
 
-### API Studio — current work
-- Product identity/host remain **API Studio — by DigDevBox** at https://apistudio.digdevbox.com; it is the independent tenth DigDevBox product, built from shared source but deployed through its own Pages project. The Main fallback /api-studio/ remains available.
-- **PR #351** is still open: https://github.com/yqh-core/dev-tools/pull/351, branch fix/api-studio-environment-entry-accessibility, exact current head 81c67391a70dbd17f84812f977f6c9cb4ebfddda.
-- Its feature slice raises the Manage action to 44px, gives it visible keyboard focus and an explicit accessible panel relationship, while preserving local-storage keys, variable scopes, selected environment and request behavior.
-- Screenshot review of the earlier exact preview artifact #15365499776 found a real 320/360/390px defect: the 44px Close action collided with the adjacent variable count although the document had no horizontal overflow. Follow-up CSS moves the count to a second row at <=420px, and the E2E test now rejects intersecting sibling rectangles or controls outside the environment bar. Test lint was corrected in the later commit; do not rely on earlier failed SHA d15e952.
-- At this snapshot, exact-head Main CI #46406237760 and API Studio Verify #46406237662 were running; Cloudflare API Studio Preview check #141805150870 was running. Re-query the exact SHA before merge, inspect fresh 320/360/390/1440 screenshots and confirm the new no-overlap assertions pass.
-- **Do not claim API Studio Production verified yet.** Main API Studio smoke #46394553672 had its production-smoke job skipped by the exact-source classifier because that trigger did not change API Studio source. A skipped job is not evidence. After #351 merges, check the new exact-source API Studio Production run on apistudio.digdevbox.com; the expected outcome must be an actual completed Production job, not a Preview.
-- Homepage screenshot review: current desktop and 390px hero both retain a clear task promise, a primary workspace action, a real product illustration and a readable mobile reflow. Do not reopen a broad redesign without a reproducible issue. Next API Studio work stays evidence-led: response/result comprehension, first-use recovery and concise protocol-accurate guides.
+### PR #352 documentation/handoff
+- PR #352 remains open on branch `docs/update-handoff-after-release-fixes-20261130`; this refresh updates the handoff, execution board, 10-product matrix, long-term roadmap, UX method and dated session record.
+- This snapshot explicitly corrects the previous wording: the final Environment count stays on the same row as Env, selector and 44px Manage/Close; the intermediate second-row approach was rejected due to vertical clipping.
+- Its previous exact-head CI #46406965229, Verify #46406965273, Cloudflare `coderkit` Preview and `apistudio` Preview passed. This latest documentation refresh must complete its own exact-head checks before merging.
 
-### Ten-product portfolio and priorities
-- Ten product/site experiences are maintained in strategy/DIGDEVBOX_TEN_SITE_IMPROVEMENT_MATRIX_2026-11-30.md. Share the research, content, testing and release method—not a universal theme. Main remains task-first with five categories, a featured API Studio path and API Debugger as the one-request path; retain the full /tools catalogue. Do not create a duplicate Popular grid.
-- DigImg remains Tier A but owner-gated by the Windows Runner security audit A–D; do not bypass. ImageForge / Draw / DigTTSReader remain HOLD. Fangdai remains MAINTAIN ONLY. Geek Typing remains FROZEN. StreamPlay/IP Locator remain selective maintenance. Forge Notes remains original, tested editorial support.
-- Main privacy implementation stays non-blocking, with equal Accept/Reject and no analytics before consent. API Studio has separate origin-scoped storage and Relay/privacy boundaries; never imply Main's consent choice covers API Studio.
+### Other accepted work and priority
+- PR #350 merged `2f9ae335`: Main privacy first-use and settings interaction acceptance; existing non-blocking consent behavior and equal Accept/Reject semantics preserved.
+- PR #347 merged `117eb8c`: API Studio full response body and headers copy with failure feedback; no request replay, Relay call or response persistence.
+- PR #346 merged `ebba379`; PR #342 merged `7c2c55b`; PR #349 merged `2793762`. Keep their classifier, app-shell noindex and deployable-SHA smoke behavior.
+- Main retains five task categories, API Studio as the featured API workspace and API Debugger as one-request fast path; keep the complete `/tools` catalogue and avoid duplicate Popular grids.
+- Ten products share the research, content and release method, not a universal visual system. DigImg remains Tier A but owner-gated by the Windows Runner security audit A–D. StreamPlay/IP Locator selective. Forge Notes editorial support. ImageForge/Draw/DigTTSReader HOLD. Fangdai MAINTAIN ONLY. Geek Typing FROZEN.
 
-### Issue and automation reconciliation
-- **Issue #340** remains OPEN. PR #350 completes Main responsive acceptance; #351 addresses API Studio Environment entry usability, but API Studio appearance and its standalone privacy-boundary discoverability still need the remaining audit. Do not close #340 solely because #351 merges.
-- **Issue #221** remains owner-gated: do not enable shared Relay mode on Main, change billing/WAF/secrets or widen capacity without measured proof and an explicit operating decision. API Studio Production limiter evidence does not prove Main safety.
-- **Issue #219** is not legal clearance. CNIPA remains UNKNOWN; no claim that the product name is legally cleared.
-- The live automation inventory contains exactly two enabled tasks: Product Execution 6b07931a698c8191a5a948c912d627ba and Weekday UX QA 6b07931b2678819186ee54e818945c69. Latest Product Execution run 87c53430-1df0-8330-9bf2-bc2b93c7624c failed with the generic scheduler error and produced no deliverable. Latest completed Weekday UX QA run e7fcdae2-5814-8329-9901-01c6c9be6b2f only covered Main ETA Calculator #250 / PR #260; it did not audit all ten sites. No Weekly SEO Growth Review appeared in the live inventory; status is absent/UNKNOWN. No schedule was changed.
-- GSC/GA4/AdSense low-sample interpretation remains monitor-only. Technical crawl, canonical, route, build and Production smoke checks remain release QA, not growth reporting.
+### Remaining gates and governance
+- **Issue #340 remains OPEN:** Main privacy acceptance is complete via #350; API Studio environment entry is implemented via #351. Finish the remaining API Studio appearance/theme settings and privacy-boundary discoverability audit before closing.
+- **Issue #303** is the API Studio P2 roadmap: evidence-led work on response/result comprehension, first-use recovery and protocol-accurate guides; one coherent product-code slice at a time. Read `docs/api-studio/PM_SUPPORT_MATRIX.md` before modifying pm.* compatibility claims.
+- **Issue #221 remains owner-gated.** Do not change Main Relay mode, Worker bindings, secrets, WAF, capacity, billing or spend controls without measured proof and a separate release decision.
+- **Issue #219 is not legal clearance:** CNIPA remains UNKNOWN; do not claim trademark availability.
+- Live automation inventory still has two enabled tasks: Product Execution `6b07931a698c8191a5a948c912d627ba` and Weekday UX QA `6b07931b2678819186ee54e818945c69`. Product Execution last produced a generic scheduler failure/no deliverable; Weekday QA last covered only Main ETA Calculator #250 / PR #260, not all ten products. No Weekly SEO Growth Review appeared in the live inventory (absent/UNKNOWN). Do not pretend scheduled work completed.
+- GSC/GA4/AdSense low-sample interpretation is monitor-only. Technical crawl, route, build and post-deploy smoke remain release QA.
 
-### Immediate order
-1. Finish exact-head #351 CI/Verify/Preview and inspect its fresh geometry screenshots.
-2. Merge #351 only after all checks pass; then verify the actual independent API Studio Production deploy and custom-host smoke.
-3. Finish the API Studio part of #340 (appearance/settings and privacy-boundary entry points) before closing #340.
-4. Continue API Studio's P2 task-quality roadmap under #303, one bounded slice at a time. Keep Relay operating-risk work under #221 separate.
-5. Resume the ten-site matrix in priority order, with one active product-code WIP at a time; keep this handoff, matrix, execution board and dated session logs current.
+### Immediate sequence
+1. Complete exact Main CI/Verify and Cloudflare `apistudio` deployment for merge SHA `7b17f76`.
+2. Verify an actual post-merge API Studio Production smoke against `apistudio.digdevbox.com` and record deployment SHA, route, responsive, console and Relay evidence.
+3. Finish PR #352's exact checks, then merge the corrected handoff/method.
+4. Complete API Studio's remaining #340 settings/privacy discoverability audit; close only after evidence.
+5. Continue Issue #303's bounded P2 product-quality slices, then resume the portfolio matrix in priority order. Keep GitHub handoff, board, roadmap, matrix and dated logs current.
+
+---
+
 
 ---
 

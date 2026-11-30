@@ -1,25 +1,30 @@
-## AUTHORITATIVE CONTINUATION — 2026-11-30 11:10 UTC
+## AUTHORITATIVE CONTINUATION — 2026-11-30 11:40 UTC
 
 ### Release reconciliation
-- Main is at 2f9ae335da313cb56ef29d07105c8aaf0523b471; PR #350 (Main consent responsive/keyboard acceptance) merged and exact CI/Verify passed. Main post-deploy technical smoke #46394553687 passed. The earlier exact Main Production visual/route proof is #46389184783 on 2793762.
-- API Studio PR #347 Copy body/headers merged as 117eb; exact feature Verify 35/35. Its latest change-classified Production smoke at #46394553672 skipped the Production job; that is not Production proof.
-- API Studio PR #351 currently open at 81c67391a70dbd17f84812f977f6c9cb4ebfddda. It improves the 44px environment Manage action, focus/ARIA linkage and mobile environment-bar layout. The earlier screenshot showed control/count overlap; newest source adds a two-row mobile grid and bounding-box no-overlap assertions. CI #46406237760, Verify #46406237662 and API Studio Preview #141805150870 were running at this snapshot. Inspect new screenshots and wait for terminal exact-head success before merge.
-- Handoff/method PR #352 remains open at 3824740dbc36a3859fefc088b6344433c73c797f. It updates this roadmap, handoff, ten-product matrix, execution board and shared UX method. Exact checks for this latest docs commit must be green before merge.
+- Main HEAD is `7b17f76aa2d4708d9b14c2fc5bab3f45e242acc7`, the squash merge of PR #351.
+- PR #351 is merged. Exact feature CI #46407321147 and API Studio Verify #46407321177 passed; the latter completed 36/36 Chromium tests. Both the API Studio Preview and Main Preview completed successfully on the PR head `07b2f0b`. Screenshots at 320/360/390/1440 were reviewed.
+- The accepted mobile Environment layout is a compact one-row four-column grid (Env label, shrinkable selector, 44px Manage/Close button, variable count). A temporary two-row attempt was rejected because it increased fixed sidebar height and clipped first-request content. Geometry assertions test both sibling overlap and parent boundaries.
+- Main merge-SHA CI #46411066474, Verify #46411066275 and Cloudflare `apistudio` deployment check #141821787398 were running at the latest snapshot.
+- API Studio Production is not yet proven for #351. Older runs #46389182262 and #46394553672 had the Production job skipped. Wait for the post-merge source-change workflow to run the actual Production smoke.
 
 ### Near-term sequence
-1. **Finish #351**: exact CI/Verify and Pages Preview success; screenshot review at 320/360/390/1440; no overlapping sibling controls, no horizontal page overflow, 44px Manage target and visible focus. Merge only the exact accepted head.
-2. **Prove API Studio Production**: after the product-source merge, verify deploy SHA, Pages project apistudio, custom host apistudio.digdevbox.com, public routes, /app/, console/page errors and Relay basics. Record an actual successful Production job; Preview is not Production.
-3. **Finish #340 API Studio audit**: inspect appearance/theme settings, Environment manager entry points and standalone privacy guide/discoverability. Keep its separate origin-scoped storage / Relay boundary clear. Do not close #340 until its full acceptance is met.
-4. **Continue API Studio P2 under #303**: response/result comprehension, recoverable request states, first-use success and concise protocol-accurate documentation. One evidence-led feature slice at a time. Keep PM support boundaries and fail-closed unsupported APIs accurate.
-5. **Resume portfolio sequence** according to the ten-site matrix: Main task completion and featured flagship path; then selective/high-priority product improvements; Forge Notes supporting editorial; lower-investment products only for reproduced user problems or agreed priority. Preserve each site's visual identity.
-6. Keep #221's shared Relay capacity/real-IP/lease/rollback proof owner-gated; do not enable shared mode on Main or mutate account settings without a separate measured gate.
-
-### Automation and measurement
-- Exactly two enabled live automations were observed. Product Execution latest run 87c53430-1df0-8330-9bf2-bc2b93c7624c generic failed/no deliverable. Weekday UX QA latest completed run e7fcdae2-5814-8329-9901-01c6c9be6b2f only covered Main ETA Calculator #250 / PR #260. No Weekly SEO Growth Review found in live inventory.
-- GSC/GA4/AdSense low-sample reporting stays monitor-only until a meaningful observation window or incident exists. Technical crawls and deploy smoke remain release gates.
+1. **Complete Main merge checks/deployment** on `7b17f76`.
+2. **Production-verify API Studio**: exact deployment SHA, Pages project `apistudio`, custom hostname, public routes, `/app/`, mobile/desktop layout, console/page errors and basic Relay behavior. A Preview or skipped job is not Production.
+3. **Finish #340** by auditing API Studio theme/appearance settings and standalone privacy/data-boundary discoverability. Main privacy responsive/keyboard work is complete via #350; API Studio entry accessibility is complete via #351.
+4. **Continue API Studio P2 #303**: response/result diagnosis and reuse, recoverable errors, first-use success and concise protocol-accurate docs. One feature slice with a measurable task and bounded acceptance.
+5. **Resume ten-site sequence** per matrix, prioritizing user-facing function and homepage first impressions; maintain per-site typography, palette, navigation and layout distinctions.
+6. Keep #221's Relay real-IP/cross-isolate/capacity/lease/rollback work owner-gated. Never extrapolate API Studio shared limiter proof to Main.
 
 ### Reusable method update
-- strategy/DIGDEVBOX_PRODUCT_UX_CONTENT_METHOD.md now explicitly says that a page with no horizontal overflow can still have intersecting sibling controls; narrow-screen QA must assert adjacent bounding boxes and keep counts/status text visible. This rule was derived from the real API Studio 320/360/390 screenshot review, not a theoretical checklist item.
+- For narrow controls, test both document overflow and actual sibling bounding-box intersection. A no-scroll page can still have overlapping controls.
+- Rebalance fixed workbench containers before increasing control height. A second toolbar row can fix horizontal collision but steal vertical space from a first-request tree; use a shrinkable selector and compact same-row layout when status metadata fits legibly.
+- Keep secondary counts readable; do not hide them or weaken tests. Review screenshots after exact test completion, not only automated green status.
+
+### Automation and analytics
+- Exactly two enabled live automations were observed: Product Execution (latest generic scheduler failure/no deliverable) and Weekday UX QA (latest completed only covered Main ETA #250). Weekly SEO Growth Review was not present in live inventory.
+- Low-sample GSC/GA4/AdSense remains monitor-only. Technical crawl and post-deploy checks remain release gates.
+
+---
 
 ---
 
