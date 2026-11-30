@@ -48,7 +48,7 @@ test('observes the script-only Report-Only policy without blocking real tool flo
         sourceFile: safeLocation(event.sourceFile),
         lineNumber: event.lineNumber,
         candidateReportOnly: policy.includes('script-src')
-          && !policy.includes("'unsafe-inline'"),
+          && !policy.includes('\u005c'unsafe-inline\u005c''),
       });
     });
   });
@@ -73,10 +73,10 @@ test('observes the script-only Report-Only policy without blocking real tool flo
       const enforcing = headers['content-security-policy'] ?? '';
 
       expect(reportOnly).toContain('script-src \'self\'');
-      expect(reportOnly).not.toContain("'unsafe-inline'");
+      expect(reportOnly).not.toContain('\u005c'unsafe-inline\u005c'');
       expect(enforcing).toContain('default-src \'self\'');
       expect(enforcing).toContain('script-src \'self\'');
-      expect(enforcing).toContain("'unsafe-inline'");
+      expect(enforcing).toContain('\u005c'unsafe-inline\u005c'');
       expect(reportOnly.split(';').map(directive => directive.trim().split(' ')[0])).toEqual(['script-src']);
 
       if (route === '/') {
