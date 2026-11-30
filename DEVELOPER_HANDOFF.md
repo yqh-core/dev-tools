@@ -1,3 +1,38 @@
+## CURRENT CONTINUATION OVERRIDE — 2026-11-30 (after Main PR #324 merge)
+
+**Current Main repository SHA:** `8ac81527a9de87f6de8d5e4c87ce3604445019c8`.  
+**Last fully Production-verified Main / API Studio product baseline:** `951790f0b12089bd65b10f2ff0f286177aed45f8` pending merge-SHA release verification of the legacy-only change below.
+
+### Main legacy cleanup — merged, release checks underway
+- [PR #324](https://github.com/yqh-core/dev-tools/pull/324) **MERGED** at `8ac81527a9de87f6de8d5e4c87ce3604445019c8`.
+- The initial five-page scope expanded after the archive-wide test found 158 more files. The merged change removes only the IE<9 conditional html5shiv/respond.js HTTP script block from **163 legacy HTML pages**.
+- Feature-head CI [#46355305087](https://github.com/yqh-core/dev-tools/actions/runs/46355305087) SUCCESS: lint, relay checks/bundle, unit tests, typecheck, build, targeted Chromium E2E and artifacts. Feature Verify/Build [#46355305072](https://github.com/yqh-core/dev-tools/actions/runs/46355305072) SUCCESS. Both exact-head Pages Preview checks (`coderkit`, `apistudio`) SUCCESS.
+- Merge-SHA Verify [#46356217647](https://github.com/yqh-core/dev-tools/actions/runs/46356217647) SUCCESS. Merge-SHA Main CI [#46356217656](https://github.com/yqh-core/dev-tools/actions/runs/46356217656) was still running the build step at this checkpoint; do not claim merge-SHA Production deployment or post-deploy route validation yet.
+- Page content, titles/descriptions, canonical/OG metadata, routes and `/legacy/*` `noindex, follow` are preserved. No CSP/CORS, Cloudflare, DNS, Relay, secrets, billing or WAF setting changed.
+- Keep Issue #195 open for CORS provenance and CSP consumer evidence. The wildcard ACAO source remains unknown; do not change global headers until proven.
+
+### Portfolio UX and content program
+- [Issue #325](https://github.com/yqh-core/dev-tools/issues/325) is the current program of work.
+- Method: [`strategy/DIGDEVBOX_PRODUCT_UX_CONTENT_METHOD.md`](strategy/DIGDEVBOX_PRODUCT_UX_CONTENT_METHOD.md).
+- Ten-product identity and priority matrix: [`strategy/DIGDEVBOX_TEN_SITE_IMPROVEMENT_MATRIX_2026-11-30.md`](strategy/DIGDEVBOX_TEN_SITE_IMPROVEMENT_MATRIX_2026-11-30.md).
+- Evidence and automation log: [`ops/engineering-sessions/2026-11-30-portfolio-ux-methodology-and-automation-reconciliation.md`](ops/engineering-sessions/2026-11-30-portfolio-ux-methodology-and-automation-reconciliation.md).
+- [PR #326](https://github.com/yqh-core/dev-tools/pull/326) carries the docs-only program into Main. Its exact-head Verify and CI both passed before synchronization; it is being refreshed from the new Main SHA so the handoff includes PR #324's merge.
+- Priorities: homepage first-fold clarity, useful task discovery, tool input/action/output hierarchy, settings/cookie-consent UX, concise professional tutorials and original technical blog content. Learn from GitHub Primer, JetBrains and Abacus.AI Bot without homogenizing the ten brands.
+- Preserve Main's five featured groups (API, JSON, JWT, Conversion, Network), API Studio flagship, API Debugger quick one-request option and full `/tools` catalogue. Broad homepage redesign remains closed; implement only reproduced gaps.
+- API Studio remains the independent tenth product with its separate marketing/workbench art direction. Its previous exact-SHA custom-host production smoke [#46350825292](https://github.com/yqh-core/dev-tools/actions/runs/46350825292) passed 4/4.
+- The subsequent smoke workflow failure [#46353772868](https://github.com/yqh-core/dev-tools/actions/runs/46353772868) was a detector bug on docs-only commit `39e6954`: it walked back to historical SHA `951790f`, waited for an unnecessary old Pages check and timed out before Playwright. This was not a product browser failure. [Issue #327](https://github.com/yqh-core/dev-tools/issues/327) and [PR #328](https://github.com/yqh-core/dev-tools/pull/328) fix detection to inspect only the exact Verify commit; exact-head checks are pending.
+- Low-sample GSC/GA4/AdSense remains monitor-only. Do not spend recurring cycles reporting sparse numbers. Technical crawls are release QA, not traffic or revenue proof.
+
+### Automation truth — prompts refreshed, schedules untouched
+- Product Execution ID `6b07931a698c8191a5a948c912d627ba`: enabled, daily-flexible, America/Chicago. Latest recorded run `87c53430-1df0-8330-9bf2-bc2b93c7624c` failed generically without a deliverable.
+- Weekday Product UX QA ID `6b07931b2678819186ee54e818945c69`: enabled, Mon–Fri flexible, America/Chicago. Latest recorded run `e7fcdae2-5814-8329-9901-01c6c9be6b2f` covered an older Main ETA #250 task, not full-portfolio QA.
+- Both existing prompts were updated to reference #325 and the new UX/content method. IDs, titles, enabled states, schedules and timezone were preserved. No manual run was triggered.
+- Weekly SEO Growth Review is absent from the live automation inventory; existence/state unknown. Do not recreate it.
+
+The historical snapshots below remain useful for chronology but are superseded by this continuation override.
+
+---
+
 # AUTHORITATIVE DEVELOPER HANDOFF — 2026-11-30
 
 ## AUTHORITATIVE PRODUCTION CHECKPOINT — after API Studio PR #322 (2026-11-30)

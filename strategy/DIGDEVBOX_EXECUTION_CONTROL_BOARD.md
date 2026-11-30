@@ -1,3 +1,37 @@
+## AUTHORITATIVE CONTINUATION — 2026-11-30 (after PR #324 merge)
+
+**Main repository HEAD:** `8ac81527a9de87f6de8d5e4c87ce3604445019c8`.  
+**Last fully Production-verified baseline:** `951790f0b12089bd65b10f2ff0f286177aed45f8` until merge-SHA release verification completes.
+
+| Item | State |
+|---|---|
+| Main legacy cleanup PR #324 | MERGED at `8ac81527`; 163 legacy HTML pages cleaned; archive-wide guard retained |
+| PR #324 feature CI / Verify | SUCCESS / SUCCESS |
+| PR #324 exact-head Pages Preview | `coderkit` SUCCESS; `apistudio` SUCCESS |
+| Main merge-SHA Verify #46356217647 | SUCCESS |
+| Main merge-SHA CI #46356217656 | In progress at build step; no final release claim yet |
+| Portfolio UX program #325 | OPEN; design method and ten-site matrix added in docs PR #326 |
+| API Studio smoke detector fix #327/#328 | OPEN; current-commit-only detection implementation under exact-head checks |
+
+### Next execution order
+1. Finish Main merge-SHA CI and verify production deployment / post-deploy behavior for PR #324; retain noindex across all legacy pages.
+2. Merge the refreshed strategy/handoff PR #326 once its checks are terminal-success.
+3. Merge the bounded API Studio smoke detector fix PR #328 once exact-head CI/Verify pass.
+4. Begin the next evidence-backed Main homepage and featured-tool review from #325, using 390×844 and 1440×900 evidence. Keep the broad redesign closed.
+5. Review API Studio's actual Production workspace, response inspection, sidebar/context actions, settings and five guides as a separate product task.
+
+### Product UX/content rule
+Use the shared method in `DIGDEVBOX_PRODUCT_UX_CONTENT_METHOD.md`, but preserve each site's own palette, typography, audience and layout density. Learn from Primer's hierarchy/accessibility, JetBrains' docked work surfaces/settings and Abacus.AI's task-led examples. Tool pages distinguish input/action/output; copy is concise, human and technically exact; guides explain a real example and preserve essential security/privacy/calculation/protocol caveats.
+
+### Analytics and portfolio constraints
+- Low-sample GSC/GA4/AdSense remains monitor-only; revisit only after meaningful accumulation or a material issue. Crawls are release QA, not growth proof.
+- DigImg remains Tier A but blocked by owner-side Windows Runner security A–D. StreamPlay/IP Locator selective; Forge Notes editorial support; ImageForge/Draw and DigTTSReader HOLD; Fangdai MAINTAIN ONLY; Geek Typing FROZEN. API Studio remains independent tenth product.
+
+### Automation
+Existing Product Execution and Weekday UX QA tasks remain enabled with original schedules/timezone; their prompts now link the UX method and #325. Product Execution latest run had no deliverable; latest UX QA covered only old Main ETA #250. Weekly SEO Growth Review is absent and was not recreated.
+
+---
+
 # DigDevBox execution control board
 
 ## AUTHORITATIVE LIVE STATUS — after PR #322 (2026-11-30)
