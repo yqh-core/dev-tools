@@ -74,7 +74,7 @@ jobs:
         run: |
           node --input-type=module <<'NODE'
           import { readBuildSha, readHomeHeroTitle } from './scripts/lib/build-marker.mjs';
-          import { assertLiveDeploymentIdentity, inspectLiveDeploymentIdentity } from './scripts/lib/deployment-identity.mjs';
+          import { assertLiveDeploymentIdentity, inspectLiveDeploymentIdentity, inspectProvenDescendantDeploymentIdentity } from './scripts/lib/deployment-identity.mjs';
           import { pollUntil } from './scripts/lib/deployment-polling.mjs';
           if (process.env.SOURCE_CONCLUSION !== 'success') {
             console.log('Source verify did not succeed; skipping production SEO smoke.');
@@ -120,6 +120,83 @@ jobs:
             }
           }
 
+          // A newer-looking marker is not enough. Accept a later live build only
+          // when GitHub proves target -> live -> current Main ancestry, both ranges
+          // contain no Main-deployable files, and that exact live SHA has a successful
+          // Cloudflare Pages: coderkit check. Comparisons are immutable and cached;
+          // check-runs are refreshed on every bounded poll so "in progress" can settle.
+          const comparisonCache = new Map();
+          async function githubJson(url) {
+            const response = await fetch(url, {
+              headers: {
+                authorization: 'Bearer ' + process.env.GITHUB_TOKEN,
+                accept: 'application/vnd.github+json',
+                'x-github-api-version': '2022-11-28',
+              },
+              signal: AbortSignal.timeout(10000),
+            });
+            if (!response.ok) {
+              throw new Error('GitHub lineage API returned HTTP ' + response.status + ' for ' + url);
+            }
+            return response.json();
+          }
+
+          async function compareCommits(baseSha, headSha) {
+            const key = baseSha + '...' + headSha;
+            if (!comparisonCache.has(key)) {
+              const url = 'https://api.github.com/repos/' + process.env.GITHUB_REPOSITORY
+                + '/compare/' + baseSha + '...' + headSha;
+              const pending = githubJson(url).catch((error) => {
+                comparisonCache.delete(key);
+                throw error;
+              });
+              comparisonCache.set(key, pending);
+            }
+            return comparisonCache.get(key);
+          }
+
+          async function inspectLiveMarkerLineage({
+            liveSha,
+            actualH1,
+            actualUrl,
+            httpOk,
+            requireTargetAncestor = true,
+          }) {
+            if (!/^[a-f0-9]{40}$/i.test(String(liveSha || ''))) {
+              return { matches: false, failures: ['live deployment SHA is missing or invalid'] };
+            }
+            if (!/^[a-f0-9]{40}$/i.test(String(currentMainSha || ''))) {
+              return { matches: false, failures: ['current Main SHA is unavailable for lineage proof'] };
+            }
+
+            const targetToLivePromise = requireTargetAncestor && liveSha !== targetSha
+              ? compareCommits(targetSha, liveSha)
+              : Promise.resolve(undefined);
+            const [targetToLiveComparison, liveToMainComparison, checksPayload] = await Promise.all([
+              targetToLivePromise,
+              compareCommits(liveSha, currentMainSha),
+              githubJson('https://api.github.com/repos/' + process.env.GITHUB_REPOSITORY
+                + '/commits/' + liveSha + '/check-runs?per_page=100'),
+            ]);
+            const cloudflareCheck = (checksPayload.check_runs || []).find((item) =>
+              item.head_sha === liveSha && item.name === 'Cloudflare Pages: coderkit'
+            );
+            return inspectProvenDescendantDeploymentIdentity({
+              targetSha,
+              liveSha,
+              currentMainSha,
+              targetToLiveComparison,
+              liveToMainComparison,
+              cloudflareCheck,
+              expectedH1,
+              actualH1,
+              expectedUrl: origin + '/',
+              actualUrl,
+              httpOk,
+              requireTargetAncestor,
+            });
+          }
+
           await assertMainIsStillCurrent();
 
           if (supersededTrigger) {
@@ -152,17 +229,36 @@ jobs:
                     httpOk: homepageResponse.ok,
                   };
                   const inspected = inspectLiveDeploymentIdentity(identity);
-                  lastIdentity = { ...identity, failures: inspected.failures };
-                  if (inspected.matches) {
+                  const lineage = await inspectLiveMarkerLineage({
+                    liveSha: identity.liveSha,
+                    actualH1: identity.actualH1,
+                    actualUrl: identity.actualUrl,
+                    httpOk: identity.httpOk,
+                    requireTargetAncestor: true,
+                  });
+                  lastIdentity = {
+                    ...identity,
+                    failures: lineage.matches ? [] : [...inspected.failures, ...lineage.failures],
+                  };
+                  if (lineage.matches) {
                     await assertMainIsStillCurrent();
-                    assertLiveDeploymentIdentity(identity);
-                    console.log('PASS: superseded Verify trigger is an ancestor of current Main; Production serves the exact current deployable Main SHA '
-                      + targetSha + ' (Main head ' + currentMainSha + ').');
-                    return { done: true, source: 'current-main-live-build-marker' };
+                    assertLiveDeploymentIdentity({
+                      expectedSha: identity.liveSha,
+                      liveSha: identity.liveSha,
+                      expectedH1,
+                      actualH1: identity.actualH1,
+                      expectedUrl: origin + '/',
+                      actualUrl: identity.actualUrl,
+                      httpOk: identity.httpOk,
+                    });
+                    console.log('PASS: Verify trigger is an ancestor of current Main; Production serves a proven Cloudflare build '
+                      + identity.liveSha + ' with no deployable Main changes before current Main ' + currentMainSha + '.');
+                    return { done: true, source: 'proven-current-main-live-build-marker' };
                   }
-                  console.log('Waiting for current Main Production marker (' + attempt + '/6): trigger SHA='
-                    + triggerSha + ', current Main SHA=' + currentMainSha + ', expected deployable SHA='
-                    + targetSha + '; ' + inspected.failures.join('; '));
+                  console.log('Waiting for proven current Main Production marker (' + attempt + '/6): trigger SHA='
+                    + triggerSha + ', current Main SHA=' + currentMainSha + ', target deploy SHA='
+                    + targetSha + ', live SHA=' + (identity.liveSha || 'missing') + '; '
+                    + lineage.failures.join('; '));
                 } catch (error) {
                   if (error?.message?.startsWith('Production deployment identity mismatch:')
                       || error?.message?.startsWith('Main advanced after release classification')) throw error;
@@ -213,13 +309,10 @@ jobs:
                     console.log('Cloudflare Pages deployment succeeded for exact commit ' + targetSha);
                     return { done: true, source: 'exact-pages-check' };
                   }
-                  if (check?.status === 'completed' && check.conclusion !== 'success') {
-                    throw new Error('Cloudflare Pages deployment concluded ' + check.conclusion +
-                      ': ' + (check.details_url || 'no details URL'));
-                  }
-
-                  // The edge response may become exact before the check-run API settles.
-                  // It is accepted only when build SHA and visible H1 match this release.
+                  // The edge response can lag the Cloudflare check, and Main can
+                  // contain later API Studio/control-plane commits without a new Main
+                  // deploy. Probe the live identity before treating a target-check
+                  // failure as terminal.
                   const homepageResponse = await fetch(origin + '/', {
                     redirect: 'follow',
                     headers: { 'user-agent': ua, 'cache-control': 'no-cache' },
@@ -239,7 +332,31 @@ jobs:
                     return { done: true, source: 'exact-live-build-marker' };
                   }
 
-                  console.log('Waiting for exact Cloudflare deployment (' + attempt + '/90): ' +
+                  if (homepageBuildSha && homepageBuildSha !== targetSha && currentMainSha) {
+                    const lineage = await inspectLiveMarkerLineage({
+                      liveSha: homepageBuildSha,
+                      actualH1: homepageH1,
+                      actualUrl: homepageResponse.url,
+                      httpOk: homepageResponse.ok,
+                      requireTargetAncestor: true,
+                    });
+                    if (lineage.matches) {
+                      await assertMainIsStillCurrent();
+                      console.log('PASS: Production serves proven descendant build SHA ' + homepageBuildSha
+                        + '; target=' + targetSha + ', current Main=' + currentMainSha
+                        + '; both ancestry ranges contain no deployable Main changes and the exact Pages check succeeded.');
+                      return { done: true, source: 'proven-descendant-live-build-marker' };
+                    }
+                    console.log('Live marker is not yet accepted as a proven descendant: '
+                      + lineage.failures.join('; '));
+                  }
+
+                  if (check?.status === 'completed' && check.conclusion !== 'success') {
+                    throw new Error('Cloudflare Pages deployment concluded ' + check.conclusion +
+                      ': ' + (check.details_url || 'no details URL'));
+                  }
+
+                  console.log('Waiting for exact or ancestry-proven Cloudflare deployment (' + attempt + '/90): ' +
                     (check ? check.name + ' ' + check.status : 'check not created for ' + targetSha +
                       ' (expected Cloudflare Pages: coderkit)') +
                     '; live build SHA=' + (homepageBuildSha || 'missing') +
@@ -251,6 +368,34 @@ jobs:
               cloudflareReady = deploymentPoll.done;
             }
             if (!cloudflareReady) throw new Error('Exact Cloudflare Pages deployment did not complete within 15 minutes');
+          }
+
+          // For docs/control-only Main commits, do not blindly trust an older
+          // production marker. Prove that the live SHA is an ancestor of the exact
+          // current Main SHA and that the intervening range contains no deployable
+          // Main files, with a successful exact Pages check and matching live H1/URL.
+          if (!supersededTrigger && cloudflareReady && currentMainSha
+              && process.env.WAIT_FOR_DEPLOY !== 'true') {
+            const homepageResponse = await fetch(origin + '/', {
+              redirect: 'follow',
+              headers: { 'user-agent': ua, 'cache-control': 'no-cache' },
+              signal: AbortSignal.timeout(10000),
+            });
+            const homepageHtml = await homepageResponse.text();
+            const liveSha = readBuildSha(homepageHtml);
+            const lineage = await inspectLiveMarkerLineage({
+              liveSha,
+              actualH1: readHomeHeroTitle(homepageHtml),
+              actualUrl: homepageResponse.url,
+              httpOk: homepageResponse.ok,
+              requireTargetAncestor: false,
+            });
+            if (!lineage.matches) {
+              throw new Error('Docs/control-only Verify commit cannot prove the current Production marker: '
+                + lineage.failures.join('; '));
+            }
+            console.log('PASS: current Main has no deployable site changes after the exact successful Production marker '
+              + liveSha + '.');
           }
 
           // Revalidate once more at the boundary before any crawler-facing checks.
