@@ -3,9 +3,9 @@
 ## Current execution snapshot — 2026-11-30 post API Studio keyboard-navigation merge
 
 **Main SHA:** `8fc1ec7f643f7349a68400e1f3557dd129cef458` ([PR #316 MERGED](https://github.com/yqh-core/dev-tools/pull/316)); [Issue #315 CLOSED](https://github.com/yqh-core/dev-tools/issues/315).  
-**Previous Production-verified code baseline:** `67e5f1f6321dba8028b603005ec4d63b13f12f84`; don't advance until merge-SHA Production checks pass.  
+**Production-verified code baseline:** `8fc1ec7f643f7349a68400e1f3557dd129cef458`. Merge-SHA CI #46340923720 and Verify #46340923689 both SUCCESS; API Studio custom-host production smoke #46341367526 SUCCESS; Main Post-deploy SEO smoke #46341367418 SUCCESS. Baseline `67e5f1f6` is superseded.  
 **Feature-head evidence:** generic CI [#46339864018](https://github.com/yqh-core/dev-tools/actions/runs/46339864018) SUCCESS; API Studio Verify [#46339863956](https://github.com/yqh-core/dev-tools/actions/runs/46339863956) SUCCESS; standalone product browser suite 29/29. Main lint, Relay/DO lint/bundle, unit tests, typecheck/build, tool-page E2E and responsive screenshot uploads passed.  
-**Merge-SHA checks:** general CI [#46340923720](https://github.com/yqh-core/dev-tools/actions/runs/46340923720) and Verify [#46340923689](https://github.com/yqh-core/dev-tools/actions/runs/46340923689) were IN PROGRESS at checkpoint; verify them before production status update.
+**Merge-SHA checks:** general CI [#46340923720](https://github.com/yqh-core/dev-tools/actions/runs/46340923720) and Verify [#46340923689](https://github.com/yqh-core/dev-tools/actions/runs/46340923689) SUCCESS. API Studio exact custom-host Production smoke [#46341367526](https://github.com/yqh-core/dev-tools/actions/runs/46341367526) SUCCESS, including exact Pages SHA, homepage/privacy/app release markers, Playwright production browser verification, and screenshots/traces.
 
 ### Completed product slice
 - Keyboard support added to existing Collection / Folder / Request tree: managed focus, Up/Down, Home/End, Left/Right, Enter/Space, type-ahead, visible focus and ARIA hierarchy/sibling/expanded/selected metadata.
