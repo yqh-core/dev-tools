@@ -751,38 +751,84 @@ test('authorization guide explains supported modes and credential boundaries wit
   expect(relayCalls).toBe(0);
 });
 
-test('workspace remains within the mobile viewport and theme control works', async ({ page }, testInfo) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/app/');
-  await expect(page.locator('.api-studio-shell')).toBeVisible();
-  await expect(page.getByText('No requests yet')).toBeVisible();
-
-  const dimensions = await page.evaluate(() => {
-    const shell = document.querySelector('.api-studio-shell')?.getBoundingClientRect();
-    const workspace = document.querySelector('.api-shell-body')?.getBoundingClientRect();
-    return {
-      documentWidth: document.documentElement.scrollWidth,
-      viewportWidth: document.documentElement.clientWidth,
-      shellBottom: shell?.bottom ?? 0,
-      shellHeight: shell?.height ?? 0,
-      workspaceBottom: workspace?.bottom ?? 0,
-      viewportHeight: window.innerHeight,
-    };
+test('workspace settings keep appearance and privacy guidance accessible from mobile to desktop', async ({ page }, testInfo) => {
+  const relayRequests: string[] = [];
+  page.on('request', (request) => {
+    if (new URL(request.url()).pathname === '/api/apiproxy') {
+      relayRequests.push(request.url());
+    }
   });
-  expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
-  expect(dimensions.shellBottom).toBeGreaterThanOrEqual(dimensions.viewportHeight - 1);
-  expect(dimensions.shellHeight).toBeGreaterThanOrEqual(dimensions.viewportHeight - 1);
-  expect(dimensions.workspaceBottom).toBeGreaterThanOrEqual(dimensions.viewportHeight - 1);
-  await page.screenshot({ path: testInfo.outputPath('workspace-mobile-first-fold.png') });
 
-  await expect(page.locator('.api-studio-shell')).toHaveAttribute('data-api-theme', 'light');
-  const themeToggle = page.getByRole('button', { name: 'Switch to dark theme' });
-  await expect(themeToggle).toBeVisible();
-  await themeToggle.click();
-  await expect(page.getByRole('button', { name: 'Switch to light theme' })).toBeVisible();
-  await expect(page.locator('.api-studio-shell')).toHaveAttribute('data-api-theme', 'dark');
-  await page.getByRole('button', { name: 'Switch to light theme' }).click();
-  await expect(page.locator('.api-studio-shell')).toHaveAttribute('data-api-theme', 'light');
+  for (const viewport of [
+    { name: '320', width: 320 },
+    { name: '360', width: 360 },
+    { name: '390', width: 390 },
+    { name: '1440', width: 1440 },
+  ] as const) {
+    await page.setViewportSize({ width: viewport.width, height: 844 });
+    await page.goto('/app/');
+    await expect(page.locator('.api-studio-shell')).toBeVisible();
+    await expect(page.getByText('No requests yet')).toBeVisible();
+
+    const dimensions = await page.evaluate(() => {
+      const shell = document.querySelector('.api-studio-shell')?.getBoundingClientRect();
+      const workspace = document.querySelector('.api-shell-body')?.getBoundingClientRect();
+      return {
+        documentWidth: document.documentElement.scrollWidth,
+        viewportWidth: document.documentElement.clientWidth,
+        shellBottom: shell?.bottom ?? 0,
+        shellHeight: shell?.height ?? 0,
+        workspaceBottom: workspace?.bottom ?? 0,
+        viewportHeight: window.innerHeight,
+      };
+    });
+    expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+    expect(dimensions.shellBottom).toBeGreaterThanOrEqual(dimensions.viewportHeight - 1);
+    expect(dimensions.shellHeight).toBeGreaterThanOrEqual(dimensions.viewportHeight - 1);
+    expect(dimensions.workspaceBottom).toBeGreaterThanOrEqual(dimensions.viewportHeight - 1);
+
+    const trigger = page.getByTestId('settings-trigger');
+    await expect(trigger).toBeVisible();
+    const triggerBounds = await trigger.boundingBox();
+    expect(triggerBounds?.height).toBeGreaterThanOrEqual(44);
+    await trigger.focus();
+    await expect(trigger).toBeFocused();
+    await page.keyboard.press('Enter');
+
+    const panel = page.getByTestId('settings-panel');
+    await expect(panel).toBeVisible();
+    const panelBounds = await panel.boundingBox();
+    expect(panelBounds).not.toBeNull();
+    expect(panelBounds!.x).toBeGreaterThanOrEqual(0);
+    expect(panelBounds!.x + panelBounds!.width).toBeLessThanOrEqual(viewport.width + 1);
+
+    const light = page.getByTestId('theme-light');
+    const dark = page.getByTestId('theme-dark');
+    await expect(light).toHaveAttribute('aria-pressed', 'true');
+    await expect(dark).toHaveAttribute('aria-pressed', 'false');
+    await dark.focus();
+    await expect(dark).toBeFocused();
+    await page.keyboard.press('Space');
+    await expect(page.locator('.api-studio-shell')).toHaveAttribute('data-api-theme', 'dark');
+    await expect(dark).toHaveAttribute('aria-pressed', 'true');
+    const storedTheme = await page.evaluate(() => localStorage.getItem('api-studio:theme'));
+    expect(storedTheme).toContain('dark');
+    await page.screenshot({ path: testInfo.outputPath(`workspace-settings-${viewport.name}.png`) });
+
+    await page.reload();
+    await expect(page.locator('.api-studio-shell')).toHaveAttribute('data-api-theme', 'dark');
+    await page.getByTestId('settings-trigger').click();
+    await expect(page.getByTestId('theme-dark')).toHaveAttribute('aria-pressed', 'true');
+    await page.getByTestId('theme-light').click();
+    await expect(page.locator('.api-studio-shell')).toHaveAttribute('data-api-theme', 'light');
+    await expect(page.getByTestId('theme-light')).toHaveAttribute('aria-pressed', 'true');
+
+    await page.getByTestId('settings-privacy-link').click();
+    await expect(page).toHaveURL(/\/docs\/privacy\/$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Know where your API data goes' })).toBeVisible();
+    await expect(page.getByTestId('origin-migration-steps')).toBeVisible();
+    expect(relayRequests).toEqual([]);
+  }
 });
 
 test('first request CTA creates one blank request without sending a network call on desktop', async ({ page }) => {
@@ -979,6 +1025,7 @@ test('workspace data tools stay secondary behind a keyboard-accessible disclosur
   await page.screenshot({ path: testInfo.outputPath('workspace-data-tools-desktop-expanded.png') });
 
   await expect(page.locator('.api-studio-shell')).toHaveAttribute('data-api-theme', 'light');
+  await page.getByTestId('workspace-settings').locator('summary').click();
   await page.getByRole('button', { name: 'Switch to dark theme' }).click();
   await expect(page.locator('.api-studio-shell')).toHaveAttribute('data-api-theme', 'dark');
   await expect(dataControls).toBeVisible();
@@ -1257,6 +1304,7 @@ test('environment selector keeps common names readable and exposes the full acti
   await page.screenshot({ path: testInfo.outputPath('environment-selector-desktop-long-name.png') });
 
   await expect(page.locator('.api-studio-shell')).toHaveAttribute('data-api-theme', 'light');
+  await page.getByTestId('workspace-settings').locator('summary').click();
   await page.getByRole('button', { name: 'Switch to dark theme' }).click();
   await expect(page.locator('.api-studio-shell')).toHaveAttribute('data-api-theme', 'dark');
   await expect(selector).toHaveAttribute('aria-label', 'Environment: Staging-West-2-Production');
@@ -1921,6 +1969,7 @@ test('response copy actions copy the complete body and headers without sending a
   }
 
   // The same response tools must retain clear contrast and usable targets in dark mode.
+  await page.getByTestId('workspace-settings').locator('summary').click();
   await page.getByRole('button', { name: 'Switch to dark theme' }).click();
   await expect(page.locator('.api-studio-shell')).toHaveAttribute('data-api-theme', 'dark');
   for (const width of [320, 390, 1440]) {
