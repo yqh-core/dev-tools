@@ -1,0 +1,92 @@
+# API Studio collection tree keyboard-navigation delivery — 2026-11-30
+
+**Repository Main at checkpoint:** `45453a854d745564b19e7eb478bef6345519b8ed` (docs-only PR #314 merge)  
+**Product code baseline before this WIP:** `67e5f1f6321dba8028b603005ec4d63b13f12f84`  
+**Feature PR:** [#316](https://github.com/yqh-core/dev-tools/pull/316)  
+**Tracking issue:** [#315](https://github.com/yqh-core/dev-tools/issues/315)  
+**Parent API Studio roadmap:** [#303](https://github.com/yqh-core/dev-tools/issues/303)  
+**Feature head at checkpoint:** `b04e2e80844897c5842b59fd7e8c5570c3ea63a8`
+
+## 1. Why this slice was selected
+
+The existing Collection / Folder / Request panel visually resembled an IDE tree and declared tree/treeitem roles, but treeitems were not managed focus targets and no standard tree keyboard model existed. Selection depended on pointer interaction. This is a first-class developer-workbench task-completion and accessibility defect, not decorative polish.
+
+The change was scoped to the existing component rather than introducing a new tree package/framework or altering the persisted collection model.
+
+## 2. Implementation
+
+Files:
+- `src/pages/ApiStudio.page.vue`
+- `src/api-studio-product/site.e2e.spec.ts`
+
+Behavior added:
+- one roving Tab stop across the Collection root and visible tree nodes;
+- Up/Down, Home/End, Left/Right expansion/collapse/parent/first-child behavior;
+- Enter and Space activate selection without sending a request;
+- type-ahead on visible node names;
+- `aria-level`, `aria-posinset`, `aria-setsize`, folder `aria-expanded`, selection state and accessible labels;
+- visible keyboard focus using the existing API Studio primary color token;
+- focus recovery if the current node becomes hidden after a collapse;
+- preserved pointer selection, row actions, rename and drag/drop.
+
+No request payload, collection persistence format, localStorage schema, Relay, Durable Object, Cloudflare binding, secret, analytics or production setting changed. Selecting or navigating never calls Relay.
+
+## 3. Verification evidence
+
+### API Studio standalone Verify
+
+Run [#46339863956](https://github.com/yqh-core/dev-tools/actions/runs/46339863956): SUCCESS on exact feature head `b04e2e8`.
+
+Passed: example coverage gate, SEO crawler self-check, typecheck/build, independent API Studio product build, Chromium setup, browser acceptance, artifact validation and screenshot upload.
+
+The standalone browser suite passed **29/29**, including the new tree test. It covers nested folder/request creation, accessible metadata, one roving tab stop, Up/Down/Home/End/Left/Right, collapse/expand, Enter/Space, type-ahead, pointer compatibility, 390px mobile overflow and zero Relay calls.
+
+### Generic repository CI
+
+Run [#46339864018](https://github.com/yqh-core/dev-tools/actions/runs/46339864018): at last read still IN_PROGRESS on the existing Main tool-page Playwright group. Lint, Relay/DO lint, no-deploy Relay bundle, unit tests, typecheck and Main build passed. No failed step was recorded. Do not merge until this exact-head run is terminal-success.
+
+### Preview
+
+Cloudflare CoderKit branch Preview succeeded for this head:
+- Preview: `https://7e50f3d2.coderkit.pages.dev`
+- Branch alias: `https://feat-api-studio-collection-t.coderkit.pages.dev`
+
+This is Preview only. It is not API Studio custom-host Production acceptance.
+
+## 4. Test fixture correction
+
+The first standalone Verify attempt failed because the new test clicked the folder's inline Add Request action while it was intentionally hidden. The product reveals row actions on hover/focus. The fixture was corrected to hover the folder before invoking the button. The latest exact-head run then passed 29/29. This was a test setup issue; do not describe the earlier failed attempt as a product regression.
+
+## 5. Current product roadmap implications
+
+- Do not redo API Studio homepage or color design as part of this tree task.
+- Keep API Studio's independent dark workbench style distinct from Main's light-first neutral/violet discovery surface.
+- Keep Cookie/Consent behavior product-specific: Main #257 is already fixed; API Studio does not load analytics and should not receive a redundant analytics-consent overlay.
+- Next #303 P2 slices should be picked from reproduced first-use friction, response/error comprehension, keyboard/touch parity, and data portability. Tutorial text should be short, technically precise, task-oriented and use accurate protocol/HTTP/security vocabulary. Do not claim a secure malicious-code sandbox or encrypted localStorage.
+- Relay spend/capacity/cross-path/multi-IP acceptance remains a separate owner-authorized operational gate under #221; do not bundle it into UI work.
+
+## 6. Portfolio and operating-method carry-forward
+
+The same method applies to each of ten sites, but not one shared design template:
+1. Read current Main, open PRs/issues, last deployment SHA and previous handoff before choosing a task.
+2. Reconcile existing decisions and completed changes to prevent duplicate work.
+3. Inspect the real task journey at desktop/mobile and compare only relevant competitor patterns.
+4. Choose one user-visible, reproducible improvement with bounded scope.
+5. Preserve each product's typography, palette, density and information architecture.
+6. Add semantic accessibility, responsive and real-task regression coverage at implementation time.
+7. Run local/CI/unit/type/build/browser checks; review fresh screenshots at target widths.
+8. Merge only on exact-head green checks; then run merge-SHA and Production checks before updating deployed baseline.
+9. Update issue, control board, roadmap and live handoff with exact SHA and evidence.
+10. Treat SEO/GSC/AdSense small samples as monitor-only; don't replace product work with repeated low-signal dashboards.
+
+## 7. Automation audit carry-forward
+
+- Product Execution latest run `87c53430-1df0-8330-9bf2-bc2b93c7624c`: generic scheduler failure, no deliverable.
+- Weekday Product UX QA latest run `e7fcdae2-5814-8329-9901-01c6c9be6b2f`: Main ETA Calculator #250 only; not a ten-site audit and not API Studio.
+- Weekly SEO Growth Review was absent from the current live automation listing; existence/enabled state UNKNOWN; historical Nov 23 run failed with no useful output.
+- No manual automation rerun, schedule change or recreation was performed.
+
+## 8. Handoff
+
+Next operator should first re-read PR #316 and exact run #46339864018. If green, merge with exact expected head, verify new Main SHA, merge-SHA CI/Verify, and check the custom-host production smoke before marking deployed. If the run fails, read its logs, repair the root cause, and rerun; do not bypass.
+
