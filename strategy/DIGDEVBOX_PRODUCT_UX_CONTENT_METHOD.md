@@ -1,9 +1,19 @@
 # DigDevBox product UX and content method
 
-**Version:** 1.3 · **Updated:** 2026-11-30  
+**Version:** 1.6 · **Updated:** 2026-11-30  
 **Applies to:** the ten DigDevBox product/site experiences, including the independent API Studio product.
 
 This is the shared working method for improving product quality, homepage presentation, tool layouts, settings, tutorials and editorial content. It is a method standard, **not a shared visual template**. Each product keeps its own audience, brand, typography, color language, density and interaction model.
+
+## 11. 2026-11-30 execution lessons and current release practice
+
+- **Trigger identity is not deployment identity.** For asynchronous workflow-run events, prove the trigger commit is an ancestor of the current release, resolve the current deployable Main SHA, then require exact live build identity before crawler assertions. Never accept an arbitrary newer-looking SHA or let a moving Main branch race through validation.
+- **Preview, build and Production are separate evidence classes.** Record the exact commit and run ID for each. A successful PR Preview does not establish the custom Production host; a merge does not establish post-merge smoke success.
+- **Reconcile schedules using run IDs and matching result IDs.** A generic scheduler failure with no deliverable is not completed product work. A successful narrow QA run must not be described as a ten-site audit. Keep task IDs, schedules, timezone and enabled state stable unless explicitly authorized.
+- **Keep one product-code WIP at a time.** Maintain a separate implementation-ready queue for small fixes; do not spawn parallel product branches just to make activity look faster.
+- **Build the visitor's task journey, not a feature inventory.** Homepages should help visitors recognize a task and start it; tool pages must make inputs, action, results, limits and recovery understandable; tutorial examples must be reproducible against the actual supported API matrix.
+- **Do not promote sample demonstrations as live operations.** Mark sample-only, mock and local-only behavior explicitly. Do not report user counts, popularity or commercial outcomes without measurements.
+- **Preserve privacy and safety boundaries while improving UI.** Touch targets, keyboard flow and visual hierarchy can improve without changing consent semantics, secret handling, Relay behavior or storage claims.
 
 ## 1. Product quality objective
 
@@ -44,7 +54,7 @@ Translate into DigDevBox:
 
 ### Abacus.AI Bot — task-led demonstration
 
-Use Abacus.AI Bot as a reference for showing a concrete task, a plausible input, a visible sequence of work and an understandable result. Example-first presentation helps a visitor understand a product faster than a list of generic feature claims.
+Use Abacus.AI Bot as a reference for showing a concrete task, a plausible input, a visible sequence of work and an understandable result. It is also the user's preferred contemporary color/typography coordination benchmark: calm surfaces, restrained violet/blue/teal accents, well-paired type and readable contrast. Treat the palette as design guidance, not a literal copy or a mandate for identical site skins. Example-first presentation helps a visitor understand a product faster than a list of generic feature claims.
 
 Translate into DigDevBox:
 - use realistic, clearly labelled examples;
@@ -75,7 +85,7 @@ Shared foundations:
 - reusable patterns for tooltips, dialogs, confirmation, cookie consent, settings and empty states.
 
 Each site maintains its own:
-- brand palette and contrast relationships;
+- product-specific color tokens and contrast relationships, taking the agreed Abacus.AI Bot color/font coordination direction into account without copying it literally;
 - display and body type choices;
 - density, imagery and motion;
 - page structure and navigation;
@@ -354,3 +364,20 @@ The accepted API Studio Environment row at widths up to 420px uses one compact f
 Do not move the variable count to a second row in this fixed-height sidebar: that intermediate design removed horizontal collision but increased the vertical budget and clipped first-request/tree content at 320px and 390px. Do not shrink the 44px action or hide the count. Keep the toolbar on one row, let the selector absorb width pressure and assert sibling rectangles do not intersect or escape the parent.
 
 The exact API Studio Verify for merged feature PR #351 passed 36/36 Chromium tests, including first-request 320px, data-tools disclosure 390px, keyboard activation and environment-row geometry at 320/360/390/1440. Record exact production evidence separately after post-merge custom-host smoke.
+
+
+## 15. Responsive popovers and settings surfaces — measured geometry
+- Treat page `scrollWidth` as necessary but insufficient. A fixed/absolute disclosure can extend beyond a mobile viewport without creating document-level horizontal scroll.
+- For popovers, menus and dialogs, assert the actual rendered rectangle: `x >= 0`, `y >= 0`, `right <= viewportWidth`, `bottom <= viewportHeight`; include border and padding in the sizing model with `box-sizing: border-box`.
+- Re-test the real interaction path at 320/360/390/1440px, including keyboard open/close, focus, selection state and destination navigation. Preserve 44px touch targets.
+- Do not fix a horizontal popup defect by adding a second toolbar row to a fixed-height workbench if that steals vertical space from the first-request/tree area. Prefer viewport anchoring and a width that includes the full box model.
+- Settings should group by user goal (e.g. Appearance, Data & privacy), explain where data stays/goes, and avoid new tracking, consent walls or network calls as incidental side effects. Each product keeps its own visual identity.
+
+
+## 17. Site-local consent and settings acceptance — 2026-11-30
+
+- Treat each site's consent manager and Settings as a product surface with its own state key, privacy disclosure and identity. Reuse interaction principles (44px primary touch targets, visible keyboard focus, non-blocking prompts, no-overlap/responsive geometry), not the markup, palette or storage mechanism.
+- On mobile consent prompts, Accept and Reject must be equally clear and at least 44px high; a saved-state Privacy choices reopen control should also be 44px. At 320/360/390/640px the choices must wrap without overlap or page overflow.
+- Preserve the original privacy boundary in tests: no analytics before affirmative consent, reject/withdrawal behavior and cookie deletion, noindex page suppression, and exact page-only payload constraints. Never include query strings, private IP lookup inputs/results, M3U8/MP4 stream URLs, playback content or tool payloads in analytics.
+- Workspace Settings should offer grouped choices and a direct data/privacy explanation. Theme persistence must use the existing key; opening or changing Settings must not call a Relay or trigger tracking.
+- Do not override product investment tiers: DigImg remains owner-gated; HOLD/FROZEN products receive critical fixes only. Record actual open settings surfaces and defer broad visual work when no priority reset exists.
