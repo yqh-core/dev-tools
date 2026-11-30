@@ -306,8 +306,8 @@ jobs:
 
                   if (check?.status === 'completed' && check.conclusion === 'success') {
                     await assertMainIsStillCurrent();
-                    console.log('Cloudflare Pages deployment succeeded for exact commit ' + targetSha);
-                    return { done: true, source: 'exact-pages-check' };
+                    console.log('Cloudflare Pages deployment succeeded for exact commit ' + targetSha
+                      + '; confirming the live marker before accepting Production.');
                   }
                   // The edge response can lag the Cloudflare check, and Main can
                   // contain later API Studio/control-plane commits without a new Main
