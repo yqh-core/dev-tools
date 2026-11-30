@@ -1,53 +1,17 @@
-## Latest verified checkpoint — 2026-11-30
+# API Studio release record — collection tree and searchable response body
 
-- Production baseline remains `8fc1ec7f643f7349a68400e1f3557dd129cef458`, with API Studio keyboard tree navigation #316 fully merged and custom-host production verified.
-- Current API Studio P2 WIP: [Issue #318](https://github.com/yqh-core/dev-tools/issues/318) / [PR #319](https://github.com/yqh-core/dev-tools/pull/319), exact feature head `838e62fab0d028c5eee25f605ba0bdf945d3b278`.
-- Scope: reuses the tested shared `searchBody`, `utf8Bytes`, and `formatBytes` helpers; searches only the formatted, already-redacted response body; shows match line count/occurrences, no-match, clear-to-restore, and complete-body UTF-8 size labelled `full body`; it does not claim wire Content-Length.
-- Tests cover 503 body search followed by retry to 200 (query reset), case-insensitive matching, counts, no-match, clear/full-body restore, and the selected-request lifecycle at desktop/mobile. Switching requests clears the old response panel; switching back does not send Relay; only explicit Send triggers the next attempt.
-- Previous exact-head #319 Verify failure on `2c7151e` was a test assertion defect: the test expected the request editor draft to update when a tree node is renamed. Existing product behavior intentionally keeps editor draft separate; the correct assertion checks the renamed tree node. This was corrected in head `838e62fab0d028c5eee25f605ba0bdf945d3b278`; latest CI [#46345561829](https://github.com/yqh-core/dev-tools/actions/runs/46345561829) and Verify [#46345561821](https://github.com/yqh-core/dev-tools/actions/runs/46345561821) are running. Do not merge until both latest-head runs pass.
-- PR #319 is not merged or production. The Production baseline stays `8fc1ec7` until exact-head checks, merge-SHA checks and API Studio custom-host Production smoke succeed.
-- Documentation PR #317 has earlier exact-head CI [#46343758908](https://github.com/yqh-core/dev-tools/actions/runs/46343758908) and Verify [#46343758887](https://github.com/yqh-core/dev-tools/actions/runs/46343758887) SUCCESS, but this live checkpoint refresh creates new runs. Merge #317 only when the current docs head checks are green.
-- Historical duplicate #305 was closed as duplicate of completed #306/#307. Product Execution automation last failed generically without a deliverable; weekday UX QA covered Main ETA #250 only; Weekly SEO Growth Review was absent from live automation inventory (state unknown). No manual reruns or schedule changes were made.
-- Next sequence: complete #319 → merge/Production smoke → resume API Studio result/error comprehension and concise professional tutorials → choose one other ACTIVE product at a time. Keep #221 Relay spend/capacity and abuse controls owner-gated. Preserve ten distinct brands; no unified visual template; small-sample GSC/AdSense monitor-only.
+## Final production state — 2026-11-30
 
----
-## Current WIP — response inspection follow-up (2026-11-30)
-
-- PR [#319](https://github.com/yqh-core/dev-tools/pull/319) / Issue [#318](https://github.com/yqh-core/dev-tools/issues/318) remains OPEN. Latest feature branch head at this checkpoint: `2c7151e3f18b3c973aba2ecb612771e31c5956f6`.
-- Final implementation semantics: the label now says `full body` because the UTF-8 size is calculated over the complete formatted, redacted response, independent of line filtering; documentation explicitly says it is not wire Content-Length.
-- Regression also covers the real selection lifecycle: switching request hides/clears the prior response panel; switching back alone does not send Relay traffic; only an explicit Send creates the new response, with an empty search query. This flow is covered at desktop/mobile.
-- The most recent known CI/Verify runs were triggered on older heads (`c0ffce2` or earlier) before the latest size-label and lifecycle test refinements. Re-read Actions for this exact SHA and require new exact-head CI + standalone Verify success. Do not merge based on old run results.
-- #319 has not been merged and is not Production. Current Production baseline remains `8fc1ec7f643f7349a68400e1f3557dd129cef458` until post-merge checks and custom-host smoke pass.
+- **Main / Production-verified SHA:** `bf4102e8657c31e87827c93c6266088a88df0b6d`.
+- API Studio Collection tree keyboard navigation PR #316 / Issue #315 is merged and Production verified.
+- Searchable response-body PR #319 / Issue #318 is merged and Production verified.
+- Main CI [#46346710339](https://github.com/yqh-core/dev-tools/actions/runs/46346710339), Verify [#46346710370](https://github.com/yqh-core/dev-tools/actions/runs/46346710370), API Studio custom-host Production smoke [#46347176944](https://github.com/yqh-core/dev-tools/actions/runs/46347176944), Main post-deploy/visual [#46347176933](https://github.com/yqh-core/dev-tools/actions/runs/46347176933), and nine-site aggregate crawl gate [#46347487817](https://github.com/yqh-core/dev-tools/actions/runs/46347487817) all SUCCESS.
+- API Studio Production smoke confirmed exact `Cloudflare Pages: apistudio` deployment for `bf4102e`, release markers on `/`, `/docs/privacy/`, `/app/`, and production browser suite 4/4. Artifact [#15344751501](https://github.com/yqh-core/dev-tools/actions/runs/46347176944/artifacts/15344751501).
+- API Studio standalone Verify on feature head `838e62f` was 29/29 browser tests; Main targeted tool-page E2E also passed in the merge-SHA CI.
+- Durable long-term handoff is in PR #320 based on current Main; stale #317 closed as superseded. PR #320 Verify #46347046379 passed; CI #46347046364 was still in its existing E2E stage at this refresh.
 
 ---
-## Latest response-inspection test checkpoint — 2026-11-30
-
-- Active work: [Issue #318](https://github.com/yqh-core/dev-tools/issues/318), [PR #319](https://github.com/yqh-core/dev-tools/pull/319). Latest exact feature head: `c0ffce2622d336f35b0373b0d0ff8fe35a0ad2c3`.
-- The response-search feature reuses shared, unit-tested `searchBody`, `utf8Bytes` and `formatBytes`; searches the formatted post-redaction body only; displays line/occurrence counts, no-match, clear and shown-body UTF-8 size. Query resets on response and selected-request changes.
-- The selection-reset E2E was aligned with the existing app lifecycle: selecting another request clears the old response panel. It asserts the old panel disappears, switching back does not trigger Relay, and the next explicit Send displays an empty search query. This avoids asserting that an obsolete response remains visible.
-- Latest exact-head runs #46343330087 (CI) and #46343330079 (API Studio Verify) were QUEUED immediately after push. Previous feature-head runs #46343191336/#46343191359 were on older SHA `3f81b6d` and do not verify `c0ffce2`.
-- Production baseline remains `8fc1ec7f643f7349a68400e1f3557dd129cef458` until #319 merges and its merge-SHA custom-host Production smoke passes. PR #319 remains OPEN.
-- PR #317's checkpoint branch must be updated against this latest feature SHA and pass its own exact-head CI/Verify before merge.
-
----
-## Latest exact-head update — 2026-11-30, expanded request-selection regression
-
-- Active API Studio response-inspection work remains [Issue #318](https://github.com/yqh-core/dev-tools/issues/318) / [PR #319](https://github.com/yqh-core/dev-tools/pull/319).
-- The latest feature head is now `3f81b6d0388b28ee35d275969c7c0d9cb03892fa`. It adds an explicit E2E case for switching from the response-producing request to a different request and back, asserting the previous response-body search query is cleared and Relay attempt count remains unchanged.
-- This closes the previously uncovered part of the acceptance: query reset is tested both on a new response (503 retry → 200) and on selected-request changes. The desktop/mobile first-request scenario runs at both widths.
-- Earlier head `e4e3d14` standalone API Studio Verify [#46342683958](https://github.com/yqh-core/dev-tools/actions/runs/46342683958) SUCCESS; CI [#46342683952](https://github.com/yqh-core/dev-tools/actions/runs/46342683952) was still in progress at the last read. These do not verify the new `3f81b6d` commit. No run for the newest SHA was visible immediately after push; re-read Actions and require new exact-head CI + Verify green.
-- PR #319 remains OPEN and not merged. Production baseline remains `8fc1ec7f643f7349a68400e1f3557dd129cef458` until the response-inspection slice merges and passes its custom-host Production smoke.
-- PR #317's own new exact-head CI/Verify are also re-triggered by this checkpoint update. Re-read its branch SHA and checks before merging the long-term memory PR.
-
----
-# API Studio collection tree keyboard-navigation delivery — 2026-11-30
-
-**Repository Main after merge:** `8fc1ec7f643f7349a68400e1f3557dd129cef458` (PR #316 merge)  
-**Previous product code baseline before this WIP:** `67e5f1f6321dba8028b603005ec4d63b13f12f84`; **new Production-verified baseline:** `8fc1ec7f643f7349a68400e1f3557dd129cef458`  
-**Merged feature PR:** [#316](https://github.com/yqh-core/dev-tools/pull/316), MERGED  
-**Tracking issue:** [#315](https://github.com/yqh-core/dev-tools/issues/315), CLOSED  
-**Parent API Studio roadmap:** [#303](https://github.com/yqh-core/dev-tools/issues/303)  
-**Feature head at checkpoint:** `b04e2e80844897c5842b59fd7e8c5570c3ea63a8`
+## Historical implementation details
 
 ## 1. Why this slice was selected
 
