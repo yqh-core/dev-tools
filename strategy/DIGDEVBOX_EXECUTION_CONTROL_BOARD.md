@@ -1,6 +1,46 @@
 # DigDevBox execution control board
 
-## AUTHORITATIVE LIVE STATUS — 2026-11-30
+## AUTHORITATIVE LIVE STATUS — after PR #322 (2026-11-30)
+
+**Main / Production-verified code SHA:** `951790f0b12089bd65b10f2ff0f286177aed45f8`.
+
+| Release gate | Result |
+|---|---|
+| PR #322 / Issue #321 | MERGED / CLOSED — Relay-origin error context, retry semantics and Guide 01 |
+| Main generic CI [#46350435910](https://github.com/yqh-core/dev-tools/actions/runs/46350435910) | SUCCESS — 188/188 targeted Chromium E2E; lint, Relay/DO checks, Worker bundle, unit tests, typecheck and build |
+| Main Verify [#46350435890](https://github.com/yqh-core/dev-tools/actions/runs/46350435890) | SUCCESS — Main typecheck/build, standalone API Studio build, 33/33 API Studio browser checks |
+| API Studio custom-host Production smoke [#46350825292](https://github.com/yqh-core/dev-tools/actions/runs/46350825292) | SUCCESS — exact SHA; `apistudio.digdevbox.com`; 4/4 production browser checks |
+| Main Post-deploy + production visual [#46350825163](https://github.com/yqh-core/dev-tools/actions/runs/46350825163) | SUCCESS — live smoke and 390px/1440px geometry/screenshots |
+| Nine-site production technical crawl [#46350825207](https://github.com/yqh-core/dev-tools/actions/runs/46350825207) | SUCCESS — 9/9 site jobs and aggregate quality gate |
+| Cloudflare Pages `coderkit` | SUCCESS — exact Main SHA |
+| Cloudflare Pages `apistudio` | Exact-SHA deployment, 4/4 production smoke, and duplicate same-SHA check-run `141625603320` all SUCCESS. Duplicate check completed 04:16:01 UTC; no source SHA change. |
+
+### Delivered
+- API Studio Issue #321 / [PR #322](https://github.com/yqh-core/dev-tools/pull/322): transient in-memory classification for network, Relay HTTP and unreadable response failures; local validation separated from Relay errors; upstream status remains a normal response; manual retry only; no history/backup persistence change.
+- Feature head CI/Verify passed; product browser acceptance 33/33. Main merge SHA CI passed 188/188 E2E; Main Verify passed 33/33 API Studio product browser checks.
+- API Studio production artifact [#15346510670](https://github.com/yqh-core/dev-tools/actions/runs/46350825292/artifacts/15346510670); Main visual artifact [#15346480806](https://github.com/yqh-core/dev-tools/actions/runs/46350825163/artifacts/15346480806).
+- Main production geometry: 390px and 1440px both have no horizontal overflow; primary CTA is 44px; privacy/consent panel does not obstruct first-task content.
+- Nine-site crawl artifact set [#46350825207](https://github.com/yqh-core/dev-tools/actions/runs/46350825207) archived for all sites. This is technical release QA only, not a growth result.
+
+### Next priorities — one active WIP at a time
+1. Main hardening issue [#195](https://github.com/yqh-core/dev-tools/issues/195): first trace wildcard CORS origin and CSP consumers at URL/resource level; verify safe handling of the three noindex legacy pages' HTTP polyfill dependencies. Evidence first; no blind header/Cloudflare change.
+2. Keep accessibility findings in [#259](https://github.com/yqh-core/dev-tools/issues/259) linked for a single coordinated pass; do not create parallel Main implementation branches.
+3. [#221](https://github.com/yqh-core/dev-tools/issues/221) remains owner-gated; Main `coderkit` stays local Relay mode.
+4. API Studio #303 remains P2/P3 roadmap; next implementation requires a reproducible user task and current-state verification.
+
+### Portfolio guardrails
+- Main broad homepage redesign remains closed; preserve task-first hero, five categories, API Studio flagship route and complete catalogue.
+- Preserve distinct art direction for the ten products.
+- DigImg #41 owner-side Windows Runner security block; ImageForge/Draw/TTS Reader HOLD; Fangdai MAINTAIN ONLY; Geek Typing FROZEN; StreamPlay/IP Locator selective; Forge Notes editorial support.
+- GSC/AdSense low samples stay monitor-only. Scheduled automation results remain as documented; do not infer successful recurring reports where none were delivered.
+
+---
+
+## Historical snapshot — pre PR #322 (2026-11-30)
+
+
+
+## Historical live-status snapshot — before PR #322 (2026-11-30)
 
 **Main / Production-verified code SHA:** `bf4102e8657c31e87827c93c6266088a88df0b6d`.
 

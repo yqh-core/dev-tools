@@ -1,6 +1,38 @@
 # AUTHORITATIVE DEVELOPER HANDOFF — 2026-11-30
 
-## Current production baseline
+## AUTHORITATIVE PRODUCTION CHECKPOINT — after API Studio PR #322 (2026-11-30)
+
+**Current Main / Production-verified code SHA:** `951790f0b12089bd65b10f2ff0f286177aed45f8`.
+
+### Delivered and closed
+- [PR #322](https://github.com/yqh-core/dev-tools/pull/322) **MERGED**; [Issue #321](https://github.com/yqh-core/dev-tools/issues/321) CLOSED.
+- Feature head: `338e87f5d07e34e7a5833cec122fb25bd7560f9f`; merge SHA: `951790f0b12089bd65b10f2ff0f286177aed45f8`.
+- API Studio single-request failures now distinguish browser-to-Relay network failure, Relay HTTP response and unreadable successful Relay response. Local validation stays local; upstream HTTP responses remain in the normal Response panel. Retry remains manual and only appears for the existing retryable status/network cases.
+- Error-origin metadata is transient UI state only. No request-history/backup schema, Relay payload, Workers/DO behavior, Cloudflare setting, secret policy or analytics path was changed.
+- First-request guide now explains Relay-vs-upstream status and safe manual retry.
+
+### Exact-head evidence
+- Feature-head generic CI [#46349729728](https://github.com/yqh-core/dev-tools/actions/runs/46349729728) SUCCESS; Verify [#46349729737](https://github.com/yqh-core/dev-tools/actions/runs/46349729737) SUCCESS, API Studio product browser acceptance **33/33**.
+- Merge-SHA Main CI [#46350435910](https://github.com/yqh-core/dev-tools/actions/runs/46350435910) SUCCESS: lint, Relay/DO lint, no-deploy Worker bundle, unit tests, typecheck, build and **188/188** targeted Chromium E2E. The E2E set includes the five new Relay-origin/local-validation/manual-retry cases.
+- Merge-SHA Main Verify [#46350435890](https://github.com/yqh-core/dev-tools/actions/runs/46350435890) SUCCESS: Main typecheck/build, standalone API Studio product build, **33/33** API Studio browser checks, output-contract validation and artifact uploads.
+- CoderKit Pages deployed the exact merge SHA successfully. API Studio Pages also had an exact-SHA successful deployment followed by the custom-host smoke below.
+- API Studio custom-host production smoke [#46350825292](https://github.com/yqh-core/dev-tools/actions/runs/46350825292) SUCCESS, **4/4** browser checks at `https://apistudio.digdevbox.com`: homepage, privacy page, noindex `/app/` workspace and no automatic request dispatch. Production screenshot/trace artifact [#15346510670](https://github.com/yqh-core/dev-tools/actions/runs/46350825292/artifacts/15346510670).
+- Main Post-deploy SEO smoke and responsive visual [#46350825163](https://github.com/yqh-core/dev-tools/actions/runs/46350825163) SUCCESS. Production homepage captured at 390px and 1440px; no horizontal overflow, primary CTA remains 44px and consent panel does not overlap the hero/demo. Screenshots/geometry artifact [#15346480806](https://github.com/yqh-core/dev-tools/actions/runs/46350825163/artifacts/15346480806).
+- Nine-site production technical crawl [#46350825207](https://github.com/yqh-core/dev-tools/actions/runs/46350825207) SUCCESS; all nine site jobs and aggregate **Enforce production SEO crawl quality gates** passed. Evidence artifacts: Main [#15346492144](https://github.com/yqh-core/dev-tools/actions/runs/46350825207/artifacts/15346492144), DigImg [#15346570472](https://github.com/yqh-core/dev-tools/actions/runs/46350825207/artifacts/15346570472), IP Locator [#15345619657](https://github.com/yqh-core/dev-tools/actions/runs/46350825207/artifacts/15345619657), StreamPlay [#15346436672](https://github.com/yqh-core/dev-tools/actions/runs/46350825207/artifacts/15346436672), ImageForge [#15345569997](https://github.com/yqh-core/dev-tools/actions/runs/46350825207/artifacts/15345569997), TTS Reader [#15345838861](https://github.com/yqh-core/dev-tools/actions/runs/46350825207/artifacts/15345838861), Fangdai [#15346600895](https://github.com/yqh-core/dev-tools/actions/runs/46350825207/artifacts/15346600895), Geek Typing [#15346187290](https://github.com/yqh-core/dev-tools/actions/runs/46350825207/artifacts/15346187290), Forge Notes [#15346117493](https://github.com/yqh-core/dev-tools/actions/runs/46350825207/artifacts/15346117493).
+
+### Deployment observation
+A second Cloudflare Pages `apistudio` check-run for the same source SHA (`141625603320`, started 2026-11-30 04:09:16 UTC) completed successfully at 2026-11-30 04:16:01 UTC. It was a duplicate/rebuild check for the same source, not a new code change. The earlier exact-SHA deployment and 4/4 custom-host production smoke had already passed; the duplicate check is now also green.
+
+### Next execution order
+1. **One Main hardening WIP: [Issue #195](https://github.com/yqh-core/dev-tools/issues/195).** Start with read-only, URL/resource-level evidence: trace the production wildcard CORS source, map legitimate cross-origin consumers, inspect effective CSP consumers and remove the known plain-HTTP compatibility script references from the three intentionally noindex legacy pages only after verifying replacements/removal safety. Preserve noindex. Do not loosen CSP, add broad wildcards, change Cloudflare settings or alter response headers until provenance and browser consumers are proven.
+2. Keep the overlapping accessibility findings in [Issue #259](https://github.com/yqh-core/dev-tools/issues/259) linked but do not open parallel Main implementation work. Reconcile exact form labels, heading order, main landmark and legacy-route disposition during a single evidence-based pass.
+3. Keep [Issue #221](https://github.com/yqh-core/dev-tools/issues/221) owner-gated: no shared Relay enablement on Main `coderkit`, billing/WAF/secret changes or load test until account capacity, same-IP cross-path, bounded multi-IP and lease/rollback evidence is approved.
+4. API Studio #303 remains the P2/P3 product roadmap; only open the next code WIP after the current work is closed and only for a reproducible user task. No broad homepage redesign, feature-count expansion or unsupported protocol parity.
+5. Preserve portfolio boundaries: DigImg #41 remains blocked on owner-side Windows Runner security A–D; ImageForge/Draw/TTS Reader HOLD; Fangdai maintenance-only; Geek Typing frozen; StreamPlay/IP Locator selective; Forge Notes editorial support.
+
+A nine-site technical crawl is release QA, not an organic-traffic/growth claim. Low-sample GSC/AdSense remain monitor-only. The older baseline below is historical and must not supersede this checkpoint.
+
+## Historical production baseline — before PR #322
 
 - **Main SHA / Production-verified product-code SHA:** `bf4102e8657c31e87827c93c6266088a88df0b6d`.
 - **Main generic CI:** [#46346710339](https://github.com/yqh-core/dev-tools/actions/runs/46346710339) SUCCESS — lint, Relay/DO lint + no-deploy bundle, unit tests, typecheck, Main build, targeted tool-page E2E and screenshot/artifact uploads all passed.
@@ -20,7 +52,7 @@
 - `full body` size is the UTF-8 byte count of the complete formatted, post-redaction response body, not wire `Content-Length`. Search only reads content after `redactAuthSensitiveText`; assertions continue using the original response. Filtering does not mutate request/response/history/assertions or send a Relay request.
 - Feature-head CI [#46345561829](https://github.com/yqh-core/dev-tools/actions/runs/46345561829) and standalone Verify [#46345561821](https://github.com/yqh-core/dev-tools/actions/runs/46345561821) SUCCESS; 29/29 browser tests. Exact Main merge-SHA CI/Verify and Production smoke also passed above.
 
-## Long-term execution memory
+## Historical long-term execution memory — before PR #322
 
 - **Current handoff branch/PR:** [PR #320](https://github.com/yqh-core/dev-tools/pull/320), branch `docs/2026-11-30-handoff-after-response-search-merge`, based on current Main `bf4102e8657c31e87827c93c6266088a88df0b6d`. Its Verify [#46347046379](https://github.com/yqh-core/dev-tools/actions/runs/46347046379) SUCCESS; CI [#46347046364](https://github.com/yqh-core/dev-tools/actions/runs/46347046364) was still running its existing targeted tool-page E2E at the time of this refresh. Re-read this exact head before merge.
 - Stale-base PR #317 was closed as superseded by #320; content was carried forward on a clean branch based on current Main.
@@ -30,7 +62,7 @@
 - Automation reality: Product Execution latest run `87c53430-1df0-8330-9bf2-bc2b93c7624c` failed generically with no deliverable; weekday Product UX QA latest run `e7fcdae2-5814-8329-9901-01c6c9be6b2f` covered Main ETA #250 only; Weekly SEO Growth Review absent from current live inventory (existence/state unknown). No manual reruns or schedule changes.
 - SEO/GSC/AdSense low samples remain monitor-only. Production technical crawls are release gates, not recurring low-value growth reporting.
 
-## Next work sequence
+## Previous next-work sequence — superseded by the authoritative checkpoint above
 
 1. Finish PR #320 exact-head CI; merge only when its latest CI/Verify are terminal-success.
 2. Continue API Studio #303 P2/P3 from reproduced user tasks: response/error comprehension, clear recoverable failure states, retry semantics and concise protocol-accurate tutorials. Avoid feature-count expansion without a clear user task.
