@@ -60,7 +60,7 @@ Main production acceptance #356 is complete. Issue #363 can now start as the nex
 ## API Studio P2 readiness slice — PR #366 opened
 
 **Branch:** `feat/api-studio-request-readiness-20261201`  
-**Current observed head:** `366ba12732ec542bb79eb8198c3f7ba08c7dc821`  
+**Current observed head:** `7d5a4450b8b6a21f227af634ac566ed2b372c66c`  
 **PR:** https://github.com/yqh-core/dev-tools/pull/366
 
 Implemented:
@@ -77,3 +77,23 @@ Test additions:
 - Initial CI for head `e623343` failed lint on use-before-define, extra blank lines and formatting in the newly added code. These were corrected: readiness label functions were moved after computed state, and formatting was aligned with repo lint rules. Latest head checks are running; do not report PASS until terminal success. The first E2E aria expectation was updated to name the missing variable.
 
 No API Studio production behavior is changed by a build/deployment setting; this is client-side workspace UI only. Merge only after latest-head CI/Verify/Cloudflare Preview pass, then run the exact independent Production smoke for the merged app SHA.
+
+
+## 2026-12-01 continuation — exact-head E2E contract correction
+
+This section supersedes the initial PR #366 head and check snapshot above.
+
+- Current branch: `feat/api-studio-request-readiness-20261201`.
+- Current exact head at this checkpoint: `7d5a4450b8b6a21f227af634ac566ed2b372c66c`; previous `366ba127...`, `67fea220...` and `94822f1...` are historical parent snapshots, not the current candidate.
+- Source review found ten assertions in the added API Studio Playwright test still expected the shortened text `2 need attention` / `1 need attention`. The component's accessible count deliberately renders grammatically complete labels. Commit `7d5a4450b8b6a21f227af634ac566ed2b372c66c` updates five plural and five singular assertions in `src/tools/api-debugger/api-studio.e2e.ts`. This is a test-only change; UI logic, request sending, Relay, storage, secrets and production settings are unchanged.
+- Exact-current-head workflows: CI [#46467062155](https://github.com/yqh-core/dev-tools/actions/runs/46467062155), Verify/Build [#46467062181](https://github.com/yqh-core/dev-tools/actions/runs/46467062181), plus the `Cloudflare Pages: apistudio` check were all IN_PROGRESS at the poll immediately after the commit. Do not infer success; poll the 7d5a445 checks again. Checks attached to previous commit SHAs are stale.
+- PR #366 and Issue #363 remain OPEN. No merge and no custom-host Production acceptance are claimed. Merge only after exact-head CI, Verify and API Studio Preview are terminal-success; then verify merge-SHA deployment and an independent `https://apistudio.digdevbox.com` Production smoke.
+
+## Automation retrospective — exact run attribution
+
+- Live automation inventory contains two enabled tasks only. **API Studio Product Execution** (`6b07931a698c8191a5a948c912d627ba`) last run `87c53430-1df0-8330-9bf2-bc2b93c7624c` is recorded FAILED with the generic scheduler message “There was a problem with your scheduled task.” It produced no implementation, tests or deliverable; do not count it as completed work.
+- **Weekday Product UX QA** (`6b07931b2678819186ee54e818945c69`) last completed run `e7fcdae2-5814-8329-9901-01c6c9be6b2f` tested Main ETA Calculator #250 only (historical Main SHA `747f4d1...`, draft PR #260 at that time). The exact run recorded 1,416 unit tests and 167 Chromium E2E passes, plus Verify 19/19; it found fixed-consent-panel overlap on mobile and desktop, tracked in Issue #257. It did not test API Studio or the ten-site portfolio, and its deployed Preview manual check remained UNKNOWN.
+- Older API Studio run `3831f5e8-8a18-8323-8697-d84c8e89ed33` tested PR #215 on Preview with a mocked Relay. It is not proof of live Relay/Production acceptance. Its useful lesson was that credential masking is not encryption; current Guides 04/05 disclose browser localStorage is not encrypted at rest.
+- Weekly SEO Growth Review is absent from the live automation inventory; its historical run `ade0917c-4d2c-832a-a089-299479899fc3` failed generically without an SEO deliverable. Do not recreate it. Low-sample GSC/GA4/AdSense remains monitor-only.
+- Automation IDs, enabled state, recurrence and timezone were not changed.
+
