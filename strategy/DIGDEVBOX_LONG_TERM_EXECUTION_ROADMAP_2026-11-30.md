@@ -1,81 +1,33 @@
-## LIVE ROADMAP UPDATE — 2026-11-30, response-inspection feature merged
-
-- **Current Main:** `bf4102e8657c31e87827c93c6266088a88df0b6d`; [PR #319 MERGED](https://github.com/yqh-core/dev-tools/pull/319), [Issue #318 CLOSED](https://github.com/yqh-core/dev-tools/issues/318).
-- **Feature-head evidence:** exact generic CI #46345561829 SUCCESS; standalone API Studio Verify #46345561821 SUCCESS, 29/29 browser E2E. CoderKit Preview succeeded for feature head `838e62f` (Preview only).
-- **Production state:** prior Production baseline stays `8fc1ec7f643f7349a68400e1f3557dd129cef458` until merge-SHA CI #46346710339 and Verify #46346710370 pass, and API Studio custom-host Production smoke passes. At this checkpoint the two merge-SHA checks were IN PROGRESS.
-- **Change:** reused tested response line-search/UTF-8-size helpers in API Studio; post-redaction display-only search, counts/no-match/clear, reset on response/request changes, full-body byte label not wire Content-Length. No schema, Relay/DO, Cloudflare configuration, secrets or theme redesign changed.
-- **Memory PR:** old #317 is behind Main after #319. This clean-branch handoff update is based on current Main `bf4102e`, and will replace #317 after its own exact-head CI/Verify pass.
-- **Next:** verify merge-SHA and production smoke → resume API Studio response/error clarity and task tutorials → one ACTIVE non-API site per scoped task. #221 Relay account cost/capacity and deployment gates remain owner-gated. Ten sites retain separate visual identity; small-sample GSC/AdSense remains monitor-only.
-
----
-## Latest verified checkpoint — 2026-11-30
-
-- Production baseline remains `8fc1ec7f643f7349a68400e1f3557dd129cef458`, with API Studio keyboard tree navigation #316 fully merged and custom-host production verified.
-- Current API Studio P2 WIP: [Issue #318](https://github.com/yqh-core/dev-tools/issues/318) / [PR #319](https://github.com/yqh-core/dev-tools/pull/319), exact feature head `838e62fab0d028c5eee25f605ba0bdf945d3b278`.
-- Scope: reuses the tested shared `searchBody`, `utf8Bytes`, and `formatBytes` helpers; searches only the formatted, already-redacted response body; shows match line count/occurrences, no-match, clear-to-restore, and complete-body UTF-8 size labelled `full body`; it does not claim wire Content-Length.
-- Tests cover 503 body search followed by retry to 200 (query reset), case-insensitive matching, counts, no-match, clear/full-body restore, and the selected-request lifecycle at desktop/mobile. Switching requests clears the old response panel; switching back does not send Relay; only explicit Send triggers the next attempt.
-- Previous exact-head #319 Verify failure on `2c7151e` was a test assertion defect: the test expected the request editor draft to update when a tree node is renamed. Existing product behavior intentionally keeps editor draft separate; the correct assertion checks the renamed tree node. This was corrected in head `838e62fab0d028c5eee25f605ba0bdf945d3b278`; latest CI [#46345561829](https://github.com/yqh-core/dev-tools/actions/runs/46345561829) and Verify [#46345561821](https://github.com/yqh-core/dev-tools/actions/runs/46345561821) are running. Do not merge until both latest-head runs pass.
-- PR #319 is not merged or production. The Production baseline stays `8fc1ec7` until exact-head checks, merge-SHA checks and API Studio custom-host Production smoke succeed.
-- Documentation PR #317 has earlier exact-head CI [#46343758908](https://github.com/yqh-core/dev-tools/actions/runs/46343758908) and Verify [#46343758887](https://github.com/yqh-core/dev-tools/actions/runs/46343758887) SUCCESS, but this live checkpoint refresh creates new runs. Merge #317 only when the current docs head checks are green.
-- Historical duplicate #305 was closed as duplicate of completed #306/#307. Product Execution automation last failed generically without a deliverable; weekday UX QA covered Main ETA #250 only; Weekly SEO Growth Review was absent from live automation inventory (state unknown). No manual reruns or schedule changes were made.
-- Next sequence: complete #319 → merge/Production smoke → resume API Studio result/error comprehension and concise professional tutorials → choose one other ACTIVE product at a time. Keep #221 Relay spend/capacity and abuse controls owner-gated. Preserve ten distinct brands; no unified visual template; small-sample GSC/AdSense monitor-only.
-
----
-## Current WIP — response inspection follow-up (2026-11-30)
-
-- PR [#319](https://github.com/yqh-core/dev-tools/pull/319) / Issue [#318](https://github.com/yqh-core/dev-tools/issues/318) remains OPEN. Latest feature branch head at this checkpoint: `2c7151e3f18b3c973aba2ecb612771e31c5956f6`.
-- Final implementation semantics: the label now says `full body` because the UTF-8 size is calculated over the complete formatted, redacted response, independent of line filtering; documentation explicitly says it is not wire Content-Length.
-- Regression also covers the real selection lifecycle: switching request hides/clears the prior response panel; switching back alone does not send Relay traffic; only an explicit Send creates the new response, with an empty search query. This flow is covered at desktop/mobile.
-- The most recent known CI/Verify runs were triggered on older heads (`c0ffce2` or earlier) before the latest size-label and lifecycle test refinements. Re-read Actions for this exact SHA and require new exact-head CI + standalone Verify success. Do not merge based on old run results.
-- #319 has not been merged and is not Production. Current Production baseline remains `8fc1ec7f643f7349a68400e1f3557dd129cef458` until post-merge checks and custom-host smoke pass.
-
----
-## Latest response-inspection test checkpoint — 2026-11-30
-
-- Active work: [Issue #318](https://github.com/yqh-core/dev-tools/issues/318), [PR #319](https://github.com/yqh-core/dev-tools/pull/319). Latest exact feature head: `c0ffce2622d336f35b0373b0d0ff8fe35a0ad2c3`.
-- The response-search feature reuses shared, unit-tested `searchBody`, `utf8Bytes` and `formatBytes`; searches the formatted post-redaction body only; displays line/occurrence counts, no-match, clear and shown-body UTF-8 size. Query resets on response and selected-request changes.
-- The selection-reset E2E was aligned with the existing app lifecycle: selecting another request clears the old response panel. It asserts the old panel disappears, switching back does not trigger Relay, and the next explicit Send displays an empty search query. This avoids asserting that an obsolete response remains visible.
-- Latest exact-head runs #46343330087 (CI) and #46343330079 (API Studio Verify) were QUEUED immediately after push. Previous feature-head runs #46343191336/#46343191359 were on older SHA `3f81b6d` and do not verify `c0ffce2`.
-- Production baseline remains `8fc1ec7f643f7349a68400e1f3557dd129cef458` until #319 merges and its merge-SHA custom-host Production smoke passes. PR #319 remains OPEN.
-- PR #317's checkpoint branch must be updated against this latest feature SHA and pass its own exact-head CI/Verify before merge.
-
----
-## Latest exact-head update — 2026-11-30, expanded request-selection regression
-
-- Active API Studio response-inspection work remains [Issue #318](https://github.com/yqh-core/dev-tools/issues/318) / [PR #319](https://github.com/yqh-core/dev-tools/pull/319).
-- The latest feature head is now `3f81b6d0388b28ee35d275969c7c0d9cb03892fa`. It adds an explicit E2E case for switching from the response-producing request to a different request and back, asserting the previous response-body search query is cleared and Relay attempt count remains unchanged.
-- This closes the previously uncovered part of the acceptance: query reset is tested both on a new response (503 retry → 200) and on selected-request changes. The desktop/mobile first-request scenario runs at both widths.
-- Earlier head `e4e3d14` standalone API Studio Verify [#46342683958](https://github.com/yqh-core/dev-tools/actions/runs/46342683958) SUCCESS; CI [#46342683952](https://github.com/yqh-core/dev-tools/actions/runs/46342683952) was still in progress at the last read. These do not verify the new `3f81b6d` commit. No run for the newest SHA was visible immediately after push; re-read Actions and require new exact-head CI + Verify green.
-- PR #319 remains OPEN and not merged. Production baseline remains `8fc1ec7f643f7349a68400e1f3557dd129cef458` until the response-inspection slice merges and passes its custom-host Production smoke.
-- PR #317's own new exact-head CI/Verify are also re-triggered by this checkpoint update. Re-read its branch SHA and checks before merging the long-term memory PR.
-
----
-## Latest live plan update — 2026-11-30, API Studio response-inspection slice
-
-- **Production Main SHA:** `8fc1ec7f643f7349a68400e1f3557dd129cef458`, fully verified after #316 merge (Main CI/Verify + API Studio custom-host Production smoke).
-- **Active P2:** [#318](https://github.com/yqh-core/dev-tools/issues/318) / [PR #319](https://github.com/yqh-core/dev-tools/pull/319), exact head `e4e3d14c185a51af34b91ba854a16b4260a6cb6d`. Searchable response-body viewer reuses tested shared helpers, filters only redacted display text, shows matched/total and occurrences, no-match and clear state, reset on response/request changes, and UTF-8 size labelled as shown. No wire Content-Length claim or Relay/storage change.
-- **Checks:** CI #46342683952 and Verify #46342683958 were IN PROGRESS at last check; lint, relay checks, tests and typecheck passed; build and browser acceptance not final. Exact-head green and post-merge custom-host Production smoke are required.
-- **Documentation:** API Studio first-request guide now explains response search and shown-byte-size semantics in one concise section. [PR #317](https://github.com/yqh-core/dev-tools/pull/317) maintains durable handoff/control board/roadmap; this latest status is being synchronized and its own CI/Verify will rerun.
-- **Portfolio:** all ten products preserve their own visual identity; same reusable task UX/release method, not a single template. Main homepage broad redesign remains closed; #257 consent behavior and #258 task demo remain complete. Main 390/1440 visual geometry was production-verified.
-- **Automation:** Product Execution failed generically/no deliverable; UX QA covered Main ETA #250 only; weekly SEO review absent from current live inventory/unknown. No manual runs/schedule changes. GSC/AdSense low sample monitor-only.
-- **Next order:** finish #319 exact-head tests → merge and verify Production → continue API Studio #303 response/error recoverability and professional concise tutorials → select one other ACTIVE site at a time. Keep #221 Relay spend/capacity and abuse-control checks separate/owner-gated; do not bypass DigImg security gates or HOLD/FROZEN site states.
-
----
-
 # DigDevBox long-term execution roadmap — 2026-11-30
 
-## Live execution update — 2026-11-30 API Studio tree-navigation merge
+## Production-verified checkpoint — API Studio response-inspection release
 
-- **Current Main:** `yqh-core/dev-tools@8fc1ec7f643f7349a68400e1f3557dd129cef458`; PR #316 MERGED, Issue #315 CLOSED.
-- **Feature-head gates:** CI #46339864018 SUCCESS and API Studio standalone Verify #46339863956 SUCCESS; product browser suite 29/29. Merge-SHA general CI #46340923720 and Verify #46340923689 were IN PROGRESS at last read. Do not claim the new code is Production-verified until post-merge gates and the `apistudio` custom-host smoke pass.
-- **Production-verified code baseline:** `8fc1ec7f643f7349a68400e1f3557dd129cef458`; merge-SHA CI #46340923720, Verify #46340923689 and API Studio custom-host Production smoke #46341367526 all SUCCESS. Main Post-deploy SEO smoke #46341367418 also SUCCESS.
-- **Change:** keyboard navigation/accessibility for the existing Collection / Folder / Request tree; no data schema, Relay/Cloudflare settings or visual rebrand. Preview passed on feature head and is not Production.
-- **Memory PR:** [PR #317](https://github.com/yqh-core/dev-tools/pull/317) contains current handoff, control board, roadmap and dated session log updates; re-read its checks and merge state.
-- **Portfolio:** Main broad homepage redesign remains closed; five task groups/full catalogue and API Studio flagship remain. #257 consent fix and #258 task demo already merged. Ten products retain individual art direction. Production visual QA [#46341367418](https://github.com/yqh-core/dev-tools/actions/runs/46341367418) passed light/dark desktop and mobile captures at 1440px/390px; geometry confirms no horizontal overflow or cookie/preview/card overlap. Do not reopen a broad redesign based on this evidence; use the captures as a regression baseline.
-- **Automation:** Product Execution latest run failed generically/no deliverable; UX QA covered Main ETA #250 only; Weekly SEO Growth Review absent from live listing with UNKNOWN state. No reruns/schedule changes. GSC/AdSense low-sample monitor-only.
-- **Next:** API Studio #303 P2/P3 workflow reliability, request/response comprehension, error recovery and concise professional guides → next ACTIVE site one scoped task at a time. #221 Relay spend/capacity and cross-path/multi-IP acceptance remain owner-gated.
+- **Main / Production-verified product-code baseline:** `bf4102e8657c31e87827c93c6266088a88df0b6d`.
+- Main generic CI [#46346710339](https://github.com/yqh-core/dev-tools/actions/runs/46346710339) SUCCESS; Main Verify [#46346710370](https://github.com/yqh-core/dev-tools/actions/runs/46346710370) SUCCESS.
+- API Studio exact custom-host Production smoke [#46347176944](https://github.com/yqh-core/dev-tools/actions/runs/46347176944) SUCCESS (exact Pages deployment SHA, `/`, `/docs/privacy/`, `/app/`, production Chromium 4/4, screenshots/traces).
+- Main Post-deploy + production homepage visual [#46347176933](https://github.com/yqh-core/dev-tools/actions/runs/46347176933) SUCCESS (390px/1440px).
+- Nine-site production crawl [#46347176935](https://github.com/yqh-core/dev-tools/actions/runs/46347176935) and aggregate quality gate [#46347487817](https://github.com/yqh-core/dev-tools/actions/runs/46347487817) SUCCESS, all nine site jobs complete. This remains release QA only, not a growth-reporting workstream.
+- **Current docs PR:** [#320](https://github.com/yqh-core/dev-tools/pull/320), based on this Main SHA. Verify #46347046379 SUCCESS; CI #46347046364 still running its existing targeted tool-page E2E at the time of the refresh.
+
+## Product sequence
+
+1. API Studio #303 P2/P3: improve response/error comprehension, recoverable failure states and retry clarity; keep guides task-led, concise and protocol-accurate.
+2. After #320 merges, choose one other ACTIVE portfolio product for a bounded real-task improvement. Preserve each product's own art direction and information architecture.
+3. Maintain shared method: inspect actual user task → compare relevant competitor patterns → scope one reproducible change → implement in the current product aesthetic → add unit/type/build/responsive/keyboard/browser tests → exact-head CI/Verify → merge → Production smoke → update handoff.
+4. Keep #221 operational work owner-gated. Do not mutate Cloudflare secrets/WAF/billing, load-test, or switch Main `coderkit` to shared limiter before explicit account capacity and same-IP/cross-path, multi-IP and lease/rollback evidence.
+
+## Portfolio and measurement
+
+- Ten sites are not one brand. Share usability and release methods, not color palette, page template or visual density.
+- Main broad homepage redesign is closed; #257 and #258 remain complete. API Studio maintains its own workbench aesthetic.
+- DigImg #41 remains security-blocked; ImageForge/Draw/TTS Reader HOLD; Fangdai maintenance-only; Geek Typing frozen; StreamPlay/IP Locator selective; Forge Notes editorial support.
+- GSC/AdSense small samples remain monitor-only. Use production crawls to catch technical regressions, not as repeated growth reports.
+- Automation audit: Product Execution generic failure/no deliverable; weekday UX QA only Main ETA #250; Weekly SEO Growth Review absent from live inventory and state unknown. Do not claim a successful result or invent a schedule.
 
 ---
+## Historical roadmap
+
+Earlier planning snapshots and strategy details are preserved below; they do not override this latest checkpoint.
 
 **Owner direction:** build a portfolio of task-focused, dependable products with a deliberate discovery surface, not ten simultaneous redesigns.  
 **Source-of-truth product/code baseline:** `yqh-core/dev-tools@67e5f1f6321dba8028b603005ec4d63b13f12f84` (latest site code and production checks; API Studio custom-host smoke #46332596012 passed 15/15 and Issue #308 is closed).  
