@@ -55,3 +55,25 @@ Live inventory still contains exactly two enabled schedules. `Weekday Product UX
 ## Next bounded product task
 
 Main production acceptance #356 is complete. Issue #363 can now start as the next API Studio code WIP. Keep the diagnostic path local/read-only; do not keep the `buildProxyPayload.payload` in collection-wide reactive state. The selected request uses its current editor draft and active environment, other requests use saved state; aggregate unique descendant request IDs; do not send, execute scripts, persist, log or transmit during preflight. Verify no relay call on render/focus/tree navigation and preserve the current Send preflight.
+
+
+## API Studio P2 readiness slice — PR #366 opened
+
+**Branch:** `feat/api-studio-request-readiness-20261201`  
+**Current observed head:** `366ba12732ec542bb79eb8198c3f7ba08c7dc821`  
+**PR:** https://github.com/yqh-core/dev-tools/pull/366
+
+Implemented:
+- `inspectRequestReadiness` returns only `needsAttention`, safe `reasonCodes`, and missing variable names. It reuses the existing request preflight and drops the resolved payload as a local temporary; no payload/credential data enters the return value.
+- Auth validation errors now have non-secret error codes `auth-incomplete` / `auth-invalid`, while existing error strings and Send behavior remain unchanged.
+- Collection-tree helper computes one affected-request count for each folder/root by traversing the complete tree, including collapsed descendants.
+- API Studio view computes readiness locally from the selected environment; selected request uses the live unsaved editor draft, other requests use saved tree values.
+- Request rows show a neutral, text-labelled Needs attention badge. Folder/root rows show affected-request counts. Tree aria-labels include reason/count, including safe missing variable names. No visual color-only state.
+
+Test additions:
+- engine unit coverage: blank URL, missing variables in URL/header/body/auth, incomplete and invalid auth, manual Authorization + API-key query collisions, no credential/payload in output, API-key incomplete.
+- collection-tree unit coverage: nested folder/root aggregation, zero counts and callback once per leaf.
+- Playwright E2E: nested tree states, collapsed descendants, selected-environment variable add/remove, unsaved editor-draft correction, keyboard label, 320/390/1440 overflow and zero relay requests.
+- Initial CI for head `e623343` failed lint on use-before-define, extra blank lines and formatting in the newly added code. These were corrected: readiness label functions were moved after computed state, and formatting was aligned with repo lint rules. Latest head checks are running; do not report PASS until terminal success. The first E2E aria expectation was updated to name the missing variable.
+
+No API Studio production behavior is changed by a build/deployment setting; this is client-side workspace UI only. Merge only after latest-head CI/Verify/Cloudflare Preview pass, then run the exact independent Production smoke for the merged app SHA.
