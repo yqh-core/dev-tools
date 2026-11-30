@@ -1,3 +1,13 @@
+## Post-merge release follow-through — 2026-11-30
+
+- Main smoke repair PR #357 merged at `2fecd81307b30b69e23c3eef5403ee8e0d7f74d1`; exact-head CI #46422950898 28/28 and Verify #46422950891 19/19 passed, including 36/36 API Studio workspace/home browser checks. Production smoke for the merge/Main head remains unverified; Issue #356 stays open.
+- API Studio Guide 03 PR #355 merged at `27b50082e47798fa0aa613b9c51ba35d5f5e6a78`; exact-head CI #46418079567 and Verify #46418079510 passed; dedicated tutorial/home/workspace browser suite 36/36 and guide metadata 121/121 passed. Coderkit Preview passed; independent custom-host Production page re-read remains pending.
+- Long-term method/handoff PR #354 remains open; update branch evidence after #355/#357 merges before merging.
+- Issue #29 IP Locator consent touch target follow-up is implementation-ready but queued behind the current release/documentation WIP.
+- Automation history and results are reconciled in `ops/engineering-sessions/2026-11-30-long-term-roadmap-and-automation-audit.md`. Do not confuse scheduled task runs with successful GitHub Actions runs.
+
+---
+
 # Release and UX session — 2026-11-30
 
 ## Work completed
