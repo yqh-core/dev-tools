@@ -178,9 +178,12 @@ jobs:
               githubJson('https://api.github.com/repos/' + process.env.GITHUB_REPOSITORY
                 + '/commits/' + liveSha + '/check-runs?per_page=100'),
             ]);
-            const cloudflareCheck = (checksPayload.check_runs || []).find((item) =>
+            const matchingCloudflareChecks = (checksPayload.check_runs || []).filter((item) =>
               item.head_sha === liveSha && item.name === 'Cloudflare Pages: coderkit'
             );
+            const cloudflareCheck = matchingCloudflareChecks.find((item) =>
+              item.status === 'completed' && item.conclusion === 'success'
+            ) ?? matchingCloudflareChecks[0];
             return inspectProvenDescendantDeploymentIdentity({
               targetSha,
               liveSha,
@@ -325,12 +328,6 @@ jobs:
                     homepageResponse.url === origin + '/' &&
                     homepageBuildSha === targetSha &&
                     homepageH1 === expectedH1;
-                  if (exactHomepageReady) {
-                    await assertMainIsStillCurrent();
-                    console.log('PASS: production homepage serves exact build SHA ' + homepageBuildSha +
-                      ' with expected H1: ' + expectedH1);
-                    return { done: true, source: 'exact-live-build-marker' };
-                  }
 
                   if (homepageBuildSha && homepageBuildSha !== targetSha && currentMainSha) {
                     const lineage = await inspectLiveMarkerLineage({
@@ -354,6 +351,12 @@ jobs:
                   if (check?.status === 'completed' && check.conclusion !== 'success') {
                     throw new Error('Cloudflare Pages deployment concluded ' + check.conclusion +
                       ': ' + (check.details_url || 'no details URL'));
+                  }
+                  if (exactHomepageReady) {
+                    await assertMainIsStillCurrent();
+                    console.log('PASS: production homepage serves exact build SHA ' + homepageBuildSha +
+                      ' with expected H1: ' + expectedH1);
+                    return { done: true, source: 'exact-live-build-marker' };
                   }
 
                   console.log('Waiting for exact or ancestry-proven Cloudflare deployment (' + attempt + '/90): ' +
