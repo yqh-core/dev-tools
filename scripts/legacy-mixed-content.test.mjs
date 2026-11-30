@@ -3,7 +3,7 @@ import { join, relative, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const legacyRoot = resolve('public/legacy');
-const insecurePolyfillScript = /<script\\b[^>]*\\bsrc\\s*=\\s*["']http:\\/\\/apps\\.bdimg\\.com\\//i;
+const insecurePolyfillScript = /<script\b[^>]*\bsrc\s*=\s*["']http:\/\/apps\.bdimg\.com\//i;
 
 function collectHtml(directory) {
   const files = [];
@@ -19,7 +19,7 @@ describe('legacy archive mixed-content dependencies', () => {
   it('does not load the retired HTTP-only IE compatibility polyfills', () => {
     const offenders = collectHtml(legacyRoot)
       .filter(file => insecurePolyfillScript.test(readFileSync(file, 'utf8')))
-      .map(file => relative(resolve('.'), file).replaceAll('\\\\', '/'));
+      .map(file => relative(resolve('.'), file).split('\\').join('/'));
 
     expect(offenders).toEqual([]);
   });
