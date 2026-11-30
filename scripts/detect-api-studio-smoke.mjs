@@ -12,6 +12,7 @@ const API_STUDIO_PATH_PREFIXES = [
 const API_STUDIO_EXACT_PATHS = new Set([
   'src/pages/ApiStudio.page.vue',
   'src/styles/api-studio-tokens.css',
+  'src/themes/api-studio.ts',
   'functions/api/apiproxy.js',
 ]);
 
