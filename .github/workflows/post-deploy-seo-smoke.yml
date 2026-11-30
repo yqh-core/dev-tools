@@ -253,6 +253,9 @@ jobs:
             if (!cloudflareReady) throw new Error('Exact Cloudflare Pages deployment did not complete within 15 minutes');
           }
 
+          // Revalidate once more at the boundary before any crawler-facing checks.
+          await assertMainIsStillCurrent();
+
           async function get(path, userAgent = ua) {
             const response = await fetch(origin + path, {
               redirect: 'follow',
