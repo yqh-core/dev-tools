@@ -40,3 +40,10 @@ describe('post-deploy superseded-trigger contract', () => {
     expect(productionJob).toContain('readBuildSha(homepageHtml)');
   });
 });
+
+
+it('fails fast if Main advances after classification, including during either polling path', () => {
+  expect(productionJob).toContain('async function assertMainIsStillCurrent()');
+  expect(productionJob).toContain('await assertMainIsStillCurrent();');
+  expect(productionJob).toContain('Main advanced after release classification');
+});
