@@ -341,7 +341,7 @@ const methods = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'];
     position: fixed;
     top: calc(var(--api-topbar-h) + 8px);
     right: 10px;
-    width: min(320px, calc(100vw - 20px));
+    width: min(320px, calc(100vw - 40px));
   }
 }
 </style>
