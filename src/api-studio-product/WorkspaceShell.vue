@@ -336,6 +336,11 @@ const methods = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'];
   .api-topbar-actions { gap: 5px; }
   .api-iconbtn { padding: 0 8px; }
   .api-settings-trigger { min-height: 44px; gap: 6px; }
-  .api-settings-panel { right: -1px; }
+  .api-settings-panel {
+    position: fixed;
+    top: calc(var(--api-topbar-h) + 8px);
+    right: 10px;
+    width: min(320px, calc(100vw - 20px));
+  }
 }
 </style>
