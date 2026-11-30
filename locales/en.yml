@@ -15,7 +15,7 @@ site:
 
 home:
   hero:
-    title: "Free Online Developer Tools"
+    title: "Tools for real developer tasks."
     # Describe local execution and network-backed tasks separately; avoid blanket browser-only claims.
     subtitle: "Format JSON, decode JWTs, test regex and debug HTTP — {count} developer tools for real workflows. Most tasks run in your browser; network-backed tasks use the required service or relay."
     badgeFree: "Free"
