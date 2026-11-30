@@ -1444,6 +1444,8 @@ test('collection tree supports managed keyboard navigation and exposes its hiera
   await page.locator('.api-rename').fill('Users');
   await page.locator('.api-rename').press('Enter');
 
+  // Row actions are intentionally hover-revealed; exercise that desktop affordance.
+  await folder.hover();
   await folder.getByTestId('add-request-into').click();
   await page.locator('.api-rename').fill('Get users');
   await page.locator('.api-rename').press('Enter');
