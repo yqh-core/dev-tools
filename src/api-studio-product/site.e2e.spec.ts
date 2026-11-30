@@ -806,7 +806,9 @@ test('workspace settings keep appearance and privacy guidance accessible from mo
     const dark = page.getByTestId('theme-dark');
     await expect(light).toHaveAttribute('aria-pressed', 'true');
     await expect(dark).toHaveAttribute('aria-pressed', 'false');
-    await dark.click();
+    await dark.focus();
+    await expect(dark).toBeFocused();
+    await page.keyboard.press('Space');
     await expect(page.locator('.api-studio-shell')).toHaveAttribute('data-api-theme', 'dark');
     await expect(dark).toHaveAttribute('aria-pressed', 'true');
     const storedTheme = await page.evaluate(() => localStorage.getItem('api-studio:theme'));
