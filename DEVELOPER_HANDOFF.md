@@ -1,3 +1,47 @@
+## AUTHORITATIVE CONTINUATION — 2026-11-30 (latest live state; supersedes earlier snapshots below)
+
+**Main `main` HEAD:** `279376286f4ba3b471f5048bda90412df500e3fd`. **Latest exact Main Production proof:** post-deploy run [#46389184783](https://github.com/yqh-core/dev-tools/actions/runs/46389184783) succeeded on that SHA. Exact build marker, visible hero H1 `Tools for real developer tasks.`, canonical, robots, sitemap, legacy noindex, selected product/tutorial routes and six 1200×630 social cards passed. Main CI #46388600527 and Verify #46388600452 also passed. Homepage visual artifact #15362736464 includes 390×844 mobile and 1440×900 desktop screenshots. Issue #338 is closed.
+
+### Merged code and release facts
+- **PR #346** → `ebba379`: deploy-input classifier, saved locale restore, true 10-second exact Pages polling. Its Main production proof is superseded by the newer successful `279` proof above.
+- **PR #347** → `117eb8c`: API Studio contextual Copy body / Copy headers. Body copies complete formatted content even when search narrows visible text; headers copy full JSON. Clipboard denial has usable fallback. No re-send, no extra Relay call and no response persistence. Exact CI + Verify passed 35/35 Chromium cases, including light/dark, 320/390/1440, keyboard and no-extra-network checks.
+- **PR #342** → `7c2c55b`: `/api-studio/` application shell is `noindex,follow`, excluded from sitemap and has no canonical/hreflang. Historical `legacy/` archive is skipped before current indexed-link redirect checks, avoiding 384 old-link false positives.
+- **PR #349** → `2793762`: post-deploy smoke checks out the classifier-selected deployable SHA, not the docs/control workflow trigger SHA. This prevents smoke imports from a non-deployable documentation commit.
+- **Production proof for #347 is not yet complete.** API Studio run #46389182262 was deliberately skipped by the exact API Studio change detector because the triggering `279` change did not touch product source. A skipped job is not proof. PR #351 changes API Studio product code; after it merges, its exact custom-host smoke is expected to verify both #347 and #351 together.
+
+### Current open PRs and checks
+- **PR #350 — Main privacy settings acceptance**: [PR #350](https://github.com/yqh-core/dev-tools/pull/350), branch `test/consent-responsive-dialog-20261130`, current head `5029da4bbe96862ce7c6de411fc2f2afae693b03`, base `117eb8c`. Exact Verify #46392704371 passed. Full CI #46392704335 was still running grouped E2E checks at this snapshot. Changes are test-only: first-use prompt and native settings dialog at 320/360/390/1440, no overflow, all three actions ≥44px, screenshots, sequential Tab/Shift+Tab order, Escape dismissal and focus restoration. No consent state, GA4 gate, measurement ID or analytics behavior is changed.
+- **PR #351 — API Studio environment entry usability**: [PR #351](https://github.com/yqh-core/dev-tools/pull/351), branch `fix/api-studio-environment-entry-accessibility`, current head `b742a21f55822190bcd5c727d66dd11f2ac764ce`, base `2793762`. Adds a 44px Manage target, visible focus, state-aware accessible label, persistent `aria-controls`/`aria-labelledby` relationship and keyboard Space activation. Keeps existing environment/local-storage semantics unchanged. Exact CI #46393292782, Verify #46393292870 and Cloudflare Pages `apistudio` check were still in progress at this snapshot.
+- **PR #352 — durable handoff/method refresh**: [PR #352](https://github.com/yqh-core/dev-tools/pull/352), current branch `docs/update-handoff-after-release-fixes-20261130`. Earlier CI #46389933346 and Verify #46389933284 passed, but this documentation refresh must rerun against its updated head. Merge only after its latest checks pass.
+- **Issue #340 remains open** until both Main privacy settings and API Studio environment/settings acceptance are complete. PR #350 is Main-only; PR #351 is API Studio-only.
+
+### Exact API Studio mobile-layout diagnosis
+- The first #351 revision kept a 44px Manage target but exposed a 6px vertical overflow in the mobile collection sidebar: the first collection row / expanded data-tools root extended beyond the fixed sidebar boundary. This was not horizontal document overflow.
+- Root cause: increasing the environment bar control height by 16px while leaving 6px top/bottom environment-bar padding consumed too much of the height-bounded mobile tree region. The final #351 patch keeps the 44px control and changes only mobile `.api-envbar` vertical padding from 6px to 3px, releasing 6px for the tree; the tests retain explicit row/root-vs-sidebar bounds. Verify this exact current head; do not relax the row-boundary assertions.
+
+### Product/portfolio strategy
+- Main keeps its five task groups (API, JSON, JWT, Conversion, Network), API Studio as API flagship, API Debugger as quick one-request path, and full `/tools` catalogue. No broad homepage redesign reopening. Improve task-card clarity, real examples and routes when evidence warrants it.
+- API Studio remains an independent developer workbench: collection tree, request editor, environment controls and response inspection. Use contextual actions, keyboard focus, compact mobile reflow, readable status/time/size and actionable error states. Do not chase Postman breadth or cloud sync until secure identity/storage/retention/cost design exists.
+- Shared quality method does not mean shared visual theme. Main stays light/violet and task-first; API Studio retains its independent workbench identity; each other site must have its own competitor benchmark and art direction.
+- DigImg remains blocked by its owner-side Windows Runner security gate. ImageForge/Draw/DigTTSReader HOLD; Fangdai MAINTAIN ONLY; Geek Typing FROZEN; StreamPlay/IP Locator selective; Forge Notes original and tested editorial support. Do not bypass Issue #221 Relay/account/security/cost gates.
+
+### Automation and analytics truth
+- Live automation inventory remains exactly two enabled tasks in America/Chicago. Product Execution latest run `87c53430-1df0-8330-9bf2-bc2b93c7624c` ended in a generic failure/no deliverable. Weekday UX QA latest run `e7fcdae2-5814-8329-9901-01c6c9be6b2f` reviewed Main ETA Calculator #250 only. Weekly SEO Growth Review is absent from the live inventory; do not claim it ran or recreate it by assumption.
+- Low-sample GSC/GA4/AdSense remains monitor-only. Technical route/canonical/robots/sitemap and exact deployment smoke are release engineering gates, not traffic-growth analysis.
+
+### Next execution order
+1. Finish PR #350 exact CI and review screenshots; merge if current-head checks are green.
+2. Finish PR #351 exact CI/Verify/Cloudflare Preview. Inspect 320/360/390/1440 environment-manager screenshots and confirm Manage 44px, focus/Space, no overflow, collection row/root within sidebar. Merge only when the current head passes.
+3. After #351 merge, verify exact `Cloudflare Pages: apistudio` deployment and custom-host Production smoke at `https://apistudio.digdevbox.com`. This is the missing Production proof for #347 plus #351.
+4. Close Issue #340 only after both Main and API Studio are verified.
+5. Merge this refreshed handoff only after docs PR exact CI/Verify pass. Then resume one bounded task at a time from the ten-site matrix.
+
+### Continuation rules
+- Before the next code change, re-read this block, latest Main HEAD, open PR heads and exact workflow runs.
+- Mark each item source-verified, CI-verified, Preview-verified or Production-verified; never treat skipped, unrelated or stale-head runs as proof.
+- One Main product-code WIP at a time; API Studio may run one separate bounded WIP. Do not bypass security/runner/Relay/production gates.
+
+---
 ## AUTHORITATIVE CONTINUATION — 2026-11-30 (post-release-fix reconciliation)
 
 **Current Main source HEAD:** `279376286f4ba3b471f5048bda90412df500e3fd`. This includes the workflow fix that makes production smoke check out the classified deployable SHA. The latest deployable product source under active Production verification is `7c2c55b474e8af3f7699c84cb048be3074b58f02`; do not mark it Production-verified until the exact post-deploy smoke completes.
