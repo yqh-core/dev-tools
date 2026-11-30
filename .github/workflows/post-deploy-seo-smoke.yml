@@ -87,6 +87,10 @@ jobs:
           const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
           // Wait for the Cloudflare Pages check belonging to this exact source commit.
           const targetSha = process.env.TARGET_SHA;
+          // Set only after the live marker is accepted either as the exact target
+          // or via complete target → live → Main ancestry proof. The final homepage
+          // probe must reuse this accepted SHA, not blindly demand the older target.
+          let acceptedProductionBuildSha = targetSha;
           const checksUrl = 'https://api.github.com/repos/' + process.env.GITHUB_REPOSITORY +
             '/commits/' + targetSha + '/check-runs';
           let cloudflareReady = process.env.WAIT_FOR_DEPLOY !== 'true';
@@ -244,6 +248,7 @@ jobs:
                     failures: lineage.matches ? [] : [...inspected.failures, ...lineage.failures],
                   };
                   if (lineage.matches) {
+                    acceptedProductionBuildSha = identity.liveSha;
                     await assertMainIsStillCurrent();
                     assertLiveDeploymentIdentity({
                       expectedSha: identity.liveSha,
@@ -338,6 +343,7 @@ jobs:
                       requireTargetAncestor: true,
                     });
                     if (lineage.matches) {
+                      acceptedProductionBuildSha = homepageBuildSha;
                       await assertMainIsStillCurrent();
                       console.log('PASS: Production serves proven descendant build SHA ' + homepageBuildSha
                         + '; target=' + targetSha + ', current Main=' + currentMainSha
@@ -353,6 +359,7 @@ jobs:
                       ': ' + (check.details_url || 'no details URL'));
                   }
                   if (exactHomepageReady) {
+                    acceptedProductionBuildSha = homepageBuildSha;
                     await assertMainIsStillCurrent();
                     console.log('PASS: production homepage serves exact build SHA ' + homepageBuildSha +
                       ' with expected H1: ' + expectedH1);
@@ -441,7 +448,7 @@ jobs:
               const actualH1 = readHomeHeroTitle(result.body);
               const actualBuildSha = readBuildSha(result.body);
               const exactBuildShaMatches = process.env.EXPECT_EXACT_BUILD_SHA !== 'true'
-                || actualBuildSha === targetSha;
+                || actualBuildSha === acceptedProductionBuildSha;
               if (result.response.ok && result.body.includes(expectedTitle)
                   && /^[a-f0-9]{40}$/i.test(actualBuildSha) && exactBuildShaMatches
                   && actualH1 === expectedH1 && result.body.includes('rel="canonical"')) {
