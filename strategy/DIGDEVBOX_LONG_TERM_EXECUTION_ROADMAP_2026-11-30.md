@@ -1,15 +1,15 @@
 # DigDevBox long-term execution roadmap — 2026-11-30
 
-## Live execution update — API Studio collection tree accessibility (2026-11-30)
+## Live execution update — 2026-11-30 API Studio tree-navigation merge
 
-- **Repository Main:** `yqh-core/dev-tools@45453a854d745564b19e7eb478bef6345519b8ed` (PR #314 docs-only merge).
-- **Deployed product-code baseline:** `67e5f1f6321dba8028b603005ec4d63b13f12f84`. Do not advance this pointer until product code is merged and Production-verified.
-- **Active product WIP:** [PR #316](https://github.com/yqh-core/dev-tools/pull/316), [Issue #315](https://github.com/yqh-core/dev-tools/issues/315), feature head `b04e2e80844897c5842b59fd7e8c5570c3ea63a8`. API Studio standalone Verify [#46339863956](https://github.com/yqh-core/dev-tools/actions/runs/46339863956) SUCCESS; browser acceptance 29/29. Generic exact-head CI [#46339864018](https://github.com/yqh-core/dev-tools/actions/runs/46339864018) had all lint/unit/type/build stages green, with the existing Main tool-page Playwright group still running at last observation. Keep PR open until terminal success.
-- **Scope:** keyboard navigation and semantic accessibility for the current Collection / Folder / Request tree; no visual reskin, schema changes or Relay/Cloudflare changes. This is a targeted workbench quality improvement, not a broad feature-count expansion.
-- **Preview status:** CoderKit branch Preview for this head succeeded at `https://7e50f3d2.coderkit.pages.dev`. Preview is not Production.
-- **Existing decisions preserved:** Main broad homepage redesign is closed; the five task groups, full catalogue and API Studio flagship remain. Main consent/Privacy panel fix #257 and task-led homepage walkthrough #258 are already merged. Ten sites retain their own art direction and visual hierarchy.
-- **Automation reality:** Product Execution latest run failed generically with no deliverable; Weekday Product UX QA covered Main ETA #250 only; Weekly SEO Growth Review is absent from live inventory and its state is unknown. No manual runs or schedule changes were made. Low-sample GSC/AdSense reporting remains monitor-only.
-- **Next order:** finish #316 exact-head CI → merge only on success → verify merge SHA/Production smoke → continue API Studio #303 workflow reliability and professional docs → move to one other ACTIVE site with the same evidence-led method. #221 Relay account spend/capacity and deployment gates remain owner-authorized P0 work; do not weaken them.
+- **Current Main:** `yqh-core/dev-tools@8fc1ec7f643f7349a68400e1f3557dd129cef458`; PR #316 MERGED, Issue #315 CLOSED.
+- **Feature-head gates:** CI #46339864018 SUCCESS and API Studio standalone Verify #46339863956 SUCCESS; product browser suite 29/29. Merge-SHA general CI #46340923720 and Verify #46340923689 were IN PROGRESS at last read. Do not claim the new code is Production-verified until post-merge gates and the `apistudio` custom-host smoke pass.
+- **Previous Production code baseline:** `67e5f1f6321dba8028b603005ec4d63b13f12f84`, pending new merge-SHA production evidence.
+- **Change:** keyboard navigation/accessibility for the existing Collection / Folder / Request tree; no data schema, Relay/Cloudflare settings or visual rebrand. Preview passed on feature head and is not Production.
+- **Memory PR:** [PR #317](https://github.com/yqh-core/dev-tools/pull/317) contains current handoff, control board, roadmap and dated session log updates; re-read its checks and merge state.
+- **Portfolio:** Main broad homepage redesign remains closed; five task groups/full catalogue and API Studio flagship remain. #257 consent fix and #258 task demo already merged. Ten products retain individual art direction.
+- **Automation:** Product Execution latest run failed generically/no deliverable; UX QA covered Main ETA #250 only; Weekly SEO Growth Review absent from live listing with UNKNOWN state. No reruns/schedule changes. GSC/AdSense low-sample monitor-only.
+- **Next:** post-merge CI/Verify and custom-host Production verification → API Studio #303 P2/P3 workflow reliability and concise professional guides → next ACTIVE site one scoped task at a time. #221 Relay spend/capacity and cross-path/multi-IP acceptance remain owner-gated.
 
 ---
 
