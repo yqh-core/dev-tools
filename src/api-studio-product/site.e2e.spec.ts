@@ -1717,6 +1717,54 @@ test('collection tree supports managed keyboard navigation and exposes its hiera
   expect(relayCalls).toEqual([]);
 });
 
+
+test('environment management stays touch-accessible and responsive at narrow widths', async ({ page }, testInfo) => {
+  await page.goto('/app/');
+  const manage = page.getByTestId('manage-environments');
+  await expect(manage).toBeVisible();
+  await expect(manage).toHaveAttribute('aria-controls', 'api-env-manager');
+  await expect(manage).toHaveAttribute('aria-label', 'Manage environments and variables');
+
+  for (const viewport of [
+    { name: '320', width: 320 },
+    { name: '360', width: 360 },
+    { name: '390', width: 390 },
+    { name: '1440', width: 1440 },
+  ] as const) {
+    await page.setViewportSize({ width: viewport.width, height: 844 });
+    const buttonBounds = await manage.boundingBox();
+    expect(buttonBounds?.height).toBeGreaterThanOrEqual(44);
+    const before = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: document.documentElement.clientWidth,
+    }));
+    expect(before.documentWidth).toBeLessThanOrEqual(before.viewportWidth);
+
+    await manage.focus();
+    await expect(manage).toBeFocused();
+    await page.keyboard.press('Space');
+    const panel = page.getByTestId('env-manager');
+    await expect(panel).toBeVisible();
+    await expect(panel).toContainText('Environments & variables');
+    await expect(manage).toHaveAttribute('aria-expanded', 'true');
+    const panelBounds = await panel.boundingBox();
+    expect(panelBounds?.width).toBeGreaterThan(0);
+    const after = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: document.documentElement.clientWidth,
+    }));
+    expect(after.documentWidth).toBeLessThanOrEqual(after.viewportWidth);
+    await page.screenshot({
+      path: testInfo.outputPath(`environment-manager-${viewport.name}.png`),
+      fullPage: true,
+    });
+
+    await manage.click();
+    await expect(panel).toBeHidden();
+    await expect(manage).toHaveAttribute('aria-expanded', 'false');
+  }
+});
+
 test('response copy actions copy the complete body and headers without sending another request', async ({ page }, testInfo) => {
   let relayAttempts = 0;
   const responseHeaders = {
