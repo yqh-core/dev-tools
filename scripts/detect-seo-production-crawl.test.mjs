@@ -59,7 +59,7 @@ describe('SEO production crawl change classification', () => {
       source: { conclusion: 'success', head_branch: 'main' },
       changedFiles: [
         'scripts/build-seo.mjs',
-        'scripts/build-api-studio.mjs',
+        'scripts/build-main-or-api-studio.mjs',
         'scripts/lib/build-marker.mjs',
       ],
     });
@@ -112,7 +112,8 @@ describe('SEO production crawl change classification', () => {
   it('keeps explicit production file boundaries rather than treating every Markdown file as a deployment', () => {
     expect(isDeployableSiteFile('src/pages/Home.page.vue')).toBe(true);
     expect(isDeployableSiteFile('locales/zh.yml')).toBe(true);
-    expect(isDeployableSiteFile('product-api-studio/docs/first-request/index.html')).toBe(true);
+    expect(isDeployableSiteFile('product-api-studio/docs/first-request/index.html')).toBe(false);
+    expect(isDeployableSiteFile('src/api-studio-product/entry.ts')).toBe(false);
     expect(isDeployableSiteFile('strategy/README.md')).toBe(false);
     expect(isDeployableSiteFile('ops/runbook.md')).toBe(false);
     expect(isDeployableSiteFile('DEVELOPER_HANDOFF.md')).toBe(false);
