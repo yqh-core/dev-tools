@@ -5125,13 +5125,12 @@ function onMenuSelect(key: string, node: TreeNode) {
   }
 }
 @media (max-width: 420px) {
-  /* Keep the selector and 44px action on the first row; move the count below.
-     This prevents the larger accessible target from colliding with the count. */
+  /* Keep all environment controls on one compact row so the 44px target
+     does not steal vertical space from the fixed-height collection sidebar. */
   .api-envbar {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
     column-gap: 6px;
-    row-gap: 3px;
     align-items: center;
   }
 
@@ -5152,10 +5151,9 @@ function onMenuSelect(key: string, node: TreeNode) {
   }
 
   .api-envbar-count {
-    grid-column: 2 / 4;
-    grid-row: 2;
+    grid-column: 4;
+    grid-row: 1;
     justify-self: end;
-    line-height: 1.25;
   }
 }
 
