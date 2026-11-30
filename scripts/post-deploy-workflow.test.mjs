@@ -84,3 +84,11 @@ it('confirms the live marker after the target Pages check instead of accepting c
   expect(liveProbe).toBeGreaterThan(pagesSuccess);
   expect(productionJob.slice(pagesSuccess, liveProbe)).not.toContain('return { done: true');
 });
+
+
+it('does not let a failed exact Pages check pass through the exact-marker path', () => {
+  const failedCheckGate = productionJob.indexOf("if (check?.status === 'completed' && check.conclusion !== 'success')");
+  const exactMarkerAcceptance = productionJob.indexOf("if (exactHomepageReady)");
+  expect(failedCheckGate).toBeGreaterThan(-1);
+  expect(exactMarkerAcceptance).toBeGreaterThan(failedCheckGate);
+});
