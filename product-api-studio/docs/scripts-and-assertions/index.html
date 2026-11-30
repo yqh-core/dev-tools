@@ -1,3 +1,43 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f8fc" /><meta name="description" content="Validate API responses with assertions and scripts, then review collection run results in API Studio."><title>Scripts and assertions — API Studio</title><link rel="icon" href="/api-studio-mark.svg"><link rel="stylesheet" href="../../../src/api-studio-product/site.css"></head>
-<body class="docs-page"><main class="docs-article"><a class="docs-brand" href="/">API Studio <span>by DigDevBox</span></a><p class="eyebrow">GUIDE 03 · VALIDATE A RESPONSE</p><h1>Turn a response into a test</h1><p class="docs-intro">A request tells you what came back. An assertion tells you whether it was what you expected.</p><ol class="guide-steps"><li><h2>Add an assertion</h2><p>Open a request and choose <strong>+ Add assertion</strong>. Start with a status-code check, then add a JSON field, response-header or response-time check where it matters.</p></li><li><h2>Choose a clear expectation</h2><p>Set the target, operator and expected value. Keep assertions focused on stable parts of the API contract rather than volatile fields.</p></li><li><h2>Add scripts only when useful</h2><p>Pre-request scripts run before a request; response-test scripts run after it. Collection and folder scripts are inherited by their descendant requests. The visible chain shows which levels contribute.</p></li><li><h2>Run and review</h2><p>Use <strong>Run</strong> on the collection. Expand a request row to see its result and test outcomes. A cancelled run prevents later requests from being scheduled; the in-flight request may still finish or time out.</p></li></ol><p class="guide-note">The scripting API is a documented subset. Unsupported APIs fail explicitly; do not assume full Postman sandbox compatibility.</p><a class="docs-back" href="/docs/">← All guides</a></main></body></html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f8fc" /><meta name="description" content="Build API response checks with assertions and supported scripts, then understand collection run results and script limits in API Studio."><title>Scripts and assertions — API Studio</title><link rel="icon" href="/api-studio-mark.svg"><link rel="stylesheet" href="../../../src/api-studio-product/site.css"></head>
+<body class="docs-page"><main class="docs-article"><a class="docs-brand" href="/">API Studio <span>by DigDevBox</span></a><p class="eyebrow">GUIDE 03 · VALIDATE A RESPONSE</p><h1>Turn a response into a test</h1><p class="docs-intro">A request tells you what came back. An assertion tells you whether the response matches the parts of your API contract that matter.</p>
+
+<h2>Start with a built-in assertion</h2>
+<p>Open a request in the <a href="/app/">workspace</a> and select <strong>+ Add assertion</strong>. Choose a target such as the response status, a JSON field, a response header or elapsed time. Then choose the operator and expected value. Built-in assertions are a good starting point: they keep common checks visible and do not require JavaScript.</p>
+<p>Prefer stable contract details. A required field or status code is usually a better check than a timestamp, a generated identifier or a value that changes on every run.</p>
+
+<h2>Use a response-test script when a check needs logic</h2>
+<p>Open the request's Scripts area and add a response-test script. The script runs after the request has produced a response. Use <code>pm.test</code> to give each check a clear name and <code>pm.expect</code> to compare the actual response with the expectation.</p>
+<pre><code>pm.test("returns HTTP 200", () => {
+  pm.expect(pm.response.code).to.equal(200);
+});
+
+pm.test("includes a user id", () => {
+  const body = pm.response.json();
+  pm.expect(body).to.have.property("id");
+});</code></pre>
+<p>In this example, the first result checks the HTTP status. The second parses a JSON response and checks that it contains an <code>id</code> property. If the response is not valid JSON, the test fails with an error rather than silently passing.</p>
+
+<h2>Run logic before the request</h2>
+<p>A pre-request script runs before the request is sent. Use it for small, repeatable request preparation, such as adding a correlation header for this send:</p>
+<pre><code>pm.variables.set("correlationId", "demo-001");
+
+pm.request.headers.upsert({
+  key: "X-Correlation-ID",
+  value: pm.variables.get("correlationId")
+});</code></pre>
+<p><code>pm.variables.set</code> writes to the current run's local variable scope; it does not change the selected environment. Use the Environment manager when you need a value saved for later requests. The request-header mutation applies to this send and does not rewrite the saved request.</p>
+
+<h2>Understand script order and scope</h2>
+<p>Pre-request scripts run before the request; response-test scripts run after it. Collection and folder scripts are inherited by their descendant requests. The script chain shown for the selected request tells you which levels contribute and in what order. Keep shared setup at the collection or folder level, and keep checks that only apply to one endpoint with that request.</p>
+<p><code>pm.response</code> is <code>null</code> while a pre-request script is running because the request has not returned yet. Read response status, headers and body in a response-test script, not during request preparation.</p>
+
+<h2>Run a collection and read the result</h2>
+<p>Select <strong>Run</strong> on a collection. The runner follows the visible request order and reports each request separately. Expand a request row to inspect its response, script tests and errors. A failed assertion marks that request as failed and appears in the run summary; a script error or timeout is not reported as a passing test.</p>
+<p>Cancel prevents later requests from being scheduled. A request or script already in progress may still finish or time out. Review the current row before deciding whether to run the collection again.</p>
+
+<h2>Know the compatibility limits</h2>
+<p>API Studio implements a documented subset of the Postman-style scripting API, not the complete Postman sandbox. Common <code>pm.test</code> checks and a supported set of <code>pm.expect</code> matchers are available. Unsupported APIs fail explicitly. For example, <code>pm.execution.setNextRequest</code> and cookie-jar APIs are not supported; do not rely on them to control collection flow.</p>
+<p>Before adapting a script from another client, check the <a href="/docs/authorization/">authorization guide</a> and confirm that every API it uses is in the supported subset. The script environment is bounded, but it is not a complete security boundary for malicious code. Run scripts only when you trust their source.</p>
+<p class="guide-note">Scripts do not send a request just because you open or edit them. The request is sent only through an explicit <strong>Send</strong> or <strong>Run</strong> action. See the <a href="/docs/privacy/">data and privacy guide</a> for browser storage, relay and credential-handling limits.</p>
+<a class="docs-back" href="/docs/">← All guides</a></main></body></html>
