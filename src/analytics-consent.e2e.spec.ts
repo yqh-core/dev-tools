@@ -121,7 +121,7 @@ test.describe('DigDevBox Main consent and privacy settings', () => {
       { name: '1440', width: 1440 },
     ] as const) {
       await page.setViewportSize({ width: viewport.width, height: 844 });
-      const geometry = await dialog.evaluate(element => {
+      const geometry = await dialog.evaluate((element) => {
         const rect = element.getBoundingClientRect();
         const buttons = Array.from(element.querySelectorAll('button'));
         return {
