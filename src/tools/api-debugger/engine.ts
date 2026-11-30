@@ -355,7 +355,6 @@ export function buildProxyPayload(
   return { payload: { url, method: req.method, headers, body: b.text }, missing };
 }
 
-
 /**
  * Inspect local request setup without performing transport or retaining the
  * resolved proxy payload. Only non-secret reason codes and missing variable
