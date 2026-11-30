@@ -85,7 +85,7 @@ test.describe('DigDevBox Main consent and privacy settings', () => {
     }
   });
 
-  test('Reject leaves tools usable; preferences can be reopened, accepted and revoked', async ({ page }) => {
+  test('Reject leaves tools usable; preferences can be reopened, accepted and revoked', async ({ page }, testInfo) => {
     const analyticsRequests: string[] = [];
     page.on('request', (request) => {
       if (/googletagmanager\.com|google-analytics\.com/i.test(request.url())) {
