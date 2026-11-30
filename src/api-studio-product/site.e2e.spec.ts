@@ -799,8 +799,8 @@ test('workspace settings keep appearance and privacy guidance accessible from mo
     await expect(panel).toBeVisible();
     const panelBounds = await panel.boundingBox();
     expect(panelBounds).not.toBeNull();
-    expect(panelBounds!.left).toBeGreaterThanOrEqual(0);
-    expect(panelBounds!.right).toBeLessThanOrEqual(viewport.width + 1);
+    expect(panelBounds!.x).toBeGreaterThanOrEqual(0);
+    expect(panelBounds!.x + panelBounds!.width).toBeLessThanOrEqual(viewport.width + 1);
 
     const light = page.getByTestId('theme-light');
     const dark = page.getByTestId('theme-dark');
