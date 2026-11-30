@@ -1,7 +1,8 @@
 # DigDevBox long-term execution roadmap — 2026-11-30
 
 **Owner direction:** build a portfolio of task-focused, dependable products with a deliberate discovery surface, not ten simultaneous redesigns.  
-**Source-of-truth code baseline:** `yqh-core/dev-tools@67e5f1f6321dba8028b603005ec4d63b13f12f84` (API Studio request-history privacy, Main sidebar violet-header alignment, Main production-gate repair, and API Studio custom-host smoke workflow merged 2026-11-30; first production custom-host smoke #46332596012 passed 15/15 and Issue #308 is closed)  
+**Source-of-truth product/code baseline:** `yqh-core/dev-tools@67e5f1f6321dba8028b603005ec4d63b13f12f84` (latest site code and production checks; API Studio custom-host smoke #46332596012 passed 15/15 and Issue #308 is closed).  
+**Current repository main SHA:** `yqh-core/dev-tools@748316475dfd1debef05a29cc6dcda3c002209d8` (documentation-only PR #310 merge; no app/site code changed after the product baseline).  
 **Current control board:** [strategy/DIGDEVBOX_EXECUTION_CONTROL_BOARD.md](DIGDEVBOX_EXECUTION_CONTROL_BOARD.md)  
 **API Studio 90-day execution issue:** [dev-tools #303](https://github.com/yqh-core/dev-tools/issues/303)  
 **Latest portfolio reconciliation:** [2026-11-30 run record](../ops/engineering-sessions/2026-11-30-long-term-roadmap-and-automation-audit.md)
