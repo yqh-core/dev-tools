@@ -36,7 +36,7 @@ export function isCrawlControlFile(filename) {
 }
 
 export function isDeployableSiteFile(filename) {
-  const path = String(filename ?? '').replaceAll('\\\\', '/').replace(/^\\.\\//, '');
+  const path = String(filename ?? '');
   return !NON_DEPLOYABLE_PREFIXES.some(prefix => path.startsWith(prefix))
     && !NON_DEPLOYABLE_FILES.has(path);
 }
