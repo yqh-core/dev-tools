@@ -1,3 +1,29 @@
+## AUTHORITATIVE CONTINUATION — 2026-11-30 (current release and UX work)
+
+### Live state
+- Main HEAD `279376286f4ba3b471f5048bda90412df500e3fd`. Last Main Production-proven source is `ebba379`; current product source `7c2c55b` waits on post-deploy smoke #46388535376. Issue #338 remains closed from the successful exact `ebba` production marker/H1/visual proof.
+- API Studio response copy PR #347 merged (`117eb`), 35/35 Chromium Verify + CI pass; exact standalone host Production smoke #46387500136 still pending exact deployment.
+- PR #342 merged (`7c2c55b`), app shell noindex and archive redirect audit scope fix; PR #349 merged (`2793762`), production smoke checks out classifier-selected deploy SHA.
+- PR #350 tests Main privacy dialog and prompt at 320/360/390/1440, Verify passed, full CI still running. PR #351 raises API Studio Manage to 44px and adds accessible panel linkage; corrected lint and current exact CI/Verify were running.
+
+### Immediate delivery sequence
+1. Finish exact Main and API Studio Production smoke after the current deployable commits; record whether smoke ran or was skipped.
+2. Merge PR #350 only after full CI passes and screenshots demonstrate correct consent prompt/dialog geometry at 320/360/390/1440. Consent state, Reject behavior and analytics gating are unchanged.
+3. Merge PR #351 only after full CI, standalone API Studio Verify, Cloudflare Preview and responsive screenshots pass. Keep environment store, secret scope and persistence unchanged.
+4. Close Issue #340 only after both sides are verified; the settings audit is not complete when only the consent prompt looks good.
+5. Continue the ten-product sequence; prioritize high-use user workflows, homepage task navigation, tool ergonomics and short professional instructions over low-sample SEO/AdSense statistics.
+
+### Competitor patterns
+- Abacus AI Bot: task-question hero, concrete action choices, sample prompts and running/completed work preview -> apply task-first entry and demonstrable tool result, not its exact skin.
+- GitHub Primer: foundation system (color/type) + components + workflow UI patterns/accessibility -> shared quality standards, distinct site art direction.
+- JetBrains IntelliJ: docked/named tool windows, editor/sidebar/status zones, contextual controls and compact mode -> improve collection tree/editor/environment hierarchy and scale down responsibly on mobile.
+- Postman: rich response body/headers/cookies/status/size/time/test results and search/filter/refresh workflows -> prioritize diagnosis and reuse actions.
+- Hoppscotch: explicit response copy/download, header visibility, raw/preview formats -> contextual result controls before breadth parity.
+
+### Automation and measurement
+Live automation inventory remains Product Execution + Weekday UX QA only, both enabled (America/Chicago). Product Execution latest run failed generically with no deliverable; Weekday UX QA last run covered ETA #250 only. Weekly SEO Growth Review absent. Low-sample GSC/GA4/AdSense monitor-only; technical SEO is release validation only.
+
+---
 ## AUTHORITATIVE CONTINUATION — 2026-11-30 (current Main and API Studio work)
 
 **Main source HEAD:** `97fa9bba205385d7d0fd90cc1b0d0786106df5b6`. **Last fully recorded Main Production-verified product-code SHA:** `8ac81527a9de87f6de8d5e4c87ce3604445019c8`; newer source is not Production-verified until exact release marker + H1 + browser smoke pass.
