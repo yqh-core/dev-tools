@@ -116,6 +116,12 @@ if (!fs.existsSync(redirectsPath)) {
   throw new Error('[internal redirect links] dist/_redirects is missing; cannot verify direct internal destinations');
 }
 const exactRedirectRules = parseExactRedirectRules(fs.readFileSync(redirectsPath, 'utf8'));
+const redirectRuleFixture = parseExactRedirectRules(
+  '/legacy/old-page/ /current-page/ 301\n/wildcard/* /new/:splat 301',
+);
+if (redirectRuleFixture.get('/legacy/old-page/')?.target !== '/current-page/' || redirectRuleFixture.has('/wildcard/*')) {
+  throw new Error('[internal redirect links] exact redirect parser self-test failed');
+}
 const redirectLinkFailures = [];
 let internalLinksScannedForRedirects = 0;
 
@@ -126,7 +132,12 @@ function walk(dir) {
     else if (entry.isFile() && entry.name.endsWith('.html')) {
       const relativeFile = path.relative(root, full).split(path.sep).join('/');
       const html = fs.readFileSync(full, 'utf8');
-      // Check every page, including noindex legacy pages: their links can still send crawlers
+      const servedPath = relativeFile.endsWith('index.html')
+        ? '/' + relativeFile.slice(0, -'index.html'.length)
+        : '/' + relativeFile;
+      // A redirect-source HTML file is never served; its _redirects rule takes precedence.
+      if (exactRedirectRules.has(servedPath)) continue;
+      // Check every served page, including noindex legacy pages: their links can still send crawlers
       // through a redirect before they reach a current canonical destination.
       for (const match of html.matchAll(/\bhref\s*=\s*(["'])(.*?)\1/gi)) {
         const raw = match[2].trim();
