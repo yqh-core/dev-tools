@@ -46,4 +46,5 @@ it('fails fast if Main advances after classification, including during either po
   expect(productionJob).toContain('async function assertMainIsStillCurrent()');
   expect(productionJob).toContain('await assertMainIsStillCurrent();');
   expect(productionJob).toContain('Main advanced after release classification');
+  expect(productionJob).toContain("error?.message?.startsWith('Main advanced after release classification')");
 });
