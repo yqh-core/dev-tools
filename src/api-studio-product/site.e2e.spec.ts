@@ -1717,6 +1717,122 @@ test('collection tree supports managed keyboard navigation and exposes its hiera
   expect(relayCalls).toEqual([]);
 });
 
+test('environment management stays touch-accessible and responsive at narrow widths', async ({ page }, testInfo) => {
+  await page.goto('/app/');
+  const manage = page.getByTestId('manage-environments');
+  await expect(manage).toBeVisible();
+  await expect(manage).toHaveAttribute('aria-controls', 'api-env-manager');
+  await expect(manage).toHaveAttribute('aria-label', 'Manage environments and variables');
+  const envBar = page.getByTestId('env-bar');
+
+  const assertEnvironmentBarDoesNotOverlap = async () => {
+    const geometry = await envBar.evaluate((bar) => {
+      const selectors = [
+        '.api-envbar-label',
+        '.api-env-select-wrap',
+        '.api-env-manage-toggle',
+        '.api-envbar-count',
+      ];
+      const items = selectors.map((selector) => {
+        const element = bar.querySelector(selector);
+        if (!element) {
+          throw new Error(`Missing environment bar element: ${selector}`);
+        }
+        const rect = element.getBoundingClientRect();
+        return {
+          selector,
+          left: rect.left,
+          right: rect.right,
+          top: rect.top,
+          bottom: rect.bottom,
+          width: rect.width,
+          height: rect.height,
+        };
+      });
+      const overlaps = [];
+      for (let left = 0; left < items.length; left += 1) {
+        for (let right = left + 1; right < items.length; right += 1) {
+          const a = items[left];
+          const b = items[right];
+          if (a.width > 0 && b.width > 0 && a.height > 0 && b.height > 0
+            && a.left < b.right && a.right > b.left
+            && a.top < b.bottom && a.bottom > b.top) {
+            overlaps.push(`${a.selector} ↔ ${b.selector}`);
+          }
+        }
+      }
+      const barRect = bar.getBoundingClientRect();
+      const outside = items
+        .filter(item => item.width > 0 && item.height > 0)
+        .filter(item => item.left < barRect.left - 1 || item.right > barRect.right + 1)
+        .map(item => item.selector);
+      return { overlaps, outside };
+    });
+    expect(geometry.overlaps, 'Environment selector, action and count must not overlap').toEqual([]);
+    expect(geometry.outside, 'Environment bar controls must stay within the sidebar').toEqual([]);
+  };
+
+  for (const viewport of [
+    { name: '320', width: 320 },
+    { name: '360', width: 360 },
+    { name: '390', width: 390 },
+    { name: '1440', width: 1440 },
+  ] as const) {
+    await page.setViewportSize({ width: viewport.width, height: 844 });
+    const buttonBounds = await manage.boundingBox();
+    expect(buttonBounds?.height).toBeGreaterThanOrEqual(44);
+    await assertEnvironmentBarDoesNotOverlap();
+    const before = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: document.documentElement.clientWidth,
+    }));
+    expect(before.documentWidth).toBeLessThanOrEqual(before.viewportWidth);
+
+    await manage.focus();
+    await expect(manage).toBeFocused();
+    await page.keyboard.press('Space');
+    const panel = page.getByTestId('env-manager');
+    await expect(panel).toBeVisible();
+    await expect(panel).toContainText('Environments & variables');
+    await expect(manage).toHaveAttribute('aria-expanded', 'true');
+    await assertEnvironmentBarDoesNotOverlap();
+    const helperTexts = panel.locator('.api-env-manager-section-title .api-field-hint');
+    await expect(helperTexts).toHaveCount(2);
+    for (let index = 0; index < 2; index += 1) {
+      const helper = helperTexts.nth(index);
+      await expect(helper).toBeVisible();
+      const helperGeometry = await helper.evaluate((element) => {
+        const rect = element.getBoundingClientRect();
+        return {
+          right: rect.right,
+          parentRight: element.parentElement?.getBoundingClientRect().right ?? rect.right,
+          scrollWidth: element.scrollWidth,
+          clientWidth: element.clientWidth,
+          whiteSpace: getComputedStyle(element).whiteSpace,
+        };
+      });
+      expect(helperGeometry.whiteSpace).toBe('normal');
+      expect(helperGeometry.scrollWidth).toBeLessThanOrEqual(helperGeometry.clientWidth + 1);
+      expect(helperGeometry.right).toBeLessThanOrEqual(helperGeometry.parentRight + 1);
+    }
+    const panelBounds = await panel.boundingBox();
+    expect(panelBounds?.width).toBeGreaterThan(0);
+    const after = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: document.documentElement.clientWidth,
+    }));
+    expect(after.documentWidth).toBeLessThanOrEqual(after.viewportWidth);
+    await page.screenshot({
+      path: testInfo.outputPath(`environment-manager-${viewport.name}.png`),
+      fullPage: true,
+    });
+
+    await manage.click();
+    await expect(panel).toBeHidden();
+    await expect(manage).toHaveAttribute('aria-expanded', 'false');
+  }
+});
+
 test('response copy actions copy the complete body and headers without sending another request', async ({ page }, testInfo) => {
   let relayAttempts = 0;
   const responseHeaders = {

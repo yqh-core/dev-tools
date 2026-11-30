@@ -2342,6 +2342,8 @@ function onMenuSelect(key: string, node: TreeNode) {
           type="button"
           data-test-id="manage-environments"
           :aria-expanded="envManagerOpen"
+          aria-controls="api-env-manager"
+          :aria-label="envManagerOpen ? 'Close environment manager' : 'Manage environments and variables'"
           @click="envManagerOpen = !envManagerOpen"
         >
           {{ envManagerOpen ? 'Close' : 'Manage' }}
@@ -2491,10 +2493,16 @@ function onMenuSelect(key: string, node: TreeNode) {
         {{ banner }}
       </div>
 
-      <section v-if="envManagerOpen" class="api-env-manager" aria-label="Manage environments and variables" data-test-id="env-manager">
+      <section
+        v-show="envManagerOpen"
+        id="api-env-manager"
+        class="api-env-manager"
+        aria-labelledby="api-env-manager-title"
+        data-test-id="env-manager"
+      >
         <div class="api-env-manager-heading">
           <div>
-            <h2>Environments &amp; variables</h2>
+            <h2 id="api-env-manager-title">Environments &amp; variables</h2>
             <p>Keep request values organized by where they belong.</p>
           </div>
           <button class="api-mini-action" type="button" data-test-id="close-env-manager" @click="envManagerOpen = false">Close</button>
@@ -4780,7 +4788,7 @@ function onMenuSelect(key: string, node: TreeNode) {
 
 .api-env-manage-toggle {
   flex: 0 0 auto;
-  min-height: 28px;
+  min-height: 44px;
   padding: 0 9px;
   border: 1px solid var(--api-primary-line);
   border-radius: var(--api-radius-sm);
@@ -4789,6 +4797,16 @@ function onMenuSelect(key: string, node: TreeNode) {
   font-size: var(--api-fs-xs);
   font-weight: 600;
   cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.api-env-manage-toggle:hover {
+  border-color: var(--api-primary);
+  background: var(--api-primary-soft);
+  color: var(--api-primary);
+}
+.api-env-manage-toggle:focus-visible {
+  outline: 2px solid var(--api-primary);
+  outline-offset: 2px;
 }
 .api-env-manager {
   display: grid;
@@ -4959,6 +4977,12 @@ function onMenuSelect(key: string, node: TreeNode) {
   .api-env-manager-actions {
     grid-template-columns: minmax(0, 1fr) auto;
   }
+  .api-env-manager-section-title .api-field-hint {
+    flex: 1 1 100%;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
   .api-env-variable-row {
     grid-template-columns: minmax(0, 1fr) auto;
   }
@@ -5084,7 +5108,7 @@ function onMenuSelect(key: string, node: TreeNode) {
 
   .api-envbar {
     gap: 5px;
-    padding: 6px 8px;
+    padding: 3px 8px;
   }
 
   .api-editor {
@@ -5100,6 +5124,39 @@ function onMenuSelect(key: string, node: TreeNode) {
     min-width: 0;
   }
 }
+@media (max-width: 420px) {
+  /* Keep all environment controls on one compact row so the 44px target
+     does not steal vertical space from the fixed-height collection sidebar. */
+  .api-envbar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    column-gap: 6px;
+    align-items: center;
+  }
+
+  .api-envbar-label {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .api-env-select-wrap {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .api-env-manage-toggle {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .api-envbar-count {
+    grid-column: 4;
+    grid-row: 1;
+    justify-self: end;
+  }
+}
+
 @media (max-width: 360px) {
   .api-editor-empty {
     padding: 8px 2px;
