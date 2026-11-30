@@ -1,3 +1,13 @@
+## MAIN MERGE UPDATE — 2026-12-01 (Asia/Tokyo)
+
+- API Studio readiness PR [#366](https://github.com/yqh-core/dev-tools/pull/366) merged at **`d4d5a7c4742a6091e275affcee0f9d2a81f49`**. Exact pre-merge head `7d5a4450b8b6a21f227af634ac566ed2b372c66c` passed CI [#46467062155](https://github.com/yqh-core/dev-tools/actions/runs/46467062155) 28/28, Verify [#46467062181](https://github.com/yqh-core/dev-tools/actions/runs/46467062181) 19/19, and both Cloudflare Pages `coderkit` + `apistudio` Previews.
+- Main merge-SHA `d4d5a7c` CI [#46468778695](https://github.com/yqh-core/dev-tools/actions/runs/46468778695) and Verify [#46468778729](https://github.com/yqh-core/dev-tools/actions/runs/46468778729) were IN_PROGRESS at the latest poll. Cloudflare Pages `apistudio` production deployment check was IN_PROGRESS. The fresh custom-host API Studio Production smoke had not yet surfaced; do not close Issue #363 before it passes.
+- The SEO production crawl audit [#46468776965](https://github.com/yqh-core/dev-tools/actions/runs/46468776965) for the merge SHA completed overall SUCCESS, but `Crawl`, `wait-for-deploy` and final quality gate were all explicitly SKIPPED by the detector. This is **not** a new nine-site crawl. The latest actual full 9/9 crawl remains #46446667609; the current code changes are product UI, not an SEO crawl deliverable.
+- Issue #356 remains CLOSED from the successful Main Post-deploy workflow #46462441616; it is not reopened by this API Studio merge. Issue #363 remains OPEN until the exact independent `apistudio.digdevbox.com` Production smoke for the merged source passes.
+- The feature adds local-only request readiness badges and unique affected-request counts to folders/root; selected request uses live draft, other requests saved tree, selected environment. Unit + API Studio browser tests passed exact PR head; tests include zero relay calls, payload/credential-safe output, variable add/remove, nested/collapsed count aggregation, accessibility and responsive widths.
+
+---
+
 # 2026-12-01 execution memory: post-deploy smoke, API Studio P2 and automation audit
 
 **Repository Main at audit:** `de9192139414ace780c25bdaecb4e47c69ede7a4`  
