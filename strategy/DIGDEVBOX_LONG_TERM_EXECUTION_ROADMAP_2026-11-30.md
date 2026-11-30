@@ -1,66 +1,52 @@
 ## CURRENT AUTHORITATIVE HANDOFF — 2026-12-01 (Asia/Tokyo)
 
-This status block supersedes all older status snapshots below. Repository `main` at the time of this update is **`de9192139414ace780c25bdaecb4e47c69ede7a4`**.
+This status block supersedes all older snapshots below. Current Main is **`7b9483141a65d47392f76a27a578f18ba4b0e70b`**.
 
-### Release truth: API Studio and Main
+### Release state and Main post-deploy acceptance
 
-- PR [#358](https://github.com/yqh-core/dev-tools/pull/358) merged the page-level accessible H1 inside the existing single `main` landmark. API Studio app code at `13536d0` was verified on its independent Production host by [smoke #46446667611](https://github.com/yqh-core/dev-tools/actions/runs/46446667611) (5/5). It checked seven public routes, privacy, `/app/` noindex, empty-on-open/no-auto-send, and 320/390/1440 responsive behavior. This remains the latest exact product-code Production smoke; later workflow-only changes did not alter API Studio app source and the subsequent API Studio smoke job was SKIPPED.
-- PR [#359](https://github.com/yqh-core/dev-tools/pull/359) merged portfolio memory/handoff; PR [#360](https://github.com/yqh-core/dev-tools/pull/360) merged lineage-aware Production identity; PR [#362](https://github.com/yqh-core/dev-tools/pull/362) merged the separation of the current-Main smoke harness checkout from the classified deployable production marker SHA.
-- On current Main `de91921`, CI [#46456837484](https://github.com/yqh-core/dev-tools/actions/runs/46456837484) and Verify [#46456837489](https://github.com/yqh-core/dev-tools/actions/runs/46456837489) completed SUCCESS; Cloudflare Pages `coderkit` and `apistudio` checks completed SUCCESS. These are build/Verify/deploy facts, not proof that the Main post-deploy crawler finished.
-- Main Post-deploy run [#46457517906 / run 831](https://github.com/yqh-core/dev-tools/actions/runs/46457517906) FAILED in the final homepage acceptance loop. This was **not a Main availability outage**: the first identity stage proved live SHA `de91921` is an ancestry-safe descendant of deployable target `13536d0`, the exact Cloudflare Pages check for the live SHA succeeded, the homepage returned HTTP 200 with expected H1, and the archive + three legacy routes passed `noindex,follow`. The second homepage loop then incorrectly compared the live marker against the older `TARGET_SHA=13536d0` instead of the exact live SHA already accepted by the first stage. Twenty polls therefore timed out before the remaining crawler-facing assertions.
-- Correction [PR #364](https://github.com/yqh-core/dev-tools/pull/364), head `08e1660f2a879f9357a9571a428fdc62d7a3616d`, carries forward only the exact SHA accepted by the first exact-target or full ancestry + Pages-check proof and reuses it for the final homepage poll. It does not accept arbitrary newer markers; H1, final URL, canonical, exact Pages identity and current-Main revalidation remain.
-- PR #364 Verify [#46458859169](https://github.com/yqh-core/dev-tools/actions/runs/46458859169) completed SUCCESS (19/19). CI [#46458859503](https://github.com/yqh-core/dev-tools/actions/runs/46458859503) had passed lint, Relay lint/bundle, unit tests, typecheck, build, Noto font install and Chromium install; the broad Chromium E2E step remained IN_PROGRESS with no reported failure. GitHub's run/step updated timestamp remained `2026-11-30T16:10:52Z` over repeated polls; Cloudflare Pages `apistudio` Preview also remained IN_PROGRESS, with no terminal result surfaced. Treat both as **PENDING/UNKNOWN**, not PASS. Do not merge PR #364 until its latest-head CI and the required Preview are terminal-success (or a specific failed step is diagnosed and corrected).
-- Issue [#356](https://github.com/yqh-core/dev-tools/issues/356) stays OPEN. Close only after #364 is green/merged, merge-SHA Main CI/Verify succeed, and a fresh exact-Main Post-deploy smoke completes all crawler-facing assertions (canonical host/redirect variants, robots, sitemap, legacy noindex, required tool/guide/product links and final gate). A skipped workflow or Pages check is not a smoke pass.
+- PRs #358 (API Studio workspace H1), #359 (portfolio memory), #360 (deploy identity lineage), #362 (smoke harness uses current Main helper checkout), and [#364](https://github.com/yqh-core/dev-tools/pull/364) (reuse the exact proven live Production marker) are merged. PR #364 merged at Main `7b94831`.
+- PR #364 exact-head CI [#46458859503](https://github.com/yqh-core/dev-tools/actions/runs/46458859503) completed SUCCESS, including full Chromium E2E. Exact-head Verify [#46458859169](https://github.com/yqh-core/dev-tools/actions/runs/46458859169) completed SUCCESS (19/19). Cloudflare Pages `coderkit` Preview succeeded for exact head `08e1660`. The separate automatic `apistudio` branch check was still IN_PROGRESS at merge; this PR changed only Main post-deploy workflow/contract-test files, not API Studio app source. Its independent product build was covered by Verify. Do not call that pending branch check an API Studio Production failure or pass.
+- Main merge-SHA CI [#46461677999](https://github.com/yqh-core/dev-tools/actions/runs/46461677999) and Verify [#46461678056](https://github.com/yqh-core/dev-tools/actions/runs/46461678056) are running for exact SHA `7b94831`. At the last poll, CI had passed lint, Relay lint/bundle, unit tests and typecheck and was at Main build; Verify had passed example audit + SEO gate self-check and was at typecheck/build. No failed steps were observed. Both were still IN_PROGRESS. Keep this pending until terminal status.
+- A new Main Post-deploy SEO smoke for `7b94831` had **not yet appeared** at the last poll; it is triggered after successful Main Verify. Do not infer smoke success from PR merge, Main Verify, Pages checks, or the previous production marker.
+- The preceding [smoke #831](https://github.com/yqh-core/dev-tools/actions/runs/46457517906) on `de91921` remains a historical FAILURE: first-stage lineage accepted live SHA `de91921` as a safe descendant of target `13536d0`; HTTP 200, expected H1 and legacy `noindex,follow` checks passed, but the final homepage loop compared against old `TARGET_SHA=13536d0` rather than the already accepted live SHA. It failed before the remaining crawler assertions. PR #364 fixes this exact second-stage mismatch; only a new post-merge smoke can prove it.
+- [Issue #356](https://github.com/yqh-core/dev-tools/issues/356) stays OPEN until the fresh post-merge Main smoke runs all crawler assertions and final gate successfully (canonical host and route convergence, robots/sitemap, legacy noindex, tool/guide/product links and homepage visual/metadata checks as configured).
+- API Studio source remains unchanged since exact custom-host Production smoke [#46446667611](https://github.com/yqh-core/dev-tools/actions/runs/46446667611) passed 5/5 on `13536d0`. Subsequent workflow-only commits must not be misreported as a fresh product smoke; a skipped product smoke is not acceptance.
+- The complete nine-site crawl [#46446667609](https://github.com/yqh-core/dev-tools/actions/runs/46446667609) ran all nine sites and the quality gate SUCCESS. A later audit of 11 workflow-run events for the same SHA found one actual matrix run and ten no-change runs with matrix and gate SKIPPED.
 
-### Nine-site crawl dedupe — corrected evidence, not a new code change
+### Same-SHA crawler audit — corrected, no new dedupe code
 
-Issue [#361](https://github.com/yqh-core/dev-tools/issues/361) has been closed as NOT PLANNED after checking all 11 matching `workflow_run` events for Main SHA `13536d0`. The first actual crawl [#46446667609](https://github.com/yqh-core/dev-tools/actions/runs/46446667609) ran all nine site jobs and the quality gate successfully. The next ten workflow-run events (#46447883707, #46449367741, #46449473332, #46449763271, #46449814011, #46449845584, #46449869496, #46450102515, #46450342158, #46450671988) reported overall workflow SUCCESS but their deployment wait, matrix crawl and quality-gate jobs were explicitly SKIPPED. They did not run SiteOne a second time. This is small detector-job overhead, not repeated nine-site crawling. Do not add persistent check-run dedupe logic absent evidence that the matrix actually executes twice. Keep scheduled/manual health crawls intact.
-- Last complete nine-target technical crawl for that release: [#46446667609](https://github.com/yqh-core/dev-tools/actions/runs/46446667609), 9/9 site jobs SUCCESS and final quality gate SUCCESS. Later no-change skips are not new crawls and technical crawl health is not search traffic/indexation/revenue evidence.
+[Issue #361](https://github.com/yqh-core/dev-tools/issues/361) was closed as NOT PLANNED after exact job inspection. The 10 later workflow-run events after the full nine-site crawl did not execute the SiteOne matrix; only lightweight detector workflow events completed with crawl matrix and final gate explicitly skipped. This was not ten repeated nine-site crawls. Avoid adding custom persisted de-duplication state absent future evidence that the matrix actually runs twice. Preserve scheduled/manual technical health crawls.
 
-### API Studio next P2 — Issue #363 (after #364 production acceptance)
+### Next product slice — API Studio Issue #363 (after #356 acceptance)
 
-Issue [#363](https://github.com/yqh-core/dev-tools/issues/363) is the next approved narrow product slice, but **do not start a second code WIP before #364's Production gate is green**.
+[Issue #363](https://github.com/yqh-core/dev-tools/issues/363) is the next approved product-code WIP once the Main release gate above is complete. Add local-only, read-only request readiness indicators to tree rows and affected-request counts to folders/root:
+- Request reasons: blank URL, unresolved URL/header/body/auth variables, incomplete/invalid auth, unresolved auth-field collision.
+- Folder/root counts aggregate descendant request IDs once, even when one request has multiple problems; collapsed descendants still count.
+- Derive from selected environment and current editor draft (the selected request's editor fields may be newer than the persisted tree); other requests use saved request state.
+- Reuse existing preflight validation but never hold the credential-bearing `buildProxyPayload.payload` in a collection-wide computed/ref. Return only safe reason codes + missing variable names. Do not leak resolved values, credentials or payloads into UI state, localStorage, logs, reports or analytics.
+- No request send, relay, script execution, storage mutation, schema migration, backup change, telemetry or billing effect during rendering. Keep current selected Send's detailed fail-closed error and zero-relay behavior.
 
-Add local, read-only request readiness signals to the collection tree:
-1. Request row gets a restrained non-color-only “Needs attention” state when its saved/current draft has a blank URL, unresolved variable references, incomplete/invalid auth, or unresolved manual/auth field collision.
-2. Folder and collection/root rows aggregate descendant requests needing attention; count each affected request once, even when it has several reasons.
-3. Expose concise accessible counts/reasons. Keep repair detail in the request editor.
-4. Recompute from the collection tree and currently selected environment/draft; do not persist diagnostics.
-5. Reuse engine preflight logic safely. `buildProxyPayload` assembles credential-bearing payloads, so any new readiness helper must drop the payload internally and return only safe reason codes + missing variable names. Never store/render/log/report/track resolved credentials, secret values or assembled request payloads.
-6. Never send a request, touch `/api/apiproxy`, execute scripts or mutate storage during tree rendering. Do not count upstream HTTP 4xx/5xx as local configuration issues. Preserve the selected Send path's existing fail-closed error behavior.
+Competitor evidence (official sources reviewed 2026-12-01):
+- Bruno v4.3.0 (2026-10-22) introduced a request-level unresolved-variable info card; v4.4.0 (2026-11-24) introduced invalid counts on collection/folder sidebar rows, value-preserving OpenAPI sync and sensitive-field warnings. Sources: https://www.usebruno.com/changelog and https://github.com/usebruno/bruno/releases/tag/v4.4.0
+- Hoppscotch v2026.11.0 (2026-11-23) retained a personal free API-testing workspace, placed shared workspaces on paid tiers, and added workspace export/migration. Source: https://hoppscotch.com/releases/release-notes-v2026-11-0
+These support the narrow request-reason + collection aggregate pattern, not a full sidebar clone, full Postman parity or a team/cloud feature.
 
-Competitor evidence checked against official sources on 2026-12-01:
-- Bruno v4.3.0 (2026-10-22) surfaces unresolved variables on a request info card.
-- Bruno v4.4.0 (2026-11-24) adds invalid-request counts on collections/folders, plus value-preserving OpenAPI sync, collection auth, sensitive-field warnings and improved multiple-error UI. See [Bruno official changelog](https://www.usebruno.com/changelog) and [v4.4.0 release](https://github.com/usebruno/bruno/releases/tag/v4.4.0).
-- Hoppscotch v2026.11.0 (2026-11-23) keeps personal API testing/workspaces free, charges for shared workspaces, and provides export/migration. See [official release notes](https://hoppscotch.com/releases/release-notes-v2026-11-0).
-These support a two-level request-reason + folder/collection-count pattern, not a wholesale sidebar clone, protocol expansion or paid/team feature. Preserve API Studio's personal no-account workflow.
+### Automation, portfolio and non-owner gates
 
-Acceptance for #363: pure unit tests for blank URL, missing URL/header/body/auth variables, incomplete/invalid auth and collision; safe output must contain no payload or credential; nested aggregate counts must not double-count; E2E adds/removes environment variables and observes row/folder/root state with zero relay calls; keyboard/focus/screen-reader labels; responsive 320/390/1440 no overflow; preserve existing Send errors; exact-head CI/Verify/Preview and separate custom-host Production smoke.
+- Live automation inventory still has only two enabled schedules; no newer run result was visible in the last audit. UX QA's latest actual success `e7fcdae2-5814-8329-9901-01c6c9be6b2f` covered only Main ETA Calculator #250 on 2026-11-27; next slot at last inventory read: 2026-12-01 06:00 Asia/Tokyo. API Studio Product Execution latest actual run `87c53430-1df0-8330-9bf2-bc2b93c7624c` failed generically with no deliverable; next slot: 2026-12-01 23:00 Asia/Tokyo. Weekly SEO Growth Review is absent from the live inventory. Full run IDs/history are in `ops/engineering-sessions/2026-11-30-long-term-roadmap-and-automation-audit.md`.
+- Ten product experiences share design/research/content/accessibility/release methods, not a universal visual skin. Adapt the user's bot.abacus.ai-inspired color/font coordination to each product's existing brand.
+- Main keeps the task-first five groups (API, JSON, JWT, Conversion, Network), API Studio flagship, API Debugger single-request path and complete `/tools` catalogue. No broad homepage redesign or duplicate Popular grid without evidence.
+- DigImg Tier A remains owner-gated on Windows Runner security audit A–D; StreamPlay/IP Locator selective; Forge Notes editorial support; ImageForge/Draw/DigTTSReader HOLD; Fangdai MAINTAIN ONLY; Geek Typing FROZEN.
+- Issue #221 Relay/account/capacity/real-IP gates remain owner-gated. Main `coderkit` stays local mode; independent API Studio `apistudio` uses shared DO. No Cloudflare account/DO/WAF/billing/secret/DNS mutation.
+- Issue #219 naming/CNIPA remains UNKNOWN; no legal clearance claim. Design-system PR #28 stays fail-closed for C18 + eight UNKNOWN candidates; no audit bypass.
+- Low-sample GSC/GA4/AdSense remains monitor-only; technical QA is not traffic or revenue evidence.
 
-### Automation and important historical execution results
+### Single ordered queue
 
-The live inventory still contains exactly two enabled tasks; no newer result was visible at this update:
-- **Weekday Product UX QA** `6b07931b2678819186ee54e818945c69`: latest actual successful run `e7fcdae2-5814-8329-9901-01c6c9be6b2f` on 2026-11-27 covered only Main ETA Calculator #250. It is not all-ten-site or API Studio QA. Its next scheduled local slot at last inventory read was 2026-12-01 06:00 Asia/Tokyo.
-- **API Studio Product Execution** `6b07931a698c8191a5a948c912d627ba`: latest actual run `87c53430-1df0-8330-9bf2-bc2b93c7624c` on 2026-11-29 failed generically with no deliverable. Its next scheduled local slot at last inventory read was 2026-12-01 23:00 Asia/Tokyo.
-- Older UX run `3831f5e8-8a18-8323-8697-d84c8e89ed33` exercised API Studio on Preview with a mocked relay, not a live Production relay. Weekly SEO Growth Review is absent from live inventory; its historical `ade0917c-4d2c-832a-a089-299479899fc3` failed with no report. Do not recreate it or attribute stale latest_result data to a different run.
-- Full historical run IDs, exact results, caveats and prompt history remain in `ops/engineering-sessions/2026-11-30-long-term-roadmap-and-automation-audit.md`. Do not change automation IDs/cadence/timezone or manually trigger tasks without an explicit request.
-
-### Portfolio direction and guardrails
-
-- Ten product experiences share research, writing, accessibility and release methodology, **not** one visual skin. Interpret the user's bot.abacus.ai reference as coordinated, restrained violet/blue/teal accents, calm surfaces and strong type/contrast adapted to each brand.
-- Main remains task-first: API, JSON, JWT, Conversion, Network; API Studio flagship; API Debugger single-request path; complete `/tools` catalogue. Do not reopen broad homepage redesign or add duplicate Popular sections without a reproduced gap.
-- Each tool page: clear task/outcome, supported input, primary action, result/units, important limits, recovery path and concise tested tutorial.
-- Portfolio tiers: DigImg Tier A but owner-gated on Windows Runner security audit A–D (no rebase/push/dispatch); StreamPlay/IP Locator selective; Forge Notes editorial support; ImageForge/Draw/DigTTSReader HOLD; Fangdai MAINTAIN ONLY; Geek Typing FROZEN.
-- Issue #221 Relay/account/capacity/real-IP gates remain owner-gated; Main `coderkit` remains local Relay mode while independent API Studio `apistudio` uses shared DO. Do not mutate Cloudflare account, WAF, DO, billing, secrets, DNS or production policy.
-- Issue #219 product-name clearance/CNIPA remains UNKNOWN; no legal availability claim. Design-system PR #28 matched C18 + eight UNKNOWNs remains fail-closed; no audit-gate bypass.
-- Low-sample GSC/GA4/AdSense is monitor-only. Do not spend runs on sparse summaries.
-
-### Single ordered execution queue
-
-1. Resolve PR #364 CI E2E + Cloudflare Preview to terminal state; if it is genuinely stuck, diagnose the exact runner/test step and use an explicit, evidence-based retry, never skip the test.
-2. Merge #364 only after terminal green checks; then validate exact merge-SHA Main CI/Verify, Pages, and fresh Post-deploy smoke. Close #356 only after all crawler assertions and final gate pass.
-3. Implement Issue #363 readiness state/counts as the next single product-code WIP, then exact CI/Verify/Preview and independent API Studio Production smoke.
-4. Continue portfolio review in current tier order; keep SEO growth data monitor-only and owner-side/account/runner gates intact.
+1. Finish exact Main CI/Verify on `7b94831`.
+2. Inspect the new exact-Main Post-deploy smoke; close #356 only when all assertions and final gate pass. If a specific assertion fails, fix that defect, not the identity guard.
+3. Implement #363 as one scoped code WIP and pass unit/E2E/accessibility/responsive/Preview/Production gates.
+4. Resume per-site portfolio work according to tier, with no owner-gate bypass or unsupported business/security claims.
 
 ---
 
