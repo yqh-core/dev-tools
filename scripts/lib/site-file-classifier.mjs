@@ -4,12 +4,20 @@
  * Unknown files are deployable by default. Only known control-plane material is
  * excluded, so a new generator under scripts/ cannot silently skip deployment.
  */
-const NON_DEPLOYABLE_PREFIXES = ['.github/', 'strategy/', 'ops/'];
+const NON_DEPLOYABLE_PREFIXES = [
+  '.github/',
+  'strategy/',
+  'ops/',
+  'product-api-studio/',
+  'src/api-studio-product/',
+];
 
 const NON_DEPLOYABLE_FILES = new Set([
   'README.md',
   'CONTRIBUTING.md',
   'DEVELOPER_HANDOFF.md',
+  'scripts/build-api-studio.mjs',
+  'scripts/api-studio-seo.mjs',
   'src/pages/homepage-visual-baseline.e2e.spec.ts',
   'scripts/detect-seo-production-crawl.mjs',
   'scripts/detect-seo-production-crawl.test.mjs',
