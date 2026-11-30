@@ -1138,8 +1138,8 @@ const singleResponseBodyView = computed(() =>
 );
 const singleResponseBodyShown = computed(() => singleResponseBodyView.value?.lines.join('\n') ?? '');
 const singleResponseBodySize = computed(() => formatBytes(utf8Bytes(singleResponseBodyText.value)));
-watch(singleResponse, () => {
-  // The query is transient and must never carry into an unrelated response.
+watch([singleResponse, selectedId], () => {
+  // The query is transient and must never carry into an unrelated response/request.
   singleResponseBodyQuery.value = '';
 });
 const singleAssertionReport = ref<AssertionReport | null>(null);
