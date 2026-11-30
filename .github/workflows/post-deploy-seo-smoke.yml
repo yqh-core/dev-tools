@@ -107,7 +107,7 @@ jobs:
             const match = html.match(/<h1\b(?=[^>]*class=["'][^"']*\bhome-hero-title\b[^"']*["'])[^>]*>([\s\S]*?)<\/h1>/i);
             if (!match) return '';
             return match[1]
-              .replace(/<!--[\\s\\S]*?-->/g, ' ')
+              .replace(/<!--[\s\S]*?-->/g, ' ')
               .replace(/<[^>]*>/g, ' ')
               .replace(/&nbsp;|&#160;/gi, ' ')
               .replace(/&amp;/gi, '&')
