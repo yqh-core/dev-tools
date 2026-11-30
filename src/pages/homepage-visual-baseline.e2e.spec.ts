@@ -138,6 +138,60 @@ test('captures a non-blocking homepage first fold at mobile and desktop viewport
   }
 });
 
+test('renders the approved Chinese homepage hero copy when Chinese is selected', async ({ page }, testInfo) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('locale', 'zh');
+  });
+
+  const cases = [
+    { name: 'mobile-390x844', width: 390, height: 844 },
+    { name: 'desktop-1440x900', width: 1440, height: 900 },
+  ] as const;
+  const outputDirectory = resolve('artifacts/homepage-visual');
+  await mkdir(outputDirectory, { recursive: true });
+
+  for (const viewport of cases) {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await page.goto('/');
+    await expect(page.locator('.home-hero')).toBeVisible();
+    const heroTitle = page.locator('.home-hero-title');
+    await expect(heroTitle).toHaveText('面向真实开发任务的工具。');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+    await expect(page.getByRole('searchbox')).toBeVisible();
+
+    const metrics = await page.evaluate(() => ({
+      viewport: { width: window.innerWidth, height: window.innerHeight },
+      documentWidth: document.documentElement.scrollWidth,
+      heroTitle: document.querySelector('.home-hero-title')?.textContent?.replace(/[\\s\\u00A0]+/g, ' ').trim() ?? null,
+      language: document.documentElement.lang,
+    }));
+
+    expect(metrics.heroTitle).toBe('面向真实开发任务的工具。');
+    expect(metrics.language).toBe('zh-CN');
+    expect(metrics.documentWidth).toBeLessThanOrEqual(viewport.width);
+
+    const screenshot = await page.screenshot({
+      animations: 'disabled',
+      fullPage: false,
+      type: 'png',
+    });
+    const screenshotPath = resolve(outputDirectory, `homepage-zh-${viewport.name}.png`);
+    await writeFile(screenshotPath, screenshot);
+    await writeFile(
+      resolve(outputDirectory, `homepage-zh-${viewport.name}.json`),
+      JSON.stringify(metrics, null, 2),
+    );
+    await testInfo.attach(`homepage-zh-${viewport.name}`, {
+      body: screenshot,
+      contentType: 'image/png',
+    });
+    await testInfo.attach(`homepage-zh-${viewport.name}-layout-metrics`, {
+      body: JSON.stringify(metrics, null, 2),
+      contentType: 'application/json',
+    });
+  }
+});
+
 test('keeps analytics denied after Reject and allows users to reopen privacy settings', async ({ page }) => {
   const analyticsRequests: string[] = [];
   page.on('request', (request) => {
