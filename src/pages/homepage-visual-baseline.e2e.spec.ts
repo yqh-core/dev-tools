@@ -97,7 +97,7 @@ test('restores a saved locale when the browser language prefers the other locale
         viewport: { width: window.innerWidth, height: window.innerHeight },
         documentWidth: document.documentElement.scrollWidth,
         htmlLang: document.documentElement.lang,
-        heroTitle: document.querySelector('h1.home-hero-title')?.textContent?.replace(/[\\s\\u00A0]+/g, ' ').trim() ?? null,
+        heroTitle: document.querySelector('h1.home-hero-title')?.textContent?.replace(/[\s\u00A0]+/g, ' ').trim() ?? null,
         storedLocale: localStorage.getItem('locale'),
         browserLanguage: navigator.language,
       }));
