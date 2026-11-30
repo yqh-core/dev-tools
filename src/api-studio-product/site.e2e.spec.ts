@@ -385,7 +385,7 @@ test('Collection readiness stays local, aggregates collapsed folders and updates
     await page.keyboard.press('ArrowDown');
     await expect(adminRow).toBeFocused();
     const readReadinessStorageWrites = () => page.evaluate(
-      () => (window as Window & { __apiStudioReadinessStorageWrites: string[] }).__apiStudioReadinessStorageWrites,
+      () => (window as unknown as Window & { __apiStudioReadinessStorageWrites: string[] }).__apiStudioReadinessStorageWrites,
     );
     expect(await readReadinessStorageWrites()).toEqual([]);
 
