@@ -507,16 +507,15 @@ test('failed sends keep relay error context transient and separate from request 
 test('relay HTTP failures show their origin and only offer manual retry for retryable statuses', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const replies = [
-    { status: 502, statusText: 'Bad Gateway', error: 'Temporary relay failure.' },
-    { status: 403, statusText: 'Forbidden', error: 'The relay rejected this request.' },
-    { status: 413, statusText: 'Content Too Large', error: 'The request is larger than the relay accepts.' },
+    { status: 502, error: 'Temporary relay failure.' },
+    { status: 403, error: 'The relay rejected this request.' },
+    { status: 413, error: 'The request is larger than the relay accepts.' },
   ];
   let relayAttempts = 0;
   await page.route('**/api/apiproxy', async (route) => {
     const reply = replies[relayAttempts++];
     await route.fulfill({
       status: reply.status,
-      statusText: reply.statusText,
       contentType: 'application/json',
       body: JSON.stringify({ error: reply.error }),
     });
@@ -552,7 +551,7 @@ test('relay HTTP failures show their origin and only offer manual retry for retr
   await page.reload();
   await page.getByTestId('tree-method').click();
   await page.getByTestId('send-request').click();
-  await expect(page.getByTestId('single-error-origin')).toHaveText('API relay · HTTP 413 Content Too Large');
+  await expect(page.getByTestId('single-error-origin')).toHaveText('API relay · HTTP 413 Payload Too Large');
   await expect(page.getByTestId('retry-send')).toHaveCount(0);
   expect(relayAttempts).toBe(3);
   const stored = await page.evaluate(() => JSON.stringify(Object.entries(localStorage)));
