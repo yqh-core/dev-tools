@@ -201,7 +201,7 @@ const methods = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'];
   z-index: 60;
   display: grid;
   gap: 14px;
-  width: min(320px, calc(100vw - 20px));
+  width: min(320px, calc(100vw - 40px));
   padding: 14px;
   border: 1px solid var(--api-border);
   border-radius: 12px;
