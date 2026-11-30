@@ -49,6 +49,9 @@ jobs:
       - name: SEO 生产爬取门禁脚本自检
         run: node scripts/seo-crawl-gate.mjs --self-test
 
+      - name: SEO 生产爬取变更分类器自检
+        run: node scripts/seo-production-change-classifier.mjs --self-test
+
       - name: 类型检查 + 构建
         run: pnpm run build
 
