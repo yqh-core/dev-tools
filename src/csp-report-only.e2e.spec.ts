@@ -67,8 +67,10 @@ test('observes the script-only Report-Only policy without blocking real tool flo
 
       expect(reportOnly).toContain("script-src 'self'");
       expect(reportOnly).not.toContain("'unsafe-inline'");
-      expect(enforcing).toContain('Content-Security-Policy');
+      expect(enforcing).toContain("default-src 'self'");
+      expect(enforcing).toContain("script-src 'self'");
       expect(enforcing).toContain("'unsafe-inline'");
+      expect(reportOnly.split(';').map(directive => directive.trim().split(' ')[0])).toEqual(['script-src']);
 
       if (route === '/') {
         await expect(page.locator('.home-hero-preview')).toBeVisible();
