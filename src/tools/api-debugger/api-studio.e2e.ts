@@ -1360,7 +1360,7 @@ test('shows local request readiness in the Collection tree without contacting th
   );
   await expect(page.locator('[data-tree-node-id="readiness-missing"]')).toHaveAttribute(
     'aria-label',
-    'GET List users. Needs attention: Missing variables',
+    'GET List users. Needs attention: Missing variables: baseUrl',
   );
 
   // Counts include collapsed descendants, not just currently rendered rows.
