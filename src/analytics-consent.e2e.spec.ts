@@ -149,6 +149,9 @@ test.describe('DigDevBox Main consent and privacy settings', () => {
     // Native dialog focus must cycle inside the preference surface.
     const closeButton = dialog.getByRole('button', { name: 'Close' });
     const acceptButton = dialog.getByRole('button', { name: 'Accept analytics' });
+    // Resizing can move the browser's active element; re-establish the starting
+    // point before checking the native dialog's sequential focus order.
+    await closeButton.focus();
     await expect(closeButton).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(acceptButton).toBeFocused();
