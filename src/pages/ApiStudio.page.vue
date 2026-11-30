@@ -305,7 +305,7 @@ function focusTreeItem(id: string): void {
     return;
   }
   activeTreeItemId.value = id;
-  void nextTick(() => {
+  nextTick(() => {
     const treeElement = document.querySelector<HTMLElement>('[data-test-id="api-studio-tree"]');
     const item = Array.from(treeElement?.querySelectorAll<HTMLElement>('[data-tree-node-id]') ?? [])
       .find(element => element.dataset.treeNodeId === id);
@@ -366,7 +366,9 @@ function onTreeItemKeydown(event: KeyboardEvent, id: string): void {
       event.preventDefault();
       if (id === tree.value.id) {
         const first = firstChild(id);
-        if (first) focusTreeItem(first);
+        if (first) {
+          focusTreeItem(first);
+        }
         return;
       }
       if (row && isFolderNode(row.node)) {
@@ -375,7 +377,9 @@ function onTreeItemKeydown(event: KeyboardEvent, id: string): void {
         }
         else {
           const child = firstChild(id);
-          if (child) focusTreeItem(child);
+          if (child) {
+            focusTreeItem(child);
+          }
         }
       }
       return;
