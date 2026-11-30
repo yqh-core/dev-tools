@@ -1,3 +1,24 @@
+## LATEST CONTROL BOARD — 2026-11-30 20:42 Asia/Taipei
+
+| Workstream | Exact evidence | Current action |
+|---|---|---|
+| Main | HEAD `ea207eb`; CI 28/28; Verify 19/19; coderkit Pages deploy #141843060943 PASS | Main post-deploy crawl #46416073469 FAILED only in old-trigger deployment wait; fix tracked in #356 |
+| API Studio Settings/Privacy | PR #353 merged; custom-host Production #46416073732 PASS 4/4; #340 CLOSED | Accepted |
+| API Studio Guide 03 | PR #355; head `faca090`; Verify 19/19 PASS; generic CI 13/27 IN_PROGRESS at E2E, no known failure | Finish CI/Preview, then merge + Production smoke |
+| Docs/method/handoff | PR #354; head `3b6d9a1`; Verify 19/19 PASS; generic CI 10/27 IN_PROGRESS; apistudio Preview IN_PROGRESS | Finish exact checks; correct stale Main smoke/issue #356 status is included in this latest handoff refresh |
+| Main smoke defect | Issue #356 OPEN | Prove current live Main SHA plus trigger ancestry; retain fail-closed crawler acceptance |
+| API Studio P2 | Issue #303 OPEN | Next after Guide 03: run results comprehension/reuse, recovery/first-use |
+| Strategy governance | PR #27 blocked by confirmed C01 + UNKNOWN | Preserve fail-closed gate |
+
+### Current boundaries
+- Main remains task-first; do not redesign its homepage broadly again.
+- API Studio is independent tenth product at `https://apistudio.digdevbox.com`.
+- bot.abacus.ai remains the color/font coordination reference (calm surfaces, restrained violet/blue/teal, readable contrast), not a copy-and-paste theme.
+- Ten products share method, not a universal skin. DigImg Tier A/owner-gated; Forge Notes editorial; StreamPlay/IP Locator selective; ImageForge/Draw/DigTTSReader HOLD; Fangdai MAINTAIN ONLY; Geek Typing FROZEN.
+- Low-sample analytics monitor-only; Relay #221 and naming #219 restrictions unchanged.
+
+---
+
 ## AUTHORITATIVE LIVE STATE — 2026-11-30 20:30 Asia/Taipei
 
 | Workstream | Verified state | Next action |

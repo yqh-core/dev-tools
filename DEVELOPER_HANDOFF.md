@@ -1,3 +1,29 @@
+## LATEST CONTINUATION — 2026-11-30 20:42 Asia/Taipei
+
+This block supersedes all older status rows and checkpoint notes below.
+
+### Production facts
+- Main `main` remains `ea207eb675ac4145be071379a5f5d0936708db1b`.
+- API Studio PR #353 is merged. Main CI #46415411025 PASS 28/28; Verify #46415410992 PASS 19/19; exact standalone Production smoke [#46416073732](https://github.com/yqh-core/dev-tools/actions/runs/46416073732) PASS 4/4 on `https://apistudio.digdevbox.com`; artifact #15376533114. Issue #340 is CLOSED.
+- Main `coderkit` Pages deployment for `ea207eb` succeeded (#141843060943). However, the Main post-deploy SEO smoke [#46416073469](https://github.com/yqh-core/dev-tools/actions/runs/46416073469) **FAILED in its deployment-wait step**, not in its crawler assertions. It was triggered from superseded SHA `7b17f76`, waited only for that exact old SHA's `Cloudflare Pages: coderkit` check, while the live Main marker advanced through `7d96a313` to `ea207eb`. It timed out after 90 attempts / 15 minutes. The workflow never reached robots.txt, sitemap, canonical, social card, or page assertions; do not describe this as an SEO page failure.
+- [Issue #356](https://github.com/yqh-core/dev-tools/issues/356) is OPEN for a fail-closed fix: prove the live current Main SHA and trigger ancestry before continuing, retain all crawler checks, and fail quickly on unrelated/not-ready deployments. Do not accept arbitrary newer hashes or weaken identity checks.
+
+### Current open pull requests
+- **PR #355** Guide 03 scripts/assertions tutorial, exact head `faca09060d2e57b2656eb1aa206b0dcc8b5d42d0`: Verify/Build #46418079510 SUCCESS (19/19). Generic CI #46418079567 remains IN_PROGRESS in broad E2E (13/27 completed at last observation, no failure). Earlier lint error `arrow-parens` was fixed in this exact head; do not refer to the old lint run as current. Wait for exact CI and any required `apistudio` Preview before merge; then run standalone Production smoke.
+- **PR #354** handoff/method/matrix refresh; latest branch head `3b6d9a1ed9e66a58b2fd6e7d33fb3d7acce6966c`: Verify/Build #46418258238 SUCCESS (19/19); generic CI #46418257937 IN_PROGRESS at last observation (10/27, build step); `Cloudflare Pages: apistudio` Preview still IN_PROGRESS. Refresh checks for this exact head before merge.
+- PR #354 records UX method v1.5 and the user's preferred bot.abacus.ai color/font coordination direction. Each product keeps its own style and information architecture; do not apply a universal skin.
+
+### Next sequence and governance
+1. Finish PR #355 exact CI/Preview, merge only after all required checks pass, then verify the merged guide on the actual `apistudio.digdevbox.com` Production host.
+2. Complete PR #354 exact CI/Preview and merge only on terminal success.
+3. Fix #356 stale-trigger logic with ancestry/live-marker fixtures, then rerun Main crawler smoke so the full crawler suite actually executes.
+4. Resume API Studio Issue #303 P2: collection-run result comprehension/reuse, recoverable errors and first-use task friction, protocol-accurate guides.
+5. Keep one product-code WIP. DigImg remains Tier A but owner-gated by Windows Runner security audit A–D. Preserve all site-specific priority tiers.
+6. Issue #221 Relay capacity/cross-path/multi-IP/lease/rollback remains owner/account-gated; no Worker, DO, secret, WAF, spend or account changes. Issue #219 naming screen remains UNKNOWN; no legal-clearance claim. Strategy PR #27 remains blocked by confirmed C01 and UNKNOWN rulings; no gate bypass.
+7. Low-sample GSC/GA4/AdSense remains monitor-only; CI/crawls are technical release QA, not traffic/revenue evidence.
+
+---
+
 ## ABSOLUTE LATEST CONTINUATION — 2026-11-30 20:30 Asia/Taipei
 
 This block supersedes prior snapshots below. Use exact merge SHA, workflow IDs and deployment evidence; never infer Production from Preview.

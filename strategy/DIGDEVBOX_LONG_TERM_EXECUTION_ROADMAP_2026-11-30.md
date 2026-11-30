@@ -1,3 +1,15 @@
+## LATEST EXECUTION UPDATE — 2026-11-30 20:42 Asia/Taipei
+
+- Main `ea207eb` CI 28/28, Verify 19/19, Pages deployment #141843060943 succeeded.
+- API Studio Settings/Privacy PR #353 is Production-verified: #46416073732 PASS 4/4 at `apistudio.digdevbox.com`; Issue #340 closed.
+- Main post-deploy SEO smoke #46416073469 failed in stale-trigger identity wait (trigger SHA `7b17f76` was superseded by live `ea207eb`); crawler assertions never ran. Fix tracked in Issue #356. Keep deployment identity fail-closed and require trigger ancestry + exact current live marker.
+- Current WIP PR #355 Guide 03 tutorial: Verify #46418079510 PASS 19/19; broad CI #46418079567 IN_PROGRESS at E2E (13/27 at last observation). Fix for the earlier lint error is on exact head `faca090`. Await CI/Preview and then exact Production.
+- PR #354 durable handoff/method/matrix update: Verify #46418258238 PASS 19/19; CI #46418257937 IN_PROGRESS (10/27 at last observation); `apistudio` Preview IN_PROGRESS. Its top-level docs now supersede historical incorrect pending/failure descriptions.
+- After PR #355 and #354, implement Issue #356 deployment resolver/fixtures, then continue API Studio P2 #303.
+- bot.abacus.ai palette/font coordination remains the preferred reference, but all ten products keep unique identity. Low-sample analytics remains monitor-only.
+
+---
+
 ## AUTHORITATIVE CONTINUATION — 2026-11-30 20:30 Asia/Taipei
 
 ### Release reconciliation

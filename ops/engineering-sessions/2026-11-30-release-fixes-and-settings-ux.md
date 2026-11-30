@@ -86,3 +86,17 @@ Two enabled automations only: Product Execution last result generic failure/no d
 - IP Locator Issue #29: separate 44px mobile consent touch-target follow-up opened. No code change yet.
 - Read-only surface scan: DigTTSReader has a Preferences form + reader Settings drawer; ImageForge has editor Settings; Draw/dev-toolbox has auto/light/dark; Geek Typing has theme/practice preferences. DigImg, StreamPlay and IP Locator have separate consent/privacy scripts. Respect HOLD/FROZEN and DigImg owner-side security gates. Never unify these into a single consent or settings component.
 
+
+
+## Main post-deploy SEO smoke stale-trigger incident — 2026-11-30 20:42 Asia/Taipei
+
+- Main SHA `ea207eb675ac4145be071379a5f5d0936708db1b` is deployed; Pages deployment #141843060943 succeeded.
+- Post-deploy SEO smoke run #46416073469 failed in its wait step. The run followed a Verify event for `7b17f76aa2d4708d9b14c2fc5bab3f45e242acc7` and waited for that superseded SHA's exact `Cloudflare Pages: coderkit` check. Meanwhile the live marker advanced to `ea207eb`. It timed out after 90 attempts / 15 minutes.
+- This is a trigger/deployment identity race. Crawler-facing assertions for canonical, robots.txt, sitemap.xml, social cards and page routes did not execute. The failure is not evidence those pages are broken.
+- Issue #356 captures the acceptance: resolve the current Main SHA, prove the trigger is an ancestor and the live marker equals current SHA before running crawler tests; fail quickly on unrelated or not-ready deployments. Keep the existing crawler assertions and fail-closed identity rules.
+- Separate API Studio post-merge production smoke #46416073732 is SUCCESS (4/4) on exact `ea207eb`.
+
+## PR state at 20:42
+- #355 Guide 03: Verify #46418079510 SUCCESS 19/19; generic CI #46418079567 still running in broad E2E, no failure known after the earlier arrow-parens lint fix.
+- #354 docs/method: Verify #46418258238 SUCCESS 19/19; CI #46418257937 still running; API Studio Preview still running.
+- Do not merge either PR until all required exact-head checks and Preview have terminal success.
