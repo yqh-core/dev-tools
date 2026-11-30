@@ -2,7 +2,7 @@
 
 ## Current execution snapshot — 2026-11-30 post API Studio privacy merge
 
-**Main SHA:** `67e5f1f6321dba8028b603005ec4d63b13f12f84`  
+**Main SHA:** `748316475dfd1debef05a29cc6dcda3c002209d8` (docs-only PR #310; deployed site-code baseline remains `67e5f1f6321dba8028b603005ec4d63b13f12f84`)  
 **Feature:** [API Studio request-history JSON redaction PR #307](https://github.com/yqh-core/dev-tools/pull/307) — MERGED. [Issue #306](https://github.com/yqh-core/dev-tools/issues/306) CLOSED.  
 **Dated implementation and visual review:** [2026-11-30 API Studio request-history privacy delivery](../ops/engineering-sessions/2026-11-30-api-studio-request-history-privacy-delivery.md).
 
@@ -17,9 +17,9 @@
 ### Latest follow-up PRs (2026-11-30)
 
 - [PR #309](https://github.com/yqh-core/dev-tools/pull/309): Main sidebar brand header SVG uses the tested violet semantic palette; **MERGED** at `bf7a17ad3381fac2db8d94cf552bc8a23acfd16a`. CI #46290255294 SUCCESS (27/27), Verify #46290255298 SUCCESS (19/19), both project Pages Preview checks SUCCESS. Merge-SHA CI/Verify are in progress.
-- [PR #310](https://github.com/yqh-core/dev-tools/pull/310): execution control board, 90-day roadmap and live handoff synchronization; CI #46290483196 SUCCESS (27/27), Verify #46290483202 SUCCESS (19/19), Pages Preview checks SUCCESS. Ready to merge after the latest smoke diagnosis is reflected in its top handoff.
+- [PR #310](https://github.com/yqh-core/dev-tools/pull/310): **MERGED** at `748316475dfd1debef05a29cc6dcda3c002209d8`; exact-head CI #46334196844 SUCCESS (27/27), Verify #46334196790 SUCCESS (19/19), both CoderKit and API Studio Pages Preview checks SUCCESS. It synchronizes the live handoff, execution control board, roadmap and engineering-session log.
 - [PR #312](https://github.com/yqh-core/dev-tools/pull/312): **MERGED** at Main `820b7e6c`; exact-head CI #46330061176 SUCCESS (27/27), Verify #46330061182 SUCCESS (19/19). Fixes both Main production gates and the two stale Percentage Calculator markers.
-- [PR #313](https://github.com/yqh-core/dev-tools/pull/313) **MERGED** at `67e5f1f6321dba8028b603005ec4d63b13f12f84`; feature-head CI #46331331698 SUCCESS (27/27), Verify #46331331771 SUCCESS (19/19). Actual custom-host production smoke [#46332596012](https://github.com/yqh-core/dev-tools/actions/runs/46332596012) SUCCESS (15/15); 4 Playwright production tests passed, including seven public routes, robots/sitemap, privacy wording, workspace noindex, no auto-send and 1440/390/320px screenshots. Artifact #15338439181 reviewed; Issue #308 CLOSED.
+- [PR #313](https://github.com/yqh-core/dev-tools/pull/313) MERGED at product-code SHA `67e5f1f6`; CI #46331331698 SUCCESS (27/27), Verify #46331331771 SUCCESS (19/19). Actual custom-host production smoke [#46332596012](https://github.com/yqh-core/dev-tools/actions/runs/46332596012) SUCCESS (15/15); 4 Playwright production tests passed, including seven public routes, robots/sitemap, privacy wording, workspace noindex, no auto-send and 1440/390/320px screenshots. Artifact #15338439181 reviewed; Issue #308 CLOSED.
 
 ### Product and design decisions
 - Request-history redaction is snapshot-only. Outbound payload remains unchanged. The valid-JSON field-name heuristic is not comprehensive secret detection; localStorage remains unencrypted. See Guide 04 and the implementation log.
