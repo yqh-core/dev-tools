@@ -281,7 +281,10 @@ describe('inspectRequestReadiness (local-only and payload-free)', () => {
     expect(inspectRequestReadiness({
       method: 'POST',
       url: 'https://{{host}}/users/{{userId}}',
-      headers: [{ name: 'Authorization', value: 'Bearer {{token}}' }, { name: 'X-Region', value: '{{region}}' }],
+      headers: [
+        { name: 'Authorization', value: 'Bearer {{token}}' },
+        { name: 'X-Region', value: '{{region}}' },
+      ],
       body: '{"owner":"{{userId}}"}',
       auth: { type: 'api-key-query', key: '{{keyName}}', value: '{{keyValue}}' },
     }, { host: 'api.example.test' })).toEqual({
@@ -293,19 +296,28 @@ describe('inspectRequestReadiness (local-only and payload-free)', () => {
 
   it('marks empty auth configuration as incomplete and malformed auth as invalid', () => {
     const incomplete = inspectRequestReadiness({
-      method: 'GET', url: 'https://api.example.test', headers: [], body: '',
+      method: 'GET',
+      url: 'https://api.example.test',
+      headers: [],
+      body: '',
       auth: { type: 'bearer', token: '' },
     }, {});
     expect(incomplete.reasonCodes).toEqual(['auth-incomplete']);
 
     const invalid = inspectRequestReadiness({
-      method: 'GET', url: 'https://api.example.test', headers: [], body: '',
+      method: 'GET',
+      url: 'https://api.example.test',
+      headers: [],
+      body: '',
       auth: { type: 'api-key-header', key: 'Bad Header Name', value: 'private-key-value' },
     }, {});
     expect(invalid.reasonCodes).toEqual(['auth-invalid']);
 
     const missingApiKey = inspectRequestReadiness({
-      method: 'GET', url: 'https://api.example.test', headers: [], body: '',
+      method: 'GET',
+      url: 'https://api.example.test',
+      headers: [],
+      body: '',
       auth: { type: 'api-key-header', key: '', value: '' },
     }, {});
     expect(missingApiKey.reasonCodes).toEqual(['auth-incomplete']);
@@ -313,13 +325,19 @@ describe('inspectRequestReadiness (local-only and payload-free)', () => {
 
   it('reports manual Authorization and API-key query collisions without choosing a resolution', () => {
     const header = inspectRequestReadiness({
-      method: 'GET', url: 'https://api.example.test', headers: [{ name: 'authorization', value: 'manual-secret' }], body: '',
+      method: 'GET',
+      url: 'https://api.example.test',
+      headers: [{ name: 'authorization', value: 'manual-secret' }],
+      body: '',
       auth: { type: 'bearer', token: 'generated-secret' },
     }, {});
     expect(header.reasonCodes).toEqual(['auth-collision']);
 
     const query = inspectRequestReadiness({
-      method: 'GET', url: 'https://api.example.test?client_key=manual', headers: [], body: '',
+      method: 'GET',
+      url: 'https://api.example.test?client_key=manual',
+      headers: [],
+      body: '',
       auth: { type: 'api-key-query', key: 'client_key', value: 'generated-secret' },
     }, {});
     expect(query.reasonCodes).toEqual(['auth-collision']);
