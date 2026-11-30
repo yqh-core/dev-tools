@@ -1299,6 +1299,11 @@ test('completes the first-request journey from a clean /app origin on desktop an
     await send.click();
 
     await expect(page.getByTestId('single-response')).toContainText('503 Service Unavailable');
+    const initialBodySearch = page.getByRole('searchbox', { name: 'Find in body' });
+    await initialBodySearch.fill('TEMPORARY');
+    await expect(page.getByTestId('response-body-search-count')).toContainText('1 / 4 lines');
+    await expect(page.getByTestId('single-response-body')).toContainText('"error": "Temporary upstream outage"');
+    expect(relayAttempts).toBe(1);
     const retry = page.getByTestId('retry-send');
     await expect(retry).toBeVisible();
     expect(relayAttempts).toBe(1);
@@ -1365,6 +1370,27 @@ test('completes the first-request journey from a clean /app origin on desktop an
     await expect(page.getByTestId('single-response')).toContainText('200 OK');
     await expect(page.getByTestId('single-response')).toContainText('14 ms');
     await expect(page.getByTestId('single-response-body')).toContainText('"id": 42');
+    const responseSearch = page.getByRole('searchbox', { name: 'Find in body' });
+    await expect(responseSearch).toHaveValue('');
+    await expect(page.getByTestId('single-response-meta')).toContainText('33 B shown');
+
+    // Search filters only the formatted, already-redacted display; it never replays the request.
+    await responseSearch.fill('ID');
+    const responseSearchCount = page.getByTestId('response-body-search-count');
+    await expect(responseSearchCount).toContainText('1 / 4 lines');
+    await expect(responseSearchCount).toContainText('1 matches');
+    await expect(page.getByTestId('single-response-body')).toHaveText('  "id": 42,');
+    expect(relayAttempts).toBe(2);
+
+    await responseSearch.fill('missing-field');
+    await expect(responseSearchCount).toContainText('0 / 4 lines');
+    await expect(page.getByTestId('single-response-no-match')).toBeVisible();
+    await responseSearch.clear();
+    await expect(page.getByTestId('single-response-no-match')).toHaveCount(0);
+    await expect(page.getByTestId('single-response-body')).toContainText('"id": 42');
+    await expect(page.getByTestId('single-response-body')).toContainText('"created": true');
+    expect(relayAttempts).toBe(2);
+
     const assertionReport = page.getByTestId('single-assertion-report');
     await expect(assertionReport).toContainText('2/2 assertions passed');
     await expect(assertionReport.locator('[data-passed="true"]')).toHaveCount(2);
