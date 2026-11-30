@@ -1,3 +1,15 @@
+## Continuation — 2026-11-30 after Main legacy merge
+
+- Main repository HEAD: `8ac81527a9de87f6de8d5e4c87ce3604445019c8`; PR #324 merged the 163-page legacy IE<9 HTTP polyfill cleanup. Archive-wide test remains enabled.
+- Feature-head CI [#46355305087](https://github.com/yqh-core/dev-tools/actions/runs/46355305087) and Verify [#46355305072](https://github.com/yqh-core/dev-tools/actions/runs/46355305072) passed. Merge-SHA Verify [#46356217647](https://github.com/yqh-core/dev-tools/actions/runs/46356217647) passed; Main CI [#46356217656](https://github.com/yqh-core/dev-tools/actions/runs/46356217656) was still in progress at build when this record was updated. Production release must be verified separately.
+- Portfolio program [Issue #325](https://github.com/yqh-core/dev-tools/issues/325) is now supported by [the UX/content method](DIGDEVBOX_PRODUCT_UX_CONTENT_METHOD.md) and [ten-product matrix](DIGDEVBOX_TEN_SITE_IMPROVEMENT_MATRIX_2026-11-30.md).
+- Docs PR #326 is being rebased on the new Main HEAD after its earlier exact-head CI/Verify succeeded; re-run exact-head checks before merge.
+- API Studio workflow failure #46353772868 was caused by the smoke detector searching historical ancestors on a docs-only commit, then waiting for the old product SHA's Pages check. It did not reach Playwright. Issue #327 / PR #328 replaces ancestry search with exact-current-commit detection.
+- Existing automation prompts now reference #325 and the UX method; IDs/enabled states/schedules/timezone unchanged. Low-sample GSC/GA4/AdSense is monitor-only; no weekly SEO task recreated.
+- Next: complete Main release verification; merge refreshed handoff; fix smoke detection; then select one real Main homepage/featured-tool gap and one separate API Studio task-based review. Preserve all portfolio priority and visual-identity boundaries.
+
+---
+
 # DigDevBox long-term execution roadmap — 2026-11-30
 
 ## AUTHORITATIVE PRODUCTION CHECKPOINT — API Studio Relay error-context delivery (2026-11-30)

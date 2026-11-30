@@ -1,0 +1,287 @@
+# DigDevBox product UX and content method
+
+**Version:** 1.0 · **Updated:** 2026-11-30  
+**Applies to:** the ten DigDevBox product/site experiences, including the independent API Studio product.
+
+This is the shared working method for improving product quality, homepage presentation, tool layouts, settings, tutorials and editorial content. It is a method standard, **not a shared visual template**. Each product keeps its own audience, brand, typography, color language, density and interaction model.
+
+## 1. Product quality objective
+
+Every user-facing surface should help a visitor do four things:
+
+1. **Recognize the task:** understand what the product or page does from its first screen.
+2. **Start confidently:** see the right input, options and primary action without hunting.
+3. **Understand the result:** interpret output, status, limitations and next action.
+4. **Return or continue:** find related tasks, help, save/export options or the next relevant tool.
+
+A beautiful homepage cannot compensate for a broken task. A capable tool cannot compensate for unclear hierarchy or unexplained output. Evaluate the complete journey from discovery to result.
+
+## 2. Competitor research: translate patterns, do not copy skins
+
+### GitHub Primer — clarity and inclusive interaction
+
+Use Primer as a reference for semantic hierarchy, readable typography, visible labels, predictable controls, focus states, keyboard support and responsive reflow. Avoid using color as the only means of emphasis. Keep body text left aligned and readable; around 80 characters per line is a useful starting point, not a rigid rule. Labels must remain visible after typing begins.
+
+Translate into DigDevBox:
+- use semantic headings and a consistent type scale;
+- reserve accent color for primary actions and meaningful states;
+- keep labels outside placeholders;
+- make every interactive workflow usable by keyboard;
+- make help, disclosure and tooltip content available on focus and touch;
+- test narrow screens down to 320px where the product supports them.
+
+### JetBrains IDEs — workbench composition
+
+Use JetBrains as a reference for dense professional work surfaces: docked tool windows, collapsible navigation, resizable panes, context menus, clear editor focus, shortcuts and grouped appearance settings. Sidebars should help organize work rather than become permanent visual clutter.
+
+Translate into DigDevBox:
+- keep navigation and the main task surface visually distinct;
+- allow secondary panels to collapse when screen width or task focus requires it;
+- show context actions near the collection, folder, file or result they affect;
+- expose relevant keyboard paths and visible focus;
+- group settings by user goal, not implementation detail;
+- keep the primary work surface dominant.
+
+### Abacus.AI Bot — task-led demonstration
+
+Use Abacus.AI Bot as a reference for showing a concrete task, a plausible input, a visible sequence of work and an understandable result. Example-first presentation helps a visitor understand a product faster than a list of generic feature claims.
+
+Translate into DigDevBox:
+- use realistic, clearly labelled examples;
+- demonstrate a result that can be reproduced in the real tool;
+- distinguish sample/illustrative content from real execution;
+- show the next action after the example;
+- avoid claims of usage, speed or adoption without evidence.
+
+### API Studio task competitors
+
+- Postman is a breadth benchmark, not a feature-count target.
+- Hoppscotch's current personal-workspace/free versus shared-workspace/paid boundary reinforces the value of keeping a useful individual, no-account journey.
+- Bruno's recent OpenAPI value-preserving sync, sensitive-field marking, context actions and sidebar improvements are relevant workflow patterns.
+- Apidog represents the breadth of a mature team API lifecycle; do not imply that a personal browser workbench already provides that full lifecycle.
+
+Translate these patterns only where they improve a proven user task. Re-read `docs/api-studio/PM_SUPPORT_MATRIX.md` before scripting work. Do not claim unsupported API compatibility, a complete malicious-code security boundary or encryption at rest.
+
+## 3. Shared foundations; distinct art direction
+
+The portfolio shares quality standards, not identical page shells.
+
+Shared foundations:
+- semantic color roles: canvas, surface, border, primary text, secondary text, accent, success, warning and error;
+- a spacing and radius scale used consistently within each product;
+- a semantic typography scale with readable body copy and appropriate monospace for code/data;
+- visible control labels, clear focus, robust error/status messaging and adequate touch targets;
+- responsive rules tied to the product's information architecture;
+- reusable patterns for tooltips, dialogs, confirmation, cookie consent, settings and empty states.
+
+Each site maintains its own:
+- brand palette and contrast relationships;
+- display and body type choices;
+- density, imagery and motion;
+- page structure and navigation;
+- voice, terminology and audience expectations.
+
+Do not copy one site's theme into another. Keep Main's light-first neutral/violet identity distinct from API Studio's marketing/workbench pairing and from the other products' established identities.
+
+## 4. Homepage method
+
+The first screen should answer, in order:
+
+1. What is this product?
+2. What can I accomplish here?
+3. What is the best first action?
+4. What evidence helps me trust the workflow?
+
+Recommended structure:
+- a short, task-specific headline;
+- one short supporting sentence, not a paragraph of generic claims;
+- one primary action and a restrained secondary action;
+- a relevant product preview, visual example or task selector;
+- category/search/navigation appropriate to the catalogue;
+- concise trust/privacy notes where they materially affect the task.
+
+For the main DigDevBox homepage, preserve the five existing groups: **API, JSON, JWT, Conversion and Network**. API Studio remains the API flagship; API Debugger remains the fast one-request route. Keep the full `/tools` catalogue, search and category navigation. The three local demos (JSON, JWT, Regex) must remain truthful; the JWT sample must state that signature verification has not occurred. Do not add a second Popular grid or claim popularity without reliable usage evidence.
+
+Reopen a homepage design only when a live review identifies a concrete discovery, responsive, readability or trust problem. A broad redesign already accepted is not a reason to rebuild the same surface.
+
+## 5. Tool-page and workbench layout method
+
+Make the input, primary action and output visually distinct.
+
+A typical focused utility page:
+- page title and one-sentence task outcome;
+- short instruction or a useful default/example;
+- input area with visible labels and clear units/formats;
+- primary action near the input;
+- output/result panel with copy/download/export actions next to the result;
+- concise validation/error feedback near the affected field;
+- optional advanced settings disclosed progressively;
+- explanation and tutorial content after the working surface, not ahead of it.
+
+A professional workbench may use:
+- a compact global header;
+- a collapsible left navigation/tree;
+- a dominant central editor/workspace;
+- contextual response, preview, output or detail panes;
+- visible environment/project/workspace state;
+- resizable or collapsible secondary panes where they improve focus;
+- menus that expose actions in context.
+
+Do not impose this structure on a simple converter or reading product when a single-column task flow is clearer.
+
+### Required workflow states
+
+Design and verify:
+- initial/empty state;
+- ready state with a useful example or clear first action;
+- loading/running state where execution takes time;
+- success with a result and next action;
+- invalid input with a field-level explanation;
+- recoverable failure with a safe retry path;
+- unsupported operation with an explicit boundary;
+- storage, permission or network limitation where it affects user expectations.
+
+Use plain language. State what happened, what was not changed, and what the user can do next. Never fabricate a status code, success state or completed network operation.
+
+## 6. Settings, cookie consent and privacy surfaces
+
+Settings should feel like part of the product, not an unrelated browser form.
+
+- Group controls by user goal (Appearance, Editor, Data, Privacy, Shortcuts, etc.).
+- Use a visible label and short supporting explanation for each setting.
+- Use a clear current value and immediate feedback for safe preferences.
+- For destructive or irreversible operations, explain scope and require deliberate confirmation.
+- Make save/cancel/reset behavior explicit when changes are staged.
+- Avoid a wall of toggles; use progressive disclosure for advanced options.
+- Preserve a keyboard path, visible focus and sensible dialog focus management.
+
+Cookie/consent UI:
+- do not cover the primary task or hide important controls;
+- keep Accept, Reject and Manage choices comparably clear where required;
+- explain categories in plain language;
+- make Manage preferences understandable and reversible;
+- ensure the panel reflows on mobile and does not overlap tool inputs, results or primary actions;
+- never weaken consent merely to increase analytics volume.
+
+## 7. Product copy and terminology standard
+
+Write like a knowledgeable product engineer explaining a real task to another person.
+
+### Voice
+- Direct, calm, specific and helpful.
+- Prefer active verbs: Paste, Select, Compare, Validate, Format, Convert, Send, Inspect, Save, Export.
+- Use one instruction per sentence where possible.
+- Use short paragraphs and descriptive headings.
+- Explain a domain term once when it may be unfamiliar, then use it consistently.
+- Keep technical terminology precise; do not replace accuracy with vague simplification.
+- Avoid filler such as “powerful”, “seamless”, “revolutionary”, “super easy” and repeated claims of speed.
+
+### Microcopy
+Prefer:
+- “Paste a JSON document.”
+- “Validate the request before sending.”
+- “No response has been received yet.”
+- “The value was kept in this browser.”
+- “Copy formatted JSON.”
+
+Avoid:
+- “Enter your content below and enjoy our powerful tool.”
+- “Something went wrong” without a cause or next action.
+- placeholders used as the only field label;
+- fake user counts, testimonials, uptime or popularity claims.
+
+### Every tool introduction should state
+- the task it performs;
+- the accepted input or format;
+- the output the user receives;
+- an important limit or privacy boundary if relevant.
+
+### Short tutorial structure
+1. **Purpose:** one or two sentences describing the job.
+2. **Before you start:** required input, file type, units, permissions or prerequisites.
+3. **Steps:** a short numbered sequence using the actual UI labels.
+4. **Example:** realistic input and the corresponding output.
+5. **Options:** explain only the parameters users need to choose.
+6. **Interpret the result:** describe fields, status, units or warnings.
+7. **Limits and privacy:** state known boundaries plainly.
+8. **Troubleshooting:** map common symptoms to a specific next step.
+
+Do not repeat the marketing introduction in every guide. Write to the level of the intended user and preserve exact protocol, format, security and calculation terminology.
+
+## 8. Forge Notes and blog editorial method
+
+A blog post must solve a real technical question and stand on its own.
+
+Each substantial article should include:
+- a precise title that describes the technical outcome;
+- a concise opening with the problem and audience;
+- prerequisites and tested environment/version;
+- reproducible commands, sample input and actual output;
+- explanation of important parameters and edge cases;
+- security, privacy or compatibility limits;
+- links to authoritative sources;
+- a date reviewed/updated when facts are version-sensitive;
+- a relevant internal link to the tool that genuinely completes the task.
+
+Reject thin rewrites, untested snippets, keyword stuffing, made-up benchmark numbers and generic AI filler. Use diagrams or screenshots when they clarify a workflow, not as decoration. Editorial pages should preserve Forge Notes' own typography and reading rhythm.
+
+## 9. Accessibility, responsive behavior and QA
+
+Default review widths for responsive web tools: **320, 360, 390 and 1440 CSS pixels**. Add tablet or product-specific sizes when needed.
+
+Verify:
+- no unintended horizontal page overflow;
+- form controls have visible labels;
+- headings are semantically ordered;
+- one clear main landmark per page;
+- keyboard-only operation and visible focus;
+- tooltip/help content can be reached without hover;
+- touch targets are comfortably usable;
+- content remains legible at 200% zoom;
+- color is not the only signal for status or selection;
+- dialogs and drawers manage focus and dismissal correctly;
+- long code, URLs, tables and translated strings wrap or scroll safely.
+
+Do not claim manual browser acceptance from screenshot generation alone. Capture the actual environment, exact commit, viewport, test IDs and artifacts. Keep Production, Preview and local test status separate.
+
+## 10. Prioritization and delivery loop
+
+Use this loop for each product slice:
+
+1. **Inventory:** read current handoff, source, issues, production baseline and last exact-head checks.
+2. **Observe:** walk a realistic user task from homepage to result; record a screenshot or reproduction.
+3. **Benchmark:** inspect two or three relevant competitors and identify a transferable pattern.
+4. **Diagnose:** name the user's friction and the evidence; separate symptoms from root cause.
+5. **Scope:** select one coherent change. Prefer a completed useful slice over a broad wishlist.
+6. **Specify:** define visible behavior, non-goals, edge cases and acceptance tests before editing.
+7. **Implement:** respect the site's current visual system and reuse proven local utilities.
+8. **Verify:** lint, tests, typecheck/build, keyboard/responsive checks and targeted E2E.
+9. **Release:** exact-head CI/Verify, Preview review, merge, exact-SHA deployment and Production smoke.
+10. **Remember:** update the execution board, handoff, dated run log, screenshots and the single next action.
+
+Prioritize by **user impact × frequency/evidence × severity**, then divide by implementation risk/cost. A security, data-loss, broken core task or accessibility blocker overrides cosmetic polish. One major product-code WIP at a time; independent docs/research can proceed without competing code branches.
+
+## 11. Measurement discipline
+
+Use behavioral and technical evidence when it answers a concrete product question:
+- task completion and failure reproduction;
+- time-to-first-success in a consented usability study;
+- error/retry comprehension;
+- keyboard and responsive defects;
+- release smoke, route availability, console errors and regression tests.
+
+Low-sample GSC, GA4 and AdSense data should not be repeatedly summarized. Keep them **monitor-only** until a meaningful observation window accumulates or a material incident justifies a decision. Never treat technical SEO crawl quality as organic growth or revenue evidence. Keep privacy consent intact.
+
+## 12. Source references
+
+- GitHub Primer: https://primer.github.io/design/
+- Primer accessibility guidance: https://github.com/primer/design/blob/main/content/guides/accessibility/guidelines.mdx
+- Primer typography: https://primer.github.io/design/foundations/typography/
+- JetBrains UI tour: https://www.jetbrains.com/help/idea/guided-tour-around-the-user-interface.html
+- JetBrains new UI and tool windows: https://www.jetbrains.com/help/idea/new-ui.html
+- JetBrains appearance settings: https://www.jetbrains.com/help/idea/settings-appearance.html
+- Abacus.AI Bot: https://bot.abacus.ai/
+- Hoppscotch v2026.11.0: https://hoppscotch.com/releases/release-notes-v2026-11-0
+- Bruno changelog: https://www.usebruno.com/changelog
+
+Competitor pages were reviewed on 2026-11-30. Re-check live releases and behavior before any future pricing, feature or compatibility decision.
