@@ -339,7 +339,7 @@ test('Collection readiness stays local, aggregates collapsed folders and updates
     await page.goto('/app/');
 
     const readinessCount = (nodeId: string) => page.locator(
-      '[data-test-id="readiness-count"][data-node-id="' + nodeId + '"]',
+      `[data-test-id="readiness-count"][data-node-id="${nodeId}"]`,
     );
     const usersRow = page.locator('[data-tree-node-id="folder-users"]');
     const adminRow = page.locator('[data-tree-node-id="folder-admin"]');
@@ -374,7 +374,9 @@ test('Collection readiness stays local, aggregates collapsed folders and updates
         document: document.documentElement.scrollWidth,
         allBadgesFitRows: badges.every((badge) => {
           const row = badge.closest('[role="treeitem"]');
-          if (!row) return false;
+          if (!row) {
+            return false;
+          }
           const badgeRect = badge.getBoundingClientRect();
           const rowRect = row.getBoundingClientRect();
           return badgeRect.left >= rowRect.left - 1 && badgeRect.right <= rowRect.right + 1;
@@ -409,7 +411,7 @@ test('Collection readiness stays local, aggregates collapsed folders and updates
     expect(relayRequests).toEqual([]);
 
     await page.screenshot({
-      path: testInfo.outputPath('request-readiness-' + viewport.name + '.png'),
+      path: testInfo.outputPath(`request-readiness-${viewport.name}.png`),
       fullPage: true,
     });
     await context.close();
