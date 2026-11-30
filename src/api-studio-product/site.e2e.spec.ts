@@ -1446,15 +1446,15 @@ test('collection tree supports managed keyboard navigation and exposes its hiera
   await page.locator('.api-rename').press('Enter');
 
   await folder.getByTestId('add-request-into').click();
-  const nestedRequest = page.locator('[data-test-id="tree-row"][data-node-name="Get users"]');
-  await expect(nestedRequest).toBeVisible();
   await page.locator('.api-rename').fill('Get users');
   await page.locator('.api-rename').press('Enter');
+  const nestedRequest = page.locator('[data-test-id="tree-row"][data-node-name="Get users"]');
+  await expect(nestedRequest).toBeVisible();
 
   await page.getByTestId('add-request').click();
-  const rootRequest = page.locator('[data-test-id="tree-row"][data-node-type="request"]').filter({ has: page.getByText('New request') });
   await page.locator('.api-rename').fill('Create post');
   await page.locator('.api-rename').press('Enter');
+  const rootRequest = page.locator('[data-test-id="tree-row"][data-node-name="Create post"]');
 
   const root = page.getByTestId('api-studio-root');
   const treeItems = page.getByRole('treeitem');
