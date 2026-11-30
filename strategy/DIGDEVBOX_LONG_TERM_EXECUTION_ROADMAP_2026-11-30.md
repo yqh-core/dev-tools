@@ -4,12 +4,12 @@
 
 - **Current Main:** `yqh-core/dev-tools@8fc1ec7f643f7349a68400e1f3557dd129cef458`; PR #316 MERGED, Issue #315 CLOSED.
 - **Feature-head gates:** CI #46339864018 SUCCESS and API Studio standalone Verify #46339863956 SUCCESS; product browser suite 29/29. Merge-SHA general CI #46340923720 and Verify #46340923689 were IN PROGRESS at last read. Do not claim the new code is Production-verified until post-merge gates and the `apistudio` custom-host smoke pass.
-- **Previous Production code baseline:** `67e5f1f6321dba8028b603005ec4d63b13f12f84`, pending new merge-SHA production evidence.
+- **Production-verified code baseline:** `8fc1ec7f643f7349a68400e1f3557dd129cef458`; merge-SHA CI #46340923720, Verify #46340923689 and API Studio custom-host Production smoke #46341367526 all SUCCESS. Main Post-deploy SEO smoke #46341367418 also SUCCESS.
 - **Change:** keyboard navigation/accessibility for the existing Collection / Folder / Request tree; no data schema, Relay/Cloudflare settings or visual rebrand. Preview passed on feature head and is not Production.
 - **Memory PR:** [PR #317](https://github.com/yqh-core/dev-tools/pull/317) contains current handoff, control board, roadmap and dated session log updates; re-read its checks and merge state.
 - **Portfolio:** Main broad homepage redesign remains closed; five task groups/full catalogue and API Studio flagship remain. #257 consent fix and #258 task demo already merged. Ten products retain individual art direction. Production visual QA [#46341367418](https://github.com/yqh-core/dev-tools/actions/runs/46341367418) passed light/dark desktop and mobile captures at 1440px/390px; geometry confirms no horizontal overflow or cookie/preview/card overlap. Do not reopen a broad redesign based on this evidence; use the captures as a regression baseline.
 - **Automation:** Product Execution latest run failed generically/no deliverable; UX QA covered Main ETA #250 only; Weekly SEO Growth Review absent from live listing with UNKNOWN state. No reruns/schedule changes. GSC/AdSense low-sample monitor-only.
-- **Next:** post-merge CI/Verify and custom-host Production verification → API Studio #303 P2/P3 workflow reliability and concise professional guides → next ACTIVE site one scoped task at a time. #221 Relay spend/capacity and cross-path/multi-IP acceptance remain owner-gated.
+- **Next:** API Studio #303 P2/P3 workflow reliability, request/response comprehension, error recovery and concise professional guides → next ACTIVE site one scoped task at a time. #221 Relay spend/capacity and cross-path/multi-IP acceptance remain owner-gated.
 
 ---
 
