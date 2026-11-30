@@ -1,3 +1,15 @@
+## Latest live plan update — 2026-11-30, API Studio response-inspection slice
+
+- **Production Main SHA:** `8fc1ec7f643f7349a68400e1f3557dd129cef458`, fully verified after #316 merge (Main CI/Verify + API Studio custom-host Production smoke).
+- **Active P2:** [#318](https://github.com/yqh-core/dev-tools/issues/318) / [PR #319](https://github.com/yqh-core/dev-tools/pull/319), exact head `e4e3d14c185a51af34b91ba854a16b4260a6cb6d`. Searchable response-body viewer reuses tested shared helpers, filters only redacted display text, shows matched/total and occurrences, no-match and clear state, reset on response/request changes, and UTF-8 size labelled as shown. No wire Content-Length claim or Relay/storage change.
+- **Checks:** CI #46342683952 and Verify #46342683958 were IN PROGRESS at last check; lint, relay checks, tests and typecheck passed; build and browser acceptance not final. Exact-head green and post-merge custom-host Production smoke are required.
+- **Documentation:** API Studio first-request guide now explains response search and shown-byte-size semantics in one concise section. [PR #317](https://github.com/yqh-core/dev-tools/pull/317) maintains durable handoff/control board/roadmap; this latest status is being synchronized and its own CI/Verify will rerun.
+- **Portfolio:** all ten products preserve their own visual identity; same reusable task UX/release method, not a single template. Main homepage broad redesign remains closed; #257 consent behavior and #258 task demo remain complete. Main 390/1440 visual geometry was production-verified.
+- **Automation:** Product Execution failed generically/no deliverable; UX QA covered Main ETA #250 only; weekly SEO review absent from current live inventory/unknown. No manual runs/schedule changes. GSC/AdSense low sample monitor-only.
+- **Next order:** finish #319 exact-head tests → merge and verify Production → continue API Studio #303 response/error recoverability and professional concise tutorials → select one other ACTIVE site at a time. Keep #221 Relay spend/capacity and abuse-control checks separate/owner-gated; do not bypass DigImg security gates or HOLD/FROZEN site states.
+
+---
+
 # DigDevBox long-term execution roadmap — 2026-11-30
 
 ## Live execution update — 2026-11-30 API Studio tree-navigation merge
