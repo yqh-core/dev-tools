@@ -42,6 +42,50 @@ export async function findLatestDeployableCommit({
   };
 }
 
+/**
+ * Resolve the release that Production should represent when a Verify event
+ * arrives after main has already advanced. The GitHub compare result is the
+ * ancestry proof: only "ahead" (trigger is an ancestor of current main) or
+ * "identical" is accepted. Diverged/behind/unknown states fail closed.
+ */
+export async function resolveCurrentMainRelease({
+  triggerSha,
+  currentMainSha,
+  maxDepth = 20,
+  fetchCommit,
+  compareCommits,
+}) {
+  if (!triggerSha || !currentMainSha || typeof fetchCommit !== 'function'
+      || typeof compareCommits !== 'function') {
+    throw new TypeError('triggerSha, currentMainSha, fetchCommit and compareCommits are required');
+  }
+
+  const comparison = await compareCommits(triggerSha, currentMainSha);
+  const compareStatus = comparison?.status;
+  if (compareStatus !== 'identical' && compareStatus !== 'ahead') {
+    throw new Error(
+      'Refusing stale-trigger Production smoke: Verify SHA ' + triggerSha
+        + ' is not proven as an ancestor of current Main SHA ' + currentMainSha
+        + ' (GitHub compare status: ' + (compareStatus || 'unknown') + ').',
+    );
+  }
+
+  const release = await findLatestDeployableCommit({
+    headSha: currentMainSha,
+    maxDepth,
+    fetchCommit,
+  });
+
+  return {
+    ...release,
+    triggerSha,
+    currentMainSha,
+    supersededTrigger: triggerSha !== currentMainSha,
+    ancestryProven: true,
+    compareStatus,
+  };
+}
+
 async function fetchCommit(repository, sha, token) {
   const response = await fetch(
     'https://api.github.com/repos/' + repository + '/commits/' + sha,
@@ -56,6 +100,25 @@ async function fetchCommit(repository, sha, token) {
   );
   if (!response.ok) {
     throw new Error('GitHub commit API returned HTTP ' + response.status + ' for ' + sha + '.');
+  }
+  return response.json();
+}
+
+async function fetchComparison(repository, baseSha, headSha, token) {
+  const response = await fetch(
+    'https://api.github.com/repos/' + repository + '/compare/' + baseSha + '...' + headSha,
+    {
+      headers: {
+        authorization: 'Bearer ' + token,
+        accept: 'application/vnd.github+json',
+        'x-github-api-version': '2022-11-28',
+      },
+      signal: AbortSignal.timeout(15000),
+    },
+  );
+  if (!response.ok) {
+    throw new Error('GitHub compare API returned HTTP ' + response.status
+      + ' for ' + baseSha + '...' + headSha + '.');
   }
   return response.json();
 }
@@ -75,6 +138,9 @@ async function main() {
   let waitForDeploy = false;
   let checkEtaRelease = false;
   let checkHomepageVisual = false;
+  let triggerSha = '';
+  let currentMainSha = '';
+  let supersededTrigger = false;
 
   if (eventName === 'workflow_dispatch') {
     checkEtaRelease = true;
@@ -82,18 +148,31 @@ async function main() {
     console.log('Manual Production smoke: validate the current release and capture current homepage visuals.');
   } else if (eventName === 'workflow_run') {
     const source = event.workflow_run;
-    deploySha = source?.head_sha ?? deploySha;
+    triggerSha = source?.head_sha ?? deploySha;
+    deploySha = triggerSha;
     if (source?.conclusion === 'success' && source?.head_branch === 'main') {
-      const result = await findLatestDeployableCommit({
-        headSha: source.head_sha,
+      const currentMain = await fetchCommit(repository, 'main', token);
+      currentMainSha = currentMain.sha ?? '';
+      if (!currentMainSha) {
+        throw new Error('GitHub did not return the current Main commit SHA; refusing Production smoke.');
+      }
+
+      const result = await resolveCurrentMainRelease({
+        triggerSha,
+        currentMainSha,
         fetchCommit: sha => fetchCommit(repository, sha, token),
+        compareCommits: (baseSha, headSha) => fetchComparison(repository, baseSha, headSha, token),
       });
       deploySha = result.deploySha;
       waitForDeploy = result.waitForDeploy;
+      supersededTrigger = result.supersededTrigger;
       checkEtaRelease = result.deployableFiles.some(path => path.startsWith('src/tools/eta-calculator/'));
       checkHomepageVisual = result.deployableFiles.length > 0;
-      console.log('Exact successful Verify SHA: ' + source.head_sha);
-      console.log('Latest deployable commit: ' + deploySha);
+      console.log('Exact successful Verify SHA: ' + triggerSha);
+      console.log('Current Main SHA: ' + currentMainSha);
+      console.log('Verify ancestry proof: ' + result.compareStatus);
+      console.log('Superseded Verify trigger: ' + supersededTrigger);
+      console.log('Latest deployable Main commit: ' + deploySha);
       console.log('Deployable files: ' + result.deployableFiles.join(', '));
     } else {
       console.log('Source Verify did not succeed on main; Production smoke will skip.');
@@ -107,7 +186,10 @@ async function main() {
     'deploy_sha=' + deploySha + '\n'
       + 'wait_for_deploy=' + String(waitForDeploy) + '\n'
       + 'check_eta_release=' + String(checkEtaRelease) + '\n'
-      + 'check_homepage_visual=' + String(checkHomepageVisual) + '\n',
+      + 'check_homepage_visual=' + String(checkHomepageVisual) + '\n'
+      + 'trigger_sha=' + triggerSha + '\n'
+      + 'current_main_sha=' + currentMainSha + '\n'
+      + 'superseded_trigger=' + String(supersededTrigger) + '\n',
   );
 }
 
