@@ -2769,7 +2769,7 @@ function onMenuSelect(key: string, node: TreeNode) {
               <div class="api-response-status">
                 <span class="api-response-code" :data-ok="singleResponse.status >= 200 && singleResponse.status < 400">{{ singleResponse.status }} {{ singleResponse.statusText }}</span>
                 <span class="api-field-hint" data-test-id="single-response-meta">
-                  {{ singleResponse.elapsedMs }} ms · {{ singleResponseBodySize }} shown · {{ singleResponse.url }}
+                  {{ singleResponse.elapsedMs }} ms · {{ singleResponseBodySize }} full body · {{ singleResponse.url }}
                 </span>
               </div>
               <div class="api-response-head-actions">
