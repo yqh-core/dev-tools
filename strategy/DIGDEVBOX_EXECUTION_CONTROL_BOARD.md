@@ -1,3 +1,13 @@
+## Latest exact-head update — 2026-11-30, expanded request-selection regression
+
+- Active API Studio response-inspection work remains [Issue #318](https://github.com/yqh-core/dev-tools/issues/318) / [PR #319](https://github.com/yqh-core/dev-tools/pull/319).
+- The latest feature head is now `3f81b6d0388b28ee35d275969c7c0d9cb03892fa`. It adds an explicit E2E case for switching from the response-producing request to a different request and back, asserting the previous response-body search query is cleared and Relay attempt count remains unchanged.
+- This closes the previously uncovered part of the acceptance: query reset is tested both on a new response (503 retry → 200) and on selected-request changes. The desktop/mobile first-request scenario runs at both widths.
+- Earlier head `e4e3d14` standalone API Studio Verify [#46342683958](https://github.com/yqh-core/dev-tools/actions/runs/46342683958) SUCCESS; CI [#46342683952](https://github.com/yqh-core/dev-tools/actions/runs/46342683952) was still in progress at the last read. These do not verify the new `3f81b6d` commit. No run for the newest SHA was visible immediately after push; re-read Actions and require new exact-head CI + Verify green.
+- PR #319 remains OPEN and not merged. Production baseline remains `8fc1ec7f643f7349a68400e1f3557dd129cef458` until the response-inspection slice merges and passes its custom-host Production smoke.
+- PR #317's own new exact-head CI/Verify are also re-triggered by this checkpoint update. Re-read its branch SHA and checks before merging the long-term memory PR.
+
+---
 ## Latest execution checkpoint — 2026-11-30, response-inspection P2
 
 **Production baseline:** `8fc1ec7f643f7349a68400e1f3557dd129cef458` (PR #316 fully merged + custom-host Production smoke green).  
