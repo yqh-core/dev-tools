@@ -2494,15 +2494,15 @@ function onMenuSelect(key: string, node: TreeNode) {
       </div>
 
       <section
-        v-if="envManagerOpen"
+        v-show="envManagerOpen"
         id="api-env-manager"
         class="api-env-manager"
-        aria-label="Manage environments and variables"
+        aria-labelledby="api-env-manager-title"
         data-test-id="env-manager"
       >
         <div class="api-env-manager-heading">
           <div>
-            <h2>Environments &amp; variables</h2>
+            <h2 id="api-env-manager-title">Environments &amp; variables</h2>
             <p>Keep request values organized by where they belong.</p>
           </div>
           <button class="api-mini-action" type="button" data-test-id="close-env-manager" @click="envManagerOpen = false">Close</button>
@@ -4788,9 +4788,8 @@ function onMenuSelect(key: string, node: TreeNode) {
 
 .api-env-manage-toggle {
   flex: 0 0 auto;
-  min-width: 64px;
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 9px;
   border: 1px solid var(--api-primary-line);
   border-radius: var(--api-radius-sm);
   background: var(--api-primary-soft);
