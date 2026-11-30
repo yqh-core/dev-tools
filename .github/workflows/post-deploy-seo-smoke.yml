@@ -20,62 +20,22 @@ jobs:
       check_eta_release: ${{ steps.detect.outputs.check_eta_release }}
       check_homepage_visual: ${{ steps.detect.outputs.check_homepage_visual }}
     steps:
-      - name: Detect whether this exact commit changes deployable site files
-        id: detect
-        uses: actions/github-script@v7
+      - uses: actions/checkout@v4
         with:
-          script: |
-            const { owner, repo } = context.repo;
-            // Allow an operator to re-run the production smoke against the live site
-            // after updating its assertions, without requiring a dummy product commit.
-            if (context.eventName === 'workflow_dispatch') {
-              core.setOutput('deploy_sha', context.sha);
-              core.setOutput('wait_for_deploy', 'false');
-              core.setOutput('check_eta_release', 'true');
-              core.setOutput('check_homepage_visual', 'true');
-              core.info('Manual production smoke: validate the currently served release markers and capture the live homepage.');
-              return;
-            }
-            if (context.payload.workflow_run.conclusion !== 'success') {
-              core.info('Source verify did not succeed; production smoke will exit without checking deployment.');
-              core.setOutput('deploy_sha', context.payload.workflow_run.head_sha);
-              core.setOutput('wait_for_deploy', 'false');
-              core.setOutput('check_eta_release', 'false');
-              core.setOutput('check_homepage_visual', 'false');
-              return;
-            }
-            let cursor = context.payload.workflow_run.head_sha;
-            let deploySha = cursor;
-            let waitForDeploy = false;
-            let checkEtaRelease = false;
-            let checkHomepageVisual = false;
-            // A workflow-only follow-up commit must still wait for the latest
-            // ancestor that actually changed the deployed site (e.g. locale files).
-            for (let depth = 0; depth < 20 && cursor; depth++) {
-              const { data } = await github.rest.repos.getCommit({ owner, repo, ref: cursor });
-              const files = data.files || [];
-              const deployable = files.filter(({ filename }) =>
-                !filename.startsWith('.github/') &&
-                !filename.startsWith('scripts/') &&
-                !filename.startsWith('strategy/') &&
-                !filename.startsWith('ops/') &&
-                !['README.md', 'CONTRIBUTING.md', 'DEVELOPER_HANDOFF.md'].includes(filename)
-              );
-              core.info('Inspecting commit ' + cursor + ': ' + files.map(file => file.filename).join(', '));
-              if (deployable.length) {
-                deploySha = cursor;
-                waitForDeploy = true;
-                checkEtaRelease = deployable.some(({ filename }) => filename.startsWith('src/tools/eta-calculator/'));
-                checkHomepageVisual = true;
-                core.info('Latest deployable site commit: ' + deploySha);
-                break;
-              }
-              cursor = data.parents?.[0]?.sha || '';
-            }
-            core.setOutput('deploy_sha', deploySha);
-            core.setOutput('wait_for_deploy', waitForDeploy ? 'true' : 'false');
-            core.setOutput('check_eta_release', checkEtaRelease ? 'true' : 'false');
-            core.setOutput('check_homepage_visual', checkHomepageVisual ? 'true' : 'false');
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Classify the exact Verify commit using the shared deployment boundary
+        id: detect
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/detect-post-deploy-release.mjs
 
   production-smoke:
     needs: detect-site-changes
@@ -105,6 +65,7 @@ jobs:
         run: |
           node --input-type=module <<'NODE'
           import { readBuildSha, readHomeHeroTitle } from './scripts/lib/build-marker.mjs';
+          import { pollUntil } from './scripts/lib/deployment-polling.mjs';
           if (process.env.SOURCE_CONCLUSION !== 'success') {
             console.log('Source verify did not succeed; skipping production SEO smoke.');
             process.exit(0);
@@ -122,65 +83,65 @@ jobs:
           if (cloudflareReady) {
             console.log('No deployable site files changed; validating current production without waiting for a new Cloudflare build');
           }
-          for (let attempt = 1; !cloudflareReady && attempt <= 90; attempt++) {
-            const response = await fetch(checksUrl, {
-              headers: {
-                authorization: 'Bearer ' + process.env.GITHUB_TOKEN,
-                accept: 'application/vnd.github+json',
-                'x-github-api-version': '2022-11-28',
+          if (!cloudflareReady) {
+            const deploymentPoll = await pollUntil({
+              attempts: 90,
+              intervalMs: 10_000,
+              sleep,
+              probe: async (attempt) => {
+                const response = await fetch(checksUrl, {
+                  headers: {
+                    authorization: 'Bearer ' + process.env.GITHUB_TOKEN,
+                    accept: 'application/vnd.github+json',
+                    'x-github-api-version': '2022-11-28',
+                  },
+                  signal: AbortSignal.timeout(10000),
+                });
+                if (!response.ok) throw new Error('GitHub check-run API returned HTTP ' + response.status);
+                const payload = await response.json();
+                const check = (payload.check_runs || []).find((item) =>
+                  item.head_sha === targetSha && item.name === 'Cloudflare Pages: coderkit'
+                );
+
+                if (check?.status === 'completed' && check.conclusion === 'success') {
+                  console.log('Cloudflare Pages deployment succeeded for exact commit ' + targetSha);
+                  return { done: true, source: 'exact-pages-check' };
+                }
+                if (check?.status === 'completed' && check.conclusion !== 'success') {
+                  throw new Error('Cloudflare Pages deployment concluded ' + check.conclusion +
+                    ': ' + (check.details_url || 'no details URL'));
+                }
+
+                // The edge response may become exact before the check-run API settles.
+                // It is accepted only when both build SHA and visible H1 match this release.
+                const homepageResponse = await fetch(origin + '/', {
+                  redirect: 'follow',
+                  headers: { 'user-agent': ua, 'cache-control': 'no-cache' },
+                  signal: AbortSignal.timeout(10000),
+                });
+                const homepageHtml = await homepageResponse.text();
+                const homepageBuildSha = readBuildSha(homepageHtml);
+                const homepageH1 = readHomeHeroTitle(homepageHtml);
+                const exactHomepageReady = homepageResponse.ok &&
+                  homepageResponse.url === origin + '/' &&
+                  homepageBuildSha === targetSha &&
+                  homepageH1 === expectedH1;
+                if (exactHomepageReady) {
+                  console.log('PASS: production homepage serves exact build SHA ' + homepageBuildSha +
+                    ' with expected H1: ' + expectedH1);
+                  return { done: true, source: 'exact-live-build-marker' };
+                }
+
+                console.log('Waiting for exact Cloudflare deployment (' + attempt + '/90): ' +
+                  (check ? check.name + ' ' + check.status : 'check not created for ' + targetSha +
+                    ' (expected Cloudflare Pages: coderkit)') +
+                  '; live build SHA=' + (homepageBuildSha || 'missing') +
+                  ', expected=' + targetSha +
+                  ', homepage H1=' + (homepageH1 || 'missing'));
+                return { done: false };
               },
-              signal: AbortSignal.timeout(10000),
             });
-            if (!response.ok) throw new Error('GitHub check-run API returned HTTP ' + response.status);
-            const payload = await response.json();
-            // Cloudflare Pages reports project-specific names. Main production smoke
-            // must wait for coderkit, never the independent apistudio deployment.
-            // Retain the legacy generic name for repositories/environments that still emit it.
-            const check = (payload.check_runs || []).find((item) =>
-              item.head_sha === targetSha &&
-              (item.name === 'Cloudflare Pages: coderkit' || item.name === 'Cloudflare Pages')
-            );
-            if (check?.status === 'completed' && check.conclusion === 'success') {
-              cloudflareReady = true;
-              console.log('Cloudflare Pages deployment succeeded for exact commit ' + targetSha);
-              break;
-            }
-
-            // The edge response itself is the release marker. Do not infer deployment
-            // from unrelated pages whose content may not change with this commit.
-            const homepageResponse = await fetch(origin + '/', {
-              redirect: 'follow',
-              headers: { 'user-agent': ua, 'cache-control': 'no-cache' },
-              signal: AbortSignal.timeout(10000),
-            });
-            const homepageHtml = await homepageResponse.text();
-            const homepageBuildSha = readBuildSha(homepageHtml);
-            const homepageH1 = readHomeHeroTitle(homepageHtml);
-            const hasValidBuildSha = /^[a-f0-9]{40}$/i.test(homepageBuildSha);
-            const exactBuildShaReady = process.env.EXPECT_EXACT_BUILD_SHA !== 'true'
-              || homepageBuildSha === targetSha;
-            const homepageMarkerReady = homepageResponse.ok &&
-              homepageResponse.url === origin + '/' &&
-              hasValidBuildSha &&
-              exactBuildShaReady &&
-              homepageH1 === expectedH1;
-            if (homepageMarkerReady) {
-              cloudflareReady = true;
-              console.log('PASS: production homepage serves build SHA ' + homepageBuildSha +
-                ' with expected H1: ' + expectedH1);
-              break;
-            }
-            if (check?.status === 'completed' && check.conclusion !== 'success') {
-              throw new Error('Cloudflare Pages deployment concluded ' + check.conclusion +
-                ' and the exact homepage build marker is not live: ' + (check.details_url || 'no details URL'));
-            }
-            console.log('Waiting for exact Cloudflare deployment (' + attempt + '/90): ' +
-              (check ? check.name + ' ' + check.status : 'check not created for ' + targetSha +
-                ' (expected Cloudflare Pages: coderkit)') +
-              '; live build SHA=' + (homepageBuildSha || 'missing') +
-              ', expected=' + (process.env.EXPECT_EXACT_BUILD_SHA === 'true' ? targetSha : 'any valid SHA') +
-              ', homepage H1=' + (homepageH1 || 'missing'));
-
+            cloudflareReady = deploymentPoll.done;
           }
           if (!cloudflareReady) throw new Error('Exact Cloudflare Pages deployment did not complete within 15 minutes');
 
