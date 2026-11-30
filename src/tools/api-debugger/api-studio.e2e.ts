@@ -84,7 +84,7 @@ test('keeps the Collection empty state inside the initial tree viewport', async 
     await expect(page.getByTestId('api-studio-root')).toBeVisible();
     await expect(page.locator('.api-empty-title')).toHaveText('No requests yet');
     await expect(page.locator('.api-empty-hint')).toHaveText(
-      'Add a request, or create a folder to organize related requests.',
+      'Add a request or create a folder.',
     );
 
     const bounds = await page.evaluate(() => {
