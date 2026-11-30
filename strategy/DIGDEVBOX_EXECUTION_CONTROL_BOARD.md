@@ -1,3 +1,34 @@
+## AUTHORITATIVE CONTINUATION — 2026-11-30
+
+| Workstream | State | Required proof |
+|---|---|---|
+| Main `main` | `279376286f4ba3b471f5048bda90412df500e3fd`; Main verify passed after PR #349; latest product source target `7c2c55b` | Post-deploy smoke #46388535376 still running; latest source not Production-verified yet |
+| Last Main Production baseline | `ebba379`; exact build marker, H1, canonical/routes/social cards and visual #15360937394 passed; #338 closed | Preserve proof; don't reopen without regression |
+| API Studio Copy body/headers | PR #347 merged at `117eb8c2`; Verify 35/35 and CI passed | Exact standalone API Studio Production smoke #46387500136 still running; don't claim production yet |
+| App-shell indexing | PR #342 merged at `7c2c55b`; CI/Verify and Preview passed | Main smoke #46388535376 is current delivery gate |
+| Deploy checkout fix | PR #349 merged at `2793762`; CI/Verify/Preview passed | Main follow-on exact smoke validates docs-only trigger fix |
+| Main privacy settings | PR #350 open, head `4fc2d18`; Verify passed, CI active E2E | Finish CI, inspect 320/360/390/1440 dialog screenshots and merge on current base |
+| API Studio environment entry | PR #351 open, head `8b07ef4`; CI/Verify running | Confirm 44px control, focus ring, panel visibility, four viewport geometry and standalone Pages Preview |
+| Issue #340 | OPEN | Close only when Main + API Studio settings audits pass |
+| Ten-site UX | #325 active, method/matrix maintained | Continue in portfolio matrix order, keep individual art direction |
+
+### Recent merged work
+- #346 `ebba379`: shared deploy-input classifier, locale restoration, true 10-second poll.
+- #347 `117eb8c`: response body and response headers copy; full-source semantics; 35/35 Chromium Verify and CI green.
+- #342 `7c2c55b`: app shell noindex/sitemap exclusion; legacy archive excluded from current redirect audit; CI/Verify/Preview green.
+- #349 `2793762`: production smoke checks out classifier-selected deploy SHA; protects docs-only workflow triggers.
+
+### Current release gate details
+- Main `ebba379` exact production smoke #46386442540 passed. Main homepage title is `Tools for real developer tasks.`; current screenshot #15360937394 shows 390/1440 geometry, inline consent card, 44px Accept/Reject with no overlap. #338 closed.
+- Main product source commit `7c2c55b` run #46388535376 active; Main CI #46388034531 success and Verify #46388034537 success.
+- API Studio feature source commit `117eb` production smoke #46387500136 active; exact Pages check `8b410e2a-1421-4b20-9ee7-fc6568fa893a` active. A later API smoke for #342 had production job skipped, not proof for #347.
+- PR #350 and #351 exact runs/heads and acceptance are recorded in DEVELOPER_HANDOFF authoritative block.
+
+### Automation truth
+- Two enabled tasks only: Product Execution latest run `87c53430-1df0-8330-9bf2-bc2b93c7624c` generic failure/no deliverable; Weekday UX QA `e7fcdae2-5814-8329-9901-01c6c9be6b2f` covered ETA #250 only. Weekly SEO Growth Review absent.
+- Low-sample GSC/GA4/AdSense monitor-only; technical crawl and release smoke remain engineering gates.
+
+---
 ## AUTHORITATIVE CONTINUATION — 2026-11-30 (live reconciliation after Main `97fa9bb`)
 
 | Workstream | Live state | Required next proof |
