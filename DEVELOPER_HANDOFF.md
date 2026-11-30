@@ -1,3 +1,39 @@
+## CURRENT CONTINUATION OVERRIDE — 2026-11-30 (after Main H1 and API Studio mobile release)
+
+Main HEAD / merged product-code SHA: f0aa00b83befc790e50974ac120e53f7dbdd5c5a (PR #335).
+Production deployment: exact Coderkit check for f0aa00b SUCCESS at 2026-11-30 05:56:45 UTC; API Studio Pages exact SHA check SUCCESS at 05:58:20 UTC.
+Current active hardening branch: fix/release-verification-and-crawl-detection-20261130 (not yet merged).
+
+### Delivered in this continuation
+- Main homepage hero copy PR #334 MERGED at 948cde39775177d1604708bab4267ac623ca3eed. Only EN/ZH home.hero.title changed: EN “Tools for real developer tasks.”; ZH “面向真实开发任务的工具。” SEO title/description/canonical, layout, task categories, search, sample and API Studio links preserved.
+- Main #334 exact-sha CI #46361024820 SUCCESS; Verify #46361024838 SUCCESS. Coderkit exact commit deployment succeeded at 05:48:43 UTC. The earlier post-deploy smoke #46361537455 captured an old H1 at 05:44 UTC because a legacy metadata/tool-page fallback cleared the pending deployment too early. This was a release-evidence race, not a locale/build problem. A later Main production capture after the correct Coderkit deployment (run #46362638454, artifact #15351491212) shows the new H1 at 390px and 1440px; post-deploy smoke and visual job succeeded.
+- API Studio Collection mobile empty state PR #335 MERGED at f0aa00b83befc790e50974ac120e53f7dbdd5c5a; Issue #331 CLOSED. Helper copy now “Add a request or create a folder.”; mobile padding/type compacted (4×8px, 12px/1.2). New Playwright geometry cases at 320×844, 360×800, 390×844 and 1440×900 ensure Collection root/title/helper stay within the first tree viewport and there is no horizontal overflow. Four screenshots inspected; all pass. Existing request editor, 44px actions, keyboard tree, local persistence and explicit Send/Relay behavior remain.
+- PR #335 exact feature-head CI #46361174004 SUCCESS and Verify #46361173903 SUCCESS. Main merge CI #46362317559 SUCCESS; Verify #46362317639 SUCCESS. API Studio exact production smoke #46362638411 SUCCESS (4/4), with 320px/390px/1440px and home captures in artifact #15351615623. Cloudflare apistudio and coderkit deployments for #335 merge SHA both SUCCESS.
+- Main post-deploy smoke #46362638454 SUCCESS only after exact Coderkit deployment; production homepage visual #46362638454 SUCCESS, artifact #15351491212. Inspected actual 390×844 and 1440×900 captures: title is the new task-first H1, full search/task chips/preview CTA visible without horizontal overflow; consent remains in normal flow and does not overlap preview/task area. Geometry confirms both consent buttons are 44px. Mobile consent block begins just below the initial 844px fold; record as a future usability opportunity, not a release blocker.
+- Nine-site production technical crawl #46362638424 is in progress at this checkpoint. Detector and exact deployment wait succeeded; completed site jobs are success so far, remaining Main/Forge Notes/Fangdai/Geek Typing were still running/queued. Do not mark aggregate 9/9 until its terminal state.
+
+### Current root causes and hardening WIP
+- Issue #338: the old post-deploy smoke checked fixed SEO title and stale tool-page markers, allowing an old homepage screenshot before exact Coderkit deployment was complete. Production screenshots and logs proved the H1 had not yet shipped at 05:44 even though Cloudflare later completed at 05:48.
+- Issue #336: docs-only DEVELOPER_HANDOFF.md / strategy/** / ops/** changes were incorrectly considered deployable by the nine-site crawl detector, causing a false 15-minute wait.
+- Active branch fix/release-verification-and-crawl-detection-20261130 implements: exact Cloudflare Pages: coderkit success check for intended SHA; removes stale SEO-marker fallback; explicit production homepage H1 assertion (separate from fixed SEO metadata title) and browser visual test/geometry artifact assertion at 390px and 1440px; shared, self-tested production-change classifier; Verify self-test and exact changed-file classification in seo-production-crawl.yml.
+- Branch CI/Verify not yet run; create PR and require exact-head CI + Verify before merge. Production smoke after merge must wait for coderkit, assert new H1, capture images/JSON and prove no stale fallback.
+- Classifier policy: project-control docs/strategy/ops and test-only homepage spec skip deployment wait; product/source/build changes wait for exact deployment; crawler-control-only changes crawl current production without waiting; failed Verify skips. Build scripts such as scripts/build-seo.mjs, src/**, locales/** and product-api-studio/** remain deployable by default.
+
+### Portfolio priorities and operating method (unchanged)
+- Use strategy/DIGDEVBOX_PRODUCT_UX_CONTENT_METHOD.md and strategy/DIGDEVBOX_TEN_SITE_IMPROVEMENT_MATRIX_2026-11-30.md; share methods, not visual skins. Main stays a task-led directory with five categories and API Studio flagship; API Studio remains an independent developer workbench.
+- DigImg #41 remains owner-side Windows Runner security-gated/read-only; Main and API Studio active; StreamPlay/IP Locator selective; Forge Notes support; ImageForge/Draw and TTS Reader HOLD; Fangdai maintain-only; Geek Typing frozen.
+- GitHub Primer = hierarchy/accessibility; JetBrains = panels/settings/context actions; Abacus.AI Bot = task-led examples/progress/result storytelling. Preserve separate brand identity per site.
+- Low-sample GSC/GA4/AdSense monitor-only. Production crawls are technical release QA, not traffic-growth reporting.
+
+### Automation reality (rechecked 2026-11-30)
+- Product Execution ID 6b07931a698c8191a5a948c912d627ba: enabled, daily-flexible, America/Chicago; latest run generic failure/no deliverable.
+- Weekday Product UX QA ID 6b07931b2678819186ee54e818945c69: enabled, Mon–Fri flexible, America/Chicago; latest run only covered old ETA Calculator #250.
+- Both prompts refer to UX program #325 and the new product method; IDs, schedules and enabled states unchanged. No manual rerun or frequency change.
+- Weekly SEO Growth Review absent from live automation inventory; existence/state UNKNOWN; do not recreate or claim it ran.
+
+The historical snapshots below are retained for chronology and are superseded by this continuation override.
+
+---
 ## CURRENT CONTINUATION OVERRIDE — 2026-11-30 (after portfolio UX method merge)
 
 **Main repository HEAD:** `7c03653556d1d4c4a036256b9eb4ea90ad192709` (CI-only detector allowlist follow-up).
