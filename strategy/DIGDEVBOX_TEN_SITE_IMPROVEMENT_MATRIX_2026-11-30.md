@@ -1,3 +1,39 @@
+## LATEST PORTFOLIO RECONCILIATION — 2026-11-30 23:25 Asia/Tokyo
+
+This section supersedes the older status snapshots below, including older Main SHAs and production-gate states.
+
+### Current release state
+- **DigDevBox Main:** Main SHA `13536d063f0f762d0539b1cbe63d59d2c0510e89`. Main CI #46445785582 and Verify #46445785482 completed SUCCESS. Exact-SHA Main Production smoke #46446667540 completed SUCCESS; the nine-target technical crawl #46446667609 and rerun #46447883707 completed SUCCESS.
+- **API Studio (independent tenth product):** PR #358 merged at Main SHA `13536d0`. Its exact Production smoke #46446667611 completed SUCCESS on `apistudio.digdevbox.com`; public routes, privacy route, `/app/` noindex, workspace empty-on-open/no-auto-send and narrow 320px viewport checks passed. The PR-head browser suite was 36/36. Preview is not the Production evidence; the exact production smoke is.
+- **PR #359:** current portfolio execution memory/handoff update is open on `docs/reconcile-portfolio-memory-20261130`; latest branch checks were running when the supplement was written. Merge only after latest-head CI/Verify are terminal-success.
+- **Issue #356 / PR #360:** #356 remains OPEN. PR #360 `fix(ci): prove descendant Cloudflare production markers` is the current control-plane fix. It excludes the three deployment identity helper/test files from Main's deployable file boundary and adds a fail-closed two-range ancestry proof + exact Cloudflare Pages check before accepting a later live marker. Do not close #356 until latest-head checks pass, PR #360 merges, and the resulting Main post-deploy workflow completes with the docs/control-only case proven.
+- The previous failed smoke #46427928664 did not reach crawler assertions: it waited for an obsolete target marker despite Production serving a successful exact Pages build. This is a release classifier/identity false negative, not evidence of a broken homepage or crawler-facing metadata.
+
+### Ten-product investment order (unchanged)
+| Product | Current posture | Next scoped action |
+|---|---|---|
+| DigDevBox Main | Tier A; current task-first homepage and catalogue preserved | Continue useful tool journeys, clear field/output layout and precise tutorials; no broad homepage redesign without a reproduced gap |
+| API Studio | Independent flagship / tenth product | After PR #360 release gate, select one evidence-backed first-use, error recovery or response-comprehension P2 slice; do not duplicate the existing Collection Runner summary/report/re-run functionality |
+| DigImg | Tier A, owner-gated | Windows Runner security audit A–D; no rebase/push/dispatch until owner-side proof |
+| Forge Notes | Editorial support | Original, tested task-completing guides with precise terminology and meaningful tool links |
+| StreamPlay | Selective maintenance | Production-verified playback/reliability fixes only |
+| IP Locator | Selective maintenance | Narrow mobile consent follow-up and precise source/accuracy explanations; never overstate geolocation |
+| ImageForge / Draw | HOLD | Critical security, reliability, accessibility or data-integrity fixes only |
+| DigTTSReader | HOLD | Critical reliability/accessibility/compatibility fixes only |
+| Fangdai | MAINTAIN ONLY | Preserve local-market assumptions, units and financial terminology |
+| Geek Typing | FROZEN | Critical security/availability/compatibility fixes only |
+
+### Cross-product rules and evidence boundaries
+- Use shared research, writing, accessibility and release methods, **not** a universal visual skin. Interpret the user's bot.abacus.ai reference as coordinated, restrained violet/blue/teal accents, calm surfaces and readable type/contrast, adapted to each product's own identity.
+- Main keeps five task groups (API, JSON, JWT, Conversion, Network), API Studio as flagship, API Debugger as one-request path and the complete `/tools` catalogue. Avoid a duplicate Popular section.
+- Every tool page should state task/outcome, supported input, primary action, result/units, material limits and recovery path. Guides must use current UI labels and verified steps.
+- API Studio's Collection Runner already has outcome, request pass/fail/not-run totals, assertion/script counts, per-request errors, cancel/re-run/dismiss and a redacted copy/download report. Existing E2E verifies saved request + selected environment reuse after reload. Do not reimplement those surfaces. Re-read `docs/api-studio/PM_SUPPORT_MATRIX.md` before scripting changes; keep unsupported `pm.*` fail-closed and the sandbox residual risk explicit.
+- Two live automations remain enabled. The latest successful Weekday Product UX QA run only covered Main ETA Calculator #250 on 2026-11-27; it is not ten-site/API Studio coverage. The latest actual API Studio Product Execution run on 2026-11-29 failed generically and yielded no deliverable. Weekly SEO Growth Review is absent from the live inventory; its older run failed. Exact IDs and caveats are in `ops/engineering-sessions/2026-11-30-long-term-roadmap-and-automation-audit.md`.
+- Low-sample GSC/GA4/AdSense remains monitor-only. Production crawl, CI and browser tests are technical release evidence—not traffic, indexing or revenue proof.
+- Keep Issues #221 relay/account/capacity gates and #219 naming/CNIPA UNKNOWN. No account billing, WAF, Durable Object, secrets, DNS or owner-side runner policy bypass.
+
+---
+
 ## ABSOLUTE LATEST CONTINUATION — 2026-11-30 (post-merge reconciliation)
 
 This snapshot supersedes all earlier status rows below. Main currently contains the post-deploy smoke fix and the API Studio Guide 03 tutorial.
