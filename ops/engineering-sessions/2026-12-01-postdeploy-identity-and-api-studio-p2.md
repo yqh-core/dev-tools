@@ -27,3 +27,12 @@ Live inventory shows two schedules only; no new run result surfaced. UX QA lates
 1. Diagnose/finish PR #364 CI E2E and apistudio Preview to terminal success. Do not merge while in progress.
 2. Merge #364 after full green gates; require new exact-Main Post-deploy smoke to pass all crawler assertions before closing #356.
 3. Start #363 as the next code WIP only after #356 acceptance.
+
+
+## Main merge follow-up — PR #364 landed
+
+PR #364 merged as `7b9483141a65d47392f76a27a578f18ba4b0e70b`. Exact PR-head CI #46458859503 completed SUCCESS including Chromium E2E; Verify #46458859169 completed SUCCESS (19/19); Cloudflare `coderkit` Preview passed. The independent `apistudio` branch check remained in progress at merge; no API Studio application files changed and Verify covered the independent product build.
+
+Merge-SHA Main CI #46461677999 and Verify #46461678056 started. At the last poll, CI had passed lint, Relay lint/bundle, unit tests and typecheck and was building; Verify had passed example audit and SEO gate self-check and was in typecheck/build. No failures were reported. The fresh Main Post-deploy smoke had not yet appeared because Verify was still in progress.
+
+Issue #356 remains OPEN. Do not close until the new exact-SHA Main Post-deploy smoke has completed all crawler-facing assertions and final gate.
