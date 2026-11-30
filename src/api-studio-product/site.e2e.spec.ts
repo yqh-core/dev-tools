@@ -1735,7 +1735,9 @@ test('environment management stays touch-accessible and responsive at narrow wid
       ];
       const items = selectors.map((selector) => {
         const element = bar.querySelector(selector);
-        if (!element) throw new Error(`Missing environment bar element: ${selector}`);
+        if (!element) {
+          throw new Error(`Missing environment bar element: ${selector}`);
+        }
         const rect = element.getBoundingClientRect();
         return {
           selector,
@@ -1761,9 +1763,9 @@ test('environment management stays touch-accessible and responsive at narrow wid
       }
       const barRect = bar.getBoundingClientRect();
       const outside = items
-        .filter((item) => item.width > 0 && item.height > 0)
-        .filter((item) => item.left < barRect.left - 1 || item.right > barRect.right + 1)
-        .map((item) => item.selector);
+        .filter(item => item.width > 0 && item.height > 0)
+        .filter(item => item.left < barRect.left - 1 || item.right > barRect.right + 1)
+        .map(item => item.selector);
       return { overlaps, outside };
     });
     expect(geometry.overlaps, 'Environment selector, action and count must not overlap').toEqual([]);
