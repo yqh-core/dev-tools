@@ -63,6 +63,8 @@ test('restores a saved locale when the browser language prefers the other locale
     { name: 'desktop-1440x900', width: 1440, height: 900 },
   ] as const;
   const baseUrl = String(testInfo.project.use.baseURL ?? 'http://localhost:5050');
+  const outputDirectory = resolve('artifacts/homepage-visual');
+  await mkdir(outputDirectory, { recursive: true });
 
   for (const scenario of scenarios) {
     for (const viewport of viewports) {
@@ -87,11 +89,29 @@ test('restores a saved locale when the browser language prefers the other locale
       await assertSavedLocale();
       await page.reload();
       await assertSavedLocale();
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+      });
 
+      const metrics = await page.evaluate(() => ({
+        viewport: { width: window.innerWidth, height: window.innerHeight },
+        documentWidth: document.documentElement.scrollWidth,
+        htmlLang: document.documentElement.lang,
+        heroTitle: document.querySelector('h1.home-hero-title')?.textContent?.replace(/[\\s\\u00A0]+/g, ' ').trim() ?? null,
+        storedLocale: localStorage.getItem('locale'),
+        browserLanguage: navigator.language,
+      }));
       const screenshot = await page.screenshot({ animations: 'disabled', fullPage: false });
-      await testInfo.attach(`saved-locale-${scenario.name}-${viewport.name}`, {
+      const basename = `saved-locale-${scenario.name}-${viewport.name}`;
+      await writeFile(resolve(outputDirectory, `${basename}.png`), screenshot);
+      await writeFile(resolve(outputDirectory, `${basename}.json`), JSON.stringify(metrics, null, 2));
+      await testInfo.attach(basename, {
         body: screenshot,
         contentType: 'image/png',
+      });
+      await testInfo.attach(`${basename}-metrics`, {
+        body: JSON.stringify(metrics, null, 2),
+        contentType: 'application/json',
       });
       await context.close();
     }
