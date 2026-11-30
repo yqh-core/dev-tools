@@ -1723,6 +1723,52 @@ test('environment management stays touch-accessible and responsive at narrow wid
   await expect(manage).toBeVisible();
   await expect(manage).toHaveAttribute('aria-controls', 'api-env-manager');
   await expect(manage).toHaveAttribute('aria-label', 'Manage environments and variables');
+  const envBar = page.getByTestId('env-bar');
+
+  const assertEnvironmentBarDoesNotOverlap = async () => {
+    const geometry = await envBar.evaluate((bar) => {
+      const selectors = [
+        '.api-envbar-label',
+        '.api-env-select-wrap',
+        '.api-env-manage-toggle',
+        '.api-envbar-count',
+      ];
+      const items = selectors.map((selector) => {
+        const element = bar.querySelector(selector);
+        if (!element) throw new Error(`Missing environment bar element: ${selector}`);
+        const rect = element.getBoundingClientRect();
+        return {
+          selector,
+          left: rect.left,
+          right: rect.right,
+          top: rect.top,
+          bottom: rect.bottom,
+          width: rect.width,
+          height: rect.height,
+        };
+      });
+      const overlaps = [];
+      for (let left = 0; left < items.length; left += 1) {
+        for (let right = left + 1; right < items.length; right += 1) {
+          const a = items[left];
+          const b = items[right];
+          if (a.width > 0 && b.width > 0 && a.height > 0 && b.height > 0
+            && a.left < b.right && a.right > b.left
+            && a.top < b.bottom && a.bottom > b.top) {
+            overlaps.push(`${a.selector} ↔ ${b.selector}`);
+          }
+        }
+      }
+      const barRect = bar.getBoundingClientRect();
+      const outside = items
+        .filter((item) => item.width > 0 && item.height > 0)
+        .filter((item) => item.left < barRect.left - 1 || item.right > barRect.right + 1)
+        .map((item) => item.selector);
+      return { overlaps, outside };
+    });
+    expect(geometry.overlaps, 'Environment selector, action and count must not overlap').toEqual([]);
+    expect(geometry.outside, 'Environment bar controls must stay within the sidebar').toEqual([]);
+  };
 
   for (const viewport of [
     { name: '320', width: 320 },
@@ -1733,6 +1779,7 @@ test('environment management stays touch-accessible and responsive at narrow wid
     await page.setViewportSize({ width: viewport.width, height: 844 });
     const buttonBounds = await manage.boundingBox();
     expect(buttonBounds?.height).toBeGreaterThanOrEqual(44);
+    await assertEnvironmentBarDoesNotOverlap();
     const before = await page.evaluate(() => ({
       documentWidth: document.documentElement.scrollWidth,
       viewportWidth: document.documentElement.clientWidth,
@@ -1746,6 +1793,7 @@ test('environment management stays touch-accessible and responsive at narrow wid
     await expect(panel).toBeVisible();
     await expect(panel).toContainText('Environments & variables');
     await expect(manage).toHaveAttribute('aria-expanded', 'true');
+    await assertEnvironmentBarDoesNotOverlap();
     const helperTexts = panel.locator('.api-env-manager-section-title .api-field-hint');
     await expect(helperTexts).toHaveCount(2);
     for (let index = 0; index < 2; index += 1) {
