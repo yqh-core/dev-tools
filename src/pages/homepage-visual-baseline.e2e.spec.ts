@@ -13,7 +13,7 @@ test('renders the task-first hero headline in both supported locales', async ({ 
   ] as const;
 
   for (const item of cases) {
-    const baseUrl = String(testInfo.project.use.baseURL ?? process.env.BASE_URL ?? 'http://127.0.0.1:5050');
+    const baseUrl = String(testInfo.project.use.baseURL ?? 'http://localhost:5050');
     const context = await browser.newContext({
       locale: item.locale,
       viewport: { width: item.width, height: item.height },
