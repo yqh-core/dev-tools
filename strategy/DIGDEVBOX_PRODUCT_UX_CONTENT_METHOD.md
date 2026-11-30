@@ -1,9 +1,19 @@
 # DigDevBox product UX and content method
 
-**Version:** 1.5 · **Updated:** 2026-11-30  
+**Version:** 1.6 · **Updated:** 2026-11-30  
 **Applies to:** the ten DigDevBox product/site experiences, including the independent API Studio product.
 
 This is the shared working method for improving product quality, homepage presentation, tool layouts, settings, tutorials and editorial content. It is a method standard, **not a shared visual template**. Each product keeps its own audience, brand, typography, color language, density and interaction model.
+
+## 11. 2026-11-30 execution lessons and current release practice
+
+- **Trigger identity is not deployment identity.** For asynchronous workflow-run events, prove the trigger commit is an ancestor of the current release, resolve the current deployable Main SHA, then require exact live build identity before crawler assertions. Never accept an arbitrary newer-looking SHA or let a moving Main branch race through validation.
+- **Preview, build and Production are separate evidence classes.** Record the exact commit and run ID for each. A successful PR Preview does not establish the custom Production host; a merge does not establish post-merge smoke success.
+- **Reconcile schedules using run IDs and matching result IDs.** A generic scheduler failure with no deliverable is not completed product work. A successful narrow QA run must not be described as a ten-site audit. Keep task IDs, schedules, timezone and enabled state stable unless explicitly authorized.
+- **Keep one product-code WIP at a time.** Maintain a separate implementation-ready queue for small fixes; do not spawn parallel product branches just to make activity look faster.
+- **Build the visitor's task journey, not a feature inventory.** Homepages should help visitors recognize a task and start it; tool pages must make inputs, action, results, limits and recovery understandable; tutorial examples must be reproducible against the actual supported API matrix.
+- **Do not promote sample demonstrations as live operations.** Mark sample-only, mock and local-only behavior explicitly. Do not report user counts, popularity or commercial outcomes without measurements.
+- **Preserve privacy and safety boundaries while improving UI.** Touch targets, keyboard flow and visual hierarchy can improve without changing consent semantics, secret handling, Relay behavior or storage claims.
 
 ## 1. Product quality objective
 
