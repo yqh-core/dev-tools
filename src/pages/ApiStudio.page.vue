@@ -54,6 +54,7 @@ import { buildUrlWithQuery, parseQueryParams } from '@/tools/api-debugger/query'
 import type { CollectionRunSummary, RunnerResponse, SendFn } from '@/tools/api-debugger/runner';
 import { formatCollectionReportText, runCollectionTree } from '@/tools/api-debugger/runner';
 import { redactText } from '@/tools/api-debugger/report';
+import { formatBytes, searchBody, utf8Bytes } from '@/tools/api-debugger/response';
 import { runScriptIsolated } from '@/tools/api-debugger/script-sandbox';
 import * as environmentEngine from '@/tools/api-debugger/environments';
 import { exportCollectionTree, importCollectionTree } from '@/tools/api-debugger/collection';
@@ -1128,6 +1129,19 @@ const authLocationPreview = computed(() => {
 });
 const sendingSingle = ref(false);
 const singleResponse = ref<RunnerResponse | null>(null);
+const singleResponseBodyQuery = ref('');
+const singleResponseBodyText = computed(() =>
+  singleResponse.value ? formatResponseBody(singleResponse.value.body) : '',
+);
+const singleResponseBodyView = computed(() =>
+  singleResponse.value ? searchBody(singleResponseBodyText.value, singleResponseBodyQuery.value) : null,
+);
+const singleResponseBodyShown = computed(() => singleResponseBodyView.value?.lines.join('\n') ?? '');
+const singleResponseBodySize = computed(() => formatBytes(utf8Bytes(singleResponseBodyText.value)));
+watch(singleResponse, () => {
+  // The query is transient and must never carry into an unrelated response.
+  singleResponseBodyQuery.value = '';
+});
 const singleAssertionReport = ref<AssertionReport | null>(null);
 const singleError = ref('');
 const singleCanRetry = ref(false);
@@ -2754,7 +2768,9 @@ function onMenuSelect(key: string, node: TreeNode) {
             <div class="api-response-head">
               <div class="api-response-status">
                 <span class="api-response-code" :data-ok="singleResponse.status >= 200 && singleResponse.status < 400">{{ singleResponse.status }} {{ singleResponse.statusText }}</span>
-                <span class="api-field-hint">{{ singleResponse.elapsedMs }} ms · {{ singleResponse.url }}</span>
+                <span class="api-field-hint" data-test-id="single-response-meta">
+                  {{ singleResponse.elapsedMs }} ms · {{ singleResponseBodySize }} shown · {{ singleResponse.url }}
+                </span>
               </div>
               <div class="api-response-head-actions">
                 <button
@@ -2779,7 +2795,36 @@ function onMenuSelect(key: string, node: TreeNode) {
               <summary>Response headers ({{ Object.keys(singleResponse.headers).length }})</summary>
               <pre>{{ JSON.stringify(singleResponse.headers, null, 2) }}</pre>
             </details>
-            <pre class="api-response-body" data-test-id="single-response-body">{{ formatResponseBody(singleResponse.body) }}</pre>
+            <div class="api-response-body-tools" role="group" aria-label="Response body search">
+              <label class="api-response-search-label" for="api-studio-response-search">Find in body</label>
+              <input
+                id="api-studio-response-search"
+                v-model="singleResponseBodyQuery"
+                class="api-response-search"
+                type="search"
+                autocomplete="off"
+                placeholder="Search response body"
+                data-test-id="response-body-search"
+              >
+              <span
+                v-if="singleResponseBodyQuery.trim() && singleResponseBodyView"
+                class="api-response-search-count"
+                data-test-id="response-body-search-count"
+                role="status"
+                aria-live="polite"
+              >
+                {{ singleResponseBodyView.matchedLines }} / {{ singleResponseBodyView.totalLines }} lines · {{ singleResponseBodyView.occurrences }} matches
+              </span>
+            </div>
+            <p
+              v-if="singleResponseBodyQuery.trim() && singleResponseBodyView?.matchedLines === 0"
+              class="api-response-no-match"
+              data-test-id="single-response-no-match"
+              role="status"
+            >
+              No matching lines.
+            </p>
+            <pre class="api-response-body" data-test-id="single-response-body">{{ singleResponseBodyShown }}</pre>
             <section v-if="singleAssertionReport" class="api-assertion-results" data-test-id="single-assertion-report" aria-label="Test results">
               <div class="api-assertion-results-head">
                 <strong>{{ singleAssertionReport.total === 0 ? 'Request sent · no enabled assertions' : `${singleAssertionReport.passed}/${singleAssertionReport.total} assertions passed` }}</strong>
@@ -3816,6 +3861,49 @@ function onMenuSelect(key: string, node: TreeNode) {
   font-size: var(--api-fs-xs);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+.api-response-body-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.api-response-search-label {
+  flex: 0 0 auto;
+  color: var(--api-text-muted);
+  font-size: var(--api-fs-sm);
+}
+
+.api-response-search {
+  flex: 1 1 220px;
+  width: min(100%, 380px);
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--api-border);
+  border-radius: var(--api-radius-sm);
+  background: var(--api-surface);
+  color: var(--api-text);
+  font: inherit;
+}
+
+.api-response-search:focus-visible {
+  outline: 2px solid var(--api-primary);
+  outline-offset: 2px;
+}
+
+.api-response-search-count {
+  color: var(--api-text-muted);
+  font-size: var(--api-fs-sm);
+}
+
+.api-response-no-match {
+  margin: 0 0 8px;
+  color: var(--api-text-muted);
+  font-size: var(--api-fs-sm);
 }
 
 .api-response-body {
