@@ -131,6 +131,10 @@ function walk(dir) {
     if (entry.isDirectory()) walk(full);
     else if (entry.isFile() && entry.name.endsWith('.html')) {
       const relativeFile = path.relative(root, full).split(path.sep).join('/');
+      // The archived legacy section is deliberately noindex,follow and excluded from the current
+      // indexed route graph. Preserve its historical compatibility links; enforce direct targets
+      // on current product pages, where a redirect hop is actionable and under active maintenance.
+      if (relativeFile.startsWith('legacy/')) continue;
       const html = fs.readFileSync(full, 'utf8');
       const servedPath = relativeFile === 'index.html'
         ? '/'
@@ -161,8 +165,6 @@ function walk(dir) {
         }
       }
 
-      // Legacy archive pages remain outside the current indexed route/link-graph set.
-      if (relativeFile.startsWith('legacy/')) continue;
       graphPages.push({ file: relativeFile, html });
       for (const match of html.matchAll(/\bhref\s*=\s*(["'])(.*?)\1/gi)) {
         const raw = match[2].trim();
