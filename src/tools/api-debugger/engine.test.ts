@@ -265,7 +265,6 @@ describe('response → WS-2 handoff', () => {
   });
 });
 
-
 describe('inspectRequestReadiness (local-only and payload-free)', () => {
   it('reports a blank URL without treating upstream response status as a setup issue', () => {
     expect(inspectRequestReadiness({
