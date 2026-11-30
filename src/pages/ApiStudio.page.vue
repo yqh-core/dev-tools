@@ -1143,7 +1143,30 @@ watch([singleResponse, selectedId], () => {
   singleResponseBodyQuery.value = '';
 });
 const singleAssertionReport = ref<AssertionReport | null>(null);
+type SingleRelayFailureContext =
+  | { kind: 'network' }
+  | { kind: 'http'; status: number; statusText: string }
+  | { kind: 'unreadable' };
+type SingleRelayError = Error & {
+  retryable?: boolean
+  relayFailure?: SingleRelayFailureContext
+};
 const singleError = ref('');
+const singleErrorContext = ref<SingleRelayFailureContext | null>(null);
+const singleErrorOriginLabel = computed(() => {
+  const failure = singleErrorContext.value;
+  if (!failure) {
+    return '';
+  }
+  if (failure.kind === 'network') {
+    return 'API relay connection · no HTTP response';
+  }
+  if (failure.kind === 'unreadable') {
+    return 'API relay response · unreadable response';
+  }
+  const statusText = failure.statusText.trim();
+  return `API relay · HTTP ${failure.status}${statusText ? ` ${statusText}` : ''}`;
+});
 const singleCanRetry = ref(false);
 const edPre = ref('');
 const edTest = ref('');
@@ -1170,6 +1193,7 @@ watch(() => selectedNode.value?.id, () => {
   singleResponse.value = null;
   singleAssertionReport.value = null;
   singleError.value = '';
+  singleErrorContext.value = null;
   singleCanRetry.value = false;
   edPre.value = n?.scripts?.prerequest ?? '';
   edTest.value = n?.scripts?.test ?? '';
@@ -1199,6 +1223,7 @@ function commitRequest() {
   // A changed request must not leave an older response looking like the result of the new input.
   singleResponse.value = null;
   singleError.value = '';
+  singleErrorContext.value = null;
   singleCanRetry.value = false;
   authCollisionChoice.value = null;
   const request = {
@@ -1228,6 +1253,7 @@ function commitAuth() {
   singleResponse.value = null;
   singleAssertionReport.value = null;
   singleError.value = '';
+  singleErrorContext.value = null;
   singleCanRetry.value = false;
   const request = { ...selected.request, auth: edAuth.value };
   const result = updateRequestNode(tree.value, selected.id, { request });
@@ -1374,6 +1400,7 @@ function useRedirectTarget() {
   onUrlChange();
   singleResponse.value = null;
   singleError.value = '';
+  singleErrorContext.value = null;
 }
 
 function commitScripts() {
@@ -1775,21 +1802,25 @@ const runnerSend: SendFn = async (payload) => {
       body: JSON.stringify(payload),
     });
   }
-  catch (cause) {
-    const error = new Error('Could not reach the API relay. Check your connection and try again.') as Error & { retryable?: boolean };
+  catch {
+    const error = new Error('Could not reach the API relay. Check your connection and try again.') as SingleRelayError;
     error.name = 'RetryableNetworkError';
     error.retryable = true;
+    error.relayFailure = { kind: 'network' };
     throw error;
   }
 
   const j = await res.json().catch(() => null);
   if (!res.ok) {
-    const error = new Error((j && j.error) || `Proxy returned HTTP ${res.status}.`) as Error & { retryable?: boolean };
+    const error = new Error((j && j.error) || `Proxy returned HTTP ${res.status}.`) as SingleRelayError;
     error.retryable = isRetryableHttpStatus(res.status);
+    error.relayFailure = { kind: 'http', status: res.status, statusText: res.statusText || '' };
     throw error;
   }
   if (!j || typeof j !== 'object') {
-    throw new Error('The relay returned an unreadable response. Check the connection and try again.');
+    const error = new Error('The relay returned an unreadable response. Check the connection and try again.') as SingleRelayError;
+    error.relayFailure = { kind: 'unreadable' };
+    throw error;
   }
   return j as RunnerResponse;
 };
@@ -1812,6 +1843,7 @@ async function sendSelectedRequest() {
   const saved = updateRequestNode(tree.value, selected.id, { name: edName.value, request, assertions: edAssertions.value });
   if (saved.error) {
     singleResponse.value = null;
+    singleErrorContext.value = null;
     singleError.value = saved.error;
     singleCanRetry.value = false;
     return;
@@ -1823,12 +1855,14 @@ async function sendSelectedRequest() {
   const { payload, missing } = built;
   if (built.error || built.collision) {
     singleResponse.value = null;
+    singleErrorContext.value = null;
     singleError.value = built.error ?? `Authentication ${built.collision?.target} "${built.collision?.name}" conflicts with a manually configured field. Choose how to resolve it above.`;
     singleCanRetry.value = false;
     return;
   }
   if (missing.length) {
     singleResponse.value = null;
+    singleErrorContext.value = null;
     singleError.value = `Missing variables: ${missing.join(', ')}. Define them in the selected environment.`;
     singleCanRetry.value = false;
     return;
@@ -1837,6 +1871,7 @@ async function sendSelectedRequest() {
   singleCanRetry.value = false;
   sendingSingle.value = true;
   singleError.value = '';
+  singleErrorContext.value = null;
   singleResponse.value = null;
   const sendStartedAt = Date.now();
   try {
@@ -1879,6 +1914,12 @@ async function sendSelectedRequest() {
   }
   catch (e) {
     recordRequestHistory(request, null, Date.now() - sendStartedAt);
+    const relayFailure = e instanceof Error ? (e as SingleRelayError).relayFailure : undefined;
+    singleErrorContext.value = relayFailure
+      ? relayFailure.kind === 'http'
+        ? { ...relayFailure, statusText: redactAuthSensitiveText(relayFailure.statusText, request.auth, env.value) }
+        : relayFailure
+      : null;
     singleError.value = redactAuthSensitiveText(e instanceof Error ? e.message : String(e), request.auth, env.value);
     singleCanRetry.value = e instanceof Error
       && (e as Error & { retryable?: boolean }).retryable === true;
@@ -2752,6 +2793,11 @@ function onMenuSelect(key: string, node: TreeNode) {
           </section>
 
           <div v-if="singleError" class="api-response-error" role="alert" data-test-id="single-send-error">
+            <strong
+              v-if="singleErrorOriginLabel"
+              class="api-response-error-origin"
+              data-test-id="single-error-origin"
+            >{{ singleErrorOriginLabel }}</strong>
             <span>{{ singleError }}</span>
             <button
               v-if="singleCanRetry"
@@ -3776,6 +3822,15 @@ function onMenuSelect(key: string, node: TreeNode) {
   background: var(--api-surface-2);
   color: var(--api-danger, #d45b5b);
   font-size: var(--api-fs-sm);
+  overflow-wrap: anywhere;
+}
+
+.api-response-error-origin {
+  flex: 0 0 100%;
+  color: var(--api-text);
+  font-size: var(--api-fs-sm);
+  font-weight: 700;
+  line-height: 1.4;
   overflow-wrap: anywhere;
 }
 
