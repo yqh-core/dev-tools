@@ -2342,6 +2342,8 @@ function onMenuSelect(key: string, node: TreeNode) {
           type="button"
           data-test-id="manage-environments"
           :aria-expanded="envManagerOpen"
+          aria-controls="api-env-manager"
+          :aria-label="envManagerOpen ? 'Close environment manager' : 'Manage environments and variables'"
           @click="envManagerOpen = !envManagerOpen"
         >
           {{ envManagerOpen ? 'Close' : 'Manage' }}
@@ -2491,7 +2493,13 @@ function onMenuSelect(key: string, node: TreeNode) {
         {{ banner }}
       </div>
 
-      <section v-if="envManagerOpen" class="api-env-manager" aria-label="Manage environments and variables" data-test-id="env-manager">
+      <section
+        v-if="envManagerOpen"
+        id="api-env-manager"
+        class="api-env-manager"
+        aria-label="Manage environments and variables"
+        data-test-id="env-manager"
+      >
         <div class="api-env-manager-heading">
           <div>
             <h2>Environments &amp; variables</h2>
@@ -4780,8 +4788,9 @@ function onMenuSelect(key: string, node: TreeNode) {
 
 .api-env-manage-toggle {
   flex: 0 0 auto;
-  min-height: 28px;
-  padding: 0 9px;
+  min-width: 64px;
+  min-height: 44px;
+  padding: 0 12px;
   border: 1px solid var(--api-primary-line);
   border-radius: var(--api-radius-sm);
   background: var(--api-primary-soft);
@@ -4789,6 +4798,16 @@ function onMenuSelect(key: string, node: TreeNode) {
   font-size: var(--api-fs-xs);
   font-weight: 600;
   cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.api-env-manage-toggle:hover {
+  border-color: var(--api-primary);
+  background: var(--api-primary-soft);
+  color: var(--api-primary);
+}
+.api-env-manage-toggle:focus-visible {
+  outline: 2px solid var(--api-primary);
+  outline-offset: 2px;
 }
 .api-env-manager {
   display: grid;
