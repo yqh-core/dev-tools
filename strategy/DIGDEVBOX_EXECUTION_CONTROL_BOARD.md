@@ -15,7 +15,7 @@
 - No Relay/Cloudflare account, DO, secret, analytics, localStorage schema or site configuration was changed.
 
 ### Already completed — do not duplicate
-- #257 Main consent/Privacy panel overlap fix is merged. Do not redo.
+- #257 Main consent/Privacy panel overlap fix is merged. Do not redo. Production visual QA [#46341367418](https://github.com/yqh-core/dev-tools/actions/runs/46341367418) passed 390px/1440px: document width matches viewport; consent is home-inline/relative, follows hero, both controls 44px high, and overlaps neither preview nor first featured card.
 - #258 task-first homepage walkthrough is merged; preserve five task groups and full catalogue.
 - Main broad visual redesign is closed; Main and API Studio remain distinct.
 - #307 API Studio request-history JSON redaction, #313 custom-host Production smoke and #314 handoff baseline correction are merged milestones.
