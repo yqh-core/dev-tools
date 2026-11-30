@@ -132,7 +132,7 @@ test('guided demo playback controls fit mobile and desktop viewports', async ({ 
         labelRight: label?.right ?? 0,
       };
     });
-    expect(geometry.documentWidth, JSON.stringify(geometry.overflowingElements)).toBeLessThanOrEqual(geometry.viewportWidth);
+    expect(geometry.documentWidth).toBeLessThanOrEqual(geometry.viewportWidth);
     expect(geometry.controlsLeft).toBeGreaterThanOrEqual(geometry.panelLeft);
     expect(geometry.controlsRight).toBeLessThanOrEqual(geometry.panelRight);
     expect(geometry.buttonLeft).toBeGreaterThanOrEqual(geometry.controlsLeft);
@@ -228,26 +228,6 @@ test('first-request sample stays local and usable from 320px through desktop', a
         viewportWidth: document.documentElement.clientWidth,
         documentWidth: document.documentElement.scrollWidth,
         headerRight: header?.right ?? 0,
-        overflowingElements: Array.from(document.querySelectorAll('body *'))
-          .map((element) => {
-            const rect = element.getBoundingClientRect();
-            const style = getComputedStyle(element);
-            return {
-              tag: element.tagName,
-              id: element.id,
-              className: typeof element.className === 'string' ? element.className : '',
-              testId: element.getAttribute('data-test-id'),
-              left: Math.round(rect.left * 100) / 100,
-              right: Math.round(rect.right * 100) / 100,
-              width: Math.round(rect.width * 100) / 100,
-              scrollWidth: element.scrollWidth,
-              clientWidth: element.clientWidth,
-              position: style.position,
-              overflowX: style.overflowX,
-            };
-          })
-          .filter((item) => item.width > 0 && (item.right > document.documentElement.clientWidth + 0.5 || item.scrollWidth > item.clientWidth + 1))
-          .slice(0, 30),
         buttons,
       };
     });
