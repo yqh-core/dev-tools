@@ -1457,10 +1457,16 @@ test('completes the first-request journey from a clean /app origin on desktop an
     await page.locator('.api-rename').fill('Read health');
     await page.locator('.api-rename').press('Enter');
     await expect(page.getByTestId('editor-name')).toHaveValue('Read health');
+    // Selecting a different request clears its previous response and the search state.
+    await expect(page.getByTestId('single-response')).toHaveCount(0);
     await page.locator('[data-test-id="tree-row"][data-node-name="Create user"]').getByTestId('tree-name').click();
     await expect(page.getByTestId('editor-name')).toHaveValue('Create user');
-    await expect(finalResponseSearch).toHaveValue('');
     expect(relayAttempts).toBe(4);
+    await send.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByTestId('single-response')).toContainText('200 OK');
+    await expect(finalResponseSearch).toHaveValue('');
+    expect(relayAttempts).toBe(5);
 
     await page.screenshot({ path: testInfo.outputPath(`first-request-${viewport.name}-keyboard-send.png`), fullPage: true });
     await context.close();
