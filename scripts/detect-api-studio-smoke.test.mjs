@@ -36,6 +36,7 @@ describe('API Studio production smoke change detection', () => {
     expect(isApiStudioFile('product-api-studio/docs/first-request/index.html')).toBe(true);
     expect(isApiStudioFile('src/tools/api-debugger/response.ts')).toBe(true);
     expect(isApiStudioFile('functions/api/apiproxy.js')).toBe(true);
+    expect(isApiStudioFile('src/themes/api-studio.ts')).toBe(true);
     expect(isApiStudioFile('functions/api/relay-limiter/index.js')).toBe(true);
     expect(isApiStudioFile('src/pages/Home.page.vue')).toBe(false);
     expect(isApiStudioFile('strategy/DIGDEVBOX_PRODUCT_UX_CONTENT_METHOD.md')).toBe(false);
