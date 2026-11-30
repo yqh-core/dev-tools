@@ -100,10 +100,10 @@ jobs:
             const payload = await response.json();
             // Cloudflare Pages now reports one check per Pages project.
             // This crawler is for Main only: never accept API Studio's deployment.
-            // Keep the generic name as a compatibility fallback for older installations.
+            // Never accept API Studio or an ambiguous legacy project check.
             const check = (payload.check_runs || []).find((item) =>
               item.head_sha === targetSha &&
-              (item.name === 'Cloudflare Pages: coderkit' || item.name === 'Cloudflare Pages')
+              item.name === 'Cloudflare Pages: coderkit'
             );
             if (check?.status === 'completed') {
               if (check.conclusion !== 'success') {
