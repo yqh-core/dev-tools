@@ -1,0 +1,104 @@
+import { describe, expect, it } from 'vitest';
+import { classifyProductionCrawl, isDeployableSiteFile } from './detect-seo-production-crawl.mjs';
+
+describe('SEO production crawl change classification', () => {
+  it('skips project-control documentation without waiting for a deployment', () => {
+    const decision = classifyProductionCrawl({
+      eventName: 'workflow_run',
+      source: { conclusion: 'success', head_branch: 'main' },
+      changedFiles: [
+        'DEVELOPER_HANDOFF.md',
+        'strategy/DIGDEVBOX_LONG_TERM_EXECUTION_ROADMAP_2026-11-30.md',
+        'ops/engineering-sessions/2026-11-30.md',
+        'README.md',
+      ],
+    });
+
+    expect(decision.shouldRun).toBe(false);
+    expect(decision.waitForDeploy).toBe(false);
+    expect(decision.deployableFiles).toEqual([]);
+  });
+
+  it('waits for the exact deployment when a product source, asset or locale changes', () => {
+    const decision = classifyProductionCrawl({
+      eventName: 'workflow_run',
+      source: { conclusion: 'success', head_branch: 'main' },
+      changedFiles: [
+        'src/pages/Home.page.vue',
+        'locales/en.yml',
+        'public/social/home.png',
+        'functions/api/example.js',
+      ],
+    });
+
+    expect(decision.shouldRun).toBe(true);
+    expect(decision.waitForDeploy).toBe(true);
+    expect(decision.deployableFiles).toHaveLength(4);
+  });
+
+  it('runs the crawl against current Production without a deployment wait for crawler-only changes', () => {
+    const decision = classifyProductionCrawl({
+      eventName: 'workflow_run',
+      source: { conclusion: 'success', head_branch: 'main' },
+      changedFiles: [
+        '.github/workflows/seo-production-crawl.yml',
+        'scripts/seo-crawl-gate.mjs',
+        'scripts/detect-seo-production-crawl.mjs',
+        'scripts/detect-seo-production-crawl.test.mjs',
+      ],
+    });
+
+    expect(decision.shouldRun).toBe(true);
+    expect(decision.waitForDeploy).toBe(false);
+    expect(decision.crawlControlChanged).toBe(true);
+  });
+
+  it('waits when crawler controls and deployable product files change together', () => {
+    const decision = classifyProductionCrawl({
+      eventName: 'workflow_run',
+      source: { conclusion: 'success', head_branch: 'main' },
+      changedFiles: [
+        '.github/workflows/seo-production-crawl.yml',
+        'src/pages/Home.page.vue',
+      ],
+    });
+
+    expect(decision.shouldRun).toBe(true);
+    expect(decision.waitForDeploy).toBe(true);
+  });
+
+  it('skips failed Verify runs and successful runs from non-main branches', () => {
+    const failed = classifyProductionCrawl({
+      eventName: 'workflow_run',
+      source: { conclusion: 'failure', head_branch: 'main' },
+      changedFiles: ['src/pages/Home.page.vue'],
+    });
+    const preview = classifyProductionCrawl({
+      eventName: 'workflow_run',
+      source: { conclusion: 'success', head_branch: 'feature/home-copy' },
+      changedFiles: ['src/pages/Home.page.vue'],
+    });
+
+    expect(failed.shouldRun).toBe(false);
+    expect(failed.waitForDeploy).toBe(false);
+    expect(preview.shouldRun).toBe(false);
+    expect(preview.waitForDeploy).toBe(false);
+  });
+
+  it('manual and scheduled crawls inspect current Production without a new deployment wait', () => {
+    for (const eventName of ['workflow_dispatch', 'schedule', 'push']) {
+      const decision = classifyProductionCrawl({ eventName });
+      expect(decision.shouldRun).toBe(true);
+      expect(decision.waitForDeploy).toBe(false);
+    }
+  });
+
+  it('keeps explicit production file boundaries rather than treating every Markdown file as a deployment', () => {
+    expect(isDeployableSiteFile('src/pages/Home.page.vue')).toBe(true);
+    expect(isDeployableSiteFile('locales/zh.yml')).toBe(true);
+    expect(isDeployableSiteFile('product-api-studio/docs/first-request/index.html')).toBe(true);
+    expect(isDeployableSiteFile('strategy/README.md')).toBe(false);
+    expect(isDeployableSiteFile('ops/runbook.md')).toBe(false);
+    expect(isDeployableSiteFile('DEVELOPER_HANDOFF.md')).toBe(false);
+  });
+});
