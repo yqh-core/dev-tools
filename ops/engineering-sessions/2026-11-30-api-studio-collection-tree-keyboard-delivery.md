@@ -1,3 +1,13 @@
+## Latest response-inspection test checkpoint — 2026-11-30
+
+- Active work: [Issue #318](https://github.com/yqh-core/dev-tools/issues/318), [PR #319](https://github.com/yqh-core/dev-tools/pull/319). Latest exact feature head: `c0ffce2622d336f35b0373b0d0ff8fe35a0ad2c3`.
+- The response-search feature reuses shared, unit-tested `searchBody`, `utf8Bytes` and `formatBytes`; searches the formatted post-redaction body only; displays line/occurrence counts, no-match, clear and shown-body UTF-8 size. Query resets on response and selected-request changes.
+- The selection-reset E2E was aligned with the existing app lifecycle: selecting another request clears the old response panel. It asserts the old panel disappears, switching back does not trigger Relay, and the next explicit Send displays an empty search query. This avoids asserting that an obsolete response remains visible.
+- Latest exact-head runs #46343330087 (CI) and #46343330079 (API Studio Verify) were QUEUED immediately after push. Previous feature-head runs #46343191336/#46343191359 were on older SHA `3f81b6d` and do not verify `c0ffce2`.
+- Production baseline remains `8fc1ec7f643f7349a68400e1f3557dd129cef458` until #319 merges and its merge-SHA custom-host Production smoke passes. PR #319 remains OPEN.
+- PR #317's checkpoint branch must be updated against this latest feature SHA and pass its own exact-head CI/Verify before merge.
+
+---
 ## Latest exact-head update — 2026-11-30, expanded request-selection regression
 
 - Active API Studio response-inspection work remains [Issue #318](https://github.com/yqh-core/dev-tools/issues/318) / [PR #319](https://github.com/yqh-core/dev-tools/pull/319).
