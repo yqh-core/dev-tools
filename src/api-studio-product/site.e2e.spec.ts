@@ -325,8 +325,26 @@ test('Collection readiness stays local, aggregates collapsed folders and updates
     });
     await page.addInitScript(
       ([treeKey, treeValue, envKey, envValue]) => {
+        // Seed first, then install the write observer so only subsequent user/app behavior is measured.
         localStorage.setItem(treeKey, treeValue);
         localStorage.setItem(envKey, envValue);
+        const trackedKeys = new Set(['api-studio:tree', 'api-debugger:env']);
+        const writes: string[] = [];
+        Object.defineProperty(window, '__apiStudioReadinessStorageWrites', { value: writes });
+        const originalSetItem = Storage.prototype.setItem;
+        Storage.prototype.setItem = function (key, value) {
+          if (trackedKeys.has(key)) {
+            writes.push(`set:${key}`);
+          }
+          return originalSetItem.call(this, key, value);
+        };
+        const originalRemoveItem = Storage.prototype.removeItem;
+        Storage.prototype.removeItem = function (key) {
+          if (trackedKeys.has(key)) {
+            writes.push(`remove:${key}`);
+          }
+          return originalRemoveItem.call(this, key);
+        };
       },
       [
         'api-studio:tree',
@@ -335,25 +353,6 @@ test('Collection readiness stays local, aggregates collapsed folders and updates
         JSON.stringify(envStore),
       ] as [string, string, string, string],
     );
-    await page.addInitScript(() => {
-      const trackedKeys = new Set(['api-studio:tree', 'api-debugger:env']);
-      const writes: string[] = [];
-      Object.defineProperty(window, '__apiStudioReadinessStorageWrites', { value: writes });
-      const originalSetItem = Storage.prototype.setItem;
-      Storage.prototype.setItem = function (key, value) {
-        if (trackedKeys.has(key)) {
-          writes.push(`set:${key}`);
-        }
-        return originalSetItem.call(this, key, value);
-      };
-      const originalRemoveItem = Storage.prototype.removeItem;
-      Storage.prototype.removeItem = function (key) {
-        if (trackedKeys.has(key)) {
-          writes.push(`remove:${key}`);
-        }
-        return originalRemoveItem.call(this, key);
-      };
-    });
 
     await page.goto('/app/');
 
