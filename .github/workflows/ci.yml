@@ -63,7 +63,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends fonts-noto-cjk
           fc-cache -f
-          fc-match -f '%{family}\\n' :lang=zh
+          fc-match :lang=zh
 
       - name: Install Chromium for targeted E2E
         run: pnpm exec playwright install chromium
