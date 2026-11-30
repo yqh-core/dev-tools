@@ -75,3 +75,12 @@ describe('post-deploy live marker lineage contract', () => {
     expect(productionJob).not.toContain('liveSha > targetSha');
   });
 });
+
+
+it('confirms the live marker after the target Pages check instead of accepting check completion alone', () => {
+  const pagesSuccess = productionJob.indexOf("Cloudflare Pages deployment succeeded for exact commit");
+  const liveProbe = productionJob.indexOf("const homepageResponse = await fetch(origin + '/', {", pagesSuccess);
+  expect(pagesSuccess).toBeGreaterThan(-1);
+  expect(liveProbe).toBeGreaterThan(pagesSuccess);
+  expect(productionJob.slice(pagesSuccess, liveProbe)).not.toContain('return { done: true');
+});
