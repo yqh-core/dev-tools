@@ -1,3 +1,14 @@
+## LATEST ACTIVE PRODUCT WIP — 2026-12-01 00:57 Asia/Tokyo
+
+- Current Main remains `7b9483141a65d47392f76a27a578f18ba4b0e70b`; its production post-deploy smoke #46462441616 passed all three jobs, and Issue #356 is CLOSED.
+- The next API Studio P2 is in [PR #366](https://github.com/yqh-core/dev-tools/pull/366), Issue #363 remains OPEN. **Latest exact head:** `7d5a4450b8b6a21f227af634ac566ed2b372c66c`.
+- PR #366 CI #46467062155: lint, relay/DO lint+bundle and unit tests passed; Main build was in progress. Verify #46467062181: independent API Studio product build was in progress (8/18 steps completed at last poll). Cloudflare Pages `apistudio` Preview also in progress. No failures reported on this exact head at that poll. Do not call this green or merge until all three are terminal-success.
+- The latest head adds independent-site browser proof for collapsed-folder counts, keyboard tree navigation, no storage writes during readiness/rendering, explicit environment-variable changes, preservation of stored request variables, 320/390/1440 responsive geometry and zero relay calls.
+- Code behavior: local-only readiness reason codes and missing variable names; selected request uses current editor draft; other requests use saved request; selected environment drives resolution; folder/root counts are unique affected requests including collapsed descendants. Credential-bearing proxy payload is only a local temporary inside the helper and never returned/persisted/logged/rendered.
+- Next: finish #366 exact-head CI/Verify/Preview; merge only after terminal pass; run exact merged-SHA independent API Studio Production smoke; close #363 only after Production acceptance.
+
+---
+
 ## CURRENT AUTHORITATIVE HANDOFF — 2026-12-01 (Asia/Tokyo)
 
 This block supersedes all older snapshots below. Current Main is **7b9483141a65d47392f76a27a578f18ba4b0e70b**.
