@@ -1,0 +1,68 @@
+import { describe, expect, it } from 'vitest';
+import { isCrawlControlFile, isDeployableSiteFile } from './site-file-classifier.mjs';
+
+describe('shared production deployment boundary', () => {
+  it('skips only explicit control-plane paths and project documentation', () => {
+    for (const file of [
+      '.github/workflows/verify.yml',
+      'strategy/ROADMAP.md',
+      'ops/engineering-sessions/session.md',
+      'README.md',
+      'CONTRIBUTING.md',
+      'DEVELOPER_HANDOFF.md',
+      'product-api-studio/docs/first-request/index.html',
+      'src/api-studio-product/entry.ts',
+      'scripts/build-api-studio.mjs',
+      'scripts/api-studio-seo.mjs',
+      'scripts/detect-seo-production-crawl.mjs',
+      'scripts/seo-crawl-gate.mjs',
+      'scripts/detect-post-deploy-release.mjs',
+      'scripts/detect-api-studio-smoke.mjs',
+      'scripts/detect-api-studio-smoke.test.mjs',
+      'scripts/lib/site-file-classifier.mjs',
+      'scripts/lib/deployment-polling.mjs',
+      'src/pages/homepage-visual-baseline.e2e.spec.ts',
+    ]) {
+      expect(isDeployableSiteFile(file), file).toBe(false);
+    }
+  });
+
+  it('keeps every known site/build generator deployable', () => {
+    for (const file of [
+      'src/App.vue',
+      'src/pages/Home.page.vue',
+      'locales/en.yml',
+      'locales/zh.yml',
+      'scripts/build-main-or-api-studio.mjs',
+      'scripts/build-seo.mjs',
+      'scripts/build-main-or-api-studio.mjs',
+      'scripts/build-dd-tokens.mjs',
+      'scripts/legacy-canonical.mjs',
+      'scripts/legacy-noindex.mjs',
+      'scripts/lib/build-marker.mjs',
+      'scripts/lib/build-marker.d.mts',
+      'public/_headers',
+      'functions/api/apiproxy.js',
+    ]) {
+      expect(isDeployableSiteFile(file), file).toBe(true);
+    }
+  });
+
+  it('distinguishes crawler-only changes from deployment-producing build changes', () => {
+    expect(isCrawlControlFile('.github/workflows/seo-production-crawl.yml')).toBe(true);
+    expect(isCrawlControlFile('scripts/detect-seo-production-crawl.mjs')).toBe(true);
+    expect(isCrawlControlFile('scripts/lib/site-file-classifier.mjs')).toBe(true);
+    expect(isCrawlControlFile('scripts/build-seo.mjs')).toBe(false);
+    expect(isCrawlControlFile('scripts/lib/build-marker.mjs')).toBe(false);
+  });
+
+  it('waits for a deploy when control-plane and build files change together', () => {
+    const files = [
+      'scripts/detect-seo-production-crawl.mjs',
+      'scripts/build-seo.mjs',
+      'strategy/ROADMAP.md',
+    ];
+    const deployable = files.filter(isDeployableSiteFile);
+    expect(deployable).toEqual(['scripts/build-seo.mjs']);
+  });
+});

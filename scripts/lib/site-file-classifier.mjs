@@ -1,0 +1,54 @@
+/**
+ * Shared deployment boundary for Main Production and the nine-site crawl.
+ *
+ * Unknown files are deployable by default. Only known control-plane material is
+ * excluded, so a new generator under scripts/ cannot silently skip deployment.
+ */
+const NON_DEPLOYABLE_PREFIXES = [
+  '.github/',
+  'strategy/',
+  'ops/',
+  'product-api-studio/',
+  'src/api-studio-product/',
+];
+
+const NON_DEPLOYABLE_FILES = new Set([
+  'README.md',
+  'CONTRIBUTING.md',
+  'DEVELOPER_HANDOFF.md',
+  'scripts/build-api-studio.mjs',
+  'scripts/api-studio-seo.mjs',
+  'src/pages/homepage-visual-baseline.e2e.spec.ts',
+  'scripts/detect-seo-production-crawl.mjs',
+  'scripts/detect-seo-production-crawl.test.mjs',
+  'scripts/detect-post-deploy-release.mjs',
+  'scripts/detect-post-deploy-release.test.mjs',
+  'scripts/detect-api-studio-smoke.mjs',
+  'scripts/detect-api-studio-smoke.test.mjs',
+  'scripts/seo-crawl-gate.mjs',
+  'scripts/seo-crawl-gate.test.mjs',
+  'scripts/lib/site-file-classifier.mjs',
+  'scripts/lib/site-file-classifier.test.mjs',
+  'scripts/lib/deployment-polling.mjs',
+  'scripts/lib/deployment-polling.test.mjs',
+]);
+
+const CRAWL_CONTROL_FILES = new Set([
+  '.github/workflows/seo-production-crawl.yml',
+  'scripts/lib/site-file-classifier.mjs',
+  'scripts/lib/site-file-classifier.test.mjs',
+  'scripts/detect-seo-production-crawl.mjs',
+  'scripts/detect-seo-production-crawl.test.mjs',
+  'scripts/seo-crawl-gate.mjs',
+  'scripts/seo-crawl-gate.test.mjs',
+]);
+
+export function isCrawlControlFile(filename) {
+  return CRAWL_CONTROL_FILES.has(String(filename ?? ''));
+}
+
+export function isDeployableSiteFile(filename) {
+  const path = String(filename ?? '');
+  return !NON_DEPLOYABLE_PREFIXES.some(prefix => path.startsWith(prefix))
+    && !NON_DEPLOYABLE_FILES.has(path);
+}
