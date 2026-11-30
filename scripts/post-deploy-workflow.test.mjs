@@ -36,8 +36,15 @@ describe('post-deploy superseded-trigger contract', () => {
 
   it('keeps the exact coderkit SHA check and rejects any non-matching live marker', () => {
     expect(productionJob).toContain("item.head_sha === targetSha && item.name === 'Cloudflare Pages: coderkit'");
-    expect(productionJob).toContain('homepageBuildSha === targetSha');
     expect(productionJob).toContain('readBuildSha(homepageHtml)');
+  });
+
+  it('reuses only the exact live SHA already accepted by exact or ancestry proof', () => {
+    expect(productionJob).toContain('let acceptedProductionBuildSha = targetSha;');
+    expect(productionJob).toContain('acceptedProductionBuildSha = identity.liveSha;');
+    expect(productionJob).toContain('acceptedProductionBuildSha = homepageBuildSha;');
+    expect(productionJob).toContain('actualBuildSha === acceptedProductionBuildSha');
+    expect(productionJob).not.toContain('actualBuildSha === targetSha');
   });
 });
 
