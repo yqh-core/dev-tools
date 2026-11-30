@@ -277,6 +277,181 @@ test('task guides are directly addressable and link back to the workspace', asyn
   await expect(page.getByTestId('retry-guidance')).toContainText('Retry is manual');
 });
 
+test('Collection readiness stays local, aggregates collapsed folders and updates with drafts/environments', async ({ browser }, testInfo) => {
+  const tree = {
+    id: 'collection-readiness',
+    name: 'Readiness collection',
+    items: [{
+      id: 'folder-users',
+      name: 'Users',
+      items: [
+        {
+          id: 'request-users',
+          name: 'List users',
+          request: { method: 'GET', url: '{{baseUrl}}/users', headers: [], body: '' },
+        },
+        {
+          id: 'folder-admin',
+          name: 'Admin',
+          items: [{
+            id: 'request-admin',
+            name: 'Admin health',
+            request: {
+              method: 'GET',
+              url: 'https://api.example.test/admin/health',
+              headers: [],
+              body: '',
+              auth: { type: 'bearer', token: '' },
+            },
+          }],
+        },
+      ],
+    }],
+  };
+  const envStore = { active: 'Default', envs: { Default: {} }, collection: {}, global: {}, secrets: [] };
+
+  for (const viewport of [
+    { name: 'mobile-320', width: 320, height: 844 },
+    { name: 'mobile-390', width: 390, height: 844 },
+    { name: 'desktop-1440', width: 1440, height: 900 },
+  ]) {
+    const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } });
+    const page = await context.newPage();
+    const relayRequests: string[] = [];
+    page.on('request', (request) => {
+      if (new URL(request.url()).pathname === '/api/apiproxy') {
+        relayRequests.push(request.url());
+      }
+    });
+    await page.addInitScript(
+      ([treeKey, treeValue, envKey, envValue]) => {
+        // Seed first, then install the write observer so only subsequent user/app behavior is measured.
+        localStorage.setItem(treeKey, treeValue);
+        localStorage.setItem(envKey, envValue);
+        const trackedKeys = new Set(['api-studio:tree', 'api-debugger:env']);
+        const writes: string[] = [];
+        Object.defineProperty(window, '__apiStudioReadinessStorageWrites', { value: writes });
+        const originalSetItem = Storage.prototype.setItem;
+        Storage.prototype.setItem = function (key, value) {
+          if (trackedKeys.has(key)) {
+            writes.push(`set:${key}`);
+          }
+          return originalSetItem.call(this, key, value);
+        };
+        const originalRemoveItem = Storage.prototype.removeItem;
+        Storage.prototype.removeItem = function (key) {
+          if (trackedKeys.has(key)) {
+            writes.push(`remove:${key}`);
+          }
+          return originalRemoveItem.call(this, key);
+        };
+      },
+      [
+        'api-studio:tree',
+        JSON.stringify(tree),
+        'api-debugger:env',
+        JSON.stringify(envStore),
+      ] as [string, string, string, string],
+    );
+
+    await page.goto('/app/');
+
+    const readinessCount = (nodeId: string) => page.locator(
+      `[data-test-id="readiness-count"][data-node-id="${nodeId}"]`,
+    );
+    const usersRow = page.locator('[data-tree-node-id="folder-users"]');
+    const adminRow = page.locator('[data-tree-node-id="folder-admin"]');
+    const usersRequestRow = page.locator('[data-tree-node-id="request-users"]');
+    const adminRequestRow = page.locator('[data-tree-node-id="request-admin"]');
+
+    await expect(readinessCount('collection-readiness')).toHaveText('2 requests need attention');
+    await expect(readinessCount('folder-users')).toHaveText('2 requests need attention');
+    await expect(readinessCount('folder-admin')).toHaveText('1 request needs attention');
+    await expect(usersRequestRow.getByTestId('readiness-badge')).toHaveText('Needs attention');
+    await expect(adminRequestRow.getByTestId('readiness-badge')).toHaveText('Needs attention');
+    await expect(usersRequestRow).toHaveAttribute('aria-label', /Missing variables: baseUrl/);
+    await expect(adminRequestRow).toHaveAttribute('aria-label', /Authentication is incomplete/);
+
+    // A collapsed subtree still contributes to its ancestor's unique-request count.
+    await usersRow.getByRole('button', { name: 'Collapse' }).click();
+    await expect(readinessCount('folder-users')).toHaveText('2 requests need attention');
+    await expect(page.locator('[data-tree-node-id="request-users"]')).toHaveCount(0);
+    await usersRow.getByRole('button', { name: 'Expand' }).click();
+    await expect(usersRequestRow).toBeVisible();
+
+    // Keyboard focus and tree navigation are read-only: they never contact the relay.
+    await usersRequestRow.focus();
+    await expect(usersRequestRow).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(adminRow).toBeFocused();
+    const readReadinessStorageWrites = () => page.evaluate(
+      () => (window as unknown as Window & { __apiStudioReadinessStorageWrites: string[] }).__apiStudioReadinessStorageWrites,
+    );
+    expect(await readReadinessStorageWrites()).toEqual([]);
+
+    const geometry = await page.evaluate(() => {
+      const badges = Array.from(document.querySelectorAll<HTMLElement>('.api-readiness-badge'));
+      return {
+        viewport: document.documentElement.clientWidth,
+        document: document.documentElement.scrollWidth,
+        allBadgesFitRows: badges.every((badge) => {
+          const row = badge.closest('[role="treeitem"]');
+          if (!row) {
+            return false;
+          }
+          const badgeRect = badge.getBoundingClientRect();
+          const rowRect = row.getBoundingClientRect();
+          return badgeRect.left >= rowRect.left - 1 && badgeRect.right <= rowRect.right + 1;
+        }),
+      };
+    });
+    expect(geometry.document).toBeLessThanOrEqual(geometry.viewport);
+    expect(geometry.allBadgesFitRows).toBe(true);
+
+    // Selected request editor drafts take precedence over the last saved tree snapshot.
+    await usersRequestRow.getByTestId('tree-name').click();
+    const editorUrl = page.getByTestId('editor-url');
+    await expect(editorUrl).toHaveValue('{{baseUrl}}/users');
+    await editorUrl.fill('https://draft.example.test/users');
+    await expect(usersRequestRow.getByTestId('readiness-badge')).toHaveCount(0);
+    await expect(readinessCount('collection-readiness')).toHaveText('1 request needs attention');
+    await expect(readinessCount('folder-users')).toHaveText('1 request needs attention');
+
+    // Restore the missing reference, then add its variable through the existing UI.
+    await editorUrl.fill('{{baseUrl}}/users');
+    await expect(usersRequestRow.getByTestId('readiness-badge')).toBeVisible();
+    await page.getByTestId('manage-environments').click();
+    await page.getByTestId('scope-environment').click();
+    await page.getByTestId('new-var-name').fill('baseUrl');
+    await page.getByTestId('new-var-value').fill('https://api.example.test');
+    await page.getByTestId('add-variable').click();
+
+    await expect(usersRequestRow.getByTestId('readiness-badge')).toHaveCount(0);
+    await expect(readinessCount('collection-readiness')).toHaveText('1 request needs attention');
+    await expect(readinessCount('folder-users')).toHaveText('1 request needs attention');
+    await expect(readinessCount('folder-admin')).toHaveText('1 request needs attention');
+    expect(await readReadinessStorageWrites()).toContain('set:api-debugger:env');
+    expect(relayRequests).toEqual([]);
+
+    // Removing the variable restores the readiness warning for the dependent request.
+    const baseUrlVariable = page.locator('[data-test-id="var-row"][data-var-name="baseUrl"]');
+    await baseUrlVariable.getByTestId('remove-variable').click();
+    await expect(usersRequestRow.getByTestId('readiness-badge')).toBeVisible();
+    await expect(readinessCount('collection-readiness')).toHaveText('2 requests need attention');
+    await expect(readinessCount('folder-users')).toHaveText('2 requests need attention');
+    await expect(readinessCount('folder-admin')).toHaveText('1 request needs attention');
+    const persistedTree = await page.evaluate(() => JSON.parse(localStorage.getItem('api-studio:tree') || '{}'));
+    expect(persistedTree.items[0].items[0].request.url).toBe('{{baseUrl}}/users');
+    expect(relayRequests).toEqual([]);
+
+    await page.screenshot({
+      path: testInfo.outputPath(`request-readiness-${viewport.name}.png`),
+      fullPage: true,
+    });
+    await context.close();
+  }
+});
+
 test('request history stores a sanitized template and loads it as a new request after refresh', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.addInitScript(() => {

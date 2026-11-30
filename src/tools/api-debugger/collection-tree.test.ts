@@ -9,6 +9,7 @@ import {
   chainSources,
   cleanScriptEvents,
   countRequests,
+  countRequestsNeedingAttention,
   emptyCollection,
   executablesFromTree,
   findNode,
@@ -438,5 +439,35 @@ describe('持久化（serializeCollectionTree / loadCollectionTree）', () => {
     expect(countRequests(tree)).toBe(0);
     const { tree: t2 } = loadCollectionTree(JSON.stringify({ nope: 1 }), null, null);
     expect(countRequests(t2)).toBe(0);
+  });
+});
+
+describe('readiness counts', () => {
+  it('aggregates affected descendant requests once per nested folder and root, including collapsed folders', () => {
+    let tree = emptyCollection('Readiness');
+    tree = addFolder(tree, null, 'Users', 'users').tree!;
+    tree = addFolder(tree, 'users', 'Admin', 'admin').tree!;
+    tree = addRequest(tree, 'users', { id: 'missing', name: 'List users', request: req('{{baseUrl}}/users') }).tree!;
+    tree = addRequest(tree, 'admin', { id: 'incomplete', name: 'Admin', request: { ...req('https://api.example.test/admin'), auth: { type: 'bearer', token: '' } } }).tree!;
+    tree = addRequest(tree, 'admin', { id: 'valid', name: 'Health', request: req('https://api.example.test/health') }).tree!;
+
+    const calls: string[] = [];
+    const counts = countRequestsNeedingAttention(tree, (request) => {
+      calls.push(request.id);
+      return request.id === 'missing' || request.id === 'incomplete';
+    });
+
+    expect(counts.get('admin')).toBe(1);
+    expect(counts.get('users')).toBe(2);
+    expect(counts.get(tree.id)).toBe(2);
+    expect(calls.sort()).toEqual(['incomplete', 'missing', 'valid']);
+  });
+
+  it('returns zero counts for empty folders and collections', () => {
+    let tree = emptyCollection('Empty');
+    tree = addFolder(tree, null, 'Empty folder', 'empty-folder').tree!;
+    const counts = countRequestsNeedingAttention(tree, () => true);
+    expect(counts.get('empty-folder')).toBe(0);
+    expect(counts.get(tree.id)).toBe(0);
   });
 });

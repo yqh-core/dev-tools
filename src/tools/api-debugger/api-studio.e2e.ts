@@ -1287,3 +1287,125 @@ test('keeps API Studio helper text readable on desktop and mobile', async ({ pag
   expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
   await expect(privacyHint).toBeVisible();
 });
+
+test('shows local request readiness in the Collection tree without contacting the relay', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const treeSeed = {
+    id: 'readiness-root',
+    name: 'Readiness Demo',
+    items: [{
+      id: 'readiness-users',
+      name: 'Users',
+      items: [
+        {
+          id: 'readiness-missing',
+          name: 'List users',
+          request: { method: 'GET', url: '{{baseUrl}}/users', headers: [], body: '' },
+        },
+        {
+          id: 'readiness-admin',
+          name: 'Admin',
+          items: [
+            {
+              id: 'readiness-auth',
+              name: 'Admin login',
+              request: {
+                method: 'POST',
+                url: 'https://api.example.test/admin/login',
+                headers: [],
+                body: '',
+                auth: { type: 'bearer', token: '' },
+              },
+            },
+            {
+              id: 'readiness-valid',
+              name: 'Health',
+              request: { method: 'GET', url: 'https://api.example.test/health', headers: [], body: '' },
+            },
+          ],
+        },
+      ],
+    }],
+  };
+  const envSeed = { active: 'Default', envs: { Default: {} } };
+  await page.addInitScript(
+    ([treeKey, treeValue, envKey, envValue]) => {
+      if (localStorage.getItem(treeKey) === null) {
+        localStorage.setItem(treeKey, treeValue);
+      }
+      if (localStorage.getItem(envKey) === null) {
+        localStorage.setItem(envKey, envValue);
+      }
+    },
+    [TREE_KEY, JSON.stringify(treeSeed), ENV_KEY, JSON.stringify(envSeed)] as [string, string, string, string],
+  );
+
+  const relayRequests: string[] = [];
+  page.on('request', (request) => {
+    if (new URL(request.url()).pathname === '/api/apiproxy') {
+      relayRequests.push(request.url());
+    }
+  });
+
+  await page.goto('/api-studio');
+  await page.getByRole('button', { name: 'Reject analytics' }).click();
+
+  const count = (id: string) => page.locator(`[data-test-id="readiness-count"][data-node-id="${id}"]`);
+  const badge = (id: string) => page.locator(`[data-test-id="readiness-badge"][data-node-id="${id}"]`);
+
+  await expect(count('readiness-root')).toHaveText('2 requests need attention');
+  await expect(count('readiness-users')).toHaveText('2 requests need attention');
+  await expect(count('readiness-admin')).toHaveText('1 request needs attention');
+  await expect(badge('readiness-missing')).toHaveText('Needs attention');
+  await expect(badge('readiness-auth')).toHaveText('Needs attention');
+  await expect(badge('readiness-valid')).toHaveCount(0);
+  await expect(page.locator('[data-tree-node-id="readiness-users"]')).toHaveAttribute(
+    'aria-label',
+    'Users, 2 requests need attention',
+  );
+  await expect(page.locator('[data-tree-node-id="readiness-missing"]')).toHaveAttribute(
+    'aria-label',
+    'GET List users. Needs attention: Missing variables: baseUrl',
+  );
+
+  // Counts include collapsed descendants, not just currently rendered rows.
+  await page.locator('[data-tree-node-id="readiness-users"] .api-caret').click();
+  await expect(count('readiness-root')).toHaveText('2 requests need attention');
+  await expect(count('readiness-users')).toHaveText('2 requests need attention');
+  await page.locator('[data-tree-node-id="readiness-users"] .api-caret').click();
+
+  // Adding/removing a selected-environment value updates the tree immediately.
+  await page.getByTestId('manage-environments').click();
+  await page.getByTestId('new-var-name').fill('baseUrl');
+  await page.getByTestId('new-var-value').fill('https://api.example.test');
+  await page.getByTestId('add-variable').click();
+  await expect(badge('readiness-missing')).toHaveCount(0);
+  await expect(count('readiness-root')).toHaveText('1 request needs attention');
+  await page.getByRole('button', { name: 'Remove baseUrl' }).click();
+  await expect(badge('readiness-missing')).toHaveText('Needs attention');
+  await expect(count('readiness-root')).toHaveText('2 requests need attention');
+
+  // The selected request uses its unsaved editor draft rather than stale tree data.
+  await page.locator('[data-tree-node-id="readiness-missing"]').click();
+  await page.getByTestId('editor-url').fill('https://api.example.test/users');
+  await expect(badge('readiness-missing')).toHaveCount(0);
+  await expect(count('readiness-users')).toHaveText('1 request needs attention');
+  await expect(count('readiness-root')).toHaveText('1 request needs attention');
+
+  // Reason/count metadata remains available to keyboard users at narrow widths.
+  const adminRow = page.locator('[data-tree-node-id="readiness-admin"]');
+  await adminRow.focus();
+  await expect(adminRow).toBeFocused();
+  await expect(adminRow).toHaveAttribute('aria-label', 'Admin, 1 request needs attention');
+
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: document.documentElement.scrollWidth,
+    }));
+    expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
+    await expect(count('readiness-root')).toHaveText('1 request needs attention');
+  }
+  expect(relayRequests).toEqual([]);
+});

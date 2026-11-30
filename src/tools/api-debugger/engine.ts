@@ -32,6 +32,20 @@ export interface AuthCollision {
   name: string
 }
 
+export type AuthValidationErrorCode = 'auth-incomplete' | 'auth-invalid';
+
+export type RequestReadinessReasonCode =
+  | 'blank-url'
+  | 'missing-variables'
+  | AuthValidationErrorCode
+  | 'auth-collision';
+
+export interface RequestReadiness {
+  needsAttention: boolean
+  reasonCodes: RequestReadinessReasonCode[]
+  missingVariables: string[]
+}
+
 export const AUTH_HEADER_NAMES = ['authorization', 'cookie', 'x-api-key', 'proxy-authorization'];
 export const HANDOFF_KEY = 'digdevbox:ws-handoff';
 
@@ -237,7 +251,7 @@ export function buildProxyPayload(
   req: ApiRequestState,
   env: Record<string, string>,
   options: { authCollision?: 'replace' | 'keep-manual' } = {},
-): { payload: { url: string; method: string; headers: KV[]; body: string }; missing: string[]; collision?: AuthCollision; error?: string } {
+): { payload: { url: string; method: string; headers: KV[]; body: string }; missing: string[]; collision?: AuthCollision; error?: string; errorCode?: AuthValidationErrorCode } {
   const u = substituteVars(req.url, env);
   const b = substituteVars(req.body, env);
   const missing = [...u.missing];
@@ -270,10 +284,11 @@ export function buildProxyPayload(
         payload: { url, method: req.method, headers, body: b.text },
         missing,
         error: 'Enter an authentication credential or reference the required environment variables before sending.',
+        errorCode: 'auth-incomplete',
       };
     }
     if (/[\r\n]/.test(value)) {
-      return { payload: { url, method: req.method, headers, body: b.text }, missing, error: 'Authentication header values cannot contain CR or LF characters.' };
+      return { payload: { url, method: req.method, headers, body: b.text }, missing, error: 'Authentication header values cannot contain CR or LF characters.', errorCode: 'auth-invalid' };
     }
     const name = 'Authorization';
     const collision = headers.some(header => header.name.trim().toLowerCase() === name.toLowerCase())
@@ -299,13 +314,14 @@ export function buildProxyPayload(
       payload: { url, method: req.method, headers, body: b.text },
       missing,
       error: 'Enter an API key name and value or reference an environment variable before sending.',
+      errorCode: 'auth-incomplete',
     };
   }
   if (/[\r\n]/.test(name) || (auth.type === 'api-key-header' && /[\r\n]/.test(value))) {
-    return { payload: { url, method: req.method, headers, body: b.text }, missing, error: 'Authentication header names and values cannot contain CR or LF characters.' };
+    return { payload: { url, method: req.method, headers, body: b.text }, missing, error: 'Authentication header names and values cannot contain CR or LF characters.', errorCode: 'auth-invalid' };
   }
   if (auth.type === 'api-key-header' && !/^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/.test(name)) {
-    return { payload: { url, method: req.method, headers, body: b.text }, missing, error: 'The API key header name is not a valid HTTP field name.' };
+    return { payload: { url, method: req.method, headers, body: b.text }, missing, error: 'The API key header name is not a valid HTTP field name.', errorCode: 'auth-invalid' };
   }
 
   if (auth.type === 'api-key-header') {
@@ -337,6 +353,55 @@ export function buildProxyPayload(
   }
   url = appendQueryValue(url, name, value);
   return { payload: { url, method: req.method, headers, body: b.text }, missing };
+}
+
+/**
+ * Inspect local request setup without performing transport or retaining the
+ * resolved proxy payload. Only non-secret reason codes and missing variable
+ * names leave this function; the credential-bearing payload is discarded.
+ */
+export function inspectRequestReadiness(
+  req: ApiRequestState,
+  env: Record<string, string>,
+): RequestReadiness {
+  const reasonCodes: RequestReadinessReasonCode[] = [];
+  const url = substituteVars(req.url, env);
+  const missingVariables = [...url.missing];
+  mergeMissing(missingVariables, substituteVars(req.body, env).missing);
+  for (const header of req.headers) {
+    mergeMissing(missingVariables, substituteVars(header.value, env).missing);
+  }
+
+  if (!url.text.trim()) {
+    reasonCodes.push('blank-url');
+  }
+
+  if (req.auth !== undefined && !isRequestAuthConfig(req.auth)) {
+    reasonCodes.push('auth-invalid');
+  }
+  else {
+    // This builder performs the exact same validation used by explicit Send.
+    // Its resolved payload exists only as a local temporary and is never
+    // returned, stored, logged or made reactive.
+    const validation = buildProxyPayload(req, env);
+    mergeMissing(missingVariables, validation.missing);
+    if (validation.errorCode) {
+      reasonCodes.push(validation.errorCode);
+    }
+    if (validation.collision) {
+      reasonCodes.push('auth-collision');
+    }
+  }
+
+  if (missingVariables.length) {
+    reasonCodes.push('missing-variables');
+  }
+
+  return {
+    needsAttention: reasonCodes.length > 0,
+    reasonCodes,
+    missingVariables,
+  };
 }
 
 /** 响应体 → WS-2 deep-link；超 8KB 返回 null（调用方改走 localStorage handoff）。 */

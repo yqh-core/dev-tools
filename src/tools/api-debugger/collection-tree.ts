@@ -175,6 +175,33 @@ export function countRequests(tree: CollectionNode): number {
   return n;
 }
 
+/**
+ * Count affected request leaves for each collection/folder node. The callback
+ * runs once per request, so a request with multiple reasons is counted once.
+ * Collapsed folders remain included because this walks the stored tree.
+ */
+export function countRequestsNeedingAttention(
+  tree: CollectionNode,
+  needsAttention: (request: RequestNode) => boolean,
+): Map<string, number> {
+  const counts = new Map<string, number>();
+  const walk = (node: CollectionNode): number => {
+    let count = 0;
+    for (const item of node.items) {
+      if (isFolderNode(item)) {
+        count += walk(item);
+      }
+      else if (needsAttention(item)) {
+        count += 1;
+      }
+    }
+    counts.set(node.id, count);
+    return count;
+  };
+  walk(tree);
+  return counts;
+}
+
 function countNodeRequests(node: TreeNode): number {
   return isFolderNode(node) ? countRequests(node) : 1;
 }
