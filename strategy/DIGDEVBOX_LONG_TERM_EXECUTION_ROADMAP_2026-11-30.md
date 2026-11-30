@@ -10,7 +10,7 @@
 - API Studio custom-host Production smoke [#46350825292](https://github.com/yqh-core/dev-tools/actions/runs/46350825292) SUCCESS, 4/4 on `https://apistudio.digdevbox.com`; production artifact [#15346510670](https://github.com/yqh-core/dev-tools/actions/runs/46350825292/artifacts/15346510670).
 - Main post-deploy smoke and 390px/1440px responsive visual checks [#46350825163](https://github.com/yqh-core/dev-tools/actions/runs/46350825163) SUCCESS; visual artifact [#15346480806](https://github.com/yqh-core/dev-tools/actions/runs/46350825163/artifacts/15346480806).
 - Nine-site production technical crawl and aggregate gate [#46350825207](https://github.com/yqh-core/dev-tools/actions/runs/46350825207) SUCCESS — 9/9 jobs. This is a release QA signal, not organic traffic measurement.
-- Both CoderKit and API Studio exact-SHA Pages deployments were observed successful before the corresponding production smoke. A duplicate same-SHA `Cloudflare Pages: apistudio` check-run `141625603320` was seen starting at 04:09:16 UTC and remained pending at this edit; keep monitoring its terminal result without treating it as a code change.
+- Both CoderKit and API Studio exact-SHA Pages deployments succeeded before their production smoke. A duplicate same-SHA `Cloudflare Pages: apistudio` check-run `141625603320` also completed SUCCESS at 04:16:01 UTC; it introduced no source SHA change.
 
 ## Next product execution
 
