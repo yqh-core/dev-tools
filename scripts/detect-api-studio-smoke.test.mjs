@@ -35,6 +35,9 @@ describe('API Studio production smoke change detection', () => {
   it('keeps the exact path allowlist for product code, relay and build assets', () => {
     expect(isApiStudioFile('product-api-studio/docs/first-request/index.html')).toBe(true);
     expect(isApiStudioFile('src/tools/api-debugger/response.ts')).toBe(true);
+    expect(isApiStudioFile('src/api-studio-product/entry.ts')).toBe(true);
+    expect(isApiStudioFile('scripts/build-api-studio.mjs')).toBe(true);
+    expect(isApiStudioFile('scripts/api-studio-seo.mjs')).toBe(true);
     expect(isApiStudioFile('functions/api/apiproxy.js')).toBe(true);
     expect(isApiStudioFile('src/themes/api-studio.ts')).toBe(true);
     expect(isApiStudioFile('functions/api/relay-limiter/index.js')).toBe(true);
