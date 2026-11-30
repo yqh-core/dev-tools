@@ -3690,7 +3690,6 @@ function onMenuSelect(key: string, node: TreeNode) {
   line-height: 1.3;
 }
 
-
 .api-rename {
   flex: 1 1 auto;
   min-width: 0;
