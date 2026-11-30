@@ -6,6 +6,9 @@
 	Permissions-Policy: geolocation=(), microphone=(), camera=(self)
 	X-Frame-Options: SAMEORIGIN
 	Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.gstatic.com https://*.amplitude.com; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' https: wss: data: blob:; frame-src 'self' https:; worker-src 'self' blob:; media-src 'self' blob: https:; manifest-src 'self'
+	# Preview-only observation policy: monitor external/inline script dependencies without blocking them.
+	# Keep this directive independent from the enforcing CSP above; do not add style-src here.
+	Content-Security-Policy-Report-Only: script-src 'self' 'wasm-unsafe-eval' https://www.googletagmanager.com https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.gstatic.com https://*.amplitude.com
 
 # Vite build assets use content hashes in their filenames, so they are safe to cache immutably.
 # Keep this scoped to /assets/*; stable public files (service worker, consent script, icons)
