@@ -21,6 +21,8 @@ test('captures a non-blocking homepage first fold at mobile and desktop viewport
     });
 
     await expect(page.locator('.home-hero')).toBeVisible();
+    const heroTitle = page.locator('.home-hero-title');
+    await expect(heroTitle).toHaveText('Tools for real developer tasks.');
     await expect(page.getByRole('searchbox')).toBeVisible();
     const quickSearch = page.getByRole('group', { name: 'Quick task searches' });
     await expect(quickSearch).toBeVisible();
@@ -82,6 +84,7 @@ test('captures a non-blocking homepage first fold at mobile and desktop viewport
       return {
         viewport: { width: window.innerWidth, height: window.innerHeight },
         documentWidth: document.documentElement.scrollWidth,
+        heroTitle: document.querySelector('.home-hero-title')?.textContent?.replace(/[\\s\\u00a0]+/g, ' ').trim() ?? null,
         consentPlacement: consentElement?.getAttribute('data-placement') ?? null,
         consentPosition: consentElement ? getComputedStyle(consentElement).position : null,
         consentAcceptHeight: acceptButton ? Math.round(acceptButton.getBoundingClientRect().height) : 0,
@@ -93,6 +96,7 @@ test('captures a non-blocking homepage first fold at mobile and desktop viewport
       };
     });
 
+    expect(metrics.heroTitle).toBe('Tools for real developer tasks.');
     expect(metrics.documentWidth).toBeLessThanOrEqual(viewport.width);
     expect(metrics.elements.quickSearch?.insideViewport).toBe(true);
     expect(metrics.consentPlacement).toBe('home-inline');
