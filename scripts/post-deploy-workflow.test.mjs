@@ -48,3 +48,47 @@ it('fails fast if Main advances after classification, including during either po
   expect(productionJob).toContain('Main advanced after release classification');
   expect(productionJob).toContain("error?.message?.startsWith('Main advanced after release classification')");
 });
+
+
+describe('post-deploy live marker lineage contract', () => {
+  it('imports the fail-closed lineage verifier and compares target, live and current Main SHAs', () => {
+    expect(productionJob).toContain('inspectProvenDescendantDeploymentIdentity');
+    expect(productionJob).toContain('/compare/');
+    expect(productionJob).toContain('/check-runs?per_page=100');
+    expect(productionJob).toContain('Cloudflare Pages: coderkit');
+    expect(productionJob).toContain('no deployable Main changes');
+  });
+
+  it('uses proven lineage for superseded, later-live and docs/control-only production paths', () => {
+    expect(productionJob).toContain('requireTargetAncestor: true');
+    expect(productionJob).toContain('requireTargetAncestor: false');
+    expect(productionJob).toContain('proven-descendant-live-build-marker');
+    expect(productionJob).toContain('Docs/control-only Verify commit cannot prove the current Production marker');
+    expect(productionJob).toContain('assertMainIsStillCurrent');
+  });
+
+  it('does not accept an arbitrary different build marker without ancestry and exact Pages evidence', () => {
+    expect(productionJob).toContain('liveSha: identity.liveSha');
+    expect(productionJob).toContain('lineage.matches');
+    expect(productionJob).toContain('both ancestry ranges contain no deployable Main changes');
+    expect(productionJob).not.toContain('homepageBuildSha > targetSha');
+    expect(productionJob).not.toContain('liveSha > targetSha');
+  });
+});
+
+
+it('confirms the live marker after the target Pages check instead of accepting check completion alone', () => {
+  const pagesSuccess = productionJob.indexOf("Cloudflare Pages deployment succeeded for exact commit");
+  const liveProbe = productionJob.indexOf("const homepageResponse = await fetch(origin + '/', {", pagesSuccess);
+  expect(pagesSuccess).toBeGreaterThan(-1);
+  expect(liveProbe).toBeGreaterThan(pagesSuccess);
+  expect(productionJob.slice(pagesSuccess, liveProbe)).not.toContain('return { done: true');
+});
+
+
+it('does not let a failed exact Pages check pass through the exact-marker path', () => {
+  const failedCheckGate = productionJob.indexOf("if (check?.status === 'completed' && check.conclusion !== 'success')");
+  const exactMarkerAcceptance = productionJob.indexOf("if (exactHomepageReady)");
+  expect(failedCheckGate).toBeGreaterThan(-1);
+  expect(exactMarkerAcceptance).toBeGreaterThan(failedCheckGate);
+});
