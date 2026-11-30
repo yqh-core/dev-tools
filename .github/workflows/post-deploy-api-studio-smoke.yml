@@ -1,0 +1,209 @@
+name: API Studio production smoke
+
+on:
+  workflow_run:
+    workflows: ["verify"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: read
+
+jobs:
+  detect-api-studio-change:
+    runs-on: ubuntu-latest
+    outputs:
+      should_smoke: ${{ steps.detect.outputs.should_smoke }}
+      deploy_sha: ${{ steps.detect.outputs.deploy_sha }}
+      wait_for_deploy: ${{ steps.detect.outputs.wait_for_deploy }}
+    steps:
+      - name: Detect whether the exact commit changes API Studio
+        id: detect
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            if (context.eventName === 'workflow_dispatch') {
+              core.setOutput('should_smoke', 'true');
+              core.setOutput('deploy_sha', context.sha);
+              core.setOutput('wait_for_deploy', 'false');
+              core.info('Manual API Studio production smoke against the currently served custom host.');
+              return;
+            }
+
+            const source = context.payload.workflow_run;
+            if (source.conclusion !== 'success') {
+              core.setOutput('should_smoke', 'false');
+              core.setOutput('deploy_sha', source.head_sha);
+              core.setOutput('wait_for_deploy', 'false');
+              core.info('Verify did not succeed; API Studio production smoke is skipped.');
+              return;
+            }
+
+            const isApiStudioFile = (filename) =>
+              filename.startsWith('product-api-studio/') ||
+              filename.startsWith('src/api-studio-product/') ||
+              filename.startsWith('src/tools/api-debugger/') ||
+              filename === 'src/pages/ApiStudio.page.vue' ||
+              filename === 'src/styles/api-studio-tokens.css' ||
+              filename.startsWith('scripts/api-studio-seo') ||
+              filename.startsWith('scripts/build-api-studio') ||
+              filename === 'functions/api/apiproxy.js' ||
+              filename.startsWith('functions/api/relay-limiter');
+
+            let cursor = source.head_sha;
+            let deploySha = cursor;
+            let shouldSmoke = false;
+            for (let depth = 0; depth < 20 && cursor; depth++) {
+              const { data } = await github.rest.repos.getCommit({ owner, repo, ref: cursor });
+              const names = (data.files || []).map(file => file.filename);
+              core.info('Inspecting commit ' + cursor + ': ' + names.join(', '));
+              if (names.some(isApiStudioFile)) {
+                deploySha = cursor;
+                shouldSmoke = true;
+                core.info('API Studio release change detected at ' + deploySha);
+                break;
+              }
+              cursor = data.parents?.[0]?.sha || '';
+            }
+            core.setOutput('should_smoke', shouldSmoke ? 'true' : 'false');
+            core.setOutput('deploy_sha', deploySha);
+            core.setOutput('wait_for_deploy', shouldSmoke ? 'true' : 'false');
+
+  production-smoke:
+    needs: detect-api-studio-change
+    if: needs.detect-api-studio-change.outputs.should_smoke == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      BASE_URL: https://apistudio.digdevbox.com
+      NO_WEB_SERVER: 'true'
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Wait for the exact API Studio Pages deployment
+        env:
+          TARGET_SHA: ${{ needs.detect-api-studio-change.outputs.deploy_sha }}
+          WAIT_FOR_DEPLOY: ${{ needs.detect-api-studio-change.outputs.wait_for_deploy }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'NODE'
+          const targetSha = process.env.TARGET_SHA;
+          const waitForDeploy = process.env.WAIT_FOR_DEPLOY === 'true';
+          if (!waitForDeploy) {
+            console.log('Manual smoke: skip the new-deployment wait and verify the currently served API Studio host.');
+          }
+
+          const checksUrl = 'https://api.github.com/repos/' + process.env.GITHUB_REPOSITORY +
+            '/commits/' + targetSha + '/check-runs';
+          const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+          if (waitForDeploy) {
+            let deploymentReady = false;
+            for (let attempt = 1; attempt <= 90; attempt++) {
+              const response = await fetch(checksUrl, {
+                headers: {
+                  authorization: 'Bearer ' + process.env.GITHUB_TOKEN,
+                  accept: 'application/vnd.github+json',
+                  'x-github-api-version': '2022-11-28',
+                },
+                signal: AbortSignal.timeout(10000),
+              });
+              if (!response.ok) throw new Error('GitHub check-run API returned HTTP ' + response.status);
+              const payload = await response.json();
+              const check = (payload.check_runs || []).find(item =>
+                item.name === 'Cloudflare Pages: apistudio' && item.head_sha === targetSha
+              );
+              if (check?.status === 'completed' && check.conclusion === 'success') {
+                console.log('Exact API Studio Pages deployment succeeded: ' + targetSha + ' (' + check.name + ')');
+                deploymentReady = true;
+                break;
+              }
+              if (check?.status === 'completed' && check.conclusion !== 'success') {
+                throw new Error('API Studio Pages deployment concluded ' + check.conclusion +
+                  ' for exact SHA ' + targetSha + ': ' + (check.details_url || 'no details URL'));
+              }
+              console.log('Waiting for exact API Studio deployment (' + attempt + '/90): ' +
+                (check ? check.name + ' ' + check.status : 'check not created for ' + targetSha +
+                  ' (expected Cloudflare Pages: apistudio)'));
+              await sleep(10000);
+            }
+            if (!deploymentReady) {
+              throw new Error('Exact API Studio Pages deployment did not complete within 15 minutes for ' + targetSha);
+            }
+          }
+
+          // A green Pages check proves the build/deployment job completed; wait separately
+          // for the custom hostname to serve the privacy marker from the merged product.
+          const origin = 'https://apistudio.digdevbox.com';
+          let productionHostReady = false;
+          for (let attempt = 1; attempt <= 30; attempt++) {
+            const paths = ['/', '/docs/privacy/', '/app/'];
+            const responses = await Promise.all(paths.map(async path => {
+              const response = await fetch(new URL(path, origin), {
+                redirect: 'manual',
+                headers: { 'cache-control': 'no-cache', 'user-agent': 'Mozilla/5.0' },
+                signal: AbortSignal.timeout(15000),
+              });
+              return { path, status: response.status, url: response.url, body: await response.text() };
+            }));
+            const home = responses[0];
+            const privacy = responses[1];
+            const app = responses[2];
+            const homeReady = home.status === 200 && home.url === origin + '/' &&
+              home.body.includes('<title>API Studio — A clearer way to test APIs</title>');
+            const privacyReady = privacy.status === 200 && privacy.url === origin + '/docs/privacy/' &&
+              privacy.body.includes('This field-name heuristic is limited to valid JSON and common names') &&
+              privacy.body.includes('It is not comprehensive secret detection.');
+            const appReady = app.status === 200 && app.url === origin + '/app/' &&
+              /<meta[^>]+name=["']robots["'][^>]+content=["']noindex,nofollow["']/i.test(app.body);
+            if (homeReady && privacyReady && appReady) {
+              productionHostReady = true;
+              console.log('API Studio custom production host serves the expected homepage, privacy boundary and noindex workspace.');
+              break;
+            }
+            console.log('Waiting for API Studio custom host (' + attempt + '/30): ' +
+              'home=' + homeReady + ', privacy=' + privacyReady + ', app=' + appReady +
+              '; statuses=' + responses.map(item => item.path + ':' + item.status + '@' + item.url).join(', '));
+            await sleep(10000);
+          }
+          if (!productionHostReady) {
+            throw new Error('API Studio custom production host did not serve the expected release markers within 5 minutes.');
+          }
+          NODE
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.detect-api-studio-change.outputs.deploy_sha }}
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.11.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Chromium for the production host
+        run: pnpm exec playwright install chromium
+
+      - name: Verify API Studio custom production host
+        run: pnpm exec playwright test --config playwright.api-studio-production.config.ts --project=chromium --reporter=line
+
+      - name: Upload API Studio production screenshots and traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-studio-production-smoke-${{ github.run_id }}
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: error
