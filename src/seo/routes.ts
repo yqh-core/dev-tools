@@ -45,6 +45,7 @@ export const APP_ROUTES = [
     path: '/api-studio',
     title: 'API Studio — Online API Testing Workspace | DigDevBox',
     description: 'Test and debug APIs straight in your browser: collections, environments, history, response inspection, tests and a collection runner. Import or export Postman, cURL and OpenAPI. No signup.',
+    robots: 'noindex,follow',
   },
 ] as const;
 
