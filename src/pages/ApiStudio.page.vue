@@ -4977,6 +4977,12 @@ function onMenuSelect(key: string, node: TreeNode) {
   .api-env-manager-actions {
     grid-template-columns: minmax(0, 1fr) auto;
   }
+  .api-env-manager-section-title .api-field-hint {
+    flex: 1 1 100%;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
   .api-env-variable-row {
     grid-template-columns: minmax(0, 1fr) auto;
   }
