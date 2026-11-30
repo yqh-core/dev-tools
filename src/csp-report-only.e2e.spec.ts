@@ -1,17 +1,23 @@
+import { Buffer } from 'node:buffer';
 import { expect, test } from '@playwright/test';
 
-type CspObservation = {
-  disposition: string;
-  effectiveDirective: string;
-  blockedURI: string;
-  sourceFile: string;
-  lineNumber: number;
-  candidateReportOnly: boolean;
-};
+interface CspObservation {
+  disposition: string,
+  effectiveDirective: string,
+  blockedURI: string,
+  sourceFile: string,
+  lineNumber: number,
+  candidateReportOnly: boolean,
+}
+
+interface CapturedObservation extends CspObservation {
+  route: string,
+  viewport: number,
+}
 
 declare global {
   interface Window {
-    __digdevboxCspObservations?: CspObservation[];
+    __digdevboxCspObservations?: CspObservation[],
   }
 }
 
@@ -25,7 +31,8 @@ test('observes the script-only Report-Only policy without blocking real tool flo
       try {
         const url = new URL(value, window.location.href);
         return `${url.origin}${url.pathname}`;
-      } catch {
+      }
+      catch {
         return value.slice(0, 160);
       }
     };
@@ -46,7 +53,7 @@ test('observes the script-only Report-Only policy without blocking real tool flo
     });
   });
 
-  const observations: Array<CspObservation & { route: string; viewport: number }> = [];
+  const observations: CapturedObservation[] = [];
   const viewports = [
     { width: 390, height: 844 },
     { width: 1440, height: 900 },
@@ -65,10 +72,10 @@ test('observes the script-only Report-Only policy without blocking real tool flo
       const reportOnly = headers['content-security-policy-report-only'] ?? '';
       const enforcing = headers['content-security-policy'] ?? '';
 
-      expect(reportOnly).toContain("script-src 'self'");
+      expect(reportOnly).toContain('script-src \'self\'');
       expect(reportOnly).not.toContain("'unsafe-inline'");
-      expect(enforcing).toContain("default-src 'self'");
-      expect(enforcing).toContain("script-src 'self'");
+      expect(enforcing).toContain('default-src \'self\'');
+      expect(enforcing).toContain('script-src \'self\'');
       expect(enforcing).toContain("'unsafe-inline'");
       expect(reportOnly.split(';').map(directive => directive.trim().split(' ')[0])).toEqual(['script-src']);
 
@@ -80,10 +87,12 @@ test('observes the script-only Report-Only policy without blocking real tool flo
         }
         await page.getByTestId('home-demo-run').click();
         await expect(page.locator('.home-hero-preview pre code')).toContainText('OUT');
-      } else if (route === '/json-workspace/') {
+      }
+      else if (route === '/json-workspace/') {
         await expect(page.getByTestId('workflow-disclosure')).toBeVisible();
         await expect(page.getByTestId('step-0-next')).toBeVisible();
-      } else {
+      }
+      else {
         await expect(page.getByTestId('jwt-unverified')).toContainText('signature is not verified');
         await expect(page.getByText('JOSE Header', { exact: true })).toBeVisible();
       }
