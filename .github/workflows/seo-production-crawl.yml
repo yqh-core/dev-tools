@@ -61,6 +61,7 @@ jobs:
             core.info('Exact Verify commit ' + run.head_sha + ' changed: ' + changedFiles.join(', '));
 
       - name: Classify production-file and crawler-control changes
+        if: ${{ steps.files.outputs.source_valid == 'true' }}
         id: classify
         env:
           EVENT_NAME: ${{ github.event_name }}
