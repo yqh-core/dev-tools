@@ -415,6 +415,13 @@ test('Authorization editor keeps credentials local until Send and preserves manu
   await expect(page.getByTestId('auth-collision')).toContainText('Authorization');
   expect(relayCalls).toBe(0);
 
+  // An unresolved authentication collision is local validation, not a relay failure.
+  await page.getByTestId('send-request').click();
+  await expect(page.getByTestId('single-send-error')).toContainText('conflicts with a manually configured field');
+  await expect(page.getByTestId('single-error-origin')).toHaveCount(0);
+  await expect(page.getByTestId('retry-send')).toHaveCount(0);
+  expect(relayCalls).toBe(0);
+
   // Choosing a resolution is local. The original manual field stays in storage.
   await page.getByTestId('auth-conflict-replace').click();
   expect(relayCalls).toBe(0);
@@ -473,7 +480,7 @@ test('Authorization editor keeps credentials local until Send and preserves manu
   expect(relayCalls).toBe(2);
 });
 
-test('failed sends enter request history without raw relay error text', async ({ page }) => {
+test('failed sends keep relay error context transient and separate from request history', async ({ page }) => {
   await page.goto('/app/');
   await page.getByTestId('create-first-request').click();
   await page.getByTestId('editor-url').fill('https://api.example.test/fails');
@@ -481,16 +488,148 @@ test('failed sends enter request history without raw relay error text', async ({
     await route.fulfill({
       status: 503,
       contentType: 'application/json',
-      body: JSON.stringify({ error: 'private-relay-debug-detail' }),
+      body: JSON.stringify({ error: 'Temporary relay failure. Try again later.' }),
     });
   });
   await page.getByTestId('send-request').click();
   await expect(page.getByTestId('single-send-error')).toBeVisible();
+  await expect(page.getByTestId('single-error-origin')).toHaveText('API relay · HTTP 503 Service Unavailable');
+  await expect(page.getByTestId('retry-send')).toBeVisible();
   await expect(page.getByTestId('request-history-entry')).toHaveCount(1);
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('api-studio:request-history') || 'null'));
   expect(stored.entries[0].status).toBeNull();
-  expect(JSON.stringify(stored)).not.toContain('private-relay-debug-detail');
+  expect(JSON.stringify(stored)).not.toContain('Temporary relay failure');
+  expect(JSON.stringify(stored)).not.toContain('Service Unavailable');
   expect(stored.entries[0]).not.toHaveProperty('error');
+  expect(stored.entries[0]).not.toHaveProperty('relayFailure');
+});
+
+test('relay HTTP failures show their origin and only offer manual retry for retryable statuses', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const replies = [
+    { status: 502, error: 'Temporary relay failure.' },
+    { status: 403, error: 'The relay rejected this request.' },
+    { status: 413, error: 'The request is larger than the relay accepts.' },
+  ];
+  let relayAttempts = 0;
+  await page.route('**/api/apiproxy', async (route) => {
+    const reply = replies[relayAttempts++];
+    await route.fulfill({
+      status: reply.status,
+      contentType: 'application/json',
+      body: JSON.stringify({ error: reply.error }),
+    });
+  });
+
+  await page.goto('/app/');
+  await page.getByTestId('create-first-request').click();
+  await page.getByTestId('editor-url').fill('https://api.example.test/relay-error');
+  await page.getByTestId('send-request').click();
+  await expect(page.getByTestId('single-error-origin')).toHaveText('API relay · HTTP 502 Bad Gateway');
+  const retry = page.getByTestId('retry-send');
+  await expect(retry).toBeVisible();
+  expect(relayAttempts).toBe(1);
+  await retry.scrollIntoViewIfNeeded();
+  await expect(retry).toBeInViewport();
+  await expect(retry).toHaveCSS('min-height', '44px');
+  const retryBox = await retry.boundingBox();
+  expect(retryBox?.height).toBeGreaterThanOrEqual(44);
+  const mobileGeometry = await page.evaluate(() => ({
+    documentWidth: document.documentElement.scrollWidth,
+    viewportWidth: document.documentElement.clientWidth,
+  }));
+  expect(mobileGeometry.documentWidth).toBeLessThanOrEqual(mobileGeometry.viewportWidth);
+
+  // No automatic replay: exactly one attempt has occurred until the user activates Retry.
+  expect(relayAttempts).toBe(1);
+  await retry.click();
+  await expect(page.getByTestId('single-error-origin')).toHaveText('API relay · HTTP 403 Forbidden');
+  await expect(page.getByTestId('retry-send')).toHaveCount(0);
+  expect(relayAttempts).toBe(2);
+
+  // Reopen the saved request, then verify a 413 is also visible but not retryable.
+  await page.reload();
+  await page.getByTestId('tree-method').click();
+  await page.getByTestId('send-request').click();
+  await expect(page.getByTestId('single-error-origin')).toHaveText('API relay · HTTP 413 Payload Too Large');
+  await expect(page.getByTestId('retry-send')).toHaveCount(0);
+  expect(relayAttempts).toBe(3);
+  const stored = await page.evaluate(() => JSON.stringify(Object.entries(localStorage)));
+  expect(stored).not.toContain('Bad Gateway');
+  expect(stored).not.toContain('Content Too Large');
+  expect(stored).not.toContain('relayFailure');
+});
+
+test('relay connection failures have no fabricated HTTP status and require a manual retry', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  let relayAttempts = 0;
+  await page.route('**/api/apiproxy', async (route) => {
+    relayAttempts += 1;
+    if (relayAttempts === 1) {
+      await route.abort('failed');
+      return;
+    }
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        url: 'https://api.example.test/network',
+        status: 200,
+        statusText: 'OK',
+        headers: {},
+        body: '{"ok":true}',
+        elapsedMs: 7,
+      }),
+    });
+  });
+
+  await page.goto('/app/');
+  await page.getByTestId('create-first-request').click();
+  await page.getByTestId('editor-url').fill('https://api.example.test/network');
+  await page.getByTestId('send-request').click();
+  const origin = page.getByTestId('single-error-origin');
+  await expect(origin).toHaveText('API relay connection · no HTTP response');
+  await expect(origin).not.toContainText(/HTTP\s+\d{3}/);
+  const retry = page.getByTestId('retry-send');
+  await expect(retry).toBeVisible();
+  expect(relayAttempts).toBe(1);
+  await retry.click();
+  await expect(page.getByTestId('single-response')).toContainText('200 OK');
+  await expect(page.getByTestId('single-error-origin')).toHaveCount(0);
+  expect(relayAttempts).toBe(2);
+  const dimensions = await page.evaluate(() => ({
+    documentWidth: document.documentElement.scrollWidth,
+    viewportWidth: document.documentElement.clientWidth,
+  }));
+  expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+});
+
+test('local request validation errors do not receive a relay label or retry action', async ({ page }) => {
+  let relayAttempts = 0;
+  await page.route('**/api/apiproxy', async (route) => {
+    relayAttempts += 1;
+    await route.fulfill({ status: 200, contentType: 'application/json', body: '{}' });
+  });
+  await page.goto('/app/');
+  await page.getByTestId('create-first-request').click();
+  await page.getByTestId('editor-url').fill('https://api.example.test/{{missingToken}}');
+  await page.getByTestId('send-request').click();
+  await expect(page.getByTestId('single-send-error')).toContainText('Missing variables: missingToken');
+  await expect(page.getByTestId('single-error-origin')).toHaveCount(0);
+  await expect(page.getByTestId('retry-send')).toHaveCount(0);
+  expect(relayAttempts).toBe(0);
+});
+
+test('an unreadable successful relay response is identified without a retry action', async ({ page }) => {
+  await page.route('**/api/apiproxy', async (route) => {
+    await route.fulfill({ status: 200, contentType: 'application/json', body: 'not-json' });
+  });
+  await page.goto('/app/');
+  await page.getByTestId('create-first-request').click();
+  await page.getByTestId('editor-url').fill('https://api.example.test/unreadable');
+  await page.getByTestId('send-request').click();
+  await expect(page.getByTestId('single-error-origin')).toHaveText('API relay response · unreadable response');
+  await expect(page.getByTestId('retry-send')).toHaveCount(0);
 });
 
 test('request history remains usable on a 390px workspace without horizontal overflow', async ({ page }) => {
@@ -1299,6 +1438,8 @@ test('completes the first-request journey from a clean /app origin on desktop an
     await send.click();
 
     await expect(page.getByTestId('single-response')).toContainText('503 Service Unavailable');
+    await expect(page.getByTestId('single-send-error')).toHaveCount(0);
+    await expect(page.getByTestId('single-error-origin')).toHaveCount(0);
     const initialBodySearch = page.getByRole('searchbox', { name: 'Find in body' });
     await initialBodySearch.fill('TEMPORARY');
     await expect(page.getByTestId('response-body-search-count')).toContainText('1 / 3 lines');
