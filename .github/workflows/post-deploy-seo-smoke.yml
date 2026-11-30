@@ -140,10 +140,10 @@ jobs:
             const payload = await response.json();
             // Cloudflare Pages reports project-specific names. Main production smoke
             // must wait for coderkit, never the independent apistudio deployment.
-            // Retain the legacy generic name for repositories/environments that still emit it.
+            // Do not accept the API Studio project or a legacy ambiguous project check.
             const check = (payload.check_runs || []).find((item) =>
               item.head_sha === targetSha &&
-              (item.name === 'Cloudflare Pages: coderkit' || item.name === 'Cloudflare Pages')
+              item.name === 'Cloudflare Pages: coderkit'
             );
             if (check?.status === 'completed' && check.conclusion === 'success') {
               cloudflareReady = true;
