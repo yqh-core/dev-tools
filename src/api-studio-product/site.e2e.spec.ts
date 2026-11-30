@@ -1486,6 +1486,7 @@ test('collection tree supports managed keyboard navigation and exposes its hiera
   await expect(nestedRequest).toBeFocused();
   await page.keyboard.press('Space');
   await expect(nestedRequest).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByTestId('editor-name')).toHaveValue('Get users');
 
   await page.keyboard.press('ArrowLeft');
   await expect(folder).toBeFocused();
@@ -1514,6 +1515,8 @@ test('collection tree supports managed keyboard navigation and exposes its hiera
   await rootRequest.getByTestId('tree-name').click();
   await expect(rootRequest).toBeFocused();
   await expect(rootRequest).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('Enter');
+  await expect(page.getByTestId('editor-name')).toHaveValue('Create post');
 
   await page.setViewportSize({ width: 390, height: 844 });
   const dimensions = await page.evaluate(() => ({
