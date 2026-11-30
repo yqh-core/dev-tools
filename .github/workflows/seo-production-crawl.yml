@@ -101,8 +101,12 @@ jobs:
             const response = await fetch(checksUrl, { headers, signal: AbortSignal.timeout(10000) });
             if (!response.ok) throw new Error('GitHub check-run API HTTP ' + response.status);
             const payload = await response.json();
+            // Cloudflare Pages now reports one check per Pages project.
+            // This crawler is for Main only: never accept API Studio's deployment.
+            // Keep the generic name as a compatibility fallback for older installations.
             const check = (payload.check_runs || []).find((item) =>
-              item.name === 'Cloudflare Pages' && item.head_sha === targetSha
+              item.head_sha === targetSha &&
+              (item.name === 'Cloudflare Pages: coderkit' || item.name === 'Cloudflare Pages')
             );
             if (check?.status === 'completed') {
               if (check.conclusion !== 'success') {
@@ -114,7 +118,8 @@ jobs:
               break;
             }
             console.log('Waiting for dev-tools Cloudflare deployment (' + attempt + '/90): ' +
-              (check?.status || 'check not created'));
+              (check ? check.name + ' ' + check.status : 'check not created for ' + targetSha +
+                ' (expected Cloudflare Pages: coderkit)'));
             await sleep(10000);
           }
           if (!deployed) throw new Error('dev-tools Cloudflare deployment did not complete within 15 minutes');

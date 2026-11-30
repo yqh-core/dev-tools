@@ -122,8 +122,12 @@ jobs:
             });
             if (!response.ok) throw new Error('GitHub check-run API returned HTTP ' + response.status);
             const payload = await response.json();
+            // Cloudflare Pages reports project-specific names. Main production smoke
+            // must wait for coderkit, never the independent apistudio deployment.
+            // Retain the legacy generic name for repositories/environments that still emit it.
             const check = (payload.check_runs || []).find((item) =>
-              item.name === 'Cloudflare Pages' && item.head_sha === targetSha
+              item.head_sha === targetSha &&
+              (item.name === 'Cloudflare Pages: coderkit' || item.name === 'Cloudflare Pages')
             );
             if (check?.status === 'completed' && check.conclusion === 'success') {
               cloudflareReady = true;
@@ -164,10 +168,10 @@ jobs:
             ]);
             const percentageMarkerReady = percentageResponse.ok &&
               percentageResponse.url === origin + '/percentage-calculator/' &&
-              percentageHtml.includes('<title>Percentage Calculator — Percent of, Change & Difference - DigDevBox</title>') &&
+              percentageHtml.includes('<title>Percentage Calculator — 7 Modes - DigDevBox</title>') &&
               percentageHtml.includes('content="Calculate percentages, discounts, percentage change, reverse percentages and percentage points. Seven modes plus batch CSV/TSV export and worked formulas."') &&
               percentageHtml.includes('Can I calculate a list of percentage problems at once?') &&
-              percentageHtml.includes('Sequential percentage adjustments') &&
+              percentageHtml.includes('Sequential adjustments apply each rate to the previous intermediate amount') &&
               percentageHtml.includes('28% off overall, not 30%') &&
               percentageHtml.includes('Batch mode uses two numeric columns per row') &&
               percentageHtml.includes('href="' + origin + '/percentage-calculator/"');
@@ -202,7 +206,12 @@ jobs:
                 ' and the production marker is not live: ' + (check.details_url || 'no details URL'));
             }
             console.log('Waiting for exact Cloudflare deployment (' + attempt + '/90): ' +
-              (check?.status || 'check not created') + '; production marker not live yet');
+              (check ? check.name + ' ' + check.status : 'check not created for ' + targetSha +
+                ' (expected Cloudflare Pages: coderkit)') +
+              '; production markers: percentage=' + percentageMarkerReady +
+              ', htpasswd=' + htpasswdMarkerReady +
+              ', safeLinks=' + safeLinksMarkerReady +
+              ', eta=' + etaMarkerReady);
             await sleep(10000);
           }
           if (!cloudflareReady) throw new Error('Exact Cloudflare Pages deployment did not complete within 15 minutes');
