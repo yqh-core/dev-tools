@@ -19,6 +19,9 @@ jobs:
       deploy_sha: ${{ steps.detect.outputs.deploy_sha }}
       check_eta_release: ${{ steps.detect.outputs.check_eta_release }}
       check_homepage_visual: ${{ steps.detect.outputs.check_homepage_visual }}
+      trigger_sha: ${{ steps.detect.outputs.trigger_sha }}
+      current_main_sha: ${{ steps.detect.outputs.current_main_sha }}
+      superseded_trigger: ${{ steps.detect.outputs.superseded_trigger }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -59,6 +62,9 @@ jobs:
           EXPECTED_TITLE: "Free Online Developer Tools"
           EXPECTED_H1: "Tools for real developer tasks."
           TARGET_SHA: ${{ needs.detect-site-changes.outputs.deploy_sha }}
+          TRIGGER_SHA: ${{ needs.detect-site-changes.outputs.trigger_sha }}
+          CURRENT_MAIN_SHA: ${{ needs.detect-site-changes.outputs.current_main_sha }}
+          SUPERSEDED_TRIGGER: ${{ needs.detect-site-changes.outputs.superseded_trigger }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_TOKEN: ${{ github.token }}
           WAIT_FOR_DEPLOY: ${{ needs.detect-site-changes.outputs.wait_for_deploy }}
@@ -68,6 +74,7 @@ jobs:
         run: |
           node --input-type=module <<'NODE'
           import { readBuildSha, readHomeHeroTitle } from './scripts/lib/build-marker.mjs';
+          import { assertLiveDeploymentIdentity, inspectLiveDeploymentIdentity } from './scripts/lib/deployment-identity.mjs';
           import { pollUntil } from './scripts/lib/deployment-polling.mjs';
           if (process.env.SOURCE_CONCLUSION !== 'success') {
             console.log('Source verify did not succeed; skipping production SEO smoke.');
@@ -83,70 +90,171 @@ jobs:
           const checksUrl = 'https://api.github.com/repos/' + process.env.GITHUB_REPOSITORY +
             '/commits/' + targetSha + '/check-runs';
           let cloudflareReady = process.env.WAIT_FOR_DEPLOY !== 'true';
-          if (cloudflareReady) {
-            console.log('No deployable site files changed; validating current production without waiting for a new Cloudflare build');
+          const supersededTrigger = process.env.SUPERSEDED_TRIGGER === 'true';
+          const triggerSha = process.env.TRIGGER_SHA || '';
+          const currentMainSha = process.env.CURRENT_MAIN_SHA || '';
+
+          // Catch a second Main advance after classification for every workflow_run,
+          // not just when the Verify trigger was already stale at detection time.
+          async function assertMainIsStillCurrent() {
+            if (!currentMainSha) return;
+            const response = await fetch(
+              'https://api.github.com/repos/' + process.env.GITHUB_REPOSITORY + '/commits/main',
+              {
+                headers: {
+                  authorization: 'Bearer ' + process.env.GITHUB_TOKEN,
+                  accept: 'application/vnd.github+json',
+                  'x-github-api-version': '2022-11-28',
+                },
+                signal: AbortSignal.timeout(10000),
+              },
+            );
+            if (!response.ok) {
+              throw new Error('Cannot revalidate current Main SHA (GitHub HTTP ' + response.status + ').');
+            }
+            const payload = await response.json();
+            if (payload.sha !== currentMainSha) {
+              throw new Error('Main advanced after release classification: classified Main SHA=' + currentMainSha
+                + ', observed Main SHA=' + (payload.sha || 'missing')
+                + '; rerun verification for the current Main head.');
+            }
           }
-          if (!cloudflareReady) {
-            const deploymentPoll = await pollUntil({
-              attempts: 90,
+
+          await assertMainIsStillCurrent();
+
+          if (supersededTrigger) {
+            if (!triggerSha || !currentMainSha || !/^[a-f0-9]{40}$/i.test(targetSha)) {
+              throw new Error('Superseded Verify run is missing a proven trigger, current Main, or deployable SHA; refusing Production smoke.');
+            }
+
+            // Main is revalidated before the branch and before each identity decision.
+            let lastIdentity = { liveSha: '', actualH1: '', actualUrl: '', httpOk: false, failures: ['homepage has not been probed'] };
+            const currentReleasePoll = await pollUntil({
+              attempts: 6,
               intervalMs: 10_000,
               sleep,
               probe: async (attempt) => {
-                const response = await fetch(checksUrl, {
-                  headers: {
-                    authorization: 'Bearer ' + process.env.GITHUB_TOKEN,
-                    accept: 'application/vnd.github+json',
-                    'x-github-api-version': '2022-11-28',
-                  },
-                  signal: AbortSignal.timeout(10000),
-                });
-                if (!response.ok) throw new Error('GitHub check-run API returned HTTP ' + response.status);
-                const payload = await response.json();
-                const check = (payload.check_runs || []).find((item) =>
-                  item.head_sha === targetSha && item.name === 'Cloudflare Pages: coderkit'
-                );
-
-                if (check?.status === 'completed' && check.conclusion === 'success') {
-                  console.log('Cloudflare Pages deployment succeeded for exact commit ' + targetSha);
-                  return { done: true, source: 'exact-pages-check' };
+                try {
+                  await assertMainIsStillCurrent();
+                  const homepageResponse = await fetch(origin + '/', {
+                    redirect: 'follow',
+                    headers: { 'user-agent': ua, 'cache-control': 'no-cache' },
+                    signal: AbortSignal.timeout(10000),
+                  });
+                  const homepageHtml = await homepageResponse.text();
+                  const identity = {
+                    expectedSha: targetSha,
+                    liveSha: readBuildSha(homepageHtml),
+                    expectedH1,
+                    actualH1: readHomeHeroTitle(homepageHtml),
+                    expectedUrl: origin + '/',
+                    actualUrl: homepageResponse.url,
+                    httpOk: homepageResponse.ok,
+                  };
+                  const inspected = inspectLiveDeploymentIdentity(identity);
+                  lastIdentity = { ...identity, failures: inspected.failures };
+                  if (inspected.matches) {
+                    await assertMainIsStillCurrent();
+                    assertLiveDeploymentIdentity(identity);
+                    console.log('PASS: superseded Verify trigger is an ancestor of current Main; Production serves the exact current deployable Main SHA '
+                      + targetSha + ' (Main head ' + currentMainSha + ').');
+                    return { done: true, source: 'current-main-live-build-marker' };
+                  }
+                  console.log('Waiting for current Main Production marker (' + attempt + '/6): trigger SHA='
+                    + triggerSha + ', current Main SHA=' + currentMainSha + ', expected deployable SHA='
+                    + targetSha + '; ' + inspected.failures.join('; '));
+                } catch (error) {
+                  if (error?.message?.startsWith('Production deployment identity mismatch:')
+                      || error?.message?.startsWith('Main advanced after release classification')) throw error;
+                  lastIdentity = { ...lastIdentity, failures: [String(error?.message || error)] };
+                  console.log('Current Main Production probe unavailable (' + attempt + '/6): '
+                    + String(error?.message || error));
                 }
-                if (check?.status === 'completed' && check.conclusion !== 'success') {
-                  throw new Error('Cloudflare Pages deployment concluded ' + check.conclusion +
-                    ': ' + (check.details_url || 'no details URL'));
-                }
-
-                // The edge response may become exact before the check-run API settles.
-                // It is accepted only when both build SHA and visible H1 match this release.
-                const homepageResponse = await fetch(origin + '/', {
-                  redirect: 'follow',
-                  headers: { 'user-agent': ua, 'cache-control': 'no-cache' },
-                  signal: AbortSignal.timeout(10000),
-                });
-                const homepageHtml = await homepageResponse.text();
-                const homepageBuildSha = readBuildSha(homepageHtml);
-                const homepageH1 = readHomeHeroTitle(homepageHtml);
-                const exactHomepageReady = homepageResponse.ok &&
-                  homepageResponse.url === origin + '/' &&
-                  homepageBuildSha === targetSha &&
-                  homepageH1 === expectedH1;
-                if (exactHomepageReady) {
-                  console.log('PASS: production homepage serves exact build SHA ' + homepageBuildSha +
-                    ' with expected H1: ' + expectedH1);
-                  return { done: true, source: 'exact-live-build-marker' };
-                }
-
-                console.log('Waiting for exact Cloudflare deployment (' + attempt + '/90): ' +
-                  (check ? check.name + ' ' + check.status : 'check not created for ' + targetSha +
-                    ' (expected Cloudflare Pages: coderkit)') +
-                  '; live build SHA=' + (homepageBuildSha || 'missing') +
-                  ', expected=' + targetSha +
-                  ', homepage H1=' + (homepageH1 || 'missing'));
                 return { done: false };
               },
             });
-            cloudflareReady = deploymentPoll.done;
+            cloudflareReady = currentReleasePoll.done;
+            if (!cloudflareReady) {
+              throw new Error('Superseded Verify trigger was not accepted. Verify SHA=' + triggerSha
+                + '; proven current Main SHA=' + currentMainSha
+                + '; expected latest deployable SHA=' + targetSha
+                + '; live build SHA=' + (lastIdentity.liveSha || 'missing')
+                + '; live H1=' + (lastIdentity.actualH1 || 'missing')
+                + '; final URL=' + (lastIdentity.actualUrl || 'missing')
+                + '; reason=' + lastIdentity.failures.join('; '));
+            }
+          } else {
+            if (cloudflareReady) {
+              console.log('No deployable site files changed; validating current production without waiting for a new Cloudflare build');
+            }
+            if (!cloudflareReady) {
+              const deploymentPoll = await pollUntil({
+                attempts: 90,
+                intervalMs: 10_000,
+                sleep,
+                probe: async (attempt) => {
+                  await assertMainIsStillCurrent();
+                  const response = await fetch(checksUrl, {
+                    headers: {
+                      authorization: 'Bearer ' + process.env.GITHUB_TOKEN,
+                      accept: 'application/vnd.github+json',
+                      'x-github-api-version': '2022-11-28',
+                    },
+                    signal: AbortSignal.timeout(10000),
+                  });
+                  if (!response.ok) throw new Error('GitHub check-run API returned HTTP ' + response.status);
+                  const payload = await response.json();
+                  const check = (payload.check_runs || []).find((item) =>
+                    item.head_sha === targetSha && item.name === 'Cloudflare Pages: coderkit'
+                  );
+
+                  if (check?.status === 'completed' && check.conclusion === 'success') {
+                    await assertMainIsStillCurrent();
+                    console.log('Cloudflare Pages deployment succeeded for exact commit ' + targetSha);
+                    return { done: true, source: 'exact-pages-check' };
+                  }
+                  if (check?.status === 'completed' && check.conclusion !== 'success') {
+                    throw new Error('Cloudflare Pages deployment concluded ' + check.conclusion +
+                      ': ' + (check.details_url || 'no details URL'));
+                  }
+
+                  // The edge response may become exact before the check-run API settles.
+                  // It is accepted only when build SHA and visible H1 match this release.
+                  const homepageResponse = await fetch(origin + '/', {
+                    redirect: 'follow',
+                    headers: { 'user-agent': ua, 'cache-control': 'no-cache' },
+                    signal: AbortSignal.timeout(10000),
+                  });
+                  const homepageHtml = await homepageResponse.text();
+                  const homepageBuildSha = readBuildSha(homepageHtml);
+                  const homepageH1 = readHomeHeroTitle(homepageHtml);
+                  const exactHomepageReady = homepageResponse.ok &&
+                    homepageResponse.url === origin + '/' &&
+                    homepageBuildSha === targetSha &&
+                    homepageH1 === expectedH1;
+                  if (exactHomepageReady) {
+                    await assertMainIsStillCurrent();
+                    console.log('PASS: production homepage serves exact build SHA ' + homepageBuildSha +
+                      ' with expected H1: ' + expectedH1);
+                    return { done: true, source: 'exact-live-build-marker' };
+                  }
+
+                  console.log('Waiting for exact Cloudflare deployment (' + attempt + '/90): ' +
+                    (check ? check.name + ' ' + check.status : 'check not created for ' + targetSha +
+                      ' (expected Cloudflare Pages: coderkit)') +
+                    '; live build SHA=' + (homepageBuildSha || 'missing') +
+                    ', expected=' + targetSha +
+                    ', homepage H1=' + (homepageH1 || 'missing'));
+                  return { done: false };
+                },
+              });
+              cloudflareReady = deploymentPoll.done;
+            }
+            if (!cloudflareReady) throw new Error('Exact Cloudflare Pages deployment did not complete within 15 minutes');
           }
-          if (!cloudflareReady) throw new Error('Exact Cloudflare Pages deployment did not complete within 15 minutes');
+
+          // Revalidate once more at the boundary before any crawler-facing checks.
+          await assertMainIsStillCurrent();
 
           async function get(path, userAgent = ua) {
             const response = await fetch(origin + path, {
