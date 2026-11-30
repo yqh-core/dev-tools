@@ -76,7 +76,7 @@ export function inspectProvenDescendantDeploymentIdentity({
     }
 
     const totalCommits = comparison.total_commits;
-    if (!Number.isInteger(totalCommits) || totalCommits < 1 || totalCommits > 250
+    if (!Number.isInteger(totalCommits) || totalCommits < 1 || totalCommits >= 250
         || !Array.isArray(comparison.commits) || comparison.commits.length !== totalCommits) {
       failures.push(label + ' ancestry commit list is incomplete or truncated');
       return;
