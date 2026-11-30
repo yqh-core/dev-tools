@@ -1,0 +1,79 @@
+name: csp-report-only-preview
+
+on:
+  pull_request:
+    paths:
+      - 'public/_headers'
+      - 'src/csp-report-only.e2e.spec.ts'
+      - '.github/workflows/csp-report-only-preview.yml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'playwright.config.ts'
+
+permissions:
+  contents: read
+
+jobs:
+  report-only-browser-observation:
+    name: Report-only CSP on Cloudflare Pages Preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PREVIEW_URL: https://csp-report-only-main-20261201.coderkit.pages.dev
+      BASE_URL: https://csp-report-only-main-20261201.coderkit.pages.dev
+      NO_WEB_SERVER: 'true'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.11.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Wait for the exact branch Preview and Report-Only header
+        shell: bash
+        run: |
+          set -u
+          for attempt in $(seq 1 36); do
+            if curl --fail --silent --show-error --max-time 15 \
+              --dump-header /tmp/csp-preview-headers \
+              --output /dev/null "$PREVIEW_URL/"; then
+              if grep -qi '^content-security-policy-report-only:' /tmp/csp-preview-headers; then
+                echo "Cloudflare Pages Preview is serving the script-only Report-Only policy."
+                exit 0
+              fi
+            fi
+            echo "Preview/header not ready (attempt $attempt/36); retrying."
+            sleep 10
+          done
+          echo "Timed out waiting for the branch Preview and Content-Security-Policy-Report-Only header." >&2
+          cat /tmp/csp-preview-headers 2>/dev/null || true
+          exit 1
+
+      - name: Install Chromium and runtime dependencies
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Observe CSP violations and prove core flows remain usable
+        run: >-
+          pnpm exec playwright test
+          src/csp-report-only.e2e.spec.ts
+          --project=chromium
+          --reporter=line
+
+      - name: Upload CSP observations and Playwright diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: csp-report-only-observations-${{ github.sha }}
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: warn
+          retention-days: 14
