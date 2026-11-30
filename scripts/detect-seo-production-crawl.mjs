@@ -1,30 +1,8 @@
 import { appendFileSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { isCrawlControlFile, isDeployableSiteFile } from './lib/site-file-classifier.mjs';
 
-const CRAWL_CONTROL_FILES = new Set([
-  '.github/workflows/seo-production-crawl.yml',
-  'scripts/seo-crawl-gate.mjs',
-  'scripts/detect-seo-production-crawl.mjs',
-]);
-
-const NON_DEPLOYED_PATHS = [
-  '.github/',
-  'scripts/',
-  'strategy/',
-  'ops/',
-];
-
-const NON_DEPLOYED_FILES = new Set([
-  'README.md',
-  'CONTRIBUTING.md',
-  'DEVELOPER_HANDOFF.md',
-]);
-
-export function isDeployableSiteFile(filename) {
-  const path = String(filename ?? '');
-  return !NON_DEPLOYED_FILES.has(path)
-    && !NON_DEPLOYED_PATHS.some(prefix => path.startsWith(prefix));
-}
+export { isDeployableSiteFile } from './lib/site-file-classifier.mjs';
 
 export function classifyProductionCrawl({ eventName, source, changedFiles = [] }) {
   if (eventName !== 'workflow_run') {
@@ -49,7 +27,7 @@ export function classifyProductionCrawl({ eventName, source, changedFiles = [] }
 
   const files = changedFiles.map(file => String(file));
   const deployableFiles = files.filter(isDeployableSiteFile);
-  const crawlControlChanged = files.some(file => CRAWL_CONTROL_FILES.has(file));
+  const crawlControlChanged = files.some(isCrawlControlFile);
   const shouldRun = deployableFiles.length > 0 || crawlControlChanged;
 
   return {
