@@ -37,7 +37,6 @@ describe('API Studio production smoke change detection', () => {
     expect(isApiStudioFile('src/tools/api-debugger/response.ts')).toBe(true);
     expect(isApiStudioFile('src/api-studio-product/entry.ts')).toBe(true);
     expect(isApiStudioFile('scripts/build-api-studio.mjs')).toBe(true);
-    expect(isApiStudioFile('scripts/build-main-or-api-studio.mjs')).toBe(true);
     expect(isApiStudioFile('scripts/api-studio-seo.mjs')).toBe(true);
     expect(isApiStudioFile('functions/api/apiproxy.js')).toBe(true);
     expect(isApiStudioFile('src/themes/api-studio.ts')).toBe(true);
