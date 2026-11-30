@@ -5102,7 +5102,7 @@ function onMenuSelect(key: string, node: TreeNode) {
 
   .api-envbar {
     gap: 5px;
-    padding: 6px 8px;
+    padding: 3px 8px;
   }
 
   .api-editor {
