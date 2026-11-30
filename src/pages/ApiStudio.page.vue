@@ -445,7 +445,7 @@ function onTreeItemKeydown(event: KeyboardEvent, id: string): void {
 watch(treeItemIds, (ids) => {
   if (!ids.includes(activeTreeItemId.value)) {
     activeTreeItemId.value = tree.value.id;
-    void nextTick(() => focusTreeItem(tree.value.id));
+    nextTick(() => focusTreeItem(tree.value.id));
   }
 }, { flush: 'post' });
 
