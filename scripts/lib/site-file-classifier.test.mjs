@@ -17,6 +17,8 @@ describe('shared production deployment boundary', () => {
       'scripts/detect-seo-production-crawl.mjs',
       'scripts/seo-crawl-gate.mjs',
       'scripts/detect-post-deploy-release.mjs',
+      'scripts/detect-api-studio-smoke.mjs',
+      'scripts/detect-api-studio-smoke.test.mjs',
       'scripts/lib/site-file-classifier.mjs',
       'scripts/lib/deployment-polling.mjs',
       'src/pages/homepage-visual-baseline.e2e.spec.ts',
