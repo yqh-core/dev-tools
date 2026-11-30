@@ -68,6 +68,60 @@ test.beforeAll(() => {
   mkdirSync(SHOTS, { recursive: true });
 });
 
+test('keeps the Collection empty state inside the initial tree viewport', async ({ browser }, testInfo) => {
+  const baseUrl = String(testInfo.project.use.baseURL ?? process.env.BASE_URL ?? 'http://127.0.0.1:5050');
+
+  for (const viewport of [
+    { name: 'desktop', width: 1440, height: 900 },
+    { name: 'mobile', width: 390, height: 844 },
+    { name: 'mobile-360', width: 360, height: 800 },
+    { name: 'mobile-320', width: 320, height: 844 },
+  ]) {
+    const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } });
+    const page = await context.newPage();
+    await page.goto(new URL('/api-studio', baseUrl).toString());
+
+    await expect(page.getByTestId('api-studio-root')).toBeVisible();
+    await expect(page.locator('.api-empty-title')).toHaveText('No requests yet');
+    await expect(page.locator('.api-empty-hint')).toHaveText(
+      'Add a request or create a folder.',
+    );
+
+    const bounds = await page.evaluate(() => {
+      const tree = document.querySelector<HTMLElement>('[data-test-id="api-studio-tree"]');
+      const root = document.querySelector<HTMLElement>('[data-test-id="api-studio-root"]');
+      const title = document.querySelector<HTMLElement>('.api-empty-title');
+      const hint = document.querySelector<HTMLElement>('.api-empty-hint');
+      if (!tree || !root || !title || !hint) {
+        throw new Error('The Collection tree and empty-state elements must exist.');
+      }
+      const box = (element: HTMLElement) => {
+        const rect = element.getBoundingClientRect();
+        return { top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right };
+      };
+      return {
+        tree: box(tree),
+        root: box(root),
+        title: box(title),
+        hint: box(hint),
+        viewportWidth: document.documentElement.clientWidth,
+        documentWidth: document.documentElement.scrollWidth,
+      };
+    });
+
+    expect(bounds.root.top).toBeGreaterThanOrEqual(bounds.tree.top - 1);
+    expect(bounds.root.bottom).toBeLessThanOrEqual(bounds.tree.bottom + 1);
+    expect(bounds.title.top).toBeGreaterThanOrEqual(bounds.tree.top - 1);
+    expect(bounds.title.bottom).toBeLessThanOrEqual(bounds.tree.bottom + 1);
+    expect(bounds.hint.top).toBeGreaterThanOrEqual(bounds.tree.top - 1);
+    expect(bounds.hint.bottom).toBeLessThanOrEqual(bounds.tree.bottom + 1);
+    expect(bounds.documentWidth).toBeLessThanOrEqual(bounds.viewportWidth);
+
+    await page.screenshot({ path: join(SHOTS, `07-collection-empty-visible-${viewport.name}.png`), fullPage: true });
+    await context.close();
+  }
+});
+
 test('creates a blank first request from the empty state without sending it', async ({ browser }, testInfo) => {
   const baseUrl = String(testInfo.project.use.baseURL ?? process.env.BASE_URL ?? 'http://127.0.0.1:5050');
 
