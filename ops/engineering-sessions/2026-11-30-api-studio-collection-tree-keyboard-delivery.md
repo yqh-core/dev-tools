@@ -112,3 +112,16 @@ This confirms the existing Main homepage and #257 consent fix as a current regre
 ## 10. Final Production verification for API Studio merge SHA
 
 Production smoke [#46341367526](https://github.com/yqh-core/dev-tools/actions/runs/46341367526) passed for exact merge SHA `8fc1ec7f643f7349a68400e1f3557dd129cef458`. The workflow confirmed the exact `Cloudflare Pages: apistudio` deployment check succeeded, then verified the custom host `https://apistudio.digdevbox.com/`, `/docs/privacy/`, and `/app/` release markers. The `playwright.api-studio-production.config.ts` Chromium suite passed against the custom host; production screenshots and traces were uploaded. This closes the deployment acceptance for this product slice. Main Post-deploy SEO smoke #46341367418 passed separately, including responsive homepage screenshot/geometry checks.
+
+
+## Follow-up P2 — searchable response-body inspection (2026-11-30)
+
+- Tracking [Issue #318](https://github.com/yqh-core/dev-tools/issues/318), implementation [PR #319](https://github.com/yqh-core/dev-tools/pull/319), exact feature head `e4e3d14c185a51af34b91ba854a16b4260a6cb6d`.
+- Source gap: independent API Studio previously rendered the formatted response body but did not expose the shared `searchBody`, `utf8Bytes`, `formatBytes` helpers already used/tested by the legacy API Debugger.
+- Implementation reuses those helpers. Search is case-insensitive and line-based; shows matched/total lines, occurrences, no-match and clear; response query resets on response/request selection; size is UTF-8 bytes of already-redacted formatted body shown.
+- The search is a display-only filter over the post-redaction response. It does not mutate source response/assertions/history or send network requests. No Content-Length/wire-size claim.
+- Desktop/mobile first-request Playwright coverage: 503 body search (one matching line of three), retry to 200 resets query, body 4 lines/33 B, case-insensitive one-line match, no-match, clear restores full body, Relay request count remains exactly two.
+- `product-api-studio/docs/first-request/index.html` contains a concise usage note.
+- Exact-head CI #46342683952 and standalone Verify #46342683958 were IN PROGRESS on `e4e3d14` at last observation; do not mark merged/production until both are terminal-success, then merge-SHA + custom-host Production smoke pass.
+- Next: complete this response viewer slice; then inspect another user-observable API Studio workflow gap and add concise precise tutorials only where they support a real task. Keep the portfolio's ten distinct visual identities and current HOLD/FROZEN/security gates.
+
