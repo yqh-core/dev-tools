@@ -175,7 +175,7 @@ const methods = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'];
 .api-settings-menu {
   position: relative;
 }
-.api-settings-trigger {
+.api-settings-menu > .api-settings-trigger {
   min-height: 44px;
   gap: 8px;
   list-style: none;
