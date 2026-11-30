@@ -442,7 +442,6 @@ describe('持久化（serializeCollectionTree / loadCollectionTree）', () => {
   });
 });
 
-
 describe('readiness counts', () => {
   it('aggregates affected descendant requests once per nested folder and root, including collapsed folders', () => {
     let tree = emptyCollection('Readiness');
