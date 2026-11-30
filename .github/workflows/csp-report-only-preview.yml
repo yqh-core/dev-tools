@@ -19,8 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      PREVIEW_URL: https://csp-report-only-main-20261201.coderkit.pages.dev
-      BASE_URL: https://csp-report-only-main-20261201.coderkit.pages.dev
+      PREVIEW_URL: https://csp-report-only-main-2026120.coderkit.pages.dev
+      BASE_URL: https://csp-report-only-main-2026120.coderkit.pages.dev
       NO_WEB_SERVER: 'true'
     steps:
       - uses: actions/checkout@v4
