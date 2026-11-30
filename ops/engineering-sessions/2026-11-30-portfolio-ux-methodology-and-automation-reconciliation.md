@@ -1,3 +1,24 @@
+# Update — 2026-11-30 after PR #326 merge
+
+## Current refs
+- Main repo HEAD `03e7dd5b40414a09a8f7c1ecc10d0eb0b15c8706` (docs-only); last Product code / Production verified Main SHA `8ac81527a9de87f6de8d5e4c87ce3604445019c8`.
+- Main PR #324 merged; 163 legacy HTML pages cleaned; Main CI/Verify, post-deploy smoke, homepage visual and nine-site technical crawl 9/9 passed.
+- UX method PR #326 merged; Issue #325 remains the live program.
+- API Studio detector PR #328 merged; Issue #327 closed; post-merge smoke #46357796782 SUCCESS and `production-smoke` skipped for the detector-only SHA, confirming docs/unrelated changes no longer wait on historical deployment checks.
+- API Studio smoke path follow-up #329/#330: `src/themes/api-studio.ts` now included on branch; Verify SUCCESS; general CI targeted Chromium E2E still running at checkpoint. Branch must sync with latest Main before merge.
+- Main homepage copy candidate #332; API Studio mobile Collection empty state #331.
+- Control repo `digdevbox-design-system` PR #27 audit gate failed on historical A0/A4/A5/P0 documents; not among changed files; do not bypass.
+
+## Screenshot review and next product slices
+- Main homepage Production visual artifact #15348776384 reviewed in light/dark desktop 1440 and mobile 390. Hero is coherent; no horizontal overflow; mobile hero shows search, quick tasks, CTAs and local sample. H1 is correct but generic. #332 proposes a bilingual copy-only change; no layout overhaul.
+- API Studio exact-host Production artifact #15346510670 reviewed at desktop, 390 and 320. Landing page's illustrative 4-step demo is already strong. Workspace first-use actions fit, but Collection helper text is clipped at mobile sidebar bottom. #331 records the fix.
+
+## Automation and analytics
+- Product Execution and Weekday UX QA prompts reference #325 and the method; IDs, enabled states, schedules and America/Chicago timezone unchanged. No manual runs.
+- Product Execution latest run failed generically without deliverable. Weekday UX QA latest run old ETA #250 only. Weekly SEO Growth Review absent from live inventory.
+- Low-sample GSC/GA4/AdSense monitor-only; technical crawl #46356523036 is release QA and passed 9/9, not organic-growth evidence.
+
+---
 # CURRENT CONTINUATION — 2026-11-30 (post-merge and workflow audit)
 
 ## Main legacy cleanup delivery
