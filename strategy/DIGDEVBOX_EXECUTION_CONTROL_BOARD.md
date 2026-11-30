@@ -1,43 +1,42 @@
 # DigDevBox execution control board
 
-## Current execution snapshot — 2026-11-30 API Studio tree-navigation WIP
+## Current execution snapshot — 2026-11-30 post API Studio keyboard-navigation merge
 
-**Main SHA:** `45453a854d745564b19e7eb478bef6345519b8ed` (PR #314 docs-only merge).  
-**Deployed product-code baseline:** `67e5f1f6321dba8028b603005ec4d63b13f12f84` until a later product-code change is merged and Production-verified.  
-**Current WIP:** [PR #316](https://github.com/yqh-core/dev-tools/pull/316) / [Issue #315](https://github.com/yqh-core/dev-tools/issues/315), head `b04e2e80844897c5842b59fd7e8c5570c3ea63a8`, OPEN. Exact-head generic CI [#46339864018](https://github.com/yqh-core/dev-tools/actions/runs/46339864018) had code lint, Relay/DO checks, unit tests, typecheck and Main build green; existing targeted tool-page Playwright E2E remained in progress at last read. API Studio standalone Verify [#46339863956](https://github.com/yqh-core/dev-tools/actions/runs/46339863956) SUCCESS, including 29/29 product browser E2E. Cloudflare CoderKit Preview succeeded; no Production deployment claimed.
+**Main SHA:** `8fc1ec7f643f7349a68400e1f3557dd129cef458` ([PR #316 MERGED](https://github.com/yqh-core/dev-tools/pull/316)); [Issue #315 CLOSED](https://github.com/yqh-core/dev-tools/issues/315).  
+**Previous Production-verified code baseline:** `67e5f1f6321dba8028b603005ec4d63b13f12f84`; don't advance until merge-SHA Production checks pass.  
+**Feature-head evidence:** generic CI [#46339864018](https://github.com/yqh-core/dev-tools/actions/runs/46339864018) SUCCESS; API Studio Verify [#46339863956](https://github.com/yqh-core/dev-tools/actions/runs/46339863956) SUCCESS; standalone product browser suite 29/29. Main lint, Relay/DO lint/bundle, unit tests, typecheck/build, tool-page E2E and responsive screenshot uploads passed.  
+**Merge-SHA checks:** general CI [#46340923720](https://github.com/yqh-core/dev-tools/actions/runs/46340923720) and Verify [#46340923689](https://github.com/yqh-core/dev-tools/actions/runs/46340923689) were IN PROGRESS at checkpoint; verify them before production status update.
 
-### This slice: implemented, tested in API Studio, awaiting generic CI terminal status
-- Added managed keyboard navigation to the existing collection tree: roving focus, Up/Down, Home/End, Left/Right, Enter/Space, type-ahead, focus-visible styling and accurate ARIA hierarchy/sibling/expanded/selected metadata.
-- Retained pointer selection, nested action buttons, drag/drop, rename, existing collection schema and request semantics.
-- Regression asserts nested folder/request flows, one roving tab stop, ARIA levels, collapse/expand, type-ahead, Enter/Space selection, pointer compatibility, 390px width and zero Relay calls.
-- First test attempt exposed hover-revealed row actions; fixture corrected to hover before invoking the action. Latest standalone browser run passed 29/29.
-- No Relay, Cloudflare account, DO, secrets, analytics, localStorage schema or production configuration was changed.
+### Completed product slice
+- Keyboard support added to existing Collection / Folder / Request tree: managed focus, Up/Down, Home/End, Left/Right, Enter/Space, type-ahead, visible focus and ARIA hierarchy/sibling/expanded/selected metadata.
+- Preserved pointer selection, row actions, drag/drop, rename, collection schema and network semantics. Selecting/navigating never sends a request.
+- Nested tree, desktop/mobile, no horizontal overflow and zero Relay calls are covered by passing 29/29 API Studio standalone browser tests.
+- Feature CoderKit Pages Preview passed on feature head; that Preview is not Production.
+- No Relay/Cloudflare account, DO, secret, analytics, localStorage schema or site configuration was changed.
 
-### Already closed; do not repeat
-- #257 Main consent/Privacy settings overlap correction is merged; do not redo.
-- #258 task-first homepage walkthrough is merged; preserve the five task groups and Main tool catalogue.
-- Main broad visual redesign is closed. Main and API Studio remain visually distinct.
-- #307 API Studio request-history JSON redaction and #313 custom-host Production smoke are historical merged milestones; read their original logs for detailed limits.
-- PR #314 merged this documentation baseline correction. Its SHA is not a product-code release.
+### Already completed — do not duplicate
+- #257 Main consent/Privacy panel overlap fix is merged. Do not redo.
+- #258 task-first homepage walkthrough is merged; preserve five task groups and full catalogue.
+- Main broad visual redesign is closed; Main and API Studio remain distinct.
+- #307 API Studio request-history JSON redaction, #313 custom-host Production smoke and #314 handoff baseline correction are merged milestones.
+- #316 is merged; merge-SHA CI/Verify and Production verification are separate gates, not assumed success.
+- [PR #317](https://github.com/yqh-core/dev-tools/pull/317) synchronizes handoff/roadmap; its own checks must pass before merge.
 
-### Portfolio guardrails and live automation outcomes
+### Portfolio and automation guardrails
 - Ten sites share a usability/release method, not a shared visual template or palette.
-- Product Execution latest run `87c53430-1df0-8330-9bf2-bc2b93c7624c`: failed generic scheduler message/no deliverable. Weekday UX QA latest run `e7fcdae2-5814-8329-9901-01c6c9be6b2f`: Main ETA #250 only, not API Studio or all ten sites. Weekly SEO Growth Review is absent from live automation inventory; current existence/state UNKNOWN. No manual runs or schedule changes were made.
+- Product Execution latest run `87c53430-1df0-8330-9bf2-bc2b93c7624c`: failed generic scheduler message/no deliverable. Weekday UX QA latest run `e7fcdae2-5814-8329-9901-01c6c9be6b2f`: Main ETA #250 only. Weekly SEO Growth Review absent from live inventory; current existence/state UNKNOWN. No manual runs or schedule changes.
 - DigImg #41 blocked on owner-side Windows Runner security A–D. ImageForge/Draw and TTS Reader HOLD; Fangdai MAINTAIN ONLY; Geek Typing FROZEN; StreamPlay/IP Locator selective; Forge Notes editorial support.
-- Low-sample SEO/GSC/AdSense analysis is monitor-only. Do not burn cycles repeatedly restating tiny samples; run production crawls as technical release acceptance only.
+- Low-sample SEO/GSC/AdSense analysis monitor-only. Run crawls as technical release acceptance, not repetitive growth reporting.
 
 ### Next priorities
-1. Finish #316 exact-head generic CI. Merge only on terminal success; then run merge-SHA CI/Verify and custom-host Production smoke before marking deployed.
-2. API Studio #303 P2: request workflow reliability, error recovery, collection navigation, task-focused documentation and concise professional tutorials. Keep feature scope evidence-led.
-3. #221 Relay spend/capacity, same-real-IP cross-path and bounded multi-IP/lease checks remain distinct owner-gated operational work; no speculative load test or Main shared-Relay flip.
-4. Main only gets reproducible task/discovery/responsive fixes, not a second homepage redesign.
-5. Use the nine-site UX method and individual brand directions on the next ACTIVE site only after its WIP/blocks are re-read.
-
-Detailed historical roadmap and earlier snapshots follow; newer dated evidence supersedes only the matching state.
+1. Verify merge-SHA CI/Verify and API Studio custom-host Production smoke for `8fc1ec7`; only then advance deployed code baseline.
+2. API Studio #303 P2/P3: first-use reliability, response/error comprehension, recovery, task-focused professional docs and tutorial text. Keep #221 Relay spend/capacity, same-real-IP cross-path, multi-IP and lease checks as separate owner-gated operating work.
+3. Main only receives reproducible task/discovery/responsive fixes; no second homepage redesign.
+4. Apply the same evidence-led UX method on the next ACTIVE site only after reading its latest work and blockers.
 
 ---
 
-## Current execution snapshot — 2026-11-30 post API Studio privacy merge
+## Historical snapshot — 2026-11-30 pre PR #316 merge
 
 **Main SHA:** `748316475dfd1debef05a29cc6dcda3c002209d8` (docs-only PR #310; deployed site-code baseline remains `67e5f1f6321dba8028b603005ec4d63b13f12f84`)  
 **Feature:** [API Studio request-history JSON redaction PR #307](https://github.com/yqh-core/dev-tools/pull/307) — MERGED. [Issue #306](https://github.com/yqh-core/dev-tools/issues/306) CLOSED.  
