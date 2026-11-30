@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { findLatestDeployableCommit } from './detect-post-deploy-release.mjs';
+import { findLatestDeployableCommit, resolveCurrentMainRelease } from './detect-post-deploy-release.mjs';
 
 describe('post-deploy release source detection', () => {
   it('skips docs and control commits, then waits for the latest deployable ancestor', async () => {
@@ -77,5 +77,81 @@ describe('post-deploy release source detection', () => {
       headSha: 'large',
       fetchCommit: async () => ({ files: Array.from({ length: 300 }, (_, i) => 'src/file-' + i + '.ts') }),
     })).rejects.toThrow('300-file commit limit');
+  });
+});
+
+
+describe('current Main resolution for superseded Verify triggers', () => {
+  it('keeps an exact current Verify SHA when Main has not advanced', async () => {
+    const result = await resolveCurrentMainRelease({
+      triggerSha: 'a'.repeat(40),
+      currentMainSha: 'a'.repeat(40),
+      fetchCommit: async sha => ({ sha, files: ['src/App.vue'], parents: [] }),
+      compareCommits: async (base, head) => {
+        expect(base).toBe('a'.repeat(40));
+        expect(head).toBe('a'.repeat(40));
+        return { status: 'identical' };
+      },
+    });
+
+    expect(result).toMatchObject({
+      deploySha: 'a'.repeat(40),
+      waitForDeploy: true,
+      triggerSha: 'a'.repeat(40),
+      currentMainSha: 'a'.repeat(40),
+      supersededTrigger: false,
+      ancestryProven: true,
+      compareStatus: 'identical',
+    });
+  });
+
+  it('resolves the newer current Main deployment when the Verify trigger is an ancestor', async () => {
+    const triggerSha = '1'.repeat(40);
+    const currentMainSha = '2'.repeat(40);
+    const result = await resolveCurrentMainRelease({
+      triggerSha,
+      currentMainSha,
+      fetchCommit: async sha => {
+        expect(sha).toBe(currentMainSha);
+        return { sha, files: ['src/App.vue', 'src/tools/homepage/index.ts'], parents: [] };
+      },
+      compareCommits: async (base, head) => {
+        expect(base).toBe(triggerSha);
+        expect(head).toBe(currentMainSha);
+        return { status: 'ahead', ahead_by: 3 };
+      },
+    });
+
+    expect(result).toMatchObject({
+      deploySha: currentMainSha,
+      waitForDeploy: true,
+      triggerSha,
+      currentMainSha,
+      supersededTrigger: true,
+      ancestryProven: true,
+      compareStatus: 'ahead',
+    });
+  });
+
+  it('rejects a diverged or unrelated live Main SHA before resolving a deployment', async () => {
+    const fetchCommit = async () => {
+      throw new Error('must not inspect deploy files before ancestry is proven');
+    };
+
+    await expect(resolveCurrentMainRelease({
+      triggerSha: '1'.repeat(40),
+      currentMainSha: '2'.repeat(40),
+      fetchCommit,
+      compareCommits: async () => ({ status: 'diverged', ahead_by: 2, behind_by: 1 }),
+    })).rejects.toThrow(/not proven as an ancestor.*diverged/);
+  });
+
+  it('fails closed when GitHub cannot establish the trigger-to-Main relationship', async () => {
+    await expect(resolveCurrentMainRelease({
+      triggerSha: '1'.repeat(40),
+      currentMainSha: '2'.repeat(40),
+      fetchCommit: async () => ({ files: ['src/App.vue'], parents: [] }),
+      compareCommits: async () => ({ status: 'unknown' }),
+    })).rejects.toThrow(/compare status: unknown/);
   });
 });
