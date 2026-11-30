@@ -43,12 +43,12 @@ test('observes the script-only Report-Only policy without blocking real tool flo
       const event = rawEvent as SecurityPolicyViolationEvent;
       const policy = event.originalPolicy ?? '';
       window.__digdevboxCspObservations?.push({
-        disposition: event.disposition
-        effectiveDirective: event.effectiveDirective
-        blockedURI: safeLocation(event.blockedURI)
-        sourceFile: safeLocation(event.sourceFile)
-        lineNumber: event.lineNumber
-        candidateReportOnly: policy.includes('script-src') && !policy.includes(unsafeInlineToken)
+        disposition: event.disposition,
+        effectiveDirective: event.effectiveDirective,
+        blockedURI: safeLocation(event.blockedURI),
+        sourceFile: safeLocation(event.sourceFile),
+        lineNumber: event.lineNumber,
+        candidateReportOnly: policy.includes('script-src') && !policy.includes(unsafeInlineToken),
       });
     });
   });
@@ -56,8 +56,8 @@ test('observes the script-only Report-Only policy without blocking real tool flo
   const unsafeInlineToken = String.raw`'unsafe-inline'`;
   const observations: CapturedObservation[] = [];
   const viewports = [
-    { width: 390, height: 844 }
-    { width: 1440, height: 900 }
+    { width: 390, height: 844 },
+    { width: 1440, height: 900 },
   ] as const;
   const routes = ['/', '/json-workspace/', '/jwt-parser/'] as const;
 
@@ -106,14 +106,14 @@ test('observes the script-only Report-Only policy without blocking real tool flo
   }
 
   await testInfo.attach('csp-report-only-observations.json', {
-    body: Buffer.from(JSON.stringify(observations, null, 2))
-    contentType: 'application/json'
+    body: Buffer.from(JSON.stringify(observations, null, 2)),
+    contentType: 'application/json',
   });
 
   const enforcedViolations = observations.filter(item => item.disposition === 'enforce');
   const candidateViolations = observations.filter(item => item.candidateReportOnly);
 
-  // Report-Only violations are the evidence under study. They must remain reports
+  // Report-Only violations are the evidence under study. They must remain reports,
   // while the already-enforced production policy must not block these core workflows.
   expect(enforcedViolations).toEqual([]);
   expect(candidateViolations.every(item => item.disposition === 'report')).toBe(true);
