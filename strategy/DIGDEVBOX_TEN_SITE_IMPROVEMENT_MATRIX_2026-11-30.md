@@ -1,3 +1,26 @@
+## Delivery reconciliation — 2026-11-30
+
+| Product | Current state | Next action |
+|---|---|---|
+| DigDevBox Main | H1 / homepage verified in Production at `ebba379`; Issue #338 closed. Main app shell/index boundary update `7c2c55b` is in post-deploy smoke #46388535376. | Finish exact smoke; PR #350 extends privacy settings test coverage across 320/360/390/1440. |
+| API Studio | PR #347 response Copy body/headers merged `117eb`; exact Verify 35/35 and CI passed. Production smoke #46387500136 still pending exact deployment. | PR #351 makes Environment Manage entry 44px and improves accessible state/focus; test 4 viewports. |
+| Forge Notes | Editorial support | Continue original, tested task-completing guides. |
+| StreamPlay / IP Locator | Selective maintenance | Only scoped changes from reproduced user problems. |
+| DigImg | Tier A but gated | Keep owner-side Windows Runner security A–D gate; no bypass. |
+| ImageForge / Draw / DigTTSReader | HOLD | Critical fixes only unless priorities reset. |
+| Fangdai | MAINTAIN ONLY | Preserve localized financial assumptions and terminology. |
+| Geek Typing | FROZEN | Critical security/availability/compatibility only. |
+
+## Main release / privacy work
+- PR #346 `ebba379`: locale persistence, deploy input classifier and real polling delay; exact Main Production smoke passed and #338 closed.
+- PR #342 `7c2c55b`: client app shell `noindex,follow`, sitemap exclusion and archive redirect check scope; Main post-deploy smoke active.
+- PR #349 `2793762`: production smoke checks out the latest deployable ancestor selected by classifier, not a docs-only trigger commit.
+- PR #350 open, Main privacy prompt/dialog tests 320/360/390/1440; Verify passed, CI pending E2E.
+
+## API Studio work
+- PR #347 merged `117eb`, Copy body / Copy headers, full-source copy despite search filter, clipboard failure feedback, no additional Relay requests, responsive keyboard/touch tests. Exact standalone host Production smoke was still in progress at handoff.
+- PR #351 open, Manage action from 28px to 44px, focus ring and ARIA linkage, four-width environment-manager E2E; current exact CI/Verify in progress.
+
 ## Live delivery reconciliation — 2026-11-30
 
 | Product | Current verified state | Active next step |
