@@ -84,7 +84,7 @@ test('captures a non-blocking homepage first fold at mobile and desktop viewport
       return {
         viewport: { width: window.innerWidth, height: window.innerHeight },
         documentWidth: document.documentElement.scrollWidth,
-        heroTitle: document.querySelector('.home-hero-title')?.textContent?.replace(/[\s\u00a0]+/g, ' ').trim() ?? null,
+        heroTitle: document.querySelector('.home-hero-title')?.textContent?.replace(/[\s\u00A0]+/g, ' ').trim() ?? null,
         consentPlacement: consentElement?.getAttribute('data-placement') ?? null,
         consentPosition: consentElement ? getComputedStyle(consentElement).position : null,
         consentAcceptHeight: acceptButton ? Math.round(acceptButton.getBoundingClientRect().height) : 0,
