@@ -41,6 +41,63 @@ test('renders the task-first hero headline in both supported locales', async ({ 
   }
 });
 
+test('restores a saved locale when the browser language prefers the other locale', async ({ browser }, testInfo) => {
+  const scenarios = [
+    {
+      name: 'saved-chinese-browser-english',
+      browserLocale: 'en-US',
+      savedLocale: 'zh',
+      htmlLang: 'zh-CN',
+      title: '面向真实开发任务的工具。',
+    },
+    {
+      name: 'saved-english-browser-chinese',
+      browserLocale: 'zh-CN',
+      savedLocale: 'en',
+      htmlLang: 'en',
+      title: 'Tools for real developer tasks.',
+    },
+  ] as const;
+  const viewports = [
+    { name: 'mobile-390x844', width: 390, height: 844 },
+    { name: 'desktop-1440x900', width: 1440, height: 900 },
+  ] as const;
+  const baseUrl = String(testInfo.project.use.baseURL ?? 'http://localhost:5050');
+
+  for (const scenario of scenarios) {
+    for (const viewport of viewports) {
+      const context = await browser.newContext({
+        locale: scenario.browserLocale,
+        viewport: { width: viewport.width, height: viewport.height },
+      });
+      const page = await context.newPage();
+      await page.addInitScript((savedLocale: string) => {
+        localStorage.setItem('locale', savedLocale);
+      }, scenario.savedLocale);
+
+      const assertSavedLocale = async () => {
+        await expect(page.locator('h1.home-hero-title')).toHaveText(scenario.title);
+        await expect(page.locator('html')).toHaveAttribute('lang', scenario.htmlLang);
+        await expect(page.getByRole('searchbox')).toBeVisible();
+        const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+        expect(documentWidth).toBeLessThanOrEqual(viewport.width);
+      };
+
+      await page.goto(new URL('/', baseUrl).toString());
+      await assertSavedLocale();
+      await page.reload();
+      await assertSavedLocale();
+
+      const screenshot = await page.screenshot({ animations: 'disabled', fullPage: false });
+      await testInfo.attach(`saved-locale-${scenario.name}-${viewport.name}`, {
+        body: screenshot,
+        contentType: 'image/png',
+      });
+      await context.close();
+    }
+  }
+});
+
 test('captures a non-blocking homepage first fold at mobile and desktop viewports', async ({ page }, testInfo) => {
   const cases = [
     { name: 'mobile-390x844', width: 390, height: 844 },
