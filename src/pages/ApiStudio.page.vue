@@ -1533,6 +1533,10 @@ const readinessCounts = computed(() => countRequestsNeedingAttention(
   request => requestReadinessById.value.get(request.id)?.needsAttention ?? false,
 ));
 
+function readinessCountLabel(id: string): string {
+  const count = readinessCounts.value.get(id) ?? 0;
+  return `${count} ${count === 1 ? 'request needs' : 'requests need'} attention`;
+}
 function treeItemLabel(id: string): string {
   const node = id === tree.value.id ? tree.value : findInTree(tree.value, id);
   if (!node) {
@@ -1540,9 +1544,7 @@ function treeItemLabel(id: string): string {
   }
   if (isFolderNode(node)) {
     const count = readinessCounts.value.get(id) ?? 0;
-    return count
-      ? `${node.name}, ${count} ${count === 1 ? 'request needs' : 'requests need'} attention`
-      : node.name;
+    return count ? `${node.name}, ${readinessCountLabel(id)}` : node.name;
   }
   const label = `${node.request.method} ${node.name}`;
   const readiness = requestReadinessById.value.get(node.id);
@@ -2451,7 +2453,7 @@ function onMenuSelect(key: string, node: TreeNode) {
             aria-hidden="true"
             data-test-id="readiness-count"
             :data-node-id="tree.id"
-          >{{ readinessCounts.get(tree.id) }} need attention</span>
+          >{{ readinessCountLabel(tree.id) }}</span>
           <span class="api-root-tag">collection</span>
         </div>
 
@@ -2522,7 +2524,7 @@ function onMenuSelect(key: string, node: TreeNode) {
               aria-hidden="true"
               data-test-id="readiness-count"
               :data-node-id="row.node.id"
-            >{{ readinessCounts.get(row.node.id) }} need attention</span>
+            >{{ readinessCountLabel(row.node.id) }}</span>
 
             <div class="api-row-actions">
               <button class="api-mini-btn" type="button" title="Add request here" data-test-id="add-request-into" @click.stop="addRequestTo(row.node.id)">
