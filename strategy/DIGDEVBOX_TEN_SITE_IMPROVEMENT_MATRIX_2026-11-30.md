@@ -1,3 +1,24 @@
+## Latest ten-product state — 2026-11-30
+
+| Product | Evidence-backed state | Next scoped action |
+|---|---|---|
+| DigDevBox Main | `2793762` exact Production smoke success #46389184783; homepage/SEO technical gates and screenshots pass; #338 closed | PR #350 completes 4-width privacy settings acceptance |
+| API Studio | #347 Copy body/headers merged; 35/35 CI/Verify pass; Production pending exact product deploy | PR #351 44px Environment Manage + panel ARIA and mobile tree layout, then custom-host smoke |
+| Forge Notes | Editorial support | Original, tested task-completing guides |
+| StreamPlay / IP Locator | Selective | Reproduced user problem only |
+| DigImg | Tier A, owner-side gate | Windows Runner security A–D; do not bypass |
+| ImageForge / Draw / DigTTSReader | HOLD | Critical fixes only unless reset |
+| Fangdai | MAINTAIN ONLY | Local-market assumptions and terminology |
+| Geek Typing | FROZEN | Critical security/availability/compatibility only |
+
+### Current cross-cutting release items
+- PR #342 `7c2c55b` merged: API Studio app shell remains `noindex,follow`, no sitemap/canonical/hreflang; archive URL redirect audit scoped to current indexed pages.
+- PR #349 `2793762` merged: post-deploy smoke checks out the classifier-selected deployable SHA.
+- PR #350 open: Main privacy dialog 320/360/390/1440 acceptance, exact Verify green, CI active.
+- PR #351 open: API Studio environment Manage 44px, visible keyboard focus and stable ARIA panel link. Current mobile envbar uses 3px vertical padding to preserve tree/sidebar bounds.
+- API Studio #347 exact Production proof still awaited; the #279 API Studio smoke was skipped because no API product source changed in that particular Main commit. #351 source merge must produce fresh exact host smoke.
+- Issue #340 stays open until #350 + #351 + exact API Studio Production smoke all pass.
+
 ## Delivery reconciliation — 2026-11-30
 
 | Product | Current state | Next action |
