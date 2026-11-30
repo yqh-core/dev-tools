@@ -46,3 +46,9 @@ Two enabled automations only: Product Execution last result generic failure/no d
 - The first exact-head runs revealed a real 320px panel overflow despite no document horizontal scroll. The measured failure was `panelBounds.x = -18` / `-20`, not a speculative visual concern. The correction makes panel box sizing explicit and narrows the mobile popup to keep its full border/padding box inside the viewport.
 - Latest head at this handoff: `d6777a9a5fdefda89202aa136a778ff19878de54`. Exact CI #46414067706, Verify/Build #46414067729 and Pages `apistudio` #141832117565 were in progress at the 20:02 checkpoint. Do not mark PR #353 tested/merged/Production until those exact gates and post-merge smoke are complete.
 - Reusable rule: popup geometry assertions must test the rendered box, not only document scroll width; fixed workbench changes must also preserve the first-request area and its vertical bounds.
+
+
+## Exact-head settings acceptance update — 2026-11-30 20:06 Asia/Tokyo
+- Current PR #353 head `d6777a9`: API Studio Verify/Build #46414067729 is SUCCESS (36/36 Chromium; 58 output-contract checks). Screenshots #15374459604 were manually reviewed at 320/360/390/1440; the fixed popup stays within the viewport.
+- The previous -20px 320px failure was corrected by explicit border-box sizing plus a narrower mobile width. Preserve geometry tests.
+- Broad CI #46414067706 and `apistudio` Pages Preview #141832117565 were still running. No merge/Production claim until terminal success and post-merge smoke.

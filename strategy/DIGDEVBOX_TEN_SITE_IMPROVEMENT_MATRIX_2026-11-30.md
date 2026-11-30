@@ -1,25 +1,26 @@
-## Latest ten-product state — 2026-11-30 20:02 Asia/Tokyo
+## Latest ten-product state — 2026-11-30 20:06 Asia/Tokyo
 
 | Product | Current evidence-backed state | Next scoped action |
 |---|---|---|
-| DigDevBox Main | Main `7b17f76`; #351 merged; Verify and Production homepage smoke pass | Preserve task-led home; work on reproducible tool usability/discovery issues |
-| API Studio (tenth product) | Independent host live; #351 Environment Manage production-verified; #353 Settings/Privacy is the only current product-code WIP | Finish exact-head #353 gates and screenshots, then merge + standalone Production smoke; proceed to #303 P2 |
-| Forge Notes | Editorial support | Publish original, tested task-completing guides |
+| DigDevBox Main | Main `7b17f76`; #351 merged; Main Verify and production visual smoke pass | Maintain task-led home; fix reproducible tool usability/discovery gaps |
+| API Studio (tenth product) | Independent host live; #351 Environment Manage Production-verified; #353 Settings/Privacy Verify/Build 36/36 passes; broad CI and Preview still running | Finish exact PR #353 gates, merge + post-merge Production smoke, then #303 P2 |
+| Forge Notes | Editorial support | Publish original tested task-completing guides |
 | DigImg | Tier A, owner-gated | Windows Runner security audit A–D; no bypass |
-| StreamPlay | Selective maintenance | Fix reproducible playback/device/reliability problems |
-| IP Locator | Selective maintenance | Fix reproduced issues; preserve precision/provenance |
-| ImageForge / Draw | HOLD | Critical security/availability fixes only unless priority reset |
-| DigTTSReader | HOLD | Critical reliability fixes only unless priority reset |
+| StreamPlay | Selective maintenance | Reproducible playback/device/reliability fixes |
+| IP Locator | Selective maintenance | Reproduced issues; preserve precision/provenance |
+| ImageForge / Draw | HOLD | Critical security/availability only unless priority reset |
+| DigTTSReader | HOLD | Critical reliability only unless priority reset |
 | Fangdai | MAINTAIN ONLY | Preserve local assumptions and professional terminology |
 | Geek Typing | FROZEN | Critical security/availability/compatibility only |
 
 ### Shared portfolio rules
 - Ten products share research, UX writing, accessibility and release methods—not one shared brand skin.
-- Main retains task-led hero, five categories, API Studio flagship, API Debugger one-request path and full `/tools` catalogue; no duplicate Popular grid.
-- API Studio has its own neutral/violet marketing surface and dense dark-capable workbench. Its settings disclosure groups theme controls and privacy guidance without adding request/Relay side effects.
-- Every tool explanation identifies task, accepted input, action, output, material limits and recovery. Tutorials use current UI labels, realistic reproducible examples and precise protocol terms.
-- GSC/GA4/AdSense low-sample data remains monitor-only; technical checks are release QA.
+- Main retains task-led hero, five categories, API Studio flagship, API Debugger one-request path and full `/tools` catalogue.
+- API Studio keeps separate neutral/violet marketing and dense workbench identity; Settings groups Appearance and Data & privacy without adding request side effects.
+- Tool copy covers task, accepted inputs, action, output, limitations and recovery; guides use current UI labels and accurate protocol terms.
+- Low-sample GSC/GA4/AdSense is monitor-only; technical checks are release QA.
 
+---
 ---
 ---
 

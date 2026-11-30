@@ -1,26 +1,27 @@
-## AUTHORITATIVE CONTINUATION — 2026-11-30 20:02 Asia/Tokyo
+## AUTHORITATIVE CONTINUATION — 2026-11-30 20:06 Asia/Tokyo
 
 ### Release reconciliation
 - Main HEAD `7b17f76aa2d4708d9b14c2fc5bab3f45e242acc7` includes PR #351.
-- PR #351 Environment Manage is merged and independently Production-verified. Feature CI #46407321147 PASS; API Studio Verify #46407321177 PASS (36/36); Pages `apistudio` deploy #141824274923 PASS; Production smoke #46411611373 PASS against `apistudio.digdevbox.com` (4/4 Chromium); Main smoke #46411611461 PASS.
-- PR #353 adds Workspace Settings (Light/Dark persistence) and a Data & privacy entry. Latest observed head `d6777a9a5fdefda89202aa136a778ff19878de54`; exact CI #46414067706, Verify/Build #46414067729 and Pages `apistudio` #141832117565 were running at this checkpoint. An earlier head exposed a 320px panel-boundary defect; the newest width/box-sizing correction needs its own test and screenshot proof.
-- The 320/360/390/1440 test must check actual panel bounding boxes as well as page overflow. No-preview/no-skipped-check is not a release success.
+- PR #351 Environment Manage merged; feature CI PASS, Verify 36/36, Pages `apistudio` deploy #141824274923 PASS, custom-host Production smoke #46411611373 PASS (4/4 Chromium), Main post-deploy #46411611461 PASS.
+- PR #353 latest HEAD `d6777a9a5fdefda89202aa136a778ff19878de54`; API Studio Verify/Build #46414067729 PASS, output contract 58 checks, 36/36 Chromium E2E. Artifact #15374459604 reviewed at 320/360/390/1440; actual Settings popup box remains within viewport.
+- Generic CI #46414067706 and Cloudflare `apistudio` Preview #141832117565 remained IN_PROGRESS at this checkpoint. PR #353 must not merge until those exact-head checks finish successfully.
 
 ### Near-term execution order
-1. Finish PR #353 on exact head; inspect fresh settings screenshots at 320/360/390/1440, and require CI, API Studio Verify/Build and Page Preview terminal success.
-2. Merge only after exact checks pass; verify exact merge-SHA Pages deployment and standalone `https://apistudio.digdevbox.com` Production smoke. Close #340 only with that proof.
-3. Continue API Studio #303: response/result comprehension, copying/reuse, recovery paths and accurate docs. Respect `docs/api-studio/PM_SUPPORT_MATRIX.md`.
-4. Keep the shared code WIP at one. Next portfolio work follows the ten-product matrix; DigImg remains owner-gated by Windows Runner security audit A–D.
-5. Preserve Relay #221 owner gates and naming #219 UNKNOWN. No account configuration changes or legal-clearance claims.
+1. Finish PR #353 exact-head CI + Pages Preview; do not weaken the x/y/right/bottom geometry assertions.
+2. Merge only after terminal success; verify merge-SHA deploy and actual standalone `apistudio.digdevbox.com` Production smoke. Close #340 only after this proof.
+3. Continue API Studio #303 P2: response/result comprehension, copy/reuse, recoverable errors and protocol-accurate docs; consult `docs/api-studio/PM_SUPPORT_MATRIX.md`.
+4. Maintain one shared-code WIP; then resume portfolio per the ten-product matrix. DigImg remains blocked by owner-side Windows Runner security audit A–D.
+5. Keep Relay #221 and naming #219 gates separate; no account configuration changes or legal-clearance statements.
 
 ### Reusable mobile-panel lesson
-A page can have no horizontal document scroll while a popup is clipped. Assert the panel's measured bounding box is fully inside the viewport at narrow widths; explicitly include borders and padding in the width model (`box-sizing: border-box`). For fixed mobile workbenches, avoid compensating by adding toolbar/sidebar height if that pushes the first-use task below the fold.
+A page can have no horizontal document scroll while a popup is clipped. Assert the rendered panel rectangle (`x >= 0`, `y >= 0`, `right <= viewportWidth`, `bottom <= viewportHeight`); include padding and borders in the width with `box-sizing: border-box`. Re-test at 320/360/390/1440 and preserve first-request/tree vertical space.
 
 ### Portfolio and measurement
-- Ten product identities remain visually distinct; share acceptance criteria, not palettes or templates.
-- Main broad homepage redesign stays closed. Preserve task-first content and ship improvements only for a reproduced discovery/task problem.
-- Low-sample GSC/GA4/AdSense stays monitor-only; technical crawls, build gates and Production smoke are product QA, not growth reports.
+- Ten identities remain visually distinct; share acceptance methods, not palettes/templates.
+- Main broad homepage redesign stays closed; preserve task-first navigation and only fix reproduced discovery/task gaps.
+- Low-sample GSC/GA4/AdSense stays monitor-only; technical crawl/build/browser/Production gates are product QA, not growth reports.
 
+---
 ---
 ---
 

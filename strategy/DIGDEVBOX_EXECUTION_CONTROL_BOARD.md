@@ -1,26 +1,27 @@
-## AUTHORITATIVE LIVE STATE — 2026-11-30 20:02 Asia/Tokyo
+## AUTHORITATIVE LIVE STATE — 2026-11-30 20:06 Asia/Tokyo
 
 | Workstream | Current evidence-backed state | Next proof/action |
 |---|---|---|
-| DigDevBox Main | `main` HEAD `7b17f76`; PR #351 merged; Main Verify #46411066275 and post-deploy smoke #46411611461 SUCCESS | Preserve accepted task-led homepage; next Main work only for reproduced tool/discovery defects |
-| API Studio Environment | PR #351 merged; feature CI PASS, Verify 36/36, Pages deployment and actual custom-host Production smoke #46411611373 SUCCESS | Baseline is production-verified |
-| API Studio Settings / Privacy | PR #353 OPEN, latest observed head `d6777a9`; exact CI #46414067706, Verify #46414067729 and Pages `apistudio` #141832117565 running | Verify all exact-head gates and 320/360/390/1440 screenshots; resolve panel geometry only with measurable evidence |
-| API Studio Issue #340 | OPEN; Main privacy (#350) and Environment entry (#351) are done; settings/privacy entry pending #353 | Close only after #353 merge and successful standalone Production smoke |
-| API Studio P2 #303 | OPEN roadmap | Response/result comprehension and reuse; recoverable error/first-use journeys; protocol-accurate docs |
-| Docs/handoff PR #352 | OPEN on `docs/update-handoff-after-release-fixes-20261130`; now refreshes release state and method | Exact-head CI/Verify/Pages checks; merge after success |
-| Relay safety #221 | Owner/account gated; do not change Main Relay mode, bindings, secrets, WAF, capacity or spend | Separate evidence and approval required |
-| Naming #219 | Not legally cleared; CNIPA UNKNOWN | No trademark availability claim |
+| DigDevBox Main | `main` HEAD `7b17f76`; PR #351 merged; Main Verify #46411066275 and post-deploy #46411611461 SUCCESS | Preserve task-led home; only fix reproduced tool/discovery gaps |
+| API Studio Environment | PR #351 merged; Verify 36/36, Pages deploy #141824274923 and custom-host Production smoke #46411611373 SUCCESS | Production baseline established |
+| API Studio Settings / Privacy | PR #353 OPEN, head `d6777a9`; Verify/Build #46414067729 SUCCESS (36/36 Chromium, output contract 58); artifact #15374459604 reviewed at four viewports | Await exact generic CI #46414067706 and Pages `apistudio` #141832117565 |
+| API Studio Issue #340 | OPEN; Main consent #350 and Environment #351 done; settings/privacy entry in #353 | Close after merge + successful standalone Production smoke |
+| API Studio P2 #303 | OPEN | Response/result comprehension, recovery/first-use journey, protocol-accurate docs |
+| Docs/handoff PR #352 | OPEN; current handoff/method/matrix refresh committed on docs branch | Exact-head checks, then merge only after success |
+| Relay safety #221 | Owner/account gated | No Main mode, Worker binding, secrets, WAF, capacity or spend changes |
+| Naming #219 | Legal status not cleared; CNIPA UNKNOWN | No availability claim |
 
-### Product portfolio
-- Main remains task-led with API, JSON, JWT, Conversion and Network groups; API Studio flagship, API Debugger one-request path, search and full `/tools` catalogue.
-- API Studio is the independent tenth product at `apistudio.digdevbox.com`, with separate marketing/workbench visual language.
-- DigImg Tier A but Windows Runner security audit A–D remains owner-gated; Forge Notes supports editorial/acquisition; StreamPlay/IP Locator selective maintenance; ImageForge/Draw/DigTTSReader HOLD; Fangdai MAINTAIN ONLY; Geek Typing FROZEN.
-- Ten sites share research, writing, accessibility and release methods, not a forced visual skin.
+### Portfolio priorities
+- Main remains task-led: API, JSON, JWT, Conversion, Network; API Studio flagship, API Debugger one-request path, full `/tools` catalogue.
+- API Studio is the independent tenth product at `apistudio.digdevbox.com`.
+- DigImg Tier A but Windows Runner security audit A–D owner-gated; Forge Notes editorial support; StreamPlay/IP Locator selective; ImageForge/Draw/DigTTSReader HOLD; Fangdai MAINTAIN ONLY; Geek Typing FROZEN.
+- Ten product identities retain distinct visual direction; reuse research/accessibility/acceptance methods, not universal skins.
 
-### Automation and analytics
-- Product Execution and Weekday UX QA are the only two enabled automations observed. The former last produced a generic scheduler failure/no deliverable; the latter's last completion covered only Main ETA #250. Weekly SEO Growth Review was absent/UNKNOWN.
-- GSC/GA4/AdSense low-sample reporting remains monitor-only. Keep technical crawl/build/browser/Production evidence as release QA, not growth claims.
+### Automation and measurement
+- Product Execution and Weekday UX QA are the only two enabled automations observed; their last outputs were generic failure/no deliverable and partial Main ETA #250 only. Weekly SEO Growth Review absent/UNKNOWN.
+- Low-sample GSC/GA4/AdSense stays monitor-only; technical crawl/build/browser/Production checks are release QA.
 
+---
 ---
 ---
 
