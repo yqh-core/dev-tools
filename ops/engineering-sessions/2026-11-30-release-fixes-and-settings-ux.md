@@ -1,0 +1,41 @@
+# Release and UX session — 2026-11-30
+
+## Work completed
+
+- PR #346 merged as `ebba379`: deployment classifier, locale restoration and polling delay.
+- PR #347 merged as `117eb`: API Studio Copy body and Copy headers; full content semantics despite search; clipboard failure feedback; no Relay call or storage side effect. Exact Verify 35/35 + CI passed.
+- PR #342 merged as `7c2c55b`: API Studio app shell `noindex,follow`, no sitemap/canonical/hreflang, legacy archive excluded from current redirect audit.
+- PR #349 merged as `2793762`: production smoke checks out the classifier-selected deploy SHA. Previous docs-only trigger bug is addressed.
+- Issue #338 closed after exact production proof for `ebba379`: exact build marker, H1 `Tools for real developer tasks.`, canonical, sitemap/robots, six social cards and homepage captures at 390/1440.
+
+## Active PRs
+
+- #350 `test/consent-responsive-dialog-20261130`, head `4fc2d18`: Main privacy prompt/dialog viewport tests at 320/360/390/1440; Verify passed, CI was still in grouped E2E at handoff. Two earlier lint/type issues were fixed in the current head. No consent behavior or GA4 gate changed.
+- #351 `fix/api-studio-environment-entry-accessibility`, head `8b07ef4`: Manage environment control is 44px, focus-visible, accessible name and aria-controls; panel stable ID; 4-width E2E. Initial lint failure one extra blank line fixed; exact CI/Verify in progress.
+
+## Production boundary
+
+- API Studio response-copy commit `117eb`: exact smoke #46387500136 still in progress while waiting for API Studio Pages deployment. Do not mark production verified unless this exact run finishes successfully.
+- Main source `7c2c55b`: #46388535376 post-deploy smoke in progress while waiting for exact Cloudflare Git deploy. Main CI #46388034531 passed, Verify #46388034537 passed.
+- The API Studio smoke triggered by `7c2c55b` skipped the product smoke step because the later commit made no API Studio product change; a skipped run is not production proof for #347.
+
+## Competitor research and lessons
+
+- Abacus AI Bot current page: task-first hero, clear action categories, sample prompts, real session preview. Apply task-first storytelling and demonstration, not its visual skin.
+- GitHub Primer: design foundations + components + UI patterns + accessibility; keep site identities distinct while standardizing quality tests.
+- JetBrains IntelliJ: named docked tool windows, context controls, navigation/editor/status zones and compact mode.
+- Postman: response body/headers/cookies/status/size/time/search/tests; rerun tests without another network request.
+- Hoppscotch: response copy/download and raw/preview modes.
+- Reference links are now in Product UX method §14.
+
+## Automation status
+
+Two enabled automations only: Product Execution last result generic failure/no deliverable; Weekday UX QA last result Main ETA #250 only; Weekly SEO Growth Review absent. Low-sample GSC/GA4/AdSense remains monitor-only.
+
+## Next steps
+
+1. Finish Main exact smoke for `7c2c55b` and API Studio exact smoke for `117eb`.
+2. Complete PR #350 CI, review 4-width consent screenshots and merge after updating to current Main.
+3. Complete PR #351 CI/Verify/Preview, inspect screenshots, then merge and run exact API Studio host smoke.
+4. Close #340 only when both Main privacy and API Studio environment/settings acceptance are verified.
+5. Continue next site from ten-site matrix; keep all HOLD/FROZEN/owner-side gates intact.
