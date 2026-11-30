@@ -9,6 +9,7 @@
 //    传输走同源 /api/apiproxy，pm.* 脚本走隔离 Worker（与工具页同一套沙箱，不重复造轮子）。
 //
 // 渲染用「扁平缩进列表」而非递归组件：可控、可键盘访问、缩进即层级，拖拽/脚本面板在后续步骤接入。
+import { nextTick } from 'vue';
 import type { DropdownOption } from 'naive-ui';
 import type { ChainSource, CollectionNode, RequestNode, TreeNode } from '@/tools/api-debugger/collection-tree';
 import {
@@ -259,21 +260,194 @@ onMounted(() => {
 interface Row {
   node: TreeNode
   depth: number
-  parentId: string | null
+  parentId: string
+  position: number
+  setSize: number
 }
 const rows = computed<Row[]>(() => {
   const out: Row[] = [];
   const walk = (node: CollectionNode, depth: number) => {
-    for (const it of node.items) {
-      out.push({ node: it, depth, parentId: node.id });
+    const setSize = node.items.length;
+    node.items.forEach((it, index) => {
+      out.push({
+        node: it,
+        depth,
+        parentId: node.id,
+        position: index + 1,
+        setSize,
+      });
       if (isFolderNode(it) && !collapsed.value.has(it.id)) {
         walk(it, depth + 1);
       }
-    }
+    });
   };
   walk(tree.value, 0);
   return out;
 });
+
+// Keep one treeitem in the Tab sequence; arrow-key movement follows the visible
+// flat representation while ARIA level/position metadata exposes the hierarchy.
+const activeTreeItemId = ref(tree.value.id);
+const treeItemIds = computed(() => [tree.value.id, ...rows.value.map(row => row.node.id)]);
+let treeTypeaheadBuffer = '';
+let treeTypeaheadTimer: ReturnType<typeof setTimeout> | undefined;
+
+function treeItemLabel(id: string): string {
+  const node = id === tree.value.id ? tree.value : findInTree(tree.value, id);
+  if (!node) {
+    return '';
+  }
+  return isFolderNode(node) ? node.name : `${node.request.method} ${node.name}`;
+}
+
+function focusTreeItem(id: string): void {
+  if (!treeItemIds.value.includes(id)) {
+    return;
+  }
+  activeTreeItemId.value = id;
+  nextTick(() => {
+    const treeElement = document.querySelector<HTMLElement>('[data-test-id="api-studio-tree"]');
+    const item = Array.from(treeElement?.querySelectorAll<HTMLElement>('[data-tree-node-id]') ?? [])
+      .find(element => element.dataset.treeNodeId === id);
+    item?.focus();
+  });
+}
+
+function focusTreeItemAt(index: number): void {
+  const ids = treeItemIds.value;
+  if (!ids.length) {
+    return;
+  }
+  const safeIndex = Math.max(0, Math.min(index, ids.length - 1));
+  focusTreeItem(ids[safeIndex]);
+}
+
+function onTreeItemClick(event: MouseEvent, id: string): void {
+  const target = event.target as HTMLElement | null;
+  if (target?.closest('button, input, textarea, select, [contenteditable="true"]')) {
+    return;
+  }
+  selectNode(id);
+  focusTreeItem(id);
+}
+
+function onTreeItemKeydown(event: KeyboardEvent, id: string): void {
+  const target = event.target as HTMLElement | null;
+  if (target?.closest('input, textarea, select, [contenteditable="true"]')) {
+    return;
+  }
+
+  const ids = treeItemIds.value;
+  const currentIndex = ids.indexOf(id);
+  if (currentIndex < 0) {
+    return;
+  }
+  const row = rows.value.find(item => item.node.id === id);
+  const firstChild = (parentId: string) => rows.value.find(item => item.parentId === parentId)?.node.id;
+
+  switch (event.key) {
+    case 'ArrowDown':
+      event.preventDefault();
+      focusTreeItemAt(currentIndex + 1);
+      return;
+    case 'ArrowUp':
+      event.preventDefault();
+      focusTreeItemAt(currentIndex - 1);
+      return;
+    case 'Home':
+      event.preventDefault();
+      focusTreeItemAt(0);
+      return;
+    case 'End':
+      event.preventDefault();
+      focusTreeItemAt(ids.length - 1);
+      return;
+    case 'ArrowRight': {
+      event.preventDefault();
+      if (id === tree.value.id) {
+        const first = firstChild(id);
+        if (first) {
+          focusTreeItem(first);
+        }
+        return;
+      }
+      if (row && isFolderNode(row.node)) {
+        if (collapsed.value.has(id)) {
+          toggleCollapse(id);
+        }
+        else {
+          const child = firstChild(id);
+          if (child) {
+            focusTreeItem(child);
+          }
+        }
+      }
+      return;
+    }
+    case 'ArrowLeft': {
+      event.preventDefault();
+      if (id === tree.value.id || !row) {
+        return;
+      }
+      if (isFolderNode(row.node) && !collapsed.value.has(id)) {
+        toggleCollapse(id);
+      }
+      else {
+        focusTreeItem(row.parentId);
+      }
+      return;
+    }
+    case 'Enter':
+    case ' ':
+      // Let nested buttons keep their native activation; the treeitem itself
+      // uses Enter/Space to select without sending a request.
+      if (event.target === event.currentTarget) {
+        event.preventDefault();
+        selectNode(id);
+      }
+      return;
+    default:
+      break;
+  }
+
+  if (
+    event.key.length !== 1
+    || event.key === ' '
+    || event.ctrlKey
+    || event.altKey
+    || event.metaKey
+  ) {
+    return;
+  }
+
+  event.preventDefault();
+  const character = event.key.toLocaleLowerCase();
+  const isRepeatedCharacter = treeTypeaheadBuffer.length > 0
+    && [...treeTypeaheadBuffer].every(item => item === character);
+  treeTypeaheadBuffer = isRepeatedCharacter ? character : treeTypeaheadBuffer + character;
+  if (treeTypeaheadTimer) {
+    clearTimeout(treeTypeaheadTimer);
+  }
+  treeTypeaheadTimer = setTimeout(() => {
+    treeTypeaheadBuffer = '';
+    treeTypeaheadTimer = undefined;
+  }, 700);
+
+  for (let offset = 1; offset <= ids.length; offset++) {
+    const candidateId = ids[(currentIndex + offset) % ids.length];
+    if (treeItemLabel(candidateId).toLocaleLowerCase().startsWith(treeTypeaheadBuffer)) {
+      focusTreeItem(candidateId);
+      return;
+    }
+  }
+}
+
+watch(treeItemIds, (ids) => {
+  if (!ids.includes(activeTreeItemId.value)) {
+    activeTreeItemId.value = tree.value.id;
+    nextTick(() => focusTreeItem(tree.value.id));
+  }
+}, { flush: 'post' });
 
 function toggleCollapse(id: string) {
   const next = new Set(collapsed.value);
@@ -2097,9 +2271,18 @@ function onMenuSelect(key: string, node: TreeNode) {
           class="api-row api-root-row"
           :class="{ 'is-selected': selectedId === tree.id }"
           role="treeitem"
+          :tabindex="activeTreeItemId === tree.id ? 0 : -1"
+          aria-level="1"
+          aria-posinset="1"
+          aria-setsize="1"
+          aria-expanded="true"
           :aria-selected="selectedId === tree.id"
+          :aria-label="tree.name"
           data-test-id="api-studio-root"
-          @click="selectNode(tree.id)"
+          :data-tree-node-id="tree.id"
+          @keydown="onTreeItemKeydown($event, tree.id)"
+          @focusin="activeTreeItemId = tree.id"
+          @click="onTreeItemClick($event, tree.id)"
         >
           <span class="api-caret-spacer" aria-hidden="true" />
           <span class="api-folder-ico" aria-hidden="true">◈</span>
@@ -2129,12 +2312,22 @@ function onMenuSelect(key: string, node: TreeNode) {
           }"
           :style="{ paddingLeft: `${8 + row.depth * 14}px` }"
           role="treeitem"
+          :tabindex="activeTreeItemId === row.node.id ? 0 : -1"
+          :aria-level="row.depth + 2"
+          :aria-posinset="row.position"
+          :aria-setsize="row.setSize"
+          :aria-expanded="isFolderNode(row.node) ? !collapsed.has(row.node.id) : undefined"
           :aria-selected="row.node.id === selectedId"
+          :aria-label="treeItemLabel(row.node.id)"
           data-test-id="tree-row"
+          :data-tree-node-id="row.node.id"
           :data-node-type="isFolderNode(row.node) ? 'folder' : 'request'"
           :data-node-name="row.node.name"
           :data-depth="row.depth"
           draggable="true"
+          @keydown="onTreeItemKeydown($event, row.node.id)"
+          @focusin="activeTreeItemId = row.node.id"
+          @click="onTreeItemClick($event, row.node.id)"
           @dragstart="onDragStart(row.node.id)"
           @dragend="onDragEnd"
           @dragover="onDragOverRow($event, row)"
@@ -2155,7 +2348,7 @@ function onMenuSelect(key: string, node: TreeNode) {
               @keyup.esc="cancelRename"
               @blur="commitRename"
             >
-            <span v-else class="api-row-name" data-test-id="tree-name" @click="selectNode(row.node.id)" @dblclick="startRename(row.node.id)">
+            <span v-else class="api-row-name" data-test-id="tree-name" @dblclick="startRename(row.node.id)">
               {{ row.node.name }}
             </span>
 
@@ -2186,7 +2379,7 @@ function onMenuSelect(key: string, node: TreeNode) {
               @keyup.esc="cancelRename"
               @blur="commitRename"
             >
-            <span v-else class="api-row-name" data-test-id="tree-name" @click="selectNode(row.node.id)" @dblclick="startRename(row.node.id)">
+            <span v-else class="api-row-name" data-test-id="tree-name" @dblclick="startRename(row.node.id)">
               {{ row.node.name }}
             </span>
 
@@ -3249,8 +3442,14 @@ function onMenuSelect(key: string, node: TreeNode) {
 }
 
 .api-row:hover .api-row-actions,
-.api-row.is-selected .api-row-actions {
+.api-row.is-selected .api-row-actions,
+.api-row:focus-within .api-row-actions {
   display: inline-flex;
+}
+
+.api-row:focus-visible {
+  outline: 2px solid var(--api-primary);
+  outline-offset: -2px;
 }
 
 .api-mini-btn {

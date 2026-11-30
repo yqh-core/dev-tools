@@ -1427,3 +1427,106 @@ test('completes the first-request journey from a clean /app origin on desktop an
     await context.close();
   }
 });
+
+test('collection tree supports managed keyboard navigation and exposes its hierarchy', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const relayCalls: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().includes('/api/apiproxy')) {
+      relayCalls.push(request.url());
+    }
+  });
+
+  await page.goto('/app/');
+  await page.getByTestId('add-folder').click();
+  const folder = page.locator('[data-test-id="tree-row"][data-node-type="folder"]');
+  await expect(folder).toHaveCount(1);
+  await page.locator('.api-rename').fill('Users');
+  await page.locator('.api-rename').press('Enter');
+
+  // Row actions are intentionally hover-revealed; exercise that desktop affordance.
+  await folder.hover();
+  await folder.getByTestId('add-request-into').click();
+  await page.locator('.api-rename').fill('Get users');
+  await page.locator('.api-rename').press('Enter');
+  const nestedRequest = page.locator('[data-test-id="tree-row"][data-node-name="Get users"]');
+  await expect(nestedRequest).toBeVisible();
+
+  await page.getByTestId('add-request').click();
+  await page.locator('.api-rename').fill('Create post');
+  await page.locator('.api-rename').press('Enter');
+  const rootRequest = page.locator('[data-test-id="tree-row"][data-node-name="Create post"]');
+
+  const root = page.getByTestId('api-studio-root');
+  const treeItems = page.getByRole('treeitem');
+  await expect(page.getByTestId('api-studio-tree')).toHaveAttribute('role', 'tree');
+  await expect(treeItems).toHaveCount(4);
+  await expect(root).toHaveAttribute('aria-level', '1');
+  await expect(root).toHaveAttribute('aria-expanded', 'true');
+  await expect(folder).toHaveAttribute('aria-level', '2');
+  await expect(folder).toHaveAttribute('aria-posinset', '1');
+  await expect(folder).toHaveAttribute('aria-setsize', '2');
+  await expect(folder).toHaveAttribute('aria-expanded', 'true');
+  await expect(nestedRequest).toHaveAttribute('aria-level', '3');
+  await expect(nestedRequest).toHaveAttribute('aria-posinset', '1');
+  await expect(rootRequest).toHaveAttribute('aria-level', '2');
+  await expect(rootRequest).toHaveAttribute('aria-posinset', '2');
+  await expect(rootRequest).toHaveAttribute('aria-setsize', '2');
+  expect(await nestedRequest.getAttribute('aria-expanded')).toBeNull();
+
+  const rovingTabStops = await treeItems.evaluateAll(items =>
+    items.filter(item => item.getAttribute('tabindex') === '0').length,
+  );
+  expect(rovingTabStops).toBe(1);
+  await root.focus();
+  await expect(root).toBeFocused();
+
+  await page.keyboard.press('ArrowDown');
+  await expect(folder).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(nestedRequest).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(nestedRequest).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByTestId('editor-name')).toHaveValue('Get users');
+
+  await page.keyboard.press('ArrowLeft');
+  await expect(folder).toBeFocused();
+  await page.keyboard.press('ArrowLeft');
+  await expect(folder).toHaveAttribute('aria-expanded', 'false');
+  await expect(nestedRequest).toHaveCount(0);
+
+  await page.keyboard.press('ArrowRight');
+  await expect(folder).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('[data-test-id="tree-row"][data-node-name="Get users"]')).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(rootRequest).toBeFocused();
+  await page.keyboard.press('ArrowUp');
+  await expect(nestedRequest).toBeFocused();
+  await page.keyboard.press('Home');
+  await expect(root).toBeFocused();
+  await page.keyboard.press('End');
+  await expect(rootRequest).toBeFocused();
+
+  // Type-ahead searches the visible tree, wrapping from the current item.
+  await page.keyboard.press('g');
+  await expect(nestedRequest).toBeFocused();
+
+  // Pointer selection remains available and returns focus to the treeitem.
+  await rootRequest.getByTestId('tree-name').click();
+  await expect(rootRequest).toBeFocused();
+  await expect(rootRequest).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('Enter');
+  await expect(page.getByTestId('editor-name')).toHaveValue('Create post');
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const dimensions = await page.evaluate(() => ({
+    documentWidth: document.documentElement.scrollWidth,
+    viewportWidth: document.documentElement.clientWidth,
+  }));
+  expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+  await page.screenshot({ path: testInfo.outputPath('collection-tree-keyboard-mobile.png') });
+  await page.keyboard.press('Home');
+  await expect(root).toBeFocused();
+  expect(relayCalls).toEqual([]);
+});
