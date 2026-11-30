@@ -1,6 +1,6 @@
 # DigDevBox product UX and content method
 
-**Version:** 1.2 · **Updated:** 2026-11-30  
+**Version:** 1.3 · **Updated:** 2026-11-30  
 **Applies to:** the ten DigDevBox product/site experiences, including the independent API Studio product.
 
 This is the shared working method for improving product quality, homepage presentation, tool layouts, settings, tutorials and editorial content. It is a method standard, **not a shared visual template**. Each product keeps its own audience, brand, typography, color language, density and interaction model.
@@ -326,4 +326,16 @@ Use competitor research as a source of proven interaction patterns, not as a man
 3. Identify the smallest proven competitor pattern that solves the friction; map it to the product's own tokens and layout.
 4. Implement one bounded change; test semantics, keyboard, focus, mobile reflow, privacy/network side effects and failure states.
 5. Review screenshots before merge; verify the exact production host and commit after deploy. Record the pattern in this method only when it generalizes to the next site.
+
+
+## 15. Touch-target changes must preserve container geometry
+
+Raising a high-frequency control to a 44px touch target is necessary but does not end the responsive review. In a fixed-height mobile workbench, the control's vertical growth is borrowed from neighboring content unless the container is rebalanced.
+
+- **Measure the adjacent region:** record the first/selected tree row, list root, status strip and primary toolbar against the parent scrollport at 320/360/390px. Check both horizontal document overflow and vertical content clipping; they are different failures.
+- **Preserve the high-value control:** do not revert a needed 44px Manage/Send/Copy action simply because a neighboring tree becomes clipped. First reclaim unnecessary decorative spacing around the control; in the API Studio environment bar, reducing mobile top/bottom padding from 6px to 3px releases 6px while keeping the Manage button 44px high.
+- **Avoid global compensation:** do not blindly enlarge a bounded sidebar if doing so steals too much space from the main editor. Prefer local spacing adjustments and verify the primary editor remains usable.
+- **Keep real boundaries in assertions:** verify the first tree row or collection-root bottom is within the sidebar; verify the viewport has no horizontal overflow; verify the touch control height and visible focus ring. Do not weaken the failing boundary assertion to silence the test.
+- **Check collapsed and expanded states:** data import/export disclosures, OpenAPI preview and environment manager panels change the vertical content budget. Test the full state, not just the initial empty view.
+- **Evidence:** capture screenshots at 320, 360, 390 and 1440px (light/dark when supported); record the exact check SHA. Re-run the custom-host smoke after merge when workbench code changes.
 
