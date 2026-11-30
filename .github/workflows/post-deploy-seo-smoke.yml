@@ -56,7 +56,16 @@ jobs:
               const files = data.files || [];
               const deployable = files.filter(({ filename }) =>
                 !filename.startsWith('.github/') &&
-                !['README.md', 'CONTRIBUTING.md'].includes(filename)
+                !filename.startsWith('strategy/') &&
+                !filename.startsWith('ops/') &&
+                ![
+                  'README.md',
+                  'CONTRIBUTING.md',
+                  'DEVELOPER_HANDOFF.md',
+                  'scripts/seo-crawl-gate.mjs',
+                  'scripts/seo-production-change-classifier.mjs',
+                  'src/pages/homepage-visual-baseline.e2e.spec.ts',
+                ].includes(filename)
               );
               core.info('Inspecting commit ' + cursor + ': ' + files.map(file => file.filename).join(', '));
               if (deployable.length) {
@@ -87,6 +96,7 @@ jobs:
         env:
           SITE_ORIGIN: "https://www.digdevbox.com"
           EXPECTED_TITLE: "Free Online Developer Tools"
+          EXPECTED_HERO_TITLE: "Tools for real developer tasks."
           TARGET_SHA: ${{ needs.detect-site-changes.outputs.deploy_sha }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_TOKEN: ${{ github.token }}
@@ -101,6 +111,12 @@ jobs:
           }
           const origin = process.env.SITE_ORIGIN;
           const expectedTitle = process.env.EXPECTED_TITLE;
+          const expectedHeroTitle = process.env.EXPECTED_HERO_TITLE;
+          if (!expectedHeroTitle) throw new Error("EXPECTED_HERO_TITLE must be configured");
+          const extractHeroTitle = (html) => {
+            const match = html.match(/<h1\b[^>]*class=["'][^"']*\bhome-hero-title\b[^"']*["'][^>]*>([\s\S]*?)<\/h1>/i);
+            return (match?.[1] ?? "").replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/[\s\u00a0]+/g, " ").trim();
+          };
           const ua = 'Googlebot/2.1 (+http://www.google.com/bot.html)';
           const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
           // Wait for the Cloudflare Pages check belonging to this exact source commit.
@@ -138,7 +154,12 @@ jobs:
             // GitHub's Cloudflare status can lag the edge rollout. The exact
             // production SEO marker is a stronger fallback: it proves the new
             // deployable commit is already serving the approved metadata.
-            const [percentageResponse, htpasswdResponse, safeLinksResponse, etaResponse] = await Promise.all([
+            const [homepageResponse, percentageResponse, htpasswdResponse, safeLinksResponse, etaResponse] = await Promise.all([
+              fetch(origin + '/', {
+                redirect: 'follow',
+                headers: { 'user-agent': ua, 'cache-control': 'no-cache' },
+                signal: AbortSignal.timeout(10000),
+              }),
               fetch(origin + '/percentage-calculator/', {
                 redirect: 'follow',
                 headers: { 'user-agent': ua, 'cache-control': 'no-cache' },
@@ -160,7 +181,8 @@ jobs:
                 signal: AbortSignal.timeout(10000),
               }),
             ]);
-            const [percentageHtml, htpasswdHtml, safeLinksHtml, etaHtml] = await Promise.all([
+            const [homepageHtml, percentageHtml, htpasswdHtml, safeLinksHtml, etaHtml] = await Promise.all([
+              homepageResponse.text(),
               percentageResponse.text(),
               htpasswdResponse.text(),
               safeLinksResponse.text(),
@@ -195,7 +217,10 @@ jobs:
               etaHtml.includes('Calculate from elapsed time') &&
               etaHtml.includes('href="' + origin + '/eta-calculator/"')
             );
-            const productionMarkerReady = percentageMarkerReady && htpasswdMarkerReady && safeLinksMarkerReady && etaMarkerReady;
+            const homepageHeroReady = homepageResponse.ok &&
+              homepageResponse.url === origin + '/' &&
+              extractHeroTitle(homepageHtml) === expectedHeroTitle;
+            const productionMarkerReady = homepageHeroReady && percentageMarkerReady && htpasswdMarkerReady && safeLinksMarkerReady && etaMarkerReady;
             if (productionMarkerReady) {
               cloudflareReady = true;
               console.log('Production SEO marker confirms the exact release is serving, despite a pending/stale Cloudflare check');
@@ -211,7 +236,8 @@ jobs:
               '; production markers: percentage=' + percentageMarkerReady +
               ', htpasswd=' + htpasswdMarkerReady +
               ', safeLinks=' + safeLinksMarkerReady +
-              ', eta=' + etaMarkerReady);
+              ', eta=' + etaMarkerReady +
+              ', homepageH1=' + homepageHeroReady);
             await sleep(10000);
           }
           if (!cloudflareReady) throw new Error('Exact Cloudflare Pages deployment did not complete within 15 minutes');
@@ -250,12 +276,16 @@ jobs:
           for (let attempt = 1; attempt <= 20; attempt++) {
             try {
               const result = await get('/');
-              if (result.response.ok && result.body.includes(expectedTitle) && result.body.includes('rel="canonical"')) {
+              const actualHeroTitle = extractHeroTitle(result.body);
+              if (result.response.ok && result.body.includes(expectedTitle)
+                  && result.body.includes('rel="canonical"')
+                  && actualHeroTitle === expectedHeroTitle) {
                 home = result;
-                console.log(`Production homepage ready (attempt ${attempt})`);
+                console.log('Production homepage ready (attempt ' + attempt + '); visible H1 matches: ' + actualHeroTitle);
                 break;
               }
-              console.log(`Waiting for deployment (${attempt}/20): HTTP ${result.response.status}`);
+              console.log('Waiting for deployed homepage H1 (' + attempt + '/20): HTTP '
+                + result.response.status + '; H1="' + actualHeroTitle + '"');
             } catch (error) {
               console.log(`Waiting for origin (${attempt}/20): ${error.message}`);
             }
