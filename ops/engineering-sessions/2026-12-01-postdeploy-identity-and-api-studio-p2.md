@@ -97,3 +97,11 @@ This section supersedes the initial PR #366 head and check snapshot above.
 - Weekly SEO Growth Review is absent from the live automation inventory; its historical run `ade0917c-4d2c-832a-a089-299479899fc3` failed generically without an SEO deliverable. Do not recreate it. Low-sample GSC/GA4/AdSense remains monitor-only.
 - Automation IDs, enabled state, recurrence and timezone were not changed.
 
+
+
+## PR #366 latest-head refresh — 2026-12-01 00:57 Asia/Tokyo
+
+- Latest branch head: `7d5a4450b8b6a21f227af634ac566ed2b372c66c`.
+- The head includes a separate independent API Studio E2E test covering collapsed descendants, keyboard tree navigation, no storage writes during readiness/rendering, environment variable add/remove as the only allowed env writes, saved request variable preservation, 320/390/1440 widths and no relay calls.
+- CI #46467062155 had completed lint, relay/DO lint+bundle and unit tests; Main build remained in progress. Verify #46467062181 had 8/18 build steps complete and was building the independent API Studio product. Cloudflare Pages `apistudio` Preview remained IN_PROGRESS. No latest-head failures were observed, but the PR was not ready to merge.
+- Issue #363 remains OPEN. After all exact-head checks pass, merge #366 and run the exact-SHA custom-host Production smoke before closing the issue.
