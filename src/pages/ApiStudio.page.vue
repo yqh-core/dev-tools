@@ -2350,7 +2350,7 @@ function onMenuSelect(key: string, node: TreeNode) {
             No requests yet
           </p>
           <p class="api-empty-hint">
-            Add a request, or create a folder to organize related requests.
+            Add a request or create a folder.
           </p>
         </div>
 
@@ -4986,19 +4986,18 @@ function onMenuSelect(key: string, node: TreeNode) {
   /* The mobile collection tree is intentionally height-bounded. Keep its
      first-use empty state compact instead of pushing guidance below the fold. */
   .api-empty {
-    padding: 10px 12px;
+    padding: 4px 8px;
   }
 
   .api-empty-title {
-    margin-bottom: 4px;
-    font-size: var(--api-fs-sm);
+    margin-bottom: 2px;
+    font-size: var(--api-fs-xs);
+    line-height: 1.2;
   }
 
   .api-empty-hint {
-    max-width: 20rem;
-    margin-inline: auto;
     font-size: var(--api-fs-xs);
-    line-height: 1.35;
+    line-height: 1.2;
   }
 
   .api-row-actions {
