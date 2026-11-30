@@ -1,3 +1,12 @@
+## Current WIP — response inspection follow-up (2026-11-30)
+
+- PR [#319](https://github.com/yqh-core/dev-tools/pull/319) / Issue [#318](https://github.com/yqh-core/dev-tools/issues/318) remains OPEN. Latest feature branch head at this checkpoint: `2c7151e3f18b3c973aba2ecb612771e31c5956f6`.
+- Final implementation semantics: the label now says `full body` because the UTF-8 size is calculated over the complete formatted, redacted response, independent of line filtering; documentation explicitly says it is not wire Content-Length.
+- Regression also covers the real selection lifecycle: switching request hides/clears the prior response panel; switching back alone does not send Relay traffic; only an explicit Send creates the new response, with an empty search query. This flow is covered at desktop/mobile.
+- The most recent known CI/Verify runs were triggered on older heads (`c0ffce2` or earlier) before the latest size-label and lifecycle test refinements. Re-read Actions for this exact SHA and require new exact-head CI + standalone Verify success. Do not merge based on old run results.
+- #319 has not been merged and is not Production. Current Production baseline remains `8fc1ec7f643f7349a68400e1f3557dd129cef458` until post-merge checks and custom-host smoke pass.
+
+---
 ## Latest response-inspection test checkpoint — 2026-11-30
 
 - Active work: [Issue #318](https://github.com/yqh-core/dev-tools/issues/318), [PR #319](https://github.com/yqh-core/dev-tools/pull/319). Latest exact feature head: `c0ffce2622d336f35b0373b0d0ff8fe35a0ad2c3`.
