@@ -1,3 +1,26 @@
+## AUTHORITATIVE LIVE STATE — 2026-11-30 (supersedes earlier state rows)
+
+| Workstream | Current state | Next proof/action |
+|---|---|---|
+| Main | HEAD `2793762`; exact Production smoke #46389184783 success; CI #46388600527 and Verify #46388600452 success | Issue #338 closed; no broad homepage redesign |
+| API Studio #347 | Copy body/headers merged `117eb`; 35/35 browser Verify + CI passed | Exact production smoke not yet proven; #46389182262 was skipped by API-source classifier |
+| App-shell indexing #342 | Merged `7c2c55b`; app shell noindex/sitemap contract and legacy audit scope fixed | Main Production smoke for `279` confirms latest release |
+| Production smoke checkout #349 | Merged `2793762`; check out classified deployable SHA | Main exact smoke passed on `279` |
+| Main privacy acceptance #350 | OPEN; head `5029da4`; Verify #46392704371 success; CI #46392704335 in progress | Review four-width prompt/dialog visuals and finish CI, then merge |
+| API Studio Manage UX #351 | OPEN; head `b742a21`; CI #46393292782, Verify #46393292870 and `apistudio` Preview in progress | Verify mobile environment bar leaves tree rows inside sidebar; then merge and exact custom-host smoke |
+| Handoff/method #352 | OPEN; branch refreshed with current exact states; previous CI/Verify passed before latest docs update | Rerun latest exact-head checks, then merge |
+| Issue #340 | OPEN | Close only after both #350 and #351 plus API Studio Production smoke pass |
+
+### Production evidence
+- Main `279`: #46389184783 SUCCESS; exact live build SHA + H1 + canonical/robots/sitemap/routes/social cards and 390/1440 visual proof. Artifact #15362736464.
+- API Studio `117eb`: exact Verify 35/35 and CI green; Production still not proven because later API Studio job #46389182262 skipped when no API product source changed.
+- The next API Studio source merge (#351) must trigger exact Pages build and custom-host smoke. A green Preview alone is not Production.
+
+### Automation and analytics
+- Two live automations only. Product Execution generic failure/no result; Weekday UX QA only covered Main ETA #250; Weekly SEO Growth Review absent.
+- GSC/GA4/AdSense low sample monitor-only; technical route/deploy checks remain release gates.
+
+---
 ## AUTHORITATIVE CONTINUATION — 2026-11-30
 
 | Workstream | State | Required proof |
