@@ -38,7 +38,7 @@ export type ChangeFreq = (typeof STATIC_ROUTES)[number]['changefreq'];
  * `main.ts` 的 `createApp().mount('#app')` 整体替换，先闪一下错误内容反而更差。
  *
  * 与 STATIC_ROUTES 的区别：不进 sitemap、不生成工具页骨架、不进内链扫描
- * —— 它们是 app 界面，不是可索引的落地页。
+ * —— 它们是 app 界面，不是可索引的落地页；必须 noindex,follow，且不输出 canonical/hreflang。
  */
 export const APP_ROUTES = [
   {
