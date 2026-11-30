@@ -108,3 +108,39 @@ test('production homepage renders the real product story at desktop and mobile w
     await page.screenshot({ path: testInfo.outputPath(`production-homepage-${viewport.name}.png`), fullPage: true });
   }
 });
+
+test('scripts and assertions guide explains runnable examples and the supported subset', async ({ page }, testInfo) => {
+  const viewports = [
+    { name: 'desktop-1440', width: 1440, height: 900 },
+    { name: 'mobile-390', width: 390, height: 844 },
+    { name: 'narrow-320', width: 320, height: 844 },
+  ] as const;
+
+  for (const viewport of viewports) {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await page.goto('/docs/scripts-and-assertions/');
+    await expect(page.getByRole('heading', { level: 1, name: 'Turn a response into a test' })).toBeVisible();
+    await expect(page.getByText('Start with a built-in assertion')).toBeVisible();
+    await expect(page.getByText('Understand script order and scope')).toBeVisible();
+    await expect(page.getByText('Know the compatibility limits')).toBeVisible();
+    await expect(page.locator('pre code').first()).toContainText('pm.test("returns HTTP 200"');
+    await expect(page.locator('pre code').first()).toContainText('pm.expect(pm.response.code).to.equal(200)');
+    await expect(page.locator('pre code').nth(1)).toContainText('pm.request.headers.upsert');
+    await expect(page.getByRole('link', { name: 'data and privacy guide' })).toHaveAttribute('href', '/docs/privacy/');
+
+    const geometry = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: document.documentElement.clientWidth,
+      codeBlocks: [...document.querySelectorAll('pre')].map(node => {
+        const rect = node.getBoundingClientRect();
+        return { left: rect.left, right: rect.right };
+      }),
+    }));
+    expect(geometry.documentWidth).toBeLessThanOrEqual(geometry.viewportWidth);
+    for (const block of geometry.codeBlocks) {
+      expect(block.left).toBeGreaterThanOrEqual(0);
+      expect(block.right).toBeLessThanOrEqual(geometry.viewportWidth);
+    }
+    await page.screenshot({ path: testInfo.outputPath(`guide-03-scripts-${viewport.name}.png`), fullPage: true });
+  }
+});
