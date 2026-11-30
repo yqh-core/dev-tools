@@ -16,12 +16,12 @@ const themeOverrides = computed(() => (styleStore.isDarkTheme ? darkThemeOverrid
 const { locale } = useI18n();
 
 // 语言持久化 + 首访自动检测。存储 key 沿用既有的 'locale'（向后兼容老用户的手动选择）。
-// 有效字符串 = 用户显式选过 → 启动时恢复；null / 无效值 = 首访或旧数据 → 按浏览器语言检测。
+// 有效已保存值 = 上次确定的显示语言 → 启动时恢复；null / 无效值 = 首访或旧数据 → 按浏览器语言检测。
 const storedLocale = useStorage<string | null>('locale', null);
 
 if (typeof window !== 'undefined') {
   if (isLocaleCode(storedLocale.value)) {
-    // 先恢复用户上次选择；不能只把它当成「禁止自动检测」的标记，否则刷新后 UI 会回落英语。
+    // 先恢复上次保存的显示语言；不能只把它当成「禁止自动检测」的标记，否则刷新后 UI 会回落英语。
     locale.value = storedLocale.value;
   }
   else {
