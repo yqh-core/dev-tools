@@ -25,46 +25,22 @@ jobs:
   detect-site-changes:
     runs-on: ubuntu-latest
     outputs:
-      should_run: ${{ steps.detect.outputs.should_run }}
-      wait_for_deploy: ${{ steps.detect.outputs.wait_for_deploy }}
+      should_run: \${{ steps.detect.outputs.should_run }}
+      wait_for_deploy: \${{ steps.detect.outputs.wait_for_deploy }}
     steps:
-      - name: Detect deployable changes for the exact source commit
-        id: detect
-        uses: actions/github-script@v7
+      - uses: actions/checkout@v4
         with:
-          script: |
-            if (context.eventName !== 'workflow_run') {
-              core.setOutput('should_run', 'true');
-              core.setOutput('wait_for_deploy', 'false');
-              core.info('Scheduled/manual crawl: scan current production without waiting for a new deployment');
-              return;
-            }
-            const run = context.payload.workflow_run;
-            if (run.conclusion !== 'success' || run.head_branch !== 'main') {
-              core.setOutput('should_run', 'false');
-              core.setOutput('wait_for_deploy', 'false');
-              core.info('Not a successful main-branch verification; skip crawl');
-              return;
-            }
-            const { owner, repo } = context.repo;
-            const { data } = await github.rest.repos.getCommit({ owner, repo, ref: run.head_sha });
-            const files = data.files || [];
-            const deployable = files.filter(({ filename }) =>
-              !filename.startsWith('.github/') &&
-              !filename.startsWith('scripts/') &&
-              !['README.md', 'CONTRIBUTING.md'].includes(filename)
-            );
-            core.info('Changed files: ' + files.map(file => file.filename).join(', '));
-            core.info('Deployable site files: ' + deployable.map(file => file.filename).join(', '));
-            const crawlControlChanged = files.some(({ filename }) =>
-              filename === '.github/workflows/seo-production-crawl.yml' ||
-              filename === 'scripts/seo-crawl-gate.mjs'
-            );
-            const shouldRun = deployable.length > 0 || crawlControlChanged;
-            core.info('Crawler control-plane changed: ' + crawlControlChanged);
-            const shouldWaitForDeploy = deployable.length > 0;
-            core.setOutput('should_run', shouldRun ? 'true' : 'false');
-            core.setOutput('wait_for_deploy', shouldWaitForDeploy ? 'true' : 'false');
+          ref: \${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Classify the exact Verify commit before waiting for deployment
+        id: detect
+        env:
+          GITHUB_TOKEN: \${{ github.token }}
+        run: node scripts/detect-seo-production-crawl.mjs
 
   wait-for-deploy:
     needs: detect-site-changes
