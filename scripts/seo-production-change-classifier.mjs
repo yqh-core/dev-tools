@@ -49,9 +49,7 @@ export function classifyProductionCrawlChanges(
     };
   }
 
-  const normalized = [...new Set((changedFiles ?? [])
-    .map(file => String(file).replaceAll('\\\\', '/').replace(/^\\.\\//, ''))
-    .filter(Boolean))];
+  const normalized = [...new Set((changedFiles ?? []).map(file => String(file).trim()).filter(Boolean))];
 
   const isNonDeployable = file =>
     NON_DEPLOYABLE_PREFIXES.some(prefix => file.startsWith(prefix))
