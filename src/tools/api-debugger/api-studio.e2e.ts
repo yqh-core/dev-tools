@@ -1353,9 +1353,9 @@ test('shows local request readiness in the Collection tree without contacting th
   const count = (id: string) => page.locator(`[data-test-id="readiness-count"][data-node-id="${id}"]`);
   const badge = (id: string) => page.locator(`[data-test-id="readiness-badge"][data-node-id="${id}"]`);
 
-  await expect(count('readiness-root')).toHaveText('2 need attention');
-  await expect(count('readiness-users')).toHaveText('2 need attention');
-  await expect(count('readiness-admin')).toHaveText('1 need attention');
+  await expect(count('readiness-root')).toHaveText('2 requests need attention');
+  await expect(count('readiness-users')).toHaveText('2 requests need attention');
+  await expect(count('readiness-admin')).toHaveText('1 request needs attention');
   await expect(badge('readiness-missing')).toHaveText('Needs attention');
   await expect(badge('readiness-auth')).toHaveText('Needs attention');
   await expect(badge('readiness-valid')).toHaveCount(0);
@@ -1370,8 +1370,8 @@ test('shows local request readiness in the Collection tree without contacting th
 
   // Counts include collapsed descendants, not just currently rendered rows.
   await page.locator('[data-tree-node-id="readiness-users"] .api-caret').click();
-  await expect(count('readiness-root')).toHaveText('2 need attention');
-  await expect(count('readiness-users')).toHaveText('2 need attention');
+  await expect(count('readiness-root')).toHaveText('2 requests need attention');
+  await expect(count('readiness-users')).toHaveText('2 requests need attention');
   await page.locator('[data-tree-node-id="readiness-users"] .api-caret').click();
 
   // Adding/removing a selected-environment value updates the tree immediately.
@@ -1380,17 +1380,17 @@ test('shows local request readiness in the Collection tree without contacting th
   await page.getByTestId('new-var-value').fill('https://api.example.test');
   await page.getByTestId('add-variable').click();
   await expect(badge('readiness-missing')).toHaveCount(0);
-  await expect(count('readiness-root')).toHaveText('1 need attention');
+  await expect(count('readiness-root')).toHaveText('1 request needs attention');
   await page.getByRole('button', { name: 'Remove baseUrl' }).click();
   await expect(badge('readiness-missing')).toHaveText('Needs attention');
-  await expect(count('readiness-root')).toHaveText('2 need attention');
+  await expect(count('readiness-root')).toHaveText('2 requests need attention');
 
   // The selected request uses its unsaved editor draft rather than stale tree data.
   await page.locator('[data-tree-node-id="readiness-missing"]').click();
   await page.getByTestId('editor-url').fill('https://api.example.test/users');
   await expect(badge('readiness-missing')).toHaveCount(0);
-  await expect(count('readiness-users')).toHaveText('1 need attention');
-  await expect(count('readiness-root')).toHaveText('1 need attention');
+  await expect(count('readiness-users')).toHaveText('1 request needs attention');
+  await expect(count('readiness-root')).toHaveText('1 request needs attention');
 
   // Reason/count metadata remains available to keyboard users at narrow widths.
   const adminRow = page.locator('[data-tree-node-id="readiness-admin"]');
@@ -1405,7 +1405,7 @@ test('shows local request readiness in the Collection tree without contacting th
       document: document.documentElement.scrollWidth,
     }));
     expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
-    await expect(count('readiness-root')).toHaveText('1 need attention');
+    await expect(count('readiness-root')).toHaveText('1 request needs attention');
   }
   expect(relayRequests).toEqual([]);
 });
