@@ -171,7 +171,7 @@ jobs:
               percentageHtml.includes('<title>Percentage Calculator — 7 Modes - DigDevBox</title>') &&
               percentageHtml.includes('content="Calculate percentages, discounts, percentage change, reverse percentages and percentage points. Seven modes plus batch CSV/TSV export and worked formulas."') &&
               percentageHtml.includes('Can I calculate a list of percentage problems at once?') &&
-              percentageHtml.includes('Sequential percentage adjustments') &&
+              percentageHtml.includes('Sequential adjustments apply each rate to the previous intermediate amount') &&
               percentageHtml.includes('28% off overall, not 30%') &&
               percentageHtml.includes('Batch mode uses two numeric columns per row') &&
               percentageHtml.includes('href="' + origin + '/percentage-calculator/"');
