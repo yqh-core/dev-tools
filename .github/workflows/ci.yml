@@ -58,6 +58,13 @@ jobs:
 
       # Focused browser checks cover pages with measurable search exposure and
       # the key usage explanations added for those intents.
+      - name: Install Noto CJK fonts for multilingual visual snapshots
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          fc-cache -f
+          fc-match -f '%{family}\\n' :lang=zh
+
       - name: Install Chromium for targeted E2E
         run: pnpm exec playwright install chromium
 
