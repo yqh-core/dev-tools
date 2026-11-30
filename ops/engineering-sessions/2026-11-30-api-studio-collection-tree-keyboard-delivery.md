@@ -93,3 +93,17 @@ The same method applies to each of ten sites, but not one shared design template
 - [PR #317](https://github.com/yqh-core/dev-tools/pull/317) records this live handoff and must pass its documentation-only CI/Verify before merge.
 - Next operator: re-read merge-SHA CI/Verify, API Studio Production smoke and deployment run; then update deployed-code baseline and add a final verification entry. Do not treat feature Preview as Production or bypass terminal checks.
 
+
+
+## 9. Main homepage production visual baseline (same merge SHA `8fc1ec7`)
+
+Post-deploy smoke [#46341367418](https://github.com/yqh-core/dev-tools/actions/runs/46341367418) passed, including production homepage screenshot and geometry capture at 1440×900 and 390×844. Artifact: `production-homepage-visual-46341367418` (artifact ID `15341508709`). Reviewed light and dark desktop plus mobile output.
+
+Geometry assertions:
+- Desktop `documentWidth=1440`; mobile `documentWidth=390` — no horizontal overflow.
+- Cookie consent is `home-inline` / `relative`, follows the hero and is not a viewport-blocking overlay.
+- Accept and Reject controls are each 44px tall.
+- Consent does not overlap the demo preview or first featured card at either width.
+- Hero title, search, preview CTA and relevant content remain inside the viewport. First featured-card content naturally continues below the first fold.
+
+This confirms the existing Main homepage and #257 consent fix as a current regression baseline; it does not justify another broad reskin. API Studio's custom-host Production smoke for the same merge SHA remains a separate check.
