@@ -5124,6 +5124,41 @@ function onMenuSelect(key: string, node: TreeNode) {
     min-width: 0;
   }
 }
+@media (max-width: 420px) {
+  /* Keep the selector and 44px action on the first row; move the count below.
+     This prevents the larger accessible target from colliding with the count. */
+  .api-envbar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 6px;
+    row-gap: 3px;
+    align-items: center;
+  }
+
+  .api-envbar-label {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .api-env-select-wrap {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .api-env-manage-toggle {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .api-envbar-count {
+    grid-column: 2 / 4;
+    grid-row: 2;
+    justify-self: end;
+    line-height: 1.25;
+  }
+}
+
 @media (max-width: 360px) {
   .api-editor-empty {
     padding: 8px 2px;
