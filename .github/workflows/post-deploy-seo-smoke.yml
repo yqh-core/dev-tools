@@ -56,7 +56,10 @@ jobs:
               const files = data.files || [];
               const deployable = files.filter(({ filename }) =>
                 !filename.startsWith('.github/') &&
-                !['README.md', 'CONTRIBUTING.md'].includes(filename)
+                !filename.startsWith('scripts/') &&
+                !filename.startsWith('strategy/') &&
+                !filename.startsWith('ops/') &&
+                !['README.md', 'CONTRIBUTING.md', 'DEVELOPER_HANDOFF.md'].includes(filename)
               );
               core.info('Inspecting commit ' + cursor + ': ' + files.map(file => file.filename).join(', '));
               if (deployable.length) {
@@ -79,6 +82,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: \${{ needs.detect-site-changes.outputs.deploy_sha }}
+
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -92,10 +99,12 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_TOKEN: ${{ github.token }}
           WAIT_FOR_DEPLOY: ${{ needs.detect-site-changes.outputs.wait_for_deploy }}
+          EXPECT_EXACT_BUILD_SHA: ${{ needs.detect-site-changes.outputs.wait_for_deploy }}
           CHECK_ETA_RELEASE: ${{ needs.detect-site-changes.outputs.check_eta_release }}
           SOURCE_CONCLUSION: ${{ github.event_name == 'workflow_dispatch' && 'success' || github.event.workflow_run.conclusion }}
         run: |
           node --input-type=module <<'NODE'
+          import { readBuildSha, readHomeHeroTitle } from './scripts/lib/build-marker.mjs';
           if (process.env.SOURCE_CONCLUSION !== 'success') {
             console.log('Source verify did not succeed; skipping production SEO smoke.');
             process.exit(0);
@@ -103,21 +112,6 @@ jobs:
           const origin = process.env.SITE_ORIGIN;
           const expectedTitle = process.env.EXPECTED_TITLE;
           const expectedH1 = process.env.EXPECTED_H1;
-          function extractHomeHeroTitle(html) {
-            const match = html.match(/<h1\b(?=[^>]*class=["'][^"']*\bhome-hero-title\b[^"']*["'])[^>]*>([\s\S]*?)<\/h1>/i);
-            if (!match) return '';
-            return match[1]
-              .replace(/<!--[\s\S]*?-->/g, ' ')
-              .replace(/<[^>]*>/g, ' ')
-              .replace(/&nbsp;|&#160;/gi, ' ')
-              .replace(/&amp;/gi, '&')
-              .replace(/&quot;/gi, '"')
-              .replace(/&#39;|&apos;/gi, "'")
-              .replace(/&lt;/gi, '<')
-              .replace(/&gt;/gi, '>')
-              .replace(/\s+/g, ' ')
-              .trim();
-          }
           const ua = 'Googlebot/2.1 (+http://www.google.com/bot.html)';
           const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
           // Wait for the Cloudflare Pages check belonging to this exact source commit.
@@ -152,93 +146,41 @@ jobs:
               break;
             }
 
-            // GitHub's Cloudflare status can lag the edge rollout. The exact
-            // production SEO marker is a stronger fallback: it proves the new
-            // deployable commit is already serving the approved metadata.
-            const [percentageResponse, htpasswdResponse, safeLinksResponse, etaResponse, homepageResponse] = await Promise.all([
-              fetch(origin + '/percentage-calculator/', {
-                redirect: 'follow',
-                headers: { 'user-agent': ua, 'cache-control': 'no-cache' },
-                signal: AbortSignal.timeout(10000),
-              }),
-              fetch(origin + '/htpasswd-generator/', {
-                redirect: 'follow',
-                headers: { 'user-agent': ua, 'cache-control': 'no-cache' },
-                signal: AbortSignal.timeout(10000),
-              }),
-              fetch(origin + '/safelink-decoder/', {
-                redirect: 'follow',
-                headers: { 'user-agent': ua, 'cache-control': 'no-cache' },
-                signal: AbortSignal.timeout(10000),
-              }),
-              fetch(origin + '/eta-calculator/', {
-                redirect: 'follow',
-                headers: { 'user-agent': ua, 'cache-control': 'no-cache' },
-                signal: AbortSignal.timeout(10000),
-              }),
-              fetch(origin + '/', {
-                redirect: 'follow',
-                headers: { 'user-agent': ua, 'cache-control': 'no-cache' },
-                signal: AbortSignal.timeout(10000),
-              }),
-            ]);
-            const [percentageHtml, htpasswdHtml, safeLinksHtml, etaHtml, homepageHtml] = await Promise.all([
-              percentageResponse.text(),
-              htpasswdResponse.text(),
-              safeLinksResponse.text(),
-              etaResponse.text(),
-              homepageResponse.text(),
-            ]);
-            const percentageMarkerReady = percentageResponse.ok &&
-              percentageResponse.url === origin + '/percentage-calculator/' &&
-              percentageHtml.includes('<title>Percentage Calculator — 7 Modes - DigDevBox</title>') &&
-              percentageHtml.includes('content="Calculate percentages, discounts, percentage change, reverse percentages and percentage points. Seven modes plus batch CSV/TSV export and worked formulas."') &&
-              percentageHtml.includes('Can I calculate a list of percentage problems at once?') &&
-              percentageHtml.includes('Sequential adjustments apply each rate to the previous intermediate amount') &&
-              percentageHtml.includes('28% off overall, not 30%') &&
-              percentageHtml.includes('Batch mode uses two numeric columns per row') &&
-              percentageHtml.includes('href="' + origin + '/percentage-calculator/"');
-            const htpasswdMarkerReady = htpasswdResponse.ok &&
-              htpasswdResponse.url === origin + '/htpasswd-generator/' &&
-              htpasswdHtml.includes('content="Build multi-user Apache/Nginx .htpasswd files with bcrypt or apr1. Copy, download or verify a username:hash line locally. Passwords stay in your browser."') &&
-              htpasswdHtml.includes('Build a complete .htpasswd file with one line per user for Apache or Nginx Basic Auth') &&
-              htpasswdHtml.includes('href="' + origin + '/htpasswd-generator/"');
-            const safeLinksMarkerReady = safeLinksResponse.ok &&
-              safeLinksResponse.url === origin + '/safelink-decoder/' &&
-              safeLinksHtml.includes('<title>Outlook Safe Links Batch Decoder — Reveal Original URLs - DigDevBox</title>') &&
-              safeLinksHtml.includes('content="Batch-decode Microsoft Outlook Safe Links one wrapper per line. Unwrap up to five layers, inspect destination scheme and host, and copy valid URLs; local parsing only, no safety scan."') &&
-              safeLinksHtml.includes('Outlook Safe Links Batch Decoder') &&
-              safeLinksHtml.includes('one wrapper per line') &&
-              safeLinksHtml.includes('href="' + origin + '/safelink-decoder/"');
-            const etaMarkerReady = process.env.CHECK_ETA_RELEASE !== 'true' || (
-              etaResponse.ok &&
-              etaResponse.url === origin + '/eta-calculator/' &&
-              etaHtml.includes('<title>ETA Calculator — Software Build & Task Completion - DigDevBox</title>') &&
-              etaHtml.includes('Estimate when a download, build or batch job may finish from a known processing rate or manually entered progress. Label your work units, add a planning buffer and choose continuous or weekday hours.') &&
-              etaHtml.includes('Calculate from elapsed time') &&
-              etaHtml.includes('href="' + origin + '/eta-calculator/"')
-            );
+            // The edge response itself is the release marker. Do not infer deployment
+            // from unrelated pages whose content may not change with this commit.
+            const homepageResponse = await fetch(origin + '/', {
+              redirect: 'follow',
+              headers: { 'user-agent': ua, 'cache-control': 'no-cache' },
+              signal: AbortSignal.timeout(10000),
+            });
+            const homepageHtml = await homepageResponse.text();
+            const homepageBuildSha = readBuildSha(homepageHtml);
+            const homepageH1 = readHomeHeroTitle(homepageHtml);
+            const hasValidBuildSha = /^[a-f0-9]{40}$/i.test(homepageBuildSha);
+            const exactBuildShaReady = process.env.EXPECT_EXACT_BUILD_SHA !== 'true'
+              || homepageBuildSha === targetSha;
             const homepageMarkerReady = homepageResponse.ok &&
-            homepageResponse.url === origin + '/' &&
-            extractHomeHeroTitle(homepageHtml) === expectedH1;
-          const productionMarkerReady = percentageMarkerReady && htpasswdMarkerReady && safeLinksMarkerReady && etaMarkerReady && homepageMarkerReady;
-            if (productionMarkerReady) {
+              homepageResponse.url === origin + '/' &&
+              hasValidBuildSha &&
+              exactBuildShaReady &&
+              homepageH1 === expectedH1;
+            if (homepageMarkerReady) {
               cloudflareReady = true;
-              console.log('Production SEO marker confirms the exact release is serving, despite a pending/stale Cloudflare check');
+              console.log('PASS: production homepage serves build SHA ' + homepageBuildSha +
+                ' with expected H1: ' + expectedH1);
               break;
             }
             if (check?.status === 'completed' && check.conclusion !== 'success') {
               throw new Error('Cloudflare Pages deployment concluded ' + check.conclusion +
-                ' and the production marker is not live: ' + (check.details_url || 'no details URL'));
+                ' and the exact homepage build marker is not live: ' + (check.details_url || 'no details URL'));
             }
             console.log('Waiting for exact Cloudflare deployment (' + attempt + '/90): ' +
               (check ? check.name + ' ' + check.status : 'check not created for ' + targetSha +
                 ' (expected Cloudflare Pages: coderkit)') +
-              '; production markers: percentage=' + percentageMarkerReady +
-              ', htpasswd=' + htpasswdMarkerReady +
-              ', safeLinks=' + safeLinksMarkerReady +
-              ', eta=' + etaMarkerReady + ', homepageH1=' + homepageMarkerReady);
-            await sleep(10000);
+              '; live build SHA=' + (homepageBuildSha || 'missing') +
+              ', expected=' + (process.env.EXPECT_EXACT_BUILD_SHA === 'true' ? targetSha : 'any valid SHA') +
+              ', homepage H1=' + (homepageH1 || 'missing'));
+
           }
           if (!cloudflareReady) throw new Error('Exact Cloudflare Pages deployment did not complete within 15 minutes');
 
@@ -276,13 +218,18 @@ jobs:
           for (let attempt = 1; attempt <= 20; attempt++) {
             try {
               const result = await get('/');
-              const actualH1 = extractHomeHeroTitle(result.body);
-              if (result.response.ok && result.body.includes(expectedTitle) && actualH1 === expectedH1 && result.body.includes('rel="canonical"')) {
+              const actualH1 = readHomeHeroTitle(result.body);
+              const actualBuildSha = readBuildSha(result.body);
+              const exactBuildShaMatches = process.env.EXPECT_EXACT_BUILD_SHA !== 'true'
+                || actualBuildSha === targetSha;
+              if (result.response.ok && result.body.includes(expectedTitle)
+                  && /^[a-f0-9]{40}$/i.test(actualBuildSha) && exactBuildShaMatches
+                  && actualH1 === expectedH1 && result.body.includes('rel="canonical"')) {
                 home = result;
                 console.log(`Production homepage ready (attempt ${attempt})`);
                 break;
               }
-              console.log(`Waiting for deployment (${attempt}/20): HTTP ${result.response.status}, homepage H1=${extractHomeHeroTitle(result.body) || 'missing'}`);
+              console.log(`Waiting for deployment (${attempt}/20): HTTP ${result.response.status}, build SHA=${readBuildSha(result.body) || 'missing'}, homepage H1=${readHomeHeroTitle(result.body) || 'missing'}`);
             } catch (error) {
               console.log(`Waiting for origin (${attempt}/20): ${error.message}`);
             }
