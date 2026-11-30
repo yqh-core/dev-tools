@@ -124,6 +124,10 @@ jobs:
           path: |
             e2e-artifacts/07-single-request-retry-desktop.png
             e2e-artifacts/08-single-request-retry-mobile.png
+            e2e-artifacts/07-collection-empty-visible-desktop.png
+            e2e-artifacts/07-collection-empty-visible-mobile.png
+            e2e-artifacts/07-collection-empty-visible-mobile-360.png
+            e2e-artifacts/07-collection-empty-visible-mobile-320.png
           if-no-files-found: warn
           retention-days: 3
 
