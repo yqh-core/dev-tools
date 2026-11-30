@@ -36,3 +36,22 @@ PR #364 merged as `7b9483141a65d47392f76a27a578f18ba4b0e70b`. Exact PR-head CI #
 Merge-SHA Main CI #46461677999 and Verify #46461678056 started. At the last poll, CI had passed lint, Relay lint/bundle, unit tests and typecheck and was building; Verify had passed example audit and SEO gate self-check and was in typecheck/build. No failures were reported. The fresh Main Post-deploy smoke had not yet appeared because Verify was still in progress.
 
 Issue #356 remains OPEN. Do not close until the new exact-SHA Main Post-deploy smoke has completed all crawler-facing assertions and final gate.
+
+
+## Final release acceptance — 2026-12-01 00:32 Asia/Tokyo
+
+The post-merge production smoke is now complete; this supersedes the earlier “pending” status above.
+
+- Main CI #46461677999: SUCCESS. Main Verify #46461678056: SUCCESS.
+- PR #364 merged at Main `7b9483141a65d47392f76a27a578f18ba4b0e70b`.
+- Post-deploy SEO smoke #832 / run [#46462441616](https://github.com/yqh-core/dev-tools/actions/runs/46462441616): SUCCESS. Detector 7/7, production-smoke 7/7 and production-homepage-visual 12/12. The live visual job recorded actual 390px and 1440px evidence. It completed all crawler-facing assertions including canonical routes/host, robots/sitemap, legacy noindex, tool/guide/product links, browser/Googlebot metadata and social cards. Issue #356 was closed after this evidence.
+- API Studio production detector #33 completed with `production-smoke=skipped`, because the docs/workflow-only Main commits did not modify API Studio application source. It is not a new product pass. The last full exact custom-host product smoke #46446667611 remains the current product Production evidence on unchanged app SHA `13536d0`.
+- Same-SHA crawl correction: Issue #361 was closed NOT PLANNED after auditing 11 events: only the first performed the nine-site matrix/quality gate; ten later workflow-run events skipped all crawl jobs. No dedupe workflow code is justified.
+
+## Automation inventory confirmation — 2026-12-01 00:32 Asia/Tokyo
+
+Live inventory still contains exactly two enabled schedules. `Weekday Product UX QA` last ran 2026-11-27 and tested only Main ETA Calculator #250; next slot was 06:00 Tokyo on Dec 1. `API Studio Product Execution` last actual run was 2026-11-29 and failed generically with no deliverable; next slot was 23:00 Tokyo on Dec 1. The Weekly SEO Growth Review automation is absent. Schedule IDs, historical result IDs and attribution caveats remain in the 2026-11-30 automation audit. No manual reruns or schedule changes were made.
+
+## Next bounded product task
+
+Main production acceptance #356 is complete. Issue #363 can now start as the next API Studio code WIP. Keep the diagnostic path local/read-only; do not keep the `buildProxyPayload.payload` in collection-wide reactive state. The selected request uses its current editor draft and active environment, other requests use saved state; aggregate unique descendant request IDs; do not send, execute scripts, persist, log or transmit during preflight. Verify no relay call on render/focus/tree navigation and preserve the current Send preflight.
