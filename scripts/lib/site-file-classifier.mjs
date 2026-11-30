@@ -23,6 +23,8 @@ const NON_DEPLOYABLE_FILES = new Set([
   'scripts/detect-seo-production-crawl.test.mjs',
   'scripts/detect-post-deploy-release.mjs',
   'scripts/detect-post-deploy-release.test.mjs',
+  'scripts/detect-api-studio-smoke.mjs',
+  'scripts/detect-api-studio-smoke.test.mjs',
   'scripts/seo-crawl-gate.mjs',
   'scripts/seo-crawl-gate.test.mjs',
   'scripts/lib/site-file-classifier.mjs',
