@@ -60,3 +60,11 @@ Two enabled automations only: Product Execution last result generic failure/no d
 - Merge-SHA Verify #46415410992 PASS (19/19). Merge-SHA generic CI #46415411025 and exact `Cloudflare Pages: apistudio` deployment were still pending at this checkpoint.
 - Post-merge Production smoke #46416073732 is explicitly waiting for the exact `ea207eb` Pages deploy. Do not close #340 or report Production until the custom host marker checks and Production Playwright complete successfully.
 - Portfolio visual method now records bot.abacus.ai as the user's preferred palette/typography coordination benchmark, while preserving each site's own art direction and information architecture.
+
+
+## Exact merged production acceptance — 2026-11-30 20:22 Asia/Tokyo
+- Main SHA `ea207eb675ac4145be071379a5f5d0936708db1b`; PR #353 merged.
+- Merge-SHA generic CI #46415411025 PASS 28/28; Verify #46415410992 PASS 19/19.
+- Standalone custom-host Production smoke #46416073732 PASS on the exact SHA. The job's exact Pages deployment wait succeeded; custom host `apistudio.digdevbox.com` served homepage, privacy guide and noindex workspace; production Chromium passed 4/4; screenshots/traces artifact #15376533114.
+- Issue #340 closed after this evidence. Feature acceptance/screenshots remain #46414067706 (28/28), #46414067729 (58 contract checks + 36/36 browser), and artifact #15374459604 reviewed at 320/360/390/1440.
+- Next code slice is PR #355: deeper, accurate Guide 03 scripts/assertions tutorial with tested examples and documented support limits.

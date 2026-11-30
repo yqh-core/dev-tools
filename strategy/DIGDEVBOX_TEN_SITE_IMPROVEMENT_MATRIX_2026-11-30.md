@@ -1,26 +1,27 @@
-## Latest ten-product state — 2026-11-30 20:16 Asia/Tokyo
+## Latest ten-product state — 2026-11-30 20:22 Asia/Tokyo
 
 | Product | Current state | Next scoped action |
 |---|---|---|
-| DigDevBox Main | Main `ea207eb`; PR #353 merged; Verify 19/19 PASS | Finish exact merge CI/deploy smoke; then preserve accepted task-first homepage and fix only proven issues |
-| API Studio (tenth product) | Independent host; #351 Environment Manage production verified; #353 Settings/Privacy merged; feature tests and preview pass; merge-SHA CI/Pages/Production smoke pending | Complete exact post-merge CI + custom-host Production smoke, then #303 P2 |
-| Forge Notes | Editorial support | Publish original, reproducible guides tied to real product tasks |
+| DigDevBox Main | Main `ea207eb`; merge CI 28/28 and Verify 19/19 pass | Preserve task-led home; improve only reproduced issues |
+| API Studio (tenth product) | Independent host; #351 Environment production-verified; #353 Settings/Privacy merged and Production verified 4/4; #340 closed | Current P2 code WIP #355 Guide 03 tested tutorial; then return to #303 |
+| Forge Notes | Editorial support | Original, tested task guides |
 | DigImg | Tier A, owner-gated | Windows Runner security audit A–D; no bypass |
-| StreamPlay | Selective maintenance | Reproducible playback/device/reliability fixes |
-| IP Locator | Selective maintenance | Reproduced issues; maintain precision/provenance |
-| ImageForge / Draw | HOLD | Critical security/availability only unless priority reset |
-| DigTTSReader | HOLD | Critical reliability only unless priority reset |
-| Fangdai | MAINTAIN ONLY | Keep local assumptions and professional terminology |
+| StreamPlay | Selective maintenance | Reproduced playback/device/reliability fixes |
+| IP Locator | Selective maintenance | Reproduced issues; preserve precision/provenance |
+| ImageForge / Draw | HOLD | Critical security/availability only |
+| DigTTSReader | HOLD | Critical reliability only |
+| Fangdai | MAINTAIN ONLY | Preserve local assumptions and professional terminology |
 | Geek Typing | FROZEN | Critical security/availability/compatibility only |
 
 ### Shared quality and visual rules
-- Ten products share research, UX writing, accessibility and release acceptance, not one forced brand template.
-- bot.abacus.ai is the agreed modern color/font coordination reference: restrained violet/blue/teal accents, readable high contrast and clean surfaces. Apply thoughtfully per brand; do not copy the exact skin.
-- Main retains task-first hero, five categories, API Studio flagship, API Debugger one-request route, search and full `/tools` catalogue.
-- API Studio keeps independent marketing/workbench identity; Settings groups Appearance and Data & privacy without request side effects.
-- Every tool explanation covers task, accepted input, action, output, key limits and recovery. Guides use current UI terms and precise protocol language.
-- Low-sample analytics stays monitor-only; technical checks are release QA.
+- Ten products share research, UX writing, accessibility and release acceptance, not one forced brand skin.
+- bot.abacus.ai is the preferred modern color/font coordination reference: restrained violet/blue/teal accents, calm surfaces and readable contrast. Adapt per product.
+- Main keeps its task-first hero, five groups, API Studio flagship, API Debugger one-request path, search and full `/tools`.
+- API Studio retains its independent marketing/workbench identity; Settings groups Appearance and Data & privacy without request side effects.
+- Tool copy covers task, accepted input, action, output, material limits and recovery. Tutorials use current UI labels and accurate protocol terms.
+- Low-sample analytics is monitor-only; technical tests are release QA.
 
+---
 ---
 ---
 ---

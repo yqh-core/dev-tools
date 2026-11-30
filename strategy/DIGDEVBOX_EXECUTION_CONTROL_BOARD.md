@@ -1,27 +1,28 @@
-## AUTHORITATIVE LIVE STATE — 2026-11-30 20:16 Asia/Tokyo
+## AUTHORITATIVE LIVE STATE — 2026-11-30 20:22 Asia/Tokyo
 
 | Workstream | Verified state | Next action |
 |---|---|---|
-| DigDevBox Main | `main` SHA `ea207eb`; PR #353 merged; merge-SHA Verify #46415410992 SUCCESS | Finish exact CI #46415411025 and current deployment/production evidence |
-| API Studio Settings / Privacy | PR #353 merged; feature CI 28/28; API Studio Verify 36/36 + 58 output checks; both previews passed; four viewport screenshots reviewed | Complete exact merge-SHA CI, Pages deployment, Production smoke #46416073732; then close #340 |
-| API Studio Environment | PR #351 merged; Verify 36/36 and standalone Production smoke #46411611373 SUCCESS (4/4) | Production baseline established |
-| API Studio P2 #303 | OPEN roadmap | After #340, improve response/result comprehension, recovery and protocol-accurate guides |
-| Portfolio UX method | Shared ten-product method/matrix, separate art directions; Abacus.AI Bot is a visual coordination reference | Keep improving product journeys, not low-sample analytics reports |
-| DigImg | Tier A, owner-side Windows Runner security A–D gated | No bypass; continue only after owner evidence |
-| Relay safety #221 | Owner/account gated | No Main mode, DO binding, secret, WAF, spend or capacity change |
+| DigDevBox Main | `main` SHA `ea207eb`; merge CI #46415411025 PASS 28/28; Verify #46415410992 PASS 19/19 | Preserve accepted home; fix only reproduced tool/discovery defects |
+| API Studio Settings / Privacy | PR #353 merged; feature CI 28/28, Verify 36/36 + 58 output checks, both previews pass, four viewports reviewed | [Production smoke #46416073732](https://github.com/yqh-core/dev-tools/actions/runs/46416073732) PASS 4/4 on exact SHA; [#340 CLOSED](https://github.com/yqh-core/dev-tools/issues/340) |
+| API Studio Environment | PR #351 merged; independent Production smoke #46411611373 PASS 4/4 | Production baseline |
+| API Studio P2 #303 | OPEN | Guide 03 scripts/assertions tutorial PR #355 is current code WIP; await exact gates |
+| Ten-product UX method | v1.5, Abacus.AI Bot visual coordination reference, separate product art direction | Reuse research/content/accessibility/release method |
+| DigImg | Tier A; Windows Runner security audit A–D owner-gated | No bypass |
+| Relay safety #221 | Owner/account gated | No Main mode, Worker binding, secrets, WAF, spend or capacity change |
 | Naming #219 | CNIPA UNKNOWN; not legal clearance | No availability claims |
-| Strategy PR #27 | Open / governance gate blocked by confirmed C01 + UNKNOWN rulings | Preserve block; complete authorized evidence review, no bypass |
+| Strategy PR #27 | OPEN; gate blocked by confirmed C01 and UNKNOWN rulings | Preserve fail-closed review; do not bypass |
 
-### Portfolio priority and boundaries
-- Main: task-first home, five categories, API Studio flagship, API Debugger fast route, full `/tools` catalogue. No broad redesign repetition.
-- API Studio is independent tenth product at `https://apistudio.digdevbox.com`.
-- DigImg Tier A but Windows Runner security audit A–D owner-gated; Forge Notes editorial support; StreamPlay/IP Locator selective; ImageForge/Draw/DigTTSReader HOLD; Fangdai MAINTAIN ONLY; Geek Typing FROZEN.
-- Share UX/research/accessibility/content/release methods, not a forced common site skin. Use bot.abacus.ai as a restrained palette/typography coordination reference while preserving product-specific identities.
+### Portfolio
+- Main retains task-led hero, five task groups, API Studio flagship, API Debugger one-request path, search and full `/tools`.
+- API Studio is the independent tenth product at `https://apistudio.digdevbox.com`.
+- DigImg Tier A/owner-gated; Forge Notes editorial support; StreamPlay/IP Locator selective; ImageForge/Draw/DigTTSReader HOLD; Fangdai MAINTAIN ONLY; Geek Typing FROZEN.
+- bot.abacus.ai is the agreed palette/font coordination reference (calm surfaces, restrained violet/blue/teal, readable contrast); preserve per-product identities.
 
-### Automation and measurement
-- Product Execution and Weekday UX QA are the only two enabled tasks observed. Latest outputs: generic platform failure/no Product Execution deliverable and an incomplete Main ETA #250 review. Weekly SEO Growth Review absent/UNKNOWN.
-- Low-sample GSC/GA4/AdSense is monitor-only. Product quality and verified release gates take priority.
+### Automation / measurement
+- Product Execution and Weekday UX QA are the two enabled tasks observed; latest outputs generic failure/no deliverable and partial Main ETA #250 review. Weekly SEO Growth Review absent/UNKNOWN.
+- GSC/GA4/AdSense low sample remains monitor-only. Technical crawls/builds/Production checks are QA.
 
+---
 ---
 ---
 ---

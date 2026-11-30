@@ -1,27 +1,28 @@
-## AUTHORITATIVE CONTINUATION — 2026-11-30 20:16 Asia/Tokyo
+## AUTHORITATIVE CONTINUATION — 2026-11-30 20:22 Asia/Tokyo
 
-### Release state
-- Main SHA `ea207eb675ac4145be071379a5f5d0936708db1b` includes PR #353.
-- PR #353 adds Workspace Settings with persisted Light/Dark selection and Data & privacy entry. Feature CI #46414067706 PASS (28/28); Verify/Build #46414067729 PASS (58 output checks, 36/36 Chromium); Preview #141836168408 (`apistudio`) + #141835731965 (`coderkit`) PASS; four viewport captures #15374459604 manually reviewed.
-- Exact merge-SHA Verify #46415410992 PASS (19/19). Merge-SHA generic CI #46415411025 and Pages `apistudio` check are still running at this snapshot.
-- Post-merge actual Production smoke #46416073732 is in progress, waiting for the exact deployment; no #340 closure until custom-host routes and 4/4 Production Playwright pass.
+### Release acceptance
+- Main `main` SHA: `ea207eb675ac4145be071379a5f5d0936708db1b`.
+- PR #353 Settings/Privacy merged. Feature CI #46414067706 PASS (28/28); Verify/Build #46414067729 PASS (58 contract checks, 36/36 Chromium); both Pages Previews passed; responsive Settings artifact #15374459604 reviewed at 320/360/390/1440.
+- Merge-SHA Main CI #46415411025 PASS (28/28) and Verify #46415410992 PASS (19/19).
+- Exact standalone custom-host Production smoke [#46416073732](https://github.com/yqh-core/dev-tools/actions/runs/46416073732) PASS: exact deployment wait, expected homepage/privacy/noindex release markers, 4/4 Production Chromium. Artifact #15376533114.
+- Issue #340 CLOSED. PR #351 Environment Manage prior Production smoke #46411611373 PASS.
 
-### Near-term execution order
-1. Finish #46415411025, Pages deployment and Production smoke #46416073732; update durable evidence and close #340 only on exact production success.
-2. Continue API Studio #303 P2: response/result comprehension and reuse, safe recoverable errors, first-use task friction and accurate guides. Follow `docs/api-studio/PM_SUPPORT_MATRIX.md`.
-3. Keep one shared code WIP; return to portfolio priorities after API Studio's current release slice.
-4. Preserve Relay #221/account gates and naming #219 UNKNOWN; no production account changes or legal-clearance claims.
-5. DigImg remains Tier A but owner-gated by Windows Runner security audit A–D; maintain other sites by the documented priority matrix.
+### Next sequence
+1. Current bounded code WIP is API Studio Guide 03 tutorial [PR #355](https://github.com/yqh-core/dev-tools/pull/355). Verify script examples against `PM_SUPPORT_MATRIX.md`, exact CI/Verify/Preview, 320/390/1440 code block bounds, then merge only after terminal success.
+2. After #355 production acceptance, return to Issue #303 user-task sequence: collection-run result comprehension/reuse, recoverable errors and first-use friction, protocol-accurate guides. Do not invent participant research.
+3. Keep one shared code WIP and proceed through the portfolio matrix. DigImg remains owner-gated by Windows Runner security audit A–D.
+4. Preserve #221 owner/account gates and #219 naming UNKNOWN; no production account changes or legal-clearance claims.
 
 ### Reusable responsive-settings lesson
-A page can have no document-level horizontal scroll while a popup is clipped. Assert actual rendered popup bounds (x/y/right/bottom) at 320/360/390/1440; count padding/border with `box-sizing: border-box`. Preserve primary workbench vertical space and a 44px trigger. Do not replace precise bounds assertions with a generic overflow check.
+A popup can be clipped without document-level horizontal scroll. Assert rendered panel bounds (x/y/right/bottom), include padding/border via `box-sizing: border-box`, and test 320/360/390/1440, keyboard operation, saved state and side effects.
 
-### Shared portfolio visual direction
-Use bot.abacus.ai as the user's preferred benchmark for coordinated contemporary palette and font presentation—restrained violet/blue/teal accents, calm surfaces and clear hierarchy. Do not copy it literally or force a universal shell; keep each product's distinct art direction and information density.
+### Shared visual direction
+bot.abacus.ai is the preferred color/font coordination benchmark: calm surfaces, restrained violet/blue/teal accents and legible hierarchy. Use it as guidance, not copied branding or a forced universal template.
 
 ### Measurement
-Low-sample GSC/GA4/AdSense remains monitor-only. Production crawls are technical release QA, not traffic-growth reports.
+Low-sample GSC/GA4/AdSense remains monitor-only; technical crawl/build/browser/Production workflows are QA, not growth claims.
 
+---
 ---
 ---
 ---

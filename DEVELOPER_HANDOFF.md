@@ -1,31 +1,31 @@
-## ABSOLUTE LATEST CONTINUATION — 2026-11-30 20:16 Asia/Tokyo
+## ABSOLUTE LATEST CONTINUATION — 2026-11-30 20:22 Asia/Tokyo
 
-This is the latest source-of-truth continuation. Exact merge SHA, exact workflow runs, and exact production host evidence are separate gates.
+This snapshot supersedes older continuation notes. Exact merged SHA and production proof are now recorded.
 
-### Main and API Studio state
-- **Current Main `main` SHA:** `ea207eb675ac4145be071379a5f5d0936708db1b` (PR #353 squash merge).
-- **PR #353 / Issue #340:** Workspace Settings now exposes persisted Light/Dark appearance and a Data & privacy guide entry. No consent semantics, request routing, credential handling, or Relay behavior changed.
-- **Feature exact-head evidence on `d6777a9a5fdefda89202aa136a778ff19878de54`:** generic CI #46414067706 SUCCESS (28/28 steps); API Studio Verify/Build #46414067729 SUCCESS (58 output-contract checks; 36/36 Chromium); Cloudflare `apistudio` and `coderkit` previews #141836168408 and #141835731965 SUCCESS. Screenshot artifact #15374459604 was reviewed at 320/360/390/1440px.
-- **Responsive defect and correction:** an earlier run detected actual popup overflow at 320px despite no document-level horizontal scroll. Root cause was the mobile override's content-box width plus padding/border. The accepted correction adds `box-sizing: border-box` and narrows the mobile width; all four viewport geometry tests now pass.
-- **Merge SHA:** `ea207eb675ac4145be071379a5f5d0936708db1b`. Merge-SHA Verify #46415410992 SUCCESS (19/19); merge-SHA generic CI #46415411025 and exact `Cloudflare Pages: apistudio` deployment are still being verified at this snapshot.
-- **Actual post-merge Production smoke:** run #46416073732 is in progress and currently waiting for the exact Pages deployment of `ea207eb`; no Production claim and no closure of #340 until this run's custom-host checks and 4/4 browser tests finish successfully.
-- Independent product name/host remain **API Studio — by DigDevBox** / `https://apistudio.digdevbox.com`. Previous production baseline (#351 Environment Manage) was verified by #46411611373; current settings change requires its own proof.
+### Main and API Studio release — completed
+- **Current Main `main` SHA:** `ea207eb675ac4145be071379a5f5d0936708db1b`.
+- **PR #353** Workspace Settings / Data & privacy merged at this SHA. It adds accessible persisted Light/Dark choices and a direct privacy/data guide entry without changing consent semantics, request routing, credentials, analytics or Relay behavior.
+- Feature exact-head: generic CI #46414067706 SUCCESS (28/28); API Studio Verify/Build #46414067729 SUCCESS (58 output-contract checks; 36/36 Chromium); `apistudio` and `coderkit` previews #141836168408 and #141835731965 SUCCESS. Screenshot artifact #15374459604 manually reviewed at 320/360/390/1440.
+- The earlier measured 320px overflow (popup x=-18/-20 while the page itself did not scroll) was fixed with `box-sizing: border-box` and a narrower mobile panel; exact geometry assertions and keyboard/persistence/privacy/zero-Relay tests pass.
+- **Merge-SHA checks:** Main CI #46415411025 SUCCESS (28/28); Verify #46415410992 SUCCESS (19/19).
+- **Actual standalone Production proof:** run [#46416073732](https://github.com/yqh-core/dev-tools/actions/runs/46416073732) SUCCESS on exact merge SHA `ea207eb`. The workflow's exact-deployment wait passed; `https://apistudio.digdevbox.com` served the merged homepage, privacy boundary and noindex workspace; Production Chromium passed 4/4. Screenshot/trace artifact #15376533114.
+- [Issue #340](https://github.com/yqh-core/dev-tools/issues/340) is CLOSED as completed. PR #351 Environment Manage remains production-verified separately (#46411611373, 4/4).
 
-### Next product sequence
-1. Finish exact merge-SHA CI, `apistudio` deployment and production smoke #46416073732. Close issue #340 only after exact custom-host smoke success.
-2. Resume API Studio P2 #303 one task at a time: response/result comprehension and reuse, recoverable errors / first-use success, and protocol-accurate tutorials. Read `docs/api-studio/PM_SUPPORT_MATRIX.md` before scripting/compatibility work.
-3. Do not chase Postman feature-count parity. Competitor review #2026-11-30 favors a clear no-account personal workflow, accurate boundaries, reusable requests, conflict-safe OpenAPI refresh and task evidence; defer GraphQL/gRPC/realtime/team sync until demand and architecture are proven.
-4. Keep one shared code WIP. DigImg Tier A remains gated by owner-side Windows Runner security audit A–D. Forge Notes editorial support; StreamPlay/IP Locator selective maintenance; ImageForge/Draw and DigTTSReader HOLD; Fangdai MAINTAIN ONLY; Geek Typing FROZEN.
+### Current next product slice
+- API Studio P2 roadmap [Issue #303](https://github.com/yqh-core/dev-tools/issues/303) remains open. Current bounded improvement: [PR #355](https://github.com/yqh-core/dev-tools/pull/355) expands Guide 03 into a tested scripts/assertions tutorial with actual supported examples, run order, scope and limitations. It is still awaiting exact-head CI/Verify/Preview; do not claim merged or production.
+- Read `docs/api-studio/PM_SUPPORT_MATRIX.md` before any compatibility claim. Don't chase Postman feature-count parity; keep the browser-native personal workflow accurate and safe.
+- Preserve one shared code WIP. DigImg Tier A remains gated by owner-side Windows Runner security audit A–D; Forge Notes editorial support; StreamPlay/IP Locator selective; ImageForge/Draw/DigTTSReader HOLD; Fangdai MAINTAIN ONLY; Geek Typing FROZEN.
 
-### Portfolio, governance and measurement
-- All ten product surfaces use the same research, accessibility, content and release method, while keeping their own audience, information architecture, density and brand expression.
-- **Visual direction:** bot.abacus.ai is an approved reference for contemporary color/typography coordination, calm surfaces, restrained violet/blue/teal accents and high-contrast readable type. It is a quality reference—not a requirement to copy exact brand colors or force one CSS skin/layout on every product.
-- Main retains the task-first homepage and five task groups (API, JSON, JWT, Conversion, Network), API Studio flagship, API Debugger one-request path, search and complete `/tools` catalogue. Broad homepage redesign stays closed; only implement reproduced task/discovery defects.
-- Low-sample GSC/GA4/AdSense remains monitor-only. Technical crawl/build/browser/Production checks are release QA, not traffic or revenue evidence.
-- Issue #221 remains owner/account gated; no Main Relay mode, Worker binding, secret, WAF, spend or capacity changes. Issue #219 remains a naming-risk review; CNIPA UNKNOWN, no legal-clearance claim.
-- Only Product Execution and Weekday UX QA were observed enabled. Last outputs were a generic Product Execution failure/no deliverable and partial Weekday review of old Main ETA #250; Weekly SEO Growth Review absent/UNKNOWN.
-- PR #27 in the strategy repo remains blocked by evidence-governance gate findings; do not bypass the C01 confirmed baseline-test defect or UNKNOWN rulings.
+### Portfolio and governance
+- Ten products share research, accessibility, content and release methods, while retaining their own information architecture, typography, density and brand expression.
+- The user's preferred visual reference is bot.abacus.ai: contemporary color/font coordination, calm surfaces, restrained violet/blue/teal accents and readable contrast. Use this as direction, not a literal copy or universal CSS skin.
+- Main remains task-first: API, JSON, JWT, Conversion and Network groups; API Studio flagship; API Debugger one-request path; search and full `/tools` catalogue. Broad homepage redesign remains closed.
+- Low-sample GSC/GA4/AdSense remains monitor-only; technical checks are release QA, not traffic/revenue evidence.
+- Issue #221 remains owner/account-gated; no Main Relay mode, Worker binding, secret, WAF, spend or capacity changes. Issue #219 remains naming-risk review; CNIPA UNKNOWN and no legal-clearance claim.
+- Strategy repo PR #27 remains blocked by confirmed C01 baseline assertion gap and UNKNOWN candidate rulings; do not bypass or weaken the governance gate.
+- Only Product Execution and Weekday UX QA were observed enabled. Last outputs were generic failure/no deliverable and partial Main ETA #250 review; Weekly SEO Growth Review absent/UNKNOWN.
 
+---
 ---
 ---
 ---
