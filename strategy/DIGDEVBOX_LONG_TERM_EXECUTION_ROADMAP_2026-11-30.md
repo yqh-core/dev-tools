@@ -1,3 +1,28 @@
+## AUTHORITATIVE CONTINUATION — 2026-11-30 11:10 UTC
+
+### Release reconciliation
+- Main is at 2f9ae335da313cb56ef29d07105c8aaf0523b471; PR #350 (Main consent responsive/keyboard acceptance) merged and exact CI/Verify passed. Main post-deploy technical smoke #46394553687 passed. The earlier exact Main Production visual/route proof is #46389184783 on 2793762.
+- API Studio PR #347 Copy body/headers merged as 117eb; exact feature Verify 35/35. Its latest change-classified Production smoke at #46394553672 skipped the Production job; that is not Production proof.
+- API Studio PR #351 currently open at 81c67391a70dbd17f84812f977f6c9cb4ebfddda. It improves the 44px environment Manage action, focus/ARIA linkage and mobile environment-bar layout. The earlier screenshot showed control/count overlap; newest source adds a two-row mobile grid and bounding-box no-overlap assertions. CI #46406237760, Verify #46406237662 and API Studio Preview #141805150870 were running at this snapshot. Inspect new screenshots and wait for terminal exact-head success before merge.
+- Handoff/method PR #352 remains open at 3824740dbc36a3859fefc088b6344433c73c797f. It updates this roadmap, handoff, ten-product matrix, execution board and shared UX method. Exact checks for this latest docs commit must be green before merge.
+
+### Near-term sequence
+1. **Finish #351**: exact CI/Verify and Pages Preview success; screenshot review at 320/360/390/1440; no overlapping sibling controls, no horizontal page overflow, 44px Manage target and visible focus. Merge only the exact accepted head.
+2. **Prove API Studio Production**: after the product-source merge, verify deploy SHA, Pages project apistudio, custom host apistudio.digdevbox.com, public routes, /app/, console/page errors and Relay basics. Record an actual successful Production job; Preview is not Production.
+3. **Finish #340 API Studio audit**: inspect appearance/theme settings, Environment manager entry points and standalone privacy guide/discoverability. Keep its separate origin-scoped storage / Relay boundary clear. Do not close #340 until its full acceptance is met.
+4. **Continue API Studio P2 under #303**: response/result comprehension, recoverable request states, first-use success and concise protocol-accurate documentation. One evidence-led feature slice at a time. Keep PM support boundaries and fail-closed unsupported APIs accurate.
+5. **Resume portfolio sequence** according to the ten-site matrix: Main task completion and featured flagship path; then selective/high-priority product improvements; Forge Notes supporting editorial; lower-investment products only for reproduced user problems or agreed priority. Preserve each site's visual identity.
+6. Keep #221's shared Relay capacity/real-IP/lease/rollback proof owner-gated; do not enable shared mode on Main or mutate account settings without a separate measured gate.
+
+### Automation and measurement
+- Exactly two enabled live automations were observed. Product Execution latest run 87c53430-1df0-8330-9bf2-bc2b93c7624c generic failed/no deliverable. Weekday UX QA latest completed run e7fcdae2-5814-8329-9901-01c6c9be6b2f only covered Main ETA Calculator #250 / PR #260. No Weekly SEO Growth Review found in live inventory.
+- GSC/GA4/AdSense low-sample reporting stays monitor-only until a meaningful observation window or incident exists. Technical crawls and deploy smoke remain release gates.
+
+### Reusable method update
+- strategy/DIGDEVBOX_PRODUCT_UX_CONTENT_METHOD.md now explicitly says that a page with no horizontal overflow can still have intersecting sibling controls; narrow-screen QA must assert adjacent bounding boxes and keep counts/status text visible. This rule was derived from the real API Studio 320/360/390 screenshot review, not a theoretical checklist item.
+
+---
+
 ## AUTHORITATIVE LIVE CONTINUATION — 2026-11-30
 
 - **Main:** `2793762` is the latest Main HEAD and exact Production smoke #46389184783 passed. Main CI #46388600527 and Verify #46388600452 passed; homepage H1, exact build marker, canonical, robots, sitemap, selected routes, six social cards and 390/1440 visual states passed.

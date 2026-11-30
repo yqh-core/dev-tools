@@ -1,3 +1,27 @@
+## Latest ten-product state — 2026-11-30 11:10 UTC
+
+| Product | Current evidence-backed state | Next scoped action |
+|---|---|---|
+| DigDevBox Main | 2f9ae335; PR #350 merged; Main CI/Verify and post-deploy technical smoke passed; prior exact Production homepage/routes proof #46389184783 | Maintain task-first hero and five categories; focus next changes on useful tools, first-use flow and clean copy |
+| API Studio (tenth product) | apistudio.digdevbox.com; #347 Copy body/headers merged; #351 open at 81c6739; mobile overlap correction + no-overlap geometry test are in latest branch head; CI/Verify/Preview running | Review new screenshots; merge after exact checks; then verify real independent custom-host Production smoke |
+| Forge Notes | Editorial support | Publish original, tested task-completing guides; technical terminology and source accuracy |
+| DigImg | Tier A, owner-gated | Windows Runner security audit A–D; no bypass or runner changes |
+| StreamPlay | Selective maintenance | Fix only reproduced playback, device, or reliability issues |
+| IP Locator | Selective maintenance | Fix only reproduced issues; preserve precision/provenance clarity |
+| ImageForge / Draw | HOLD | Critical security/availability fixes only unless priority reset |
+| DigTTSReader | HOLD | Critical reliability fixes only unless priority reset |
+| Fangdai | MAINTAIN ONLY | Preserve local mortgage assumptions and terminology |
+| Geek Typing | FROZEN | Critical security/availability/compatibility only |
+
+### Shared portfolio rules
+- Ten products share the research, content, accessibility and release method, **not a single brand skin**.
+- Main homepage remains task-led, with API Studio as the main featured API flagship, API Debugger as quick one-request path and the full /tools catalogue intact. JSON Workspace, JWT Parser, Percentage Calculator and HTTP Status Checker lead their respective categories when featured; no duplicate Popular grid or invented ranking.
+- API Studio keeps its independent identity: light neutral / violet marketing site and dark-capable dense workbench. Current homepage task message, one primary action and product-preview visual pass desktop and 390px first-fold review.
+- Professional tool copy should identify task, input format/unit, primary action, result and limits; tutorials use actual UI labels, realistic examples, troubleshooting and honest privacy/security boundaries.
+- Low-sample GSC/GA4/AdSense is monitor-only. Technical crawl, route, build, browser and Production smoke are quality gates, not growth outcomes.
+
+---
+
 ## Latest ten-product state — 2026-11-30
 
 | Product | Evidence-backed state | Next scoped action |

@@ -1,3 +1,35 @@
+## AUTHORITATIVE LIVE STATE — 2026-11-30 11:10 UTC
+
+| Workstream | Current state | Next proof/action |
+|---|---|---|
+| DigDevBox Main | main HEAD 2f9ae335; #350 merged; exact Main CI #46394082361 + Verify #46394082261 passed; post-deploy technical smoke #46394553687 passed | Preserve task-first homepage, no broad redesign; continue focused tools/content improvements |
+| API Studio Copy actions | #347 merged 117eb; 35/35 Chromium Verify + CI passed | Included in current independent product source; Production proof must be exact and not a skipped smoke |
+| API Studio Environment Manage | #351 open, exact head 81c67391a70dbd17f84812f977f6c9cb4ebfddda; CI #46406237760 / Verify #46406237662 / Pages Preview #141805150870 running | Inspect fresh 320/360/390/1440 screenshots; assert no sibling overlap and no child outside parent; merge after exact checks |
+| API Studio Production | Prior baseline #46394553672 had production-smoke skipped by change classifier; not proof of #347/#351 | After #351 merge, verify exact API Studio Pages deploy and real apistudio.digdevbox.com smoke |
+| Main consent settings | #350 merged; existing non-blocking, equal-choice consent implementation preserved | Maintain semantics; treat presentation follow-up as scoped |
+| Portfolio UX #340 | OPEN; Main viewport/keyboard acceptance covered by #350; API Studio env entry is in #351 | Audit remaining API Studio appearance and standalone privacy-boundary entry points; then assess remaining sites |
+| Handoff/method #352 | OPEN docs PR, branch head 3824740dbc36a3859fefc088b6344433c73c797f; includes refreshed UX method and no-overlap rule | Wait for exact doc CI/Verify/Preview, then merge |
+| Relay safety #221 | Owner-gated, Main remains local mode | Do not modify binding, secrets, WAF, billing or capacity without separate evidence/decision |
+| Naming #219 | Not cleared; CNIPA UNKNOWN | No legal-availability claim; counsel/register review remains separate |
+
+### Current production proof boundaries
+- Main H1/route/metadata/social-card Production evidence: run #46389184783 on deployable SHA 2793762. #350 is a test-only follow-up on top of that source.
+- API Studio PR #347 passed feature CI/Verify (35/35), but the latest smoke run #46394553672 skipped its Production job because its trigger did not touch API Studio source. Do not label it Production-verified.
+- PR #351's previous preview screenshot artifact #15365499776 exposed the mobile environment-row collision; latest branch has corrected CSS and explicit bounding-box checks. Only the new exact SHA can be accepted after re-running and inspecting the fresh artifact.
+
+### Portfolio priorities
+- Main: five task categories, API Studio primary flagship, API Debugger one-request path, full tools catalogue; featured tools should be demonstrable and stable.
+- API Studio: independent tenth product under apistudio.digdevbox.com; focus on request/result comprehension, first-use recovery, environment/auth, history/import/export, clear guides and transparent local/Relay boundaries.
+- DigImg: Tier A, but owner-side Windows Runner security audit A–D gate is mandatory; do not bypass.
+- StreamPlay/IP Locator: selective reproduced-problem fixes. Forge Notes: original tested task-completing guides. ImageForge/Draw/DigTTSReader: HOLD. Fangdai: MAINTAIN ONLY. Geek Typing: FROZEN.
+- Preserve distinct art direction for all ten experiences. Share method and acceptance criteria, not one shared visual skin.
+
+### Automation and measurement
+- Product Execution enabled, last run generic failure/no deliverable. Weekday UX QA enabled, latest successful result only covered Main ETA Calculator #250. Weekly SEO Growth Review absent from live inventory/UNKNOWN.
+- GSC/GA4/AdSense low-sample data: monitor-only. Technical crawl is release QA, not growth or revenue evidence.
+
+---
+
 ## AUTHORITATIVE LIVE STATE — 2026-11-30 (supersedes earlier state rows)
 
 | Workstream | Current state | Next proof/action |
