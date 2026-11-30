@@ -473,24 +473,91 @@ test('Authorization editor keeps credentials local until Send and preserves manu
   expect(relayCalls).toBe(2);
 });
 
-test('failed sends enter request history without raw relay error text', async ({ page }) => {
+test('relay HTTP failures expose origin/status without storing raw relay errors', async ({ page }) => {
   await page.goto('/app/');
   await page.getByTestId('create-first-request').click();
   await page.getByTestId('editor-url').fill('https://api.example.test/fails');
+  let relayAttempts = 0;
   await page.route('**/api/apiproxy', async (route) => {
+    relayAttempts += 1;
     await route.fulfill({
       status: 503,
+      statusText: 'Service Unavailable',
       contentType: 'application/json',
       body: JSON.stringify({ error: 'private-relay-debug-detail' }),
     });
   });
   await page.getByTestId('send-request').click();
   await expect(page.getByTestId('single-send-error')).toBeVisible();
+  await expect(page.getByTestId('single-send-error-context')).toHaveText('API relay · HTTP 503 Service Unavailable');
+  await expect(page.getByTestId('retry-send')).toBeVisible();
+  expect(relayAttempts).toBe(1);
   await expect(page.getByTestId('request-history-entry')).toHaveCount(1);
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('api-studio:request-history') || 'null'));
   expect(stored.entries[0].status).toBeNull();
   expect(JSON.stringify(stored)).not.toContain('private-relay-debug-detail');
+  expect(JSON.stringify(stored)).not.toContain('Service Unavailable');
   expect(stored.entries[0]).not.toHaveProperty('error');
+});
+
+test('non-retryable relay HTTP errors show status without offering Retry', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/app/');
+  await page.getByTestId('create-first-request').click();
+  await page.getByTestId('editor-url').fill('https://api.example.test/too-large');
+  await page.route('**/api/apiproxy', async (route) => {
+    await route.fulfill({
+      status: 413,
+      statusText: 'Payload Too Large',
+      contentType: 'application/json',
+      body: JSON.stringify({ error: 'Request body exceeds the relay limit.' }),
+    });
+  });
+  await page.getByTestId('send-request').click();
+  await expect(page.getByTestId('single-send-error-context')).toHaveText('API relay · HTTP 413 Payload Too Large');
+  await expect(page.getByTestId('retry-send')).toHaveCount(0);
+  const dimensions = await page.evaluate(() => ({
+    documentWidth: document.documentElement.scrollWidth,
+    viewportWidth: document.documentElement.clientWidth,
+  }));
+  expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+});
+
+test('relay network failures show no HTTP status and retry only after explicit activation', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/app/');
+  await page.getByTestId('create-first-request').click();
+  await page.getByTestId('editor-url').fill('https://api.example.test/recover');
+  let relayAttempts = 0;
+  await page.route('**/api/apiproxy', async (route) => {
+    relayAttempts += 1;
+    if (relayAttempts === 1) {
+      await route.abort('failed');
+      return;
+    }
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        url: 'https://api.example.test/recover',
+        status: 200,
+        statusText: 'OK',
+        headers: {},
+        body: '{"ok":true}',
+        elapsedMs: 12,
+        followed: true,
+      }),
+    });
+  });
+  await page.getByTestId('send-request').click();
+  await expect(page.getByTestId('single-send-error-context')).toHaveText('API relay connection · no HTTP response');
+  const retry = page.getByTestId('retry-send');
+  await expect(retry).toBeVisible();
+  expect(relayAttempts).toBe(1);
+  await retry.click();
+  await expect(page.getByTestId('single-response')).toContainText('200 OK');
+  await expect(page.getByTestId('single-send-error-context')).toHaveCount(0);
+  expect(relayAttempts).toBe(2);
 });
 
 test('request history remains usable on a 390px workspace without horizontal overflow', async ({ page }) => {
@@ -1299,6 +1366,8 @@ test('completes the first-request journey from a clean /app origin on desktop an
     await send.click();
 
     await expect(page.getByTestId('single-response')).toContainText('503 Service Unavailable');
+    // An upstream HTTP status is a response, not a relay transport error.
+    await expect(page.getByTestId('single-send-error-context')).toHaveCount(0);
     const initialBodySearch = page.getByRole('searchbox', { name: 'Find in body' });
     await initialBodySearch.fill('TEMPORARY');
     await expect(page.getByTestId('response-body-search-count')).toContainText('1 / 3 lines');
