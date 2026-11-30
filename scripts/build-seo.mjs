@@ -1103,16 +1103,12 @@ try {
   // 不是可索引的落地页（清单见 src/seo/routes.ts 的 APP_ROUTES）。
   for (const route of APP_ROUTES) {
     const canonical = canonicalUrl(route.path);
-    const alternates = buildAlternateLinks(canonical)
-      .map(a => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`)
-      .join('\n');
     const ogLocales = ogLocaleTags()
       .map(t => `<meta property="${t.property}" content="${t.content}" />`)
       .join('\n');
     const appHead = [
       `<title>${route.title}</title>`,
-      `<link rel="canonical" href="${canonical}" />`,
-      alternates,
+      `<meta name="robots" content="${route.robots}" />`,
       `<meta name="description" content="${route.description}" />`,
       `<meta itemprop="name" content="${route.title}" />`,
       `<meta itemprop="description" content="${route.description}" />`,
@@ -1133,13 +1129,15 @@ try {
       `<!-- page-seo:start -->\n${appHead}\n      <!-- page-seo:end -->`,
     );
 
-    // 自检：title 只能一条、canonical 必须自指、description 必须存在、#app 必须是空壳。
-    // 「#app 非空」这条最关键：一旦模板变更把别的内容灌进去，用户会先看到错的那页。
+    // App shells remain directly reachable, but must not be indexed or canonicalized as landing pages.
     const problems = [];
-    if ((out.match(/<title[\s>]/gi) ?? []).length !== 1) { problems.push('title 数量异常'); }
-    if (!out.includes(`rel="canonical" href="${canonical}"`)) { problems.push('canonical 未自指'); }
+    if ((out.match(/<title[\\s>]/gi) ?? []).length !== 1) { problems.push('title 数量异常'); }
+    if (!out.includes(`<meta name="robots" content="${route.robots}" />`)) { problems.push('robots noindex,follow 缺失'); }
+    if (/rel=["']canonical["']/i.test(out)) { problems.push('应用空壳不应输出 canonical'); }
+    if (/hreflang=/i.test(out)) { problems.push('应用空壳不应输出 hreflang'); }
     if (!/<meta[^>]+name=["']description["']/i.test(out)) { problems.push('description 缺失'); }
     if (!out.includes('<div id="app"></div>')) { problems.push('#app 不是空壳（会闪别的页面内容）'); }
+    if (sitemapEntries.some(entry => entry.loc === canonical)) { problems.push('应用路由不应进入 sitemap'); }
     if (problems.length > 0) {
       throw new Error(`[build-seo] ${route.path} 应用空壳自检未通过: ${problems.join(', ')}`);
     }
@@ -1149,7 +1147,7 @@ try {
       await mkdir(dirname(file), { recursive: true });
       await writeFile(file, out, 'utf8');
     }
-    console.log(`[app-shell] ${route.path.padEnd(42)} 空壳已产出（正文由客户端渲染）canonical=${canonical}`);
+    console.log(`[app-shell] ${route.path.padEnd(42)} 空壳已产出（正文由客户端渲染）robots=${route.robots}; sitemap=excluded`);
   }
 
   console.log(
