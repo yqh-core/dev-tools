@@ -1,3 +1,29 @@
+## AUTHORITATIVE CONTINUATION — 2026-11-30 (live reconciliation after Main `97fa9bb`)
+
+| Workstream | Live state | Required next proof |
+|---|---|---|
+| Main `main` | HEAD `97fa9bba205385d7d0fd90cc1b0d0786106df5b6`; homepage H1 source updated | Exact Coderkit deployment marker + H1 + post-deploy visual/smoke; Issue #338 remains open |
+| Main Production baseline | Latest fully recorded product-code verification `8ac81527a9de87f6de8d5e4c87ce3604445019c8` | Do not promote the newer source SHA to Production-verified until rerun passes |
+| PR #346 | OPEN; head `7a97b533839b8bfc34345a5c0b308c57bc152fcb` | Exact CI/Verify; shared classifier, valid saved locale and true 10s polling; then exact Main smoke |
+| PR #342 | OPEN; head `1016fd37c860e5ddb63af5e70a307902978a33de`; latest Coderkit Preview check failed | Diagnose preview build, rerun exact Preview; keep app-shell noindex/sitemap contract |
+| API Studio PR #347 | OPEN; head `d6ae834912f125fe0128812429a9b4af63852bcc` | Exact Verify [#46384972933] and CI [#46384972936] were in progress at handoff; inspect screenshots/tests; merge only green |
+| API Studio Production | Last recorded exact custom-host smoke #46350825292, 4/4, before PR #347 | After merge: exact API Studio Pages deployment + custom-host smoke at exact merge SHA |
+| Ten-product UX method | #325 active; shared method and matrix exist | Continue one site/product task at a time; preserve individual art direction and investment holds |
+
+### Current sequence (supersedes historical next-priority rows below)
+1. Complete API Studio PR #347 verification and delivery.
+2. Complete Main release/locale/classifier PR #346 and rerun exact Production smoke; resolve #338 only with the build marker and H1 proven.
+3. Repair PR #342 Preview build failure and only then decide merge.
+4. Continue Issue #340 consent/settings usability on Main and standalone API Studio; keep privacy choices non-blocking and accessible.
+5. Continue #325 ten-product UX/content program using the method and matrix; do not reopen broad Main homepage redesign or breach HOLD/FROZEN gates.
+
+### Current factual blockers and automation state
+- Issue #345 traced the failed post-deploy smoke: 90 polls completed in ~37 seconds because the 10-second sleep was removed; the message claimed 15 minutes but did not wait 15 minutes. PR #346 adds an injected-sleep contract.
+- Issue #338 remains open: the new Main H1 is in source, but earlier live screenshot and smoke markers were inconsistent. A green build or H1 alone is insufficient; require the exact deployed build marker and actual rendered H1.
+- Two live automations only: Product Execution latest run `87c53430-1df0-8330-9bf2-bc2b93c7624c` generic failure/no deliverable; Weekday UX QA latest run `e7fcdae2-5814-8329-9901-01c6c9be6b2f` only reviewed Main ETA #250. Weekly SEO Growth Review absent from the live inventory.
+- Low-sample GSC/GA4/AdSense monitor-only; technical crawl remains a release gate, not a growth claim.
+
+---
 ## AUTHORITATIVE CONTINUATION — 2026-11-30 (after UX method PR #326)
 
 **Main repository HEAD:** `7c03653556d1d4c4a036256b9eb4ea90ad192709` (CI-only detector follow-up). **Production product-code SHA:** `8ac81527a9de87f6de8d5e4c87ce3604445019c8`.

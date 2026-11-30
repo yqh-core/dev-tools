@@ -1,3 +1,29 @@
+## AUTHORITATIVE CONTINUATION — 2026-11-30 (current Main and API Studio work)
+
+**Main source HEAD:** `97fa9bba205385d7d0fd90cc1b0d0786106df5b6`. **Last fully recorded Main Production-verified product-code SHA:** `8ac81527a9de87f6de8d5e4c87ce3604445019c8`; newer source is not Production-verified until exact release marker + H1 + browser smoke pass.
+
+### Immediate delivery sequence
+- **API Studio PR #347** (`feat/api-studio-response-copy-20261130-b7d4`, head `d6ae834912f125fe0128812429a9b4af63852bcc`): Copy body and Copy headers actions, full source body despite active search, complete JSON headers, graceful clipboard error, responsive touch/keyboard coverage; exact Verify #46384972933 and CI #46384972936 in progress at handoff. No merge/Production claim yet.
+- **Main PR #346** (`fix/release-and-classifier-regressions-20261130`, head `7a97b533839b8bfc34345a5c0b308c57bc152fcb`): fixes site build-vs-control classification, saved locale restore and true exact-check polling delay (Issues #343–#345). Exact checks and post-deploy Main smoke required.
+- **Main PR #342** (head `1016fd37c860e5ddb63af5e70a307902978a33de`): app-shell `noindex,follow` and internal redirect hop fix; most recent Cloudflare Coderkit Preview check failed. Diagnose before merge.
+- **Main homepage:** Issue #332 copy task closed and the new task-first H1 exists in source, but Issue #338 stays open pending exact Production build SHA + visible H1 + responsive post-deploy evidence. Earlier run #46370989831 timed out after 90 polls in ~37 seconds; PR #346 restores polling delay.
+- **API Studio next design task:** Issue #331 mobile empty-state clipping closed. Issue #340 privacy/consent/settings presentation remains a non-blocking UX task. Keep it after current release work.
+
+### API Studio product quality
+Current capabilities already include first-request local sample, method/URL/body/header/auth editor, environment variables, request history with credential redaction, collection tree keyboard/ARIA navigation, response status/elapsed/full-body size, response-body search, assertions and Relay-versus-upstream error distinction. PR #347 addresses the next high-frequency reuse gap without changing Relay, auth, storage or history.
+
+Keep API Studio an independent product/workbench. Learn from Postman and Hoppscotch result inspection/reuse, JetBrains contextual workbench actions and GitHub Primer keyboard/focus/reflow. Do not pursue breadth parity with Postman or cloud collaboration before a secure server-side identity/storage/retention/cost model. Shared Relay remains blocked by Issue #221 owner-side operating-envelope evidence.
+
+### Automation and measurement
+Live automation inventory at this reconciliation: Product Execution and Weekday Product UX QA only, both enabled in America/Chicago. Product Execution latest run `87c53430-1df0-8330-9bf2-bc2b93c7624c` failed generically/no deliverable. Weekday UX QA latest run `e7fcdae2-5814-8329-9901-01c6c9be6b2f` covered ETA Calculator #250 only. Weekly SEO Growth Review absent; do not recreate or infer it ran. GSC/GA4/AdSense low-sample is monitor-only; technical crawls remain engineering release gates.
+
+### Long-term sequence after these releases
+1. Finish current release proofs; avoid parallel Main product code changes.
+2. Complete #340 consent/settings presentation on Main + API Studio, preserving non-blocking task flow, equal Accept/Reject clarity, saved preference state, keyboard/focus and mobile fit.
+3. Use the ten-product matrix for the next evidence-backed site task. Preserve DigImg owner-side Windows Runner gate; ImageForge/Draw and DigTTSReader HOLD; Fangdai MAINTAIN ONLY; Geek Typing FROZEN; StreamPlay/IP Locator selective; Forge Notes original and tested editorial support.
+4. Keep the Main homepage structure: five task groups, API Studio flagship, API Debugger quick one-request path and complete `/tools` catalogue. No duplicate Popular grid and no broad redesign reopening.
+
+---
 ## Continuation — 2026-11-30 after UX method merge
 
 - Main repository HEAD: `7c03653556d1d4c4a036256b9eb4ea90ad192709` (CI-only detector allowlist follow-up); production product-code SHA `8ac81527a9de87f6de8d5e4c87ce3604445019c8`.

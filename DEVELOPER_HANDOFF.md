@@ -1,3 +1,43 @@
+## AUTHORITATIVE CONTINUATION — 2026-11-30 (response-copy WIP and release-state reconciliation)
+
+**Main branch HEAD at this handoff:** `97fa9bba205385d7d0fd90cc1b0d0786106df5b6`.
+**Last fully recorded Main Production-verified product-code baseline:** `8ac81527a9de87f6de8d5e4c87ce3604445019c8`. Do not treat `97fa9bb` as Production-verified until the exact Pages build marker, visible hero H1 and post-deploy browser smoke pass.
+**API Studio latest recorded custom-host Production smoke before this WIP:** run [#46350825292](https://github.com/yqh-core/dev-tools/actions/runs/46350825292), 4/4 on `https://apistudio.digdevbox.com`; the new response-copy PR has not yet passed CI/Verify or Production smoke.
+
+### Active GitHub work — reconciled against live refs
+- **PR #347 — API Studio response copy:** open, branch `feat/api-studio-response-copy-20261130-b7d4`, exact head `d6ae834912f125fe0128812429a9b4af63852bcc`, based on Main `97fa9bb`. Adds contextual Copy body / Copy headers. Body copy uses the complete formatted response source, independent of active body-search filtering; headers copy the full JSON map. Clipboard success/failure uses the existing banner. Two Playwright tests cover complete data, zero additional `/api/apiproxy` calls, clipboard denial, 320/390/1440px reflow, 44px controls and keyboard activation. Exact Verify run [#46384972933](https://github.com/yqh-core/dev-tools/actions/runs/46384972933) and CI run [#46384972936](https://github.com/yqh-core/dev-tools/actions/runs/46384972936) were **in progress at handoff**. No merge or Production result is claimed.
+- **PR #346 — release classifier, locale restoration and exact deployment polling:** open, branch `fix/release-and-classifier-regressions-20261130`, head `7a97b533839b8bfc34345a5c0b308c57bc152fcb`, base `97fa9bb`. It addresses Issues #343/#344/#345: classify actual site-output inputs separately for Main and standalone API Studio; restore valid saved `en`/`zh` preference; reinstate the 10-second exact Pages polling delay with a deterministic injected-sleep test. Merge only after exact-head CI/Verify and appropriate release checks.
+- **PR #342 — app-shell index disposition and redirect-hop cleanup:** open, head `1016fd37c860e5ddb63af5e70a307902978a33de`. Its latest recorded Cloudflare Pages Coderkit check reported Build failed. Diagnose and rerun Preview; do not merge based only on code review or another PR's green checks.
+- Main homepage task-first H1 (`Tools for real developer tasks.` / `面向真实开发任务的工具。`) is in the `97fa9bb` source line and Issue #332 is closed, but Issue #338 remains open because exact production delivery proof was inconsistent. Post-deploy run [#46370989831](https://github.com/yqh-core/dev-tools/actions/runs/46370989831) failed after polling 90 times in about 37 seconds; the live H1 was correct while the exact build-SHA marker had not appeared. The exact Pages check completed after that smoke timed out. PR #346 repairs the polling interval; rerun the smoke and close #338 only when exact marker + actual H1 + browser evidence agree.
+- API Studio Issue #331 (Collection empty-state mobile clipping) and Main Issue #332 are closed. Issue #340 (consent/settings presentation) remains open and non-blocking. Keep security issues #195/#259 evidence-led: no broad CSP/CORS or Cloudflare header changes until source and real consumers are mapped.
+
+### API Studio source-of-truth and product direction
+- API Studio is the independent tenth product at `https://apistudio.digdevbox.com`; its response viewer already has status, timing, full-body size, searchable formatted body, response headers, assertions and retry/error-origin distinction.
+- PR #347 is a focused task-quality improvement. Do not broaden it into protocol expansion, response persistence, analytics, auth changes, request-history schema changes or automatic retry.
+- Keep its workbench professional and task-first: docked/collapsible collection tree, visible request labels, clear method/URL/body hierarchy, contextual result actions, distinct status/latency/size metadata, helpful empty/error/success states, useful keyboard focus and 44px mobile actions. Light neutral/violet marketing surface; dark-capable workbench; no generic portfolio-wide skin.
+- Keep API Studio's commercial work owner-gated: Issue #221 remains a no-go for shared Main Relay, billing/WAF/secrets or wider Relay activation absent account capacity, spend, cross-path and rollback evidence.
+
+### Homepage, ten-product portfolio and release order
+1. Finish PR #347 exact-head CI/Verify, inspect the response-copy screenshots and test results, then merge only when the checks are terminal-success. After merge, confirm the exact `Cloudflare Pages: apistudio` deployment and custom-host Production smoke; record the exact merge SHA and do not equate Preview with Production.
+2. Finish PR #346 and rerun Main exact-SHA post-deploy smoke. Verify `digdevbox-build-sha`, the English/Chinese rendered H1, saved locale after reload, 320/390/1440 responsive behavior and exact `Cloudflare Pages: coderkit` check. Resolve Issue #338 only from that evidence.
+3. Diagnose PR #342's Cloudflare Preview build failure separately; preserve `/api-studio/` application-shell `noindex,follow`, sitemap exclusion and avoid adding canonical/hreflang to the client-rendered app shell.
+4. Continue Issue #340 for consent/settings presentation as the next Main/standalone settings UX audit after the current release work; keep the consent surface non-blocking, Accept/Reject equally clear, keyboard/focus and persistence covered.
+5. Continue the ten-product sequence from `DIGDEVBOX_TEN_SITE_IMPROVEMENT_MATRIX_2026-11-30.md`. The shared method does not imply a shared theme. DigImg stays blocked by its owner-side Windows Runner gate; ImageForge/Draw and DigTTSReader HOLD; Fangdai MAINTAIN ONLY; Geek Typing FROZEN; StreamPlay/IP Locator selective; Forge Notes original, tested editorial support.
+
+### Automation and analytics audit — actual live inventory
+- Exactly two enabled automations were returned by live `peek`: Product Execution (`6b07931a698c8191a5a948c912d627ba`) and Weekday Product UX QA (`6b07931b2678819186ee54e818945c69`); both retain America/Chicago and existing schedules.
+- Product Execution latest recorded run `87c53430-1df0-8330-9bf2-bc2b93c7624c` failed generically with `There was a problem with your scheduled task.` and produced no product result. Treat as failed/no deliverable, not a completed execution.
+- Weekday UX QA latest completed run `e7fcdae2-5814-8329-9901-01c6c9be6b2f` covered Main ETA Calculator Issue #250 only; it is not evidence that API Studio or all ten sites were reviewed.
+- Weekly SEO Growth Review was absent from the current live automation inventory. Its existence/state is unknown; do not recreate it or claim a run. GitHub technical crawl is a release gate, not an SEO growth report.
+- Low-sample GSC/GA4/AdSense remains monitor-only. Reopen only after a meaningful data window or a material indexing/ad-serving incident. Continue technical route, canonical, sitemap, privacy and post-deploy smoke checks as engineering release gates.
+
+### Handoff rules
+- This block supersedes older status snapshots below. Before every new code change, read this block, the execution control board, current open PRs and the latest exact workflow refs. Update this block after each meaningful merge or release.
+- Record facts by evidence class: source-verified, exact-head CI-verified, Preview-verified, Production-verified, externally UNKNOWN and owner decision pending.
+- One Main product-code WIP at a time; API Studio can run a separate bounded WIP when it does not overlap the Main work. No security, runner, spend, secrets, production config or deployment-gate bypass.
+- Main homepage broad redesign is not reopened. Preserve the five existing task groups (API, JSON, JWT, Conversion, Network), API Studio as the API flagship, API Debugger as the quick one-request path and the full `/tools` catalogue. Promote a small set of tools only when the task is mature, reliably useful and demonstrable.
+
+---
 ## CURRENT CONTINUATION OVERRIDE — 2026-11-30 (after portfolio UX method merge)
 
 **Main repository HEAD:** `7c03653556d1d4c4a036256b9eb4ea90ad192709` (CI-only detector allowlist follow-up).
