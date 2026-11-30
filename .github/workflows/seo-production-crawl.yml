@@ -29,10 +29,11 @@ jobs:
       should_run: ${{ steps.classify.outputs.should_run }}
       wait_for_deploy: ${{ steps.classify.outputs.wait_for_deploy }}
     steps:
-      - name: Checkout the exact source commit for shared change classification
+      - name: Checkout the exact successful Main source commit for shared change classification
         uses: actions/checkout@v4
+        if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') }}
         with:
-          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_sha || github.sha }}
 
       - name: Read changed paths from the exact Verify commit
         id: files
