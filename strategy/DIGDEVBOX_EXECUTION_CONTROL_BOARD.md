@@ -1,5 +1,34 @@
 # DigDevBox execution control board
 
+## Current execution snapshot — 2026-11-30 post API Studio privacy merge
+
+**Main SHA:** `67e5f1f6321dba8028b603005ec4d63b13f12f84`  
+**Feature:** [API Studio request-history JSON redaction PR #307](https://github.com/yqh-core/dev-tools/pull/307) — MERGED. [Issue #306](https://github.com/yqh-core/dev-tools/issues/306) CLOSED.  
+**Dated implementation and visual review:** [2026-11-30 API Studio request-history privacy delivery](../ops/engineering-sessions/2026-11-30-api-studio-request-history-privacy-delivery.md).
+
+### Exact evidence
+- Feature head `d71c8689e342976c55466f1a95def1f192fbdb62`: generic CI [#46288434705](https://github.com/yqh-core/dev-tools/actions/runs/46288434705) SUCCESS — 130 test files / 1,496 unit tests and 188 Chromium E2E; lint, Relay/DO lint and bundle, typecheck and build passed.
+- Dedicated API Studio Verify/Build [#46288434714](https://github.com/yqh-core/dev-tools/actions/runs/46288434714) SUCCESS — 58 output-contract checks, standalone build and 28 Chromium E2E; 47 visual screenshots reviewed at desktop, mobile and narrow workbench sizes.
+- Both CoderKit and API Studio feature-head Cloudflare Preview checks succeeded.
+- Merge-SHA Verify/Build [#46289266633](https://github.com/yqh-core/dev-tools/actions/runs/46289266633) SUCCESS — 19/19 steps.
+- Merge-SHA general CI [#46289266596](https://github.com/yqh-core/dev-tools/actions/runs/46289266596): **SUCCESS, 27/27 steps**; merge-SHA Verify/Build [#46289266633](https://github.com/yqh-core/dev-tools/actions/runs/46289266633): **SUCCESS, 19/19 steps**.
+- Main post-deploy production checks for #312 are now terminal-success: Smoke [#46331466276](https://github.com/yqh-core/dev-tools/actions/runs/46331466276) production-smoke 5/5 and homepage visual 12/12; SEO Production Crawl [#46331115642](https://github.com/yqh-core/dev-tools/actions/runs/46331115642) all nine crawls plus quality gate 6/6. Old runs #46328613386/#46328613589 failed before route assertions on stale check-name matching and are superseded.
+
+### Latest follow-up PRs (2026-11-30)
+
+- [PR #309](https://github.com/yqh-core/dev-tools/pull/309): Main sidebar brand header SVG uses the tested violet semantic palette; **MERGED** at `bf7a17ad3381fac2db8d94cf552bc8a23acfd16a`. CI #46290255294 SUCCESS (27/27), Verify #46290255298 SUCCESS (19/19), both project Pages Preview checks SUCCESS. Merge-SHA CI/Verify are in progress.
+- [PR #310](https://github.com/yqh-core/dev-tools/pull/310): execution control board, 90-day roadmap and live handoff synchronization; CI #46290483196 SUCCESS (27/27), Verify #46290483202 SUCCESS (19/19), Pages Preview checks SUCCESS. Ready to merge after the latest smoke diagnosis is reflected in its top handoff.
+- [PR #312](https://github.com/yqh-core/dev-tools/pull/312): **MERGED** at Main `820b7e6c`; exact-head CI #46330061176 SUCCESS (27/27), Verify #46330061182 SUCCESS (19/19). Fixes both Main production gates and the two stale Percentage Calculator markers.
+- [PR #313](https://github.com/yqh-core/dev-tools/pull/313) **MERGED** at `67e5f1f6321dba8028b603005ec4d63b13f12f84`; feature-head CI #46331331698 SUCCESS (27/27), Verify #46331331771 SUCCESS (19/19). Actual custom-host production smoke [#46332596012](https://github.com/yqh-core/dev-tools/actions/runs/46332596012) SUCCESS (15/15); 4 Playwright production tests passed, including seven public routes, robots/sitemap, privacy wording, workspace noindex, no auto-send and 1440/390/320px screenshots. Artifact #15338439181 reviewed; Issue #308 CLOSED.
+
+### Product and design decisions
+- Request-history redaction is snapshot-only. Outbound payload remains unchanged. The valid-JSON field-name heuristic is not comprehensive secret detection; localStorage remains unencrypted. See Guide 04 and the implementation log.
+- Main homepage screenshots were reviewed at 1440×900 desktop, 390×844 mobile, and 1440×900 dark mode. Preserve the current task-first hero, local sample, primary API Studio CTA, five task groups and full tool catalogue; no duplicate Popular grid or broad redesign.
+- Abacus Bot contributes a task → interface → work → result → next-action narrative pattern, not copied brand assets/colors. The existing Main and API Studio visual identities remain distinct. Video stays a second-stage deliverable after the real task and privacy boundary are stable.
+- API Studio remains the independent tenth product. Main `coderkit` Relay remains local mode; shared Relay gates stay tracked in #221.
+
+The following roadmap section and older snapshots remain the long-term sequencing record; the current evidence above supersedes only the corresponding statuses.
+
 ## 2026-11-30 long-term execution roadmap and featured-tool decision
 
 The current 90-day portfolio plan is [`strategy/DIGDEVBOX_LONG_TERM_EXECUTION_ROADMAP_2026-11-30.md`](DIGDEVBOX_LONG_TERM_EXECUTION_ROADMAP_2026-11-30.md); detailed API Studio execution is [Issue #303](https://github.com/yqh-core/dev-tools/issues/303), and scheduled-run evidence is [the 2026-11-30 automation audit](../ops/engineering-sessions/2026-11-30-long-term-roadmap-and-automation-audit.md).
