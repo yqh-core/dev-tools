@@ -104,7 +104,7 @@ test('observes the script-only Report-Only policy without blocking real tool flo
         // Exercise the actual TOML parser under the stricter Report-Only candidate.
         // The previous observation found an eval report from iarna-toml-esm;
         // this flow proves the conversion still returns usable output.
-        await page.getByTestId('input').fill('title = "Preview probe"\\n[service]\\nenabled = true');
+        await page.getByTestId('input').fill('title = "Preview probe"\n[service]\nenabled = true');
         await expect(page.getByTestId('area-content')).toContainText('"title": "Preview probe"');
         await expect(page.getByTestId('area-content')).toContainText('"enabled": true');
       }
