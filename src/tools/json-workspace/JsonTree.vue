@@ -270,6 +270,6956 @@ watch(searchQuery, async () => {
     // A deep result may be unmounted when search clears or has no matches.
     // Keep one visible treeitem as the roving keyboard entry point.
     selectedPath.value = '
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+    focusedPath.value = '
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+  }
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+    focusedPath.value = '
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+    focusedPath.value = '
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+  }
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+  }
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+    focusedPath.value = '
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+  }
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+    focusedPath.value = '
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+    focusedPath.value = '
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+  }
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+    focusedPath.value = '
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+    focusedPath.value = '
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+  }
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+  }
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+    focusedPath.value = '
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+  }
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+  }
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+    focusedPath.value = '
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+  }
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+    focusedPath.value = '
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+    focusedPath.value = '
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+  }
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+  }
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+    focusedPath.value = '
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+  }
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+    focusedPath.value = '
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+    focusedPath.value = '
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+  }
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+    focusedPath.value = '
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+    focusedPath.value = '
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+  }
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+  }
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+    focusedPath.value = '
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+  }
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+    focusedPath.value = '
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+    focusedPath.value = '
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+  }
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+    focusedPath.value = '
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+    focusedPath.value = '
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+  }
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+  }
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+    focusedPath.value = '
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+  }
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+  }
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+    focusedPath.value = '
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+  }
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+    focusedPath.value = '
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+    focusedPath.value = '
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+  }
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+  }
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+    focusedPath.value = '
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+  }
+});
+</script>
+
+<template>
+  <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
+    <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
+    <div class="tree-inspector-toolbar">
+      <div class="tree-search">
+        <label class="tree-search-label" for="json-tree-search">{{ t('tools.json-workspace.tree.searchLabel') }}</label>
+        <input
+          id="json-tree-search"
+          v-model="searchQuery"
+          type="search"
+          class="tree-search-input"
+          :placeholder="t('tools.json-workspace.tree.searchPlaceholder')"
+          :aria-label="t('tools.json-workspace.tree.searchLabel')"
+          data-test-id="tree-search"
+        >
+        <span class="tree-match-count" aria-live="polite" data-test-id="tree-match-count">{{ matchCountLabel }}</span>
+        <span v-if="matchPositionLabel" class="tree-match-position" data-test-id="tree-match-position">{{ matchPositionLabel }}</span>
+        <div class="tree-match-actions">
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-prev-match" @click="goToMatch(-1)">
+            {{ t('tools.json-workspace.tree.previousMatch') }}
+          </button>
+          <button type="button" class="tree-action" :disabled="!matches.length" data-test-id="tree-next-match" @click="goToMatch(1)">
+            {{ t('tools.json-workspace.tree.nextMatch') }}
+          </button>
+        </div>
+      </div>
+      <div class="tree-bulk-actions">
+        <button type="button" class="tree-action" data-test-id="tree-expand-all" @click="expandAll">
+          {{ t('tools.json-workspace.tree.expandAll') }}
+        </button>
+        <button type="button" class="tree-action" data-test-id="tree-collapse-all" @click="collapseAll">
+          {{ t('tools.json-workspace.tree.collapseAll') }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tree-inspector-help">{{ t('tools.json-workspace.tree.keyboardHelp') }}</p>
+    <div class="tree-inspector-grid">
+      <div class="tree-browser">
+        <ul
+          ref="treeElement"
+          role="tree"
+          class="json-tree"
+          :aria-label="t('tools.json-workspace.tree.structureLabel')"
+          data-test-id="json-tree"
+          @keydown="handleTreeKeydown"
+        >
+          <JsonTreeNode
+            :value="value"
+            path="$"
+            :depth="0"
+            :expanded-paths="expandedPaths"
+            :selected-path="selectedPath"
+            :focused-path="focusedPath"
+            :matching-key-paths="matchingKeyPaths"
+            :matching-value-paths="matchingValuePaths"
+            :active-match-path="activeMatch?.path ?? ''"
+            :active-match-type="activeMatch?.type ?? null"
+            @toggle="togglePath"
+            @select="selectPath"
+          />
+        </ul>
+      </div>
+
+      <aside class="tree-node-details" :aria-label="t('tools.json-workspace.tree.selectedNode')" data-test-id="tree-node-details">
+        <div class="tree-detail-heading">
+          <strong>{{ t('tools.json-workspace.tree.selectedNode') }}</strong>
+          <span class="tree-kind">{{ selectedKind }}</span>
+        </div>
+        <code class="tree-selected-path" data-test-id="tree-selected-path">{{ selectedPath }}</code>
+        <div class="tree-detail-actions">
+          <button type="button" class="tree-action" data-test-id="tree-copy-path" @click="copyPath">
+            {{ t('tools.json-workspace.tree.copyPath') }}
+          </button>
+          <button type="button" class="tree-action" data-test-id="tree-copy-value" @click="copyValue">
+            {{ t('tools.json-workspace.tree.copyValue') }}
+          </button>
+        </div>
+        <pre class="tree-selected-value" data-test-id="tree-selected-value">{{ selectedValueText }}</pre>
+        <p class="tree-path-boundary">{{ t('tools.json-workspace.tree.pathBoundary') }}</p>
+        <p class="tree-feedback" role="status" aria-live="polite" data-test-id="tree-feedback">{{ feedback }}</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style lang="less" scoped>
+.json-tree-inspector { min-width: 0; }
+.tree-inspector-title { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.tree-inspector-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.tree-search { display: grid; grid-template-columns: minmax(180px, 320px) auto auto; align-items: center; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.tree-search-label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.tree-search-input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; }
+.tree-search-input:focus-visible, .tree-action:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 2px; }
+.tree-match-count, .tree-match-position { font-size: 12px; opacity: .75; white-space: nowrap; }
+.tree-match-actions, .tree-bulk-actions, .tree-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tree-bulk-actions { justify-content: flex-end; }
+.tree-action { min-height: 36px; padding: 6px 10px; border: 1px solid var(--n-border-color, rgba(127,127,127,.35)); border-radius: 7px; color: inherit; background: var(--n-color, transparent); font: inherit; font-size: 12px; cursor: pointer; }
+.tree-action:hover:not(:disabled) { border-color: var(--dd-primary, #7e45ef); background: rgba(126,69,239,.07); }
+.tree-action:disabled { cursor: not-allowed; opacity: .45; }
+.tree-inspector-help, .tree-path-boundary, .tree-feedback { margin: 8px 0; font-size: 12px; line-height: 1.5; opacity: .72; }
+.tree-inspector-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .85fr); gap: 12px; align-items: start; }
+.tree-browser, .tree-node-details { min-width: 0; border: 1px solid var(--n-border-color, rgba(127,127,127,.25)); border-radius: 8px; padding: 10px; }
+.tree-browser { max-height: 460px; overflow: auto; }
+.json-tree { min-width: 0; margin: 0; padding: 0; }
+.tree-node-details { position: sticky; top: 10px; }
+.tree-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.tree-kind { padding: 2px 6px; border-radius: 5px; font-size: 11px; background: rgba(127,127,127,.12); }
+.tree-selected-path { display: block; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 11px; color: var(--dd-primary, #7e45ef); }
+.tree-selected-value { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.08); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tree-feedback { min-height: 18px; margin-bottom: 0; }
+@media (max-width: 640px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto auto; flex-basis: 100%; }
+  .tree-match-actions { grid-column: 1 / -1; }
+  .tree-bulk-actions { width: 100%; justify-content: flex-start; }
+  .tree-action { min-height: 44px; }
+  .tree-inspector-grid { grid-template-columns: minmax(0, 1fr); }
+  .tree-node-details { position: static; }
+}
+@media (max-width: 360px) {
+  .tree-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .tree-match-position { grid-column: 1 / -1; }
+}
+</style>
+;
+  }
+});
+</script>
 
 <template>
   <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
