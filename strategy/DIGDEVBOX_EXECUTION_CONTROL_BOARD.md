@@ -618,3 +618,14 @@ Live inventory at the last check still held exactly two enabled schedules. No ma
 1. Finish [PR #368](https://github.com/yqh-core/dev-tools/pull/368), the current docs-only sync, only after its own exact-head CI/Verify and required Preview checks are terminal-success. PR #365 is closed as superseded and is not a merge target.
 2. Continue the next bounded Main task: source-map CSP/CORS and accessibility findings under #195/#259 before any header or policy change. The wildcard ACAO source remains unresolved; no Cloudflare/header mutation by assumption.
 3. Keep one active product-code WIP at a time. Do not reopen accepted work without reproduced regression evidence.
+
+
+## Latest Main header/accessibility source-map finding — 2026-12-01
+
+- Read-only source audit: `public/_headers` has no ACAO entry; `functions/_middleware.ts` is only canonical-host redirect logic; `wrangler.toml` has no header configuration; inspected `functions/api/apiproxy.js` does not explicitly add ACAO.
+- Cloudflare Pages officially documents wildcard ACAO as a default on static asset responses and documents that `_headers` does not affect Pages Function responses. This strongly likely explains the repeated static HTML wildcard in the crawl. Exact current Production response headers were not captured (container DNS resolution unavailable; web reader exposes page text but not headers), so record the live source classification as **likely Pages static-asset default, final per-resource confirmation pending**.
+- Next: read-only final-header capture for HTML, JS/CSS, fonts/images and `/api/apiproxy`; inspect Cloudflare Response Header Transform Rules only if wildcard appears on Function responses or remains unexplained. Do not change policy now.
+- The nine-site crawl accessibility findings were classified: main/heading/form/image-alt warnings map to legacy noindex pages or controls; do not reindex or retrofit those routes solely for the aggregate score.
+
+References and exact boundaries are in [the Dec 1 execution record](../ops/engineering-sessions/2026-12-01-execution-results-and-automation-reconciliation.md), [#195](https://github.com/yqh-core/dev-tools/issues/195) and [#259](https://github.com/yqh-core/dev-tools/issues/259).
+
