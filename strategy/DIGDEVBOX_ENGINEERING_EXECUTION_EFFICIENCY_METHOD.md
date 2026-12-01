@@ -1,6 +1,6 @@
 # DigDevBox engineering execution efficiency method
 
-**Version:** 1.5 · **Effective:** 2026-12-01
+**Version:** 1.6 · **Effective:** 2026-12-01
 
 The objective is completed product outcomes, not commit count, workflow count or visible activity. Preserve meaningful quality gates while removing redundant starts, stale runs, repeated polling and fragmented work.
 
@@ -169,3 +169,16 @@ Evidence:
 ### Measurement rule for the next final-head run
 
 Record each job's queue interval, execution duration and named step durations separately. Expected direction (not yet a result): remove the duplicated Verify Main build measured at 98 s on PR #383 while returning the Main browser suite to the CI lane, so the all-green critical path is parallel again. Do not claim a saving, lower p95 or improved wall-clock until the next exact-head run is terminal-success and comparable. Do not tune Playwright workers/retries or introduce more parallel jobs without a controlled same-runner measurement.
+
+## 13. PR #385 scope correction — product and CI architecture are separate (2026-12-01)
+
+PR #385 is an API Studio response-inspection product change. It must not simultaneously redefine CI required-check ownership. The PR branch restores .github/workflows/ci.yml, .github/workflows/verify.yml and scripts/workflow-validation-ownership.check.mjs to the exact PR #384 merged Main contents. Verify remains the Cloudflare-compatible Main build / regression owner for this release; CI supplies the fast quality gates.
+
+The measured PR #383 / #384 results remain important:
+- PR #383: CI 465 s + Verify 177 s = 642 combined runner-seconds.
+- PR #384 first design: CI 119 s + Verify 608 s = 727 combined runner-seconds. Main and API Studio browser suites became serial, so a faster CI badge did not mean a faster all-green result.
+- PR #384 exact-tree merge reuse and !cancelled() stale-head cancellation remain in Main.
+
+### Follow-up CI architecture review — separate change after API Studio release
+
+Compare alternatives using the all-green critical path, queue wait, runner duration, named step durations, runner-seconds and artifact upload/download cost. Preserve the Cloudflare-compatible Main build, all tests, screenshot artifacts, stable check identities and exact-tree merge reuse. Evaluate (a) PR #384's authoritative Verify build with earlier independent fast checks, (b) split product lanes while retaining a Main release-build check, and (c) one Main build plus artifact handoff to browser E2E only if measured critical path and artifact cost improve. Do not assume more jobs or artifact transfer are faster. No CI redesign is part of API Studio PR #385.

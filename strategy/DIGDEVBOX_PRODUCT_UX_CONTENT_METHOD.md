@@ -1,6 +1,6 @@
 # DigDevBox product UX and content method
 
-**Version:** 1.18 · **Updated:** 2026-12-01  
+**Version:** 1.19 · **Updated:** 2026-12-01  
 **Applies to:** the ten DigDevBox product/site experiences, including the independent API Studio product.
 
 This is the shared working method for improving product quality, homepage presentation, tool layouts, settings, tutorials and editorial content. It is a method standard, **not a shared visual template**. Each product keeps its own audience, brand, typography, color language, density and interaction model.
@@ -579,3 +579,14 @@ The tree view should support inspection workflows, not merely display nested val
 - Do not add “Save as example” until response retention, credential redaction, backup export and user deletion semantics are specified. Do not expand API protocol coverage until usage evidence identifies a real need.
 
 **Implementation status:** branch `feat/api-studio-response-inspector` is prepared from Main `00e52c5adc1ffe5884b2e5e2acce350257f1a0ad`. Exact-head CI/Verify, API Studio Preview and merge-SHA Production smoke remain required before calling this slice shipped.
+
+## 27. API Studio response inspection — keyboard, MIME and mixed-result acceptance (2026-12-01)
+
+- Use the WAI-ARIA Tabs pattern for Body / Headers / Tests: one tablist, three tab buttons and three associated tabpanel elements. Keep stable aria-controls / aria-labelledby IDs, aria-selected, one active tab in the page tab sequence (tabindex=0) and inactive tabs at -1.
+- These panels are local and switch without latency, so use automatic activation: Left / Right arrows wrap and move focus + selection; Home / End jump to the first / last tab. Keep a visible focus indicator.
+- Pretty-print only application/json and application/*+json. Keep text/*+json, legacy text/json, missing media types and malformed JSON as raw escaped text.
+- Test a single response with a mixture of passing and failing assertions. The Tests tab must show passed/total and each PASS/FAIL row. A collection-run summary alone does not cover the single-response result surface.
+- Independent-site and Main-hosted API Studio E2E suites must both follow the new user flow and explicitly open Tests before reading a single-request report.
+- Browser acceptance must include no-match search and recovery, arrow-key wrap, Home / End, 320/390/1440 layouts and no extra Relay calls when switching sections.
+
+Sources checked 2026-12-01: WAI-ARIA APG Tabs Pattern and automatic-activation example; RFC 6839 and the IANA +json structured-syntax suffix registry.

@@ -1,3 +1,16 @@
+# CURRENT CONTINUATION — 2026-12-01 (PR #385 response-inspector correction)
+
+- Current Main: `eb673909814e08dda0014459082ce3190189b334`. PR #384 is merged; exact merge-SHA CI/Verify, Main post-deploy smoke, nine-site technical crawl and API Studio Production smoke are SUCCESS.
+- PR #385 is OPEN, not shipped. Previous exact head `f366a4cd64845a74a5f94f01b003d82b60f35087`: independent-site Verify #46663644465 passed 42 cases and both Page Previews passed; Main CI #46663643889 failed 1/193. Failure: Main-hosted API Studio assertion E2E read the report in Body instead of selecting Tests. 192 Main tests passed and diagnostic artifacts uploaded.
+- Product Execution run `34aa1ebb-ace0-8327-8207-1fa04e665fa2` completed 2026-12-01 14:20:14Z with matching result ID. It found incomplete WAI-ARIA tabs, broad +json detection and the stale Main-hosted assertion journey.
+- PR #385 is product-only. Restore CI/Verify workflow files and workflow contract tests to exact PR #384 Main content. Defer parallel-lane work to a separate post-release architecture review; keep measured CI history in the efficiency method.
+- Final acceptance: tablist/tab/tabpanel, active-only tabindex, Left/Right wrap, Home/End, strict application JSON media types, raw text for text +json, malformed/missing MIME, mixed single-request PASS/FAIL, both Main and independent-site E2E open Tests, no extra Relay requests.
+- Use one atomic Git tree/commit and move the branch once. Avoid per-file Contents API commits on an open PR because each starts a new CI/Verify pair.
+- Next Main batch: Unit Converter localization/14 categories/SI-vs-IEC units/tutorial/Playwright; see Issue #325. Then audit the five existing homepage destinations; do not create another Featured/Popular grid.
+- Automation QA run `81ac3d01-4118-8328-a735-03bab4bd105d` completed Collection readiness QA on older Main; live Production explicit-Send journey remains UNKNOWN. Product Execution run `34aa...` is current and completed. No schedules changed.
+
+---
+
 # CURRENT CONTINUATION — 2026-12-01 (after CI PR #384 merge; next unified PR being prepared)
 
 This is the authoritative current continuation. Earlier snapshots remain historical; use this block and `START_HERE.md` before resuming.

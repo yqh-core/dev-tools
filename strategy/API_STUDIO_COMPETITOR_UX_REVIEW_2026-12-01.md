@@ -152,3 +152,16 @@ https://www.jetbrains.com/help/idea/manipulating-the-tool-windows.html
 - Translation for this browser product: request editing and response inspection should have distinct visual hierarchy; the response should expose a small set of predictable result sections and preserve the request workspace. Do not imitate floating desktop panels or add docking complexity to a compact browser app. Mobile uses a simple, reflowing section control rather than IDE-style docks.
 
 The benchmark informs interaction hierarchy, not a marketing claim of feature parity.
+
+## Accessibility and media-type refinement — sources checked 2026-12-01
+
+- WAI-ARIA APG defines tabs as tablist / tab / tabpanel, with arrow-key navigation, Home / End, roving focus, aria-selected, aria-controls and aria-labelledby. Its automatic-activation example recommends activation on focus where associated panels display instantly. API Studio's local response panels are immediate, so automatic activation is suitable:
+  - https://www.w3.org/WAI/ARIA/apg/patterns/tabs/
+  - https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-automatic/
+- RFC 6839 defines the +json structured syntax suffix for media types whose representation follows JSON. API Studio deliberately applies a narrower display policy: format application/json and application/*+json; leave text/*+json, missing content types and malformed JSON as raw text:
+  - https://www.rfc-editor.org/rfc/rfc6839.html
+  - https://www.iana.org/assignments/media-type-structured-suffix
+- Postman's current response viewer separates Body, Headers and Test Results and presents key/value headers and passed/total counts. API Studio adopts this task hierarchy, not cookies, AI visualizations, previews or feature breadth:
+  - https://learning.postman.com/docs/use/send-requests/response-data/responses/
+
+This makes keyboard navigation part of the feature and requires both Main-hosted and independent-site E2E suites to select Tests before inspecting single-request assertion output.

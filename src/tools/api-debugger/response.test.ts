@@ -78,13 +78,19 @@ describe('response media type and header inspection', () => {
     expect(normalizeResponseMediaType(undefined)).toBe('');
   });
 
-  it('pretty-prints valid JSON media types, including vendor +json types', () => {
-    expect(formatResponseBody('{"ok":true}', 'application/json; charset=utf-8')).toBe(JSON.stringify({ ok: true }, null, 2));
-    expect(formatResponseBody('{"type":"about:blank"}', 'application/problem+json')).toBe(JSON.stringify({ type: 'about:blank' }, null, 2));
+  it('pretty-prints application/json and application structured +json media types', () => {
+    const formatted = JSON.stringify({ ok: true }, null, 2);
+    expect(formatResponseBody('{"ok":true}', 'application/json; charset=utf-8')).toBe(formatted);
+    expect(formatResponseBody('{"ok":true}', 'application/problem+json')).toBe(formatted);
+    expect(formatResponseBody('{"ok":true}', 'application/vnd.api+json; charset=utf-8')).toBe(formatted);
+    expect(formatResponseBody('{"ok":true}', 'application/json-patch+json')).toBe(formatted);
   });
 
-  it('keeps plain text, missing media types and malformed JSON as raw text', () => {
+  it('keeps text +json, legacy text/json, missing types and malformed JSON as raw text', () => {
     expect(formatResponseBody('{"looks":"like JSON"}', 'text/plain')).toBe('{"looks":"like JSON"}');
+    expect(formatResponseBody('{"looks":"like JSON"}', 'text/json')).toBe('{"looks":"like JSON"}');
+    expect(formatResponseBody('{"looks":"like JSON"}', 'text/problem+json')).toBe('{"looks":"like JSON"}');
+    expect(formatResponseBody('{"looks":"like JSON"}', 'application/+json')).toBe('{"looks":"like JSON"}');
     expect(formatResponseBody('{"looks":"like JSON"}', '')).toBe('{"looks":"like JSON"}');
     expect(formatResponseBody('{"broken":', 'application/json')).toBe('{"broken":');
     expect(formatResponseBody('<script>not executed</script>', 'text/html')).toBe('<script>not executed</script>');

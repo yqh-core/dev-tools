@@ -1,3 +1,32 @@
+# CURRENT EXECUTION BOARD — 2026-12-01 (PR #385 response-inspector hardening)
+
+Main: `eb673909814e08dda0014459082ce3190189b334`. PR #384 merged and all its Main release checks passed. PR #385 remains OPEN / not Production.
+
+## Exact PR #385 previous-head evidence
+- Head `f366a4cd64845a74a5f94f01b003d82b60f35087`.
+- Verify #46663644465: SUCCESS, 42 API Studio independent-site browser tests.
+- CoderKit and API Studio Page Previews: SUCCESS.
+- Main CI #46663643889: FAILURE, 192/193 selected tests passed. The one failed test is the Main-hosted single-request assertion journey reading its report in Body instead of selecting Tests.
+
+## Required final product correction
+- Full WAI-ARIA tabs for Body / Headers / Tests, one active tab stop, Left/Right wrapping, Home/End and automatic activation.
+- Pretty-print application/json and application/*+json only; leave text/*+json, text/json, missing type and malformed JSON raw.
+- Mixed single-response 1/2 assertion E2E, no-match body search, safe text-only HTML/script and no extra Relay requests.
+- Update both Main-hosted and independent-site assertion journeys to select Tests.
+- Update first-request guide and competitor/methodology records; keep displayed UTF-8 size and response redaction.
+
+## Workflow scope
+PR #385 must restore ci.yml, verify.yml and the static ownership contract test to Main PR #384. Do not mix CI rearchitecture into the product PR. Retain PR #383/#384 measured timings in the efficiency method; a separate workflow architecture review follows the product release.
+
+## Next portfolio
+After PR #385 passes exact-head CI/Verify/Pages and Production smoke, improve Unit Converter (14 categories vs stale 11 metadata, hardcoded English in Chinese UI, SI decimal vs IEC binary storage, guide and browser E2E), then audit the five existing Main homepage tool destinations. Preserve ten sites' distinct visual systems and all investment/owner gates.
+
+## Automation truth
+- Weekday UX QA latest matching run `81ac3d01-4118-8328-a735-03bab4bd105d` completed focused readiness QA; Production explicit-Send journey UNKNOWN.
+- Product Execution latest matching run `34aa1ebb-ace0-8327-8207-1fa04e665fa2` completed 2026-12-01 14:20:14Z with current response-inspector findings.
+- No schedule IDs/timezones/states changed. No Weekly SEO Growth Review exists. Low-sample analytics stay monitor-only.
+
+---
 # CURRENT EXECUTION BOARD — 2026-12-01 (after CI PR #384 merge; measured parallel-lane correction active)
 
 **Current Main:** `eb673909814e08dda0014459082ce3190189b334`.

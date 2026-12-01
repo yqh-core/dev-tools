@@ -1,3 +1,14 @@
+# CURRENT TEN-PRODUCT EXECUTION MATRIX — 2026-12-01
+
+- Current Main `eb673909814e08dda0014459082ce3190189b334`; ten experiences = nine core sites plus independent API Studio.
+- API Studio PR #385 remains open/not Production. The previous head passed independent-site Verify (42 tests) and both Previews; Main CI failed one outdated assertion journey (192/193 passed). Finish keyboard tabs, strict application JSON media policy, mixed assertion E2E and both Main/independent user flows before release.
+- Keep PR #385 product-only; restore PR #384 workflow ownership. A separate CI architecture review follows the product release.
+- Main homepage five task groups and full catalogue are already live. Audit current primary/secondary tool destinations and improve weak pages; do not add a duplicate Featured/Popular grid.
+- Next Main tool batch: Unit Converter (14 categories vs 11 in copy, hardcoded English in Chinese UI, SI decimal vs IEC binary storage, guide and E2E). Preserve Chinese customary units.
+- Tiers unchanged: DigImg owner-gated on Windows Runner audit A–D; StreamPlay/IP Locator selective; Forge Notes editorial; Fangdai MAINTAIN ONLY; ImageForge/Draw and DigTTSReader HOLD; Geek Typing FROZEN.
+- Low-sample SEO analytics monitor-only; preserve distinct visual identity for each site.
+
+---
 # CURRENT TEN-PRODUCT IMPROVEMENT MATRIX — 2026-12-01 (after CI PR #384 merge)
 
 **Current Main:** `eb673909814e08dda0014459082ce3190189b334`. Nine core sites plus independent API Studio = ten product experiences. This dated block supersedes older status snapshots below.

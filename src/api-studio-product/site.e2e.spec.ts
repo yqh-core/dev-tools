@@ -2459,9 +2459,19 @@ test('response inspector separates Body, Headers and Tests with safe media-type-
       headers: { 'Content-Type': 'application/problem+json', 'X-Request-Id': 'trace-problem' },
     },
     {
+      contentType: 'text/problem+json',
+      body: '{"looksLikeJson":true}',
+      headers: { 'Content-Type': 'text/problem+json', 'X-Request-Id': 'trace-text-suffix' },
+    },
+    {
       contentType: null,
       body: '{"withoutType":true}',
       headers: { 'X-Request-Id': 'trace-no-type' },
+    },
+    {
+      contentType: 'application/json; charset=utf-8',
+      body: '{"broken":',
+      headers: { 'content-type': 'application/json; charset=utf-8', 'X-Request-Id': 'trace-malformed' },
     },
     {
       contentType: 'text/html; charset=utf-8',
@@ -2496,39 +2506,68 @@ test('response inspector separates Body, Headers and Tests with safe media-type-
   await page.goto('/app/');
   await page.getByTestId('create-first-request').click();
   await page.getByTestId('editor-url').fill('https://api.example.test/inspector/0');
+  await page.getByTestId('add-assertion').click();
+  await page.getByTestId('assertion-expected').last().fill('200');
+  await page.getByTestId('assertion-expected').last().press('Tab');
+  await page.getByTestId('add-assertion').click();
+  await page.getByTestId('assertion-expected').last().fill('201');
+  await page.getByTestId('assertion-expected').last().press('Tab');
+  await expect(page.getByTestId('assertion-row')).toHaveCount(2);
   await page.getByTestId('send-request').click();
   await expect(page.getByTestId('single-response')).toBeVisible();
 
   const bodyTab = page.getByTestId('response-section-body');
   const headersTab = page.getByTestId('response-section-headers');
   const testsTab = page.getByTestId('response-section-tests');
-  await expect(bodyTab).toHaveAttribute('aria-pressed', 'true');
+  await bodyTab.focus();
+  await expect(bodyTab).toBeFocused();
+  await expect(bodyTab).toHaveAttribute('aria-selected', 'true');
+  await expect(bodyTab).toHaveAttribute('tabindex', '0');
+  await expect(page.getByTestId('response-tablist')).toHaveAttribute('role', 'tablist');
   await expect(page.getByTestId('single-response-content-type')).toContainText('application/json');
   await expect(page.getByTestId('single-response-meta')).toContainText('displayed UTF-8');
   await expect(page.getByTestId('single-response-body')).toContainText('"ok": true');
   await expect(page.getByTestId('single-response-body')).toContainText('"message": "JSON fixture"');
 
-  await headersTab.focus();
+  await page.keyboard.press('ArrowRight');
   await expect(headersTab).toBeFocused();
-  await page.keyboard.press('Enter');
-  await expect(headersTab).toHaveAttribute('aria-pressed', 'true');
+  await expect(headersTab).toHaveAttribute('aria-selected', 'true');
+  await expect(bodyTab).toHaveAttribute('tabindex', '-1');
   await page.getByTestId('response-header-search').fill('X-REQUEST-ID');
   await expect(page.getByTestId('response-header-list').getByTestId('response-header-entry')).toHaveCount(1);
   await expect(page.getByTestId('response-header-list')).toContainText('X-Request-Id');
   await expect(page.getByTestId('response-header-list')).toContainText('trace-first');
   await expect(page.getByTestId('response-header-search-count')).toContainText('1 / 3 headers');
 
-  await testsTab.click();
-  await expect(testsTab).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByTestId('response-tests-panel')).toContainText('Request sent · no enabled assertions');
-  await expect(page.getByTestId('response-section-tests')).toContainText('0/0');
+  await page.keyboard.press('ArrowRight');
+  await expect(testsTab).toBeFocused();
+  await expect(testsTab).toHaveAttribute('aria-selected', 'true');
+  const assertionReport = page.getByTestId('single-assertion-report');
+  await expect(assertionReport).toContainText('1/2 assertions passed');
+  await expect(assertionReport).toContainText('1 failed');
+  await expect(assertionReport.getByTestId('assertion-result')).toHaveCount(2);
+  await expect(assertionReport.locator('[data-passed="true"]')).toHaveCount(1);
+  await expect(assertionReport.locator('[data-passed="false"]')).toHaveCount(1);
   expect(relayAttempts).toBe(1);
 
-  await bodyTab.click();
-  await expect(page.getByTestId('response-body-panel')).toBeVisible();
+  await page.keyboard.press('ArrowRight');
+  await expect(bodyTab).toBeFocused();
+  await expect(bodyTab).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('End');
+  await expect(testsTab).toBeFocused();
+  await expect(testsTab).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('Home');
+  await expect(bodyTab).toBeFocused();
+  await expect(bodyTab).toHaveAttribute('aria-selected', 'true');
+
   await page.getByTestId('response-body-search').fill('JSON fixture');
   await expect(page.getByTestId('single-response-body')).toContainText('JSON fixture');
   await expect(page.getByTestId('single-response-body')).not.toContainText('"ok"');
+  await page.getByTestId('response-body-search').fill('value-that-is-not-present');
+  await expect(page.getByTestId('response-body-search-count')).toContainText('0 / 4 lines');
+  await expect(page.getByTestId('single-response-no-match')).toBeVisible();
+  await page.getByTestId('response-body-search').clear();
+  await expect(page.getByTestId('single-response-no-match')).toHaveCount(0);
   expect(relayAttempts).toBe(1);
 
   // Panel navigation and searching must reflow without horizontal scrolling at phone widths.
@@ -2551,7 +2590,9 @@ test('response inspector separates Body, Headers and Tests with safe media-type-
   const expectedBodies = [
     '{"plain":true}',
     JSON.stringify({ type: 'about:blank', title: 'Rejected' }, null, 2),
+    '{"looksLikeJson":true}',
     '{"withoutType":true}',
+    '{"broken":',
     '<script>window.__responseScriptRan = true</script><b>HTML as text</b>',
   ];
   for (let index = 1; index < fixtures.length; index += 1) {
@@ -2567,7 +2608,7 @@ test('response inspector separates Body, Headers and Tests with safe media-type-
     else {
       await expect(page.getByTestId('single-response-body-empty')).toContainText('Response body is empty');
     }
-    await expect(bodyTab).toHaveAttribute('aria-pressed', 'true');
+    await expect(bodyTab).toHaveAttribute('aria-selected', 'true');
     expect(relayAttempts).toBe(index + 1);
   }
 

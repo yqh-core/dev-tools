@@ -1,3 +1,13 @@
+# CURRENT LONG-TERM EXECUTION ORDER — 2026-12-01
+
+1. Complete API Studio PR #385 response inspection: semantic keyboard tabs, strict MIME formatting, mixed assertions, no-match search and both E2E entry paths. Merge only after exact-head CI/Verify/Pages success and verify Production separately.
+2. Keep PR #385 product-only. PR #384 workflow is current Main architecture; review parallel-lane alternatives after product release using queue wait, runner-seconds, artifact transfer and all-green critical path.
+3. Main next: Unit Converter professional terminology, 14 categories, correct decimal/IEC data units, EN/ZH controls, worked guide and browser E2E.
+4. Audit existing homepage task destinations and improve the weakest promoted tool pages; do not duplicate Featured/Popular blocks.
+5. Continue ten product tiers; preserve all holds/frozen products and owner gates.
+6. Keep low-sample GSC/GA4/AdSense monitor-only; technical crawl remains a release regression check.
+
+---
 # CURRENT LONG-TERM EXECUTION ROADMAP — 2026-12-01 (after CI PR #384 merge; API response inspector active)
 
 **Current Main:** `eb673909814e08dda0014459082ce3190189b334`. The following is the live queue for future sessions; historical blocks below remain evidence, not competing priorities.

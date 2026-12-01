@@ -110,3 +110,33 @@ Current branch `feat/api-studio-response-inspector-v2` (based on the merged Main
 - The lint failure was exactly three `no-multiple-empty-lines` errors introduced by appending new code to existing files: one separator before the new response helpers in `response.ts`, one before the new media/header unit suite in `response.test.ts`, and one before the new response-inspector Playwright case in `site.e2e.spec.ts`.
 - The workflow log reported 840 total problems (3 errors / 837 warnings); the other warnings are the repository's existing warning-level Vue/UnoCSS style findings across unrelated files. The three new errors were removed by normalizing only those exact three separators; no lint rules or warning policy were weakened and no unrelated file was reformatted.
 - Latest style-fix commits on the same branch are `d1d47e5d8d3284fdafdd8fa353b5f997ec2727fe`, `354423b9b333c601cfd903f89ccdae09fc3d5850`, `6627f80e424ca0e5f0fcb28b2b2c170657310dad`. The resulting branch head is `6627f80e424ca0e5f0fcb28b2b2c170657310dad`; final-head checks must run again before merge.
+
+## Latest automation result and PR #385 correction — 2026-12-01
+
+### Run identity
+- API Studio Product Execution automation `6b07931a698c8191a5a948c912d627ba`: `last_run.id = latest_result.run_id = 34aa1ebb-ace0-8327-8207-1fa04e665fa2`; completed 2026-12-01 14:20:14Z. This is current, not the older Nov 28 surfaced result.
+- Weekday Product UX QA latest matching run remains `81ac3d01-4118-8328-a735-03bab4bd105d`; it completed focused Collection readiness QA on an earlier Main SHA. It explicitly left live Production explicit-Send acceptance UNKNOWN.
+
+### Previous PR #385 exact-head result
+- Head `f366a4cd64845a74a5f94f01b003d82b60f35087`.
+- Verify #46663644465 SUCCESS, 42 independent API Studio browser tests.
+- Both CoderKit and API Studio Pages Preview checks SUCCESS.
+- Main CI #46663643889 FAILURE: 192/193 selected Main Chromium tests passed. The only failure was `src/tools/api-debugger/api-studio.e2e.ts`, test “runs saved structured request assertions and shows each pass/fail result”. It sent successfully then searched for `single-assertion-report` in the hidden default Body panel, while assertion results now live in Tests. Retry timed out. Main diagnostic/screenshot artifacts uploaded despite failure.
+- This supersedes earlier checkpoints which said Main CI was still running.
+
+### Corrections on this final branch batch
+1. Implement WAI-ARIA automatic-activation tabs: tablist/tab/tabpanel, stable IDs, aria-controls/aria-labelledby, aria-selected, roving tabindex, Left/Right wrap, Home/End.
+2. Pretty-print only application/json and application/*+json. Leave text/*+json, legacy text/json, missing MIME and malformed JSON raw.
+3. Independent-site browser coverage uses two status assertions to prove one PASS / one FAIL, plus MIME boundary, missing/malformed type, safe HTML text, empty body, no-match search, keyboard wrap and no extra Relay calls.
+4. Main-hosted API Studio assertion journey explicitly opens Tests before reading the report.
+5. Updated first-request guide, Postman/WAI-ARIA/RFC 6839 benchmark record and product UX method.
+6. PR #385 restores CI/Verify workflow ownership to Main PR #384; workflow architecture improvements are deferred to a separate post-release review.
+
+### References reviewed
+- WAI-ARIA Tabs Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/tabs/
+- Automatic activation example: https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-automatic/
+- RFC 6839: https://www.rfc-editor.org/rfc/rfc6839.html
+- IANA structured suffix registry: https://www.iana.org/assignments/media-type-structured-suffix
+- Postman response viewer: https://learning.postman.com/docs/use/send-requests/response-data/responses/
+
+**Release truth:** this final atomic batch must still pass exact-head CI / Verify / both Page Previews, merge-SHA checks and API Studio Production smoke. No local tests or Production pass are claimed here.

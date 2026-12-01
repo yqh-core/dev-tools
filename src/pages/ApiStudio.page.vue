@@ -1172,7 +1172,26 @@ const authLocationPreview = computed(() => {
 });
 const sendingSingle = ref(false);
 const singleResponse = ref<RunnerResponse | null>(null);
-const singleResponseSection = ref<'body' | 'headers' | 'tests'>('body');
+const responseSectionOrder = ['body', 'headers', 'tests'] as const;
+type ResponseSection = typeof responseSectionOrder[number];
+const singleResponseSection = ref<ResponseSection>('body');
+function focusResponseSection(section: ResponseSection) {
+  singleResponseSection.value = section;
+  void nextTick(() => {
+    document.getElementById('api-studio-response-tab-' + section)?.focus();
+  });
+}
+function onResponseSectionKeydown(event: KeyboardEvent, current: ResponseSection) {
+  const currentIndex = responseSectionOrder.indexOf(current);
+  let nextIndex = currentIndex;
+  if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % responseSectionOrder.length;
+  else if (event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + responseSectionOrder.length) % responseSectionOrder.length;
+  else if (event.key === 'Home') nextIndex = 0;
+  else if (event.key === 'End') nextIndex = responseSectionOrder.length - 1;
+  else return;
+  event.preventDefault();
+  focusResponseSection(responseSectionOrder[nextIndex]);
+}
 const singleResponseBodyQuery = ref('');
 const singleResponseHeaderQuery = ref('');
 const singleResponseContentType = computed(() => {
@@ -3069,37 +3088,52 @@ function onMenuSelect(key: string, node: TreeNode) {
               <button class="api-mini-action" type="button" data-test-id="use-redirect-target" @click="useRedirectTarget">Use target</button>
             </div>
 
-            <div class="api-response-sections" role="group" aria-label="Response sections" data-test-id="response-sections">
+            <div class="api-response-sections" role="tablist" aria-label="Response sections" aria-orientation="horizontal" data-test-id="response-tablist">
               <button
+                id="api-studio-response-tab-body"
                 class="api-response-section-button"
                 type="button"
+                role="tab"
                 data-test-id="response-section-body"
-                :aria-pressed="singleResponseSection === 'body'"
+                aria-controls="api-studio-response-panel-body"
+                :aria-selected="singleResponseSection === 'body'"
+                :tabindex="singleResponseSection === 'body' ? 0 : -1"
                 @click="singleResponseSection = 'body'"
+                @keydown="onResponseSectionKeydown($event, 'body')"
               >
                 Body <span>{{ singleResponseBodySize }}</span>
               </button>
               <button
+                id="api-studio-response-tab-headers"
                 class="api-response-section-button"
                 type="button"
+                role="tab"
                 data-test-id="response-section-headers"
-                :aria-pressed="singleResponseSection === 'headers'"
+                aria-controls="api-studio-response-panel-headers"
+                :aria-selected="singleResponseSection === 'headers'"
+                :tabindex="singleResponseSection === 'headers' ? 0 : -1"
                 @click="singleResponseSection = 'headers'"
+                @keydown="onResponseSectionKeydown($event, 'headers')"
               >
                 Headers <span>{{ singleResponseHeaders.total }}</span>
               </button>
               <button
+                id="api-studio-response-tab-tests"
                 class="api-response-section-button"
                 type="button"
+                role="tab"
                 data-test-id="response-section-tests"
-                :aria-pressed="singleResponseSection === 'tests'"
+                aria-controls="api-studio-response-panel-tests"
+                :aria-selected="singleResponseSection === 'tests'"
+                :tabindex="singleResponseSection === 'tests' ? 0 : -1"
                 @click="singleResponseSection = 'tests'"
+                @keydown="onResponseSectionKeydown($event, 'tests')"
               >
                 Tests <span>{{ singleAssertionReport?.passed ?? 0 }}/{{ singleAssertionReport?.total ?? 0 }}</span>
               </button>
             </div>
 
-            <section v-if="singleResponseSection === 'body'" class="api-response-section-panel" data-test-id="response-body-panel" aria-label="Response body">
+            <section v-show="singleResponseSection === 'body'" id="api-studio-response-panel-body" class="api-response-section-panel" role="tabpanel" aria-labelledby="api-studio-response-tab-body" tabindex="0" data-test-id="response-body-panel" aria-label="Response body">
               <p class="api-response-type-note">
                 <span>Content-Type</span>
                 <code>{{ singleResponseContentType || 'Not provided' }}</code>
@@ -3148,7 +3182,7 @@ function onMenuSelect(key: string, node: TreeNode) {
               <pre v-else class="api-response-body" data-test-id="single-response-body">{{ singleResponseBodyShown }}</pre>
             </section>
 
-            <section v-else-if="singleResponseSection === 'headers'" class="api-response-section-panel" data-test-id="response-headers-panel" aria-label="Response headers">
+            <section v-show="singleResponseSection === 'headers'" id="api-studio-response-panel-headers" class="api-response-section-panel" role="tabpanel" aria-labelledby="api-studio-response-tab-headers" tabindex="0" data-test-id="response-headers-panel" aria-label="Response headers">
               <div class="api-response-body-tools" role="group" aria-label="Response header tools">
                 <label class="api-response-search-label" for="api-studio-response-header-search">Find in headers</label>
                 <input
@@ -3178,7 +3212,7 @@ function onMenuSelect(key: string, node: TreeNode) {
               </dl>
             </section>
 
-            <section v-else class="api-response-section-panel" data-test-id="response-tests-panel" aria-label="Response tests">
+            <section v-show="singleResponseSection === 'tests'" id="api-studio-response-panel-tests" class="api-response-section-panel" role="tabpanel" aria-labelledby="api-studio-response-tab-tests" tabindex="0" data-test-id="response-tests-panel" aria-label="Response tests">
               <section v-if="singleAssertionReport" class="api-assertion-results" data-test-id="single-assertion-report" aria-label="Test results">
                 <div class="api-assertion-results-head">
                   <strong>{{ singleAssertionReport.total === 0 ? 'Request sent · no enabled assertions' : `${singleAssertionReport.passed}/${singleAssertionReport.total} assertions passed` }}</strong>
