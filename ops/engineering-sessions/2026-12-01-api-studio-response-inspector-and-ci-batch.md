@@ -92,3 +92,13 @@ Current branch `feat/api-studio-response-inspector-v2` (based on the merged Main
 - The API Studio response inspector code, 39-test API Studio product-site E2E suite, unit coverage, first-request guide, product method v1.18, competitor review, START_HERE, execution board, ten-product matrix, roadmap, engineering efficiency method v1.5 and developer handoff have been prepared on the same branch.
 - **No CI/Verify/Preview checks have yet run on this final unified branch head.** The terminal-success evidence above refers to PR #384, not to this in-progress batch.
 
+
+
+## PR #385 first static-gate finding — corrected before final head (2026-12-01)
+
+- Initial PR head `ee5c970f231264093bb1d04ee6471c32d0874672` ran CI #46660975465 and Verify #46660975041.
+- Both short `classify-docs-only` jobs failed at the new workflow ownership static self-test, specifically the assertion that API Studio build must precede font/Chromium install, which must precede API Studio E2E.
+- Root cause was real: when the Verify job was isolated to API Studio, the extracted API build + E2E block had been placed before its Noto font / Chromium installation block. This was caught by the test before the PR could merge. The full-check jobs remained fail-open and began validation as designed; pushing the correction superseded those old PR-head runs.
+- Corrected `.github/workflows/verify.yml` order is now: API Studio build → Noto CJK font install → API Studio Chromium install → API Studio Playwright E2E → product-output validation → API-only artifacts.
+- The self-test error now names the ordering contract explicitly. No tests/artifacts were removed and no product runtime code was changed as part of this fix.
+- Current branch head after correction: `bae5bc2ffef95d39d40e280fc9b4814b835db4b3`. This note itself will be part of the final PR head; wait for its exact CI/Verify/Preview checks before merge.
