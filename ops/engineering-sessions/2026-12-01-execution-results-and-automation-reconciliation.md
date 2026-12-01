@@ -24,7 +24,15 @@ The production-only Playwright journey now verifies:
 5. The UI reports either the public upstream 200 result and body/timing or the actual existing SSRF 403 refusal. It does not weaken or bypass the policy.
 6. There is no automatic retry, and the result remains usable at 390px and 1440px without horizontal overflow.
 
-**Post-merge boundary:** at the time of this record, the new merge-SHA Pages deployment and the new post-deploy Production run had not yet been independently confirmed from terminal Actions evidence. Do not claim that the new live first request has passed or was sent. The PR-head Verify browser acceptance is not the post-deploy custom-host smoke.
+**Post-merge Production acceptance — confirmed on 2026-12-01:**
+- API Studio Production smoke [#46575544883](https://github.com/yqh-core/dev-tools/actions/runs/46575544883) — **SUCCESS**, exact Main SHA `ab3ffcf04f5eeea34f0a17822e23481085354b92`. The workflow waited for the exact `Cloudflare Pages: apistudio` check for this SHA to conclude SUCCESS, then confirmed the custom production host release markers on `https://apistudio.digdevbox.com`.
+- The production Playwright suite passed **6/6 Chromium tests**. The sixth test is the actual first-request journey added by #371.
+- The user resolved `{{baseUrl}}` through the visible Environment manager without a Relay call, then deliberately sent one GET to `https://example.com/`. Actual response: **HTTP 200 in 16 ms**; body assertion for “Example Domain” passed; the exact one-Relay-call assertion and no-automatic-retry observation passed. No credentials or user data were used. This was one idempotent request, not a load test.
+- Responsive checks passed at 390px and 1440px. Screenshots are in artifact [#15452497993](https://github.com/yqh-core/dev-tools/actions/runs/46575544883/artifacts/15452497993), including `production-first-request-mobile-390.png` and `production-first-request-desktop-1440.png`.
+- Main post-deploy smoke [#46575544792](https://github.com/yqh-core/dev-tools/actions/runs/46575544792) — **SUCCESS**, same Main SHA. Its exact step “Assert Production is enforcing-only (no Preview Report-Only CSP header)” passed both `https://digdevbox.com` and `https://www.digdevbox.com`: existing enforcing CSP present and no Report-Only header. The run also passed crawler-facing pages and homepage visual capture at 390px/1440px (artifact [#15451239628](https://github.com/yqh-core/dev-tools/actions/runs/46575544792/artifacts/15451239628)).
+- Main post-merge CI [#46575029328](https://github.com/yqh-core/dev-tools/actions/runs/46575029328) and Verify [#46575030034](https://github.com/yqh-core/dev-tools/actions/runs/46575030034) both **SUCCESS** on exact SHA `ab3ffcf...`.
+
+The formerly UNKNOWN #371 first-request and #370 live CSP-guard stages are now accepted. This does **not** certify owner-gated Relay capacity, multi-network/IP, account spend/storage/CPU or rollback semantics under #221.
 
 ### CI repair history (preserve as a method lesson)
 
@@ -103,11 +111,11 @@ No automation ID, enabled state, schedule, recurrence or timezone was changed, a
 
 Current Main after PR #371: `ab3ffcf04f5eeea34f0a17822e23481085354b92`.
 
-1. Verify the exact merge-SHA Main CI/Verify, independent API Studio Pages deployment and post-deploy Production smoke. Inspect the artifact/log for the new production first-request scenario; record whether actual outcome is 200 or the existing honest 403. Until then: **Production first request UNKNOWN**.
-2. Verify PR #370's Main Production header guard on both `https://digdevbox.com` and `https://www.digdevbox.com`: enforcing CSP present and no `Content-Security-Policy-Report-Only`. Do not infer live response from build/unit tests.
-3. Only after the API Studio Production journey is accepted, select the next bounded API Studio improvement from #303. Existing OpenAPI refresh is already local-first with explicit source choice and conflict policies; focus on actual user-visible value preservation, diff readability and repeated-import idempotence rather than rebuilding the feature.
-4. For API Studio sidebar UX, visual review identified truncation of collection/folder attention counts and a `Needs attention` status label; header currently displays `v2026.01.22-v2`. Resolve with accessible full labels and an explicit product-version/build-identity policy, without widening the fixed sidebar or arbitrarily bumping package version.
-5. Main next code task remains source-mapping concrete CSP/CORS and accessibility findings under #195/#259 before any header-policy change. The origin of wildcard ACAO remains unresolved; no Cloudflare/header mutation by assumption.
+1. **Completed:** PR #371's exact merge-SHA Main CI/Verify, independent API Studio Pages deployment and Production smoke. The real first-request GET returned HTTP 200 in 16 ms; see run #46575544883 and artifact #15452497993.
+2. **Completed:** PR #370's Main Production CSP guard passed both aliases in post-deploy run #46575544792; no Preview Report-Only header leaked.
+3. **Next API Studio code WIP:** address Collection tree readiness text truncation with concise visible labels and complete accessible descriptions; preserve the fixed sidebar width and test keyboard/320/360/390/1440 layouts. Resolve the `v2026.01.22-v2` header label by defining actual release/build identity, not by arbitrary package-version bump.
+4. Do not rebuild OpenAPI refresh: `src/api-studio-product/openapi-refresh.site.e2e.spec.ts` already covers source association, second-source behavior, duplicate replacement protection, conflict review, server selection, script/assertion retention, acknowledged conflict idempotence, atomic cancel, mobile scroll/Apply visibility and zero Relay calls; unit tests cover stale-preview rejection and field-level preservation. Extend only if new evidence shows a missing journey.
+5. Main CSP/CORS remaining read-only check is the Pages Function `/api/apiproxy` final response (plus preflight/unsupported method) and any account Transform Rule. Static asset wildcard ACAO is corroborated by artifact #15403950352 (260/260 public static resources) and Cloudflare Pages defaults; no global removal or header mutation by assumption.
 6. Continue the ten-product matrix in investment order and keep each site's art direction distinct. DigImg remains owner-gated; StreamPlay/IP Locator selective; Forge Notes editorial support; Fangdai maintain-only; ImageForge/Draw and DigTTSReader HOLD; Geek Typing FROZEN.
 
 ## 6. Safety and evidence boundaries
@@ -153,3 +161,19 @@ Preserve the legacy `X-Robots-Tag: noindex, follow` boundary; do not add heading
 ## 9. Public Main homepage live text read
 
 The current public homepage at `https://www.digdevbox.com/` was readable in the web renderer. Its first-fold text confirms a task-first promise (“Tools for real developer tasks”), accurate local-vs-network disclosure, a search entry, three local sample demos and a primary API Studio link. The five task groups and full directory remain present, with 121 tools reported by the live page. This is page-content evidence, not visual screenshot or interaction acceptance. The independent API Studio host was not readable in the same web renderer; that is a tool-access limitation, not proof the host is down.
+
+
+## 10. Latest production visual and workflow review — 2026-12-01
+
+The live Main homepage Production visual artifact [#15451239628](https://github.com/yqh-core/dev-tools/actions/runs/46575544792/artifacts/15451239628) was downloaded and reviewed:
+- Light and dark desktop at 1440×900, mobile at 390×844, plus Chinese/English saved-locale versus browser-locale fixtures were captured.
+- The first fold remains task-first: task promise, search, three no-API-call samples and primary API Studio CTA; the sample workspace is visible on mobile after the primary action.
+- Privacy choices remain non-blocking with clear Accept/Reject actions and purpose disclosure. Main's own light-first neutral/violet art direction and dark theme keep their hierarchy; do not reopen the broad homepage layout without a reproduced gap.
+
+API Studio's Production artifact [#15452497993](https://github.com/yqh-core/dev-tools/actions/runs/46575544883/artifacts/15452497993) confirms the actual response banner `Received HTTP 200 in 16 ms` at both mobile and desktop widths after the real request. The header still displays `v2026.01.22-v2`; retain as a small, evidence-based polish item.
+
+OpenAPI refresh was re-audited before deciding the next product slice:
+- The local source-aware sync engine exists in `src/tools/api-debugger/openapi-sync.ts`.
+- Unit coverage is in `src/tools/api-debugger/openapi-sync.test.ts` (operationId path rename mapping, folder/node/scripts/assertions retention, local-edit preservation, explicit Use spec, source-removed operations retained, stale-preview refusal and pure planning).
+- Browser coverage already exists in `src/api-studio-product/openapi-refresh.site.e2e.spec.ts`: source association, one-source rule, linked-operation duplicate replacement guard, per-field conflict preview/choice, server switch, scripts/assertions preservation, conflict acknowledgement/idempotence, cancel byte-for-byte, mobile sidebar scroll/Apply visibility and zero Relay calls.
+- Therefore do not create duplicate OpenAPI features or tests. The next bounded UI improvement is Collection tree visible readiness text/accessibility and truthful product/build identity.
