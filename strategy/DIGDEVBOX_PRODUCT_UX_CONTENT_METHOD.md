@@ -1,6 +1,6 @@
 # DigDevBox product UX and content method
 
-**Version:** 1.9 · **Updated:** 2026-12-01  
+**Version:** 1.10 · **Updated:** 2026-12-01  
 **Applies to:** the ten DigDevBox product/site experiences, including the independent API Studio product.
 
 This is the shared working method for improving product quality, homepage presentation, tool layouts, settings, tutorials and editorial content. It is a method standard, **not a shared visual template**. Each product keeps its own audience, brand, typography, color language, density and interaction model.
@@ -480,6 +480,7 @@ Do not present a package version as a release version unless the product has an 
 
 For Cloudflare Pages-hosted products:
 - Use the exact build SHA supplied by `CF_PAGES_COMMIT_SHA` as the deployment/build identity. Do not substitute the workflow event SHA, mutable branch name, guessed date or local placeholder.
+- Cloudflare documents `CF_PAGES_COMMIT_SHA` as an automatically injected Pages system variable containing the current commit's SHA-1; verify this when changing the build platform (Workers Builds uses different variable names). Source: https://developers.cloudflare.com/pages/configuration/build-configuration/.
 - Display a short seven-character commit prefix only where it adds useful diagnostic value; expose the full 40-character SHA through an accessible name/title or an explicit diagnostics surface.
 - Hide the build marker where no trustworthy build SHA is available (such as local development); do not show `unknown`, a stale package version or a fake build number.
 - Keep package metadata separate from the displayed deployed-build identity. A build SHA is provenance, not a semantic version or a claim about feature stability.

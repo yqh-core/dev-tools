@@ -4,10 +4,11 @@ This repository contains the DigDevBox main developer-tools site (CoderKit) and 
 
 ## Latest continuation (2026-12-01)
 
-- Main baseline after PR #371: `ab3ffcf04f5eeea34f0a17822e23481085354b92`.
-- PR [#371](https://github.com/yqh-core/dev-tools/pull/371) merged; exact PR-head CI #46569506461 and Verify #46569506477 passed. Post-merge API Studio Production smoke #46575544883 then passed 6/6 on exact Main SHA `ab3ffcf...`; the real explicit GET returned HTTP 200 in 16 ms, single Relay call/no auto retry, with 390/1440 layout checks. Main post-deploy CSP guard #46575544792 passed on both Main aliases.
-- The live automation inventory has exactly two enabled tasks. The latest completed UX QA run is #81ac3d01-4118-8328-a735-03bab4bd105d and tested API Studio request readiness (not all ten sites). API Studio Product Execution run #87c53430-1df0-8330-9bf2-bc2b93c7624c failed with no deliverable. Full attribution and history are recorded in the latest session log below.
-- Low-sample GSC/GA4/AdSense remains monitor-only. Preserve all portfolio investment gates and distinct visual identities.
+- Main remains at `ab3ffcf04f5eeea34f0a17822e23481085354b92`; API Studio PR #371 is accepted in Production with the explicit first-request journey (HTTP 200, 16 ms, one Relay call/no retry, 390/1440 checks).
+- API Studio PR [#373](https://github.com/yqh-core/dev-tools/pull/373) is the active code WIP. It shortens collection readiness badges and replaces the misleading package-version header with a build identity from `CF_PAGES_COMMIT_SHA`. Exact head: `059662903d6410181cc3ae797dbd0971098d4f97`. Latest `apistudio` and `coderkit` Preview checks passed; Build #46578851406 and CI #46578851350 were IN_PROGRESS at this checkpoint. Its first browser attempt exposed a narrow-screen badge clipping issue; follow-up commits shortened the visible label and added precise clipping diagnostics. No merge or Production acceptance yet.
+- Documentation PR [#372](https://github.com/yqh-core/dev-tools/pull/372) carries this handoff refresh and UX method v1.10; it remains open and unmerged.
+- The live automation inventory has exactly two enabled tasks. UX QA run #81ac3d01-4118-8328-a735-03bab4bd105d covered API Studio request readiness, not all ten sites. API Studio Product Execution #87c53430-1df0-8330-9bf2-bc2b93c7624c failed generically with no deliverable. Weekly SEO Growth Review was absent from the latest live inventory. No schedule was changed or task manually rerun.
+- Low-sample GSC/GA4/AdSense remains monitor-only. Preserve each product's distinct visual identity and all existing portfolio gates.
 
 Read the [2026-12-01 execution results and automation reconciliation](ops/engineering-sessions/2026-12-01-execution-results-and-automation-reconciliation.md) first when resuming after this checkpoint.
 
