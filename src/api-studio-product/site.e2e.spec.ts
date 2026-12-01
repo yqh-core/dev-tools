@@ -17,8 +17,11 @@ test('product homepage explains the task and shows one primary workspace action'
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
 
-  await expect(page.getByRole('heading', { level: 1, name: /API work/i })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /Test APIs/i })).toBeVisible();
   await expect(page.getByRole('link', { name: /Open API Studio/i }).first()).toHaveAttribute('href', '/app/');
+  await expect(page.getByTestId('hero-task-send')).toHaveAttribute('href', '/docs/first-request/');
+  await expect(page.getByTestId('hero-task-organize')).toHaveAttribute('href', '/docs/collections/');
+  await expect(page.getByTestId('hero-task-test')).toHaveAttribute('href', '/docs/scripts-and-assertions/');
   await expect(page.getByText(/GUIDED PREVIEW · SAMPLE DATA/i)).toBeVisible();
   await expect(page.getByText(/not a live API call/i)).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Guides' })).toHaveAttribute('href', '/docs/');
@@ -151,7 +154,10 @@ test('homepage remains usable at 390px without horizontal overflow', async ({ pa
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
 
-  await expect(page.getByRole('heading', { level: 1, name: /API work/i })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /Test APIs/i })).toBeVisible();
+  await expect(page.getByTestId('hero-task-send')).toBeVisible();
+  await expect(page.getByTestId('hero-task-organize')).toBeVisible();
+  await expect(page.getByTestId('hero-task-test')).toBeVisible();
   await expect(page.getByRole('link', { name: /Open API Studio/i }).first()).toBeVisible();
 
   const dimensions = await page.evaluate(() => ({
