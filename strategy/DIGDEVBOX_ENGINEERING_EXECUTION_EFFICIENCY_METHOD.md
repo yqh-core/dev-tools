@@ -1,6 +1,6 @@
 # DigDevBox engineering execution efficiency method
 
-**Version:** 1.2 · **Effective:** 2026-12-01
+**Version:** 1.3 · **Effective:** 2026-12-01
 
 The objective is completed product outcomes, not commit count, workflow count or visible activity. Preserve meaningful quality gates while removing redundant starts, stale runs, repeated polling and fragmented work.
 
@@ -102,3 +102,12 @@ Main commit: `7f776b2bf52a0bb66af52df62414d21d106129b2`.
 - A scheduled/manual nine-site audit must still emit all nine site reports. A crawler/gate change must still exercise the full matrix.
 - For a month, compare run starts by source SHA, heavy-job skip/reuse counts, crawler site count, p50/p95 job duration, queue delay, cache hits and billed minutes. Record execution elapsed and actual queue delay separately.
 - Prefer one final PR head containing implementation, tests, product guide and method updates. If a correction is required, batch related fixes and rerun only the latest head. Do not create a commit merely to watch or query Actions.
+
+
+## 10. Exact-tree reuse verified on a Main merge — PR #382 (2026-12-01)
+
+- API Studio Runner PR #382 merged at \`291b1f7864ab03857d9d645c0603b2b691a22dc6\` after its exact-head CI #46624117639, Verify #46624117650 and both Pages Preview checks succeeded.
+- Main push CI #46628228837 and Verify #46628228802 both passed their docs-diff classifier and proved the merge tree was identical to the already-tested PR tree. The expensive Main \`ci\` / \`build\` jobs were skipped at job level, while the API Studio Production smoke, Main post-deploy smoke and Main crawl workflows were still triggered.
+- Main post-deploy smoke #46628269660 and the API Studio Production smoke #46628269753 both completed successfully. The Main crawl #46628269655 also passed its deployment wait, Main crawl and quality-gate jobs.
+- This is a direct observed Stage-B / exact-tree reuse success. It removes duplicate Main test/build work after a product PR without suppressing the merge-SHA release checks.
+- A skipped Main job is not a skipped product Production smoke, and a crawl trigger is not evidence of completion until its own terminal result is confirmed.
