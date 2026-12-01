@@ -28,10 +28,11 @@ test('English Unit Converter distinguishes SI decimal and IEC binary storage uni
   await expect(page.getByText('Category', { exact: true })).toBeVisible();
   await expect(page.getByText('From unit', { exact: true })).toBeVisible();
 
+  const valueInput = page.getByLabel('Value');
   const category = page.getByTestId('unit-converter-category');
   await chooseOption(category, 'Data storage');
   const source = page.getByTestId('unit-converter-source-unit');
-  await page.getByTestId('unit-converter-value-input').fill('1');
+  await valueInput.fill('1');
   await chooseOption(source, 'MB — megabyte (SI decimal)');
   await expect(page.locator('[data-test-id="unit-converter-result-row"][data-unit="B"]')).toContainText('1000000');
   await expect(page.locator('[data-test-id="unit-converter-result-row"][data-unit="MB"]')).toHaveAttribute('data-input', 'true');
@@ -51,7 +52,7 @@ test('English Unit Converter distinguishes SI decimal and IEC binary storage uni
     await page.setViewportSize({ width, height: 900 });
     await assertNoHorizontalOverflow(page);
     await expect(category).toBeVisible();
-    await expect(page.getByTestId('unit-converter-value-input')).toBeVisible();
+    await expect(valueInput).toBeVisible();
     await expect(source).toBeVisible();
     await page.screenshot({ path: testInfo.outputPath(['unit-converter-en-', String(width), '.png'].join('')), fullPage: true });
   }
@@ -73,10 +74,11 @@ test('Chinese Unit Converter localizes category/unit names and keeps symbols int
     await expect(page.getByText('单位类别', { exact: true })).toBeVisible();
     await expect(page.getByText('原单位', { exact: true })).toBeVisible();
 
+    const valueInput = page.getByLabel('换算数值');
     const category = page.getByTestId('unit-converter-category');
     await chooseOption(category, '数据存储');
     const source = page.getByTestId('unit-converter-source-unit');
-    await page.getByTestId('unit-converter-value-input').fill('1');
+    await valueInput.fill('1');
     await chooseOption(source, 'MiB — 兆二进制字节（IEC）');
     await expect(page.locator('[data-test-id="unit-converter-result-row"][data-unit="B"]')).toContainText('1048576');
     await expect(page.locator('[data-test-id="unit-converter-result-row"][data-unit="MiB"]')).toHaveAttribute('data-input', 'true');

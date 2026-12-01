@@ -98,18 +98,15 @@ const copyText = computed(() => {
 
       <div class="unit-converter__fields">
         <div class="unit-converter__value" data-test-id="unit-converter-value">
-          <c-label :label="t('tools.unit-converter.value')" label-position="top">
+          <label class="unit-converter__value-label">
+            <span>{{ t('tools.unit-converter.value') }}</span>
             <n-input-number
               v-model:value="amount"
-              :input-props="{
-                'data-test-id': 'unit-converter-value-input',
-                'aria-label': t('tools.unit-converter.value'),
-              }"
               :placeholder="t('tools.unit-converter.valuePlaceholder')"
               :show-button="false"
               w-full
             />
-          </c-label>
+          </label>
         </div>
 
         <div class="unit-converter__source" data-test-id="unit-converter-source-unit">
@@ -228,6 +225,14 @@ const copyText = computed(() => {
 .unit-converter__value,
 .unit-converter__source {
   min-width: 0;
+}
+
+.unit-converter__value-label {
+  display: grid;
+  gap: 6px;
+  color: var(--n-text-color, inherit);
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 
 .unit-converter__privacy {
