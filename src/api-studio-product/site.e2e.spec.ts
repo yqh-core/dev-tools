@@ -370,9 +370,9 @@ test('Collection readiness stays local, aggregates collapsed folders and updates
     await expect(readinessCount('folder-users')).toHaveAttribute('title', '2 requests need attention');
     await expect(readinessCount('folder-admin')).toHaveText('1 issue');
     await expect(readinessCount('folder-admin')).toHaveAttribute('title', '1 request needs attention');
-    await expect(usersRequestRow.getByTestId('readiness-badge')).toHaveText('Setup issue');
+    await expect(usersRequestRow.getByTestId('readiness-badge')).toHaveText('Fix setup');
     await expect(usersRequestRow.getByTestId('readiness-badge')).toHaveAttribute('title', /Missing variables: baseUrl/);
-    await expect(adminRequestRow.getByTestId('readiness-badge')).toHaveText('Setup issue');
+    await expect(adminRequestRow.getByTestId('readiness-badge')).toHaveText('Fix setup');
     await expect(adminRequestRow.getByTestId('readiness-badge')).toHaveAttribute('title', /Authentication is incomplete/);
     await expect(usersRequestRow).toHaveAttribute('aria-label', /Missing variables: baseUrl/);
     await expect(adminRequestRow).toHaveAttribute('aria-label', /Authentication is incomplete/);
@@ -408,12 +408,19 @@ test('Collection readiness stays local, aggregates collapsed folders and updates
           const rowRect = row.getBoundingClientRect();
           return badgeRect.left >= rowRect.left - 1 && badgeRect.right <= rowRect.right + 1;
         }),
-        allBadgesReadable: badges.every(badge => badge.scrollWidth <= badge.clientWidth + 1),
+        unreadableBadges: badges
+          .filter(badge => badge.scrollWidth > badge.clientWidth + 1)
+          .map(badge => ({
+            nodeId: badge.getAttribute('data-node-id') ?? '',
+            text: badge.textContent?.trim() ?? '',
+            scrollWidth: badge.scrollWidth,
+            clientWidth: badge.clientWidth,
+          })),
       };
     });
     expect(geometry.document).toBeLessThanOrEqual(geometry.viewport);
     expect(geometry.allBadgesFitRows).toBe(true);
-    expect(geometry.allBadgesReadable).toBe(true);
+    expect(geometry.unreadableBadges).toEqual([]);
 
     // Selected request editor drafts take precedence over the last saved tree snapshot.
     await usersRequestRow.getByTestId('tree-name').click();
