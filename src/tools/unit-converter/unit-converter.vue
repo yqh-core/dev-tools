@@ -316,7 +316,44 @@ const copyText = computed(() => {
 
 .unit-converter__number {
   font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.unit-converter__table th:last-child {
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .unit-converter__table th:first-child,
+  .unit-converter__table td:first-child {
+    width: 18%;
+    padding-right: 4px;
+    padding-left: 4px;
+    white-space: nowrap;
+  }
+
+  .unit-converter__table th:first-child {
+    font-size: 0.72rem;
+  }
+
+  .unit-converter__table th:nth-child(2),
+  .unit-converter__table td:nth-child(2) {
+    width: 36%;
+  }
+
+  .unit-converter__table th:last-child,
+  .unit-converter__table td:last-child {
+    width: 46%;
+  }
+
+  .unit-converter__table th:last-child {
+    font-size: 0.72rem;
+  }
+
+  .unit-converter__number {
+    font-size: 0.82rem;
+  }
 }
 
 .unit-converter__copy {

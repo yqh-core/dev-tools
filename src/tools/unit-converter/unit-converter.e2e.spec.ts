@@ -1,9 +1,11 @@
 import { type Locator, type Page, expect, test } from '@playwright/test';
 
 async function chooseOption(select: Locator, label: string) {
+  const dropdown = select.locator('.c-select-dropdown');
   await select.locator('.c-select-input').click();
-  await expect(select.locator('.c-select-dropdown')).toBeVisible();
-  await select.locator('.c-select-dropdown-option').filter({ hasText: label }).click();
+  await expect(dropdown).toBeVisible();
+  await select.getByText(label, { exact: true }).click();
+  await expect(dropdown).toBeHidden();
 }
 
 async function assertNoHorizontalOverflow(page: Page) {
@@ -54,6 +56,13 @@ test('English Unit Converter distinguishes SI decimal and IEC binary storage uni
     await expect(category).toBeVisible();
     await expect(valueInput).toBeVisible();
     await expect(source).toBeVisible();
+    await expect(page.locator('.unit-converter__table th:last-child')).toHaveCSS('white-space', 'nowrap');
+    await expect(page.locator('.unit-converter__number').first()).toHaveCSS('white-space', 'nowrap');
+    const tableGeometry = await page.locator('.unit-converter__table-wrap').evaluate(element => ({
+      clientWidth: element.clientWidth,
+      scrollWidth: element.scrollWidth,
+    }));
+    expect(tableGeometry.scrollWidth).toBeLessThanOrEqual(tableGeometry.clientWidth);
     await page.screenshot({ path: testInfo.outputPath(['unit-converter-en-', String(width), '.png'].join('')), fullPage: true });
   }
   expect(relayCalls).toEqual([]);
@@ -91,6 +100,13 @@ test('Chinese Unit Converter localizes category/unit names and keeps symbols int
     for (const width of [320, 360, 390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await assertNoHorizontalOverflow(page);
+      await expect(page.locator('.unit-converter__table th:last-child')).toHaveCSS('white-space', 'nowrap');
+      await expect(page.locator('.unit-converter__number').first()).toHaveCSS('white-space', 'nowrap');
+      const tableGeometry = await page.locator('.unit-converter__table-wrap').evaluate(element => ({
+        clientWidth: element.clientWidth,
+        scrollWidth: element.scrollWidth,
+      }));
+      expect(tableGeometry.scrollWidth).toBeLessThanOrEqual(tableGeometry.clientWidth);
       await page.screenshot({ path: testInfo.outputPath(['unit-converter-zh-', String(width), '.png'].join('')), fullPage: true });
     }
     expect(relayCalls).toEqual([]);
