@@ -118,6 +118,37 @@ const runProgress = ref<{
   total: number
   current: { id: string; name: string; method: string; url: string } | null
 }>({ completed: 0, total: 0, current: null });
+const runResultFilter = ref<'all' | 'failed' | 'not-sent'>('all');
+const runResultCounts = computed(() => {
+  const results = runSummary.value?.results ?? [];
+  return {
+    all: results.length,
+    failed: results.filter(result => result.sent && !result.passed).length,
+    notSent: results.filter(result => !result.sent).length,
+  };
+});
+const filteredRunResults = computed(() => {
+  const results = runSummary.value?.results ?? [];
+  if (runResultFilter.value === 'failed') {
+    return results.filter(result => result.sent && !result.passed);
+  }
+  if (runResultFilter.value === 'not-sent') {
+    return results.filter(result => !result.sent);
+  }
+  return results;
+});
+function runErrorOriginLabel(result: CollectionRunSummary['results'][number]): string {
+  switch (result.errorOrigin) {
+    case 'local-preflight': return 'Local validation';
+    case 'browser-network': return 'Browser → API relay · no HTTP response';
+    case 'relay-http': return `API relay · HTTP ${result.errorStatus ?? 'error'}`;
+    case 'relay-unreadable': return 'API relay · unreadable response';
+    case 'script': return 'Script execution / test';
+    case 'assertion': return 'Response assertion';
+    case 'execution': return 'Request execution';
+    default: return 'Request execution';
+  }
+}
 const runResultStatus = computed(() => {
   const summary = runSummary.value;
   if (!summary) {
@@ -2105,6 +2136,7 @@ async function onRun() {
   running.value = true;
   runOutput.value = '';
   runSummary.value = null;
+  runResultFilter.value = 'all';
   try {
     const summary = await runCollectionTree(tree.value, env.value, runnerSend, {
       runScript: (code, snapshot) => runScriptIsolated(code, snapshot, runnerSend),
@@ -2146,6 +2178,7 @@ function dismissRun() {
   }
   runSummary.value = null;
   runOutput.value = '';
+  runResultFilter.value = 'all';
   runProgress.value = { completed: 0, total: 0, current: null };
   cancelRequested.value = false;
 }
@@ -3247,9 +3280,16 @@ function onMenuSelect(key: string, node: TreeNode) {
           </p>
         </div>
 
+        <div v-if="runSummary" class="api-run-filters" role="group" aria-label="Filter collection run results">
+          <button class="api-run-filter-button" type="button" data-test-id="run-filter-all" :aria-pressed="runResultFilter === 'all'" @click="runResultFilter = 'all'">All <span>{{ runResultCounts.all }}</span></button>
+          <button class="api-run-filter-button" type="button" data-test-id="run-filter-failed" :aria-pressed="runResultFilter === 'failed'" @click="runResultFilter = 'failed'">Failed <span>{{ runResultCounts.failed }}</span></button>
+          <button class="api-run-filter-button" type="button" data-test-id="run-filter-not-sent" :aria-pressed="runResultFilter === 'not-sent'" @click="runResultFilter = 'not-sent'">Not sent <span>{{ runResultCounts.notSent }}</span></button>
+          <span class="api-run-filter-count" data-test-id="run-result-filter-count" aria-live="polite">Showing {{ filteredRunResults.length }} of {{ runResultCounts.all }} completed requests</span>
+        </div>
         <div v-if="runSummary" class="api-run-finished">
-          <ol class="api-run-request-list" data-test-id="run-result-list">
-            <li v-for="(result, index) in runSummary.results" :key="`${index}-${result.id}`">
+          <p v-if="!filteredRunResults.length" class="api-run-detail-muted" data-test-id="run-filter-empty">No requests match this filter.</p>
+          <ol v-else class="api-run-request-list" data-test-id="run-result-list">
+            <li v-for="(result, index) in filteredRunResults" :key="`${index}-${result.id}`">
               <details
                 class="api-run-request"
                 data-test-id="run-request-result"
@@ -3282,6 +3322,8 @@ function onMenuSelect(key: string, node: TreeNode) {
                       This saved request is no longer in the collection. Its result remains in this run report.
                     </p>
                   </div>
+                  <p v-if="result.errorOrigin" class="api-run-error-origin" data-test-id="run-error-origin">{{ runErrorOriginLabel(result) }}<span v-if="result.retryable"> · Manual retry available</span></p>
+                  <p v-if="result.retryable" class="api-run-retry-guidance" data-test-id="run-retry-guidance">Open the saved request, review the current environment and settings, then choose Send. API Studio never retries automatically.</p>
                   <p v-if="result.error" class="api-run-detail-error">{{ redactRunText(result.error) }}</p>
                   <p v-if="result.scriptError" class="api-run-detail-error">{{ redactRunText(result.scriptError) }}</p>
                   <section v-if="result.report?.results.length" class="api-run-checks" aria-label="Request assertions">
@@ -4304,6 +4346,55 @@ function onMenuSelect(key: string, node: TreeNode) {
   font-family: var(--api-font-mono);
 }
 
+.api-run-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--api-border);
+}
+
+.api-run-filter-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 11px;
+  border: 1px solid var(--api-border);
+  border-radius: 999px;
+  background: var(--api-surface);
+  color: var(--api-text-soft);
+  font: inherit;
+  font-size: var(--api-fs-sm);
+  cursor: pointer;
+}
+
+.api-run-filter-button[aria-pressed='true'] {
+  border-color: var(--api-primary);
+  color: var(--api-text);
+  box-shadow: inset 0 0 0 1px var(--api-primary);
+}
+
+.api-run-filter-count {
+  margin-left: auto;
+  color: var(--api-text-soft);
+  font-size: var(--api-fs-sm);
+}
+
+.api-run-error-origin {
+  margin: 0 0 4px;
+  color: var(--api-text);
+  font-size: var(--api-fs-sm);
+  font-weight: 650;
+}
+
+.api-run-retry-guidance {
+  margin: 0 0 8px;
+  color: var(--api-text-soft);
+  font-size: var(--api-fs-sm);
+  line-height: 1.5;
+}
 .api-run-output {
   margin: 0;
   padding: 12px;

@@ -63,9 +63,9 @@ API Studio implementation slice **PR #380**:
 - If the request no longer exists in the collection, retains the historical run result and states that the request is unavailable.
 - Automated acceptance uses a mocked Relay with a nested two-folder fixture, a passing request, an assertion failure, a missing-variable NOT SENT case, keyboard activation, zero additional Relay calls, delete-after-run behavior and a 390px viewport check.
 
-The PR is implementation-in-progress until exact-head CI, Verify and both product Preview checks pass, then the merge-SHA API Studio Production smoke passes. A mocked Relay journey is not live Relay capacity evidence.
+PR #380 merged at Main `e89d5613f6d6c522f947f0c177d6ce223225b366`. Exact-head CI / Verify and both Preview checks passed. Its merge-SHA Production smoke #46613720311 waited for the exact Pages deployment and passed 6/6 Chromium tests, including the explicit first-request journey. A mocked Relay feature test is still not live Relay capacity evidence.
 
-**Next Runner improvement after this slice:** add All / Failed / Not sent filtering and distinguish request transport/runtime errors from assertion and script failures. Keep report data immutable while the user edits the saved request. Consider browser-local run history only after defining retention, storage caps, deletion and credential-redaction rules.
+**Next Runner improvement:** PR #382 implements All / Failed / Not sent filters and allow-listed error-origin labels for local preflight, browser/network-to-Relay, Relay HTTP, unreadable Relay response, script/test and response assertion failures. Retryability is advisory and manual only; no collection auto-replay. Keep the report immutable while the saved request is edited. Consider browser-local run history only after defining retention, storage caps, deletion and credential-redaction rules.
 
 Official Postman references:
 - https://learning.postman.com/docs/tests-and-scripts/running-collections/intro-to-collection-runs
@@ -107,7 +107,7 @@ Official Postman references:
 | P1 | Homepage task entry + Settings chrome | 320 / 390 / 1440 screenshots, accessible links, correct theme metadata, no overflow |
 | P1 | Response diagnosis / recovery | status, headers, body, size, retry and no accidental duplicate send |
 | P2 | Collection / Environment contextual actions | keyboard/context menu, destructive confirmation, no silent data loss |
-| P2 | Runner result recovery and report navigation | PR #380 implements navigation for PASS / FAIL / NOT SENT; exact-head and Production acceptance pending. Next: result filters and error-origin taxonomy |
+| P2 | Runner result recovery and report navigation | PR #380 shipped exact request navigation and passed merge-SHA Production smoke 6/6. PR #382 adds outcome filters and safe error-origin diagnostics; require its exact-head checks and Production acceptance before calling the slice complete |
 | P2 | Onboarding and task guides | reproducible examples and common failure mapping |
 | P3 | Team sync / hosted secrets / collaboration | only after backend, product and security design |
 | HOLD | GraphQL / gRPC / WebSocket / MQTT | not current differentiator; require evidence and explicit transport model |

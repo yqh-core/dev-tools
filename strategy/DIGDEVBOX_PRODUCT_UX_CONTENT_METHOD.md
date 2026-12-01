@@ -1,6 +1,6 @@
 # DigDevBox product UX and content method
 
-**Version:** 1.13 · **Updated:** 2026-12-01  
+**Version:** 1.14 · **Updated:** 2026-12-01  
 **Applies to:** the ten DigDevBox product/site experiences, including the independent API Studio product.
 
 This is the shared working method for improving product quality, homepage presentation, tool layouts, settings, tutorials and editorial content. It is a method standard, **not a shared visual template**. Each product keeps its own audience, brand, typography, color language, density and interaction model.
@@ -59,6 +59,14 @@ This is the shared working method for improving product quality, homepage presen
 
 Record exact commit, Preview, merge-SHA checks and custom-host Production smoke as separate evidence classes. A green CI or Pages deployment is not a browser acceptance result. A custom-host smoke that does not execute a newly changed user journey cannot be used to claim that journey passed. Preserve VERIFIED / REPORTED / ESTIMATED / UNKNOWN wording and keep owner-gated Relay/account, trademark/CNIPA, Windows Runner and design-system decisions out of routine product implementation.
  
+## 13. Collection Runner outcome triage and retry safety (2026-12-01)
+
+- Make three result filters mutually understandable: **All** includes completed results; **Failed** means a request was sent but its response assertion or script tests failed; **Not sent** means there was no usable upstream response. Counts must reflect completed outcomes, not planned requests.
+- Use a small allow-list for failure origin: local preflight; browser/network-to-Relay; Relay HTTP refusal (status code only); unreadable Relay response; script/test; response assertion; generic execution fallback. Never place raw headers, request/response bodies, secret values or status text into diagnostic metadata.
+- Keep two status layers separate. A Relay HTTP error concerns the browser's call to the proxy. A valid upstream HTTP 4xx/5xx carried in a valid Relay envelope is a **sent response**, not a transport failure; show its upstream status and let the configured assertions determine pass/fail.
+- Retryability is an explicit advisory flag only. It may be true for network failure and allow-listed transient Relay HTTP statuses; it must never trigger an automatic replay. The user must open the saved request, recheck the current environment/credentials and explicitly choose Send.
+- Preserve the run report as an immutable record of the attempt. Filtering and opening a request must not clear or rewrite it; deleting the request must not delete its historical result.
+- Test the classification boundaries, redaction, manual-only retry, 320/390px behavior, keyboard access and exact Relay-call count. Do not expose a retry action for local validation, unreadable responses, assertions or script failures.
 ## 1. Product quality objective
 
 Every user-facing surface should help a visitor do four things:
