@@ -383,7 +383,8 @@ async function executeSequence(
       globalIdx++;
 
       if (stopOnError && !result.sent) {
-        stoppedEarly = true;
+        // Only report an early stop when requests remain in this run (including later data iterations).
+        stoppedEarly = globalIdx < totalRequests;
 
         break;
       }
@@ -391,7 +392,8 @@ async function executeSequence(
       // scriptOk 语义（report.allPassed && scriptOk）。原检查只覆盖结构化断言
       // （result.report.allPassed），pm.test 失败时 report.allPassed=true 不触发即停。
       if (stopOnFailure && result.sent && !result.passed) {
-        stoppedEarly = true;
+        // A failure on the final planned request is a failed result, not an early stop.
+        stoppedEarly = globalIdx < totalRequests;
 
         break;
       }

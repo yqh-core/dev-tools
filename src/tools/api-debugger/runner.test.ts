@@ -228,6 +228,26 @@ describe('runCollection control flow', () => {
     expect(halt.stoppedEarly).toBe(true);
   });
 
+  it('does not mark the run stopped early when the final planned request fails', async () => {
+    const send: SendFn = async () => resp({ status: 200 });
+    const missingLast = await runCollection([
+      saved('first'),
+      saved('last-missing', { url: 'https://{{missing}}/endpoint' }),
+    ], {}, send, { now: tick() });
+    expect(missingLast.results).toHaveLength(2);
+    expect(missingLast.results[1].sent).toBe(false);
+    expect(missingLast.stoppedEarly).toBe(false);
+
+    const assertionFailureLast = await runCollection([
+      saved('first'),
+      saved('last-assertion-failure', {}, [statusAssertion('500')]),
+    ], {}, send, { now: tick(), stopOnFailure: true });
+    expect(assertionFailureLast.results).toHaveLength(2);
+    expect(assertionFailureLast.results[1].sent).toBe(true);
+    expect(assertionFailureLast.results[1].passed).toBe(false);
+    expect(assertionFailureLast.stoppedEarly).toBe(false);
+  });
+
   it('delay sleeps between requests but not after the last', async () => {
     const sleeps: number[] = [];
     const send: SendFn = async () => resp();

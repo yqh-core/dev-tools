@@ -1,6 +1,6 @@
 # DigDevBox product UX and content method
 
-**Version:** 1.15 · **Updated:** 2026-12-01  
+**Version:** 1.16 · **Updated:** 2026-12-01  
 **Applies to:** the ten DigDevBox product/site experiences, including the independent API Studio product.
 
 This is the shared working method for improving product quality, homepage presentation, tool layouts, settings, tutorials and editorial content. It is a method standard, **not a shared visual template**. Each product keeps its own audience, brand, typography, color language, density and interaction model.
@@ -61,7 +61,7 @@ Record exact commit, Preview, merge-SHA checks and custom-host Production smoke 
  
 ## 13. Collection Runner outcome triage and retry safety (2026-12-01)
 
-- Make three result filters mutually understandable: **All** includes completed results; **Failed** means a request was sent but its response assertion or script tests failed; **Not sent** means there was no usable upstream response. Counts must reflect completed outcomes, not planned requests. Completion messages must report sent failures and not-sent outcomes as separate counts (for example, `1 failed, 1 not sent`); avoid a combined `failed or not sent` count that hides whether the request reached the upstream API.
+- Make three result filters mutually understandable: **All** includes completed results; **Failed** means a request was sent but its response assertion or script tests failed; **Not sent** means there was no usable upstream response. Counts must reflect completed outcomes, not planned requests. Completion messages must report sent failures and not-sent outcomes as separate counts (for example, `1 failed, 1 not sent`); avoid a combined `failed or not sent` count that hides whether the request reached the upstream API. Mark `stoppedEarly` only when a failure actually leaves at least one planned request/iteration unexecuted; a failure on the final planned request is completed-with-issues, not an early stop.
 - Use a small allow-list for failure origin: local preflight; browser/network-to-Relay; Relay HTTP refusal (status code only); unreadable Relay response; script/test; response assertion; generic execution fallback. Never place raw headers, request/response bodies, secret values or status text into diagnostic metadata.
 - Keep two status layers separate. A Relay HTTP error concerns the browser's call to the proxy. A valid upstream HTTP 4xx/5xx carried in a valid Relay envelope is a **sent response**, not a transport failure; show its upstream status and let the configured assertions determine pass/fail.
 - Retryability is an explicit advisory flag only. It may be true for network failure and allow-listed transient Relay HTTP statuses; it must never trigger an automatic replay. The user must open the saved request, recheck the current environment/credentials and explicitly choose Send.
