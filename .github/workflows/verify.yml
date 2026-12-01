@@ -89,146 +89,8 @@ jobs:
       - name: SEO 生产爬取门禁脚本自检
         run: node scripts/seo-crawl-gate.mjs --self-test
 
-      - name: 类型检查 + 构建
-        run: pnpm run build
-
-      # Focused browser checks cover pages with measurable search exposure and
-      # the key usage explanations added for those intents.
-      - name: Install Noto CJK fonts for readable multilingual screenshots
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
-          fc-cache -f
-          fc-match :lang=zh
-
-      - name: Install Chromium for targeted E2E
-        run: pnpm exec playwright install chromium
-
-      - name: E2E — JSON Workspace privacy, JSON Diff, percentage, numeronym, ETA, IPv6 ULA, text statistics, HTTP Headers, Slugify, Basic Auth and Safe Links
-        run: >-
-          pnpm exec playwright test
-          src/tools/json-workspace/json-workspace.e2e.spec.ts
-          src/tools/json-diff/json-diff.e2e.spec.ts
-          src/tools/percentage-calculator/percentage-calculator.e2e.spec.ts
-          src/tools/numeronym-generator/numeronym-generator.e2e.spec.ts
-          src/tools/eta-calculator/eta-calculator.e2e.spec.ts
-          src/tools/ipv6-ula-generator/ipv6-ula-generator.e2e.spec.ts
-          src/tools/text-statistics/text-statistics.e2e.spec.ts
-          src/tools/http-headers/http-headers.e2e.spec.ts
-          src/tools/http-status-codes/http-status-codes.e2e.spec.ts
-          src/tools/http-status-checker/http-status-checker.e2e.spec.ts
-          src/tools/slugify-string/slugify-string.e2e.spec.ts
-          src/tools/redirect-generator/redirect-generator.e2e.spec.ts
-          src/tools/basic-auth-generator/basic-auth-generator.e2e.spec.ts
-          src/tools/htpasswd-generator/htpasswd-generator.e2e.spec.ts
-          src/tools/regex-tester/regex-tester.e2e.spec.ts
-          src/tools/safelink-decoder/safelink-decoder.e2e.spec.ts
-          src/pages/home-task-discovery.e2e.spec.ts
-          src/pages/homepage-visual-baseline.e2e.spec.ts
-          src/components/CollapsibleToolMenu.e2e.spec.ts
-          src/tools/api-debugger/api-studio.e2e.ts
-          src/tools/jwt-parser/jwt-parser.e2e.spec.ts
-          src/analytics-consent.e2e.spec.ts
-          --project=chromium
-
-      - name: Upload consent and privacy settings responsive screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: privacy-consent-responsive-${{ github.sha }}
-          path: test-results/**/privacy-consent-*.png
-          if-no-files-found: warn
-          retention-days: 3
-
-      - name: Upload HTTP Status Codes Playwright traces and responsive screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: http-status-codes-diagnostics-${{ github.sha }}
-          path: |
-            test-results/**/trace.zip
-            test-results/http-status-checker/http-status-codes-*.png
-          if-no-files-found: warn
-          retention-days: 3
-      - name: Upload HTTP Status Checker responsive screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: http-tools-responsive-${{ github.sha }}
-          path: test-results/http-status-checker/
-          if-no-files-found: warn
-          retention-days: 3
-
-      - name: Upload API Studio retry-state screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: api-studio-retry-state-${{ github.sha }}
-          path: |
-            e2e-artifacts/07-single-request-retry-desktop.png
-            e2e-artifacts/08-single-request-retry-mobile.png
-            e2e-artifacts/07-collection-empty-visible-desktop.png
-            e2e-artifacts/07-collection-empty-visible-mobile.png
-            e2e-artifacts/07-collection-empty-visible-mobile-360.png
-            e2e-artifacts/07-collection-empty-visible-mobile-320.png
-          if-no-files-found: warn
-          retention-days: 3
-
-      - name: Upload tool-category disclosure screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: tool-category-disclosures-${{ github.sha }}
-          path: test-results/**/tool-category-*.png
-          if-no-files-found: warn
-          retention-days: 3
-
-      - name: Upload homepage visual baseline artifact
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: homepage-first-fold-${{ github.sha }}
-          path: artifacts/homepage-visual/
-          if-no-files-found: warn
-          retention-days: 3
-
-      - name: Upload JSON Workspace responsive screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: json-workspace-responsive-${{ github.sha }}
-          path: test-results/**/json-workspace-*.png
-          if-no-files-found: warn
-          retention-days: 3
-
-      - name: Upload Percentage Calculator responsive screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: percentage-calculator-responsive-${{ github.sha }}
-          path: test-results/**/percentage-calculator-*.png
-          if-no-files-found: warn
-          retention-days: 3
-
-      - name: Upload ETA Calculator responsive screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: eta-calculator-responsive-${{ github.sha }}
-          path: test-results/**/eta-calculator-*.png
-          if-no-files-found: warn
-          retention-days: 3
-
-      - name: Upload JWT Parser responsive screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: jwt-parser-responsive-${{ github.sha }}
-          path: test-results/**/jwt-parser-*.png
-          if-no-files-found: warn
-          retention-days: 3
-
-
+      # API Studio has its own output and release surface; keep this check independent
+      # from Main so the product browsers run in parallel with Main CI.
       # The independent API Studio product site is a separate build output.
       # This validates /, /app/, and task guides without changing DigDevBox Main's dist/.
       - name: 构建独立 API Studio 产品站
@@ -239,25 +101,34 @@ jobs:
       - name: API Studio 独立站浏览器验收
         run: pnpm run test:e2e:api-studio
 
-      - name: 校验产物
+
+      - name: Install Noto CJK fonts for readable multilingual screenshots
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          fc-cache -f
+          fc-match :lang=zh
+
+      - name: Install Chromium for API Studio E2E
+        run: pnpm exec playwright install chromium
+
+      - name: 校验 API Studio 产品产物
         run: |
           set -euo pipefail
 
-          test -f dist/index.html || { echo "::error::dist/index.html 缺失"; exit 1; }
+          test -f dist-api-studio/index.html || { echo "::error::dist-api-studio/index.html 缺失"; exit 1; }
+          test -f dist-api-studio/app/index.html || { echo "::error::dist-api-studio/app/index.html 缺失"; exit 1; }
+          test -f dist-api-studio/docs/first-request/index.html || { echo "::error::API Studio 首次请求指南缺失"; exit 1; }
 
-          # SPA 路由回退规则丢失的话，直接访问 /json-diff 这类深链会 404
-          test -f dist/_redirects || { echo "::error::dist/_redirects 缺失（SPA 回退规则没进产物）"; exit 1; }
-
-          # 源码 / 依赖不该被打进发布目录
           for d in node_modules src scripts; do
-            if [ -e "dist/$d" ]; then
-              echo "::error::dist/$d 不该出现在发布产物里"
+            if [ -e "dist-api-studio/$d" ]; then
+              echo "::error::dist-api-studio/$d 不该出现在发布产物里"
               exit 1
             fi
           done
 
-          echo "产物文件数: $(find dist -type f | wc -l)"
-          du -sh dist
+          echo "API Studio 产物文件数: $(find dist-api-studio -type f | wc -l)"
+          du -sh dist-api-studio
 
       # 这一步是便利项，不是门禁。
       # 实测 GitHub 的 artifacts 后端会偶发失败：
@@ -284,10 +155,3 @@ jobs:
           path: test-results/api-studio-product/
           retention-days: 3
 
-      - name: 上传产物（便于人工核对）
-        continue-on-error: true
-        uses: actions/upload-artifact@v4
-        with:
-          name: dist
-          path: dist
-          retention-days: 7
