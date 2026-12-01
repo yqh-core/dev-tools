@@ -98,7 +98,8 @@ test('Verify owns the independent API Studio build and browser acceptance only',
   for (const index of [apiBuild, fonts, chromium, apiE2E, artifactCheck]) {
     assert.notEqual(index, -1, 'Verify is missing API Studio acceptance step');
   }
-  assert.ok(apiBuild < fonts && fonts < chromium && chromium < apiE2E && apiE2E < artifactCheck);
+  assert.ok(apiBuild < fonts && fonts < chromium && chromium < apiE2E && apiE2E < artifactCheck,
+    'API Studio output must be built before installing browsers and running its E2E suite');
   assert.ok(verify.includes('run: pnpm run build:api-studio'));
   assert.ok(verify.includes('run: pnpm run test:e2e:api-studio'));
   assert.ok(verify.includes('test -f dist-api-studio/index.html'));
