@@ -1,3 +1,37 @@
+# 2026-12-01 — PR #369 merged: isolated CSP Preview evidence and permanent Production guard
+
+## Release result
+
+- PR [#368](https://github.com/yqh-core/dev-tools/pull/368) is merged as `adfac2c170658ff9c15fcd2f17f4fb2731842112`; UX/content method v1.7 and the ten-site handoff are now in Main.
+- Earlier CSP draft PR #367 is CLOSED as superseded. It added the candidate header directly to the shared `public/_headers`, which would have made that candidate visible on Production after merge.
+- Replacement PR [#369](https://github.com/yqh-core/dev-tools/pull/369) is merged as `a4894055aba5b280f04239c08dfb9b477742864b`. It does not add a Report-Only response directive to source `public/_headers`; the only source change there is a comment-only Preview rebuild marker.
+- `scripts/apply-preview-csp-report-only.mjs` injects the candidate into generated `dist/_headers` only when both `CF_PAGES=1` and `CF_PAGES_BRANCH=csp-observe`. The existing enforcing policy remains unchanged; no candidate `unsafe-inline`, `unsafe-eval`, or `style-src` was added.
+- The dedicated workflow resolves the latest build-input SHA from Git history, waits for the Cloudflare branch Preview to expose the matching `digdevbox-build-sha` marker, and only then runs browser tests. Workflow-only commits do not force an unnecessary website rebuild, while a reused/stale branch alias is not accepted.
+
+## Exact evidence
+
+- PR #369 pre-merge CI [#46560424577](https://github.com/yqh-core/dev-tools/actions/runs/46560424577): SUCCESS.
+- PR #369 Verify [#46560424723](https://github.com/yqh-core/dev-tools/actions/runs/46560424723): SUCCESS, including standalone API Studio build and browser acceptance.
+- Cloudflare CoderKit Preview deployed PR head `8cd3fd9`; API Studio Preview also succeeded.
+- CSP Report-Only browser workflow [#46560424685](https://github.com/yqh-core/dev-tools/actions/runs/46560424685): SUCCESS, 1/1 Chromium test covering homepage, JSON Workspace, JWT Parser and real TOML → JSON conversion at 390×844 and 1440×900.
+- Sanitized artifact [#15444329193](https://github.com/yqh-core/dev-tools/actions/runs/46560424685/artifacts/15444329193) was independently inspected: 32 events total; 12 existing `enforce`; 20 candidate `report`; 8 deliberate inline probe reports, 8 SODAR/AdSense reports, and 4 TOML ESM eval reports. The TOML converter returned expected title + boolean JSON at both viewports. Treat these as observations, not proof that all CSP dependencies have been remediated.
+- No Production CSP/CORS, Relay, DO, WAF, DNS, billing or secret settings were changed by PR #369.
+
+## Production response acceptance
+
+This follow-up adds a permanent step to `.github/workflows/post-deploy-seo-smoke.yml`: after the Main Production deployment/crawler smoke, curl both `https://digdevbox.com/` and `https://www.digdevbox.com/`, follow canonical redirects, assert final HTTP 200, assert the existing enforcing `Content-Security-Policy` is present, and assert `Content-Security-Policy-Report-Only` is absent. This runtime guard complements the unit tests proving that `CF_PAGES_BRANCH=main` is a no-op.
+
+The new guard has not run on Production until this workflow change is merged and its Main `verify` → post-deploy smoke completes successfully. Record the resulting run ID and final response evidence here; do not infer Production runtime status solely from the branch Preview.
+
+## API Studio next functional acceptance
+
+- The current production smoke in `src/api-studio-product/production.e2e.spec.ts` verifies seven public routes, privacy copy, empty/noindex workspace, no automatic Relay call, homepage and Guide 03.
+- The more complete first-request journey in `src/api-studio-product/site.e2e.spec.ts` uses a Playwright-mocked Relay. It is not a live Production request.
+- Issue #303 now carries the next bounded live acceptance: clean browser context; create a request and resolve a missing variable using the selected environment; confirm no Relay call while editing; perform exactly one explicit unauthenticated GET to `https://example.com/`; inspect status, timing and body; assert exactly one `/api/apiproxy` call and no automatic retry.
+- If the current SSRF policy rejects that public test target, assert the actual rejection and stop. Do not broaden the allowlist, switch Relay mode, alter DO/account controls or perform a capacity/load test under owner-gated Issue #221.
+
+---
+
 # 2026-12-01 follow-up — visual review, Report-Only evidence and clean handoff
 
 ## API Studio / Main Production visual inspection
