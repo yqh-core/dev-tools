@@ -52,7 +52,6 @@ export function searchBody(body: string, query: string): BodySearchResult {
   return { lines, totalLines: all.length, matchedLines: lines.length, occurrences };
 }
 
-
 /** Normalize the upstream Content-Type value without parameters for safe display decisions. */
 export function normalizeResponseMediaType(contentType?: string | null): string {
   return (contentType ?? '').split(';', 1)[0].trim().toLowerCase();
