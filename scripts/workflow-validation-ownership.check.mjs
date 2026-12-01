@@ -4,6 +4,8 @@ import test from 'node:test';
 
 const ci = await readFile(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8');
 const verify = await readFile(new URL('../.github/workflows/verify.yml', import.meta.url), 'utf8');
+const localesEn = await readFile(new URL('../locales/en.yml', import.meta.url), 'utf8');
+const postDeploySmoke = await readFile(new URL('../.github/workflows/post-deploy-seo-smoke.yml', import.meta.url), 'utf8');
 
 const mainSpecs = [
   'src/tools/json-workspace/json-workspace.e2e.spec.ts',
@@ -107,3 +109,10 @@ test('Both PR/push classifiers execute the workflow ownership contract', () => {
   assert.ok(verify.includes(command));
 });
 
+
+test('Post-deploy SEO smoke description stays synchronized with the JSON Workspace feature copy', () => {
+  const description = 'Format and validate JSON, search an interactive tree, copy JSONPath and node values, query with JSONPath, infer JSON Schema, and convert to YAML or CSV in your browser.';
+  assert.ok(localesEn.includes(description), 'English JSON Workspace locale copy changed; review its smoke baseline');
+  assert.ok(postDeploySmoke.includes("description: '" + description + "'"),
+    'Post-deploy smoke must assert the exact current JSON Workspace description');
+});
