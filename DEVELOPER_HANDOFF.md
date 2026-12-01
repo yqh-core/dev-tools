@@ -1186,6 +1186,6 @@ Live inventory at the last check still held exactly two enabled schedules. No ma
 
 ### Next execution order
 
-1. Finish [PR #365](https://github.com/yqh-core/dev-tools/pull/365), the final docs-only sync, after latest-head CI/Verify/Pages checks succeed.
+1. Finish [PR #368](https://github.com/yqh-core/dev-tools/pull/368), the current docs-only sync, only after its own exact-head CI/Verify and required Preview checks are terminal-success. PR #365 is closed as superseded and is not a merge target.
 2. Continue the next bounded Main task: source-map CSP/CORS and accessibility findings under #195/#259 before any header or policy change. The wildcard ACAO source remains unresolved; no Cloudflare/header mutation by assumption.
 3. Keep one active product-code WIP at a time. Do not reopen accepted work without reproduced regression evidence.
