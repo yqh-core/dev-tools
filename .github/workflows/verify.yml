@@ -99,10 +99,6 @@ jobs:
           API_STUDIO_SITE_URL: https://apistudio.digdevbox.com
         run: pnpm run build:api-studio
 
-      - name: API Studio 独立站浏览器验收
-        run: pnpm run test:e2e:api-studio
-
-
       - name: Install Noto CJK fonts for readable multilingual screenshots
         run: |
           sudo apt-get update
@@ -112,6 +108,10 @@ jobs:
 
       - name: Install Chromium for API Studio E2E
         run: pnpm exec playwright install chromium
+
+      - name: API Studio 独立站浏览器验收
+        run: pnpm run test:e2e:api-studio
+
 
       - name: 校验 API Studio 产品产物
         run: |
