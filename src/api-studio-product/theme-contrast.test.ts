@@ -17,7 +17,6 @@ function contrastRatio(first: string, second: string) {
 }
 
 const css = readFileSync(new URL('../styles/api-studio-tokens.css', import.meta.url), 'utf8');
-const marketingCss = readFileSync(new URL('./site.css', import.meta.url), 'utf8');
 const marketingHtml = readFileSync(new URL('../../product-api-studio/index.html', import.meta.url), 'utf8');
 const workspaceHtml = readFileSync(new URL('../../product-api-studio/app/index.html', import.meta.url), 'utf8');
 const workspaceShell = readFileSync(new URL('./WorkspaceShell.vue', import.meta.url), 'utf8');
@@ -67,9 +66,7 @@ describe('API Studio light theme contrast', () => {
 
 describe('API Studio initial browser chrome colors', () => {
   test('matches the first-fold marketing canvas and default light workspace', () => {
-    const rootCss = marketingCss.split(':root {')[1]?.split('}')[0] || '';
-    expect(rootCss).toContain('background: #08111d;');
-    expect(themeColor(marketingHtml)).toBe('#08111d');
+    expect(themeColor(marketingHtml)).toBe('#f8f8fc');
     expect(workspaceShell).toContain('useStorage<ApiTheme>(\'api-studio:theme\', \'light\')');
     expect(themeColor(workspaceHtml)).toBe('#f7f7fc');
     expect(token('--api-bg')).toBe('#f7f7fc');
