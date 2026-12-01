@@ -54,15 +54,19 @@ describe('shared production deployment boundary', () => {
 
   it('distinguishes crawler-only changes from deployment-producing build changes', () => {
     expect(isCrawlControlFile('.github/workflows/seo-production-crawl.yml')).toBe(true);
-    expect(isCrawlControlFile('scripts/detect-seo-production-crawl.mjs')).toBe(true);
-    expect(isCrawlControlFile('scripts/lib/site-file-classifier.mjs')).toBe(true);
+    expect(isCrawlControlFile('scripts/detect-seo-production-crawl.mjs')).toBe(false);
+    expect(isCrawlControlFile('scripts/detect-seo-production-crawl.test.mjs')).toBe(false);
+    expect(isCrawlControlFile('scripts/lib/site-file-classifier.mjs')).toBe(false);
+    expect(isCrawlControlFile('scripts/lib/site-file-classifier.test.mjs')).toBe(false);
+    expect(isCrawlControlFile('scripts/seo-crawl-gate.test.mjs')).toBe(false);
+    expect(isCrawlControlFile('scripts/seo-crawl-gate.mjs')).toBe(true);
     expect(isCrawlControlFile('scripts/build-seo.mjs')).toBe(false);
     expect(isCrawlControlFile('scripts/lib/build-marker.mjs')).toBe(false);
   });
 
   it('waits for a deploy when control-plane and build files change together', () => {
     const files = [
-      'scripts/detect-seo-production-crawl.mjs',
+      'scripts/seo-crawl-gate.mjs',
       'scripts/build-seo.mjs',
       'strategy/ROADMAP.md',
     ];
