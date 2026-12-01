@@ -1015,6 +1015,8 @@ function findInTree(node: CollectionNode, id: string): TreeNode | null {
   return node.id === id ? node : walk(node.items);
 }
 
+const edName = ref('');
+
 function commitRename() {
   const id = renamingId.value;
   if (!id) {
@@ -1081,7 +1083,6 @@ const selectedRequest = computed<RequestNode | null>(() =>
   selectedId.value ? findRequestNode(tree.value, selectedId.value) : null,
 );
 
-const edName = ref('');
 const edMethod = ref('GET');
 const edUrl = ref('');
 const edBody = ref('');
