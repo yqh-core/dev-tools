@@ -204,6 +204,7 @@ test.describe('JSON Workspace first-use privacy and hierarchy', () => {
 
     await search.fill('missing');
     await expect(page.getByTestId('tree-match-count')).toHaveText('No matching keys or values.');
+    await expect(root).toHaveAttribute('tabindex', '0');
 
     await search.fill('grace');
     await expect(page.getByTestId('tree-match-count')).toHaveText('1 match');

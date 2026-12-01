@@ -99,6 +99,14 @@ function focusPath(path: string): void {
   });
 }
 
+function scrollPathIntoView(path: string): void {
+  nextTick(() => {
+    const nodes = treeElement.value?.querySelectorAll<HTMLElement>('[role="treeitem"][data-tree-path]');
+    const target = nodes ? Array.from(nodes).find(node => node.dataset.treePath === path) : undefined;
+    target?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  });
+}
+
 function selectPath(path: string): void {
   selectedPath.value = path;
   focusedPath.value = path;
