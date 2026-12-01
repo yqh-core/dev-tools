@@ -2160,7 +2160,7 @@ async function onRun() {
       banner.value = `Run finished — all ${summary.results.length} request(s) passed.`;
     }
     else {
-      banner.value = `Run finished with failures — ${summary.failed} request(s) failed.`;
+      banner.value = `Run finished with issues — ${summary.failed} request(s) failed or not sent.`;
     }
   }
   catch (e) {
@@ -3231,8 +3231,9 @@ function onMenuSelect(key: string, node: TreeNode) {
             </strong>
             <span v-if="runSummary" class="api-run-line">
               {{ runSummary.results.length }}/{{ runSummary.total }} requests ·
-              {{ runSummary.results.filter(result => result.passed).length }} passed ·
-              {{ runSummary.results.filter(result => !result.passed).length }} failed ·
+              {{ runSummary.results.filter(result => result.sent && result.passed).length }} passed ·
+              {{ runResultCounts.failed }} failed ·
+              {{ runResultCounts.notSent }} not sent ·
               {{ runSummary.assertionsPassed }}/{{ runSummary.assertionsTotal }} assertions ·
               {{ runSummary.scriptTestsPassed }}/{{ runSummary.scriptTestsTotal }} script tests
               <span v-if="runSummary.total > runSummary.results.length"> · {{ runSummary.total - runSummary.results.length }} not run</span>
