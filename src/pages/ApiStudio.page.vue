@@ -2569,7 +2569,7 @@ function onMenuSelect(key: string, node: TreeNode) {
               data-test-id="readiness-badge"
               :data-node-id="row.node.id"
               :title="treeItemLabel(row.node.id)"
-            >Fix setup</span>
+            >Setup</span>
 
             <div class="api-row-actions">
               <button class="api-mini-btn" type="button" title="Move up" @click.stop="reorder(row.node.id, -1)">
