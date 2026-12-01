@@ -63,7 +63,9 @@ test('Chinese Unit Converter localizes category/unit names and keeps symbols int
   const page = await context.newPage();
   const relayCalls: string[] = [];
   page.on('request', (request) => {
-    if (new URL(request.url()).pathname === '/api/apiproxy') relayCalls.push(request.url());
+    if (new URL(request.url()).pathname === '/api/apiproxy') {
+      relayCalls.push(request.url());
+    }
   });
 
   try {
