@@ -2547,10 +2547,7 @@ test('response inspector separates Body, Headers and Tests with safe media-type-
 
   const expectedBodies = [
     '{"plain":true}',
-    '{
-  "type": "about:blank",
-  "title": "Rejected"
-}',
+    JSON.stringify({ type: 'about:blank', title: 'Rejected' }, null, 2),
     '{"withoutType":true}',
     '<script>window.__responseScriptRan = true</script><b>HTML as text</b>',
   ];
