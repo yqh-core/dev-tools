@@ -360,7 +360,7 @@ const copyText = computed(() => {
 @media (max-width: 480px) {
   .unit-converter__table th:first-child,
   .unit-converter__table td:first-child {
-    width: 18%;
+    width: 21%;
     padding-right: 4px;
     padding-left: 4px;
     white-space: nowrap;
@@ -372,12 +372,12 @@ const copyText = computed(() => {
 
   .unit-converter__table th:nth-child(2),
   .unit-converter__table td:nth-child(2) {
-    width: 36%;
+    width: 32%;
   }
 
   .unit-converter__table th:last-child,
   .unit-converter__table td:last-child {
-    width: 46%;
+    width: 47%;
   }
 
   .unit-converter__table th:last-child {
@@ -421,11 +421,6 @@ const copyText = computed(() => {
   .unit-converter__table td {
     padding: 9px 6px;
     font-size: 0.82rem;
-  }
-
-  .unit-converter__table th:first-child,
-  .unit-converter__table td:first-child {
-    width: 26%;
   }
 
   .unit-converter__table th:last-child,
