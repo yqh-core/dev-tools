@@ -1,6 +1,5 @@
 <script setup lang="ts" generic="T extends unknown">
 import { useAppTheme } from '../theme/themes';
-import type { CLabelProps } from '../c-label/c-label.types';
 import type { CSelectOption } from './c-select.types';
 import { useTheme } from './c-select.theme';
 import { clamp } from '@/modules/shared/number.models';
@@ -17,7 +16,12 @@ const props = withDefaults(
     ariaLabel?: string
     searchPlaceholder?: string
     noResultsText?: string
-  } & CLabelProps >(),
+    label?: string
+    labelFor?: string
+    labelPosition?: 'top' | 'left'
+    labelWidth?: string
+    labelAlign?: 'left' | 'right' | 'center'
+  }>(),
   {
     options: () => [],
     value: undefined,
@@ -156,8 +160,8 @@ function onSearchInput() {
     <div ref="elementRef" relative class="c-select" w-full>
       <div
         flex flex-nowrap cursor-pointer items-center
-        :class="{ 'is-open': isOpen, 'important:border-primary': isOpen }"
         :id="id"
+        :class="{ 'is-open': isOpen, 'important:border-primary': isOpen }"
         class="c-select-input"
         :aria-label="ariaLabel"
         tabindex="0"

@@ -58,7 +58,7 @@ test('English Unit Converter distinguishes SI decimal and IEC binary storage uni
   expect(relayCalls).toEqual([]);
 });
 
-test('Chinese Unit Converter localizes category/unit names and keeps symbols intact', async ({ browser }) => {
+test('Chinese Unit Converter localizes category/unit names and keeps symbols intact', async ({ browser }, testInfo) => {
   const context = await browser.newContext({ locale: 'zh-CN', viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
   const relayCalls: string[] = [];
