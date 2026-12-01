@@ -4,12 +4,34 @@ import { isCrawlControlFile, isDeployableSiteFile } from './lib/site-file-classi
 
 export { isDeployableSiteFile } from './lib/site-file-classifier.mjs';
 
+const CRAWL_SITES = [
+  { label: 'Main site', slug: 'main', url: 'https://www.digdevbox.com/', max_pages: 260 },
+  { label: 'DigImg', slug: 'digimg', url: 'https://img.digdevbox.com/', max_pages: 160 },
+  { label: 'IP Locator', slug: 'ip-locator', url: 'https://ip.digdevbox.com/', max_pages: 160 },
+  { label: 'StreamPlay', slug: 'streamplay', url: 'https://play.digdevbox.com/', max_pages: 160 },
+  { label: 'TTS Reader', slug: 'tts-reader', url: 'https://ttsreader.digdevbox.com/', max_pages: 160 },
+  { label: 'ImageForge', slug: 'imageforge', url: 'https://draw.digdevbox.com/', max_pages: 160 },
+  { label: 'Forge Notes', slug: 'forge-notes', url: 'https://notes.digdevbox.com/', max_pages: 160 },
+  { label: 'Fangdai (technical health only)', slug: 'fangdai', url: 'https://fangdai.digdevbox.com/', max_pages: 100 },
+  { label: 'Geek Typing (technical health only)', slug: 'geek-typing', url: 'https://geek-typing.digdevbox.com/', max_pages: 100 },
+];
+
+const matrixFor = scope => ({
+  include: scope === 'all'
+    ? CRAWL_SITES
+    : scope === 'main'
+      ? CRAWL_SITES.filter(site => site.slug === 'main')
+      : [],
+});
+
 export function classifyProductionCrawl({ eventName, source, changedFiles = [] }) {
   if (eventName !== 'workflow_run') {
     return {
       shouldRun: true,
       waitForDeploy: false,
-      reason: 'Scheduled/manual crawl: inspect current production without waiting for a new deployment.',
+      siteScope: 'all',
+      siteMatrix: matrixFor('all'),
+      reason: 'Scheduled/manual crawl: inspect the full current Production portfolio.',
       deployableFiles: [],
       crawlControlChanged: false,
     };
@@ -19,6 +41,8 @@ export function classifyProductionCrawl({ eventName, source, changedFiles = [] }
     return {
       shouldRun: false,
       waitForDeploy: false,
+      siteScope: 'none',
+      siteMatrix: matrixFor('none'),
       reason: 'The exact Verify run did not complete successfully on main; skip the production crawl.',
       deployableFiles: [],
       crawlControlChanged: false,
@@ -29,15 +53,18 @@ export function classifyProductionCrawl({ eventName, source, changedFiles = [] }
   const deployableFiles = files.filter(isDeployableSiteFile);
   const crawlControlChanged = files.some(isCrawlControlFile);
   const shouldRun = deployableFiles.length > 0 || crawlControlChanged;
+  const siteScope = !shouldRun ? 'none' : crawlControlChanged ? 'all' : 'main';
 
   return {
     shouldRun,
     waitForDeploy: deployableFiles.length > 0,
-    reason: shouldRun
-      ? (deployableFiles.length > 0
-          ? 'A production-deployable file changed in the exact Verify commit.'
-          : 'Crawler control-plane files changed; crawl current production without a site deployment wait.')
-      : 'Only project-control documentation or non-deployed scripts changed; skip the production crawl.',
+    siteScope,
+    siteMatrix: matrixFor(siteScope),
+    reason: !shouldRun
+      ? 'Only project-control documentation, test-only or classification scripts changed; skip the live crawl.'
+      : crawlControlChanged
+        ? 'Crawler orchestration or quality-gate code changed; validate the full Production portfolio.'
+        : 'Main deployable code changed; crawl only the affected Main site, leaving independent sites to the scheduled/manual portfolio audit.',
     deployableFiles,
     crawlControlChanged,
   };
@@ -94,10 +121,13 @@ async function main() {
   console.log(decision.reason);
   console.log('Deployable production files: ' + decision.deployableFiles.join(', '));
   console.log('Crawler control-plane changed: ' + decision.crawlControlChanged);
+  console.log('Crawl scope: ' + decision.siteScope + ' (' + decision.siteMatrix.include.length + ' site(s)).');
   appendFileSync(
     outputPath,
     'should_run=' + String(decision.shouldRun) + '\n'
-      + 'wait_for_deploy=' + String(decision.waitForDeploy) + '\n',
+      + 'wait_for_deploy=' + String(decision.waitForDeploy) + '\n'
+      + 'site_scope=' + decision.siteScope + '\n'
+      + 'site_matrix=' + JSON.stringify(decision.siteMatrix) + '\n',
   );
 }
 

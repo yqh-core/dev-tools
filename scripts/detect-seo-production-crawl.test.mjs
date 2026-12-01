@@ -34,6 +34,44 @@ describe('SEO production crawl change classification', () => {
     expect(decision.shouldRun).toBe(true);
     expect(decision.waitForDeploy).toBe(true);
     expect(decision.deployableFiles).toHaveLength(4);
+    expect(decision.siteScope).toBe('main');
+    expect(decision.siteMatrix.include.map(site => site.slug)).toEqual(['main']);
+  });
+
+  it('does not launch live crawls for classifier, detector or test-only changes', () => {
+    const decision = classifyProductionCrawl({
+      eventName: 'workflow_run',
+      source: { conclusion: 'success', head_branch: 'main' },
+      changedFiles: [
+        'scripts/lib/site-file-classifier.mjs',
+        'scripts/lib/site-file-classifier.test.mjs',
+        'scripts/detect-seo-production-crawl.mjs',
+        'scripts/detect-seo-production-crawl.test.mjs',
+        'scripts/seo-crawl-gate.test.mjs',
+      ],
+    });
+    expect(decision.shouldRun).toBe(false);
+    expect(decision.siteScope).toBe('none');
+    expect(decision.siteMatrix.include).toEqual([]);
+  });
+
+  it('runs the full nine-site audit only when crawl orchestration or gate code changes', () => {
+    const workflowChange = classifyProductionCrawl({
+      eventName: 'workflow_run',
+      source: { conclusion: 'success', head_branch: 'main' },
+      changedFiles: ['.github/workflows/seo-production-crawl.yml'],
+    });
+    const gateChange = classifyProductionCrawl({
+      eventName: 'workflow_run',
+      source: { conclusion: 'success', head_branch: 'main' },
+      changedFiles: ['scripts/seo-crawl-gate.mjs'],
+    });
+    for (const decision of [workflowChange, gateChange]) {
+      expect(decision.shouldRun).toBe(true);
+      expect(decision.waitForDeploy).toBe(false);
+      expect(decision.siteScope).toBe('all');
+      expect(decision.siteMatrix.include).toHaveLength(9);
+    }
   });
 
   it('runs the crawl against current Production without a deployment wait for crawler-only changes', () => {
@@ -106,6 +144,8 @@ describe('SEO production crawl change classification', () => {
       const decision = classifyProductionCrawl({ eventName });
       expect(decision.shouldRun).toBe(true);
       expect(decision.waitForDeploy).toBe(false);
+      expect(decision.siteScope).toBe('all');
+      expect(decision.siteMatrix.include).toHaveLength(9);
     }
   });
 

@@ -21,6 +21,7 @@ concurrency:
 permissions:
   contents: read
   pull-requests: read
+  actions: read
 
 jobs:
   classify-docs-only:
@@ -28,6 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       docs_only: ${{ steps.classify.outputs.docs_only }}
+      reuse_main_checks: ${{ steps.reuse.outputs.reuse_main_checks }}
     steps:
       - uses: actions/checkout@v4
       - name: Test the docs-only classifier
@@ -40,10 +42,21 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/classify-docs-only.mjs
+      - name: Test safe Main merge-check reuse and crawl scoping
+        run: node --test scripts/detect-main-merge-reuse.test.mjs scripts/seo-crawl-gate-selection.test.mjs
+      - name: Reuse only successful checks for a tree-identical merged PR
+        id: reuse
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_REF: ${{ github.ref }}
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/detect-main-merge-reuse.mjs
 
   ci:
     needs: classify-docs-only
-    if: ${{ always() && (needs.classify-docs-only.result != 'success' || needs.classify-docs-only.outputs.docs_only != 'true') }}
+    if: ${{ always() && (needs.classify-docs-only.result != 'success' || (needs.classify-docs-only.outputs.docs_only != 'true' && needs.classify-docs-only.outputs.reuse_main_checks != 'true')) }}
     runs-on: ubuntu-latest
     # 同 verify.yml：私有仓库的 runner 只有 2 核/7GB，构建需显式放宽 Node 堆上限。
     env:

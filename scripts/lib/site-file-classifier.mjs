@@ -35,6 +35,9 @@ const NON_DEPLOYABLE_FILES = new Set([
   'scripts/lib/site-file-classifier.test.mjs',
   'scripts/lib/deployment-polling.mjs',
   'scripts/lib/deployment-polling.test.mjs',
+  'scripts/detect-main-merge-reuse.mjs',
+  'scripts/detect-main-merge-reuse.test.mjs',
+  'scripts/seo-crawl-gate-selection.test.mjs',
 ]);
 
 const CRAWL_CONTROL_FILES = new Set([
