@@ -364,17 +364,22 @@ test('Collection readiness stays local, aggregates collapsed folders and updates
     const usersRequestRow = page.locator('[data-tree-node-id="request-users"]');
     const adminRequestRow = page.locator('[data-tree-node-id="request-admin"]');
 
-    await expect(readinessCount('collection-readiness')).toHaveText('2 requests need attention');
-    await expect(readinessCount('folder-users')).toHaveText('2 requests need attention');
-    await expect(readinessCount('folder-admin')).toHaveText('1 request needs attention');
-    await expect(usersRequestRow.getByTestId('readiness-badge')).toHaveText('Needs attention');
-    await expect(adminRequestRow.getByTestId('readiness-badge')).toHaveText('Needs attention');
+    await expect(readinessCount('collection-readiness')).toHaveText('2 issues');
+    await expect(readinessCount('collection-readiness')).toHaveAttribute('title', '2 requests need attention');
+    await expect(readinessCount('folder-users')).toHaveText('2 issues');
+    await expect(readinessCount('folder-users')).toHaveAttribute('title', '2 requests need attention');
+    await expect(readinessCount('folder-admin')).toHaveText('1 issue');
+    await expect(readinessCount('folder-admin')).toHaveAttribute('title', '1 request needs attention');
+    await expect(usersRequestRow.getByTestId('readiness-badge')).toHaveText('Setup issue');
+    await expect(usersRequestRow.getByTestId('readiness-badge')).toHaveAttribute('title', /Missing variables: baseUrl/);
+    await expect(adminRequestRow.getByTestId('readiness-badge')).toHaveText('Setup issue');
+    await expect(adminRequestRow.getByTestId('readiness-badge')).toHaveAttribute('title', /Authentication is incomplete/);
     await expect(usersRequestRow).toHaveAttribute('aria-label', /Missing variables: baseUrl/);
     await expect(adminRequestRow).toHaveAttribute('aria-label', /Authentication is incomplete/);
 
     // A collapsed subtree still contributes to its ancestor's unique-request count.
     await usersRow.getByRole('button', { name: 'Collapse' }).click();
-    await expect(readinessCount('folder-users')).toHaveText('2 requests need attention');
+    await expect(readinessCount('folder-users')).toHaveText('2 issues');
     await expect(page.locator('[data-tree-node-id="request-users"]')).toHaveCount(0);
     await usersRow.getByRole('button', { name: 'Expand' }).click();
     await expect(usersRequestRow).toBeVisible();
@@ -403,10 +408,12 @@ test('Collection readiness stays local, aggregates collapsed folders and updates
           const rowRect = row.getBoundingClientRect();
           return badgeRect.left >= rowRect.left - 1 && badgeRect.right <= rowRect.right + 1;
         }),
+        allBadgesReadable: badges.every((badge) => badge.scrollWidth <= badge.clientWidth + 1),
       };
     });
     expect(geometry.document).toBeLessThanOrEqual(geometry.viewport);
     expect(geometry.allBadgesFitRows).toBe(true);
+    expect(geometry.allBadgesReadable).toBe(true);
 
     // Selected request editor drafts take precedence over the last saved tree snapshot.
     await usersRequestRow.getByTestId('tree-name').click();
@@ -414,8 +421,8 @@ test('Collection readiness stays local, aggregates collapsed folders and updates
     await expect(editorUrl).toHaveValue('{{baseUrl}}/users');
     await editorUrl.fill('https://draft.example.test/users');
     await expect(usersRequestRow.getByTestId('readiness-badge')).toHaveCount(0);
-    await expect(readinessCount('collection-readiness')).toHaveText('1 request needs attention');
-    await expect(readinessCount('folder-users')).toHaveText('1 request needs attention');
+    await expect(readinessCount('collection-readiness')).toHaveText('1 issue');
+    await expect(readinessCount('folder-users')).toHaveText('1 issue');
 
     // Restore the missing reference, then add its variable through the existing UI.
     await editorUrl.fill('{{baseUrl}}/users');
@@ -427,9 +434,9 @@ test('Collection readiness stays local, aggregates collapsed folders and updates
     await page.getByTestId('add-variable').click();
 
     await expect(usersRequestRow.getByTestId('readiness-badge')).toHaveCount(0);
-    await expect(readinessCount('collection-readiness')).toHaveText('1 request needs attention');
-    await expect(readinessCount('folder-users')).toHaveText('1 request needs attention');
-    await expect(readinessCount('folder-admin')).toHaveText('1 request needs attention');
+    await expect(readinessCount('collection-readiness')).toHaveText('1 issue');
+    await expect(readinessCount('folder-users')).toHaveText('1 issue');
+    await expect(readinessCount('folder-admin')).toHaveText('1 issue');
     expect(await readReadinessStorageWrites()).toContain('set:api-debugger:env');
     expect(relayRequests).toEqual([]);
 
@@ -437,9 +444,9 @@ test('Collection readiness stays local, aggregates collapsed folders and updates
     const baseUrlVariable = page.locator('[data-test-id="var-row"][data-var-name="baseUrl"]');
     await baseUrlVariable.getByTestId('remove-variable').click();
     await expect(usersRequestRow.getByTestId('readiness-badge')).toBeVisible();
-    await expect(readinessCount('collection-readiness')).toHaveText('2 requests need attention');
-    await expect(readinessCount('folder-users')).toHaveText('2 requests need attention');
-    await expect(readinessCount('folder-admin')).toHaveText('1 request needs attention');
+    await expect(readinessCount('collection-readiness')).toHaveText('2 issues');
+    await expect(readinessCount('folder-users')).toHaveText('2 issues');
+    await expect(readinessCount('folder-admin')).toHaveText('1 issue');
     const persistedTree = await page.evaluate(() => JSON.parse(localStorage.getItem('api-studio:tree') || '{}'));
     expect(persistedTree.items[0].items[0].request.url).toBe('{{baseUrl}}/users');
     expect(relayRequests).toEqual([]);
