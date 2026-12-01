@@ -129,7 +129,7 @@ export const UNIT_LABEL_KEYS: Record<Category, Record<string, string>> = {
     'hp (imperial)': 'imperialHorsepower',
     'cal/s': 'caloriePerSecond',
   },
-  Pressure: {
+  'Pressure': {
     Pa: 'pascal',
     kPa: 'kilopascal',
     MPa: 'megapascal',
@@ -146,7 +146,7 @@ export const UNIT_LABEL_KEYS: Record<Category, Record<string, string>> = {
     'grad': 'gradian',
     'turn': 'turn',
   },
-  Energy: {
+  'Energy': {
     MJ: 'megajoule',
     kJ: 'kilojoule',
     J: 'joule',
@@ -157,7 +157,7 @@ export const UNIT_LABEL_KEYS: Record<Category, Record<string, string>> = {
     BTU: 'britishThermalUnit',
     eV: 'electronvolt',
   },
-  Force: {
+  'Force': {
     MN: 'meganewton',
     kN: 'kilonewton',
     N: 'newton',
@@ -175,7 +175,7 @@ export const UNIT_LABEL_KEYS: Record<Category, Record<string, string>> = {
     'lb/ft³': 'poundPerCubicFoot',
     'lb/gal (US)': 'poundPerUsGallon',
   },
-  Temperature: {
+  'Temperature': {
     Celsius: 'celsius',
     Fahrenheit: 'fahrenheit',
     Kelvin: 'kelvin',
@@ -308,7 +308,7 @@ export const FACTORS: Record<string, Record<string, number>> = {
     'hp (imperial)': 745.6998715823,
     'cal/s': 4.184,
   },
-  Pressure: {
+  'Pressure': {
     Pa: 1,
     kPa: 1000,
     MPa: 1e6,
@@ -325,7 +325,7 @@ export const FACTORS: Record<string, Record<string, number>> = {
     'grad': 0.9,
     'turn': 360,
   },
-  Energy: {
+  'Energy': {
     MJ: 1e6,
     kJ: 1000,
     J: 1,
@@ -336,7 +336,7 @@ export const FACTORS: Record<string, Record<string, number>> = {
     BTU: 1055.05585262,
     eV: 1.602176634e-19,
   },
-  Force: {
+  'Force': {
     MN: 1e6,
     kN: 1000,
     N: 1,

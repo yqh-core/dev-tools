@@ -1,5 +1,6 @@
 <script setup lang="ts" generic="T extends unknown">
 import { useAppTheme } from '../theme/themes';
+import type { CLabelProps } from '../c-label/c-label.types';
 import type { CSelectOption } from './c-select.types';
 import { useTheme } from './c-select.theme';
 import { clamp } from '@/modules/shared/number.models';
@@ -16,12 +17,7 @@ const props = withDefaults(
     ariaLabel?: string
     searchPlaceholder?: string
     noResultsText?: string
-    label?: string
-    labelFor?: string
-    labelPosition?: 'top' | 'left'
-    labelWidth?: string
-    labelAlign?: 'left' | 'right' | 'center'
-  }>(),
+  } & CLabelProps>(),
   {
     options: () => [],
     value: undefined,
@@ -36,6 +32,17 @@ const props = withDefaults(
 );
 
 const emits = defineEmits(['update:value']);
+
+const cLabelProps = computed(() => {
+  const labelProps = props as unknown as CLabelProps;
+  return {
+    label: labelProps.label,
+    labelFor: labelProps.labelFor,
+    labelPosition: labelProps.labelPosition,
+    labelWidth: labelProps.labelWidth,
+    labelAlign: labelProps.labelAlign,
+  };
+});
 
 const { options: rawOptions, placeholder, size: sizeName, searchable, id, ariaLabel, searchPlaceholder, noResultsText } = toRefs(props);
 
@@ -77,12 +84,9 @@ onClickOutside(elementRef, close);
 whenever(keys.escape, close);
 
 watch(
-  value,
-  (newValue) => {
-    const option = options.value.find((option: CSelectOption<T>) => option.value === newValue);
-    if (option) {
-      selectedOption.value = option;
-    }
+  [value, options],
+  ([newValue, newOptions]) => {
+    selectedOption.value = newOptions.find((option: CSelectOption<T>) => option.value === newValue);
   },
 );
 
@@ -150,17 +154,11 @@ function onSearchInput() {
 </script>
 
 <template>
-  <c-label
-    :label="props.label"
-    :label-for="props.labelFor"
-    :label-position="props.labelPosition"
-    :label-width="props.labelWidth"
-    :label-align="props.labelAlign"
-  >
+  <c-label v-bind="cLabelProps">
     <div ref="elementRef" relative class="c-select" w-full>
       <div
-        flex flex-nowrap cursor-pointer items-center
         :id="id"
+        flex flex-nowrap cursor-pointer items-center
         :class="{ 'is-open': isOpen, 'important:border-primary': isOpen }"
         class="c-select-input"
         :aria-label="ariaLabel"
