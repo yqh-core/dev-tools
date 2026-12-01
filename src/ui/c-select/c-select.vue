@@ -157,8 +157,8 @@ function onSearchInput() {
       <div
         flex flex-nowrap cursor-pointer items-center
         :class="{ 'is-open': isOpen, 'important:border-primary': isOpen }"
-        class="c-select-input"
         :id="id"
+        class="c-select-input"
         :aria-label="ariaLabel"
         tabindex="0"
         hover:important:border-primary
