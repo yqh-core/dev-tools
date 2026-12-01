@@ -229,7 +229,7 @@ test.describe('JSON Workspace first-use privacy and hierarchy', () => {
     expect(relayRequests).toEqual([]);
   });
 
-test('restores the current input after reloading the page', async ({ page }) => {
+  test('restores the current input after reloading the page', async ({ page }) => {
     const input = page.getByTestId('json-input');
     await input.fill('{"user":"Ada","active":true}');
     await expect(input).toHaveValue('{"user":"Ada","active":true}');
