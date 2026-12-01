@@ -1,3 +1,26 @@
+# CURRENT EXECUTION BOARD — 2026-12-01 (after PR #371)
+
+This is the authoritative latest state. Historical snapshots below must not override it.
+
+- **Main:** `ab3ffcf04f5eeea34f0a17822e23481085354b92`.
+- **API Studio PR #371:** merged. Exact PR-head CI #46569506461 and Verify #46569506477 passed. The sole changed file is the production Playwright spec; no runtime code changed. New merge-SHA Production first-request acceptance is pending evidence and remains UNKNOWN.
+- **Automation state:** exactly two enabled tasks. UX QA run #81ac3d01-4118-8328-a735-03bab4bd105d completed API Studio request-readiness tests. API Studio Product Execution #87c53430-1df0-8330-9bf2-bc2b93c7624c failed generically with no deliverable. Do not attribute stale ETA #250 result #e7fcdae2... to the UX run; it is historical. No schedule or task ID changes.
+- **Main CSP/CORS:** PR #370 merged; exact merge-SHA CI #46561706843 and Verify #46561706911 passed. The new Production response-header guard still requires a post-deploy live proof on both aliases. Wildcard ACAO source remains unresolved; no Cloudflare/header policy edits by assumption.
+- **Prior release facts:** #46469660419 is the earlier API Studio 5/5 host smoke for the #366 release, not the #371 first-request journey. #46469660407 is the earlier nine-core-site technical crawl, not an analytics/revenue result. #46469661014 predates the #370 response-header guard.
+- **One active workstream:** wait for/inspect the #371 merge-SHA deployment and Production result; then move to the next bounded issue. No load tests or owner-gated account/Cloudflare/Runner actions.
+
+## Immediate continuation order
+
+1. Retrieve exact merge-SHA CI/Verify, independent API Studio Pages deployment and the custom-host Production smoke for #371; inspect the new first-request test result and capture actual 200 or honest 403.
+2. Verify PR #370's Production CSP header guard on `https://digdevbox.com` and `https://www.digdevbox.com`.
+3. Continue API Studio #303: after first-request acceptance, prioritize readable OpenAPI refresh differences/value-preserving updates and the measured Collection tree status truncation/version label; don't rebuild existing features.
+4. Continue Main #195/#259 only after source-mapping CSP/CORS and accessibility findings; no broad policy/header change until its source/consumer evidence is documented.
+5. Continue the ten-product matrix in order, respecting DigImg owner gate and HOLD / MAINTAIN ONLY / FROZEN status.
+
+Latest full record: [2026-12-01 execution results and automation reconciliation](../ops/engineering-sessions/2026-12-01-execution-results-and-automation-reconciliation.md).
+
+---
+
 # CURRENT EXECUTION BOARD — 2026-12-01 (Asia/Tokyo)
 
 This is the authoritative handoff for the current Main checkout. Older status blocks below remain historical evidence and must not override this snapshot.
