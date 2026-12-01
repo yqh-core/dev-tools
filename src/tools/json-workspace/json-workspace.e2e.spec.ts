@@ -190,6 +190,9 @@ test.describe('JSON Workspace first-use privacy and hierarchy', () => {
   await page.getByTestId('tree-next-match').click();
   await expect(page.getByTestId('tree-match-position')).toHaveText('2 of 2');
   await expect(page.getByTestId('tree-selected-path')).toHaveText('$.users[1]["display.name"]');
+  await page.getByTestId('tree-prev-match').click();
+  await expect(page.getByTestId('tree-match-position')).toHaveText('1 of 2');
+  await expect(page.getByTestId('tree-selected-path')).toHaveText('$.users[0]["display.name"]');
 
   await search.fill('missing');
   await expect(page.getByTestId('tree-match-count')).toHaveText('No matching keys or values.');

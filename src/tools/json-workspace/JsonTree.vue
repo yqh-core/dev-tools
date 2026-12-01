@@ -188,7 +188,9 @@ function collapseAll(): void {
 
 watch(searchQuery, async () => {
   activeMatchIndex.value = 0;
-  feedback.value = '';
+  if (searchQuery.value.trim()) {
+    feedback.value = '';
+  }
   await nextTick();
   if (activeMatch.value) {
     selectedPath.value = activeMatch.value.path;
