@@ -1,3 +1,26 @@
+# CURRENT LONG-TERM ROADMAP — 2026-12-01 (after PR #371)
+
+This is the authoritative latest roadmap checkpoint; older entries below remain historical.
+
+- **Main:** `ab3ffcf04f5eeea34f0a17822e23481085354b92`.
+- **API Studio:** PR #371 merged; exact PR-head CI #46569506461 and Verify #46569506477 SUCCESS. Exact merge-SHA Main CI #46575029328 and Verify #46575030034 SUCCESS; API Studio Pages deployment completed; Production smoke #46575544883 SUCCESS 6/6. Real GET returned HTTP 200 in 16 ms; Example Domain body, one Relay call/no auto-retry, and 390/1440 geometry assertions passed.
+- **UX automation:** latest completed QA run #81ac3d01-4118-8328-a735-03bab4bd105d tested API Studio collection request-readiness with local-only environment changes and zero Relay calls. It was not the old ETA #250 run nor a ten-site audit.
+- **Product Execution automation:** #87c53430-1df0-8330-9bf2-bc2b93c7624c failed with generic scheduler error and no deliverable. Exactly two enabled tasks remain; schedules were not modified; Weekly SEO Growth Review is absent.
+- **CSP/CORS:** PR #370 merged, merge-SHA CI/Verify passed, and its live Production guard passed in #46575544792 on both Main aliases: enforcing CSP present and Report-Only absent. Crawl artifact #15403950352 shows ACAO:* on 260 static resources (251 HTML, 5 CSS, 3 JS, 1 icon), consistent with Cloudflare Pages' documented static-asset default. The dynamic `/api/apiproxy` Function is outside this crawl and requires separate verification; no policy changes by assumption.
+- **Product/portfolio guardrails:** ten distinct experiences, not one design template; low-sample GSC/GA4/AdSense monitor-only; API Studio Relay/account operating envelope owner-gated under #221; DigImg Runner audit A–D owner-gated; #219 legal clearance remains UNKNOWN.
+
+## Immediate execution sequence
+
+1. **Completed:** #371 exact merge-SHA release stages and real custom-host request journey, including actual 200/16ms result (artifact #15452497993).
+2. **Completed:** live CSP response-header proof for PR #370 on both Main aliases.
+3. Next API Studio #303 slice is Collection tree readiness label/accessibility and release/build identity clarity. OpenAPI refresh already has browser E2E and unit coverage; avoid redundant rebuild.
+4. Resume Main #195/#259 with a source/consumer map and measured accessibility fixes before any header policy changes.
+5. Continue other site work strictly by the portfolio matrix and investment tier.
+
+Detailed run/automation reconciliation: [2026-12-01 execution results and automation reconciliation](../ops/engineering-sessions/2026-12-01-execution-results-and-automation-reconciliation.md).
+
+---
+
 # CURRENT LONG-TERM ROADMAP — 2026-12-01 (Asia/Tokyo)
 
 This is the authoritative handoff for the current Main checkout. Older status blocks below remain historical evidence and must not override this snapshot.
@@ -562,3 +585,11 @@ Live inventory at the last check still held exactly two enabled schedules. No ma
 1. Finish [PR #368](https://github.com/yqh-core/dev-tools/pull/368), the current docs-only sync, only after its own exact-head CI/Verify and required Preview checks are terminal-success. PR #365 is closed as superseded and is not a merge target.
 2. Continue the next bounded Main task: source-map CSP/CORS and accessibility findings under #195/#259 before any header or policy change. The wildcard ACAO source remains unresolved; no Cloudflare/header mutation by assumption.
 3. Keep one active product-code WIP at a time. Do not reopen accepted work without reproduced regression evidence.
+
+
+## Latest CSP/CORS and accessibility source-map update — 2026-12-01
+
+The wildcard ACAO finding is now narrowed to Cloudflare Pages' documented static-asset default (strong likely explanation for public HTML assets); the repository's `public/_headers`, `functions/_middleware.ts`, `wrangler.toml` and inspected API relay contain no explicit ACAO setting. Cloudflare Pages `_headers` does not apply to Pages Function responses, so static HTML/assets and `/api/apiproxy` must be tested separately. Production response headers remain UNKNOWN because direct DNS/header capture was unavailable in this execution. Do not change headers or account rules by inference.
+
+The exact 9-site crawl accessibility deductions are classified to noindex legacy URLs/controls; current indexable Main routes did not show a supported broad accessibility retrofit. Preserve the noindex archive. See #195/#259 comments and the Dec 1 session log for evidence and official Cloudflare documentation links.
+

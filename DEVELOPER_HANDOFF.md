@@ -1,3 +1,21 @@
+# CURRENT CONTINUATION — 2026-12-01 (after PR #371)
+
+This is the authoritative latest handoff. Older status blocks below remain historical evidence and must not override this checkpoint.
+
+- **Current Main:** `ab3ffcf04f5eeea34f0a17822e23481085354b92`.
+- **PR #371:** merged at `2026-12-01T04:20:26Z`; exact PR-head CI #46569506461 SUCCESS and Verify #46569506477 SUCCESS. It changes only `src/api-studio-product/production.e2e.spec.ts` and adds a real-host first-request production acceptance journey. It does not change runtime code or Production settings.
+- **Post-merge Production acceptance:** exact Main CI #46575029328 and Verify #46575030034 both SUCCESS. API Studio Pages deployment for exact SHA `ab3ffcf...` completed, then Production smoke #46575544883 passed 6/6; real GET `https://example.com/` returned HTTP 200 in 16 ms, Example Domain body assertion passed, exactly one Relay call/no automatic retry asserted, 390/1440 responsive checks passed (artifact #15452497993).
+- **Automation correction:** Weekday Product UX QA's current completed run is `81ac3d01-4118-8328-a735-03bab4bd105d` (API Studio Collection readiness, 320/390/1440, local-only, zero relay calls). The earlier `e7fcdae2-5814-8329-9901-01c6c9be6b2f` was Main ETA #250 and cookie overlap #257. API Studio Product Execution's latest `87c53430-1df0-8330-9bf2-bc2b93c7624c` failed generically with no deliverable.
+- **Live automation inventory:** exactly two enabled schedules. UX QA ID `6b07931b2678819186ee54e818945c69`, America/Chicago; API Studio Execution ID `6b07931a698c8191a5a948c912d627ba`, America/Chicago. No schedules/IDs/timezones changed. Weekly SEO Growth Review is absent; do not recreate.
+- **Main CORS source map:** Production crawl artifact #15403950352 confirms ACAO:* on all 260 crawled static resources (251 HTML, 5 CSS, 3 JS, 1 icon), matching Cloudflare Pages' documented static-asset default. It did not exercise `/api/apiproxy`; verify that Function separately. This does not establish private-data exposure or authorize a blanket CORS change.
+- **PR #368** merged long-term UX/method handoff; **PR #370** merged Preview-only CSP isolation and permanent Main Production header guard. Main CI #46561706843 / Verify #46561706911 passed on #370 merge SHA #2bab518. The live guard then passed in Main post-deploy smoke #46575544792: both `https://digdevbox.com` and `https://www.digdevbox.com` retained enforcing CSP and had no Report-Only header.
+- **Portfolio:** nine core sites + independent API Studio = ten product experiences. Keep their art directions separate. DigImg remains Tier A but owner-gated by Runner security A–D; StreamPlay/IP Locator selective; Forge Notes editorial; Fangdai maintain-only; ImageForge/Draw and DigTTSReader HOLD; Geek Typing FROZEN.
+- **Next sequence:** (1) bounded API Studio Collection tree status-label and version/build-identity polish from #303; (2) keep #195 Function response CORS and Transform Rule checks read-only; (3) continue Main featured tool copy/layout and the ten-product matrix. #371 first-request and #370 CSP guard are production-accepted.
+
+Full test IDs, automation timestamps, failed attempts, limits and source references: [2026-12-01 execution results and automation reconciliation](ops/engineering-sessions/2026-12-01-execution-results-and-automation-reconciliation.md).
+
+---
+
 # CURRENT CONTINUATION — 2026-12-01 (Asia/Tokyo)
 
 This is the authoritative handoff for the current Main checkout. Older status blocks below remain historical evidence and must not override this snapshot.
@@ -1214,3 +1232,11 @@ Live inventory at the last check still held exactly two enabled schedules. No ma
 1. Finish [PR #368](https://github.com/yqh-core/dev-tools/pull/368), the current docs-only sync, only after its own exact-head CI/Verify and required Preview checks are terminal-success. PR #365 is closed as superseded and is not a merge target.
 2. Continue the next bounded Main task: source-map CSP/CORS and accessibility findings under #195/#259 before any header or policy change. The wildcard ACAO source remains unresolved; no Cloudflare/header mutation by assumption.
 3. Keep one active product-code WIP at a time. Do not reopen accepted work without reproduced regression evidence.
+## Main CSP/CORS source-map update — 2026-12-01
+
+Cloudflare Pages documentation lists `Access-Control-Allow-Origin: *` among default headers for static asset responses. Current `public/_headers` has no ACAO entry, `functions/_middleware.ts` only performs canonical redirects, `wrangler.toml` has no response-header config, and the inspected relay code does not explicitly attach ACAO. This is the strong likely explanation for the broad static HTML finding; Pages `_headers` does not apply to Pages Functions, so verify HTML/JS/CSS/font/image and `/api/apiproxy` responses separately. Production response-header capture remains UNKNOWN due unavailable DNS/header access in this environment. Do not change Cloudflare or response policy by assumption. Accessibility crawl warnings were classified to the noindex legacy archive; preserve that boundary.
+
+See [Cloudflare Pages Serving Pages](https://developers.cloudflare.com/pages/configuration/serving-pages/), [Pages Headers](https://developers.cloudflare.com/pages/configuration/headers/), and [the latest execution record](ops/engineering-sessions/2026-12-01-execution-results-and-automation-reconciliation.md).
+
+---
+

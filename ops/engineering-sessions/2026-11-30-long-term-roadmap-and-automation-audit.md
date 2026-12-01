@@ -107,3 +107,10 @@ On 2026-11-30 the saved prompts for the two live automations were updated with a
 ## 8. One next action
 
 Continue the API Studio task-based product evaluation under #303 while #221 account capacity/evidence is gathered; keep Main `coderkit` in local Relay mode. DigImg PR #41 remains frozen before branch write/dispatch until owner confirms Runner audit items A–D. Re-poll the merge-SHA main CI and post-deploy crawl/smoke runs before marking the post-#302 release checkpoint complete.
+
+
+---
+
+## 2026-12-01 latest-run reconciliation addendum
+
+The current live automation inventory was re-read on 2026-12-01 and contains exactly two enabled tasks. The exact result/attribution record, run timestamps, final PR #371 checks and merge SHA, previous UX/Product Execution history, Main/Production evidence boundaries and ordered next steps are now maintained in [2026-12-01-execution-results-and-automation-reconciliation.md](2026-12-01-execution-results-and-automation-reconciliation.md). This addendum supersedes stale run-scope statements above where they conflict: the latest completed Weekday Product UX QA run is `81ac3d01-4118-8328-a735-03bab4bd105d` and tested API Studio Collection readiness; the older `e7fcdae2-5814-8329-9901-01c6c9be6b2f` was ETA Calculator #250. API Studio Product Execution `87c53430-1df0-8330-9bf2-bc2b93c7624c` is a generic failed run with no deliverable. The new live first-request Production acceptance in PR #371 merged as `ab3ffcf04f5eeea34f0a17822e23481085354b92`; its post-merge Production result remains UNKNOWN until the exact run is verified. No automation schedules/IDs/timezones were changed and no manual reruns were made.

@@ -1,3 +1,26 @@
+# CURRENT EXECUTION BOARD — 2026-12-01 (after PR #371)
+
+This is the authoritative latest state. Historical snapshots below must not override it.
+
+- **Main:** `ab3ffcf04f5eeea34f0a17822e23481085354b92`.
+- **API Studio PR #371:** merged. Exact PR-head CI #46569506461 and Verify #46569506477 passed. The sole changed file is the production Playwright spec; no runtime code changed. Exact merge-SHA Main CI #46575029328 and Verify #46575030034 passed; API Studio Pages deployment completed; Production smoke #46575544883 passed 6/6. Real GET returned HTTP 200 in 16 ms, Example Domain body assertion passed, single Relay call/no auto-retry and 390/1440 layout assertions passed.
+- **Automation state:** exactly two enabled tasks. UX QA run #81ac3d01-4118-8328-a735-03bab4bd105d completed API Studio request-readiness tests. API Studio Product Execution #87c53430-1df0-8330-9bf2-bc2b93c7624c failed generically with no deliverable. Do not attribute stale ETA #250 result #e7fcdae2... to the UX run; it is historical. No schedule or task ID changes.
+- **Main CSP/CORS:** PR #370 merged; exact merge-SHA CI #46561706843 and Verify #46561706911 passed. The new Production response-header guard passed in post-deploy smoke #46575544792 on both aliases: enforcing CSP present and Report-Only absent. Main crawl artifact #15403950352 shows `Access-Control-Allow-Origin: *` on all 260 static resources (251 HTML, 5 CSS, 3 JS, 1 icon), matching Cloudflare Pages' documented static-asset default. The crawl did not exercise `/api/apiproxy`; verify that Pages Function separately. No Cloudflare/header policy edits by assumption.
+- **Prior release facts:** #46469660419 is the earlier API Studio 5/5 host smoke for the #366 release, not the #371 first-request journey. #46469660407 is the earlier nine-core-site technical crawl, not an analytics/revenue result. #46469661014 predates the #370 response-header guard.
+- **One active workstream:** next bounded API Studio polish is the Collection tree readiness labels/accessibility and header build-version clarity. Preserve the fixed sidebar; test keyboard and 320/360/390/1440 layouts. No load tests or owner-gated account/Cloudflare/Runner actions.
+
+## Immediate continuation order
+
+1. **Completed:** exact merge-SHA CI/Verify, independent API Studio Pages deployment and production smoke for #371; actual GET returned HTTP 200 in 16 ms with body assertion and one-call/no-retry checks.
+2. **Completed:** PR #370 Production CSP header guard on `https://digdevbox.com` and `https://www.digdevbox.com`.
+3. Continue API Studio #303: make the measured Collection tree status labels fully readable with accessible full reasons; clarify `v2026.01.22-v2` as release version vs build identity. OpenAPI refresh already has unit and browser E2E coverage; do not rebuild it.
+4. Continue Main #195/#259 only after source-mapping CSP/CORS and accessibility findings; no broad policy/header change until its source/consumer evidence is documented.
+5. Continue the ten-product matrix in order, respecting DigImg owner gate and HOLD / MAINTAIN ONLY / FROZEN status.
+
+Latest full record: [2026-12-01 execution results and automation reconciliation](../ops/engineering-sessions/2026-12-01-execution-results-and-automation-reconciliation.md).
+
+---
+
 # CURRENT EXECUTION BOARD — 2026-12-01 (Asia/Tokyo)
 
 This is the authoritative handoff for the current Main checkout. Older status blocks below remain historical evidence and must not override this snapshot.
@@ -595,3 +618,14 @@ Live inventory at the last check still held exactly two enabled schedules. No ma
 1. Finish [PR #368](https://github.com/yqh-core/dev-tools/pull/368), the current docs-only sync, only after its own exact-head CI/Verify and required Preview checks are terminal-success. PR #365 is closed as superseded and is not a merge target.
 2. Continue the next bounded Main task: source-map CSP/CORS and accessibility findings under #195/#259 before any header or policy change. The wildcard ACAO source remains unresolved; no Cloudflare/header mutation by assumption.
 3. Keep one active product-code WIP at a time. Do not reopen accepted work without reproduced regression evidence.
+
+
+## Latest Main header/accessibility source-map finding — 2026-12-01
+
+- Read-only source audit: `public/_headers` has no ACAO entry; `functions/_middleware.ts` is only canonical-host redirect logic; `wrangler.toml` has no header configuration; inspected `functions/api/apiproxy.js` does not explicitly add ACAO.
+- Cloudflare Pages officially documents wildcard ACAO as a default on static asset responses and documents that `_headers` does not affect Pages Function responses. This strongly likely explains the repeated static HTML wildcard in the crawl. Exact current Production response headers were not captured (container DNS resolution unavailable; web reader exposes page text but not headers), so record the live source classification as **likely Pages static-asset default, final per-resource confirmation pending**.
+- Next: read-only final-header capture for HTML, JS/CSS, fonts/images and `/api/apiproxy`; inspect Cloudflare Response Header Transform Rules only if wildcard appears on Function responses or remains unexplained. Do not change policy now.
+- The nine-site crawl accessibility findings were classified: main/heading/form/image-alt warnings map to legacy noindex pages or controls; do not reindex or retrofit those routes solely for the aggregate score.
+
+References and exact boundaries are in [the Dec 1 execution record](../ops/engineering-sessions/2026-12-01-execution-results-and-automation-reconciliation.md), [#195](https://github.com/yqh-core/dev-tools/issues/195) and [#259](https://github.com/yqh-core/dev-tools/issues/259).
+

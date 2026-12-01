@@ -1,3 +1,26 @@
+# CURRENT TEN-PRODUCT IMPROVEMENT PRIORITIES — 2026-12-01 (after PR #371)
+
+This is the authoritative latest portfolio checkpoint. It is nine core sites plus independent API Studio = ten product experiences.
+
+- **Main:** `ab3ffcf04f5eeea34f0a17822e23481085354b92`.
+- **API Studio:** #371's first-request test merged; exact PR-head and merge-SHA CI/Verify passed; independent Pages deploy and Production smoke #46575544883 passed 6/6. Real GET returned HTTP 200 in 16 ms, body assertion passed, exactly one Relay call/no auto-retry and 390/1440 geometry passed.
+- **Main site:** keep five task groups, API Studio flagship, API Debugger quick path and complete `/tools` catalogue; broad homepage redesign remains closed unless a concrete regression is reproduced. The Main crawl's broad wildcard ACAO is corroborated by Cloudflare Pages' documented static-asset default (260/260 static resources, artifact #15403950352); the dynamic API Function still needs separate header verification.
+- **Portfolio:** DigImg Tier A but Runner security A–D owner-gated; Main Tier A; API Studio independent flagship; Forge Notes editorial support; StreamPlay/IP Locator selective; Fangdai MAINTAIN ONLY; ImageForge/Draw and DigTTSReader HOLD; Geek Typing FROZEN.
+- **Method:** share usability, content, accessibility and evidence standards, not universal brand styles, palettes or layouts. Each site should retain its own professional art direction.
+- **Measurement:** low-sample GSC/GA4/AdSense monitor-only; production crawls are technical release QA, not traffic/revenue evidence.
+
+## Immediate next steps
+
+1. **Completed:** API Studio production first-request verification tied to merge SHA `ab3ffcf...`.
+2. **Completed:** Main Production CSP guard introduced by PR #370, both host aliases.
+3. Next API Studio improvement: concise, accessible Collection tree readiness labels and clear product/build identity; existing OpenAPI refresh already has unit and E2E coverage.
+4. Continue Main #195/#259 after source-mapping CSP/CORS/accessibility findings.
+5. Preserve all owner gates and HOLD / MAINTAIN ONLY / FROZEN products.
+
+Detailed evidence: [2026-12-01 execution results and automation reconciliation](../ops/engineering-sessions/2026-12-01-execution-results-and-automation-reconciliation.md).
+
+---
+
 # CURRENT TEN-PRODUCT IMPROVEMENT PRIORITIES — 2026-12-01 (Asia/Tokyo)
 
 This is the authoritative handoff for the current Main checkout. Older status blocks below remain historical evidence and must not override this snapshot.
@@ -395,3 +418,9 @@ Live inventory at the last check still held exactly two enabled schedules. No ma
 1. Finish [PR #368](https://github.com/yqh-core/dev-tools/pull/368), the current docs-only sync, only after its own exact-head CI/Verify and required Preview checks are terminal-success. PR #365 is closed as superseded and is not a merge target.
 2. Continue the next bounded Main task: source-map CSP/CORS and accessibility findings under #195/#259 before any header or policy change. The wildcard ACAO source remains unresolved; no Cloudflare/header mutation by assumption.
 3. Keep one active product-code WIP at a time. Do not reopen accepted work without reproduced regression evidence.
+
+
+## Main technical-hardening outcome — 2026-12-01
+
+The nine-site production crawl's accessibility warnings were traced to intentionally noindex legacy routes/controls; do not spend product redesign effort or reindex them just to raise the aggregate score. The broad wildcard ACAO on static HTML likely reflects Cloudflare Pages' default static-asset response header; verify HTML, JS/CSS/fonts/images and Pages Function responses independently before changing anything. Main's public homepage currently presents five task groups and 121 tools; do not reopen broad homepage redesign absent a reproduced discovery defect.
+

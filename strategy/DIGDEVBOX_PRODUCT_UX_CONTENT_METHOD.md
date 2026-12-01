@@ -1,6 +1,6 @@
 # DigDevBox product UX and content method
 
-**Version:** 1.8 · **Updated:** 2026-12-01  
+**Version:** 1.9 · **Updated:** 2026-12-01  
 **Applies to:** the ten DigDevBox product/site experiences, including the independent API Studio product.
 
 This is the shared working method for improving product quality, homepage presentation, tool layouts, settings, tutorials and editorial content. It is a method standard, **not a shared visual template**. Each product keeps its own audience, brand, typography, color language, density and interaction model.
@@ -34,8 +34,8 @@ This is the shared working method for improving product quality, homepage presen
 
 ### Competitor patterns and their bounded translation
 
-- **Bruno v4.4.0 (2026-11-24; official changelog: https://www.usebruno.com/changelog):** folder/collection invalid-request counts, OpenAPI sync that preserves existing values, more contextual sidebar actions and sensitive-field handling. API Studio translated the request-readiness discovery pattern in PR #366: local-only reason codes, unique descendant counts, current-environment awareness and unsaved selected-request draft handling. This is a targeted workflow improvement, not Bruno parity.
-- **Hoppscotch v2026.11.0 (2026-11-23; official release notes: https://hoppscotch.com/releases/release-notes-v2026-11-0):** personal/free workspace boundaries remain distinct from shared/team plans; workspace export/migration is explicit. Preserve API Studio's useful no-account personal flow and data portability. Do not add login/team collaboration as a default prerequisite.
+- **Bruno v4.4.0 (2026-11-24; official changelog: https://www.usebruno.com/changelog):** folder/collection invalid-request counts; OpenAPI sync connected to a collection while preserving existing values; collection-level auth and request-name choice during sync; contextual spec/sidebar actions; environment-variable capture from selected editor text; and clearer sensitive-field/secret-manager handling. API Studio has translated the useful discovery and sync patterns in bounded form: PR #366 adds local-only reason codes, unique descendant counts, current-environment awareness and selected-request draft handling; existing OpenAPI sync preserves local edits and presents conflicts for explicit choice. Keep the browser-local storage boundary explicit: masking is not encryption, and do not imitate a vault/1Password workflow without a real supported secret store.
+- **Hoppscotch v2026.11.1 (2026-11-30; official release history: https://github.com/hoppscotch/hoppscotch/releases) is a stability-only patch** (self-hosted SPA fallback and desktop connection recovery; no new feature claim). Its feature-bearing v2026.11.0 (2026-11-23; https://hoppscotch.com/releases/release-notes-v2026-11-0) keeps free personal workspaces separate from paid shared workspaces and makes workspace export/migration explicit. Preserve API Studio's useful no-account personal flow and data portability; do not add login/team collaboration as a default prerequisite.
 - **JetBrains product UX (official product site: https://www.jetbrains.com/):** use collapsible/dockable work areas, context actions, keyboard paths, visible focus and user-goal-based settings groups where they reduce a reproduced task cost. Do not turn every simple tool into a dense IDE shell.
 - **Abacus.AI Bot (reference: https://bot.abacus.ai/):** tell a concrete task story in the order task → interface → progress → result → next action. Keep demos reproducible and label sample-only behavior. The user's requested calm violet/blue/teal color coordination is a palette reference, not a universal theme or copied brand.
 
@@ -338,7 +338,7 @@ Low-sample GSC, GA4 and AdSense data should not be repeatedly summarized. Keep t
 - Hoppscotch v2026.11.0: https://hoppscotch.com/releases/release-notes-v2026-11-0
 - Bruno changelog: https://www.usebruno.com/changelog
 
-Competitor pages were reviewed on 2026-11-30. Re-check live releases and behavior before any future pricing, feature or compatibility decision.
+Official competitor changelogs/releases rechecked on 2026-12-01 (Bruno v4.4.0; Hoppscotch v2026.11.1, with feature context from v2026.11.0). Re-check live releases and behavior before any future pricing, feature or compatibility decision.
 
 ## 13. Contextual output actions and copy/export acceptance (v1.1 addendum, 2026-11-30)
 
@@ -425,3 +425,64 @@ The exact API Studio Verify for merged feature PR #351 passed 36/36 Chromium tes
 - Preserve the original privacy boundary in tests: no analytics before affirmative consent, reject/withdrawal behavior and cookie deletion, noindex page suppression, and exact page-only payload constraints. Never include query strings, private IP lookup inputs/results, M3U8/MP4 stream URLs, playback content or tool payloads in analytics.
 - Workspace Settings should offer grouped choices and a direct data/privacy explanation. Theme persistence must use the existing key; opening or changing Settings must not call a Relay or trigger tracking.
 - Do not override product investment tiers: DigImg remains owner-gated; HOLD/FROZEN products receive critical fixes only. Record actual open settings surfaces and defer broad visual work when no priority reset exists.
+
+
+## 18. Automation result attribution and long-term memory
+
+Scheduled QA and product-execution tasks are evidence sources, not substitutes for the release pipeline. Keep these identities distinct:
+- scheduler task ID / automation ID;
+- scheduled run ID (`last_run.id`);
+- surfaced result ID (`latest_result.run_id`);
+- IDs mentioned inside the generated report, which may refer to an earlier result captured during an in-progress lookup;
+- GitHub workflow run ID, PR head SHA, merge SHA, deployment SHA and Production smoke run ID.
+
+Before using a scheduled result, query the live automation record and verify its recorded status, scheduled/start/completed timestamps, and that `last_run.id` matches `latest_result.run_id`. If a generated report quotes a different ID, preserve the discrepancy in the session log rather than silently attributing an old result to the new run.
+
+Record each automation's actual task scope, test counts, commit/PR/issue references, viewport set, production-vs-preview boundary, failures, unknowns and output artifact. A successful task that tested one route or product does not prove all ten sites passed. A generic scheduler failure with no output is **no deliverable**, not a completed task. Never claim an automation ran a task merely because its prompt requested it.
+
+Do not change automation IDs, schedules, enabled state, recurrence or timezone; do not manually rerun scheduled work unless explicitly requested. The live inventory, not stale copied lists, determines what is enabled. An absent task is not to be recreated without an explicit product decision.
+
+## 19. Release evidence stages must remain separate
+
+Use the sequence below and record each gate independently:
+1. source/PR checks on the exact PR head;
+2. PR Preview build and browser checks;
+3. squash/merge SHA;
+4. post-merge CI and Verify on the exact merge SHA;
+5. independent Pages deployment completion and deployment SHA;
+6. custom-host Production smoke against the exact deployed build;
+7. real user journey on Production, with real network response and no mocked Relay;
+8. optional operator/account/load/capacity acceptance, which may have separate owner authorization.
+
+A green Verify is not a Production deployment. A Production route/empty-state smoke is not a real request journey. A mocked Relay E2E is not live Relay evidence. A technical SEO crawl is not search traffic, ranking, indexing or revenue evidence.
+
+For every acceptance report record exact run IDs and SHAs. If a post-merge workflow cannot be retrieved, mark the downstream stage UNKNOWN and identify the next observable check; never infer success from a merged PR or from another run.
+
+
+## 20. Cloudflare Pages CORS/CSP header source tracing
+
+When a production crawl reports a wildcard CORS header or a CSP warning, classify the response layer before editing configuration:
+
+- Cloudflare Pages `_headers` applies to static asset responses and can override Pages' default asset headers.
+- Cloudflare Pages documentation lists `Access-Control-Allow-Origin: *` among default response headers served with static assets. The Main Production crawl artifact [#15403950352](https://github.com/yqh-core/dev-tools/actions/runs/46469660407/artifacts/15403950352) shows the wildcard on **260/260** crawled resources: 251 HTML, 5 CSS, 3 JS and 1 image/icon, all HTTP 200. This exact distribution strongly corroborates the Pages static-asset default rather than an app-authored CORS rule.
+- `_headers` does not apply to responses generated by Pages Functions. API/Worker/function routes need their own response-header inspection.
+- Cloudflare Response Header Transform Rules can add, set or remove visitor response headers; rules are ordered and later rules can override earlier changes. Use the Rules simulator/read-only account evidence to identify a matching rule rather than guessing.
+- The crawl artifact confirms wildcard CORS on the static document/asset set, but did not exercise the dynamic `/api/apiproxy` Pages Function. Audit a Function response separately (including preflight/unsupported method where relevant), plus one final live document/JS/CSS/font/image response. Follow redirects and inspect the final response block; record exact URL path, resource class, header source and whether cross-origin access is required.
+- Do not remove wildcard ACAO from all assets purely to improve a scanner score. Static Pages files are already public, while fonts/modules/integrations can have legitimate cross-origin loading requirements. A public HTML document and a credential-bearing Function response are different trust boundaries.
+- Keep CORS and CSP findings separate. A CSP Report-Only browser observation does not prove the source of ACAO; a header policy change requires real flow compatibility and exact Production evidence.
+
+References: [Cloudflare Pages Serving Pages](https://developers.cloudflare.com/pages/configuration/serving-pages/), [Pages Headers](https://developers.cloudflare.com/pages/configuration/headers/), [Response Header Transform Rules](https://developers.cloudflare.com/rules/transform/response-header-modification/).
+
+
+## 21. Product version versus deployed build identity
+
+Do not present a package version as a release version unless the product has an actual release/versioning policy and the displayed version is updated deliberately. A stale package version can look like a broken product marker and gives users no way to identify the deployed artifact.
+
+For Cloudflare Pages-hosted products:
+- Use the exact build SHA supplied by `CF_PAGES_COMMIT_SHA` as the deployment/build identity. Do not substitute the workflow event SHA, mutable branch name, guessed date or local placeholder.
+- Display a short seven-character commit prefix only where it adds useful diagnostic value; expose the full 40-character SHA through an accessible name/title or an explicit diagnostics surface.
+- Hide the build marker where no trustworthy build SHA is available (such as local development); do not show `unknown`, a stale package version or a fake build number.
+- Keep package metadata separate from the displayed deployed-build identity. A build SHA is provenance, not a semantic version or a claim about feature stability.
+- Acceptance: verify the marker against the exact Pages deployment SHA on Production, check the full-SHA accessible description, and confirm responsive behavior does not crowd the workspace header.
+
+The API Studio implementation in PR #373 is the current reference pattern.
