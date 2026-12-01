@@ -423,9 +423,5 @@ const copyText = computed(() => {
     font-size: 0.82rem;
   }
 
-  .unit-converter__table th:last-child,
-  .unit-converter__table td:last-child {
-    width: 32%;
-  }
 }
 </style>
