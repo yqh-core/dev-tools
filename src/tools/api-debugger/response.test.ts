@@ -71,7 +71,6 @@ describe('searchBody (case-insensitive line filter)', () => {
   });
 });
 
-
 describe('response media type and header inspection', () => {
   it('normalizes Content-Type media types and ignores parameters', () => {
     expect(normalizeResponseMediaType('Application/Problem+JSON; charset=UTF-8')).toBe('application/problem+json');
