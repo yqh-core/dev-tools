@@ -15,6 +15,7 @@ jobs:
   detect-site-changes:
     runs-on: ubuntu-latest
     outputs:
+      should_smoke: ${{ steps.detect.outputs.should_smoke }}
       wait_for_deploy: ${{ steps.detect.outputs.wait_for_deploy }}
       deploy_sha: ${{ steps.detect.outputs.deploy_sha }}
       check_eta_release: ${{ steps.detect.outputs.check_eta_release }}
@@ -42,6 +43,7 @@ jobs:
 
   production-smoke:
     needs: detect-site-changes
+    if: ${{ needs.detect-site-changes.outputs.should_smoke == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

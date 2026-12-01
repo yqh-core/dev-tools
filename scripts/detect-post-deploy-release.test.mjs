@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { findLatestDeployableCommit, resolveCurrentMainRelease } from './detect-post-deploy-release.mjs';
+import { classifyProductionSmokeChanges, findLatestDeployableCommit, resolveCurrentMainRelease } from './detect-post-deploy-release.mjs';
 
 describe('post-deploy release source detection', () => {
   it('skips docs and control commits, then waits for the latest deployable ancestor', async () => {
@@ -153,5 +153,93 @@ describe('current Main resolution for superseded Verify triggers', () => {
       fetchCommit: async () => ({ files: ['src/App.vue'], parents: [] }),
       compareCommits: async () => ({ status: 'unknown' }),
     })).rejects.toThrow(/compare status: unknown/);
+  });
+});
+
+
+describe('Production smoke scope classification', () => {
+  it('skips docs-only and API Studio-only Main changes', () => {
+    for (const files of [
+      ['START_HERE.md', 'strategy/roadmap.md'],
+      ['src/api-studio-product/LandingPage.vue', 'product-api-studio/index.html'],
+      ['.github/workflows/ci.yml', 'ops/engineering-sessions/runbook.md'],
+    ]) {
+      const result = classifyProductionSmokeChanges({ files });
+      expect(result.shouldSmoke).toBe(false);
+      expect(result.waitForDeploy).toBe(false);
+      expect(result.checkHomepageVisual).toBe(false);
+    }
+  });
+
+  it('runs the Main guard for its own security / release controls without a deployment wait', () => {
+    const result = classifyProductionSmokeChanges({
+      files: ['.github/workflows/post-deploy-seo-smoke.yml', 'scripts/lib/build-marker.mjs'],
+    });
+    expect(result.shouldSmoke).toBe(true);
+    expect(result.waitForDeploy).toBe(false);
+    expect(result.checkHomepageVisual).toBe(false);
+  });
+
+  it('runs exact release smoke and homepage visual checks for deployable Main changes', () => {
+    const result = classifyProductionSmokeChanges({ files: ['src/pages/Home.page.vue', 'public/_headers'] });
+    expect(result.shouldSmoke).toBe(true);
+    expect(result.waitForDeploy).toBe(true);
+    expect(result.checkHomepageVisual).toBe(true);
+  });
+
+  it('fails open when the changed-file scope is incomplete or truncated', () => {
+    for (const input of [
+      { files: [], complete: true },
+      { files: ['strategy/roadmap.md'], complete: false },
+      { files: Array.from({ length: 300 }, (_, i) => 'strategy/' + i + '.md') },
+    ]) {
+      const result = classifyProductionSmokeChanges(input);
+      expect(result.shouldSmoke).toBe(true);
+      expect(result.waitForDeploy).toBe(true);
+      expect(result.checkHomepageVisual).toBe(true);
+    }
+  });
+});
+
+describe('current Main resolution scopes smoke to changes since Verify', () => {
+  it('skips a docs-only trigger and docs-only descendants', async () => {
+    const triggerSha = '1'.repeat(40);
+    const currentMainSha = '2'.repeat(40);
+    const commits = {
+      [triggerSha]: { files: ['strategy/roadmap.md'], parents: [] },
+      [currentMainSha]: { files: ['ops/engineering-sessions/run.md'], parents: [{ sha: triggerSha }] },
+    };
+    const result = await resolveCurrentMainRelease({
+      triggerSha,
+      currentMainSha,
+      fetchCommit: async sha => commits[sha],
+      compareCommits: async () => ({
+        status: 'ahead',
+        files: [{ filename: 'ops/engineering-sessions/run.md', status: 'modified' }],
+      }),
+    });
+    expect(result.shouldSmoke).toBe(false);
+    expect(result.waitForDeploy).toBe(false);
+  });
+
+  it('still runs when a later Main commit contains deployable files', async () => {
+    const triggerSha = '1'.repeat(40);
+    const currentMainSha = '2'.repeat(40);
+    const commits = {
+      [triggerSha]: { files: ['strategy/roadmap.md'], parents: [] },
+      [currentMainSha]: { files: ['src/pages/Home.page.vue'], parents: [{ sha: triggerSha }] },
+    };
+    const result = await resolveCurrentMainRelease({
+      triggerSha,
+      currentMainSha,
+      fetchCommit: async sha => commits[sha],
+      compareCommits: async () => ({
+        status: 'ahead',
+        files: [{ filename: 'src/pages/Home.page.vue', status: 'modified' }],
+      }),
+    });
+    expect(result.shouldSmoke).toBe(true);
+    expect(result.waitForDeploy).toBe(true);
+    expect(result.checkHomepageVisual).toBe(true);
   });
 });

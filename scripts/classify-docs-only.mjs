@@ -2,6 +2,8 @@ import { appendFileSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const ROOT_ALLOWLIST = new Set(['AGENTS.md', 'DEVELOPER_HANDOFF.md', 'START_HERE.md']);
+const ZERO_SHA = '0'.repeat(40);
+const SHA_RE = /^[a-f0-9]{40}$/i;
 
 export function isDocsOnlyPath(value) {
   const path = String(value ?? '');
@@ -13,8 +15,8 @@ export function isDocsOnlyPath(value) {
 }
 
 export function classifyDocsOnlyFiles(files) {
-  if (!Array.isArray(files) || files.length === 0) {
-    return { docsOnly: false, reason: 'Missing or empty changed-file list; run the full checks.' };
+  if (!Array.isArray(files) || files.length === 0 || files.length >= 300) {
+    return { docsOnly: false, reason: 'Missing, empty or potentially truncated changed-file list; run full checks.' };
   }
   const safe = files.every(file => {
     if (typeof file === 'string') return isDocsOnlyPath(file);
@@ -23,28 +25,46 @@ export function classifyDocsOnlyFiles(files) {
   });
   return safe
     ? { docsOnly: true, reason: 'Every changed path is in the non-runtime Markdown allowlist.' }
-    : { docsOnly: false, reason: 'Unknown, mixed, renamed or non-allowlisted paths; run the full checks.' };
+    : { docsOnly: false, reason: 'Unknown, mixed, renamed or non-allowlisted paths; run full checks.' };
 }
 
-async function getChangedFiles(repository, pullNumber, token) {
+export function classifyDocsOnlyPushEvent({ ref, before, after, comparison }) {
+  if (ref !== 'refs/heads/main' || !SHA_RE.test(before ?? '') || !SHA_RE.test(after ?? '')
+      || before === ZERO_SHA || before === after) {
+    return { docsOnly: false, reason: 'Push identity is incomplete or not a normal Main fast-forward; run full checks.' };
+  }
+  if (comparison?.status !== 'ahead' || comparison.base_commit?.sha !== before
+      || comparison.commits?.at(-1)?.sha !== after || !Array.isArray(comparison.files)) {
+    return { docsOnly: false, reason: 'GitHub could not prove the complete before/after Main diff; run full checks.' };
+  }
+  return classifyDocsOnlyFiles(comparison.files);
+}
+
+async function getPullRequestFiles(repository, pullNumber, token) {
   const files = [];
   for (let page = 1; page <= 3; page += 1) {
     const url = 'https://api.github.com/repos/' + repository + '/pulls/' + pullNumber + '/files?per_page=100&page=' + page;
     const response = await fetch(url, {
-      headers: {
-        authorization: 'Bearer ' + token,
-        accept: 'application/vnd.github+json',
-        'x-github-api-version': '2022-11-28',
-      },
+      headers: { authorization: 'Bearer ' + token, accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28' },
       signal: AbortSignal.timeout(12000),
     });
-    if (!response.ok) throw new Error('GitHub changed-files API returned HTTP ' + response.status);
+    if (!response.ok) throw new Error('GitHub PR changed-files API returned HTTP ' + response.status);
     const batch = await response.json();
-    if (!Array.isArray(batch)) throw new Error('Unexpected changed-files response');
+    if (!Array.isArray(batch)) throw new Error('Unexpected PR changed-files response');
     files.push(...batch);
     if (batch.length < 100) return files;
   }
   return files;
+}
+
+async function fetchMainPushComparison(repository, before, after, token) {
+  const url = 'https://api.github.com/repos/' + repository + '/compare/' + before + '...' + after + '?per_page=100';
+  const response = await fetch(url, {
+    headers: { authorization: 'Bearer ' + token, accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28' },
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!response.ok) throw new Error('GitHub Main before/after compare API returned HTTP ' + response.status);
+  return response.json();
 }
 
 function outputDecision(docsOnly, reason) {
@@ -55,41 +75,35 @@ function outputDecision(docsOnly, reason) {
 }
 
 async function main() {
-  if (process.env.GITHUB_EVENT_NAME !== 'pull_request') {
-    outputDecision(false, 'Non-PR event: keep the full pipeline.');
-    return;
-  }
+  const eventName = process.env.GITHUB_EVENT_NAME;
   let event;
-  try {
-    event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
-  } catch {
-    outputDecision(false, 'Cannot read event payload: keep the full pipeline.');
-    return;
-  }
+  try { event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')); }
+  catch { outputDecision(false, 'Cannot read event payload: keep full pipeline.'); return; }
   const repository = process.env.GITHUB_REPOSITORY;
   const token = process.env.GITHUB_TOKEN;
-  const pullNumber = event.pull_request && event.pull_request.number;
-  if (!repository || !token || !pullNumber) {
-    outputDecision(false, 'Missing repository, token or PR number: keep the full pipeline.');
-    return;
-  }
+  if (!repository || !token) { outputDecision(false, 'Missing repository or token: keep full pipeline.'); return; }
   try {
-    const files = await getChangedFiles(repository, pullNumber, token);
-    if (files.length >= 300) {
-      outputDecision(false, 'PR reaches the 300-file API cap: full pipeline.');
-      return;
+    let decision;
+    let files = [];
+    if (eventName === 'pull_request') {
+      const pullNumber = event.pull_request?.number;
+      if (!pullNumber) { outputDecision(false, 'Missing PR number: keep full pipeline.'); return; }
+      files = await getPullRequestFiles(repository, pullNumber, token);
+      decision = classifyDocsOnlyFiles(files);
+    } else if (eventName === 'push') {
+      const comparison = await fetchMainPushComparison(repository, event.before, event.after, token);
+      decision = classifyDocsOnlyPushEvent({ ref: event.ref, before: event.before, after: event.after, comparison });
+      files = Array.isArray(comparison.files) ? comparison.files : [];
+    } else {
+      outputDecision(false, 'Non-PR / non-push event: keep full pipeline.'); return;
     }
-    const decision = classifyDocsOnlyFiles(files);
-    console.log('Changed paths (' + files.length + '): ' + files.map(file => file.filename).join(', '));
+    console.log('Changed paths (' + files.length + '): ' + files.map(file => typeof file === 'string' ? file : file.filename).join(', '));
     outputDecision(decision.docsOnly, decision.reason);
   } catch (error) {
-    outputDecision(false, 'Classifier could not prove docs-only (' + error.message + '): full pipeline.');
+    outputDecision(false, 'Classifier could not prove docs-only (' + error.message + '): run full checks.');
   }
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  main().catch(error => {
-    console.error(error);
-    process.exitCode = 1;
-  });
+  main().catch(error => { console.error(error); process.exitCode = 1; });
 }

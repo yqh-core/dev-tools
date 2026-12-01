@@ -99,3 +99,16 @@ it('does not let a failed exact Pages check pass through the exact-marker path',
   expect(failedCheckGate).toBeGreaterThan(-1);
   expect(exactMarkerAcceptance).toBeGreaterThan(failedCheckGate);
 });
+
+
+describe('post-deploy workflow avoids unrelated Main production runs', () => {
+  it('retains the existing production-smoke job name but gates it on the exact release classifier', () => {
+    expect(workflow).toMatch(/should_smoke: \$\{\{ steps\.detect\.outputs\.should_smoke \}\}/);
+    expect(productionJob).toContain("if: ${{ needs.detect-site-changes.outputs.should_smoke == 'true' }}");
+  });
+
+  it('captures Production homepage visuals only after deployable Main changes', () => {
+    expect(workflow).toMatch(/check_homepage_visual: \$\{\{ steps\.detect\.outputs\.check_homepage_visual \}\}/);
+    expect(workflow).toContain("if: needs.detect-site-changes.outputs.check_homepage_visual == 'true' && needs.production-smoke.result == 'success'");
+  });
+});
