@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { type Locator, type Page, expect, test } from '@playwright/test';
 
 async function chooseOption(select: Locator, label: string) {
   await select.locator('.c-select-input').click();
@@ -17,7 +17,9 @@ async function assertNoHorizontalOverflow(page: Page) {
 test('English Unit Converter distinguishes SI decimal and IEC binary storage units', async ({ page }, testInfo) => {
   const relayCalls: string[] = [];
   page.on('request', (request) => {
-    if (new URL(request.url()).pathname === '/api/apiproxy') relayCalls.push(request.url());
+    if (new URL(request.url()).pathname === '/api/apiproxy') {
+      relayCalls.push(request.url());
+    }
   });
 
   await page.setViewportSize({ width: 390, height: 844 });
@@ -51,7 +53,7 @@ test('English Unit Converter distinguishes SI decimal and IEC binary storage uni
     await expect(category).toBeVisible();
     await expect(page.getByTestId('unit-converter-value-input')).toBeVisible();
     await expect(source).toBeVisible();
-    await page.screenshot({ path: testInfo.outputPath('unit-converter-en-' + width + '.png'), fullPage: true });
+    await page.screenshot({ path: testInfo.outputPath(['unit-converter-en-', String(width), '.png'].join('')), fullPage: true });
   }
   expect(relayCalls).toEqual([]);
 });
@@ -85,7 +87,7 @@ test('Chinese Unit Converter localizes category/unit names and keeps symbols int
     for (const width of [320, 360, 390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await assertNoHorizontalOverflow(page);
-      await page.screenshot({ path: testInfo.outputPath('unit-converter-zh-' + width + '.png'), fullPage: true });
+      await page.screenshot({ path: testInfo.outputPath(['unit-converter-zh-', String(width), '.png'].join('')), fullPage: true });
     }
     expect(relayCalls).toEqual([]);
   }
