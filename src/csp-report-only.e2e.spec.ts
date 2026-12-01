@@ -1,4 +1,6 @@
 import { Buffer } from 'node:buffer';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { dirname } from 'node:path';
 import { expect, test } from '@playwright/test';
 
 interface CspObservation {
@@ -120,19 +122,28 @@ test('observes the script-only Report-Only policy without blocking real tool flo
   const candidateViolations = observations.filter(item => item.candidateReportOnly);
   const reportOnlyInlineProbes = candidateViolations.filter(item => item.blockedURI === 'inline');
 
+  const observationJson = JSON.stringify(observations, null, 2);
+  const summary = {
+    totalEvents: observations.length,
+    existingEnforcedEvents: enforcedViolations.length,
+    candidateReportOnlyEvents: candidateViolations.length,
+    reportOnlyInlineProbeEvents: reportOnlyInlineProbes.length,
+  };
+  const observationPath = testInfo.outputPath('csp-report-only-observations.json');
+  const summaryPath = testInfo.outputPath('csp-report-only-summary.json');
+  await mkdir(dirname(observationPath), { recursive: true });
+  await writeFile(observationPath, observationJson, 'utf8');
+  await writeFile(summaryPath, JSON.stringify(summary, null, 2), 'utf8');
+
   await testInfo.attach('csp-report-only-observations.json', {
-    body: Buffer.from(JSON.stringify(observations, null, 2)),
+    body: Buffer.from(observationJson),
     contentType: 'application/json',
   });
   await testInfo.attach('csp-report-only-summary.json', {
-    body: Buffer.from(JSON.stringify({
-      totalEvents: observations.length,
-      existingEnforcedEvents: enforcedViolations.length,
-      candidateReportOnlyEvents: candidateViolations.length,
-      reportOnlyInlineProbeEvents: reportOnlyInlineProbes.length,
-    }, null, 2)),
+    body: Buffer.from(JSON.stringify(summary, null, 2)),
     contentType: 'application/json',
   });
+  console.info('[csp-report-only] event summary:', JSON.stringify(summary));
 
   // Existing enforcing-policy violations are retained as diagnostic evidence;
   // they are not attributed to this Report-Only candidate and must not be erased.
