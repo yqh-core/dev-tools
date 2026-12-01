@@ -18,12 +18,12 @@ const fromUnit = ref(CATEGORY_BASE_UNITS.Length);
 
 const categoryOptions = computed(() => CATEGORIES.map(value => ({
   value,
-  label: t('tools.unit-converter.categories.' + CATEGORY_LABEL_KEYS[value]),
+  label: t(['tools.unit-converter.categories.', CATEGORY_LABEL_KEYS[value]].join('')),
 })));
 
 const unitOptions = computed(() => unitsOf(category.value).map(value => ({
   value,
-  label: unitSymbol(category.value, value) + ' — ' + t('tools.unit-converter.units.' + UNIT_LABEL_KEYS[category.value][value]),
+  label: [unitSymbol(category.value, value), ' — ', t(['tools.unit-converter.units.', UNIT_LABEL_KEYS[category.value][value]].join(''))].join(''),
 })));
 
 const numberFormatter = computed(() => new Intl.NumberFormat(
@@ -36,7 +36,9 @@ watch(category, (nextCategory) => {
 });
 
 function formatNumber(value: number): string {
-  if (!Number.isFinite(value)) return '—';
+  if (!Number.isFinite(value)) {
+    return '—';
+  }
   const absolute = Math.abs(value);
   if (absolute !== 0 && (absolute < 1e-6 || absolute >= 1e15)) {
     return value.toExponential(6);
@@ -49,12 +51,14 @@ function formatCopyNumber(value: number): string {
 }
 
 const rows = computed(() => {
-  if (typeof amount.value !== 'number' || !Number.isFinite(amount.value)) return [];
+  if (typeof amount.value !== 'number' || !Number.isFinite(amount.value)) {
+    return [];
+  }
   const converted = convertRow(category.value, amount.value, fromUnit.value);
   return Object.entries(converted).map(([unit, value]) => ({
     unit,
     symbol: unitSymbol(category.value, unit),
-    name: t('tools.unit-converter.units.' + UNIT_LABEL_KEYS[category.value][unit]),
+    name: t(['tools.unit-converter.units.', UNIT_LABEL_KEYS[category.value][unit]].join('')),
     value: formatNumber(value),
     copyValue: formatCopyNumber(value),
     isInput: unit === fromUnit.value,
@@ -62,12 +66,14 @@ const rows = computed(() => {
 });
 
 const copyText = computed(() => {
-  if (!rows.value.length || amount.value === null || !Number.isFinite(amount.value)) return '';
+  if (!rows.value.length || amount.value === null || !Number.isFinite(amount.value)) {
+    return '';
+  }
   const inputUnit = unitSymbol(category.value, fromUnit.value);
-  const inputLine = formatCopyNumber(amount.value) + ' ' + inputUnit + ' (' + t('tools.unit-converter.inputMarker') + ')';
+  const inputLine = [formatCopyNumber(amount.value), ' ', inputUnit, ' (', t('tools.unit-converter.inputMarker'), ')'].join('');
   return [
     inputLine,
-    ...rows.value.map(row => row.symbol + ' (' + row.name + '): ' + row.copyValue),
+    ...rows.value.map(row => [row.symbol, ' (', row.name, '): ', row.copyValue].join('')),
   ].join('\n');
 });
 </script>
@@ -78,8 +84,8 @@ const copyText = computed(() => {
       <div class="unit-converter__category" data-test-id="unit-converter-category">
         <c-select
           id="unit-converter-category-control"
-          :aria-label="t('tools.unit-converter.category')"
           v-model:value="category"
+          :aria-label="t('tools.unit-converter.category')"
           :options="categoryOptions"
           :label="t('tools.unit-converter.category')"
           :placeholder="t('tools.unit-converter.categoryPlaceholder')"
@@ -109,8 +115,8 @@ const copyText = computed(() => {
         <div class="unit-converter__source" data-test-id="unit-converter-source-unit">
           <c-select
             id="unit-converter-source-control"
-            :aria-label="t('tools.unit-converter.sourceUnit')"
             v-model:value="fromUnit"
+            :aria-label="t('tools.unit-converter.sourceUnit')"
             :options="unitOptions"
             :label="t('tools.unit-converter.sourceUnit')"
             :placeholder="t('tools.unit-converter.sourceUnitPlaceholder')"
@@ -137,9 +143,15 @@ const copyText = computed(() => {
         <table class="unit-converter__table">
           <thead>
             <tr>
-              <th scope="col">{{ t('tools.unit-converter.unitSymbol') }}</th>
-              <th scope="col">{{ t('tools.unit-converter.unitName') }}</th>
-              <th scope="col">{{ t('tools.unit-converter.resultValue') }}</th>
+              <th scope="col">
+                {{ t('tools.unit-converter.unitSymbol') }}
+              </th>
+              <th scope="col">
+                {{ t('tools.unit-converter.unitName') }}
+              </th>
+              <th scope="col">
+                {{ t('tools.unit-converter.resultValue') }}
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -157,7 +169,9 @@ const copyText = computed(() => {
                 </span>
               </td>
               <td>{{ row.name }}</td>
-              <td class="unit-converter__number" data-test-id="unit-converter-result-value">{{ row.value }}</td>
+              <td class="unit-converter__number" data-test-id="unit-converter-result-value">
+                {{ row.value }}
+              </td>
             </tr>
           </tbody>
         </table>
