@@ -105,7 +105,7 @@ Official Postman references:
 | Priority | Outcome | Acceptance |
 |---|---|---|
 | P1 | Homepage task entry + Settings chrome | 320 / 390 / 1440 screenshots, accessible links, correct theme metadata, no overflow |
-| P1 | Response diagnosis / recovery | status, headers, body, size, retry and no accidental duplicate send |
+| P1 | Response inspector hierarchy | Body / Headers / Tests, MIME-aware text formatting, searchable response headers, accurate displayed-byte label, responsive/keyboard behavior and zero extra requests |
 | P2 | Collection / Environment contextual actions | keyboard/context menu, destructive confirmation, no silent data loss |
 | P2 | Runner result recovery and report navigation | PR #380 shipped exact request navigation and passed merge-SHA Production smoke 6/6. PR #382 adds outcome filters and safe error-origin diagnostics; require its exact-head checks and Production acceptance before calling the slice complete |
 | P2 | Onboarding and task guides | reproducible examples and common failure mapping |
@@ -119,3 +119,17 @@ Official Postman references:
 - GitHub Primer: https://primer.style/
 - Postman API Client: https://www.postman.com/product/api-client/
 - Bruno changelog: https://www.usebruno.com/changelog
+
+## Response inspector hierarchy — implementation batch (2026-12-01)
+
+**Product gap confirmed against current Main:** the workspace already returns the correct upstream status and timing, formats JSON-like bodies, searches/copies the body, exposes response headers and displays assertion outcomes. The remaining friction is the dense presentation: headers are hidden inside a disclosure containing raw JSON, and response-body formatting does not use the upstream media type.
+
+**Bounded implementation on `feat/api-studio-response-inspector`:**
+- Separate response interpretation into **Body / Headers / Tests**, with counts, active state and keyboard-sized controls. The request outcome and manual retry remain outside the section switcher.
+- Pretty-print only valid JSON when `Content-Type` is `application/json`, `text/json` or a `+json` media type. Missing or non-JSON types and malformed JSON remain raw text.
+- Present headers as readable name/value rows. Search is case-insensitive across both names and values while retaining original order and casing.
+- Label size as displayed UTF-8 text bytes, not transfer size. Keep the complete body copy independent of the active search filter.
+- Render HTML, SVG and script bodies as escaped text only. No previews, remote embeds, script execution, Relay changes, response persistence or auto-save.
+- Test JSON, vendor JSON, plain text that looks like JSON, malformed/missing content type, HTML-as-text, empty bodies, keyboard controls, 320/390/1440 layouts and zero Relay calls when navigating between sections.
+
+**Release truth:** source and documentation changes are prepared on the branch; no test, Preview or Production acceptance is claimed until the exact final PR head and merge SHA are verified.
