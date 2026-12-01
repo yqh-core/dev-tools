@@ -12,8 +12,10 @@
 
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = process.argv[2] || 'reports';
+const ROOT = process.argv.slice(2).find(argument => !argument.startsWith('--')) || 'reports';
+const SITE_SCOPE = process.argv.find(argument => argument.startsWith('--sites='))?.slice('--sites='.length) || 'all';
 
 const SITES = [
   { slug: 'main', label: 'Main site', priority: true },
@@ -26,6 +28,12 @@ const SITES = [
   { slug: 'fangdai', label: 'Fangdai (technical health only)', priority: false },
   { slug: 'geek-typing', label: 'Geek Typing (technical health only)', priority: false },
 ];
+
+export function selectCrawlSites(scope = 'all') {
+  if (scope === 'all') return SITES;
+  if (scope === 'main') return SITES.filter(site => site.slug === 'main');
+  throw new Error('Unsupported crawl site scope: ' + scope);
+}
 
 const REQUIRED_SEO_CHECKS = [
   'seo-title-missing',
@@ -317,8 +325,10 @@ async function main() {
     return;
   }
 
+  const selectedSites = selectCrawlSites(SITE_SCOPE);
+  if (selectedSites.length === 0) throw new Error('No crawl sites selected for scope ' + SITE_SCOPE);
   const results = [];
-  for (const site of SITES) {
+  for (const site of selectedSites) {
     try {
       results.push(await evaluateSite(site));
     } catch (error) {
@@ -336,7 +346,7 @@ async function main() {
     }
   }
 
-  console.log('Production SEO crawl quality gate');
+  console.log('Production SEO crawl quality gate (' + SITE_SCOPE + ' scope)');
   console.log('Growth-priority sites: zero untriaged 404s, robots.txt verified, title/description/canonical present; redirect hops and crawler transport failures are surfaced separately.');
   console.log('Technical-health-only sites are monitored and reported without blocking US/EU growth releases.');
   for (const result of results) {
@@ -362,10 +372,14 @@ async function main() {
     return;
   }
 
-  console.log('PASS: all growth-priority sites passed the production SEO crawl gate.');
+  console.log(SITE_SCOPE === 'main'
+    ? 'PASS: Main site passed the production SEO crawl gate.'
+    : 'PASS: all growth-priority sites passed the production SEO crawl gate.');
 }
 
-main().catch(error => {
-  console.error('SEO crawl gate crashed:', error);
-  process.exitCode = 1;
-});
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  main().catch(error => {
+    console.error('SEO crawl gate crashed:', error);
+    process.exitCode = 1;
+  });
+}

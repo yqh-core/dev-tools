@@ -23,6 +23,8 @@ jobs:
     outputs:
       should_run: ${{ steps.detect.outputs.should_run }}
       wait_for_deploy: ${{ steps.detect.outputs.wait_for_deploy }}
+      site_scope: ${{ steps.detect.outputs.site_scope }}
+      site_matrix: ${{ steps.detect.outputs.site_matrix }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -96,28 +98,9 @@ jobs:
           }
           if (!deployed) throw new Error('dev-tools Cloudflare deployment did not complete within 15 minutes');
 
-          // Forge Notes is deployed from its own repository. Wait for the new
-          // English support page marker (not merely HTTP 200) so the seven-site
-          // crawl cannot race its independent Cloudflare Pages deployment.
-          const notesUrl = 'https://notes.digdevbox.com/about';
-          for (let attempt = 1; attempt <= 60; attempt++) {
-            const response = await fetch(notesUrl, {
-              headers: { 'cache-control': 'no-cache' },
-              redirect: 'follow',
-              signal: AbortSignal.timeout(10000),
-            });
-            const body = await response.text();
-            if (response.ok &&
-                body.includes('About Forge Notes') &&
-                body.includes('Forge Notes is an engineering publication by DigDevBox')) {
-              console.log('PASS: Forge Notes English support page is live after its independent deployment');
-              process.exit(0);
-            }
-            console.log('Waiting for Forge Notes deployment marker (' + attempt + '/60): HTTP ' +
-              response.status);
-            await sleep(10000);
-          }
-          throw new Error('Forge Notes English support page was not live within 10 minutes');
+          // Forge Notes is independently deployed from another repository.
+          // Main Verify cannot trigger or prove that deployment, so crawl its current Production state when the portfolio scope includes it.
+
           NODE
 
   crawl:
@@ -129,47 +112,7 @@ jobs:
     strategy:
       fail-fast: false
       max-parallel: 2
-      matrix:
-        include:
-          - label: Main site
-            slug: main
-            url: https://www.digdevbox.com/
-            max_pages: 260
-          - label: DigImg
-            slug: digimg
-            url: https://img.digdevbox.com/
-            max_pages: 160
-          - label: IP Locator
-            slug: ip-locator
-            url: https://ip.digdevbox.com/
-            max_pages: 160
-          - label: StreamPlay
-            slug: streamplay
-            url: https://play.digdevbox.com/
-            max_pages: 160
-          - label: TTS Reader
-            slug: tts-reader
-            url: https://ttsreader.digdevbox.com/
-            max_pages: 160
-          - label: ImageForge
-            slug: imageforge
-            url: https://draw.digdevbox.com/
-            max_pages: 160
-          - label: Forge Notes
-            slug: forge-notes
-            url: https://notes.digdevbox.com/
-            max_pages: 160
-          # These two properties remain outside the US/EU growth priority, but
-          # are included in the technical health crawl so the full nine-site
-          # estate is monitored for availability, broken links and SEO regressions.
-          - label: Fangdai (technical health only)
-            slug: fangdai
-            url: https://fangdai.digdevbox.com/
-            max_pages: 100
-          - label: Geek Typing (technical health only)
-            slug: geek-typing
-            url: https://geek-typing.digdevbox.com/
-            max_pages: 100
+      matrix: ${{ fromJSON(needs.detect-site-changes.outputs.site_matrix) }}
 
     steps:
       - name: Download pinned SiteOne Crawler release
@@ -348,7 +291,7 @@ jobs:
         with:
           ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
 
-      - name: Download all nine production crawl evidence packages
+      - name: Download selected production crawl evidence packages
         uses: actions/download-artifact@v4
         with:
           pattern: seo-crawl-*
@@ -358,4 +301,4 @@ jobs:
       - name: Validate crawler evidence and enforce growth-site release gates
         run: |
           node scripts/seo-crawl-gate.mjs --self-test
-          node scripts/seo-crawl-gate.mjs reports
+          node scripts/seo-crawl-gate.mjs reports --sites=${{ needs.detect-site-changes.outputs.site_scope }}
