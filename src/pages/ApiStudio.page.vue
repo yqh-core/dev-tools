@@ -2145,7 +2145,7 @@ function dismissRun() {
 function openRequestFromRun(result: CollectionRunSummary['results'][number]) {
   const request = findRequestNode(tree.value, result.id);
   if (!request) {
-    banner.value = 'This request is no longer in the collection. Its run result is still available.';
+    banner.value = 'This request is no longer in the collection. Its result remains in the current run report.';
     return;
   }
 
@@ -3269,7 +3269,7 @@ function onMenuSelect(key: string, node: TreeNode) {
                       Open request
                     </button>
                     <p v-else class="api-run-request-unavailable" data-test-id="run-request-unavailable">
-                      This saved request is no longer in the collection. Its run result remains available.
+                      This saved request is no longer in the collection. Its result remains in this run report.
                     </p>
                   </div>
                   <p v-if="result.error" class="api-run-detail-error">{{ redactRunText(result.error) }}</p>

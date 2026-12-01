@@ -2012,6 +2012,20 @@ test('collection-run results reopen their saved requests without sending again',
   expect(relayPayloads).toHaveLength(2);
 });
 
+test('collections guide explains how to reopen a request from a run result', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/docs/collections/');
+  await expect(page.getByRole('heading', { level: 1, name: 'Organize requests and environments' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Review and fix a run result' })).toBeVisible();
+  await expect(page.getByText(/PASS, FAIL or NOT SENT/)).toBeVisible();
+  await expect(page.getByText(/without sending it again/)).toBeVisible();
+  const geometry = await page.evaluate(() => ({
+    documentWidth: document.documentElement.scrollWidth,
+    viewportWidth: document.documentElement.clientWidth,
+  }));
+  expect(geometry.documentWidth).toBeLessThanOrEqual(geometry.viewportWidth);
+});
+
 test('collection tree supports managed keyboard navigation and exposes its hierarchy', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   const relayCalls: string[] = [];
