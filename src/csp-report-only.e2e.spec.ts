@@ -143,7 +143,6 @@ test('observes the script-only Report-Only policy without blocking real tool flo
     body: Buffer.from(JSON.stringify(summary, null, 2)),
     contentType: 'application/json',
   });
-  console.info('[csp-report-only] event summary:', JSON.stringify(summary));
 
   // Existing enforcing-policy violations are retained as diagnostic evidence;
   // they are not attributed to this Report-Only candidate and must not be erased.
