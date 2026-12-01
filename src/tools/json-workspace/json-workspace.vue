@@ -451,7 +451,7 @@ onMounted(() => {
 .input-details { margin: 6px 0; font-size: 12px; summary { cursor: pointer; opacity: 0.75; } }
 .input-preview { max-height: 160px; overflow: auto; padding: 8px; margin: 6px 0; font-size: 12px; background: rgba(127, 127, 127, 0.08); border-radius: 4px; white-space: pre-wrap; word-break: break-all; }
 .mini-actions { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-.tree-box { max-height: 480px; overflow: auto; padding: 12px; margin-top: 8px; border: 1px solid rgba(127, 127, 127, 0.25); border-radius: 8px; }
+.tree-box { max-height: 640px; min-width: 0; overflow: auto; padding: 12px; margin-top: 8px; border: 1px solid rgba(127, 127, 127, 0.25); border-radius: 8px; }
 .step-actions { display: flex; gap: 8px; margin-top: 10px; }
 .hint { font-size: 12px; opacity: 0.7; margin: 8px 0; }
 .footer-hint { margin-top: 16px; }

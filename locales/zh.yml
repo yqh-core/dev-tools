@@ -1078,7 +1078,35 @@ tools:
 
   json-workspace:
     title: JSON 开发者工作台 — 格式化、查询、树形、Schema 与转换
-    description: 专业 JSON 工作台 — 格式化与校验、交互式树形浏览、JSONPath 查询、推断 JSON Schema、转换为 YAML 或 CSV，全程在浏览器内完成。
+    description: 专业 JSON 工作台 — 格式化与校验、在交互式树形视图中搜索键和值、复制 JSONPath 与节点值、执行 JSONPath 查询、推断 JSON Schema，并转换为 YAML 或 CSV；数据仅在浏览器内处理。
+    tree:
+      title: 树形检查器
+      searchLabel: 搜索键和值
+      searchPlaceholder: 输入键名或值
+      searchHelp: 搜索对象键名和基本类型的值。
+      noMatches: 没有找到匹配的键或值。
+      oneMatch: 找到 1 个匹配项
+      manyMatches: 找到 {count} 个匹配项
+      matchPosition: 第 {current} 项，共 {count} 项
+      previousMatch: 上一个
+      nextMatch: 下一个
+      expandAll: 全部展开
+      collapseAll: 全部折叠
+      keyboardHelp: 使用 ↑ / ↓ 移动，← / → 折叠或展开，Home / End 跳转，Enter 或空格键切换分支。
+      structureLabel: JSON 结构
+      rootNode: 根节点
+      selectedNode: 当前节点
+      copyPath: 复制路径
+      copyValue: 复制值
+      expandNode: 展开 {label}
+      collapseNode: 折叠 {label}
+      pathBoundary: 路径使用本工具支持的 JSONPath 子集，不支持过滤表达式和脚本表达式。
+      clipboardUnavailable: 当前浏览器无法访问剪贴板，请手动选择并复制内容。
+      copyFailed: 复制失败，请检查浏览器剪贴板权限。
+      pathCopied: JSONPath 已复制。
+      valueCopied: 节点值已复制。
+      allExpanded: 已展开全部分支。
+      allCollapsed: 已折叠全部分支。
 
   api-debugger:
     title: API 调试工作台 — cURL 导入、测试断言、响应直传数据管线

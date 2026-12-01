@@ -1,6 +1,6 @@
 # DigDevBox product UX and content method
 
-**Version:** 1.16 · **Updated:** 2026-12-01  
+**Version:** 1.17 · **Updated:** 2026-12-01  
 **Applies to:** the ten DigDevBox product/site experiences, including the independent API Studio product.
 
 This is the shared working method for improving product quality, homepage presentation, tool layouts, settings, tutorials and editorial content. It is a method standard, **not a shared visual template**. Each product keeps its own audience, brand, typography, color language, density and interaction model.
@@ -547,3 +547,18 @@ Collection execution is a diagnose → edit → rerun workflow. A result is only
 - The guide on collections and environments must explain how to review outcomes and reopen a request in direct, reproducible language.
 
 PR #380 implements this slice; keep it marked in progress until exact-head automated checks, Preview and merge-SHA Production acceptance are all confirmed.
+
+
+## 25. JSON Workspace tree inspector — Main product slice (2026-12-01)
+
+The tree view should support inspection workflows, not merely display nested values.
+
+- Preserve local JSON5 parsing and the existing JSONPath query pipeline. Do not create a second parser or claim full JSONPath filter/script support.
+- Search object keys and primitive values, report an accurate match count, highlight matches and move between results. Activating a match reveals only its collapsed ancestor path.
+- Show the selected node's JSONPath and formatted value with separate Copy path / Copy value actions and explicit clipboard feedback.
+- Generate bracket notation for unusual object keys (dots, whitespace, quotes, brackets, backslashes and escaped control characters); use numeric bracket notation for array indexes.
+- Provide keyboard tree navigation with role=tree/treeitem/group, aria-level / aria-expanded, roving focus, Arrow keys, Home / End and Enter / Space. The visible navigation order must respect collapsed branches.
+- Expand all / Collapse all are explicit user actions. Keep the default tree shallow and do not render descendants of collapsed branches.
+- Search, traversal and copying stay in-browser. Do not add network requests, analytics, cloud storage or automatic input sharing.
+- Acceptance covers unusual-key JSONPath round-trips, search/no-match/next-previous, ancestor reveal, keyboard and ARIA semantics, copy feedback, expand/collapse, 320/390/1440 widths, light/dark themes, 5/10/20 KB fixtures and no new Relay calls.
+- Tool copy must state that JSONPath uses the supported subset; filter and script expressions remain unsupported.

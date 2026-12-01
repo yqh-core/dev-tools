@@ -135,7 +135,84 @@ test.describe('JSON Workspace first-use privacy and hierarchy', () => {
     });
   });
 
-  test('restores the current input after reloading the page', async ({ page }) => {
+  test('tree inspector searches keys and values, copies JSONPath and value, and supports keyboard/bulk navigation', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: {
+        writeText: async (text: string) => {
+          const writes = (Reflect.get(window, '__clipboardWrites') as string[] | undefined) ?? [];
+          writes.push(text);
+          Reflect.set(window, '__clipboardWrites', writes);
+        },
+      },
+    });
+  });
+
+  const relayRequests: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().includes('/api/apiproxy')) relayRequests.push(request.url());
+  });
+
+  await page.goto('/json-workspace');
+  await page.getByTestId('json-input').fill(JSON.stringify({
+    users: [
+      { 'display.name': 'Ada', profile: { active: true } },
+      { 'display.name': 'Grace', profile: { active: false } },
+    ],
+    metadata: { environment: 'test' },
+  }));
+  await page.getByTestId('step-0-next').click();
+  await page.getByText('Tree view', { exact: true }).click();
+
+  const tree = page.getByRole('tree', { name: 'JSON structure' });
+  await expect(tree).toBeVisible();
+  const root = page.locator('[role="treeitem"][data-tree-path="$"]');
+  await expect(root).toHaveAttribute('aria-expanded', 'true');
+
+  const search = page.getByTestId('tree-search');
+  await search.fill('display.name');
+  await expect(page.getByTestId('tree-match-count')).toHaveText('1 match');
+  const matchedNode = page.locator('[role="treeitem"]').filter({ has: page.locator('mark.active-match') });
+  await expect(matchedNode).toHaveCount(1);
+  await expect(matchedNode).toBeVisible();
+  await expect(matchedNode).toHaveAttribute('aria-level', '4');
+  await expect(page.getByTestId('tree-selected-path')).toHaveText('$.users[0]["display.name"]');
+
+  await page.getByTestId('tree-copy-path').click();
+  await page.getByTestId('tree-copy-value').click();
+  const copied = await page.evaluate(() => Reflect.get(window, '__clipboardWrites') as string[]);
+  expect(copied).toEqual(['$.users[0]["display.name"]', '"Ada"']);
+  await expect(page.getByTestId('tree-feedback')).toContainText('Value copied');
+
+  await search.fill('grace');
+  await expect(page.getByTestId('tree-match-count')).toHaveText('1 match');
+  await expect(page.getByTestId('tree-selected-value')).toHaveText('"Grace"');
+
+  await search.fill('');
+  await root.focus();
+  await root.press('ArrowDown');
+  await expect(page.locator('[role="treeitem"][data-tree-path="$.users"]')).toBeFocused();
+
+  await page.getByTestId('tree-collapse-all').click();
+  await expect(root).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('[role="treeitem"][data-tree-path="$.users"]')).toHaveCount(0);
+  await page.getByTestId('tree-expand-all').click();
+  await expect(root).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('[role="treeitem"][data-tree-path="$.users[0]"]')).toBeVisible();
+
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: width < 400 ? 844 : 900 });
+    const geometry = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: document.documentElement.scrollWidth,
+    }));
+    expect(geometry.document).toBeLessThanOrEqual(geometry.viewport);
+  }
+  expect(relayRequests).toEqual([]);
+});
+
+test('restores the current input after reloading the page', async ({ page }) => {
     const input = page.getByTestId('json-input');
     await input.fill('{"user":"Ada","active":true}');
     await expect(input).toHaveValue('{"user":"Ada","active":true}');
