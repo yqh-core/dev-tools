@@ -1,0 +1,119 @@
+# Execution results and automation reconciliation — 2026-12-01
+
+**Repository:** `yqh-core/dev-tools`  
+**Main baseline after API Studio acceptance-test merge:** `ab3ffcf04f5eeea34f0a17822e23481085354b92`  
+**Related backlog:** [API Studio #303](https://github.com/yqh-core/dev-tools/issues/303), [portfolio UX #325](https://github.com/yqh-core/dev-tools/issues/325), [Relay owner gate #221](https://github.com/yqh-core/dev-tools/issues/221), [Main CSP/CORS #195](https://github.com/yqh-core/dev-tools/issues/195) and [accessibility follow-up #259](https://github.com/yqh-core/dev-tools/issues/259).
+
+## 1. What shipped in this continuation
+
+### PR #371 — production first-request acceptance
+
+- PR: https://github.com/yqh-core/dev-tools/pull/371
+- Merged: `2026-12-01T04:20:26Z`
+- Squash merge SHA: `ab3ffcf04f5eeea34f0a17822e23481085354b92`
+- Changed file: `src/api-studio-product/production.e2e.spec.ts` only. This is a test-only change; it does not change product runtime code, relay behavior, SSRF policy, Pages bindings or production configuration.
+- Exact PR-head CI: run [#46569506461](https://github.com/yqh-core/dev-tools/actions/runs/46569506461) — SUCCESS.
+- Exact PR-head Verify: run [#46569506477](https://github.com/yqh-core/dev-tools/actions/runs/46569506477) — SUCCESS.
+- The final exact head was `3ed3cab14b5591e7e27efbf9579ec2a7b73a3ea6`.
+
+The production-only Playwright journey now verifies:
+1. A clean `/app/` load sends no Relay request.
+2. An unresolved `{{baseUrl}}` produces the local Collection readiness warning.
+3. The user resolves the variable through the visible Environment manager; the warning clears without a network call.
+4. The only request is a deliberate user-initiated GET to `https://example.com/` through one same-origin `POST /api/apiproxy`.
+5. The UI reports either the public upstream 200 result and body/timing or the actual existing SSRF 403 refusal. It does not weaken or bypass the policy.
+6. There is no automatic retry, and the result remains usable at 390px and 1440px without horizontal overflow.
+
+**Post-merge boundary:** at the time of this record, the new merge-SHA Pages deployment and the new post-deploy Production run had not yet been independently confirmed from terminal Actions evidence. Do not claim that the new live first request has passed or was sent. The PR-head Verify browser acceptance is not the post-deploy custom-host smoke.
+
+### CI repair history (preserve as a method lesson)
+
+- First head `d72adc7240e97c9454daf1e7b7d5459d9819fc42`, CI run [#46569101380](https://github.com/yqh-core/dev-tools/actions/runs/46569101380), failed Lint on brace style, console logging and trailing blank lines.
+- Intermediate head `2e2e4b70e08ac77315cef1a0e0045a1450b45009`, CI run [#46569365701](https://github.com/yqh-core/dev-tools/actions/runs/46569365701), reduced the failure to one trailing blank line.
+- Final head `3ed3cab14b5591e7e27efbf9579ec2a7b73a3ea6` passed CI and Verify. The diagnostic output was moved to a Playwright test attachment instead of `console.log`; style was corrected instead of disabling lint.
+- No review threads or inline review comments were present before merge; merge was made against the exact final head SHA.
+
+## 2. Historical UX QA automation result — corrected attribution
+
+Live task ID: `6b07931b2678819186ee54e818945c69` (`Weekday Product UX QA`).
+
+- Scheduler run ID and current `latest_result.run_id`: `81ac3d01-4118-8328-a735-03bab4bd105d`.
+- Recorded status: **completed**.
+- Scheduled for: `2026-11-30T21:00:00Z`.
+- Started: `2026-11-30T21:45:45.111406Z`.
+- Completed: `2026-11-30T21:54:50.816709Z`.
+- Task chat: `6b08a3e8-dd64-83e8-88c1-d61be635159f`.
+
+Actual task scope: API Studio Collection request readiness, not ETA Calculator and not all ten sites.
+
+- Fixture: `GET {{baseUrl}}/users`, nested Admin request with empty Bearer token, empty Default environment.
+- Expected and tested: collection has 2 requests needing attention; Users folder has 2; nested Admin folder has 1.
+- Tested updating the selected request draft, adding/removing `baseUrl`, collapsed-folder ancestor aggregation, and keyboard focus / ArrowDown.
+- Responsive cases: 320×844, 390×844 and 1440×900.
+- Critical privacy/network result: readiness remains local; the test observed zero Relay requests during diagnostics and environment correction.
+- The automation cross-checked Main CI [#46468778695](https://github.com/yqh-core/dev-tools/actions/runs/46468778695) SUCCESS, Main Verify [#46468778729](https://github.com/yqh-core/dev-tools/actions/runs/46468778729) SUCCESS, and earlier API Studio Production smoke [#46469660419](https://github.com/yqh-core/dev-tools/actions/runs/46469660419) SUCCESS with 5/5 checks on the then-current `d4d5a7c` product merge.
+- The 5 Production checks covered public routes, privacy guide, `/app/` noindex/empty state/no automatic send, product homepage layout and Guide 03. They did **not** exercise the new readiness badges or a real explicit Send. The automation correctly marked that manual Production journey UNKNOWN.
+- The run found Issue #221 had been incorrectly closed while owner-side production acceptance remained incomplete, and restored the issue to OPEN. This was a GitHub tracking-state correction only; no Cloudflare, Worker, DO, WAF, billing, DNS or secret configuration changed.
+
+**Attribution correction:** the automation's generated report text captured an in-progress lookup of an older surfaced result `e7fcdae2-5814-8329-9901-01c6c9be6b2f`. The current authoritative automation record now shows both `last_run.id` and `latest_result.run_id` as `81ac3d01-4118-8328-a735-03bab4bd105d`, with `recorded_status=completed`. Do not label the API Studio readiness run as an ETA run.
+
+## 3. Earlier automation results — keep scopes separate
+
+### Older Weekday Product UX QA result `e7fcdae2-5814-8329-9901-01c6c9be6b2f`
+
+- Covered Main ETA Calculator issue #250.
+- Historical counts: 1,416 unit tests and 167 Chromium E2E tests; Verify 19/19.
+- Found a cookie-consent overlap later tracked in #257.
+- It did not cover API Studio or all ten product experiences.
+
+### Earlier API Studio Preview run `3831f5e8-8a18-8323-8697-d84c8e89ed33`
+
+- Tested API Studio PR #215 on Preview.
+- Historical counts: 1,363 unit tests and 132 Chromium E2E tests.
+- It surfaced the important distinction that secret masking is not encryption. The current privacy and authorization guides now correctly disclose that browser `localStorage` is not encrypted at rest.
+- Preview evidence is not Production acceptance.
+
+### API Studio Product Execution latest run
+
+Live task ID: `6b07931a698c8191a5a948c912d627ba`.
+
+- Scheduler run and latest-result ID: `87c53430-1df0-8330-9bf2-bc2b93c7624c`.
+- Scheduled for `2026-11-29T14:00:00Z`; started `2026-11-29T15:24:20.267258Z`; failed at `2026-11-29T15:24:23.613538Z`.
+- Recorded status: **failed**; no task chat reference; returned only: “There was a problem with your scheduled task.”
+- No code, test, documentation or issue outcome can be attributed to that automation run. Do not claim it completed work.
+
+### Live automation inventory and schedule snapshot
+
+Exactly two enabled automations were present on this audit:
+- Weekday Product UX QA `6b07931b2678819186ee54e818945c69`; timezone `America/Chicago`; next stored schedule `2026-12-01T15:00:00-06:00`.
+- API Studio Product Execution `6b07931a698c8191a5a948c912d627ba`; timezone `America/Chicago`; next stored schedule `2026-12-01T08:00:00-06:00`.
+
+No automation ID, enabled state, schedule, recurrence or timezone was changed, and no manual rerun was made. Weekly SEO Growth Review was absent from the live inventory; its existence/current state is UNKNOWN. The historical 2026-11-23 run failed without a report. Do not recreate it. Low-sample GSC/GA4/AdSense stays monitor-only.
+
+## 4. Main / portfolio release outcomes rechecked
+
+- PR #368 merged at `adfac2c170658ff9c15fcd2f17f4fb2731842112`: long-term UX/content method and ten-product handoff.
+- PR #370 merged at `2bab51864099fc9fe2dd14fe18023c2762ca959f`: Preview-only CSP observation isolation and permanent post-deploy Production response-header guard for Main host aliases. Its merge-SHA CI [#46561706843](https://github.com/yqh-core/dev-tools/actions/runs/46561706843) and Verify [#46561706911](https://github.com/yqh-core/dev-tools/actions/runs/46561706911) both SUCCESS.
+- PR #365 is CLOSED and not merged; do not cite it as current documentation source. PR #368 is the merged long-term method handoff.
+- Earlier Main post-deploy smoke [#46469661014](https://github.com/yqh-core/dev-tools/actions/runs/46469661014) was SUCCESS, and homepage visual job 142029736810 passed 8/8 Chromium checks at 390px and 1440px. This predates PR #370's new live response-header guard and must not be used as proof that the new guard itself was exercised.
+- Earlier nine-site technical production crawl [#46469660407](https://github.com/yqh-core/dev-tools/actions/runs/46469660407) passed all nine core sites and its technical quality gate. It is release QA, not traffic/indexing/revenue evidence.
+- Earlier API Studio independent-host smoke [#46469660419](https://github.com/yqh-core/dev-tools/actions/runs/46469660419) passed 5/5 for the prior release. It is not evidence that PR #371's new first-request scenario has run on the post-merge custom host.
+
+## 5. Current main and next execution order
+
+Current Main after PR #371: `ab3ffcf04f5eeea34f0a17822e23481085354b92`.
+
+1. Verify the exact merge-SHA Main CI/Verify, independent API Studio Pages deployment and post-deploy Production smoke. Inspect the artifact/log for the new production first-request scenario; record whether actual outcome is 200 or the existing honest 403. Until then: **Production first request UNKNOWN**.
+2. Verify PR #370's Main Production header guard on both `https://digdevbox.com` and `https://www.digdevbox.com`: enforcing CSP present and no `Content-Security-Policy-Report-Only`. Do not infer live response from build/unit tests.
+3. Only after the API Studio Production journey is accepted, select the next bounded API Studio improvement from #303. Existing OpenAPI refresh is already local-first with explicit source choice and conflict policies; focus on actual user-visible value preservation, diff readability and repeated-import idempotence rather than rebuilding the feature.
+4. For API Studio sidebar UX, visual review identified truncation of collection/folder attention counts and a `Needs attention` status label; header currently displays `v2026.01.22-v2`. Resolve with accessible full labels and an explicit product-version/build-identity policy, without widening the fixed sidebar or arbitrarily bumping package version.
+5. Main next code task remains source-mapping concrete CSP/CORS and accessibility findings under #195/#259 before any header-policy change. The origin of wildcard ACAO remains unresolved; no Cloudflare/header mutation by assumption.
+6. Continue the ten-product matrix in investment order and keep each site's art direction distinct. DigImg remains owner-gated; StreamPlay/IP Locator selective; Forge Notes editorial support; Fangdai maintain-only; ImageForge/Draw and DigTTSReader HOLD; Geek Typing FROZEN.
+
+## 6. Safety and evidence boundaries
+
+- API Studio shared Relay capacity, account usage/spend, second-real-network path, multi-IP test, deployed lease/expiry, cross-product quota and rollback remain owner-gated under #221. No load tests, IP spoofing, WAF/Cloudflare/billing/secret changes.
+- API Studio naming/trademark/CNIPA issue #219 is closed as a focused screen, but legal clearance remains UNKNOWN; no licensed/cleared claim.
+- DigImg Windows Runner security audit A–D remains owner-gated. Do not rebase/push/dispatch PR #41 or execute PR-controlled code on the persistent runner until the owner gate is evidenced.
+- Preserve all HOLD / MAINTAIN ONLY / FROZEN boundaries and the ten distinct product identities.
+- One active product-code WIP at a time. Keep production, Preview, CI, Verify, manual browser and scheduler outcomes separate.
