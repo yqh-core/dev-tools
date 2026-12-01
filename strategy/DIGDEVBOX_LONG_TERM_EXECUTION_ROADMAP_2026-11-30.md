@@ -585,3 +585,11 @@ Live inventory at the last check still held exactly two enabled schedules. No ma
 1. Finish [PR #368](https://github.com/yqh-core/dev-tools/pull/368), the current docs-only sync, only after its own exact-head CI/Verify and required Preview checks are terminal-success. PR #365 is closed as superseded and is not a merge target.
 2. Continue the next bounded Main task: source-map CSP/CORS and accessibility findings under #195/#259 before any header or policy change. The wildcard ACAO source remains unresolved; no Cloudflare/header mutation by assumption.
 3. Keep one active product-code WIP at a time. Do not reopen accepted work without reproduced regression evidence.
+
+
+## Latest CSP/CORS and accessibility source-map update — 2026-12-01
+
+The wildcard ACAO finding is now narrowed to Cloudflare Pages' documented static-asset default (strong likely explanation for public HTML assets); the repository's `public/_headers`, `functions/_middleware.ts`, `wrangler.toml` and inspected API relay contain no explicit ACAO setting. Cloudflare Pages `_headers` does not apply to Pages Function responses, so static HTML/assets and `/api/apiproxy` must be tested separately. Production response headers remain UNKNOWN because direct DNS/header capture was unavailable in this execution. Do not change headers or account rules by inference.
+
+The exact 9-site crawl accessibility deductions are classified to noindex legacy URLs/controls; current indexable Main routes did not show a supported broad accessibility retrofit. Preserve the noindex archive. See #195/#259 comments and the Dec 1 session log for evidence and official Cloudflare documentation links.
+
