@@ -129,7 +129,7 @@ A read-only source audit plus current Cloudflare documentation narrows the wildc
 | `functions/_middleware.ts` | Only canonical apex-to-`www` HTTPS redirects and `context.next()`. | No CORS response header mutation here. |
 | `wrangler.toml` | Only the Pages Functions compatibility date. | No repository-level Pages response-header setting here. |
 | `functions/api/apiproxy.js` | First-party same-origin relay; no explicit ACAO header in the inspected response path. | Pages Function responses must be evaluated separately. |
-| Cloudflare Pages static asset defaults | Official documentation says Pages adds `Access-Control-Allow-Origin: *` on static asset responses by default. | **Strong likely explanation for the broad header seen on static HTML documents**; verify final live responses by resource class before calling exact production origin confirmed. |
+| Cloudflare Pages static asset defaults | Official documentation says Pages adds `Access-Control-Allow-Origin: *` on static asset responses by default. Production crawl artifact [#15403950352](https://github.com/yqh-core/dev-tools/actions/runs/46469660407/artifacts/15403950352) independently shows the header on **260/260** resources: **251 HTML, 5 CSS, 3 JS and 1 image/icon**, all HTTP 200. | **High-confidence source attribution for the crawled static resource set:** it matches the Pages static-asset default exactly. The API-labeled paths in this set are HTML guides, not the dynamic `/api/apiproxy` Function. This is not evidence of private data exposure. |
 
 Official docs:
 - [Cloudflare Pages — Serving Pages](https://developers.cloudflare.com/pages/configuration/serving-pages/) documents the default static-asset response headers including wildcard ACAO.
@@ -138,7 +138,7 @@ Official docs:
 
 This is a more specific explanation than the initial “source unknown” label, but it is not a live header capture. Container DNS resolution failed for the production hostnames. The web reader loaded the public Main homepage content but does not expose HTTP response headers. No Pages setting, Cloudflare Transform Rule, Worker, `_headers`, CORS or CSP policy was changed.
 
-**Next read-only check:** capture the final response headers after redirects for one HTML route, versioned JS/CSS, font/image assets and the Pages Function `/api/apiproxy` (including OPTIONS / unsupported-method response). If wildcard ACAO is only the static Pages default, assess public-resource need; do not label it private-data exposure or remove it globally. If Function responses also carry wildcard ACAO, trace their Function/edge layer separately. Keep CORS and CSP separate.
+**Next read-only check:** capture the final response headers after redirects for one HTML route, versioned JS/CSS, font/image assets and the Pages Function `/api/apiproxy` (including OPTIONS / unsupported-method response). The 260-resource crawl already corroborates wildcard ACAO for static assets; the remaining open question is whether Function responses or account-level Transform Rules add any further behavior. Do not remove the documented static default globally or label it private-data exposure. If Function responses also carry wildcard ACAO, trace their Function/edge layer separately. Keep CORS and CSP separate.
 
 ## 8. Accessibility scope disposition
 
