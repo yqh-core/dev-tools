@@ -944,7 +944,6 @@ jobs:
             # curl -D includes every redirect response. Retain only the last
             # response block so this assertion describes the page actually served.
             awk '
-              BEGIN { IGNORECASE = 1 }
               /^HTTP\// { block = "" }
               { block = block $0 "\n" }
               END { printf "%s", block }
