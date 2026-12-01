@@ -173,7 +173,8 @@ test.describe('JSON Workspace first-use privacy and hierarchy', () => {
     await expect(root).toHaveAttribute('aria-expanded', 'true');
     const usersBranch = page.locator('[role="treeitem"][data-tree-path="$.users"]');
     await expect(usersBranch.locator(':scope > [role="group"]')).toHaveCount(1);
-    await expect(usersBranch.locator('[role="treeitem"][data-tree-path="$.users[0]"]')).toHaveCount(2);
+    await expect(usersBranch.locator(':scope > [role="group"] > li[role="none"] > [role="treeitem"]')).toHaveCount(2);
+    await expect(page.locator('[role="treeitem"][data-tree-path="$.users[0]"]')).toHaveCount(1);
 
     const search = page.getByTestId('tree-search');
     await search.focus();
