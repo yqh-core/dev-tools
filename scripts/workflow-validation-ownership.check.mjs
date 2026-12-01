@@ -44,7 +44,7 @@ const mainArtifacts = [
   'jwt-parser-responsive',
 ];
 
-test('CI keeps quality gates and does not launch the Main browser suite on PR/push', () => {
+test('CI retains fast quality gates and owns the single Main build', () => {
   for (const step of [
     'name: Lint',
     'name: Lint API relay and Durable Object Worker',
@@ -54,44 +54,56 @@ test('CI keeps quality gates and does not launch the Main browser suite on PR/pu
   ]) {
     assert.ok(ci.includes(step), 'CI must retain ' + step);
   }
-  assert.ok(ci.includes("if: ${{ github.event_name == 'workflow_dispatch' }}\n        run: pnpm run build"));
-  assert.equal(ci.split('pnpm run build').length - 1, 1, 'CI build must be manual-dispatch only');
-  assert.doesNotMatch(ci, /pnpm exec playwright test|pnpm exec playwright install chromium/);
+  assert.ok(ci.includes('name: 构建 Main（供本工作流 Chromium 回归共用 dist）'));
+  assert.equal((ci.match(/run: pnpm run build\n/g) ?? []).length, 1,
+    'CI must compile Main exactly once before its browser suite');
+  assert.ok(!verify.includes('run: pnpm run build\n'),
+    'Verify must not perform a duplicate Main build');
 });
 
-test('Verify builds Main before running every selected Main Chromium regression spec', () => {
-  const mainBuild = verify.indexOf('name: 类型检查 + 构建');
-  const fonts = verify.indexOf('name: Install Noto CJK fonts for readable multilingual screenshots');
-  const chromium = verify.indexOf('name: Install Chromium for targeted E2E');
-  const mainE2E = verify.indexOf('name: E2E — JSON Workspace privacy');
-  const apiBuild = verify.indexOf('name: 构建独立 API Studio 产品站');
-  const apiE2E = verify.indexOf('name: API Studio 独立站浏览器验收');
-  for (const index of [mainBuild, fonts, chromium, mainE2E, apiBuild, apiE2E]) {
-    assert.notEqual(index, -1, 'Verify is missing a required build or browser-validation step');
+test('CI runs the full selected Main browser suite against its own built dist', () => {
+  const mainBuild = ci.indexOf('name: 构建 Main（供本工作流 Chromium 回归共用 dist）');
+  const fonts = ci.indexOf('name: Install Noto CJK fonts for readable multilingual screenshots');
+  const chromium = ci.indexOf('name: Install Chromium for targeted E2E');
+  const mainE2E = ci.indexOf('name: E2E — JSON Workspace privacy');
+  for (const index of [mainBuild, fonts, chromium, mainE2E]) {
+    assert.notEqual(index, -1, 'CI is missing a required Main validation step');
   }
   assert.ok(mainBuild < fonts && fonts < chromium && chromium < mainE2E);
-  assert.ok(mainE2E < apiBuild && apiBuild < apiE2E);
-  assert.equal(verify.split('pnpm exec playwright install chromium').length - 1, 1,
-    'One Chromium install must be reused for both browser suites');
-  assert.match(verify, /run:\s*>-\s*\n\s+pnpm exec playwright test/,
-    'Verify must run the Main Playwright command as a folded YAML block');
-  assert.ok(verify.includes('run: pnpm run test:e2e:api-studio'));
+  assert.match(ci, /run:\s*>-\s*\n\s+pnpm exec playwright test/,
+    'CI must run the Main Playwright command as a folded YAML block');
   for (const spec of mainSpecs) {
-    assert.ok(verify.includes(spec), 'Verify is missing Main E2E spec ' + spec);
-    assert.equal(verify.split(spec).length - 1, 1, 'Main E2E spec must appear exactly once: ' + spec);
+    assert.ok(ci.includes(spec), 'CI is missing Main E2E spec ' + spec);
+    assert.equal(ci.split(spec).length - 1, 1, 'Main E2E spec must appear exactly once: ' + spec);
+    assert.ok(!verify.includes(spec), 'Verify must not repeat Main E2E spec ' + spec);
   }
 });
 
-test('All original Main screenshot and trace artifacts remain in Verify', () => {
-  const mainE2E = verify.indexOf('name: E2E — JSON Workspace privacy');
-  const apiBuild = verify.indexOf('name: 构建独立 API Studio 产品站');
-  assert.ok(mainE2E !== -1 && apiBuild > mainE2E);
+test('All original Main screenshot and trace artifacts remain in CI', () => {
+  const mainE2E = ci.indexOf('name: E2E — JSON Workspace privacy');
   for (const artifact of mainArtifacts) {
     const expected = 'name: ' + artifact + '-${{ github.sha }}';
-    assert.ok(verify.includes(expected), 'Verify is missing artifact ' + artifact);
-    assert.ok(!ci.includes(expected), 'CI must not upload moved artifact ' + artifact);
+    assert.ok(ci.includes(expected), 'CI is missing artifact ' + artifact);
+    assert.ok(!verify.includes(expected), 'Verify must not upload Main artifact ' + artifact);
   }
-  assert.ok(verify.indexOf('name: Upload JWT Parser responsive screenshots') < apiBuild);
+  assert.ok(ci.indexOf('name: Upload JWT Parser responsive screenshots') > mainE2E);
+});
+
+test('Verify owns the independent API Studio build and browser acceptance only', () => {
+  const apiBuild = verify.indexOf('name: 构建独立 API Studio 产品站');
+  const fonts = verify.indexOf('name: Install Noto CJK fonts for readable multilingual screenshots');
+  const chromium = verify.indexOf('name: Install Chromium for API Studio E2E');
+  const apiE2E = verify.indexOf('name: API Studio 独立站浏览器验收');
+  const artifactCheck = verify.indexOf('name: 校验 API Studio 产品产物');
+  for (const index of [apiBuild, fonts, chromium, apiE2E, artifactCheck]) {
+    assert.notEqual(index, -1, 'Verify is missing API Studio acceptance step');
+  }
+  assert.ok(apiBuild < fonts && fonts < chromium && chromium < apiE2E && apiE2E < artifactCheck);
+  assert.ok(verify.includes('run: pnpm run build:api-studio'));
+  assert.ok(verify.includes('run: pnpm run test:e2e:api-studio'));
+  assert.ok(verify.includes('test -f dist-api-studio/index.html'));
+  assert.doesNotMatch(verify, /name: 类型检查 \+ 构建|name: E2E — JSON Workspace privacy/);
+  assert.doesNotMatch(verify, /pnpm exec playwright test\s+src\/tools\//);
 });
 
 test('Required workflow/job identities and PR cancellation remain stable', () => {
@@ -109,15 +121,14 @@ test('Both PR/push classifiers execute the workflow ownership contract', () => {
   assert.ok(verify.includes(command));
 });
 
-
-test('Post-deploy SEO smoke description stays synchronized with the JSON Workspace feature copy', () => {
+test('Post-deploy SEO smoke description stays synchronized with JSON Workspace copy', () => {
   const description = 'Format and validate JSON, search an interactive tree, copy JSONPath and node values, query with JSONPath, infer JSON Schema, and convert to YAML or CSV in your browser.';
-  assert.ok(localesEn.includes(description), 'English JSON Workspace locale copy changed; review its smoke baseline');
+  assert.ok(localesEn.includes(description), 'English JSON Workspace copy changed; review its smoke baseline');
   assert.ok(postDeploySmoke.includes("description: '" + description + "'"),
     'Post-deploy smoke must assert the exact current JSON Workspace description');
 });
 
-test('Cancelled stale PR workflows do not continue into expensive validation jobs', () => {
+test('Cancelled stale PR workflows stop expensive downstream validation', () => {
   for (const [label, workflow] of [['CI', ci], ['Verify', verify]]) {
     assert.ok(workflow.includes("if: ${{ !cancelled() && (needs.classify-docs-only.result != 'success'"),
       label + ' must stop downstream work when the workflow is cancelled');
