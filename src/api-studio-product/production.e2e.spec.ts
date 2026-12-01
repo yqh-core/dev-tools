@@ -183,7 +183,8 @@ test('production first request resolves local readiness and sends one explicit G
   await editorUrl.press('Tab');
 
   const requestRow = page.getByTestId('tree-row').first();
-  await expect(requestRow.getByTestId('readiness-badge')).toHaveText('Needs attention');
+  await expect(requestRow.getByTestId('readiness-badge')).toHaveText('Setup');
+  await expect(requestRow.getByTestId('readiness-badge')).toHaveAttribute('title', /Missing variables: baseUrl/);
   await expect(requestRow).toHaveAttribute('aria-label', /Missing variables: baseUrl/);
   expect(relayCalls).toEqual([]);
 
