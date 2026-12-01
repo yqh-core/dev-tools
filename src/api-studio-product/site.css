@@ -13,6 +13,8 @@
   --soft: #c3d1d8;
   --mint: #6ce3c4;
   --blue: #8dbaff;
+  --violet: #b39aff;
+  --violet-ink: #21163f;
   --mono: 'DM Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
   --display: 'Space Grotesk', 'DM Sans', sans-serif;
 }
@@ -1034,4 +1036,53 @@ body { background: var(--page); color: #19172a; }
 @media (prefers-color-scheme: dark) {
   /* Marketing pages remain intentionally light; only product UI previews stay dark. */
   :root { color-scheme: light; }
+}
+
+/* First-fold task discovery: direct paths for the three common API jobs. */
+.hero-copy h1 span { color: var(--violet); }
+.product-site .nav-cta {
+  border-color: rgba(179,154,255,.38);
+  color: var(--violet);
+  background: rgba(179,154,255,.08);
+}
+.product-site .button-primary {
+  background: var(--violet);
+  color: var(--violet-ink);
+  box-shadow: 0 12px 30px rgba(118,85,232,.2);
+}
+.hero-task-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+  max-width: 530px;
+}
+.hero-task-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid rgba(176,205,218,.18);
+  border-radius: 8px;
+  background: rgba(255,255,255,.035);
+  color: #cbd7e1;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color .15s ease, background .15s ease, transform .15s ease;
+}
+.hero-task-link span { color: var(--violet); font-size: 14px; }
+.hero-task-link:hover {
+  transform: translateY(-1px);
+  border-color: rgba(179,154,255,.48);
+  background: rgba(179,154,255,.09);
+  color: #ffffff;
+}
+.hero-task-link:focus-visible { outline-color: var(--violet); }
+.hero-assurances { margin-top: 20px; }
+@media (max-width: 760px) {
+  .hero-task-links { gap: 7px; margin-top: 16px; }
+  .hero-task-link { min-height: 42px; padding-inline: 10px; font-size: 11px; }
 }

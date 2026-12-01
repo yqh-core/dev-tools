@@ -122,12 +122,17 @@ onBeforeUnmount(() => {
       <section class="hero-section">
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-dot"/> A focused API workbench</p>
-          <h1>API work,<br/><span>without the busywork.</span></h1>
-          <p class="hero-lede">Send a request. See what came back. Keep the next run ready. API Studio brings everyday API testing into one clear browser workspace.</p>
+          <h1>Test APIs.<br/><span>Know what works.</span></h1>
+          <p class="hero-lede">Send HTTP requests, inspect response status, headers and bodies, then save repeatable checks in collections and environments.</p>
           <div class="hero-actions">
             <a class="button-primary" href="/app/">Open API Studio <span aria-hidden="true">→</span></a>
             <a class="button-secondary" href="#guided-demo">See how it works</a>
           </div>
+          <nav class="hero-task-links" aria-label="Choose an API task">
+            <a class="hero-task-link" data-test-id="hero-task-send" href="/docs/first-request/">Send a request <span aria-hidden="true">↗</span></a>
+            <a class="hero-task-link" data-test-id="hero-task-organize" href="/docs/collections/">Organize requests <span aria-hidden="true">↗</span></a>
+            <a class="hero-task-link" data-test-id="hero-task-test" href="/docs/scripts-and-assertions/">Test a response <span aria-hidden="true">↗</span></a>
+          </nav>
           <div class="hero-assurances" aria-label="Getting started">
             <span><i aria-hidden="true">✓</i> No install</span>
             <span><i aria-hidden="true">✓</i> No account</span>
