@@ -234,7 +234,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: unit-converter-responsive-\${{ github.sha }}
+          name: unit-converter-responsive-${{ github.sha }}
           path: test-results/**/unit-converter-*.png
           if-no-files-found: warn
           retention-days: 3
