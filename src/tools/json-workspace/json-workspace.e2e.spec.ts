@@ -176,7 +176,10 @@ test.describe('JSON Workspace first-use privacy and hierarchy', () => {
     await expect(usersBranch.locator('[role="treeitem"][data-tree-path="$.users[0]"]')).toHaveCount(2);
 
     const search = page.getByTestId('tree-search');
-    await search.fill('display.name');
+    await search.focus();
+    await search.pressSequentially('display.name');
+    await expect(search).toHaveValue('display.name');
+    await expect(search).toBeFocused();
     await expect(page.getByTestId('tree-match-count')).toHaveText('2 matches');
     const matchedNode = page.locator('mark.active-match').locator('xpath=ancestor::*[@role="treeitem"][1]');
     await expect(matchedNode).toHaveCount(1);
