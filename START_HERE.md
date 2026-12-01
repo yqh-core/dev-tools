@@ -6,7 +6,7 @@ This repository contains the DigDevBox main developer-tools site (CoderKit) and 
 
 - **Current Main:** `eb673909814e08dda0014459082ce3190189b334`.
 - **CI PR #384 merged:** [PR #384](https://github.com/yqh-core/dev-tools/pull/384). Exact PR-head CI #46655041002 and Verify #46655040928 passed, including the Main 22-spec / 193-test Chromium suite and API Studio independent-site browser acceptance; CoderKit and API Studio Previews passed. The stale-head `always()` issue is fixed by `!cancelled()` while classifier failures still fail open to full validation.
-- **Main merge-SHA checks:** CI #46658546527 and Verify #46658546492 succeeded. Both heavy jobs were safely skipped by exact-tree reuse after the same tree passed on the PR head. API Studio Production smoke #46658592971 passed. Main post-deploy SEO smoke #46658592716 and nine-site technical crawl #46658592713 were still running at this checkpoint; re-check before claiming them green.
+- **Main merge-SHA checks:** CI #46658546527 and Verify #46658546492 succeeded. Both heavy jobs were safely skipped by exact-tree reuse after the same tree passed on the PR head. API Studio Production smoke #46658592971 passed. Main post-deploy SEO smoke #46658592716 passed. Nine-site technical crawl #46658592713 had completed the Main crawl and production homepage visual successfully; final quality-gate aggregation was still running at the last check.
 - **Important measured correction:** PR #384's first ownership mapping moved the Main browser suite into Verify. Exact job time went from CI 465s + Verify 177s (PR #383) to CI 119s + Verify 608s (PR #384). It shortened the CI lane but serialized the two products and increased combined runner time from 642s to 727s. Do not call this a speedup.
 - **Corrective ownership in the next single PR:** CI now owns the one Main build, its existing 22-spec / 193-test Chromium suite and all ten Main screenshot/trace groups. Verify owns only the independent API Studio build and its product-site E2E. The two product lanes run in parallel, with no duplicate Main build and no removed tests. Workflow ownership assertions were rewritten to lock this split.
 - **Current WIP branch:** `feat/api-studio-response-inspector-v2`, created from the merged Main SHA above. One coherent PR is being prepared with the API Studio response-inspector improvement plus the measured CI-lane correction; no checks have run on this final branch yet.
@@ -20,16 +20,17 @@ This repository contains the DigDevBox main developer-tools site (CoderKit) and 
 
 1. [Execution Control Board](strategy/DIGDEVBOX_EXECUTION_CONTROL_BOARD.md) — current priorities, releases and blockers.
 2. [Ten-product improvement matrix](strategy/DIGDEVBOX_TEN_SITE_IMPROVEMENT_MATRIX_2026-11-30.md) — tiers, product states and next actions.
-3. [Engineering efficiency method](strategy/DIGDEVBOX_ENGINEERING_EXECUTION_EFFICIENCY_METHOD.md) — batch development, final-head validation and measurable CI experiments (v1.2).
-4. [Product UX and content method](strategy/DIGDEVBOX_PRODUCT_UX_CONTENT_METHOD.md) — ten-site homepage, tool, guide and content standard (v1.13).
+3. [Engineering efficiency method](strategy/DIGDEVBOX_ENGINEERING_EXECUTION_EFFICIENCY_METHOD.md) — batch development, final-head validation and measurable CI experiments (v1.5).
+4. [Product UX and content method](strategy/DIGDEVBOX_PRODUCT_UX_CONTENT_METHOD.md) — ten-site homepage, tool, guide and content standard (v1.18).
 5. [API Studio competitor UX review](strategy/API_STUDIO_COMPETITOR_UX_REVIEW_2026-12-01.md) — Abacus.AI, JetBrains, GitHub Primer, Postman and Bruno decisions.
 6. [API Studio product README](product-api-studio/README.md) — routes, local-first model, build and acceptance.
-7. [Latest API Studio delivery record](ops/engineering-sessions/2026-12-01-postdeploy-identity-and-api-studio-p2.md) — Runner navigation, production state and next slice.
-8. [Latest CI and delivery audit](ops/engineering-sessions/2026-12-01-github-actions-efficiency-audit.md) — run evidence, Main check reuse and E2E profiling.
-9. [Execution results and automation reconciliation](ops/engineering-sessions/2026-12-01-execution-results-and-automation-reconciliation.md) — exact delivery, automations and portfolio backlog.
-10. [API Studio production evidence](ops/engineering-sessions/2026-11-29-api-studio-production-evidence.md) — measured host behavior and limitations.
-11. [Relay shared-rate-limit security notes](docs/security/API_RELAY_SHARED_RATE_LIMITER.md) — deployment state and owner-gated rollout.
-12. [API Studio naming-risk record](ops/engineering-sessions/2026-11-29-api-studio-trademark-risk.md) — naming/prior-use/CNIPA questions.
+7. [Current API Studio / CI batch](ops/engineering-sessions/2026-12-01-api-studio-response-inspector-and-ci-batch.md) — PR #384 timing correction, response inspector scope and scheduled-task reconciliation.
+8. [Latest API Studio delivery record](ops/engineering-sessions/2026-12-01-postdeploy-identity-and-api-studio-p2.md) — Runner navigation, production state and prior slice.
+9. [Latest CI and delivery audit](ops/engineering-sessions/2026-12-01-github-actions-efficiency-audit.md) — run evidence, Main check reuse and E2E profiling.
+10. [Execution results and automation reconciliation](ops/engineering-sessions/2026-12-01-execution-results-and-automation-reconciliation.md) — exact delivery, automations and portfolio backlog.
+11. [API Studio production evidence](ops/engineering-sessions/2026-11-29-api-studio-production-evidence.md) — measured host behavior and limitations.
+12. [Relay shared-rate-limit security notes](docs/security/API_RELAY_SHARED_RATE_LIMITER.md) — deployment state and owner-gated rollout.
+13. [API Studio naming-risk record](ops/engineering-sessions/2026-11-29-api-studio-trademark-risk.md) — naming/prior-use/CNIPA questions.
 ## Source-of-truth rules
 
 - Owner-confirmed product and hostname decisions are recorded at [Issue #212](https://github.com/yqh-core/dev-tools/issues/212). Its latest top-level decision supersedes contradictory historical text below it.
