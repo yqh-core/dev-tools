@@ -1,9 +1,22 @@
 # DigDevBox product UX and content method
 
-**Version:** 1.7 · **Updated:** 2026-12-01  
+**Version:** 1.8 · **Updated:** 2026-12-01  
 **Applies to:** the ten DigDevBox product/site experiences, including the independent API Studio product.
 
 This is the shared working method for improving product quality, homepage presentation, tool layouts, settings, tutorials and editorial content. It is a method standard, **not a shared visual template**. Each product keeps its own audience, brand, typography, color language, density and interaction model.
+
+
+## Latest security/release lesson — 2026-12-01 Preview-only CSP observation
+
+- Never add an experimental `Content-Security-Policy-Report-Only` directive directly to a shared `public/_headers` file when the same source is used by Main Production and Preview deployments. Keep source response directives unchanged.
+- Inject an observation policy into the generated output only behind a strict build-time identity check: `CF_PAGES=1` and an exact dedicated branch name (`csp-observe`). Every other branch, local build, non-Pages build and separate product build must be a no-op.
+- The candidate must be the smallest testable policy (here, script-only); do not couple it to `style-src` or broaden it with `unsafe-inline`/`unsafe-eval` just to silence reports. Existing enforcing and candidate Report-Only events must be recorded as separate classes.
+- Validate the real user flow that triggered a report. An eval observation from a dependency is not by itself proof of functional breakage; test the actual TOML conversion result, preserve the event, and make no allowlist change until the dependency behavior and compatibility risk are understood.
+- A branch Preview URL is mutable. Require the page's build marker to equal the latest commit that changed a build input; do not accept a stale Preview merely because its header is present. Workflow-only commits need not force a new site build.
+- Persist privacy-minimized observations (origin/path only; no query strings, credentials, request bodies or user data) and retain the raw count of both `enforce` and `report` events. Do not filter away inconvenient existing findings.
+- Pair Preview evidence with a post-deploy Production guard: the final response must retain the existing enforcing CSP and must not contain the experimental Report-Only header. A unit test for build-branch matching is necessary but not a substitute for checking the live response.
+- Current example: PR #369 and run #46560424685 validated homepage, JSON Workspace, JWT Parser and real TOML → JSON at 390/1440px; artifact #15444329193 recorded 32 events (12 enforce, 20 report). This proves the observation workflow, not general CSP clearance or permission to enforce a stricter policy.
+
 
 ## 11. 2026-11-30 execution lessons and current release practice
 
