@@ -347,9 +347,9 @@ const copyText = computed(() => {
   white-space: nowrap;
 }
 
-@media (max-width: 340px) {
+@media (max-width: 380px) {
   .unit-converter__table {
-    min-width: 278px;
+    min-width: 305px;
   }
 
   .unit-converter__table-hint {
