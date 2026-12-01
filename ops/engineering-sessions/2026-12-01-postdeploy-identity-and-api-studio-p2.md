@@ -1,3 +1,40 @@
+# 2026-12-01 follow-up — visual review, Report-Only evidence and clean handoff
+
+## API Studio / Main Production visual inspection
+
+Downloaded and manually inspected the archived Production browser screenshots:
+- API Studio smoke run [#46469660419](https://github.com/yqh-core/dev-tools/actions/runs/46469660419), artifact [#15402991339](https://github.com/yqh-core/dev-tools/actions/runs/46469660419/artifacts/15402991339): public homepage at desktop; workspace at 1440, 390 and 320px; Scripts & assertions Guide 03 at desktop and 320px.
+- Main homepage run [#46469661014](https://github.com/yqh-core/dev-tools/actions/runs/46469661014), artifact [#15402267659](https://github.com/yqh-core/dev-tools/actions/runs/46469661014/artifacts/15402267659): desktop 1440 and mobile 390px.
+
+Findings: API Studio's homepage has a coherent request → response → assertions → repeat task story; the guided demo is explicitly sample-only. Workspace controls distinguish collections, folders, environments and first-request actions. Key actions remain in the viewport at 320/390/1440; mobile controls stack instead of overflowing. Guide 03's tested sections use precise request/script/assertion terminology and explain execution order, scope and compatibility limits. Main's 390px first fold keeps search, task shortcuts and the API Studio entry visible; its local demo is labelled as not making an API call.
+
+These screenshots do not prove the newly shipped readiness badges or the corrected first-request explicit Send on the custom Production host. That exact badge transition → one explicit Send → inspect status/timing/body journey remains UNKNOWN; do not report it as Production-accepted until exercised by a browser-capable run.
+
+## CSP Report-Only Preview evidence
+
+- Draft PR [#367](https://github.com/yqh-core/dev-tools/pull/367); browser workflow run [#46555935351](https://github.com/yqh-core/dev-tools/actions/runs/46555935351) PASS, 1/1 test across homepage, JSON Workspace and JWT Parser at 390×844 and 1440×900.
+- Sanitized event artifact [#15443816402](https://github.com/yqh-core/dev-tools/actions/runs/46555935351/artifacts/15443816402) was downloaded and independently inspected: 22 events total; 8 existing `enforce`, 14 candidate `report`, including 6 deliberate inline-probe reports. The probe executed in every route/viewport combination, proving the candidate is non-enforcing and observed.
+- Candidate reports comprised six third-party AdSense SODAR host events, two TOML ESM `eval` events and six intentional inline probes. The existing enforcing policy also blocked the SODAR host and TOML ESM `eval` (8 enforce events). The TOML parser/format route itself was not exercised; verify that specific user workflow before any CSP policy decision. Do not add `unsafe-eval`, relax allowlists or enforce this candidate merely to make warnings disappear.
+- The initial browser assertion incorrectly treated all existing enforcing events as a Report-Only failure. A subsequent Playwright helper call also surfaced the expected Report-Only console warning as an exception. The test now classifies the two dispositions separately, injects the probe through the DOM, and persists the sanitized summary/observation JSON under `test-results/`.
+- The browser test and artifact are green on run #11. Its sibling generic CI exposed one `no-console` lint error from a temporary diagnostic log; commit [#986213d](https://github.com/yqh-core/dev-tools/commit/986213df514b08e5726c67223fee17d1bb1adb34) removes that log. Run #12 is the exact-head rerun; keep PR #367 Draft until its CI, Verify and browser-preview checks all reach terminal success. No Production CSP/CORS, Relay, Worker, account or Cloudflare settings were changed.
+
+## Clean documentation handoff
+
+- PR [#368](https://github.com/yqh-core/dev-tools/pull/368) replaces old docs PR #365, which was closed as superseded after its branch diverged 42 commits ahead / 29 behind Main.
+- #368 is a documentation-only branch based on current Main, ahead 16 / behind 0 at the latest comparison, and carries exactly eight documentation files. Four current-state documents now point to #368 and explicitly mark #365 closed.
+- UX/content method is v1.7 (2026-12-01): current bounded translations from Bruno, Hoppscotch, JetBrains and Abacus; distinct visual identities across ten experiences; task-led homepage and professional, concise tool/tutorial copy; strict separation of browser/Preview/Production evidence.
+- Re-run exact-head CI/Verify and required Preview checks after the latest documentation commits. Do not reuse checks from earlier #368 heads.
+
+## Next actions
+
+1. Finish the latest #368 exact-head CI/Verify and required Preview, then merge only if all applicable checks are terminal-success.
+2. Finish #367 exact-head CI/Verify/Preview; keep it Draft and non-enforcing until the whole PR is green.
+3. Run a real TOML parse/export journey under the current policy to understand the existing `toml-esm` eval block without loosening the policy.
+4. Run API Studio custom-host Production first-request acceptance: inspect readiness badge/count updates, correct an invalid request using the selected environment, then perform one explicit Send and inspect status, duration and body.
+5. Continue the ten-product matrix by investment tier. Low-sample GSC/GA4/AdSense stays monitor-only; no owner-gated Relay/account, trademark/CNIPA, Windows Runner or design-system gate bypass.
+
+---
+
 ## MAIN MERGE UPDATE — 2026-12-01 (Asia/Tokyo)
 
 - **Current Main:** `d4d5a7c4742a6091e275affcee0f9d2a81f49`. API Studio readiness PR [#366](https://github.com/yqh-core/dev-tools/pull/366) merged; Issue [#363](https://github.com/yqh-core/dev-tools/issues/363) CLOSED after exact merge-SHA Production smoke [#46469660419](https://github.com/yqh-core/dev-tools/actions/runs/46469660419): custom host `https://apistudio.digdevbox.com`, homepage/release marker, privacy boundary, workspace noindex and 5/5 Production Chromium tests (artifact `15402991339`). This does not certify owner-gated live Relay capacity/cost under #221.
@@ -9,8 +46,8 @@
 - **Accessibility classification — StreamPlay:** all eight missing-`<main>` pages are Chinese `/zh/*` help/legal pages and all are `robotsIndex=0` / noindex in the same artifact. The ten English/indexable routes each have exactly one `<main>`; their labels, accessible link/button names and image alt passed. Do not reopen a broad StreamPlay accessibility PR for noindex pages; any future Chinese indexation decision must first review localization/content quality.
 - **CORS source attribution corrected:** Cloudflare Pages officially lists `Access-Control-Allow-Origin: *` among default static-asset response headers; `_headers` can override/detach it for static assets, but does not apply to Pages Functions. Docs: https://developers.cloudflare.com/pages/configuration/serving-pages/ and https://developers.cloudflare.com/pages/configuration/headers/. The nine-site static finding is therefore an explained platform default, not a missing repo directive or confirmed vulnerability. Main Pages Functions/API/Worker source review found no app-owned wildcard emitter in `apiproxy.js`, `_ssrf.js`, `_middleware.ts` or the relay-limiter Worker. Remaining check is route-specific response behavior, not a global static-header change. Do not remove the public static default or change Cloudflare by assumption.
 - **CSP source and safe next method:** Main's enforcing CSP comes from `public/_headers` blob `aac62695d8aac007773ce828f335f11992a715ab`, which currently allows `unsafe-inline` separately in script/style and `wasm-unsafe-eval`. Root `index.html` has external executable scripts plus non-executable JSON-LD; external `analytics-consent.js` dynamically loads GTM but does not use eval/innerHTML/inline handlers. Keep style-src separate (Vue/Naive UI may need dynamic style injection). Next safe task is a report-only script policy exercised on a real Cloudflare Preview with violation-event capture and consent/AdSense/tool-flow tests; do not enforce a stricter CSP until evidence is green. No CSP/CORS production settings were changed. Fangdai's 11 crawled HTML documents have no CSP; it remains a narrow MAINTAIN ONLY security item.
-- **Long-term memory PR:** [#365](https://github.com/yqh-core/dev-tools/pull/365) is the docs-only refresh for handoff, execution board, roadmap, ten-site matrix and dated engineering log. This top block supersedes older pending snapshots; merge only after exact-head CI, Verify and the required API Studio Pages Preview are terminal-success.
-- **Portfolio next sequence:** after #365 is green/merged, continue one bounded product/code WIP at a time. Main's next technical slice is the non-enforcing CSP report-only pilot plus route-specific Pages Functions/Worker response review under #195/#259. Preserve all ten distinct art directions and priority tiers. DigImg owner-side Windows Runner audit A–D, Relay/account cost #221, naming/CNIPA #219 and design-system PR #28 remain hard gates; no bypass. Low-sample GSC/GA4/AdSense remains monitor-only.
+- **Current long-term memory PR:** [#368](https://github.com/yqh-core/dev-tools/pull/368) is the clean eight-file docs-only refresh based directly on current Main `d4d5a7c`; predecessor #365 is CLOSED as superseded and is not a merge target. Require exact-head CI, Verify and the required Preview checks before merge.
+- **Portfolio next sequence:** after #368 is merged, finish the non-enforcing CSP Report-Only Preview experiment in [#367](https://github.com/yqh-core/dev-tools/pull/367), preserve its browser artifacts and review the TOML/AdSense observations before any policy decision. Then continue route-specific Pages Functions/Worker response review under #195/#259. Preserve ten distinct art directions and all owner gates; low-sample GSC/GA4/AdSense stays monitor-only.
 
 ---
 ---
