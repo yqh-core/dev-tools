@@ -59,7 +59,14 @@ import { buildUrlWithQuery, parseQueryParams } from '@/tools/api-debugger/query'
 import type { CollectionRunSummary, RunnerResponse, SendFn } from '@/tools/api-debugger/runner';
 import { formatCollectionReportText, runCollectionTree } from '@/tools/api-debugger/runner';
 import { redactText } from '@/tools/api-debugger/report';
-import { formatBytes, formatResponseBody, normalizeResponseMediaType, searchBody, searchResponseHeaders, utf8Bytes } from '@/tools/api-debugger/response';
+import {
+  formatBytes,
+  formatResponseBody,
+  normalizeResponseMediaType,
+  searchBody,
+  searchResponseHeaders,
+  utf8Bytes,
+} from '@/tools/api-debugger/response';
 import { runScriptIsolated } from '@/tools/api-debugger/script-sandbox';
 import * as environmentEngine from '@/tools/api-debugger/environments';
 import { exportCollectionTree, importCollectionTree } from '@/tools/api-debugger/collection';
