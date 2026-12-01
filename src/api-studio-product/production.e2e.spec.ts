@@ -144,3 +144,130 @@ test('scripts and assertions guide explains runnable examples and the supported 
     await page.screenshot({ path: testInfo.outputPath(`guide-03-scripts-${viewport.name}.png`), fullPage: true });
   }
 });
+
+test('production first request resolves local readiness and sends one explicit GET', async ({ page }, testInfo) => {
+  test.setTimeout(90_000);
+  const origin = new URL(String(testInfo.project.use.baseURL || 'https://apistudio.digdevbox.com')).origin;
+  const relayCalls: Array<{ browserMethod: string; method: string; url: string }> = [];
+
+  page.on('request', (request) => {
+    if (new URL(request.url()).pathname !== '/api/apiproxy') {
+      return;
+    }
+
+    const payload = request.postDataJSON() as { method?: string; url?: string };
+    relayCalls.push({
+      browserMethod: request.method(),
+      method: String(payload.method ?? ''),
+      url: String(payload.url ?? ''),
+    });
+  });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/app/');
+  await expect(page.getByText('No requests yet')).toBeVisible();
+  expect(relayCalls).toEqual([]);
+
+  await page.getByTestId('create-first-request').click();
+  await expect(page.getByTestId('tree-row')).toHaveCount(1);
+  const editorUrl = page.getByTestId('editor-url');
+  await editorUrl.fill('{{baseUrl}}/');
+  await editorUrl.press('Tab');
+
+  const requestRow = page.getByTestId('tree-row').first();
+  await expect(requestRow.getByTestId('readiness-badge')).toHaveText('Needs attention');
+  await expect(requestRow).toHaveAttribute('aria-label', /Missing variables: baseUrl/);
+  expect(relayCalls).toEqual([]);
+
+  // Resolve the missing variable through the visible environment manager.
+  // This remains browser-local until the user explicitly chooses Send.
+  await page.getByTestId('manage-environments').click();
+  await expect(page.getByTestId('environment-management')).toBeVisible();
+  await page.getByTestId('new-environment-name').fill('Live smoke');
+  await page.getByTestId('create-environment').click();
+  await expect(page.getByTestId('env-select')).toContainText('Live smoke');
+  await page.getByTestId('scope-environment').click();
+  await page.getByTestId('new-var-name').fill('baseUrl');
+  await page.getByTestId('new-var-value').fill('https://example.com');
+  await page.getByTestId('add-variable').click();
+  await expect(page.locator('[data-test-id="var-row"][data-var-name="baseUrl"]')).toBeVisible();
+  await expect(requestRow.getByTestId('readiness-badge')).toHaveCount(0);
+  expect(relayCalls).toEqual([]);
+  await page.getByTestId('close-env-manager').click();
+
+  const send = page.getByTestId('send-request');
+  await expect(send).toBeEnabled();
+  await send.click();
+
+  await page.waitForFunction(
+    () => Boolean(
+      document.querySelector('[data-test-id="single-response"]')
+      || document.querySelector('[data-test-id="single-send-error"]'),
+    ),
+    null,
+    { timeout: 45_000 },
+  );
+
+  let outcome: 'upstream-200' | 'ssrf-denied';
+  let observedStatus: number;
+  if (await page.getByTestId('single-response').count()) {
+    const response = page.getByTestId('single-response');
+    await expect(response).toContainText('200 OK');
+    await expect(response).toContainText(/\d+(?:\.\d+)?\s*ms/i);
+    await expect(page.getByTestId('single-response-body')).toContainText('Example Domain');
+    outcome = 'upstream-200';
+    observedStatus = 200;
+  }
+  else {
+    // If the live SSRF policy rejects the public target, preserve the refusal
+    // and verify that the UI exposes the actual Relay reason without retrying.
+    await expect(page.getByTestId('single-error-origin')).toHaveText('API relay · HTTP 403 Forbidden');
+    await expect(page.getByTestId('single-send-error')).not.toBeEmpty();
+    outcome = 'ssrf-denied';
+    observedStatus = 403;
+  }
+
+  // Allow a short observation window so an accidental automatic replay is caught.
+  await page.waitForTimeout(1_000);
+  expect(relayCalls).toEqual([{
+    browserMethod: 'POST',
+    method: 'GET',
+    url: 'https://example.com/',
+  }]);
+
+  const mobileGeometry = await page.evaluate(() => ({
+    viewportWidth: document.documentElement.clientWidth,
+    documentWidth: document.documentElement.scrollWidth,
+  }));
+  expect(mobileGeometry.documentWidth).toBeLessThanOrEqual(mobileGeometry.viewportWidth);
+  await page.screenshot({
+    path: testInfo.outputPath('production-first-request-mobile-390.png'),
+    fullPage: true,
+  });
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const desktopGeometry = await page.evaluate(() => ({
+    viewportWidth: document.documentElement.clientWidth,
+    documentWidth: document.documentElement.scrollWidth,
+  }));
+  expect(desktopGeometry.documentWidth).toBeLessThanOrEqual(desktopGeometry.viewportWidth);
+  await page.screenshot({
+    path: testInfo.outputPath('production-first-request-desktop-1440.png'),
+    fullPage: true,
+  });
+
+  await testInfo.attach('production-first-request-result', {
+    body: JSON.stringify({
+      event: 'api-studio-production-first-request',
+      host: origin,
+      target: 'https://example.com/',
+      method: 'GET',
+      outcome,
+      status: observedStatus,
+      relayCalls: relayCalls.length,
+      automaticRetry: false,
+      secretsUsed: false,
+    }, null, 2),
+    contentType: 'application/json',
+  });
+});
