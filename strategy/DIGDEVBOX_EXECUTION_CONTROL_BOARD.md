@@ -8,7 +8,7 @@
 - Exact PR-head CI #46655041002 and Verify #46655040928 succeeded; 22 Main spec files / 193 browser tests, API Studio independent-site browser acceptance and both Pages Previews succeeded.
 - Merge-SHA CI #46658546527 and Verify #46658546492 succeeded; exact-tree classifier safely reused the successful PR results and skipped duplicate heavy jobs.
 - API Studio Production smoke #46658592971 succeeded.
-- Main post-deploy smoke #46658592716 and nine-site technical crawl #46658592713 were running at snapshot time; do not treat them as completed.
+- Main post-deploy smoke #46658592716 and nine-site technical crawl #46658592713 both completed SUCCESS; CoderKit and API Studio Pages checks also succeeded.
 
 ## CI finding and corrective architecture
 
