@@ -2300,22 +2300,49 @@ export const GUIDES: Record<string, ToolGuide> = {
   },
 
   '/unit-converter': {
-    intro: 'Converts across 11 categories of units, including traditional Chinese units such as jin, liang, mu, chi and li.',
-    steps: ['Pick a category', 'Enter the value and pick the source unit from the dropdown', 'Copy the converted result — every unit in the category is listed at once'],
-    notes: [
-      'Time is calculated as 30 days per month and 365 days per year',
-      'Data storage uses powers of 1024 (KB = 1024 bytes)',
-      'Temperature uses conversion formulas rather than a shared coefficient',
+    intro: 'Convert values across fourteen measurement categories, from length and mass to force, energy, density and temperature. Data storage keeps SI decimal units (kB, MB, GB) separate from IEC binary units (KiB, MiB, GiB).',
+    steps: [
+      'Choose a measurement category.',
+      'Enter the value you want to convert.',
+      'Choose the source unit. The source unit is marked in the results so you can distinguish the input from converted values.',
+      'Read equivalent values for every supported unit in the category.',
+      'Use the copy control to copy the complete conversion summary with symbols and unit names.',
     ],
-    example: { label: 'Fill in a sample amount to convert', text: '100' },
-    about: 'Convert across 11 unit categories — length, area, volume, weight, speed, time, data storage, power, pressure, angle and temperature — with one interface. The everyday answer to "how many GB is 4.7 GiB", "mph to km/h" and whether that 100 kB JSON is actually big.',
+    notes: [
+      'The data-storage reference is the byte (B): 1 B = 8 bit. SI prefixes are decimal (1 kB = 1,000 B; 1 MB = 1,000,000 B); IEC prefixes are binary (1 KiB = 1,024 B; 1 MiB = 1,048,576 B).',
+      'Mass and force are different physical quantities. Kilograms and pounds in the Mass category measure mass; newtons, kilogram-force and pound-force in the Force category measure force. Weight is a gravitational force, not another name for mass.',
+      'Temperature uses affine formulas with offsets, not a shared multiplication factor. For example, 0 °C = 32 °F = 273.15 K.',
+      'Time uses fixed durations for clarity: one month is 30 days and one year is 365 days. It does not model calendar months or leap years.',
+      'Mach is an approximate speed ratio using 340.29 m/s as the reference speed of sound. Actual sound speed changes with temperature and the medium.',
+      'Traditional Chinese units use the modern mainland definitions represented in this tool: 1 市斤 = 500 g, 1 市两 = 50 g, 1 市亩 ≈ 666.6667 m².',
+    ],
+    example: { label: 'Fill in a sample value', text: '100' },
+    about: 'A unit converter is useful only when the symbol and its definition agree. This tool uses one reference unit for each linear category and converts through that reference, while temperature is handled separately because its scales include offsets. The categories distinguish mass from force and state the fixed time conventions so each result has a defined meaning. Digital storage is especially easy to misread: storage vendors use decimal SI units, while some operating systems display binary IEC units. Both systems are labelled explicitly rather than treating MB and MiB as interchangeable.',
+    articleOnlySections: [
+      {
+        title: 'SI decimal and IEC binary storage units',
+        text: 'The byte (B) is the reference unit. SI prefixes are powers of 1,000: 1 kB = 1,000 B, 1 MB = 1,000,000 B and 1 GB = 1,000,000,000 B. IEC prefixes are powers of 1,024: 1 KiB = 1,024 B, 1 MiB = 1,048,576 B and 1 GiB = 1,073,741,824 B. The symbols are not interchangeable. For example, 1 MiB is 1.048576 MB, while 1 MB is about 0.953674 MiB.',
+      },
+      {
+        title: 'Mass, force and weight are not synonyms',
+        text: 'Mass is measured here in kilograms, grams, pounds and related mass units. Force is measured in newtons and units such as kilogram-force (kgf) or pound-force (lbf). Weight is the gravitational force acting on a mass, so its value depends on the local gravitational field. Do not convert kilograms directly to newtons as if they represented the same physical dimension.',
+      },
+      {
+        title: 'Why temperature needs a different formula',
+        text: 'Celsius, Fahrenheit and Kelvin scales differ by both scale and offset. Converting through Celsius uses °F = (°C × 9/5) + 32 and K = °C + 273.15. This is an affine conversion, not a simple factor ratio. Treating temperature like length or mass would therefore produce incorrect results.',
+      },
+      {
+        title: 'Understand approximation and fixed conventions',
+        text: 'A calendar month has a variable number of days, so this converter deliberately uses 30 days per month and 365 days per year. The Mach factor uses an approximate reference sound speed of 340.29 m/s; actual sound speed depends on temperature and the medium. Some derived factors are rounded to a practical number of significant digits. Display precision does not imply that every physical measurement is exact.',
+      },
+    ],
     faqs: [
-      { q: 'What is the difference between kB and KiB?', a: 'kB is decimal (1 kB = 1000 B); KiB is binary (1 KiB = 1024 B). Storage vendors use decimal, operating systems often report binary, and the gap grows with size — hence "missing" disk space.' },
-      { q: 'How precise are the conversions?', a: 'Factors use standard definitions (inch = 25.4 mm exactly, mile = 1.609344 km). For derived categories like speed, the calculation composes exact factors, so precision is limited by your input, not the table.' },
-      { q: 'Why is temperature in its own category?', a: 'Because temperature conversion is not multiplication by a factor — it needs offsets (0 °C = 273.15 K). Treating it like a scaled unit is a classic bug, so it gets dedicated handling.' },
+      { q: 'What is the difference between MB and MiB?', a: 'MB is decimal: 1 MB = 1,000,000 B. MiB is binary: 1 MiB = 1,048,576 B. The converter keeps the symbols and factors separate.' },
+      { q: 'Is a kilogram the same kind of unit as a newton?', a: 'No. A kilogram measures mass; a newton measures force. Weight is a force caused by gravity, so it depends on gravitational acceleration. Use the Mass and Force categories separately.' },
+      { q: 'Why does one month equal 30 days here?', a: 'A calendar month can have 28 to 31 days. The converter uses a fixed 30-day month and a 365-day year to make the assumptions explicit and repeatable.' },
+      { q: 'Are all conversion factors exact?', a: 'Some definitions are exact by convention, while derived or customary factors may be rounded. The displayed twelve-significant-digit limit is a presentation choice rather than a measurement-accuracy guarantee.' },
     ],
   },
-
   '/ascii-table': {
     intro: 'A reference for the standard ASCII table (0–127), listing the character alongside its decimal, hexadecimal, octal and binary forms, with a short description.',
     steps: ['Type a character (e.g. A) or a code value (e.g. 65, 0x41) in the search box', 'The list filters live', 'Compare against the bases listed for each row'],
