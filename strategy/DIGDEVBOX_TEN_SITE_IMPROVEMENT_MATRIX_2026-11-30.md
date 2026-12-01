@@ -1,3 +1,34 @@
+# CURRENT TEN-PRODUCT IMPROVEMENT MATRIX — 2026-12-01 (after API Studio Runner PR #380)
+
+**Current Main:** e89d5613f6d6c522f947f0c177d6ce223225b366. Nine core sites plus independent API Studio = ten product experiences. This block supersedes earlier snapshots below.
+
+| Product | Tier / boundary | Current state and next action |
+|---|---|---|
+| Main CoderKit / DigDevBox | Active core | Homepage task-first structure and five task groups are shipped. Next: JSON Workspace tree search/navigation, copy JSONPath/value, expand/collapse and keyboard/ARIA. Keep JSON local. |
+| API Studio | Independent flagship | PR #380 merged; Runner result-to-request navigation, nested expansion, historical unavailable state, rename consistency, guides and tests shipped. Merge-SHA production smoke passed. Next: redacted error-origin diagnostics, explicit retry only and result filters. |
+| DigImg | Tier A, owner-gated | Continue user-facing quality improvements after persistent Windows Runner security audit A-D. ZIP/export failure-safe work must not bypass the owner gate. |
+| StreamPlay | Selective | Reconcile large HLS/DASH workbench PR #1 with current Main; then address concrete manifest parsing and mobile consent issues. |
+| IP Locator | Selective | Improve lookup usability and 44px mobile consent targets without changing lookup privacy/network boundaries. |
+| Forge Notes | Editorial support | Review content/build failures on #36/#37 before merge. Keep homepage promise concrete and articles useful, dated and readable. |
+| Fangdai / Mortgage Calc | MAINTAIN ONLY | Narrow accessible main/form and CSP maintenance; preserve mortgage assumptions and calculator correctness. |
+| ImageForge / Draw | HOLD | Diagnose /index.js and service-worker cache integrity only; avoid broad feature/redesign work until reliability evidence is closed. |
+| DigTTSReader | HOLD | Reconcile drag/drop and overhaul PRs against current Main and token/privacy gates before further feature work. |
+| Geek Typing | FROZEN | No new cosmetic or feature work. |
+
+## Shared content and visual standard
+
+- Ten sites must not share one generic visual skin. Preserve their distinct audience, color language, typography, density and page composition.
+- Homepage: distinct first fold, clear promise, strong primary action and useful product proof.
+- Tool: clear task, accepted input, output, options, limitations, error recovery and worked example.
+- Guides: concise instructions, exact terminology, reproducible commands/output, no keyword filler.
+- New functionality must fit the site's own visual system and mobile information architecture.
+- GSC / GA4 / AdSense remain monitor-only until samples support decisions.
+
+Sequence: API Studio Runner follow-up → Main JSON Workspace → Forge Notes content gate → selective StreamPlay/IP Locator → DigImg after owner audit. Preserve HOLD / MAINTAIN ONLY / FROZEN boundaries.
+
+Full backlog: [Issue #325](https://github.com/yqh-core/dev-tools/issues/325).
+
+---
 # CURRENT TEN-PRODUCT IMPROVEMENT PRIORITIES — 2026-12-01
 
 Nine core sites plus independent API Studio = ten product experiences. Share research, content, accessibility and release methods, but preserve each site's own audience, palette, typography, density and art direction.

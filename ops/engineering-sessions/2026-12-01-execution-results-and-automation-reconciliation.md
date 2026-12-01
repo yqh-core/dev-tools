@@ -1,3 +1,36 @@
+## Latest continuation — 2026-12-01 after API Studio Runner PR #380 Production acceptance
+
+**Current Main:** e89d5613f6d6c522f947f0c177d6ce223225b366.
+
+### API Studio Runner feature shipped
+
+- PR #380 merged at e89d5613f6d6c522f947f0c177d6ce223225b366 from exact tested head 458198bac8a159957afe889da92dc6284493f345.
+- Exact-head CI #46611721283, Verify #46611721230 and both CoderKit/API Studio Pages Preview checks SUCCESS.
+- Main merge CI #46613674516 and Verify #46613674460 SUCCESS via the exact-tree reuse path; classifier logs prove the Main tree matched the tested PR head and both required exact-head checks passed.
+- Shipped result-to-request navigation for PASS/FAIL/NOT SENT, ancestor expansion, keyboard focus/selection, no extra Relay calls, retained historical result after deletion, and rename-draft consistency fix. Guides, tests and methodology changed with the code.
+- API Studio exact merge-SHA production smoke #46613720311 SUCCESS. Main post-deploy smoke #46613720271 SUCCESS, including homepage visual check. Main CoderKit Pages deployment SUCCESS.
+- SEO production crawl #46613720436 passed exact deployment wait but was still crawling Main at this record. Do not state the crawl is complete until its final gate succeeds.
+
+### Efficiency lesson
+
+Seven feature branch heads triggered 14 CI/Verify runs, with six cancellations and five intermediate-head failures. No queue delay was evidenced. One active product-code WIP, batch implementation/tests/docs/method, push one final head, and inspect workflows at meaningful milestones. Do not poll continuously.
+
+Main CI contains 22 Chromium spec files and uses one worker/two retries. Record isolated E2E time and memory before a controlled same-runner two-worker trial. Do not change stable defaults or retry policy by guesswork.
+
+### Automation reconciliation
+
+- Exactly two enabled tasks remain unchanged.
+- Weekday Product UX QA run 81ac3d01-4118-8328-a735-03bab4bd105d covered API Studio's local/read-only readiness at 320/390/1440 with zero Relay calls; it was not a ten-site QA run.
+- API Studio Product Execution run 87c53430-1df0-8330-9bf2-bc2b93c7624c failed generically, with no chat or deliverable.
+- No weekly SEO Growth Review existed in the live inventory. No task ID, schedule, timezone, recurrence, enabled state or manual rerun was changed.
+
+### Cross-site backlog
+
+See [portfolio Issue #325](https://github.com/yqh-core/dev-tools/issues/325) for exact open PR/check reconciliation across all nine core repositories. StreamPlay #1 is stale/large and requires rebase/review; ImageForge #16 has production /index.js trace failure and remains HOLD; Forge Notes #36/#37 have green previews but failed content/build CI; Fangdai MAINTAIN ONLY; IP Locator #29 selective mobile target; DigTTSReader #23 old build failure and HOLD; DigImg #41 owner-gated on Windows Runner audit A-D; design-system #28 remains blocked by confirmed C18; Geek Typing FROZEN.
+
+No billing, runner, DNS, WAF, secrets, account or production configuration was changed.
+
+---
 # Execution results and automation reconciliation — 2026-12-01
 
 **Repository:** `yqh-core/dev-tools`  

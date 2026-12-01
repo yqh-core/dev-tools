@@ -1,3 +1,38 @@
+# API Studio latest delivery — 2026-12-01 after PR #380 Production acceptance
+
+**Current Main:** e89d5613f6d6c522f947f0c177d6ce223225b366.
+
+## PR #380 — reopen requests from Collection Runner results
+
+- Merged as e89d5613f6d6c522f947f0c177d6ce223225b366 from tested head 458198bac8a159957afe889da92dc6284493f345.
+- Exact-head CI #46611721283 and Verify #46611721230 SUCCESS; both CoderKit and API Studio Preview checks SUCCESS.
+- PASS / FAIL / NOT SENT results reopen the exact saved request, expand nested ancestors, select/focus the row and load the editor without sending, running scripts, clearing the report or creating a new request.
+- If a request has since been deleted, its historical result remains visible with an explicit unavailable state.
+- Inline rename now updates the selected editor draft so a later save cannot restore the previous request name.
+- Playwright regression checks cover nested folders, result classes, keyboard activation, deletion after run, responsive geometry, no report clearing and zero extra Relay calls. Guides and methods shipped in the same batch.
+
+## Exact merge-SHA production evidence
+
+- API Studio production smoke #46613720311: SUCCESS.
+- Main post-deploy smoke #46613720271: SUCCESS, including homepage visual checks.
+- Main CoderKit Pages production deployment check: SUCCESS. API Studio Pages deployment check was still in progress in the last check-run snapshot; confirm once without rerunning successful smoke.
+- Main technical crawl #46613720436 passed deployment wait and was still crawling Main at the time of this note. It is not a full nine-site crawl.
+
+## Competitor decisions
+
+Keep API Studio's independent navy/violet/blue/mint product language. Abacus.AI inspires task-first task→interface→progress→result→next-action storytelling; JetBrains informs workspace hierarchy/context actions; GitHub Primer informs accessible semantics/focus; Postman informs response diagnosis and runner clarity; Bruno informs value-preserving OpenAPI sync. Do not copy a competitor skin, invent usage counters or require accounts to show value.
+
+## Next bounded slice
+
+1. Allow-listed error origin: local preflight, browser/network-to-Relay, Relay HTTP refusal, unreadable Relay response, script, assertion.
+2. Distinguish upstream HTTP 4xx/5xx as a successfully sent request with response data, not a transport error.
+3. Preserve redaction; expose retryability but never auto-replay. Retry only by explicit user action.
+4. Add All / Failed / Not Sent filters only if they improve actual Runner use.
+5. Test each category, no secret/header/body leaks, no automatic retry and one Relay call per deliberate Send.
+
+Do not change owner-gated account, cost, network or SSRF policy under #221.
+
+---
 # 2026-12-01 — PR #369 merged: isolated CSP Preview evidence and permanent Production guard
 
 ## Release result
