@@ -2,34 +2,36 @@
 
 This repository contains the DigDevBox main developer-tools site (CoderKit) and the independent API Studio product build. The two production surfaces share source code but have separate Pages projects and release configurations.
 
-## Latest continuation (2026-12-01 — PR #385 response inspector hardening)
+## Latest continuation (2026-12-01 — API Studio shipped; Unit Converter next)
 
-- **Current Main:** `eb673909814e08dda0014459082ce3190189b334`.
-- **PR #384 merged and production gates green:** merge-SHA CI #46658546527, Verify #46658546492, API Studio Production smoke #46658592971, Main post-deploy smoke #46658592716 and nine-site technical crawl #46658592713 all SUCCESS.
-- **API Studio PR #385 remains OPEN and is not Production:** previous head `f366a4cd64845a74a5f94f01b003d82b60f35087`. Independent-site Verify #46663644465 passed 42 browser tests; both Page Previews passed. Main CI #46663643889 failed 1 of 193 selected tests: the existing Main-hosted API Studio assertion test still searched in Body instead of opening Tests; 192 passed and diagnostic artifacts uploaded.
-- **Latest Product Execution automation:** run `34aa1ebb-ace0-8327-8207-1fa04e665fa2`, completed 2026-12-01 14:20:14Z with matching `latest_result.run_id`. It identified incomplete keyboard ARIA tab navigation, overly broad +json detection and the outdated Main-hosted assertion journey.
-- **PR #385 scope:** product-only. Restore CI/Verify workflow files and workflow contract tests to exact PR #384 Main content. Keep PR #384 as current workflow architecture; evaluate alternatives after this product release.
-- **API Studio final batch:** Body / Headers / Tests use WAI-ARIA tabs, active-only tab stop, Left/Right wrap and Home/End automatic activation; only application/json and application/*+json are formatted; raw text for text media suffixes, malformed or missing MIME; mixed single-request PASS/FAIL test; Main and independent-site E2E both navigate to Tests. Response remains text-only, redacted and makes no additional Relay requests when switching sections.
-- **Next Main tool batch:** Unit Converter 14-vs-11 category copy, hardcoded English in Chinese controls, SI vs IEC data-size notation, worked guide and Playwright. See Issue #325.
-- **Homepage:** five task groups and full /tools directory already exist. Audit current destination quality; do not add duplicate Featured/Popular blocks.
-- **Automations:** Weekday UX QA last matching run `81ac3d01-4118-8328-a735-03bab4bd105d` completed focused Collection readiness QA; Production explicit-Send journey remains UNKNOWN. Product Execution `34aa...` completed with the findings above. IDs, schedules, timezones and enabled states unchanged. No Weekly SEO Growth Review exists.
-- **Analytics:** low-sample GSC/GA4/AdSense remains monitor-only. Technical crawl is a release regression gate.
+- **Current Main:** 2853fadc4793f49cdac4f3ff2c3cdffceb45ddad.
+- **API Studio PR #385 is merged and Production-accepted.** Final tested head: 13cbc5674f0379e1a15115c6dbccf0bd5dfe35ac. Main merge-SHA CI #46672789988 and Verify #46672790093 reused exact-head checks and skipped duplicate heavy jobs. API Studio Production smoke #46672857734 passed 6/6; Main post-deploy smoke #46672857707 and nine-site technical crawl / quality gate #46672857754 passed.
+- **Current product WIP:** Unit Converter PR #388, head 6637416924af2f61c8fdd20f87cd6605a88e0022, based on Main above. CI #46681835241 passed. Verify #46681835943 was still running Main browser regression at the last inspection; CoderKit Preview had succeeded. Do not infer terminal Verify, merge or Production acceptance.
+- **Unit Converter scope:** all 14 categories and unit names localized in EN/ZH; Mass distinct from Force; SI decimal and IEC binary storage units correctly labeled; Chinese customary units preserved; temperature remains affine; inputs/results localized; concise bilingual worked guide and responsive browser acceptance. See PR #388 and Issue #387.
+- **Current Actions ownership:** CI supplies Lint, Relay/DO checks, unit tests and typecheck. Verify remains the Cloudflare-compatible Main build and browser-regression owner, then builds/tests independent API Studio. Docs-only classification and exact-tree reuse avoid duplicate heavy work when proven. Main and API Studio browser suites currently run sequentially inside Verify.
+- **CI diagnosis:** PR #383 measured 465s CI + 177s Verify = 642 runner-seconds; PR #384 first layout 119s + 608s = 727; PR #385 terminal release 114s + 578s = 692. These are single-run observations, not a statistical benchmark. Historical sampling did not show strong queue-delay evidence; intermediate PR heads and serial product E2E are clearer inefficiencies. Issue #386 is the separate post-#388 benchmark.
+- **API Studio status:** independent flagship at https://apistudio.digdevbox.com. Response Body / Headers / Tests, accessible keyboard tabs, conservative application JSON formatting, searchable headers/body and no-extra-Relay local navigation have shipped. Postman, Bruno, JetBrains, GitHub Primer and Abacus.AI remain reference points, not a feature-parity checklist.
+- **Main homepage:** preserve API, JSON, JWT, Conversion and Network groups plus the full /tools directory. API Studio is the full API workspace flagship; Main API Debugger is the quick one-request path. Audit existing category destinations before adding one curated Featured tools surface; no duplicate Popular grids or fabricated metrics.
+- **Portfolio:** ten product experiences = nine core sites plus independent API Studio. Keep each site's own visual identity. DigImg remains owner-gated on Windows Runner security audit A–D; StreamPlay/IP Locator selective; Forge Notes editorial; Fangdai MAINTAIN ONLY; ImageForge/Draw and DigTTSReader HOLD; Geek Typing FROZEN.
+- **Analytics:** low-sample GSC/GA4/AdSense is monitor-only. Technical crawl remains a release regression gate.
+- **Automations:** Product Execution run 34aa1ebb-ace0-8327-8207-1fa04e665fa2 completed with matching result ID. Weekday UX QA run 81ac3d01-4118-8328-a735-03bab4bd105d completed with matching result ID and covered Collection-readiness QA only, not all ten sites. Two schedules remain enabled and unchanged; no Weekly SEO Growth Review exists.
 
 ## Read in this order
 
-1. [Execution Control Board](strategy/DIGDEVBOX_EXECUTION_CONTROL_BOARD.md) — current priorities, releases and blockers.
-2. [Ten-product improvement matrix](strategy/DIGDEVBOX_TEN_SITE_IMPROVEMENT_MATRIX_2026-11-30.md) — tiers, product states and next actions.
-3. [Engineering efficiency method](strategy/DIGDEVBOX_ENGINEERING_EXECUTION_EFFICIENCY_METHOD.md) — batch development, final-head validation and measurable CI experiments (v1.5).
-4. [Product UX and content method](strategy/DIGDEVBOX_PRODUCT_UX_CONTENT_METHOD.md) — ten-site homepage, tool, guide and content standard (v1.18).
-5. [API Studio competitor UX review](strategy/API_STUDIO_COMPETITOR_UX_REVIEW_2026-12-01.md) — Abacus.AI, JetBrains, GitHub Primer, Postman and Bruno decisions.
-6. [API Studio product README](product-api-studio/README.md) — routes, local-first model, build and acceptance.
-7. [Current API Studio / CI batch](ops/engineering-sessions/2026-12-01-api-studio-response-inspector-and-ci-batch.md) — PR #384 timing correction, response inspector scope and scheduled-task reconciliation.
-8. [Latest API Studio delivery record](ops/engineering-sessions/2026-12-01-postdeploy-identity-and-api-studio-p2.md) — Runner navigation, production state and prior slice.
-9. [Latest CI and delivery audit](ops/engineering-sessions/2026-12-01-github-actions-efficiency-audit.md) — run evidence, Main check reuse and E2E profiling.
-10. [Execution results and automation reconciliation](ops/engineering-sessions/2026-12-01-execution-results-and-automation-reconciliation.md) — exact delivery, automations and portfolio backlog.
-11. [API Studio production evidence](ops/engineering-sessions/2026-11-29-api-studio-production-evidence.md) — measured host behavior and limitations.
-12. [Relay shared-rate-limit security notes](docs/security/API_RELAY_SHARED_RATE_LIMITER.md) — deployment state and owner-gated rollout.
-13. [API Studio naming-risk record](ops/engineering-sessions/2026-11-29-api-studio-trademark-risk.md) — naming/prior-use/CNIPA questions.
+1. [Execution Control Board](strategy/DIGDEVBOX_EXECUTION_CONTROL_BOARD.md) — current Main, active PR and blockers.
+2. [Ten-product improvement matrix](strategy/DIGDEVBOX_TEN_SITE_IMPROVEMENT_MATRIX_2026-11-30.md) — tiers, distinct visual systems and next actions.
+3. [Engineering efficiency method](strategy/DIGDEVBOX_ENGINEERING_EXECUTION_EFFICIENCY_METHOD.md) — batch delivery, layered validation and benchmark rules (v1.7).
+4. [Product UX and content method](strategy/DIGDEVBOX_PRODUCT_UX_CONTENT_METHOD.md) — ten-site homepage/tool/guide standard (v1.19).
+5. [API Studio competitor UX review](strategy/API_STUDIO_COMPETITOR_UX_REVIEW_2026-12-01.md) — Abacus.AI, JetBrains, Primer, Postman and Bruno.
+6. [Long-term execution roadmap](strategy/DIGDEVBOX_LONG_TERM_EXECUTION_ROADMAP_2026-11-30.md) — ordered post-#388 program.
+7. [CI architecture benchmark Issue #386](https://github.com/yqh-core/dev-tools/issues/386) — separate evidence-led workflow experiment.
+8. [Unit Converter PR #388](https://github.com/yqh-core/dev-tools/pull/388) and [Issue #387](https://github.com/yqh-core/dev-tools/issues/387) — current product WIP.
+9. [API Studio roadmap Issue #303](https://github.com/yqh-core/dev-tools/issues/303) — follow-on product backlog.
+10. [Current delivery and efficiency session](ops/engineering-sessions/2026-12-01-batch-delivery-ci-api-studio-and-ten-site-handoff.md) — exact run IDs, methods and next sequence.
+11. [Latest CI audit](ops/engineering-sessions/2026-12-01-github-actions-efficiency-audit.md) — trigger, cancellation, duration and cache evidence.
+12. [API Studio product README](product-api-studio/README.md) — production routes, local-first model and release gates.
+13. [Relay security gate](docs/security/API_RELAY_SHARED_RATE_LIMITER.md) and [Issue #221](https://github.com/yqh-core/dev-tools/issues/221) — owner-only production evidence.
+
 ## Source-of-truth rules
 
 - Owner-confirmed product and hostname decisions are recorded at [Issue #212](https://github.com/yqh-core/dev-tools/issues/212). Its latest top-level decision supersedes contradictory historical text below it.

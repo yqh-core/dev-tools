@@ -1,3 +1,28 @@
+## Release outcome and next focus — 2026-12-01
+
+API Studio response-inspector PR #385 is merged at Main 2853fadc4793f49cdac4f3ff2c3cdffceb45ddad from exact tested head 13cbc5674f0379e1a15115c6dbccf0bd5dfe35ac. Production smoke #46672857734 passed 6/6; Main post-deploy smoke #46672857707 and nine-site technical crawl / quality gate #46672857754 succeeded.
+
+Shipped response behavior includes Body / Headers / Tests, WAI-ARIA tabs with roving focus and arrow/Home/End navigation, strict application/json and application/*+json formatting, raw escaped text for text +json / legacy text/json / missing MIME / malformed JSON, searchable key/value headers, per-assertion PASS/FAIL and no extra Relay request when switching sections. This is release acceptance, not a claim of full competitor parity or a complete user study.
+
+Continue translating competitor patterns into product-specific improvements:
+- **Abacus.AI Bot:** task-led entry, concrete examples and visible progress/result; retain Send / Organize / Test entry and illustrative-data disclosure. No fake counters.
+- **JetBrains:** distinguish collection navigation, request editing and response/Runner output; contextual actions and keyboard paths should be discoverable. Avoid desktop docking complexity on mobile.
+- **GitHub Primer:** semantic hierarchy, design tokens, visible labels, focus states and clear status.
+- **Postman:** response comprehension across status, time, body, headers and test results. Its current response docs use key/value Headers and a Test Results surface with passed/total counts; adopt the information hierarchy, not every feature.
+- **Bruno:** the current v4.4.0 changelog (24 Nov 2026) highlights value-preserving OpenAPI sync and contextual actions. Preserve API Studio's non-mutating refresh preview and explicit conflict choices.
+- Do not chase protocol breadth, account/team parity or features without a reproduced user need.
+
+Next API Studio work should be chosen from reproducible first-use, response-comprehension, collection/environment or Runner recovery friction in Issue #303. The immediate portfolio WIP is Main Unit Converter PR #388, not a second API Studio code branch.
+
+Official references checked 2026-12-01:
+- Postman response structure: https://learning.postman.com/docs/use/send-requests/response-data/responses/
+- Bruno changelog: https://www.usebruno.com/changelog
+- GitHub Primer: https://primer.style/
+- JetBrains tool windows: https://www.jetbrains.com/help/idea/tool-windows.html
+- Abacus.AI Bot: https://bot.abacus.ai/
+
+---
+
 # API Studio competitor UX review and product direction — 2026-12-01
 
 **Product:** API Studio — by DigDevBox  
