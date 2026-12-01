@@ -370,9 +370,9 @@ test('Collection readiness stays local, aggregates collapsed folders and updates
     await expect(readinessCount('folder-users')).toHaveAttribute('title', '2 requests need attention');
     await expect(readinessCount('folder-admin')).toHaveText('1 issue');
     await expect(readinessCount('folder-admin')).toHaveAttribute('title', '1 request needs attention');
-    await expect(usersRequestRow.getByTestId('readiness-badge')).toHaveText('Fix setup');
+    await expect(usersRequestRow.getByTestId('readiness-badge')).toHaveText('Setup');
     await expect(usersRequestRow.getByTestId('readiness-badge')).toHaveAttribute('title', /Missing variables: baseUrl/);
-    await expect(adminRequestRow.getByTestId('readiness-badge')).toHaveText('Fix setup');
+    await expect(adminRequestRow.getByTestId('readiness-badge')).toHaveText('Setup');
     await expect(adminRequestRow.getByTestId('readiness-badge')).toHaveAttribute('title', /Authentication is incomplete/);
     await expect(usersRequestRow).toHaveAttribute('aria-label', /Missing variables: baseUrl/);
     await expect(adminRequestRow).toHaveAttribute('aria-label', /Authentication is incomplete/);
