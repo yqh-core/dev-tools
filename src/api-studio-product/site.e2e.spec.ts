@@ -22,6 +22,7 @@ test('product homepage explains the task and shows one primary workspace action'
   await expect(page.getByTestId('hero-task-send')).toHaveAttribute('href', '/docs/first-request/');
   await expect(page.getByTestId('hero-task-organize')).toHaveAttribute('href', '/docs/collections/');
   await expect(page.getByTestId('hero-task-test')).toHaveAttribute('href', '/docs/scripts-and-assertions/');
+  await expect(page.getByTestId('hero-task-send')).toHaveCSS('color', 'rgb(52, 64, 84)');
   await expect(page.getByText(/GUIDED PREVIEW · SAMPLE DATA/i)).toBeVisible();
   await expect(page.getByText(/not a live API call/i)).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Guides' })).toHaveAttribute('href', '/docs/');
