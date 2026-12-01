@@ -1,36 +1,33 @@
-# CURRENT EXECUTION BOARD — 2026-12-01 (after API Studio Runner PR #380 Production acceptance)
+# CURRENT EXECUTION BOARD — 2026-12-01 (after JSON Workspace PR #383 merge; CI ownership redesign active)
 
-This is the authoritative current snapshot. Older blocks below are historical unless a later dated note supersedes them.
+This is the authoritative current execution snapshot. Older blocks below are historical.
 
-- **Main:** e89d5613f6d6c522f947f0c177d6ce223225b366.
-- **PR #379 CI efficiency controls:** Main exact-tree reuse was verified in real Main runs.
-- **PR #380 API Studio Runner navigation:** merged at e89d5613f6d6c522f947f0c177d6ce223225b366. Exact-head CI #46611721283, Verify #46611721230 and both Pages Preview checks passed.
-- **Merge validation:** Main CI #46613674516 and Verify #46613674460 passed using the proven exact-tree reuse path; the expensive Main jobs were skipped, deployment and production gates remained active.
-- **Production:** API Studio smoke #46613720311 SUCCESS; Main post-deploy smoke #46613720271 SUCCESS including homepage visual. Main CoderKit Pages deployment SUCCESS. API Studio Pages deployment check was still in progress at last status snapshot, although the exact-host smoke passed.
-- **Crawl:** #46613720436 passed deployment wait and was still crawling Main at last snapshot. It is not a nine-site portfolio crawl.
+- **Main:** 00e52c5adc1ffe5884b2e5e2acce350257f1a0ad.
+- **PR #383 — JSON Workspace Tree Inspector:** merged. Exact PR-head CI/Verify and both Page Previews passed; Main merge-SHA CI #46652312013 and Verify #46652311844 passed via proven exact-tree reuse. Main post-deploy smoke #46652354942 and Main crawl #46652354732 were still running at the last status snapshot; check them once before final Production claims.
+- **Current WIP — PR #384:** CI/Verify validation ownership redesign. CI keeps fast quality checks; Verify owns Main production build + the existing Main browser regression/diagnostics, then API Studio build/E2E. No required checks/tests/artifacts are deleted. Static policy tests lock all 22 spec paths, ten artifacts, step order, required job names and manual CI build behavior.
+- **Measured baseline:** CI Main build 111s + Main Chromium suite 318s; Verify Main build 98s + API Studio build 7s + API Studio 37-test E2E 40s. These are exact-head step durations from PR #383, not a claimed post-change saving. Measure terminal-success PR #384 and following Main events before claiming improvement.
+- **API Studio:** next P1 response-inspector hierarchy and response comprehension; do not duplicate existing Collection/Environment context actions, Runner filters or OpenAPI refresh. Track in #303.
+- **Release boundaries:** Preview is not Production. Exact merge SHA, changed-product deployment and affected Production journey are separate evidence classes.
 
 ## Immediate sequence
 
-1. Record the terminal Main-only crawl result and confirm the API Studio Pages production check at one later milestone; do not repeatedly poll.
-2. API Studio: next Runner error-origin taxonomy, redacted diagnostics, manual retry only, then result filters.
-3. Main: JSON Workspace tree search/navigation, path/value copy, expand/collapse, keyboard/ARIA.
-4. Forge Notes: resolve old content/build-gate failures on #36/#37 before merging; keep editorial support scope.
-5. StreamPlay/IP Locator: selective, evidence-backed fixes only; revalidate old PRs against current Main.
-6. DigImg: wait for owner-side Windows Runner audit A-D; do not dispatch around the gate.
+1. Finish PR #384 exact-head CI/Verify + CoderKit/API Studio Previews; correct only demonstrated failures, then merge on the exact green head.
+2. Verify PR #384 merge-SHA checks and observe the CI/Verify workflow split at one measured milestone.
+3. Complete Main post-deploy smoke/crawl for PR #383 merge SHA 00e52c5; treat the API Studio smoke as correctly skipped because no API Studio deployable files changed.
+4. Start the API Studio response-inspector slice from #303 after PR #384 is settled.
+5. Continue ten-site/product UX improvements by current matrix tier. Keep low-sample GSC/GA4/AdSense monitor-only and preserve every HOLD / MAINTAIN ONLY / FROZEN / owner-gated boundary.
 
 ## Operating rules
 
-- One active product-code WIP. Batch implementation, tests, guide and method into a coherent vertical slice.
-- Local lint/unit/typecheck/build/focused browser tests during editing; one final PR head; one CI/Verify pair; exact merge SHA acceptance.
-- New PR heads may cancel stale PR checks; Main runs must not cancel one another.
-- Reuse Main checks only when exact merged PR, exact tree and successful exact-head required checks are proven.
-- No top-level path filtering that leaves required contexts Pending. Docs-only classifier remains fail-closed.
-- Do not combine CI and Verify or change Playwright workers/retries without step profiles and a controlled same-runner experiment.
-- Production smoke is scoped to changed product; full nine-site technical audit stays on schedule/manual/material portfolio events.
-- Low-sample SEO/AdSense stats remain monitor-only.
+- One active product-code/workflow WIP at a time; batch implementation, tests, product guidance, method and handoff.
+- Push one internally consistent final head. One CI/Verify pair per final head; do not push speculative changes while checks are running.
+- CI owns Lint, Relay/DO checks, unit tests and Vitest typecheck. Verify owns Cloudflare-compatible Main build, selected Main browser suite on that build output, artifacts, independent API Studio build and browser acceptance.
+- Keep required job names ci / build, docs-only classifier fail-closed, exact-tree merge reuse and per-PR cancellation. Main runs are never cancelled.
+- Do not change Playwright workers/retries, tests or security boundaries without exact-run profiling and controlled evidence.
+- Production crawls only on relevant Main releases; scheduled/manual full portfolio crawl retains all nine core sites. Low-sample analytics stay monitor-only.
 
-Portfolio tiers and full backlog reconciliation: [Issue #325](https://github.com/yqh-core/dev-tools/issues/325).
-Latest methods: [engineering efficiency](DIGDEVBOX_ENGINEERING_EXECUTION_EFFICIENCY_METHOD.md), [product UX/content](DIGDEVBOX_PRODUCT_UX_CONTENT_METHOD.md), and [API Studio competitor review](API_STUDIO_COMPETITOR_UX_REVIEW_2026-12-01.md).
+Portfolio tiers and durable backlog: [Issue #325](https://github.com/yqh-core/dev-tools/issues/325).
+Latest methods: [engineering efficiency](DIGDEVBOX_ENGINEERING_EXECUTION_EFFICIENCY_METHOD.md), [product UX/content](DIGDEVBOX_PRODUCT_UX_CONTENT_METHOD.md), [API Studio competitor review](API_STUDIO_COMPETITOR_UX_REVIEW_2026-12-01.md).
 
 ---
 # CURRENT EXECUTION BOARD — 2026-12-01 (after API Studio PR #376; efficiency PR rebased)

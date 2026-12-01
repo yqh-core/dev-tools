@@ -1,8 +1,8 @@
 name: verify
 
-# 只做质量门禁，不负责发布。
-# 发布由 Cloudflare Pages 的 Git 集成负责（push main 即自动构建上线）。
-# 两条链路职责不重叠 —— Actions 答"能不能发"，Cloudflare 答"发"。
+# 负责 Cloudflare 兼容构建与产品浏览器验收，不负责发布。
+# Main 的 dist/ 构建后立即运行选定 Chromium 回归，测试同一份产物；
+# 随后独立构建 API Studio 并运行产品站 E2E。发布仍由 Cloudflare Pages Git 集成负责。
 #
 # 这里刻意复刻 Cloudflare 侧的构建环境：node 22.16.0（v3 镜像默认值，来自 .nvmrc）
 # + pnpm 9.11.0（与 package.json 的 packageManager 一致）。
@@ -43,6 +43,8 @@ jobs:
         run: node scripts/classify-docs-only.mjs
       - name: Test safe Main merge-check reuse and crawl scoping
         run: node --test scripts/detect-main-merge-reuse.node-check.mjs scripts/seo-crawl-gate-selection.node-check.mjs
+      - name: Test CI and Verify validation ownership
+        run: node --test scripts/workflow-validation-ownership.check.mjs
       - name: Reuse only successful checks for a tree-identical merged PR
         id: reuse
         env:
@@ -90,15 +92,149 @@ jobs:
       - name: 类型检查 + 构建
         run: pnpm run build
 
+      # Focused browser checks cover pages with measurable search exposure and
+      # the key usage explanations added for those intents.
+      - name: Install Noto CJK fonts for readable multilingual screenshots
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          fc-cache -f
+          fc-match :lang=zh
+
+      - name: Install Chromium for targeted E2E
+        run: pnpm exec playwright install chromium
+
+      - name: E2E — JSON Workspace privacy, JSON Diff, percentage, numeronym, ETA, IPv6 ULA, text statistics, HTTP Headers, Slugify, Basic Auth and Safe Links
+        run: >-
+          pnpm exec playwright test
+          src/tools/json-workspace/json-workspace.e2e.spec.ts
+          src/tools/json-diff/json-diff.e2e.spec.ts
+          src/tools/percentage-calculator/percentage-calculator.e2e.spec.ts
+          src/tools/numeronym-generator/numeronym-generator.e2e.spec.ts
+          src/tools/eta-calculator/eta-calculator.e2e.spec.ts
+          src/tools/ipv6-ula-generator/ipv6-ula-generator.e2e.spec.ts
+          src/tools/text-statistics/text-statistics.e2e.spec.ts
+          src/tools/http-headers/http-headers.e2e.spec.ts
+          src/tools/http-status-codes/http-status-codes.e2e.spec.ts
+          src/tools/http-status-checker/http-status-checker.e2e.spec.ts
+          src/tools/slugify-string/slugify-string.e2e.spec.ts
+          src/tools/redirect-generator/redirect-generator.e2e.spec.ts
+          src/tools/basic-auth-generator/basic-auth-generator.e2e.spec.ts
+          src/tools/htpasswd-generator/htpasswd-generator.e2e.spec.ts
+          src/tools/regex-tester/regex-tester.e2e.spec.ts
+          src/tools/safelink-decoder/safelink-decoder.e2e.spec.ts
+          src/pages/home-task-discovery.e2e.spec.ts
+          src/pages/homepage-visual-baseline.e2e.spec.ts
+          src/components/CollapsibleToolMenu.e2e.spec.ts
+          src/tools/api-debugger/api-studio.e2e.ts
+          src/tools/jwt-parser/jwt-parser.e2e.spec.ts
+          src/analytics-consent.e2e.spec.ts
+          --project=chromium
+
+      - name: Upload consent and privacy settings responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: privacy-consent-responsive-${{ github.sha }}
+          path: test-results/**/privacy-consent-*.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload HTTP Status Codes Playwright traces and responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: http-status-codes-diagnostics-${{ github.sha }}
+          path: |
+            test-results/**/trace.zip
+            test-results/http-status-checker/http-status-codes-*.png
+          if-no-files-found: warn
+          retention-days: 3
+      - name: Upload HTTP Status Checker responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: http-tools-responsive-${{ github.sha }}
+          path: test-results/http-status-checker/
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload API Studio retry-state screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-studio-retry-state-${{ github.sha }}
+          path: |
+            e2e-artifacts/07-single-request-retry-desktop.png
+            e2e-artifacts/08-single-request-retry-mobile.png
+            e2e-artifacts/07-collection-empty-visible-desktop.png
+            e2e-artifacts/07-collection-empty-visible-mobile.png
+            e2e-artifacts/07-collection-empty-visible-mobile-360.png
+            e2e-artifacts/07-collection-empty-visible-mobile-320.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload tool-category disclosure screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tool-category-disclosures-${{ github.sha }}
+          path: test-results/**/tool-category-*.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload homepage visual baseline artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: homepage-first-fold-${{ github.sha }}
+          path: artifacts/homepage-visual/
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload JSON Workspace responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: json-workspace-responsive-${{ github.sha }}
+          path: test-results/**/json-workspace-*.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload Percentage Calculator responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: percentage-calculator-responsive-${{ github.sha }}
+          path: test-results/**/percentage-calculator-*.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload ETA Calculator responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eta-calculator-responsive-${{ github.sha }}
+          path: test-results/**/eta-calculator-*.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload JWT Parser responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jwt-parser-responsive-${{ github.sha }}
+          path: test-results/**/jwt-parser-*.png
+          if-no-files-found: warn
+          retention-days: 3
+
+
       # The independent API Studio product site is a separate build output.
       # This validates /, /app/, and task guides without changing DigDevBox Main's dist/.
       - name: 构建独立 API Studio 产品站
         env:
           API_STUDIO_SITE_URL: https://apistudio.digdevbox.com
         run: pnpm run build:api-studio
-
-      - name: 安装 Chromium（API Studio 产品站）
-        run: pnpm exec playwright install chromium
 
       - name: API Studio 独立站浏览器验收
         run: pnpm run test:e2e:api-studio

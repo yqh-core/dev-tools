@@ -1,6 +1,6 @@
 # DigDevBox engineering execution efficiency method
 
-**Version:** 1.3 · **Effective:** 2026-12-01
+**Version:** 1.4 · **Effective:** 2026-12-01
 
 The objective is completed product outcomes, not commit count, workflow count or visible activity. Preserve meaningful quality gates while removing redundant starts, stale runs, repeated polling and fragmented work.
 
@@ -46,7 +46,7 @@ A PR is a review boundary, not a reason to fragment implementation.
 | Production smoke | exact host, deployed SHA and relevant user journey | Only affected product(s) |
 | Portfolio crawl | cross-site technical regression | Existing schedule or material site release |
 
-Keep CI and Verify separate until step timings show safe duplication. Their responsibilities are different.
+Keep CI and Verify as separate required check contexts with explicit ownership. Main build + built-dist browser regression belong together in Verify; CI owns fast code-quality/Relay/unit/typecheck feedback. Do not duplicate the same Main build and browser suite across both workflows.
 
 ## 4. Trigger and concurrency policy
 
@@ -111,3 +111,27 @@ Main commit: `7f776b2bf52a0bb66af52df62414d21d106129b2`.
 - Main post-deploy smoke #46628269660 and the API Studio Production smoke #46628269753 both completed successfully. The Main crawl #46628269655 also passed its deployment wait, Main crawl and quality-gate jobs.
 - This is a direct observed Stage-B / exact-tree reuse success. It removes duplicate Main test/build work after a product PR without suppressing the merge-SHA release checks.
 - A skipped Main job is not a skipped product Production smoke, and a crawl trigger is not evidence of completion until its own terminal result is confirmed.
+
+## 11. Validation ownership consolidation — PR #384 (2026-12-01)
+
+### Measured exact-head baseline before consolidation
+
+| Workflow | Step | Elapsed |
+|---|---|---:|
+| CI #46650889038 | Main build | 111 s |
+| CI #46650889038 | Selected 193-test Main Chromium E2E | 318 s |
+| Verify #46650888995 | Main typecheck + build | 98 s |
+| Verify #46650888995 | Independent API Studio build | 7 s |
+| Verify #46650888995 | API Studio 37-test browser acceptance | 40 s |
+
+### New ownership contract
+
+- **CI:** ESLint; Relay/DO lint; Relay Worker no-deploy bundle; unit tests; `tsconfig.vitest` typecheck. A manual `workflow_dispatch` can still run a standalone Main build. PR and Main CI no longer duplicate the production build, Main Playwright suite or its screenshot uploads.
+- **Verify:** Cloudflare-compatible Main typecheck/build; Noto CJK fonts; one Chromium install; the exact existing 22 Main E2E spec paths / 193-test selected Chromium suite; all original Main screenshot/trace artifact groups; independent API Studio build and product E2E; output validation and non-blocking artifact uploads.
+- The Main browser suite runs immediately after Verify builds `dist/`, so it exercises the same production-mode artifact. The installed Chromium binary is reused for the independent API Studio suite.
+- Required job identities remain `ci` and `build`; both workflows retain the fail-closed docs-only classifier, exact-tree merge reuse and per-PR cancellation. Main validations are never cancelled. No test file, assertion, retry, worker setting, security boundary or release gate is removed.
+- A deterministic static policy test locks the E2E file list, moved artifact names, step ordering, manual-only CI build and required context identities. It runs in both PR/push classifier jobs.
+
+### Measurement rule
+
+The intended improvement is to remove duplicate Main compilation and make one runner own the Main build→regression sequence, not to claim that the end-to-end PR wait has already fallen. Measure exact CI/Verify job and step elapsed after this PR reaches terminal success; compare with the baseline and record queue wait separately. If Verify becomes the critical path, optimize only from step profiles. A manual CI-only run validates quality checks and may run the standalone Main build; a manual Verify run remains the full release-compatible build/browser gate.

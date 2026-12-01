@@ -2,21 +2,19 @@
 
 This repository contains the DigDevBox main developer-tools site (CoderKit) and the independent API Studio product build. The two production surfaces share source code but have separate Pages projects and release configurations.
 
-## Latest continuation (2026-12-01 — after API Studio PR #380 Production acceptance)
+## Latest continuation (2026-12-01 — after JSON Workspace PR #383 merge)
 
-- Main is e89d5613f6d6c522f947f0c177d6ce223225b366. PR #379's exact-tree CI/Verify reuse has been demonstrated on two Main merges.
-- API Studio Runner PR #380 is merged; exact-head CI #46611721283, Verify #46611721230 and both Pages Previews passed. Result-to-request navigation, ancestor expansion, keyboard focus, deleted-request history, rename consistency, tests and guides shipped.
-- API Studio merge-SHA Production smoke #46613720311 and Main post-deploy smoke #46613720271 passed. Main CoderKit Pages production check passed. Main technical crawl #46613720436 passed deployment wait and was still crawling Main at last check; this is not a nine-site crawl.
-- API Studio next: redacted Runner error-origin metadata, explicit manual retry only and result filters. Main next: JSON Workspace tree search/navigation, JSONPath/value copy, expand/collapse and accessible keyboard behavior.
-- CI evidence: 7 changing PR heads generated 14 CI/Verify runs, 6 stale cancellations and 5 intermediate-head failures; no queue delay was evidenced. Batch work and push one final head; don't increase concurrency by guesswork.
-- Main Chromium E2E includes 22 spec files with workers=1/retries=2. Capture step timing and memory before a controlled two-worker trial.
-- Ten experiences keep their own visual identities. GSC / GA4 / AdSense remain monitor-only at low sample size. Preserve all HOLD / MAINTAIN ONLY / FROZEN and owner-gated boundaries.
-- Two enabled automations remain unchanged. UX QA was a local/read-only API Studio readiness run, not ten-site QA; Product Execution failed generically without a deliverable.
-
-Read the execution board, ten-product matrix, engineering efficiency method v1.2, product UX/content method v1.13, API Studio competitor review and latest execution/automation reconciliation before resuming.
+- **Current Main:** 00e52c5adc1ffe5884b2e5e2acce350257f1a0ad.
+- **PR #383 shipped:** searchable, keyboard-accessible JSON Workspace Tree Inspector; exact-head CI #46650889038 and Verify #46650888995 passed, as did both Page Previews. Main merge-SHA CI #46652312013 and Verify #46652311844 passed through proven exact-tree check reuse.
+- **Main release follow-up:** Main post-deploy smoke #46652354942 and Main crawl #46652354732 were still running at last status check. API Studio smoke #46652354816 correctly skipped its production job because API Studio deployable files were unchanged. Recheck only those Main jobs before making Production claims.
+- **Current WIP — PR #384:** CI/Verify ownership redesign. The existing Main 22-spec/193-test Chromium suite and ten diagnostic artifact groups move to Verify immediately after the Main production build. CI keeps Lint, Relay/DO checks, unit and Vitest typecheck, plus a manual-only standalone Main build. Static policy test preserves every test path, artifact and required check identity.
+- **Measured baseline:** CI build 111s + Main E2E 318s; Verify Main build 98s + API Studio build 7s + API Studio 37-test E2E 40s. Compare the post-change exact-head steps before claiming a speed improvement.
+- **Next API Studio P1:** Body / Headers / Tests response-inspector hierarchy, searchable response headers, media-aware safe JSON/text formatting, accurate displayed-body size language and no extra Relay calls on tab/filter changes. Track in Issue #303.
+- **API Studio Runner #382:** exact merge-SHA Production smoke #46628269753 passed. Manual retry only; no automatic replay.
+- **Ten products:** nine core sites + independent API Studio; preserve distinct identities and current tier/owner gates. Main keeps the API/JSON/JWT/Conversion/Network task groups, API Studio flagship, API Debugger quick one-request path and complete /tools catalogue. Low-sample GSC/GA4/AdSense remains monitor-only.
+- **Automation:** exactly two enabled schedules; Weekday UX QA last completed API Studio readiness QA; Product Execution last failed generically with no deliverable. Prompts refreshed in place, IDs/recurrence/timezone America/Chicago/enabled status preserved.
 
 This repository contains the DigDevBox main developer-tools site (CoderKit) and the independent API Studio product build. The two production surfaces share source code but have separate Pages projects and release configurations.
-
 ## Read in this order
 
 1. [Execution Control Board](strategy/DIGDEVBOX_EXECUTION_CONTROL_BOARD.md) — current priorities, releases and blockers.
