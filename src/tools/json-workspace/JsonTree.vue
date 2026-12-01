@@ -25,18 +25,31 @@ const feedback = ref('');
 
 const matches = computed(() => collectJsonTreeMatches(props.value, searchQuery.value));
 const activeMatch = computed(() => matches.value[activeMatchIndex.value] ?? null);
-const matchingKeyPaths = computed(() => new Set(matches.value.filter(match => match.type === 'key').map(match => match.path)));
-const matchingValuePaths = computed(() => new Set(matches.value.filter(match => match.type === 'value').map(match => match.path)));
+const matchingKeyPaths = computed(() => new Set(matches.value
+  .filter(match => match.type === 'key')
+  .map(match => match.path)));
+const matchingValuePaths = computed(() => new Set(matches.value
+  .filter(match => match.type === 'value')
+  .map(match => match.path)));
 const defaultExpandedPaths = computed(() => initialJsonTreeExpandedPaths(props.value));
 const expandedPaths = computed(() => {
   const next = new Set<string>();
+
   if (!collapsedAll.value) {
     for (const path of defaultExpandedPaths.value) {
-      if (!collapsedByUser.value.has(path)) next.add(path);
+      if (!collapsedByUser.value.has(path)) {
+        next.add(path);
+      }
     }
   }
-  for (const path of expandedByUser.value) next.add(path);
-  for (const path of activeMatch.value?.ancestors ?? []) next.add(path);
+
+  for (const path of expandedByUser.value) {
+    next.add(path);
+  }
+  for (const path of activeMatch.value?.ancestors ?? []) {
+    next.add(path);
+  }
+
   return next;
 });
 const visibleRows = computed(() => flattenVisibleJsonTree(props.value, expandedPaths.value));
@@ -50,16 +63,27 @@ const selectedValue = computed(() => {
   }
 });
 const selectedValueText = computed(() => {
-  if (selectedValue.value === undefined) return 'undefined';
+  if (selectedValue.value === undefined) {
+    return 'undefined';
+  }
+
   const formatted = JSON.stringify(selectedValue.value, null, 2);
   return formatted === undefined ? String(selectedValue.value) : formatted;
 });
 const selectedKind = computed(() => jsonTreeKind(selectedValue.value));
 const matchCountLabel = computed(() => {
   const count = matches.value.length;
-  if (!searchQuery.value.trim()) return t('tools.json-workspace.tree.searchHelp');
-  if (count === 0) return t('tools.json-workspace.tree.noMatches');
-  if (count === 1) return t('tools.json-workspace.tree.oneMatch');
+
+  if (!searchQuery.value.trim()) {
+    return t('tools.json-workspace.tree.searchHelp');
+  }
+  if (count === 0) {
+    return t('tools.json-workspace.tree.noMatches');
+  }
+  if (count === 1) {
+    return t('tools.json-workspace.tree.oneMatch');
+  }
+
   return t('tools.json-workspace.tree.manyMatches', { count });
 });
 const matchPositionLabel = computed(() => matches.value.length
@@ -84,6 +108,7 @@ function selectPath(path: string): void {
 function togglePath(path: string): void {
   selectedPath.value = path;
   focusedPath.value = path;
+
   if (expandedPaths.value.has(path)) {
     expandedByUser.value.delete(path);
     collapsedByUser.value.add(path);
@@ -92,57 +117,88 @@ function togglePath(path: string): void {
     collapsedByUser.value.delete(path);
     expandedByUser.value.add(path);
   }
+
   focusPath(path);
 }
 
 function handleTreeKeydown(event: KeyboardEvent): void {
   const target = event.target as HTMLElement;
   const item = target.closest<HTMLElement>('[role="treeitem"][data-tree-path]');
-  if (!item) return;
+  if (!item) {
+    return;
+  }
 
   const path = item.dataset.treePath ?? '$';
   const index = visibleRows.value.findIndex(row => row.path === path);
   const row = visibleRows.value[index];
-  if (!row) return;
+  if (!row) {
+    return;
+  }
 
   if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
     event.preventDefault();
     const offset = event.key === 'ArrowDown' ? 1 : -1;
     const next = visibleRows.value[Math.max(0, Math.min(visibleRows.value.length - 1, index + offset))];
-    if (next) selectPath(next.path);
+
+    if (next) {
+      selectPath(next.path);
+    }
   }
   else if (event.key === 'Home' || event.key === 'End') {
     event.preventDefault();
     const next = event.key === 'Home' ? visibleRows.value[0] : visibleRows.value[visibleRows.value.length - 1];
-    if (next) selectPath(next.path);
+
+    if (next) {
+      selectPath(next.path);
+    }
   }
   else if (event.key === 'ArrowRight') {
     event.preventDefault();
+
     if (row.expandable && !expandedPaths.value.has(path)) {
       togglePath(path);
     }
     else {
       const child = visibleRows.value[index + 1];
-      if (row.expandable && child?.parentPath === path) selectPath(child.path);
+
+      if (row.expandable && child?.parentPath === path) {
+        selectPath(child.path);
+      }
     }
   }
   else if (event.key === 'ArrowLeft') {
     event.preventDefault();
-    if (row.expandable && expandedPaths.value.has(path)) togglePath(path);
-    else if (row.parentPath) selectPath(row.parentPath);
+
+    if (row.expandable && expandedPaths.value.has(path)) {
+      togglePath(path);
+    }
+    else if (row.parentPath) {
+      selectPath(row.parentPath);
+    }
   }
   else if (event.key === 'Enter' || event.key === ' ') {
     event.preventDefault();
-    if (row.expandable) togglePath(path);
-    else selectPath(path);
+
+    if (row.expandable) {
+      togglePath(path);
+    }
+    else {
+      selectPath(path);
+    }
   }
 }
 
 function goToMatch(offset: number): void {
-  if (!matches.value.length) return;
+  if (!matches.value.length) {
+    return;
+  }
+
   activeMatchIndex.value = (activeMatchIndex.value + offset + matches.value.length) % matches.value.length;
   const match = activeMatch.value;
-  if (match) selectPath(match.path);
+
+  if (match) {
+    selectPath(match.path);
+  }
 }
 
 async function copyText(text: string, successMessage: string): Promise<void> {
@@ -150,6 +206,7 @@ async function copyText(text: string, successMessage: string): Promise<void> {
     feedback.value = t('tools.json-workspace.tree.clipboardUnavailable');
     return;
   }
+
   try {
     await navigator.clipboard.writeText(text);
     feedback.value = t(successMessage);
@@ -188,10 +245,13 @@ function collapseAll(): void {
 
 watch(searchQuery, async () => {
   activeMatchIndex.value = 0;
+
   if (searchQuery.value.trim()) {
     feedback.value = '';
   }
+
   await nextTick();
+
   if (activeMatch.value) {
     selectedPath.value = activeMatch.value.path;
     focusedPath.value = activeMatch.value.path;

@@ -108,7 +108,6 @@ describe('inferSchema', () => {
   });
 });
 
-
 describe('JSONPath unusual object keys', () => {
   it('decodes JSON escapes in quoted bracket selectors', () => {
     const value = {

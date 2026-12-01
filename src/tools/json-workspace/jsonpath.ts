@@ -67,7 +67,7 @@ export function parsePath(path: string): Step[] {
       let key = '';
       if (q === '"') {
         try {
-          key = JSON.parse('"' + raw + '"') as string;
+          key = JSON.parse(`"${raw}"`) as string;
         }
         catch {
           throw new JsonPathError('Invalid JSON string in property selector');
