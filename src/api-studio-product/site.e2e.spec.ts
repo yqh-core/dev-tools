@@ -408,7 +408,7 @@ test('Collection readiness stays local, aggregates collapsed folders and updates
           const rowRect = row.getBoundingClientRect();
           return badgeRect.left >= rowRect.left - 1 && badgeRect.right <= rowRect.right + 1;
         }),
-        allBadgesReadable: badges.every((badge) => badge.scrollWidth <= badge.clientWidth + 1),
+        allBadgesReadable: badges.every(badge => badge.scrollWidth <= badge.clientWidth + 1),
       };
     });
     expect(geometry.document).toBeLessThanOrEqual(geometry.viewport);
