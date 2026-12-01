@@ -269,7 +269,13 @@ watch(searchQuery, async () => {
   else {
     // A deep result may be unmounted when search clears or has no matches.
     // Keep one visible treeitem as the roving keyboard entry point.
-    selectedPath.value = '
+    selectedPath.value = '$';
+    focusedPath.value = '$';
+  }
+});
+</script>
+
+<template>
   <section class="json-tree-inspector" :aria-label="t('tools.json-workspace.tree.title')">
     <h3 class="tree-inspector-title">{{ t('tools.json-workspace.tree.title') }}</h3>
     <div class="tree-inspector-toolbar">
