@@ -37,7 +37,7 @@ The previous decision is still binding, not abandoned:
 ## Current release and CI evidence
 
 - PR #384 merged at `eb673909814e08dda0014459082ce3190189b334`; exact PR CI/Verify and both Pages Previews passed. Main merge CI #46658546527 and Verify #46658546492 passed via exact-tree reuse; API Studio Production smoke #46658592971 passed.
-- Main post-deploy smoke #46658592716 and technical crawl #46658592713 were running at the recorded checkpoint.
+- Main post-deploy smoke #46658592716 and nine-site technical crawl #46658592713 completed SUCCESS; CoderKit and API Studio Pages checks also passed.
 - The initial PR #384 lane placement increased measured total runner time (642s → 727s) by serializing both products' E2E suites. The correction in the active branch moves Main build + 22-spec/193-test regression + ten artifacts to CI and keeps Verify dedicated to API Studio build + E2E. The next PR must measure this final split before calling it faster.
 
 ## Immediate product order
