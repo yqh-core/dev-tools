@@ -2533,11 +2533,19 @@ test('response inspector separates Body, Headers and Tests with safe media-type-
   await expect(headersTab).toBeFocused();
   await expect(headersTab).toHaveAttribute('aria-selected', 'true');
   await expect(bodyTab).toHaveAttribute('tabindex', '-1');
-  await page.getByTestId('response-header-search').fill('X-REQUEST-ID');
+  const headerSearch = page.getByTestId('response-header-search');
+  await headerSearch.fill('X-REQUEST-ID');
   await expect(page.getByTestId('response-header-list').getByTestId('response-header-entry')).toHaveCount(1);
   await expect(page.getByTestId('response-header-list')).toContainText('X-Request-Id');
   await expect(page.getByTestId('response-header-list')).toContainText('trace-first');
   await expect(page.getByTestId('response-header-search-count')).toContainText('1 / 3 headers');
+  await headerSearch.fill('header-that-is-not-present');
+  await expect(page.getByTestId('response-header-search-count')).toContainText('0 / 3 headers');
+  await expect(page.getByTestId('response-headers-no-match')).toBeVisible();
+  await headerSearch.clear();
+  await expect(page.getByTestId('response-header-list').getByTestId('response-header-entry')).toHaveCount(3);
+  await headersTab.focus();
+  await expect(headersTab).toBeFocused();
 
   await page.keyboard.press('ArrowRight');
   await expect(testsTab).toBeFocused();
