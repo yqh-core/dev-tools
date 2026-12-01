@@ -1,21 +1,18 @@
-# CURRENT CONTINUATION — 2026-12-01 (after PR #371)
+# CURRENT CONTINUATION — 2026-12-01 (after PR #376)
 
-This is the authoritative latest handoff. Older status blocks below remain historical evidence and must not override this checkpoint.
+This is the authoritative handoff. Older blocks below are historical evidence.
 
-- **Current Main:** `ab3ffcf04f5eeea34f0a17822e23481085354b92`.
-- **PR #371:** merged at `2026-12-01T04:20:26Z`; exact PR-head CI #46569506461 SUCCESS and Verify #46569506477 SUCCESS. It changes only `src/api-studio-product/production.e2e.spec.ts` and adds a real-host first-request production acceptance journey. It does not change runtime code or Production settings.
-- **Post-merge Production acceptance:** exact Main CI #46575029328 and Verify #46575030034 both SUCCESS. API Studio Pages deployment for exact SHA `ab3ffcf...` completed, then Production smoke #46575544883 passed 6/6; real GET `https://example.com/` returned HTTP 200 in 16 ms, Example Domain body assertion passed, exactly one Relay call/no automatic retry asserted, 390/1440 responsive checks passed (artifact #15452497993).
-- **Automation correction:** Weekday Product UX QA's current completed run is `81ac3d01-4118-8328-a735-03bab4bd105d` (API Studio Collection readiness, 320/390/1440, local-only, zero relay calls). The earlier `e7fcdae2-5814-8329-9901-01c6c9be6b2f` was Main ETA #250 and cookie overlap #257. API Studio Product Execution's latest `87c53430-1df0-8330-9bf2-bc2b93c7624c` failed generically with no deliverable.
-- **Live automation inventory:** exactly two enabled schedules. UX QA ID `6b07931b2678819186ee54e818945c69`, America/Chicago; API Studio Execution ID `6b07931a698c8191a5a948c912d627ba`, America/Chicago. No schedules/IDs/timezones changed. Weekly SEO Growth Review is absent; do not recreate.
-- **Main CORS source map:** Production crawl artifact #15403950352 confirms ACAO:* on all 260 crawled static resources (251 HTML, 5 CSS, 3 JS, 1 icon), matching Cloudflare Pages' documented static-asset default. It did not exercise `/api/apiproxy`; verify that Function separately. This does not establish private-data exposure or authorize a blanket CORS change.
-- **PR #368** merged long-term UX/method handoff; **PR #370** merged Preview-only CSP isolation and permanent Main Production header guard. Main CI #46561706843 / Verify #46561706911 passed on #370 merge SHA #2bab518. The live guard then passed in Main post-deploy smoke #46575544792: both `https://digdevbox.com` and `https://www.digdevbox.com` retained enforcing CSP and had no Report-Only header.
-- **Portfolio:** nine core sites + independent API Studio = ten product experiences. Keep their art directions separate. DigImg remains Tier A but owner-gated by Runner security A–D; StreamPlay/IP Locator selective; Forge Notes editorial; Fangdai maintain-only; ImageForge/Draw and DigTTSReader HOLD; Geek Typing FROZEN.
-- **Next sequence:** (1) bounded API Studio Collection tree status-label and version/build-identity polish from #303; (2) keep #195 Function response CORS and Transform Rule checks read-only; (3) continue Main featured tool copy/layout and the ten-product matrix. #371 first-request and #370 CSP guard are production-accepted.
+- **Current Main:** 49c81532e585d786539a0a5c37c9cff13566f471.
+- **PR #373:** merged at 05d87371fbd1f0beea35b12ad8380fd259b5bded. It delivered concise Collection readiness labels and exact Cloudflare build identity.
+- **PR #376:** merged at 49c81532e585d786539a0a5c37c9cff13566f471. Exact-head CI #46583617667 and Verify #46583617533 passed; both Cloudflare Page Preview checks passed. It updates the production E2E label assertion to Setup while preserving the full accessible diagnostic. Corrected post-merge Production smoke is still to be confirmed.
+- **PR #375:** rebased on current Main. It narrows SEO production crawl trigger to Main Verify, adds per-PR supersession cancellation, adds a fail-closed docs-only fast path and records the engineering / UX method. Exact-head checks pending.
+- **API Studio next P1:** explicit task-led homepage entry for Send / Organize / Test; theme-color metadata aligned with initial surfaces; visible, accessible Settings gear on desktop and a 44px icon-first control on narrow screens. Next priority is response comprehension / recovery.
+- **Ten-site method:** distinct art direction for all ten products. Keep Main's five task groups, API Studio independent, selected stable tools for homepage promotion, professional concise copy and reproducible tutorials.
+- **Analytics:** low-sample GSC / GA4 / AdSense remains monitor-only.
+- **Automation:** latest reconciliation records two enabled schedules and actual task scopes. UX QA run 81ac3d01 tested API Studio readiness only; Product Execution run 87c53430 failed with no deliverable. Do not recreate absent SEO automation or call bounded QA a ten-site audit.
+- **Hard gates:** API Studio Relay account/capacity/cost/multi-network remains under #221; naming/CNIPA remains UNKNOWN under #219; DigImg Runner audit A-D remains owner-gated. No account, billing, DNS, WAF, secret or runner changes through UX work.
 
-Full test IDs, automation timestamps, failed attempts, limits and source references: [2026-12-01 execution results and automation reconciliation](ops/engineering-sessions/2026-12-01-execution-results-and-automation-reconciliation.md).
-
----
-
+Read the execution board, engineering efficiency method, ten-product matrix, API Studio competitor review and latest session reconciliation.
 # CURRENT CONTINUATION — 2026-12-01 (Asia/Tokyo)
 
 This is the authoritative handoff for the current Main checkout. Older status blocks below remain historical evidence and must not override this snapshot.

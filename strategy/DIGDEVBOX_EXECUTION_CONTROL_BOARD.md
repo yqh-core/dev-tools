@@ -1,25 +1,26 @@
-# CURRENT EXECUTION BOARD — 2026-12-01 (after PR #371)
+# CURRENT EXECUTION BOARD — 2026-12-01 (after API Studio PR #376; efficiency PR rebased)
 
-This is the authoritative latest state. Historical snapshots below must not override it.
+This is the authoritative current snapshot; older entries below are historical.
 
-- **Main:** `ab3ffcf04f5eeea34f0a17822e23481085354b92`.
-- **API Studio PR #371:** merged. Exact PR-head CI #46569506461 and Verify #46569506477 passed. The sole changed file is the production Playwright spec; no runtime code changed. Exact merge-SHA Main CI #46575029328 and Verify #46575030034 passed; API Studio Pages deployment completed; Production smoke #46575544883 passed 6/6. Real GET returned HTTP 200 in 16 ms, Example Domain body assertion passed, single Relay call/no auto-retry and 390/1440 layout assertions passed.
-- **Automation state:** exactly two enabled tasks. UX QA run #81ac3d01-4118-8328-a735-03bab4bd105d completed API Studio request-readiness tests. API Studio Product Execution #87c53430-1df0-8330-9bf2-bc2b93c7624c failed generically with no deliverable. Do not attribute stale ETA #250 result #e7fcdae2... to the UX run; it is historical. No schedule or task ID changes.
-- **Main CSP/CORS:** PR #370 merged; exact merge-SHA CI #46561706843 and Verify #46561706911 passed. The new Production response-header guard passed in post-deploy smoke #46575544792 on both aliases: enforcing CSP present and Report-Only absent. Main crawl artifact #15403950352 shows `Access-Control-Allow-Origin: *` on all 260 static resources (251 HTML, 5 CSS, 3 JS, 1 icon), matching Cloudflare Pages' documented static-asset default. The crawl did not exercise `/api/apiproxy`; verify that Pages Function separately. No Cloudflare/header policy edits by assumption.
-- **Prior release facts:** #46469660419 is the earlier API Studio 5/5 host smoke for the #366 release, not the #371 first-request journey. #46469660407 is the earlier nine-core-site technical crawl, not an analytics/revenue result. #46469661014 predates the #370 response-header guard.
-- **One active workstream:** next bounded API Studio polish is the Collection tree readiness labels/accessibility and header build-version clarity. Preserve the fixed sidebar; test keyboard and 320/360/390/1440 layouts. No load tests or owner-gated account/Cloudflare/Runner actions.
+- **Main:** 49c81532e585d786539a0a5c37c9cff13566f471.
+- **API Studio #373:** merged at 05d87371fbd1f0beea35b12ad8380fd259b5bded; shipped concise Collection readiness and exact Cloudflare build identity.
+- **API Studio #376:** merged at 49c81532e585d786539a0a5c37c9cff13566f471. Exact-head CI #46583617667 and Verify #46583617533 passed; both Cloudflare Preview checks passed. It changes only the stale production E2E visible-label expectation to Setup and preserves the full accessible diagnostic. Corrected post-merge Production smoke remains to be confirmed.
+- **PR #375:** rebased on current Main and contains Main-only SEO crawl triggering, per-PR cancellation, a fail-closed docs-only job-level path, durable engineering efficiency method, API Studio competitor review and refreshed portfolio handoff. Exact-head CI / Verify pending.
+- **Efficiency baseline:** latest 100 runs sampled on 2026-12-01: 32 SEO crawl workflow_run starts; 28 PR CI (~8.5 min average); 28 PR Verify (~3.9 min average). Several crawler starts only classified then skipped substantive work.
+- **Operating rule:** batch one coherent vertical slice; local checks during editing; one final PR head; one CI + Verify pair; inspect status only at meaningful checkpoints. New PR heads cancel stale PR checks; Main release checks never cancel.
+- **Docs-only fast path:** only root AGENTS.md / START_HERE.md / DEVELOPER_HANDOFF.md, strategy Markdown and ops/engineering-sessions Markdown qualify. Mixed / renamed / unknown / source / assets / tests / workflows / lockfiles / product-guide files run full checks. Job names ci and build remain present. Required check status must be confirmed on a later docs-only PR.
+- **API Studio next P1:** clearer task-first hero, direct Send / Organize / Test shortcuts, correct theme-color metadata, and polished accessible Settings chrome. Detailed competitor findings: API_STUDIO_COMPETITOR_UX_REVIEW_2026-12-01.md.
+- **Portfolio:** ten distinct product experiences. Keep low-sample GSC / GA4 / AdSense monitor-only and preserve all HOLD / MAINTAIN ONLY / FROZEN / owner-gated boundaries.
 
-## Immediate continuation order
+## Immediate sequence
 
-1. **Completed:** exact merge-SHA CI/Verify, independent API Studio Pages deployment and production smoke for #371; actual GET returned HTTP 200 in 16 ms with body assertion and one-call/no-retry checks.
-2. **Completed:** PR #370 Production CSP header guard on `https://digdevbox.com` and `https://www.digdevbox.com`.
-3. Continue API Studio #303: make the measured Collection tree status labels fully readable with accessible full reasons; clarify `v2026.01.22-v2` as release version vs build identity. OpenAPI refresh already has unit and browser E2E coverage; do not rebuild it.
-4. Continue Main #195/#259 only after source-mapping CSP/CORS and accessibility findings; no broad policy/header change until its source/consumer evidence is documented.
-5. Continue the ten-product matrix in order, respecting DigImg owner gate and HOLD / MAINTAIN ONLY / FROZEN status.
+1. Complete exact-head CI / Verify and inspect PR #375 workflows.
+2. After merge, observe Main-only crawl trigger, PR cancellation and next docs-only required check result.
+3. Deliver the API Studio homepage / Settings code batch and then response diagnosis / recovery.
+4. Run corrected exact-SHA API Studio Production smoke after #376.
+5. Continue Main selected-tool promotion and the ten-site matrix by priority.
 
-Latest full record: [2026-12-01 execution results and automation reconciliation](../ops/engineering-sessions/2026-12-01-execution-results-and-automation-reconciliation.md).
-
----
+Latest efficiency method: DIGDEVBOX_ENGINEERING_EXECUTION_EFFICIENCY_METHOD.md.
 
 # CURRENT EXECUTION BOARD — 2026-12-01 (Asia/Tokyo)
 

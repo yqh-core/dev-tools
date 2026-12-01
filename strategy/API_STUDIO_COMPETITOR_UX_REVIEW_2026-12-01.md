@@ -1,0 +1,102 @@
+# API Studio competitor UX review and product direction — 2026-12-01
+
+**Product:** API Studio — by DigDevBox  
+**Production host:** https://apistudio.digdevbox.com  
+**Role:** independent tenth product and flagship API workspace.  
+**Research date:** 2026-12-01; official competitor material checked on this date.
+
+## Product position
+
+API Studio should be a browser-first HTTP API workbench: open quickly, create one deliberate request without an account or install, inspect the actual response, then grow into collections, environments, assertions and repeatable runs. Do not attempt to match every feature of Postman / Bruno / Hoppscotch or imply team collaboration, hosted secrets, encrypted localStorage, universal protocol coverage or full Postman compatibility.
+
+## Competitor patterns to translate
+
+### Abacus.AI Bot — task-led entry and visible progress
+
+Official reference: https://bot.abacus.ai/
+
+Observed: the first screen frames the visitor's task, offers concrete task choices and examples, and shows a real-looking sequence from work in progress to a completed output.
+
+API Studio translation: make the three first-use tasks obvious: Send a request, Organize endpoints, Test a response. Keep the existing four-step Request → Response → Assertions → Collection run walkthrough; label fixture data as illustrative and never imply a live request. Do not invent usage counters, popularity or benchmarks.
+
+### JetBrains — professional workbench composition
+
+Official UI guide: https://www.jetbrains.com/help/idea/guided-tour-around-the-user-interface.html
+Tool windows: https://www.jetbrains.com/help/idea/tool-windows.html
+
+Observed: navigation, tool windows, editor, toolbar, context actions and status are distinct; secondary windows dock / resize / hide; keyboard paths and progress remain discoverable.
+
+API Studio translation: keep Collection tree as navigation, request editor as the main work area and response / runner output as result surfaces. Improve panel hierarchy, accessible status, keyboard focus and contextual actions. Do not widen the fixed sidebar to solve clipped labels.
+
+### GitHub Primer — cohesive foundations and accessibility
+
+Official design system: https://primer.style/
+
+Observed: typography, semantic colors, spacing, responsive layout, writing, navigation, progressive disclosure and status behavior form one system.
+
+API Studio translation: keep semantic color roles, visible labels, focus states and contrast. CSS tokens and Naive UI overrides must stay aligned. Color must reinforce status, not be its only signal.
+
+### Postman — response interpretation
+
+Official API Client overview: https://www.postman.com/product/api-client/
+
+Observed: response status, time, size, formatting, search, syntax, headers, collections, environments, auth and scripts sit in one request lifecycle.
+
+API Studio translation: prioritize diagnosis—status, elapsed time, response size, headers, searchable formatted body, assertions and understandable transport / relay / upstream errors. Do not add protocol breadth only to match a feature list.
+
+### Bruno — focused workflows and OpenAPI synchronization
+
+Official changelog: https://www.usebruno.com/changelog
+
+Bruno v4.4.0 (2026-11-24) documents value-preserving OpenAPI sync, collection/folder invalid-request counts, contextual spec actions, multi-select environment actions and clearer sensitive-field handling.
+
+API Studio translation: preserve current non-mutating OpenAPI refresh preview, explicit conflict choices and full readiness diagnostics. Later candidates are contextual Collection / Environment actions and faster recovery from request setup errors. Re-read the script support matrix before any pm.* changes; masking is not encryption.
+
+## Current API Studio strengths
+
+- Independent public home, /app/ workspace and five task guides.
+- Task-led hero, sample workbench preview and interactive four-step walkthrough.
+- Collections / folders, environments, HTTP request editor, authentication, scripts and assertions, Collection Runner.
+- Postman v2.1 import/export subset and OpenAPI 3.x import / refresh preview.
+- Local-only request readiness with full accessible reasons.
+- Exact Cloudflare build SHA shown as build identity.
+- Production first-request proof on PR #371: one deliberate GET to https://example.com/ returned HTTP 200 in 16 ms via one Relay call, no automatic retry, with 390 / 1440 layout checks.
+- PR #376 synced the production test with the visible Setup badge; it merged at Main 49c8153 after exact-head CI / Verify and both Preview checks passed.
+
+## Concrete design gaps and next P1 slice
+
+1. Hero headline is memorable but does not name the HTTP API task quickly enough.
+2. First-fold visitors should jump directly to Send, Organize or Test rather than infer the next step from the walkthrough.
+3. Marketing index theme-color is light (#f8f8fc) while actual first paint is dark navy (#08111d). Workspace defaults to light but its theme-color is #101923; both should reflect the actual initial surface.
+4. Settings gear exists in WorkspaceShell.vue but CSS currently hides it. Reveal it on desktop and make it an accessible icon-first 44px control on narrow screens.
+5. Marketing CTA accent is mint while workspace primary accent is violet. Establish one semantic family: navy base, violet/lavender primary action, blue information and mint success; do not impose it on other portfolio products.
+
+## Next code batch: homepage task entry + workspace chrome
+
+- Make the hero explicit about sending HTTP API requests and understanding responses.
+- Add three visible, accessible task shortcuts linked to /docs/first-request/, /docs/collections/ and /docs/scripts-and-assertions/.
+- Preserve existing sample-data disclaimers and guided demo; do not add fake live counters.
+- Align marketing theme-color with #08111d and workspace theme-color with default light #f7f7fc.
+- Show Settings icon on desktop; on <=520px use an icon-first 44px control with an accessible name.
+- Add unit and browser assertions; inspect 320 / 390 / 1440 layouts and keyboard behavior.
+- Do not change Relay, SSRF, request execution, storage keys, analytics or Cloudflare settings.
+
+## Longer roadmap
+
+| Priority | Outcome | Acceptance |
+|---|---|---|
+| P1 | Homepage task entry + Settings chrome | 320 / 390 / 1440 screenshots, accessible links, correct theme metadata, no overflow |
+| P1 | Response diagnosis / recovery | status, headers, body, size, retry and no accidental duplicate send |
+| P2 | Collection / Environment contextual actions | keyboard/context menu, destructive confirmation, no silent data loss |
+| P2 | Runner result navigation and redacted export | per-request navigation, filtering, report output and secret protection |
+| P2 | Onboarding and task guides | reproducible examples and common failure mapping |
+| P3 | Team sync / hosted secrets / collaboration | only after backend, product and security design |
+| HOLD | GraphQL / gRPC / WebSocket / MQTT | not current differentiator; require evidence and explicit transport model |
+
+## Official sources checked
+
+- Abacus AI Bot: https://bot.abacus.ai/
+- JetBrains IntelliJ IDEA UI / tool windows: https://www.jetbrains.com/help/idea/guided-tour-around-the-user-interface.html and https://www.jetbrains.com/help/idea/tool-windows.html
+- GitHub Primer: https://primer.style/
+- Postman API Client: https://www.postman.com/product/api-client/
+- Bruno changelog: https://www.usebruno.com/changelog

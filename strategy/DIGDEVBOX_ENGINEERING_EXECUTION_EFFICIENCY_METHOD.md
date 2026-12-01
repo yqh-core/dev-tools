@@ -1,0 +1,87 @@
+# DigDevBox engineering execution efficiency method
+
+**Version:** 1.1 · **Effective:** 2026-12-01
+
+The objective is completed product outcomes, not commit count, workflow count or visible activity. Preserve meaningful quality gates while removing redundant starts, stale runs, repeated polling and fragmented work.
+
+## 1. Evidence from the 2026-12-01 audit
+
+| Workflow / event | Runs in latest 100 | Success | Failure | Average elapsed |
+|---|---:|---:|---:|---:|
+| SEO production crawl / workflow_run | 32 | 31 | 0 | ~1.1 min |
+| CI / pull_request | 28 | 21 | 7 | ~8.5 min |
+| Verify / pull_request | 28 | 22 | 6 | ~3.9 min |
+| CI / push (Main) | 3 | 3 | 0 | ~9.8 min |
+| Verify / push (Main) | 3 | 3 | 0 | ~4.3 min |
+
+Elapsed is run_started_at to updated_at, not queue time. This bounded sample is not a monthly billing total.
+
+Findings:
+- SEO crawl subscribed to every completed Verify event, then rejected non-Main sources only after a runner started. Run #46578446817 did classification and skipped deployment wait, crawl and final gate.
+- The sample contained 32 crawl starts with repeated SHA clusters; many were classifier-only.
+- CI and Verify had no PR concurrency policy, so obsolete checks could continue after newer commits arrived.
+- Markdown-only PR #375 still ran full CI (~7m44s) and Verify (~4m26s).
+- Issue #345 recorded a missing 10-second polling wait that burned 90 attempts in about 37 seconds despite a 15-minute timeout.
+
+## 2. Deliver coherent batches
+
+1. Define one complete vertical outcome: user problem, product surface, non-goals, acceptance criteria and security/privacy boundaries.
+2. Read current source, issue, execution board, handoff and last evidence once; reuse them instead of repeatedly rediscovering.
+3. Implement related code, tests and docs together. Do not create a PR / CI cycle for each tiny edit.
+4. Run local fast feedback while editing. Push one internally consistent final PR head.
+5. Keep one product-code WIP at a time. Avoid parallel branches for the same product or workflow.
+6. After the final head is pushed, let CI, Verify and relevant Preview checks finish. Do not push speculative changes while they run.
+7. If a real defect appears, gather related fixes and push one corrected head. After merge, validate exact Main SHA and only affected production surfaces.
+
+A PR is a review boundary, not a reason to fragment implementation.
+
+## 3. Validation layers
+
+| Layer | Purpose | Default cadence |
+|---|---|---|
+| Local | lint, focused unit tests, typecheck, build, targeted Playwright | Iterative during editing |
+| PR CI | code quality, tests, build and selected regression E2E | Once per final PR head |
+| PR Verify / Preview | deploy-compatible builds and product browser acceptance | Once per final PR head |
+| Main CI / Verify | exact merge-SHA checks | After merge |
+| Production smoke | exact host, deployed SHA and relevant user journey | Only affected product(s) |
+| Portfolio crawl | cross-site technical regression | Existing schedule or material site release |
+
+Keep CI and Verify separate until step timings show safe duplication. Their responsibilities are different.
+
+## 4. Trigger and concurrency policy
+
+- Production crawl / smoke must only follow successful Main Verify events, plus explicit manual or scheduled runs.
+- Product smoke runs only when that product's deployable files changed. Broad crawl does not replace the real product journey.
+- Use a concurrency group per workflow and PR number. A newer PR head cancels stale PR work; Main checks are never cancelled.
+- Do not use top-level paths-ignore or branch filters to suppress required checks; skipped workflows can leave required checks Pending.
+- Docs-only work uses a conservative, fail-closed classifier and skips expensive jobs at job level while retaining existing required job names.
+- The allowlist is only root AGENTS.md, START_HERE.md, DEVELOPER_HANDOFF.md, strategy Markdown and ops/engineering-sessions Markdown. Mixed, renamed, unknown, product-guide, docs/security, source, assets, scripts, tests, workflow, package and lockfile changes run full validation.
+- If the classifier cannot fetch the full changed-file list, it emits docs_only=false and the full pipeline runs.
+
+## 5. Waiting and retry discipline
+
+- Treat workflow completions as events. Inspect status at meaningful milestones; do not continuously poll while coding.
+- Deployment polling must target the exact named check and exact SHA, use bounded retries and the tested 10-second backoff, then confirm the live build marker.
+- Never replace a slow deployment with rapid retries. A timeout must represent real elapsed time.
+- Retry only failed jobs where possible. Do not rerun successful matrix jobs without evidence.
+- Record run IDs, head / merge / deployed SHAs, conclusions, artifacts and unknowns.
+
+## 6. Staged optimization
+
+**Stage A — trigger hygiene:** Main-only production crawl, per-PR cancellation.
+
+**Stage B — docs-only fast path:** conservative classifier, unit tests, job-level skip, required check names retained. Verify the next docs-only PR reports required contexts green / not Pending.
+
+**Stage C — step profiling:** collect p50/p95 duration, cache hit rates and duplicate package/browser install/build work before sharing artifacts or combining jobs.
+
+**Stage D — regression selection:** only adopt changed-area E2E selection after evidence and classifier tests prove it safe. Keep a full regression suite for release-critical work.
+
+## 7. References
+
+- GitHub Actions concurrency: https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency
+- workflow_run branch filters: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run
+- Skipped workflow / required-check behavior: https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/skip-workflow-runs
+- actionlint: https://github.com/rhysd/actionlint
+- nektos/act: https://github.com/nektos/act
+
+Local emulation is not proof of GitHub-hosted execution, Cloudflare deployment or Production acceptance. No quality gate is removed by this method.

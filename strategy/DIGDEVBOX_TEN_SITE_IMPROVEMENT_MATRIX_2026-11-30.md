@@ -1,25 +1,32 @@
-# CURRENT TEN-PRODUCT IMPROVEMENT PRIORITIES — 2026-12-01 (after PR #371)
+# CURRENT TEN-PRODUCT IMPROVEMENT PRIORITIES — 2026-12-01
 
-This is the authoritative latest portfolio checkpoint. It is nine core sites plus independent API Studio = ten product experiences.
+Nine core sites plus independent API Studio = ten product experiences. Share research, content, accessibility and release methods, but preserve each site's own audience, palette, typography, density and art direction.
 
-- **Main:** `ab3ffcf04f5eeea34f0a17822e23481085354b92`.
-- **API Studio:** #371's first-request test merged; exact PR-head and merge-SHA CI/Verify passed; independent Pages deploy and Production smoke #46575544883 passed 6/6. Real GET returned HTTP 200 in 16 ms, body assertion passed, exactly one Relay call/no auto-retry and 390/1440 geometry passed.
-- **Main site:** keep five task groups, API Studio flagship, API Debugger quick path and complete `/tools` catalogue; broad homepage redesign remains closed unless a concrete regression is reproduced. The Main crawl's broad wildcard ACAO is corroborated by Cloudflare Pages' documented static-asset default (260/260 static resources, artifact #15403950352); the dynamic API Function still needs separate header verification.
-- **Portfolio:** DigImg Tier A but Runner security A–D owner-gated; Main Tier A; API Studio independent flagship; Forge Notes editorial support; StreamPlay/IP Locator selective; Fangdai MAINTAIN ONLY; ImageForge/Draw and DigTTSReader HOLD; Geek Typing FROZEN.
-- **Method:** share usability, content, accessibility and evidence standards, not universal brand styles, palettes or layouts. Each site should retain its own professional art direction.
-- **Measurement:** low-sample GSC/GA4/AdSense monitor-only; production crawls are technical release QA, not traffic/revenue evidence.
+## Current execution order
 
-## Immediate next steps
+1. **API Studio — independent flagship:** homepage task discovery / Settings visual polish; response diagnosis; Collection and Environment contextual actions. Avoid rebuilding already covered OpenAPI refresh.
+2. **Main CoderKit / DigDevBox:** maintain the completed task-led homepage and five task groups; promote stable, high-value tools into homepage discovery; improve each selected tool's layout, concise technical copy, instructions and example.
+3. **Other active sites:** continue by existing portfolio tier and current issue evidence; do not reopen already accepted work.
 
-1. **Completed:** API Studio production first-request verification tied to merge SHA `ab3ffcf...`.
-2. **Completed:** Main Production CSP guard introduced by PR #370, both host aliases.
-3. Next API Studio improvement: concise, accessible Collection tree readiness labels and clear product/build identity; existing OpenAPI refresh already has unit and E2E coverage.
-4. Continue Main #195/#259 after source-mapping CSP/CORS/accessibility findings.
-5. Preserve all owner gates and HOLD / MAINTAIN ONLY / FROZEN products.
+## Shared quality bar
 
-Detailed evidence: [2026-12-01 execution results and automation reconciliation](../ops/engineering-sessions/2026-12-01-execution-results-and-automation-reconciliation.md).
+- Homepage: distinctive first fold, clear task promise, one primary CTA, polished product proof, coordinated typography / palette and mobile-safe composition.
+- Tool page: task, accepted input, output, options, limitations, error recovery and a worked example should be easy to find.
+- Guides and blogs: professional terminology, concise paragraphs, accurate steps, reproducible commands and actual output. Avoid keyword stuffing and generic filler.
+- Settings / consent: grouped preferences, deliberate hierarchy, readable states, keyboard support, mobile reflow and no overlap with the core task.
+- New features: fit the product's existing art direction and information architecture; don't copy a competitor skin.
+- Release: local fast checks, one coherent PR head, relevant Preview and exact Production evidence.
 
----
+## Investment gates to preserve
+
+- DigImg: Tier A opportunity, but Windows Runner security audit A-D remains owner-gated.
+- StreamPlay / IP Locator: selective improvements.
+- Forge Notes: editorial support.
+- Fangdai: MAINTAIN ONLY.
+- ImageForge / Draw / DigTTSReader: HOLD.
+- Geek Typing: FROZEN.
+
+API Studio competitor review: API_STUDIO_COMPETITOR_UX_REVIEW_2026-12-01.md. Efficiency method: DIGDEVBOX_ENGINEERING_EXECUTION_EFFICIENCY_METHOD.md. Low-sample GSC / GA4 / AdSense remains monitor-only.
 
 # CURRENT TEN-PRODUCT IMPROVEMENT PRIORITIES — 2026-12-01 (Asia/Tokyo)
 
