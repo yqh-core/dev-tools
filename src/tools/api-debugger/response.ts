@@ -57,15 +57,11 @@ export function normalizeResponseMediaType(contentType?: string | null): string 
   return (contentType ?? '').split(';', 1)[0].trim().toLowerCase();
 }
 
-/** Only JSON media types are pretty-printed; every other or malformed body stays plain text. */
+/** Only application JSON media types are pretty-printed; every other or malformed body stays plain text. */
 export function formatResponseBody(body: string, contentType?: string | null): string {
   const mediaType = normalizeResponseMediaType(contentType);
   const isApplicationJson = mediaType === 'application/json'
-    || /^application\/[a-z0-9!#  if (mediaType !== 'application/json' && mediaType !== 'text/json' && !mediaType.endsWith('+json')) {
-    return body;
-  }^_.-][a-z0-9!#  if (mediaType !== 'application/json' && mediaType !== 'text/json' && !mediaType.endsWith('+json')) {
-    return body;
-  }^_.+-]*\+json$/.test(mediaType);
+    || /^application\/[a-z0-9][a-z0-9.+-]*\+json$/.test(mediaType);
   if (!isApplicationJson) {
     return body;
   }
