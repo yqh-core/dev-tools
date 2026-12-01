@@ -1954,6 +1954,8 @@ test('collection-run results reopen their saved requests without sending again',
   await expect(resultRows.nth(0)).toHaveAttribute('data-outcome', 'passed');
   await expect(resultRows.nth(1)).toHaveAttribute('data-outcome', 'failed');
   await expect(resultRows.nth(2)).toHaveAttribute('data-outcome', 'not-sent');
+  await expect(page.getByTestId('banner')).toHaveText('Run finished with issues — 1 failed, 1 not sent.');
+  await expect(page.getByTestId('run-result-status')).toHaveText('Completed with issues');
   expect(relayPayloads).toHaveLength(2);
   const allFilter = page.getByTestId('run-filter-all');
   const failedFilter = page.getByTestId('run-filter-failed');

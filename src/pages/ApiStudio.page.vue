@@ -154,7 +154,7 @@ const runResultStatus = computed(() => {
   if (!summary) {
     return '';
   }
-  return summary.cancelled ? 'Cancelled' : summary.stoppedEarly ? 'Stopped early' : summary.allPassed ? 'All checks passed' : 'Completed with failures';
+  return summary.cancelled ? 'Cancelled' : summary.stoppedEarly ? 'Stopped early' : summary.allPassed ? 'All checks passed' : 'Completed with issues';
 });
 
 // Postman 导入/导出：filePicker=隐藏文件选择器；importWarnings=上次导入的兼容性提示（UI 可见，不静默丢弃）
@@ -2160,7 +2160,13 @@ async function onRun() {
       banner.value = `Run finished — all ${summary.results.length} request(s) passed.`;
     }
     else {
-      banner.value = `Run finished with issues — ${summary.failed} request(s) failed or not sent.`;
+      const sentFailures = summary.results.filter(result => result.sent && !result.passed).length;
+      const notSent = summary.results.filter(result => !result.sent).length;
+      const issueSummary = [
+        sentFailures ? `${sentFailures} failed` : '',
+        notSent ? `${notSent} not sent` : '',
+      ].filter(Boolean).join(', ');
+      banner.value = `Run finished with issues — ${issueSummary}.`;
     }
   }
   catch (e) {

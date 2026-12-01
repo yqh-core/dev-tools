@@ -407,7 +407,8 @@ test('shows live collection progress and structured redacted request outcomes', 
   await expect(page.getByTestId('run-current-request')).not.toContainText('marked-secret-value');
   finishSecond();
 
-  await expect(page.getByTestId('banner')).toContainText('Run finished with failures');
+  await expect(page.getByTestId('banner')).toContainText('Run finished with issues — 1 failed.');
+  await expect(page.getByTestId('run-result-status')).toHaveText('Completed with issues');
   await expect(page.getByTestId('run-result')).toContainText('2/2 requests');
   await expect(page.getByTestId('run-request-result')).toHaveCount(2);
   await expect(page.getByTestId('run-request-result').nth(0)).toContainText('PASS');
