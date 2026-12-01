@@ -54,73 +54,68 @@ function toggle(event: MouseEvent): void {
       :tabindex="focused ? 0 : -1"
       :data-tree-path="path"
       data-test-id="tree-item"
-      @click="emit('select', path)"
+      @click.stop="emit('select', path)"
     >
-      <button
-        v-if="expandable"
-        type="button"
-        class="tree-caret"
-        tabindex="-1"
-        :aria-label="t(expanded ? 'tools.json-workspace.tree.collapseNode' : 'tools.json-workspace.tree.expandNode', { label: keyName ?? t('tools.json-workspace.tree.rootNode') })"
-        @click="toggle"
-      >
-        <span aria-hidden="true">{{ expanded ? '▾' : '▸' }}</span>
-      </button>
-      <span v-else class="tree-caret tree-caret-placeholder" aria-hidden="true" />
-      <span v-if="keyName !== undefined" class="tree-key">
-        <mark v-if="keyMatched" :class="{ 'active-match': activeKeyMatch }">{{ keyName }}</mark>
-        <template v-else>{{ keyName }}</template>
-      </span>
-      <span v-if="keyName !== undefined" class="tree-colon">:</span>
-      <span v-if="expandable" class="tree-container-preview" :class="kind">{{ preview }}</span>
-      <span v-else class="tree-value" :class="kind">
-        <mark v-if="valueMatched" :class="{ 'active-match': activeValueMatch }">{{ preview }}</mark>
-        <template v-else>{{ preview }}</template>
-      </span>
-    </div>
+      <div class="tree-item-label">
+        <button
+          v-if="expandable"
+          type="button"
+          class="tree-caret"
+          tabindex="-1"
+          :aria-label="t(expanded ? 'tools.json-workspace.tree.collapseNode' : 'tools.json-workspace.tree.expandNode', { label: keyName ?? t('tools.json-workspace.tree.rootNode') })"
+          @click="toggle"
+        >
+          <span aria-hidden="true">{{ expanded ? '▾' : '▸' }}</span>
+        </button>
+        <span v-else class="tree-caret tree-caret-placeholder" aria-hidden="true" />
+        <span v-if="keyName !== undefined" class="tree-key">
+          <mark v-if="keyMatched" :class="{ 'active-match': activeKeyMatch }">{{ keyName }}</mark>
+          <template v-else>{{ keyName }}</template>
+        </span>
+        <span v-if="keyName !== undefined" class="tree-colon">:</span>
+        <span v-if="expandable" class="tree-container-preview" :class="kind">{{ preview }}</span>
+        <span v-else class="tree-value" :class="kind">
+          <mark v-if="valueMatched" :class="{ 'active-match': activeValueMatch }">{{ preview }}</mark>
+          <template v-else>{{ preview }}</template>
+        </span>
+      </div>
 
-    <ul v-if="expandable && expanded" class="tree-children" role="group">
-      <JsonTreeNode
-        v-for="child in children"
-        :key="child.path"
-        :value="child.value"
-        :key-name="child.keyName"
-        :path="child.path"
-        :depth="child.depth"
-        :expanded-paths="expandedPaths"
-        :selected-path="selectedPath"
-        :focused-path="focusedPath"
-        :matching-key-paths="matchingKeyPaths"
-        :matching-value-paths="matchingValuePaths"
-        :active-match-path="activeMatchPath"
-        :active-match-type="activeMatchType"
-        @toggle="emit('toggle', $event)"
-        @select="emit('select', $event)"
-      />
-    </ul>
+      <ul v-if="expandable && expanded" class="tree-children" role="group">
+        <JsonTreeNode
+          v-for="child in children"
+          :key="child.path"
+          :value="child.value"
+          :key-name="child.keyName"
+          :path="child.path"
+          :depth="child.depth"
+          :expanded-paths="expandedPaths"
+          :selected-path="selectedPath"
+          :focused-path="focusedPath"
+          :matching-key-paths="matchingKeyPaths"
+          :matching-value-paths="matchingValuePaths"
+          :active-match-path="activeMatchPath"
+          :active-match-type="activeMatchType"
+          @toggle="emit('toggle', $event)"
+          @select="emit('select', $event)"
+        />
+      </ul>
+    </div>
   </li>
 </template>
 
 <style lang="less" scoped>
 .json-tree-node { min-width: 0; list-style: none; }
 .tree-item-row {
-  display: flex;
+  display: block;
   align-items: flex-start;
   gap: 5px;
   width: max-content;
-  min-width: min(100%, 180px);
-  max-width: 100%;
-  min-height: 28px;
-  padding: 3px 6px;
-  border-radius: 5px;
-  cursor: default;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 12px;
-  line-height: 1.6;
 }
-.tree-item-row:hover { background: var(--tree-hover, rgba(127, 127, 127, 0.10)); }
-.tree-item-row.selected { background: var(--tree-selected, rgba(126, 69, 239, 0.12)); }
-.tree-item-row:focus-visible { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 1px; }
+.tree-item-label { display: flex; align-items: flex-start; gap: 5px; min-height: 28px; width: max-content; max-width: 100%; padding: 3px 6px; border-radius: 5px; cursor: default; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.6; }
+.tree-item-label:hover { background: var(--tree-hover, rgba(127, 127, 127, 0.10)); }
+.tree-item-row:hover > .tree-item-label { background: var(--tree-hover, rgba(127, 127, 127, 0.10)); }
+.tree-item-row.selected > .tree-item-label { background: var(--tree-selected, rgba(126, 69, 239, 0.12)); }
+.tree-item-row:focus-visible > .tree-item-label { outline: 2px solid var(--dd-primary, #7e45ef); outline-offset: 1px; }
 .tree-caret {
   flex: 0 0 22px;
   width: 22px;
