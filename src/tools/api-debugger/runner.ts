@@ -113,7 +113,7 @@ function classifyRunnerSendError(error: unknown): Pick<RequestRunResult, 'errorO
   if (error instanceof Error) {
     const candidate = error as Error & {
       retryable?: boolean
-      relayFailure?: { kind?: string; status?: number };
+      relayFailure?: { kind?: string; status?: number }
     };
     const failure = candidate.relayFailure;
     if (failure?.kind === 'network') {
