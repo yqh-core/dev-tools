@@ -25,4 +25,10 @@ else {
   if (result.status !== 0) {
     process.exitCode = result.status ?? 1;
   }
+  else {
+    // The Report-Only candidate is added to the generated response headers only
+    // for the dedicated Cloudflare Preview branch. Production source headers stay unchanged.
+    const { applyCspReportOnlyHeaderForPreview } = await import('./apply-preview-csp-report-only.mjs');
+    await applyCspReportOnlyHeaderForPreview(process.env);
+  }
 }
