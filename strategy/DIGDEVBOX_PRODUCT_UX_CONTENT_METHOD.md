@@ -1,6 +1,6 @@
 # DigDevBox product UX and content method
 
-**Version:** 1.8 · **Updated:** 2026-12-01  
+**Version:** 1.9 · **Updated:** 2026-12-01  
 **Applies to:** the ten DigDevBox product/site experiences, including the independent API Studio product.
 
 This is the shared working method for improving product quality, homepage presentation, tool layouts, settings, tutorials and editorial content. It is a method standard, **not a shared visual template**. Each product keeps its own audience, brand, typography, color language, density and interaction model.
@@ -425,3 +425,35 @@ The exact API Studio Verify for merged feature PR #351 passed 36/36 Chromium tes
 - Preserve the original privacy boundary in tests: no analytics before affirmative consent, reject/withdrawal behavior and cookie deletion, noindex page suppression, and exact page-only payload constraints. Never include query strings, private IP lookup inputs/results, M3U8/MP4 stream URLs, playback content or tool payloads in analytics.
 - Workspace Settings should offer grouped choices and a direct data/privacy explanation. Theme persistence must use the existing key; opening or changing Settings must not call a Relay or trigger tracking.
 - Do not override product investment tiers: DigImg remains owner-gated; HOLD/FROZEN products receive critical fixes only. Record actual open settings surfaces and defer broad visual work when no priority reset exists.
+
+
+## 18. Automation result attribution and long-term memory
+
+Scheduled QA and product-execution tasks are evidence sources, not substitutes for the release pipeline. Keep these identities distinct:
+- scheduler task ID / automation ID;
+- scheduled run ID (`last_run.id`);
+- surfaced result ID (`latest_result.run_id`);
+- IDs mentioned inside the generated report, which may refer to an earlier result captured during an in-progress lookup;
+- GitHub workflow run ID, PR head SHA, merge SHA, deployment SHA and Production smoke run ID.
+
+Before using a scheduled result, query the live automation record and verify its recorded status, scheduled/start/completed timestamps, and that `last_run.id` matches `latest_result.run_id`. If a generated report quotes a different ID, preserve the discrepancy in the session log rather than silently attributing an old result to the new run.
+
+Record each automation's actual task scope, test counts, commit/PR/issue references, viewport set, production-vs-preview boundary, failures, unknowns and output artifact. A successful task that tested one route or product does not prove all ten sites passed. A generic scheduler failure with no output is **no deliverable**, not a completed task. Never claim an automation ran a task merely because its prompt requested it.
+
+Do not change automation IDs, schedules, enabled state, recurrence or timezone; do not manually rerun scheduled work unless explicitly requested. The live inventory, not stale copied lists, determines what is enabled. An absent task is not to be recreated without an explicit product decision.
+
+## 19. Release evidence stages must remain separate
+
+Use the sequence below and record each gate independently:
+1. source/PR checks on the exact PR head;
+2. PR Preview build and browser checks;
+3. squash/merge SHA;
+4. post-merge CI and Verify on the exact merge SHA;
+5. independent Pages deployment completion and deployment SHA;
+6. custom-host Production smoke against the exact deployed build;
+7. real user journey on Production, with real network response and no mocked Relay;
+8. optional operator/account/load/capacity acceptance, which may have separate owner authorization.
+
+A green Verify is not a Production deployment. A Production route/empty-state smoke is not a real request journey. A mocked Relay E2E is not live Relay evidence. A technical SEO crawl is not search traffic, ranking, indexing or revenue evidence.
+
+For every acceptance report record exact run IDs and SHAs. If a post-merge workflow cannot be retrieved, mark the downstream stage UNKNOWN and identify the next observable check; never infer success from a merged PR or from another run.
