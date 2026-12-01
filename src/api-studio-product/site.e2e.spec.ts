@@ -1955,7 +1955,10 @@ test('collection-run results reopen their saved requests without sending again',
   // dismiss the result summary or replay the request.
   const failedResult = resultRows.nth(1);
   await failedResult.locator('summary').click();
-  await failedResult.getByTestId('run-request-open').click();
+  const openFailedRequest = failedResult.getByTestId('run-request-open');
+  await openFailedRequest.focus();
+  await expect(openFailedRequest).toBeFocused();
+  await page.keyboard.press('Enter');
   await expect(outerFolder).toBeVisible();
   await expect(innerFolder).toBeVisible();
   await expect(outerFolder).toHaveAttribute('aria-expanded', 'true');
@@ -2008,7 +2011,7 @@ test('collection-run results reopen their saved requests without sending again',
   await page.screenshot({ path: testInfo.outputPath('collection-run-request-navigation-mobile.png'), fullPage: true });
   expect(relayPayloads).toHaveLength(2);
 });
- 
+
 test('collection tree supports managed keyboard navigation and exposes its hierarchy', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   const relayCalls: string[] = [];
