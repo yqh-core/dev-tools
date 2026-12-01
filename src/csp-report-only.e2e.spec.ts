@@ -102,7 +102,11 @@ test('observes the script-only Report-Only policy without blocking real tool flo
       // Deliberately exercise the stricter Report-Only rule. The current enforcing
       // policy still allows inline scripts, so this harmless probe must execute;
       // the candidate policy must report it without blocking it.
-      await page.addScriptTag({ content: 'window.__digdevboxCspReportOnlyProbe = true;' });
+      await page.evaluate(() => {
+        const probe = document.createElement('script');
+        probe.textContent = 'window.__digdevboxCspReportOnlyProbe = true;';
+        document.head.append(probe);
+      });
       await expect.poll(() => page.evaluate(() => window.__digdevboxCspReportOnlyProbe === true)).toBe(true);
 
       // Let asynchronous external-script decisions and browser violation events settle.
