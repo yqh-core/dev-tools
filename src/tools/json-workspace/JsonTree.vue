@@ -92,6 +92,7 @@ function togglePath(path: string): void {
     collapsedByUser.value.delete(path);
     expandedByUser.value.add(path);
   }
+  focusPath(path);
 }
 
 function handleTreeKeydown(event: KeyboardEvent): void {

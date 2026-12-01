@@ -185,6 +185,15 @@ test.describe('JSON Workspace first-use privacy and hierarchy', () => {
   expect(copied).toEqual(['$.users[0]["display.name"]', '"Ada"']);
   await expect(page.getByTestId('tree-feedback')).toContainText('Value copied');
 
+  await search.fill('name');
+  await expect(page.getByTestId('tree-match-count')).toHaveText('2 matches');
+  await page.getByTestId('tree-next-match').click();
+  await expect(page.getByTestId('tree-match-position')).toHaveText('2 of 2');
+  await expect(page.getByTestId('tree-selected-path')).toHaveText('$.users[1]["display.name"]');
+
+  await search.fill('missing');
+  await expect(page.getByTestId('tree-match-count')).toHaveText('No matching keys or values.');
+
   await search.fill('grace');
   await expect(page.getByTestId('tree-match-count')).toHaveText('1 match');
   await expect(page.getByTestId('tree-selected-value')).toHaveText('"Grace"');
