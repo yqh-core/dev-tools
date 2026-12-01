@@ -48,3 +48,15 @@ Automated tests added/extended for MIME normalization, valid JSON and vendor JSO
 ## Explicitly unchanged boundaries
 
 No Cloudflare account settings, Worker bindings or secrets, DNS, billing, rate-limit object configuration, owner-controlled security policy or high-volume production load test was changed. The response-inspector feature does not store response examples or introduce a new data-retention path.
+
+
+## Live scheduled-task reconciliation (2026-12-01)
+
+Read-only Automation peek was performed for the two enabled schedules; no schedule, timezone, enabled state or task ID was changed.
+
+- **Weekday Product UX QA** — automation `6b07931b2678819186ee54e818945c69`. Current outer run record: `last_run.id = latest_result.run_id = 81ac3d01-4118-8328-a735-03bab4bd105d`, recorded status `completed`; scheduled for 2026-11-30 21:00 UTC and completed 21:54:50 UTC. Its result reports a focused API Studio Collection request-readiness QA, including a reproducible nested collection/environment fixture, zero Relay calls during passive inspection and prior exact Main CI/Verify + 5/5 Production smoke references. The actual live Production readiness/explicit-Send journey was explicitly left **UNKNOWN** because browser/Production access was unavailable. The run text also records that it detected a prior automation-result ID mismatch during its own inspection; do not reuse the stale prior ETA Calculator result `e7fcdae2-5814-8323-8697-d84c8e89ed33` as this run's result.
+- **API Studio Product Execution** — automation `6b07931a698c8191a5a948c912d627ba`. Current outer `last_run.id = latest_result.run_id = 87c53430-1df0-8330-9bf2-bc2b93c7624c`, recorded status `failed`; the result is only “There was a problem with your scheduled task.” There is no usable implementation, test or documentation deliverable from that run.
+- The weekday QA next-run snapshot is 2026-12-01 15:00 America/Chicago (2026-12-01 21:00 UTC); API Studio Product Execution next-run snapshot is 2026-12-01 08:00 America/Chicago (2026-12-01 14:00 UTC). These are observations, not schedule changes or a promise about execution time.
+- There is no live Weekly SEO Growth Review schedule. Do not recreate it. Low-sample GSC/GA4/AdSense remains monitor-only.
+
+**Interpretation:** preserve the successful focused collection-readiness findings and its real automated evidence, but do not inflate it into a full Production journey or ten-site QA. The generic Product Execution failure is not progress. The current response-inspector implementation is a separate source/automation batch on this branch, still awaiting its own exact-head PR acceptance.
