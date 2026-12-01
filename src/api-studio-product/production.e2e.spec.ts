@@ -271,4 +271,3 @@ test('production first request resolves local readiness and sends one explicit G
     contentType: 'application/json',
   });
 });
-
