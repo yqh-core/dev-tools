@@ -1177,18 +1177,28 @@ type ResponseSection = typeof responseSectionOrder[number];
 const singleResponseSection = ref<ResponseSection>('body');
 function focusResponseSection(section: ResponseSection) {
   singleResponseSection.value = section;
-  void nextTick(() => {
-    document.getElementById('api-studio-response-tab-' + section)?.focus();
+  return nextTick(() => {
+    document.getElementById(`api-studio-response-tab-${section}`)?.focus();
   });
 }
 function onResponseSectionKeydown(event: KeyboardEvent, current: ResponseSection) {
   const currentIndex = responseSectionOrder.indexOf(current);
   let nextIndex = currentIndex;
-  if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % responseSectionOrder.length;
-  else if (event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + responseSectionOrder.length) % responseSectionOrder.length;
-  else if (event.key === 'Home') nextIndex = 0;
-  else if (event.key === 'End') nextIndex = responseSectionOrder.length - 1;
-  else return;
+  if (event.key === 'ArrowRight') {
+    nextIndex = (currentIndex + 1) % responseSectionOrder.length;
+  }
+  else if (event.key === 'ArrowLeft') {
+    nextIndex = (currentIndex - 1 + responseSectionOrder.length) % responseSectionOrder.length;
+  }
+  else if (event.key === 'Home') {
+    nextIndex = 0;
+  }
+  else if (event.key === 'End') {
+    nextIndex = responseSectionOrder.length - 1;
+  }
+  else {
+    return;
+  }
   event.preventDefault();
   focusResponseSection(responseSectionOrder[nextIndex]);
 }
