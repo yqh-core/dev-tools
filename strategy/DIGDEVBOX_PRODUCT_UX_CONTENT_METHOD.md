@@ -34,8 +34,8 @@ This is the shared working method for improving product quality, homepage presen
 
 ### Competitor patterns and their bounded translation
 
-- **Bruno v4.4.0 (2026-11-24; official changelog: https://www.usebruno.com/changelog):** folder/collection invalid-request counts, OpenAPI sync that preserves existing values, more contextual sidebar actions and sensitive-field handling. API Studio translated the request-readiness discovery pattern in PR #366: local-only reason codes, unique descendant counts, current-environment awareness and unsaved selected-request draft handling. This is a targeted workflow improvement, not Bruno parity.
-- **Hoppscotch v2026.11.0 (2026-11-23; official release notes: https://hoppscotch.com/releases/release-notes-v2026-11-0):** personal/free workspace boundaries remain distinct from shared/team plans; workspace export/migration is explicit. Preserve API Studio's useful no-account personal flow and data portability. Do not add login/team collaboration as a default prerequisite.
+- **Bruno v4.4.0 (2026-11-24; official changelog: https://www.usebruno.com/changelog):** folder/collection invalid-request counts; OpenAPI sync connected to a collection while preserving existing values; collection-level auth and request-name choice during sync; contextual spec/sidebar actions; environment-variable capture from selected editor text; and clearer sensitive-field/secret-manager handling. API Studio has translated the useful discovery and sync patterns in bounded form: PR #366 adds local-only reason codes, unique descendant counts, current-environment awareness and selected-request draft handling; existing OpenAPI sync preserves local edits and presents conflicts for explicit choice. Keep the browser-local storage boundary explicit: masking is not encryption, and do not imitate a vault/1Password workflow without a real supported secret store.
+- **Hoppscotch v2026.11.1 (2026-11-30; official release history: https://github.com/hoppscotch/hoppscotch/releases) is a stability-only patch** (self-hosted SPA fallback and desktop connection recovery; no new feature claim). Its feature-bearing v2026.11.0 (2026-11-23; https://hoppscotch.com/releases/release-notes-v2026-11-0) keeps free personal workspaces separate from paid shared workspaces and makes workspace export/migration explicit. Preserve API Studio's useful no-account personal flow and data portability; do not add login/team collaboration as a default prerequisite.
 - **JetBrains product UX (official product site: https://www.jetbrains.com/):** use collapsible/dockable work areas, context actions, keyboard paths, visible focus and user-goal-based settings groups where they reduce a reproduced task cost. Do not turn every simple tool into a dense IDE shell.
 - **Abacus.AI Bot (reference: https://bot.abacus.ai/):** tell a concrete task story in the order task → interface → progress → result → next action. Keep demos reproducible and label sample-only behavior. The user's requested calm violet/blue/teal color coordination is a palette reference, not a universal theme or copied brand.
 
@@ -338,7 +338,7 @@ Low-sample GSC, GA4 and AdSense data should not be repeatedly summarized. Keep t
 - Hoppscotch v2026.11.0: https://hoppscotch.com/releases/release-notes-v2026-11-0
 - Bruno changelog: https://www.usebruno.com/changelog
 
-Competitor pages were reviewed on 2026-11-30. Re-check live releases and behavior before any future pricing, feature or compatibility decision.
+Official competitor changelogs/releases rechecked on 2026-12-01 (Bruno v4.4.0; Hoppscotch v2026.11.1, with feature context from v2026.11.0). Re-check live releases and behavior before any future pricing, feature or compatibility decision.
 
 ## 13. Contextual output actions and copy/export acceptance (v1.1 addendum, 2026-11-30)
 
