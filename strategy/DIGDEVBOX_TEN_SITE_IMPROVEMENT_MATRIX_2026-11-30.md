@@ -418,3 +418,9 @@ Live inventory at the last check still held exactly two enabled schedules. No ma
 1. Finish [PR #368](https://github.com/yqh-core/dev-tools/pull/368), the current docs-only sync, only after its own exact-head CI/Verify and required Preview checks are terminal-success. PR #365 is closed as superseded and is not a merge target.
 2. Continue the next bounded Main task: source-map CSP/CORS and accessibility findings under #195/#259 before any header or policy change. The wildcard ACAO source remains unresolved; no Cloudflare/header mutation by assumption.
 3. Keep one active product-code WIP at a time. Do not reopen accepted work without reproduced regression evidence.
+
+
+## Main technical-hardening outcome — 2026-12-01
+
+The nine-site production crawl's accessibility warnings were traced to intentionally noindex legacy routes/controls; do not spend product redesign effort or reindex them just to raise the aggregate score. The broad wildcard ACAO on static HTML likely reflects Cloudflare Pages' default static-asset response header; verify HTML, JS/CSS/fonts/images and Pages Function responses independently before changing anything. Main's public homepage currently presents five task groups and 121 tools; do not reopen broad homepage redesign absent a reproduced discovery defect.
+
