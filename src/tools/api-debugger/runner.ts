@@ -109,31 +109,31 @@ export interface RequestRunResult {
   passed: boolean
 }
 
-/** API-012：一轮迭代的摘要。脱敏：只含轮次、列名、行序号——绝无数据行值。 */
 function classifyRunnerSendError(error: unknown): Pick<RequestRunResult, 'errorOrigin' | 'errorStatus' | 'retryable'> {
   if (error instanceof Error) {
     const candidate = error as Error & {
       retryable?: boolean
-      relayFailure?: { kind?: string; status?: number }
-    }
-    const failure = candidate.relayFailure
+      relayFailure?: { kind?: string; status?: number };
+    };
+    const failure = candidate.relayFailure;
     if (failure?.kind === 'network') {
-      return { errorOrigin: 'browser-network', retryable: candidate.retryable === true }
+      return { errorOrigin: 'browser-network', retryable: candidate.retryable === true };
     }
     if (failure?.kind === 'http') {
       return {
         errorOrigin: 'relay-http',
         ...(typeof failure.status === 'number' && failure.status >= 100 && failure.status <= 599 ? { errorStatus: failure.status } : {}),
         retryable: candidate.retryable === true,
-      }
+      };
     }
     if (failure?.kind === 'unreadable') {
-      return { errorOrigin: 'relay-unreadable', retryable: false }
+      return { errorOrigin: 'relay-unreadable', retryable: false };
     }
   }
-  return { errorOrigin: 'execution', retryable: false }
+  return { errorOrigin: 'execution', retryable: false };
 }
 
+/** API-012：一轮迭代的摘要。脱敏：只含轮次、列名、行序号——绝无数据行值。 */
 export interface IterationSummary {
   iteration: number
   dataRowColumns: string[] | null
@@ -538,13 +538,13 @@ export function formatCollectionReportText(summary: CollectionRunSummary, opts: 
           'browser-network': 'Browser/network to API relay',
           'relay-http': 'API relay HTTP response',
           'relay-unreadable': 'Unreadable API relay response',
-          execution: 'Request execution',
-          script: 'Script execution or test',
-          assertion: 'Response assertion',
-        }
-        const relayStatus = r.errorStatus ? ` · Relay HTTP ${r.errorStatus}` : ''
-        const manualRetry = r.retryable ? ' · Manual retry available; no automatic retry' : ''
-        lines.push(`       Origin: ${labels[r.errorOrigin]}${relayStatus}${manualRetry}`)
+          'execution': 'Request execution',
+          'script': 'Script execution or test',
+          'assertion': 'Response assertion',
+        };
+        const relayStatus = r.errorStatus ? ` · Relay HTTP ${r.errorStatus}` : '';
+        const manualRetry = r.retryable ? ' · Manual retry available; no automatic retry' : '';
+        lines.push(`       Origin: ${labels[r.errorOrigin]}${relayStatus}${manualRetry}`);
       }
       if (r.report) {
         for (const a of r.report.results) {

@@ -23,12 +23,12 @@ function statusAssertion(expected: string): Assertion {
   return { ...makeAssertion(`a-${seq}-${expected}`, 'status'), operator: 'eq', expected };
 }
 
-type RelayFailureMeta = { kind: 'network' } | { kind: 'http'; status: number } | { kind: 'unreadable' }
+type RelayFailureMeta = { kind: 'network' } | { kind: 'http'; status: number } | { kind: 'unreadable' };
 function relayError(message: string, failure: RelayFailureMeta, retryable: boolean): Error {
-  const error = new Error(message) as Error & { retryable?: boolean; relayFailure?: RelayFailureMeta }
-  error.retryable = retryable
-  error.relayFailure = failure
-  return error
+  const error = new Error(message) as Error & { retryable?: boolean; relayFailure?: RelayFailureMeta };
+  error.retryable = retryable;
+  error.relayFailure = failure;
+  return error;
 }
 
 function tick() {
