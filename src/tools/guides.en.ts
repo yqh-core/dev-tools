@@ -2316,7 +2316,7 @@ export const GUIDES: Record<string, ToolGuide> = {
       'Mach is an approximate speed ratio using 340.29 m/s as the reference speed of sound. Actual sound speed changes with temperature and the medium.',
       'Traditional Chinese units use the modern mainland definitions represented in this tool: 1 市斤 = 500 g, 1 市两 = 50 g, 1 市亩 ≈ 666.6667 m².',
     ],
-    example: { label: 'Fill in a sample value', text: '100' },
+    example: { label: 'Fill in 100', text: '100' },
     about: 'A unit converter is useful only when the symbol and its definition agree. This tool uses one reference unit for each linear category and converts through that reference, while temperature is handled separately because its scales include offsets. The categories distinguish mass from force and state the fixed time conventions so each result has a defined meaning. Digital storage is especially easy to misread: storage vendors use decimal SI units, while some operating systems display binary IEC units. Both systems are labelled explicitly rather than treating MB and MiB as interchangeable.',
     articleOnlySections: [
       {
