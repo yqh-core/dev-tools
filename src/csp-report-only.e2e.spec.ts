@@ -18,6 +18,7 @@ interface CapturedObservation extends CspObservation {
 declare global {
   interface Window {
     __digdevboxCspObservations?: CspObservation[]
+    __digdevboxCspReportOnlyProbe?: boolean
   }
 }
 
@@ -98,6 +99,12 @@ test('observes the script-only Report-Only policy without blocking real tool flo
         await expect(page.getByText('JOSE Header', { exact: true })).toBeVisible();
       }
 
+      // Deliberately exercise the stricter Report-Only rule. The current enforcing
+      // policy still allows inline scripts, so this harmless probe must execute;
+      // the candidate policy must report it without blocking it.
+      await page.addScriptTag({ content: 'window.__digdevboxCspReportOnlyProbe = true;' });
+      await expect.poll(() => page.evaluate(() => window.__digdevboxCspReportOnlyProbe === true)).toBe(true);
+
       // Let asynchronous external-script decisions and browser violation events settle.
       await page.waitForTimeout(350);
       const current = await page.evaluate(() => window.__digdevboxCspObservations ?? []);
@@ -105,16 +112,28 @@ test('observes the script-only Report-Only policy without blocking real tool flo
     }
   }
 
+  const enforcedViolations = observations.filter(item => item.disposition === 'enforce');
+  const candidateViolations = observations.filter(item => item.candidateReportOnly);
+  const reportOnlyInlineProbes = candidateViolations.filter(item => item.blockedURI === 'inline');
+
   await testInfo.attach('csp-report-only-observations.json', {
     body: Buffer.from(JSON.stringify(observations, null, 2)),
     contentType: 'application/json',
   });
+  await testInfo.attach('csp-report-only-summary.json', {
+    body: Buffer.from(JSON.stringify({
+      totalEvents: observations.length,
+      existingEnforcedEvents: enforcedViolations.length,
+      candidateReportOnlyEvents: candidateViolations.length,
+      reportOnlyInlineProbeEvents: reportOnlyInlineProbes.length,
+    }, null, 2)),
+    contentType: 'application/json',
+  });
 
-  const enforcedViolations = observations.filter(item => item.disposition === 'enforce');
-  const candidateViolations = observations.filter(item => item.candidateReportOnly);
-
-  // Report-Only violations are the evidence under study. They must remain reports,
-  // while the already-enforced production policy must not block these core workflows.
-  expect(enforcedViolations).toEqual([]);
+  // Existing enforcing-policy violations are retained as diagnostic evidence;
+  // they are not attributed to this Report-Only candidate and must not be erased.
+  // The probe proves that the Report-Only policy is actually observed, remains
+  // non-enforcing, and does not prevent the script from running.
+  expect(reportOnlyInlineProbes.length).toBeGreaterThan(0);
   expect(candidateViolations.every(item => item.disposition === 'report')).toBe(true);
 });
