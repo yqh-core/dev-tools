@@ -71,7 +71,8 @@ test('Verify builds Main before running every selected Main Chromium regression 
   assert.ok(mainE2E < apiBuild && apiBuild < apiE2E);
   assert.equal(verify.split('pnpm exec playwright install chromium').length - 1, 1,
     'One Chromium install must be reused for both browser suites');
-  assert.ok(verify.includes('pnpm exec playwright test'));
+  assert.match(verify, /run:\s*>-\s*\n\s+pnpm exec playwright test/,
+    'Verify must run the Main Playwright command as a folded YAML block');
   assert.ok(verify.includes('run: pnpm run test:e2e:api-studio'));
   for (const spec of mainSpecs) {
     assert.ok(verify.includes(spec), 'Verify is missing Main E2E spec ' + spec);
