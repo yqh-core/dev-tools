@@ -99,6 +99,14 @@ function focusPath(path: string): void {
   });
 }
 
+function scrollPathIntoView(path: string): void {
+  nextTick(() => {
+    const nodes = treeElement.value?.querySelectorAll<HTMLElement>('[role="treeitem"][data-tree-path]');
+    const target = nodes ? Array.from(nodes).find(node => node.dataset.treePath === path) : undefined;
+    target?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  });
+}
+
 function selectPath(path: string): void {
   selectedPath.value = path;
   focusedPath.value = path;
@@ -253,10 +261,9 @@ watch(searchQuery, async () => {
   await nextTick();
 
   if (activeMatch.value) {
+    // Keep typing focus in the search field; explicit match navigation can focus the tree.
     selectedPath.value = activeMatch.value.path;
-    focusedPath.value = activeMatch.value.path;
-    await nextTick();
-    focusPath(activeMatch.value.path);
+    scrollPathIntoView(activeMatch.value.path);
   }
   else if (!searchQuery.value.trim()) {
     selectedPath.value = '$';
