@@ -267,13 +267,12 @@ describe('G4: 证伪 — 注册表与 importer 不一致时的行为', () => {
   });
 });
 
-
 describe('Unit Converter bilingual measurement guidance', () => {
   it('documents fourteen categories and SI/IEC storage prefixes in English', async () => {
     const guide = (await loadGuides('en'))['/unit-converter'];
     const text = [guide.intro, ...guide.steps, ...(guide.notes ?? []), guide.about ?? '',
       ...(guide.articleOnlySections ?? []).map(section => section.text),
-      ...(guide.faqs ?? []).map(item => item.q + ' ' + item.a)].join(' ');
+      ...(guide.faqs ?? []).map(item => [item.q, item.a].join(' '))].join(' ');
 
     expect(guide.intro).toContain('fourteen measurement categories');
     expect(text).toContain('1 MB = 1,000,000 B');
