@@ -2553,8 +2553,9 @@ test('response inspector separates Body, Headers and Tests with safe media-type-
   for (let index = 1; index < fixtures.length; index += 1) {
     await page.getByTestId('editor-url').fill(`https://api.example.test/inspector/${index}`);
     await page.getByTestId('send-request').click();
+    const contentType = fixtures[index].contentType ?? '';
     await expect(page.getByTestId('single-response-content-type')).toContainText(
-      fixtures[index].contentType ? fixtures[index].contentType.split(';')[0] : 'not provided',
+      contentType ? contentType.split(';', 1)[0] : 'not provided',
     );
     if (index < fixtures.length - 1) {
       await expect(page.getByTestId('single-response-body')).toHaveText(expectedBodies[index - 1]);
