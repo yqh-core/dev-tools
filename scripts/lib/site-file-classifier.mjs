@@ -16,6 +16,7 @@ const NON_DEPLOYABLE_FILES = new Set([
   'README.md',
   'CONTRIBUTING.md',
   'DEVELOPER_HANDOFF.md',
+  'START_HERE.md',
   'scripts/build-api-studio.mjs',
   'scripts/api-studio-seo.mjs',
   'src/pages/homepage-visual-baseline.e2e.spec.ts',

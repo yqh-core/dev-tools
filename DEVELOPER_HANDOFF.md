@@ -1,42 +1,20 @@
-# CURRENT CONTINUATION — 2026-12-01 (after PR #376)
+# CURRENT CONTINUATION — 2026-12-01 (after API Studio PR #377; second efficiency pass active)
 
-This is the authoritative handoff. Older blocks below are historical evidence.
+This is the authoritative handoff. Older snapshots below are historical evidence.
 
-- **Current Main:** 49c81532e585d786539a0a5c37c9cff13566f471.
-- **PR #373:** merged at 05d87371fbd1f0beea35b12ad8380fd259b5bded. It delivered concise Collection readiness labels and exact Cloudflare build identity.
-- **PR #376:** merged at 49c81532e585d786539a0a5c37c9cff13566f471. Exact-head CI #46583617667 and Verify #46583617533 passed; both Cloudflare Page Preview checks passed. It updates the production E2E label assertion to Setup while preserving the full accessible diagnostic. Corrected post-merge Production smoke is still to be confirmed.
-- **PR #375:** rebased on current Main. It narrows SEO production crawl trigger to Main Verify, adds per-PR supersession cancellation, adds a fail-closed docs-only fast path and records the engineering / UX method. Exact-head checks pending.
-- **API Studio next P1:** explicit task-led homepage entry for Send / Organize / Test; theme-color metadata aligned with initial surfaces; visible, accessible Settings gear on desktop and a 44px icon-first control on narrow screens. Next priority is response comprehension / recovery.
-- **Ten-site method:** distinct art direction for all ten products. Keep Main's five task groups, API Studio independent, selected stable tools for homepage promotion, professional concise copy and reproducible tutorials.
+- **Current Main:** `874bb1b86130cbe4540c63bc602ee3e2aded89bf`.
+- **Efficiency PR #375:** merged as `52570599acf243a336b888fc74a5a0cb0580c466`. It added Main-only SEO crawl triggering, PR supersession cancellation and fail-closed docs-only PR fast path. Main CI #46589166095 / Verify #46589166055 passed.
+- **API Studio PR #377:** merged at current Main. Exact PR-head CI #46589115813 / Verify #46589115806 and both Cloudflare Pages Preview checks passed. Preview screenshots were inspected at 320 / 390 / 1440.
+- **API Studio Production result:** merged-SHA smoke #46591009655 failed one stale theme-color assertion (expected old #08111d, actual light first-fold #f8f8fc); other five checks passed. The test-only correction is in PR #378. Do not call Production acceptance complete until corrected smoke passes.
+- **PR #378:** extends docs-only classification to exact Main before/after push compare, and gates Main post-deploy smoke to deployable Main files or its own safety controls. Docs/API Studio-only changes skip Main smoke; unknown / incomplete diff fails open. Dedicated API Studio Production smoke remains. Exact-head checks pending.
+- **API Studio next P1:** after corrected Production smoke, implement response diagnosis / recovery (transport vs Relay vs upstream), then safe Collection / Environment contextual actions. Preserve no-auto-send, one deliberate Relay call and current SSRF behavior.
+- **Main portfolio:** broad homepage redesign and five selected group leads already exist (API Studio / API Debugger, JSON Workspace, JWT Parser, Percentage Calculator, HTTP Status Checker). Next Main work should be one measured tool-page improvement, not a redundant home rebuild.
+- **Ten-site direction:** distinct identities for all ten. Preserve DigImg owner gates, StreamPlay / IP Locator selective, Forge Notes editorial, Fangdai maintain-only, ImageForge / Draw / DigTTSReader HOLD, Geek Typing FROZEN.
 - **Analytics:** low-sample GSC / GA4 / AdSense remains monitor-only.
-- **Automation:** latest reconciliation records two enabled schedules and actual task scopes. UX QA run 81ac3d01 tested API Studio readiness only; Product Execution run 87c53430 failed with no deliverable. Do not recreate absent SEO automation or call bounded QA a ten-site audit.
-- **Hard gates:** API Studio Relay account/capacity/cost/multi-network remains under #221; naming/CNIPA remains UNKNOWN under #219; DigImg Runner audit A-D remains owner-gated. No account, billing, DNS, WAF, secret or runner changes through UX work.
+- **Automation:** UX QA run `81ac3d01-4118-8328-a735-03bab4bd105d` tested API Studio readiness only; Product Execution `87c53430-1df0-8330-9bf2-bc2b93c7624c` failed with no deliverable. Two enabled schedules remain unchanged.
+- **Hard gates:** API Studio Relay capacity/account spend/second network under #221; trademark/CNIPA #219 UNKNOWN; DigImg Runner audit A-D owner-gated. No account, billing, DNS, WAF, secret or runner changes through UX work.
 
-Read the execution board, engineering efficiency method, ten-product matrix, API Studio competitor review and latest session reconciliation.
-# CURRENT CONTINUATION — 2026-12-01 (Asia/Tokyo)
-
-This is the authoritative handoff for the current Main checkout. Older status blocks below remain historical evidence and must not override this snapshot.
-
-- **Current Main:** `a4894055aba5b280f04239c08dfb9b477742864b`.
-- **Long-term UX/content handoff:** PR [#368](https://github.com/yqh-core/dev-tools/pull/368) merged as `adfac2c170658ff9c15fcd2f17f4fb2731842112`. It carries the eight-file portfolio method/matrix/execution handoff. Methodology is now v1.8 in this follow-up.
-- **CSP Preview isolation:** PR [#369](https://github.com/yqh-core/dev-tools/pull/369) merged as `a4894055aba5b280f04239c08dfb9b477742864b`. The earlier draft #367 was closed as superseded because its direct `public/_headers` Report-Only directive would also have been served by Production after merge.
-- **Production safety design:** candidate Report-Only is injected only into generated `dist/_headers` when `CF_PAGES=1` and `CF_PAGES_BRANCH=csp-observe`. Main's `public/_headers` contains only a comment-only Preview trigger; the actual response directives are unchanged. The helper is a strict no-op for `main`, other Preview branches, local builds and API Studio's separate build.
-- **Exact PR #369 feature checks:** CI [#46560424577](https://github.com/yqh-core/dev-tools/actions/runs/46560424577) SUCCESS; Verify [#46560424723](https://github.com/yqh-core/dev-tools/actions/runs/46560424723) SUCCESS; CoderKit Preview for PR head `8cd3fd9` SUCCESS; API Studio Preview SUCCESS; dedicated Report-Only browser workflow [#46560424685](https://github.com/yqh-core/dev-tools/actions/runs/46560424685) SUCCESS. The specialized workflow independently matched the latest CoderKit build-input SHA `8b6746736d272cf1536a2ad6e4141917f5640836`, not a stale branch alias.
-- **Browser observation artifact:** [#15444329193](https://github.com/yqh-core/dev-tools/actions/runs/46560424685/artifacts/15444329193), four routes (homepage, JSON Workspace, JWT Parser, real TOML → JSON) at 390×844 and 1440×900; 1/1 test passed. Sanitized event counts: 32 total, 12 existing `enforce`, 20 candidate `report`, including 8 probe events, 8 AdSense/SODAR and 4 TOML ESM eval reports. The actual TOML conversion returned the expected JSON at both sizes; no `unsafe-eval` was added.
-- **Post-merge Main checks:** at the time of this snapshot, merge-SHA CI run [#46561706843](https://github.com/yqh-core/dev-tools/actions/runs/46561706843), Verify [#46561706911](https://github.com/yqh-core/dev-tools/actions/runs/46561706911), and the independent API Studio Pages check are still IN_PROGRESS. Recheck exact terminal states before claiming the Main release is fully accepted.
-- **Permanent Production guard:** this follow-up adds a post-deploy smoke assertion for both `https://digdevbox.com` and `https://www.digdevbox.com`: final HTTP response must retain the existing enforcing CSP and must not carry `Content-Security-Policy-Report-Only`. This is a runtime production check, not only a unit-test inference.
-- **API Studio first real request is still outstanding:** the current production smoke proves the empty workspace does not auto-send; the full first-request Playwright journey in `site.e2e.spec.ts` uses a mocked Relay. Issue #303 now records the distinct live acceptance: one explicit unauthenticated idempotent GET to `https://example.com/`, exactly one `/api/apiproxy` call, inspect status/timing/body, and preserve the current SSRF policy if rejected. This is not a load test. Do not touch the owner-gated Relay/account/cost controls in #221.
-- **Portfolio rule:** nine core sites plus independent API Studio = ten product experiences. Share research, copy, accessibility and release method, not a universal visual skin. Keep Main task-first and violet; API Studio keeps its own workbench identity; preserve all HOLD / MAINTAIN ONLY / FROZEN and owner-gated tiers. Low-sample GSC/GA4/AdSense remains monitor-only.
-- **Automation truth:** exactly two enabled tasks remain. API Studio Product Execution's latest result is generic scheduler failure/no deliverable; Weekday UX QA's last successful result only covered Main ETA Calculator #250. Weekly SEO Growth Review is absent from the live inventory; do not recreate or claim it ran.
-
-## Immediate continuation order
-
-1. Finish this bounded documentation + post-deploy CSP Production guard update; merge only after exact-head CI/Verify and the Main Pages Preview checks are terminal-success.
-2. Confirm the Main Production response on both host aliases has enforcing CSP and no Report-Only header.
-3. Run the one-shot API Studio live first-request acceptance from Issue #303. Do not weaken SSRF or run a load/capacity test.
-4. Continue the ten-product improvement matrix by tier, closing real UX/content gaps rather than reopening already accepted homepage or consent work.
-
----
+Read the execution board, engineering efficiency method, API Studio competitor review, ten-site matrix and latest reconciliation before continuing.
 
 ## MAIN MERGE UPDATE — 2026-12-01 (Asia/Tokyo)
 
