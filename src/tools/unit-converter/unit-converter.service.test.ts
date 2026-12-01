@@ -1,83 +1,124 @@
 import { describe, expect, it } from 'vitest';
 import {
-  CATEGORIES, FACTORS, TEMP_UNITS, convertRow, fromCelsius, toCelsius, unitsOf,
+  CATEGORIES, CATEGORY_BASE_UNITS, FACTORS, TEMP_UNITS, UNIT_LABEL_KEYS,
+  convertRow, fromCelsius, toCelsius, unitSymbol, unitsOf,
 } from './unit-converter.service';
 
-const rows = (cat: typeof CATEGORIES[number], v: number, from: string) => convertRow(cat, v, from);
+const rows = (category: typeof CATEGORIES[number], value: number, from: string) => convertRow(category, value, from);
 
-describe('unit-converter 数据层', () => {
-  it('每个族都必须有基准单位=1，且下拉里的温度族不在 FACTORS 内', () => {
-    for (const cat of CATEGORIES) {
-      if (cat === 'Temperature') {
-        expect(FACTORS[cat]).toBeUndefined(); // 温度是仿射变换，混进乘除表就会算错
-        continue;
-      }
-      const base = Object.values(FACTORS[cat]).filter(v => v === 1);
-      expect(base.length, `${cat} 应该有且仅有一个因子为 1 的基准单位`).toBe(1);
+describe('unit-converter category and unit registry', () => {
+  it('exposes fourteen categories and stable label keys for every unit', () => {
+    expect(CATEGORIES).toHaveLength(14);
+    expect(Object.keys(CATEGORY_BASE_UNITS).sort()).toEqual([...CATEGORIES].sort());
+    for (const category of CATEGORIES) {
+      expect(UNIT_LABEL_KEYS[category]).toBeDefined();
+      expect(Object.keys(UNIT_LABEL_KEYS[category]).sort()).toEqual([...unitsOf(category)].sort());
+      expect(unitsOf(category)).toContain(CATEGORY_BASE_UNITS[category]);
     }
   });
 
-  it('长度：以米为基准的几条硬值', () => {
-    const r = rows('Length', 1, 'km');
-    expect(r.m).toBe(1000);
-    expect(r.in).toBeCloseTo(39370.07874, 4);
+  it('keeps one reference factor equal to 1 in every linear category', () => {
+    for (const category of CATEGORIES) {
+      if (category === 'Temperature') {
+        expect(FACTORS[category]).toBeUndefined();
+        continue;
+      }
+      expect(Object.values(FACTORS[category]).filter(value => value === 1), category).toHaveLength(1);
+      expect(FACTORS[category][CATEGORY_BASE_UNITS[category]]).toBe(1);
+    }
+  });
+
+  it('rejects unsupported source units and returns no results for non-finite input', () => {
+    expect(() => rows('Length', 1, 'kg')).toThrow(RangeError);
+    expect(() => rows('Temperature', 1, 'kg')).toThrow(RangeError);
+    expect(rows('Length', Number.NaN, 'm')).toEqual({});
+  });
+});
+
+describe('Length and Chinese customary units', () => {
+  it('uses metre-based factors and preserves existing imperial values', () => {
+    const result = rows('Length', 1, 'km');
+    expect(result.m).toBe(1000);
+    expect(result.in).toBeCloseTo(39370.07874, 4);
     expect(rows('Length', 1, 'in').m).toBeCloseTo(0.0254, 10);
     expect(rows('Length', 1, 'nmi').km).toBeCloseTo(1.852, 6);
-    // 市制：1 市尺 = 1/3 米
+  });
+
+  it('preserves modern mainland Chinese customary definitions', () => {
     expect(rows('Length', 3, 'chi (Chinese)').m).toBeCloseTo(1, 9);
+    expect(rows('Length', 2, 'li (Chinese)').km).toBe(1);
+    expect(rows('Length', 3, 'cun (Chinese)').m).toBeCloseTo(0.1, 10);
+    expect(rows('Area', 1, 'mu (Chinese)')['m²']).toBeCloseTo(666.6666666667, 8);
+    expect(rows('Mass', 1, 'jin (Chinese)').kg).toBe(0.5);
+    expect(rows('Mass', 1, 'liang (Chinese)').kg).toBe(0.05);
+  });
+});
+
+describe('Data storage SI decimal and IEC binary prefixes', () => {
+  it('uses decimal powers for SI symbols', () => {
+    expect(rows('Data storage', 1, 'B').bit).toBe(8);
+    expect(rows('Data storage', 8, 'bit').B).toBe(1);
+    expect(rows('Data storage', 1, 'kB').B).toBe(1000);
+    expect(rows('Data storage', 1, 'MB').B).toBe(1_000_000);
+    expect(rows('Data storage', 1, 'GB').B).toBe(1_000_000_000);
   });
 
-  it('数据存储 1 字节 = 8 位（bit 的因子是 0.125，最容易写反）', () => {
-    expect(rows('Data storage', 1, 'byte').bit).toBe(8);
-    expect(rows('Data storage', 8, 'bit').byte).toBe(1);
-    expect(rows('Data storage', 1, 'KB').byte).toBe(1024);
+  it('uses powers of 1024 only for IEC symbols', () => {
+    expect(rows('Data storage', 1, 'KiB').B).toBe(1024);
+    expect(rows('Data storage', 1, 'MiB').B).toBe(1_048_576);
+    expect(rows('Data storage', 1, 'GiB').B).toBe(1_073_741_824);
+    expect(rows('Data storage', 1, 'TiB').B).toBe(1_099_511_627_776);
+    expect(rows('Data storage', 1, 'PiB').B).toBe(1_125_899_906_842_624);
   });
 
-  it('角度 1 圈 = 360°、1° = π/180 rad', () => {
-    expect(rows('Angle', 1, 'turn')['°']).toBe(360);
-    expect(rows('Angle', 180, '°').rad).toBeCloseTo(Math.PI, 12);
+  it('shows the MB/MiB difference and round-trips within floating-point precision', () => {
+    expect(rows('Data storage', 1, 'MiB').MB).toBeCloseTo(1.048576, 12);
+    expect(rows('Data storage', 1, 'MB').MiB).toBeCloseTo(0.95367431640625, 12);
+    const valueInMB = rows('Data storage', 1.5, 'MiB').MB;
+    expect(rows('Data storage', valueInMB, 'MB').MiB).toBeCloseTo(1.5, 12);
+  });
+});
+
+describe('Other physical dimensions', () => {
+  it('covers area, volume, mass, speed and fixed-duration time', () => {
+    expect(rows('Area', 1, 'ha')['m²']).toBe(10_000);
+    expect(rows('Volume', 1, 'm³').L).toBe(1000);
+    expect(rows('Mass', 1, 't').kg).toBe(1000);
+    expect(rows('Speed', 36, 'km/h')['m/s']).toBe(10);
+    expect(rows('Time', 1, 'week').day).toBe(7);
+    expect(rows('Time', 1, 'month (30d)').day).toBe(30);
+    expect(rows('Time', 1, 'year (365d)').day).toBe(365);
   });
 
-  it('压力：1 atm = 101.325 kPa = 760 mmHg', () => {
+  it('covers power, pressure, angle, energy, force and density', () => {
+    expect(rows('Power', 1, 'kW').W).toBe(1000);
     expect(rows('Pressure', 1, 'atm').kPa).toBeCloseTo(101.325, 6);
     expect(rows('Pressure', 1, 'atm').mmHg).toBeCloseTo(760, 3);
-  });
-
-  // 以下三族本轮新加：数值取自国际固定定义，用来挡住"键翻成英文时把因子改错"
-  it('力：1 kgf = 9.80665 N（标准重力）、1 lbf = 4.4482216152605 N', () => {
+    expect(rows('Angle', 1, 'turn')['°']).toBe(360);
+    expect(rows('Angle', 180, '°').rad).toBeCloseTo(Math.PI, 12);
+    expect(rows('Energy', 1, 'kWh').MJ).toBeCloseTo(3.6, 9);
+    expect(rows('Energy', 1, 'kcal').J).toBe(4184);
     expect(rows('Force', 1, 'kgf').N).toBeCloseTo(9.80665, 6);
     expect(rows('Force', 1, 'lbf').N).toBeCloseTo(4.4482216152605, 10);
-    expect(rows('Force', 1, 'kN').N).toBe(1000);
-  });
-
-  it('能量：1 kcal = 4184 J、1 kWh = 3.6 MJ、1 BTU ≈ 1055.06 J', () => {
-    expect(rows('Energy', 1, 'kcal').J).toBeCloseTo(4184, 6);
-    expect(rows('Energy', 1, 'kWh').MJ).toBeCloseTo(3.6, 9);
-    expect(rows('Energy', 1, 'BTU').J).toBeCloseTo(1055.05585262, 5);
-  });
-
-  it('密度：1 g/cm³ = 1000 kg/m³、1 lb/ft³ ≈ 16.0185 kg/m³', () => {
     expect(rows('Density', 1, 'g/cm³')['kg/m³']).toBe(1000);
     expect(rows('Density', 1, 'lb/ft³')['kg/m³']).toBeCloseTo(16.01846337, 6);
-    expect(rows('Density', 1000, 'g/m³')['kg/m³']).toBe(1);
   });
 
-  it('温度：0 °C = 32 °F = 273.15 K，且往返闭合', () => {
+  it('does not equate mass and force', () => {
+    expect(rows('Mass', 1, 'kg')).not.toHaveProperty('N');
+    expect(rows('Force', 1, 'N')).not.toHaveProperty('kg');
+  });
+});
+
+describe('Temperature affine conversion', () => {
+  it('keeps offsets and temperature symbols separate from linear factors', () => {
     expect(rows('Temperature', 0, 'Celsius').Fahrenheit).toBe(32);
     expect(rows('Temperature', 0, 'Celsius').Kelvin).toBe(273.15);
     expect(rows('Temperature', 100, 'Celsius').Fahrenheit).toBe(212);
-    for (const u of TEMP_UNITS) {
-      expect(fromCelsius(toCelsius(36.6, u), u)).toBeCloseTo(36.6, 9);
-    }
-  });
-
-  it('unitsOf 对每个族都返回非空且唯一的标签', () => {
-    for (const cat of CATEGORIES) {
-      const us = unitsOf(cat as typeof CATEGORIES[number]);
-      // 温度族只有 C/F/K 三个，所以下界取 3（写成 >3 会被自己绊倒）；
-      // 这条真正要防的是空表和重复标签 —— 重复键会让下拉出现两个同名单位。
-      expect(us.length).toBeGreaterThanOrEqual(3);
-      expect(new Set(us).size).toBe(us.length);
+    expect(unitSymbol('Temperature', 'Celsius')).toBe('°C');
+    expect(unitSymbol('Temperature', 'Fahrenheit')).toBe('°F');
+    for (const unit of TEMP_UNITS) {
+      expect(fromCelsius(toCelsius(36.6, unit), unit)).toBeCloseTo(36.6, 9);
     }
   });
 });
