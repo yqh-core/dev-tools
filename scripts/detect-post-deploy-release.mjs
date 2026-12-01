@@ -8,7 +8,6 @@ const PRODUCTION_SMOKE_CONTROL_FILES = new Set([
   'scripts/lib/site-file-classifier.mjs',
   'scripts/lib/deployment-identity.mjs',
   'scripts/lib/deployment-polling.mjs',
-  'scripts/lib/build-marker.mjs',
 ]);
 
 export function classifyProductionSmokeChanges({ files, complete = true }) {
@@ -52,7 +51,7 @@ export function classifyProductionSmokeChanges({ files, complete = true }) {
     reason: deployableFiles.length > 0
       ? 'A Main Production-deployable file changed; run the relevant Production smoke.'
       : controlFiles.length > 0
-        ? 'Production smoke / build-marker safety controls changed; run the guard without a deployment wait.'
+        ? 'Production smoke / deployment-identity controls changed; run the guard without a new site deployment.'
         : 'Only docs, API Studio-only or unrelated control-plane files changed; skip the Main Production smoke.',
   };
 }

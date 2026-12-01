@@ -183,7 +183,7 @@ describe('Production smoke scope classification', () => {
 
   it('runs the Main guard for its own security / release controls without a deployment wait', () => {
     const result = classifyProductionSmokeChanges({
-      files: ['.github/workflows/post-deploy-seo-smoke.yml', 'scripts/lib/build-marker.mjs'],
+      files: ['.github/workflows/post-deploy-seo-smoke.yml', 'scripts/lib/deployment-identity.mjs'],
     });
     expect(result.shouldSmoke).toBe(true);
     expect(result.waitForDeploy).toBe(false);

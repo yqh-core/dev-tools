@@ -10,6 +10,7 @@ describe('shared production deployment boundary', () => {
       'README.md',
       'CONTRIBUTING.md',
       'DEVELOPER_HANDOFF.md',
+      'START_HERE.md',
       'product-api-studio/docs/first-request/index.html',
       'src/api-studio-product/entry.ts',
       'scripts/build-api-studio.mjs',
