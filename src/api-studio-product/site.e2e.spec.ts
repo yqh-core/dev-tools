@@ -1864,6 +1864,177 @@ test('completes the first-request journey from a clean /app origin on desktop an
   }
 });
 
+test('collection-run results reopen their saved requests without sending again', async ({ page }, testInfo) => {
+  test.setTimeout(90_000);
+  await page.setViewportSize({ width: 1440, height: 900 });
+
+  const relayPayloads: RelayPayload[] = [];
+  await page.route('**/api/apiproxy', async (route) => {
+    const payload = route.request().postDataJSON() as RelayPayload;
+    relayPayloads.push(payload);
+    const failed = payload.url.endsWith('/fail');
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        url: payload.url,
+        status: failed ? 503 : 200,
+        statusText: failed ? 'Service Unavailable' : 'OK',
+        headers: { 'content-type': 'application/json' },
+        body: '{"ok":true}',
+        elapsedMs: failed ? 18 : 12,
+      }),
+    });
+  });
+
+  await page.goto('/app/');
+  await page.getByTestId('add-folder').click();
+  const outerFolder = page.locator('[data-test-id="tree-row"][data-node-type="folder"][data-node-name="Users"]');
+  await page.locator('.api-rename').fill('Users');
+  await page.locator('.api-rename').press('Enter');
+  await expect(outerFolder).toBeVisible();
+
+  // Create a nested folder through the same context menu available to users.
+  await outerFolder.hover();
+  await outerFolder.getByRole('button', { name: 'More actions' }).click();
+  await page.getByText('Add folder', { exact: true }).click();
+  await page.locator('.api-rename').fill('Read flows');
+  await page.locator('.api-rename').press('Enter');
+  const innerFolder = page.locator('[data-test-id="tree-row"][data-node-type="folder"][data-node-name="Read flows"]');
+  await expect(innerFolder).toBeVisible();
+
+  // PASS result.
+  await innerFolder.hover();
+  await innerFolder.getByTestId('add-request-into').click();
+  await page.locator('.api-rename').fill('List users');
+  await page.locator('.api-rename').press('Enter');
+  await expect(page.getByTestId('editor-name')).toHaveValue('List users');
+  await page.getByTestId('editor-url').fill('https://api.test/users');
+  await page.getByTestId('editor-url').press('Tab');
+  await expect(page.getByTestId('editor-name')).toHaveValue('List users');
+  await page.getByTestId('add-assertion').click();
+  await page.getByTestId('assertion-expected').last().fill('200');
+  await page.getByTestId('assertion-expected').last().press('Tab');
+
+  // FAIL result: a valid upstream response with an assertion mismatch must not stop the run.
+  await innerFolder.hover();
+  await innerFolder.getByTestId('add-request-into').click();
+  await page.locator('.api-rename').fill('Create user');
+  await page.locator('.api-rename').press('Enter');
+  await expect(page.getByTestId('editor-name')).toHaveValue('Create user');
+  await page.getByTestId('editor-url').fill('https://api.test/fail');
+  await page.getByTestId('editor-url').press('Tab');
+  await expect(page.getByTestId('editor-name')).toHaveValue('Create user');
+  await page.getByTestId('add-assertion').click();
+  await page.getByTestId('assertion-expected').last().fill('200');
+  await page.getByTestId('assertion-expected').last().press('Tab');
+
+  // NOT SENT result: an unresolved variable is diagnosed locally; no Relay call is made.
+  await innerFolder.hover();
+  await innerFolder.getByTestId('add-request-into').click();
+  await page.locator('.api-rename').fill('Needs variable');
+  await page.locator('.api-rename').press('Enter');
+  await expect(page.getByTestId('editor-name')).toHaveValue('Needs variable');
+  await page.getByTestId('editor-url').fill('https://api.test/{{missingEndpoint}}');
+  await page.getByTestId('editor-url').press('Tab');
+  await expect(page.getByTestId('editor-name')).toHaveValue('Needs variable');
+  await expect(page.locator('[data-test-id="tree-row"][data-node-name="List users"]')).toBeVisible();
+  await expect(page.locator('[data-test-id="tree-row"][data-node-name="Create user"]')).toBeVisible();
+  await expect(page.locator('[data-test-id="tree-row"][data-node-name="Needs variable"]')).toBeVisible();
+
+  // Hide both ancestors before running so navigation must reveal the complete path.
+  await innerFolder.getByRole('button', { name: 'Collapse' }).click();
+  await outerFolder.getByRole('button', { name: 'Collapse' }).click();
+  await expect(innerFolder).toHaveCount(0);
+
+  await page.getByTestId('run-collection').click();
+  const resultList = page.getByTestId('run-result-list');
+  const resultRows = page.getByTestId('run-request-result');
+  await expect(resultRows).toHaveCount(3);
+  await expect(resultRows.nth(0)).toHaveAttribute('data-outcome', 'passed');
+  await expect(resultRows.nth(1)).toHaveAttribute('data-outcome', 'failed');
+  await expect(resultRows.nth(2)).toHaveAttribute('data-outcome', 'not-sent');
+  expect(relayPayloads).toHaveLength(2);
+  expect(relayPayloads.map(payload => payload.url)).toEqual([
+    'https://api.test/users',
+    'https://api.test/fail',
+  ]);
+
+  // FAIL → exact nested request. Expanding ancestors and selecting it must not
+  // dismiss the result summary or replay the request.
+  const failedResult = resultRows.nth(1);
+  await failedResult.locator('summary').click();
+  const openFailedRequest = failedResult.getByTestId('run-request-open');
+  await openFailedRequest.focus();
+  await expect(openFailedRequest).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(outerFolder).toBeVisible();
+  await expect(innerFolder).toBeVisible();
+  await expect(outerFolder).toHaveAttribute('aria-expanded', 'true');
+  await expect(innerFolder).toHaveAttribute('aria-expanded', 'true');
+  const failedRequestRow = page.locator('[data-test-id="tree-row"][data-node-name="Create user"]');
+  await expect(failedRequestRow).toHaveAttribute('aria-selected', 'true');
+  await expect(failedRequestRow).toBeFocused();
+  await expect(page.getByTestId('editor-name')).toHaveValue('Create user');
+  await expect(page.getByTestId('editor-url')).toHaveValue('https://api.test/fail');
+  await expect(resultList.locator('[data-test-id="run-request-result"]')).toHaveCount(3);
+  expect(relayPayloads).toHaveLength(2);
+
+  // NOT SENT → exact request is navigable too, even though it never reached Relay.
+  const notSentResult = resultRows.nth(2);
+  await notSentResult.locator('summary').click();
+  await notSentResult.getByTestId('run-request-open').click();
+  const missingRequestRow = page.locator('[data-test-id="tree-row"][data-node-name="Needs variable"]');
+  await expect(missingRequestRow).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByTestId('editor-name')).toHaveValue('Needs variable');
+  await expect(page.getByTestId('editor-url')).toHaveValue('https://api.test/{{missingEndpoint}}');
+  expect(relayPayloads).toHaveLength(2);
+
+  // If the original request is deleted after a run, its historical result is
+  // retained and the action becomes an explicit unavailable state.
+  const passedResult = resultRows.nth(0);
+  await passedResult.locator('summary').click();
+  await passedResult.getByTestId('run-request-open').click();
+  const passedRequestRow = page.locator('[data-test-id="tree-row"][data-node-name="List users"]');
+  await expect(passedRequestRow).toHaveAttribute('aria-selected', 'true');
+  await passedRequestRow.hover();
+  await passedRequestRow.getByRole('button', { name: 'More actions' }).click();
+  await page.getByText('Delete', { exact: true }).last().click();
+  await page.getByRole('button', { name: 'Delete', exact: true }).last().click();
+  await expect(passedRequestRow).toHaveCount(0);
+  await expect(passedResult.getByTestId('run-request-unavailable')).toContainText('no longer in the collection');
+  await expect(passedResult.getByTestId('run-request-open')).toHaveCount(0);
+  await expect(resultRows).toHaveCount(3);
+
+  // Narrow layout keeps the action touch-sized and the result panel inside the viewport.
+  await page.setViewportSize({ width: 390, height: 844 });
+  const missingOpen = notSentResult.getByTestId('run-request-open');
+  await missingOpen.scrollIntoViewIfNeeded();
+  const openBounds = await missingOpen.boundingBox();
+  expect(openBounds?.height).toBeGreaterThanOrEqual(44);
+  const geometry = await page.evaluate(() => ({
+    documentWidth: document.documentElement.scrollWidth,
+    viewportWidth: document.documentElement.clientWidth,
+  }));
+  expect(geometry.documentWidth).toBeLessThanOrEqual(geometry.viewportWidth);
+  await page.screenshot({ path: testInfo.outputPath('collection-run-request-navigation-mobile.png'), fullPage: true });
+  expect(relayPayloads).toHaveLength(2);
+});
+
+test('collections guide explains how to reopen a request from a run result', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/docs/collections/');
+  await expect(page.getByRole('heading', { level: 1, name: 'Organize requests and environments' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Review and fix a run result' })).toBeVisible();
+  await expect(page.getByText(/PASS, FAIL or NOT SENT/)).toBeVisible();
+  await expect(page.getByText(/without sending it again/)).toBeVisible();
+  const geometry = await page.evaluate(() => ({
+    documentWidth: document.documentElement.scrollWidth,
+    viewportWidth: document.documentElement.clientWidth,
+  }));
+  expect(geometry.documentWidth).toBeLessThanOrEqual(geometry.viewportWidth);
+});
+
 test('collection tree supports managed keyboard navigation and exposes its hierarchy', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   const relayCalls: string[] = [];

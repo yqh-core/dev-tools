@@ -52,6 +52,25 @@ Bruno v4.4.0 (2026-11-24) documents value-preserving OpenAPI sync, collection/fo
 
 API Studio translation: preserve current non-mutating OpenAPI refresh preview, explicit conflict choices and full readiness diagnostics. Later candidates are contextual Collection / Environment actions and faster recovery from request setup errors. Re-read the script support matrix before any pm.* changes; masking is not encryption.
 
+## Runner recovery benchmark and current implementation — 2026-12-01
+
+Postman's official Collection Runner guidance documents opening a request from its result and separating runtime errors from failed user assertions. This is a concrete workflow benchmark, not a reason to copy Postman's account/team model.
+
+API Studio implementation slice **PR #380**:
+- Adds **Open request** to retained PASS / FAIL / NOT SENT result details.
+- Expands every collapsed ancestor folder, selects and focuses the exact saved request, then loads it into the existing editor.
+- Does not Send, retry, clear the report, mutate the request or discard its historical result.
+- If the request no longer exists in the collection, retains the historical run result and states that the request is unavailable.
+- Automated acceptance uses a mocked Relay with a nested two-folder fixture, a passing request, an assertion failure, a missing-variable NOT SENT case, keyboard activation, zero additional Relay calls, delete-after-run behavior and a 390px viewport check.
+
+The PR is implementation-in-progress until exact-head CI, Verify and both product Preview checks pass, then the merge-SHA API Studio Production smoke passes. A mocked Relay journey is not live Relay capacity evidence.
+
+**Next Runner improvement after this slice:** add All / Failed / Not sent filtering and distinguish request transport/runtime errors from assertion and script failures. Keep report data immutable while the user edits the saved request. Consider browser-local run history only after defining retention, storage caps, deletion and credential-redaction rules.
+
+Official Postman references:
+- https://learning.postman.com/docs/tests-and-scripts/running-collections/intro-to-collection-runs
+- https://learning.postman.com/docs/tests-and-scripts/running-collections/intro-to-collection-runs/debug-run-results
+
 ## Current API Studio strengths
 
 - Independent public home, /app/ workspace and five task guides.
@@ -63,7 +82,7 @@ API Studio translation: preserve current non-mutating OpenAPI refresh preview, e
 - Production first-request proof on PR #371: one deliberate GET to https://example.com/ returned HTTP 200 in 16 ms via one Relay call, no automatic retry, with 390 / 1440 layout checks.
 - PR #376 synced the production test with the visible Setup badge; it merged at Main 49c8153 after exact-head CI / Verify and both Preview checks passed.
 
-## Concrete design gaps and next P1 slice
+## Historical first-fold gaps — closed in PR #377
 
 1. Hero headline is memorable but does not name the HTTP API task quickly enough.
 2. First-fold visitors should jump directly to Send, Organize or Test rather than infer the next step from the walkthrough.
@@ -71,7 +90,7 @@ API Studio translation: preserve current non-mutating OpenAPI refresh preview, e
 4. Settings gear exists in WorkspaceShell.vue but CSS currently hides it. Reveal it on desktop and make it an accessible icon-first 44px control on narrow screens.
 5. Marketing CTA accent is mint while workspace primary accent is violet. Establish one semantic family: navy base, violet/lavender primary action, blue information and mint success; do not impose it on other portfolio products.
 
-## Next code batch: homepage task entry + workspace chrome
+## Shipped first-fold batch — PR #377
 
 - Make the hero explicit about sending HTTP API requests and understanding responses.
 - Add three visible, accessible task shortcuts linked to /docs/first-request/, /docs/collections/ and /docs/scripts-and-assertions/.
@@ -88,7 +107,7 @@ API Studio translation: preserve current non-mutating OpenAPI refresh preview, e
 | P1 | Homepage task entry + Settings chrome | 320 / 390 / 1440 screenshots, accessible links, correct theme metadata, no overflow |
 | P1 | Response diagnosis / recovery | status, headers, body, size, retry and no accidental duplicate send |
 | P2 | Collection / Environment contextual actions | keyboard/context menu, destructive confirmation, no silent data loss |
-| P2 | Runner result navigation and redacted export | per-request navigation, filtering, report output and secret protection |
+| P2 | Runner result recovery and report navigation | PR #380 implements navigation for PASS / FAIL / NOT SENT; exact-head and Production acceptance pending. Next: result filters and error-origin taxonomy |
 | P2 | Onboarding and task guides | reproducible examples and common failure mapping |
 | P3 | Team sync / hosted secrets / collaboration | only after backend, product and security design |
 | HOLD | GraphQL / gRPC / WebSocket / MQTT | not current differentiator; require evidence and explicit transport model |

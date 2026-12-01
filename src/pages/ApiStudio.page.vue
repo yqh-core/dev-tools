@@ -15,6 +15,7 @@ import type { ChainSource, CollectionNode, RequestNode, TreeNode } from '@/tools
 import {
   addFolder,
   addRequest,
+  ancestorFolders,
   chainSources,
   countRequests,
   countRequestsNeedingAttention,
@@ -1014,16 +1015,25 @@ function findInTree(node: CollectionNode, id: string): TreeNode | null {
   return node.id === id ? node : walk(node.items);
 }
 
+const edName = ref('');
+
 function commitRename() {
-  if (!renamingId.value) {
+  const id = renamingId.value;
+  if (!id) {
     return;
   }
-  const r = renameNode(tree.value, renamingId.value, renameValue.value);
+  const r = renameNode(tree.value, id, renameValue.value);
   if (r.error) {
     banner.value = r.error;
   }
   else {
     applyTree(r.tree);
+    // Tree inline rename and the request editor are two views of the same saved
+    // name. Keep the selected editor draft in sync or the next URL/assertion
+    // commitRequest() would silently restore the pre-rename name.
+    if (selectedId.value === id) {
+      edName.value = renameValue.value.trim();
+    }
   }
   renamingId.value = null;
 }
@@ -1073,7 +1083,6 @@ const selectedRequest = computed<RequestNode | null>(() =>
   selectedId.value ? findRequestNode(tree.value, selectedId.value) : null,
 );
 
-const edName = ref('');
 const edMethod = ref('GET');
 const edUrl = ref('');
 const edBody = ref('');
@@ -2139,6 +2148,27 @@ function dismissRun() {
   runOutput.value = '';
   runProgress.value = { completed: 0, total: 0, current: null };
   cancelRequested.value = false;
+}
+
+async function openRequestFromRun(result: CollectionRunSummary['results'][number]) {
+  const request = findRequestNode(tree.value, result.id);
+  if (!request) {
+    banner.value = 'This request is no longer in the collection. Its result remains in the current run report.';
+    return;
+  }
+
+  // Render the full ancestor path before selecting/focusing the row. Vue batches
+  // reactive updates; waiting here prevents focus/selection racing a collapsed row.
+  const expanded = new Set(collapsed.value);
+  for (const folder of ancestorFolders(tree.value, result.id)) {
+    expanded.delete(folder.id);
+  }
+  collapsed.value = expanded;
+  await nextTick();
+  selectNode(request.id);
+  await nextTick();
+  focusTreeItem(request.id);
+  banner.value = 'Opened the saved request from the run results. No request was sent.';
 }
 
 // ── 视图辅助 ────────────────────────────────────────────────────────
@@ -3236,6 +3266,22 @@ function onMenuSelect(key: string, node: TreeNode) {
                   </span>
                 </summary>
                 <div class="api-run-request-detail">
+                  <div class="api-run-request-actions">
+                    <button
+                      v-if="findRequestNode(tree, result.id)"
+                      class="api-tool-btn api-run-open-request"
+                      type="button"
+                      data-test-id="run-request-open"
+                      aria-label="Open request in collection"
+                      title="Open the saved request without sending it again"
+                      @click="openRequestFromRun(result)"
+                    >
+                      Open request
+                    </button>
+                    <p v-else class="api-run-request-unavailable" data-test-id="run-request-unavailable">
+                      This saved request is no longer in the collection. Its result remains in this run report.
+                    </p>
+                  </div>
                   <p v-if="result.error" class="api-run-detail-error">{{ redactRunText(result.error) }}</p>
                   <p v-if="result.scriptError" class="api-run-detail-error">{{ redactRunText(result.scriptError) }}</p>
                   <section v-if="result.report?.results.length" class="api-run-checks" aria-label="Request assertions">
@@ -4371,6 +4417,27 @@ function onMenuSelect(key: string, node: TreeNode) {
   overflow-wrap: anywhere;
   color: var(--api-text-soft);
   font-size: var(--api-fs-xs);
+}
+
+.api-run-request-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--api-border);
+}
+
+.api-run-open-request {
+  min-height: 44px;
+}
+
+.api-run-request-unavailable {
+  margin: 0;
+  color: var(--api-text-soft);
+  font-size: var(--api-fs-sm);
+  line-height: 1.45;
+  text-align: right;
 }
 
 .api-run-request-meta {
