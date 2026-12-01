@@ -1954,7 +1954,23 @@ test('collection-run results reopen their saved requests without sending again',
   await expect(resultRows.nth(0)).toHaveAttribute('data-outcome', 'passed');
   await expect(resultRows.nth(1)).toHaveAttribute('data-outcome', 'failed');
   await expect(resultRows.nth(2)).toHaveAttribute('data-outcome', 'not-sent');
+  await expect(page.getByTestId('banner')).toHaveText('Run finished with issues — 1 failed, 1 not sent.');
+  await expect(page.getByTestId('run-result-status')).toHaveText('Completed with issues');
   expect(relayPayloads).toHaveLength(2);
+  const allFilter = page.getByTestId('run-filter-all');
+  const failedFilter = page.getByTestId('run-filter-failed');
+  const notSentFilter = page.getByTestId('run-filter-not-sent');
+  await expect(allFilter).toHaveAttribute('aria-pressed', 'true');
+  await expect(allFilter).toContainText('3');
+  await failedFilter.click();
+  await expect(resultRows).toHaveCount(1);
+  await expect(resultRows.first()).toHaveAttribute('data-outcome', 'failed');
+  await expect(page.getByTestId('run-result-filter-count')).toContainText('Showing 1 of 3');
+  await notSentFilter.click();
+  await expect(resultRows).toHaveCount(1);
+  await expect(resultRows.first()).toHaveAttribute('data-outcome', 'not-sent');
+  await allFilter.click();
+  await expect(resultRows).toHaveCount(3);
   expect(relayPayloads.map(payload => payload.url)).toEqual([
     'https://api.test/users',
     'https://api.test/fail',
@@ -1964,6 +1980,7 @@ test('collection-run results reopen their saved requests without sending again',
   // dismiss the result summary or replay the request.
   const failedResult = resultRows.nth(1);
   await failedResult.locator('summary').click();
+  await expect(failedResult.getByTestId('run-error-origin')).toContainText('Response assertion');
   const openFailedRequest = failedResult.getByTestId('run-request-open');
   await openFailedRequest.focus();
   await expect(openFailedRequest).toBeFocused();
@@ -1983,6 +2000,7 @@ test('collection-run results reopen their saved requests without sending again',
   // NOT SENT → exact request is navigable too, even though it never reached Relay.
   const notSentResult = resultRows.nth(2);
   await notSentResult.locator('summary').click();
+  await expect(notSentResult.getByTestId('run-error-origin')).toContainText('Local validation');
   await notSentResult.getByTestId('run-request-open').click();
   const missingRequestRow = page.locator('[data-test-id="tree-row"][data-node-name="Needs variable"]');
   await expect(missingRequestRow).toHaveAttribute('aria-selected', 'true');
