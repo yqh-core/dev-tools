@@ -218,7 +218,7 @@ test('production first request resolves local readiness and sends one explicit G
   if (await page.getByTestId('single-response').count()) {
     const response = page.getByTestId('single-response');
     await expect(response).toContainText('200 OK');
-    await expect(response).toContainText(/\\d+(?:\\.\\d+)?\\s*ms/i);
+    await expect(response).toContainText(/\d+(?:\.\d+)?\s*ms/i);
     await expect(page.getByTestId('single-response-body')).toContainText('Example Domain');
     outcome = 'upstream-200';
     observedStatus = 200;
