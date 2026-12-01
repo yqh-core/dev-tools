@@ -72,6 +72,14 @@ test('production workspace is noindex, opens empty, sends no request automatical
     await page.goto('/app/');
     await expect(page.getByText('No requests yet')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Guides' })).toHaveAttribute('href', '/docs/');
+    const buildIdentity = page.getByTestId('build-identity');
+    if (viewport.width > 520) {
+      await expect(buildIdentity).toHaveText(/^Build [0-9a-f]{7}$/);
+      await expect(buildIdentity).toHaveAttribute('title', /^Build commit [0-9a-f]{40}$/);
+    }
+    else {
+      await expect(buildIdentity).toBeHidden();
+    }
     await expect(page.locator('meta[name=\"robots\"]')).toHaveAttribute('content', 'noindex,nofollow');
     await expect(page.locator('link[rel=\"canonical\"]')).toHaveCount(0);
 
