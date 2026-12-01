@@ -112,13 +112,23 @@ describe('current Main resolution for superseded Verify triggers', () => {
       triggerSha,
       currentMainSha,
       fetchCommit: async sha => {
+        if (sha === triggerSha) {
+          return { sha, files: ['strategy/older-note.md'], parents: [] };
+        }
         expect(sha).toBe(currentMainSha);
         return { sha, files: ['src/App.vue', 'src/tools/homepage/index.ts'], parents: [] };
       },
       compareCommits: async (base, head) => {
         expect(base).toBe(triggerSha);
         expect(head).toBe(currentMainSha);
-        return { status: 'ahead', ahead_by: 3 };
+        return {
+          status: 'ahead',
+          ahead_by: 3,
+          files: [
+            { filename: 'src/App.vue', status: 'modified' },
+            { filename: 'src/tools/homepage/index.ts', status: 'modified' },
+          ],
+        };
       },
     });
 
