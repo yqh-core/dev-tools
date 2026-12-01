@@ -102,3 +102,11 @@ Current branch `feat/api-studio-response-inspector-v2` (based on the merged Main
 - Corrected `.github/workflows/verify.yml` order is now: API Studio build → Noto CJK font install → API Studio Chromium install → API Studio Playwright E2E → product-output validation → API-only artifacts.
 - The self-test error now names the ordering contract explicitly. No tests/artifacts were removed and no product runtime code was changed as part of this fix.
 - Current branch head after correction: `bae5bc2ffef95d39d40e280fc9b4814b835db4b3`. This note itself will be part of the final PR head; wait for its exact CI/Verify/Preview checks before merge.
+
+
+## PR #385 lint gate finding — corrected (2026-12-01)
+
+- The first corrected-order head `34adb00c91493a502fdfe45f8940aa3138e72643` passed both `classify-docs-only` jobs and the CoderKit Preview, but Main CI failed at the existing full-repo `pnpm run lint` step. Verify was still running at the checkpoint.
+- The lint failure was exactly three `no-multiple-empty-lines` errors introduced by appending new code to existing files: one separator before the new response helpers in `response.ts`, one before the new media/header unit suite in `response.test.ts`, and one before the new response-inspector Playwright case in `site.e2e.spec.ts`.
+- The workflow log reported 840 total problems (3 errors / 837 warnings); the other warnings are the repository's existing warning-level Vue/UnoCSS style findings across unrelated files. The three new errors were removed by normalizing only those exact three separators; no lint rules or warning policy were weakened and no unrelated file was reformatted.
+- Latest style-fix commits on the same branch are `d1d47e5d8d3284fdafdd8fa353b5f997ec2727fe`, `354423b9b333c601cfd903f89ccdae09fc3d5850`, `6627f80e424ca0e5f0fcb28b2b2c170657310dad`. The resulting branch head is `6627f80e424ca0e5f0fcb28b2b2c170657310dad`; final-head checks must run again before merge.
