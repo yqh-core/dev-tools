@@ -24,6 +24,7 @@ jobs:
     env:
       PREVIEW_URL: https://csp-observe.coderkit.pages.dev
       BASE_URL: https://csp-observe.coderkit.pages.dev
+      EXPECTED_PREVIEW_SHA: ${{ github.event.pull_request.head.sha }}
       NO_WEB_SERVER: 'true'
     steps:
       - uses: actions/checkout@v4
@@ -47,10 +48,14 @@ jobs:
           for attempt in $(seq 1 36); do
             if curl --fail --silent --show-error --max-time 15 \
               --dump-header /tmp/csp-preview-headers \
-              --output /dev/null "$PREVIEW_URL/"; then
+              --output /tmp/csp-preview-index.html "$PREVIEW_URL/"; then
               if grep -qi '^content-security-policy-report-only:' /tmp/csp-preview-headers; then
-                echo "Cloudflare Pages Preview is serving the script-only Report-Only policy."
-                exit 0
+                expected_marker="<meta name=\"digdevbox-build-sha\" content=\"$EXPECTED_PREVIEW_SHA\">"
+                if grep -Fq "$expected_marker" /tmp/csp-preview-index.html; then
+                  echo "Cloudflare Pages Preview serves the Report-Only policy and exact PR-head build SHA $EXPECTED_PREVIEW_SHA."
+                  exit 0
+                fi
+                echo "Preview is serving a stale build marker; expected $EXPECTED_PREVIEW_SHA (attempt $attempt/36)."
               fi
             fi
             echo "Preview/header not ready (attempt $attempt/36); retrying."
