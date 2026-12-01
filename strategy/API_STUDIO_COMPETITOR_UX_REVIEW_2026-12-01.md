@@ -133,3 +133,22 @@ Official Postman references:
 - Test JSON, vendor JSON, plain text that looks like JSON, malformed/missing content type, HTML-as-text, empty bodies, keyboard controls, 320/390/1440 layouts and zero Relay calls when navigating between sections.
 
 **Release truth:** source and documentation changes are prepared on the branch; no test, Preview or Production acceptance is claimed until the exact final PR head and merge SHA are verified.
+
+
+## Source-checked benchmark details — 2026-12-01
+
+The current official Postman response documentation was rechecked on 2026-12-01:
+https://learning.postman.com/docs/use/send-requests/response-data/responses/
+
+- Postman's response viewer separates the Body and Headers views and exposes test results, network information, response size and response time. Its Body view includes a detected data type, search and filtering; the Headers view presents key/value pairs; the test-results header reports passed versus total.
+- Postman also supports refreshing assertion results against the already-received response without sending the request again. This is a useful distinction: inspecting or re-running local assertions should not repeat a potentially state-changing API request.
+- API Studio's bounded implementation uses **Body / Headers / Tests**, with no extra network request when navigating sections. It keeps the status/time context visible, searches body text and header names/values, and retains existing assertion output. Cookie inspection, rich data previews, AI visualization, response example saving and binary decoding are not part of this batch.
+
+The current IntelliJ IDEA 2026.3 official tool-window guidance was also checked on 2026-12-01:
+https://www.jetbrains.com/help/idea/tool-windows.html
+https://www.jetbrains.com/help/idea/manipulating-the-tool-windows.html
+
+- Mature IDE workbenches separate the editor from task-specific tool windows; each panel has a header/content area, optional toolbar and tabs/dropdown views. Tool windows can be moved, resized, hidden, detached and arranged for widescreen use.
+- Translation for this browser product: request editing and response inspection should have distinct visual hierarchy; the response should expose a small set of predictable result sections and preserve the request workspace. Do not imitate floating desktop panels or add docking complexity to a compact browser app. Mobile uses a simple, reflowing section control rather than IDE-style docks.
+
+The benchmark informs interaction hierarchy, not a marketing claim of feature parity.
