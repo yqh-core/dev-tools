@@ -1016,15 +1016,22 @@ function findInTree(node: CollectionNode, id: string): TreeNode | null {
 }
 
 function commitRename() {
-  if (!renamingId.value) {
+  const id = renamingId.value;
+  if (!id) {
     return;
   }
-  const r = renameNode(tree.value, renamingId.value, renameValue.value);
+  const r = renameNode(tree.value, id, renameValue.value);
   if (r.error) {
     banner.value = r.error;
   }
   else {
     applyTree(r.tree);
+    // Tree inline rename and the request editor are two views of the same saved
+    // name. Keep the selected editor draft in sync or the next URL/assertion
+    // commitRequest() would silently restore the pre-rename name.
+    if (selectedId.value === id) {
+      edName.value = renameValue.value.trim();
+    }
   }
   renamingId.value = null;
 }

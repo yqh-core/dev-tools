@@ -1908,8 +1908,10 @@ test('collection-run results reopen their saved requests without sending again',
   await innerFolder.getByTestId('add-request-into').click();
   await page.locator('.api-rename').fill('List users');
   await page.locator('.api-rename').press('Enter');
+  await expect(page.getByTestId('editor-name')).toHaveValue('List users');
   await page.getByTestId('editor-url').fill('https://api.test/users');
   await page.getByTestId('editor-url').press('Tab');
+  await expect(page.getByTestId('editor-name')).toHaveValue('List users');
   await page.getByTestId('add-assertion').click();
   await page.getByTestId('assertion-expected').last().fill('200');
   await page.getByTestId('assertion-expected').last().press('Tab');
@@ -1919,8 +1921,10 @@ test('collection-run results reopen their saved requests without sending again',
   await innerFolder.getByTestId('add-request-into').click();
   await page.locator('.api-rename').fill('Create user');
   await page.locator('.api-rename').press('Enter');
+  await expect(page.getByTestId('editor-name')).toHaveValue('Create user');
   await page.getByTestId('editor-url').fill('https://api.test/fail');
   await page.getByTestId('editor-url').press('Tab');
+  await expect(page.getByTestId('editor-name')).toHaveValue('Create user');
   await page.getByTestId('add-assertion').click();
   await page.getByTestId('assertion-expected').last().fill('200');
   await page.getByTestId('assertion-expected').last().press('Tab');
@@ -1930,8 +1934,13 @@ test('collection-run results reopen their saved requests without sending again',
   await innerFolder.getByTestId('add-request-into').click();
   await page.locator('.api-rename').fill('Needs variable');
   await page.locator('.api-rename').press('Enter');
+  await expect(page.getByTestId('editor-name')).toHaveValue('Needs variable');
   await page.getByTestId('editor-url').fill('https://api.test/{{missingEndpoint}}');
   await page.getByTestId('editor-url').press('Tab');
+  await expect(page.getByTestId('editor-name')).toHaveValue('Needs variable');
+  await expect(page.locator('[data-test-id="tree-row"][data-node-name="List users"]')).toBeVisible();
+  await expect(page.locator('[data-test-id="tree-row"][data-node-name="Create user"]')).toBeVisible();
+  await expect(page.locator('[data-test-id="tree-row"][data-node-name="Needs variable"]')).toBeVisible();
 
   // Hide both ancestors before running so navigation must reveal the complete path.
   await innerFolder.getByRole('button', { name: 'Collapse' }).click();
