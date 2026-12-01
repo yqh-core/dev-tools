@@ -70,7 +70,7 @@ describe('API Studio initial browser chrome colors', () => {
     const rootCss = marketingCss.split(':root {')[1]?.split('}')[0] || '';
     expect(rootCss).toContain('background: #08111d;');
     expect(themeColor(marketingHtml)).toBe('#08111d');
-    expect(workspaceShell).toContain("useStorage<ApiTheme>('api-studio:theme', 'light')");
+    expect(workspaceShell).toContain('useStorage<ApiTheme>(\'api-studio:theme\', \'light\')');
     expect(themeColor(workspaceHtml)).toBe('#f7f7fc');
     expect(token('--api-bg')).toBe('#f7f7fc');
   });
