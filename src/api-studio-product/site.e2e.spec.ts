@@ -1782,6 +1782,10 @@ test('completes the first-request journey from a clean /app origin on desktop an
     await expect(page.getByTestId('single-response-body')).toContainText('"created": true');
     expect(relayAttempts).toBe(2);
 
+    // Assertion results now live in their dedicated response section.
+    const testsSection = page.getByTestId('response-section-tests');
+    await testsSection.click();
+    await expect(testsSection).toHaveAttribute('aria-pressed', 'true');
     const assertionReport = page.getByTestId('single-assertion-report');
     await expect(assertionReport).toContainText('2/2 assertions passed');
     await expect(assertionReport.locator('[data-passed="true"]')).toHaveCount(2);
