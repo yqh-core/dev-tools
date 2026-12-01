@@ -5,7 +5,7 @@ This repository contains the DigDevBox main developer-tools site (CoderKit) and 
 ## Latest continuation (2026-12-01)
 
 - Main baseline after PR #371: `ab3ffcf04f5eeea34f0a17822e23481085354b92`.
-- PR [#371](https://github.com/yqh-core/dev-tools/pull/371) merged; exact PR-head CI #46569506461 and Verify #46569506477 passed. It adds a Production-only API Studio first-request Playwright test; actual post-merge custom-host acceptance is still UNKNOWN until the relevant Pages and Production smoke evidence is read.
+- PR [#371](https://github.com/yqh-core/dev-tools/pull/371) merged; exact PR-head CI #46569506461 and Verify #46569506477 passed. Post-merge API Studio Production smoke #46575544883 then passed 6/6 on exact Main SHA `ab3ffcf...`; the real explicit GET returned HTTP 200 in 16 ms, single Relay call/no auto retry, with 390/1440 layout checks. Main post-deploy CSP guard #46575544792 passed on both Main aliases.
 - The live automation inventory has exactly two enabled tasks. The latest completed UX QA run is #81ac3d01-4118-8328-a735-03bab4bd105d and tested API Studio request readiness (not all ten sites). API Studio Product Execution run #87c53430-1df0-8330-9bf2-bc2b93c7624c failed with no deliverable. Full attribution and history are recorded in the latest session log below.
 - Low-sample GSC/GA4/AdSense remains monitor-only. Preserve all portfolio investment gates and distinct visual identities.
 
