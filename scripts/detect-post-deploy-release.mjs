@@ -24,9 +24,22 @@ export function classifyProductionSmokeChanges({ files, complete = true }) {
     };
   }
 
-  const paths = files
-    .map(file => typeof file === 'string' ? file : file?.filename)
-    .filter(Boolean);
+  const paths = files.map(file => {
+    if (typeof file === 'string') return file;
+    if (file && typeof file.filename === 'string' && file.filename.length > 0) return file.filename;
+    return null;
+  });
+  if (paths.some(path => path === null)) {
+    return {
+      shouldSmoke: true,
+      waitForDeploy: true,
+      checkHomepageVisual: true,
+      checkEtaRelease: true,
+      deployableFiles: [],
+      controlFiles: [],
+      reason: 'Changed-file response contained an unknown entry; fail open and run the full Production smoke.',
+    };
+  }
   const deployableFiles = paths.filter(isDeployableSiteFile);
   const controlFiles = paths.filter(path => PRODUCTION_SMOKE_CONTROL_FILES.has(path));
   return {

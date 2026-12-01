@@ -202,6 +202,7 @@ describe('Production smoke scope classification', () => {
       { files: [], complete: true },
       { files: ['strategy/roadmap.md'], complete: false },
       { files: Array.from({ length: 300 }, (_, i) => 'strategy/' + i + '.md') },
+      { files: [null] },
     ]) {
       const result = classifyProductionSmokeChanges(input);
       expect(result.shouldSmoke).toBe(true);
