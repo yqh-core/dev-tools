@@ -1,6 +1,6 @@
 # DigDevBox product UX and content method
 
-**Version:** 1.12 · **Updated:** 2026-12-01  
+**Version:** 1.13 · **Updated:** 2026-12-01  
 **Applies to:** the ten DigDevBox product/site experiences, including the independent API Studio product.
 
 This is the shared working method for improving product quality, homepage presentation, tool layouts, settings, tutorials and editorial content. It is a method standard, **not a shared visual template**. Each product keeps its own audience, brand, typography, color language, density and interaction model.
@@ -522,5 +522,20 @@ The API Studio implementation in PR #373 is the current reference pattern.
 - Unknown, mixed, renamed, truncated or unavailable diff remains full CI / Verify. Manual dispatch always runs full checks. Existing required job IDs `ci` and `build` remain; no top-level path filters.
 - Main Production smoke runs for deployable Main site files or changes to its own smoke / deployment-identity guard. Docs-only, API Studio-only and unrelated control-plane changes skip Main smoke; dedicated API Studio Production smoke remains.
 - Incomplete Production file scope fails open. Exact ancestry, live build marker, CSP / response checks and bounded 10-second deployment polling remain.
-- PR #378 implements this second pass; exact-head checks and post-merge acceptance are pending.
+- PR #379 implements the second pass and is merged at `7f776b2bf52a0bb66af52df62414d21d106129b2`. Exact-head CI / Verify and CoderKit / API Studio Preview checks passed. The merged Main Production behavior still requires its normal post-merge observation; do not infer it from PR Preview.
+- PR #379 further narrows production crawl scope and adds exact-tree Main check reuse; preserve its fail-open fallback and full scheduled/manual nine-site audit.
 - Full rules: `strategy/DIGDEVBOX_ENGINEERING_EXECUTION_EFFICIENCY_METHOD.md`.
+
+
+## 24. Collection Runner result recovery — PR #380 (v1.13)
+
+Collection execution is a diagnose → edit → rerun workflow. A result is only useful if the user can get back to the exact saved request without losing the evidence.
+
+- Every retained **PASS / FAIL / NOT SENT** result should expose a clear **Open request** action when its request still exists.
+- Navigation reveals all collapsed ancestor folders, selects and focuses the exact tree row, and loads the existing request editor. It must not send, retry, alter the request or dismiss the run summary.
+- A result can outlive its source request. If the request was deleted or otherwise removed, retain the historical result and show an explicit unavailable state rather than silently hiding the action or fabricating a replacement.
+- Acceptance must cover nested folders, passing responses, assertion failures, preflight / missing-variable NOT SENT results, keyboard activation, a deleted request, unchanged result count, zero additional Relay calls, no credential leakage and narrow-screen geometry with a touch-sized control.
+- Use a mocked Relay for deterministic browser regression. This proves navigation and UI behavior only, not live upstream behavior, Relay capacity or product Production deployment.
+- The guide on collections and environments must explain how to review outcomes and reopen a request in direct, reproducible language.
+
+PR #380 implements this slice; keep it marked in progress until exact-head automated checks, Preview and merge-SHA Production acceptance are all confirmed.

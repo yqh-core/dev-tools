@@ -1,6 +1,6 @@
 # DigDevBox engineering execution efficiency method
 
-**Version:** 1.1 · **Effective:** 2026-12-01
+**Version:** 1.2 · **Effective:** 2026-12-01
 
 The objective is completed product outcomes, not commit count, workflow count or visible activity. Preserve meaningful quality gates while removing redundant starts, stale runs, repeated polling and fragmented work.
 
@@ -85,3 +85,20 @@ Keep CI and Verify separate until step timings show safe duplication. Their resp
 - nektos/act: https://github.com/nektos/act
 
 Local emulation is not proof of GitHub-hosted execution, Cloudflare deployment or Production acceptance. No quality gate is removed by this method.
+
+## 8. Second-pass controls merged in PR #379
+
+Main commit: `7f776b2bf52a0bb66af52df62414d21d106129b2`.
+
+- **Exact-tree merge reuse:** on a Main push, reuse PR-head CI / Verify only when one merged Main PR is proven, the merge commit tree exactly equals the tested PR-head tree, and the latest exact-head required jobs `ci` and `build` both completed successfully. Direct pushes, missing / ambiguous PR associations, API errors, absent or failed checks, cancelled runs, stale attempts and tree mismatch fail open to full Main validation. The required job identities remain present.
+- **Production crawl scope:** a Main product change crawls Main only; crawler workflow or quality-gate code changes run the complete nine-site portfolio; classifier / detector / test-only changes do not start the live crawl. Scheduled and manually requested portfolio audits retain all nine sites.
+- **API Studio smoke:** API Studio test-only changes still run the custom-host Production smoke against the currently served product, but no longer wait for a new Pages deployment. Deployable product source or assets still require the exact Pages check.
+- Main and API Studio deployment / production gates are not removed. This is trigger and duplicate-work reduction, not permission to skip a failed check.
+
+## 9. Acceptance and measurement discipline after PR #379
+
+- PR #379 exact-head CI, Verify, CoderKit Preview and API Studio Preview passed before merge. The exact Main merge SHA is recorded above.
+- Do not claim a measured speedup from configuration alone. The next post-merge events must demonstrate that a proven same-tree merge skips redundant heavy Main jobs, while deployable Main changes still reach Production smoke and a Main-only crawl.
+- A scheduled/manual nine-site audit must still emit all nine site reports. A crawler/gate change must still exercise the full matrix.
+- For a month, compare run starts by source SHA, heavy-job skip/reuse counts, crawler site count, p50/p95 job duration, queue delay, cache hits and billed minutes. Record execution elapsed and actual queue delay separately.
+- Prefer one final PR head containing implementation, tests, product guide and method updates. If a correction is required, batch related fixes and rerun only the latest head. Do not create a commit merely to watch or query Actions.
