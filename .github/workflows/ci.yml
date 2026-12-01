@@ -59,7 +59,7 @@ jobs:
 
   ci:
     needs: classify-docs-only
-    if: ${{ always() && (needs.classify-docs-only.result != 'success' || (needs.classify-docs-only.outputs.docs_only != 'true' && needs.classify-docs-only.outputs.reuse_main_checks != 'true')) }}
+    if: ${{ !cancelled() && (needs.classify-docs-only.result != 'success' || (needs.classify-docs-only.outputs.docs_only != 'true' && needs.classify-docs-only.outputs.reuse_main_checks != 'true')) }}
     runs-on: ubuntu-latest
     # 同 verify.yml：私有仓库的 runner 只有 2 核/7GB，构建需显式放宽 Node 堆上限。
     env:

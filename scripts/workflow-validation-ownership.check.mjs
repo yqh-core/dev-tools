@@ -116,3 +116,13 @@ test('Post-deploy SEO smoke description stays synchronized with the JSON Workspa
   assert.ok(postDeploySmoke.includes("description: '" + description + "'"),
     'Post-deploy smoke must assert the exact current JSON Workspace description');
 });
+
+test('Cancelled stale PR workflows do not continue into expensive validation jobs', () => {
+  for (const [label, workflow] of [['CI', ci], ['Verify', verify]]) {
+    assert.ok(workflow.includes("if: ${{ !cancelled() && (needs.classify-docs-only.result != 'success'"),
+      label + ' must stop downstream work when the workflow is cancelled');
+    assert.ok(workflow.includes("needs.classify-docs-only.result != 'success' ||"),
+      label + ' must still fail open to full validation when classification fails without cancellation');
+    assert.doesNotMatch(workflow, /if: \$\{\{ always\(\) && \(needs\.classify-docs-only\.result/);
+  }
+});

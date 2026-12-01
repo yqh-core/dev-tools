@@ -36,3 +36,11 @@ These are step elapsed times, not queue delay, and represent one exact-head samp
 PR #384 must reach terminal-success exact-head CI/Verify and both relevant Page Preview checks. After merge, confirm exact Main checks and deployment. Compare exact CI/Verify step elapsed and queue delay against this baseline; do not claim faster overall delivery merely because CI becomes shorter. Verify may become the critical path. Retain all affected Production smoke/crawl workflows.
 
 Main post-deploy smoke #46652354942 and Main crawl #46652354732 for PR #383 merge 00e52c5adc1ffe5884b2e5e2acce350257f1a0ad were still running at the latest recorded snapshot; they are separate from PR #384 and must not be attributed to it.
+
+## Stale-run cancellation semantics correction — 2026-12-01
+
+A source of hidden runner waste was identified on the first PR #384 validation attempt. The downstream CI/Verify job used `if: always() && (...)` so it would fail open when the docs-only classifier failed. That is correct for an ordinary classifier failure but unsafe after a PR run is cancelled: `always()` remains true after cancellation and may still start the expensive downstream job. An old Verify head whose classifier failed continued into the API Studio browser suite while the current Verify head remained pending.
+
+Replaced the outer guard in both workflows with `!cancelled() && (...)`. This preserves all required behavior: failed/unknown classification still runs the full job; docs-only/exact-tree reuse still skips it safely; manual dispatch still runs full validation when the classifier job is skipped; cancelled stale PR workflows stop without starting new build/browser work.
+
+Added a static policy test that asserts both conditions and prohibits restoring the old always() guard. This is a directly evidenced efficiency improvement, not a speculative concurrency setting change.
