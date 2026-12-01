@@ -286,7 +286,7 @@ describe('Unit Converter bilingual measurement guidance', () => {
     const guide = (await loadGuides('zh'))['/unit-converter'];
     const text = [guide.intro, ...guide.steps, ...(guide.notes ?? []), guide.about ?? '',
       ...(guide.articleOnlySections ?? []).map(section => section.text),
-      ...(guide.faqs ?? []).map(item => item.q + ' ' + item.a)].join(' ');
+      ...(guide.faqs ?? []).map(item => [item.q, item.a].join(' '))].join(' ');
 
     expect(guide.intro).toContain('14 类');
     expect(text).toContain('1 MB = 1,000,000 B');
