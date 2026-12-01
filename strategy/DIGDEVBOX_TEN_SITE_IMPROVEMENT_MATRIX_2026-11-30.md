@@ -1,3 +1,16 @@
+# CURRENT TEN-PRODUCT EXECUTION MATRIX — 2026-12-01 (Main 2853fadc; PR #388 active)
+
+- The portfolio is **ten product experiences**: nine core sites plus independent API Studio. This is a product count, not a claim that every site is already redesigned.
+- Main: 2853fadc4793f49cdac4f3ff2c3cdffceb45ddad. API Studio PR #385 is merged and Production-accepted; smoke #46672857734 passed 6/6.
+- Only active product-code WIP: Unit Converter PR #388, head 6637416924af2f61c8fdd20f87cd6605a88e0022. CI #46681835241 SUCCESS; Verify #46681835943 was in progress at last inspection; CoderKit Preview reported successful.
+- API Studio is the independent flagship at apistudio.digdevbox.com; Body / Headers / Tests response inspection is shipped. Main API Debugger remains the fast single-request tool.
+- Main homepage keeps API / JSON / JWT / Conversion / Network groups and full /tools catalogue. Audit existing destinations before adding one curated Featured tools surface. No duplicate Popular grids, fake counters or unverified social proof.
+- Next CI initiative is Issue #386 after #388 acceptance; workflow changes must be isolated from product PRs and benchmarked.
+- Product tiers: Main active core; API Studio flagship; DigImg owner-gated on Windows Runner audit A–D; StreamPlay/IP Locator selective; Forge Notes editorial; Fangdai MAINTAIN ONLY; ImageForge/Draw and DigTTSReader HOLD; Geek Typing FROZEN.
+- Preserve each site's own typography, palette, audience and layout. Share research and quality standards, not one visual skin. GSC/GA4/AdSense low-sample analytics remain monitor-only.
+
+---
+
 # CURRENT TEN-PRODUCT EXECUTION MATRIX — 2026-12-01
 
 - Current Main `eb673909814e08dda0014459082ce3190189b334`; ten experiences = nine core sites plus independent API Studio.

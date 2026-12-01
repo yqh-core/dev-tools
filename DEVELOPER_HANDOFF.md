@@ -1,3 +1,46 @@
+# CURRENT CONTINUATION — 2026-12-01 (Main 2853fadc; API Studio shipped; Unit Converter active)
+
+This is the authoritative current handoff. Older continuation blocks below are historical records and must not override this section.
+
+## Verified release state
+
+- Main: 2853fadc4793f49cdac4f3ff2c3cdffceb45ddad.
+- API Studio response inspector PR #385 merged from exact tested head 13cbc5674f0379e1a15115c6dbccf0bd5dfe35ac. Main merge-SHA CI #46672789988 and Verify #46672790093 reused successful PR checks for the identical tree. API Studio Production smoke #46672857734 passed 6/6; Main post-deploy smoke #46672857707 and nine-site technical crawl/quality gate #46672857754 passed.
+- API Studio is live at https://apistudio.digdevbox.com. Shipped response inspection includes Body / Headers / Tests, WAI-ARIA tablist with roving focus and arrow/Home/End navigation, strict application JSON formatting, safe text-only content, searchable key/value headers, mixed assertion reporting and zero additional Relay requests during local section switching.
+- Current product WIP is Unit Converter PR #388, exact head 6637416924af2f61c8fdd20f87cd6605a88e0022, Main base 2853fadc. CI #46681835241 SUCCESS. Verify #46681835943 was IN_PROGRESS at the last job snapshot during Main Chromium browser regression. CoderKit Preview succeeded. Do not infer terminal Verify, merge or Production status from that snapshot.
+- PR #388 localizes all 14 categories and unit names in EN/ZH; corrects SI decimal versus IEC binary data units; distinguishes Mass from Force; preserves Chinese customary units; keeps temperature affine; improves input/result hierarchy; and adds concise worked guides and responsive browser tests. See Issue #387.
+
+## CI findings and operating method
+
+- PR #383 measured parallel baseline: CI 465s + Verify 177s = 642 runner-seconds; all-green critical path 465s.
+- PR #384 first layout: CI 119s + Verify 608s = 727 runner-seconds; Main and API Studio browser suites were serialized in Verify.
+- PR #385 terminal release: CI 114s + Verify 578s = 692 runner-seconds. This is one comparable run, not proof of a repeatable speedup. Verify still dominates the critical path.
+- Historical sampling did not establish queue saturation as the primary cause: run creation and start timestamps were generally equal in the sampled PR runs. The clearer evidenced waste was seven intermediate PR heads across about 63 minutes, producing 14 CI/Verify starts, six stale cancellations and five intermediate failures.
+- Do not push every small edit. Keep one active product-code WIP; research and read-only audit may proceed independently. Bundle implementation, tests, help copy and methodology into one coherent candidate. Push one final head; allow one CI/Verify/Preview pair to complete. Inspect the exact head at meaningful milestones, not in a polling loop.
+- Current CI owns Lint, Relay/DO checks, unit tests and typecheck. Verify owns Cloudflare-compatible Main build, Main browser regression, independent API Studio build and its browser suite. Preserve check identities, classifiers, coverage, screenshots and production gates.
+- Issue #386 is the separate CI architecture benchmark after PR #388 is accepted. Evaluate parallel Main/API Studio jobs while retaining a Cloudflare-compatible Main build and stable required check identity; record queue delay, wall-clock critical path, job/step durations, runner-seconds, artifact transfer, retries/flakes and runner resource limits. Do not blindly increase workers, add browser cache, use queue:max for cancellable PR validation, or move artifacts without measurement.
+- Current setup-node already caches pnpm dependencies. Measure cache-hit and install time before adding another cache layer. Use artifacts for produced outputs and diagnostics, not as a substitute for dependency caching. Never cache secrets.
+- Docs-only changes use the fail-closed classifier; required CI/build contexts must remain satisfied and not Pending. Documentation validation is not product Production acceptance.
+
+## Portfolio and next order
+
+1. Finish PR #388 exact-head CI/Verify/Preview. Merge only the tested head; then verify exact Main SHA, deployment and Production regression gates.
+2. Start Issue #386 as a separate, bounded workflow experiment only after #388 is accepted.
+3. Audit the five existing Main homepage destinations (API, JSON, JWT, Conversion, Network). Choose tools by task value, trustworthiness, completeness, privacy/performance, mobile usability and instruction quality. API Studio stays the full API workspace; Main API Debugger stays the quick one-request tool. Keep /tools intact; do not duplicate Featured/Popular grids.
+4. Improve one selected Main tool page as a vertical slice: hierarchy, labels, input/output, error and empty states, realistic example, accurate limits and concise guide.
+5. Continue the ten-product matrix by investment tier. Preserve each site's own visual identity; do not claim all ten have been redesigned.
+
+## Automation truth and hard boundaries
+
+- Product Execution run 34aa1ebb-ace0-8327-8207-1fa04e665fa2 is COMPLETED and the latest result ID matches. Its earlier PR #385 findings are superseded by the actual release evidence above.
+- Weekday UX QA run 81ac3d01-4118-8328-a735-03bab4bd105d is COMPLETED with matching result ID. It tested Collection readiness on an older Main SHA; it was not a ten-site audit.
+- Exactly two enabled automations remain; schedules, timezones and enabled states are unchanged. No Weekly SEO Growth Review exists. Do not manually rerun a scheduled task merely to refresh status.
+- Low-sample GSC/GA4/AdSense remains monitor-only; technical crawl is a release regression gate.
+- API Studio Relay capacity, account cost/quota, independent network path, lease expiry and Main-project rollout remain owner-gated under #221. API Studio naming/trademark/CNIPA remains UNKNOWN under #219. No account settings, secrets, DNS, WAF, billing, load tests, production Relay policy or persistent Windows Runner changes were made.
+- DigImg Windows Runner audit A–D remains owner-gated; design-system PR #28 remains fail-closed; StreamPlay/IP Locator selective; Forge Notes editorial; Fangdai MAINTAIN ONLY; ImageForge/Draw and DigTTSReader HOLD; Geek Typing FROZEN.
+
+---
+
 # CURRENT CONTINUATION — 2026-12-01 (PR #385 response-inspector correction)
 
 - Current Main: `eb673909814e08dda0014459082ce3190189b334`. PR #384 is merged; exact merge-SHA CI/Verify, Main post-deploy smoke, nine-site technical crawl and API Studio Production smoke are SUCCESS.

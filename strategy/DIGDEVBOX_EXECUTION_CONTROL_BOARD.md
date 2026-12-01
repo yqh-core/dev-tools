@@ -1,3 +1,48 @@
+# CURRENT EXECUTION BOARD — 2026-12-01 (API Studio shipped; Unit Converter PR #388 active)
+
+**Current Main:** 2853fadc4793f49cdac4f3ff2c3cdffceb45ddad. This block supersedes older PR #385-open snapshots below.
+
+## Confirmed release state
+
+- API Studio PR #385 merged from exact tested head 13cbc5674f0379e1a15115c6dbccf0bd5dfe35ac.
+- Main merge-SHA CI #46672789988 and Verify #46672790093 skipped duplicate heavy jobs only after exact-tree reuse was confirmed.
+- API Studio Production smoke #46672857734 SUCCESS, 6/6. Main post-deploy smoke #46672857707 SUCCESS. Nine-site technical crawl / quality gate #46672857754 SUCCESS.
+- API Studio response inspector ships Body / Headers / Tests, accessible keyboard tabs, strict application JSON formatting, safe text-only rendering, searchable headers/body and local-only section navigation.
+
+## Active WIP — Unit Converter
+
+- PR #388: https://github.com/yqh-core/dev-tools/pull/388
+- Exact observed head: 6637416924af2f61c8fdd20f87cd6605a88e0022; Main base: 2853fadc4793f49cdac4f3ff2c3cdffceb45ddad.
+- CI #46681835241 SUCCESS: Lint, Relay/DO checks, unit tests and typecheck.
+- Verify #46681835943 was IN_PROGRESS at the last job snapshot during Main Chromium E2E; CoderKit Preview had reported success. No merge or Production claim until terminal checks.
+- Scope: 14 categories and all units localized EN/ZH; Mass vs Force; correct SI decimal / IEC binary storage values; correct byte/bit relationship; Chinese customary units retained; temperature stays affine; concise bilingual guide and responsive tests.
+
+## CI diagnosis and next experiment
+
+- PR #383: CI 465s + Verify 177s = 642 runner-seconds; parallel product suites.
+- PR #384 first layout: 119s + 608s = 727 runner-seconds; Main E2E was serialized before API Studio E2E.
+- PR #385 terminal release: 114s + 578s = 692 runner-seconds. One datapoint; not a repeatable speedup claim. Main and API Studio suites remain serial inside Verify.
+- The historical PR sample did not show a material queue wait; repeated intermediate heads and serial E2E are the evidenced areas to investigate. Do not treat runner queue as fact without measuring created_at to run_started_at.
+- Keep workflows unchanged while PR #388 is active. Issue #386 is the separate post-#388 review. Test parallel independent product lanes without weakening Main's Cloudflare-compatible build, required check identities, screenshots, regression suites or Production gates.
+- Preserve per-PR cancellation, fail-closed docs-only classification, exact-tree merge reuse, Main checks uncancelled, no queue:max for cancellable PR validation, retry failed jobs only and no busy polling.
+
+## Ordered continuation
+
+1. Complete PR #388 exact-head validation and merge/Production checks.
+2. Execute one evidence-led CI experiment via Issue #386, separately from product code.
+3. Audit the five existing homepage category destinations; select useful Featured tools without duplicating task groups or /tools.
+4. Improve one high-value Main utility page end-to-end: layout, content, worked example, accessibility and mobile.
+5. Continue ten-product improvements by tier and preserve site-specific aesthetics.
+
+## Automation and hard boundaries
+
+- Product Execution run 34aa1ebb-ace0-8327-8207-1fa04e665fa2 completed; its earlier PR #385 status is superseded.
+- Weekday UX QA run 81ac3d01-4118-8328-a735-03bab4bd105d covered Collection readiness only, not all ten sites.
+- Two schedules remain enabled/unchanged; no Weekly SEO Growth Review. Low-sample GSC/GA4/AdSense remains monitor-only.
+- DigImg Windows Runner A–D, API Studio Relay capacity/account rollout, #219 naming status and design-system PR #28 remain gated. Preserve HOLD/FROZEN and MAINTAIN ONLY boundaries.
+
+---
+
 # CURRENT EXECUTION BOARD — 2026-12-01 (PR #385 response-inspector hardening)
 
 Main: `eb673909814e08dda0014459082ce3190189b334`. PR #384 merged and all its Main release checks passed. PR #385 remains OPEN / not Production.

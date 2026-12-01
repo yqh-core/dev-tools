@@ -1,6 +1,6 @@
 # DigDevBox engineering execution efficiency method
 
-**Version:** 1.6 · **Effective:** 2026-12-01
+**Version:** 1.7 · **Effective:** 2026-12-01
 
 The objective is completed product outcomes, not commit count, workflow count or visible activity. Preserve meaningful quality gates while removing redundant starts, stale runs, repeated polling and fragmented work.
 
@@ -182,3 +182,43 @@ The measured PR #383 / #384 results remain important:
 ### Follow-up CI architecture review — separate change after API Studio release
 
 Compare alternatives using the all-green critical path, queue wait, runner duration, named step durations, runner-seconds and artifact upload/download cost. Preserve the Cloudflare-compatible Main build, all tests, screenshot artifacts, stable check identities and exact-tree merge reuse. Evaluate (a) PR #384's authoritative Verify build with earlier independent fast checks, (b) split product lanes while retaining a Main release-build check, and (c) one Main build plus artifact handoff to browser E2E only if measured critical path and artifact cost improve. Do not assume more jobs or artifact transfer are faster. No CI redesign is part of API Studio PR #385.
+
+## 14. Terminal API Studio release and the next CI experiment (2026-12-01)
+
+### Exact evidence after PR #385
+
+- Final tested PR head: 13cbc5674f0379e1a15115c6dbccf0bd5dfe35ac; merge SHA and current Main: 2853fadc4793f49cdac4f3ff2c3cdffceb45ddad.
+- PR-head CI / Verify and both Pages Previews succeeded. Final run times were CI 114s and Verify 578s: 692 combined runner-seconds.
+- Main merge-SHA CI #46672789988 and Verify #46672790093 safely reused exact PR checks and skipped duplicate heavy jobs.
+- API Studio Production smoke #46672857734 passed 6/6; Main post-deploy smoke #46672857707 and nine-site technical crawl / quality gate #46672857754 succeeded.
+- Comparison: PR #383 CI 465s + Verify 177s = 642 runner-seconds, 465s critical path; PR #384 first layout 119s + 608s = 727 runner-seconds, 608s critical path; PR #385 114s + 578s = 692 runner-seconds, 578s critical path. Compared with #384, #385 improved this sample by 35 runner-seconds and 30 critical-path seconds; compared with #383 it used 50 more runner-seconds and had a 113-second longer critical path. Three runs do not establish a repeatable performance distribution.
+
+### Findings and uncertainty
+
+- Historical PR sampling did not establish queue saturation: sampled creation and start timestamps were generally equal. The strongest demonstrated waste was intermediate heads: seven heads across about 63 minutes caused 14 CI/Verify starts, six stale cancellations and five intermediate failures.
+- Verify currently owns Cloudflare-compatible Main build + Main E2E, followed by independent API Studio build + E2E. This preserves correct Main build fidelity but serializes two independently deployable product suites.
+- A Main post-deploy deployment marker took about three minutes to appear during PR #385 validation. This is deployment readiness wait, not Actions runner queue time. Report separately.
+
+### Controlled experiment under Issue #386
+
+After Unit Converter PR #388 is accepted, benchmark one separate workflow-only candidate:
+- Run Main's Cloudflare-compatible build + Main E2E and API Studio's independent build + product E2E as independent parallel jobs within Verify.
+- Retain a final lightweight build aggregator so the existing required build check context remains stable; keep CI as the fast Lint / Relay / unit / typecheck lane.
+- Confirm branch-protection required-check semantics before changing job topology; add static workflow ownership tests.
+- Record created_at to run_started_at queue wait; job and named-step timings; all-green critical path; combined runner-seconds; tests, retries and flakes; memory/OOM; pnpm cache hit/install time; artifact size and transfer time where relevant.
+- Compare only same runner class and equivalent final heads. One run is directional, not a p50/p95 claim.
+- Do not raise Playwright workers/retries, add browser cache or move build outputs between jobs without controlled evidence. Preserve every test, screenshot group, Relay/SSRF/security check and Production gate.
+
+### Durable workflow rules
+
+- Keep concurrency keyed by workflow and PR; cancel superseded PR validation, never Main checks. Do not use queue:max in a cancellable PR group. GitHub documents queue:max up to 100 pending runs and its incompatibility with cancel-in-progress; reserve queueing for ordered operations where dropping an intermediate operation is unsafe.
+- Cache reusable dependencies/intermediates; use artifacts for generated outputs/reports/logs. A cache miss must fall back to clean install/build. Never cache secrets. Current setup-node already caches pnpm dependencies; measure before adding another cache layer.
+- Keep docs-only classification conservative and fail-closed. Unknown, mixed, renamed or incomplete diffs run full validation. Required ci/build contexts must be satisfied and not Pending.
+- Define the task and complete the code/test/guide/method batch before pushing a final head. Do not launch Actions for every small edit. Inspect run evidence once at meaningful milestones, not in repeated polling loops.
+- Keep test quality, privacy boundaries, exact-SHA deployment checks and Production smoke separate.
+
+References checked 2026-12-01:
+- GitHub Actions workflow syntax / concurrency: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+- GitHub dependency caching: https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching
+- GitHub workflow artifacts: https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts
+- CI backlog: https://github.com/yqh-core/dev-tools/issues/386

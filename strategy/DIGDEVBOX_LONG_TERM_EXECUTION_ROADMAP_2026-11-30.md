@@ -1,3 +1,30 @@
+# CURRENT LONG-TERM EXECUTION ORDER — 2026-12-01 (API Studio shipped; Unit Converter active)
+
+This is the authoritative continuation order. Older blocks below remain historical evidence only.
+
+1. **Finish Unit Converter PR #388.** Exact observed head 6637416924af2f61c8fdd20f87cd6605a88e0022; CI #46681835241 succeeded, Verify #46681835943 was in progress at last inspection, and CoderKit Preview reported success. Require terminal exact-head CI/Verify/Preview before merge; then verify Main merge SHA and Production.
+2. **Run CI architecture review #386 separately after #388.** Current measurements: PR #383 642 runner-seconds with 465s critical path; PR #384 initial layout 727 runner-seconds with 608s critical path; PR #385 692 runner-seconds with 578s critical path. These are individual runs, not statistical results. Measure queue delay, job/step duration, all-green path, runner-seconds, cache hit/install and artifact transfer. Evaluate parallel Main/API Studio Verify lanes while retaining Cloudflare-compatible Main build and stable required checks.
+3. **Audit Main homepage discovery, do not rebuild blindly.** Keep API, JSON, JWT, Conversion and Network groups and full /tools catalogue. Review current category destinations; select Featured tools by task value, correctness, reliability, privacy/performance, mobile usability and guide quality. No duplicate Popular cards or fabricated metrics. API Studio remains the full workspace flagship; API Debugger remains the quick single-request path.
+4. **Improve one selected Main tool page as a full vertical slice.** User journey, input/output hierarchy, visible labels, options, empty/invalid/loading/success states, realistic examples, accurate limitations and concise step-by-step guide; test keyboard and 320/360/390/1440 viewports.
+5. **Continue ten-product maintenance by investment tier.** Preserve independent art directions. DigImg owner gate; StreamPlay/IP Locator selective; Forge Notes editorial; Fangdai MAINTAIN ONLY; ImageForge/Draw and DigTTSReader HOLD; Geek Typing FROZEN.
+6. **Keep analytics proportional.** Low-sample GSC/GA4/AdSense monitor-only; technical production crawl remains a release regression gate.
+
+## Delivery method
+
+- One active product-code WIP at a time; finish implementation, tests, guide and method as one batch.
+- Read current source and evidence once; reuse authoritative issues and handoff.
+- Run fast local checks only when the runtime is actually available; do not claim local tests when only hosted checks ran.
+- Push one coherent final head and allow one CI/Verify/Preview pair to finish. Do not push speculative fixes or poll continuously.
+- Preserve stable required checks, per-PR cancellation, fail-closed classification, exact-tree merge reuse, Main validation and separate Production smoke.
+- Make workflow changes as a separate measured experiment. Keep queue wait, runner work and deployment readiness wait as separate metrics.
+- Preserve privacy, SSRF, rate-limit and owner gates.
+
+## API Studio after PR #385
+
+Response inspection is shipped and Production-accepted. Select subsequent work from reproducible first-use, response-comprehension, collection/environment or Runner recovery friction in Issue #303. Do not duplicate shipped functionality or chase feature-count parity. See the competitor review.
+
+---
+
 # CURRENT LONG-TERM EXECUTION ORDER — 2026-12-01
 
 1. Complete API Studio PR #385 response inspection: semantic keyboard tabs, strict MIME formatting, mixed assertions, no-match search and both E2E entry paths. Merge only after exact-head CI/Verify/Pages success and verify Production separately.
