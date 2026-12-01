@@ -2,6 +2,18 @@
 
 This repository contains the DigDevBox main developer-tools site (CoderKit) and the independent API Studio product build. The two production surfaces share source code but have separate Pages projects and release configurations.
 
+## Latest continuation (2026-12-01)
+
+- Main baseline after PR #371: `ab3ffcf04f5eeea34f0a17822e23481085354b92`.
+- PR [#371](https://github.com/yqh-core/dev-tools/pull/371) merged; exact PR-head CI #46569506461 and Verify #46569506477 passed. It adds a Production-only API Studio first-request Playwright test; actual post-merge custom-host acceptance is still UNKNOWN until the relevant Pages and Production smoke evidence is read.
+- The live automation inventory has exactly two enabled tasks. The latest completed UX QA run is #81ac3d01-4118-8328-a735-03bab4bd105d and tested API Studio request readiness (not all ten sites). API Studio Product Execution run #87c53430-1df0-8330-9bf2-bc2b93c7624c failed with no deliverable. Full attribution and history are recorded in the latest session log below.
+- Low-sample GSC/GA4/AdSense remains monitor-only. Preserve all portfolio investment gates and distinct visual identities.
+
+Read the [2026-12-01 execution results and automation reconciliation](ops/engineering-sessions/2026-12-01-execution-results-and-automation-reconciliation.md) first when resuming after this checkpoint.
+
+
+This repository contains the DigDevBox main developer-tools site (CoderKit) and the independent API Studio product build. The two production surfaces share source code but have separate Pages projects and release configurations.
+
 ## Read in this order
 
 1. [Execution Control Board](strategy/DIGDEVBOX_EXECUTION_CONTROL_BOARD.md) — current priorities, release decisions, known risks and exact evidence state.
