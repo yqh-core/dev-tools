@@ -1,3 +1,53 @@
+# CURRENT TEN-PRODUCT IMPROVEMENT MATRIX — 2026-12-01 (after CI PR #384 merge)
+
+**Current Main:** `eb673909814e08dda0014459082ce3190189b334`. Nine core sites plus independent API Studio = ten product experiences. This dated block supersedes older status snapshots below.
+
+| Product | Investment / boundary | Confirmed state and next action |
+|---|---|---|
+| Main CoderKit / DigDevBox | Active core | Homepage task-led first-fold and five task groups are shipped. JSON Workspace tree search/navigation, JSONPath/value copy and keyboard/ARIA improvements are now in Main. Next: audit the five groups and promote a curated set of stable, high-utility tools into the homepage discovery surface; then improve one selected tool page's layout, copy and tutorial. |
+| API Studio | Independent flagship | Separate `apistudio.digdevbox.com` product. Collections, environments, auth, Runner, scripts/assertions, OpenAPI, history/backup and five guides already exist. Next single batch: response Body / Headers / Tests inspector plus parallel CI lane correction; branch `feat/api-studio-response-inspector-v2`, not yet PR-validated or Production-shipped. |
+| DigImg | Tier A, owner-gated | The persistent Windows Runner security audit A–D remains the gate. No bypass, rebase, dispatch or ZIP/batch change that assumes a trusted runner before owner evidence closes it. |
+| StreamPlay | Selective | Reconcile the older HLS/DASH workbench against current Main; fix only evidenced manifest parsing, player recovery or mobile-consent issues. |
+| IP Locator | Selective | Continue lookup usability and 44px mobile consent-target improvements without changing privacy/network boundaries. |
+| Forge Notes | Editorial support | Resolve content/build issues before new article volume; every article must be original, task-led, technically reviewed, dated and reproducible. |
+| Fangdai / Mortgage Calc | MAINTAIN ONLY | Narrow accessibility and correctness maintenance; preserve mortgage assumptions, rate/date conventions and calculation validation. |
+| ImageForge / Draw | HOLD | Limit to reproducible `/index.js` and service-worker cache integrity diagnosis until reliability gates close. |
+| DigTTSReader | HOLD | Reconcile drag/drop and overhaul branches against current Main; preserve token/privacy gates before new feature work. |
+| Geek Typing | FROZEN | No cosmetic or feature expansion. |
+
+## Main homepage flagship recommendation — preserved next objective
+
+The previous decision is still binding, not abandoned:
+- Five task groups stay API, JSON, JWT, Conversion and Network.
+- API Studio is the flagship full API workspace; Main API Debugger stays the quick one-request path.
+- The complete `/tools` catalogue remains available.
+- Add one curated **Featured tools** / recommended-workflows surface only after auditing each category's actual tools and page quality. Select on task frequency/usefulness, output trustworthiness, feature completeness, performance/privacy, mobile usability and documentation quality—not low-sample traffic/revenue numbers.
+- The block should show what a user can accomplish and the next action; do not create a second Popular grid, duplicate identical cards, fabricated usage counters or unsupported social proof.
+- A tool is not ready for homepage promotion until its page has clear input/output hierarchy, useful empty/error states, accurate options/limitations, a realistic example and concise expert instructions.
+
+## Shared quality bar across the ten products
+
+- Preserve each site's distinct art direction, audience, typography, color language and information density; share process and quality standards, not a universal skin.
+- Homepage: strong first fold, explicit task promise, clear primary action, credible product proof, polished composition and mobile-safe discovery.
+- Tool: clear accepted input, output, options, errors/empty/loading/success, privacy/limits and realistic example.
+- Guides/blog: accurate domain terminology, concise human copy, short task workflow, examples with visible output, edge cases and troubleshooting.
+- Responsive + keyboard accessibility are acceptance requirements. New features must fit that product's visual system.
+- Low-sample GSC/GA4/AdSense is monitor-only; technical crawl is a release regression, not a recurring growth report.
+
+## Current release and CI evidence
+
+- PR #384 merged at `eb673909814e08dda0014459082ce3190189b334`; exact PR CI/Verify and both Pages Previews passed. Main merge CI #46658546527 and Verify #46658546492 passed via exact-tree reuse; API Studio Production smoke #46658592971 passed.
+- Main post-deploy smoke #46658592716 and technical crawl #46658592713 were running at the recorded checkpoint.
+- The initial PR #384 lane placement increased measured total runner time (642s → 727s) by serializing both products' E2E suites. The correction in the active branch moves Main build + 22-spec/193-test regression + ten artifacts to CI and keeps Verify dedicated to API Studio build + E2E. The next PR must measure this final split before calling it faster.
+
+## Immediate product order
+
+1. Complete the API Studio response-inspector + corrected parallel CI batch on one PR head; verify exact checks and production.
+2. Audit the Main five groups and create a small, evidence-backed Featured tools block; test desktop/mobile and keep full catalogue navigation.
+3. Select one Main tool page for a full competitor-level layout/copy/tutorial improvement.
+4. Continue StreamPlay/IP Locator selective fixes and Forge Notes content recovery.
+5. Resume DigImg only after owner-side Windows Runner security audit A–D; keep all other investment limits unchanged.
+
 # CURRENT TEN-PRODUCT IMPROVEMENT MATRIX — 2026-12-01 (after API Studio Runner PR #380)
 
 **Current Main:** e89d5613f6d6c522f947f0c177d6ce223225b366. Nine core sites plus independent API Studio = ten product experiences. This block supersedes earlier snapshots below.
