@@ -3,7 +3,7 @@
 This is the authoritative latest portfolio checkpoint. It is nine core sites plus independent API Studio = ten product experiences.
 
 - **Main:** `ab3ffcf04f5eeea34f0a17822e23481085354b92`.
-- **API Studio:** #371's first-request production test merged after exact PR-head CI/Verify success. Live post-deploy first-request result pending; do not mark API Studio first-request acceptance complete yet.
+- **API Studio:** #371's first-request test merged; exact PR-head and merge-SHA CI/Verify passed; independent Pages deploy and Production smoke #46575544883 passed 6/6. Real GET returned HTTP 200 in 16 ms, body assertion passed, exactly one Relay call/no auto-retry and 390/1440 geometry passed.
 - **Main site:** keep five task groups, API Studio flagship, API Debugger quick path and complete `/tools` catalogue; broad homepage redesign remains closed unless a concrete regression is reproduced. The Main crawl's broad wildcard ACAO is corroborated by Cloudflare Pages' documented static-asset default (260/260 static resources, artifact #15403950352); the dynamic API Function still needs separate header verification.
 - **Portfolio:** DigImg Tier A but Runner security A–D owner-gated; Main Tier A; API Studio independent flagship; Forge Notes editorial support; StreamPlay/IP Locator selective; Fangdai MAINTAIN ONLY; ImageForge/Draw and DigTTSReader HOLD; Geek Typing FROZEN.
 - **Method:** share usability, content, accessibility and evidence standards, not universal brand styles, palettes or layouts. Each site should retain its own professional art direction.
@@ -11,9 +11,9 @@ This is the authoritative latest portfolio checkpoint. It is nine core sites plu
 
 ## Immediate next steps
 
-1. Finish the API Studio production first-request verification tied to merge SHA `ab3ffcf04f5eeea34f0a17822e23481085354b92`.
-2. Verify the Main Production CSP guard introduced by PR #370.
-3. Continue API Studio improvements only after first-request acceptance; focus existing OpenAPI refresh and workbench scanability rather than duplicate functionality.
+1. **Completed:** API Studio production first-request verification tied to merge SHA `ab3ffcf...`.
+2. **Completed:** Main Production CSP guard introduced by PR #370, both host aliases.
+3. Next API Studio improvement: concise, accessible Collection tree readiness labels and clear product/build identity; existing OpenAPI refresh already has unit and E2E coverage.
 4. Continue Main #195/#259 after source-mapping CSP/CORS/accessibility findings.
 5. Preserve all owner gates and HOLD / MAINTAIN ONLY / FROZEN products.
 
