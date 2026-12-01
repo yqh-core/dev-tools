@@ -1,6 +1,6 @@
 # DigDevBox product UX and content method
 
-**Version:** 1.6 · **Updated:** 2026-11-30  
+**Version:** 1.7 · **Updated:** 2026-12-01  
 **Applies to:** the ten DigDevBox product/site experiences, including the independent API Studio product.
 
 This is the shared working method for improving product quality, homepage presentation, tool layouts, settings, tutorials and editorial content. It is a method standard, **not a shared visual template**. Each product keeps its own audience, brand, typography, color language, density and interaction model.
@@ -15,6 +15,37 @@ This is the shared working method for improving product quality, homepage presen
 - **Do not promote sample demonstrations as live operations.** Mark sample-only, mock and local-only behavior explicitly. Do not report user counts, popularity or commercial outcomes without measurements.
 - **Preserve privacy and safety boundaries while improving UI.** Touch targets, keyboard flow and visual hierarchy can improve without changing consent semantics, secret handling, Relay behavior or storage claims.
 
+## 12. 2026-12-01 competitor translation and next acceptance
+
+**Status:** API Studio readiness P2 PR #366 is merged; the current method version must describe what shipped and what remains unverified, not repeat the pre-merge backlog.
+
+### Competitor patterns and their bounded translation
+
+- **Bruno v4.4.0 (2026-11-24; official changelog: https://www.usebruno.com/changelog):** folder/collection invalid-request counts, OpenAPI sync that preserves existing values, more contextual sidebar actions and sensitive-field handling. API Studio translated the request-readiness discovery pattern in PR #366: local-only reason codes, unique descendant counts, current-environment awareness and unsaved selected-request draft handling. This is a targeted workflow improvement, not Bruno parity.
+- **Hoppscotch v2026.11.0 (2026-11-23; official release notes: https://hoppscotch.com/releases/release-notes-v2026-11-0):** personal/free workspace boundaries remain distinct from shared/team plans; workspace export/migration is explicit. Preserve API Studio's useful no-account personal flow and data portability. Do not add login/team collaboration as a default prerequisite.
+- **JetBrains product UX (official product site: https://www.jetbrains.com/):** use collapsible/dockable work areas, context actions, keyboard paths, visible focus and user-goal-based settings groups where they reduce a reproduced task cost. Do not turn every simple tool into a dense IDE shell.
+- **Abacus.AI Bot (reference: https://bot.abacus.ai/):** tell a concrete task story in the order task → interface → progress → result → next action. Keep demos reproducible and label sample-only behavior. The user's requested calm violet/blue/teal color coordination is a palette reference, not a universal theme or copied brand.
+
+### API Studio current release truth and next slice
+
+- PR #366 is merged at Main `d4d5a7c4742a6091e275affcee0f9d2a81f49`; Issue #363 is closed. Exact feature CI/Verify and API Studio browser checks completed successfully (37/37); custom-host Production smoke #46469660419 passed 5/5.
+- That custom-host smoke proved production route/metadata/privacy/noindex/empty-on-open/no-auto-send behavior. It did **not** exercise the newly shipped readiness badges or an explicit Send after correcting a request. Therefore live first-request usability of those two interactions remains UNKNOWN until a browser-capable Production journey captures 390×844 and 1440×900, corrects an invalid request, checks the badge/count transition, then performs one explicit Send and inspects status, timing and body. Do not use load testing or alter Relay/account settings for this journey.
+- The readiness preflight must remain local and read-only: no relay/network request, script execution, diagnostic persistence, analytics payload, or exposure of resolved URLs/credentials/request payloads. Keep upstream HTTP 4xx/5xx as runtime outcomes, not local configuration invalidity.
+- Before any script-compatibility change, re-read `docs/api-studio/PM_SUPPORT_MATRIX.md`. Unsupported `pm.*` APIs stay fail-closed; the documented prototype-chain sandbox residual remains explicit. Secret masking is not encryption at rest.
+- Do not duplicate the Collection Runner's existing summary/counts, per-request details, cancel/re-run, dismiss, redacted report, or saved request/environment reload behavior. Pick the next P2 only from a reproduced first-use, response-comprehension, recovery or import/sync friction.
+
+### Ten-product portfolio translation
+
+- Keep nine core sites plus independent API Studio = ten product experiences. Share the research, content, accessibility and release method, not a single visual skin.
+- Main's task-led homepage demo (#258) and violet palette refinement (#264) are already in the deployed Main baseline. Preserve the five task groups, API Studio flagship, API Debugger one-request route and full `/tools` catalogue; do not reopen the same homepage redesign without a reproduced visitor problem.
+- API Studio retains its independent navy/mint workbench identity while its public marketing surfaces may borrow restrained contemporary violet/blue/teal coordination. Other products retain their own audience, typography, density and art direction.
+- Every tool page and guide must use current control labels and professional terminology; plainly state task, accepted input, output, important constraints, result interpretation and recovery. Blog tutorials must include tested versions/commands and reproducible output rather than marketing filler.
+- The current nine-site production crawl (#46469660407) covered 557 URLs and passed the technical quality gate. Treat it as technical release QA only, not proof of traffic, indexing, revenue or product adoption. Low-sample GSC/GA4/AdSense remains monitor-only.
+
+### Evidence and release rule
+
+Record exact commit, Preview, merge-SHA checks and custom-host Production smoke as separate evidence classes. A green CI or Pages deployment is not a browser acceptance result. A custom-host smoke that does not execute a newly changed user journey cannot be used to claim that journey passed. Preserve VERIFIED / REPORTED / ESTIMATED / UNKNOWN wording and keep owner-gated Relay/account, trademark/CNIPA, Windows Runner and design-system decisions out of routine product implementation.
+ 
 ## 1. Product quality objective
 
 Every user-facing surface should help a visitor do four things:
