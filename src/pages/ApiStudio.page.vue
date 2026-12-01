@@ -2142,21 +2142,23 @@ function dismissRun() {
   cancelRequested.value = false;
 }
 
-function openRequestFromRun(result: CollectionRunSummary['results'][number]) {
+async function openRequestFromRun(result: CollectionRunSummary['results'][number]) {
   const request = findRequestNode(tree.value, result.id);
   if (!request) {
     banner.value = 'This request is no longer in the collection. Its result remains in the current run report.';
     return;
   }
 
-  // Runner results can outlive tree navigation state. Reveal every parent before
-  // focusing the saved row; selecting loads the exact request into the editor.
+  // Render the full ancestor path before selecting/focusing the row. Vue batches
+  // reactive updates; waiting here prevents focus/selection racing a collapsed row.
   const expanded = new Set(collapsed.value);
   for (const folder of ancestorFolders(tree.value, result.id)) {
     expanded.delete(folder.id);
   }
   collapsed.value = expanded;
+  await nextTick();
   selectNode(request.id);
+  await nextTick();
   focusTreeItem(request.id);
   banner.value = 'Opened the saved request from the run results. No request was sent.';
 }
