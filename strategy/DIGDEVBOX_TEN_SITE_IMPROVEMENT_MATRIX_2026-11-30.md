@@ -4,7 +4,7 @@ This is the authoritative latest portfolio checkpoint. It is nine core sites plu
 
 - **Main:** `ab3ffcf04f5eeea34f0a17822e23481085354b92`.
 - **API Studio:** #371's first-request production test merged after exact PR-head CI/Verify success. Live post-deploy first-request result pending; do not mark API Studio first-request acceptance complete yet.
-- **Main site:** keep five task groups, API Studio flagship, API Debugger quick path and complete `/tools` catalogue; broad homepage redesign remains closed unless a concrete regression is reproduced.
+- **Main site:** keep five task groups, API Studio flagship, API Debugger quick path and complete `/tools` catalogue; broad homepage redesign remains closed unless a concrete regression is reproduced. The Main crawl's broad wildcard ACAO is corroborated by Cloudflare Pages' documented static-asset default (260/260 static resources, artifact #15403950352); the dynamic API Function still needs separate header verification.
 - **Portfolio:** DigImg Tier A but Runner security A–D owner-gated; Main Tier A; API Studio independent flagship; Forge Notes editorial support; StreamPlay/IP Locator selective; Fangdai MAINTAIN ONLY; ImageForge/Draw and DigTTSReader HOLD; Geek Typing FROZEN.
 - **Method:** share usability, content, accessibility and evidence standards, not universal brand styles, palettes or layouts. Each site should retain its own professional art direction.
 - **Measurement:** low-sample GSC/GA4/AdSense monitor-only; production crawls are technical release QA, not traffic/revenue evidence.
