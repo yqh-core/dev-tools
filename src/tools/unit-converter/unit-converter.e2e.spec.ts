@@ -74,7 +74,7 @@ test('Chinese Unit Converter localizes category/unit names and keeps symbols int
     await expect(page.getByText('单位类别', { exact: true })).toBeVisible();
     await expect(page.getByText('原单位', { exact: true })).toBeVisible();
 
-    const valueInput = page.getByLabel('换算数值');
+    const valueInput = page.getByLabel('数值');
     const category = page.getByTestId('unit-converter-category');
     await chooseOption(category, '数据存储');
     const source = page.getByTestId('unit-converter-source-unit');
