@@ -60,3 +60,35 @@ Read-only Automation peek was performed for the two enabled schedules; no schedu
 - There is no live Weekly SEO Growth Review schedule. Do not recreate it. Low-sample GSC/GA4/AdSense remains monitor-only.
 
 **Interpretation:** preserve the successful focused collection-readiness findings and its real automated evidence, but do not inflate it into a full Production journey or ten-site QA. The generic Product Execution failure is not progress. The current response-inspector implementation is a separate source/automation batch on this branch, still awaiting its own exact-head PR acceptance.
+
+
+## PR #384 merged and next-head correction — 2026-12-01
+
+**PR #384:** https://github.com/yqh-core/dev-tools/pull/384  
+**Merged Main SHA:** `eb673909814e08dda0014459082ce3190189b334`
+
+Terminal evidence:
+- PR-head CI #46655041002 SUCCESS and Verify #46655040928 SUCCESS.
+- Main selected suite (22 spec files / 193 browser tests), API Studio independent product browser acceptance, ownership-contract checks and both CoderKit/API Studio Page Previews all passed.
+- Main push CI #46658546527 and Verify #46658546492 SUCCESS. The exact-tree classifier safely reused both successful PR checks and skipped duplicate heavy downstream builds.
+- API Studio Production smoke #46658592971 SUCCESS.
+- Main post-deploy SEO smoke #46658592716 SUCCESS; this closes the previous PR #383 stale-description fixture incident without changing the correct shipped locale copy.
+- Main technical crawl #46658592713: Main crawl and production homepage visual steps completed successfully; final quality-gate aggregation was still running at the checkpoint, so no terminal conclusion is claimed here.
+
+### Exact timing audit: why the ownership split was corrected
+
+The exact before/after job times were read from GitHub's workflow job and step records:
+- PR #383 baseline: CI #46650889038 = **465 s**; Verify #46650888995 = **177 s**; combined runner time **642 s**. Main CI ran build 111 s + Main browser suite 204 s; Verify repeated Main build 98 s before API build 7 s + API E2E 40 s. The two workflows ran in parallel; the all-green critical path was roughly 465 s.
+- PR #384 first layout: CI #46655041002 = **119 s**; Verify #46655040928 = **608 s**; combined runner time **727 s**. Verify ran Main build 164 s + Main E2E 308 s + API build 14 s + API E2E 57 s in sequence. It reduced the CI job by 346 s but lengthened Verify by 431 s and increased combined job time by 85 s. Additionally, a cancelled stale Verify head remained active through the old `always()` condition until 13:27:57Z; the latest Verify run's classifier did not start until 13:27:59Z, creating a separate 8m57s pre-job wait. Do not call the original PR #384 arrangement an overall speedup.
+- The earlier cancelled-head behavior is fixed by PR #384's `!cancelled()` job condition. The workflow ownership placement is corrected in the current branch.
+
+### Corrected workflow implementation now on the unified feature branch
+
+Current branch `feat/api-studio-response-inspector-v2` (based on the merged Main SHA):
+- CI now retains lint, Relay/DO checks, unit tests and Vitest typecheck, then performs exactly one Main `pnpm run build`, Main's unchanged 22-spec/193-test Chromium suite against that same `dist/`, and all ten original Main screenshot/trace artifact uploads.
+- Verify no longer builds or tests Main. It independently builds `dist-api-studio`, installs Noto fonts/Chromium, runs the API Studio product-site browser suite, validates the API product output and uploads only API Studio artifacts.
+- The two product surfaces are now validated in parallel; duplicate Main build is removed. No Main browser test, API Studio test or screenshot/trace artifact group was deleted.
+- `scripts/workflow-validation-ownership.check.mjs` now has eight static contract tests: exact Main build and 22-spec ownership in CI, all ten Main artifact groups in CI, API-only ownership in Verify, stable required check identities/concurrency, classifier contract, exact locale/SEO description and cancelled-head behavior.
+- The API Studio response inspector code, 39 Playwright-spec-file checks, unit coverage, first-request guide, product method v1.18, competitor review, START_HERE, execution board, ten-product matrix, roadmap, engineering efficiency method v1.5 and developer handoff have been prepared on the same branch.
+- **No CI/Verify/Preview checks have yet run on this final unified branch head.** The terminal-success evidence above refers to PR #384, not to this in-progress batch.
+
