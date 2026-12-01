@@ -136,7 +136,16 @@ const copyText = computed(() => {
         <p>{{ t('tools.unit-converter.resultDescription') }}</p>
       </div>
 
-      <div class="unit-converter__table-wrap">
+      <p id="unit-converter-table-scroll-hint" class="unit-converter__table-hint">
+        {{ t('tools.unit-converter.tableScrollHint') }}
+      </p>
+      <div
+        class="unit-converter__table-wrap"
+        role="region"
+        tabindex="0"
+        :aria-label="t('tools.unit-converter.tableLabel')"
+        aria-describedby="unit-converter-table-scroll-hint"
+      >
         <table class="unit-converter__table">
           <thead>
             <tr>
@@ -264,6 +273,20 @@ const copyText = computed(() => {
 .unit-converter__table-wrap {
   width: 100%;
   overflow-x: auto;
+  border-radius: 4px;
+}
+
+.unit-converter__table-wrap:focus-visible {
+  outline: 2px solid var(--n-primary-color, var(--dd-primary, #2563eb));
+  outline-offset: 3px;
+}
+
+.unit-converter__table-hint {
+  display: none;
+  margin: -4px 0 8px;
+  color: var(--n-text-color-3, #64748b);
+  font-size: 0.78rem;
+  line-height: 1.45;
 }
 
 .unit-converter__table {
@@ -322,6 +345,16 @@ const copyText = computed(() => {
 
 .unit-converter__table th:last-child {
   white-space: nowrap;
+}
+
+@media (max-width: 340px) {
+  .unit-converter__table {
+    min-width: 278px;
+  }
+
+  .unit-converter__table-hint {
+    display: block;
+  }
 }
 
 @media (max-width: 480px) {

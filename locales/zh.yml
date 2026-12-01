@@ -1623,6 +1623,8 @@ tools:
     localCalculation: "所有换算均在当前浏览器本地完成，不会将输入发送到服务器。"
     resultTitle: "换算结果"
     resultDescription: "列出当前类别支持的全部单位，并标记作为输入的原单位。"
+    tableLabel: "换算结果表格"
+    tableScrollHint: "在较窄屏幕上可横向滚动查看全部单位，数值精度不会被截短。"
     unitSymbol: "符号"
     unitName: "单位名称"
     resultValue: "换算数值"

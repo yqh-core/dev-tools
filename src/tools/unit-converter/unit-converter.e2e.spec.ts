@@ -62,7 +62,14 @@ test('English Unit Converter distinguishes SI decimal and IEC binary storage uni
       clientWidth: element.clientWidth,
       scrollWidth: element.scrollWidth,
     }));
-    expect(tableGeometry.scrollWidth).toBeLessThanOrEqual(tableGeometry.clientWidth);
+    await expect(page.locator('.unit-converter__table-wrap')).toHaveAttribute('tabindex', '0');
+    if (width === 320) {
+      expect(tableGeometry.scrollWidth).toBeGreaterThan(tableGeometry.clientWidth);
+      await expect(page.getByText('On very narrow screens, scroll horizontally to compare every unit without shortening numeric values.')).toBeVisible();
+    }
+    else {
+      expect(tableGeometry.scrollWidth).toBeLessThanOrEqual(tableGeometry.clientWidth);
+    }
     await page.screenshot({ path: testInfo.outputPath(['unit-converter-en-', String(width), '.png'].join('')), fullPage: true });
   }
   expect(relayCalls).toEqual([]);
@@ -106,7 +113,14 @@ test('Chinese Unit Converter localizes category/unit names and keeps symbols int
         clientWidth: element.clientWidth,
         scrollWidth: element.scrollWidth,
       }));
-      expect(tableGeometry.scrollWidth).toBeLessThanOrEqual(tableGeometry.clientWidth);
+      await expect(page.locator('.unit-converter__table-wrap')).toHaveAttribute('tabindex', '0');
+      if (width === 320) {
+        expect(tableGeometry.scrollWidth).toBeGreaterThan(tableGeometry.clientWidth);
+        await expect(page.getByText('在较窄屏幕上可横向滚动查看全部单位，数值精度不会被截短。')).toBeVisible();
+      }
+      else {
+        expect(tableGeometry.scrollWidth).toBeLessThanOrEqual(tableGeometry.clientWidth);
+      }
       await page.screenshot({ path: testInfo.outputPath(['unit-converter-zh-', String(width), '.png'].join('')), fullPage: true });
     }
     expect(relayCalls).toEqual([]);
