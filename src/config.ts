@@ -12,7 +12,7 @@ export const config = figue({
       doc: 'Application last commit SHA version',
       format: 'string',
       default: '',
-      env: 'VITE_VERCEL_GIT_COMMIT_SHA',
+      env: 'VITE_BUILD_COMMIT_SHA',
     },
     baseUrl: {
       doc: 'Application base url',
@@ -70,6 +70,7 @@ export const config = figue({
     ...import.meta.env,
     // Because the string 'import.meta.env.PACKAGE_VERSION' is statically replaced during build time (see 'define' in vite.config.ts)
     PACKAGE_VERSION: import.meta.env.PACKAGE_VERSION,
+    VITE_BUILD_COMMIT_SHA: import.meta.env.VITE_BUILD_COMMIT_SHA ?? import.meta.env.CF_PAGES_COMMIT_SHA ?? '',
   })
   .validate()
   .getConfig();

@@ -11,7 +11,8 @@ const theme = computed(() => (apiTheme.value === 'dark' ? darkTheme : null));
 const themeOverrides = computed(() =>
   apiTheme.value === 'dark' ? apiStudioDarkOverrides : apiStudioLightOverrides,
 );
-const version = config.app.version;
+const buildSha = config.app.lastCommitSha;
+const buildLabel = buildSha ? `Build ${buildSha.slice(0, 7)}` : '';
 const methods = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'];
 </script>
 
@@ -81,7 +82,13 @@ const methods = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'];
               </a>
             </div>
           </details>
-          <span class="api-version">v{{ version }}</span>
+          <span
+            v-if="buildLabel"
+            class="api-build-identity"
+            data-test-id="build-identity"
+            :title="`Build commit ${buildSha}`"
+            :aria-label="`Build commit ${buildSha}`"
+          >{{ buildLabel }}</span>
         </nav>
       </header>
       <main class="api-shell-body">
@@ -314,7 +321,7 @@ const methods = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'];
   cursor: pointer;
 }
 .api-iconbtn:hover { border-color: var(--api-primary-line); color: var(--api-text); }
-.api-version {
+.api-build-identity {
   color: var(--api-text-faint);
   font-family: var(--api-font-mono);
   font-size: var(--api-fs-xs);
@@ -333,7 +340,7 @@ const methods = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'];
   .api-brand { gap: 6px; }
   .api-brand-mark { width: 26px; height: 26px; }
   .api-brand-name { font-size: var(--api-fs); }
-  .api-brand-tag, .api-version { display: none; }
+  .api-brand-tag, .api-build-identity { display: none; }
   .api-topbar-actions { gap: 5px; }
   .api-iconbtn { padding: 0 8px; }
   .api-settings-trigger { min-height: 44px; gap: 6px; }
