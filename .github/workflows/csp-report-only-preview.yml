@@ -8,7 +8,10 @@ on:
       - '.github/workflows/csp-report-only-preview.yml'
       - 'package.json'
       - 'pnpm-lock.yaml'
-      - 'playwright.config.ts'\n      - 'scripts/build-main-or-api-studio.mjs'\n      - 'scripts/apply-preview-csp-report-only.mjs'\n      - 'scripts/apply-preview-csp-report-only.test.mjs'
+      - 'playwright.config.ts'
+      - 'scripts/build-main-or-api-studio.mjs'
+      - 'scripts/apply-preview-csp-report-only.mjs'
+      - 'scripts/apply-preview-csp-report-only.test.mjs'
 
 permissions:
   contents: read
