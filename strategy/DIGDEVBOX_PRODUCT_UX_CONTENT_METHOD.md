@@ -472,3 +472,17 @@ When a production crawl reports a wildcard CORS header or a CSP warning, classif
 - Keep CORS and CSP findings separate. A CSP Report-Only browser observation does not prove the source of ACAO; a header policy change requires real flow compatibility and exact Production evidence.
 
 References: [Cloudflare Pages Serving Pages](https://developers.cloudflare.com/pages/configuration/serving-pages/), [Pages Headers](https://developers.cloudflare.com/pages/configuration/headers/), [Response Header Transform Rules](https://developers.cloudflare.com/rules/transform/response-header-modification/).
+
+
+## 21. Product version versus deployed build identity
+
+Do not present a package version as a release version unless the product has an actual release/versioning policy and the displayed version is updated deliberately. A stale package version can look like a broken product marker and gives users no way to identify the deployed artifact.
+
+For Cloudflare Pages-hosted products:
+- Use the exact build SHA supplied by `CF_PAGES_COMMIT_SHA` as the deployment/build identity. Do not substitute the workflow event SHA, mutable branch name, guessed date or local placeholder.
+- Display a short seven-character commit prefix only where it adds useful diagnostic value; expose the full 40-character SHA through an accessible name/title or an explicit diagnostics surface.
+- Hide the build marker where no trustworthy build SHA is available (such as local development); do not show `unknown`, a stale package version or a fake build number.
+- Keep package metadata separate from the displayed deployed-build identity. A build SHA is provenance, not a semantic version or a claim about feature stability.
+- Acceptance: verify the marker against the exact Pages deployment SHA on Production, check the full-SHA accessible description, and confirm responsive behavior does not crowd the workspace header.
+
+The API Studio implementation in PR #373 is the current reference pattern.
