@@ -1,3 +1,20 @@
+# CURRENT CONTINUATION — 2026-12-01 (after PR #371)
+
+This is the authoritative latest handoff. Older status blocks below remain historical evidence and must not override this checkpoint.
+
+- **Current Main:** `ab3ffcf04f5eeea34f0a17822e23481085354b92`.
+- **PR #371:** merged at `2026-12-01T04:20:26Z`; exact PR-head CI #46569506461 SUCCESS and Verify #46569506477 SUCCESS. It changes only `src/api-studio-product/production.e2e.spec.ts` and adds a real-host first-request production acceptance journey. It does not change runtime code or Production settings.
+- **Post-merge gate:** verify exact merge-SHA Main CI/Verify, API Studio Pages deployment and custom-host Production smoke. The new live first-request test result is still UNKNOWN until the post-merge smoke is retrieved. Do not claim real Send success based on mocked E2E or PR Preview.
+- **Automation correction:** Weekday Product UX QA's current completed run is `81ac3d01-4118-8328-a735-03bab4bd105d` (API Studio Collection readiness, 320/390/1440, local-only, zero relay calls). The earlier `e7fcdae2-5814-8329-9901-01c6c9be6b2f` was Main ETA #250 and cookie overlap #257. API Studio Product Execution's latest `87c53430-1df0-8330-9bf2-bc2b93c7624c` failed generically with no deliverable.
+- **Live automation inventory:** exactly two enabled schedules. UX QA ID `6b07931b2678819186ee54e818945c69`, America/Chicago; API Studio Execution ID `6b07931a698c8191a5a948c912d627ba`, America/Chicago. No schedules/IDs/timezones changed. Weekly SEO Growth Review is absent; do not recreate.
+- **PR #368** merged long-term UX/method handoff; **PR #370** merged Preview-only CSP isolation and permanent Main Production header guard. Main CI #46561706843 / Verify #46561706911 passed on #370 merge SHA #2bab518. The newly added live Production header guard itself remains UNKNOWN until a post-deploy smoke explicitly proves enforcing CSP remains and Report-Only is absent on both Main aliases.
+- **Portfolio:** nine core sites + independent API Studio = ten product experiences. Keep their art directions separate. DigImg remains Tier A but owner-gated by Runner security A–D; StreamPlay/IP Locator selective; Forge Notes editorial; Fangdai maintain-only; ImageForge/Draw and DigTTSReader HOLD; Geek Typing FROZEN.
+- **Next sequence:** (1) verify #371 merge-SHA checks, API Studio Pages deployment and live first-request smoke; (2) verify #370 Production CSP guard; (3) continue bounded API Studio #303 work; (4) start Main #195/#259 only with source-mapped CSP/CORS/accessibility findings and no speculative header changes.
+
+Full test IDs, automation timestamps, failed attempts, limits and source references: [2026-12-01 execution results and automation reconciliation](ops/engineering-sessions/2026-12-01-execution-results-and-automation-reconciliation.md).
+
+---
+
 # CURRENT CONTINUATION — 2026-12-01 (Asia/Tokyo)
 
 This is the authoritative handoff for the current Main checkout. Older status blocks below remain historical evidence and must not override this snapshot.
