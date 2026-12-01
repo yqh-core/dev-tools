@@ -3,17 +3,17 @@
 This is the authoritative latest roadmap checkpoint; older entries below remain historical.
 
 - **Main:** `ab3ffcf04f5eeea34f0a17822e23481085354b92`.
-- **API Studio:** PR #371 merged with exact PR-head CI #46569506461 and Verify #46569506477 SUCCESS. Test-only change adds a production-origin first-request journey: local readiness, no send before deliberate action, one GET through the real Relay, honest 200/403 outcome, no retry and 390/1440 layout checks. Post-merge custom-host result is still UNKNOWN.
+- **API Studio:** PR #371 merged; exact PR-head CI #46569506461 and Verify #46569506477 SUCCESS. Exact merge-SHA Main CI #46575029328 and Verify #46575030034 SUCCESS; API Studio Pages deployment completed; Production smoke #46575544883 SUCCESS 6/6. Real GET returned HTTP 200 in 16 ms; Example Domain body, one Relay call/no auto-retry, and 390/1440 geometry assertions passed.
 - **UX automation:** latest completed QA run #81ac3d01-4118-8328-a735-03bab4bd105d tested API Studio collection request-readiness with local-only environment changes and zero Relay calls. It was not the old ETA #250 run nor a ten-site audit.
 - **Product Execution automation:** #87c53430-1df0-8330-9bf2-bc2b93c7624c failed with generic scheduler error and no deliverable. Exactly two enabled tasks remain; schedules were not modified; Weekly SEO Growth Review is absent.
-- **CSP/CORS:** PR #370 merged and its exact merge-SHA CI/Verify succeeded. Production header proof remains open until a post-deploy smoke checks both Main aliases. Crawl artifact #15403950352 shows ACAO:* on 260 static resources (251 HTML, 5 CSS, 3 JS, 1 icon), consistent with Cloudflare Pages' documented static-asset default. The dynamic `/api/apiproxy` Function is outside this crawl and requires separate verification; no policy changes by assumption.
+- **CSP/CORS:** PR #370 merged, merge-SHA CI/Verify passed, and its live Production guard passed in #46575544792 on both Main aliases: enforcing CSP present and Report-Only absent. Crawl artifact #15403950352 shows ACAO:* on 260 static resources (251 HTML, 5 CSS, 3 JS, 1 icon), consistent with Cloudflare Pages' documented static-asset default. The dynamic `/api/apiproxy` Function is outside this crawl and requires separate verification; no policy changes by assumption.
 - **Product/portfolio guardrails:** ten distinct experiences, not one design template; low-sample GSC/GA4/AdSense monitor-only; API Studio Relay/account operating envelope owner-gated under #221; DigImg Runner audit A–D owner-gated; #219 legal clearance remains UNKNOWN.
 
 ## Immediate execution sequence
 
-1. Complete #371's exact merge-SHA release stages and real custom-host request journey; record the actual test artifact/log.
-2. Complete live CSP response-header proof for PR #370 on both Main aliases.
-3. Continue API Studio #303 with OpenAPI diff readability/value preservation and Collection tree truncation/version clarity, only after first-request smoke.
+1. **Completed:** #371 exact merge-SHA release stages and real custom-host request journey, including actual 200/16ms result (artifact #15452497993).
+2. **Completed:** live CSP response-header proof for PR #370 on both Main aliases.
+3. Next API Studio #303 slice is Collection tree readiness label/accessibility and release/build identity clarity. OpenAPI refresh already has browser E2E and unit coverage; avoid redundant rebuild.
 4. Resume Main #195/#259 with a source/consumer map and measured accessibility fixes before any header policy changes.
 5. Continue other site work strictly by the portfolio matrix and investment tier.
 
