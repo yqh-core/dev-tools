@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { formatBytes, formatResponseBody, normalizeResponseMediaType, searchBody, searchResponseHeaders, utf8Bytes } from './response';
+import {
+  formatBytes,
+  formatResponseBody,
+  normalizeResponseMediaType,
+  searchBody,
+  searchResponseHeaders,
+  utf8Bytes,
+} from './response';
 
 describe('utf8Bytes (byte size ≠ string length)', () => {
   it('counts ASCII as 1 byte per char', () => {
