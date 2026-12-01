@@ -155,12 +155,7 @@ test('production first request resolves local readiness and sends one explicit G
       return;
     }
 
-    let payload: { method?: string; url?: string } = {};
-    try {
-      payload = request.postDataJSON() as { method?: string; url?: string };
-    } catch {
-      // The assertion below will fail clearly if the Relay payload is not JSON.
-    }
+    const payload = request.postDataJSON() as { method?: string; url?: string };
     relayCalls.push({
       browserMethod: request.method(),
       method: String(payload.method ?? ''),
@@ -222,7 +217,8 @@ test('production first request resolves local readiness and sends one explicit G
     await expect(page.getByTestId('single-response-body')).toContainText('Example Domain');
     outcome = 'upstream-200';
     observedStatus = 200;
-  } else {
+  }
+  else {
     // If the live SSRF policy rejects the public target, preserve the refusal
     // and verify that the UI exposes the actual Relay reason without retrying.
     await expect(page.getByTestId('single-error-origin')).toHaveText('API relay · HTTP 403 Forbidden');
@@ -260,16 +256,19 @@ test('production first request resolves local readiness and sends one explicit G
     fullPage: true,
   });
 
-  console.log(JSON.stringify({
-    event: 'api-studio-production-first-request',
-    host: origin,
-    target: 'https://example.com/',
-    method: 'GET',
-    outcome,
-    status: observedStatus,
-    relayCalls: relayCalls.length,
-    automaticRetry: false,
-    secretsUsed: false,
-  }));
+  await testInfo.attach('production-first-request-result', {
+    body: JSON.stringify({
+      event: 'api-studio-production-first-request',
+      host: origin,
+      target: 'https://example.com/',
+      method: 'GET',
+      outcome,
+      status: observedStatus,
+      relayCalls: relayCalls.length,
+      automaticRetry: false,
+      secretsUsed: false,
+    }, null, 2),
+    contentType: 'application/json',
+  });
 });
 
