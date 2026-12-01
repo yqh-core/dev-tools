@@ -1,3 +1,49 @@
+# CURRENT EXECUTION BOARD — 2026-12-01 (after CI PR #384 merge; measured parallel-lane correction active)
+
+**Current Main:** `eb673909814e08dda0014459082ce3190189b334`.
+
+## Confirmed release evidence
+
+- PR #384 merged: https://github.com/yqh-core/dev-tools/pull/384
+- Exact PR-head CI #46655041002 and Verify #46655040928 succeeded; 22 Main spec files / 193 browser tests, API Studio independent-site browser acceptance and both Pages Previews succeeded.
+- Merge-SHA CI #46658546527 and Verify #46658546492 succeeded; exact-tree classifier safely reused the successful PR results and skipped duplicate heavy jobs.
+- API Studio Production smoke #46658592971 succeeded.
+- Main post-deploy smoke #46658592716 and nine-site technical crawl #46658592713 were running at snapshot time; do not treat them as completed.
+
+## CI finding and corrective architecture
+
+- Exact job timings before PR #384 (PR #383): CI 465s, Verify 177s, total 642 runner-seconds, with the two product lanes parallel.
+- PR #384 initial architecture: CI 119s, Verify 608s, total 727 runner-seconds. Main's 193-test suite had moved into Verify and then ran serially before the independent API Studio suite. The faster CI badge concealed a slower overall gate and more measured runner time.
+- The fix is not to add workers or more jobs. Split by independently deployable product surface and restore parallelism:
+  - **CI:** lint, Relay/DO checks, unit tests, Vitest typecheck, one Main build, full selected Main Chromium suite (22 specs / 193 tests), all ten Main screenshot/trace artifact groups.
+  - **Verify:** independent API Studio build, fonts/Chromium setup and API Studio product E2E/artifacts only.
+  - Preserve `ci` / `build` required check identities, one Main build per PR, one product browser suite per lane, per-PR cancellation, fail-closed path classification and exact-tree Main merge reuse.
+  - This corrected architecture is on `feat/api-studio-response-inspector-v2`; final PR checks are not yet claimed.
+- PR #384 also fixed the stale-run continuation bug: `!cancelled()` prevents superseded PR heads from entering costly build/E2E; classification failure remains fail-open to full validation.
+
+## Active unified work
+
+Branch `feat/api-studio-response-inspector-v2` carries the API Studio Body / Headers / Tests response inspector, MIME-aware JSON/text formatting, searchable key/value headers, accurate displayed-byte wording, safe text-only rendering, responsive/keyboard E2E, updated first-request guide, competitor review and UX method v1.18. It also carries the corrective CI lane layout and ownership contract tests. Open one final PR after updating the durable handoff files; no tests have run on the final branch yet.
+
+## Immediate sequence
+
+1. Update current entry docs and engineering-session evidence on the active branch.
+2. Open one coherent PR; allow CI Main and Verify API Studio lanes to execute in parallel on the same final head.
+3. Require all exact-head checks and both Page Previews terminal-success. Do not push speculative commits while running.
+4. Merge the exact SHA, then verify Main merge checks, technical crawl/post-deploy smoke and API Studio Production smoke separately.
+5. After the API Studio slice ships, implement the Main homepage curated flagship-tool discovery plan across API / JSON / JWT / Conversion / Network. Use stability, task value, distinct usefulness, instruction quality and mobile usability—not sparse analytics—to choose candidates. API Studio remains full-workspace flagship; API Debugger remains quick one-request.
+6. Continue the matrix only by investment tier and existing owner gates.
+
+## Operating rules
+
+- One coherent product-code batch and one final PR head; no PR for each small edit.
+- Keep CI and Verify parallel when their product outputs are independent; do not optimize only the "fast CI" badge at the expense of the all-green critical path.
+- Record queue time, job time and step time separately. A skipped merge run is a success only when exact-tree reuse verified successful PR checks.
+- Keep all Main/API Studio tests and screenshot artifacts; no "speed" by deleting coverage or raising parallel workers without evidence.
+- Read workflow/job/artifact evidence once at meaningful milestones; no repeated busy polling.
+- GSC/GA4/AdSense low-sample analysis stays monitor-only. Technical production crawl is release evidence, not recurring SEO reporting.
+- Keep all ten products' distinct visual systems and current tier boundaries intact.
+
 # CURRENT EXECUTION BOARD — 2026-12-01 (after JSON Workspace PR #383 merge; CI ownership redesign active)
 
 This is the authoritative current execution snapshot. Older blocks below are historical.
