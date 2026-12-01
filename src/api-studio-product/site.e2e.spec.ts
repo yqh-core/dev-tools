@@ -2437,7 +2437,6 @@ test('response copy actions show actionable feedback when clipboard permission i
   expect(relayAttempts).toBe(1);
 });
 
-
 test('response inspector separates Body, Headers and Tests with safe media-type-aware text display', async ({ page }, testInfo) => {
   const fixtures = [
     {
