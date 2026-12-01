@@ -1231,3 +1231,11 @@ Live inventory at the last check still held exactly two enabled schedules. No ma
 1. Finish [PR #368](https://github.com/yqh-core/dev-tools/pull/368), the current docs-only sync, only after its own exact-head CI/Verify and required Preview checks are terminal-success. PR #365 is closed as superseded and is not a merge target.
 2. Continue the next bounded Main task: source-map CSP/CORS and accessibility findings under #195/#259 before any header or policy change. The wildcard ACAO source remains unresolved; no Cloudflare/header mutation by assumption.
 3. Keep one active product-code WIP at a time. Do not reopen accepted work without reproduced regression evidence.
+## Main CSP/CORS source-map update — 2026-12-01
+
+Cloudflare Pages documentation lists `Access-Control-Allow-Origin: *` among default headers for static asset responses. Current `public/_headers` has no ACAO entry, `functions/_middleware.ts` only performs canonical redirects, `wrangler.toml` has no response-header config, and the inspected relay code does not explicitly attach ACAO. This is the strong likely explanation for the broad static HTML finding; Pages `_headers` does not apply to Pages Functions, so verify HTML/JS/CSS/font/image and `/api/apiproxy` responses separately. Production response-header capture remains UNKNOWN due unavailable DNS/header access in this environment. Do not change Cloudflare or response policy by assumption. Accessibility crawl warnings were classified to the noindex legacy archive; preserve that boundary.
+
+See [Cloudflare Pages Serving Pages](https://developers.cloudflare.com/pages/configuration/serving-pages/), [Pages Headers](https://developers.cloudflare.com/pages/configuration/headers/), and [the latest execution record](ops/engineering-sessions/2026-12-01-execution-results-and-automation-reconciliation.md).
+
+---
+
