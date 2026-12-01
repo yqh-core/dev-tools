@@ -925,6 +925,45 @@ jobs:
           console.log('PASS: production homepage, canonical host, robots.txt, sitemap.xml, legacy noindex header and selected search landing pages, including Bulk Slug and Redirect tool/guide routes');
           NODE
 
+      - name: Assert Production is enforcing-only (no Preview Report-Only CSP header)
+        shell: bash
+        run: |
+          set -euo pipefail
+          for origin in https://digdevbox.com https://www.digdevbox.com; do
+            headers="$(mktemp)"
+            final_headers="$(mktemp)"
+            status="$(curl --silent --show-error --location --max-redirs 5 --max-time 30 \
+              --dump-header "$headers" --output /dev/null --write-out '%{http_code}' "$origin/")"
+
+            if [[ "$status" != "200" ]]; then
+              echo "Production root for $origin returned HTTP $status; expected 200 after canonical redirects." >&2
+              cat "$headers" >&2
+              exit 1
+            fi
+
+            # curl -D includes every redirect response. Retain only the last
+            # response block so this assertion describes the page actually served.
+            awk '
+              /^HTTP\// { block = "" }
+              { block = block $0 "\n" }
+              END { printf "%s", block }
+            ' "$headers" > "$final_headers"
+
+            if grep -Eiq '^content-security-policy-report-only[[:space:]]*:' "$final_headers"; then
+              echo "Preview-only Content-Security-Policy-Report-Only leaked to Production at $origin." >&2
+              cat "$final_headers" >&2
+              exit 1
+            fi
+            if ! grep -Eiq '^content-security-policy[[:space:]]*:' "$final_headers"; then
+              echo "Production response at $origin is missing the existing enforcing Content-Security-Policy header." >&2
+              cat "$final_headers" >&2
+              exit 1
+            fi
+
+            rm -f "$headers" "$final_headers"
+            echo "PASS: $origin serves the existing enforcing CSP and no Report-Only header."
+          done
+
 
   # Use the same Playwright first-fold spec on the deployed production origin,
   # not only against a local Vite preview. This makes consent geometry and
