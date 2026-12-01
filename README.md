@@ -158,7 +158,7 @@
 
 - [Chronometer](https://digdevbox.com/chronometer) - Monitor the duration of a thing. Basically a chronometer with simple chronometer features.
 - [Temperature Converter — Celsius, Fahrenheit, Kelvin & More](https://digdevbox.com/temperature-converter) - Convert between Celsius, Fahrenheit, Kelvin, Rankine, Delisle, Newton, Réaumur and Rømer. Enter a value in any scale to update the other seven instantly.
-- [Unit converter](https://digdevbox.com/unit-converter) - Convert between 11 categories of units: length, area, volume, weight, speed, time, data storage, power, pressure, angle and temperature.
+- [Unit converter](https://digdevbox.com/unit-converter) - Convert 14 categories of measurement, including Chinese customary units and correctly labelled SI decimal / IEC binary data-storage units.
 - [Benchmark builder](https://digdevbox.com/benchmark-builder) - Easily compare execution time of tasks with this very simple online benchmark builder.
 - [Reaction Time Test](https://digdevbox.com/reaction-time-test) - Measure your visual reaction time in the browser — wait for the panel to turn green and click the instant it does, with best, median and mean over five rounds.
 
