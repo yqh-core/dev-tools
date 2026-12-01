@@ -1,3 +1,69 @@
+# CURRENT CONTINUATION — 2026-12-01 (PR #385 response-inspector correction)
+
+- Current Main: `eb673909814e08dda0014459082ce3190189b334`. PR #384 is merged; exact merge-SHA CI/Verify, Main post-deploy smoke, nine-site technical crawl and API Studio Production smoke are SUCCESS.
+- PR #385 is OPEN, not shipped. Previous exact head `f366a4cd64845a74a5f94f01b003d82b60f35087`: independent-site Verify #46663644465 passed 42 cases and both Page Previews passed; Main CI #46663643889 failed 1/193. Failure: Main-hosted API Studio assertion E2E read the report in Body instead of selecting Tests. 192 Main tests passed and diagnostic artifacts uploaded.
+- Product Execution run `34aa1ebb-ace0-8327-8207-1fa04e665fa2` completed 2026-12-01 14:20:14Z with matching result ID. It found incomplete WAI-ARIA tabs, broad +json detection and the stale Main-hosted assertion journey.
+- PR #385 is product-only. Restore CI/Verify workflow files and workflow contract tests to exact PR #384 Main content. Defer parallel-lane work to a separate post-release architecture review; keep measured CI history in the efficiency method.
+- Final acceptance: tablist/tab/tabpanel, active-only tabindex, Left/Right wrap, Home/End, strict application JSON media types, raw text for text +json, malformed/missing MIME, mixed single-request PASS/FAIL, both Main and independent-site E2E open Tests, no extra Relay requests.
+- Use one atomic Git tree/commit and move the branch once. Avoid per-file Contents API commits on an open PR because each starts a new CI/Verify pair.
+- Next Main batch: Unit Converter localization/14 categories/SI-vs-IEC units/tutorial/Playwright; see Issue #325. Then audit the five existing homepage destinations; do not create another Featured/Popular grid.
+- Automation QA run `81ac3d01-4118-8328-a735-03bab4bd105d` completed Collection readiness QA on older Main; live Production explicit-Send journey remains UNKNOWN. Product Execution run `34aa...` is current and completed. No schedules changed.
+
+---
+
+# CURRENT CONTINUATION — 2026-12-01 (after CI PR #384 merge; next unified PR being prepared)
+
+This is the authoritative current continuation. Earlier snapshots remain historical; use this block and `START_HERE.md` before resuming.
+
+## Release state and measured CI findings
+
+- **Main:** `eb673909814e08dda0014459082ce3190189b334`.
+- **PR #384 merged:** https://github.com/yqh-core/dev-tools/pull/384
+  - PR-head CI #46655041002 SUCCESS; Verify #46655040928 SUCCESS.
+  - The PR's selected Main browser regression (22 spec files / 193 tests), API Studio independent-site browser acceptance, required static ownership tests and both CoderKit / API Studio Page Previews passed.
+  - Main merge-SHA CI #46658546527 and Verify #46658546492 SUCCESS via exact-tree reuse; the two downstream heavy jobs were correctly skipped after matching successful PR checks.
+  - API Studio Production smoke #46658592971 SUCCESS.
+  - Main post-deploy SEO smoke #46658592716 and nine-site technical crawl #46658592713 both completed SUCCESS; CoderKit and API Studio Pages checks also succeeded.
+- **Measurement exposed a correction:** exact PR #383 baseline jobs were CI 465s and Verify 177s (642 combined runner-seconds, parallel). PR #384's first placement was CI 119s and Verify 608s (727 combined), because Main E2E became serialized before API Studio E2E. The PR improved early CI feedback but worsened all-green completion and measured compute. Do not present it as an overall speedup.
+- **Corrective workflow shape on this active branch:** CI builds Main once, runs its existing 22-spec / 193-test Chromium suite against that same `dist/`, and uploads all ten Main screenshot/trace groups. Verify builds and tests only the independent API Studio product site. The two independent product lanes run in parallel. No tests or diagnostic artifacts are removed; no second Main build is retained. Existing required check identities `ci` and `build`, PR-specific cancellation and exact-tree reuse stay intact.
+- Old PR head cancellation root cause: downstream `always()` allowed an obsolete cancelled Verify job to continue expensive E2E. PR #384 replaced it with `!cancelled()`, preserving full validation when classification fails but stopping superseded PR work.
+
+## Active unified batch — API Studio response inspector + parallel CI lanes
+
+- Branch: `feat/api-studio-response-inspector-v2`, based on the merged Main SHA above.
+- API Studio's core capabilities already exist: request editor/send, collections/folders, environments/variables, auth, scripts/assertions, ordered Runner, retry/filter navigation, history/backup and OpenAPI import/refresh. Do not duplicate those features.
+- Current product gap: response Body/Headers/Tests were crowded together, response headers were hidden inside a disclosure/raw JSON, and JSON-looking text was formatted without considering the upstream media type.
+- Implemented on the branch:
+  1. Explicit Body / Headers / Tests sections; default Body on each new response; counts, active state, keyboard operation and >=44px touch targets.
+  2. Pretty-print only valid `application/json`, `text/json` and `+json` responses; preserve malformed JSON, missing content type and non-JSON as raw text.
+  3. Readable key/value headers with case-insensitive search across names and values, retaining original spelling/order.
+  4. Exact label "displayed UTF-8" to avoid confusing displayed redacted/pretty text bytes with wire size or Content-Length.
+  5. HTML/SVG/script response content remains escaped text, never previewed or executed. No response persistence, new Relay request or changed SSRF boundary.
+  6. Unit and browser tests for MIME variants, malformed/missing type, plain-text JSON lookalikes, HTML as text, empty body, keyboard, header search, no extra Relay calls and 320/390/1440 widths.
+- Updated first-request guide, source-checked competitor review and product UX/content method v1.18. No check on the final branch has run yet. The branch is not Production-shipped.
+- The next single PR will contain the response-inspector product slice and the evidence-backed CI lane correction, so both are accepted on one stable head instead of triggering multiple fragmented PR pipelines.
+
+## Ordered next execution
+
+1. Finish updating the current entry docs and dated engineering-session record on this branch, then open one unified PR.
+2. Wait for its exact-head CI, Verify and both Page Previews. Inspect terminal state once at a meaningful milestone; correct only evidence-backed failures.
+3. Require CI Main build + all selected Main tests/artifacts and Verify API Studio build + product browser tests to pass in parallel. Merge only the exact green head.
+4. Confirm exact Main merge-SHA check reuse, deployment state, post-deploy Main smoke/crawl and API Studio Production smoke separately. Preview is not Production.
+5. After API Studio's response inspection ships, resume the Main homepage flagship/recommended-tool decision: choose stable high-utility tools across API, JSON, JWT, Conversion and Network; keep API Studio as the full API flagship, API Debugger as quick one-request tool, preserve all `/tools`, and avoid duplicate Popular sections.
+6. Continue the ten-product matrix by investment tier: Main CoderKit / API Studio active; DigImg only after owner-side Windows Runner security A–D; StreamPlay/IP Locator selective; Forge Notes editorial; Fangdai MAINTAIN ONLY; ImageForge/Draw and DigTTSReader HOLD; Geek Typing FROZEN.
+
+## Automation reconciliation
+
+Read-only live schedule checks (IDs and settings unchanged):
+- Weekday Product UX QA `6b07931b2678819186ee54e818945c69`: last run `81ac3d01-4118-8328-a735-03bab4bd105d` completed a focused API Studio Collection request-readiness review. Production live explicit-send journey remains UNKNOWN; do not overstate the outcome as a complete live first-request acceptance.
+- API Studio Product Execution `6b07931a698c8191a5a948c912d627ba`: last run `87c53430-1df0-8330-9bf2-bc2b93c7624c` failed with a generic scheduler error and has no deliverable.
+- No live Weekly SEO Growth Review exists; do not recreate it.
+- Low-sample GSC/GA4/AdSense remains monitor-only; technical crawl is a release-regression check only.
+
+## Guardrails
+
+No Cloudflare account setting, Worker/DO quota, secret, DNS, WAF, billing, Relay policy, owner-side security gate or production load/capacity test was changed. Never weaken SSRF or expose credentials to make an E2E test pass.
+
 # CURRENT CONTINUATION — 2026-12-01 (after JSON Workspace PR #383 merge; CI ownership PR active)
 
 This is the authoritative current handoff. Older snapshots below are historical and must not override this block.

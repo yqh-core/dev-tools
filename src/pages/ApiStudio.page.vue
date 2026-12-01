@@ -59,7 +59,14 @@ import { buildUrlWithQuery, parseQueryParams } from '@/tools/api-debugger/query'
 import type { CollectionRunSummary, RunnerResponse, SendFn } from '@/tools/api-debugger/runner';
 import { formatCollectionReportText, runCollectionTree } from '@/tools/api-debugger/runner';
 import { redactText } from '@/tools/api-debugger/report';
-import { formatBytes, searchBody, utf8Bytes } from '@/tools/api-debugger/response';
+import {
+  formatBytes,
+  formatResponseBody,
+  normalizeResponseMediaType,
+  searchBody,
+  searchResponseHeaders,
+  utf8Bytes,
+} from '@/tools/api-debugger/response';
 import { runScriptIsolated } from '@/tools/api-debugger/script-sandbox';
 import * as environmentEngine from '@/tools/api-debugger/environments';
 import { exportCollectionTree, importCollectionTree } from '@/tools/api-debugger/collection';
@@ -1165,18 +1172,61 @@ const authLocationPreview = computed(() => {
 });
 const sendingSingle = ref(false);
 const singleResponse = ref<RunnerResponse | null>(null);
+const responseSectionOrder = ['body', 'headers', 'tests'] as const;
+type ResponseSection = typeof responseSectionOrder[number];
+const singleResponseSection = ref<ResponseSection>('body');
+function focusResponseSection(section: ResponseSection) {
+  singleResponseSection.value = section;
+  return nextTick(() => {
+    document.getElementById(`api-studio-response-tab-${section}`)?.focus();
+  });
+}
+function onResponseSectionKeydown(event: KeyboardEvent, current: ResponseSection) {
+  const currentIndex = responseSectionOrder.indexOf(current);
+  let nextIndex = currentIndex;
+  if (event.key === 'ArrowRight') {
+    nextIndex = (currentIndex + 1) % responseSectionOrder.length;
+  }
+  else if (event.key === 'ArrowLeft') {
+    nextIndex = (currentIndex - 1 + responseSectionOrder.length) % responseSectionOrder.length;
+  }
+  else if (event.key === 'Home') {
+    nextIndex = 0;
+  }
+  else if (event.key === 'End') {
+    nextIndex = responseSectionOrder.length - 1;
+  }
+  else {
+    return;
+  }
+  event.preventDefault();
+  focusResponseSection(responseSectionOrder[nextIndex]);
+}
 const singleResponseBodyQuery = ref('');
+const singleResponseHeaderQuery = ref('');
+const singleResponseContentType = computed(() => {
+  const headers = singleResponse.value?.headers ?? {};
+  const contentType = Object.entries(headers).find(([name]) => name.toLowerCase() === 'content-type')?.[1];
+  return normalizeResponseMediaType(contentType);
+});
 const singleResponseBodyText = computed(() =>
-  singleResponse.value ? formatResponseBody(singleResponse.value.body) : '',
+  singleResponse.value ? formatResponseBody(singleResponse.value.body, singleResponseContentType.value) : '',
 );
 const singleResponseBodyView = computed(() =>
   singleResponse.value ? searchBody(singleResponseBodyText.value, singleResponseBodyQuery.value) : null,
 );
 const singleResponseBodyShown = computed(() => singleResponseBodyView.value?.lines.join('\n') ?? '');
 const singleResponseBodySize = computed(() => formatBytes(utf8Bytes(singleResponseBodyText.value)));
+const singleResponseHeaders = computed(() =>
+  singleResponse.value
+    ? searchResponseHeaders(singleResponse.value.headers, singleResponseHeaderQuery.value)
+    : { items: [], total: 0 },
+);
 watch([singleResponse, selectedId], () => {
-  // The query is transient and must never carry into an unrelated response/request.
+  // Search is transient; a new response or request always opens on the complete Body view.
   singleResponseBodyQuery.value = '';
+  singleResponseHeaderQuery.value = '';
+  singleResponseSection.value = 'body';
 });
 const singleAssertionReport = ref<AssertionReport | null>(null);
 type SingleRelayFailureContext =
@@ -1416,15 +1466,6 @@ function removeHeader(index: number) {
 
 function isSensitiveHeader(name: string): boolean {
   return ['authorization', 'cookie', 'x-api-key', 'proxy-authorization'].includes(name.trim().toLowerCase());
-}
-
-function formatResponseBody(body: string): string {
-  try {
-    return JSON.stringify(JSON.parse(body), null, 2);
-  }
-  catch {
-    return body;
-  }
 }
 
 function useRedirectTarget() {
@@ -3023,10 +3064,21 @@ function onMenuSelect(key: string, node: TreeNode) {
               <div class="api-response-status">
                 <span class="api-response-code" :data-ok="singleResponse.status >= 200 && singleResponse.status < 400">{{ singleResponse.status }} {{ singleResponse.statusText }}</span>
                 <span class="api-field-hint" data-test-id="single-response-meta">
-                  {{ singleResponse.elapsedMs }} ms · {{ singleResponseBodySize }} full body · {{ singleResponse.url }}
+                  {{ singleResponse.elapsedMs }} ms · {{ singleResponseBodySize }} displayed UTF-8 · {{ singleResponse.url }}
+                </span>
+                <span class="api-field-hint" data-test-id="single-response-content-type">
+                  Content-Type: {{ singleResponseContentType || 'not provided' }}
                 </span>
               </div>
               <div class="api-response-head-actions">
+                <button
+                  class="api-mini-action api-response-copy-action"
+                  type="button"
+                  data-test-id="copy-response-headers"
+                  @click="copySingleResponseHeaders"
+                >
+                  Copy headers
+                </button>
                 <button
                   v-if="singleCanRetry"
                   class="api-mini-action api-error-retry"
@@ -3045,72 +3097,150 @@ function onMenuSelect(key: string, node: TreeNode) {
               <span>Redirect target: <code>{{ singleResponse.redirect }}</code></span>
               <button class="api-mini-action" type="button" data-test-id="use-redirect-target" @click="useRedirectTarget">Use target</button>
             </div>
-            <div class="api-response-headers-row">
-              <details class="api-response-headers">
-                <summary>Response headers ({{ Object.keys(singleResponse.headers).length }})</summary>
-                <pre>{{ JSON.stringify(singleResponse.headers, null, 2) }}</pre>
-              </details>
+
+            <div class="api-response-sections" role="tablist" aria-label="Response sections" aria-orientation="horizontal" data-test-id="response-tablist">
               <button
-                class="api-mini-action api-response-copy-action"
+                id="api-studio-response-tab-body"
+                class="api-response-section-button"
                 type="button"
-                data-test-id="copy-response-headers"
-                @click="copySingleResponseHeaders"
+                role="tab"
+                data-test-id="response-section-body"
+                aria-controls="api-studio-response-panel-body"
+                :aria-selected="singleResponseSection === 'body'"
+                :tabindex="singleResponseSection === 'body' ? 0 : -1"
+                @click="singleResponseSection = 'body'"
+                @keydown="onResponseSectionKeydown($event, 'body')"
               >
-                Copy headers
+                Body <span>{{ singleResponseBodySize }}</span>
+              </button>
+              <button
+                id="api-studio-response-tab-headers"
+                class="api-response-section-button"
+                type="button"
+                role="tab"
+                data-test-id="response-section-headers"
+                aria-controls="api-studio-response-panel-headers"
+                :aria-selected="singleResponseSection === 'headers'"
+                :tabindex="singleResponseSection === 'headers' ? 0 : -1"
+                @click="singleResponseSection = 'headers'"
+                @keydown="onResponseSectionKeydown($event, 'headers')"
+              >
+                Headers <span>{{ singleResponseHeaders.total }}</span>
+              </button>
+              <button
+                id="api-studio-response-tab-tests"
+                class="api-response-section-button"
+                type="button"
+                role="tab"
+                data-test-id="response-section-tests"
+                aria-controls="api-studio-response-panel-tests"
+                :aria-selected="singleResponseSection === 'tests'"
+                :tabindex="singleResponseSection === 'tests' ? 0 : -1"
+                @click="singleResponseSection = 'tests'"
+                @keydown="onResponseSectionKeydown($event, 'tests')"
+              >
+                Tests <span>{{ singleAssertionReport?.passed ?? 0 }}/{{ singleAssertionReport?.total ?? 0 }}</span>
               </button>
             </div>
-            <div class="api-response-body-tools" role="group" aria-label="Response body tools">
-              <label class="api-response-search-label" for="api-studio-response-search">Find in body</label>
-              <input
-                id="api-studio-response-search"
-                v-model="singleResponseBodyQuery"
-                class="api-response-search"
-                type="search"
-                autocomplete="off"
-                placeholder="Search response body"
-                data-test-id="response-body-search"
-              >
-              <button
-                class="api-mini-action api-response-copy-action"
-                type="button"
-                data-test-id="copy-response-body"
-                @click="copySingleResponseBody"
-              >
-                Copy body
-              </button>
-              <span
-                v-if="singleResponseBodyQuery.trim() && singleResponseBodyView"
-                class="api-response-search-count"
-                data-test-id="response-body-search-count"
-                role="status"
-                aria-live="polite"
-              >
-                {{ singleResponseBodyView.matchedLines }} / {{ singleResponseBodyView.totalLines }} lines · {{ singleResponseBodyView.occurrences }} matches
-              </span>
-            </div>
-            <p
-              v-if="singleResponseBodyQuery.trim() && singleResponseBodyView?.matchedLines === 0"
-              class="api-response-no-match"
-              data-test-id="single-response-no-match"
-              role="status"
-            >
-              No matching lines.
-            </p>
-            <pre class="api-response-body" data-test-id="single-response-body">{{ singleResponseBodyShown }}</pre>
-            <section v-if="singleAssertionReport" class="api-assertion-results" data-test-id="single-assertion-report" aria-label="Test results">
-              <div class="api-assertion-results-head">
-                <strong>{{ singleAssertionReport.total === 0 ? 'Request sent · no enabled assertions' : `${singleAssertionReport.passed}/${singleAssertionReport.total} assertions passed` }}</strong>
-                <span v-if="singleAssertionReport.failed" class="api-assertion-failed-count">{{ singleAssertionReport.failed }} failed</span>
+
+            <section v-show="singleResponseSection === 'body'" id="api-studio-response-panel-body" class="api-response-section-panel" role="tabpanel" aria-labelledby="api-studio-response-tab-body" tabindex="0" data-test-id="response-body-panel" aria-label="Response body">
+              <p class="api-response-type-note">
+                <span>Content-Type</span>
+                <code>{{ singleResponseContentType || 'Not provided' }}</code>
+                <span>Response content is shown as text. HTML, SVG and scripts are never executed or embedded.</span>
+              </p>
+              <div class="api-response-body-tools" role="group" aria-label="Response body tools">
+                <label class="api-response-search-label" for="api-studio-response-search">Find in body</label>
+                <input
+                  id="api-studio-response-search"
+                  v-model="singleResponseBodyQuery"
+                  class="api-response-search"
+                  type="search"
+                  autocomplete="off"
+                  placeholder="Search response body"
+                  data-test-id="response-body-search"
+                >
+                <button
+                  class="api-mini-action api-response-copy-action"
+                  type="button"
+                  data-test-id="copy-response-body"
+                  @click="copySingleResponseBody"
+                >
+                  Copy body
+                </button>
+                <span
+                  v-if="singleResponseBodyQuery.trim() && singleResponseBodyView"
+                  class="api-response-search-count"
+                  data-test-id="response-body-search-count"
+                  role="status"
+                  aria-live="polite"
+                >
+                  {{ singleResponseBodyView.matchedLines }} / {{ singleResponseBodyView.totalLines }} lines · {{ singleResponseBodyView.occurrences }} matches
+                </span>
               </div>
-              <ul v-if="singleAssertionReport.total" class="api-assertion-result-list">
-                <li v-for="result in singleAssertionReport.results" :key="result.id" :data-passed="result.passed" data-test-id="assertion-result">
-                  <span class="api-assertion-result-state">{{ result.passed ? 'PASS' : 'FAIL' }}</span>
-                  <div class="api-assertion-result-copy">
-                    <strong>{{ result.label }}</strong>
-                    <span>{{ result.message }}</span>
-                  </div>
-                </li>
-              </ul>
+              <p
+                v-if="singleResponseBodyQuery.trim() && singleResponseBodyView?.matchedLines === 0"
+                class="api-response-no-match"
+                data-test-id="single-response-no-match"
+                role="status"
+              >
+                No matching lines.
+              </p>
+              <p v-if="!singleResponseBodyText" class="api-response-empty" data-test-id="single-response-body-empty">
+                Response body is empty.
+              </p>
+              <pre v-else class="api-response-body" data-test-id="single-response-body">{{ singleResponseBodyShown }}</pre>
+            </section>
+
+            <section v-show="singleResponseSection === 'headers'" id="api-studio-response-panel-headers" class="api-response-section-panel" role="tabpanel" aria-labelledby="api-studio-response-tab-headers" tabindex="0" data-test-id="response-headers-panel" aria-label="Response headers">
+              <div class="api-response-body-tools" role="group" aria-label="Response header tools">
+                <label class="api-response-search-label" for="api-studio-response-header-search">Find in headers</label>
+                <input
+                  id="api-studio-response-header-search"
+                  v-model="singleResponseHeaderQuery"
+                  class="api-response-search"
+                  type="search"
+                  autocomplete="off"
+                  placeholder="Search header name or value"
+                  data-test-id="response-header-search"
+                >
+                <span v-if="singleResponseHeaderQuery.trim()" class="api-response-search-count" data-test-id="response-header-search-count" role="status" aria-live="polite">
+                  {{ singleResponseHeaders.items.length }} / {{ singleResponseHeaders.total }} headers
+                </span>
+              </div>
+              <p v-if="!singleResponseHeaders.total" class="api-response-empty" data-test-id="response-headers-empty">
+                No response headers were returned.
+              </p>
+              <p v-else-if="!singleResponseHeaders.items.length" class="api-response-no-match" data-test-id="response-headers-no-match" role="status">
+                No headers match this search.
+              </p>
+              <dl v-else class="api-response-header-list" data-test-id="response-header-list">
+                <div v-for="header in singleResponseHeaders.items" :key="header.name" class="api-response-header-item" data-test-id="response-header-entry">
+                  <dt><code>{{ header.name }}</code></dt>
+                  <dd><code>{{ header.value || '(empty)' }}</code></dd>
+                </div>
+              </dl>
+            </section>
+
+            <section v-show="singleResponseSection === 'tests'" id="api-studio-response-panel-tests" class="api-response-section-panel" role="tabpanel" aria-labelledby="api-studio-response-tab-tests" tabindex="0" data-test-id="response-tests-panel" aria-label="Response tests">
+              <section v-if="singleAssertionReport" class="api-assertion-results" data-test-id="single-assertion-report" aria-label="Test results">
+                <div class="api-assertion-results-head">
+                  <strong>{{ singleAssertionReport.total === 0 ? 'Request sent · no enabled assertions' : `${singleAssertionReport.passed}/${singleAssertionReport.total} assertions passed` }}</strong>
+                  <span v-if="singleAssertionReport.failed" class="api-assertion-failed-count">{{ singleAssertionReport.failed }} failed</span>
+                </div>
+                <ul v-if="singleAssertionReport.total" class="api-assertion-result-list">
+                  <li v-for="result in singleAssertionReport.results" :key="result.id" :data-passed="result.passed" data-test-id="assertion-result">
+                    <span class="api-assertion-result-state">{{ result.passed ? 'PASS' : 'FAIL' }}</span>
+                    <div class="api-assertion-result-copy">
+                      <strong>{{ result.label }}</strong>
+                      <span>{{ result.message }}</span>
+                    </div>
+                  </li>
+                </ul>
+              </section>
+              <p v-else class="api-response-empty" data-test-id="response-tests-empty">
+                Test results are not available for this response.
+              </p>
             </section>
           </section>
         </template>
@@ -4209,6 +4339,130 @@ function onMenuSelect(key: string, node: TreeNode) {
 .api-response-headers-row .api-response-headers {
   flex: 1 1 240px;
   min-width: 0;
+}
+
+.api-response-sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--api-border);
+}
+
+.api-response-section-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 88px;
+  min-height: 44px;
+  padding: 7px 12px;
+  border: 1px solid var(--api-border);
+  border-radius: 999px;
+  background: var(--api-surface);
+  color: var(--api-text-soft);
+  font: inherit;
+  font-size: var(--api-fs-sm);
+  cursor: pointer;
+}
+
+.api-response-section-button span {
+  color: var(--api-text-muted);
+  font-family: var(--api-font-mono);
+  font-size: var(--api-fs-xs);
+}
+
+.api-response-section-button[aria-pressed='true'] {
+  border-color: var(--api-primary);
+  background: var(--api-surface-2);
+  color: var(--api-text);
+  box-shadow: inset 0 0 0 1px var(--api-primary);
+}
+
+.api-response-section-button:focus-visible {
+  outline: 2px solid var(--api-primary);
+  outline-offset: 2px;
+}
+
+.api-response-section-panel {
+  min-width: 0;
+}
+
+.api-response-type-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  margin: 0 0 8px;
+  color: var(--api-text-muted);
+  font-size: var(--api-fs-xs);
+  line-height: 1.5;
+}
+
+.api-response-type-note code {
+  color: var(--api-text);
+  font-family: var(--api-font-mono);
+}
+
+.api-response-empty {
+  margin: 0;
+  padding: 14px 12px;
+  border: 1px dashed var(--api-border);
+  border-radius: var(--api-radius-sm);
+  color: var(--api-text-muted);
+  font-size: var(--api-fs-sm);
+}
+
+.api-response-header-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  border: 1px solid var(--api-border);
+  border-radius: var(--api-radius-sm);
+  overflow: hidden;
+}
+
+.api-response-header-item {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.8fr) minmax(0, 1.4fr);
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--api-border);
+}
+
+.api-response-header-item:last-child {
+  border-bottom: 0;
+}
+
+.api-response-header-item dt,
+.api-response-header-item dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.api-response-header-item dt {
+  color: var(--api-text-soft);
+  font-weight: 650;
+}
+
+.api-response-header-item dd {
+  color: var(--api-text);
+}
+
+.api-response-header-item code {
+  font-family: var(--api-font-mono);
+  font-size: var(--api-fs-xs);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 520px) {
+  .api-response-header-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
 }
 
 .api-response-copy-action {

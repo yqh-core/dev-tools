@@ -724,6 +724,9 @@ test('runs saved structured request assertions and shows each pass/fail result',
   await expect(page.getByTestId('assertion-expected').nth(0)).toHaveValue('201');
   await page.getByTestId('send-request').click();
 
+  const testsTab = page.getByTestId('response-section-tests');
+  await testsTab.click();
+  await expect(testsTab).toHaveAttribute('aria-selected', 'true');
   const report = page.getByTestId('single-assertion-report');
   await expect(report).toBeVisible();
   await expect(report).toContainText('3/5 assertions passed');

@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { formatBytes, searchBody, utf8Bytes } from './response';
+import {
+  formatBytes,
+  formatResponseBody,
+  normalizeResponseMediaType,
+  searchBody,
+  searchResponseHeaders,
+  utf8Bytes,
+} from './response';
 
 describe('utf8Bytes (byte size ≠ string length)', () => {
   it('counts ASCII as 1 byte per char', () => {
@@ -61,5 +68,53 @@ describe('searchBody (case-insensitive line filter)', () => {
   it('preserves original line content (no lowercasing of output)', () => {
     const r = searchBody(body, 'bearer');
     expect(r.lines[0]).toBe('Authorization: Bearer abc');
+  });
+});
+
+describe('response media type and header inspection', () => {
+  it('normalizes Content-Type media types and ignores parameters', () => {
+    expect(normalizeResponseMediaType('Application/Problem+JSON; charset=UTF-8')).toBe('application/problem+json');
+    expect(normalizeResponseMediaType(' text/plain ; charset=utf-8 ')).toBe('text/plain');
+    expect(normalizeResponseMediaType(undefined)).toBe('');
+  });
+
+  it('pretty-prints application/json and application structured +json media types', () => {
+    const formatted = JSON.stringify({ ok: true }, null, 2);
+    expect(formatResponseBody('{"ok":true}', 'application/json; charset=utf-8')).toBe(formatted);
+    expect(formatResponseBody('{"ok":true}', 'application/problem+json')).toBe(formatted);
+    expect(formatResponseBody('{"ok":true}', 'application/vnd.api+json; charset=utf-8')).toBe(formatted);
+    expect(formatResponseBody('{"ok":true}', 'application/json-patch+json')).toBe(formatted);
+  });
+
+  it('keeps text +json, legacy text/json, missing types and malformed JSON as raw text', () => {
+    expect(formatResponseBody('{"looks":"like JSON"}', 'text/plain')).toBe('{"looks":"like JSON"}');
+    expect(formatResponseBody('{"looks":"like JSON"}', 'text/json')).toBe('{"looks":"like JSON"}');
+    expect(formatResponseBody('{"looks":"like JSON"}', 'text/problem+json')).toBe('{"looks":"like JSON"}');
+    expect(formatResponseBody('{"looks":"like JSON"}', 'application/+json')).toBe('{"looks":"like JSON"}');
+    expect(formatResponseBody('{"looks":"like JSON"}', '')).toBe('{"looks":"like JSON"}');
+    expect(formatResponseBody('{"broken":', 'application/json')).toBe('{"broken":');
+    expect(formatResponseBody('<script>not executed</script>', 'text/html')).toBe('<script>not executed</script>');
+    expect(formatResponseBody('', 'application/json')).toBe('');
+  });
+
+  it('searches header names and values case-insensitively while preserving original entries', () => {
+    const headers = {
+      'X-Request-ID': 'Trace-AbC',
+      'content-TYPE': 'application/json',
+      'cache-control': 'no-store',
+    };
+    const found = searchResponseHeaders(headers, 'trace-abc');
+    expect(found.total).toBe(3);
+    expect(found.items).toEqual([{ name: 'X-Request-ID', value: 'Trace-AbC' }]);
+    expect(searchResponseHeaders(headers, 'CONTENT-type').items[0]).toEqual({
+      name: 'content-TYPE',
+      value: 'application/json',
+    });
+    expect(searchResponseHeaders(headers, 'missing').items).toEqual([]);
+    expect(searchResponseHeaders(headers, '   ').items).toEqual([
+      { name: 'X-Request-ID', value: 'Trace-AbC' },
+      { name: 'content-TYPE', value: 'application/json' },
+      { name: 'cache-control', value: 'no-store' },
+    ]);
   });
 });

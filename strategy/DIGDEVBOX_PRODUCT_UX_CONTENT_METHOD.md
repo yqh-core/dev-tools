@@ -1,6 +1,6 @@
 # DigDevBox product UX and content method
 
-**Version:** 1.17 · **Updated:** 2026-12-01  
+**Version:** 1.19 · **Updated:** 2026-12-01  
 **Applies to:** the ten DigDevBox product/site experiences, including the independent API Studio product.
 
 This is the shared working method for improving product quality, homepage presentation, tool layouts, settings, tutorials and editorial content. It is a method standard, **not a shared visual template**. Each product keeps its own audience, brand, typography, color language, density and interaction model.
@@ -562,3 +562,31 @@ The tree view should support inspection workflows, not merely display nested val
 - Search, traversal and copying stay in-browser. Do not add network requests, analytics, cloud storage or automatic input sharing.
 - Acceptance covers unusual-key JSONPath round-trips, search/no-match/next-previous, ancestor reveal, keyboard and ARIA semantics, copy feedback, expand/collapse, 320/390/1440 widths, light/dark themes, 5/10/20 KB fixtures and no new Relay calls.
 - Tool copy must state that JSONPath uses the supported subset; filter and script expressions remain unsupported.
+
+
+## 26. API Studio response inspector — interpretation before feature breadth (2026-12-01)
+
+**Benchmark translated:** Postman's response lifecycle separates Body, Headers and Test Results, while JetBrains workbench patterns keep navigation, editing and result inspection as distinct surfaces. API Studio should adopt the useful hierarchy without copying desktop-only complexity or adding a protocol checklist.
+
+- Keep the request outcome visible first: upstream status, elapsed time, URL and a precise displayed-body size label. The current body-size calculation is UTF-8 bytes of the complete formatted, redacted text shown by the viewer; it is not wire transfer size or upstream `Content-Length`.
+- Present three explicit, keyboard-operable sections: **Body**, **Headers** and **Tests**. Body opens by default for each new response. Counts make the other result surfaces discoverable. Section changes are local view state and must never call the Relay or mutate the saved request.
+- Normalize the upstream `Content-Type` for display decisions. Pretty-print only valid `application/json`, `text/json` and `+json` media types; preserve malformed JSON, missing media types and all other content as raw text. This is a conservative display heuristic, not a claim to support XML, YAML, HTML preview or binary decoding.
+- Show response headers as original name/value pairs with case-insensitive search over both fields. Preserve source order, original spelling and full-copy behavior. Empty and no-match states must be distinct.
+- Render every response body as escaped text in a text-only surface. Do not use `v-html`, iframe previews, remote content rendering, SVG embedding or script execution. Do not persist response bodies or headers into collection data, history, analytics or backups.
+- Keep assertion output in Tests. Separate request/Relay failures from a valid upstream HTTP response; preserve existing manual-only retry behavior. A successful Relay envelope carrying upstream 404/503 remains a response.
+- Automated acceptance covers JSON and vendor `+json`, plain text containing JSON-looking characters, malformed JSON, missing Content-Type, HTML/script text, empty body, case-insensitive header search, no extra Relay calls while switching sections, 320/390/1440 widths, 44px controls and keyboard activation.
+- The first-request guide explains MIME handling, header search, assertion results, text-only rendering and the displayed-byte distinction in plain language. Never call formatted display bytes “wire size”.
+- Do not add “Save as example” until response retention, credential redaction, backup export and user deletion semantics are specified. Do not expand API protocol coverage until usage evidence identifies a real need.
+
+**Implementation status:** branch `feat/api-studio-response-inspector` is prepared from Main `00e52c5adc1ffe5884b2e5e2acce350257f1a0ad`. Exact-head CI/Verify, API Studio Preview and merge-SHA Production smoke remain required before calling this slice shipped.
+
+## 27. API Studio response inspection — keyboard, MIME and mixed-result acceptance (2026-12-01)
+
+- Use the WAI-ARIA Tabs pattern for Body / Headers / Tests: one tablist, three tab buttons and three associated tabpanel elements. Keep stable aria-controls / aria-labelledby IDs, aria-selected, one active tab in the page tab sequence (tabindex=0) and inactive tabs at -1.
+- These panels are local and switch without latency, so use automatic activation: Left / Right arrows wrap and move focus + selection; Home / End jump to the first / last tab. Keep a visible focus indicator.
+- Pretty-print only application/json and application/*+json. Keep text/*+json, legacy text/json, missing media types and malformed JSON as raw escaped text.
+- Test a single response with a mixture of passing and failing assertions. The Tests tab must show passed/total and each PASS/FAIL row. A collection-run summary alone does not cover the single-response result surface.
+- Independent-site and Main-hosted API Studio E2E suites must both follow the new user flow and explicitly open Tests before reading a single-request report.
+- Browser acceptance must include no-match search and recovery, arrow-key wrap, Home / End, 320/390/1440 layouts and no extra Relay calls when switching sections.
+
+Sources checked 2026-12-01: WAI-ARIA APG Tabs Pattern and automatic-activation example; RFC 6839 and the IANA +json structured-syntax suffix registry.

@@ -1,3 +1,67 @@
+# CURRENT LONG-TERM EXECUTION ORDER — 2026-12-01
+
+1. Complete API Studio PR #385 response inspection: semantic keyboard tabs, strict MIME formatting, mixed assertions, no-match search and both E2E entry paths. Merge only after exact-head CI/Verify/Pages success and verify Production separately.
+2. Keep PR #385 product-only. PR #384 workflow is current Main architecture; review parallel-lane alternatives after product release using queue wait, runner-seconds, artifact transfer and all-green critical path.
+3. Main next: Unit Converter professional terminology, 14 categories, correct decimal/IEC data units, EN/ZH controls, worked guide and browser E2E.
+4. Audit existing homepage task destinations and improve the weakest promoted tool pages; do not duplicate Featured/Popular blocks.
+5. Continue ten product tiers; preserve all holds/frozen products and owner gates.
+6. Keep low-sample GSC/GA4/AdSense monitor-only; technical crawl remains a release regression check.
+
+---
+# CURRENT LONG-TERM EXECUTION ROADMAP — 2026-12-01 (after CI PR #384 merge; API response inspector active)
+
+**Current Main:** `eb673909814e08dda0014459082ce3190189b334`. The following is the live queue for future sessions; historical blocks below remain evidence, not competing priorities.
+
+## Phase 1 — Complete the current coherent API Studio / CI batch
+
+- API Studio is the tenth independent product experience and flagship, not merely another quick tool. Its mature foundation includes collections/folders, environments/variables, auth, scripts/assertions, ordered Runner, history/backup, Postman/OpenAPI import/refresh and task guides.
+- Finish the response-inspector hierarchy: Body / Headers / Tests; MIME-aware conservative JSON formatting; readable/searchable response-header pairs; accurate displayed UTF-8 label; text-only rendering; responsive/keyboard acceptance. Do not add binary previews, script execution, response persistence or a new Relay policy.
+- Correct CI ownership from measured evidence: CI builds Main once and runs all 22 Main spec files / 193 tests + ten diagnostic artifact groups; Verify independently builds API Studio and runs its product E2E. The two lanes should execute in parallel and keep stable `ci` and `build` statuses.
+- One unified PR on branch `feat/api-studio-response-inspector-v2` contains the product slice, workflow changes, static workflow ownership tests, guide, competitor evidence, dated session log and durable handoff updates. No check has run on this final branch yet.
+- Merge only exact-head CI/Verify + both Pages Preview success. Then use merge-SHA check reuse where tree identity is proven, and require independent Production smoke on actual product hosts.
+
+## Phase 2 — Main homepage recommendation and flagship tool discovery
+
+Do not leave the earlier recommendation plan unfinished:
+1. Inspect the shipped homepage and the current tool catalogue across API, JSON, JWT, Conversion and Network.
+2. Score candidates by user task value, completeness/reliability, privacy/performance, responsive usability, output trustworthiness and quality of instructions. Do not use the sparse GSC/GA4/AdSense data as a decision substitute.
+3. Choose a curated set of stable tools, with API Studio as the full API workspace and API Debugger as the fast single-request path. Add a clear recommended workflow / Featured tools surface that fits Main's existing visual identity.
+4. Preserve task groups and the complete `/tools` catalogue. Avoid duplicate Popular grids, generic repeated cards, fake counters or unverified adoption claims.
+5. Improve the most valuable promoted tool page end-to-end: hierarchy, input/output, controls, error recovery, realistic example, options/limits and concise step-by-step user guide. Run automated desktop/mobile/keyboard tests and use screenshots as regression evidence.
+
+## Phase 3 — Ten-site continuous improvement by investment tier
+
+- **Main CoderKit:** homepage discovery and selected utility-page quality.
+- **API Studio:** response diagnosis first; then actual-user friction in first-use, Collection/Environment context and recovery. No feature-count parity chase.
+- **DigImg:** only after owner-side Windows Runner security audit A–D.
+- **StreamPlay / IP Locator:** selective, concrete usability/player/lookup fixes.
+- **Forge Notes:** content and build recovery; original expert material with tested output and relevant tool links.
+- **Fangdai:** MAINTAIN ONLY.
+- **ImageForge / Draw and DigTTSReader:** HOLD until documented reliability/privacy gates.
+- **Geek Typing:** FROZEN.
+Each site keeps its own art direction. Share methodology, not visual skins.
+
+## Sustainable high-efficiency delivery loop
+
+1. Read current source and project memory once; start from `START_HERE.md`, the control board and the matrix.
+2. Define one complete user outcome, actual defect, competitor pattern, non-goals and acceptance criteria.
+3. Bundle code, regression coverage, user guide and methodology together.
+4. Do fast local/deterministic checks during implementation; update the final PR head only when the batch is internally coherent.
+5. Use parallel CI lanes only for genuinely independent product surfaces. Build each artifact once; have its E2E suite consume that same output.
+6. Let obsolete PR runs cancel before heavy downstream work; keep fail-closed classification. Do not repeatedly poll or push while a final head is running.
+7. Record queue, job and step durations separately. Measure the all-green critical path and total runner-seconds; a fast single workflow is not overall success.
+8. Merge exact green SHA; verify merge-SHA checks, Preview and actual Production smoke separately.
+9. Keep broad portfolio audits at planned/manual/material milestones, not after every micro-commit.
+10. Preserve tests, artifacts, privacy, SSRF and owner gates. Do not trade release quality for a smaller workflow badge.
+
+## Analytics and scheduled tasks
+
+- GSC/GA4/AdSense remains monitor-only while sample sizes are insufficient. Revisit when a useful observation window accrues or there is a material indexing/revenue/serving incident.
+- Technical production crawl remains a release regression gate.
+- Weekday Product UX QA last completed a focused API Studio Collection request-readiness review; the full Production explicit-send journey remained UNKNOWN.
+- API Studio Product Execution last completed with only a generic scheduler error/no deliverable. Do not treat a scheduled task as work completed unless its result contains a deliverable.
+- Do not recreate absent Weekly SEO Growth Review schedule.
+
 # CURRENT LONG-TERM ROADMAP — 2026-12-01 (after API Studio Runner PR #380)
 
 **Current Main:** e89d5613f6d6c522f947f0c177d6ce223225b366. This dated block supersedes earlier roadmap snapshots.

@@ -1763,7 +1763,7 @@ test('completes the first-request journey from a clean /app origin on desktop an
     await expect(page.getByTestId('single-response-body')).toContainText('"id": 42');
     const responseSearch = page.getByRole('searchbox', { name: 'Find in body' });
     await expect(responseSearch).toHaveValue('');
-    await expect(page.getByTestId('single-response-meta')).toContainText('33 B full body');
+    await expect(page.getByTestId('single-response-meta')).toContainText('33 B displayed UTF-8');
 
     // Search filters only the formatted, already-redacted display; it never replays the request.
     await responseSearch.fill('ID');
@@ -1782,6 +1782,10 @@ test('completes the first-request journey from a clean /app origin on desktop an
     await expect(page.getByTestId('single-response-body')).toContainText('"created": true');
     expect(relayAttempts).toBe(2);
 
+    // Assertion results now live in their dedicated response section.
+    const testsSection = page.getByTestId('response-section-tests');
+    await testsSection.click();
+    await expect(testsSection).toHaveAttribute('aria-selected', 'true');
     const assertionReport = page.getByTestId('single-assertion-report');
     await expect(assertionReport).toContainText('2/2 assertions passed');
     await expect(assertionReport.locator('[data-passed="true"]')).toHaveCount(2);
@@ -2435,4 +2439,188 @@ test('response copy actions show actionable feedback when clipboard permission i
   )).toBeVisible();
   await expect(page.getByTestId('single-response')).toBeVisible();
   expect(relayAttempts).toBe(1);
+});
+
+test('response inspector separates Body, Headers and Tests with safe media-type-aware text display', async ({ page }, testInfo) => {
+  const fixtures = [
+    {
+      contentType: 'application/json; charset=utf-8',
+      body: '{"ok":true,"message":"JSON fixture"}',
+      headers: { 'Content-Type': 'application/json; charset=utf-8', 'X-Request-Id': 'trace-first', 'x-cache': 'MISS' },
+    },
+    {
+      contentType: 'text/plain; charset=utf-8',
+      body: '{"plain":true}',
+      headers: { 'content-type': 'text/plain; charset=utf-8', 'X-Request-Id': 'trace-plain' },
+    },
+    {
+      contentType: 'application/problem+json',
+      body: '{"type":"about:blank","title":"Rejected"}',
+      headers: { 'Content-Type': 'application/problem+json', 'X-Request-Id': 'trace-problem' },
+    },
+    {
+      contentType: 'text/problem+json',
+      body: '{"looksLikeJson":true}',
+      headers: { 'Content-Type': 'text/problem+json', 'X-Request-Id': 'trace-text-suffix' },
+    },
+    {
+      contentType: null,
+      body: '{"withoutType":true}',
+      headers: { 'X-Request-Id': 'trace-no-type' },
+    },
+    {
+      contentType: 'application/json; charset=utf-8',
+      body: '{"broken":',
+      headers: { 'content-type': 'application/json; charset=utf-8', 'X-Request-Id': 'trace-malformed' },
+    },
+    {
+      contentType: 'text/html; charset=utf-8',
+      body: '<script>window.__responseScriptRan = true</script><b>HTML as text</b>',
+      headers: { 'content-type': 'text/html; charset=utf-8', 'X-Request-Id': 'trace-html' },
+    },
+    {
+      contentType: 'application/json',
+      body: '',
+      headers: { 'content-type': 'application/json' },
+    },
+  ];
+  let relayAttempts = 0;
+  await page.route('**/api/apiproxy', async (route) => {
+    const fixture = fixtures[Math.min(relayAttempts, fixtures.length - 1)];
+    relayAttempts += 1;
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        url: 'https://api.example.test/inspector',
+        status: 200,
+        statusText: 'OK',
+        headers: fixture.headers,
+        body: fixture.body,
+        elapsedMs: 8,
+      }),
+    });
+  });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/app/');
+  await page.getByTestId('create-first-request').click();
+  await page.getByTestId('editor-url').fill('https://api.example.test/inspector/0');
+  await page.getByTestId('add-assertion').click();
+  await page.getByTestId('assertion-expected').last().fill('200');
+  await page.getByTestId('assertion-expected').last().press('Tab');
+  await page.getByTestId('add-assertion').click();
+  await page.getByTestId('assertion-expected').last().fill('201');
+  await page.getByTestId('assertion-expected').last().press('Tab');
+  await expect(page.getByTestId('assertion-row')).toHaveCount(2);
+  await page.getByTestId('send-request').click();
+  await expect(page.getByTestId('single-response')).toBeVisible();
+
+  const bodyTab = page.getByTestId('response-section-body');
+  const headersTab = page.getByTestId('response-section-headers');
+  const testsTab = page.getByTestId('response-section-tests');
+  await bodyTab.focus();
+  await expect(bodyTab).toBeFocused();
+  await expect(bodyTab).toHaveAttribute('aria-selected', 'true');
+  await expect(bodyTab).toHaveAttribute('tabindex', '0');
+  await expect(page.getByTestId('response-tablist')).toHaveAttribute('role', 'tablist');
+  await expect(page.getByTestId('single-response-content-type')).toContainText('application/json');
+  await expect(page.getByTestId('single-response-meta')).toContainText('displayed UTF-8');
+  await expect(page.getByTestId('single-response-body')).toContainText('"ok": true');
+  await expect(page.getByTestId('single-response-body')).toContainText('"message": "JSON fixture"');
+
+  await page.keyboard.press('ArrowRight');
+  await expect(headersTab).toBeFocused();
+  await expect(headersTab).toHaveAttribute('aria-selected', 'true');
+  await expect(bodyTab).toHaveAttribute('tabindex', '-1');
+  const headerSearch = page.getByTestId('response-header-search');
+  await headerSearch.fill('X-REQUEST-ID');
+  await expect(page.getByTestId('response-header-list').getByTestId('response-header-entry')).toHaveCount(1);
+  await expect(page.getByTestId('response-header-list')).toContainText('X-Request-Id');
+  await expect(page.getByTestId('response-header-list')).toContainText('trace-first');
+  await expect(page.getByTestId('response-header-search-count')).toContainText('1 / 3 headers');
+  await headerSearch.fill('header-that-is-not-present');
+  await expect(page.getByTestId('response-header-search-count')).toContainText('0 / 3 headers');
+  await expect(page.getByTestId('response-headers-no-match')).toBeVisible();
+  await headerSearch.clear();
+  await expect(page.getByTestId('response-header-list').getByTestId('response-header-entry')).toHaveCount(3);
+  await headersTab.focus();
+  await expect(headersTab).toBeFocused();
+
+  await page.keyboard.press('ArrowRight');
+  await expect(testsTab).toBeFocused();
+  await expect(testsTab).toHaveAttribute('aria-selected', 'true');
+  const assertionReport = page.getByTestId('single-assertion-report');
+  await expect(assertionReport).toContainText('1/2 assertions passed');
+  await expect(assertionReport).toContainText('1 failed');
+  await expect(assertionReport.getByTestId('assertion-result')).toHaveCount(2);
+  await expect(assertionReport.locator('[data-passed="true"]')).toHaveCount(1);
+  await expect(assertionReport.locator('[data-passed="false"]')).toHaveCount(1);
+  expect(relayAttempts).toBe(1);
+
+  await page.keyboard.press('ArrowRight');
+  await expect(bodyTab).toBeFocused();
+  await expect(bodyTab).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('End');
+  await expect(testsTab).toBeFocused();
+  await expect(testsTab).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('Home');
+  await expect(bodyTab).toBeFocused();
+  await expect(bodyTab).toHaveAttribute('aria-selected', 'true');
+
+  await page.getByTestId('response-body-search').fill('JSON fixture');
+  await expect(page.getByTestId('single-response-body')).toContainText('JSON fixture');
+  await expect(page.getByTestId('single-response-body')).not.toContainText('"ok"');
+  await page.getByTestId('response-body-search').fill('value-that-is-not-present');
+  await expect(page.getByTestId('response-body-search-count')).toContainText('0 / 4 lines');
+  await expect(page.getByTestId('single-response-no-match')).toBeVisible();
+  await page.getByTestId('response-body-search').clear();
+  await expect(page.getByTestId('single-response-no-match')).toHaveCount(0);
+  expect(relayAttempts).toBe(1);
+
+  // Panel navigation and searching must reflow without horizontal scrolling at phone widths.
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const dimensions = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: document.documentElement.clientWidth,
+    }));
+    expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+    for (const id of ['response-section-body', 'response-section-headers', 'response-section-tests']) {
+      const button = page.getByTestId(id);
+      const bounds = await button.boundingBox();
+      expect(bounds?.height).toBeGreaterThanOrEqual(44);
+      await expect(button).toBeVisible();
+    }
+    await page.screenshot({ path: testInfo.outputPath(`response-inspector-${width}.png`), fullPage: true });
+  }
+
+  const expectedBodies = [
+    '{"plain":true}',
+    JSON.stringify({ type: 'about:blank', title: 'Rejected' }, null, 2),
+    '{"looksLikeJson":true}',
+    '{"withoutType":true}',
+    '{"broken":',
+    '<script>window.__responseScriptRan = true</script><b>HTML as text</b>',
+  ];
+  for (let index = 1; index < fixtures.length; index += 1) {
+    await page.getByTestId('editor-url').fill(`https://api.example.test/inspector/${index}`);
+    await page.getByTestId('send-request').click();
+    const contentType = fixtures[index].contentType ?? '';
+    await expect(page.getByTestId('single-response-content-type')).toContainText(
+      contentType ? contentType.split(';', 1)[0] : 'not provided',
+    );
+    if (index < fixtures.length - 1) {
+      await expect(page.getByTestId('single-response-body')).toHaveText(expectedBodies[index - 1]);
+    }
+    else {
+      await expect(page.getByTestId('single-response-body-empty')).toContainText('Response body is empty');
+    }
+    await expect(bodyTab).toHaveAttribute('aria-selected', 'true');
+    expect(relayAttempts).toBe(index + 1);
+  }
+
+  await expect(page.getByTestId('single-response').locator('script')).toHaveCount(0);
+  const scriptWasExecuted = await page.evaluate(() => Reflect.get(window, '__responseScriptRan'));
+  expect(scriptWasExecuted).toBeUndefined();
 });
