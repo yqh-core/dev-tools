@@ -1,3 +1,35 @@
+# CURRENT LONG-TERM ROADMAP — 2026-12-01 (after API Studio Runner PR #380)
+
+**Current Main:** e89d5613f6d6c522f947f0c177d6ce223225b366. This dated block supersedes earlier roadmap snapshots.
+
+## Product execution order
+
+1. **API Studio — independent flagship.** PR #380 has shipped result-to-request recovery. Production smoke #46613720311 passed. Next implement redacted Runner error-origin diagnostics, manual retry semantics and filters. Continue competitor-led workflow improvements against Abacus.AI, JetBrains, GitHub Primer, Postman and Bruno without copying skins or claiming unsupported parity.
+2. **Main CoderKit / DigDevBox.** Keep the task-led homepage and five task groups already shipped. Next JSON Workspace tree navigation/search, match counts, JSONPath/value copy, expand/collapse, and accessible keyboard behavior. Preserve local-only processing. Then improve a selected high-utility homepage tool rather than rebuilding the homepage.
+3. **Forge Notes.** Editorial support; resolve actual content/build gate failures on #36/#37/#31 before merge. Keep text concrete, human and technically accurate.
+4. **StreamPlay / IP Locator.** Selective fixes, after reconciling old PRs against current Main.
+5. **DigImg.** Tier A; resume ZIP/batch work only after owner-side persistent Windows Runner security audit A-D.
+6. **Fangdai.** MAINTAIN ONLY; preserve calculator assumptions and narrow maintenance scope.
+7. **ImageForge / Draw / DigTTSReader.** HOLD; no broad feature expansion until production reliability/security evidence and gates are resolved.
+8. **Geek Typing.** FROZEN.
+
+## Sustainable delivery model
+
+- Define a complete user-facing outcome and explicit non-goals before implementation.
+- Read the current source and acceptance evidence once; reuse the issue, control board and handoff rather than repeatedly rediscovering.
+- Implement code, regression tests, concise user guide and methodology together.
+- Use local fast checks during development; push one internally consistent final PR head.
+- Run PR CI + Verify + relevant previews once; only fix evidence-backed failures and avoid speculative commits during a run.
+- Merge only the exact tested head; verify exact merge SHA, actual Pages deployment and product-specific Production smoke.
+- Keep broad nine-site QA on schedule/manual/material portfolio changes rather than every PR.
+- Track run starts, stale cancellations, real queue wait, step p50/p95, cache/install, Playwright time, memory and billed minutes separately.
+- Preserve all quality gates, privacy boundaries, fail-closed behavior and owner approvals.
+
+## Shared product-quality bar
+
+Each of ten products keeps its own brand. Homepage first fold must clearly communicate task and primary action. Tool pages expose input/output/options/limitations/error recovery and a worked example. Tutorials use exact professional terminology and reproducible steps in concise human language. Mobile, keyboard, contrast, focus and accessible labels are part of acceptance.
+
+---
 # CURRENT LONG-TERM ROADMAP — 2026-12-01 (after API Studio PR #376)
 
 This is the authoritative roadmap checkpoint; older entries below are historical.

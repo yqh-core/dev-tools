@@ -1,3 +1,38 @@
+# CURRENT EXECUTION BOARD — 2026-12-01 (after API Studio Runner PR #380 Production acceptance)
+
+This is the authoritative current snapshot. Older blocks below are historical unless a later dated note supersedes them.
+
+- **Main:** e89d5613f6d6c522f947f0c177d6ce223225b366.
+- **PR #379 CI efficiency controls:** Main exact-tree reuse was verified in real Main runs.
+- **PR #380 API Studio Runner navigation:** merged at e89d5613f6d6c522f947f0c177d6ce223225b366. Exact-head CI #46611721283, Verify #46611721230 and both Pages Preview checks passed.
+- **Merge validation:** Main CI #46613674516 and Verify #46613674460 passed using the proven exact-tree reuse path; the expensive Main jobs were skipped, deployment and production gates remained active.
+- **Production:** API Studio smoke #46613720311 SUCCESS; Main post-deploy smoke #46613720271 SUCCESS including homepage visual. Main CoderKit Pages deployment SUCCESS. API Studio Pages deployment check was still in progress at last status snapshot, although the exact-host smoke passed.
+- **Crawl:** #46613720436 passed deployment wait and was still crawling Main at last snapshot. It is not a nine-site portfolio crawl.
+
+## Immediate sequence
+
+1. Record the terminal Main-only crawl result and confirm the API Studio Pages production check at one later milestone; do not repeatedly poll.
+2. API Studio: next Runner error-origin taxonomy, redacted diagnostics, manual retry only, then result filters.
+3. Main: JSON Workspace tree search/navigation, path/value copy, expand/collapse, keyboard/ARIA.
+4. Forge Notes: resolve old content/build-gate failures on #36/#37 before merging; keep editorial support scope.
+5. StreamPlay/IP Locator: selective, evidence-backed fixes only; revalidate old PRs against current Main.
+6. DigImg: wait for owner-side Windows Runner audit A-D; do not dispatch around the gate.
+
+## Operating rules
+
+- One active product-code WIP. Batch implementation, tests, guide and method into a coherent vertical slice.
+- Local lint/unit/typecheck/build/focused browser tests during editing; one final PR head; one CI/Verify pair; exact merge SHA acceptance.
+- New PR heads may cancel stale PR checks; Main runs must not cancel one another.
+- Reuse Main checks only when exact merged PR, exact tree and successful exact-head required checks are proven.
+- No top-level path filtering that leaves required contexts Pending. Docs-only classifier remains fail-closed.
+- Do not combine CI and Verify or change Playwright workers/retries without step profiles and a controlled same-runner experiment.
+- Production smoke is scoped to changed product; full nine-site technical audit stays on schedule/manual/material portfolio events.
+- Low-sample SEO/AdSense stats remain monitor-only.
+
+Portfolio tiers and full backlog reconciliation: [Issue #325](https://github.com/yqh-core/dev-tools/issues/325).
+Latest methods: [engineering efficiency](DIGDEVBOX_ENGINEERING_EXECUTION_EFFICIENCY_METHOD.md), [product UX/content](DIGDEVBOX_PRODUCT_UX_CONTENT_METHOD.md), and [API Studio competitor review](API_STUDIO_COMPETITOR_UX_REVIEW_2026-12-01.md).
+
+---
 # CURRENT EXECUTION BOARD — 2026-12-01 (after API Studio PR #376; efficiency PR rebased)
 
 This is the authoritative current snapshot; older entries below are historical.

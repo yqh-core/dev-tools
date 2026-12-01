@@ -1,3 +1,26 @@
+# CURRENT CONTINUATION — 2026-12-01 (after API Studio Runner PR #380 Production acceptance)
+
+This is the authoritative current handoff. Older dated snapshots below remain historical and must not override this block.
+
+- **Current Main:** e89d5613f6d6c522f947f0c177d6ce223225b366.
+- **Efficiency PR #379:** merged as 7f776b2bf52a0bb66af52df62414d21d106129b2. Exact-tree Main CI/Verify reuse was demonstrated on its merge and again after PR #380.
+- **API Studio Runner PR #380:** merged as e89d5613f6d6c522f947f0c177d6ce223225b366 from exact tested head 458198bac8a159957afe889da92dc6284493f345. Exact-head CI #46611721283 and Verify #46611721230 passed; both Cloudflare Pages Preview checks passed.
+- **Shipped Runner behavior:** PASS / FAIL / NOT SENT results reopen the exact saved request, expand collapsed ancestor folders and focus/select the row without sending again, executing scripts or clearing the report. Deleted requests retain historical result with an explicit unavailable state. Rename synchronizes the selected editor draft so later saves cannot restore the old name. Guides and regression E2E shipped in the same vertical slice.
+- **Exact Main checks:** CI #46613674516 and Verify #46613674460 completed successfully. Both classifiers proved the merge tree exactly matched the tested PR head and exact-head CI/Verify succeeded, so redundant heavy Main jobs were skipped. This is observed reuse, not a speculative speed claim.
+- **Production acceptance:** API Studio exact merge-SHA smoke #46613720311 SUCCESS; Main post-deploy smoke #46613720271 SUCCESS, including homepage visual check; Main CoderKit Pages production deployment check SUCCESS. At the latest snapshot API Studio's Pages check was still marked in progress while its exact-host smoke had completed successfully; confirm the check if needed, but do not rerun the smoke.
+- **Production crawl:** #46613720436 had passed exact deployment wait and was still crawling Main at the latest snapshot. It is a Main-only post-change crawl, not a full nine-site sweep. Scheduled/manual portfolio crawls continue to retain all nine core sites.
+- **API Studio next slice:** after the release, implement redacted allow-listed Runner error-origin classification (local preflight; browser/network-to-Relay; Relay HTTP refusal; unreadable Relay response; script; assertion), retryability as diagnostic, explicit manual retry only, then All / Failed / Not Sent filters if useful. Upstream HTTP 4xx/5xx is a sent request with a real response, not a transport failure. Never auto-replay or expose credentials/request bodies.
+- **Main next slice:** JSON Workspace tree search + match count + ancestor expansion; copy selected JSONPath/value with feedback; expand/collapse all; keyboard and ARIA tree semantics. Preserve browser-local processing; never upload user JSON.
+- **Workflow efficiency:** seven changing PR head SHAs in about 63 minutes produced 14 CI/Verify runs; six stale runs were cancelled and five intermediate heads failed. Inspected timestamps showed no queue delay. The demonstrated waste was pushing unfinished intermediate heads, not a shortage of runners. Batch coherent work and push one final head.
+- **Playwright benchmark:** Main CI runs 22 Chromium spec files with one worker and two retries. Full CI on #380 took 11m05s; isolated E2E step time was not captured. Profile E2E step duration/retries/memory first, then one controlled two-worker experiment on the same runner class with retries held constant. Compare elapsed time, failures/OOM and billed minutes before changing defaults.
+- **Automation:** exactly two enabled schedules remain unchanged. UX QA run 81ac3d01-4118-8328-a735-03bab4bd105d was a local/read-only API Studio readiness run at 320/390/1440 with zero Relay calls, not ten-site QA. Product Execution run 87c53430-1df0-8330-9bf2-bc2b93c7624c failed generically with no deliverable. No schedule/task/timezone/enabled state was changed; no manual rerun was made. No weekly SEO Growth Review exists in the live inventory.
+- **Portfolio:** ten experiences = nine core sites plus independent API Studio. Keep each brand's own visual direction. Main active; DigImg Tier A but Windows Runner audit A-D owner-gated; StreamPlay/IP Locator selective; Forge Notes editorial support; Fangdai MAINTAIN ONLY; ImageForge/Draw/DigTTSReader HOLD; Geek Typing FROZEN. Cross-repo backlog evidence is recorded in Issue #325.
+- **Analytics:** low-sample GSC / GA4 / AdSense remains monitor-only. Technical crawl is release QA, not organic traffic or revenue evidence.
+- **Hard gates:** Relay capacity/account cost/network #221; API Studio naming/CNIPA #219; DigImg Windows Runner; design-system C18 audit. Do not bypass or change secrets, billing, WAF, DNS, production account settings or owner-operated runners.
+
+Read the execution board, ten-product matrix, Product UX/content method v1.13, Engineering efficiency method v1.2, API Studio competitor review and latest dated session notes before starting a new WIP.
+
+---
 # CURRENT CONTINUATION — 2026-12-01 (after API Studio PR #377; second efficiency pass active)
 
 This is the authoritative handoff. Older snapshots below are historical evidence.
