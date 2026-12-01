@@ -73,7 +73,7 @@ Terminal evidence:
 - Main push CI #46658546527 and Verify #46658546492 SUCCESS. The exact-tree classifier safely reused both successful PR checks and skipped duplicate heavy downstream builds.
 - API Studio Production smoke #46658592971 SUCCESS.
 - Main post-deploy SEO smoke #46658592716 SUCCESS; this closes the previous PR #383 stale-description fixture incident without changing the correct shipped locale copy.
-- Main technical crawl #46658592713: Main crawl and production homepage visual steps completed successfully; final quality-gate aggregation was still running at the checkpoint, so no terminal conclusion is claimed here.
+- Main nine-site technical crawl #46658592713 SUCCESS; Main page crawl, production homepage visual and final quality-gate aggregation all completed successfully. CoderKit and API Studio Cloudflare Pages checks were successful.
 
 ### Exact timing audit: why the ownership split was corrected
 
@@ -89,6 +89,6 @@ Current branch `feat/api-studio-response-inspector-v2` (based on the merged Main
 - Verify no longer builds or tests Main. It independently builds `dist-api-studio`, installs Noto fonts/Chromium, runs the API Studio product-site browser suite, validates the API product output and uploads only API Studio artifacts.
 - The two product surfaces are now validated in parallel; duplicate Main build is removed. No Main browser test, API Studio test or screenshot/trace artifact group was deleted.
 - `scripts/workflow-validation-ownership.check.mjs` now has eight static contract tests: exact Main build and 22-spec ownership in CI, all ten Main artifact groups in CI, API-only ownership in Verify, stable required check identities/concurrency, classifier contract, exact locale/SEO description and cancelled-head behavior.
-- The API Studio response inspector code, 39 Playwright-spec-file checks, unit coverage, first-request guide, product method v1.18, competitor review, START_HERE, execution board, ten-product matrix, roadmap, engineering efficiency method v1.5 and developer handoff have been prepared on the same branch.
+- The API Studio response inspector code, 39-test API Studio product-site E2E suite, unit coverage, first-request guide, product method v1.18, competitor review, START_HERE, execution board, ten-product matrix, roadmap, engineering efficiency method v1.5 and developer handoff have been prepared on the same branch.
 - **No CI/Verify/Preview checks have yet run on this final unified branch head.** The terminal-success evidence above refers to PR #384, not to this in-progress batch.
 
