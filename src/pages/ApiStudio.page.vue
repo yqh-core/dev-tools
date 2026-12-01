@@ -15,6 +15,7 @@ import type { ChainSource, CollectionNode, RequestNode, TreeNode } from '@/tools
 import {
   addFolder,
   addRequest,
+  ancestorFolders,
   chainSources,
   countRequests,
   countRequestsNeedingAttention,
@@ -2141,6 +2142,25 @@ function dismissRun() {
   cancelRequested.value = false;
 }
 
+function openRequestFromRun(result: CollectionRunSummary['results'][number]) {
+  const request = findRequestNode(tree.value, result.id);
+  if (!request) {
+    banner.value = 'This request is no longer in the collection. Its run result is still available.';
+    return;
+  }
+
+  // Runner results can outlive tree navigation state. Reveal every parent before
+  // focusing the saved row; selecting loads the exact request into the editor.
+  const expanded = new Set(collapsed.value);
+  for (const folder of ancestorFolders(tree.value, result.id)) {
+    expanded.delete(folder.id);
+  }
+  collapsed.value = expanded;
+  selectNode(request.id);
+  focusTreeItem(request.id);
+  banner.value = 'Opened the saved request from the run results. No request was sent.';
+}
+
 // ── 视图辅助 ────────────────────────────────────────────────────────
 const METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'];
 const methodOptions = METHODS.map(m => ({ label: m, value: m }));
@@ -3236,6 +3256,22 @@ function onMenuSelect(key: string, node: TreeNode) {
                   </span>
                 </summary>
                 <div class="api-run-request-detail">
+                  <div class="api-run-request-actions">
+                    <button
+                      v-if="findRequestNode(tree, result.id)"
+                      class="api-tool-btn api-run-open-request"
+                      type="button"
+                      data-test-id="run-request-open"
+                      aria-label="Open request in collection"
+                      title="Open the saved request without sending it again"
+                      @click="openRequestFromRun(result)"
+                    >
+                      Open request
+                    </button>
+                    <p v-else class="api-run-request-unavailable" data-test-id="run-request-unavailable">
+                      This saved request is no longer in the collection. Its run result remains available.
+                    </p>
+                  </div>
                   <p v-if="result.error" class="api-run-detail-error">{{ redactRunText(result.error) }}</p>
                   <p v-if="result.scriptError" class="api-run-detail-error">{{ redactRunText(result.scriptError) }}</p>
                   <section v-if="result.report?.results.length" class="api-run-checks" aria-label="Request assertions">
@@ -4372,6 +4408,28 @@ function onMenuSelect(key: string, node: TreeNode) {
   color: var(--api-text-soft);
   font-size: var(--api-fs-xs);
 }
+
+.api-run-request-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--api-border);
+}
+
+.api-run-open-request {
+  min-height: 44px;
+}
+
+.api-run-request-unavailable {
+  margin: 0;
+  color: var(--api-text-soft);
+  font-size: var(--api-fs-sm);
+  line-height: 1.45;
+  text-align: right;
+}
+
 
 .api-run-request-meta {
   color: var(--api-text-muted);
