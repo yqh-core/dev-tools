@@ -13,11 +13,36 @@ on:
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
+  classify-docs-only:
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    outputs:
+      docs_only: ${{ steps.classify.outputs.docs_only }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test the docs-only classifier
+        run: node --test scripts/classify-docs-only.test.mjs
+      - name: Classify changed paths (fail closed)
+        id: classify
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/classify-docs-only.mjs
+
   build:
+    needs: classify-docs-only
+    if: ${{ always() && (needs.classify-docs-only.result != 'success' || needs.classify-docs-only.outputs.docs_only != 'true') }}
     runs-on: ubuntu-latest
     # 仓库转私有后 runner 规格从 4 核/16GB 降到 2 核/7GB（公共仓库才免费给大规格），
     # Node 默认堆上限不够跑完 vue-tsc + vite 构建，实测在 2GB 附近 OOM（exit 134）。

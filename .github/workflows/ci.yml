@@ -14,11 +14,36 @@ on:
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
+  classify-docs-only:
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    outputs:
+      docs_only: ${{ steps.classify.outputs.docs_only }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test the docs-only classifier
+        run: node --test scripts/classify-docs-only.test.mjs
+      - name: Classify changed paths (fail closed)
+        id: classify
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/classify-docs-only.mjs
+
   ci:
+    needs: classify-docs-only
+    if: ${{ always() && (needs.classify-docs-only.result != 'success' || needs.classify-docs-only.outputs.docs_only != 'true') }}
     runs-on: ubuntu-latest
     # 同 verify.yml：私有仓库的 runner 只有 2 核/7GB，构建需显式放宽 Node 堆上限。
     env:

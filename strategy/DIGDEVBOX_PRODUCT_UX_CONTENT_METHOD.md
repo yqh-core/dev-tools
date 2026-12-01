@@ -486,3 +486,23 @@ For Cloudflare Pages-hosted products:
 - Acceptance: verify the marker against the exact Pages deployment SHA on Production, check the full-SHA accessible description, and confirm responsive behavior does not crowd the workspace header.
 
 The API Studio implementation in PR #373 is the current reference pattern.
+
+## 22. API Studio competitor translation and first-fold design (v1.11)
+
+- Abacus.AI Bot: task-led visitor entry and visible progress. API Studio should expose first-use tasks Send a request, Organize endpoints and Test a response, while retaining the existing four-step Request → Response → Assertions → Collection run walkthrough. Label fixture data as illustrative; never invent usage counters.
+- JetBrains: keep Collection navigation, request editor and response / runner result surfaces distinct. Improve status, panel hierarchy, keyboard focus and contextual actions without widening the fixed sidebar.
+- GitHub Primer: typography, semantic colors, spacing, responsive layout, writing and accessibility are one system. Keep CSS tokens aligned with Naive UI overrides and test contrast.
+- Postman: prioritize response status, elapsed time, size, headers, formatted / searchable body, assertions and clear transport / relay / upstream error handling before protocol breadth.
+- Bruno: preserve the non-mutating OpenAPI refresh preview, explicit conflict choices and value-preservation guarantees. Contextual Collection / Environment actions are a later candidate.
+- API Studio keeps its own navy base, violet primary, blue info and mint success semantics. Marketing is spacious; the workspace is dense; both should feel like one product family.
+- Sources and implementation order: strategy/API_STUDIO_COMPETITOR_UX_REVIEW_2026-12-01.md.
+
+## 23. Engineering execution efficiency (v1.11)
+
+- Deliver one coherent user outcome, not one hosted workflow per small edit. Batch related implementation, tests and docs; run local fast feedback; push one final PR head.
+- Keep one active product-code WIP. New PR heads supersede old PR checks; Main release checks are never cancelled.
+- Use one PR CI + Verify pair per final head. Docs-only skip is allowed only through the conservative, tested classifier and job-level skip; unknown / mixed / renamed paths run full checks.
+- Never add top-level path filters to required checks. Keep current required job IDs and confirm skipped required contexts are green / not Pending.
+- Do not continuously poll GitHub. Review state at meaningful milestones; deployment polling targets exact SHA / check and retains bounded 10-second backoff.
+- Retry only failed jobs where possible. Profile CI / Verify before sharing build artifacts.
+- Detailed method: strategy/DIGDEVBOX_ENGINEERING_EXECUTION_EFFICIENCY_METHOD.md.

@@ -1,25 +1,24 @@
-# CURRENT LONG-TERM ROADMAP — 2026-12-01 (after PR #371)
+# CURRENT LONG-TERM ROADMAP — 2026-12-01 (after API Studio PR #376)
 
-This is the authoritative latest roadmap checkpoint; older entries below remain historical.
+This is the authoritative roadmap checkpoint; older entries below are historical.
 
-- **Main:** `ab3ffcf04f5eeea34f0a17822e23481085354b92`.
-- **API Studio:** PR #371 merged; exact PR-head CI #46569506461 and Verify #46569506477 SUCCESS. Exact merge-SHA Main CI #46575029328 and Verify #46575030034 SUCCESS; API Studio Pages deployment completed; Production smoke #46575544883 SUCCESS 6/6. Real GET returned HTTP 200 in 16 ms; Example Domain body, one Relay call/no auto-retry, and 390/1440 geometry assertions passed.
-- **UX automation:** latest completed QA run #81ac3d01-4118-8328-a735-03bab4bd105d tested API Studio collection request-readiness with local-only environment changes and zero Relay calls. It was not the old ETA #250 run nor a ten-site audit.
-- **Product Execution automation:** #87c53430-1df0-8330-9bf2-bc2b93c7624c failed with generic scheduler error and no deliverable. Exactly two enabled tasks remain; schedules were not modified; Weekly SEO Growth Review is absent.
-- **CSP/CORS:** PR #370 merged, merge-SHA CI/Verify passed, and its live Production guard passed in #46575544792 on both Main aliases: enforcing CSP present and Report-Only absent. Crawl artifact #15403950352 shows ACAO:* on 260 static resources (251 HTML, 5 CSS, 3 JS, 1 icon), consistent with Cloudflare Pages' documented static-asset default. The dynamic `/api/apiproxy` Function is outside this crawl and requires separate verification; no policy changes by assumption.
-- **Product/portfolio guardrails:** ten distinct experiences, not one design template; low-sample GSC/GA4/AdSense monitor-only; API Studio Relay/account operating envelope owner-gated under #221; DigImg Runner audit A–D owner-gated; #219 legal clearance remains UNKNOWN.
+- **Main:** 49c81532e585d786539a0a5c37c9cff13566f471.
+- **API Studio:** #373 delivered readiness scanability and truthful build identity; #376 fixed the production assertion and merged. Next visible product slice is homepage task shortcuts / copy and Settings chrome, then response comprehension / recovery and Collection / Environment contextual actions.
+- **Competitor plan:** official Abacus.AI Bot, JetBrains, GitHub Primer, Postman and Bruno findings are in API_STUDIO_COMPETITOR_UX_REVIEW_2026-12-01.md. Keep the independent API Studio identity: navy, violet primary, blue info, mint success. Do not copy artwork or claim missing capabilities.
+- **Engineering efficiency:** PR #375 is rebased on current Main with Main-only production crawl, per-PR cancellation, conservative docs-only job-level skip and refreshed method. Exact-head checks pending. The next docs-only PR must prove required contexts are green / not Pending.
+- **Main / portfolio:** improve homepage first-fold clarity, featured-tool discovery and the task explanation on each tool page. Ten distinct products, not one universal template.
+- **Investment:** preserve DigImg owner gates; StreamPlay / IP Locator selective; Forge Notes editorial support; Fangdai maintain-only; ImageForge / Draw / DigTTSReader HOLD; Geek Typing FROZEN. Low-sample GSC / GA4 / AdSense monitor-only.
 
-## Immediate execution sequence
+## Execution order
 
-1. **Completed:** #371 exact merge-SHA release stages and real custom-host request journey, including actual 200/16ms result (artifact #15452497993).
-2. **Completed:** live CSP response-header proof for PR #370 on both Main aliases.
-3. Next API Studio #303 slice is Collection tree readiness label/accessibility and release/build identity clarity. OpenAPI refresh already has browser E2E and unit coverage; avoid redundant rebuild.
-4. Resume Main #195/#259 with a source/consumer map and measured accessibility fixes before any header policy changes.
-5. Continue other site work strictly by the portfolio matrix and investment tier.
+1. Complete and merge the efficiency controls after exact-head CI / Verify.
+2. Deliver API Studio P1 homepage task entry and Settings chrome.
+3. Improve API Studio response diagnosis and recovery from reproducible friction.
+4. Select the next high-impact Main featured tool for homepage promotion; improve its layout, explanation and tutorial.
+5. Continue the ten-site matrix by investment tier, preserving each brand's own art direction.
+6. Revisit analytics only after a meaningful observation window or material incident.
 
-Detailed run/automation reconciliation: [2026-12-01 execution results and automation reconciliation](../ops/engineering-sessions/2026-12-01-execution-results-and-automation-reconciliation.md).
-
----
+Detailed run and automation evidence: ../ops/engineering-sessions/2026-12-01-execution-results-and-automation-reconciliation.md.
 
 # CURRENT LONG-TERM ROADMAP — 2026-12-01 (Asia/Tokyo)
 

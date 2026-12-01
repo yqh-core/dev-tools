@@ -1,7 +1,7 @@
 # Execution results and automation reconciliation — 2026-12-01
 
 **Repository:** `yqh-core/dev-tools`  
-**Main baseline after API Studio acceptance-test merge:** `ab3ffcf04f5eeea34f0a17822e23481085354b92`  
+**Main baseline after API Studio production-label test correction:** 49c81532e585d786539a0a5c37c9cff13566f471  
 **Related backlog:** [API Studio #303](https://github.com/yqh-core/dev-tools/issues/303), [portfolio UX #325](https://github.com/yqh-core/dev-tools/issues/325), [Relay owner gate #221](https://github.com/yqh-core/dev-tools/issues/221), [Main CSP/CORS #195](https://github.com/yqh-core/dev-tools/issues/195) and [accessibility follow-up #259](https://github.com/yqh-core/dev-tools/issues/259).
 
 ## 1. What shipped in this continuation
@@ -177,3 +177,14 @@ OpenAPI refresh was re-audited before deciding the next product slice:
 - Unit coverage is in `src/tools/api-debugger/openapi-sync.test.ts` (operationId path rename mapping, folder/node/scripts/assertions retention, local-edit preservation, explicit Use spec, source-removed operations retained, stale-preview refusal and pure planning).
 - Browser coverage already exists in `src/api-studio-product/openapi-refresh.site.e2e.spec.ts`: source association, one-source rule, linked-operation duplicate replacement guard, per-field conflict preview/choice, server switch, scripts/assertions preservation, conflict acknowledgement/idempotence, cancel byte-for-byte, mobile sidebar scroll/Apply visibility and zero Relay calls.
 - Therefore do not create duplicate OpenAPI features or tests. The next bounded UI improvement is Collection tree visible readiness text/accessibility and truthful product/build identity.
+
+
+## 8. Follow-up — PR #376, workflow efficiency and API Studio competitor work (2026-12-01)
+
+- PR #373 merged as 05d87371fbd1f0beea35b12ad8380fd259b5bded, delivering accessible Collection readiness and exact build identity.
+- The first post-merge API Studio smoke #46582344676 failed one stale visible-label assertion; five of six tests passed. PR #376 updated only the test expectation to Setup and retained the full diagnostic. Exact-head CI #46583617667 and Verify #46583617533 passed; both Pages Preview checks passed. PR #376 merged as 49c81532e585d786539a0a5c37c9cff13566f471. The corrected merge-SHA Production smoke remains to be confirmed.
+- The workflow audit found 32 production crawl starts in the latest 100 runs, many classifier-only; 28 PR CI runs averaging about 8.5 minutes; 28 PR Verify runs averaging about 3.9 minutes. Exact evidence is in 2026-12-01-github-actions-efficiency-audit.md.
+- PR #375 is rebuilt on current Main. It contains Main-only crawl triggering, per-PR cancellation, a fail-closed docs-only classifier / job-level skip and refreshed method / handoff. The next docs-only PR must prove required contexts are green / not Pending.
+- API Studio competitor research is stored in strategy/API_STUDIO_COMPETITOR_UX_REVIEW_2026-12-01.md. Next P1 is homepage Send / Organize / Test shortcuts, accurate theme-color metadata and accessible Settings chrome; response diagnosis follows.
+- UX QA run 81ac3d01-4118-8328-a735-03bab4bd105d was a bounded Collection readiness test, not a ten-site audit. Product Execution run 87c53430-1df0-8330-9bf2-bc2b93c7624c failed with no deliverable. Schedules remain unchanged.
+- Low-sample analytics remains monitor-only. No Relay, account, DNS, billing, secrets, WAF, runner or automation schedule settings were changed.
