@@ -31,7 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Test the docs-only classifier
-        run: node --test scripts/classify-docs-only.test.mjs
+        run: node --test scripts/classify-docs-only.check.mjs
       - name: Classify changed paths (fail closed)
         id: classify
         env:
