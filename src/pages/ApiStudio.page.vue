@@ -1537,6 +1537,10 @@ function readinessCountLabel(id: string): string {
   const count = readinessCounts.value.get(id) ?? 0;
   return `${count} ${count === 1 ? 'request needs' : 'requests need'} attention`;
 }
+function readinessCountText(id: string): string {
+  const count = readinessCounts.value.get(id) ?? 0;
+  return `${count} ${count === 1 ? 'issue' : 'issues'}`;
+}
 function treeItemLabel(id: string): string {
   const node = id === tree.value.id ? tree.value : findInTree(tree.value, id);
   if (!node) {
@@ -2453,7 +2457,8 @@ function onMenuSelect(key: string, node: TreeNode) {
             aria-hidden="true"
             data-test-id="readiness-count"
             :data-node-id="tree.id"
-          >{{ readinessCountLabel(tree.id) }}</span>
+            :title="readinessCountLabel(tree.id)"
+          >{{ readinessCountText(tree.id) }}</span>
           <span class="api-root-tag">collection</span>
         </div>
 
@@ -2524,7 +2529,8 @@ function onMenuSelect(key: string, node: TreeNode) {
               aria-hidden="true"
               data-test-id="readiness-count"
               :data-node-id="row.node.id"
-            >{{ readinessCountLabel(row.node.id) }}</span>
+              :title="readinessCountLabel(row.node.id)"
+            >{{ readinessCountText(row.node.id) }}</span>
 
             <div class="api-row-actions">
               <button class="api-mini-btn" type="button" title="Add request here" data-test-id="add-request-into" @click.stop="addRequestTo(row.node.id)">
@@ -2563,7 +2569,7 @@ function onMenuSelect(key: string, node: TreeNode) {
               data-test-id="readiness-badge"
               :data-node-id="row.node.id"
               :title="treeItemLabel(row.node.id)"
-            >Needs attention</span>
+            >Setup issue</span>
 
             <div class="api-row-actions">
               <button class="api-mini-btn" type="button" title="Move up" @click.stop="reorder(row.node.id, -1)">
