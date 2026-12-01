@@ -1,3 +1,26 @@
+# CURRENT LONG-TERM ROADMAP — 2026-12-01 (after PR #371)
+
+This is the authoritative latest roadmap checkpoint; older entries below remain historical.
+
+- **Main:** `ab3ffcf04f5eeea34f0a17822e23481085354b92`.
+- **API Studio:** PR #371 merged with exact PR-head CI #46569506461 and Verify #46569506477 SUCCESS. Test-only change adds a production-origin first-request journey: local readiness, no send before deliberate action, one GET through the real Relay, honest 200/403 outcome, no retry and 390/1440 layout checks. Post-merge custom-host result is still UNKNOWN.
+- **UX automation:** latest completed QA run #81ac3d01-4118-8328-a735-03bab4bd105d tested API Studio collection request-readiness with local-only environment changes and zero Relay calls. It was not the old ETA #250 run nor a ten-site audit.
+- **Product Execution automation:** #87c53430-1df0-8330-9bf2-bc2b93c7624c failed with generic scheduler error and no deliverable. Exactly two enabled tasks remain; schedules were not modified; Weekly SEO Growth Review is absent.
+- **CSP:** PR #370 merged and its exact merge-SHA CI/Verify succeeded. Production header proof remains open until a post-deploy smoke checks both Main aliases.
+- **Product/portfolio guardrails:** ten distinct experiences, not one design template; low-sample GSC/GA4/AdSense monitor-only; API Studio Relay/account operating envelope owner-gated under #221; DigImg Runner audit A–D owner-gated; #219 legal clearance remains UNKNOWN.
+
+## Immediate execution sequence
+
+1. Complete #371's exact merge-SHA release stages and real custom-host request journey; record the actual test artifact/log.
+2. Complete live CSP response-header proof for PR #370 on both Main aliases.
+3. Continue API Studio #303 with OpenAPI diff readability/value preservation and Collection tree truncation/version clarity, only after first-request smoke.
+4. Resume Main #195/#259 with a source/consumer map and measured accessibility fixes before any header policy changes.
+5. Continue other site work strictly by the portfolio matrix and investment tier.
+
+Detailed run/automation reconciliation: [2026-12-01 execution results and automation reconciliation](../ops/engineering-sessions/2026-12-01-execution-results-and-automation-reconciliation.md).
+
+---
+
 # CURRENT LONG-TERM ROADMAP — 2026-12-01 (Asia/Tokyo)
 
 This is the authoritative handoff for the current Main checkout. Older status blocks below remain historical evidence and must not override this snapshot.
