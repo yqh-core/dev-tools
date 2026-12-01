@@ -210,6 +210,7 @@ test.describe('JSON Workspace first-use privacy and hierarchy', () => {
     await expect(page.getByTestId('tree-selected-value')).toHaveText('"Grace"');
 
     await search.fill('');
+    await expect(root).toHaveAttribute('tabindex', '0');
     await root.focus();
     await root.press('ArrowDown');
     await expect(page.locator('[role="treeitem"][data-tree-path="$.users"]')).toBeFocused();
