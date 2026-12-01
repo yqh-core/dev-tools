@@ -1,3 +1,39 @@
+# CURRENT EXECUTION BOARD — 2026-12-01 (Unit Converter PR #388 exact-head checks green; Production acceptance pending)
+
+**Current Main:** `a1c25fb1c323da6ee11f15857c09be83c61ba854`.
+
+## Active WIP — Unit Converter PR #388
+
+- PR: https://github.com/yqh-core/dev-tools/pull/388
+- Exact tested head: `536e706b64cee2e152ca49a0cbe386fc6b744537`; PR base snapshot `2853fadc`. Main is now `a1c25fb` after a documentation/handoff-only commit. GitHub currently reports the PR mergeable; no merge has occurred.
+- CI #46701759139 SUCCESS: 1,598 unit tests / 141 files; lint 0 errors / 837 warnings; Relay/DO lint + bundle and typecheck passed.
+- Verify #46701759067 SUCCESS: 195 Main Chromium E2E, 40 API Studio E2E, 58 API Studio output-contract checks. Exact CoderKit Preview #142840255953 and API Studio Preview #142840918955 SUCCESS.
+- Scope: 14 localized categories and unit names EN/ZH; SI decimal / IEC binary factors; Mass vs Force; Chinese customary units; affine temperature; concise bilingual guide; 320 / 360 / 390 / 1440 browser acceptance.
+- **Production is not accepted yet:** https://www.digdevbox.com/unit-converter/ still says 11 categories and contains the conflicting `KB = 1024 B` note alongside FAQ `kB = 1000 B`, `KiB = 1024 B`. The guide repeats the contradiction. PR #388 fixes this. Preview and CI are not Production proof.
+- Full task fixture, screenshot inspection, competitor references and unknowns: [2026-12-01 UX QA log](`ops/engineering-sessions/2026-12-01-unit-converter-si-iec-production-qa.md`).
+
+## Confirmed API Studio release
+
+- PR #385 merged from exact tested head `13cbc5674f0379e1a15115c6dbccf0bd5dfe35ac` at Main `2853fadc...`.
+- API Studio Production smoke #46672857734 SUCCESS 6/6; Main post-deploy smoke #46672857707 SUCCESS; nine-site technical crawl / quality gate #46672857754 SUCCESS.
+- API Studio response inspector Body / Headers / Tests, accessible tabs, strict application JSON handling, safe text rendering, searchable headers/body and local-only response-section switching are shipped.
+
+## Ordered continuation
+
+1. Finish PR #388 merge and Production acceptance on the exact tested head; do not infer Production from Preview.
+2. Execute the separate CI architecture review in Issue #386 after #388 is accepted.
+3. Audit the five existing homepage task destinations without duplicating task groups or /tools.
+4. Improve one high-value Main utility page as a complete vertical slice.
+5. Continue ten-product improvements by tier; preserve owner gates and distinct art directions.
+
+## Automation and hard boundaries
+
+- Previous completed Weekday UX QA run `81ac3d01-4118-8328-a735-03bab4bd105d` covered Collection readiness only. The current run/result mismatch is documented in the dated QA log; do not attribute the previous result to this run.
+- Two schedules remain enabled and unchanged; no Weekly SEO Growth Review exists. Low-sample GSC / GA4 / AdSense remains monitor-only.
+- DigImg Windows Runner A–D, API Studio Relay capacity/account rollout, #219 naming status and design-system PR #28 remain gated. Preserve HOLD / MAINTAIN ONLY / FROZEN boundaries.
+
+---
+
 # CURRENT EXECUTION BOARD — 2026-12-01 (API Studio shipped; Unit Converter PR #388 active)
 
 **Current Main:** 2853fadc4793f49cdac4f3ff2c3cdffceb45ddad. This block supersedes older PR #385-open snapshots below.

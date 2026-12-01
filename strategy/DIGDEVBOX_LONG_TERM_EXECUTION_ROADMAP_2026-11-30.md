@@ -1,3 +1,24 @@
+# CURRENT LONG-TERM EXECUTION ORDER — 2026-12-01 (Unit Converter exact-head checks green; Production acceptance pending)
+
+1. **Finish Unit Converter PR #388 release.** Exact tested head `536e706b64cee2e152ca49a0cbe386fc6b744537`; CI #46701759139 SUCCESS (1,598 unit tests / 141 files); Verify #46701759067 SUCCESS (195 Main Chromium E2E, 40 API Studio E2E, 58 output-contract checks); CoderKit and API Studio Pages Previews succeeded. The public Production page still has stale 11-category copy and contradictory KB/kB guidance. Merge only the tested head (or a newly validated synchronized head), then verify Main merge-SHA checks and the real Production MB / MiB / GB / GiB task. See [the dated QA log](`ops/engineering-sessions/2026-12-01-unit-converter-si-iec-production-qa.md`).
+2. **Run CI architecture review #386 separately after #388 is Production-accepted.** Measure queue delay, job/step duration, all-green path, runner-seconds, cache hit/install and artifact transfer. Keep Cloudflare-compatible Main build, stable required checks, full browser coverage and screenshots.
+3. **Audit Main homepage discovery, do not rebuild blindly.** Keep API, JSON, JWT, Conversion and Network groups and full /tools catalogue. API Studio remains the full workspace flagship; API Debugger remains the quick one-request path. No duplicate Popular cards or fabricated metrics.
+4. **Improve one selected Main tool page as a full vertical slice.** Task completion, input/output hierarchy, labels, empty/invalid/success states, accurate limitations, concise guide, keyboard and 320 / 360 / 390 / 1440 acceptance.
+5. **Continue ten-product maintenance by investment tier.** Preserve independent art directions. DigImg owner gate; StreamPlay/IP Locator selective; Forge Notes editorial; Fangdai MAINTAIN ONLY; ImageForge/Draw and DigTTSReader HOLD; Geek Typing FROZEN.
+6. **Keep analytics proportional.** Low-sample GSC / GA4 / AdSense monitor-only; technical Production crawl remains a release regression gate.
+
+## Delivery method
+
+- One active product-code WIP at a time; finish implementation, tests, guide and method as one batch.
+- Read current source and project memory once; reuse exact current evidence.
+- Do not claim local tests when only hosted checks ran.
+- Push one coherent final head and allow one CI / Verify / Preview pair to complete; no speculative micro-commits or busy polling.
+- Preserve stable required checks, per-PR cancellation, fail-closed docs-only classification, exact-tree merge reuse, Main validation and separate Production smoke.
+- Treat queue wait, runner work and deployment readiness as separate metrics.
+- Preserve privacy, SSRF, rate-limit and owner gates.
+
+---
+
 # CURRENT LONG-TERM EXECUTION ORDER — 2026-12-01 (API Studio shipped; Unit Converter active)
 
 This is the authoritative continuation order. Older blocks below remain historical evidence only.

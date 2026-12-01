@@ -1,3 +1,34 @@
+# CURRENT CONTINUATION — 2026-12-01 (Main a1c25fb; API Studio shipped; Unit Converter exact-head checks green, Production acceptance pending)
+
+This is the latest authoritative handoff. The older continuation immediately below remains historical where it conflicts with this block.
+
+## Current verified state
+
+- Main: `a1c25fb1c323da6ee11f15857c09be83c61ba854`.
+- API Studio PR #385 is merged and Production-accepted at `2853fadc4793f49cdac4f3ff2c3cdffceb45ddad`; API Studio Production smoke #46672857734 passed 6/6; Main post-deploy smoke #46672857707 and nine-site technical crawl #46672857754 passed.
+- Current product WIP: [PR #388](https://github.com/yqh-core/dev-tools/pull/388), Unit Converter, exact head `536e706b64cee2e152ca49a0cbe386fc6b744537`, base snapshot `2853fadc`. Main subsequently advanced to `a1c25fb` via documentation/handoff reconciliation. GitHub reports PR open, non-draft and mergeable.
+- CI #46701759139 SUCCESS: Node 22.16.0 / pnpm 9.11.0; 1,598 unit tests across 141 files; Lint 0 errors / 837 warnings; Relay/DO lint + bundle and typecheck passed.
+- Verify #46701759067 SUCCESS: 195 Main Chromium E2E passed; independent API Studio 40 E2E passed; API Studio output-contract 58 checks passed. CoderKit Preview #142840255953 and API Studio Preview #142840918955 SUCCESS. Do not treat these as Production acceptance.
+- The Production Unit Converter route still exposes stale 11-category copy and contradictory KB/kB storage guidance. PR #388 corrects 14-category EN/ZH names, SI decimal vs IEC binary factors, Mass vs Force, affine temperature and the bilingual guide. The exact production finding and evidence are in [the 2026-12-01 UX QA log](`ops/engineering-sessions/2026-12-01-unit-converter-si-iec-production-qa.md`).
+- Main post-deploy smoke #46688461804, API Studio Production smoke #46688460752 and technical crawl #46688460725 on Main `a1c25fb` are SUCCESS; they do not replace a direct Unit Converter Production interaction test.
+
+## Next order
+
+1. Finish PR #388 on its exact tested head (or validate any synchronized replacement head), merge, then separately verify Main merge-SHA checks, Cloudflare Production and the Unit Converter MB / MiB / GB / GiB task.
+2. Run the separate, evidence-led CI architecture experiment in Issue #386.
+3. Audit the five existing Main homepage destinations; preserve task groups and /tools.
+4. Improve one selected Main utility page as a complete vertical slice.
+5. Continue the ten-product matrix by investment tier; preserve all owner gates, HOLD / MAINTAIN ONLY / FROZEN boundaries and distinct art directions.
+
+## QA and release boundary
+
+- Production rendered copy was inspected through the public page reader. Production interactive calculation, browser Network panel, and Production screenshots remain UNKNOWN in this QA run.
+- PR #388 Preview E2E and screenshots are exact-head build evidence only. Screenshot artifact #15515399461 shows responsive geometry; its captured state is Force, not the MB/MiB storage state.
+- No merge, release, Cloudflare account / Worker / DO / WAF / billing / DNS / secret / Relay-policy change or Windows Runner operation was performed.
+- Low-sample GSC / GA4 / AdSense remains monitor-only. Technical crawl remains release-triggered.
+
+---
+
 # CURRENT CONTINUATION — 2026-12-01 (Main 2853fadc; API Studio shipped; Unit Converter active)
 
 This is the authoritative current handoff. Older continuation blocks below are historical records and must not override this section.
