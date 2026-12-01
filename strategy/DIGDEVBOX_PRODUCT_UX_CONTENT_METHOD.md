@@ -1,6 +1,6 @@
 # DigDevBox product UX and content method
 
-**Version:** 1.9 · **Updated:** 2026-12-01  
+**Version:** 1.12 · **Updated:** 2026-12-01  
 **Applies to:** the ten DigDevBox product/site experiences, including the independent API Studio product.
 
 This is the shared working method for improving product quality, homepage presentation, tool layouts, settings, tutorials and editorial content. It is a method standard, **not a shared visual template**. Each product keeps its own audience, brand, typography, color language, density and interaction model.
@@ -506,3 +506,21 @@ The API Studio implementation in PR #373 is the current reference pattern.
 - Do not continuously poll GitHub. Review state at meaningful milestones; deployment polling targets exact SHA / check and retains bounded 10-second backoff.
 - Retry only failed jobs where possible. Profile CI / Verify before sharing build artifacts.
 - Detailed method: strategy/DIGDEVBOX_ENGINEERING_EXECUTION_EFFICIENCY_METHOD.md.
+
+## 22. API Studio first-use P1 — PR #377 (v1.12)
+
+- Homepage states the HTTP API task directly and exposes Send a request, Organize requests and Test a response as first-fold actions. The existing task walkthrough remains sample-labelled and does not imply a live request.
+- The primary CTA and hero accent coordinate with API Studio's violet workbench accent. The marketing first-fold canvas is light `#f8f8fc`; the default light workspace is `#f7f7fc`. Browser theme-color metadata matches those actual initial surfaces.
+- The Settings control already existed. Its open / hover state, panel heading and browser-local preference explanation were refined; its 44px narrow-screen icon-first trigger retains an accessible name.
+- PR #377 exact-head CI #46589115813, Verify #46589115806 and both Pages Preview checks passed. Preview screenshots were inspected at 320 / 390 / 1440.
+- The first merged-SHA Production smoke #46591009655 failed one stale theme-color expectation (five other checks passed). PR #378 corrects this test-only assertion; corrected Production result is pending.
+- Next product slice: response diagnosis / recovery, distinguishing transport failure, Relay refusal and upstream HTTP result; preserve deliberate Send, no auto-retry and current SSRF policy.
+
+## 23. Engineering execution efficiency — second pass (v1.12)
+
+- Extend the docs-only classifier to Main push events using the exact `before...after` compare. Require `refs/heads/main`, valid nonzero SHAs, an `ahead` compare, exact base / final commit identity and complete file list.
+- Unknown, mixed, renamed, truncated or unavailable diff remains full CI / Verify. Manual dispatch always runs full checks. Existing required job IDs `ci` and `build` remain; no top-level path filters.
+- Main Production smoke runs for deployable Main site files or changes to its own smoke / deployment-identity guard. Docs-only, API Studio-only and unrelated control-plane changes skip Main smoke; dedicated API Studio Production smoke remains.
+- Incomplete Production file scope fails open. Exact ancestry, live build marker, CSP / response checks and bounded 10-second deployment polling remain.
+- PR #378 implements this second pass; exact-head checks and post-merge acceptance are pending.
+- Full rules: `strategy/DIGDEVBOX_ENGINEERING_EXECUTION_EFFICIENCY_METHOD.md`.

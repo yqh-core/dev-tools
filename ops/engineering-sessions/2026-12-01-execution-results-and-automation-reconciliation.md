@@ -188,3 +188,14 @@ OpenAPI refresh was re-audited before deciding the next product slice:
 - API Studio competitor research is stored in strategy/API_STUDIO_COMPETITOR_UX_REVIEW_2026-12-01.md. Next P1 is homepage Send / Organize / Test shortcuts, accurate theme-color metadata and accessible Settings chrome; response diagnosis follows.
 - UX QA run 81ac3d01-4118-8328-a735-03bab4bd105d was a bounded Collection readiness test, not a ten-site audit. Product Execution run 87c53430-1df0-8330-9bf2-bc2b93c7624c failed with no deliverable. Schedules remain unchanged.
 - Low-sample analytics remains monitor-only. No Relay, account, DNS, billing, secrets, WAF, runner or automation schedule settings were changed.
+
+## 9. Follow-up — API Studio homepage P1 + second efficiency pass (2026-12-01)
+
+- Main after PR #377: `874bb1b86130cbe4540c63bc602ee3e2aded89bf`.
+- PR #377 exact-head CI #46589115813 / Verify #46589115806 passed; both Pages Preview checks passed. Screenshots at 320 / 390 / 1440 confirmed first-fold task shortcuts and responsive Settings layout.
+- The first merged-SHA API Studio Production smoke #46591009655 failed one stale expectation for theme-color `#08111d`; actual light marketing canvas is `#f8f8fc`. Five other tests passed. The assertion correction is in PR #378; no runtime request / Relay / SSRF defect was observed.
+- Main CI #46590413748 and Verify #46590413932 passed on Main 874bb.
+- PR #375's second efficiency observation: API Studio-only Main change still started Main Post-deploy SEO smoke #46591009694 and SEO crawl #46591009610. PR #378 scopes Main smoke to deployable Main files or its own guard controls; API Studio remains on its dedicated Production smoke.
+- PR #378 also extends docs-only classification to Main `before...after` pushes. Unknown / mixed / initial / force-push / truncated / unavailable file scope stays full CI / Verify.
+- The next proof after PR #378 merges is a pure Markdown-only PR and Main push showing required `ci` / `build` contexts green / not Pending while heavy jobs skip; a deployable Main change and a smoke-guard change must still trigger the appropriate Production acceptance.
+- Next API Studio product batch: response diagnosis / recovery, then safe Collection / Environment contextual actions. No Relay account/capacity, billing, SSRF or storage changes.
