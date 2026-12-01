@@ -1763,7 +1763,7 @@ test('completes the first-request journey from a clean /app origin on desktop an
     await expect(page.getByTestId('single-response-body')).toContainText('"id": 42');
     const responseSearch = page.getByRole('searchbox', { name: 'Find in body' });
     await expect(responseSearch).toHaveValue('');
-    await expect(page.getByTestId('single-response-meta')).toContainText('33 B full body');
+    await expect(page.getByTestId('single-response-meta')).toContainText('33 B displayed UTF-8');
 
     // Search filters only the formatted, already-redacted display; it never replays the request.
     await responseSearch.fill('ID');
@@ -2435,4 +2435,139 @@ test('response copy actions show actionable feedback when clipboard permission i
   )).toBeVisible();
   await expect(page.getByTestId('single-response')).toBeVisible();
   expect(relayAttempts).toBe(1);
+});
+
+
+test('response inspector separates Body, Headers and Tests with safe media-type-aware text display', async ({ page }, testInfo) => {
+  const fixtures = [
+    {
+      contentType: 'application/json; charset=utf-8',
+      body: '{"ok":true,"message":"JSON fixture"}',
+      headers: { 'Content-Type': 'application/json; charset=utf-8', 'X-Request-Id': 'trace-first', 'x-cache': 'MISS' },
+    },
+    {
+      contentType: 'text/plain; charset=utf-8',
+      body: '{"plain":true}',
+      headers: { 'content-type': 'text/plain; charset=utf-8', 'X-Request-Id': 'trace-plain' },
+    },
+    {
+      contentType: 'application/problem+json',
+      body: '{"type":"about:blank","title":"Rejected"}',
+      headers: { 'Content-Type': 'application/problem+json', 'X-Request-Id': 'trace-problem' },
+    },
+    {
+      contentType: null,
+      body: '{"withoutType":true}',
+      headers: { 'X-Request-Id': 'trace-no-type' },
+    },
+    {
+      contentType: 'text/html; charset=utf-8',
+      body: '<script>window.__responseScriptRan = true</script><b>HTML as text</b>',
+      headers: { 'content-type': 'text/html; charset=utf-8', 'X-Request-Id': 'trace-html' },
+    },
+    {
+      contentType: 'application/json',
+      body: '',
+      headers: { 'content-type': 'application/json' },
+    },
+  ];
+  let relayAttempts = 0;
+  await page.route('**/api/apiproxy', async (route) => {
+    const fixture = fixtures[Math.min(relayAttempts, fixtures.length - 1)];
+    relayAttempts += 1;
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        url: 'https://api.example.test/inspector',
+        status: 200,
+        statusText: 'OK',
+        headers: fixture.headers,
+        body: fixture.body,
+        elapsedMs: 8,
+      }),
+    });
+  });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/app/');
+  await page.getByTestId('create-first-request').click();
+  await page.getByTestId('editor-url').fill('https://api.example.test/inspector/0');
+  await page.getByTestId('send-request').click();
+  await expect(page.getByTestId('single-response')).toBeVisible();
+
+  const bodyTab = page.getByTestId('response-section-body');
+  const headersTab = page.getByTestId('response-section-headers');
+  const testsTab = page.getByTestId('response-section-tests');
+  await expect(bodyTab).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByTestId('single-response-content-type')).toContainText('application/json');
+  await expect(page.getByTestId('single-response-meta')).toContainText('displayed UTF-8');
+  await expect(page.getByTestId('single-response-body')).toContainText('"ok": true');
+  await expect(page.getByTestId('single-response-body')).toContainText('"message": "JSON fixture"');
+
+  await headersTab.focus();
+  await expect(headersTab).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(headersTab).toHaveAttribute('aria-pressed', 'true');
+  await page.getByTestId('response-header-search').fill('X-REQUEST-ID');
+  await expect(page.getByTestId('response-header-list').getByTestId('response-header-entry')).toHaveCount(1);
+  await expect(page.getByTestId('response-header-list')).toContainText('X-Request-Id');
+  await expect(page.getByTestId('response-header-list')).toContainText('trace-first');
+  await expect(page.getByTestId('response-header-search-count')).toContainText('1 / 3 headers');
+
+  await testsTab.click();
+  await expect(testsTab).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByTestId('response-tests-panel')).toContainText('Request sent · no enabled assertions');
+  await expect(page.getByTestId('response-section-tests')).toContainText('0/0');
+  expect(relayAttempts).toBe(1);
+
+  await bodyTab.click();
+  await expect(page.getByTestId('response-body-panel')).toBeVisible();
+  await page.getByTestId('response-body-search').fill('JSON fixture');
+  await expect(page.getByTestId('single-response-body')).toContainText('JSON fixture');
+  await expect(page.getByTestId('single-response-body')).not.toContainText('"ok"');
+  expect(relayAttempts).toBe(1);
+
+  // Panel navigation and searching must reflow without horizontal scrolling at phone widths.
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const dimensions = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: document.documentElement.clientWidth,
+    }));
+    expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+    for (const id of ['response-section-body', 'response-section-headers', 'response-section-tests']) {
+      const button = page.getByTestId(id);
+      const bounds = await button.boundingBox();
+      expect(bounds?.height).toBeGreaterThanOrEqual(44);
+      await expect(button).toBeVisible();
+    }
+    await page.screenshot({ path: testInfo.outputPath(`response-inspector-${width}.png`), fullPage: true });
+  }
+
+  const expectedBodies = [
+    '{"plain":true}',
+    JSON.stringify({ type: 'about:blank', title: 'Rejected' }, null, 2),
+    '{"withoutType":true}',
+    '<script>window.__responseScriptRan = true</script><b>HTML as text</b>',
+  ];
+  for (let index = 1; index < fixtures.length; index += 1) {
+    await page.getByTestId('editor-url').fill(`https://api.example.test/inspector/${index}`);
+    await page.getByTestId('send-request').click();
+    await expect(page.getByTestId('single-response-content-type')).toContainText(
+      fixtures[index].contentType ? fixtures[index].contentType.split(';')[0] : 'not provided',
+    );
+    if (index < fixtures.length - 1) {
+      await expect(page.getByTestId('single-response-body')).toHaveText(expectedBodies[index - 1]);
+    }
+    else {
+      await expect(page.getByTestId('single-response-body-empty')).toContainText('Response body is empty');
+    }
+    await expect(bodyTab).toHaveAttribute('aria-pressed', 'true');
+    expect(relayAttempts).toBe(index + 1);
+  }
+
+  await expect(page.getByTestId('single-response').locator('script')).toHaveCount(0);
+  const scriptWasExecuted = await page.evaluate(() => Reflect.get(window, '__responseScriptRan'));
+  expect(scriptWasExecuted).toBeUndefined();
 });
