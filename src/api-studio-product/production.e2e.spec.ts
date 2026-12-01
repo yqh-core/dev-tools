@@ -113,7 +113,7 @@ test('production homepage renders the real product story at desktop and mobile w
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1, name: /Test APIs/i })).toBeVisible();
-    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#08111d');
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#f8f8fc');
     await expect(page.getByTestId('hero-task-send')).toHaveAttribute('href', '/docs/first-request/');
     await expect(page.getByTestId('hero-task-organize')).toHaveAttribute('href', '/docs/collections/');
     await expect(page.getByTestId('hero-task-test')).toHaveAttribute('href', '/docs/scripts-and-assertions/');
