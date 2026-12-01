@@ -72,6 +72,14 @@ test('production workspace is noindex, opens empty, sends no request automatical
     await page.goto('/app/');
     await expect(page.getByText('No requests yet')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Guides' })).toHaveAttribute('href', '/docs/');
+    const settingsTrigger = page.getByTestId('settings-trigger');
+    await expect(settingsTrigger).toBeVisible();
+    await expect(settingsTrigger).toHaveAttribute('aria-label', 'Workspace settings');
+    await settingsTrigger.click();
+    await expect(page.getByTestId('settings-panel')).toBeVisible();
+    await expect(page.getByText('Preferences are saved in this browser.')).toBeVisible();
+    await settingsTrigger.click();
+    await expect(page.getByTestId('settings-panel')).toBeHidden();
     const buildIdentity = page.getByTestId('build-identity');
     if (viewport.width > 520) {
       await expect(buildIdentity).toHaveText(/^Build [0-9a-f]{7}$/);
@@ -104,7 +112,11 @@ test('production homepage renders the real product story at desktop and mobile w
   ]) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1, name: /API work/i })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: /Test APIs/i })).toBeVisible();
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#08111d');
+    await expect(page.getByTestId('hero-task-send')).toHaveAttribute('href', '/docs/first-request/');
+    await expect(page.getByTestId('hero-task-organize')).toHaveAttribute('href', '/docs/collections/');
+    await expect(page.getByTestId('hero-task-test')).toHaveAttribute('href', '/docs/scripts-and-assertions/');
     await expect(page.getByRole('link', { name: /Open API Studio/i }).first()).toHaveAttribute('href', '/app/');
     await expect(page.getByText(/GUIDED PREVIEW · SAMPLE DATA/i)).toBeVisible();
     await expect(page.getByText(/not a live API call/i)).toBeVisible();
