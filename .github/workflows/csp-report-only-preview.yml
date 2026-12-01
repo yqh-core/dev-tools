@@ -24,10 +24,12 @@ jobs:
     env:
       PREVIEW_URL: https://csp-observe.coderkit.pages.dev
       BASE_URL: https://csp-observe.coderkit.pages.dev
-      EXPECTED_PREVIEW_SHA: ${{ github.event.pull_request.head.sha }}
       NO_WEB_SERVER: 'true'
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
 
       - uses: pnpm/action-setup@v4
         with:
@@ -40,6 +42,18 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Resolve the latest CoderKit build-input commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected_sha="$(git log -1 --format=%H -- public/_headers scripts/build-main-or-api-studio.mjs scripts/apply-preview-csp-report-only.mjs)"
+          if [[ ! "$expected_sha" =~ ^[a-f0-9]{40}$ ]]; then
+            echo "Could not resolve the last Main build-input commit." >&2
+            exit 1
+          fi
+          echo "EXPECTED_PREVIEW_SHA=$expected_sha" >> "$GITHUB_ENV"
+          echo "Expected Cloudflare branch Preview build-input SHA: $expected_sha"
 
       - name: Wait for the exact branch Preview and Report-Only header
         shell: bash
