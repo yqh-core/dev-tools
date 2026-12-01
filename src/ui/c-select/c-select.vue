@@ -13,6 +13,10 @@ const props = withDefaults(
     placeholder?: string
     size?: 'small' | 'medium' | 'large'
     searchable?: boolean
+    id?: string
+    ariaLabel?: string
+    searchPlaceholder?: string
+    noResultsText?: string
   } & CLabelProps >(),
   {
     options: () => [],
@@ -20,12 +24,16 @@ const props = withDefaults(
     placeholder: undefined,
     size: 'medium',
     searchable: false,
+    id: undefined,
+    ariaLabel: undefined,
+    searchPlaceholder: 'Search...',
+    noResultsText: 'No results found',
   },
 );
 
 const emits = defineEmits(['update:value']);
 
-const { options: rawOptions, placeholder, size: sizeName, searchable } = toRefs(props);
+const { options: rawOptions, placeholder, size: sizeName, searchable, id, ariaLabel, searchPlaceholder, noResultsText } = toRefs(props);
 
 const options = computed(() => {
   return rawOptions.value.map((option: string | CSelectOption<T>) => {
@@ -76,7 +84,7 @@ watch(
 
 const { searchResult: filteredOptions } = useFuzzySearch<CSelectOption<T>>({
   search: searchQuery,
-  data: options.value,
+  data: options,
   options: {
     keys: ['label'],
     shouldSort: false,
@@ -138,12 +146,20 @@ function onSearchInput() {
 </script>
 
 <template>
-  <c-label v-bind="props">
+  <c-label
+    :label="props.label"
+    :label-for="props.labelFor"
+    :label-position="props.labelPosition"
+    :label-width="props.labelWidth"
+    :label-align="props.labelAlign"
+  >
     <div ref="elementRef" relative class="c-select" w-full>
       <div
         flex flex-nowrap cursor-pointer items-center
         :class="{ 'is-open': isOpen, 'important:border-primary': isOpen }"
         class="c-select-input"
+        :id="id"
+        :aria-label="ariaLabel"
         tabindex="0"
         hover:important:border-primary
         @click="toggleOpen"
@@ -151,7 +167,7 @@ function onSearchInput() {
       >
         <div flex-1 truncate>
           <slot name="displayed-value">
-            <input v-if="searchable && isOpen" ref="searchInputRef" v-model="searchQuery" type="text" placeholder="Search..." class="search-input" w-full color-current lh-normal @input="onSearchInput">
+            <input v-if="searchable && isOpen" ref="searchInputRef" v-model="searchQuery" type="text" :placeholder="searchPlaceholder" class="search-input" w-full color-current lh-normal @input="onSearchInput">
             <span v-else-if="selectedOption" lh-normal>
               {{ selectedOption.label }}
             </span>
@@ -169,7 +185,7 @@ function onSearchInput() {
           <template v-if="!filteredOptions.length">
             <slot name="empty">
               <div px-4 py-1 opacity-70>
-                No results found
+                {{ noResultsText }}
               </div>
             </slot>
           </template>
