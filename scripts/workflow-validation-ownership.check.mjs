@@ -24,6 +24,7 @@ const mainSpecs = [
   'src/tools/htpasswd-generator/htpasswd-generator.e2e.spec.ts',
   'src/tools/regex-tester/regex-tester.e2e.spec.ts',
   'src/tools/safelink-decoder/safelink-decoder.e2e.spec.ts',
+  'src/tools/unit-converter/unit-converter.e2e.spec.ts',
   'src/pages/home-task-discovery.e2e.spec.ts',
   'src/pages/homepage-visual-baseline.e2e.spec.ts',
   'src/components/CollapsibleToolMenu.e2e.spec.ts',
@@ -42,6 +43,7 @@ const mainArtifacts = [
   'percentage-calculator-responsive',
   'eta-calculator-responsive',
   'jwt-parser-responsive',
+  'unit-converter-responsive',
 ];
 
 test('CI keeps quality gates and does not launch the Main browser suite on PR/push', () => {

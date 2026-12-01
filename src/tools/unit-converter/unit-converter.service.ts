@@ -1,24 +1,221 @@
 /**
- * 单位换算的数据层（从组件里抽出来，为了能被单测钉住）。
- *
- * 抽出来的直接动机：组件里中文是**数据键名**（CATEGORIES / FACTORS 的 key），
- * 这些键会原样渲染成下拉选项与结果行标签，所以"界面有中文"在这里等价于"数据表是中文"。
- * 放在组件里没法测；放这儿就能对每个族断言基准单位与若干条已知换算值。
- *
- * 约定：每个族的基准单位因子为 1（长度=米、质量=千克、时间=秒、数据=字节、
- * 角度=度、能量=焦耳、力=牛顿、密度=千克/立方米）。换算一律"先折到基准，再乘出去"。
+ * Unit conversion data and standards.
+ * Linear categories convert through one reference unit. Temperature is affine.
+ * Category and unit IDs are stable across locales and are never translated.
  */
-
 export const CATEGORIES = [
-  'Length', 'Area', 'Volume', 'Mass', 'Speed', 'Time', 'Data storage',
-  'Power', 'Pressure', 'Angle', 'Energy', 'Force', 'Density', 'Temperature',
+  'Length',
+  'Area',
+  'Volume',
+  'Mass',
+  'Speed',
+  'Time',
+  'Data storage',
+  'Power',
+  'Pressure',
+  'Angle',
+  'Energy',
+  'Force',
+  'Density',
+  'Temperature',
 ] as const;
 
 export type Category = typeof CATEGORIES[number];
 
-/** 温度是仿射变换不是线性比例，不能塞进 FACTORS（乘除会得到错值），单独走分支。 */
-export const TEMP_UNITS = ['Celsius', 'Fahrenheit', 'Kelvin'] as const;
+export const CATEGORY_LABEL_KEYS: Record<Category, string> = {
+  'Length': 'length',
+  'Area': 'area',
+  'Volume': 'volume',
+  'Mass': 'mass',
+  'Speed': 'speed',
+  'Time': 'time',
+  'Data storage': 'dataStorage',
+  'Power': 'power',
+  'Pressure': 'pressure',
+  'Angle': 'angle',
+  'Energy': 'energy',
+  'Force': 'force',
+  'Density': 'density',
+  'Temperature': 'temperature',
+};
 
+export const UNIT_LABEL_KEYS: Record<Category, Record<string, string>> = {
+  'Length': {
+    'km': 'kilometer',
+    'm': 'meter',
+    'dm': 'decimeter',
+    'cm': 'centimeter',
+    'mm': 'millimeter',
+    'µm': 'micrometer',
+    'mi': 'mile',
+    'yd': 'yard',
+    'ft': 'foot',
+    'in': 'inch',
+    'nmi': 'nauticalMile',
+    'li (Chinese)': 'chineseLi',
+    'chi (Chinese)': 'chineseChi',
+    'cun (Chinese)': 'chineseCun',
+  },
+  'Area': {
+    'km²': 'squareKilometer',
+    'ha': 'hectare',
+    'm²': 'squareMeter',
+    'dm²': 'squareDecimeter',
+    'cm²': 'squareCentimeter',
+    'mu (Chinese)': 'chineseMu',
+    'ac': 'acre',
+    'ft²': 'squareFoot',
+    'mi²': 'squareMile',
+  },
+  'Volume': {
+    'm³': 'cubicMeter',
+    'L': 'liter',
+    'dL': 'deciliter',
+    'mL': 'milliliter',
+    'cm³': 'cubicCentimeter',
+    'gal (US)': 'usGallon',
+    'gal (UK)': 'imperialGallon',
+    'ft³': 'cubicFoot',
+    'in³': 'cubicInch',
+  },
+  'Mass': {
+    't': 'metricTonne',
+    'kg': 'kilogram',
+    'g': 'gram',
+    'mg': 'milligram',
+    'jin (Chinese)': 'chineseJin',
+    'liang (Chinese)': 'chineseLiang',
+    'lb': 'pound',
+    'oz': 'ounce',
+    'st': 'stone',
+  },
+  'Speed': {
+    'm/s': 'meterPerSecond',
+    'km/h': 'kilometerPerHour',
+    'mph': 'milePerHour',
+    'ft/s': 'footPerSecond',
+    'kn': 'knot',
+    'Mach': 'mach',
+  },
+  'Time': {
+    'ms': 'millisecond',
+    's': 'second',
+    'min': 'minute',
+    'h': 'hour',
+    'day': 'day',
+    'week': 'week',
+    'month (30d)': 'thirtyDayMonth',
+    'year (365d)': 'threeHundredSixtyFiveDayYear',
+  },
+  'Data storage': {
+    bit: 'bit',
+    B: 'byte',
+    kB: 'kilobyteSI',
+    MB: 'megabyteSI',
+    GB: 'gigabyteSI',
+    TB: 'terabyteSI',
+    PB: 'petabyteSI',
+    KiB: 'kibibyte',
+    MiB: 'mebibyte',
+    GiB: 'gibibyte',
+    TiB: 'tebibyte',
+    PiB: 'pebibyte',
+  },
+  'Power': {
+    'W': 'watt',
+    'kW': 'kilowatt',
+    'MW': 'megawatt',
+    'PS (metric hp)': 'metricHorsepower',
+    'hp (imperial)': 'imperialHorsepower',
+    'cal/s': 'caloriePerSecond',
+  },
+  'Pressure': {
+    Pa: 'pascal',
+    kPa: 'kilopascal',
+    MPa: 'megapascal',
+    bar: 'bar',
+    atm: 'atmosphere',
+    mmHg: 'millimeterOfMercury',
+    psi: 'poundPerSquareInch',
+  },
+  'Angle': {
+    '°': 'degree',
+    'rad': 'radian',
+    '′': 'arcminute',
+    '″': 'arcsecond',
+    'grad': 'gradian',
+    'turn': 'turn',
+  },
+  'Energy': {
+    MJ: 'megajoule',
+    kJ: 'kilojoule',
+    J: 'joule',
+    cal: 'calorie',
+    kcal: 'kilocalorie',
+    Wh: 'wattHour',
+    kWh: 'kilowattHour',
+    BTU: 'britishThermalUnit',
+    eV: 'electronvolt',
+  },
+  'Force': {
+    MN: 'meganewton',
+    kN: 'kilonewton',
+    N: 'newton',
+    dyn: 'dyne',
+    kgf: 'kilogramForce',
+    lbf: 'poundForce',
+    ozf: 'ounceForce',
+  },
+  'Density': {
+    'kg/m³': 'kilogramPerCubicMeter',
+    'g/cm³': 'gramPerCubicCentimeter',
+    'kg/L': 'kilogramPerLiter',
+    'g/mL': 'gramPerMilliliter',
+    'g/m³': 'gramPerCubicMeter',
+    'lb/ft³': 'poundPerCubicFoot',
+    'lb/gal (US)': 'poundPerUsGallon',
+  },
+  'Temperature': {
+    Celsius: 'celsius',
+    Fahrenheit: 'fahrenheit',
+    Kelvin: 'kelvin',
+  },
+};
+
+export const CATEGORY_BASE_UNITS: Record<Category, string> = {
+  'Length': 'm',
+  'Area': 'm²',
+  'Volume': 'L',
+  'Mass': 'kg',
+  'Speed': 'm/s',
+  'Time': 's',
+  'Data storage': 'B',
+  'Power': 'W',
+  'Pressure': 'Pa',
+  'Angle': '°',
+  'Energy': 'J',
+  'Force': 'N',
+  'Density': 'kg/m³',
+  'Temperature': 'Celsius',
+};
+
+export const TEMP_UNITS = ['Celsius', 'Fahrenheit', 'Kelvin'] as const;
+export type TemperatureUnit = typeof TEMP_UNITS[number];
+
+const TEMPERATURE_SYMBOLS: Record<TemperatureUnit, string> = {
+  Celsius: '°C',
+  Fahrenheit: '°F',
+  Kelvin: 'K',
+};
+
+export function unitSymbol(category: Category, unit: string): string {
+  if (category === 'Temperature' && Object.prototype.hasOwnProperty.call(TEMPERATURE_SYMBOLS, unit)) {
+    return TEMPERATURE_SYMBOLS[unit as TemperatureUnit];
+  }
+  return unit;
+}
+
+/** Factors are reference units represented by one unit of the named measure. */
 export const FACTORS: Record<string, Record<string, number>> = {
   'Length': {
     'km': 1000,
@@ -32,7 +229,6 @@ export const FACTORS: Record<string, Record<string, number>> = {
     'ft': 0.3048,
     'in': 0.0254,
     'nmi': 1852,
-    // 中国市制：市里=500m、市尺=1/3m、市寸=1/30m
     'li (Chinese)': 500,
     'chi (Chinese)': 1 / 3,
     'cun (Chinese)': 1 / 30,
@@ -71,7 +267,12 @@ export const FACTORS: Record<string, Record<string, number>> = {
     'st': 6.35029318,
   },
   'Speed': {
-    'm/s': 1, 'km/h': 1 / 3.6, 'mph': 0.44704, 'ft/s': 0.3048, 'kn': 0.5144444444, 'Mach': 340.29,
+    'm/s': 1,
+    'km/h': 1 / 3.6,
+    'mph': 0.44704,
+    'ft/s': 0.3048,
+    'kn': 0.5144444444,
+    'Mach': 340.29,
   },
   'Time': {
     'ms': 0.001,
@@ -84,7 +285,20 @@ export const FACTORS: Record<string, Record<string, number>> = {
     'year (365d)': 31536000,
   },
   'Data storage': {
-    bit: 0.125, byte: 1, KB: 1024, MB: 1024 ** 2, GB: 1024 ** 3, TB: 1024 ** 4, PB: 1024 ** 5,
+    bit: 0.125,
+    B: 1,
+    // SI decimal prefixes: kB = 10^3 B, MB = 10^6 B, and so on.
+    kB: 1e3,
+    MB: 1e6,
+    GB: 1e9,
+    TB: 1e12,
+    PB: 1e15,
+    // IEC binary prefixes: KiB = 2^10 B, MiB = 2^20 B, and so on.
+    KiB: 2 ** 10,
+    MiB: 2 ** 20,
+    GiB: 2 ** 30,
+    TiB: 2 ** 40,
+    PiB: 2 ** 50,
   },
   'Power': {
     'W': 1,
@@ -95,21 +309,21 @@ export const FACTORS: Record<string, Record<string, number>> = {
     'cal/s': 4.184,
   },
   'Pressure': {
-    Pa: 1, kPa: 1000, MPa: 1e6, bar: 1e5, atm: 101325, mmHg: 133.322387415, psi: 6896.551724137931,
+    Pa: 1,
+    kPa: 1000,
+    MPa: 1e6,
+    bar: 1e5,
+    atm: 101325,
+    mmHg: 133.322387415,
+    psi: 6896.551724137931,
   },
   'Angle': {
-    '°': 1, 'rad': 57.29577951308232, '′': 1 / 60, '″': 1 / 3600, 'grad': 0.9, 'turn': 360,
-  },
-  // 以下三族是本轮补上的：legacy 的 calcforce / calcheat / calcthickness 三页
-  // 就是因此前不支持而被从归并批里撤出来的（并过去等于空头承诺）。
-  'Force': {
-    MN: 1e6,
-    kN: 1000,
-    N: 1,
-    dyn: 1e-5,
-    kgf: 9.80665,
-    lbf: 4.4482216152605,
-    ozf: 0.2780138509,
+    '°': 1,
+    'rad': 57.29577951308232,
+    '′': 1 / 60,
+    '″': 1 / 3600,
+    'grad': 0.9,
+    'turn': 360,
   },
   'Energy': {
     MJ: 1e6,
@@ -121,6 +335,15 @@ export const FACTORS: Record<string, Record<string, number>> = {
     kWh: 3.6e6,
     BTU: 1055.05585262,
     eV: 1.602176634e-19,
+  },
+  'Force': {
+    MN: 1e6,
+    kN: 1000,
+    N: 1,
+    dyn: 1e-5,
+    kgf: 9.80665,
+    lbf: 4.4482216152605,
+    ozf: 0.2780138509,
   },
   'Density': {
     'kg/m³': 1,
@@ -137,34 +360,41 @@ export function unitsOf(category: Category): string[] {
   return category === 'Temperature' ? [...TEMP_UNITS] : Object.keys(FACTORS[category]);
 }
 
-export function toCelsius(v: number, u: string): number {
-  if (u === 'Fahrenheit') {
-    return ((v - 32) * 5) / 9;
+export function toCelsius(value: number, unit: TemperatureUnit): number {
+  if (unit === 'Fahrenheit') {
+    return ((value - 32) * 5) / 9;
   }
-  return u === 'Kelvin' ? v - 273.15 : v;
+  if (unit === 'Kelvin') {
+    return value - 273.15;
+  }
+  return value;
 }
 
-export function fromCelsius(c: number, u: string): number {
-  if (u === 'Fahrenheit') {
-    return (c * 9) / 5 + 32;
+export function fromCelsius(value: number, unit: TemperatureUnit): number {
+  if (unit === 'Fahrenheit') {
+    return (value * 9) / 5 + 32;
   }
-  return u === 'Kelvin' ? c + 273.15 : c;
+  if (unit === 'Kelvin') {
+    return value + 273.15;
+  }
+  return value;
 }
 
-/** 温度走仿射分支，其余族走"折基准再乘出"。 */
 export function convertRow(category: Category, value: number, fromUnit: string): Record<string, number> {
-  const out: Record<string, number> = {};
+  if (!Number.isFinite(value)) {
+    return {};
+  }
   if (category === 'Temperature') {
-    const c = toCelsius(value, fromUnit);
-    for (const u of TEMP_UNITS) {
-      out[u] = fromCelsius(c, u);
+    if (!TEMP_UNITS.includes(fromUnit as TemperatureUnit)) {
+      throw new RangeError(['Unsupported Temperature unit:', fromUnit].join(' '));
     }
-    return out;
+    const celsius = toCelsius(value, fromUnit as TemperatureUnit);
+    return Object.fromEntries(TEMP_UNITS.map(unit => [unit, fromCelsius(celsius, unit)]));
   }
   const factors = FACTORS[category];
-  const base = value * factors[fromUnit];
-  for (const u of Object.keys(factors)) {
-    out[u] = base / factors[u];
+  if (!Object.prototype.hasOwnProperty.call(factors, fromUnit)) {
+    throw new RangeError(['Unsupported', category, 'unit:', fromUnit].join(' '));
   }
-  return out;
+  const referenceValue = value * factors[fromUnit];
+  return Object.fromEntries(Object.entries(factors).map(([unit, factor]) => [unit, referenceValue / factor]));
 }

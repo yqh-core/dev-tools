@@ -13,19 +13,38 @@ const props = withDefaults(
     placeholder?: string
     size?: 'small' | 'medium' | 'large'
     searchable?: boolean
-  } & CLabelProps >(),
+    id?: string
+    ariaLabel?: string
+    searchPlaceholder?: string
+    noResultsText?: string
+  } & CLabelProps>(),
   {
     options: () => [],
     value: undefined,
     placeholder: undefined,
     size: 'medium',
     searchable: false,
+    id: undefined,
+    ariaLabel: undefined,
+    searchPlaceholder: 'Search...',
+    noResultsText: 'No results found',
   },
 );
 
 const emits = defineEmits(['update:value']);
 
-const { options: rawOptions, placeholder, size: sizeName, searchable } = toRefs(props);
+const cLabelProps = computed(() => {
+  const labelProps = props as unknown as CLabelProps;
+  return {
+    label: labelProps.label,
+    labelFor: labelProps.labelFor,
+    labelPosition: labelProps.labelPosition,
+    labelWidth: labelProps.labelWidth,
+    labelAlign: labelProps.labelAlign,
+  };
+});
+
+const { options: rawOptions, placeholder, size: sizeName, searchable, id, ariaLabel, searchPlaceholder, noResultsText } = toRefs(props);
 
 const options = computed(() => {
   return rawOptions.value.map((option: string | CSelectOption<T>) => {
@@ -65,18 +84,15 @@ onClickOutside(elementRef, close);
 whenever(keys.escape, close);
 
 watch(
-  value,
-  (newValue) => {
-    const option = options.value.find((option: CSelectOption<T>) => option.value === newValue);
-    if (option) {
-      selectedOption.value = option;
-    }
+  [value, options],
+  ([newValue, newOptions]) => {
+    selectedOption.value = newOptions.find((option: CSelectOption<T>) => option.value === newValue);
   },
 );
 
 const { searchResult: filteredOptions } = useFuzzySearch<CSelectOption<T>>({
   search: searchQuery,
-  data: options.value,
+  data: options,
   options: {
     keys: ['label'],
     shouldSort: false,
@@ -138,12 +154,14 @@ function onSearchInput() {
 </script>
 
 <template>
-  <c-label v-bind="props">
+  <c-label v-bind="cLabelProps">
     <div ref="elementRef" relative class="c-select" w-full>
       <div
+        :id="id"
         flex flex-nowrap cursor-pointer items-center
         :class="{ 'is-open': isOpen, 'important:border-primary': isOpen }"
         class="c-select-input"
+        :aria-label="ariaLabel"
         tabindex="0"
         hover:important:border-primary
         @click="toggleOpen"
@@ -151,7 +169,7 @@ function onSearchInput() {
       >
         <div flex-1 truncate>
           <slot name="displayed-value">
-            <input v-if="searchable && isOpen" ref="searchInputRef" v-model="searchQuery" type="text" placeholder="Search..." class="search-input" w-full color-current lh-normal @input="onSearchInput">
+            <input v-if="searchable && isOpen" ref="searchInputRef" v-model="searchQuery" type="text" :placeholder="searchPlaceholder" class="search-input" w-full color-current lh-normal @input="onSearchInput">
             <span v-else-if="selectedOption" lh-normal>
               {{ selectedOption.label }}
             </span>
@@ -169,7 +187,7 @@ function onSearchInput() {
           <template v-if="!filteredOptions.length">
             <slot name="empty">
               <div px-4 py-1 opacity-70>
-                No results found
+                {{ noResultsText }}
               </div>
             </slot>
           </template>

@@ -104,7 +104,7 @@ jobs:
       - name: Install Chromium for targeted E2E
         run: pnpm exec playwright install chromium
 
-      - name: E2E — JSON Workspace privacy, JSON Diff, percentage, numeronym, ETA, IPv6 ULA, text statistics, HTTP Headers, Slugify, Basic Auth and Safe Links
+      - name: E2E — JSON Workspace privacy, JSON Diff, percentage, numeronym, ETA, IPv6 ULA, text statistics, HTTP Headers, Slugify, Unit Converter, Basic Auth and Safe Links
         run: >-
           pnpm exec playwright test
           src/tools/json-workspace/json-workspace.e2e.spec.ts
@@ -123,6 +123,7 @@ jobs:
           src/tools/htpasswd-generator/htpasswd-generator.e2e.spec.ts
           src/tools/regex-tester/regex-tester.e2e.spec.ts
           src/tools/safelink-decoder/safelink-decoder.e2e.spec.ts
+          src/tools/unit-converter/unit-converter.e2e.spec.ts
           src/pages/home-task-discovery.e2e.spec.ts
           src/pages/homepage-visual-baseline.e2e.spec.ts
           src/components/CollapsibleToolMenu.e2e.spec.ts
@@ -228,6 +229,15 @@ jobs:
           if-no-files-found: warn
           retention-days: 3
 
+
+      - name: Upload Unit Converter responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-converter-responsive-${{ github.sha }}
+          path: test-results/**/unit-converter-*.png
+          if-no-files-found: warn
+          retention-days: 3
 
       # The independent API Studio product site is a separate build output.
       # This validates /, /app/, and task guides without changing DigDevBox Main's dist/.
