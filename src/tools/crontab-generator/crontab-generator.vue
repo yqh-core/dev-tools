@@ -11,6 +11,15 @@ const timeZone = ref(browserTimeZone);
 const now = ref(new Date());
 const copied = ref(false);
 const copyFailed = ref(false);
+const verbose = ref(true);
+const use24HourTimeFormat = ref(true);
+const fieldDraft = reactive<Record<string, string>>({
+  minute: '*/5',
+  hour: '*',
+  dayOfMonth: '*',
+  month: '*',
+  dayOfWeek: '*',
+});
 let clockTimer: ReturnType<typeof setInterval> | undefined;
 let copyTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -35,13 +44,34 @@ const fieldRows = computed(() => [
   { key: 'dayOfWeek', label: t('tools.crontab-generator.fieldDayOfWeek'), range: t('tools.crontab-generator.rangeDayOfWeek') },
 ].map((field, index) => ({ ...field, value: expressionFields.value[index] || '—' })));
 
+watch(cron, (value) => {
+  const result = parseCronExpression(value);
+  if (!result.valid || !result.fields || !result.normalizedExpression) return;
+  const fields = result.normalizedExpression.split(/\\s+/);
+  fieldDraft.minute = fields[0];
+  fieldDraft.hour = fields[1];
+  fieldDraft.dayOfMonth = fields[2];
+  fieldDraft.month = fields[3];
+  fieldDraft.dayOfWeek = fields[4];
+}, { immediate: true });
+
+function applyFieldDraft() {
+  cron.value = [
+    fieldDraft.minute,
+    fieldDraft.hour,
+    fieldDraft.dayOfMonth,
+    fieldDraft.month,
+    fieldDraft.dayOfWeek,
+  ].map(value => value.trim()).join(' ');
+}
+
 const description = computed(() => {
   if (!parsed.value.valid) return '';
   try {
     return cronstrue.toString(cron.value, {
-      verbose: true,
+      verbose: verbose.value,
       dayOfWeekStartIndexZero: true,
-      use24HourTimeFormat: true,
+      use24HourTimeFormat: use24HourTimeFormat.value,
       throwExceptionOnParseError: true,
       locale: locale.value === 'zh' ? 'zh_CN' : 'en',
     });
@@ -196,6 +226,38 @@ async function copyExpression() {
       </n-alert>
     </section>
 
+    <n-collapse class="cron-tool__field-editor-collapse">
+      <n-collapse-item :title="t('tools.crontab-generator.fieldEditorTitle')" name="field-editor">
+        <p class="cron-tool__note">{{ t('tools.crontab-generator.fieldEditorDescription') }}</p>
+        <div v-if="parsed.fields" class="cron-tool__field-editor">
+          <div v-for="field in fieldRows" :key="field.key" class="cron-tool__field-input">
+            <label :for="'cron-field-' + field.key">{{ field.label }}</label>
+            <n-input
+              v-model:value="fieldDraft[field.key]"
+              :input-props="{ id: 'cron-field-' + field.key, 'aria-label': field.label }"
+              :data-test-id="'cron-field-' + field.key"
+              size="small"
+              spellcheck="false"
+              autocomplete="off"
+            />
+            <small>{{ field.range }}</small>
+          </div>
+        </div>
+        <p v-else class="cron-tool__note">
+          {{ parsed.macro === '@reboot' ? t('tools.crontab-generator.eventBasedNoFields') : t('tools.crontab-generator.fieldEditorInvalidNote') }}
+        </p>
+        <n-button
+          v-if="parsed.fields"
+          type="primary"
+          size="small"
+          data-test-id="cron-apply-fields"
+          @click="applyFieldDraft"
+        >
+          {{ t('tools.crontab-generator.applyFields') }}
+        </n-button>
+      </n-collapse-item>
+    </n-collapse>
+
     <section v-if="parsed.valid && parsed.fields" class="cron-tool__panel" data-test-id="cron-valid-result">
       <div class="cron-tool__section-heading">
         <div>
@@ -291,6 +353,20 @@ async function copyExpression() {
         {{ t('tools.crontab-generator.dialectNote') }}
       </p>
     </section>
+
+    <n-collapse class="cron-tool__advanced-collapse">
+      <n-collapse-item :title="t('tools.crontab-generator.advancedOptionsTitle')" name="display-options">
+        <p class="cron-tool__note">{{ t('tools.crontab-generator.advancedOptionsDescription') }}</p>
+        <div class="cron-tool__advanced-options">
+          <n-switch v-model:value="verbose" data-test-id="cron-verbose-switch">
+            {{ t('tools.crontab-generator.verboseDescription') }}
+          </n-switch>
+          <n-switch v-model:value="use24HourTimeFormat" data-test-id="cron-24-hour-switch">
+            {{ t('tools.crontab-generator.use24HourTime') }}
+          </n-switch>
+        </div>
+      </n-collapse-item>
+    </n-collapse>
   </section>
 </template>
 
@@ -431,6 +507,32 @@ async function copyExpression() {
   font-weight: 650;
 }
 
+.cron-tool__field-editor {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.cron-tool__field-input {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cron-tool__field-input label,
+.cron-tool__field-input small {
+  color: var(--n-text-color-2);
+  font-size: 0.78rem;
+}
+
+.cron-tool__advanced-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 8px 0;
+}
+
 .cron-tool__timezone {
   width: min(280px, 42%);
   min-width: 180px;
@@ -542,7 +644,8 @@ async function copyExpression() {
     min-width: 0;
   }
 
-  .cron-tool__fields {
+  .cron-tool__fields,
+  .cron-tool__field-editor {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 

@@ -48,6 +48,13 @@ test('Cron Generator validates Unix syntax and previews the next five runs', asy
   await page.getByTestId('cron-preset-weekdays').click();
   await expect(expression).toHaveValue('0 9 * * 1-5');
   await expect(page.getByTestId('cron-meaning')).toContainText(/Monday|weekday/i);
+  await page.getByText('Edit by field', { exact: true }).click();
+  await page.getByTestId('cron-field-minute').locator('input').fill('30');
+  await page.getByTestId('cron-field-hour').locator('input').fill('8');
+  await page.getByTestId('cron-apply-fields').click();
+  await expect(expression).toHaveValue('30 8 * * 1-5');
+  await expect(page.getByTestId('cron-meaning')).toContainText(/08:30/);
+  await page.getByText('Edit by field', { exact: true }).click();
   await page.getByTestId('cron-preset-weekly').click();
   await expect(expression).toHaveValue('0 9 * * 1');
   await page.getByTestId('cron-preset-weekdays').click();

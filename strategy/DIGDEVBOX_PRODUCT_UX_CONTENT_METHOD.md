@@ -660,7 +660,7 @@ Collection Run History is a secondary workflow but an important post-task action
 - Crontab.guru keeps the core interaction focused: one expression editor, immediate plain-language feedback and a low-friction copy action. Its compactness is worth preserving.
 - Crontab.io expands the task flow with common presets, the next five run times, IANA time-zone selection, a field reference, examples and FAQs. Adopt the useful task sequence, not its broad directory/SEO sprawl or unverified claims.
 - VibeFather is a useful visual benchmark for strong hierarchy, curated discovery, visible live output, restrained accent use and clear detail sections. It is a template marketplace, not a cron-tool functional competitor; transfer its presentation discipline, not its dark skin or marketplace structure.
-- The tool keeps DigDevBox's existing design language and uses a focused workbench: expression first, compact presets, immediate validity/meaning, five field cards, next-five schedule list, searchable IANA time zone and concise syntax notes. Mobile layout collapses to two-column field cards and stacked controls.
+- The tool keeps DigDevBox's existing design language and uses a focused workbench: expression first, compact presets, a collapsed field editor that round-trips back to the expression, immediate validity/meaning, five field cards, next-five schedule list, searchable IANA time zone and concise syntax notes. Advanced display switches stay collapsed below the main task. Mobile layout collapses to two-column field cards and stacked controls.
 
 ### Candidate implementation behavior
 
@@ -676,7 +676,7 @@ Research references: [Crontab.guru](https://crontab.guru/), [Crontab.io](https:/
 ### Acceptance evidence required
 
 - Deterministic unit tests for five-field parsing, lists/ranges/steps, month/day names, supported macros and @reboot behavior, field bounds, six-field rejection, Sunday 0/7, DOM/DOW OR semantics, next-five UTC output, DST spring-forward/fall-back, and impossible calendar dates.
-- Desktop/mobile Playwright task flow: presets → inspect meaning → change IANA zone → verify five upcoming rows → month/day aliases → @reboot event mode → invalid six-field expression → recovery. Check keyboard focus, 320/360/390/1440 px overflow, and confirm neither Relay nor expression-bearing requests occur.
+- Desktop/mobile Playwright task flow: presets → inspect meaning → edit minute/hour fields and round-trip the expression → change IANA zone → verify five upcoming rows → month/day aliases → @reboot event mode → invalid six-field expression → recovery. Check keyboard focus, 320/360/390/1440 px overflow, and confirm neither Relay nor expression-bearing requests occur.
 - Production route smoke checks HTTP 200, canonical URL, H1/title, indexable state, five-field grammar, next-five preview copy and an accurate meta description. EN/ZH browser journeys verify the actual interactive panel and translated natural-language summary.
 - cRonstrue is used only for natural-language descriptions; its upstream documentation states that it does not calculate the next occurrence. A maintained alternative, cron-parser, documents IANA time-zone and DST-aware iterator APIs. It was evaluated but not added as a runtime dependency for this deliberately narrow five-field implementation; if additional dialects or scheduler-specific guarantees are required, replace the custom bounded evaluator with cron-parser rather than extending it ad hoc. Until then, keep deterministic DST fixtures and the eight-year search bound.
 
