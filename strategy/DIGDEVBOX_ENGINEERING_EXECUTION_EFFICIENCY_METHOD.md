@@ -1,8 +1,39 @@
 # DigDevBox engineering execution efficiency method
 
-**Version:** 1.9 · **Effective:** 2026-12-02
+**Version:** 2.0 · **Effective:** 2026-12-02
 
 The objective is completed product outcomes, not commit count, workflow count or visible activity. Preserve meaningful quality gates while removing redundant starts, stale runs, repeated polling and fragmented work.
+
+
+## 0. 2026-12-02 controlled parallel Verify result
+
+PR [#392](https://github.com/yqh-core/dev-tools/pull/392) merged at Main `9e323f58036c6d139a433bee4097262533f15ef3` from exact tested head `47ba84980a17e272e4c24d6bd31554fb58af0928`.
+
+Exact gates: CI #46792914845 SUCCESS; Verify #46792914871 SUCCESS (Main + API Studio lanes + fail-closed aggregate); both Pages Previews SUCCESS. Main kept 23 E2E spec entries and 11 diagnostic artifact groups. API Studio retained its independent build/E2E/artifacts. Stable `ci` / `build`, classifier, exact-tree reuse, PR cancellation and Production gates were preserved. A job-level detector condition now skips PR/failed Verify events, retaining successful Main push and manual dispatch.
+
+### Measured sample (not a percentile)
+
+| Measurement | Serial PR #388 | Parallel PR #392 |
+|---|---:|---:|
+| CI / classifier | 168s CI | 7s classifier + 166s CI |
+| Verify jobs | 679s serial | 5s classifier + 380s Main + 123s API Studio + 5s aggregate |
+| Combined runner time | 847s | 686s |
+| Required CI/Verify path | ~725s | 396s |
+| Observed queue wait | ~0s | 0s |
+
+Observed reduction: 161 runner-seconds (~19%) and 329s critical path (~45%). Cloudflare Previews completed at 02:18:07Z; that provider readiness interval is not runner time. One sample per topology only; no p50/p95 or universal claim. Continue gathering comparable future samples without busy polling.
+
+Main merge-SHA exact-tree reuse worked: heavy CI/Main/API lanes skipped after classifier/reuse and the required aggregate passed. This removes duplicate work without removing the exact PR-head test run.
+
+### Updated decision
+
+- CI retains lint / Relay / Worker bundle / unit / typecheck. Verify owns Cloudflare-compatible Main build + Main E2E; API Studio build/E2E remains independent.
+- Keep fail-closed required `build`, stable contexts, and every artifact/test. Unexpected lane skips fail.
+- Keep job-level Production detector filtering and downstream in-script release checks.
+- Keep `cancel-in-progress` for stale PR heads; no `queue: max` on cancellable validation.
+- Freeze code/docs/tests before final validation. PR #392's initial head was cancelled when a later handoff commit changed its SHA; the frozen final head completed once.
+- Measure queue time, runner compute, artifact transfer and deployment readiness separately.
+
 
 ## 1. Evidence from the 2026-12-01 audit
 

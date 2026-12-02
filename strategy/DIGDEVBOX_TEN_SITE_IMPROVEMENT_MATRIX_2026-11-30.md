@@ -1,13 +1,28 @@
-# CURRENT TEN-PRODUCT EXECUTION MATRIX — 2026-12-01 (Main 2853fadc; PR #388 active)
+# CURRENT TEN-PRODUCT EXECUTION MATRIX — 2026-12-02 (Main 9e323f5; PR #392 merged)
 
-- The portfolio is **ten product experiences**: nine core sites plus independent API Studio. This is a product count, not a claim that every site is already redesigned.
-- Main: 2853fadc4793f49cdac4f3ff2c3cdffceb45ddad. API Studio PR #385 is merged and Production-accepted; smoke #46672857734 passed 6/6.
-- Only active product-code WIP: Unit Converter PR #388, head 6637416924af2f61c8fdd20f87cd6605a88e0022. CI #46681835241 SUCCESS; Verify #46681835943 was in progress at last inspection; CoderKit Preview reported successful.
-- API Studio is the independent flagship at apistudio.digdevbox.com; Body / Headers / Tests response inspection is shipped. Main API Debugger remains the fast single-request tool.
-- Main homepage keeps API / JSON / JWT / Conversion / Network groups and full /tools catalogue. Audit existing destinations before adding one curated Featured tools surface. No duplicate Popular grids, fake counters or unverified social proof.
-- Next CI initiative is Issue #386 after #388 acceptance; workflow changes must be isolated from product PRs and benchmarked.
-- Product tiers: Main active core; API Studio flagship; DigImg owner-gated on Windows Runner audit A–D; StreamPlay/IP Locator selective; Forge Notes editorial; Fangdai MAINTAIN ONLY; ImageForge/Draw and DigTTSReader HOLD; Geek Typing FROZEN.
-- Preserve each site's own typography, palette, audience and layout. Share research and quality standards, not one visual skin. GSC/GA4/AdSense low-sample analytics remain monitor-only.
+**Portfolio:** nine core sites plus independent API Studio = ten product experiences. This does not mean all ten have been redesigned.
+
+| Product | Verified Main / active work | Tier / next action |
+|---|---|---|
+| Main CoderKit / DigDevBox | Main `9e323f5`; five tested homepage groups and /tools. Unit Converter Production route/browser acceptance passed. | Active core. Next #393 HTTP Status Checker redirect trace / edge timing after #303. No duplicate Popular grid. |
+| API Studio | Independent Production site; PR #385 accepted; Body / Headers / Tests shipped. | Flagship. Finish integrated environment → Collection Runner → FAIL / NOT SENT → manual recovery journey (#303). |
+| DigImg | Main `2cb0721d`; #38 open; #40/#41/#42 drafts. | Tier A but owner-gated by Windows Runner security A–D. No runner dispatch/rebase or assumed-trusted ZIP work. |
+| StreamPlay | Main `012676b4`; HLS/DASH PR #1 open. | Selective; fix reproduced playback, manifest, CORS, recovery or mobile-consent friction only. |
+| IP Locator | Main `a6b9974e`; no open PR observed. | Selective; lookup source clarity, error recovery, IPv4/IPv6 and responsive controls. |
+| Forge Notes | Main `69a4b7f2`; #36/#37 four commits behind; #31 open. | Editorial support; reconcile homepage promise/dates/reading time on one updated branch, verify standalone + embed. |
+| Fangdai / Mortgage Calc | Repo id not verified. | MAINTAIN ONLY; preserve financial assumptions/date/rate conventions. |
+| ImageForge / Draw | ImageForge Main `a3b9cc18`; #16 diagnostics; Draw repo id not verified. | HOLD; cache / service-worker / `/index.js` reliability diagnosis only. |
+| DigTTSReader | Main `27dfabd6`; #23/#1 open. | HOLD until branch, token, privacy and architecture reconciliation. |
+| Geek Typing | Main `a307018a`; no open PR observed. | FROZEN; no cosmetic/feature expansion. |
+
+## Portfolio improvement method
+
+- Keep each product's own palette, typography, audience and information density. Share research and quality standards, not a common visual skin.
+- Prioritize first-fold homepage clarity, then tool input/action/output hierarchy, empty/error/success states, precise terminology, realistic examples and concise tutorials.
+- Benchmark two or three task-specific competitors per important tool; translate workflow patterns, never copy the brand/UI skin.
+- Changes must map to user task, reproduced friction, competitor pattern or technical risk. Screenshots alone do not prove behavior.
+- Preserve every investment/owner boundary. Low-sample GSC/GA4/AdSense is monitor-only; technical crawl is a release gate.
+
 
 ---
 

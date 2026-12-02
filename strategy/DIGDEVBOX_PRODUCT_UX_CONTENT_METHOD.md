@@ -1,9 +1,36 @@
 # DigDevBox product UX and content method
 
-**Version:** 1.19 · **Updated:** 2026-12-01  
+**Version:** 1.20 · **Updated:** 2026-12-02  
 **Applies to:** the ten DigDevBox product/site experiences, including the independent API Studio product.
 
 This is the shared working method for improving product quality, homepage presentation, tool layouts, settings, tutorials and editorial content. It is a method standard, **not a shared visual template**. Each product keeps its own audience, brand, typography, color language, density and interaction model.
+
+
+
+## 2026-12-02 task-based competitor translation
+
+### Main HTTP Status Checker
+
+Competitors reviewed:
+- QuickStatus.dev: https://quickstatus.dev/tools/http-status-checker/ and https://quickstatus.dev/tools/redirect-checker/
+- failover.io: https://failover.io/tools/http-status-checker
+
+Transfer the useful diagnostic structure: a visible redirect path, status for each response received, per-hop elapsed time, final URL and clear measurement vantage. Do not copy competitors' 10-hop or bulk URL limits. Our function allows at most three followed redirects, revalidates every target with the existing SSRF guard, sends no browser cookies, omits Set-Cookie and returns at most 60 headers.
+
+Use **Edge check time** honestly. Measure target revalidation plus fetch-to-response-headers; do not claim browser page-load, client TTFB or independently measured DNS/TLS phases. Distinguish a valid upstream 4xx/5xx response from lookup/transport failure. HEAD is first; GET fallback occurs only if HEAD fetch throws, not when a valid 405 is received. Keep single-URL/user-triggered scope. See Issue #393.
+
+### API Studio: complete task over feature-count parity
+
+Official sources checked 2026-12-02:
+- Postman response viewer: https://learning.postman.com/docs/use/send-requests/response-data/responses/
+- Postman collection workflow: https://learning.postman.com/docs/tests-and-scripts/running-collections/building-workflows/
+- Postman Collection Runner: https://learning.postman.com/docs/tests-and-scripts/running-collections/intro-to-collection-runs/configure-collection-run/
+- Bruno changelog: https://www.usebruno.com/changelog
+- Hoppscotch releases: https://github.com/hoppscotch/hoppscotch/releases
+
+Postman documents Body / Headers / status / Tests, result counts/filters and rerunning tests against the same response without sending again. API Studio already has this inspector and local-only panel switching; do not duplicate. Bruno v4.4.0 emphasizes OpenAPI sync that preserves values and contextual actions; API Studio's preview + explicit conflict choice is the right local-first translation, not destructive sync or a hosted vault. Hoppscotch 2026.11.1 is a stability patch, reinforcing reliability over breadth.
+
+Issue #303 tracks the joined user journey: create/select environment, save nested requests using its base URL, run in order, inspect FAIL / NOT SENT, repair and deliberately rerun. Existing subflows are shipped separately; the missing evidence is the integrated path. Do not call it a reproduced bug until the task fixture shows one.
 
 
 ## Latest security/release lesson — 2026-12-01 Preview-only CSP observation
