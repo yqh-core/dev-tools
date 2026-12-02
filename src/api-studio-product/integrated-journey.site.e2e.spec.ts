@@ -83,11 +83,11 @@ async function revealCollectionRunHistory(page: Page) {
         ancestor.scrollTop = 0;
         scrollables.push(ancestor);
         scrollers.push({
-          tag: ancestor.tagName.toLowerCase()
-          className: typeof ancestor.className === 'string' ? ancestor.className : ''
-          overflowY: style.overflowY
+          tag: ancestor.tagName.toLowerCase(),
+          className: typeof ancestor.className === 'string' ? ancestor.className : '',
+          overflowY: style.overflowY,
           before,
-          after: ancestor.scrollTop
+          after: ancestor.scrollTop,
           maxScrollTop,
         });
       }
@@ -99,12 +99,12 @@ async function revealCollectionRunHistory(page: Page) {
       const before = root.scrollTop;
       root.scrollTop = 0;
       scrollers.push({
-        tag: root.tagName.toLowerCase()
-        className: 'document.scrollingElement'
-        overflowY: window.getComputedStyle(root).overflowY
+        tag: root.tagName.toLowerCase(),
+        className: 'document.scrollingElement',
+        overflowY: window.getComputedStyle(root).overflowY,
         before,
-        after: root.scrollTop
-        maxScrollTop: root.scrollHeight - root.clientHeight
+        after: root.scrollTop,
+        maxScrollTop: root.scrollHeight - root.clientHeight,
       });
     }
 
