@@ -148,10 +148,10 @@ test('Both classifier jobs run the ownership and aggregate-gate tests', () => {
 });
 
 test('Post-deploy detector allocates a runner only for successful Main push Verify or manual dispatch', () => {
-  const detectorJob = postDeploySmoke.match(/^  detect-site-changes:\\n([\\s\\S]*?)(?=^  production-smoke:)/m)?.[1] ?? '';
+  const detectorJob = postDeploySmoke.split('\n  detect-site-changes:\n')[1]?.split('\n  production-smoke:\n')[0] ?? '';
   assert.ok(detectorJob, 'Production detector job must exist');
-  assert.match(detectorJob, /^    if: \\${\\{ github\\.event_name == 'workflow_dispatch' \\|\\| \\(github\\.event_name == 'workflow_run' && github\\.event\\.workflow_run\\.event == 'push' && github\\.event\\.workflow_run\\.head_branch == 'main' && github\\.event\\.workflow_run\\.conclusion == 'success'\\) \\}\\}$/m);
-  assert.match(postDeploySmoke, /^  production-smoke:\\n    needs: detect-site-changes/m);
+  assert.ok(detectorJob.includes("    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success') }}\n"), 'Only manual dispatch or successful Main push Verify may allocate the detector runner');
+  assert.ok(postDeploySmoke.includes('\n  production-smoke:\n    needs: detect-site-changes\n'), 'Production smoke must remain downstream of detector classification');
 });
 
 test('Post-deploy SEO smoke description stays synchronized with the JSON Workspace feature copy', () => {
