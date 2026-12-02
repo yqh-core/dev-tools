@@ -1,6 +1,6 @@
 # DigDevBox engineering execution efficiency method
 
-**Version:** 2.5 · **Effective:** 2026-12-02
+**Version:** 2.6 · **Effective:** 2026-12-02
 
 The objective is completed product outcomes, not commit count, workflow count or visible activity. Preserve meaningful quality gates while removing redundant starts, stale runs, repeated polling and fragmented work.
 
@@ -433,3 +433,14 @@ Two successive test-only scroll strategies (measured ancestor `scrollTop` and na
 - Keep CI lane parallelism unchanged; this defect was information architecture, not evidence of runner queue saturation.
 
 This section supersedes §17's recommendation to scroll every qualifying ancestor to its maximum. §17 remains historical evidence of the failed experiment, not the current default.
+
+
+## 2026-12-02 follow-up — remove a proven non-product Preview trigger
+
+PR #406 migrated 59 third-party action references across nine workflows to the audited Node 24-compatible releases. Exact-head CI and Verify passed, but its CSP Preview job waited 36 × 10 seconds against the fixed `csp-observe.coderkit.pages.dev` alias and failed because the alias did not expose the expected application build marker. The PR changed workflow orchestration, not the CSP page/build inputs. The workflow had listed its own YAML file in its `pull_request.paths`, so a workflow-only maintenance change allocated an inapplicable Preview wait.
+
+Correction: keep the Preview trigger for `public/_headers`, the CSP browser spec, package/lockfile, Playwright config and CSP build/injection scripts; remove the workflow's own YAML from its trigger paths. Add a Node contract test asserting both positive build-input triggers and the absence of the self-trigger. This does not remove the CSP browser/security test when its actual inputs change, and does not weaken the main CSP production gate.
+
+Operational rule: do not rerun a stale fixed-alias Preview merely because its wait loop timed out. First establish whether the PR changed the build inputs that the alias is intended to represent. If not, correct trigger ownership; if yes, diagnose Pages deployment readiness separately from app correctness. Do not add long waits or repeated polling to hide a mismatched preview source.
+
+This is a targeted reduction of one demonstrated false-positive Preview dispatch, not a general claim that all workflow-only PRs should skip all integration checks. Keep the fast static workflow guard in CI/Verify and preserve exact-head required checks.

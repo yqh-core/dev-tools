@@ -1,11 +1,13 @@
 name: csp-report-only-preview
 
+# Preview checks are tied to application/CSP build inputs. Changes to this workflow's
+# own orchestration are covered by the static workflow contract in CI; they must not
+# wait on an unrelated, fixed branch Preview whose build marker cannot change.
 on:
   pull_request:
     paths:
       - 'public/_headers'
       - 'src/csp-report-only.e2e.spec.ts'
-      - '.github/workflows/csp-report-only-preview.yml'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'playwright.config.ts'
