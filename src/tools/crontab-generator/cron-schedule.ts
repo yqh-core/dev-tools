@@ -265,7 +265,7 @@ export function getNextCronRuns(
   timeZone: string,
   after: Date = new Date(),
   limit = 5,
-  maxDays = 366 * 8,
+  maxDays = 366 * 40,
 ): Date[] {
   const parsed = parseCronExpression(expression);
   if (!parsed.valid || !parsed.fields || limit < 1) {

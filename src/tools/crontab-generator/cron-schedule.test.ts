@@ -110,6 +110,18 @@ describe('getNextCronRuns', () => {
     ]);
   });
 
+  it('returns five leap-day occurrences across the extended preview horizon', () => {
+    const after = new Date('2026-03-01T00:00:00.000Z');
+    const runs = getNextCronRuns('0 0 29 2 *', 'UTC', after, 5);
+    expect(runs.map(run => run.toISOString())).toEqual([
+      '2028-02-29T00:00:00.000Z',
+      '2032-02-29T00:00:00.000Z',
+      '2036-02-29T00:00:00.000Z',
+      '2040-02-29T00:00:00.000Z',
+      '2044-02-29T00:00:00.000Z',
+    ]);
+  });
+
   it('returns no future occurrence for an impossible calendar date within the search horizon', () => {
     const after = new Date('2026-01-01T00:00:00.000Z');
     expect(getNextCronRuns('0 0 31 2 *', 'UTC', after, 5)).toEqual([]);
