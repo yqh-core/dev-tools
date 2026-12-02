@@ -1,8 +1,17 @@
 # DigDevBox engineering execution efficiency method
 
-**Version:** 2.1 · **Effective:** 2026-12-02
+**Version:** 2.2 · **Effective:** 2026-12-02
 
 The objective is completed product outcomes, not commit count, workflow count or visible activity. Preserve meaningful quality gates while removing redundant starts, stale runs, repeated polling and fragmented work.
+
+## Current execution rule — one complete candidate, one validation set
+
+- Keep feature-branch work in one branch while implementation, tests, copy, guides and method notes are assembled. Current CI / Verify workflows trigger push only on main, plus pull_request and manual dispatch; feature-branch commits do not start the Main push workflows. Open one PR only after the candidate is coherent and frozen.
+- The PR triggers one exact-head CI / Verify set and the applicable product Preview. Do not open multiple PRs for code, tests and docs of the same feature. Avoid micro-commits during a running validation; if a real failure requires correction, batch the demonstrated fix and closely related tests into one new candidate.
+- Do not remove browser, accessibility, privacy or security coverage to reduce elapsed time. Docs-only classification can avoid heavy validation only when the classifier proves it safe; it is not a reason to split feature docs away from implementation.
+- Inspect a terminal result once at a meaningful milestone. A running state is not a reason for ten-second polling. Distinguish runner queue wait, runner compute, artifact transfer and provider deployment readiness.
+- On a failed job, fetch that job's logs once and classify the failure by step/rule before acting. If the candidate SHA has changed, do not rerun failed jobs from the superseded SHA; let the new PR head receive its one fresh exact-head set. If the SHA is unchanged and the failure is transient, rerun only the failed job rather than the whole workflow. Never treat a successful sub-job or stale Verify run as a successful current-head aggregate.
+- For multi-file edits, prefer one Git tree + one commit + one ref update so the PR receives one synchronize event, rather than separate file commits that can fragment validation. If atomic tree updates are unavailable, minimize the number of branch updates and freeze them before opening the PR.
 
 ## 0A. 2026-12-02 candidate fragmentation and runner occupancy audit
 
@@ -23,7 +32,10 @@ On Main merge SHA `3c174535`, the post-deploy job started at 03:27:47Z; Cloudfla
 
 The avoidable cost is keeping a GitHub Actions runner allocated while Cloudflare builds and polling every ten seconds. The event-driven #386 design should free that runner and detect readiness sooner, not claim to accelerate Cloudflare.
 
-## 0C. Event-driven release join contract — Issue #386
+## 0C. Historical event-driven release sketch — Issue #386 (superseded by #400)
+
+Issue #386 is closed. Do not implement from this historical sketch. Active implementation contract is #400, whose mandatory phase 0 proves that a real Cloudflare App 85455 / exact Pages check / main / payload-SHA completion reaches a no-side-effect probe. GitHub event recursion suppression makes that real delivery proof mandatory. Keep the existing safe poller unless the probe succeeds; do not trigger deploy or Production smoke from phase 0.
+
 
 - Use both `check_run.completed` for external Cloudflare App ID 85455 / exact name `Cloudflare Pages: coderkit` / Main branch / exact SHA / success, and `workflow_run.completed` for exact successful Main `verify.yml` on that SHA.
 - Cloudflare and Verify may complete in either order. Only the signal that arrives later by provider completion timestamp may launch Production smoke; the earlier event queries the other side and exits without launching if the partner gate is not complete.
@@ -42,6 +54,19 @@ The avoidable cost is keeping a GitHub Actions runner allocated while Cloudflare
 
 
 
+
+## 0F. PR #401 first lint cycle — 2026-12-02
+
+- First candidate CI #46818819126 completed with one failed job: `ci` / `Lint`. The other quality jobs were skipped by `fail-fast` job sequencing, not individually failed. The log showed 38 lint errors, predominantly `prefer-template`, import order, blank lines and `unicorn/prefer-includes`, in the four new/changed product files.
+- Correct the source rules; do not relax lint configuration, skip files, split tests into a second PR or weaken quality gates. Read the failed job log once; do not keep querying the queued/in-progress Verify lane from the superseded SHA.
+- Because the feature branch was updated, the old CI/Verify result is not the decision for the current head. Wait for one fresh exact-head validation set and inspect only the terminal result. No passing result is claimed until then.
+
+## 0E. Post-deploy event proof and product WIP discipline — 2026-12-02
+
+- Complete the current product-code WIP before starting a second shared-code/configuration PR. Research and docs may be included in the same branch when they support that feature; do not start a competing shared-code change.
+- PR #396 is merged test-only. #397 is the active API Studio product candidate. #400 is the next infrastructure work only after #397 is accepted; its phase 0 is instrumentation-only and has no release side effects.
+- The goal of #400 is to release an Actions runner while Cloudflare builds, remove repeated API polling and detect readiness promptly after both gates pass. It does not shorten Cloudflare's actual build time. A failed event-delivery proof means retain the bounded safe poller and investigate a documented alternative signal.
+- Feature-branch pushes currently do not run Main CI / Verify because push triggers are scoped to main. Use this to accumulate the complete candidate safely; do not open the PR until code, tests and docs are ready for one validation set.
 
 ## 0. 2026-12-02 controlled parallel Verify result
 

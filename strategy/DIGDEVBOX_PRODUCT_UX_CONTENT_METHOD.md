@@ -1,17 +1,19 @@
 # DigDevBox product UX and content method
 
-**Version:** 1.21 · **Updated:** 2026-12-02  
+**Version:** 1.22 · **Updated:** 2026-12-02  
 **Applies to:** the ten DigDevBox product/site experiences, including the independent API Studio product.
 
 This is the shared working method for improving product quality, homepage presentation, tool layouts, settings, tutorials and editorial content. It is a method standard, **not a shared visual template**. Each product keeps its own audience, brand, typography, color language, density and interaction model.
 
 ## 2026-12-02 second-pass product translation
 
-### API Studio — prove the whole task, then local run history
+### API Studio — integrated task acceptance and local run history
 
-- Current product already provides environments/scope variables, nested collections, scripts/assertions, ordered collection Runner, PASS/FAIL/NOT SENT, readiness counts and Setup badges at collection/folder/request level, error-origin diagnosis, explicit result filters and report redaction. The pre-run readiness counts are already visible; do not add a duplicate warning strip beside Run.
-- PR #396 adds an integrated automated user journey only. It does not add runtime/product UI. Acceptance proves environment setup → nested order → Runner → sent upstream failure + local NOT SENT → repair → deliberate rerun, report redaction and mobile/desktop layout.
-- The next real product gap is collection-run history: the current page holds one `runSummary` / `runOutput` in component memory; reload or a later run replaces it. Issue #397 defines local, bounded, metadata-only history. Reuse the principles in `request-history.ts`, not its single-request schema. No raw URLs, query values, headers, bodies, response payloads, scripts, environment values or raw errors in v1. Reopening is read-only; rerun is a separate explicit action.
+- Shipped product capabilities include environments/scope variables, nested collections, scripts/assertions, ordered Collection Runner, PASS/FAIL/NOT SENT, readiness counts and Setup badges, error-origin diagnosis, explicit result filters, report redaction, the response inspector and non-mutating OpenAPI refresh. Do not add duplicate controls or recreate delivered functionality.
+- PR #396 is merged at Main 79715b7. Its independent-product E2E proves environment setup → nested ordered Collection → explicit Runner → upstream assertion failure and local NOT SENT → repair → deliberate rerun, report redaction and desktop/mobile layout. This is test coverage, not new runtime UI.
+- Issue #397 is the current product implementation candidate. The separate versioned browser-local store retains up to 25 runs / 30 days, up to 100 request summaries per run and a 512 KiB serialized envelope. Store only labels, timestamps/duration/counts, method, status, outcome and allow-listed diagnostic origin. Never persist URLs, query values, headers, request/response bodies or headers, scripts, data-row values, environment values or raw error text.
+- Read-only reopen/filter/download does not mutate saved requests and must not call Relay. A new execution always requires a separate explicit Run. Provide clear-one/clear-all, malformed/future/duplicate/expired record handling, schema migration, storage-unavailable/quota feedback and safe report export. Storage failures must never hide the current live result. No cloud sync, accounts, team sharing, scheduled runs or encrypted-vault claims.
+- The current candidate includes unit cases plus desktop/mobile task E2E for persistence, reload, read-only filtering, deletion, zero Relay side effects and quota failure. Its exact-head CI / Verify has not yet been run.
 
 ### Main Crontab Generator — correct the promise, grammar and schedule preview
 

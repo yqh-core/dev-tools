@@ -1,55 +1,54 @@
-# CURRENT EXECUTION BOARD — 2026-12-02 (Main 3c174535; PR #395 shipped; PR #396 active)
+# CURRENT EXECUTION BOARD — 2026-12-02 (Main 79715b7; API Studio #397 active)
 
-**Current Main HEAD:** `3c174535da82f781e5f3f0f8858bdf6d92f2d581`.
+**Current Main HEAD:** 79715b7137d0db94542c02b79fc22424602ce4ec.
 
 ## Confirmed releases
 
-- PR #395 merged: HTTP Status Checker redirect trace / Edge check time shipped; preserve SSRF, redirect, method and response-header privacy guards.
-- Merge SHA Main CI #46802652313, Verify #46802652304, Cloudflare Pages deployment and Production smoke #46802694877 succeeded. The route-specific Production browser contract for redirect-trace EN/ZH details remains a follow-up; do not infer it from homepage smoke.
-- API Studio PR #385 Production-accepted at `2853fadc`; Body / Headers / Tests inspector and accessible response navigation shipped.
+- Main PR #395 shipped the bounded HTTP Status Checker redirect trace / Edge check time; Main merge-SHA CI, Verify, Pages deployment and Production smoke passed. Keep the separate route-specific redirect-trace EN/ZH production contract visible.
+- API Studio PR #385 remains Production-accepted at 2853fadc; response-inspector functionality is shipped.
+- PR #396 merged at 79715b7137d0db94542c02b79fc22424602ce4ec. Exact-head CI #46812355950 and Verify #46812355961 passed. The integrated environment → nested Collection → Runner → failure/NOT SENT → recovery journey runs on the actual independent /app/ surface. It is test-only: no product runtime or production configuration changes.
 
-## Current active WIP — PR #396
+## Current active WIP — API Studio Issue #397
 
-- Exact head `63d7907b33855e0736efeec022760a484651e7b6`; CI #46805736198 SUCCESS; Verify #46805736139 still IN_PROGRESS at last recorded check.
-- API Studio validation lane SUCCESS; Main validation was provisioning Noto CJK fonts, before Chromium + Main E2E.
-- Test-only integrated journey: Environment → nested ordered collection → PASS/FAIL/NOT SENT → read-only diagnose/reopen → fix → deliberate rerun → redacted report, desktop/mobile.
-- No product runtime changes; do not merge until exact-head aggregate succeeds.
+- Branch: feat/api-studio-local-collection-run-history, based on Main 79715b7.
+- Product changes: standalone versioned local store, run-history panel in ApiStudio.page.vue, allow-list sanitizer/parser/serializer, unit tests and extension of the integrated desktop/mobile Playwright journey.
+- Retention: 25 runs / 30 days; at most 100 request summaries per run; 512 KiB serialized envelope. Metadata only: labels, method, outcome, status, elapsed time and safe diagnostic category. No URLs, query values, headers, request/response bodies, scripts, data-row values, environment values or raw errors.
+- Historical report is read-only. Opening/filtering/exporting/deleting history has no Relay call; only explicit Run starts new requests. Clear-one/clear-all and storage-quota recovery are in scope.
+- PR [#401](https://github.com/yqh-core/dev-tools/pull/401) is open. Last code-only commit before this doc sync: `741e8ff7110cd0b7d3a8d6ead39a84cb1e6161bf`; the docs commit advances the live head. Initial CI #46818819126 failed at Lint (38 style errors across four new/changed files); the findings have been corrected in the candidate. No passing rerun is yet confirmed. Initial Verify #46818819129 was still in progress on the superseded head at last observation; it is not current-head evidence.
+- No local tests are claimed. Read the current exact SHA from PR #401 and inspect one fresh terminal CI / Verify / applicable Preview set after this batch.
 
-## CI decision and next changes
+## CI / execution decisions
 
-- Preserve parallel Main/API Studio lanes; one 847s serial vs 686s parallel sample; ~725s vs 396s critical path; observed queue wait 0s. Do not call it a percentile.
-- Latest 100-run sample: 30 PR heads, 12 cancelled at least once; branch fragmentation, not general queue saturation, is the measured issue.
-- One coherent batch and frozen candidate head. No micro-commit CI churn or busy-polling.
-- Next infrastructure batch #386: event-driven Pages check + Main Verify join; exact Cloudflare app/check/name/branch/SHA, current-Main ancestry, no-cache build marker, deterministic last-arrival ordering and duplicate idempotency. Goal is to release a runner during Cloudflare deploy and stop 10-second API polling; not to reduce provider build time.
-- Separate Playwright 1.32.3 → current stable upgrade and pre-provisioned image experiment. Do not cache browser binaries by default; official Playwright CI guidance says restore is often comparable to download and Linux system dependencies cannot be cached.
+- Existing CI and Verify workflows listen to push on main and pull_request (plus manual dispatch); feature-branch commits do not trigger Main push validation. Keep this structure: batch code, tests, help copy and method notes before opening one PR.
+- One candidate SHA → one CI / Verify / required Preview set. Preserve independent Main/API Studio validation lanes, exact-head checks, fail-closed required aggregation, Main production gates and PR stale-head cancellation. Do not repeatedly poll, create micro-commits during heavy validation or raise workers/concurrency without evidence.
+- One-off comparison: serial 847 vs parallel 686 runner-seconds; critical path ~725s vs 396s; 0s observed queue wait in each sample. The recent 100-run snapshot points to candidate fragmentation, not proven general runner queue saturation.
+- Old Issue #386 is CLOSED. Current post-deploy orchestration task is #400. Phase 0 must prove that an actual Cloudflare App 85455 Cloudflare Pages: coderkit check_run.completed on main reaches a no-side-effect probe using event payload head_sha. Keep the poller until proof; do not change Production behavior in phase 0.
 
-## Product order
+## Ordered product work
 
-1. PR #396 final exact-head validation and merge.
-2. CI event-driven release gate #386.
-3. API Studio local Collection Run History #397 (separate schema, bounded metadata allow-list, read-only reopen, explicit rerun, no sensitive payloads).
-4. Crontab Generator quality slice #398 (syntax dialect, examples, IANA timezone/DST next-five preview, copy, concise EN/ZH guidance, unit/E2E).
-5. Forge Notes #36/#37 one fresh branch; #31 stays draft/noindex.
-6. Continue selective portfolio fixes within the per-site gates.
+1. Finish #397 candidate acceptance and Production verification.
+2. #400 phase-0 provider event proof; only then decide whether to replace polling with an exact-SHA, idempotent event join.
+3. Main Crontab Generator #398 syntax / timezone / DST / next-five preview vertical slice.
+4. Forge Notes #36/#37 one fresh content branch; #31 stays draft/noindex.
+5. Continue selective portfolio work within the site investment matrix.
 
-## Portfolio snapshot
+## Portfolio gates
 
-- DigImg: #38 open, #40/#41/#42 drafts; Windows Runner security A–D owner gate.
-- StreamPlay: #1 HLS/DASH open; selective.
-- IP Locator: selective; preserve lookup privacy.
-- Forge Notes: #31 draft/noindex; #36/#37 stale and require consolidated rebase.
-- Fangdai: `mortgage-calc`, MAINTAIN ONLY; #2 CSP/CORS/a11y; resolve CNAME-vs-README domain discrepancy before header edits.
-- ImageForge/Draw: HOLD; reliability only; Draw repo identity unverified.
-- DigTTSReader: HOLD; privacy/token/architecture gate.
+- Main CoderKit: active; keep five task groups, API Studio flagship, API Debugger quick path and full /tools.
+- API Studio: flagship; local-first, explicit Run and redaction. No fake counters or encrypted-vault claims.
+- DigImg: owner-gated by Windows Runner security A–D.
+- StreamPlay / IP Locator: selective, fix reproduced problems only.
+- Forge Notes: editorial; #31 draft/noindex, #36/#37 consolidated.
+- Fangdai / Mortgage Calc: MAINTAIN ONLY; resolve domain discrepancy before production header edits; preserve formulas.
+- ImageForge / Draw and DigTTSReader: HOLD.
 - Geek Typing: FROZEN.
+- GSC / GA4 / AdSense low-sample data: monitor-only; technical Production crawl is still a release gate.
 
-## Automation
+## Automation evidence
 
-- API Studio Product Execution task ID `6b07931a698c8191a5a948c912d627ba`; historical last run `34aa1ebb-ace0-8327-8207-1fa04e665fa2` completed Dec 1.
-- Weekday Product UX QA task ID `6b07931b2678819186ee54e818945c69`; historical last run `60f06897-6cdc-832c-b16b-448ad7e1673f` completed Dec 1.
-- Neither result is a Dec 2 ten-site audit; keep run IDs distinct from automation IDs.
-
-
+- API Studio Product Execution 6b07931a698c8191a5a948c912d627ba: enabled daily, America/Chicago; last completed run 34aa1ebb-ace0-8327-8207-1fa04e665fa2 was a historical #385 review.
+- Weekday Product UX QA 6b07931b2678819186ee54e818945c69: enabled weekdays, America/Chicago; last completed run 60f06897-6cdc-832c-b16b-448ad7e1673f was Unit Converter-only.
+- Both run IDs matched their surfaced results. No schedule or enabled-state changes. Weekly SEO task existence/state remains UNKNOWN.
 ---
 
 # CURRENT EXECUTION BOARD — 2026-12-02 (Main 9e323f5; PR #392 merged)
