@@ -1,3 +1,15 @@
+# CURRENT CONTINUATION — 2026-12-02 (Main 0b348f8; API Studio PR #409 exact-head failures)
+
+Main HEAD: `0b348f855efd40b5ed4ddbaf06663835cdbc08ca`. PR #408 is merged; artifact-layout correction retained strict crawl assertions. Current single product-code WIP is [API Studio PR #409](https://github.com/yqh-core/dev-tools/pull/409), exact head `fc41a773a7f355014cff49b21939ef750e7adf52`.
+
+- Exact-head CI #46946858135 FAILED at lint (150 errors / 901 warnings).
+- Exact-head Verify #46946858133 FAILED: missing `readinessCounts`, CollectionNode type incompatibilities and undefined `req`; API Studio E2E 12 passed / 30 failed with timeouts / Target closed.
+- QA log: [2026-12-02-ux-qa.md](ops/engineering-sessions/2026-12-02-ux-qa.md). PR #409 has the detailed QA comment. Production acceptance UNKNOWN; no real credentials, Relay, account, Cloudflare or Windows Runner changes.
+- Next: fix lint and TypeScript first, then isolate the earliest causal browser failure; consolidate one correction head and one exact CI/Verify/Preview set. Do not merge on stale or failed checks.
+- Weekday UX QA automation last_run `093bb19b-b5d8-8332-b2f7-e6c5401c8459` is IN_PROGRESS; latest_result `60f06897-6cdc-832c-b16b-448ad7e1673f` belongs to the prior Dec 1 Unit Converter-only run, not this execution.
+
+---
+
 ## 2026-12-02 full portfolio and CI reconciliation (latest verified)
 
 ### Completed, exact-head verified
