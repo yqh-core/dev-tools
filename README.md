@@ -116,7 +116,7 @@
 
 - [Git Commands Cheat Sheet — Common Commands & Undo](https://digdevbox.com/git-memo) - Quick reference for Git configuration, init/clone, commits, amend, reset and branch rename commands, with copyable examples. Replace placeholders before running; hard reset can discard work.
 - [Random port generator](https://digdevbox.com/random-port-generator) - Generate random port numbers outside of the range of "known" ports (0-1023).
-- [Crontab Generator — Plain-English Cron](https://digdevbox.com/crontab-generator) - Build cron expressions with a plain-English preview: every 5 minutes, weekdays and @reboot. Validate crontab and GitHub Actions schedules in your browser.
+- [Crontab Generator — Unix Cron Schedule](https://digdevbox.com/crontab-generator) - Validate five-field Unix cron expressions, understand their meaning and preview upcoming runs in an IANA time zone.
 - [JSON Formatter — Format, Validate & Diff](https://digdevbox.com/json-prettify) - Format and validate JSON online — pretty-print at your indent size, sort keys and spot syntax errors instantly, right in your browser.
 - [JSON Workspace — JSONPath, Tree & Schema](https://digdevbox.com/json-workspace) - Format and validate JSON, search an interactive tree, copy JSONPath and node values, query with JSONPath, infer JSON Schema, and convert to YAML or CSV in your browser.
 - [REST API Tester — cURL, Tests & Collections](https://digdevbox.com/api-debugger) - Send REST API requests, import cURL, inspect status, headers and JSON, add assertions, and run saved collections. Requests pass through a temporary relay.

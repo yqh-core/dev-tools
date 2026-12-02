@@ -6,6 +6,8 @@ The objective is completed product outcomes, not commit count, workflow count or
 
 ## Current execution rule — one complete candidate, one validation set
 
+**Additional regression lesson (2026-12-02):** workflow ownership tests must express the real contract, not ban useful recovery paths. CI may contain exactly one Main build only when the trigger is explicitly `workflow_dispatch`; automatic PR/push Main builds and browser acceptance remain Verify-owned. Keep a positive assertion for manual recovery and a negative assertion for automatic CI builds. Static-test failures should be fixed at the source; never remove the guard or weaken a required lane.
+
 - Keep feature-branch work in one branch while implementation, tests, copy, guides and method notes are assembled. Current CI / Verify workflows trigger push only on main, plus pull_request and manual dispatch; feature-branch commits do not start the Main push workflows. Open one PR only after the candidate is coherent and frozen.
 - The PR triggers one exact-head CI / Verify set and the applicable product Preview. Do not open multiple PRs for code, tests and docs of the same feature. Avoid micro-commits during a running validation; if a real failure requires correction, batch the demonstrated fix and closely related tests into one new candidate.
 - Do not remove browser, accessibility, privacy or security coverage to reduce elapsed time. Docs-only classification can avoid heavy validation only when the classifier proves it safe; it is not a reason to split feature docs away from implementation.
@@ -446,3 +448,27 @@ Operational rule: do not rerun a stale fixed-alias Preview merely because its wa
 A second same-PR finding: the GSC redirect audit also listed its own workflow YAML as a path trigger, so the Node-action migration launched a live redirect crawl even though neither its script nor URL fixture changed. Remove that self-path from both PR and audit-branch push filters, and add a static contract asserting that only the audit implementation and fixture trigger it. This avoids a second unrelated external check while preserving the real crawl when its inputs change.
 
 These are targeted reductions of two demonstrated false-positive dispatches, not a general claim that all workflow-only PRs should skip all integration checks. Keep the fast static workflow guard in CI/Verify and preserve exact-head required checks.
+
+## 2026-12-02 route-smoke files are control-plane inputs, not deployable assets
+
+- The Crontab Generator route source and locale/guide content remain deployable site inputs. The two new Production smoke files are not site assets: add them to `NON_DEPLOYABLE_FILES` so a smoke-script-only edit cannot accidentally trigger Cloudflare Pages deployment.
+- Add the same two paths to `PRODUCTION_SMOKE_CONTROL_FILES`. A smoke-contract-only edit should run the relevant Production route check against the current site without waiting for a new deployment; a source/locale change still waits for the exact Main deployment before the smoke.
+- Unit tests in `site-file-classifier.test.mjs` and `detect-post-deploy-release.test.mjs` enforce both sides of this boundary. This keeps release assurance while avoiding a false deploy from test harness changes.
+
+
+## 2026-12-02 action inventory maintenance
+
+Adding the Crontab responsive-screenshot artifact introduced one additional `actions/upload-artifact` reference. The exact workflow-action inventory is intentionally strict: whenever a workflow adds or removes an action reference, update the expected count and keep the Node-runtime compatibility check in the same feature batch. Do not weaken the inventory assertion.
+
+
+- Test-only sources are explicitly non-deployable: `*.test.ts` and `*.e2e.spec.ts` files run their CI/Verify lanes but do not trigger Cloudflare Pages deployment. Keep the product source/locale/guide deployable. This prevents a test-only fix from causing a full site release.
+
+
+## 2026-12-02 Verify lane scope
+
+The independent API Studio build and browser suite are now gated by changed paths. API Studio product files, its own E2E/build scripts, the API Debugger integration, shared UI/runtime surfaces and package/build configuration require that lane. Main-only tool implementations, tool guides, root locales and release-control scripts do not. Unknown or incomplete path lists fail closed and run API Studio. Main validation remains mandatory for Main product changes. This avoids paying for a second independent product build on every ordinary tool PR without weakening shared-code coverage.
+
+
+## Single build owner
+
+CI owns lint, unit tests, type checking and Relay/workflow checks. Verify owns the Main production build and runs browser E2E against that same `dist` output. Do not build Main once in CI and again in Verify for the same change set. Exact-tree reuse remains safe because the PR's Verify build was already green; workflow-dispatch and classifier-failure paths still fail closed and run the Verify lane.

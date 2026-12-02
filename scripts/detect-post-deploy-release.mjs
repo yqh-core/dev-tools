@@ -8,6 +8,8 @@ const PRODUCTION_SMOKE_CONTROL_FILES = new Set([
   'scripts/lib/site-file-classifier.mjs',
   'scripts/lib/deployment-identity.mjs',
   'scripts/lib/deployment-polling.mjs',
+  'scripts/lib/crontab-generator-production-smoke.mjs',
+  'scripts/smoke-crontab-generator-production.mjs',
 ]);
 
 export function classifyProductionSmokeChanges({ files, complete = true }) {

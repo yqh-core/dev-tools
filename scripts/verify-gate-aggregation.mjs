@@ -8,19 +8,21 @@ export function evaluateVerifyGate({
   reuseMainChecks,
   mainValidationResult,
   apiStudioValidationResult,
+  apiStudioValidationRequired,
 }) {
-  const safeNoOp = classifierResult === 'success'
-    && (docsOnly === 'true' || reuseMainChecks === 'true');
-
-  if (safeNoOp) {
-    return { ok: true, skipped: true, reason: 'docs-only or exact-tree Main check reuse' };
+  const docsOnlyNoOp = classifierResult === 'success' && docsOnly === 'true';
+  if (docsOnlyNoOp) {
+    return { ok: true, skipped: true, reason: 'docs-only change set' };
   }
 
+  const mainChecksReused = classifierResult === 'success' && reuseMainChecks === 'true';
+  const mainRequired = !mainChecksReused;
+  const apiStudioRequired = apiStudioValidationRequired !== 'false';
   const failedLanes = [];
-  if (mainValidationResult !== 'success') {
+  if (mainRequired && mainValidationResult !== 'success') {
     failedLanes.push(`Main validation: ${mainValidationResult || 'missing'}`);
   }
-  if (apiStudioValidationResult !== 'success') {
+  if (apiStudioRequired && apiStudioValidationResult !== 'success') {
     failedLanes.push(`API Studio validation: ${apiStudioValidationResult || 'missing'}`);
   }
 
@@ -28,7 +30,14 @@ export function evaluateVerifyGate({
     return { ok: false, skipped: false, reason: failedLanes.join('; ') };
   }
 
-  return { ok: true, skipped: false, reason: 'Main and API Studio validation succeeded' };
+  return {
+    ok: true,
+    skipped: false,
+    reason: [
+      mainChecksReused ? 'Main checks reused for an exact-tree merge' : 'Main validation succeeded',
+      apiStudioRequired ? 'API Studio validation succeeded' : 'API Studio validation not required for this change set',
+    ].join('; '),
+  };
 }
 
 function main() {
@@ -38,6 +47,7 @@ function main() {
     reuseMainChecks: process.env.REUSE_MAIN_CHECKS,
     mainValidationResult: process.env.MAIN_VALIDATION_RESULT,
     apiStudioValidationResult: process.env.API_STUDIO_VALIDATION_RESULT,
+    apiStudioValidationRequired: process.env.API_STUDIO_VALIDATION_REQUIRED,
   });
 
   if (result.ok) {

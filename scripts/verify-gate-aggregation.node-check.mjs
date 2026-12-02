@@ -9,19 +9,34 @@ test('docs-only PR safely accepts skipped product lanes', () => {
     reuseMainChecks: 'false',
     mainValidationResult: 'skipped',
     apiStudioValidationResult: 'skipped',
-  }), { ok: true, skipped: true, reason: 'docs-only or exact-tree Main check reuse' });
+  }), { ok: true, skipped: true, reason: 'docs-only change set' });
 });
 
-test('exact-tree Main check reuse safely accepts skipped product lanes', () => {
+test('exact-tree Main check reuse skips Main but still requires the API Studio lane when relevant', () => {
+  const result = evaluateVerifyGate({
+    classifierResult: 'success',
+    docsOnly: 'false',
+    reuseMainChecks: 'true',
+    mainValidationResult: 'skipped',
+    apiStudioValidationResult: 'success',
+    apiStudioValidationRequired: 'true',
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.skipped, false);
+  assert.match(result.reason, /Main checks reused/);
+});
+
+test('exact-tree Main check reuse permits the API Studio lane to skip for Main-only changes', () => {
   const result = evaluateVerifyGate({
     classifierResult: 'success',
     docsOnly: 'false',
     reuseMainChecks: 'true',
     mainValidationResult: 'skipped',
     apiStudioValidationResult: 'skipped',
+    apiStudioValidationRequired: 'false',
   });
   assert.equal(result.ok, true);
-  assert.equal(result.skipped, true);
+  assert.equal(result.skipped, false);
 });
 
 test('workflow_dispatch with no classifier requires both validation lanes', () => {
@@ -56,6 +71,32 @@ test('failed Main lane fails the required build aggregate', () => {
   });
   assert.equal(result.ok, false);
   assert.match(result.reason, /Main validation: failure/);
+});
+
+test('Main-only changes may skip the independent API Studio validation lane', () => {
+  const result = evaluateVerifyGate({
+    classifierResult: 'success',
+    docsOnly: 'false',
+    reuseMainChecks: 'false',
+    mainValidationResult: 'success',
+    apiStudioValidationResult: 'skipped',
+    apiStudioValidationRequired: 'false',
+  });
+  assert.equal(result.ok, true);
+  assert.match(result.reason, /API Studio validation not required/);
+});
+
+test('unknown API Studio requirement fails closed and still requires the lane', () => {
+  const result = evaluateVerifyGate({
+    classifierResult: 'success',
+    docsOnly: 'false',
+    reuseMainChecks: 'false',
+    mainValidationResult: 'success',
+    apiStudioValidationResult: 'skipped',
+    apiStudioValidationRequired: '',
+  });
+  assert.equal(result.ok, false);
+  assert.match(result.reason, /API Studio validation: skipped/);
 });
 
 test('failed API Studio lane fails the required build aggregate', () => {

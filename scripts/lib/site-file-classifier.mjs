@@ -1,8 +1,9 @@
 /**
- * Shared deployment boundary for Main Production and the nine-site crawl.
+ * Shared deployability classifier for the Main post-deploy gate and nine-site crawl.
  *
- * Unknown files are deployable by default. Only known control-plane material is
- * excluded, so a new generator under scripts/ cannot silently skip deployment.
+ * This does not configure Cloudflare Pages Git preview/build triggers. It decides
+ * whether the post-deploy gate waits for a new deployment. Unknown files are
+ * deployable by default so new site code cannot silently skip release verification.
  */
 const NON_DEPLOYABLE_PREFIXES = [
   '.github/',
@@ -20,6 +21,8 @@ const NON_DEPLOYABLE_FILES = new Set([
   'scripts/build-api-studio.mjs',
   'scripts/api-studio-seo.mjs',
   'src/pages/homepage-visual-baseline.e2e.spec.ts',
+  'src/tools/crontab-generator/cron-schedule.test.ts',
+  'src/tools/crontab-generator/crontab-generator.e2e.spec.ts',
   'scripts/detect-seo-production-crawl.mjs',
   'scripts/detect-seo-production-crawl.test.mjs',
   'scripts/detect-post-deploy-release.mjs',
@@ -35,6 +38,8 @@ const NON_DEPLOYABLE_FILES = new Set([
   'scripts/lib/site-file-classifier.test.mjs',
   'scripts/lib/deployment-polling.mjs',
   'scripts/lib/unit-converter-production-smoke.mjs',
+  'scripts/lib/crontab-generator-production-smoke.mjs',
+  'scripts/smoke-crontab-generator-production.mjs',
   'scripts/smoke-unit-converter-production.mjs',
   'scripts/unit-converter-production-smoke.node-check.mjs',
   'scripts/workflow-validation-ownership.check.mjs',

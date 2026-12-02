@@ -181,6 +181,18 @@ describe('Production smoke scope classification', () => {
     }
   });
 
+  it('runs the Crontab Generator route smoke without deploying when only its smoke contract changes', () => {
+    const result = classifyProductionSmokeChanges({
+      files: [
+        'scripts/lib/crontab-generator-production-smoke.mjs',
+        'scripts/smoke-crontab-generator-production.mjs',
+      ],
+    });
+    expect(result.shouldSmoke).toBe(true);
+    expect(result.waitForDeploy).toBe(false);
+    expect(result.checkHomepageVisual).toBe(false);
+  });
+
   it('runs control-only release checks without a site deployment when unrelated guards change', () => {
     const result = classifyProductionSmokeChanges({
       files: ['scripts/lib/deployment-identity.mjs', 'scripts/lib/deployment-polling.mjs'],

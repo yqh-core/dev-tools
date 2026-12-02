@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { inspectCrontabGeneratorProductionPage } from './lib/crontab-generator-production-smoke.mjs';
 
 const ci = await readFile(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8');
 const verify = await readFile(new URL('../.github/workflows/verify.yml', import.meta.url), 'utf8');
@@ -8,7 +9,10 @@ const localesEn = await readFile(new URL('../locales/en.yml', import.meta.url), 
 const postDeploySmoke = await readFile(new URL('../.github/workflows/post-deploy-seo-smoke.yml', import.meta.url), 'utf8');
 const releaseDetector = await readFile(new URL('./detect-post-deploy-release.mjs', import.meta.url), 'utf8');
 const unitConverterSmoke = await readFile(new URL('./lib/unit-converter-production-smoke.mjs', import.meta.url), 'utf8');
+const crontabSmoke = await readFile(new URL('./smoke-crontab-generator-production.mjs', import.meta.url), 'utf8');
 const aggregate = await readFile(new URL('./verify-gate-aggregation.mjs', import.meta.url), 'utf8');
+const classifier = await readFile(new URL('./classify-docs-only.mjs', import.meta.url), 'utf8');
+const ciWorkflow = await readFile(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8');
 
 const mainSpecs = [
   'src/tools/json-workspace/json-workspace.e2e.spec.ts',
@@ -28,6 +32,7 @@ const mainSpecs = [
   'src/tools/regex-tester/regex-tester.e2e.spec.ts',
   'src/tools/safelink-decoder/safelink-decoder.e2e.spec.ts',
   'src/tools/unit-converter/unit-converter.e2e.spec.ts',
+  'src/tools/crontab-generator/crontab-generator.e2e.spec.ts',
   'src/pages/home-task-discovery.e2e.spec.ts',
   'src/pages/homepage-visual-baseline.e2e.spec.ts',
   'src/components/CollapsibleToolMenu.e2e.spec.ts',
@@ -47,6 +52,7 @@ const mainArtifacts = [
   'eta-calculator-responsive',
   'jwt-parser-responsive',
   'unit-converter-responsive',
+  'crontab-generator-responsive',
 ];
 
 function jobSection(name, nextName) {
@@ -92,6 +98,26 @@ test('Main validation keeps its Cloudflare build and runs all Main browser specs
   }
 });
 
+test('API Studio lane is path-gated and fails closed when the classifier is unavailable', () => {
+  assert.ok(verify.includes('api_studio_validation: ${{ steps.classify.outputs.api_studio_validation }}'));
+  assert.ok(apiStudioValidation.includes("needs.classify-docs-only.result != 'success'"));
+  assert.ok(apiStudioValidation.includes("needs.classify-docs-only.outputs.api_studio_validation == 'true'"));
+  assert.ok(buildGate.includes('API_STUDIO_VALIDATION_REQUIRED: ${{ needs.classify-docs-only.outputs.api_studio_validation }}'));
+  assert.ok(aggregate.includes('apiStudioValidationRequired'));
+  assert.ok(classifier.includes("'api_studio_validation=' + String(apiStudioValidation)"));
+  assert.match(
+    ciWorkflow,
+    /if: \$\{\{\s*github\.event_name == 'workflow_dispatch'\s*\}\}\s*run: pnpm run build/,
+    'CI may keep a Main build only behind the explicit workflow_dispatch recovery trigger',
+  );
+  assert.equal(
+    ciWorkflow.split('run: pnpm run build').length - 1,
+    1,
+    'CI must contain only the one manual-dispatch Main build; Verify owns PR/push builds',
+  );
+  assert.ok(verify.includes('run: pnpm run build'), 'Verify owns the Main production build used by browser E2E');
+});
+
 test('API Studio validates its separate build and browser suite on its own runner', () => {
   const install = apiStudioValidation.indexOf('pnpm install --frozen-lockfile');
   const fonts = apiStudioValidation.indexOf('name: Install Noto CJK fonts for readable multilingual screenshots');
@@ -114,6 +140,7 @@ test('All original Main screenshot and trace artifacts remain in the Main lane',
     assert.ok(!ci.includes(expected), 'Main artifact must not move into CI: ' + artifact);
   }
   assert.ok(mainValidation.includes('name: Upload Unit Converter responsive screenshots'));
+  assert.ok(mainValidation.includes('name: Upload Crontab Generator responsive screenshots'));
   assert.ok(mainValidation.includes('name: 上传产物（便于人工核对）'));
 });
 
@@ -179,4 +206,27 @@ test('Post-deploy Production smoke verifies Unit Converter guide copy and SI/IEC
   assert.ok(postDeploySmoke.includes('name: Verify Unit Converter Production interactions in EN/ZH at 320–1440px'));
   assert.ok(postDeploySmoke.includes('run: pnpm exec playwright test src/tools/unit-converter/unit-converter.e2e.spec.ts --project=chromium --reporter=line'));
   assert.ok(releaseDetector.includes("controlFiles.includes('.github/workflows/post-deploy-seo-smoke.yml')"));
+});
+
+
+test('Post-deploy Production smoke verifies the Crontab Generator route and its five-field promise', () => {
+  assert.ok(postDeploySmoke.includes('name: Verify Crontab Generator production route and five-field Unix contract'));
+  assert.ok(postDeploySmoke.includes('run: node scripts/smoke-crontab-generator-production.mjs'));
+  assert.ok(crontabSmoke.includes("new URL('/crontab-generator/', origin)"));
+  assert.ok(crontabSmoke.includes('inspectCrontabGeneratorProductionPage'));
+  const validHtml = '<!doctype html><html><head><title>Crontab Generator — Unix Cron Schedule</title><meta name="description" content="Validate five-field Unix cron expressions, understand their meaning and preview upcoming runs in an IANA time zone."><link rel="canonical" href="https://www.digdevbox.com/crontab-generator/"></head><body><h1>Crontab Generator</h1><p>Standard five-field Unix cron with next five scheduled times.</p></body></html>';
+  const accepted = inspectCrontabGeneratorProductionPage({
+    status: 200,
+    finalUrl: 'https://www.digdevbox.com/crontab-generator/',
+    body: validHtml,
+    origin: 'https://www.digdevbox.com',
+  });
+  assert.equal(accepted.ok, true);
+  const rejected = inspectCrontabGeneratorProductionPage({
+    status: 200,
+    finalUrl: 'https://www.digdevbox.com/',
+    body: validHtml,
+    origin: 'https://www.digdevbox.com',
+  });
+  assert.equal(rejected.ok, false);
 });

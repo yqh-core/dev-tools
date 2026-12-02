@@ -26,10 +26,14 @@ describe('shared production deployment boundary', () => {
       'scripts/lib/site-file-classifier.mjs',
       'scripts/lib/deployment-polling.mjs',
       'scripts/lib/unit-converter-production-smoke.mjs',
+      'scripts/lib/crontab-generator-production-smoke.mjs',
+      'scripts/smoke-crontab-generator-production.mjs',
       'scripts/smoke-unit-converter-production.mjs',
       'scripts/unit-converter-production-smoke.node-check.mjs',
       'scripts/workflow-validation-ownership.check.mjs',
       'src/pages/homepage-visual-baseline.e2e.spec.ts',
+      'src/tools/crontab-generator/cron-schedule.test.ts',
+      'src/tools/crontab-generator/crontab-generator.e2e.spec.ts',
     ]) {
       expect(isDeployableSiteFile(file), file).toBe(false);
     }

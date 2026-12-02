@@ -1,65 +1,37 @@
-# CURRENT CONTINUATION — 2026-12-02 (API Studio history shipped; Actions migration in final correction)
+# CURRENT EXECUTION BOARD — 2026-12-02 (Main abd8a098; Crontab #398 / PR #407 active)
 
-**Repository:** `yqh-core/dev-tools` · **Main baseline:** `c5f98b149433c27820e3f8521e044a74a39ea86c` · **Active PR:** [#406 — Node 24 Actions migration](https://github.com/yqh-core/dev-tools/pull/406)
+## Confirmed releases
 
-## Verified product state
+- Main `abd8a098c0f7dba67c96359a81ca33f129a68477` includes PR #406 (59 Node 24-compatible Action references across nine workflow files). App Node 22.16.0 and pnpm 9.11.0 remain unchanged.
+- PR #406 exact head `ce0a99a3b19d8144422b28bb31651476919d7113`: CI #46886523324 PASS; Verify #46886523296 PASS.
+- API Studio History product PR #403 and Production acceptance PR #405 are merged. Custom-host smoke #46881675429 passed 8/8 at 1440px desktop and 390px mobile, including nested runs, PASS/FAIL/NOT SENT, deliberate recovery, bounded local history, redaction and zero Relay calls from History-only actions.
 
-- PR #403 (API Studio local Collection Run History) merged as PR #403; PR #405 added the missing live custom-host desktop/mobile acceptance for the history lifecycle and merged at Main `c5f98b1`.
-- Main CI #46881607382 and Verify #46881606818 passed for `c5f98b1`; API Studio Production smoke #46881675429, Post-deploy SEO smoke #46881675326 and SEO production crawl #46881674994 completed successfully for that Main SHA.
-- API Studio history acceptance is now shipped/production-checked; do not reopen it absent a reproduced defect.
+## Active WIP — Crontab Generator #398 / PR #407
 
-## Active engineering maintenance
+- Scope: five-field Unix grammar; lists/ranges/steps/month/day names/Sunday 0/7/macros; explicit @reboot event mode; structured editor/presets; live meaning; next-five IANA timezone and DST/leap-day preview; bilingual guidance; 320/360/390/1440 responsive E2E; Production route contract.
+- Six-field seconds syntax is excluded. Quartz/Spring and AWS EventBridge are separate dialects; GitHub Actions uses UTC and platform-specific rules. Parsing/preview remain in-browser and never schedule or execute a job.
+- Latest observed candidate when this board snapshot was prepared: `c6989687ff98bade89b13d6b03f2c500757e37ce`. Prior candidates found and corrected a stale title lock and an over-escaped CI ownership-test regex. Re-read the live PR head and its own terminal checks before merge; never reuse older SHA results.
 
-- PR #406 updates 59 Action references across the nine audited workflow files to Node 24-compatible action releases; application Node remains `.nvmrc` 22.16.0 and pnpm remains 9.11.0.
-- Exact-head CI #46883089987 and Verify #46883090217 passed on original head `7b2b7ca`.
-- CSP Preview #46883089976 failed after 36 × 10-second waits: fixed alias `csp-observe.coderkit.pages.dev` returned an older app build marker. Logs show the PR changed workflow orchestration, while the CSP workflow self-triggered on its own YAML path. This is a trigger-scope defect, not a product/CSP regression.
-- Current correction removes the workflow's own YAML from the Preview path filter and adds a static Node contract test. Keep real CSP browser/security acceptance when its actual page/header/build inputs change. Revalidate one final frozen PR head; no busy polling or whole-workflow reruns.
+## CI execution decisions
 
-## Efficiency policy
+- Keep CI and Verify independent and required. CI owns lint, Relay/DO checks, worker bundle, unit tests and typecheck; Verify owns automatic Main build/browser validation and the path-gated independent API Studio lane. CI's standalone Main build remains only as an explicit manual `workflow_dispatch` recovery path.
+- The API Studio validation lane is skipped for Main-only changes only when the classifier proves that scope; unknown/shared paths fail closed and require both lanes.
+- One feature batch → one frozen candidate → one exact-head CI/Verify/Preview set. Do not micro-commit during a running set, poll repeatedly, reuse stale SHA results or weaken privacy/accessibility/security gates.
+- Separate runner queue wait, compute, artifact transfer and Cloudflare readiness. Current evidence favors fragmented candidate heads and avoidable trigger fan-out, not a proven systemic queue-saturation problem.
 
-- One coherent implementation + tests + user copy + guide + durable method batch → one frozen PR head → one exact CI/Verify/required Preview set.
-- Run fast local checks during development; reserve hosted browser/build/Preview work for the frozen candidate.
-- Diagnose one failed job from its own log and one relevant trace. Rerun only a transient failed job on the same unchanged SHA; never reuse checks from an older head.
-- Keep independent Main/API Studio lanes, stable required check identities, fail-closed aggregation, privacy/security/accessibility tests and Production acceptance.
-- Measure queue wait, runner compute, artifact transfer and Cloudflare readiness separately. The 12/02 serial/parallel sample showed 847 vs 686 runner-seconds and ~725s vs ~396s critical path, with ~0s observed queue wait in both single samples; this supports batching/trigger-scope improvements, not a claim of systemic runner saturation.
+## Ordered continuation
 
-## Next product slice
+1. Complete PR #407 exact-head validation → merge → verify merge SHA and live Crontab Production route.
+2. After #407 acceptance, implement the proposed API Studio P1 collection/folder authentication inheritance in #303. Parent auth is a newly verified source-level gap; no code WIP is open for it yet.
+3. Continue #400 phase-0 Cloudflare event proof. Retain the safe poller until a real Pages Production event is captured and linked unambiguously to an immutable deployment/Main SHA.
+4. Continue the ten-product matrix by task value and existing investment tiers.
 
-After PR #406 is terminal and merged, proceed with Issue #398 — Crontab Generator. Deliver one complete task-led vertical slice: standard five-field Unix grammar by default, explicit dialect boundary, correct examples, next-five execution preview with IANA timezone/DST handling, precise EN/ZH copy, presets, accessible responsive UI, deterministic unit tests, desktop/mobile E2E and a truthful Production route contract. Do not claim the browser preview executes or guarantees a server schedule.
+## Product and safety boundaries
 
-## Safety boundaries
-
-- Issue #400 remains phase-0 only: prove the actual Cloudflare App 85455 / `Cloudflare Pages: coderkit` `check_run.completed` event with payload `head_sha` using a no-side-effect probe. Retain the current safe poller until delivery is proven; do not change production orchestration from assumption.
-- Do not change Cloudflare settings, DNS, secrets, Workers/Pages bindings, billing, WAF or production Relay configuration in this work.
-- Ten-product visual systems remain distinct; share research, UX, copy, accessibility and release methods rather than imposing one common skin.
-
----
-
-# CURRENT CONTINUATION — 2026-12-02 (API Studio Collection Run History UX correction)
-
-**Main baseline:** `79715b7137d0db94542c02b79fc22424602ce4`  
-**Active PR:** [#403 — Collection Run History](https://github.com/yqh-core/dev-tools/pull/403)  
-**Branch:** `feat/api-studio-local-collection-run-history`  
-**Current source of truth:** resolve the current PR head and checks from live PR metadata; do not reuse older candidate results.
-
-## Latest execution state
-
-- Previous head `ba4b4cbaf17bc49ffdebcabf0b3eada9123bb822`: CI #46837005474 **SUCCESS**; Verify #46837005387 **FAILURE**. Main validation and independent API Studio build succeeded; 40/46 API Studio E2E tests passed. Only the integrated desktop/mobile histories failed because the history disclosure sat below a long Runner report and remained outside the viewport.
-- One relevant Playwright trace was inspected for each viewport from the same artifact. It showed environment setup, nested collection creation, PASS/FAIL/NOT SENT execution, manual recovery, explicit rerun and report redaction had all completed. The summary was appended after the report; native focus alone did not scroll it into view.
-- **Product correction:** move Collection Run History to the top of the editor, above request and Runner output. Render it only after at least one run exists, so first-use stays uncluttered and saved history is immediately discoverable after execution and reload.
-- **Test correction:** assert the actual first-screen history control is visible on desktop/mobile, perform a center hit-test, then use a real bounded click. Remove the speculative focus/scroll-chain helper; do not force-click, weaken privacy or remove E2E coverage.
-- The next consolidated commit includes source, desktop/mobile E2E, handoff, execution board and methodology. Its exact-head CI / Verify / both applicable Pages Preview checks are pending; no merge or Production acceptance is claimed.
-
-## Feature contract retained
-
-Versioned browser-local Collection Run History: at most 25 runs / 30 days, 100 request summaries per run, 512 KiB serialized envelope. Persist allow-listed labels, timestamps, counts, method/status/outcome/timing and safe diagnostic origin only. Never persist URLs/query values, headers, request/response bodies or headers, scripts, data-row values, environment values or raw errors. History open/filter/export/delete is read-only with zero Relay calls; a new execution requires explicit Run. localStorage is not encryption, a secret vault or cloud sync.
-
-## Next delivery order
-
-1. Validate the latest PR #403 exact head once CI / Verify / both applicable Preview checks finish; merge only on terminal success.
-2. Verify the exact merge SHA and API Studio Production task flow.
-3. Execute Issue #404 as a single workflow-only Node 24 Actions migration across nine workflows; preserve project Node 22.16.0, pnpm 9.11.0, check identities, validation graph and production gates.
-4. Continue Main Crontab Generator #398, followed by the portfolio queue, one complete user-facing slice at a time.
+- API Studio History is completed and Production-accepted; do not reopen without a reproduced defect.
+- Keep each product's own art direction; share design/terminology/accessibility/acceptance methods, not a universal skin.
+- Low-sample SEO/GSC/GA4/AdSense stays monitor-only. Technical Production route, privacy and regression gates stay required.
+- Do not alter Cloudflare account settings, DNS, tokens/secrets, Workers/Pages bindings, billing, WAF or production Relay configuration in this slice.
 
 # CURRENT EXECUTION BOARD — 2026-12-02 (Main 79715b7; API Studio #403 final consolidated candidate)
 
