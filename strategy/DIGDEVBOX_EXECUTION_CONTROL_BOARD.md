@@ -2,34 +2,36 @@
 
 ## Confirmed releases
 
-- Main `abd8a098c0f7dba67c96359a81ca33f129a68477` includes merged PR #406 (Node 24 Actions migration and trigger-scope corrections).
-- Exact PR #406 head `ce0a99a3b19d8144422b28bb31651476919d7113`: CI #46886523324 PASS; Verify #46886523296 PASS.
-- Main merge SHA: CI #46888309680 PASS; Verify #46888309626 PASS; API Studio Production smoke #46888394740 PASS. Post-deploy SEO smoke #46888394554 and SEO crawl #46888394747 were running at the last recorded snapshot.
-- API Studio Collection Run History via PRs #403/#405 is shipped. Do not reopen without a reproduced defect.
+- Main `abd8a098c0f7dba67c96359a81ca33f129a68477` includes PR #406 (59 Node 24-compatible Action references across nine workflow files). App Node 22.16.0 and pnpm 9.11.0 remain unchanged.
+- PR #406 exact head `ce0a99a3b19d8144422b28bb31651476919d7113`: CI #46886523324 PASS; Verify #46886523296 PASS.
+- API Studio History product PR #403 and Production acceptance PR #405 are merged. Custom-host smoke #46881675429 passed 8/8 at 1440px desktop and 390px mobile, including nested runs, PASS/FAIL/NOT SENT, deliberate recovery, bounded local history, redaction and zero Relay calls from History-only actions.
 
-## Active product WIP — Crontab Generator #398 / PR #407
+## Active WIP — Crontab Generator #398 / PR #407
 
-- PR #407 is open from `feat/crontab-generator-workbench`.
-- Scope: five-field Unix grammar, month/day names, lists/ranges/steps, common macros, explicit @reboot event mode, structured field editor, presets, live meaning, IANA timezone and next-five preview, DST/leap-day handling, concise EN/ZH guidance and responsive UI.
-- Six-field seconds syntax is intentionally not enabled. GitHub Actions uses UTC/platform-specific scheduling; Quartz/Spring and AWS EventBridge are separate formats.
-- First CI attempt found lint style issues and one expected upload-artifact count mismatch; both are corrected. Latest exact-head CI/Verify and applicable Preview are pending. No pass is claimed yet.
+- Scope: five-field Unix grammar; lists/ranges/steps/month/day names/Sunday 0/7/macros; explicit @reboot event mode; structured editor/presets; live meaning; next-five IANA timezone and DST/leap-day preview; bilingual guidance; 320/360/390/1440 responsive E2E; Production route contract.
+- Six-field seconds syntax is excluded. Quartz/Spring and AWS EventBridge are separate dialects; GitHub Actions uses UTC and platform-specific rules. Parsing/preview remain in-browser and never schedule or execute a job.
+- Latest observed candidate when this board snapshot was prepared: `c6989687ff98bade89b13d6b03f2c500757e37ce`. Prior candidates found and corrected a stale title lock and an over-escaped CI ownership-test regex. Re-read the live PR head and its own terminal checks before merge; never reuse older SHA results.
 
-## CI / execution decisions
+## CI execution decisions
 
-- PR #406 removed CSP Preview and GSC audit self-trigger paths. CI and Verify remain independent parallel quality gates.
-- One complete feature batch → one frozen PR → one exact-head CI/Verify/Preview set. No micro-commit loops or repeated polling.
-- Verify's Main lane remains mandatory for Main product changes; API Studio's independent build/E2E lane is conditional on its own/shared paths. Unknown shared source paths fail closed.
-- Production smoke helper files are control-plane inputs, not deployable site assets for the post-deploy gate; editing them runs the route smoke against current Production without waiting for a new deployment. Site source/locale/guide changes remain deployable and wait for the exact deployment. Cloudflare Pages Git preview/build triggers are separate.
-- Keep security, privacy, accessibility, browser E2E and Production checks. Do not reduce gates to make the board look green.
+- Keep CI and Verify independent and required. CI owns lint, Relay/DO checks, worker bundle, unit tests and typecheck; Verify owns automatic Main build/browser validation and the path-gated independent API Studio lane. CI's standalone Main build remains only as an explicit manual `workflow_dispatch` recovery path.
+- The API Studio validation lane is skipped for Main-only changes only when the classifier proves that scope; unknown/shared paths fail closed and require both lanes.
+- One feature batch → one frozen candidate → one exact-head CI/Verify/Preview set. Do not micro-commit during a running set, poll repeatedly, reuse stale SHA results or weaken privacy/accessibility/security gates.
+- Separate runner queue wait, compute, artifact transfer and Cloudflare readiness. Current evidence favors fragmented candidate heads and avoidable trigger fan-out, not a proven systemic queue-saturation problem.
 
 ## Ordered continuation
 
-1. Validate PR #407's latest exact-head CI, Verify and applicable Pages Preview; fix only demonstrated failures.
-2. Merge after all required checks pass, then confirm merge SHA and Production route smoke.
-3. Resume #400 phase-0 event-delivery proof; retain the safe poller until the real Cloudflare event is observed.
-4. Continue portfolio improvements by user-task value and the ten-product matrix.
+1. Complete PR #407 exact-head validation → merge → verify merge SHA and live Crontab Production route.
+2. After #407 acceptance, implement the proposed API Studio P1 collection/folder authentication inheritance in #303. Parent auth is a newly verified source-level gap; no code WIP is open for it yet.
+3. Continue #400 phase-0 Cloudflare event proof. Retain the safe poller until a real Pages Production event is captured and linked unambiguously to an immutable deployment/Main SHA.
+4. Continue the ten-product matrix by task value and existing investment tiers.
 
+## Product and safety boundaries
 
+- API Studio History is completed and Production-accepted; do not reopen without a reproduced defect.
+- Keep each product's own art direction; share design/terminology/accessibility/acceptance methods, not a universal skin.
+- Low-sample SEO/GSC/GA4/AdSense stays monitor-only. Technical Production route, privacy and regression gates stay required.
+- Do not alter Cloudflare account settings, DNS, tokens/secrets, Workers/Pages bindings, billing, WAF or production Relay configuration in this slice.
 
 # CURRENT EXECUTION BOARD — 2026-12-02 (Main 79715b7; API Studio #403 final consolidated candidate)
 

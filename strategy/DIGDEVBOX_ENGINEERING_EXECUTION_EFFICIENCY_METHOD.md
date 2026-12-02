@@ -6,6 +6,8 @@ The objective is completed product outcomes, not commit count, workflow count or
 
 ## Current execution rule — one complete candidate, one validation set
 
+**Additional regression lesson (2026-12-02):** workflow ownership tests must express the real contract, not ban useful recovery paths. CI may contain exactly one Main build only when the trigger is explicitly `workflow_dispatch`; automatic PR/push Main builds and browser acceptance remain Verify-owned. Keep a positive assertion for manual recovery and a negative assertion for automatic CI builds. Static-test failures should be fixed at the source; never remove the guard or weaken a required lane.
+
 - Keep feature-branch work in one branch while implementation, tests, copy, guides and method notes are assembled. Current CI / Verify workflows trigger push only on main, plus pull_request and manual dispatch; feature-branch commits do not start the Main push workflows. Open one PR only after the candidate is coherent and frozen.
 - The PR triggers one exact-head CI / Verify set and the applicable product Preview. Do not open multiple PRs for code, tests and docs of the same feature. Avoid micro-commits during a running validation; if a real failure requires correction, batch the demonstrated fix and closely related tests into one new candidate.
 - Do not remove browser, accessibility, privacy or security coverage to reduce elapsed time. Docs-only classification can avoid heavy validation only when the classifier proves it safe; it is not a reason to split feature docs away from implementation.

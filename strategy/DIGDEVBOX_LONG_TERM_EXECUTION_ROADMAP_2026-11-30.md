@@ -1,39 +1,32 @@
-## 2026-12-02 — PR #406 merged; Crontab Generator PR #407 active
-
-PR #406 is merged at Main `abd8a098c0f7dba67c96359a81ca33f129a68477`. Its exact head `ce0a99a3b19d8144422b28bb31651476919d7113` passed CI #46886523324 and Verify #46886523296. Main CI #46888309680 and Verify #46888309626 passed for the merge SHA. API Studio Production smoke #46888394740 passed; the SEO smoke/crawl were still running at the last snapshot.
-
-The workflow correction removed two false-positive self-triggers (CSP Preview and GSC redirect audit) while preserving real input-triggered checks. The next product investment is Issue #398, now implemented in PR #407; do not spend the next cycle on more workflow restructuring.
-
-# CURRENT LONG-TERM EXECUTION ORDER — 2026-12-02 (Main abd8a098; Crontab PR #407)
+# CURRENT LONG-TERM EXECUTION ORDER — 2026-12-02 (Main abd8a098; Crontab PR #407 active)
 
 ## North-star
 
-Ship real user-task outcomes, not workflow volume or visible activity. Preserve quality, security and distinct art direction across nine core sites plus independent API Studio. Prioritize useful functions, readable professional guidance, reliable interactions and commercial-grade product presentation. Low-sample growth analytics stays monitor-only.
+Ship real user-task outcomes, not workflow volume or visible activity. Preserve quality, security and distinct art direction across nine core sites plus independent API Studio. Prioritize useful functions, readable professional guidance, reliable interactions and commercial-grade product presentation. Low-sample growth analytics remains monitor-only.
 
 ## Ordered work
 
-1. **Main Crontab Generator #398 / PR #407 — active acceptance.** Deliver one coherent vertical slice: standard five-field Unix cron by default; numeric values and English month/day names; lists/ranges/steps; Sunday 0/7; common @ macros and explicit @reboot event behavior; structured field editor that round-trips to the expression; compact presets; live natural-language explanation; next-five IANA timezone preview with DST and leap-day tests; accurate EN/ZH guide; responsive accessible UI; privacy and Production route gates. Six-field seconds syntax is intentionally excluded. Do not imply GitHub Actions timezone portability.
-2. **CI orchestration #400 — after #398 acceptance.** Phase 0 only: prove the real Cloudflare Pages App 85455 / exact check / Main / payload-SHA completion event reaches a no-side-effect probe. Retain the safe poller until that delivery is proven; do not assume event support.
-3. **Forge Notes.** Reconcile #36/#37 together on fresh Main; #31 remains draft/noindex until separately reviewed and explicitly approved for publication.
-4. **Selective portfolio maintenance.** StreamPlay and IP Locator only for reproduced usability friction; DigImg only after Windows Runner security A–D owner gate; Fangdai critical maintenance only; ImageForge/Draw and DigTTSReader remain HOLD; Geek Typing remains FROZEN.
+1. **Finish Main Crontab Generator #398 / PR #407.** The complete candidate is assembled; its exact-head CI/Verify and relevant Preview must reach terminal success. Then verify the merge SHA, live deployment and Production route contract. Do not claim success from old candidate checks.
+2. **API Studio next P1 — collection/folder authentication inheritance (#303).** Source review found that the existing supported auth union (No Auth, Bearer, Basic, API-key header/query) is attached only to request nodes. Postman and Bruno support collection/folder auth inheritance and child overrides. Add one resolver for nearest parent, request override and explicit No Auth; surface the effective source; use it consistently for readiness, single Send, Collection Runner and redaction. Preserve legacy no-parent-auth behavior, local-first storage and explicit Send/Run. The detailed design and acceptance fixtures are recorded in the latest #303 comment. This code WIP begins only after #407 Production acceptance.
+3. **CI release gate #400.** Phase 0 only: capture a real Cloudflare Pages Production success/failure event and prove an immutable deployment identity/Main SHA join. Retain the safe poller until the payload contract is proven; no assumed GitHub check_run delivery and no Cloudflare account/secret/Worker changes without authorized access.
+4. **Forge Notes.** Reconcile #36/#37 together on fresh Main; #31 remains draft/noindex until reviewed and explicitly approved for publication.
+5. **Selective portfolio maintenance.** StreamPlay/IP Locator only for reproduced friction; DigImg only after Windows Runner security A–D owner gate; Fangdai critical maintenance only; ImageForge/Draw and DigTTSReader remain HOLD; Geek Typing remains FROZEN.
 
-## Current facts
+## Current verified facts
 
 - Main: `abd8a098c0f7dba67c96359a81ca33f129a68477`.
-- PR #406 merged; final exact-head CI/Verify succeeded. The merged change upgrades 59 Action references across nine audited workflow files to Node 24-compatible releases while application Node remains `.nvmrc` 22.16.0 and pnpm remains 9.11.0.
-- API Studio Collection Run History is delivered through PRs #403/#405; no active API Studio product-code WIP is being continued from that feature.
-- Crontab Generator #398 is in PR #407. The first CI run exposed lint and action-inventory issues; both were corrected. The latest exact-head CI/Verify results are pending; no Production deployment is claimed.
-- The Crontab production smoke helper is control-plane-only: smoke-script edits run the route contract against current Production without making the post-deploy gate wait for a new deployment. Product source/locale/guide changes remain deployable and wait for the exact deployment. Cloudflare Pages Git preview/build triggers are separate.
+- PR #406 Node 24 migration is merged; exact-head CI/Verify passed. Project Node 22.16.0 and pnpm 9.11.0 are preserved.
+- API Studio History product PR #403 and Production acceptance PR #405 are merged; custom-host smoke #46881675429 passed 8/8 at desktop 1440px and mobile 390px. It is not an active WIP.
+- PR #407 contains the complete five-field Cron workbench and bilingual/automated acceptance. A stale title lock and then a contradictory CI ownership assertion were found and corrected in successive candidates. The live head must receive its own terminal exact-head CI/Verify/Preview evidence before merge.
+- Main homepage already promotes API Studio as the full workspace flagship and API Debugger as the quick one-request path across five task groups, with three local interactive demos and the full `/tools` catalog. Do not rebuild the homepage or add duplicate Popular grids without a reproduced discovery issue.
 
-## Durable rules
+## Durable execution rules
 
-- One complete candidate (implementation + tests + user copy + guide + method docs), one frozen PR head, one exact CI/Verify/Preview set.
-- Do not poll Actions repeatedly. Separate runner queue, compute, artifacts and Cloudflare readiness.
-- Keep the independent API Studio validation lane path-scoped; Main-only tool changes should not rebuild the separate product, while unknown shared source changes must run both lanes.
-- Fix demonstrated failures; never disable tests, lint or quality gates to make a workflow green.
-- Each site keeps its own visual identity; share methods, not a universal skin.
-- No invented users, traffic, revenue, conversions or human testing.
-
+- One complete product candidate (code + deterministic tests + task-level browser journey + concise copy/guide + method notes), one frozen PR head, one required validation set.
+- Use the actual failing job log once, fix the demonstrated root cause, and batch the correction. Never poll repeatedly or reuse checks from superseded SHAs.
+- Preserve required Main/API Studio lanes, fail-closed classifier, security/privacy/accessibility coverage, Production checks and stable check identities.
+- Keep each product's visual identity. Competitor review must lead to implement/defer/no-go decisions, not feature-count parity.
+- Do not invent user counts, metrics, revenue or usability research. Do not change Cloudflare settings or owner-gated infrastructure from assumptions.
 
 # PREVIOUS LONG-TERM EXECUTION ORDER — 2026-12-02 (Main 9e323f5; PR #392 measured and merged)
 
