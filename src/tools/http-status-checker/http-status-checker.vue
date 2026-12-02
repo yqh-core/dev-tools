@@ -63,8 +63,12 @@ const traceState = computed(() => data.value?.traceState ?? 'complete');
 const totalElapsedMs = computed(() => data.value?.totalElapsedMs ?? null);
 const isIncompleteTrace = computed(() => traceState.value === 'loop' || traceState.value === 'limit');
 const traceNotice = computed(() => {
-  if (traceState.value === 'loop') return t('tools.http-status-checker.redirectLoop');
-  if (traceState.value === 'limit') return t('tools.http-status-checker.redirectLimit');
+  if (traceState.value === 'loop') {
+    return t('tools.http-status-checker.redirectLoop');
+  }
+  if (traceState.value === 'limit') {
+    return t('tools.http-status-checker.redirectLimit');
+  }
   return '';
 });
 const responseUrlLabel = computed(() => isIncompleteTrace.value
@@ -78,9 +82,15 @@ const headers = computed(() => data.value?.headers ?? {});
 const hasResponse = computed(() => status.value !== null);
 
 const statusTone = computed(() => {
-  if (status.value === null) return 'text-current';
-  if (status.value < 300) return 'text-green';
-  if (status.value < 400) return 'text-orange';
+  if (status.value === null) {
+    return 'text-current';
+  }
+  if (status.value < 300) {
+    return 'text-green';
+  }
+  if (status.value < 400) {
+    return 'text-orange';
+  }
   return 'text-red';
 });
 
