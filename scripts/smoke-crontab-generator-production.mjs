@@ -1,6 +1,6 @@
 import { inspectCrontabGeneratorProductionPage } from './lib/crontab-generator-production-smoke.mjs';
 
-const origin = (process.env.SITE_ORIGIN || 'https://www.digdevbox.com').replace(/\\/+$/, '');
+const origin = (process.env.SITE_ORIGIN || 'https://www.digdevbox.com').replace(/\/+$/, '');
 const url = new URL('/crontab-generator/', origin);
 const response = await fetch(url, {
   redirect: 'follow',

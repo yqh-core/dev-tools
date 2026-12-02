@@ -102,7 +102,7 @@ function parseField(
 
   return {
     values: [...values].sort((a, b) => a - b),
-    wildcard: expression === '*',
+    wildcard: expression === '*' || expression === '*/1',
   };
 }
 

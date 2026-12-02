@@ -14,14 +14,25 @@ test('Cron Generator validates Unix syntax and previews the next five runs', asy
     if (request.url().includes('/api/apiproxy')) relayRequests.push(request.url());
   });
 
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: async (value: string) => Reflect.set(window, '__cronClipboard', value) },
+    });
+  });
+
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/crontab-generator/');
   await expect(page.getByTestId('cron-tool')).toBeVisible();
 
-  const expression = page.getByTestId('cron-expression');
+  const expression = page.getByTestId('cron-expression').locator('input');
   await expect(expression).toHaveValue('*/5 * * * *');
   await expect(page.getByTestId('cron-meaning')).toContainText(/5 minutes/i);
   await expect(page.getByTestId('cron-run')).toHaveCount(5);
+
+  await page.getByTestId('cron-copy').click();
+  await expect(page.getByTestId('cron-copy')).toContainText('Copied');
+  expect(await page.evaluate(() => Reflect.get(window, '__cronClipboard'))).toBe('*/5 * * * *');
 
   await page.getByTestId('cron-preset-weekdays').click();
   await expect(expression).toHaveValue('0 9 * * 1-5');

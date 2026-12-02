@@ -593,7 +593,8 @@ tools:
     copyExpression: "Copy expression"
     copied: "Copied"
     copyFailed: "Clipboard access was unavailable. Select and copy the expression manually."
-    invalidExpression: "Enter a valid five-field Unix cron expression."
+    invalidExpression: "Enter a valid five-field Unix cron expression.",
+    invalidField: "The {field} field contains an invalid value. Check its range, list or step."
     noUpcomingRuns: "No matching run was found within the next eight years."
     syntaxTitle: "Unix cron syntax"
     syntaxDescription: "Fields are read from left to right: minute, hour, day of month, month, day of week."

@@ -189,7 +189,7 @@ async function copyExpression() {
       </div>
 
       <n-alert v-if="!parsed.valid" type="error" :show-icon="true" data-test-id="cron-validation-error">
-        {{ parsed.error || t('tools.crontab-generator.invalidExpression') }}
+        {{ parsed.errorField !== undefined ? t('tools.crontab-generator.invalidField', { field: fieldRows[parsed.errorField]?.label }) : t('tools.crontab-generator.invalidExpression') }}
       </n-alert>
     </section>
 

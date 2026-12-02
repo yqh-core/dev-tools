@@ -17,6 +17,10 @@ describe('parseCronExpression', () => {
     expect(parseCronExpression('*/0 * * * *').valid).toBe(false);
   });
 
+  it('treats a unit step over the full field as an unrestricted field', () => {
+    expect(parseCronExpression('0 9 */1 * 1').fields?.dayOfMonth.wildcard).toBe(true);
+  });
+
   it('accepts Sunday as either 0 or 7', () => {
     expect(parseCronExpression('0 9 * * 7').fields?.dayOfWeek.values).toEqual([0]);
   });

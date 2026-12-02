@@ -10,24 +10,24 @@ export function inspectCrontabGeneratorProductionPage({ status, finalUrl, body, 
   }
 
   const tags = body.match(/<[^>]+>/g) || [];
-  const canonicalTag = tags.find(tag => /^<link\\b/i.test(tag) && /\\brel=["']canonical["']/i.test(tag));
-  const canonical = canonicalTag?.match(/\\bhref=["']([^"']+)["']/i)?.[1];
+  const canonicalTag = tags.find(tag => /^<link\b/i.test(tag) && /\brel=["']canonical["']/i.test(tag));
+  const canonical = canonicalTag?.match(/\bhref=["']([^"']+)["']/i)?.[1];
   if (canonical !== expectedUrl) {
     failures.push('canonical must be ' + expectedUrl + '; received ' + (canonical || 'missing'));
   }
 
-  const title = body.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1] || '';
+  const title = body.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '';
   if (!/Crontab Generator/i.test(title)) {
     failures.push('title must identify the Crontab Generator');
   }
 
-  const descriptionTag = tags.find(tag => /^<meta\\b/i.test(tag) && /\\bname=["']description["']/i.test(tag));
-  const description = descriptionTag?.match(/\\bcontent=["']([^"']*)["']/i)?.[1] || '';
+  const descriptionTag = tags.find(tag => /^<meta\b/i.test(tag) && /\bname=["']description["']/i.test(tag));
+  const description = descriptionTag?.match(/\bcontent=["']([^"']*)["']/i)?.[1] || '';
   if (!/five-field Unix cron/i.test(description)) {
     failures.push('meta description must state the five-field Unix cron scope');
   }
 
-  const robotsTag = tags.find(tag => /^<meta\\b/i.test(tag) && /\\bname=["']robots["']/i.test(tag));
+  const robotsTag = tags.find(tag => /^<meta\b/i.test(tag) && /\bname=["']robots["']/i.test(tag));
   if (robotsTag && /noindex/i.test(robotsTag)) {
     failures.push('production route must not be marked noindex');
   }
