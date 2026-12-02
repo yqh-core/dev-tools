@@ -1,8 +1,17 @@
 # DigDevBox engineering execution efficiency method
 
-**Version:** 2.1 · **Effective:** 2026-12-02
+**Version:** 2.4 · **Effective:** 2026-12-02
 
 The objective is completed product outcomes, not commit count, workflow count or visible activity. Preserve meaningful quality gates while removing redundant starts, stale runs, repeated polling and fragmented work.
+
+## Current execution rule — one complete candidate, one validation set
+
+- Keep feature-branch work in one branch while implementation, tests, copy, guides and method notes are assembled. Current CI / Verify workflows trigger push only on main, plus pull_request and manual dispatch; feature-branch commits do not start the Main push workflows. Open one PR only after the candidate is coherent and frozen.
+- The PR triggers one exact-head CI / Verify set and the applicable product Preview. Do not open multiple PRs for code, tests and docs of the same feature. Avoid micro-commits during a running validation; if a real failure requires correction, batch the demonstrated fix and closely related tests into one new candidate.
+- Do not remove browser, accessibility, privacy or security coverage to reduce elapsed time. Docs-only classification can avoid heavy validation only when the classifier proves it safe; it is not a reason to split feature docs away from implementation.
+- Inspect a terminal result once at a meaningful milestone. A running state is not a reason for ten-second polling. Distinguish runner queue wait, runner compute, artifact transfer and provider deployment readiness.
+- On a failed job, fetch that job's logs once and classify the failure by step/rule before acting. If the candidate SHA has changed, do not rerun failed jobs from the superseded SHA; let the new PR head receive its one fresh exact-head set. If the SHA is unchanged and the failure is transient, rerun only the failed job rather than the whole workflow. Never treat a successful sub-job or stale Verify run as a successful current-head aggregate.
+- For multi-file edits, prefer one Git tree + one commit + one ref update so the PR receives one synchronize event, rather than separate file commits that can fragment validation. If atomic tree updates are unavailable, minimize the number of branch updates and freeze them before opening the PR.
 
 ## 0A. 2026-12-02 candidate fragmentation and runner occupancy audit
 
@@ -23,7 +32,10 @@ On Main merge SHA `3c174535`, the post-deploy job started at 03:27:47Z; Cloudfla
 
 The avoidable cost is keeping a GitHub Actions runner allocated while Cloudflare builds and polling every ten seconds. The event-driven #386 design should free that runner and detect readiness sooner, not claim to accelerate Cloudflare.
 
-## 0C. Event-driven release join contract — Issue #386
+## 0C. Historical event-driven release sketch — Issue #386 (superseded by #400)
+
+Issue #386 is closed. Do not implement from this historical sketch. Active implementation contract is #400, whose mandatory phase 0 proves that a real Cloudflare App 85455 / exact Pages check / main / payload-SHA completion reaches a no-side-effect probe. GitHub event recursion suppression makes that real delivery proof mandatory. Keep the existing safe poller unless the probe succeeds; do not trigger deploy or Production smoke from phase 0.
+
 
 - Use both `check_run.completed` for external Cloudflare App ID 85455 / exact name `Cloudflare Pages: coderkit` / Main branch / exact SHA / success, and `workflow_run.completed` for exact successful Main `verify.yml` on that SHA.
 - Cloudflare and Verify may complete in either order. Only the signal that arrives later by provider completion timestamp may launch Production smoke; the earlier event queries the other side and exits without launching if the partner gate is not complete.
@@ -42,6 +54,19 @@ The avoidable cost is keeping a GitHub Actions runner allocated while Cloudflare
 
 
 
+
+## 0F. PR #401 first lint cycle — 2026-12-02
+
+- First candidate CI #46818819126 completed with one failed job: `ci` / `Lint`. The other quality jobs were skipped by `fail-fast` job sequencing, not individually failed. The log showed 38 lint errors, predominantly `prefer-template`, import order, blank lines and `unicorn/prefer-includes`, in the four new/changed product files.
+- Correct the source rules; do not relax lint configuration, skip files, split tests into a second PR or weaken quality gates. Read the failed job log once; do not keep querying the queued/in-progress Verify lane from the superseded SHA.
+- Because the feature branch was updated, the old CI/Verify result is not the decision for the current head. Wait for one fresh exact-head validation set and inspect only the terminal result. No passing result is claimed until then.
+
+## 0E. Post-deploy event proof and product WIP discipline — 2026-12-02
+
+- Complete the current product-code WIP before starting a second shared-code/configuration PR. Research and docs may be included in the same branch when they support that feature; do not start a competing shared-code change.
+- PR #396 is merged test-only. #397 is the active API Studio product candidate. #400 is the next infrastructure work only after #397 is accepted; its phase 0 is instrumentation-only and has no release side effects.
+- The goal of #400 is to release an Actions runner while Cloudflare builds, remove repeated API polling and detect readiness promptly after both gates pass. It does not shorten Cloudflare's actual build time. A failed event-delivery proof means retain the bounded safe poller and investigate a documented alternative signal.
+- Feature-branch pushes currently do not run Main CI / Verify because push triggers are scoped to main. Use this to accumulate the complete candidate safely; do not open the PR until code, tests and docs are ready for one validation set.
 
 ## 0. 2026-12-02 controlled parallel Verify result
 
@@ -338,3 +363,48 @@ Do not push speculative commits while a final-head workflow is running. Keep one
 - The predicate checks upstream event (push), branch (main) and conclusion (success); branch filtering alone is not the source-event proof.
 - Successful Main push Verify enters the detector; PR Verify and failed Main Verify do not allocate it; manual dispatch still enters.
 - The CI parallel-lane experiment remains separately measurable in the same candidate PR. Preserve stable ci / build contexts, all Main E2E and artifacts, API Studio E2E, exact-tree reuse, PR cancellation and fail-closed aggregation.
+
+## 16. Trace-driven browser failure diagnosis and retry economy — 2026-12-02
+
+### Evidence from API Studio #403
+
+- Exact candidate `8db47a0bb64d175f6017cf4d73b95444eee789cc` had two independent blockers: ESLint `sort-imports` errors for two new type imports, and the desktop/mobile integrated task E2E timed out at the same final history-disclosure click.
+- Main validation passed; API Studio’s independent build succeeded; 40 of 46 API Studio browser cases passed. The failing path had already exercised environment creation, nested Collection setup, mocked Runner PASS / FAIL / NOT SENT, local recovery, explicit rerun, report redaction and overflow assertions.
+- One downloaded trace showed the last unresolved Playwright action and its frame: an attempt to click the Collection Run History summary while it was below the visible scroll region. That made this a deterministic test navigation problem, not evidence of slow Runner execution or provider queue saturation.
+
+### New operating rule
+
+1. Read the failed job’s step summary, then fetch that job’s log once. Do not fetch full workflow logs repeatedly.
+2. For a browser timeout, fetch one relevant trace artifact, identify the last unresolved action, locator, frame, viewport and preceding passed assertions. Do not infer the root cause from the timeout banner alone.
+3. Fix the concrete interaction contract (for example, scroll an off-screen panel into view and assert its control is visible before clicking). Keep a real user-input action; do not replace it with DOM-side `.click()` merely to make a test green.
+4. Use a bounded action timeout after making the target visible so a future locator regression fails promptly. Do not raise the whole test timeout to mask a bad locator.
+5. Keep meaningful desktop/mobile, privacy and zero-network assertions. A passing Main lane or product build does not excuse an API Studio lane failure; the required aggregate must remain fail-closed.
+6. Keep retries as a recovery mechanism for intermittent infrastructure/browser flake, not as the diagnosis path. If a deterministic failure repeats across retries, inspect one trace and fix the cause rather than repeatedly re-running the same SHA.
+7. After source correction, build one candidate commit containing code, tests, handoff and methodology updates. Trigger one fresh exact-head CI / Verify / required Preview set; do not rerun jobs from the superseded SHA.
+
+### CI economics
+
+- The latest failure is not evidence to raise runner concurrency or split product validation. Main and API Studio lanes are already independent; the expensive failure was avoidable repeated browser retries after a deterministic off-screen action.
+- Measure queue wait, active runner-seconds, artifact transfer and Pages readiness separately. Preserve all gates until comparable evidence shows a specific lane is the bottleneck.
+- The serial/parallel sample remains directional only: 847 vs 686 runner-seconds and ~725s vs ~396s critical path with 0s observed queue wait for those runs. Do not generalize it to percentiles or claim a systemic queue diagnosis.
+## 17. Nested-scroll and hit-test diagnostics — 2026-12-02
+
+PR #403 showed why a fixed scrolling-container assumption is brittle. `Element.scrollIntoView()` and direct `.api-editor.scrollTop` both left the history disclosure outside the viewport. The trace returned `viewport ratio 0`; a CSS class or `overflow:auto` declaration alone did not prove actual scrollability at that runtime layout.
+
+### Required browser-test pattern for nested scrollers
+
+1. Start at the target and walk its ancestor chain. An ancestor qualifies only when computed `overflow-y` is `auto`, `scroll` or `overlay` and measured `scrollHeight - clientHeight > 1`.
+2. Collect every qualifying ancestor, scroll from inner to outer, and include `document.scrollingElement` when it has a positive vertical range. Nested panels can scroll internally while their own containing panel also needs to move into the viewport.
+3. Record each target's maximum and resulting `scrollTop`; assert positive movement rather than assuming assignment was effective.
+4. Assert viewport intersection, then hit-test the control center with `document.elementFromPoint`. Require the result to be the control or one of its descendants.
+5. Keep the final real locator click. Do not use `force: true` or DOM `.click()` to bypass an overlay.
+6. Use bounded 5-second action timeouts after preconditions, and reuse the same helper before first open and after reload on desktop/mobile.
+7. If no element/document scroller qualifies, fail with a diagnostic rather than blindly clicking or silently skipping the history step.
+
+### PR #403 exact evidence
+
+- Candidate `1ee9f1e9614e4351836e8d2a0b0b7c4c5c7a0584`: CI #46828293551 SUCCESS; both `coderkit` and `apistudio` Preview checks SUCCESS; Verify #46828293533 API Studio lane failed the two integrated desktop/mobile cases at `toBeInViewport` (viewport ratio 0). Main validation remained IN_PROGRESS at last observation.
+- Trace artifact #15579571246 showed that direct `.api-editor.scrollTop` did not reveal the target. The final candidate discovers all actual vertical ancestors from live overflow + range, scrolls the nested chain and asserts actual offsets, viewport and center hit-test.
+- The final consolidated tree keeps this helper and all original privacy/functional assertions. Only a fresh exact-head CI / Verify / Preview result can establish acceptance.
+
+Keep the general delivery rule: one coherent product branch candidate, one exact-head CI/Verify/required Preview set, one relevant trace per deterministic browser failure, no busy polling, no blanket retries and no speculative concurrency expansion.

@@ -9,6 +9,14 @@ This is a workflow benchmark, not a feature-count contest.
 - **Postman API Client:** broad benchmark for multi-protocol requests, authentication, collections/environments, pre/post JavaScript scripting and response inspection. Borrow the response-diagnosis information hierarchy, not its whole account/team/monitoring platform. Official overview: https://www.postman.com/product/api-client/
 - **JetBrains HTTP Client:** differentiates transient scratch requests from durable physical `.http` files, links executions to response output/history, and offers environment-aware run configurations. Transfer the distinction between experiment, durable request and execution result; do not copy desktop docking complexity into mobile. Official docs: https://www.jetbrains.com/help/idea/http-client-in-product-code-editor.html
 
+### API Studio Collection Run History — current product translation (2026-12-02)
+
+- Postman's collection-run history is a workflow benchmark for timestamps, outcome counts, filters and reopening results. API Studio's local-first translation deliberately avoids hosted/team history.
+- PR #396 now validates the complete user journey on the independent /app/ product surface; it is merged test-only at Main 79715b7.
+- Issue #397 implements the next missing lifecycle step: browser-local, bounded run metadata; safe status/method/time/outcome summaries; read-only reopen and filter; explicit Run is the only action that sends requests. Deletion and storage-failure feedback are first-class.
+- Keep single-request history distinct from Collection Run History. Use a separate versioned schema. Do not persist URL/query/header/body/response/script/environment values or raw errors. A browser-local record is not an encrypted vault and is not synced across devices.
+- The implementation candidate is in one frozen feature branch with unit and desktop/mobile E2E. It is not yet accepted or Production-deployed.
+
 ### Product application
 
 - API Studio remains the independent flagship at https://apistudio.digdevbox.com. Shipped response-inspection behavior includes Body / Headers / Tests, keyboard-accessible tabs, strict application JSON formatting, text-only safe rendering, header/body search and local-only response-section navigation.
@@ -209,3 +217,30 @@ The benchmark informs interaction hierarchy, not a marketing claim of feature pa
   - https://learning.postman.com/docs/use/send-requests/response-data/responses/
 
 This makes keyboard navigation part of the feature and requires both Main-hosted and independent-site E2E suites to select Tests before inspecting single-request assertion output.
+## Collection Run History and workflow differentiation — 2026-12-02
+
+### Competitor patterns confirmed from current official documentation
+
+- **Postman** separates request History from collection Runs. Collection Run History captures run metadata (start time/source/duration, request/test counts and pass/fail/skipped outcomes) and supports filtering, report review and deletion. The full workflow is integrated with manual, scheduled and CLI runs; its broader team/report features are not required for a lightweight browser-first product. Sources: https://learning.postman.com/latest-v-12/docs/tests-and-scripts/running-collections/intro-to-collection-runs/view-run-history and https://learning.postman.com/docs/collections/running-collections/intro-to-collection-runs/
+- **Bruno** emphasizes Git-native plain-text collections and local-first workflows. This supports API Studio’s local-first positioning, but it does not justify implying that browser localStorage is encrypted or Git-synchronized. Source: https://www.usebruno.com/
+- **Insomnia** provides collection/folder/environment organization, request chaining, pre-request and after-response scripts, tests and CLI automation. Its broader protocol and team scope is a useful longer-term benchmark, not a reason to expand the current release without clear product demand. Sources: https://docs.insomnia.rest/insomnia/requests and https://insomnia.rest/features/api-testing
+- **Postman response inspection** remains a strong hierarchy benchmark: response Body, Headers and test results are distinct inspection tasks. API Studio’s current Body / Headers / Tests approach is directionally aligned. Source: https://learning.postman.com/docs/use/send-requests/response-data/responses/
+
+### Product decisions
+
+1. **Keep request history and Collection Run History distinct.** Request history represents individual sent requests and necessarily has a separate privacy contract; Collection Run History is a bounded summary of an ordered collection run. Do not merge their data stores or silently persist full requests in the run summary.
+2. **Keep history read-only.** Users may inspect, filter, export or delete a prior run. These actions must never dispatch Relay traffic, mutate the collection or auto-run. A new execution remains an explicit, visible Run action.
+3. **Keep the browser-local scope honest.** Describe this as local browser history, not encrypted history, a secure vault, cloud backup or team synchronization. Redact labels and diagnostic fields defensively; never persist URL/query/header/body/script/environment values.
+4. **Make diagnosis actionable.** Each request summary should expose outcome, HTTP status when available, elapsed time and a small allow-listed diagnostic category. Avoid raw error dumps. Link back to a current saved request only when the user explicitly chooses to open it, and state that it will not be sent.
+5. **Preserve the visual language already established by the product.** History should read as a secondary diagnostic surface inside the navy workspace with clear grouping and compact status hierarchy, not as a second dashboard. Responsive controls remain touch-sized and should not force horizontal scrolling.
+
+### Prioritized competitive roadmap
+
+- **P0 — this release:** metadata-only local Collection Run History, bounded retention/serialization, reload persistence, read-only filters/export/delete, zero Relay traffic from history actions, quota failure recovery.
+- **P1 — core workflow polish:** collection/folder keyboard and contextual actions; clear environment scoping and variable interpolation; runner result navigation and precise explanation of FAIL vs NOT SENT; readable test/assertion feedback and concise examples.
+- **P1 — scripting quality:** explicit pre-request / post-response lifecycle, sandbox boundaries, assertion semantics, test coverage and examples. Avoid claiming Postman compatibility unless a compatibility contract is implemented and tested.
+- **P2 — OpenAPI lifecycle:** import, refresh preview, preserve hand edits and explicit conflict choices; provide a safe diff before changing a saved collection.
+- **P2 — durable portability:** consider documented Git-friendly export and a CLI workflow after collection schema and import/export compatibility stabilize. Do not promise server sync.
+- **P3 — collaboration/cloud secrets:** only after authentication, backend access control, secret storage, auditability and privacy review are designed. This is deliberately outside the browser-local release.
+
+The competitor review is a guide for selecting useful behavior and validating task flow, not a checklist to clone every competitor feature.
