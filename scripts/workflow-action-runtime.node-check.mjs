@@ -62,9 +62,9 @@ test('the application runtime remains independent of the Node 24 action runtime'
 
 test('CSP Preview runs only for changes that can affect its application build or browser observation', async () => {
   const source = await readFile(new URL('../.github/workflows/csp-report-only-preview.yml', import.meta.url), 'utf8');
-  assert.match(source, /- 'public\\/_headers'/, 'CSP source header changes must run the Preview observation');
-  assert.match(source, /- 'src\\/csp-report-only\\.e2e\\.spec\\.ts'/, 'CSP browser test changes must run the Preview observation');
-  assert.match(source, /- 'scripts\\/apply-preview-csp-report-only\\.mjs'/, 'Preview policy injection changes must run the Preview observation');
-  assert.doesNotMatch(source, /^\\s*- ['\"]\\.github\\/workflows\\/csp-report-only-preview\\.yml['\"]\\s*$/m,
+  assert.ok(source.includes("- 'public/_headers'"), 'CSP source header changes must run the Preview observation');
+  assert.ok(source.includes("- 'src/csp-report-only.e2e.spec.ts'"), 'CSP browser test changes must run the Preview observation');
+  assert.ok(source.includes("- 'scripts/apply-preview-csp-report-only.mjs'"), 'Preview policy injection changes must run the Preview observation');
+  assert.ok(!source.includes("- '.github/workflows/csp-report-only-preview.yml'"),
     'Editing orchestration alone must not wait on the fixed Pages Preview; workflow contracts run in CI instead');
 });
