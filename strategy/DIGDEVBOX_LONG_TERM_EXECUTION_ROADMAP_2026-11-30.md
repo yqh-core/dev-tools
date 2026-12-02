@@ -1,3 +1,31 @@
+# CURRENT LONG-TERM EXECUTION ORDER — 2026-12-02 (Main d53ad19; #390 route guard merged)
+
+1. **Complete Unit Converter Production route acceptance.** PR #388 shipped the corrected 14-category converter and SI decimal / IEC binary factors; PR #390 added an exact Production HTML contract and live EN/ZH browser path. Main's homepage smoke alone is not sufficient. Require the post-merge route content assertion and actual browser journey to pass; if they fail, diagnose the live route/build/cache path and correct the root cause.
+2. **Run the Issue #386 CI topology benchmark only after the route gate passes.** Rebase its staged branch from `df06658` to current Main `d53ad195cf53f3644a70968069004514e8e9ee74`, preserve the new #390 workflow-ownership tests, then compare critical path, runner-seconds, queue wait, setup, artifact transfer and reliability. Keep parallel product lanes only if the benefit is measurable and justifies duplicated runner setup.
+3. **Advance API Studio's next P2 user journey.** The flagship's response inspector and current core workflow are shipped. Validate first request → save/organize → environment reuse → ordered Collection Runner → understand failed assertion / NOT SENT → manual recovery. Reuse shipped functionality first; implement one narrow friction fix only when reproducible and covered by an automated task-level test.
+4. **Audit homepage discovery and Featured-tool placement.** Preserve API, JSON, JWT, Conversion and Network groups, API Studio as full workspace, API Debugger as the quick one-request path and the full `/tools` catalogue. Choose promoted tools on task value, correctness, reliability, privacy, mobile usability and guide quality. No duplicated grids or invented counters.
+5. **Improve one high-value Main tool page as a full vertical slice.** First impression, layout, input/output hierarchy, visible labels, helpful empty/error/success states, precise professional terms, concise how-to copy, worked example, accessibility and 320 / 360 / 390 / 1440 acceptance.
+6. **Continue the ten-product plan by investment tier.** Nine core sites plus API Studio; each site retains its own art direction. Keep existing HOLD / MAINTAIN ONLY / FROZEN and owner-approval boundaries.
+7. **Keep analytics proportional.** Low-sample GSC / GA4 / AdSense remains monitor-only; technical Production crawl remains a release regression gate.
+
+## Current delivery facts
+
+- Main: `d53ad195cf53f3644a70968069004514e8e9ee74`.
+- PR #388 merge SHA: `df06658a214710633160153df09a42695bddf4ab`; Main CI/Verify, API Studio Production smoke, homepage post-deploy smoke and nine-site crawl all succeeded. The earlier smoke did not validate Unit Converter route content.
+- PR #390 merge SHA: `d53ad195cf53f3644a70968069004514e8e9ee74`, exact-head PR CI #46776909423 and Verify #46776909313 succeeded. It adds the Unit Converter route-specific no-cache content contract and live browser test. Main route/browser acceptance remains pending until observed terminal success.
+- PR #388 latest measured candidate pair: CI 168s + Verify 679s = 847 runner-seconds; approximately 725s all-green critical path. Queue wait near zero in that sample. Do not generalize beyond the observed run.
+- Issue #386 staged branch predates #390 and must be rebased before PR. The experiment has not yet been accepted; compare real compute cost to elapsed-time improvement.
+
+## Method
+
+- One product-code WIP and one coherent final candidate at a time.
+- Local focused validation while editing; one PR-head CI / Verify / applicable Preview pair after source, tests and docs are complete.
+- Preserve all required checks and automated coverage; no broad skip rules or quality-gate reductions.
+- Distinguish queue wait, runner execution and deployment readiness. Do not busy-poll.
+- Keep GitHub long-term memory synchronized before handing the project to a new conversation.
+
+---
+
 # CURRENT LONG-TERM EXECUTION ORDER — 2026-12-01 (Unit Converter exact-head checks green; Production acceptance pending)
 
 1. **Finish Unit Converter PR #388 release.** Exact tested head `536e706b64cee2e152ca49a0cbe386fc6b744537`; CI #46701759139 SUCCESS (1,598 unit tests / 141 files); Verify #46701759067 SUCCESS (195 Main Chromium E2E, 40 API Studio E2E, 58 output-contract checks); CoderKit and API Studio Pages Previews succeeded. The public Production page still has stale 11-category copy and contradictory KB/kB guidance. Merge only the tested head (or a newly validated synchronized head), then verify Main merge-SHA checks and the real Production MB / MiB / GB / GiB task. See [the dated QA log](`ops/engineering-sessions/2026-12-01-unit-converter-si-iec-production-qa.md`).
