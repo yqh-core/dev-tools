@@ -55,13 +55,11 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/detect-main-merge-reuse.mjs
 
-  build:
+  main-validation:
     needs: classify-docs-only
     if: ${{ !cancelled() && (needs.classify-docs-only.result != 'success' || (needs.classify-docs-only.outputs.docs_only != 'true' && needs.classify-docs-only.outputs.reuse_main_checks != 'true')) }}
     runs-on: ubuntu-latest
-    # 仓库转私有后 runner 规格从 4 核/16GB 降到 2 核/7GB（公共仓库才免费给大规格），
-    # Node 默认堆上限不够跑完 vue-tsc + vite 构建，实测在 2GB 附近 OOM（exit 134）。
-    # 显式放宽到 4GB，给系统和其余进程留余量。
+    # Keep Main's Cloudflare-compatible build and its browser suite on the same runner/artifact.
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
@@ -239,16 +237,6 @@ jobs:
           if-no-files-found: warn
           retention-days: 3
 
-      # The independent API Studio product site is a separate build output.
-      # This validates /, /app/, and task guides without changing DigDevBox Main's dist/.
-      - name: 构建独立 API Studio 产品站
-        env:
-          API_STUDIO_SITE_URL: https://apistudio.digdevbox.com
-        run: pnpm run build:api-studio
-
-      - name: API Studio 独立站浏览器验收
-        run: pnpm run test:e2e:api-studio
-
       - name: 校验产物
         run: |
           set -euo pipefail
@@ -268,6 +256,56 @@ jobs:
 
           echo "产物文件数: $(find dist -type f | wc -l)"
           du -sh dist
+
+      - name: 上传产物（便于人工核对）
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
+
+  api-studio-validation:
+    needs: classify-docs-only
+    if: ${{ !cancelled() && (needs.classify-docs-only.result != 'success' || (needs.classify-docs-only.outputs.docs_only != 'true' && needs.classify-docs-only.outputs.reuse_main_checks != 'true')) }}
+    runs-on: ubuntu-latest
+    # API Studio is a separate Pages product; validate its own output on its own runner.
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.11.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: 安装依赖
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Noto CJK fonts for readable multilingual screenshots
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          fc-cache -f
+          fc-match :lang=zh
+
+      - name: Install Chromium for API Studio E2E
+        run: pnpm exec playwright install chromium
+
+      # The independent API Studio product site is a separate build output.
+      # This validates /, /app/, and task guides without changing DigDevBox Main's dist/.
+      - name: 构建独立 API Studio 产品站
+        env:
+          API_STUDIO_SITE_URL: https://apistudio.digdevbox.com
+        run: pnpm run build:api-studio
+
+      - name: API Studio 独立站浏览器验收
+        run: pnpm run test:e2e:api-studio
 
       # 这一步是便利项，不是门禁。
       # 实测 GitHub 的 artifacts 后端会偶发失败：
@@ -294,10 +332,20 @@ jobs:
           path: test-results/api-studio-product/
           retention-days: 3
 
-      - name: 上传产物（便于人工核对）
-        continue-on-error: true
-        uses: actions/upload-artifact@v4
-        with:
-          name: dist
-          path: dist
-          retention-days: 7
+
+  build:
+    needs: [classify-docs-only, main-validation, api-studio-validation]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Aggregate required Main and API Studio validation lanes
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          CLASSIFIER_RESULT: ${{ needs.classify-docs-only.result }}
+          DOCS_ONLY: ${{ needs.classify-docs-only.outputs.docs_only }}
+          REUSE_MAIN_CHECKS: ${{ needs.classify-docs-only.outputs.reuse_main_checks }}
+          MAIN_VALIDATION_RESULT: ${{ needs.main-validation.result }}
+          API_STUDIO_VALIDATION_RESULT: ${{ needs.api-studio-validation.result }}
+        run: node scripts/verify-gate-aggregation.mjs
