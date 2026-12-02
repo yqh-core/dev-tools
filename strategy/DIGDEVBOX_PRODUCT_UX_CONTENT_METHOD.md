@@ -1,6 +1,6 @@
 # DigDevBox product UX and content method
 
-**Version:** 1.22 · **Updated:** 2026-12-02  
+**Version:** 1.23 · **Updated:** 2026-12-02  
 **Applies to:** the ten DigDevBox product/site experiences, including the independent API Studio product.
 
 This is the shared working method for improving product quality, homepage presentation, tool layouts, settings, tutorials and editorial content. It is a method standard, **not a shared visual template**. Each product keeps its own audience, brand, typography, color language, density and interaction model.
@@ -13,7 +13,7 @@ This is the shared working method for improving product quality, homepage presen
 - PR #396 is merged at Main 79715b7. Its independent-product E2E proves environment setup → nested ordered Collection → explicit Runner → upstream assertion failure and local NOT SENT → repair → deliberate rerun, report redaction and desktop/mobile layout. This is test coverage, not new runtime UI.
 - Issue #397 is the current product implementation candidate. The separate versioned browser-local store retains up to 25 runs / 30 days, up to 100 request summaries per run and a 512 KiB serialized envelope. Store only labels, timestamps/duration/counts, method, status, outcome and allow-listed diagnostic origin. Never persist URLs, query values, headers, request/response bodies or headers, scripts, data-row values, environment values or raw error text.
 - Read-only reopen/filter/download does not mutate saved requests and must not call Relay. A new execution always requires a separate explicit Run. Provide clear-one/clear-all, malformed/future/duplicate/expired record handling, schema migration, storage-unavailable/quota feedback and safe report export. Storage failures must never hide the current live result. No cloud sync, accounts, team sharing, scheduled runs or encrypted-vault claims.
-- The current candidate includes unit cases plus desktop/mobile task E2E for persistence, reload, read-only filtering, deletion, zero Relay side effects and quota failure. Its exact-head CI / Verify has not yet been run.
+- The candidate includes unit cases plus desktop/mobile task E2E for persistence, reload, read-only filtering, deletion, zero Relay side effects and quota failure. After the previous exact-head Verify isolated a first-screen discoverability problem, the history disclosure was moved to the top of the editor and is rendered only after a saved run exists. E2E now verifies first-viewport visibility, center hit-testing and a real click on desktop/mobile, including after reload. Protect actual user-task layout rather than compensating with brittle scroll helpers.
 
 ### Main Crontab Generator — correct the promise, grammar and schedule preview
 
@@ -647,3 +647,7 @@ The tree view should support inspection workflows, not merely display nested val
 - Browser acceptance must include no-match search and recovery, arrow-key wrap, Home / End, 320/390/1440 layouts and no extra Relay calls when switching sections.
 
 Sources checked 2026-12-01: WAI-ARIA APG Tabs Pattern and automatic-activation example; RFC 6839 and the IANA +json structured-syntax suffix registry.
+
+## 2026-12-02 API Studio Collection Run History first-screen correction
+
+Collection Run History is a secondary workflow but an important post-task action. Keep it above the request editor/Runner report once history exists, so users can reopen earlier runs without searching below a long response or test report. Hide the disclosure before the first completed run. Its label must say browser-local, with concise privacy guidance; inspection, filtering, export and deletion never trigger Relay. Test first-viewport visibility at desktop/mobile sizes and after reload.

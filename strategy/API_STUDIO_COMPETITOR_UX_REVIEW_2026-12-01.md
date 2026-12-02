@@ -15,7 +15,7 @@ This is a workflow benchmark, not a feature-count contest.
 - PR #396 now validates the complete user journey on the independent /app/ product surface; it is merged test-only at Main 79715b7.
 - Issue #397 implements the next missing lifecycle step: browser-local, bounded run metadata; safe status/method/time/outcome summaries; read-only reopen and filter; explicit Run is the only action that sends requests. Deletion and storage-failure feedback are first-class.
 - Keep single-request history distinct from Collection Run History. Use a separate versioned schema. Do not persist URL/query/header/body/response/script/environment values or raw errors. A browser-local record is not an encrypted vault and is not synced across devices.
-- The implementation candidate is in one frozen feature branch with unit and desktop/mobile E2E. It is not yet accepted or Production-deployed.
+- The candidate includes the bounded store and integrated desktop/mobile E2E. The previous exact head passed CI and Main/API Studio builds but exposed one usability/acceptance gap: the history entry sat below a long Runner report and was not visible in the first viewport. The current correction moves it to the editor top after the first saved run, hides it before then and asserts first-screen visibility plus a real click. The newest exact PR head still needs its own CI / Verify / Preview; no merge or Production acceptance is claimed.
 
 ### Product application
 
@@ -244,3 +244,7 @@ This makes keyboard navigation part of the feature and requires both Main-hosted
 - **P3 — collaboration/cloud secrets:** only after authentication, backend access control, secret storage, auditability and privacy review are designed. This is deliberately outside the browser-local release.
 
 The competitor review is a guide for selecting useful behavior and validating task flow, not a checklist to clone every competitor feature.
+
+## First-screen usability lesson — 2026-12-02
+
+Competitor parity is not just the presence of a feature. A correct capability buried below a long result surface is functionally difficult to discover. API Studio now places Collection Run History at the top of the editor when saved history exists, while keeping first-use clear. This aligns with a dedicated Runs surface without copying cloud/team or dockable-desktop complexity.

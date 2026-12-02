@@ -1,3 +1,9 @@
+## 2026-12-02 current API Studio delivery update
+
+PR #403 remains the only active product-code WIP. Its previous exact head passed CI but Verify exposed that Collection Run History was buried below a long Runner report on desktop/mobile. The product correction moves its disclosure to the editor first screen when history exists and keeps first-use uncluttered; E2E protects actual first-screen visibility. The new exact-head CI / Verify / both applicable Pages Previews must pass before merge. Then verify the merge SHA and API Studio Production task flow. Issue #404 Node 24 Actions migration remains next, as a separate workflow-only batch.
+
+---
+
 # CURRENT LONG-TERM EXECUTION ORDER — 2026-12-02 (Main 79715b7; API Studio #397 active)
 
 ## North-star

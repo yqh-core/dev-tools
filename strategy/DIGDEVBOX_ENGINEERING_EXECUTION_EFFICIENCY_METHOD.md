@@ -1,6 +1,6 @@
 # DigDevBox engineering execution efficiency method
 
-**Version:** 2.4 · **Effective:** 2026-12-02
+**Version:** 2.5 · **Effective:** 2026-12-02
 
 The objective is completed product outcomes, not commit count, workflow count or visible activity. Preserve meaningful quality gates while removing redundant starts, stale runs, repeated polling and fragmented work.
 
@@ -408,3 +408,28 @@ PR #403 showed why a fixed scrolling-container assumption is brittle. `Element.s
 - The final consolidated tree keeps this helper and all original privacy/functional assertions. Only a fresh exact-head CI / Verify / Preview result can establish acceptance.
 
 Keep the general delivery rule: one coherent product branch candidate, one exact-head CI/Verify/required Preview set, one relevant trace per deterministic browser failure, no busy polling, no blanket retries and no speculative concurrency expansion.
+
+## 18. Fix first-screen discoverability before automating nested scrolling — 2026-12-02
+
+### Evidence from API Studio #403
+
+The history summary was appended after the long Collection Runner result and redacted text report. The desktop/mobile traces showed the user-task journey had completed successfully through environment setup, nested Collection execution, PASS / FAIL / NOT SENT diagnosis, repair, deliberate rerun and report redaction; the remaining failure was that history sat below the visible first screen.
+
+Two successive test-only scroll strategies (measured ancestor `scrollTop` and native focus) did not establish a dependable cross-viewport path. Do not keep adding increasingly clever scroll scripts to compensate for an interface that buries an important action.
+
+### Product-first correction
+
+1. Put important post-task actions where users can find them. Collection Run History now sits at the top of the editor, before the long request / Runner output.
+2. Keep first-use uncluttered: render the history disclosure only after at least one saved run exists.
+3. E2E checks first-viewport visibility on desktop/mobile, center-hit-tests the control to rule out overlays, then performs a real bounded click.
+4. Reuse the same contract after reload. Keep history open/filter/export/delete read-only and verify zero Relay traffic.
+5. If a future control genuinely belongs below the fold, use the real user scroll path only after the information hierarchy is correct; inspect one trace and the actual scroll container. Avoid hard-coded all-ancestor-to-bottom routines, focus-only assumptions, force clicks or DOM-side clicks.
+
+### Acceptance and performance rule
+
+- Preserve desktop/mobile layout, keyboard semantics, privacy allow-list, storage retention/quota behavior, Relay-zero assertions and the other API Studio tests.
+- Browser tests should protect useful product discoverability, not require users or automation to navigate an avoidably buried control.
+- One coherent source + E2E + user-copy + handoff/method batch, one candidate commit, one exact-head CI / Verify / applicable Preview set. No speculative retries or busy polling.
+- Keep CI lane parallelism unchanged; this defect was information architecture, not evidence of runner queue saturation.
+
+This section supersedes §17's recommendation to scroll every qualifying ancestor to its maximum. §17 remains historical evidence of the failed experiment, not the current default.

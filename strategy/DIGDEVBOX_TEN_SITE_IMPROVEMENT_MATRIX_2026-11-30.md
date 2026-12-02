@@ -5,7 +5,7 @@
 | Product | Confirmed state | Investment / next action |
 |---|---|---|
 | Main CoderKit / DigDevBox | Main 79715b7; #395 shipped; #396 integrated API Studio task E2E merged. | Active core. Keep five homepage task groups and /tools; next tool #398 Cron Generator after API Studio #397 and #400 phase-0. |
-| API Studio | Independent Production accepted at #385 / 2853fadc; #396 full user-task E2E merged; #397 local Collection Run History implementation candidate active. | Flagship. Complete privacy-minimized run history, read-only reopen, explicit rerun and storage recovery; avoid feature-count parity. |
+| API Studio | Independent Production accepted at #385 / 2853fadc; #396 integrated user-task E2E merged; #397 / PR #403 local Collection Run History is the sole active product-code WIP. | Flagship. Latest correction surfaces history at editor top after first run; exact-head CI / Verify / Preview pending. Then Production-verify the complete lifecycle; follow with environment/context actions, Runner recovery and precise script guidance. |
 | DigImg | Main 2cb0721d; #38 open; #40/#41/#42 drafts. | Tier A but owner-gated by Windows Runner security A–D. Do not dispatch/rebase work assuming persistent runner trust before owner evidence closes. |
 | StreamPlay | Main 012676b4; HLS/DASH PR #1 open. | Selective. Reproduce manifest, playback, CORS, recovery or mobile-consent friction first. |
 | IP Locator | Main a6b9974e; no open PR observed in previous scan. | Selective. Improve query clarity, error recovery and mobile consent without changing privacy/network semantics. |
@@ -588,3 +588,8 @@ Live inventory at the last check still held exactly two enabled schedules. No ma
 
 The nine-site production crawl's accessibility warnings were traced to intentionally noindex legacy routes/controls; do not spend product redesign effort or reindex them just to raise the aggregate score. The broad wildcard ACAO on static HTML likely reflects Cloudflare Pages' default static-asset response header; verify HTML, JS/CSS/fonts/images and Pages Function responses independently before changing anything. Main's public homepage currently presents five task groups and 121 tools; do not reopen broad homepage redesign absent a reproduced discovery defect.
 
+
+
+## 2026-12-02 flagship execution correction
+
+Do not classify #403 as shipped until the newest exact-head CI, Verify, both applicable Pages Previews, merge-SHA checks and independent API Studio Production task flow pass. The history control belongs at the editor top after the first saved run; the product test protects real visibility, not a scroll workaround.

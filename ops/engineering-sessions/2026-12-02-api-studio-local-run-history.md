@@ -1,3 +1,17 @@
+## Latest continuation — first-screen Collection Run History correction (2026-12-02 17:50 JST)
+
+The candidate at `ba4b4cbaf17bc49ffdebcabf0b3eada9123bb822` completed CI #46837005474 successfully and Verify #46837005387 unsuccessfully. Main validation and the independent API Studio build passed; 40/46 API Studio E2E cases passed. Both failures were the history-disclosure viewport assertion on desktop/mobile.
+
+The latest API Studio visual artifact #15581653872 and one trace per viewport showed the user-task itself had completed environment creation, nested collection setup, PASS/FAIL/NOT SENT execution, manual repair, explicit second run, report redaction and read-only history behavior. The visible workspace was occupied by the long Runner report; history was appended after it. A helper-only focus correction did not resolve that product discoverability problem.
+
+**Product fix:** move the history disclosure to the top of the editor, before request and Runner output; show it only after at least one run has been saved. This is both a real UX improvement and a more reliable acceptance contract.
+
+**E2E fix:** verify first-screen visibility and center hit-test, then perform a real bounded click. Reuse this contract before initial open and after reload. Keep all privacy, retention, quota, Relay-zero, unit, desktop/mobile and other browser assertions. Do not use force-click, DOM-side click, blanket timeout increases or loosened retries.
+
+The product, E2E, handoff, execution board, methodology, competitor review and portfolio notes are assembled on the existing #403 branch. Resolve the exact new SHA from live PR metadata. Its fresh CI / Verify / two applicable Pages Preview gates are pending; no merge or Production acceptance is claimed.
+
+---
+
 # API Studio Collection Run History — implementation session
 
 **Date:** 2026-12-02  

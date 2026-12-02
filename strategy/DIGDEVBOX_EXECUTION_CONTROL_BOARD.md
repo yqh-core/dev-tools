@@ -1,3 +1,29 @@
+# CURRENT CONTINUATION — 2026-12-02 (API Studio Collection Run History UX correction)
+
+**Main baseline:** `79715b7137d0db94542c02b79fc22424602ce4`  
+**Active PR:** [#403 — Collection Run History](https://github.com/yqh-core/dev-tools/pull/403)  
+**Branch:** `feat/api-studio-local-collection-run-history`  
+**Current source of truth:** resolve the current PR head and checks from live PR metadata; do not reuse older candidate results.
+
+## Latest execution state
+
+- Previous head `ba4b4cbaf17bc49ffdebcabf0b3eada9123bb822`: CI #46837005474 **SUCCESS**; Verify #46837005387 **FAILURE**. Main validation and independent API Studio build succeeded; 40/46 API Studio E2E tests passed. Only the integrated desktop/mobile histories failed because the history disclosure sat below a long Runner report and remained outside the viewport.
+- One relevant Playwright trace was inspected for each viewport from the same artifact. It showed environment setup, nested collection creation, PASS/FAIL/NOT SENT execution, manual recovery, explicit rerun and report redaction had all completed. The summary was appended after the report; native focus alone did not scroll it into view.
+- **Product correction:** move Collection Run History to the top of the editor, above request and Runner output. Render it only after at least one run exists, so first-use stays uncluttered and saved history is immediately discoverable after execution and reload.
+- **Test correction:** assert the actual first-screen history control is visible on desktop/mobile, perform a center hit-test, then use a real bounded click. Remove the speculative focus/scroll-chain helper; do not force-click, weaken privacy or remove E2E coverage.
+- The next consolidated commit includes source, desktop/mobile E2E, handoff, execution board and methodology. Its exact-head CI / Verify / both applicable Pages Preview checks are pending; no merge or Production acceptance is claimed.
+
+## Feature contract retained
+
+Versioned browser-local Collection Run History: at most 25 runs / 30 days, 100 request summaries per run, 512 KiB serialized envelope. Persist allow-listed labels, timestamps, counts, method/status/outcome/timing and safe diagnostic origin only. Never persist URLs/query values, headers, request/response bodies or headers, scripts, data-row values, environment values or raw errors. History open/filter/export/delete is read-only with zero Relay calls; a new execution requires explicit Run. localStorage is not encryption, a secret vault or cloud sync.
+
+## Next delivery order
+
+1. Validate the latest PR #403 exact head once CI / Verify / both applicable Preview checks finish; merge only on terminal success.
+2. Verify the exact merge SHA and API Studio Production task flow.
+3. Execute Issue #404 as a single workflow-only Node 24 Actions migration across nine workflows; preserve project Node 22.16.0, pnpm 9.11.0, check identities, validation graph and production gates.
+4. Continue Main Crontab Generator #398, followed by the portfolio queue, one complete user-facing slice at a time.
+
 # CURRENT EXECUTION BOARD — 2026-12-02 (Main 79715b7; API Studio #403 final consolidated candidate)
 
 **Current Main HEAD:** `79715b7137d0db94542c02b79fc22424602ce4`.

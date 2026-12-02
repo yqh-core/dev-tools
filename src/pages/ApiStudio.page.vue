@@ -2861,6 +2861,112 @@ function onMenuSelect(key: string, node: TreeNode) {
 
     <!-- 请求编辑 / 运行输出 -->
     <section class="api-editor" aria-label="Request">
+      <details v-if="collectionRunHistory.length" class="api-run-history" data-test-id="collection-run-history">
+        <summary class="api-run-history-summary">
+          <span>
+            <strong>Collection run history</strong>
+            <small>{{ collectionRunHistory.length }} saved run(s) · stored in this browser only</small>
+          </span>
+          <span aria-hidden="true">⌄</span>
+        </summary>
+        <div class="api-run-history-content">
+          <p class="api-run-history-note">
+            History keeps safe run metadata only. Request URLs, query values, headers, bodies, response content, scripts and environment values are not retained.
+          </p>
+          <p v-if="collectionRunHistoryNotice" class="api-run-history-notice" role="status" data-test-id="collection-run-history-notice">
+            {{ collectionRunHistoryNotice }}
+          </p>
+          <p v-if="!collectionRunHistory.length" class="api-run-history-empty" data-test-id="collection-run-history-empty">
+            No saved collection runs yet. Run a collection to keep a private summary here.
+          </p>
+          <ol v-else class="api-run-history-list">
+            <li
+              v-for="entry in collectionRunHistory"
+              :key="entry.id"
+              class="api-run-history-item"
+              data-test-id="collection-run-history-item"
+            >
+              <div class="api-run-history-item-copy">
+                <strong>{{ entry.collectionName }}</strong>
+                <span>{{ entry.environmentName }} · {{ new Date(entry.startedAt).toLocaleString() }}</span>
+                <span>{{ entry.passed }} passed · {{ entry.failed }} failed · {{ entry.notSent }} not sent · {{ entry.durationMs }} ms</span>
+              </div>
+              <div class="api-run-history-item-actions">
+                <button
+                  class="api-tool-btn"
+                  type="button"
+                  data-test-id="collection-run-history-open"
+                  :aria-pressed="selectedCollectionRunId === entry.id"
+                  @click="viewCollectionRunHistory(entry.id)"
+                >
+                  View report
+                </button>
+                <button
+                  class="api-tool-btn"
+                  type="button"
+                  data-test-id="collection-run-history-delete"
+                  :aria-label="`Delete run from ${new Date(entry.startedAt).toLocaleString()}`"
+                  @click="deleteCollectionRunHistory(entry.id)"
+                >
+                  Delete
+                </button>
+              </div>
+            </li>
+          </ol>
+          <div v-if="collectionRunHistory.length" class="api-run-history-footer">
+            <span>{{ collectionRunHistory.length }} of 25 saved runs · 30-day retention</span>
+            <button class="api-tool-btn" type="button" data-test-id="collection-run-history-clear" @click="clearAllCollectionRunHistory">
+              Clear all
+            </button>
+          </div>
+
+          <section v-if="selectedCollectionRun" class="api-run-history-detail" data-test-id="collection-run-history-detail" aria-label="Read-only historical collection run">
+            <div class="api-run-history-detail-head">
+              <div>
+                <strong>{{ selectedCollectionRun.collectionName }} · {{ selectedCollectionRun.environmentName }}</strong>
+                <span>{{ new Date(selectedCollectionRun.startedAt).toLocaleString() }} · {{ selectedCollectionRun.durationMs }} ms</span>
+              </div>
+              <button class="api-tool-btn" type="button" data-test-id="collection-run-history-download" @click="downloadCollectionRunHistoryReport">
+                Download safe report
+              </button>
+            </div>
+            <p class="api-run-history-note">
+              Read-only historical summary. Reopening does not send requests. Use the workspace Run button for a new execution.
+            </p>
+            <div class="api-run-history-filters" role="group" aria-label="Filter historical request results">
+              <button class="api-run-filter-button" type="button" data-test-id="collection-run-history-filter-all" :aria-pressed="collectionRunHistoryFilter === 'all'" @click="collectionRunHistoryFilter = 'all'">All <span>{{ collectionRunHistoryResultCounts.all }}</span></button>
+              <button class="api-run-filter-button" type="button" data-test-id="collection-run-history-filter-failed" :aria-pressed="collectionRunHistoryFilter === 'failed'" @click="collectionRunHistoryFilter = 'failed'">Failed <span>{{ collectionRunHistoryResultCounts.failed }}</span></button>
+              <button class="api-run-filter-button" type="button" data-test-id="collection-run-history-filter-not-sent" :aria-pressed="collectionRunHistoryFilter === 'not-sent'" @click="collectionRunHistoryFilter = 'not-sent'">Not sent <span>{{ collectionRunHistoryResultCounts.notSent }}</span></button>
+            </div>
+            <p v-if="!filteredCollectionRunHistoryResults.length" class="api-run-detail-muted">No requests match this filter.</p>
+            <ol v-else class="api-run-request-list">
+              <li
+                v-for="(result, index) in filteredCollectionRunHistoryResults"
+                :key="`${index}-${result.id}`"
+                class="api-run-history-result"
+                data-test-id="collection-run-history-result"
+                :data-outcome="!result.sent ? 'not-sent' : result.passed ? 'passed' : 'failed'"
+              >
+                <span class="api-run-outcome" :data-outcome="!result.sent ? 'not-sent' : result.passed ? 'passed' : 'failed'">
+                  {{ !result.sent ? 'NOT SENT' : result.passed ? 'PASS' : 'FAIL' }}
+                </span>
+                <strong>{{ result.name }}</strong>
+                <code>{{ result.method }}</code>
+                <span v-if="result.sent" class="api-run-request-meta">{{ result.status ?? '—' }} · {{ result.elapsedMs ?? '—' }} ms</span>
+                <span v-if="collectionRunHistoryErrorLabel(result)" class="api-run-history-origin">
+                  {{ collectionRunHistoryErrorLabel(result) }}
+                </span>
+              </li>
+            </ol>
+            <p v-if="selectedCollectionRun.resultsTruncated" class="api-run-history-note">
+              The collection was larger than the history detail limit. Only the first 100 request results are retained.
+            </p>
+            <p class="api-run-history-note">
+              Detailed request and response data was intentionally not saved. Open the current collection and select Run to obtain a fresh full report.
+            </p>
+          </section>
+        </div>
+      </details>
       <div v-if="banner" class="api-banner" role="status" data-test-id="banner">
         {{ banner }}
       </div>
@@ -3664,112 +3770,7 @@ function onMenuSelect(key: string, node: TreeNode) {
         </div>
       </div>
 
-      <details class="api-run-history" data-test-id="collection-run-history">
-        <summary class="api-run-history-summary">
-          <span>
-            <strong>Collection run history</strong>
-            <small>{{ collectionRunHistory.length }} saved run(s) · stored in this browser only</small>
-          </span>
-          <span aria-hidden="true">⌄</span>
-        </summary>
-        <div class="api-run-history-content">
-          <p class="api-run-history-note">
-            History keeps safe run metadata only. Request URLs, query values, headers, bodies, response content, scripts and environment values are not retained.
-          </p>
-          <p v-if="collectionRunHistoryNotice" class="api-run-history-notice" role="status" data-test-id="collection-run-history-notice">
-            {{ collectionRunHistoryNotice }}
-          </p>
-          <p v-if="!collectionRunHistory.length" class="api-run-history-empty" data-test-id="collection-run-history-empty">
-            No saved collection runs yet. Run a collection to keep a private summary here.
-          </p>
-          <ol v-else class="api-run-history-list">
-            <li
-              v-for="entry in collectionRunHistory"
-              :key="entry.id"
-              class="api-run-history-item"
-              data-test-id="collection-run-history-item"
-            >
-              <div class="api-run-history-item-copy">
-                <strong>{{ entry.collectionName }}</strong>
-                <span>{{ entry.environmentName }} · {{ new Date(entry.startedAt).toLocaleString() }}</span>
-                <span>{{ entry.passed }} passed · {{ entry.failed }} failed · {{ entry.notSent }} not sent · {{ entry.durationMs }} ms</span>
-              </div>
-              <div class="api-run-history-item-actions">
-                <button
-                  class="api-tool-btn"
-                  type="button"
-                  data-test-id="collection-run-history-open"
-                  :aria-pressed="selectedCollectionRunId === entry.id"
-                  @click="viewCollectionRunHistory(entry.id)"
-                >
-                  View report
-                </button>
-                <button
-                  class="api-tool-btn"
-                  type="button"
-                  data-test-id="collection-run-history-delete"
-                  :aria-label="`Delete run from ${new Date(entry.startedAt).toLocaleString()}`"
-                  @click="deleteCollectionRunHistory(entry.id)"
-                >
-                  Delete
-                </button>
-              </div>
-            </li>
-          </ol>
-          <div v-if="collectionRunHistory.length" class="api-run-history-footer">
-            <span>{{ collectionRunHistory.length }} of 25 saved runs · 30-day retention</span>
-            <button class="api-tool-btn" type="button" data-test-id="collection-run-history-clear" @click="clearAllCollectionRunHistory">
-              Clear all
-            </button>
-          </div>
 
-          <section v-if="selectedCollectionRun" class="api-run-history-detail" data-test-id="collection-run-history-detail" aria-label="Read-only historical collection run">
-            <div class="api-run-history-detail-head">
-              <div>
-                <strong>{{ selectedCollectionRun.collectionName }} · {{ selectedCollectionRun.environmentName }}</strong>
-                <span>{{ new Date(selectedCollectionRun.startedAt).toLocaleString() }} · {{ selectedCollectionRun.durationMs }} ms</span>
-              </div>
-              <button class="api-tool-btn" type="button" data-test-id="collection-run-history-download" @click="downloadCollectionRunHistoryReport">
-                Download safe report
-              </button>
-            </div>
-            <p class="api-run-history-note">
-              Read-only historical summary. Reopening does not send requests. Use the workspace Run button for a new execution.
-            </p>
-            <div class="api-run-history-filters" role="group" aria-label="Filter historical request results">
-              <button class="api-run-filter-button" type="button" data-test-id="collection-run-history-filter-all" :aria-pressed="collectionRunHistoryFilter === 'all'" @click="collectionRunHistoryFilter = 'all'">All <span>{{ collectionRunHistoryResultCounts.all }}</span></button>
-              <button class="api-run-filter-button" type="button" data-test-id="collection-run-history-filter-failed" :aria-pressed="collectionRunHistoryFilter === 'failed'" @click="collectionRunHistoryFilter = 'failed'">Failed <span>{{ collectionRunHistoryResultCounts.failed }}</span></button>
-              <button class="api-run-filter-button" type="button" data-test-id="collection-run-history-filter-not-sent" :aria-pressed="collectionRunHistoryFilter === 'not-sent'" @click="collectionRunHistoryFilter = 'not-sent'">Not sent <span>{{ collectionRunHistoryResultCounts.notSent }}</span></button>
-            </div>
-            <p v-if="!filteredCollectionRunHistoryResults.length" class="api-run-detail-muted">No requests match this filter.</p>
-            <ol v-else class="api-run-request-list">
-              <li
-                v-for="(result, index) in filteredCollectionRunHistoryResults"
-                :key="`${index}-${result.id}`"
-                class="api-run-history-result"
-                data-test-id="collection-run-history-result"
-                :data-outcome="!result.sent ? 'not-sent' : result.passed ? 'passed' : 'failed'"
-              >
-                <span class="api-run-outcome" :data-outcome="!result.sent ? 'not-sent' : result.passed ? 'passed' : 'failed'">
-                  {{ !result.sent ? 'NOT SENT' : result.passed ? 'PASS' : 'FAIL' }}
-                </span>
-                <strong>{{ result.name }}</strong>
-                <code>{{ result.method }}</code>
-                <span v-if="result.sent" class="api-run-request-meta">{{ result.status ?? '—' }} · {{ result.elapsedMs ?? '—' }} ms</span>
-                <span v-if="collectionRunHistoryErrorLabel(result)" class="api-run-history-origin">
-                  {{ collectionRunHistoryErrorLabel(result) }}
-                </span>
-              </li>
-            </ol>
-            <p v-if="selectedCollectionRun.resultsTruncated" class="api-run-history-note">
-              The collection was larger than the history detail limit. Only the first 100 request results are retained.
-            </p>
-            <p class="api-run-history-note">
-              Detailed request and response data was intentionally not saved. Open the current collection and select Run to obtain a fresh full report.
-            </p>
-          </section>
-        </div>
-      </details>
     </section>
 
     <!-- 删除确认 -->
@@ -5149,7 +5150,7 @@ function onMenuSelect(key: string, node: TreeNode) {
 }
 
 .api-run-history {
-  margin-top: 12px;
+  margin: 0 0 12px;
   border: 1px solid var(--api-border);
   border-radius: var(--api-radius);
   background: var(--api-surface);

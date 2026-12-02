@@ -60,12 +60,10 @@ async function addEnvironmentVariable(page: Page, name: string, value: string, s
 async function revealCollectionRunHistory(page: Page) {
   const summary = page.getByTestId('collection-run-history').locator('summary');
 
-  // Native focus uses the browser's own scroll-into-view behavior for a
-  // keyboard-focusable disclosure summary. This reveals nested scroll regions
-  // without guessing which ancestor owns scrolling or overscrolling the page.
+  // Run history is intentionally placed at the top of the editor, not buried
+  // after a long Runner report. Assert the product's first-screen affordance
+  // rather than guessing at nested scroll containers.
   await expect(summary).toBeVisible();
-  await summary.focus();
-  await expect(summary).toBeFocused();
   await expect(summary).toBeInViewport();
   await expect.poll(() => summary.evaluate((element) => {
     const rect = element.getBoundingClientRect();
@@ -73,7 +71,7 @@ async function revealCollectionRunHistory(page: Page) {
     return Boolean(hit && (hit === element || element.contains(hit)));
   })).toBe(true);
 
-  // Keep a real pointer interaction after the visibility and hit-test checks.
+  // Exercise the same real disclosure interaction available to mouse and touch users.
   await summary.click({ timeout: 5_000 });
 }
 async function runJourney(page: Page, viewportName: string, testInfo: TestInfo) {
