@@ -1,4 +1,4 @@
-import { type Page, expect, test } from '@playwright/test';
+import { type Page, type TestInfo, expect, test } from '@playwright/test';
 
 const SECRET_VALUE = 'api-studio-production-history-secret';
 
@@ -101,7 +101,7 @@ async function revealHistory(page: Page) {
   await summary.click({ timeout: 5_000 });
 }
 
-async function runProductionHistoryJourney(page: Page, viewportName: string, width: number, height: number, testInfo: import('@playwright/test').TestInfo) {
+async function runProductionHistoryJourney(page: Page, viewportName: string, width: number, height: number, testInfo: TestInfo) {
   const relayUrls: string[] = [];
   await page.route('**/api/apiproxy', async (route) => {
     const payload = route.request().postDataJSON() as { url: string };
@@ -160,7 +160,10 @@ async function runProductionHistoryJourney(page: Page, viewportName: string, wid
   await expect(firstResults.nth(0)).toHaveAttribute('data-outcome', 'passed');
   await expect(firstResults.nth(1)).toHaveAttribute('data-outcome', 'failed');
   await expect(firstResults.nth(2)).toHaveAttribute('data-outcome', 'not-sent');
-  expect(relayUrls).toHaveLength(2);
+  expect(relayUrls).toEqual([
+    `https://api.test/users?token=${SECRET_VALUE}`,
+    'https://api.test/fail',
+  ]);
 
   await page.getByTestId('run-filter-failed').click();
   const failedResult = page.getByTestId('run-request-result').filter({ hasText: 'Create user' });
@@ -195,6 +198,11 @@ async function runProductionHistoryJourney(page: Page, viewportName: string, wid
   for (let index = 0; index < 3; index++) {
     await expect(secondResults.nth(index)).toHaveAttribute('data-outcome', 'passed');
   }
+  expect(relayUrls.slice(2)).toEqual([
+    `https://api.test/users?token=${SECRET_VALUE}`,
+    'https://api.test/fail',
+    'https://api.test/health',
+  ]);
 
   const history = page.getByTestId('collection-run-history');
   await revealHistory(page);
@@ -206,6 +214,8 @@ async function runProductionHistoryJourney(page: Page, viewportName: string, wid
   expect(historyRaw).not.toContain(SECRET_VALUE);
   expect(historyRaw).not.toContain('https://api.test');
   expect(historyRaw).not.toContain('token=');
+  expect(historyRaw).not.toContain('{\"ok\":true}');
+  expect(historyRaw).not.toContain('synthetic upstream failure');
   const envelope = JSON.parse(historyRaw!) as { version: number; entries: Record<string, unknown>[] };
   expect(envelope.version).toBe(1);
   expect(envelope.entries).toHaveLength(2);
