@@ -358,12 +358,14 @@ async function copyExpression() {
       <n-collapse-item :title="t('tools.crontab-generator.advancedOptionsTitle')" name="display-options">
         <p class="cron-tool__note">{{ t('tools.crontab-generator.advancedOptionsDescription') }}</p>
         <div class="cron-tool__advanced-options">
-          <n-switch v-model:value="verbose" data-test-id="cron-verbose-switch">
-            {{ t('tools.crontab-generator.verboseDescription') }}
-          </n-switch>
-          <n-switch v-model:value="use24HourTimeFormat" data-test-id="cron-24-hour-switch">
-            {{ t('tools.crontab-generator.use24HourTime') }}
-          </n-switch>
+          <label class="cron-tool__switch-label">
+            <n-switch v-model:value="verbose" data-test-id="cron-verbose-switch" />
+            <span>{{ t('tools.crontab-generator.verboseDescription') }}</span>
+          </label>
+          <label class="cron-tool__switch-label">
+            <n-switch v-model:value="use24HourTimeFormat" data-test-id="cron-24-hour-switch" />
+            <span>{{ t('tools.crontab-generator.use24HourTime') }}</span>
+          </label>
         </div>
       </n-collapse-item>
     </n-collapse>
@@ -524,6 +526,12 @@ async function copyExpression() {
 .cron-tool__field-input small {
   color: var(--n-text-color-2);
   font-size: 0.78rem;
+}
+
+ .cron-tool__switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .cron-tool__advanced-options {
