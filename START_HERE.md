@@ -12,6 +12,7 @@
 
 - PR #406 removed the CSP Preview and GSC redirect audit self-trigger paths while preserving real input-triggered checks.
 - A 12-hour Actions snapshot showed frequent candidate churn and cancelled stale heads, but no evidence of systemic runner queue saturation. The larger avoidable costs were fragmented commits and trigger fan-out.
+- Verify keeps Main validation mandatory for Main product changes; the independent API Studio build/E2E lane runs only when changed paths touch its product or shared runtime/build surfaces. Main-only tool/locale/guide changes skip that lane; unknown shared source paths fail closed.
 - Work rule: complete one coherent feature batch (implementation, tests, copy, guide, method notes), freeze it, open one PR, then inspect one exact-head CI/Verify/Preview set. Do not poll running jobs repeatedly or rerun superseded SHAs.
 - Production smoke scripts are control-plane inputs for the post-deploy gate: their edits run the route smoke against current Production without waiting for a new deployment. Product source/locale/guide changes remain deployable and wait for the exact production deployment. Test-only sources run CI/Verify but are excluded from this release classifier. Cloudflare Pages' own Git preview/build triggers are separate and are not changed here.
 

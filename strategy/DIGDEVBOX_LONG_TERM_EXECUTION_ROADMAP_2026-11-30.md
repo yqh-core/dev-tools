@@ -29,6 +29,7 @@ Ship real user-task outcomes, not workflow volume or visible activity. Preserve 
 
 - One complete candidate (implementation + tests + user copy + guide + method docs), one frozen PR head, one exact CI/Verify/Preview set.
 - Do not poll Actions repeatedly. Separate runner queue, compute, artifacts and Cloudflare readiness.
+- Keep the independent API Studio validation lane path-scoped; Main-only tool changes should not rebuild the separate product, while unknown shared source changes must run both lanes.
 - Fix demonstrated failures; never disable tests, lint or quality gates to make a workflow green.
 - Each site keeps its own visual identity; share methods, not a universal skin.
 - No invented users, traffic, revenue, conversions or human testing.

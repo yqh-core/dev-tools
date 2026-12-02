@@ -2,7 +2,7 @@ name: verify
 
 # 负责 Cloudflare 兼容构建与产品浏览器验收，不负责发布。
 # Main 的 dist/ 构建后立即运行选定 Chromium 回归，测试同一份产物；
-# 随后独立构建 API Studio 并运行产品站 E2E。发布仍由 Cloudflare Pages Git 集成负责。
+# API Studio 是独立产品，仅在变更触及其产品或共享运行时路径时构建并运行 E2E。发布仍由 Cloudflare Pages Git 集成负责。
 #
 # 这里刻意复刻 Cloudflare 侧的构建环境：node 22.16.0（v3 镜像默认值，来自 .nvmrc）
 # + pnpm 9.11.0（与 package.json 的 packageManager 一致）。
@@ -351,7 +351,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
 
-      - name: Aggregate required Main and API Studio validation lanes
+      - name: Aggregate required validation lanes for the changed product scope
         env:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           CLASSIFIER_RESULT: ${{ needs.classify-docs-only.result }}

@@ -460,3 +460,8 @@ Adding the Crontab responsive-screenshot artifact introduced one additional `act
 
 
 - Test-only sources are explicitly non-deployable: `*.test.ts` and `*.e2e.spec.ts` files run their CI/Verify lanes but do not trigger Cloudflare Pages deployment. Keep the product source/locale/guide deployable. This prevents a test-only fix from causing a full site release.
+
+
+## 2026-12-02 Verify lane scope
+
+The independent API Studio build and browser suite are now gated by changed paths. API Studio product files, its own E2E/build scripts, the API Debugger integration, shared UI/runtime surfaces and package/build configuration require that lane. Main-only tool implementations, tool guides, root locales and release-control scripts do not. Unknown or incomplete path lists fail closed and run API Studio. Main validation remains mandatory for Main product changes. This avoids paying for a second independent product build on every ordinary tool PR without weakening shared-code coverage.

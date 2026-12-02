@@ -28,6 +28,7 @@
 - `scripts/lib/crontab-generator-production-smoke.mjs` checks HTTP 200, final URL, canonical, title/H1, five-field grammar, next-five copy, meta description and indexability.
 - The smoke script/helper are excluded from deployable paths but included in Production smoke control paths. Script-only changes run the smoke without an unnecessary Pages deployment; product source/locale/guide changes still trigger deployment.
 - `workflow-validation-ownership.check.mjs`, `site-file-classifier.test.mjs`, `detect-post-deploy-release.test.mjs` and `workflow-action-runtime.node-check.mjs` protect the workflow wiring and exact action inventory.
+- Verify's independent API Studio build/E2E lane is path-scoped: API Studio product/shared runtime/build changes run it; Main-only tool/locale/guide changes skip it; unknown shared source paths fail closed.
 - Initial CI found lint formatting issues and one expected action-count mismatch caused by the new screenshot artifact reference. Both have been corrected; latest exact-head CI/Verify is pending. No pass or Production release is claimed yet.
 
 ## Next actions
