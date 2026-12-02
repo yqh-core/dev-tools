@@ -179,3 +179,8 @@ The consolidated product/test/docs tree was created as a single Git commit and p
 ## Lint correction after first-screen layout change — 2026-12-02
 
 The exact candidate `ea8cf04830790505c02792bfbee5a2a75c685985` triggered CI #46856876858 and Verify #46856876820. CI's only error was `no-multiple-empty-lines` at `src/pages/ApiStudio.page.vue:3773`, introduced by the moved History panel leaving two blank lines before the editor section closed. All other CI jobs were skipped after this Lint failure. The source correction removes only that redundant blank line; no behavior, assertion, lint rule or CI gate changed. A fresh exact-head validation set is required.
+
+
+## PR validation trigger — 2026-12-02
+
+This targeted lint correction was published as one consolidated Git-data commit. Because the previous Git-data ref publication did not emit the expected PR synchronize event, this final session-note update uses the Contents API once to ensure the current PR head receives the normal workflow trigger. Confirm exact-head CI, Verify and both applicable Preview checks from live GitHub metadata before acceptance.
