@@ -61,10 +61,10 @@ async function revealCollectionRunHistory(page: Page) {
   const summary = page.getByTestId('collection-run-history').locator('summary');
   await expect(summary).toBeVisible();
 
-  // Discover the real scroll chain from the target. CSS class names alone do
-  // not prove that an element owns the scroll range at this viewport.
+  // A node with overflow:hidden can still own a programmatic scroll offset.
+  // Measure every ancestor's actual scroll range instead of filtering only
+  // auto/scroll CSS overflow values.
   const scrollState = await summary.evaluate((target) => {
-    const scrollables: Element[] = [];
     const scrollers: Array<{
       tag: string
       className: string
@@ -78,10 +78,9 @@ async function revealCollectionRunHistory(page: Page) {
     while (ancestor) {
       const style = window.getComputedStyle(ancestor);
       const maxScrollTop = Math.max(0, ancestor.scrollHeight - ancestor.clientHeight);
-      if (['auto', 'scroll', 'overlay'].includes(style.overflowY) && maxScrollTop > 1) {
+      if (maxScrollTop > 1) {
         const before = ancestor.scrollTop;
         ancestor.scrollTop = 0;
-        scrollables.push(ancestor);
         scrollers.push({
           tag: ancestor.tagName.toLowerCase(),
           className: typeof ancestor.className === 'string' ? ancestor.className : '',
@@ -95,7 +94,8 @@ async function revealCollectionRunHistory(page: Page) {
     }
 
     const root = document.scrollingElement;
-    if (root && !scrollables.includes(root) && root.scrollHeight - root.clientHeight > 1) {
+    if (root && !scrollers.some((scroller) => scroller.className === 'document.scrollingElement')
+      && root.scrollHeight - root.clientHeight > 1) {
       const before = root.scrollTop;
       root.scrollTop = 0;
       scrollers.push({
@@ -120,7 +120,7 @@ async function revealCollectionRunHistory(page: Page) {
     };
   });
 
-  const scrollReset = scrollState.scrollers.every(scroller => scroller.after <= 1);
+  const scrollReset = scrollState.scrollers.every((scroller) => scroller.after <= 1);
   expect(scrollReset, `History scroll chain did not return to its top: ${JSON.stringify(scrollState)}`).toBe(true);
   await expect(summary).toBeInViewport();
   await expect.poll(() => summary.evaluate((element) => {
