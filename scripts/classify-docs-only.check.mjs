@@ -45,6 +45,7 @@ test('Main-only tool, locale, guide and release-script changes skip the independ
     'src/tools/crontab-generator/cron-schedule.test.ts',
     'src/tools/guides.en.ts',
     'locales/en.yml',
+    'src/seo/keyword-map.ts',
     'scripts/smoke-crontab-generator-production.mjs',
     'scripts/workflow-validation-ownership.check.mjs',
     '.github/workflows/verify.yml',

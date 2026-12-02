@@ -64,6 +64,7 @@ export function shouldRunApiStudioValidation(files) {
     // Main's individual tools and locale/guide registry do not feed the independent API Studio product.
     if (path.startsWith('src/tools/')) return false;
     if (path.startsWith('locales/')) return false;
+    if (path.startsWith('src/seo/')) return false;
     if (path.endsWith('.md')) return false;
 
     // Main-only release scripts, docs and workflow wiring are validated in their own lanes.
