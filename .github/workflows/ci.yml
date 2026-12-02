@@ -1,6 +1,6 @@
 name: ci
 
-# 质量门禁：lint / 单测 / 类型检查 / Relay 检查。
+# 质量门禁：lint / 单测 / 类型检查 / Relay 检查。Main 生产构建由 Verify 统一负责，避免重复构建。
 # Main 生产构建与基于 dist/ 的 Chromium 回归由 verify.yml 在同一 runner 顺序执行，
 # 避免两条并行工作流各自编译 Main 产物。CI 手动 dispatch 仍保留独立构建入口。
 # ci.yml 提供快速代码质量反馈；verify.yml 负责 Main 与独立 API Studio 的发布兼容验收。两者都不负责发布 —— 发布由 Cloudflare Pages Git 集成完成。

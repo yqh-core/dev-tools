@@ -12,6 +12,7 @@ const unitConverterSmoke = await readFile(new URL('./lib/unit-converter-producti
 const crontabSmoke = await readFile(new URL('./smoke-crontab-generator-production.mjs', import.meta.url), 'utf8');
 const aggregate = await readFile(new URL('./verify-gate-aggregation.mjs', import.meta.url), 'utf8');
 const classifier = await readFile(new URL('./classify-docs-only.mjs', import.meta.url), 'utf8');
+const ciWorkflow = await readFile(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8');
 
 const mainSpecs = [
   'src/tools/json-workspace/json-workspace.e2e.spec.ts',
@@ -104,6 +105,8 @@ test('API Studio lane is path-gated and fails closed when the classifier is unav
   assert.ok(buildGate.includes('API_STUDIO_VALIDATION_REQUIRED: ${{ needs.classify-docs-only.outputs.api_studio_validation }}'));
   assert.ok(aggregate.includes('apiStudioValidationRequired'));
   assert.ok(classifier.includes("'api_studio_validation=' + String(apiStudioValidation)"));
+  assert.ok(!ciWorkflow.includes('pnpm run build'), 'CI must not duplicate the Main build owned by Verify');
+  assert.ok(verify.includes('run: pnpm run build'), 'Verify owns the Main production build used by browser E2E');
 });
 
 test('API Studio validates its separate build and browser suite on its own runner', () => {

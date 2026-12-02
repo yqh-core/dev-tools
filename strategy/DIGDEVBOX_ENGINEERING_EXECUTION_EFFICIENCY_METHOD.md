@@ -465,3 +465,8 @@ Adding the Crontab responsive-screenshot artifact introduced one additional `act
 ## 2026-12-02 Verify lane scope
 
 The independent API Studio build and browser suite are now gated by changed paths. API Studio product files, its own E2E/build scripts, the API Debugger integration, shared UI/runtime surfaces and package/build configuration require that lane. Main-only tool implementations, tool guides, root locales and release-control scripts do not. Unknown or incomplete path lists fail closed and run API Studio. Main validation remains mandatory for Main product changes. This avoids paying for a second independent product build on every ordinary tool PR without weakening shared-code coverage.
+
+
+## Single build owner
+
+CI owns lint, unit tests, type checking and Relay/workflow checks. Verify owns the Main production build and runs browser E2E against that same `dist` output. Do not build Main once in CI and again in Verify for the same change set. Exact-tree reuse remains safe because the PR's Verify build was already green; workflow-dispatch and classifier-failure paths still fail closed and run the Verify lane.
