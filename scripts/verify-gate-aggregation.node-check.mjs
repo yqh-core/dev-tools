@@ -9,7 +9,7 @@ test('docs-only PR safely accepts skipped product lanes', () => {
     reuseMainChecks: 'false',
     mainValidationResult: 'skipped',
     apiStudioValidationResult: 'skipped',
-  }), { ok: true, skipped: true, reason: 'docs-only or exact-tree Main check reuse' });
+  }), { ok: true, skipped: true, reason: 'docs-only change set' });
 });
 
 test('exact-tree Main check reuse skips Main but still requires the API Studio lane when relevant', () => {
@@ -83,7 +83,7 @@ test('Main-only changes may skip the independent API Studio validation lane', ()
     apiStudioValidationRequired: 'false',
   });
   assert.equal(result.ok, true);
-  assert.match(result.reason, /API Studio validation is not required/);
+  assert.match(result.reason, /API Studio validation not required/);
 });
 
 test('unknown API Studio requirement fails closed and still requires the lane', () => {
