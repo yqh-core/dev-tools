@@ -1,4 +1,30 @@
-# CURRENT LONG-TERM EXECUTION ORDER — 2026-12-02 (Main 9e323f5; PR #392 measured and merged)
+# CURRENT LONG-TERM EXECUTION ORDER — 2026-12-02 (Main 3c174535)
+
+## North-star
+
+Ship real user-task outcomes, not workflow volume or visible activity. Preserve product quality, security and distinct art direction across nine core sites plus independent API Studio. Low-sample growth analytics stays monitor-only; prioritize feature usefulness, clarity, reliability and professional product presentation.
+
+## Ordered work
+
+1. **Finish API Studio integrated acceptance — PR #396.** Exact current head `63d7907b33855e0736efeec022760a484651e7b6`; CI success, API Studio lane success, Main lane still in progress at last recorded check. Merge only when exact-head Verify aggregate succeeds.
+2. **Fix CI post-deploy orchestration — Issue #386.** Replace runner-held 10-second Cloudflare check polling with event-driven join of Cloudflare's exact Pages check and successful Main Verify. Keep exact app ID/name, branch/SHA, Main ancestry, no-cache build marker and fail-closed path classifier. Add deterministic event ordering and idempotency. This frees runner occupancy during provider deployment; it does not shorten Cloudflare's deployment duration.
+3. **API Studio local Collection Run History — Issue #397.** Bounded local-only history, separate versioned schema, metadata whitelist, no raw URLs/request/response bodies/headers/env values/scripts/error text; read-only reopen, deliberate rerun only, clear/delete, quota and malformed-record recovery.
+4. **Main Crontab Generator — Issue #398.** Correct examples and guide/function mismatch; clearly identify standard five-field Unix cron vs optional seconds dialect; add next-five preview with IANA timezone and DST rules; copy, presets, concise EN/ZH instructions and browser task tests.
+5. **Forge Notes content batch.** Rebase #36/#37 on latest Main together and execute one CI/Preview. #31 remains draft/noindex until content review and explicit publish decision.
+6. **Portfolio selective maintenance.** StreamPlay/IP Locator reproduced usability bugs; DigImg only after Windows Runner security audit A–D; Fangdai only CSP/CORS/a11y maintenance; ImageForge/Draw and DigTTSReader remain HOLD; Geek Typing remains FROZEN.
+
+## Homepage and tools
+
+- Preserve five homepage groups: API / JSON / JWT / Conversion / Network. API Studio is the flagship full workspace; API Debugger remains quick one-request; `/tools` is complete. No duplicate grids or made-up metrics.
+- Main has 121 public tool directories; 42 colocated E2E, 64 any local test, 57 with no local test file. First produce a registry-based coverage map, then add task contracts by risk and use; do not fire 121 browser suites.
+- JSON Workspace already offers a local multi-step transform/format/validate/query/schema/type/diff workflow; do not add graph view without evidence that real nested-data tasks exceed tree/JSONPath.
+- Regex Tester is strict browser JavaScript RegExp, Worker-isolated with timeout and recovery. Do not emulate other engines; consider later curated discovery only if first-fold tests support it.
+- All ten experiences preserve individual art direction; shared method, not shared skin.
+
+
+---
+
+# PREVIOUS LONG-TERM EXECUTION ORDER — 2026-12-02 (Main 9e323f5; PR #392 measured and merged)
 
 1. **API Studio P2 (#303):** integrate environment/base URL creation, ordered nested requests, Collection Runner, FAIL / NOT SENT comprehension and manual recovery into one automated UI journey. Subflows already exist; add product code only if the joined fixture reproduces friction.
 2. **HTTP Status Checker (#393):** show a one-URL redirect trace and truthful Edge check time. Preserve max three followed redirects, per-hop SSRF checks, HEAD-first / GET-only-on-transport-failure, no cookies, Set-Cookie omission, 60-header cap and upstream 4xx/5xx distinction.

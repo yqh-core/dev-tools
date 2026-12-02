@@ -1,3 +1,57 @@
+# CURRENT EXECUTION BOARD — 2026-12-02 (Main 3c174535; PR #395 shipped; PR #396 active)
+
+**Current Main HEAD:** `3c174535da82f781e5f3f0f8858bdf6d92f2d581`.
+
+## Confirmed releases
+
+- PR #395 merged: HTTP Status Checker redirect trace / Edge check time shipped; preserve SSRF, redirect, method and response-header privacy guards.
+- Merge SHA Main CI #46802652313, Verify #46802652304, Cloudflare Pages deployment and Production smoke #46802694877 succeeded. The route-specific Production browser contract for redirect-trace EN/ZH details remains a follow-up; do not infer it from homepage smoke.
+- API Studio PR #385 Production-accepted at `2853fadc`; Body / Headers / Tests inspector and accessible response navigation shipped.
+
+## Current active WIP — PR #396
+
+- Exact head `63d7907b33855e0736efeec022760a484651e7b6`; CI #46805736198 SUCCESS; Verify #46805736139 still IN_PROGRESS at last recorded check.
+- API Studio validation lane SUCCESS; Main validation was provisioning Noto CJK fonts, before Chromium + Main E2E.
+- Test-only integrated journey: Environment → nested ordered collection → PASS/FAIL/NOT SENT → read-only diagnose/reopen → fix → deliberate rerun → redacted report, desktop/mobile.
+- No product runtime changes; do not merge until exact-head aggregate succeeds.
+
+## CI decision and next changes
+
+- Preserve parallel Main/API Studio lanes; one 847s serial vs 686s parallel sample; ~725s vs 396s critical path; observed queue wait 0s. Do not call it a percentile.
+- Latest 100-run sample: 30 PR heads, 12 cancelled at least once; branch fragmentation, not general queue saturation, is the measured issue.
+- One coherent batch and frozen candidate head. No micro-commit CI churn or busy-polling.
+- Next infrastructure batch #386: event-driven Pages check + Main Verify join; exact Cloudflare app/check/name/branch/SHA, current-Main ancestry, no-cache build marker, deterministic last-arrival ordering and duplicate idempotency. Goal is to release a runner during Cloudflare deploy and stop 10-second API polling; not to reduce provider build time.
+- Separate Playwright 1.32.3 → current stable upgrade and pre-provisioned image experiment. Do not cache browser binaries by default; official Playwright CI guidance says restore is often comparable to download and Linux system dependencies cannot be cached.
+
+## Product order
+
+1. PR #396 final exact-head validation and merge.
+2. CI event-driven release gate #386.
+3. API Studio local Collection Run History #397 (separate schema, bounded metadata allow-list, read-only reopen, explicit rerun, no sensitive payloads).
+4. Crontab Generator quality slice #398 (syntax dialect, examples, IANA timezone/DST next-five preview, copy, concise EN/ZH guidance, unit/E2E).
+5. Forge Notes #36/#37 one fresh branch; #31 stays draft/noindex.
+6. Continue selective portfolio fixes within the per-site gates.
+
+## Portfolio snapshot
+
+- DigImg: #38 open, #40/#41/#42 drafts; Windows Runner security A–D owner gate.
+- StreamPlay: #1 HLS/DASH open; selective.
+- IP Locator: selective; preserve lookup privacy.
+- Forge Notes: #31 draft/noindex; #36/#37 stale and require consolidated rebase.
+- Fangdai: `mortgage-calc`, MAINTAIN ONLY; #2 CSP/CORS/a11y; resolve CNAME-vs-README domain discrepancy before header edits.
+- ImageForge/Draw: HOLD; reliability only; Draw repo identity unverified.
+- DigTTSReader: HOLD; privacy/token/architecture gate.
+- Geek Typing: FROZEN.
+
+## Automation
+
+- API Studio Product Execution task ID `6b07931a698c8191a5a948c912d627ba`; historical last run `34aa1ebb-ace0-8327-8207-1fa04e665fa2` completed Dec 1.
+- Weekday Product UX QA task ID `6b07931b2678819186ee54e818945c69`; historical last run `60f06897-6cdc-832c-b16b-448ad7e1673f` completed Dec 1.
+- Neither result is a Dec 2 ten-site audit; keep run IDs distinct from automation IDs.
+
+
+---
+
 # CURRENT EXECUTION BOARD — 2026-12-02 (Main 9e323f5; PR #392 merged)
 
 **Current Main HEAD:** `9e323f58036c6d139a433bee4097262533f15ef3`.

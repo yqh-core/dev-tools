@@ -1,4 +1,43 @@
-# CURRENT TEN-PRODUCT EXECUTION MATRIX — 2026-12-02 (Main 9e323f5; PR #392 merged)
+# CURRENT TEN-PRODUCT EXECUTION MATRIX — 2026-12-02 (Main 3c174535; ten experiences)
+
+**Portfolio:** nine core sites plus independent API Studio = ten product experiences. This does not mean all ten are redesigned or release-ready.
+
+| Product | Confirmed state | Investment / next action |
+|---|---|---|
+| Main CoderKit / DigDevBox | Main `3c174535`; #395 redirect trace merged and Main production smoke passed; #396 integrated API Studio task E2E active. | Active core. Keep five homepage task groups; next tool slice #398 Cron Generator after #386/#397 sequencing. |
+| API Studio | Production-accepted #385 at `2853fadc`; #396 test-only integrated task journey; #397 local collection-run history tracked. | Flagship. Finish whole user task before feature-count expansion. Keep local-first, explicit Run, redaction and Relay gates. |
+| DigImg | Main `2cb0721d`; #38 open; #40/#41/#42 drafts. | Tier A, owner-gated by Windows Runner security A–D. No runner dispatch/rebase/ZIP trust assumption before owner evidence closes. |
+| StreamPlay | Main `012676b4`; HLS/DASH PR #1 open. | Selective; reproduce manifest/player/CORS/recovery/mobile-consent friction first. |
+| IP Locator | Main `a6b9974e`; no open PR observed in latest scan. | Selective; improve lookup/error recovery/mobile consent without changing privacy/network semantics. |
+| Forge Notes | Main `69a4b7f2`; #31 draft/noindex; #36/#37 open on old base. | Editorial support. Reconcile #36/#37 from latest Main as one content batch; never publish #31 without separate review. |
+| Fangdai / Mortgage Calc | Repo confirmed: `yqh-core/mortgage-calc`; README says MAINTAIN ONLY; issue #2 CSP/CORS/a11y. | Critical maintenance only. Resolve CNAME `fangdai.fktool.com` vs README / old issue reference `fangdai.digdevbox.com` before production header changes. Preserve finance formulas. |
+| ImageForge / Draw | ImageForge Main `a3b9cc18`; #16 diagnostic PR / #17 service worker / #10 production asset issue; Draw repo identity not confirmed. | HOLD; cache, service-worker and production asset reliability only. |
+| DigTTSReader | Main `27dfabd6`; #23 / #1 open; issue #22. | HOLD until branches reconcile with Main and token/privacy/architecture gates. |
+| Geek Typing | Main `a307018a`; no open PR observed. | FROZEN; no cosmetic or feature expansion. |
+
+## Portfolio-wide method
+
+- Keep each product's own audience, palette, typography, composition and density; share quality standards and research, never force a universal skin.
+- First fold: task promise, credible product value, obvious primary action, useful product proof and mobile-safe hierarchy.
+- Tool page: precise accepted input, output, options, validation, empty/error/loading/success states, limitations, realistic example and concise instructions.
+- Blog/editorial: technically reviewed, original, dated, reproducible and readable; no generic SEO filler.
+- Low-sample GSC / GA4 / AdSense remains monitor-only. Technical route / privacy / browser crawl remains a release gate.
+- Homepage stays API / JSON / JWT / Conversion / Network; API Studio full workspace and API Debugger quick request; keep complete `/tools`. Do not add duplicate Popular/Featured grids or fabricated usage/social proof.
+- Tool coverage audit on Main: 121 public tool directories; 42 have colocated E2E; 64 any colocated test; 57 no local test file. Treat this as a coverage-inventory gap, not proof of no central coverage. Generate registry-based test map and fill by user-value/risk tier.
+
+## Active order
+
+1. Main PR #396 final exact-head validation.
+2. #386 event-driven, idempotent production-gate orchestration.
+3. API Studio #397 local collection-run history.
+4. Main #398 Crontab Generator syntax/timezone/DST/task guidance.
+5. Forge Notes #36/#37 consolidate and validate; #31 stays draft.
+6. Selective StreamPlay/IP Locator, DigImg only after Windows Runner A–D, Fangdai critical maintenance only; maintain HOLD/FROZEN gates.
+
+---
+
+
+# PREVIOUS TEN-PRODUCT MATRIX SNAPSHOT — 2026-12-02 (Main 9e323f5; PR #392 merged)
 
 **Portfolio:** nine core sites plus independent API Studio = ten product experiences. This does not mean all ten have been redesigned.
 

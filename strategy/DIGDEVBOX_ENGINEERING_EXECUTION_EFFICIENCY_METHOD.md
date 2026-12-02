@@ -1,8 +1,46 @@
 # DigDevBox engineering execution efficiency method
 
-**Version:** 2.0 · **Effective:** 2026-12-02
+**Version:** 2.1 · **Effective:** 2026-12-02
 
 The objective is completed product outcomes, not commit count, workflow count or visible activity. Preserve meaningful quality gates while removing redundant starts, stale runs, repeated polling and fragmented work.
+
+## 0A. 2026-12-02 candidate fragmentation and runner occupancy audit
+
+A GitHub API snapshot of the latest 100 Main Actions runs covered roughly 12 hours:
+- 38 CI and 38 Verify runs.
+- 60 PR-triggered runs represented 30 distinct PR candidate heads.
+- 12/30 heads had at least one cancelled run, 11/30 had at least one failed run and 7/30 had a complete successful CI/Verify pair at the captured snapshot.
+- One experiment branch generated seven candidate SHAs and CI/Verify pairs in about 40 seconds; the later heads cancelled the earlier runs. Another feature branch generated five cancelled heads over about four minutes.
+- Eight Main push heads also spawned downstream workflow_run orchestration for post-deploy smoke, SEO crawl and API Studio production smoke. Some jobs are intentionally skipped; do not count all as full runner jobs.
+
+**Conclusion:** this short sample points to candidate fragmentation and trigger fan-out as avoidable cost. It does not prove general runner queue saturation. The controlled serial/parallel sample earlier observed zero queue wait; keep queue, runner time, artifact time and provider deployment readiness separate.
+
+**Enforceable rule:** one coherent feature + code + tests + copy + docs batch; one frozen PR head; one CI/Verify/Preview set. Do not push a series of micro-commits during a heavy run. Fixes discovered in-flight are consolidated into one next candidate only after current gates finish. Keep stale-head cancellation; prevent stale heads from being created.
+
+## 0B. Post-deploy wait: distinguish runner occupancy from provider time
+
+On Main merge SHA `3c174535`, the post-deploy job started at 03:27:47Z; Cloudflare's exact `Cloudflare Pages: coderkit` check completed successfully at 03:31:55Z; the 10-second polling loop exited at 03:32:02Z. The ~4m15s overlaps Cloudflare's actual build/deploy duration; it is not four minutes of needless queueing or user-facing time that could simply be removed.
+
+The avoidable cost is keeping a GitHub Actions runner allocated while Cloudflare builds and polling every ten seconds. The event-driven #386 design should free that runner and detect readiness sooner, not claim to accelerate Cloudflare.
+
+## 0C. Event-driven release join contract — Issue #386
+
+- Use both `check_run.completed` for external Cloudflare App ID 85455 / exact name `Cloudflare Pages: coderkit` / Main branch / exact SHA / success, and `workflow_run.completed` for exact successful Main `verify.yml` on that SHA.
+- Cloudflare and Verify may complete in either order. Only the signal that arrives later by provider completion timestamp may launch Production smoke; the earlier event queries the other side and exits without launching if the partner gate is not complete.
+- Fail closed on missing/equal timestamps unless one deterministic tie-break is explicitly tested. Keep current-Main ancestry/changed-path classifier, exact-SHA pairing and no-cache live build marker.
+- Stable release key includes repository + environment + Main SHA + Cloudflare check-run ID + Verify run ID. Serialize candidates by environment/SHA without cancelling an in-progress production smoke. Query previous smoke runs and no-op duplicate deliveries/reruns. Manual recovery uses the same safety gates.
+- Unit fixtures cover either completion order, duplicate/retried events, concurrent arrival, PR/preview/wrong-App/wrong-check/wrong-branch/wrong-SHA rejection, failed side, stale SHA, missing timestamp and failed-smoke recovery.
+- Keep `workflow_dispatch` for manual recovery. Do not remove the current 90×10s polling until event fixtures and live exact-SHA contract pass.
+
+## 0D. Main browser lane preparation — Noto CJK / Chromium / Playwright
+
+- Current Verify uses `pnpm install`, example coverage gate, SEO script self-check, build, then `apt-get update + fonts-noto-cjk`, `fc-cache`, `fc-match :lang=zh`, `pnpm exec playwright install chromium`, then selected Main browser E2E. Main and API Studio run in independent lanes and each provisions browser dependencies.
+- A current in-progress Main lane was observed at the Noto CJK font-install step before Chromium/E2E. No slow-step duration is claimed because the log endpoint was unavailable mid-run.
+- `package.json` declares `@playwright/test ^1.32.3`; `pnpm-lock.yaml` resolves 1.32.3. At research time the official npm registry listed stable Playwright 1.65.1; treat this as a separate staged dependency upgrade, not a side effect of #386.
+- Playwright's official CI guide says browser caching is generally not recommended because restoring browser binaries can cost as much as downloading them, while Linux system dependencies cannot be cached. Prefer a measured comparison against a version-matched official Playwright container, with pinned Noto CJK fonts (or a small derived pinned image), rather than blindly adding cache steps. Keep visual and browser checks.
+- Upgrade Playwright in a separate PR, align package + lock + browser revision, then measure cold setup and test time over at least three comparable runs before claiming improvement.
+
+
 
 
 ## 0. 2026-12-02 controlled parallel Verify result
