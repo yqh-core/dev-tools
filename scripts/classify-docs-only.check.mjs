@@ -67,6 +67,9 @@ test('API Studio product, its E2E, shared runtime and build dependencies require
     'pnpm-lock.yaml',
     'vite.config.ts',
     'scripts/build-api-studio.mjs',
+    'scripts/detect-api-studio-smoke.mjs',
+    'scripts/detect-api-studio-smoke.test.mjs',
+    'scripts/preview-api-studio.mjs',
   ]) {
     assert.equal(shouldRunApiStudioValidation([path]), true, path);
   }

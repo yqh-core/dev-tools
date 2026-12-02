@@ -19,6 +19,9 @@ const API_STUDIO_EXACT_PATHS = new Set([
   'scripts/build-api-studio.mjs',
   'scripts/build-main-or-api-studio.mjs',
   'scripts/check-api-studio-build.mjs',
+  'scripts/detect-api-studio-smoke.mjs',
+  'scripts/detect-api-studio-smoke.test.mjs',
+  'scripts/preview-api-studio.mjs',
   '.github/workflows/post-deploy-api-studio-smoke.yml',
 ]);
 
