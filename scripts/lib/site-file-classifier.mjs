@@ -1,8 +1,9 @@
 /**
- * Shared deployment boundary for Main Production and the nine-site crawl.
+ * Shared deployability classifier for the Main post-deploy gate and nine-site crawl.
  *
- * Unknown files are deployable by default. Only known control-plane material is
- * excluded, so a new generator under scripts/ cannot silently skip deployment.
+ * This does not configure Cloudflare Pages Git preview/build triggers. It decides
+ * whether the post-deploy gate waits for a new deployment. Unknown files are
+ * deployable by default so new site code cannot silently skip release verification.
  */
 const NON_DEPLOYABLE_PREFIXES = [
   '.github/',

@@ -23,7 +23,7 @@ Ship real user-task outcomes, not workflow volume or visible activity. Preserve 
 - PR #406 merged; final exact-head CI/Verify succeeded. The merged change upgrades 59 Action references across nine audited workflow files to Node 24-compatible releases while application Node remains `.nvmrc` 22.16.0 and pnpm remains 9.11.0.
 - API Studio Collection Run History is delivered through PRs #403/#405; no active API Studio product-code WIP is being continued from that feature.
 - Crontab Generator #398 is in PR #407. The first CI run exposed lint and action-inventory issues; both were corrected. The latest exact-head CI/Verify results are pending; no Production deployment is claimed.
-- The Crontab production smoke helper is control-plane-only: smoke-script edits do not deploy the site, but the post-deploy route contract still runs. Product source/locale/guide changes remain deployable.
+- The Crontab production smoke helper is control-plane-only: smoke-script edits run the route contract against current Production without making the post-deploy gate wait for a new deployment. Product source/locale/guide changes remain deployable and wait for the exact deployment. Cloudflare Pages Git preview/build triggers are separate.
 
 ## Durable rules
 

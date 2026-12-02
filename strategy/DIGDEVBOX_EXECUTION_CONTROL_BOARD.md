@@ -18,7 +18,7 @@
 
 - PR #406 removed CSP Preview and GSC audit self-trigger paths. CI and Verify remain independent parallel quality gates.
 - One complete feature batch → one frozen PR → one exact-head CI/Verify/Preview set. No micro-commit loops or repeated polling.
-- Production smoke helper files are control-plane inputs, not deployable assets; editing them runs the route smoke without triggering a Pages deployment. Site source/locale/guide changes remain deployable.
+- Production smoke helper files are control-plane inputs, not deployable site assets for the post-deploy gate; editing them runs the route smoke against current Production without waiting for a new deployment. Site source/locale/guide changes remain deployable and wait for the exact deployment. Cloudflare Pages Git preview/build triggers are separate.
 - Keep security, privacy, accessibility, browser E2E and Production checks. Do not reduce gates to make the board look green.
 
 ## Ordered continuation
