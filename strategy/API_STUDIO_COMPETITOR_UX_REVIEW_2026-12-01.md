@@ -1,3 +1,22 @@
+## Competitor review refresh — 2026-12-02
+
+This is a workflow benchmark, not a feature-count contest.
+
+### Official competitor updates
+
+- **Bruno v4.4.0 (2026-11-24):** value-preserving OpenAPI sync, collection-level authentication setup, contextual actions for specs, right-click selection-to-environment-variable, clearer sensitive-field handling and smoother high-iteration Collection Runner behavior. Translate the safe parts into API Studio's non-mutating refresh preview and explicit conflict resolution. Do not imply browser local storage is an encrypted secret vault. Official changelog: https://www.usebruno.com/changelog
+- **Hoppscotch 2026.11.1 (2026-11-30):** latest listed release is a reliability patch for self-hosted SPA fallback and desktop connection recovery, not a new feature wave. Its 2026.11.0 release added workspace/team extensibility. Reliability, recoverability and deployment operability are competitive quality—not a reason to copy account/team complexity. Official releases: https://github.com/hoppscotch/hoppscotch/releases
+- **Postman API Client:** broad benchmark for multi-protocol requests, authentication, collections/environments, pre/post JavaScript scripting and response inspection. Borrow the response-diagnosis information hierarchy, not its whole account/team/monitoring platform. Official overview: https://www.postman.com/product/api-client/
+- **JetBrains HTTP Client:** differentiates transient scratch requests from durable physical `.http` files, links executions to response output/history, and offers environment-aware run configurations. Transfer the distinction between experiment, durable request and execution result; do not copy desktop docking complexity into mobile. Official docs: https://www.jetbrains.com/help/idea/http-client-in-product-code-editor.html
+
+### Product application
+
+- API Studio remains the independent flagship at https://apistudio.digdevbox.com. Shipped response-inspection behavior includes Body / Headers / Tests, keyboard-accessible tabs, strict application JSON formatting, text-only safe rendering, header/body search and local-only response-section navigation.
+- Next P2 is a complete user path: first explicit request → save/organize → reuse an environment → run the collection in order → understand an assertion failure or NOT SENT item → recover manually without silent resend.
+- Reuse existing Collection Runner and OpenAPI-refresh behavior first. Add a bounded feature only when a reproducible friction case is captured in a task fixture and automated regression.
+- Preserve no-account/local-first behavior, explicit-send-only network activity, safe text display, redaction, backup compatibility and Relay owner gates. Masking does not equal encryption.
+- Do not claim user-study findings, adoption, uptime, protocol parity or commercial lift without measured evidence.
+
 ## Release outcome and next focus — 2026-12-01
 
 API Studio response-inspector PR #385 is merged at Main 2853fadc4793f49cdac4f3ff2c3cdffceb45ddad from exact tested head 13cbc5674f0379e1a15115c6dbccf0bd5dfe35ac. Production smoke #46672857734 passed 6/6; Main post-deploy smoke #46672857707 and nine-site technical crawl / quality gate #46672857754 succeeded.
