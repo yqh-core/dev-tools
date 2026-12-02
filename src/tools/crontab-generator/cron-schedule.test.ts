@@ -67,11 +67,13 @@ describe('getNextCronRuns', () => {
 
   it('uses Unix DOM/DOW OR semantics when both calendar fields are restricted', () => {
     const after = new Date('2026-06-02T00:00:00.000Z');
-    const runs = getNextCronRuns('0 9 1 * 1', 'UTC', after, 3);
+    const runs = getNextCronRuns('0 9 1 * 1', 'UTC', after, 5);
     expect(runs.map(run => run.toISOString())).toEqual([
       '2026-06-08T09:00:00.000Z',
+      '2026-06-15T09:00:00.000Z',
+      '2026-06-22T09:00:00.000Z',
+      '2026-06-29T09:00:00.000Z',
       '2026-07-01T09:00:00.000Z',
-      '2026-07-06T09:00:00.000Z',
     ]);
   });
 
