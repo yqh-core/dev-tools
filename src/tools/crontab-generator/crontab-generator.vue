@@ -159,8 +159,8 @@ async function copyExpression() {
     await navigator.clipboard.writeText(cron.value.trim());
     copied.value = true;
     if (copyTimer) {
-    clearTimeout(copyTimer);
-  }
+      clearTimeout(copyTimer);
+    }
     copyTimer = setTimeout(() => {
       copied.value = false;
     }, 1800);

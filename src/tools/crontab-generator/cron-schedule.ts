@@ -1,22 +1,22 @@
 export interface CronField {
-  values: number[],
+  values: number[]
   wildcard: boolean
 }
 
 export interface ParsedCron {
-  minute: CronField,
-  hour: CronField,
-  dayOfMonth: CronField,
-  month: CronField,
+  minute: CronField
+  hour: CronField
+  dayOfMonth: CronField
+  month: CronField
   dayOfWeek: CronField
 }
 
 export interface CronParseResult {
-  valid: boolean,
-  fields?: ParsedCron,
-  normalizedExpression?: string,
-  macro?: string,
-  error?: string,
+  valid: boolean
+  fields?: ParsedCron
+  normalizedExpression?: string
+  macro?: string
+  error?: string
   errorField?: number
 }
 
