@@ -71,10 +71,13 @@ test('Cron Generator validates Unix syntax and previews the next five runs', asy
 
   const timezoneSelect = page.getByTestId('cron-timezone');
   await timezoneSelect.locator('.n-base-selection').click();
-  // Naive UI renders the filterable options in a portal-backed virtual list,
-  // not as an input nested inside the select. Use its supported keyboard path.
-  await page.keyboard.press('End');
-  await page.keyboard.press('Enter');
+  // NSelect v2.35 focuses its internal filter input when the menu opens;
+  // the menu itself is teleported to the body, outside the select root.
+  await page.keyboard.type('UTC');
+  const utcOption = page.locator('.n-base-select-menu .n-base-select-option')
+    .filter({ hasText: /^UTC$/ });
+  await expect(utcOption).toBeVisible();
+  await utcOption.click();
   await expect(timezoneSelect).toContainText('UTC');
   await expect(page.getByTestId('cron-run')).toHaveCount(5);
   await expect(page.getByTestId('cron-next-runs')).toContainText('UTC');
