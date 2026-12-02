@@ -1,3 +1,14 @@
+# CURRENT QA / WIP UPDATE — 2026-12-02 (Main 0b348f8; API Studio PR #409 blocked by exact-head checks)
+
+- Main HEAD at start of this QA: `0b348f855efd40b5ed4ddbaf06663835cdbc08ca` (PR #408 merged; SiteOne artifact path fix retained all crawl assertions).
+- Active product-code WIP: [API Studio PR #409](https://github.com/yqh-core/dev-tools/pull/409), exact head `fc41a773a7f355014cff49b21939ef750e7adf52`, Collection / Folder / Request auth inheritance.
+- Exact-head CI #46946858135 FAILED at lint (150 errors / 901 warnings); Verify #46946858133 FAILED: Main TS errors (missing readinessCounts, CollectionNode type mismatch, undefined req) and API Studio E2E 12 passed / 30 failed with timeouts / Target closed. Do not merge, rerun, or claim Production acceptance.
+- QA record: [2026-12-02-ux-qa.md](ops/engineering-sessions/2026-12-02-ux-qa.md); findings posted to PR #409. Production interactive acceptance remains UNKNOWN.
+- **Single next action:** fix lint + TS failures, then diagnose first causal API Studio browser failure and batch corrections into one new candidate head; only then one exact CI/Verify/Preview set. Preserve one product WIP and all local-first / no-Relay-until-explicit-Send / no-encryption claims.
+- Automation reconciliation: Weekday UX QA last_run `093bb19b-b5d8-8332-b2f7-e6c5401c8459` is IN_PROGRESS; surfaced latest_result `60f06897-6cdc-832c-b16b-448ad7e1673f` is a different Dec 1 Unit Converter-only run. No status attribution made.
+
+---
+
 ## 2026-12-02 full portfolio and CI reconciliation (latest verified)
 
 ### Completed, exact-head verified
