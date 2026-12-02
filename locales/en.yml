@@ -604,7 +604,7 @@ tools:
     dstNote: "Daylight-saving transitions can skip or repeat local clock times. Actual behavior depends on the cron implementation on your host."
     eventBasedTitle: "Event-based schedule"
     eventBasedNote: "{'@'}reboot runs when the cron daemon starts. It has no wall-clock next-run preview, and availability depends on the host cron implementation."
-    macroNote: "Supported shortcuts: {'@'}hourly, {'@'}daily, {'@'}midnight, {'@'}weekly, {'@'}monthly, {'@'}yearly, {'@'}annually and @reboot."
+    macroNote: "Supported shortcuts: {'@'}hourly, {'@'}daily, {'@'}midnight, {'@'}weekly, {'@'}monthly, {'@'}yearly, {'@'}annually and {'@'}reboot."
     copyExpression: "Copy expression"
     copied: "Copied"
     copyFailed: "Clipboard access was unavailable. Select and copy the expression manually."

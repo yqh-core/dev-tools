@@ -601,7 +601,7 @@ tools:
     dstNote: "夏令时切换可能导致本地时间跳过或重复；实际行为取决于主机上的 cron 实现。"
     eventBasedTitle: "事件触发型排期"
     eventBasedNote: "{'@'}reboot 在 cron 守护进程启动时运行，因此没有可预测的日历执行时间；是否支持取决于主机上的 cron 实现。"
-    macroNote: "支持的快捷宏：@hourly、@daily、@midnight、@weekly、@monthly、@yearly、@annually 和 {'@'}reboot。"
+    macroNote: "支持的快捷宏：{'@'}hourly、{'@'}daily、{'@'}midnight、{'@'}weekly、{'@'}monthly、{'@'}yearly、{'@'}annually 和 {'@'}reboot。"
     copyExpression: "复制表达式"
     copied: "已复制"
     copyFailed: "无法访问剪贴板，请手动选择并复制表达式。"
