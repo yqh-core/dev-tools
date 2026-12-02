@@ -1,8 +1,16 @@
 # DigDevBox engineering execution efficiency method
 
-**Version:** 2.6 · **Effective:** 2026-12-02
+**Version:** 2.7 · **Effective:** 2026-12-02
 
 The objective is completed product outcomes, not commit count, workflow count or visible activity. Preserve meaningful quality gates while removing redundant starts, stale runs, repeated polling and fragmented work.
+
+## 2026-12-02 artifact cardinality regression — stable matrix output paths
+
+A real Main release exposed a workflow-layout edge case: `actions/download-artifact` extracts one matching artifact directly into the requested `path`; when several artifacts match and `merge-multiple: false`, it creates artifact-named subdirectories. A report consumer that assumes only the multi-artifact layout fails on a one-site matrix even though the archive was uploaded correctly. Official behavior: https://github.com/actions/download-artifact/issues/443.
+
+Reusable rule: make the topology explicit. This crawler emits unique slug-prefixed filenames, so use `merge-multiple: true` and consume `reports/<slug>.json` for one-site and multi-site matrices. Test the deterministic output-path contract. Inspect the actual ZIP and downloader semantics before attributing ENOENT to production SEO; do not relax any content, robots, 404, HTTP-health or schema check.
+
+Evidence: Main crawl artifact #15616544775 contains `main.json` at archive root; job #143554906949 passed and its report records 260 HTTP-200 URLs, zero 404/redirect/HTTP/transport errors. Only aggregation job #143558226732 failed on the assumed subdirectory.
 
 ## Current execution rule — one complete candidate, one validation set
 

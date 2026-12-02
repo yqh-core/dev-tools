@@ -1,4 +1,16 @@
-# CURRENT DEVELOPER HANDOFF — 2026-12-02 (PR #406 merged; Crontab Generator PR #407 active)
+# CURRENT DEVELOPER HANDOFF — 2026-12-02 (Main 991d666; Crontab shipped; PR #408 pending)
+
+Read this current block before older handoff snapshots. Main is `991d66696ea635da7dea0f303ff4e9be4b7a35e2`. PR #407 is merged and its Crontab Generator Production route check passed in #46907181566. The Main SiteOne crawl produced 260/260 HTTP-200 URLs with no 404, redirect, HTTP or crawler-transport errors; only its aggregation step failed on a single-artifact directory assumption. PR #408 fixes that artifact topology while keeping all SEO checks intact.
+
+After #408 passes exact-head checks, API Studio #303 auth inheritance is the next complete product-code batch. Use the latest issue comments for schema, legacy data, Postman import/export, backup v4, fail-closed unsupported authentication, zero passive Relay calls and desktop/mobile acceptance. Product Execution run/result `b3cf82b1-fd64-832d-a0ef-cc0588e98cc3` was audit-only; no code implementation is claimed.
+
+Weekday UX QA's latest completed run/result `60f06897-6cdc-832c-b16b-448ad7e1673f` covered only the Unit Converter SI/IEC case on 2026-12-01; it is not a ten-site QA result. Both task schedules remain unchanged. Keep one complete WIP at a time, avoid repeated Actions polling, and preserve the #400 Cloudflare account gate and all product hold tiers.
+
+---
+
+---
+
+# HISTORICAL DEVELOPER HANDOFF — 2026-12-02 (PR #406 merged; Crontab Generator PR #407 active)
 
 **Repository:** `yqh-core/dev-tools` · **Main baseline:** `abd8a098c0f7dba67c96359a81ca33f129a68477` · **Issue:** [#398](https://github.com/yqh-core/dev-tools/issues/398) · **PR:** [#407](https://github.com/yqh-core/dev-tools/pull/407)
 

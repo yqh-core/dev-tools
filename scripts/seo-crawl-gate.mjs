@@ -135,9 +135,13 @@ async function recheckSiteOne500(row, fetchImpl = fetch) {
   };
 }
 
+function reportFilePath(site, root = ROOT) {
+  // The download job merges slug-prefixed matrix artifacts into one stable directory.
+  return join(root, site.slug + '.json');
+}
+
 async function readReport(site) {
-  const file = join(ROOT, 'seo-crawl-' + site.slug, site.slug + '.json');
-  const raw = await readFile(file, 'utf8');
+  const raw = await readFile(reportFilePath(site), 'utf8');
   return JSON.parse(raw);
 }
 
@@ -321,7 +325,11 @@ async function main() {
     if (redirected200.ok) {
       throw new Error('self-test failed: a redirected URL must not clear the original route 500');
     }
-    console.log('PASS: SEO crawl gate self-tests (including strict dual-UA HTTP 500 recheck)');
+    if (reportFilePath({ slug: 'main' }, 'reports') !== join('reports', 'main.json')
+        || reportFilePath({ slug: 'digimg' }, 'reports') !== join('reports', 'digimg.json')) {
+      throw new Error('self-test failed: crawl report paths must remain flat and slug-specific across one-site and multi-site matrices');
+    }
+    console.log('PASS: SEO crawl gate self-tests (including strict dual-UA HTTP 500 recheck and stable matrix paths)');
     return;
   }
 

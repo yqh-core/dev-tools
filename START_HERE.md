@@ -1,4 +1,39 @@
-# CURRENT CONTINUATION — 2026-12-02 (Main abd8a098; API Studio History accepted; Crontab PR #407 active)
+# CURRENT CONTINUATION — 2026-12-02 (Main 991d666; Crontab #407 shipped; crawl report fix PR #408)
+
+**Repository:** `yqh-core/dev-tools` · **Main:** `991d66696ea635da7dea0f303ff4e9be4b7a35e2` · **Release:** [PR #407](https://github.com/yqh-core/dev-tools/pull/407) · **Next product:** [API Studio issue #303](https://github.com/yqh-core/dev-tools/issues/303)
+
+## Confirmed release
+- PR #407 merged 2026-12-02 from exact head `3cc1dcf85dfa59a948550ddce5f03fc9de93e115`. PR CI #46905208855 and Verify/build #46905208790 passed; exact-head CoderKit Preview passed.
+- Merge-SHA CI #46907097242 and Verify #46907097241 passed; Cloudflare Pages checks for `coderkit` and `apistudio` passed.
+- Postdeploy run #46907181566 passed. Production smoke verified the exact Main build, homepage routes/metadata and Crontab Generator route: HTTP 200, self-canonical, indexable, five-field Unix scope. Homepage visual smoke passed.
+- Crontab Generator is shipped. Do not reopen absent a reproduced defect.
+
+## SEO crawler — verified result and separate aggregator defect
+- Main crawl in #46907181485 succeeded and uploaded artifact #15616544775. I downloaded and inspected the archive: `main.json` is at its root.
+- Report: **260 URLs, all HTTP 200; zero 404s, redirects, HTTP errors or crawler transport errors**. robots.txt loaded successfully; required title, meta description and canonical checks are all OK. SiteOne raised only title/description length notices for some pages.
+- The aggregation job failed with ENOENT because one matching artifact is extracted directly to the download path, while the gate expected an artifact-named subdirectory. This is a report-layout defect, not a failed crawl.
+- PR #408 sets `merge-multiple: true` for collision-free slug-prefixed reports and reads `reports/<slug>.json`; it retains every quality assertion.
+
+## API Studio remains the highest product priority
+- The independent product remains at `https://apistudio.digdevbox.com`; Collection Run History Production acceptance #46881675429 passed 8/8 on desktop/mobile. Do not duplicate delivered History or response-inspector behavior.
+- Product Execution automation run/result `b3cf82b1-fd64-832d-a0ef-cc0588e98cc3` completed today's source and competitor audit. Next P1 is #303 Collection / Folder / Request auth inheritance: a pure resolver, explicit No Auth break, legacy request-local migration, safe Postman import/export and backup migration, fail-closed unsupported imports, zero Relay calls during passive editing/readiness/history, and explicit Send/Run only.
+- Keep API Studio's navy/mint workbench identity; use mature competitor task patterns, not wholesale visual or feature copying.
+
+## CI and portfolio order
+1. Complete PR #408 exact-head CI/Verify; merge only when terminal-success.
+2. Build #303 as one complete product slice: source, schema migration, tests, UI, import/export, backup, Runner/Send consistency, concise help and methodology.
+3. Keep #400 event-driven Pages orchestration deferred until an authorized Cloudflare owner configures Project updates and a real webhook payload proves immutable Production deployment/SHA identity. Retain the safe bounded poller in the meantime.
+4. Continue improving all ten distinct product experiences (nine core sites plus API Studio); do not claim all ten have been redesigned. Each site keeps its own art direction, competitors, first-fold task message, tool layout, professional terminology, guides and responsive acceptance. Preserve existing HOLD/FROZEN/MAINTAIN-ONLY and account/runner owner gates.
+5. Low-sample GSC/GA4/AdSense stays monitor-only; technical crawl is a regression gate, not a recurring analytics project.
+
+## Automation reconciliation
+- API Studio Product Execution: run and latest result both `b3cf82b1-fd64-832d-a0ef-cc0588e98cc3`, completed; source/competitor audit only, no implementation/tests claimed.
+- Weekday Product UX QA: latest completed run/result `60f06897-6cdc-832c-b16b-448ad7e1673f` is 2026-12-01 Unit Converter SI/IEC review only, not a ten-site sweep.
+- Both tasks remain enabled; schedules and timezones were not changed.
+
+---
+
+# HISTORICAL CHECKPOINT — 2026-12-02 (Main abd8a098; API Studio History accepted; Crontab PR #407 active)
 
 **Repository:** `yqh-core/dev-tools` · **Main:** `abd8a098c0f7dba67c96359a81ca33f129a68477` · **Current product PR:** [#407 — Crontab Generator](https://github.com/yqh-core/dev-tools/pull/407)
 
