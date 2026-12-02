@@ -559,7 +559,7 @@ tools:
 
   crontab-generator:
     title: "Crontab Generator — Unix Cron Schedule"
-    description: "Build and validate five-field Unix cron expressions, preview the next five runs in an IANA time zone, and copy a verified schedule."
+    description: "Validate five-field Unix cron expressions, understand their meaning and preview upcoming runs in an IANA time zone."
     editorTitle: "Build a cron schedule"
     editorDescription: "Enter a five-field Unix expression or start with a common schedule."
     expressionLabel: "Cron expression"
@@ -603,10 +603,10 @@ tools:
     syntaxStep: "/ step within a range"
     dayRule: "When both day-of-month and day-of-week are restricted, either field may match (OR semantics)."
     dialectNote: "This tool validates standard five-field Unix cron. This editor accepts numeric values only; seconds, month/day names, macros, Quartz, Spring and AWS EventBridge use other dialects."
-    localOnly: "Browser-local",
-    localOnlyDescription: "Parsing and schedule calculations stay in your browser; your expression is not uploaded.",
-    fieldBreakdown: "Cron field breakdown",
-    validBadge: "Valid Unix cron",
+    localOnly: "Browser-local"
+    localOnlyDescription: "Parsing and schedule calculations stay in your browser; your expression is not uploaded."
+    fieldBreakdown: "Cron field breakdown"
+    validBadge: "Valid Unix cron"
   http-status-codes:
     title: HTTP status codes
     description: Search registered HTTP response status codes, understand protocol semantics and distinguish responses from transport failures.

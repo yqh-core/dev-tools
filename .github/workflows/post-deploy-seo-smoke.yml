@@ -936,6 +936,11 @@ jobs:
           SITE_ORIGIN: https://www.digdevbox.com
         run: node scripts/smoke-unit-converter-production.mjs
 
+      - name: Verify Crontab Generator production route and five-field Unix contract
+        env:
+          SITE_ORIGIN: https://www.digdevbox.com
+        run: node scripts/smoke-crontab-generator-production.mjs
+
       - name: Assert Production is enforcing-only (no Preview Report-Only CSP header)
         shell: bash
         run: |

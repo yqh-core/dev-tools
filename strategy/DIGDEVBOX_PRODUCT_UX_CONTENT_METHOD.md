@@ -1,6 +1,6 @@
 # DigDevBox product UX and content method
 
-**Version:** 1.23 · **Updated:** 2026-12-02  
+**Version:** 1.24 · **Updated:** 2026-12-02  
 **Applies to:** the ten DigDevBox product/site experiences, including the independent API Studio product.
 
 This is the shared working method for improving product quality, homepage presentation, tool layouts, settings, tutorials and editorial content. It is a method standard, **not a shared visual template**. Each product keeps its own audience, brand, typography, color language, density and interaction model.
@@ -651,3 +651,29 @@ Sources checked 2026-12-01: WAI-ARIA APG Tabs Pattern and automatic-activation e
 ## 2026-12-02 API Studio Collection Run History first-screen correction
 
 Collection Run History is a secondary workflow but an important post-task action. Keep it above the request editor/Runner report once history exists, so users can reopen earlier runs without searching below a long response or test report. Hide the disclosure before the first completed run. Its label must say browser-local, with concise privacy guidance; inspection, filtering, export and deletion never trigger Relay. Test first-viewport visibility at desktop/mobile sizes and after reload.
+
+
+## 2026-12-02 Crontab Generator — task-led redesign and schedule preview
+
+### Competitor evidence and translation
+
+- Crontab.guru keeps the core interaction focused: one expression editor, immediate plain-language feedback and a low-friction copy action. Its compactness is worth preserving.
+- Crontab.io expands the task flow with common presets, the next five run times, IANA time-zone selection, a field reference, examples and FAQs. Adopt the useful task sequence, not its broad directory/SEO sprawl or unverified claims.
+- VibeFather is a useful visual benchmark for strong hierarchy, curated discovery, visible live output, restrained accent use and clear detail sections. It is a template marketplace, not a cron-tool functional competitor; transfer its presentation discipline, not its dark skin or marketplace structure.
+- The tool keeps DigDevBox's existing design language and uses a focused workbench: expression first, compact presets, immediate validity/meaning, five field cards, next-five schedule list, searchable IANA time zone and concise syntax notes. Mobile layout collapses to two-column field cards and stacked controls.
+
+### Shipped candidate behavior
+
+- The default contract is standard five-field Unix cron: minute, hour, day-of-month, month and day-of-week. The editor accepts numeric values, lists, inclusive ranges and positive steps; Sunday accepts 0 or 7.
+- Seconds, month/day names, macros, Quartz, Spring and AWS EventBridge dialects are explicitly out of scope. Never imply that one cron dialect is portable to every scheduler.
+- Day-of-month/day-of-week matching follows common Unix OR semantics when both fields are restricted. This rule is explained beside the syntax reference and in both language guides.
+- Next-five calculations use IANA time-zone data via the browser Intl API. Nonexistent spring-forward wall times are skipped; ambiguous fall-back wall times can map to two UTC instants. The interface explicitly says that actual daemon behavior is host-implementation-specific and that selecting a zone changes preview only.
+- Parsing and preview are browser-local. No expression is uploaded, no scheduler is configured, and no job is executed.
+- EN/ZH UI labels and guides now agree with tested behavior. The copy is concise, technically explicit and avoids claiming server execution or universal DST guarantees.
+
+### Acceptance evidence required
+
+- Deterministic unit tests for five-field parsing, lists/ranges/steps, field bounds, six-field rejection, Sunday alias, DOM/DOW OR semantics, next-five UTC output, DST spring-forward and fall-back, and impossible calendar dates.
+- Desktop/mobile Playwright task flow: preset → inspect meaning → change IANA zone → verify five upcoming rows → invalid six-field expression → validation feedback. Check 320/360/390/1440 px for horizontal overflow and confirm no Relay request.
+- Production route smoke checks HTTP 200, canonical URL, title, indexable state and an accurate five-field Unix cron meta description.
+- Do not add a heavy cron dependency solely for the preview. The current browser-native implementation must remain covered by deterministic DST fixtures and bounded search (eight-year horizon); revisit a maintained parser only if scheduler compatibility requirements expand.
