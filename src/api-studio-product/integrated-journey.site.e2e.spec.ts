@@ -60,60 +60,20 @@ async function addEnvironmentVariable(page: Page, name: string, value: string, s
 async function revealCollectionRunHistory(page: Page) {
   const summary = page.getByTestId('collection-run-history').locator('summary');
 
-  const scrollers = await summary.evaluate((element) => {
-    const candidates: { element: HTMLElement; maxScrollTop: number; kind: string }[] = [];
-    let ancestor = element.parentElement;
-
-    // Discover the live vertical scroll chain. A class name or overflow
-    // declaration alone does not prove that an element can actually scroll.
-    while (ancestor && ancestor !== document.body && ancestor !== document.documentElement) {
-      const style = window.getComputedStyle(ancestor);
-      const maxScrollTop = ancestor.scrollHeight - ancestor.clientHeight;
-      if (maxScrollTop > 1 && /^(auto|scroll|overlay)$/.test(style.overflowY)) {
-        candidates.push({ element: ancestor, maxScrollTop, kind: 'element' });
-      }
-      ancestor = ancestor.parentElement;
-    }
-
-    const documentScroller = document.scrollingElement as HTMLElement | null;
-    const documentMaxScrollTop = documentScroller
-      ? documentScroller.scrollHeight - documentScroller.clientHeight
-      : 0;
-    if (documentScroller && documentMaxScrollTop > 1
-      && !candidates.some(candidate => candidate.element === documentScroller)) {
-      candidates.push({ element: documentScroller, maxScrollTop: documentMaxScrollTop, kind: 'document' });
-    }
-
-    if (!candidates.length) {
-      throw new Error('Collection Run History has no scrollable vertical ancestor.');
-    }
-
-    // Scroll every measured ancestor from inner to outer. A nested panel may
-    // scroll internally while its own container still needs to enter the viewport.
-    for (const candidate of candidates) {
-      candidate.element.scrollTop = candidate.maxScrollTop;
-    }
-
-    return candidates.map(candidate => ({
-      kind: candidate.kind,
-      tag: candidate.element.tagName,
-      className: String(candidate.element.className),
-      maxScrollTop: candidate.maxScrollTop,
-      actualScrollTop: candidate.element.scrollTop,
-    }));
-  });
-
-  expect(scrollers.length).toBeGreaterThan(0);
-  for (const scroller of scrollers) {
-    expect(scroller.maxScrollTop).toBeGreaterThan(1);
-    expect(scroller.actualScrollTop).toBeGreaterThan(0);
-  }
+  // Native focus uses the browser's own scroll-into-view behavior for a
+  // keyboard-focusable disclosure summary. This reveals nested scroll regions
+  // without guessing which ancestor owns scrolling or overscrolling the page.
+  await expect(summary).toBeVisible();
+  await summary.focus();
+  await expect(summary).toBeFocused();
   await expect(summary).toBeInViewport();
   await expect.poll(() => summary.evaluate((element) => {
     const rect = element.getBoundingClientRect();
     const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
     return Boolean(hit && (hit === element || element.contains(hit)));
   })).toBe(true);
+
+  // Keep a real pointer interaction after the visibility and hit-test checks.
   await summary.click({ timeout: 5_000 });
 }
 async function runJourney(page: Page, viewportName: string, testInfo: TestInfo) {
