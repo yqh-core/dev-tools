@@ -1,39 +1,37 @@
-# CURRENT TEN-PRODUCT EXECUTION MATRIX — 2026-12-02 (Main 3c174535; ten experiences)
+# CURRENT TEN-PRODUCT EXECUTION MATRIX — 2026-12-02 (Main 79715b7; ten experiences)
 
-**Portfolio:** nine core sites plus independent API Studio = ten product experiences. This does not mean all ten are redesigned or release-ready.
+**Portfolio:** nine core sites plus independent API Studio = ten product experiences. This is the portfolio scope, not a claim that all ten have been redesigned or are release-ready.
 
 | Product | Confirmed state | Investment / next action |
 |---|---|---|
-| Main CoderKit / DigDevBox | Main `3c174535`; #395 redirect trace merged and Main production smoke passed; #396 integrated API Studio task E2E active. | Active core. Keep five homepage task groups; next tool slice #398 Cron Generator after #386/#397 sequencing. |
-| API Studio | Production-accepted #385 at `2853fadc`; #396 test-only integrated task journey; #397 local collection-run history tracked. | Flagship. Finish whole user task before feature-count expansion. Keep local-first, explicit Run, redaction and Relay gates. |
-| DigImg | Main `2cb0721d`; #38 open; #40/#41/#42 drafts. | Tier A, owner-gated by Windows Runner security A–D. No runner dispatch/rebase/ZIP trust assumption before owner evidence closes. |
-| StreamPlay | Main `012676b4`; HLS/DASH PR #1 open. | Selective; reproduce manifest/player/CORS/recovery/mobile-consent friction first. |
-| IP Locator | Main `a6b9974e`; no open PR observed in latest scan. | Selective; improve lookup/error recovery/mobile consent without changing privacy/network semantics. |
-| Forge Notes | Main `69a4b7f2`; #31 draft/noindex; #36/#37 open on old base. | Editorial support. Reconcile #36/#37 from latest Main as one content batch; never publish #31 without separate review. |
-| Fangdai / Mortgage Calc | Repo confirmed: `yqh-core/mortgage-calc`; README says MAINTAIN ONLY; issue #2 CSP/CORS/a11y. | Critical maintenance only. Resolve CNAME `fangdai.fktool.com` vs README / old issue reference `fangdai.digdevbox.com` before production header changes. Preserve finance formulas. |
-| ImageForge / Draw | ImageForge Main `a3b9cc18`; #16 diagnostic PR / #17 service worker / #10 production asset issue; Draw repo identity not confirmed. | HOLD; cache, service-worker and production asset reliability only. |
-| DigTTSReader | Main `27dfabd6`; #23 / #1 open; issue #22. | HOLD until branches reconcile with Main and token/privacy/architecture gates. |
-| Geek Typing | Main `a307018a`; no open PR observed. | FROZEN; no cosmetic or feature expansion. |
+| Main CoderKit / DigDevBox | Main 79715b7; #395 shipped; #396 integrated API Studio task E2E merged. | Active core. Keep five homepage task groups and /tools; next tool #398 Cron Generator after API Studio #397 and #400 phase-0. |
+| API Studio | Independent Production accepted at #385 / 2853fadc; #396 integrated user-task E2E merged; #397 / PR #403 local Collection Run History is the sole active product-code WIP. | Flagship. Latest correction surfaces history at editor top after first run; exact-head CI / Verify / Preview pending. Then Production-verify the complete lifecycle; follow with environment/context actions, Runner recovery and precise script guidance. |
+| DigImg | Main 2cb0721d; #38 open; #40/#41/#42 drafts. | Tier A but owner-gated by Windows Runner security A–D. Do not dispatch/rebase work assuming persistent runner trust before owner evidence closes. |
+| StreamPlay | Main 012676b4; HLS/DASH PR #1 open. | Selective. Reproduce manifest, playback, CORS, recovery or mobile-consent friction first. |
+| IP Locator | Main a6b9974e; no open PR observed in previous scan. | Selective. Improve query clarity, error recovery and mobile consent without changing privacy/network semantics. |
+| Forge Notes | Main 69a4b7f2; #31 draft/noindex; #36/#37 stale. | Editorial support. Reconcile #36/#37 from current Main together; do not publish #31 without content review and an explicit decision. |
+| Fangdai / Mortgage Calc | Repo yqh-core/mortgage-calc; MAINTAIN ONLY. | Critical maintenance only. Resolve fangdai.fktool.com vs fangdai.digdevbox.com discrepancy before production header changes; preserve financial assumptions/formulas. |
+| ImageForge / Draw | ImageForge Main a3b9cc18; Draw repo identity still unconfirmed. | HOLD; reliability fixes only; do not guess Draw repo identity. |
+| DigTTSReader | Main 27dfabd6; #23 / #1 open. | HOLD until branch, token, privacy and architecture gates are reconciled. |
+| Geek Typing | Main a307018a. | FROZEN; no cosmetic or feature expansion. |
 
 ## Portfolio-wide method
 
-- Keep each product's own audience, palette, typography, composition and density; share quality standards and research, never force a universal skin.
-- First fold: task promise, credible product value, obvious primary action, useful product proof and mobile-safe hierarchy.
-- Tool page: precise accepted input, output, options, validation, empty/error/loading/success states, limitations, realistic example and concise instructions.
-- Blog/editorial: technically reviewed, original, dated, reproducible and readable; no generic SEO filler.
-- Low-sample GSC / GA4 / AdSense remains monitor-only. Technical route / privacy / browser crawl remains a release gate.
-- Homepage stays API / JSON / JWT / Conversion / Network; API Studio full workspace and API Debugger quick request; keep complete `/tools`. Do not add duplicate Popular/Featured grids or fabricated usage/social proof.
-- Tool coverage audit on Main: 121 public tool directories; 42 have colocated E2E; 64 any colocated test; 57 no local test file. Treat this as a coverage-inventory gap, not proof of no central coverage. Generate registry-based test map and fill by user-value/risk tier.
+- Preserve each product's own audience, art direction, palette, typography, density and interaction model. Share methodology and quality standards, not a universal skin.
+- First fold: task promise, credible product value, primary action and product proof; no fabricated metrics or redundant grids.
+- Tool page: precise accepted input, output and options; useful validation / empty / loading / success / failure states; realistic example; concise and technically correct EN/ZH guidance.
+- Editorial: original, technically reviewed, dated and reproducible; no generic SEO filler.
+- Low-sample GSC / GA4 / AdSense remains monitor-only. Technical route / privacy / browser / Production crawl is a release gate.
+- Main homepage remains API / JSON / JWT / Conversion / Network. API Studio is the full workspace; API Debugger is the quick single-request path; keep full /tools.
+- Test inventory currently counts 121 Main public tool directories, 42 with colocated E2E files, 64 with any colocated unit/E2E test and 57 without a colocated test file. This is an inventory signal, not proof of no central coverage. Build registry-based coverage mapping before indiscriminate browser-test expansion.
 
 ## Active order
 
-1. Main PR #396 final exact-head validation.
-2. #386 event-driven, idempotent production-gate orchestration.
-3. API Studio #397 local collection-run history.
-4. Main #398 Crontab Generator syntax/timezone/DST/task guidance.
-5. Forge Notes #36/#37 consolidate and validate; #31 stays draft.
-6. Selective StreamPlay/IP Locator, DigImg only after Windows Runner A–D, Fangdai critical maintenance only; maintain HOLD/FROZEN gates.
-
+1. Finish API Studio #397 as one implementation + unit + desktop/mobile E2E + privacy/docs candidate; validate one exact PR head.
+2. Execute #400 phase-0 Cloudflare event delivery proof. Do not replace polling unless the real provider event is observed by a no-side-effect probe.
+3. Main #398 Crontab Generator syntax, dialect, deterministic IANA timezone/DST next-five preview and bilingual guide.
+4. Forge Notes #36/#37 consolidate on fresh Main; keep #31 draft/noindex.
+5. Selective StreamPlay/IP Locator and DigImg only after its Windows Runner owner gate; maintain Fangdai / HOLD / FROZEN boundaries.
 ---
 
 
@@ -590,3 +588,8 @@ Live inventory at the last check still held exactly two enabled schedules. No ma
 
 The nine-site production crawl's accessibility warnings were traced to intentionally noindex legacy routes/controls; do not spend product redesign effort or reindex them just to raise the aggregate score. The broad wildcard ACAO on static HTML likely reflects Cloudflare Pages' default static-asset response header; verify HTML, JS/CSS/fonts/images and Pages Function responses independently before changing anything. Main's public homepage currently presents five task groups and 121 tools; do not reopen broad homepage redesign absent a reproduced discovery defect.
 
+
+
+## 2026-12-02 flagship execution correction
+
+Do not classify #403 as shipped until the newest exact-head CI, Verify, both applicable Pages Previews, merge-SHA checks and independent API Studio Production task flow pass. The history control belongs at the editor top after the first saved run; the product test protects real visibility, not a scroll workaround.

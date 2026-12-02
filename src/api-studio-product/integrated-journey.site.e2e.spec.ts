@@ -57,6 +57,81 @@ async function addEnvironmentVariable(page: Page, name: string, value: string, s
   await expect(page.locator(`[data-test-id="var-row"][data-var-name="${name}"]`)).toBeVisible();
 }
 
+async function revealCollectionRunHistory(page: Page) {
+  const summary = page.getByTestId('collection-run-history').locator('summary');
+  await expect(summary).toBeVisible();
+
+  // A node with overflow:hidden can still own a programmatic scroll offset.
+  // Measure every ancestor's actual scroll range instead of filtering only
+  // auto/scroll CSS overflow values.
+  const scrollState = await summary.evaluate((target) => {
+    const scrollers: Array<{
+      tag: string
+      className: string
+      overflowY: string
+      before: number
+      after: number
+      maxScrollTop: number
+    }> = [];
+
+    let ancestor = target.parentElement;
+    while (ancestor) {
+      const style = window.getComputedStyle(ancestor);
+      const maxScrollTop = Math.max(0, ancestor.scrollHeight - ancestor.clientHeight);
+      if (maxScrollTop > 1) {
+        const before = ancestor.scrollTop;
+        ancestor.scrollTop = 0;
+        scrollers.push({
+          tag: ancestor.tagName.toLowerCase(),
+          className: typeof ancestor.className === 'string' ? ancestor.className : '',
+          overflowY: style.overflowY,
+          before,
+          after: ancestor.scrollTop,
+          maxScrollTop,
+        });
+      }
+      ancestor = ancestor.parentElement;
+    }
+
+    const root = document.scrollingElement;
+    if (root && !scrollers.some(scroller => scroller.className === 'document.scrollingElement')
+      && root.scrollHeight - root.clientHeight > 1) {
+      const before = root.scrollTop;
+      root.scrollTop = 0;
+      scrollers.push({
+        tag: root.tagName.toLowerCase(),
+        className: 'document.scrollingElement',
+        overflowY: window.getComputedStyle(root).overflowY,
+        before,
+        after: root.scrollTop,
+        maxScrollTop: root.scrollHeight - root.clientHeight,
+      });
+    }
+
+    const rect = target.getBoundingClientRect();
+    return {
+      rect: { top: rect.top, right: rect.right, bottom: rect.bottom, left: rect.left },
+      viewport: {
+        width: document.documentElement.clientWidth,
+        height: document.documentElement.clientHeight,
+      },
+      scrollers,
+      documentScrollTop: root?.scrollTop ?? window.scrollY,
+    };
+  });
+
+  const scrollReset = scrollState.scrollers.every(scroller => scroller.after <= 1);
+  expect(scrollReset, `History scroll chain did not return to its top: ${JSON.stringify(scrollState)}`).toBe(true);
+  await expect(summary).toBeInViewport();
+  await expect.poll(() => summary.evaluate((element) => {
+    const rect = element.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    return Boolean(hit && (hit === element || element.contains(hit)));
+  })).toBe(true);
+
+  // Exercise the same real disclosure interaction available to mouse and touch users.
+  await summary.click({ timeout: 5_000 });
+}
 async function runJourney(page: Page, viewportName: string, testInfo: TestInfo) {
   const relayUrls: string[] = [];
   await page.route('**/api/apiproxy', async (route) => {
@@ -181,7 +256,73 @@ async function runJourney(page: Page, viewportName: string, testInfo: TestInfo) 
   }));
   expect(dimensions.document, `${viewportName} workspace must not overflow horizontally`).toBeLessThanOrEqual(dimensions.viewport);
 
+  // Two complete runs are retained in a browser-local metadata-only history.
+  const history = page.getByTestId('collection-run-history');
+  await revealCollectionRunHistory(page);
   await page.screenshot({ path: testInfo.outputPath(`integrated-journey-${viewportName}.png`), fullPage: true });
+  const historyItems = history.getByTestId('collection-run-history-item');
+  await expect(historyItems).toHaveCount(2);
+  const storageKey = ['api-studio', 'collection-run-history'].join(':');
+  const historyRaw = await page.evaluate(key => localStorage.getItem(key), storageKey);
+  expect(historyRaw).toBeTruthy();
+  expect(historyRaw).not.toContain(SECRET_VALUE);
+  expect(historyRaw).not.toContain('https://api.test');
+  expect(historyRaw).not.toContain('token=');
+  const envelope = JSON.parse(historyRaw!) as { version: number; entries: Record<string, unknown>[] };
+  expect(envelope.version).toBe(1);
+  expect(Object.keys(envelope.entries[0]).sort()).toEqual([
+    'assertionsPassed', 'assertionsTotal', 'cancelled', 'collectionName', 'durationMs',
+    'environmentName', 'failed', 'finishedAt', 'id', 'notSent', 'passed', 'results',
+    'resultsTruncated', 'scriptTestsPassed', 'scriptTestsTotal', 'sent', 'startedAt',
+    'stoppedEarly', 'total',
+  ]);
+  expect(Object.keys((envelope.entries[0].results as Record<string, unknown>[])[0]).sort()).toEqual([
+    'elapsedMs', 'errorOrigin', 'id', 'method', 'name', 'passed', 'sent', 'status',
+  ]);
+
+  // Reload restores both runs. Opening and filtering a historical run must not contact Relay.
+  await page.reload();
+  await expect(page.getByTestId('api-studio-root')).toBeVisible();
+  const reloadedHistory = page.getByTestId('collection-run-history');
+  await revealCollectionRunHistory(page);
+  const reloadedItems = reloadedHistory.getByTestId('collection-run-history-item');
+  await expect(reloadedItems).toHaveCount(2);
+  const firstRun = reloadedItems.last();
+  await firstRun.getByTestId('collection-run-history-open').click();
+  const historicalDetail = reloadedHistory.getByTestId('collection-run-history-detail');
+  await expect(historicalDetail).toBeVisible();
+  await expect(historicalDetail.getByTestId('collection-run-history-result')).toHaveCount(3);
+  await historicalDetail.getByTestId('collection-run-history-filter-failed').click();
+  await expect(historicalDetail.getByTestId('collection-run-history-result')).toHaveCount(1);
+  await expect(historicalDetail.getByTestId('collection-run-history-result')).toHaveAttribute('data-outcome', 'failed');
+  await historicalDetail.getByTestId('collection-run-history-filter-not-sent').click();
+  await expect(historicalDetail.getByTestId('collection-run-history-result')).toHaveCount(1);
+  await expect(historicalDetail.getByTestId('collection-run-history-result')).toHaveAttribute('data-outcome', 'not-sent');
+  await historicalDetail.getByTestId('collection-run-history-download').click();
+  expect(relayUrls).toHaveLength(5);
+
+  // Clear one run, then clear all; neither action is allowed to re-run a request.
+  await firstRun.getByTestId('collection-run-history-delete').click();
+  await expect(reloadedItems).toHaveCount(1);
+  page.once('dialog', dialog => dialog.accept());
+  await reloadedHistory.getByTestId('collection-run-history-clear').click();
+  await expect(reloadedItems).toHaveCount(0);
+  expect(relayUrls).toHaveLength(5);
+
+  // Browser storage quota failures must not hide the current live run result.
+  await page.evaluate((key) => {
+    const originalSetItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (name: string, value: string) {
+      if (name === key) {
+        throw new DOMException('Synthetic quota exceeded', 'QuotaExceededError');
+      }
+      return originalSetItem.call(this, name, value);
+    };
+  }, storageKey);
+  await page.getByTestId('run-collection').click();
+  await expect(page.getByTestId('run-result-status')).toHaveText('All checks passed');
+  await expect(page.getByTestId('collection-run-history-notice')).toContainText('only available in this tab');
+  expect(relayUrls).toHaveLength(8);
 }
 
 for (const viewport of [

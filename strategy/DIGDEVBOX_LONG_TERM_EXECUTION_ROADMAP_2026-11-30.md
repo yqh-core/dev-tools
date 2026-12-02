@@ -1,26 +1,42 @@
-# CURRENT LONG-TERM EXECUTION ORDER — 2026-12-02 (Main 3c174535)
+## 2026-12-02 current API Studio delivery update
+
+PR #403 remains the only active product-code WIP. Its previous exact head passed CI but Verify exposed that Collection Run History was buried below a long Runner report on desktop/mobile. The product correction moves its disclosure to the editor first screen when history exists and keeps first-use uncluttered; E2E protects actual first-screen visibility. The new exact-head CI / Verify / both applicable Pages Previews must pass before merge. Then verify the merge SHA and API Studio Production task flow. Issue #404 Node 24 Actions migration remains next, as a separate workflow-only batch.
+
+---
+
+# CURRENT LONG-TERM EXECUTION ORDER — 2026-12-02 (Main 79715b7; API Studio #397 active)
 
 ## North-star
 
-Ship real user-task outcomes, not workflow volume or visible activity. Preserve product quality, security and distinct art direction across nine core sites plus independent API Studio. Low-sample growth analytics stays monitor-only; prioritize feature usefulness, clarity, reliability and professional product presentation.
+Ship real user-task outcomes, not workflow volume or visible activity. Preserve quality, security and distinct art direction across nine core sites plus independent API Studio. Low-sample growth analytics stays monitor-only; prioritize useful functions, readable professional guidance, reliable interactions and commercial-grade product presentation.
 
 ## Ordered work
 
-1. **Finish API Studio integrated acceptance — PR #396.** Exact current head `63d7907b33855e0736efeec022760a484651e7b6`; CI success, API Studio lane success, Main lane still in progress at last recorded check. Merge only when exact-head Verify aggregate succeeds.
-2. **Fix CI post-deploy orchestration — Issue #386.** Replace runner-held 10-second Cloudflare check polling with event-driven join of Cloudflare's exact Pages check and successful Main Verify. Keep exact app ID/name, branch/SHA, Main ancestry, no-cache build marker and fail-closed path classifier. Add deterministic event ordering and idempotency. This frees runner occupancy during provider deployment; it does not shorten Cloudflare's deployment duration.
-3. **API Studio local Collection Run History — Issue #397.** Bounded local-only history, separate versioned schema, metadata whitelist, no raw URLs/request/response bodies/headers/env values/scripts/error text; read-only reopen, deliberate rerun only, clear/delete, quota and malformed-record recovery.
-4. **Main Crontab Generator — Issue #398.** Correct examples and guide/function mismatch; clearly identify standard five-field Unix cron vs optional seconds dialect; add next-five preview with IANA timezone and DST rules; copy, presets, concise EN/ZH instructions and browser task tests.
-5. **Forge Notes content batch.** Rebase #36/#37 on latest Main together and execute one CI/Preview. #31 remains draft/noindex until content review and explicit publish decision.
-6. **Portfolio selective maintenance.** StreamPlay/IP Locator reproduced usability bugs; DigImg only after Windows Runner security audit A–D; Fangdai only CSP/CORS/a11y maintenance; ImageForge/Draw and DigTTSReader remain HOLD; Geek Typing remains FROZEN.
+1. **API Studio #397 — active implementation candidate.** Complete bounded browser-local Collection Run History in one PR: versioned schema, 25 runs / 30 days, maximum 100 request summaries per run, 512 KiB serialized store, metadata allow-list, read-only reopen, explicit rerun, delete/clear, malformed/future/duplicate/expired-record handling, storage quota recovery, unit tests and desktop/mobile integrated E2E. Do not retain URLs, query values, headers, request/response content, scripts, data-row values, environment values or raw errors.
+2. **CI orchestration #400 — after #397 acceptance.** First prove that a real Cloudflare Pages App 85455 check_run.completed event reaches a no-side-effect probe with exact name / main / payload SHA. Only if observed, build the exact-SHA, two-gate, idempotent Production join. Otherwise retain the bounded safe poller. Do not claim shorter Cloudflare build time.
+3. **Main Crontab Generator #398.** Correct four-field helper examples, clearly identify five-field Unix cron vs any explicit seconds dialect, add deterministic next-five preview with IANA timezone and DST tests, improve presets / copy and concise EN/ZH tutorials.
+4. **Forge Notes.** Rebase #36/#37 together on fresh Main as one content batch; #31 remains draft/noindex until separately reviewed and explicitly approved for publication.
+5. **Selective portfolio maintenance.** StreamPlay and IP Locator only for reproduced usability friction; DigImg only after Windows Runner security A–D owner gate; Fangdai critical maintenance only; ImageForge/Draw and DigTTSReader remain HOLD; Geek Typing remains FROZEN.
 
-## Homepage and tools
+## Current facts
 
-- Preserve five homepage groups: API / JSON / JWT / Conversion / Network. API Studio is the flagship full workspace; API Debugger remains quick one-request; `/tools` is complete. No duplicate grids or made-up metrics.
-- Main has 121 public tool directories; 42 colocated E2E, 64 any local test, 57 with no local test file. First produce a registry-based coverage map, then add task contracts by risk and use; do not fire 121 browser suites.
-- JSON Workspace already offers a local multi-step transform/format/validate/query/schema/type/diff workflow; do not add graph view without evidence that real nested-data tasks exceed tree/JSONPath.
-- Regex Tester is strict browser JavaScript RegExp, Worker-isolated with timeout and recovery. Do not emulate other engines; consider later curated discovery only if first-fold tests support it.
-- All ten experiences preserve individual art direction; shared method, not shared skin.
+- Main: 79715b7137d0db94542c02b79fc22424602ce4ec.
+- PR #395 redirect trace is shipped and Main Production smoke passed. Route-specific redirect-trace EN/ZH production assertions remain a follow-up.
+- API Studio PR #385 response inspector is Production-accepted at 2853fadc.
+- PR #396 integrated task E2E merged at 79715b7; exact CI #46812355950 and Verify #46812355961 succeeded. It changes no product runtime.
+- #397 is tracked by the sole current PR #403 on branch feat/api-studio-local-collection-run-history. Earlier PR #401 and validation-trigger recovery PR #402 were closed unmerged because the final ref-only consolidation did not produce a PR synchronize event; their checks are not accepted as final evidence. Initial #401 CI #46818819126 exposed 38 Lint errors, all reported rule findings were corrected without disabling checks, and #403's opened event is the one final exact-head CI / Verify / Preview decision. No local test is claimed in a GitHub-only session.
+- CI/Verify push triggers are main-only; pull_request triggers validate the frozen feature candidate. This allows code/tests/docs to be batched on a branch without starting Main push workflows for each feature commit.
+- The serial/parallel comparison remains one-off: 847 vs 686 runner-seconds, critical path about 725s vs 396s, zero observed queue wait in both samples. Candidate fragmentation, not queue saturation, is the primary demonstrated avoidable churn.
 
+## Durable rules
+
+- One active shared product-code WIP at a time. Finish source, unit/contract tests, focused E2E, user copy, guidance and method note together.
+- One coherent feature branch → one frozen PR SHA → one CI / Verify / applicable Preview set. Inspect exact-head terminal results once; do not busy-poll.
+- Fix demonstrated failures in one consolidated candidate. Do not alter quality, privacy, accessibility, security or production checks to obtain a green run.
+- Preserve independent Main/API Studio Verify lanes, fail-closed required aggregate, exact Main ancestry and production marker gates. A Preview is not Production acceptance.
+- Separate runner queue wait, compute, artifact transfer and Cloudflare readiness. Event-driven #400 only follows a real event-delivery proof.
+- Reconcile automation task ID, last-run ID and latest-result ID before attributing output. A narrow QA task is never a ten-site audit.
+- Keep low-sample GSC / GA4 / AdSense monitor-only; use technical production crawls as release gates, not repetitive analytics reports.
 
 ---
 
