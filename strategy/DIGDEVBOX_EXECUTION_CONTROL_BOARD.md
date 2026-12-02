@@ -1,65 +1,35 @@
-# CURRENT CONTINUATION — 2026-12-02 (API Studio history shipped; Actions migration in final correction)
+# CURRENT EXECUTION BOARD — 2026-12-02 (Main abd8a098c0; Crontab #398 candidate)
 
-**Repository:** `yqh-core/dev-tools` · **Main baseline:** `c5f98b149433c27820e3f8521e044a74a39ea86c` · **Active PR:** [#406 — Node 24 Actions migration](https://github.com/yqh-core/dev-tools/pull/406)
+## Confirmed releases
 
-## Verified product state
+- Main `abd8a098c0f7dba67c96359a81ca33f129a68477` includes merged PR #406 (Node 24 Actions migration and trigger-scope corrections).
+- Exact PR #406 head `ce0a99a3b19d8144422b28bb31651476919d7113`: CI #46886523324 PASS; Verify #46886523296 PASS.
+- Main merge SHA: CI #46888309680 PASS; Verify #46888309626 PASS; API Studio Production smoke #46888394740 PASS. Post-deploy SEO smoke #46888394554 and SEO crawl #46888394747 were running at the last recorded snapshot.
+- API Studio Collection Run History via PRs #403/#405 is shipped. Do not reopen without a reproduced defect.
 
-- PR #403 (API Studio local Collection Run History) merged as PR #403; PR #405 added the missing live custom-host desktop/mobile acceptance for the history lifecycle and merged at Main `c5f98b1`.
-- Main CI #46881607382 and Verify #46881606818 passed for `c5f98b1`; API Studio Production smoke #46881675429, Post-deploy SEO smoke #46881675326 and SEO production crawl #46881674994 completed successfully for that Main SHA.
-- API Studio history acceptance is now shipped/production-checked; do not reopen it absent a reproduced defect.
+## Active product WIP — Crontab Generator #398
 
-## Active engineering maintenance
+- Candidate branch: `feat/crontab-generator-workbench`, based on current Main.
+- Scope: five-field Unix grammar, month/day names, lists/ranges/steps, common macros, explicit @reboot event mode, structured field editor, presets, live meaning, IANA timezone and next-five preview, DST/leap-day handling, concise EN/ZH guidance and responsive UI.
+- Six-field seconds syntax is intentionally not enabled. GitHub Actions uses UTC/platform-specific scheduling; Quartz/Spring and AWS EventBridge are separate formats.
+- Automated acceptance: unit parser/schedule tests, desktop/mobile E2E, keyboard and privacy checks, responsive screenshots, Production route smoke. No pass is claimed until the PR's exact-head gates finish.
 
-- PR #406 updates 59 Action references across the nine audited workflow files to Node 24-compatible action releases; application Node remains `.nvmrc` 22.16.0 and pnpm remains 9.11.0.
-- Exact-head CI #46883089987 and Verify #46883090217 passed on original head `7b2b7ca`.
-- CSP Preview #46883089976 failed after 36 × 10-second waits: fixed alias `csp-observe.coderkit.pages.dev` returned an older app build marker. Logs show the PR changed workflow orchestration, while the CSP workflow self-triggered on its own YAML path. This is a trigger-scope defect, not a product/CSP regression.
-- Current correction removes the workflow's own YAML from the Preview path filter and adds a static Node contract test. Keep real CSP browser/security acceptance when its actual page/header/build inputs change. Revalidate one final frozen PR head; no busy polling or whole-workflow reruns.
+## CI / execution decisions
 
-## Efficiency policy
+- PR #406 removed CSP Preview and GSC audit self-trigger paths. CI and Verify remain independent parallel quality gates.
+- One complete feature batch → one frozen PR → one exact-head CI/Verify/Preview set. No micro-commit loops or repeated polling.
+- Production smoke helper files are control-plane inputs, not deployable assets; editing them runs the route smoke without triggering a Pages deployment. Site source/locale/guide changes remain deployable.
+- Keep security, privacy, accessibility, browser E2E and Production checks. Do not reduce gates to make the board look green.
 
-- One coherent implementation + tests + user copy + guide + durable method batch → one frozen PR head → one exact CI/Verify/required Preview set.
-- Run fast local checks during development; reserve hosted browser/build/Preview work for the frozen candidate.
-- Diagnose one failed job from its own log and one relevant trace. Rerun only a transient failed job on the same unchanged SHA; never reuse checks from an older head.
-- Keep independent Main/API Studio lanes, stable required check identities, fail-closed aggregation, privacy/security/accessibility tests and Production acceptance.
-- Measure queue wait, runner compute, artifact transfer and Cloudflare readiness separately. The 12/02 serial/parallel sample showed 847 vs 686 runner-seconds and ~725s vs ~396s critical path, with ~0s observed queue wait in both single samples; this supports batching/trigger-scope improvements, not a claim of systemic runner saturation.
+## Ordered continuation
 
-## Next product slice
+1. Open the single Crontab Generator PR from `feat/crontab-generator-workbench`.
+2. Validate exact-head CI, Verify and applicable Pages Preview; fix only demonstrated failures.
+3. Merge after all required checks pass, then confirm merge SHA and Production route smoke.
+4. Resume #400 phase-0 event-delivery proof; retain the safe poller until the real Cloudflare event is observed.
+5. Continue portfolio improvements by user-task value and the ten-product matrix.
 
-After PR #406 is terminal and merged, proceed with Issue #398 — Crontab Generator. Deliver one complete task-led vertical slice: standard five-field Unix grammar by default, explicit dialect boundary, correct examples, next-five execution preview with IANA timezone/DST handling, precise EN/ZH copy, presets, accessible responsive UI, deterministic unit tests, desktop/mobile E2E and a truthful Production route contract. Do not claim the browser preview executes or guarantees a server schedule.
 
-## Safety boundaries
-
-- Issue #400 remains phase-0 only: prove the actual Cloudflare App 85455 / `Cloudflare Pages: coderkit` `check_run.completed` event with payload `head_sha` using a no-side-effect probe. Retain the current safe poller until delivery is proven; do not change production orchestration from assumption.
-- Do not change Cloudflare settings, DNS, secrets, Workers/Pages bindings, billing, WAF or production Relay configuration in this work.
-- Ten-product visual systems remain distinct; share research, UX, copy, accessibility and release methods rather than imposing one common skin.
-
----
-
-# CURRENT CONTINUATION — 2026-12-02 (API Studio Collection Run History UX correction)
-
-**Main baseline:** `79715b7137d0db94542c02b79fc22424602ce4`  
-**Active PR:** [#403 — Collection Run History](https://github.com/yqh-core/dev-tools/pull/403)  
-**Branch:** `feat/api-studio-local-collection-run-history`  
-**Current source of truth:** resolve the current PR head and checks from live PR metadata; do not reuse older candidate results.
-
-## Latest execution state
-
-- Previous head `ba4b4cbaf17bc49ffdebcabf0b3eada9123bb822`: CI #46837005474 **SUCCESS**; Verify #46837005387 **FAILURE**. Main validation and independent API Studio build succeeded; 40/46 API Studio E2E tests passed. Only the integrated desktop/mobile histories failed because the history disclosure sat below a long Runner report and remained outside the viewport.
-- One relevant Playwright trace was inspected for each viewport from the same artifact. It showed environment setup, nested collection creation, PASS/FAIL/NOT SENT execution, manual recovery, explicit rerun and report redaction had all completed. The summary was appended after the report; native focus alone did not scroll it into view.
-- **Product correction:** move Collection Run History to the top of the editor, above request and Runner output. Render it only after at least one run exists, so first-use stays uncluttered and saved history is immediately discoverable after execution and reload.
-- **Test correction:** assert the actual first-screen history control is visible on desktop/mobile, perform a center hit-test, then use a real bounded click. Remove the speculative focus/scroll-chain helper; do not force-click, weaken privacy or remove E2E coverage.
-- The next consolidated commit includes source, desktop/mobile E2E, handoff, execution board and methodology. Its exact-head CI / Verify / both applicable Pages Preview checks are pending; no merge or Production acceptance is claimed.
-
-## Feature contract retained
-
-Versioned browser-local Collection Run History: at most 25 runs / 30 days, 100 request summaries per run, 512 KiB serialized envelope. Persist allow-listed labels, timestamps, counts, method/status/outcome/timing and safe diagnostic origin only. Never persist URLs/query values, headers, request/response bodies or headers, scripts, data-row values, environment values or raw errors. History open/filter/export/delete is read-only with zero Relay calls; a new execution requires explicit Run. localStorage is not encryption, a secret vault or cloud sync.
-
-## Next delivery order
-
-1. Validate the latest PR #403 exact head once CI / Verify / both applicable Preview checks finish; merge only on terminal success.
-2. Verify the exact merge SHA and API Studio Production task flow.
-3. Execute Issue #404 as a single workflow-only Node 24 Actions migration across nine workflows; preserve project Node 22.16.0, pnpm 9.11.0, check identities, validation graph and production gates.
-4. Continue Main Crontab Generator #398, followed by the portfolio queue, one complete user-facing slice at a time.
 
 # CURRENT EXECUTION BOARD — 2026-12-02 (Main 79715b7; API Studio #403 final consolidated candidate)
 

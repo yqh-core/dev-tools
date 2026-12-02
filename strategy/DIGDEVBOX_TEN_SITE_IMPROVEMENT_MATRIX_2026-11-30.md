@@ -1,11 +1,11 @@
-# CURRENT TEN-PRODUCT EXECUTION MATRIX — 2026-12-02 (Main 79715b7; ten experiences)
+# CURRENT TEN-PRODUCT EXECUTION MATRIX — 2026-12-02 (Main abd8a098c0; Crontab #398 next)
 
-**Portfolio:** nine core sites plus independent API Studio = ten product experiences. This is the portfolio scope, not a claim that all ten have been redesigned or are release-ready.
+**Portfolio:** nine core sites plus independent API Studio = ten product experiences. This is portfolio scope, not a claim that all ten have been redesigned or are release-ready.
 
 | Product | Confirmed state | Investment / next action |
 |---|---|---|
-| Main CoderKit / DigDevBox | Main 79715b7; #395 shipped; #396 integrated API Studio task E2E merged. | Active core. Keep five homepage task groups and /tools; next tool #398 Cron Generator after API Studio #397 and #400 phase-0. |
-| API Studio | Independent Production accepted at #385 / 2853fadc; #396 integrated user-task E2E merged; #397 / PR #403 local Collection Run History is the sole active product-code WIP. | Flagship. Latest correction surfaces history at editor top after first run; exact-head CI / Verify / Preview pending. Then Production-verify the complete lifecycle; follow with environment/context actions, Runner recovery and precise script guidance. |
+| Main CoderKit / DigDevBox | Main abd8a098c0; PR #406 merged; Crontab Generator #398 is the next product candidate. | Active core. Complete the five-field cron workbench, bilingual guidance, responsive UI and exact automated acceptance. Then return to homepage discovery and the wider tool backlog. |
+| API Studio | Collection Run History delivered through PRs #403/#405; Node 24 workflow migration now merged. | Shipped/production-checked. No new API Studio feature WIP until a reproduced usability or reliability issue appears. |
 | DigImg | Main 2cb0721d; #38 open; #40/#41/#42 drafts. | Tier A but owner-gated by Windows Runner security A–D. Do not dispatch/rebase work assuming persistent runner trust before owner evidence closes. |
 | StreamPlay | Main 012676b4; HLS/DASH PR #1 open. | Selective. Reproduce manifest, playback, CORS, recovery or mobile-consent friction first. |
 | IP Locator | Main a6b9974e; no open PR observed in previous scan. | Selective. Improve query clarity, error recovery and mobile consent without changing privacy/network semantics. |
@@ -17,23 +17,19 @@
 
 ## Portfolio-wide method
 
-- Preserve each product's own audience, art direction, palette, typography, density and interaction model. Share methodology and quality standards, not a universal skin.
+- Preserve each product's own audience, art direction, palette, typography, density and interaction model. Share research and quality standards, not a universal skin.
 - First fold: task promise, credible product value, primary action and product proof; no fabricated metrics or redundant grids.
 - Tool page: precise accepted input, output and options; useful validation / empty / loading / success / failure states; realistic example; concise and technically correct EN/ZH guidance.
 - Editorial: original, technically reviewed, dated and reproducible; no generic SEO filler.
 - Low-sample GSC / GA4 / AdSense remains monitor-only. Technical route / privacy / browser / Production crawl is a release gate.
 - Main homepage remains API / JSON / JWT / Conversion / Network. API Studio is the full workspace; API Debugger is the quick single-request path; keep full /tools.
-- Test inventory currently counts 121 Main public tool directories, 42 with colocated E2E files, 64 with any colocated unit/E2E test and 57 without a colocated test file. This is an inventory signal, not proof of no central coverage. Build registry-based coverage mapping before indiscriminate browser-test expansion.
+- Test inventory counts are inventory signals, not proof of coverage gaps. Build registry-based coverage mapping before indiscriminate browser-test expansion.
 
 ## Active order
 
-1. Finish API Studio #397 as one implementation + unit + desktop/mobile E2E + privacy/docs candidate; validate one exact PR head.
-2. Execute #400 phase-0 Cloudflare event delivery proof. Do not replace polling unless the real provider event is observed by a no-side-effect probe.
-3. Main #398 Crontab Generator syntax, dialect, deterministic IANA timezone/DST next-five preview and bilingual guide.
-4. Forge Notes #36/#37 consolidate on fresh Main; keep #31 draft/noindex.
-5. Selective StreamPlay/IP Locator and DigImg only after its Windows Runner owner gate; maintain Fangdai / HOLD / FROZEN boundaries.
----
-
+1. Finish Crontab Generator #398 as one implementation + unit + desktop/mobile E2E + privacy/docs + Production route-smoke candidate.
+2. Run #400 phase-0 Cloudflare event-delivery proof only after #398 acceptance; retain safe polling until proven.
+3. Continue Forge Notes reconciliation and selective portfolio improvements according to investment gates.
 
 # PREVIOUS TEN-PRODUCT MATRIX SNAPSHOT — 2026-12-02 (Main 9e323f5; PR #392 merged)
 

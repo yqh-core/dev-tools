@@ -446,3 +446,9 @@ Operational rule: do not rerun a stale fixed-alias Preview merely because its wa
 A second same-PR finding: the GSC redirect audit also listed its own workflow YAML as a path trigger, so the Node-action migration launched a live redirect crawl even though neither its script nor URL fixture changed. Remove that self-path from both PR and audit-branch push filters, and add a static contract asserting that only the audit implementation and fixture trigger it. This avoids a second unrelated external check while preserving the real crawl when its inputs change.
 
 These are targeted reductions of two demonstrated false-positive dispatches, not a general claim that all workflow-only PRs should skip all integration checks. Keep the fast static workflow guard in CI/Verify and preserve exact-head required checks.
+
+## 2026-12-02 route-smoke files are control-plane inputs, not deployable assets
+
+- The Crontab Generator route source and locale/guide content remain deployable site inputs. The two new Production smoke files are not site assets: add them to `NON_DEPLOYABLE_FILES` so a smoke-script-only edit cannot accidentally trigger Cloudflare Pages deployment.
+- Add the same two paths to `PRODUCTION_SMOKE_CONTROL_FILES`. A smoke-contract-only edit should run the relevant Production route check against the current site without waiting for a new deployment; a source/locale change still waits for the exact Main deployment before the smoke.
+- Unit tests in `site-file-classifier.test.mjs` and `detect-post-deploy-release.test.mjs` enforce both sides of this boundary. This keeps release assurance while avoiding a false deploy from test harness changes.

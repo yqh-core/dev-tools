@@ -1,6 +1,6 @@
 # DigDevBox product UX and content method
 
-**Version:** 1.23 · **Updated:** 2026-12-02  
+**Version:** 1.24 · **Updated:** 2026-12-02  
 **Applies to:** the ten DigDevBox product/site experiences, including the independent API Studio product.
 
 This is the shared working method for improving product quality, homepage presentation, tool layouts, settings, tutorials and editorial content. It is a method standard, **not a shared visual template**. Each product keeps its own audience, brand, typography, color language, density and interaction model.
@@ -651,3 +651,31 @@ Sources checked 2026-12-01: WAI-ARIA APG Tabs Pattern and automatic-activation e
 ## 2026-12-02 API Studio Collection Run History first-screen correction
 
 Collection Run History is a secondary workflow but an important post-task action. Keep it above the request editor/Runner report once history exists, so users can reopen earlier runs without searching below a long response or test report. Hide the disclosure before the first completed run. Its label must say browser-local, with concise privacy guidance; inspection, filtering, export and deletion never trigger Relay. Test first-viewport visibility at desktop/mobile sizes and after reload.
+
+
+## 2026-12-02 Crontab Generator — task-led redesign and schedule preview
+
+### Competitor evidence and translation
+
+- Crontab.guru keeps the core interaction focused: one expression editor, immediate plain-language feedback and a low-friction copy action. Its compactness is worth preserving.
+- Crontab.io expands the task flow with common presets, the next five run times, IANA time-zone selection, a field reference, examples and FAQs. Adopt the useful task sequence, not its broad directory/SEO sprawl or unverified claims.
+- VibeFather is a useful visual benchmark for strong hierarchy, curated discovery, visible live output, restrained accent use and clear detail sections. It is a template marketplace, not a cron-tool functional competitor; transfer its presentation discipline, not its dark skin or marketplace structure.
+- The tool keeps DigDevBox's existing design language and uses a focused workbench: expression first, compact presets, a collapsed field editor that round-trips back to the expression, immediate validity/meaning, five field cards, next-five schedule list, searchable IANA time zone and concise syntax notes. Advanced display switches stay collapsed below the main task. Mobile layout collapses to two-column field cards and stacked controls.
+
+### Candidate implementation behavior
+
+- The default contract is standard five-field Unix cron: minute, hour, day-of-month, month and day-of-week. The editor accepts numeric values, English month/day names, lists, inclusive ranges and positive steps; Sunday accepts 0 or 7. It preserves @hourly, @daily, @midnight, @weekly, @monthly, @yearly, @annually and @reboot. @reboot is explicitly event-based and has no wall-clock preview.
+- Six-field seconds syntax is intentionally out of scope rather than silently mixed into the five-field editor. Quartz/Spring and AWS EventBridge use other formats; GitHub Actions also uses five fields but runs in UTC with platform-specific limits. Never imply that one cron dialect is portable to every scheduler.
+- Day-of-month/day-of-week matching follows common Unix OR semantics when both fields are restricted. This rule is explained beside the syntax reference and in both language guides.
+- Next-five calculations use IANA time-zone data via the browser Intl API. Nonexistent spring-forward wall times are skipped; ambiguous fall-back wall times can map to two UTC instants. The interface explicitly says that actual daemon behavior is host-implementation-specific and that selecting a zone changes preview only.
+- Parsing and preview are browser-local. No expression is uploaded, no scheduler is configured, and no job is executed.
+- EN/ZH UI labels and guides now agree with tested behavior. The copy is concise, technically explicit and avoids claiming server execution or universal DST guarantees.
+
+Research references: [Crontab.guru](https://crontab.guru/), [Crontab.io](https://crontab.io/), [CronToolkit](https://crontoolkit.com/), [VibeFather](https://vibefather.ai/), [cRonstrue](https://github.com/bradymholt/cronstrue), [cron-parser](https://www.npmjs.com/package/cron-parser).
+
+### Acceptance evidence required
+
+- Deterministic unit tests for five-field parsing, lists/ranges/steps, month/day names, supported macros and @reboot behavior, field bounds, six-field rejection, Sunday 0/7, DOM/DOW OR semantics, next-five UTC output, DST spring-forward/fall-back, and impossible calendar dates.
+- Desktop/mobile Playwright task flow: presets → inspect meaning → edit minute/hour fields and round-trip the expression → change IANA zone → verify five upcoming rows → month/day aliases → @reboot event mode → invalid six-field expression → recovery. Check keyboard focus, 320/360/390/1440 px overflow, and confirm neither Relay nor expression-bearing requests occur.
+- Production route smoke checks HTTP 200, canonical URL, H1/title, indexable state, five-field grammar, next-five preview copy and an accurate meta description. EN/ZH browser journeys verify the actual interactive panel and translated natural-language summary.
+- cRonstrue is used only for natural-language descriptions; its upstream documentation states that it does not calculate the next occurrence. A maintained alternative, cron-parser, documents IANA time-zone and DST-aware iterator APIs. It was evaluated but not added as a runtime dependency for this deliberately narrow five-field implementation; if additional dialects or scheduler-specific guarantees are required, replace the custom bounded evaluator with cron-parser rather than extending it ad hoc. Until then, keep deterministic DST fixtures and the 40-year search bound.
