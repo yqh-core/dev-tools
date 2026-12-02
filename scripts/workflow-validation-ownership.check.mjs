@@ -147,4 +147,6 @@ test('Post-deploy Production smoke verifies Unit Converter guide copy and SI/IEC
   }
   assert.ok(unitConverterSmoke.includes('11 categories'));
   assert.ok(unitConverterSmoke.includes('KB = 1024 bytes'));
+  assert.ok(postDeploySmoke.includes('name: Verify Unit Converter Production interactions in EN/ZH at 320–1440px'));
+  assert.ok(postDeploySmoke.includes('run: pnpm exec playwright test src/tools/unit-converter/unit-converter.e2e.spec.ts --project=chromium --reporter=line'));
 });

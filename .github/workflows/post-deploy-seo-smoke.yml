@@ -1007,6 +1007,9 @@ jobs:
       - name: Install Chromium for the production screenshot
         run: pnpm exec playwright install chromium
 
+      - name: Verify Unit Converter Production interactions in EN/ZH at 320–1440px
+        run: pnpm exec playwright test src/tools/unit-converter/unit-converter.e2e.spec.ts --project=chromium --reporter=line
+
       - name: Capture the live production homepage at 390px and 1440px
         run: pnpm exec playwright test src/pages/homepage-visual-baseline.e2e.spec.ts --project=chromium --reporter=line
 
