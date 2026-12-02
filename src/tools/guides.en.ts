@@ -259,17 +259,26 @@ export const GUIDES: Record<string, ToolGuide> = {
   },
 
   '/crontab-generator': {
-    intro: 'Validates a cron expression and translates it into plain language, and can show the coming run times. Verify here before scheduling a job.',
-    steps: ['Enter the cron expression (e.g. */5 * * * *)', 'Check the human-readable description to confirm the frequency is what you intended', 'Cross-check against the time preview'],
-    notes: [
-      'The five fields are minute, hour, day-of-month, month, day-of-week — mixing up the order is the most common mistake',
-      'Mind the server time zone: cron runs on the machine local time',
+    intro: 'Build and validate standard five-field Unix cron expressions, then inspect the next five scheduled times in a selected IANA time zone. The preview is local and does not run your job.',
+    steps: [
+      'Choose a common schedule or enter five fields: minute, hour, day of month, month and day of week',
+      'Read the plain-English interpretation and field breakdown; correct any invalid field',
+      'Choose the time zone used by your target scheduler, review the next five times and copy the expression',
     ],
-    about: 'cron is the time-based scheduler on Unix-like systems, and its expression packs the whole schedule into five fields: minute, hour, day-of-month, month and day-of-week. A single wrong character silently changes when your job runs, so validating the expression and previewing the next run times before committing it to a server saves real debugging time.',
+    notes: [
+      'Standard Unix cron has five fields and a minimum interval of one minute; seconds and Quartz/Spring/AWS formats are different dialects',
+      'Cron uses the time zone configured by the host scheduler. The selected time zone here affects preview only',
+      'When both day-of-month and day-of-week are restricted, common Unix cron implementations use OR semantics',
+      'Daylight-saving behavior varies by cron implementation; verify the target host documentation before relying on a transition-time schedule',
+      'All parsing and preview calculations run in your browser; no expression is uploaded',
+    ],
+    about: 'A cron expression is a compact schedule, not a command runner. This editor targets the standard five-field Unix format: minute, hour, day of month, month and day of week. It validates numeric lists, ranges and steps, explains each field, and calculates the next five wall-clock occurrences using the selected IANA time zone. The preview does not configure a server or guarantee how a particular cron daemon handles daylight-saving transitions. Confirm the host time zone and scheduler dialect before installing the expression.',
     faqs: [
-      { q: 'Why does my job run at the wrong hour?', a: 'Usually a time zone mismatch: cron runs on the server\'s local time, which may differ from yours or be set to UTC. Check the machine with the date command and convert your schedule accordingly.' },
-      { q: 'What is the difference between * and */5?', a: '* means every value of the field; */5 means every 5th value. So * * * * * runs every minute, while */5 * * * * runs every 5 minutes starting from minute 0.' },
-      { q: 'Why do day-of-month and day-of-week not simply add up?', a: 'When both fields are restricted (not *), cron runs the job if EITHER of them matches, not both. That OR semantics surprises most people — restrict only one of the two unless you specifically want it.' },
+      { q: 'Why does this tool reject a six-field expression?', a: 'The default target is standard Unix crontab, which has five fields and runs at minute precision. Quartz, Spring and some cloud schedulers add a seconds field or use other syntax; use the scheduler-specific documentation for those dialects.' },
+      { q: 'Does the time-zone selector change my server?', a: 'No. It changes only the browser preview. Cron uses the time zone configured by the host scheduler, so check the target machine or scheduler configuration before deployment.' },
+      { q: 'What happens when daylight saving time starts or ends?', a: 'A local clock time can be skipped when clocks move forward or occur twice when clocks move back. Cron implementations differ in how they handle these transitions; the preview shows the matching time-zone instants but cannot guarantee the host daemon policy.' },
+      { q: 'Why do day-of-month and day-of-week use OR semantics?', a: 'In common Unix cron implementations, when both fields are restricted, a match in either field is sufficient. For example, 0 9 1 * 1 runs at 09:00 on the first day of each month and on Mondays.' },
+      { q: 'Does the tool send my expression to a server?', a: 'No. Validation, natural-language interpretation and next-run calculations happen in your browser. The expression is not executed or uploaded.' },
     ],
     example: { label: 'Fill in a sample expression', text: '*/5 * * * *' },
     relatedNotes: [
@@ -282,7 +291,6 @@ export const GUIDES: Record<string, ToolGuide> = {
       },
     ],
   },
-
   '/date-converter': {
     intro: 'Converts a date between many formats — Unix timestamps, ISO 8601, RFC 3339, RFC 7231, UTC, locale strings, Excel serial numbers and Mongo ObjectIDs.',
     steps: ['Use the current time or enter one manually', 'Read the Unix timestamp and the formatted results', 'Note whether you need seconds or milliseconds'],

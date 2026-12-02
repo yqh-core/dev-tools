@@ -1,0 +1,74 @@
+import { describe, expect, it } from 'vitest';
+import { getNextCronRuns, parseCronExpression } from './cron-schedule';
+
+describe('parseCronExpression', () => {
+  it('accepts standard five-field Unix expressions with lists, ranges and steps', () => {
+    const parsed = parseCronExpression('*/5 9-17 1,15 * 1-5');
+    expect(parsed.valid).toBe(true);
+    expect(parsed.fields?.minute.values).toEqual([0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55]);
+    expect(parsed.fields?.hour.values).toEqual([9, 10, 11, 12, 13, 14, 15, 16, 17]);
+    expect(parsed.fields?.dayOfMonth.values).toEqual([1, 15]);
+    expect(parsed.fields?.dayOfWeek.values).toEqual([1, 2, 3, 4, 5]);
+  });
+
+  it('rejects six-field scheduler dialects and malformed field counts', () => {
+    expect(parseCronExpression('0 */5 * * * *').valid).toBe(false);
+    expect(parseCronExpression('*/5 * * *').valid).toBe(false);
+    expect(parseCronExpression('*/0 * * * *').valid).toBe(false);
+  });
+
+  it('accepts Sunday as either 0 or 7', () => {
+    expect(parseCronExpression('0 9 * * 7').fields?.dayOfWeek.values).toEqual([0]);
+  });
+
+  it('rejects out-of-range values and descending ranges', () => {
+    expect(parseCronExpression('60 * * * *').valid).toBe(false);
+    expect(parseCronExpression('0 24 * * *').valid).toBe(false);
+    expect(parseCronExpression('0 9 20-2 * *').valid).toBe(false);
+  });
+});
+
+describe('getNextCronRuns', () => {
+  it('returns deterministic next-five UTC occurrences', () => {
+    const after = new Date('2026-06-01T00:02:00.000Z');
+    const runs = getNextCronRuns('*/15 * * * *', 'UTC', after, 5);
+    expect(runs.map(run => run.toISOString())).toEqual([
+      '2026-06-01T00:15:00.000Z',
+      '2026-06-01T00:30:00.000Z',
+      '2026-06-01T00:45:00.000Z',
+      '2026-06-01T01:00:00.000Z',
+      '2026-06-01T01:15:00.000Z',
+    ]);
+  });
+
+  it('uses Unix DOM/DOW OR semantics when both calendar fields are restricted', () => {
+    const after = new Date('2026-06-02T00:00:00.000Z');
+    const runs = getNextCronRuns('0 9 1 * 1', 'UTC', after, 3);
+    expect(runs.map(run => run.toISOString())).toEqual([
+      '2026-06-08T09:00:00.000Z',
+      '2026-07-01T09:00:00.000Z',
+      '2026-07-06T09:00:00.000Z',
+    ]);
+  });
+
+  it('skips a nonexistent local time when daylight saving time starts', () => {
+    const after = new Date('2026-03-28T02:00:00.000Z');
+    const runs = getNextCronRuns('30 2 * * *', 'Europe/Paris', after, 1);
+    expect(runs[0]?.toISOString()).toBe('2026-03-30T00:30:00.000Z');
+  });
+
+  it('returns both UTC instants for an ambiguous fall-back wall-clock time', () => {
+    const after = new Date('2026-10-24T23:00:00.000Z');
+    const runs = getNextCronRuns('30 2 * * *', 'Europe/Paris', after, 3);
+    expect(runs.map(run => run.toISOString())).toEqual([
+      '2026-10-25T00:30:00.000Z',
+      '2026-10-25T01:30:00.000Z',
+      '2026-10-26T01:30:00.000Z',
+    ]);
+  });
+
+  it('returns no future occurrence for an impossible calendar date within the search horizon', () => {
+    const after = new Date('2026-01-01T00:00:00.000Z');
+    expect(getNextCronRuns('0 0 31 2 *', 'UTC', after, 5)).toEqual([]);
+  });
+});
