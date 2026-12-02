@@ -557,6 +557,7 @@ tools:
   crontab-generator:
     title: "Crontab 表达式生成器 — Unix Cron"
     description: "校验标准五字段 Unix cron 表达式，查看排期含义，并按 IANA 时区预览接下来的执行时间。"
+    formatEyebrow: "UNIX CRON · 五字段",
     editorTitle: "创建 Cron 排期"
     editorDescription: "输入五字段 Unix 表达式，或从常用排期开始。"
     expressionLabel: "Cron 表达式"

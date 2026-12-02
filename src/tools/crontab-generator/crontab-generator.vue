@@ -132,7 +132,7 @@ async function copyExpression() {
     <header class="cron-tool__intro">
       <div>
         <p class="cron-tool__eyebrow">
-          UNIX CRON · FIVE FIELDS
+          {{ t('tools.crontab-generator.formatEyebrow') }}
         </p>
         <h2>{{ t('tools.crontab-generator.editorTitle') }}</h2>
         <p>{{ t('tools.crontab-generator.editorDescription') }}</p>
@@ -265,7 +265,7 @@ async function copyExpression() {
       </div>
       <div class="cron-tool__syntax">
         <code>* * * * *</code>
-        <span>minute · hour · day-of-month · month · day-of-week</span>
+        <span>{{ fieldRows.map(field => field.label).join(' · ') }}</span>
       </div>
       <ul class="cron-tool__symbols">
         <li>{{ t('tools.crontab-generator.syntaxAny') }}</li>

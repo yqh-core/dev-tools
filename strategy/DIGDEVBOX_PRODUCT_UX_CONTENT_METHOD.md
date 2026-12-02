@@ -677,3 +677,6 @@ Collection Run History is a secondary workflow but an important post-task action
 - Desktop/mobile Playwright task flow: preset → inspect meaning → change IANA zone → verify five upcoming rows → invalid six-field expression → validation feedback. Check 320/360/390/1440 px for horizontal overflow and confirm no Relay request.
 - Production route smoke checks HTTP 200, canonical URL, title, indexable state and an accurate five-field Unix cron meta description.
 - Do not add a heavy cron dependency solely for the preview. The current browser-native implementation must remain covered by deterministic DST fixtures and bounded search (eight-year horizon); revisit a maintained parser only if scheduler compatibility requirements expand.
+
+
+Implementation note: cRonstrue is used only for natural-language descriptions; its upstream documentation explicitly states it does not calculate the next occurrence. The browser-local next-run evaluator therefore remains a separate, deliberately narrow five-field implementation with DST regression fixtures. The Simplified Chinese locale is imported individually rather than bundling all cRonstrue locales.

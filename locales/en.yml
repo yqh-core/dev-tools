@@ -560,6 +560,7 @@ tools:
   crontab-generator:
     title: "Crontab Generator — Unix Cron Schedule"
     description: "Validate five-field Unix cron expressions, understand their meaning and preview upcoming runs in an IANA time zone."
+    formatEyebrow: "UNIX CRON · FIVE FIELDS",
     editorTitle: "Build a cron schedule"
     editorDescription: "Enter a five-field Unix expression or start with a common schedule."
     expressionLabel: "Cron expression"
