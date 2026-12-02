@@ -29,6 +29,7 @@ jobs:
     outputs:
       docs_only: ${{ steps.classify.outputs.docs_only }}
       reuse_main_checks: ${{ steps.reuse.outputs.reuse_main_checks }}
+      api_studio_validation: ${{ steps.classify.outputs.api_studio_validation }}
     steps:
       - uses: actions/checkout@v7.0.1
       - name: Test the docs-only classifier
@@ -277,9 +278,9 @@ jobs:
 
   api-studio-validation:
     needs: classify-docs-only
-    if: ${{ !cancelled() && (needs.classify-docs-only.result != 'success' || (needs.classify-docs-only.outputs.docs_only != 'true' && needs.classify-docs-only.outputs.reuse_main_checks != 'true')) }}
+    if: ${{ !cancelled() && (needs.classify-docs-only.result != 'success' || needs.classify-docs-only.outputs.api_studio_validation == 'true') }}
     runs-on: ubuntu-latest
-    # API Studio is a separate Pages product; validate its own output on its own runner.
+    # API Studio is a separate Pages product; run its build/E2E only when its own or shared runtime paths change.
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
@@ -358,4 +359,5 @@ jobs:
           REUSE_MAIN_CHECKS: ${{ needs.classify-docs-only.outputs.reuse_main_checks }}
           MAIN_VALIDATION_RESULT: ${{ needs.main-validation.result }}
           API_STUDIO_VALIDATION_RESULT: ${{ needs.api-studio-validation.result }}
+          API_STUDIO_VALIDATION_REQUIRED: ${{ needs.classify-docs-only.outputs.api_studio_validation }}
         run: node scripts/verify-gate-aggregation.mjs

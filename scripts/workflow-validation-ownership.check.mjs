@@ -96,6 +96,14 @@ test('Main validation keeps its Cloudflare build and runs all Main browser specs
   }
 });
 
+test('API Studio lane is path-gated and fails closed when the classifier is unavailable', () => {
+  assert.ok(verify.includes('api_studio_validation: ${{ steps.classify.outputs.api_studio_validation }}'));
+  assert.ok(apiStudioValidation.includes("needs.classify-docs-only.result != 'success'"));
+  assert.ok(apiStudioValidation.includes("needs.classify-docs-only.outputs.api_studio_validation == 'true'"));
+  assert.ok(buildGate.includes('API_STUDIO_VALIDATION_REQUIRED: ${{ needs.classify-docs-only.outputs.api_studio_validation }}'));
+  assert.ok(aggregate.includes('apiStudioValidationRequired'));
+});
+
 test('API Studio validates its separate build and browser suite on its own runner', () => {
   const install = apiStudioValidation.indexOf('pnpm install --frozen-lockfile');
   const fonts = apiStudioValidation.indexOf('name: Install Noto CJK fonts for readable multilingual screenshots');

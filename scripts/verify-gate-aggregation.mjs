@@ -8,6 +8,7 @@ export function evaluateVerifyGate({
   reuseMainChecks,
   mainValidationResult,
   apiStudioValidationResult,
+  apiStudioValidationRequired,
 }) {
   const safeNoOp = classifierResult === 'success'
     && (docsOnly === 'true' || reuseMainChecks === 'true');
@@ -20,7 +21,8 @@ export function evaluateVerifyGate({
   if (mainValidationResult !== 'success') {
     failedLanes.push(`Main validation: ${mainValidationResult || 'missing'}`);
   }
-  if (apiStudioValidationResult !== 'success') {
+  const apiStudioRequired = apiStudioValidationRequired !== 'false';
+  if (apiStudioRequired && apiStudioValidationResult !== 'success') {
     failedLanes.push(`API Studio validation: ${apiStudioValidationResult || 'missing'}`);
   }
 
@@ -28,7 +30,13 @@ export function evaluateVerifyGate({
     return { ok: false, skipped: false, reason: failedLanes.join('; ') };
   }
 
-  return { ok: true, skipped: false, reason: 'Main and API Studio validation succeeded' };
+  return {
+    ok: true,
+    skipped: false,
+    reason: apiStudioRequired
+      ? 'Main and API Studio validation succeeded'
+      : 'Main validation succeeded; API Studio validation is not required for this change set',
+  };
 }
 
 function main() {
@@ -38,6 +46,7 @@ function main() {
     reuseMainChecks: process.env.REUSE_MAIN_CHECKS,
     mainValidationResult: process.env.MAIN_VALIDATION_RESULT,
     apiStudioValidationResult: process.env.API_STUDIO_VALIDATION_RESULT,
+    apiStudioValidationRequired: process.env.API_STUDIO_VALIDATION_REQUIRED,
   });
 
   if (result.ok) {

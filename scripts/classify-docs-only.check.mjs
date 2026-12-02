@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { classifyDocsOnlyFiles, classifyDocsOnlyPushEvent, isDocsOnlyPath } from './classify-docs-only.mjs';
+import { classifyDocsOnlyFiles, classifyDocsOnlyPushEvent, isDocsOnlyPath, shouldRunApiStudioValidation } from './classify-docs-only.mjs';
 
 test('accepts root handoff and strategy / engineering-session Markdown', () => {
   for (const path of ['AGENTS.md', 'START_HERE.md', 'DEVELOPER_HANDOFF.md', 'strategy/roadmap.md', 'ops/engineering-sessions/session.md']) assert.equal(isDocsOnlyPath(path), true, path);
@@ -37,4 +37,44 @@ test('initial, identical or unproven push identities fail closed', () => {
   assert.equal(classifyDocsOnlyPushEvent({ ref: 'refs/heads/main', before: sha('a'), after: sha('b'), comparison: { ...valid, status: 'diverged' } }).docsOnly, false);
   assert.equal(classifyDocsOnlyPushEvent({ ref: 'refs/heads/main', before: sha('a'), after: sha('b'), comparison: { ...valid, base_commit: { sha: sha('c') } } }).docsOnly, false);
   assert.equal(classifyDocsOnlyPushEvent({ ref: 'refs/heads/main', before: sha('a'), after: sha('b'), comparison: { ...valid, commits: [] } }).docsOnly, false);
+});
+
+test('Main-only tool, locale, guide and release-script changes skip the independent API Studio lane', () => {
+  for (const path of [
+    'src/tools/crontab-generator/crontab-generator.vue',
+    'src/tools/crontab-generator/cron-schedule.test.ts',
+    'src/tools/guides.en.ts',
+    'locales/en.yml',
+    'scripts/smoke-crontab-generator-production.mjs',
+    'scripts/workflow-validation-ownership.check.mjs',
+    '.github/workflows/verify.yml',
+    'strategy/roadmap.md',
+  ]) {
+    assert.equal(shouldRunApiStudioValidation([path]), false, path);
+  }
+});
+
+test('API Studio product, its E2E, shared runtime and build dependencies require the independent lane', () => {
+  for (const path of [
+    'product-api-studio/app/index.html',
+    'src/api-studio-product/WorkspaceShell.vue',
+    'src/tools/api-debugger/api-studio.e2e.ts',
+    'src/layouts/api-studio.layout.vue',
+    'src/components/shared-button.vue',
+    'src/composables/use-shared-state.ts',
+    'src/router/index.ts',
+    'package.json',
+    'pnpm-lock.yaml',
+    'vite.config.ts',
+    'scripts/build-api-studio.mjs',
+  ]) {
+    assert.equal(shouldRunApiStudioValidation([path]), true, path);
+  }
+});
+
+test('unknown, renamed, empty and potentially truncated change lists fail closed to API Studio validation', () => {
+  assert.equal(shouldRunApiStudioValidation(['unknown-root-config.toml']), true);
+  assert.equal(shouldRunApiStudioValidation([{ filename: 'src/tools/renamed.vue', previous_filename: 'src/shared.vue', status: 'renamed' }]), true);
+  assert.equal(shouldRunApiStudioValidation([]), true);
+  assert.equal(shouldRunApiStudioValidation(Array.from({ length: 300 }, (_, i) => 'src/tools/tool-' + i + '/index.ts')), true);
 });
