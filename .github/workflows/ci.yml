@@ -46,7 +46,7 @@ jobs:
       - name: Test safe Main merge-check reuse and crawl scoping
         run: node --test scripts/detect-main-merge-reuse.node-check.mjs scripts/seo-crawl-gate-selection.node-check.mjs
       - name: Test CI and Verify validation ownership
-        run: node --test scripts/workflow-validation-ownership.check.mjs scripts/verify-gate-aggregation.test.mjs scripts/unit-converter-production-smoke.test.mjs
+        run: node --test scripts/workflow-validation-ownership.check.mjs scripts/verify-gate-aggregation.test.mjs scripts/unit-converter-production-smoke.node-check.mjs
       - name: Reuse only successful checks for a tree-identical merged PR
         id: reuse
         env:
