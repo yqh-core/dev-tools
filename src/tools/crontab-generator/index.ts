@@ -18,6 +18,8 @@ export const tool = defineTool({
     'weekday',
     'timezone',
     'five-field unix cron',
+    'macro',
+    'alias',
     'day',
     'minute',
   ],

@@ -662,23 +662,23 @@ Collection Run History is a secondary workflow but an important post-task action
 - VibeFather is a useful visual benchmark for strong hierarchy, curated discovery, visible live output, restrained accent use and clear detail sections. It is a template marketplace, not a cron-tool functional competitor; transfer its presentation discipline, not its dark skin or marketplace structure.
 - The tool keeps DigDevBox's existing design language and uses a focused workbench: expression first, compact presets, immediate validity/meaning, five field cards, next-five schedule list, searchable IANA time zone and concise syntax notes. Mobile layout collapses to two-column field cards and stacked controls.
 
-### Shipped candidate behavior
+### Candidate implementation behavior
 
-- The default contract is standard five-field Unix cron: minute, hour, day-of-month, month and day-of-week. The editor accepts numeric values, English month/day names, lists, inclusive ranges and positive steps; Sunday accepts 0 or 7. It preserves common @hourly/@daily/@weekly/@monthly/@yearly shortcuts and @reboot as an event-based macro without a wall-clock preview.
+- The default contract is standard five-field Unix cron: minute, hour, day-of-month, month and day-of-week. The editor accepts numeric values, English month/day names, lists, inclusive ranges and positive steps; Sunday accepts 0 or 7. It preserves @hourly, @daily, @midnight, @weekly, @monthly, @yearly, @annually and @reboot. @reboot is explicitly event-based and has no wall-clock preview.
 - Six-field seconds syntax is intentionally out of scope rather than silently mixed into the five-field editor. Quartz/Spring and AWS EventBridge use other formats; GitHub Actions also uses five fields but runs in UTC with platform-specific limits. Never imply that one cron dialect is portable to every scheduler.
 - Day-of-month/day-of-week matching follows common Unix OR semantics when both fields are restricted. This rule is explained beside the syntax reference and in both language guides.
 - Next-five calculations use IANA time-zone data via the browser Intl API. Nonexistent spring-forward wall times are skipped; ambiguous fall-back wall times can map to two UTC instants. The interface explicitly says that actual daemon behavior is host-implementation-specific and that selecting a zone changes preview only.
 - Parsing and preview are browser-local. No expression is uploaded, no scheduler is configured, and no job is executed.
 - EN/ZH UI labels and guides now agree with tested behavior. The copy is concise, technically explicit and avoids claiming server execution or universal DST guarantees.
 
-Research references: [Crontab.guru](https://crontab.guru/), [Crontab.io](https://crontab.io/), [CronToolkit](https://crontoolkit.com/), [VibeFather](https://vibefather.ai/), [cRonstrue](https://github.com/bradymholt/cronstrue).
+Research references: [Crontab.guru](https://crontab.guru/), [Crontab.io](https://crontab.io/), [CronToolkit](https://crontoolkit.com/), [VibeFather](https://vibefather.ai/), [cRonstrue](https://github.com/bradymholt/cronstrue), [cron-parser](https://www.npmjs.com/package/cron-parser).
 
 ### Acceptance evidence required
 
-- Deterministic unit tests for five-field parsing, lists/ranges/steps, field bounds, six-field rejection, Sunday alias, DOM/DOW OR semantics, next-five UTC output, DST spring-forward and fall-back, and impossible calendar dates.
-- Desktop/mobile Playwright task flow: preset → inspect meaning → change IANA zone → verify five upcoming rows → invalid six-field expression → validation feedback. Check 320/360/390/1440 px for horizontal overflow and confirm no Relay request.
-- Production route smoke checks HTTP 200, canonical URL, title, indexable state and an accurate five-field Unix cron meta description.
-- Do not add a heavy cron dependency solely for the preview. The current browser-native implementation must remain covered by deterministic DST fixtures and bounded search (eight-year horizon); revisit a maintained parser only if scheduler compatibility requirements expand.
+- Deterministic unit tests for five-field parsing, lists/ranges/steps, month/day names, supported macros and @reboot behavior, field bounds, six-field rejection, Sunday 0/7, DOM/DOW OR semantics, next-five UTC output, DST spring-forward/fall-back, and impossible calendar dates.
+- Desktop/mobile Playwright task flow: presets → inspect meaning → change IANA zone → verify five upcoming rows → month/day aliases → @reboot event mode → invalid six-field expression → recovery. Check keyboard focus, 320/360/390/1440 px overflow, and confirm neither Relay nor expression-bearing requests occur.
+- Production route smoke checks HTTP 200, canonical URL, H1/title, indexable state, five-field grammar, next-five preview copy and an accurate meta description. EN/ZH browser journeys verify the actual interactive panel and translated natural-language summary.
+- cRonstrue is used only for natural-language descriptions; its upstream documentation states that it does not calculate the next occurrence. A maintained alternative, cron-parser, documents IANA time-zone and DST-aware iterator APIs. It was evaluated but not added as a runtime dependency for this deliberately narrow five-field implementation; if additional dialects or scheduler-specific guarantees are required, replace the custom bounded evaluator with cron-parser rather than extending it ad hoc. Until then, keep deterministic DST fixtures and the eight-year search bound.
 
 
 Implementation note: cRonstrue is used only for natural-language descriptions; its upstream documentation explicitly states it does not calculate the next occurrence. The browser-local next-run evaluator therefore remains a separate, deliberately narrow five-field implementation with DST regression fixtures. The Simplified Chinese locale is imported individually rather than bundling all cRonstrue locales.

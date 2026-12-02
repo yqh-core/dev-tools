@@ -10,8 +10,13 @@ async function assertNoHorizontalOverflow(page: import('@playwright/test').Page)
 
 test('Cron Generator validates Unix syntax and previews the next five runs', async ({ page }, testInfo) => {
   const relayRequests: string[] = [];
+  const expressionLeakRequests: string[] = [];
   page.on('request', (request) => {
     if (request.url().includes('/api/apiproxy')) relayRequests.push(request.url());
+    const payload = request.url() + '\n' + (request.postData() || '');
+    if (payload.includes('*/5') || payload.includes('0 9 * * 1-5') || payload.includes('@reboot')) {
+      expressionLeakRequests.push(request.url());
+    }
   });
 
   await page.addInitScript(() => {
@@ -29,6 +34,9 @@ test('Cron Generator validates Unix syntax and previews the next five runs', asy
   await expect(expression).toHaveValue('*/5 * * * *');
   await expect(page.getByTestId('cron-meaning')).toContainText(/5 minutes/i);
   await expect(page.getByTestId('cron-run')).toHaveCount(5);
+  await page.getByTestId('cron-preset-every-fifteen').click();
+  await expect(expression).toHaveValue('*/15 * * * *');
+  await page.getByTestId('cron-preset-every-five').click();
 
   await expression.focus();
   await page.keyboard.press('Tab');
@@ -72,6 +80,7 @@ test('Cron Generator validates Unix syntax and previews the next five runs', asy
   }
 
   expect(relayRequests).toEqual([]);
+  expect(expressionLeakRequests).toEqual([]);
 });
 
 test('Cron Generator explains five-field Unix cron in Chinese', async ({ browser }) => {
