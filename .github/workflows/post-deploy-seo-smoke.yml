@@ -927,6 +927,12 @@ jobs:
           console.log('PASS: production homepage, canonical host, robots.txt, sitemap.xml, legacy noindex header and selected search landing pages, including Bulk Slug and Redirect tool/guide routes');
           NODE
 
+
+      - name: Verify Unit Converter production content and SI / IEC storage notation
+        env:
+          SITE_ORIGIN: https://www.digdevbox.com
+        run: node scripts/smoke-unit-converter-production.mjs
+
       - name: Assert Production is enforcing-only (no Preview Report-Only CSP header)
         shell: bash
         run: |
@@ -1000,6 +1006,9 @@ jobs:
 
       - name: Install Chromium for the production screenshot
         run: pnpm exec playwright install chromium
+
+      - name: Verify Unit Converter Production interactions in EN/ZH at 320–1440px
+        run: pnpm exec playwright test src/tools/unit-converter/unit-converter.e2e.spec.ts --project=chromium --reporter=line
 
       - name: Capture the live production homepage at 390px and 1440px
         run: pnpm exec playwright test src/pages/homepage-visual-baseline.e2e.spec.ts --project=chromium --reporter=line
