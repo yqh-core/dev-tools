@@ -32,6 +32,8 @@ describe('shared production deployment boundary', () => {
       'scripts/unit-converter-production-smoke.node-check.mjs',
       'scripts/workflow-validation-ownership.check.mjs',
       'src/pages/homepage-visual-baseline.e2e.spec.ts',
+      'src/tools/crontab-generator/cron-schedule.test.ts',
+      'src/tools/crontab-generator/crontab-generator.e2e.spec.ts',
     ]) {
       expect(isDeployableSiteFile(file), file).toBe(false);
     }

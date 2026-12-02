@@ -457,3 +457,6 @@ These are targeted reductions of two demonstrated false-positive dispatches, not
 ## 2026-12-02 action inventory maintenance
 
 Adding the Crontab responsive-screenshot artifact introduced one additional `actions/upload-artifact` reference. The exact workflow-action inventory is intentionally strict: whenever a workflow adds or removes an action reference, update the expected count and keep the Node-runtime compatibility check in the same feature batch. Do not weaken the inventory assertion.
+
+
+- Test-only sources are explicitly non-deployable: `*.test.ts` and `*.e2e.spec.ts` files run their CI/Verify lanes but do not trigger Cloudflare Pages deployment. Keep the product source/locale/guide deployable. This prevents a test-only fix from causing a full site release.
