@@ -1,39 +1,47 @@
-# CURRENT EXECUTION BOARD — 2026-12-02 (Main 597f6e1; CI candidate consolidated, not validated)
+# CURRENT EXECUTION BOARD — 2026-12-02 (Main 9e323f5; PR #392 merged)
 
-**Current Main HEAD:** 597f6e129f95ff7fdd57e7874101ac8308b1d6b3 (docs-only PR #391).
-**Latest product/workflow Main SHA:** d53ad195cf53f3644a70968069004514e8e9ee74 (PR #390).
+**Current Main HEAD:** `9e323f58036c6d139a433bee4097262533f15ef3`.
 
-## Release evidence and remaining acceptance
+## Confirmed releases
 
-- API Studio PR #385 remains Production-accepted at 2853fadc4793f49cdac4f3ff2c3cdffceb45ddad; response Body / Headers / Tests and keyboard navigation are shipped.
-- Unit Converter PR #388 is merged at df06658a214710633160153df09a42695bddf4ab. PR #390 merged at d53ad19 after exact PR CI #46776909423 and Verify #46776909313 passed.
-- PR #390 adds the Unit Converter route's no-cache HTTP 200, final URL, self-canonical, 14-category/SI/IEC/Mass-Force contract and live EN/ZH Playwright acceptance at 320 / 360 / 390 / 1440 to the existing Main Production smoke.
-- A fresh public page read on 2026-12-02 shows the corrected Unit Converter copy. The exact Main-triggered route contract and browser job terminal result were not independently retrieved in this continuation. Record public content as observed; retain automated Production acceptance as UNVERIFIED until the Main run and both checks are confirmed.
-- Do not diagnose a CDN cache defect or change Cloudflare settings from an ordinary page-reader result. If the contract fails, inspect exact deployed SHA, uncached body, final URL, canonical, generated guide/locales and route cache behavior.
+- API Studio PR #385 is Production-accepted at `2853fadc`; Body / Headers / Tests and keyboard navigation are shipped.
+- Unit Converter PR #388 / #390 Production route + EN/ZH journey passed on #46780828643.
+- PR #392 merged at `9e323f58036c6d139a433bee4097262533f15ef3` from exact tested head `47ba84980a17e272e4c24d6bd31554fb58af0928`. CI #46792914845, Verify #46792914871, Main/API Studio lanes, aggregate and both Pages Previews passed.
+- Main merge-SHA checks reused the exact tested tree: CI #46794089072 skipped duplicate heavy work; Verify #46794089112 skipped product lanes and passed the aggregate. At the last checkpoint, Main post-deploy wait/smoke and API Studio Pages merge check were still running. This workflow-only merge is not a new app release.
 
-## CI findings and consolidated candidate
+## CI decision and operating rules
 
-- PR #388 exact-head baseline: CI 168s + Verify 679s = 847 product-job runner-seconds; all-green critical path about 725s. Queue wait was near zero in this one observed pair.
-- Historical run evidence shows repeated intermediate PR heads and stale-run cancellation; this is better supported than sustained queue saturation. Separate queue delay, runner execution and deployment readiness in future measurement.
-- Candidate branch: ci/verify-parallel-product-lanes-dec-02, based on Main 597f6e1. It has parallel main-validation and api-studio-validation lanes plus a fail-closed aggregate retaining stable required build. Main keeps all 23 E2E entries and 11 diagnostic artifact groups; API Studio retains its independent build/E2E and artifacts.
-- Candidate also moves Production detector filtering to job-level if: only successful Main push Verify events or explicit manual dispatch allocate the detector runner. The ownership test asserts this policy. It removes no Production checks or user-facing tests.
-- The candidate is not a PR and has no GitHub-hosted CI result yet. Do not claim speed improvement from its source layout. Only open one benchmark PR after the Main Unit Converter route/browser gate is evidenced; compare critical path, runner-seconds, queue delay, lane setup/build/E2E, artifacts and reliability. Abandon the split if measured wall-clock gain does not justify extra setup/cost.
+- Serial PR #388: 847 runner-seconds / ~725s CI-Verify path.
+- Parallel PR #392: 686 runner-seconds / 396s path; 0s observed queue wait. One sample only: ~19% less runner time and ~45% shorter path, not p50/p95.
+- Retain independent Main/API Studio Verify lanes, all 23 Main E2E entries and 11 diagnostic artifact groups, independent API Studio build/E2E, fail-closed required `build`, stable `ci` / `build` identities, docs-only / exact-tree reuse, PR cancellation and early Production detector filter.
+- No `queue: max` for cancellable PRs; do not increase workers/retries or add caches without same-runner evidence.
+- One coherent batch → one final PR head → one CI/Verify/Preview set. Separate queue wait, compute, artifacts and Pages readiness; no tight polling.
 
-## Immediate execution order
+## Ordered continuation
 
-1. Establish exact Main #390 route contract + browser acceptance. If no terminal run is surfaced, use one bounded event/evidence lookup rather than repeated polling; public content read is not a substitute.
-2. Open one CI benchmark PR from the consolidated candidate, with one final head and one CI / Verify / relevant Preview set. Preserve exact-tree reuse, docs-only fast path, required ci / build names, PR-scoped cancellation and uncancelled Main checks.
-3. Advance API Studio P2 using the end-to-end task path recorded in Issue #303; first reproduce friction with fixtures before adding code. Preserve local-first and Relay/security boundaries.
-4. Audit the five Main homepage task destinations and Featured-tool placement; retain existing groups, API Studio flagship, API Debugger one-request route and full catalogue.
-5. Deliver one complete Main tool vertical slice with strong visual hierarchy, correct domain terms, clean input/result states, concise tested guidance and responsive keyboard acceptance.
-6. Continue ten-product matrix by tier; each product keeps its own visual identity. Preserve HOLD / MAINTAIN ONLY / FROZEN and owner-gated restrictions.
+1. API Studio P2 Issue #303: one UI task journey from environment/base URL to ordered collection run, FAIL / NOT SENT, recovery and deliberate rerun. Add code only for demonstrated friction.
+2. Main HTTP Status Checker Issue #393: redirect trace + honest edge timing; preserve SSRF/method/redirect/header boundaries.
+3. Audit homepage featured tools without duplicating the five task groups or /tools.
+4. Improve one Main tool end-to-end with professional terms, readable input/output, clear states, concise guide, example, accessibility and responsive tests.
+5. Reconcile Forge Notes #36/#37, each four commits behind Main, into one fresh branch; verify standalone VitePress and embedded outputs.
+6. Continue other products by existing tiers and gates.
 
-## Portfolio and automation controls
+## Cross-repository snapshot
 
-- Ten experiences = nine core sites plus independent API Studio. Standardize improvement method, not visual skins.
-- GSC / GA4 / AdSense low-sample analysis remains monitor-only; technical crawl is a release regression.
-- Two previously recorded schedules remain unchanged. Prior UX QA was scope-limited; no newer result was independently verified here. Do not claim scheduled completion without its own run evidence.
-- No DNS, Pages/Worker binding, secrets, WAF, billing, API Relay capacity, brand/trademark, or Windows runner security gate changed.
+- DigImg `2cb0721d`: #38 open, #40/#41/#42 drafts; Windows Runner A–D owner gate.
+- StreamPlay `012676b4`: HLS/DASH #1 open; selective maintenance.
+- IP Locator `a6b9974e`: no open PR observed.
+- Forge Notes `69a4b7f2`: #36/#37 four commits behind; #31 open.
+- ImageForge `a3b9cc18`: #16 diagnostics only (HOLD).
+- DigTTSReader `27dfabd6`: #23/#1 open (HOLD).
+- Geek Typing `a307018a`: FROZEN.
+- Fangdai / Draw identifiers not established in this scan; preserve MAINTAIN ONLY / HOLD and do not guess repo state.
+
+## Automation and analytics
+
+- Product Execution `34aa1ebb-ace0-8327-8207-1fa04e665fa2` is historical PR #385 review; Weekday UX QA `60f06897-6cdc-832c-b16b-448ad7e1673f` was Unit Converter-only. Both schedules remain enabled and unchanged.
+- Low-sample GSC / GA4 / AdSense remains monitor-only.
+
 
 ---
 # CURRENT EXECUTION BOARD — 2026-12-02 (Main d53ad19; #390 merged; route Production acceptance pending)
