@@ -1,3 +1,33 @@
+# CURRENT LONG-TERM EXECUTION ORDER — 2026-12-02 (Main 597f6e1; consolidated CI candidate)
+
+## Product and engineering sequence
+
+1. **Close Unit Converter Production acceptance with evidence.** PR #388 shipped corrected 14-category units and SI decimal / IEC binary factors; PR #390 adds an exact route contract and EN/ZH browser journey. The public page currently displays corrected copy, but the Main-triggered automated route/browser result still needs terminal evidence. Diagnose real serving/build/cache causes if the route guard fails; never weaken the assertion.
+2. **Benchmark CI topology once, without micro-runs.** Candidate ci/verify-parallel-product-lanes-dec-02 is based on 597f6e1 and includes Main/API Studio parallel Verify lanes, fail-closed required build aggregation, all 23 Main E2E entries / 11 artifacts, API Studio browser suite, #390 ownership assertions and a job-level pre-run guard on Production detector events. No PR or Actions validation has run yet. Open one benchmark PR after route acceptance, then compare critical path, total runner-seconds, queue wait, setup/build/E2E steps, artifacts and failure/retry behavior. Keep the split only when measured time saved justifies extra runner cost.
+3. **Advance API Studio's next P2 journey.** Validate first deliberate request → save/organize → environment reuse → ordered Collection Runner → understand failed assertion / NOT SENT → manual recovery without silent resend. Reuse existing shipped behavior; implement only a reproduced, fixture-backed friction fix. Keep local-first/no-account, explicit-send-only networking, redaction, backup compatibility and Relay owner gates.
+4. **Audit homepage discovery.** Keep API, JSON, JWT, Conversion and Network task groups; API Studio as full-workspace flagship; API Debugger as quick one-request path; preserve /tools. Review the five destinations and Featured-tool value on usefulness, correctness, reliability, privacy, mobile fit and guide quality. No duplicate grids or invented counters.
+5. **Ship one Main tool vertical slice.** Improve visual hierarchy, input/output structure, labels, empty/error/success states, professional terminology, worked examples, concise how-to guidance, accessibility and 320 / 360 / 390 / 1440 browser checks.
+6. **Continue all ten products by investment tier.** Nine core sites plus API Studio. Each keeps independent brand, typography and art direction; share the improvement method, not a universal visual theme. Preserve existing HOLD / MAINTAIN ONLY / FROZEN and owner gates.
+7. **Keep analytics proportional.** Low-sample GSC / GA4 / AdSense remains monitor-only. Use technical crawl as release regression, not repeated low-value reporting.
+
+## Current operational facts
+
+- Main HEAD: 597f6e129f95ff7fdd57e7874101ac8308b1d6b3 (docs-only PR #391). Latest product/workflow Main SHA: d53ad195cf53f3644a70968069004514e8e9ee74.
+- API Studio PR #385 Production accepted; response inspector and accessibility work are shipped.
+- Unit Converter PR #388 merged at df06658a214710633160153df09a42695bddf4ab; PR #390 merged at d53ad19, exact PR CI #46776909423 and Verify #46776909313 succeeded. Public page read on 2026-12-02 shows corrected content. Main automated route/browser acceptance remains unverified here.
+- PR #388 baseline: CI 168s + Verify 679s = 847 runner-seconds, about 725s critical path; near-zero queue wait in one sample only.
+- Existing two automation schedules remain unchanged; previously known run results are historical and scope-limited. No newer task result verified in this continuation.
+
+## Long-term working rules
+
+- One active product-code WIP. Finish code, automated tests, copy, tutorial and method together.
+- Iterate with focused local validation. One final PR head, one CI / Verify / applicable Preview set, then affected Production smoke.
+- Preserve required checks, all relevant E2E/artifacts, fail-closed classification, exact-tree reuse and PR cancellation; Main checks are never cancelled.
+- Move event filtering to job-level conditions when it safely prevents unnecessary runner allocation, while retaining in-script fail-closed release checks and manual recovery paths.
+- Never poll tightly. Use event completion / milestone inspection and bounded deployment waits. Distinguish queued time, runner time and deployment readiness.
+- Keep the current decision log synchronized in START_HERE, execution board, efficiency method and dated session handoff.
+
+---
 # CURRENT LONG-TERM EXECUTION ORDER — 2026-12-02 (Main d53ad19; #390 route guard merged)
 
 1. **Complete Unit Converter Production route acceptance.** PR #388 shipped the corrected 14-category converter and SI decimal / IEC binary factors; PR #390 added an exact Production HTML contract and live EN/ZH browser path. Main's homepage smoke alone is not sufficient. Require the post-merge route content assertion and actual browser journey to pass; if they fail, diagnose the live route/build/cache path and correct the root cause.
