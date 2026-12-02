@@ -1,3 +1,41 @@
+# CURRENT EXECUTION BOARD — 2026-12-02 (Main 597f6e1; CI candidate consolidated, not validated)
+
+**Current Main HEAD:** 597f6e129f95ff7fdd57e7874101ac8308b1d6b3 (docs-only PR #391).
+**Latest product/workflow Main SHA:** d53ad195cf53f3644a70968069004514e8e9ee74 (PR #390).
+
+## Release evidence and remaining acceptance
+
+- API Studio PR #385 remains Production-accepted at 2853fadc4793f49cdac4f3ff2c3cdffceb45ddad; response Body / Headers / Tests and keyboard navigation are shipped.
+- Unit Converter PR #388 is merged at df06658a214710633160153df09a42695bddf4ab. PR #390 merged at d53ad19 after exact PR CI #46776909423 and Verify #46776909313 passed.
+- PR #390 adds the Unit Converter route's no-cache HTTP 200, final URL, self-canonical, 14-category/SI/IEC/Mass-Force contract and live EN/ZH Playwright acceptance at 320 / 360 / 390 / 1440 to the existing Main Production smoke.
+- A fresh public page read on 2026-12-02 shows the corrected Unit Converter copy. The exact Main-triggered route contract and browser job terminal result were not independently retrieved in this continuation. Record public content as observed; retain automated Production acceptance as UNVERIFIED until the Main run and both checks are confirmed.
+- Do not diagnose a CDN cache defect or change Cloudflare settings from an ordinary page-reader result. If the contract fails, inspect exact deployed SHA, uncached body, final URL, canonical, generated guide/locales and route cache behavior.
+
+## CI findings and consolidated candidate
+
+- PR #388 exact-head baseline: CI 168s + Verify 679s = 847 product-job runner-seconds; all-green critical path about 725s. Queue wait was near zero in this one observed pair.
+- Historical run evidence shows repeated intermediate PR heads and stale-run cancellation; this is better supported than sustained queue saturation. Separate queue delay, runner execution and deployment readiness in future measurement.
+- Candidate branch: ci/verify-parallel-product-lanes-dec-02, based on Main 597f6e1. It has parallel main-validation and api-studio-validation lanes plus a fail-closed aggregate retaining stable required build. Main keeps all 23 E2E entries and 11 diagnostic artifact groups; API Studio retains its independent build/E2E and artifacts.
+- Candidate also moves Production detector filtering to job-level if: only successful Main push Verify events or explicit manual dispatch allocate the detector runner. The ownership test asserts this policy. It removes no Production checks or user-facing tests.
+- The candidate is not a PR and has no GitHub-hosted CI result yet. Do not claim speed improvement from its source layout. Only open one benchmark PR after the Main Unit Converter route/browser gate is evidenced; compare critical path, runner-seconds, queue delay, lane setup/build/E2E, artifacts and reliability. Abandon the split if measured wall-clock gain does not justify extra setup/cost.
+
+## Immediate execution order
+
+1. Establish exact Main #390 route contract + browser acceptance. If no terminal run is surfaced, use one bounded event/evidence lookup rather than repeated polling; public content read is not a substitute.
+2. Open one CI benchmark PR from the consolidated candidate, with one final head and one CI / Verify / relevant Preview set. Preserve exact-tree reuse, docs-only fast path, required ci / build names, PR-scoped cancellation and uncancelled Main checks.
+3. Advance API Studio P2 using the end-to-end task path recorded in Issue #303; first reproduce friction with fixtures before adding code. Preserve local-first and Relay/security boundaries.
+4. Audit the five Main homepage task destinations and Featured-tool placement; retain existing groups, API Studio flagship, API Debugger one-request route and full catalogue.
+5. Deliver one complete Main tool vertical slice with strong visual hierarchy, correct domain terms, clean input/result states, concise tested guidance and responsive keyboard acceptance.
+6. Continue ten-product matrix by tier; each product keeps its own visual identity. Preserve HOLD / MAINTAIN ONLY / FROZEN and owner-gated restrictions.
+
+## Portfolio and automation controls
+
+- Ten experiences = nine core sites plus independent API Studio. Standardize improvement method, not visual skins.
+- GSC / GA4 / AdSense low-sample analysis remains monitor-only; technical crawl is a release regression.
+- Two previously recorded schedules remain unchanged. Prior UX QA was scope-limited; no newer result was independently verified here. Do not claim scheduled completion without its own run evidence.
+- No DNS, Pages/Worker binding, secrets, WAF, billing, API Relay capacity, brand/trademark, or Windows runner security gate changed.
+
+---
 # CURRENT EXECUTION BOARD — 2026-12-02 (Main d53ad19; #390 merged; route Production acceptance pending)
 
 **Current Main:** `d53ad195cf53f3644a70968069004514e8e9ee74`.
