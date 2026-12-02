@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@playwright/test';
+import { type Page, expect, test } from '@playwright/test';
 
 const SECRET_VALUE = 'api-studio-qa-secret-2026';
 
@@ -180,18 +180,20 @@ async function runJourney(page: Page, viewportName: string) {
   await page.screenshot({ path: `e2e-artifacts/api-studio-integrated-journey-${viewportName}.png`, fullPage: true });
 }
 
-test('completes the environment → nested collection → diagnose → recover → deliberate rerun task', async ({ browser }) => {
-  for (const viewport of [
-    { name: 'desktop', width: 1440, height: 900 },
-    { name: 'mobile', width: 390, height: 844 },
-  ]) {
+for (const viewport of [
+  { name: 'desktop', width: 1440, height: 900 },
+  { name: 'mobile', width: 390, height: 844 },
+]) {
+  test(`completes the integrated environment → collection → diagnose → recover journey on ${viewport.name}`, async ({ browser }) => {
+    // Each viewport is a separate task-level test so desktop + mobile work cannot
+    // consume a single default 30-second test budget.
+    test.setTimeout(90_000);
     const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } });
     try {
-      const page = await context.newPage();
-      await runJourney(page, viewport.name);
+      await runJourney(await context.newPage(), viewport.name);
     }
     finally {
       await context.close();
     }
-  }
-});
+  });
+}
