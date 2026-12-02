@@ -66,12 +66,12 @@ async function revealCollectionRunHistory(page: Page) {
   const scrollState = await summary.evaluate((target) => {
     const scrollables: Element[] = [];
     const scrollers: Array<{
-      tag: string;
-      className: string;
-      overflowY: string;
-      before: number;
-      after: number;
-      maxScrollTop: number;
+      tag: string,
+      className: string,
+      overflowY: string,
+      before: number,
+      after: number,
+      maxScrollTop: number,
     }> = [];
 
     let ancestor = target.parentElement;
@@ -120,7 +120,7 @@ async function revealCollectionRunHistory(page: Page) {
     };
   });
 
-  const scrollReset = scrollState.scrollers.every((scroller) => scroller.after <= 1);
+  const scrollReset = scrollState.scrollers.every(scroller => scroller.after <= 1);
   expect(scrollReset, `History scroll chain did not return to its top: ${JSON.stringify(scrollState)}`).toBe(true);
   await expect(summary).toBeInViewport();
   await expect.poll(() => summary.evaluate((element) => {
