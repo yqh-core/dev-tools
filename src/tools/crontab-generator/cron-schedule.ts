@@ -1,23 +1,23 @@
 export interface CronField {
-  values: number[];
-  wildcard: boolean;
+  values: number[],
+  wildcard: boolean
 }
 
 export interface ParsedCron {
-  minute: CronField;
-  hour: CronField;
-  dayOfMonth: CronField;
-  month: CronField;
-  dayOfWeek: CronField;
+  minute: CronField,
+  hour: CronField,
+  dayOfMonth: CronField,
+  month: CronField,
+  dayOfWeek: CronField
 }
 
 export interface CronParseResult {
-  valid: boolean;
-  fields?: ParsedCron;
-  normalizedExpression?: string;
-  macro?: string;
-  error?: string;
-  errorField?: number;
+  valid: boolean,
+  fields?: ParsedCron,
+  normalizedExpression?: string,
+  macro?: string,
+  error?: string,
+  errorField?: number
 }
 
 const FIELD_DEFINITIONS = [
@@ -29,12 +29,28 @@ const FIELD_DEFINITIONS = [
 ] as const;
 
 const MONTH_ALIASES: Record<string, number> = {
-  jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6,
-  jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12,
+  jan: 1,
+  feb: 2,
+  mar: 3,
+  apr: 4,
+  may: 5,
+  jun: 6,
+  jul: 7,
+  aug: 8,
+  sep: 9,
+  oct: 10,
+  nov: 11,
+  dec: 12,
 };
 
 const DAY_OF_WEEK_ALIASES: Record<string, number> = {
-  sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6,
+  sun: 0,
+  mon: 1,
+  tue: 2,
+  wed: 3,
+  thu: 4,
+  fri: 5,
+  sat: 6,
 };
 
 const CRON_MACROS: Record<string, string> = {
@@ -173,7 +189,7 @@ export function parseCronExpression(expression: string): CronParseResult {
     return {
       valid: false,
       errorField: invalidIndex,
-      error: definition.name + ' field must use values from ' + definition.min + ' to ' + definition.max + ', with valid lists, ranges or positive steps.',
+      error: `${definition.name} field must use values from ${definition.min} to ${definition.max}, with valid lists, ranges or positive steps.`,
     };
   }
 

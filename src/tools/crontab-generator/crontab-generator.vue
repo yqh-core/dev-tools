@@ -30,8 +30,12 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
-  if (clockTimer) clearInterval(clockTimer);
-  if (copyTimer) clearTimeout(copyTimer);
+  if (clockTimer) {
+    clearInterval(clockTimer);
+  }
+  if (copyTimer) {
+    clearTimeout(copyTimer);
+  }
 });
 
 const parsed = computed(() => parseCronExpression(cron.value));
@@ -46,7 +50,9 @@ const fieldRows = computed(() => [
 
 watch(cron, (value) => {
   const result = parseCronExpression(value);
-  if (!result.valid || !result.fields || !result.normalizedExpression) return;
+  if (!result.valid || !result.fields || !result.normalizedExpression) {
+    return;
+  }
   const fields = result.normalizedExpression.split(/\s+/);
   fieldDraft.minute = fields[0];
   fieldDraft.hour = fields[1];
@@ -66,7 +72,9 @@ function applyFieldDraft() {
 }
 
 const description = computed(() => {
-  if (!parsed.value.valid) return '';
+  if (!parsed.value.valid) {
+    return '';
+  }
   try {
     return cronstrue.toString(cron.value, {
       verbose: verbose.value,
@@ -92,7 +100,9 @@ const timeZoneNames = computed(() => {
 const timeZoneOptions = computed(() => timeZoneNames.value.map(value => ({ label: value, value })));
 
 const nextRuns = computed(() => {
-  if (!parsed.value.valid || !parsed.value.fields) return [];
+  if (!parsed.value.valid || !parsed.value.fields) {
+    return [];
+  }
   try {
     return getNextCronRuns(cron.value, timeZone.value, now.value, 5);
   }
@@ -148,7 +158,9 @@ async function copyExpression() {
   try {
     await navigator.clipboard.writeText(cron.value.trim());
     copied.value = true;
-    if (copyTimer) clearTimeout(copyTimer);
+    if (copyTimer) {
+    clearTimeout(copyTimer);
+  }
     copyTimer = setTimeout(() => {
       copied.value = false;
     }, 1800);
@@ -183,7 +195,7 @@ async function copyExpression() {
         <n-input
           v-model:value="cron"
           data-test-id="cron-expression"
-          :input-props="{ id: 'cron-expression', 'aria-label': t('tools.crontab-generator.expressionLabel') }"
+          :input-props="{ 'id': 'cron-expression', 'aria-label': t('tools.crontab-generator.expressionLabel') }"
           :placeholder="t('tools.crontab-generator.expressionPlaceholder')"
           size="large"
           spellcheck="false"
@@ -213,10 +225,10 @@ async function copyExpression() {
             size="small"
             :type="cron === preset.expression ? 'primary' : 'default'"
             secondary
-            :data-test-id="'cron-preset-' + preset.id"
+            :data-test-id="`cron-preset-${preset.id}`"
             @click="cron = preset.expression"
           >
-            {{ t('tools.crontab-generator.' + preset.label) }}
+            {{ t(`tools.crontab-generator.${preset.label}`) }}
           </n-button>
         </div>
       </div>
@@ -231,11 +243,11 @@ async function copyExpression() {
         <p class="cron-tool__note">{{ t('tools.crontab-generator.fieldEditorDescription') }}</p>
         <div v-if="parsed.fields" class="cron-tool__field-editor">
           <div v-for="field in fieldRows" :key="field.key" class="cron-tool__field-input">
-            <label :for="'cron-field-' + field.key">{{ field.label }}</label>
+            <label :for="`cron-field-${field.key}`">{{ field.label }}</label>
             <n-input
               v-model:value="fieldDraft[field.key]"
-              :input-props="{ id: 'cron-field-' + field.key, 'aria-label': field.label }"
-              :data-test-id="'cron-field-' + field.key"
+              :input-props="{ 'id': `cron-field-${field.key}`, 'aria-label': field.label }"
+              :data-test-id="`cron-field-${field.key}`"
               size="small"
               spellcheck="false"
               autocomplete="off"

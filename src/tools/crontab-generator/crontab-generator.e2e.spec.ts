@@ -12,8 +12,10 @@ test('Cron Generator validates Unix syntax and previews the next five runs', asy
   const relayRequests: string[] = [];
   const expressionLeakRequests: string[] = [];
   page.on('request', (request) => {
-    if (request.url().includes('/api/apiproxy')) relayRequests.push(request.url());
-    const payload = request.url() + '\n' + (request.postData() || '');
+    if (request.url().includes('/api/apiproxy')) {
+      relayRequests.push(request.url());
+    }
+    const payload = `${request.url()}\n${request.postData() || ''}`;
     if (payload.includes('*/5') || payload.includes('0 9 * * 1-5') || payload.includes('@reboot')) {
       expressionLeakRequests.push(request.url());
     }
