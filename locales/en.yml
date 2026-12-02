@@ -1581,7 +1581,7 @@ tools:
 
   http-status-checker:
     title: "HTTP status checker"
-    description: "Check a public URL from DigDevBox's Cloudflare edge and inspect its final HTTP response status, landing URL and response headers."
+    description: "Check a public URL from DigDevBox's Cloudflare edge. Trace redirect statuses and hop timing, inspect the final HTTP response and selected headers."
     urlLabel: "URL"
     urlPlaceholder: "Enter a URL, e.g. example.com"
     httpsDefaultHint: "HTTPS is used when no scheme is entered."
@@ -1594,11 +1594,20 @@ tools:
     checkFailed: "Lookup failed"
     noStatus: "The service returned no upstream HTTP status."
     requestContext: "Sent from DigDevBox's Cloudflare edge with DigDevBox/1.0 and no browser cookies. Results may differ from your browser or curl."
-    requestLimits: "Sends HEAD first and retries with GET only if no response is received. Follows up to 3 redirects and shows only the final response. Set-Cookie is omitted; at most 60 response headers are returned."
+    requestLimits: "Sends HEAD first and retries with GET only if HEAD fails before a response. Follows up to 3 redirects and records each received status and hop time. Headers belong to the last received response; Set-Cookie is omitted and at most 60 headers are returned."
     lookupReceived: "HTTP response received"
     upstreamStatus: "Upstream HTTP status"
     statusIsNotLookupError: "A 4xx or 5xx code is the target's response, not a checker failure."
     finalUrl: "Final URL"
+    lastCheckedUrl: "Last checked URL"
+    redirectTrace: "Redirect trace"
+    edgeCheckTime: "Edge check time"
+    redirectHop: "Hop {number}"
+    requestMethod: "Method"
+    redirectTarget: "Redirects to"
+    redirectLoop: "Redirect loop detected. The repeated URL was not requested again."
+    redirectLimit: "Redirect limit reached. The last Location target was not followed."
+    traceExplanation: "Measured from DigDevBox’s Cloudflare edge through response headers. The response body is not downloaded."
     responseHeaders: "Response headers ({count})"
 
   today-in-history:

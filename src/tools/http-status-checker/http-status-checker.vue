@@ -1,18 +1,28 @@
 <script setup lang="ts">
 /**
- * HTTP 状态检测：通过本站 Pages Function 从 Cloudflare 边缘发起无 Cookie 请求。
- *
- * 上游 404/500 仍然是一次成功收到的 HTTP 响应；只有目标校验、DNS、超时、
- * 重定向或传输层问题才属于检测失败。接口只返回最终响应，不返回逐跳时间线。
+ * HTTP Status Checker uses the DigDevBox Cloudflare edge, not the visitor's browser.
+ * It shows received response hops and edge timing without downloading response bodies.
+ * Upstream 4xx/5xx statuses are valid responses; lookup/transport failures are separate.
  */
 import { useI18n } from 'vue-i18n';
 import { useCopy } from '@/composable/copy';
 import { useToolFetch } from '@/composable/toolFetch';
 
+interface WebStatusHop {
+  url: string
+  status: number | null
+  method: 'HEAD' | 'GET'
+  elapsedMs: number
+  redirectTo?: string
+}
+
 interface WebStatus {
   url: string
   status: number | null
   headers: Record<string, string>
+  hops?: WebStatusHop[]
+  totalElapsedMs?: number
+  traceState?: 'complete' | 'loop' | 'limit' | 'blocked' | 'error'
 }
 
 const { t } = useI18n();
@@ -24,15 +34,21 @@ const { data, error, isLoading, execute, clear } = useToolFetch<WebStatus>({
     if (!value) {
       return { error: t('tools.http-status-checker.enterUrl') };
     }
-    // 未写协议时按 HTTPS 处理；服务端仍会校验协议、主机和每一跳目标。
     const withScheme = /^https?:\/\//i.test(value) ? value : `https://${value}`;
     return { url: `/api/webstatus?url=${encodeURIComponent(withScheme)}` };
   },
   interpret: (payload) => {
-    const status = (payload.status as number | null) ?? null;
+    const status = typeof payload.status === 'number' ? payload.status : null;
     const headers = (payload.headers as Record<string, string>) ?? {};
-    const finalUrl = typeof payload.url === 'string' ? payload.url : '';
-    const result = { url: finalUrl, status, headers };
+    const responseUrl = typeof payload.url === 'string' ? payload.url : '';
+    const result: WebStatus = {
+      url: responseUrl,
+      status,
+      headers,
+      hops: Array.isArray(payload.hops) ? payload.hops as WebStatusHop[] : [],
+      totalElapsedMs: typeof payload.totalElapsedMs === 'number' ? payload.totalElapsedMs : undefined,
+      traceState: typeof payload.traceState === 'string' ? payload.traceState as WebStatus['traceState'] : 'complete',
+    };
     return status === null
       ? { error: (payload.error as string) ?? t('tools.http-status-checker.noStatus'), data: result }
       : { data: result };
@@ -42,6 +58,22 @@ const { data, error, isLoading, execute, clear } = useToolFetch<WebStatus>({
 
 const status = computed(() => data.value?.status ?? null);
 const finalUrl = computed(() => data.value?.url ?? '');
+const hops = computed(() => data.value?.hops ?? []);
+const traceState = computed(() => data.value?.traceState ?? 'complete');
+const totalElapsedMs = computed(() => data.value?.totalElapsedMs ?? null);
+const isIncompleteTrace = computed(() => traceState.value === 'loop' || traceState.value === 'limit');
+const traceNotice = computed(() => {
+  if (traceState.value === 'loop') {
+    return t('tools.http-status-checker.redirectLoop');
+  }
+  if (traceState.value === 'limit') {
+    return t('tools.http-status-checker.redirectLimit');
+  }
+  return '';
+});
+const responseUrlLabel = computed(() => isIncompleteTrace.value
+  ? t('tools.http-status-checker.lastCheckedUrl')
+  : t('tools.http-status-checker.finalUrl'));
 const { copy: copyFinalUrl, isJustCopied: isFinalUrlCopied } = useCopy({
   source: finalUrl,
   text: t('tools.http-status-checker.copiedUrl'),
@@ -113,20 +145,12 @@ const headersText = computed(() => JSON.stringify(headers.value, null, 2));
         {{ t('tools.http-status-checker.lookupReceived') }}
       </div>
       <div flex flex-wrap items-baseline gap-3>
-        <span text-13px op-70>
-          {{ t('tools.http-status-checker.upstreamStatus') }}
-        </span>
-        <span text-32px font-bold :class="statusTone" data-test-id="upstream-status">
-          {{ status }}
-        </span>
-        <span text-13px op-60>
-          {{ t('tools.http-status-checker.statusIsNotLookupError') }}
-        </span>
+        <span text-13px op-70>{{ t('tools.http-status-checker.upstreamStatus') }}</span>
+        <span text-32px font-bold :class="statusTone" data-test-id="upstream-status">{{ status }}</span>
+        <span text-13px op-60>{{ t('tools.http-status-checker.statusIsNotLookupError') }}</span>
       </div>
       <div v-if="finalUrl" mt-3 border-t border-base pt-3>
-        <div mb-1 text-13px op-70>
-          {{ t('tools.http-status-checker.finalUrl') }}
-        </div>
+        <div mb-1 text-13px op-70>{{ responseUrlLabel }}</div>
         <div flex flex-wrap items-start gap-2>
           <span class="min-w-0 flex-1 break-all" data-test-id="final-url">{{ finalUrl }}</span>
           <c-button
@@ -141,20 +165,59 @@ const headersText = computed(() => JSON.stringify(headers.value, null, 2));
       </div>
     </c-card>
 
+    <section
+      v-if="hops.length"
+      class="rounded-lg border border-base p-3"
+      data-test-id="redirect-trace"
+      :data-trace-state="traceState"
+      aria-labelledby="http-status-redirect-trace-title"
+    >
+      <div flex flex-wrap items-center justify-between gap-2>
+        <h2 id="http-status-redirect-trace-title" m-0 text-base font-semibold>
+          {{ t('tools.http-status-checker.redirectTrace') }}
+        </h2>
+        <div v-if="totalElapsedMs !== null" text-sm font-semibold tabular-nums data-test-id="edge-check-time">
+          {{ t('tools.http-status-checker.edgeCheckTime') }} · {{ totalElapsedMs }} ms
+        </div>
+      </div>
+      <p mt-2 text-13px op-65>{{ t('tools.http-status-checker.traceExplanation') }}</p>
+      <ol m-0 mt-3 flex flex-col gap-2 p-0 class="list-none">
+        <li
+          v-for="(hop, index) in hops"
+          :key="`${index}-${hop.url}`"
+          class="min-w-0 rounded-md border border-base p-3"
+          data-test-id="redirect-hop"
+          :data-hop-method="hop.method"
+          :data-hop-index="index + 1"
+        >
+          <div flex flex-wrap items-center justify-between gap-2>
+            <strong text-sm>{{ t('tools.http-status-checker.redirectHop', { number: index + 1 }) }}</strong>
+            <span text-sm font-semibold tabular-nums>{{ hop.status === null ? t('tools.http-status-checker.noStatus') : `HTTP ${hop.status}` }}</span>
+          </div>
+          <div mt-2 break-all text-13px>{{ hop.url }}</div>
+          <div mt-1 flex flex-wrap gap-x-3 gap-y-1 text-12px op-70>
+            <span>{{ t('tools.http-status-checker.requestMethod') }}: {{ hop.method }}</span>
+            <span>{{ hop.elapsedMs }} ms</span>
+          </div>
+          <div v-if="hop.redirectTo" mt-2 border-t border-base pt-2>
+            <div mb-1 text-12px op-65>{{ t('tools.http-status-checker.redirectTarget') }}</div>
+            <div break-all text-13px>{{ hop.redirectTo }}</div>
+          </div>
+        </li>
+      </ol>
+      <c-alert v-if="traceNotice" mt-3 data-test-id="redirect-trace-notice">
+        {{ traceNotice }}
+      </c-alert>
+    </section>
+
     <div v-if="headerEntries.length" data-test-id="response-headers">
       <div mb-1 flex items-center justify-between>
-        <span text-13px op-70>
-          {{ t('tools.http-status-checker.responseHeaders', { count: headerEntries.length }) }}
-        </span>
+        <span text-13px op-70>{{ t('tools.http-status-checker.responseHeaders', { count: headerEntries.length }) }}</span>
         <SpanCopyable v-if="headersText" :value="headersText" />
       </div>
       <c-card v-for="[key, value] of headerEntries" :key="key" mb-2>
-        <div text-13px op-70>
-          {{ key }}
-        </div>
-        <div break-all>
-          {{ value }}
-        </div>
+        <div text-13px op-70>{{ key }}</div>
+        <div break-all>{{ value }}</div>
       </c-card>
     </div>
   </div>

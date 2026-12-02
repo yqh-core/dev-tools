@@ -2435,24 +2435,27 @@ export const GUIDES: Record<string, ToolGuide> = {
   },
 
   '/http-status-checker': {
-    intro: 'Checks a public URL from DigDevBox\'s Cloudflare edge and returns the final HTTP status, landing URL and selected response headers.',
+    intro: 'Checks a public URL from DigDevBox\'s Cloudflare edge and shows each received redirect response, the final status and selected headers.',
     steps: [
       'Enter a public URL. HTTPS is assumed when no scheme is supplied.',
       'Choose Check URL or press Enter.',
-      'Read the lookup result separately from the upstream HTTP status. A 404 or 500 is still a received HTTP response; the final URL and response headers appear below.',
+      'Read the final upstream HTTP status separately from whether the edge lookup succeeded. A 404 or 500 is still a received response.',
+      'Review the redirect trace for each response status, the method actually used and the time to receive that hop. The Edge check time covers target validation and waiting for response headers across the full trace.',
     ],
     notes: [
       'Requests originate at DigDevBox\'s Cloudflare edge with the DigDevBox/1.0 user agent, Accept: */* and no browser cookies. Results can differ from a browser or local curl because of region, firewall, user-agent and cache behavior.',
-      'The checker sends HEAD first and retries with GET only if the HEAD request fails before a response is received; a returned 405 is kept as the upstream status. It follows up to 3 redirects and returns only the final response, not an intermediate hop-by-hop timeline.',
-      'Set-Cookie is deliberately omitted, and at most 60 response headers are returned.',
+      'The checker sends HEAD first and retries with GET only if HEAD fails before a response. A returned 405 is kept as the upstream status. Each received response is listed; a redirect loop stops before requesting a repeated URL, and the fourth redirect response is shown but not followed after three redirects have been followed.',
+      'Edge check time measures the edge operation through response headers, including destination revalidation and network waits. It is not browser page-load time or a separate DNS/TLS measurement. The response body is not downloaded.',
+      'Response headers shown belong to the last received hop. Set-Cookie is omitted, and at most 60 response headers are returned.',
       'The endpoint is available after deployment to Cloudflare Pages; local Vite development does not provide the /api/webstatus function.',
     ],
     example: { label: 'Fill in a sample URL', text: 'example.com' },
-    about: 'Check a public URL from DigDevBox\'s Cloudflare edge and inspect the final HTTP response. The result separates whether the lookup received a response from the status returned by the target: an upstream 404 or 500 is still a valid HTTP response. The page shows the final landing URL and selected response headers. Requests use DigDevBox/1.0, Accept: */* and no browser cookies, so results may differ from your browser or curl.',
+    about: 'Check a public URL from DigDevBox\'s Cloudflare edge and inspect the response path. The trace shows each received status, the method used (HEAD or GET), the next Location target and the time to receive the response headers. Edge check time includes target validation and network waits; it is not browser page-load time and the response body is not downloaded. The tool distinguishes an upstream 404 or 500 from a failed lookup and shows the final received response headers.',
     faqs: [
-      { q: 'Why does the result differ from my browser or curl?', a: 'This request comes from DigDevBox\'s Cloudflare edge, uses the DigDevBox/1.0 user agent and Accept: */*, and does not send your browser cookies or cache. Region, firewall rules, user-agent handling and your local network can all change the response. It is not a guarantee of what a search crawler or every visitor sees.' },
+      { q: 'Why does the result differ from my browser or curl?', a: 'This request comes from DigDevBox\'s Cloudflare edge, uses the DigDevBox/1.0 user agent and Accept: */*, and does not send your browser cookies or cache. Region, firewall rules, user-agent handling and your local network can all change the response. It is not a guarantee of what a crawler or every visitor sees.' },
       { q: 'The site loads for me but returns 403 here — why?', a: 'A 403 is the response received from this Cloudflare edge request. A firewall may treat a datacenter source IP, this user agent or this region differently from your browser. It does not prove that the site is unavailable to every visitor.' },
-      { q: 'Does the checker show every redirect?', a: 'It follows up to 3 redirects and displays the final URL, status and response headers. Intermediate hops are not shown as a timeline. Set-Cookie is omitted from the returned headers.' },
+      { q: 'Does the checker show every redirect?', a: 'Yes. It records each response received, up to three followed redirects. A repeated URL stops the trace before that URL is requested again. If another redirect remains after three redirects have been followed, the last Location is shown but not followed.' },
+      { q: 'What does Edge check time measure?', a: 'It measures the edge operation from target validation until response headers arrive across the trace. It includes redirect-hop network waits; it is not the time for a browser to download or render the page, and the body is not downloaded.' },
     ],
     relatedNotes: [
       {
