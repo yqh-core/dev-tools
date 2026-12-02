@@ -41,10 +41,14 @@ export function classifyProductionSmokeChanges({ files, complete = true }) {
   }
   const deployableFiles = paths.filter(isDeployableSiteFile);
   const controlFiles = paths.filter(path => PRODUCTION_SMOKE_CONTROL_FILES.has(path));
+  // Editing this workflow changes the release-acceptance contract itself. Run the live
+  // browser regression as well as crawler HTML checks, even without new site assets.
+  const checkProductionBrowserJourneys = deployableFiles.length > 0
+    || controlFiles.includes('.github/workflows/post-deploy-seo-smoke.yml');
   return {
     shouldSmoke: deployableFiles.length > 0 || controlFiles.length > 0,
     waitForDeploy: deployableFiles.length > 0,
-    checkHomepageVisual: deployableFiles.length > 0,
+    checkHomepageVisual: checkProductionBrowserJourneys,
     checkEtaRelease: deployableFiles.some(path => path.startsWith('src/tools/eta-calculator/')),
     deployableFiles,
     controlFiles,

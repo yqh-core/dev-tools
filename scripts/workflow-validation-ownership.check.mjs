@@ -6,6 +6,7 @@ const ci = await readFile(new URL('../.github/workflows/ci.yml', import.meta.url
 const verify = await readFile(new URL('../.github/workflows/verify.yml', import.meta.url), 'utf8');
 const localesEn = await readFile(new URL('../locales/en.yml', import.meta.url), 'utf8');
 const postDeploySmoke = await readFile(new URL('../.github/workflows/post-deploy-seo-smoke.yml', import.meta.url), 'utf8');
+const releaseDetector = await readFile(new URL('./detect-post-deploy-release.mjs', import.meta.url), 'utf8');
 const unitConverterSmoke = await readFile(new URL('./lib/unit-converter-production-smoke.mjs', import.meta.url), 'utf8');
 
 const mainSpecs = [
@@ -149,4 +150,5 @@ test('Post-deploy Production smoke verifies Unit Converter guide copy and SI/IEC
   assert.ok(unitConverterSmoke.includes('KB = 1024 bytes'));
   assert.ok(postDeploySmoke.includes('name: Verify Unit Converter Production interactions in EN/ZH at 320–1440px'));
   assert.ok(postDeploySmoke.includes('run: pnpm exec playwright test src/tools/unit-converter/unit-converter.e2e.spec.ts --project=chromium --reporter=line'));
+  assert.ok(releaseDetector.includes("controlFiles.includes('.github/workflows/post-deploy-seo-smoke.yml')"));
 });
