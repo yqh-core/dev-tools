@@ -5149,6 +5149,10 @@ function onMenuSelect(key: string, node: TreeNode) {
 }
 
 .api-run-history {
+  /* Keep the first-screen disclosure visible in the long flex editor.
+     overflow:hidden otherwise lets this flex item shrink and clip its summary. */
+  flex: 0 0 auto;
+  min-width: 0;
   margin: 0 0 12px;
   border: 1px solid var(--api-border);
   border-radius: var(--api-radius);
