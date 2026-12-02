@@ -7,7 +7,6 @@ on:
     paths:
       - scripts/audit-gsc-redirects.mjs
       - scripts/fixtures/gsc-redirect-urls-2026-11-21.json
-      - .github/workflows/gsc-redirect-audit.yml
   push:
     branches:
       - audit/gsc-redirect-chains-20261122

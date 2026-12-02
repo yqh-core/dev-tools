@@ -443,4 +443,6 @@ Correction: keep the Preview trigger for `public/_headers`, the CSP browser spec
 
 Operational rule: do not rerun a stale fixed-alias Preview merely because its wait loop timed out. First establish whether the PR changed the build inputs that the alias is intended to represent. If not, correct trigger ownership; if yes, diagnose Pages deployment readiness separately from app correctness. Do not add long waits or repeated polling to hide a mismatched preview source.
 
-This is a targeted reduction of one demonstrated false-positive Preview dispatch, not a general claim that all workflow-only PRs should skip all integration checks. Keep the fast static workflow guard in CI/Verify and preserve exact-head required checks.
+A second same-PR finding: the GSC redirect audit also listed its own workflow YAML as a path trigger, so the Node-action migration launched a live redirect crawl even though neither its script nor URL fixture changed. Remove that self-path from both PR and audit-branch push filters, and add a static contract asserting that only the audit implementation and fixture trigger it. This avoids a second unrelated external check while preserving the real crawl when its inputs change.
+
+These are targeted reductions of two demonstrated false-positive dispatches, not a general claim that all workflow-only PRs should skip all integration checks. Keep the fast static workflow guard in CI/Verify and preserve exact-head required checks.

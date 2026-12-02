@@ -68,3 +68,12 @@ test('CSP Preview runs only for changes that can affect its application build or
   assert.ok(!source.includes("- '.github/workflows/csp-report-only-preview.yml'"),
     'Editing orchestration alone must not wait on the fixed Pages Preview; workflow contracts run in CI instead');
 });
+
+
+test('GSC redirect audit runs only when its audit implementation or URL fixture changes', async () => {
+  const source = await readFile(new URL('../.github/workflows/gsc-redirect-audit.yml', import.meta.url), 'utf8');
+  assert.ok(source.includes('scripts/audit-gsc-redirects.mjs'));
+  assert.ok(source.includes('scripts/fixtures/gsc-redirect-urls-2026-11-21.json'));
+  assert.ok(!source.includes('.github/workflows/gsc-redirect-audit.yml'),
+    'Workflow orchestration changes are covered by static workflow tests, not a live redirect crawl');
+});
