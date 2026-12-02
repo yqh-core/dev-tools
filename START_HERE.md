@@ -1,44 +1,36 @@
-# CURRENT CONTINUATION — 2026-12-02 (PR #406 merged; Crontab Generator PR #407 active)
+# CURRENT CONTINUATION — 2026-12-02 (Main abd8a098; API Studio History accepted; Crontab PR #407 active)
 
-**Repository:** `yqh-core/dev-tools` · **Main baseline:** `abd8a098c0f7dba67c96359a81ca33f129a68477` · **Product issue:** [#398 — Crontab Generator](https://github.com/yqh-core/dev-tools/issues/398) · **Implementation PR:** [#407](https://github.com/yqh-core/dev-tools/pull/407)
+**Repository:** `yqh-core/dev-tools` · **Main:** `abd8a098c0f7dba67c96359a81ca33f129a68477` · **Current product PR:** [#407 — Crontab Generator](https://github.com/yqh-core/dev-tools/pull/407)
 
-## Verified Main state
+## Verified completed work
 
-- PR #406 — Node 24 GitHub Actions migration — is merged. Final PR head `ce0a99a3b19d8144422b28bb31651476919d7113`: CI #46886523324 and Verify #46886523296 both succeeded.
-- Merge SHA `abd8a098c0f7dba67c96359a81ca33f129a68477`: Main CI #46888309680 and Verify #46888309626 succeeded. API Studio Production smoke #46888394740 succeeded; Post-deploy SEO smoke #46888394554 and SEO production crawl #46888394747 were still running at the last recorded snapshot.
-- API Studio Collection Run History (PRs #403/#405) is delivered; do not reopen without a reproduced defect.
+- PR #406 (59 Node 24-compatible Action references across nine workflow files) is merged. App Node remains 22.16.0 and pnpm 9.11.0.
+- API Studio Collection Run History product PR #403 is merged at `2902372d4b9218a649e3f1dbc4378850e1d5c393`; production acceptance PR #405 is merged at `c5f98b149433c27820e3f8521e044a74a39ea86c`.
+- API Studio custom-host smoke #46881675429 passed **8/8** across 1440px desktop and 390px mobile. It verified nested runs, PASS/FAIL/NOT SENT, deliberate repair/rerun, bounded local history persistence/reload/filter/delete/clear, no sensitive request/response content in stored records, and zero Relay calls from History-only actions. Do not reopen without a reproduced defect.
+- Main merge SHA #406 `abd8a098`: Main CI #46888309680, Verify #46888309626 and API Studio Production smoke #46888394740 passed.
 
-## Workflow operating model
+## Active product WIP — Crontab Generator #398 / PR #407
 
-- PR #406 removed the CSP Preview and GSC redirect audit self-trigger paths while preserving real input-triggered checks.
-- A 12-hour Actions snapshot showed frequent candidate churn and cancelled stale heads, but no evidence of systemic runner queue saturation. The larger avoidable costs were fragmented commits and trigger fan-out.
-- Verify keeps Main validation mandatory for Main product changes; the independent API Studio build/E2E lane runs only when changed paths touch its product or shared runtime/build surfaces. Main-only tool/locale/guide changes skip that lane; unknown shared source paths fail closed.
-- Work rule: complete one coherent feature batch (implementation, tests, copy, guide, method notes), freeze it, open one PR, then inspect one exact-head CI/Verify/Preview set. Do not poll running jobs repeatedly or rerun superseded SHAs.
-- Production smoke scripts are control-plane inputs for the post-deploy gate: their edits run the route smoke against current Production without waiting for a new deployment. Product source/locale/guide changes remain deployable and wait for the exact production deployment. Test-only sources run CI/Verify but are excluded from this release classifier. Cloudflare Pages' own Git preview/build triggers are separate and are not changed here.
+- One complete five-field Unix Cron workbench is assembled: expression validation, structured editor/presets, natural-language meaning, next-five runs, searchable IANA timezone, UTC comparison, DST/leap-day behavior, EN/ZH guidance, desktop/mobile E2E and Production route contract.
+- The correct English title is `Crontab Generator — Unix Cron Schedule`; its machine title lock was updated to match. Standard five-field Unix is the only default dialect; Quartz/Spring, AWS EventBridge and GitHub Actions retain distinct semantics.
+- Candidate history exposed two test-contract defects, not product-function failures: a stale keyword title lock (fixed), then a CI ownership assertion that contradicted the manual `workflow_dispatch` recovery build. The assertion was corrected to validate the sole manual-only build guard without removing any validation lane.
+- The current live PR head is authoritative. Re-read it and its exact-head CI/Verify/Preview states before merge; never reuse results from older SHAs.
 
-## Active product — Crontab Generator #398 / PR #407
+## Next product sequence
 
-- PR #407 is open from `feat/crontab-generator-workbench`, based on the Main SHA above. The candidate contains the complete product, test, production-smoke and method-documentation slice.
-- First CI attempt on the initial head found lint-style violations and one stale expected `actions/upload-artifact` inventory count. Both causes were corrected in follow-up commits; the latest exact-head CI/Verify results are pending. Do not describe the candidate as passing or released until the latest head completes all required gates.
-- Product contract: standard five-field Unix cron; numeric values plus English month/day names; lists, ranges, steps; Sunday 0/7; common @ macros; @reboot is event-based with no wall-clock preview. Six-field seconds syntax is deliberately not mixed into the default editor.
-- Workbench: direct expression input, common presets, structured five-field editor that round-trips to the expression, live validity and natural-language explanation, advanced display options, next-five preview, searchable IANA time zone, UTC comparison and DST caveats.
-- Privacy: parsing and preview stay in-browser; no expression is uploaded, no scheduler is configured, and no job is executed.
-- EN/ZH guide and UI copy distinguish Unix cron from Quartz/Spring, AWS EventBridge and GitHub Actions (five fields but UTC/platform-specific).
-- Automated gates: parser/macro/alias/OR-semantics/DST/leap-day unit tests; desktop/mobile Playwright for field editing, keyboard focus, presets, time-zone change, EN/ZH summary, privacy and 320/360/390/1440 px overflow; Production route smoke for HTTP 200, canonical, H1/title, indexability, five-field scope and next-five copy.
+1. Finish PR #407's current exact-head CI, Verify and relevant Preview. Merge only on terminal success; then verify Main merge SHA, deployment and live Crontab route contract.
+2. Resume API Studio #303's next proposed P1: collection/folder authentication inheritance. Source review found auth only on request nodes today; Postman/Bruno support parent auth with child overrides. The design and acceptance matrix are in the latest #303 comment. Do not begin a second product-code PR before #407 is accepted.
+3. Issue #400 remains phase-0 only. Prove an actual Cloudflare Pages Production event payload and bind it to an immutable deployment/Main SHA before changing release orchestration. Keep the current safe poller meanwhile.
+4. Continue the ten-product matrix by user-task value and investment tier. Main homepage already has five task groups, API Studio flagship, API Debugger quick one-request path, three local demos and the full `/tools` catalogue; do not create a duplicate Popular grid or reopen a broad redesign without a reproduced discovery issue.
 
-## Ordered continuation
+## Operating rules
 
-1. Validate PR #407's latest exact-head CI, Verify and applicable Pages Preview once they reach terminal state; fix only demonstrated failures in one consolidated follow-up.
-2. Merge only after required checks pass; confirm the merge SHA and Production route smoke.
-3. Then resume Issue #400 phase-0 Cloudflare event-delivery proof. Keep the safe poller until the real exact-App/exact-SHA event is proven.
-4. Continue the ten-product improvement matrix by measured user-task value; preserve each site's own art direction.
-
-## Safety boundaries
-
-- Do not change Cloudflare settings, DNS, secrets, Workers/Pages bindings, billing, WAF or Production Relay configuration in this slice.
-- No invented traffic, revenue, conversion or user-testing claims. Low-sample analytics remain monitor-only.
-- Do not replace real browser/privacy/security coverage with manual assurances or weaker gates.
-
+- One coherent product slice (implementation + unit/browser tests + copy + guide + method notes) → one frozen PR head → one exact CI/Verify/required Preview set.
+- Fix a demonstrated failure once, batch closely related corrections, and do not repeatedly poll or rerun superseded SHAs.
+- Preserve Main and independent API Studio validation ownership, stable required checks, fail-closed aggregation, privacy/security/accessibility coverage and Production acceptance.
+- All ten products retain their own visual identity. Share competitor research, content and quality methods—not a universal skin.
+- Low-sample SEO/GSC/GA4/AdSense remains monitor-only; technical route/privacy/release checks remain gates.
+- Do not change Cloudflare account settings, DNS, secrets, Workers/Pages bindings, billing, WAF or production Relay configuration in this product slice. Do not invent traffic, revenue, users or usability-study claims.
 
 # DigDevBox engineering — start here
 
