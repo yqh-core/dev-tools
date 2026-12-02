@@ -8,6 +8,7 @@ const localesEn = await readFile(new URL('../locales/en.yml', import.meta.url), 
 const postDeploySmoke = await readFile(new URL('../.github/workflows/post-deploy-seo-smoke.yml', import.meta.url), 'utf8');
 const releaseDetector = await readFile(new URL('./detect-post-deploy-release.mjs', import.meta.url), 'utf8');
 const unitConverterSmoke = await readFile(new URL('./lib/unit-converter-production-smoke.mjs', import.meta.url), 'utf8');
+const aggregate = await readFile(new URL('./verify-gate-aggregation.mjs', import.meta.url), 'utf8');
 
 const mainSpecs = [
   'src/tools/json-workspace/json-workspace.e2e.spec.ts',
@@ -48,7 +49,18 @@ const mainArtifacts = [
   'unit-converter-responsive',
 ];
 
-test('CI keeps quality gates and does not launch the Main browser suite on PR/push', () => {
+function jobSection(name, nextName) {
+  const start = verify.indexOf(`  ${name}:\n`);
+  assert.notEqual(start, -1, 'Verify must retain the ' + name + ' job');
+  const end = nextName ? verify.indexOf(`  ${nextName}:\n`, start + 1) : -1;
+  return verify.slice(start, end === -1 ? verify.length : end);
+}
+
+const mainValidation = jobSection('main-validation', 'api-studio-validation');
+const apiStudioValidation = jobSection('api-studio-validation', 'build');
+const buildGate = jobSection('build');
+
+test('CI keeps the quality gates and does not launch browser suites on PR/push', () => {
   for (const step of [
     'name: Lint',
     'name: Lint API relay and Durable Object Worker',
@@ -59,78 +71,94 @@ test('CI keeps quality gates and does not launch the Main browser suite on PR/pu
     assert.ok(ci.includes(step), 'CI must retain ' + step);
   }
   assert.ok(ci.includes("if: ${{ github.event_name == 'workflow_dispatch' }}\n        run: pnpm run build"));
-  assert.equal(ci.split('pnpm run build').length - 1, 1, 'CI build must be manual-dispatch only');
+  assert.equal(ci.split('pnpm run build').length - 1, 1, 'CI build must remain manual-dispatch only');
   assert.doesNotMatch(ci, /pnpm exec playwright test|pnpm exec playwright install chromium/);
 });
 
-test('Verify builds Main before running every selected Main Chromium regression spec', () => {
-  const mainBuild = verify.indexOf('name: 类型检查 + 构建');
-  const fonts = verify.indexOf('name: Install Noto CJK fonts for readable multilingual screenshots');
-  const chromium = verify.indexOf('name: Install Chromium for targeted E2E');
-  const mainE2E = verify.indexOf('name: E2E — JSON Workspace privacy');
-  const apiBuild = verify.indexOf('name: 构建独立 API Studio 产品站');
-  const apiE2E = verify.indexOf('name: API Studio 独立站浏览器验收');
-  for (const index of [mainBuild, fonts, chromium, mainE2E, apiBuild, apiE2E]) {
-    assert.notEqual(index, -1, 'Verify is missing a required build or browser-validation step');
+test('Main validation keeps its Cloudflare build and runs all Main browser specs on the same output', () => {
+  const mainBuild = mainValidation.indexOf('name: 类型检查 + 构建');
+  const fonts = mainValidation.indexOf('name: Install Noto CJK fonts for readable multilingual screenshots');
+  const chromium = mainValidation.indexOf('name: Install Chromium for targeted E2E');
+  const e2e = mainValidation.indexOf('name: E2E — JSON Workspace privacy');
+  const outputCheck = mainValidation.indexOf('name: 校验产物');
+  for (const index of [mainBuild, fonts, chromium, e2e, outputCheck]) {
+    assert.notEqual(index, -1, 'Main validation is missing a required step');
   }
-  assert.ok(mainBuild < fonts && fonts < chromium && chromium < mainE2E);
-  assert.ok(mainE2E < apiBuild && apiBuild < apiE2E);
-  assert.equal(verify.split('pnpm exec playwright install chromium').length - 1, 1,
-    'One Chromium install must be reused for both browser suites');
-  assert.match(verify, /run:\s*>-\s*\n\s+pnpm exec playwright test/,
-    'Verify must run the Main Playwright command as a folded YAML block');
-  assert.ok(verify.includes('run: pnpm run test:e2e:api-studio'));
+  assert.ok(mainBuild < fonts && fonts < chromium && chromium < e2e && e2e < outputCheck);
+  assert.equal((mainValidation.match(/pnpm exec playwright install chromium/g) || []).length, 1);
   for (const spec of mainSpecs) {
-    assert.ok(verify.includes(spec), 'Verify is missing Main E2E spec ' + spec);
-    assert.equal(verify.split(spec).length - 1, 1, 'Main E2E spec must appear exactly once: ' + spec);
+    assert.equal(mainValidation.split(spec).length - 1, 1, 'Main spec must appear exactly once: ' + spec);
+    assert.ok(!apiStudioValidation.includes(spec), 'Main spec must not move to API Studio lane: ' + spec);
   }
 });
 
-test('All original Main screenshot and trace artifacts remain in Verify', () => {
-  const mainE2E = verify.indexOf('name: E2E — JSON Workspace privacy');
-  const apiBuild = verify.indexOf('name: 构建独立 API Studio 产品站');
-  assert.ok(mainE2E !== -1 && apiBuild > mainE2E);
+test('API Studio validates its separate build and browser suite on its own runner', () => {
+  const install = apiStudioValidation.indexOf('pnpm install --frozen-lockfile');
+  const fonts = apiStudioValidation.indexOf('name: Install Noto CJK fonts for readable multilingual screenshots');
+  const chromium = apiStudioValidation.indexOf('name: Install Chromium for API Studio E2E');
+  const build = apiStudioValidation.indexOf('name: 构建独立 API Studio 产品站');
+  const e2e = apiStudioValidation.indexOf('name: API Studio 独立站浏览器验收');
+  assert.ok(install !== -1 && fonts > install && chromium > fonts && build > chromium && e2e > build);
+  assert.ok(apiStudioValidation.includes('API_STUDIO_SITE_URL: https://apistudio.digdevbox.com'));
+  assert.ok(apiStudioValidation.includes('name: api-studio-product-dist'));
+  assert.ok(apiStudioValidation.includes('name: api-studio-product-visual'));
+  assert.equal((apiStudioValidation.match(/pnpm exec playwright install chromium/g) || []).length, 1);
+  assert.ok(!apiStudioValidation.includes('name: E2E — JSON Workspace privacy'));
+});
+
+test('All original Main screenshot and trace artifacts remain in the Main lane', () => {
   for (const artifact of mainArtifacts) {
     const expected = 'name: ' + artifact + '-${{ github.sha }}';
-    assert.ok(verify.includes(expected), 'Verify is missing artifact ' + artifact);
-    assert.ok(!ci.includes(expected), 'CI must not upload moved artifact ' + artifact);
+    assert.ok(mainValidation.includes(expected), 'Main lane is missing artifact ' + artifact);
+    assert.ok(!apiStudioValidation.includes(expected), 'Main artifact must not move to API Studio lane: ' + artifact);
+    assert.ok(!ci.includes(expected), 'Main artifact must not move into CI: ' + artifact);
   }
-  assert.ok(verify.indexOf('name: Upload JWT Parser responsive screenshots') < apiBuild);
+  assert.ok(mainValidation.includes('name: Upload Unit Converter responsive screenshots'));
+  assert.ok(mainValidation.includes('name: 上传产物（便于人工核对）'));
 });
 
-test('Required workflow/job identities and PR cancellation remain stable', () => {
+test('Stable required build context aggregates both independently validated products', () => {
   assert.match(ci, /^name: ci/m);
   assert.match(verify, /^name: verify/m);
-  assert.ok(ci.includes('  classify-docs-only:') && ci.includes('  ci:'));
-  assert.ok(verify.includes('  classify-docs-only:') && verify.includes('  build:'));
-  assert.ok(ci.includes("cancel-in-progress: ${{ github.event_name == 'pull_request' }}"));
-  assert.ok(verify.includes("cancel-in-progress: ${{ github.event_name == 'pull_request' }}"));
+  assert.ok(verify.includes('  classify-docs-only:'));
+  assert.ok(verify.includes('  main-validation:'));
+  assert.ok(verify.includes('  api-studio-validation:'));
+  assert.ok(verify.includes('  build:'));
+  assert.ok(buildGate.includes('needs: [classify-docs-only, main-validation, api-studio-validation]'));
+  assert.ok(buildGate.includes('if: ${{ !cancelled() }}'));
+  assert.ok(buildGate.includes('run: node scripts/verify-gate-aggregation.mjs'));
+  for (const name of ['CLASSIFIER_RESULT', 'DOCS_ONLY', 'REUSE_MAIN_CHECKS', 'MAIN_VALIDATION_RESULT', 'API_STUDIO_VALIDATION_RESULT']) {
+    assert.ok(buildGate.includes(name), 'Aggregator must receive ' + name);
+  }
+  assert.ok(!aggregate.includes('always()'));
 });
 
-test('Both PR/push classifiers execute the workflow ownership contract', () => {
-  const command = 'run: node --test scripts/workflow-validation-ownership.check.mjs';
+test('Both product lanes preserve the fail-open classifier fallback and cancellation semantics', () => {
+  for (const [name, section] of [['Main', mainValidation], ['API Studio', apiStudioValidation]]) {
+    assert.ok(section.includes('needs: classify-docs-only'));
+    assert.ok(section.includes("if: ${{ !cancelled() && (needs.classify-docs-only.result != 'success'"));
+    assert.ok(section.includes('needs.classify-docs-only.result != \'success\' ||'));
+  }
+});
+
+test('Both classifier jobs run the ownership and aggregate-gate tests', () => {
+  const command = 'run: node --test scripts/workflow-validation-ownership.check.mjs scripts/verify-gate-aggregation.node-check.mjs';
   assert.ok(ci.includes(command));
   assert.ok(verify.includes(command));
 });
 
+test('Post-deploy detector allocates a runner only for successful Main push Verify or manual dispatch', () => {
+  const detectorJob = postDeploySmoke.split('\n  detect-site-changes:\n')[1]?.split('\n  production-smoke:\n')[0] ?? '';
+  assert.ok(detectorJob, 'Production detector job must exist');
+  assert.ok(detectorJob.includes("    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success') }}\n"), 'Only manual dispatch or successful Main push Verify may allocate the detector runner');
+  assert.ok(postDeploySmoke.includes('\n  production-smoke:\n    needs: detect-site-changes\n'), 'Production smoke must remain downstream of detector classification');
+});
 
 test('Post-deploy SEO smoke description stays synchronized with the JSON Workspace feature copy', () => {
   const description = 'Format and validate JSON, search an interactive tree, copy JSONPath and node values, query with JSONPath, infer JSON Schema, and convert to YAML or CSV in your browser.';
   assert.ok(localesEn.includes(description), 'English JSON Workspace locale copy changed; review its smoke baseline');
-  assert.ok(postDeploySmoke.includes("description: '" + description + "'"),
-    'Post-deploy smoke must assert the exact current JSON Workspace description');
+  assert.ok(postDeploySmoke.includes("description: '" + description + "'"), 'Post-deploy smoke must assert the exact current JSON Workspace description');
 });
-
-test('Cancelled stale PR workflows do not continue into expensive validation jobs', () => {
-  for (const [label, workflow] of [['CI', ci], ['Verify', verify]]) {
-    assert.ok(workflow.includes("if: ${{ !cancelled() && (needs.classify-docs-only.result != 'success'"),
-      label + ' must stop downstream work when the workflow is cancelled');
-    assert.ok(workflow.includes("needs.classify-docs-only.result != 'success' ||"),
-      label + ' must still fail open to full validation when classification fails without cancellation');
-    assert.doesNotMatch(workflow, /if: \$\{\{ always\(\) && \(needs\.classify-docs-only\.result/);
-  }
-});
-
 
 test('Post-deploy Production smoke verifies Unit Converter guide copy and SI/IEC storage notation', () => {
   assert.ok(postDeploySmoke.includes('name: Verify Unit Converter production content and SI / IEC storage notation'));
