@@ -60,9 +60,13 @@ async function addEnvironmentVariable(page: Page, name: string, value: string, s
 async function revealCollectionRunHistory(page: Page) {
   const summary = page.getByTestId('collection-run-history').locator('summary');
 
-  // Run history is intentionally placed at the top of the editor, not buried
-  // after a long Runner report. Assert the product's first-screen affordance
-  // rather than guessing at nested scroll containers.
+  // The editor is the verified scroll container (overflow: auto). The task
+  // journey ends with the Runner report near the bottom, so return this pane to
+  // its top before checking the history control's first-screen placement.
+  // This models the normal user action; it does not guess at nested ancestors.
+  await page.locator('.api-editor').evaluate((element) => {
+    element.scrollTop = 0;
+  });
   await expect(summary).toBeVisible();
   await expect(summary).toBeInViewport();
   await expect.poll(() => summary.evaluate((element) => {
