@@ -1,4 +1,4 @@
-# CURRENT EXECUTION BOARD — 2026-12-02 (Main abd8a098c0; Crontab #398 candidate)
+# CURRENT EXECUTION BOARD — 2026-12-02 (Main abd8a098; Crontab #398 / PR #407 active)
 
 ## Confirmed releases
 
@@ -7,12 +7,12 @@
 - Main merge SHA: CI #46888309680 PASS; Verify #46888309626 PASS; API Studio Production smoke #46888394740 PASS. Post-deploy SEO smoke #46888394554 and SEO crawl #46888394747 were running at the last recorded snapshot.
 - API Studio Collection Run History via PRs #403/#405 is shipped. Do not reopen without a reproduced defect.
 
-## Active product WIP — Crontab Generator #398
+## Active product WIP — Crontab Generator #398 / PR #407
 
-- Candidate branch: `feat/crontab-generator-workbench`, based on current Main.
+- PR #407 is open from `feat/crontab-generator-workbench`.
 - Scope: five-field Unix grammar, month/day names, lists/ranges/steps, common macros, explicit @reboot event mode, structured field editor, presets, live meaning, IANA timezone and next-five preview, DST/leap-day handling, concise EN/ZH guidance and responsive UI.
 - Six-field seconds syntax is intentionally not enabled. GitHub Actions uses UTC/platform-specific scheduling; Quartz/Spring and AWS EventBridge are separate formats.
-- Automated acceptance: unit parser/schedule tests, desktop/mobile E2E, keyboard and privacy checks, responsive screenshots, Production route smoke. No pass is claimed until the PR's exact-head gates finish.
+- First CI attempt found lint style issues and one expected upload-artifact count mismatch; both are corrected. Latest exact-head CI/Verify and applicable Preview are pending. No pass is claimed yet.
 
 ## CI / execution decisions
 
@@ -23,11 +23,10 @@
 
 ## Ordered continuation
 
-1. Open the single Crontab Generator PR from `feat/crontab-generator-workbench`.
-2. Validate exact-head CI, Verify and applicable Pages Preview; fix only demonstrated failures.
-3. Merge after all required checks pass, then confirm merge SHA and Production route smoke.
-4. Resume #400 phase-0 event-delivery proof; retain the safe poller until the real Cloudflare event is observed.
-5. Continue portfolio improvements by user-task value and the ten-product matrix.
+1. Validate PR #407's latest exact-head CI, Verify and applicable Pages Preview; fix only demonstrated failures.
+2. Merge after all required checks pass, then confirm merge SHA and Production route smoke.
+3. Resume #400 phase-0 event-delivery proof; retain the safe poller until the real Cloudflare event is observed.
+4. Continue portfolio improvements by user-task value and the ten-product matrix.
 
 
 

@@ -1,42 +1,41 @@
-# CURRENT DEVELOPER HANDOFF — 2026-12-02 (PR #406 merged; Crontab Generator #398 candidate)
+# CURRENT DEVELOPER HANDOFF — 2026-12-02 (PR #406 merged; Crontab Generator PR #407 active)
 
-**Repository:** `yqh-core/dev-tools` · **Main baseline:** `abd8a098c0f7dba67c96359a81ca33f129a68477` · **Active product issue:** [#398](https://github.com/yqh-core/dev-tools/issues/398)
+**Repository:** `yqh-core/dev-tools` · **Main baseline:** `abd8a098c0f7dba67c96359a81ca33f129a68477` · **Issue:** [#398](https://github.com/yqh-core/dev-tools/issues/398) · **PR:** [#407](https://github.com/yqh-core/dev-tools/pull/407)
 
 ## Release facts
 
 - PR #406 merged from exact head `ce0a99a3b19d8144422b28bb31651476919d7113`; CI #46886523324 and Verify #46886523296 passed.
 - Main merge SHA `abd8a098c0f7dba67c96359a81ca33f129a68477`; CI #46888309680 and Verify #46888309626 passed. API Studio Production smoke #46888394740 passed. SEO Production smoke #46888394554 and SEO crawl #46888394747 were in progress at the recorded snapshot.
-- API Studio Collection Run History is shipped through PRs #403/#405. No open product-code WIP is being continued from that feature.
+- API Studio Collection Run History is shipped through PRs #403/#405. No open API Studio product-code WIP is being continued from that feature.
 
 ## Current Crontab Generator candidate
 
-- Branch: `feat/crontab-generator-workbench` (one commit based on current Main).
+- PR #407 branch: `feat/crontab-generator-workbench`, based on current Main. It contains the full product slice plus two consolidated correction commits.
 - Main implementation files:
   - `src/tools/crontab-generator/crontab-generator.vue` — responsive workbench, expression editor, presets, structured field editor, advanced display switches, live explanation, next-five preview, IANA timezone selector and UTC comparison.
   - `src/tools/crontab-generator/cron-schedule.ts` — deliberately narrow five-field Unix parser and browser-local next-run evaluator.
   - `src/tools/crontab-generator/cron-schedule.test.ts` — field bounds, names, lists/ranges/steps, aliases/macros, Sunday 0/7, DOM/DOW OR semantics, UTC results, DST transitions, leap days and impossible dates.
-  - `src/tools/crontab-generator/crontab-generator.e2e.spec.ts` — desktop/mobile task flow, structured-field round-trip, keyboard copy, preset/timezone changes, @reboot, invalid-expression recovery, EN/ZH summary, privacy and responsive widths.
+  - `src/tools/crontab-generator/crontab-generator.e2e.spec.ts` — desktop/mobile task flow, structured-field round-trip, keyboard copy/focus, preset/timezone changes, @reboot, invalid-expression recovery, EN/ZH summary, privacy and responsive widths.
   - `src/tools/guides.en.ts`, `src/tools/guides.zh.ts`, `locales/en.yml`, `locales/zh.yml` — concise but technically explicit bilingual copy.
 - Grammar decision: five-field Unix cron only. English month/day names and common @hourly/@daily/@midnight/@weekly/@monthly/@yearly/@annually macros are supported; @reboot is valid but event-based, so no calendar preview. Six-field seconds syntax is intentionally rejected. GitHub Actions uses five fields but UTC and platform limits; Quartz/Spring and AWS EventBridge are distinct scheduler formats.
 - Next-five evaluator uses browser Intl IANA timezone data, explicitly handles spring-forward nonexistent times and fall-back ambiguous times, and searches up to 40 years so sparse leap-day schedules can still return five results. The preview does not guarantee a particular daemon's DST policy.
 - No new cron runtime dependency was added. cRonstrue supplies natural-language explanations; a separate bounded evaluator computes runs. cron-parser remains the preferred replacement if future requirements expand into multiple scheduler dialects or stronger compatibility guarantees.
 
-## Validation wiring
+## Validation wiring and current state
 
 - `verify.yml` runs the Crontab Generator Playwright spec in the Main browser lane and uploads responsive screenshots.
 - `post-deploy-seo-smoke.yml` runs the Crontab route contract smoke after the exact Main deployment.
 - `scripts/lib/crontab-generator-production-smoke.mjs` checks HTTP 200, final URL, canonical, title/H1, five-field grammar, next-five copy, meta description and indexability.
 - The smoke script/helper are excluded from deployable paths but included in Production smoke control paths. Script-only changes run the smoke without an unnecessary Pages deployment; product source/locale/guide changes still trigger deployment.
-- `workflow-validation-ownership.check.mjs`, `site-file-classifier.test.mjs` and `detect-post-deploy-release.test.mjs` protect this wiring.
-- CI/Verify/Preview for this candidate are pending until the single PR is opened. No local execution or test pass is claimed in this GitHub-only workflow.
+- `workflow-validation-ownership.check.mjs`, `site-file-classifier.test.mjs`, `detect-post-deploy-release.test.mjs` and `workflow-action-runtime.node-check.mjs` protect the workflow wiring and exact action inventory.
+- Initial CI found lint formatting issues and one expected action-count mismatch caused by the new screenshot artifact reference. Both have been corrected; latest exact-head CI/Verify is pending. No pass or Production release is claimed yet.
 
 ## Next actions
 
-1. Open one PR from `feat/crontab-generator-workbench` against `main`, linking Issue #398.
-2. Inspect the exact-head CI, Verify and applicable Cloudflare Pages Preview once they reach terminal state. Do not poll repeatedly.
-3. For a failure, fetch only the failed job's logs and fix the demonstrated cause in one consolidated follow-up. Do not weaken tests or split docs/tests into extra PRs.
-4. Merge only when all required gates pass; then verify the merge SHA and Production route smoke.
-5. Continue #400 phase-0 only after #398 is accepted.
+1. Inspect PR #407's latest exact-head CI, Verify and applicable Cloudflare Pages Preview once they reach terminal state. Avoid repeated polling.
+2. If a check fails, fetch only that failed job's logs and fix the demonstrated cause in one consolidated follow-up. Do not weaken tests or split docs/tests into extra PRs.
+3. Merge only when all required gates pass; then verify the merge SHA and Production route smoke.
+4. Continue #400 phase-0 only after #398 is accepted.
 
 ## Boundaries
 

@@ -27,7 +27,7 @@
 
 ## Active order
 
-1. Finish Crontab Generator #398 as one implementation + unit + desktop/mobile E2E + privacy/docs + Production route-smoke candidate.
+1. Validate and merge Crontab Generator #398 / PR #407 after exact-head CI, Verify, Preview and Production route-smoke gates pass.
 2. Run #400 phase-0 Cloudflare event-delivery proof only after #398 acceptance; retain safe polling until proven.
 3. Continue Forge Notes reconciliation and selective portfolio improvements according to investment gates.
 
