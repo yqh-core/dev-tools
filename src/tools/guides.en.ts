@@ -262,8 +262,8 @@ export const GUIDES: Record<string, ToolGuide> = {
     intro: 'Build and validate standard five-field Unix cron expressions, then inspect the next five scheduled times in a selected IANA time zone. The preview is local and does not run your job.',
     steps: [
       'Choose a common schedule or enter five fields: minute, hour, day of month, month and day of week',
-      'Read the plain-English interpretation and field breakdown; correct any invalid field',
-      'Choose the time zone used by your target scheduler, review the next five times and copy the expression',
+      'Use Edit by field to change minute, hour, day, month or weekday; apply the changes back to the expression',
+      'Read the plain-English interpretation, choose the target time zone, review the next five times and copy the expression',
     ],
     notes: [
       'Standard Unix cron has five fields and a minimum interval of one minute; this editor accepts numeric values, English month/day names, lists, ranges and steps',
@@ -271,11 +271,12 @@ export const GUIDES: Record<string, ToolGuide> = {
       'Six-field seconds syntax is intentionally disabled. Quartz/Spring and AWS EventBridge use other formats',
       'GitHub Actions uses five cron fields but evaluates schedules in UTC and applies platform-specific limits; this selected IANA time zone does not configure an Actions workflow',
       'Cron uses the time zone configured by the host scheduler. The selected time zone here affects preview only',
-      'When both day-of-month and day-of-week are restricted, common Unix cron implementations use OR semantics',
+      'When both day-of-month and day-of-week are restricted, common Unix cron implementations use OR semantics; Sunday is 0 or 7 and this Unix numbering is fixed',
+      'Advanced display options affect only the explanation, not the schedule',
       'Daylight-saving behavior varies by cron implementation; verify the target host documentation before relying on a transition-time schedule',
       'All parsing and preview calculations run in your browser; no expression is uploaded',
     ],
-    about: 'A cron expression is a compact schedule, not a command runner. This editor targets the standard five-field Unix format: minute, hour, day of month, month and day of week. It validates numeric values, English month/day names, lists, ranges, steps and the documented shortcuts, explains each field, and calculates the next five wall-clock occurrences using the selected IANA time zone. @reboot is event-based and therefore has no calendar preview. Six-field seconds syntax is intentionally disabled. The preview does not configure a server or guarantee how a particular cron daemon handles daylight-saving transitions. Confirm the host time zone and scheduler dialect before installing the expression.',
+    about: 'A cron expression is a compact schedule, not a command runner. This editor targets the standard five-field Unix format: minute, hour, day of month, month and day of week. It validates numeric values, English month/day names, lists, ranges, steps and the documented shortcuts, explains each field, and calculates the next five wall-clock occurrences using the selected IANA time zone. The optional field editor writes back to the raw expression; advanced display switches affect only the explanation. @reboot is event-based and therefore has no calendar preview. Six-field seconds syntax is intentionally disabled. The preview does not configure a server or guarantee how a particular cron daemon handles daylight-saving transitions. Confirm the host time zone and scheduler dialect before installing the expression.',
     faqs: [
       { q: 'Why does this tool reject a six-field expression?', a: 'The default target is standard Unix crontab, which has five fields and runs at minute precision. Quartz/Spring and some cloud schedulers add seconds or use other syntax; use the scheduler-specific documentation for those dialects.' },
       { q: 'Can I use this expression in GitHub Actions?', a: 'GitHub Actions also uses five cron fields, but scheduled workflows run in UTC and have platform-specific limits. The IANA time-zone selector here is only a preview setting; it does not configure Actions. Verify the GitHub Actions schedule documentation before copying a schedule there.' },

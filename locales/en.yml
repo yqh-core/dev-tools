@@ -571,7 +571,7 @@ tools:
     advancedOptionsDescription: "These options change the explanation only; they do not change the schedule."
     verboseDescription: "Use a more detailed explanation"
     use24HourTime: "Use 24-hour time"
-    editorDescription: "Enter a five-field Unix expression or start with a common schedule."
+    editorDescription: "Enter a five-field Unix expression or choose a preset. Open Edit by field for structured editing."
     expressionLabel: "Cron expression"
     expressionPlaceholder: "*/5 * * * *"
     presetsTitle: "Common schedules"
