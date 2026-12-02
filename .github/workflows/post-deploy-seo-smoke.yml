@@ -927,6 +927,12 @@ jobs:
           console.log('PASS: production homepage, canonical host, robots.txt, sitemap.xml, legacy noindex header and selected search landing pages, including Bulk Slug and Redirect tool/guide routes');
           NODE
 
+
+      - name: Verify Unit Converter production content and SI / IEC storage notation
+        env:
+          SITE_ORIGIN: https://www.digdevbox.com
+        run: node scripts/smoke-unit-converter-production.mjs
+
       - name: Assert Production is enforcing-only (no Preview Report-Only CSP header)
         shell: bash
         run: |
