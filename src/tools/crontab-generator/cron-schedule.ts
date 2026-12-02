@@ -27,7 +27,7 @@ const FIELD_DEFINITIONS = [
 ] as const;
 
 function parseInteger(value: string): number | undefined {
-  if (!/^\\d+$/.test(value)) {
+  if (!/^\d+$/.test(value)) {
     return undefined;
   }
   const parsed = Number(value);
@@ -107,7 +107,7 @@ function parseField(
 }
 
 export function parseCronExpression(expression: string): CronParseResult {
-  const tokens = expression.trim().split(/\\s+/);
+  const tokens = expression.trim().split(/\s+/);
   if (tokens.length !== 5 || tokens.some(token => !token)) {
     return {
       valid: false,

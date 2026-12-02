@@ -1,11 +1,9 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
 import cronstrue from 'cronstrue';
-import { useStyleStore } from '@/stores/style.store';
 import { getNextCronRuns, parseCronExpression } from './cron-schedule';
 
 const { t, locale } = useI18n();
-const styleStore = useStyleStore();
 const cron = ref('*/5 * * * *');
 const browserTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
 const timeZone = ref(browserTimeZone);
@@ -27,7 +25,7 @@ onBeforeUnmount(() => {
 });
 
 const parsed = computed(() => parseCronExpression(cron.value));
-const expressionFields = computed(() => cron.value.trim().split(/\\s+/));
+const expressionFields = computed(() => cron.value.trim().split(/\s+/));
 const fieldRows = computed(() => [
   { key: 'minute', label: t('tools.crontab-generator.fieldMinute'), range: t('tools.crontab-generator.rangeMinute') },
   { key: 'hour', label: t('tools.crontab-generator.fieldHour'), range: t('tools.crontab-generator.rangeHour') },
@@ -141,6 +139,7 @@ async function copyExpression() {
         {{ t('tools.crontab-generator.localOnly') }}
       </n-tag>
     </header>
+    <p class="cron-tool__local-note">{{ t("tools.crontab-generator.localOnlyDescription") }}</p>
 
     <section class="cron-tool__panel cron-tool__editor">
       <label class="cron-tool__label" for="cron-expression">
@@ -200,13 +199,13 @@ async function copyExpression() {
           <h3>{{ t('tools.crontab-generator.meaningTitle') }}</h3>
           <p>{{ t('tools.crontab-generator.meaningDescription') }}</p>
         </div>
-        <n-tag type="success" round>Valid Unix cron</n-tag>
+        <n-tag type="success" round>{{ t('tools.crontab-generator.validBadge') }}</n-tag>
       </div>
       <p class="cron-tool__meaning" data-test-id="cron-meaning" aria-live="polite">
         {{ description }}
       </p>
 
-      <div class="cron-tool__fields" aria-label="Cron field breakdown">
+      <div class="cron-tool__fields" :aria-label="t('tools.crontab-generator.fieldBreakdown')">
         <div v-for="field in fieldRows" :key="field.key" class="cron-tool__field">
           <span>{{ field.label }}</span>
           <code>{{ field.value }}</code>
@@ -334,7 +333,14 @@ async function copyExpression() {
   padding: clamp(14px, 2.4vw, 22px);
   border: 1px solid var(--n-border-color);
   border-radius: 14px;
-  background: var(--n-card-color);
+  background: var(--n-color);
+}
+
+.cron-tool__local-note {
+  margin: -8px 2px 0;
+  color: var(--n-text-color-2);
+  font-size: 0.82rem;
+  line-height: 1.5;
 }
 
 .cron-tool__label,

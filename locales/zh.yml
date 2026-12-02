@@ -599,8 +599,11 @@ tools:
     syntaxRange: "- 闭区间范围"
     syntaxStep: "/ 按步长递增"
     dayRule: "当「日」和「星期」两个字段都有限定时，任意一个匹配即可执行（OR 语义）。"
-    dialectNote: "本工具校验标准五字段 Unix cron。秒字段、Quartz、Spring、AWS EventBridge、名称和调度器扩展属于其他语法方言。"
-    localOnly: "所有解析和排期计算均在浏览器本地完成，不会向服务器发送表达式或时区选择。"
+    dialectNote: "本工具校验标准五字段 Unix cron。本编辑器仅接受数字字段；秒字段、月份/星期名称、宏、Quartz、Spring 和 AWS EventBridge 属于其他语法方言。"
+    localOnly: "浏览器本地计算",
+    localOnlyDescription: "表达式解析和排期计算均在浏览器完成，不会上传表达式。",
+    fieldBreakdown: "Cron 字段拆解",
+    validBadge: "有效的 Unix Cron",
   http-status-codes:
     title: HTTP 状态码
     description: 搜索已注册的 HTTP 响应状态码，理解协议语义，并区分 HTTP 响应与网络传输故障。

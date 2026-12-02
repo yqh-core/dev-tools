@@ -602,8 +602,11 @@ tools:
     syntaxRange: "- inclusive range"
     syntaxStep: "/ step within a range"
     dayRule: "When both day-of-month and day-of-week are restricted, either field may match (OR semantics)."
-    dialectNote: "This tool validates standard five-field Unix cron. Seconds, Quartz, Spring, AWS EventBridge, names and scheduler-specific extensions use different dialects."
-    localOnly: "All parsing and schedule calculations run in your browser. No expression or time-zone selection is sent to a server."
+    dialectNote: "This tool validates standard five-field Unix cron. This editor accepts numeric values only; seconds, month/day names, macros, Quartz, Spring and AWS EventBridge use other dialects."
+    localOnly: "Browser-local",
+    localOnlyDescription: "Parsing and schedule calculations stay in your browser; your expression is not uploaded.",
+    fieldBreakdown: "Cron field breakdown",
+    validBadge: "Valid Unix cron",
   http-status-codes:
     title: HTTP status codes
     description: Search registered HTTP response status codes, understand protocol semantics and distinguish responses from transport failures.
