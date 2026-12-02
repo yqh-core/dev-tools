@@ -1581,7 +1581,7 @@ tools:
 
   http-status-checker:
     title: "HTTP status checker"
-    description: "Check a public URL from DigDevBox's Cloudflare edge and inspect its final HTTP response status, landing URL and response headers."
+    description: "Check a public URL from DigDevBox's Cloudflare edge. Trace redirect statuses and hop timing, inspect the final HTTP response and selected headers."
     urlLabel: "URL"
     urlPlaceholder: "Enter a URL, e.g. example.com"
     httpsDefaultHint: "HTTPS is used when no scheme is entered."

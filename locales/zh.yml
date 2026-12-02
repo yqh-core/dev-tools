@@ -1770,7 +1770,7 @@ tools:
 
   http-status-checker:
     title: "HTTP 状态码检测"
-    description: "从 DigDevBox 的 Cloudflare 边缘检测公开 URL，查看最终 HTTP 响应状态码、落地 URL 和响应头。"
+    description: "从 DigDevBox 的 Cloudflare 边缘检测公开 URL，查看重定向链、逐跳耗时、最终 HTTP 状态码和选定的响应头。"
     urlLabel: "网址"
     urlPlaceholder: "输入网址，例如 example.com"
     httpsDefaultHint: "未填写协议时默认使用 HTTPS。"
