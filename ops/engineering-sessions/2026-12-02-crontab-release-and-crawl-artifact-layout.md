@@ -1,3 +1,16 @@
+## Subsequent release reconciliation: PR #403 / #405 / #406 / #407
+
+- PR #403 Collection Run History: merged; exact PR CI #46876847543 and Verify #46876847236 passed.
+- PR #405 Production-host acceptance: merged; exact PR CI #46880169217 and Verify #46880169237 passed; Production journey #46881675429 passed 8/8 desktop/mobile.
+- PR #406 Node 24 Actions: merged; exact CI #46886523324 and Verify #46886523296 passed; all nine workflow files / 59 references migrated, with project Node and pnpm unchanged. Issue #404 closed.
+- PR #407 Crontab Generator: merged at Main #991d666 and exact Production smoke #46907181566 passed.
+- PR #408 is the current CI-only candidate for the verified SiteOne one-artifact layout bug. Main crawl artifact #15616544775 contains 260 HTTP-200 URLs and zero 404/redirect/HTTP/transport failures. This is a report-reader path correction; no Production content regression is evidenced.
+
+### Event-driven Pages outcome
+A Pages-native candidate is documented in issue #400: Cloudflare Pages Project updates notification with cf-webhook-auth → strict receiver → Pages Read / Metadata Read deployment lookup → require intended project / Production / main / successful deploy stage / exact commit hash → join exact Main Verify → deduplicate and wake a release gate. The generic webhook's Pages data payload is not documented in enough detail to trust without a real captured sample. The owner must configure the Cloudflare notification, webhook destination/secret and least-privilege token; no Cloudflare secrets/account settings were changed here. Retain safe bounded polling until the live event contract is proven.
+
+---
+
 # 2026-12-02 — Crontab release and crawl artifact path correction
 
 ## Main release evidence

@@ -1,3 +1,24 @@
+## 2026-12-02 full portfolio and CI reconciliation (latest verified)
+
+### Completed, exact-head verified
+- API Studio Run History: PR #403 merged at 2902372d4b9218a649e3f1dbc4378850e1d5c393; exact-head CI #46876847543 and Verify #46876847236 succeeded. Host-specific Production smoke PR #405 merged at c5f98b149433c27820e3f8521e044a74a39ea86c; exact-head CI #46880169217 and Verify #46880169237 succeeded. Production History journey #46881675429 passed 8/8 desktop/mobile.
+- Node 24 Actions migration: PR #406 merged at abd8a098c0f7dba67c96359a81ca33f129a68477; exact-head CI #46886523324 and Verify #46886523296 succeeded. All 59 references across nine workflow files migrated. The observed GitHub runner was 2.338.2 (minimum compatible 2.327.1); setup-node cache restored about 136 MB / 1,308 packages. Application Node remains .nvmrc = 22.16.0, pnpm remains 9.11.0. Issue #404 is closed.
+- Crontab Generator: PR #407 merged to Main 991d66696ea635da7dea0f303ff4e9be4b7a35e2; production check #46907181566 passed exact build-SHA, route and visual smoke.
+- SEO crawl: artifact #15616544775 records 260/260 HTTP 200, zero 404/redirect/HTTP/transport errors. The quality-gate failure is only the single-artifact output-directory assumption. PR #408 updates the output path and current documentation; the fix itself has not yet reached an observed terminal CI/Verify result.
+
+### Work queue after these releases
+1. PR #408: validate exact current head 54830087b9ccff03f1016a18865bef99750e206f; merge only on full CI/Verify acceptance. No Production deploy required for this report-reader correction.
+2. API Studio #303: next P1 is Collection / Folder / Request auth inheritance. The source audit and exact file map are in #303 comments. This is not implemented yet. Deliver schema + legacy migration + one pure resolver + Postman v2.1 import/export + backup v4 + safe redaction + passive no-Relay validation + explicit Send/Runner + responsive E2E as one complete candidate. Preserve already accepted History and response inspector.
+3. #400: preferred event candidate is Cloudflare Pages Project updates → authenticated generic webhook → read-only Pages deployment lookup → match Production project, Main branch, successful deploy stage and exact immutable commit hash → join with exact successful Main Verify SHA → deduplicate → wake the release gate. Capture a real success/failure payload first and verify schema. Account-side notification, webhook secret, least-privilege API token and/or receiver secrets require an authorized Cloudflare owner; none were created in this session. Retain the safe bounded poller until a real end-to-end proof passes. GitHub check_run/check_suite alone is not a safe assumed fallback because same-SHA recursion suppression is documented.
+4. Resume each of the ten product experiences using its own brand/competitor/method and existing investment tier. Do not represent nine core sites + API Studio as ten completed redesigns.
+
+### CI efficiency decision
+The nine-workflow migration and prior Main/API Studio validation-lane experiment are complete. Current evidence does not justify raising concurrency limits or increasing parallel work: measured queue wait was 0 seconds in the recorded comparison, while a single directional benchmark showed a runner-cost / critical-path trade-off. Preserve the independent Main/API Studio validation lanes, required fail-closed aggregation, PR-only cancellation, docs-only classification, exact-tree merge reuse and production ancestry gates. The largest avoidable cost identified remains repeated candidate SHAs and full validation starts before a change batch is ready. Batch cohesive changes, trigger one exact-head CI/Verify pair, inspect terminal outcome once, then merge and inspect only affected production evidence. Do not create documentation-only PRs per task.
+
+---
+
+---
+
 # CURRENT CONTINUATION — 2026-12-02 (Main 991d666; Crontab #407 shipped; crawl report fix PR #408)
 
 **Repository:** `yqh-core/dev-tools` · **Main:** `991d66696ea635da7dea0f303ff4e9be4b7a35e2` · **Release:** [PR #407](https://github.com/yqh-core/dev-tools/pull/407) · **Next product:** [API Studio issue #303](https://github.com/yqh-core/dev-tools/issues/303)

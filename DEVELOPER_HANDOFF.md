@@ -1,3 +1,11 @@
+# CURRENT DEVELOPER HANDOFF — 2026-12-02 (post #406 / #407; #408 current)
+
+Read the 2026-12-02 full portfolio and CI reconciliation block in START_HERE.md first. Main is 991d66696ea635da7dea0f303ff4e9be4b7a35e2. PR #403/#405 History and Production smoke, PR #406 Node 24 migration, and PR #407 Crontab Generator are all merged and exact acceptance evidence is recorded. PR #408 is the only current candidate, head 54830087b9ccff03f1016a18865bef99750e206f, for the single-artifact crawl path fix; no exact-head terminal CI/Verify result has been observed at last inspection.
+
+API Studio #303 remains the next product implementation. Use its latest comments for the source map and full auth inheritance acceptance. Do not redo History; do not claim auth inheritance code has shipped. #400 event path requires a real Cloudflare Pages Project updates payload plus authorized account configuration; retain the safe poller in the meantime. Both scheduled QA tasks remain enabled and unchanged; their latest results and scopes are recorded in START_HERE.
+
+---
+
 # CURRENT DEVELOPER HANDOFF — 2026-12-02 (Main 991d666; Crontab shipped; PR #408 pending)
 
 Read this current block before older handoff snapshots. Main is `991d66696ea635da7dea0f303ff4e9be4b7a35e2`. PR #407 is merged and its Crontab Generator Production route check passed in #46907181566. The Main SiteOne crawl produced 260/260 HTTP-200 URLs with no 404, redirect, HTTP or crawler-transport errors; only its aggregation step failed on a single-artifact directory assumption. PR #408 fixes that artifact topology while keeping all SEO checks intact.

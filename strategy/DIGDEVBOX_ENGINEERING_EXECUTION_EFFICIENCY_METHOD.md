@@ -1,3 +1,13 @@
+## 2026-12-02 validation efficiency: evidence and operating rule
+
+- Node 24 Action migration is complete across all nine workflows / 59 references (PR #406). Exact-head CI #46886523324 and Verify #46886523296 passed on runner 2.338.2. Keep Node 22.16.0 for application builds and pnpm 9.11.0; do not conflate Action runtime with application runtime.
+- Main and API Studio remain separate Verify lanes with fail-closed aggregation. PR cancellation, docs-only path classification, exact-tree successful-check reuse and post-deploy ancestry checks are already implemented. Preserve them rather than replacing architecture reflexively.
+- The recorded directional serial/parallel comparison saw 0s queue wait in both cases. Its single sample shows a trade-off across combined runner-seconds and all-green critical path; it is not a stable p50/p95 benchmark and does not justify blindly raising concurrency or adding generic caches.
+- The proven workflow waste is repeated, overlapping candidate SHAs and rerunning complete validation before the work batch is ready. Use one cohesive implementation batch (source + tests + copy + docs), one candidate SHA, one CI/Verify pair, one terminal read. Reuse only checks for tree-identical merges; run only the relevant exact post-deploy verification. Do not manually dispatch workflows to simulate signals or poll runs repeatedly.
+- A single-artifact download defect was verified by inspecting the ZIP, not guessing from a log. Normalize matrix output paths explicitly with merge-multiple=true for unique slug-prefixed filenames, then self-test both one-site and multi-site shapes without downgrading the quality gate.
+
+---
+
 # DigDevBox engineering execution efficiency method
 
 **Version:** 2.7 · **Effective:** 2026-12-02

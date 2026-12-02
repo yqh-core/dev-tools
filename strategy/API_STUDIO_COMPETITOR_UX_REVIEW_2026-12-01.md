@@ -1,3 +1,13 @@
+## API Studio next-step decision — 2026-12-02 portfolio reconciliation
+
+The previous Run History feature has been delivered, merged and Production accepted (PR #403/#405; #46881675429, 8/8 desktop/mobile). Node 24 Actions migration is also complete (PR #406); Crontab Generator is live (PR #407). Do not repeat these tasks.
+
+Next is the Collection / Folder / Request authentication-inheritance P1 in issue #303. Source-level findings and file locations were added to #303: request-only auth storage, root/folder auth missing, unsafe unsupported-auth warning fallthrough, backup v3 limitation, passive readiness constructing an auth payload, and Runner/page independently sourcing request auth. The product candidate must solve all these together before calling inheritance shipped.
+
+Competitor pattern references remain workflow-specific: Postman v12 visible inherited-source + Edit in Parent/override; Bruno v4.4.0 collection auth + value-preserving OpenAPI sync; JetBrains scratch-vs-saved request distinction; Hoppscotch reliability/recovery. Do not add hosted-vault/team-parity claims. The API Studio navy/mint visual identity remains established; this next phase is primarily functional and interaction architecture, not another decoration-only homepage pass.
+
+---
+
 ## Current API Studio product decision — 2026-12-02
 
 The next work is a functional task-completion improvement, not another visual-only homepage cycle. The independent API Studio home and navy/mint workbench direction already exist; preserve that product identity.
