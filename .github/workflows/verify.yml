@@ -126,6 +126,7 @@ jobs:
           src/pages/homepage-visual-baseline.e2e.spec.ts
           src/components/CollapsibleToolMenu.e2e.spec.ts
           src/tools/api-debugger/api-studio.e2e.ts
+          src/tools/api-debugger/api-studio-integrated-journey.e2e.ts
           src/tools/jwt-parser/jwt-parser.e2e.spec.ts
           src/analytics-consent.e2e.spec.ts
           --project=chromium
@@ -170,6 +171,8 @@ jobs:
             e2e-artifacts/07-collection-empty-visible-mobile.png
             e2e-artifacts/07-collection-empty-visible-mobile-360.png
             e2e-artifacts/07-collection-empty-visible-mobile-320.png
+            e2e-artifacts/api-studio-integrated-journey-desktop.png
+            e2e-artifacts/api-studio-integrated-journey-mobile.png
           if-no-files-found: warn
           retention-days: 3
 

@@ -1,10 +1,8 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 
-const TREE_KEY = ['api-studio', 'tree'].join(':');
-const ENV_KEY = ['api-debugger', 'env'].join(':');
 const SECRET_VALUE = 'api-studio-qa-secret-2026';
 
-type RelayPayload = {
+interface RelayPayload {
   url: string
   method: string
   headers: { name: string; value: string }[]
@@ -151,6 +149,8 @@ async function runJourney(page: Page, viewportName: string) {
 
   // Only this deliberate second run sends the repaired third request.
   await page.getByTestId('run-again').click();
+  await expect(page.getByTestId('run-result-status')).toHaveText('All checks passed');
+  await expect.poll(() => relayUrls.length).toBe(5);
   await expect(page.getByTestId('run-result')).toContainText('3/3 requests');
   const secondResults = page.getByTestId('run-request-result');
   await expect(secondResults).toHaveCount(3);
@@ -164,8 +164,10 @@ async function runJourney(page: Page, viewportName: string) {
   ]);
 
   // Exported diagnostics redact the marked secret; the raw value never appears in the report.
+  const reportDetails = page.locator('.api-run-text-report');
+  await reportDetails.locator('summary').click();
+  await expect(reportDetails).toHaveAttribute('open', '');
   const report = page.getByTestId('run-text-report');
-  await report.locator('summary').click();
   await expect(report).toContainText('[REDACTED-Secret]');
   await expect(report).not.toContainText(SECRET_VALUE);
 
