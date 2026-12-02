@@ -25,7 +25,7 @@ test('Cron Generator validates Unix syntax and previews the next five runs', asy
   await page.goto('/crontab-generator/');
   await expect(page.getByTestId('cron-tool')).toBeVisible();
 
-  const expression = page.getByTestId('cron-expression').locator('input');
+  const expression = page.locator('.cron-tool__expression input');
   await expect(expression).toHaveValue('*/5 * * * *');
   await expect(page.getByTestId('cron-meaning')).toContainText(/5 minutes/i);
   await expect(page.getByTestId('cron-run')).toHaveCount(5);
@@ -38,7 +38,7 @@ test('Cron Generator validates Unix syntax and previews the next five runs', asy
   await expect(expression).toHaveValue('0 9 * * 1-5');
   await expect(page.getByTestId('cron-meaning')).toContainText(/Monday|weekday/i);
 
-  await page.getByTestId('cron-timezone').locator('.n-base-selection').click();
+  await page.locator('.cron-tool__timezone .n-base-selection').click();
   await page.getByText('UTC', { exact: true }).last().click();
   await expect(page.getByTestId('cron-run')).toHaveCount(5);
   await expect(page.getByTestId('cron-next-runs')).toContainText('UTC');
@@ -70,6 +70,7 @@ test('Cron Generator explains five-field Unix cron in Chinese', async ({ browser
     await expect(page.getByText('接下来五次执行时间', { exact: true })).toBeVisible();
     await expect(page.getByText(/标准五字段 Unix cron/)).toBeVisible();
     await expect(page.getByTestId('cron-run')).toHaveCount(5);
+    await expect(page.getByTestId('cron-meaning')).toContainText(/分钟/);
     await assertNoHorizontalOverflow(page);
   }
   finally {

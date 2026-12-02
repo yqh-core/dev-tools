@@ -32,5 +32,5 @@ export function inspectCrontabGeneratorProductionPage({ status, finalUrl, body, 
     failures.push('production route must not be marked noindex');
   }
 
-  return { ok: failures.length === 0, failures, requiredChecks: 5 };
+  return { ok: failures.length === 0, failures, requiredChecks: 6 };
 }

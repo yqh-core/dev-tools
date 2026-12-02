@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
 import cronstrue from 'cronstrue';
+import 'cronstrue/locales/zh_CN';
 import { getNextCronRuns, parseCronExpression } from './cron-schedule';
 
 const { t, locale } = useI18n();
@@ -42,6 +43,7 @@ const description = computed(() => {
       dayOfWeekStartIndexZero: true,
       use24HourTimeFormat: true,
       throwExceptionOnParseError: true,
+      locale: locale.value === 'zh' ? 'zh_CN' : 'en',
     });
   }
   catch {
