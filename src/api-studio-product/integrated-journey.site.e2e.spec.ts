@@ -1,4 +1,4 @@
-import { type Page, expect, test } from '@playwright/test';
+import { type Page, type TestInfo, expect, test } from '@playwright/test';
 
 const SECRET_VALUE = 'api-studio-qa-secret-2026';
 
@@ -53,7 +53,7 @@ async function addEnvironmentVariable(page: Page, name: string, value: string, s
   await expect(page.locator(`[data-test-id="var-row"][data-var-name="${name}"]`)).toBeVisible();
 }
 
-async function runJourney(page: Page, viewportName: string) {
+async function runJourney(page: Page, viewportName: string, testInfo: TestInfo) {
   const relayUrls: string[] = [];
   await page.route('**/api/apiproxy', async (route) => {
     const payload = route.request().postDataJSON() as RelayPayload;
@@ -77,12 +77,12 @@ async function runJourney(page: Page, viewportName: string) {
     localStorage.setItem(consentKey, 'rejected');
   }, 'digdevbox.analytics-consent.v1');
 
-  await page.goto('/api-studio');
+  await page.goto('/app/');
   await expect(page.getByTestId('api-studio-root')).toBeVisible();
 
   // Set up a named environment in the visible UI; this must stay local.
   await page.getByTestId('manage-environments').click();
-  await expect(page.getByTestId('env-manager')).toBeVisible();
+  await expect(page.getByTestId('environment-management')).toBeVisible();
   await page.getByTestId('new-environment-name').fill('QA');
   await page.getByTestId('create-environment').click();
   await expect(page.getByTestId('env-select')).toContainText('QA');
@@ -148,7 +148,7 @@ async function runJourney(page: Page, viewportName: string) {
   await expect.poll(() => relayUrls.length).toBe(2);
 
   // Only this deliberate second run sends the repaired third request.
-  await page.getByTestId('run-again').click();
+  await page.getByTestId('run-collection').click();
   await expect(page.getByTestId('run-result-status')).toHaveText('All checks passed');
   await expect.poll(() => relayUrls.length).toBe(5);
   await expect(page.getByTestId('run-result')).toContainText('3/3 requests');
@@ -177,20 +177,20 @@ async function runJourney(page: Page, viewportName: string) {
   }));
   expect(dimensions.document, `${viewportName} workspace must not overflow horizontally`).toBeLessThanOrEqual(dimensions.viewport);
 
-  await page.screenshot({ path: `e2e-artifacts/api-studio-integrated-journey-${viewportName}.png`, fullPage: true });
+  await page.screenshot({ path: testInfo.outputPath(`integrated-journey-${viewportName}.png`), fullPage: true });
 }
 
 for (const viewport of [
   { name: 'desktop', width: 1440, height: 900 },
   { name: 'mobile', width: 390, height: 844 },
 ]) {
-  test(`completes the integrated environment → collection → diagnose → recover journey on ${viewport.name}`, async ({ browser }) => {
+  test(`completes the integrated environment → collection → diagnose → recover journey on ${viewport.name}`, async ({ browser }, testInfo) => {
     // Each viewport is a separate task-level test so desktop + mobile work cannot
     // consume a single default 30-second test budget.
     test.setTimeout(90_000);
     const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } });
     try {
-      await runJourney(await context.newPage(), viewport.name);
+      await runJourney(await context.newPage(), viewport.name, testInfo);
     }
     finally {
       await context.close();
