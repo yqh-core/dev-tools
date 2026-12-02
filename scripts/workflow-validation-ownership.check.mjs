@@ -107,7 +107,7 @@ test('API Studio lane is path-gated and fails closed when the classifier is unav
   assert.ok(classifier.includes("'api_studio_validation=' + String(apiStudioValidation)"));
   assert.match(
     ciWorkflow,
-    /if: \\$\\{\\{\\s*github\\.event_name == 'workflow_dispatch'\\s*\\}\\}\\s*run: pnpm run build/,
+    /if: \$\{\{\s*github\.event_name == 'workflow_dispatch'\s*\}\}\s*run: pnpm run build/,
     'CI may keep a Main build only behind the explicit workflow_dispatch recovery trigger',
   );
   assert.equal(
