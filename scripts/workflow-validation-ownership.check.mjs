@@ -140,7 +140,7 @@ test('Both product lanes preserve the fail-open classifier fallback and cancella
 });
 
 test('Both classifier jobs run the ownership and aggregate-gate tests', () => {
-  const command = 'run: node --test scripts/workflow-validation-ownership.check.mjs scripts/verify-gate-aggregation.test.mjs';
+  const command = 'run: node --test scripts/workflow-validation-ownership.check.mjs scripts/verify-gate-aggregation.node-check.mjs';
   assert.ok(ci.includes(command));
   assert.ok(verify.includes(command));
 });
