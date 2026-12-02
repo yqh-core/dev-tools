@@ -1,9 +1,37 @@
 # DigDevBox product UX and content method
 
-**Version:** 1.20 · **Updated:** 2026-12-02  
+**Version:** 1.21 · **Updated:** 2026-12-02  
 **Applies to:** the ten DigDevBox product/site experiences, including the independent API Studio product.
 
 This is the shared working method for improving product quality, homepage presentation, tool layouts, settings, tutorials and editorial content. It is a method standard, **not a shared visual template**. Each product keeps its own audience, brand, typography, color language, density and interaction model.
+
+## 2026-12-02 second-pass product translation
+
+### API Studio — prove the whole task, then local run history
+
+- Current product already provides environments/scope variables, nested collections, scripts/assertions, ordered collection Runner, PASS/FAIL/NOT SENT, readiness counts and Setup badges at collection/folder/request level, error-origin diagnosis, explicit result filters and report redaction. The pre-run readiness counts are already visible; do not add a duplicate warning strip beside Run.
+- PR #396 adds an integrated automated user journey only. It does not add runtime/product UI. Acceptance proves environment setup → nested order → Runner → sent upstream failure + local NOT SENT → repair → deliberate rerun, report redaction and mobile/desktop layout.
+- The next real product gap is collection-run history: the current page holds one `runSummary` / `runOutput` in component memory; reload or a later run replaces it. Issue #397 defines local, bounded, metadata-only history. Reuse the principles in `request-history.ts`, not its single-request schema. No raw URLs, query values, headers, bodies, response payloads, scripts, environment values or raw errors in v1. Reopening is read-only; rerun is a separate explicit action.
+
+### Main Crontab Generator — correct the promise, grammar and schedule preview
+
+- Current component validates the expression and renders a `cronstrue` natural-language description; both EN/ZH guides claim a future-run/time preview that is not rendered by the component.
+- Some helper examples contain only four fields although the page explains standard five-field Unix cron. Correct range/list/step examples and test the exact grammar.
+- The validator currently enables `seconds`, `alias` and `allowBlankDay` options, but the UI does not explain which scheduler dialect uses those extensions. Default UX should be standard five-field Unix cron; expose an optional seconds mode only if validator, explainer and parser agree.
+- Competitor patterns reviewed: Crontab.guru offers an expression editor, natural-language description and next-run preview; Crontab.io advertises five upcoming executions and timezone selection; CronToolkit distinguishes Unix five-field, Quartz/Spring six-field and AWS formats, with next-ten local/UTC preview. Preserve our own design, do not clone skins.
+- Candidate parser `cron-parser` documents IANA time zones and DST-aware iteration; current project does not include it. Before adopting, verify browser bundling and size. Tests must include stable reference times, spring-forward/fall-back, day-of-month/day-of-week OR semantics and supported dialects. See Issue #398.
+
+### Existing Main tools — do not regress mature workflows
+
+- JSON Workspace already has a local multi-step pipeline, JSONPath, tree navigation, JSON Schema Draft 7, type generation and format conversion. Do not add graph mode solely to match JSON Crack; first reproduce a complex-data task where tree + JSONPath is insufficient.
+- Regex Tester deliberately supports the browser's JavaScript RegExp semantics, Worker isolation and a 300ms runaway-pattern cutoff/recovery. Do not pretend to support PCRE/Python/Go flavor parity. Consider promotion within existing discovery only after first-fold desktop/mobile proof.
+- Homepage five groups remain API / JSON / JWT / Conversion / Network. API Studio full workspace; API Debugger quick single-request; complete /tools catalogue. No extra duplicate Popular grid.
+
+### Ten-product copy and design standard
+
+Keep each site's distinct art direction. Improve first-fold task promise and CTA first; then input/output hierarchy, useful empty/error/success states, exact technical terms, short worked example and concise bilingual instructions. All visible copy must match tested behavior; never claim a preview, privacy property or execution guarantee that the page does not actually provide.
+
+
 
 
 
