@@ -48,6 +48,8 @@ test('Main-only tool, locale, guide and release-script changes skip the independ
     'scripts/smoke-crontab-generator-production.mjs',
     'scripts/workflow-validation-ownership.check.mjs',
     '.github/workflows/verify.yml',
+    'START_HERE.md',
+    'DEVELOPER_HANDOFF.md',
     'strategy/roadmap.md',
   ]) {
     assert.equal(shouldRunApiStudioValidation([path]), false, path);
