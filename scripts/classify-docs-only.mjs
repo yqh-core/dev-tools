@@ -131,7 +131,8 @@ function outputDecision(docsOnly, reason, apiStudioValidation = true) {
   const output = process.env.GITHUB_OUTPUT;
   if (!output) throw new Error('GITHUB_OUTPUT is required');
   appendFileSync(output, 'docs_only=' + String(docsOnly) + '\n');
-  console.log(reason);
+  appendFileSync(output, 'api_studio_validation=' + String(apiStudioValidation) + '\n');
+  console.log(reason + ' API Studio validation: ' + (apiStudioValidation ? 'required' : 'not required for this change set') + '.');
 }
 
 async function main() {
