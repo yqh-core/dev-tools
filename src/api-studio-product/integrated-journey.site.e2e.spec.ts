@@ -59,15 +59,69 @@ async function addEnvironmentVariable(page: Page, name: string, value: string, s
 
 async function revealCollectionRunHistory(page: Page) {
   const summary = page.getByTestId('collection-run-history').locator('summary');
-
-  // The editor is the verified scroll container (overflow: auto). The task
-  // journey ends with the Runner report near the bottom, so return this pane to
-  // its top before checking the history control's first-screen placement.
-  // This models the normal user action; it does not guess at nested ancestors.
-  await page.locator('.api-editor').evaluate((element) => {
-    element.scrollTop = 0;
-  });
   await expect(summary).toBeVisible();
+
+  // Discover the real scroll chain from the target. CSS class names alone do
+  // not prove that an element owns the scroll range at this viewport.
+  const scrollState = await summary.evaluate((target) => {
+    const scrollables: Element[] = [];
+    const scrollers: Array<{
+      tag: string;
+      className: string;
+      overflowY: string;
+      before: number;
+      after: number;
+      maxScrollTop: number;
+    }> = [];
+
+    let ancestor = target.parentElement;
+    while (ancestor) {
+      const style = window.getComputedStyle(ancestor);
+      const maxScrollTop = Math.max(0, ancestor.scrollHeight - ancestor.clientHeight);
+      if (['auto', 'scroll', 'overlay'].includes(style.overflowY) && maxScrollTop > 1) {
+        const before = ancestor.scrollTop;
+        ancestor.scrollTop = 0;
+        scrollables.push(ancestor);
+        scrollers.push({
+          tag: ancestor.tagName.toLowerCase(),
+          className: typeof ancestor.className === 'string' ? ancestor.className : '',
+          overflowY: style.overflowY,
+          before,
+          after: ancestor.scrollTop,
+          maxScrollTop,
+        });
+      }
+      ancestor = ancestor.parentElement;
+    }
+
+    const root = document.scrollingElement;
+    if (root && !scrollables.includes(root) && root.scrollHeight - root.clientHeight > 1) {
+      const before = root.scrollTop;
+      root.scrollTop = 0;
+      scrollers.push({
+        tag: root.tagName.toLowerCase(),
+        className: 'document.scrollingElement',
+        overflowY: window.getComputedStyle(root).overflowY,
+        before,
+        after: root.scrollTop,
+        maxScrollTop: root.scrollHeight - root.clientHeight,
+      });
+    }
+
+    const rect = target.getBoundingClientRect();
+    return {
+      rect: { top: rect.top, right: rect.right, bottom: rect.bottom, left: rect.left },
+      viewport: {
+        width: document.documentElement.clientWidth,
+        height: document.documentElement.clientHeight,
+      },
+      scrollers,
+      documentScrollTop: root?.scrollTop ?? window.scrollY,
+    };
+  });
+
+  const scrollReset = scrollState.scrollers.every((scroller) => scroller.after <= 1);
+  expect(scrollReset, `History scroll chain did not return to its top: ${JSON.stringify(scrollState)}`).toBe(true);
   await expect(summary).toBeInViewport();
   await expect.poll(() => summary.evaluate((element) => {
     const rect = element.getBoundingClientRect();
@@ -202,11 +256,10 @@ async function runJourney(page: Page, viewportName: string, testInfo: TestInfo) 
   }));
   expect(dimensions.document, `${viewportName} workspace must not overflow horizontally`).toBeLessThanOrEqual(dimensions.viewport);
 
-  await page.screenshot({ path: testInfo.outputPath(`integrated-journey-${viewportName}.png`), fullPage: true });
-
   // Two complete runs are retained in a browser-local metadata-only history.
   const history = page.getByTestId('collection-run-history');
   await revealCollectionRunHistory(page);
+  await page.screenshot({ path: testInfo.outputPath(`integrated-journey-${viewportName}.png`), fullPage: true });
   const historyItems = history.getByTestId('collection-run-history-item');
   await expect(historyItems).toHaveCount(2);
   const storageKey = ['api-studio', 'collection-run-history'].join(':');
