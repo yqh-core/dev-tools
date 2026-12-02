@@ -296,7 +296,9 @@ jobs:
         with:
           pattern: seo-crawl-*
           path: reports
-          merge-multiple: false
+          # Keep the layout stable for both one-site and multi-site matrices.
+          # Every artifact writes slug-prefixed filenames, so merging is collision-free.
+          merge-multiple: true
 
       - name: Validate crawler evidence and enforce growth-site release gates
         run: |

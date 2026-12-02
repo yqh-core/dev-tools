@@ -1,3 +1,32 @@
+## API Studio next-step decision — 2026-12-02 portfolio reconciliation
+
+The previous Run History feature has been delivered, merged and Production accepted (PR #403/#405; #46881675429, 8/8 desktop/mobile). Node 24 Actions migration is also complete (PR #406); Crontab Generator is live (PR #407). Do not repeat these tasks.
+
+Next is the Collection / Folder / Request authentication-inheritance P1 in issue #303. Source-level findings and file locations were added to #303: request-only auth storage, root/folder auth missing, unsafe unsupported-auth warning fallthrough, backup v3 limitation, passive readiness constructing an auth payload, and Runner/page independently sourcing request auth. The product candidate must solve all these together before calling inheritance shipped.
+
+Competitor pattern references remain workflow-specific: Postman v12 visible inherited-source + Edit in Parent/override; Bruno v4.4.0 collection auth + value-preserving OpenAPI sync; JetBrains scratch-vs-saved request distinction; Hoppscotch reliability/recovery. Do not add hosted-vault/team-parity claims. The API Studio navy/mint visual identity remains established; this next phase is primarily functional and interaction architecture, not another decoration-only homepage pass.
+
+---
+
+## Current API Studio product decision — 2026-12-02
+
+The next work is a functional task-completion improvement, not another visual-only homepage cycle. The independent API Studio home and navy/mint workbench direction already exist; preserve that product identity.
+
+### Current competitor translation
+- **Postman v12:** Collection / Folder / Request auth inheritance with visible inherited-source state, explicit child override and Edit in Parent. Transfer the user-facing hierarchy, not hosted account/team/vault requirements. Official docs: https://learning.postman.com/docs/use/send-requests/authorization/specifying-authorization-details/.
+- **Bruno v4.4.0 (2026-11-24):** collection-level auth and value-preserving OpenAPI sync, with contextual actions and stronger sensitive-field cues. Translate to local parent auth profiles and non-destructive sync; do not claim localStorage is an encrypted secret vault. Official changelog: https://www.usebruno.com/changelog.
+- **Hoppscotch v2026.11.1 (2026-11-30):** the latest patch is reliability/recovery-oriented for self-hosted SPA and desktop connections. Reliability and portability remain competitive qualities. Official releases: https://github.com/hoppscotch/hoppscotch/releases.
+- **JetBrains HTTP Client:** distinguish scratch requests from durable saved requests and link executions to response history; adapt only where it reduces a reproduced task cost, especially on mobile.
+
+### Issue #303 P1 acceptance contract
+One pure `resolveEffectiveAuth(tree, requestId)` resolves Request override → nearest Folder → Collection → No Auth. A request can explicitly choose No Auth to break inheritance. Existing saved requests lacking `authMode` retain request-local legacy behavior; newly created requests can default to inherit. Imported omitted auth is different from unsupported declared auth: the latter must fail closed and never inherit a parent credential. Preserve root/folder/request profiles in Postman v2.1 and backup migration.
+
+Use the same resolver for editor source, readiness, Send, Runner, diagnostics and redaction. Passive navigation/edit/preview/readiness/import/history must not call Relay or materialize auth-bearing headers/query parameters. Only explicit Send/Run builds the outbound payload. Test nested inheritance, overrides, migration, unsupported imports, reparenting, collisions and 390×844 / 1440×900.
+
+---
+
+---
+
 ## Competitor review refresh — 2026-12-02
 
 This is a workflow benchmark, not a feature-count contest.

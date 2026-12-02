@@ -1,4 +1,60 @@
-# CURRENT CONTINUATION — 2026-12-02 (Main abd8a098; API Studio History accepted; Crontab PR #407 active)
+## 2026-12-02 full portfolio and CI reconciliation (latest verified)
+
+### Completed, exact-head verified
+- API Studio Run History: PR #403 merged at 2902372d4b9218a649e3f1dbc4378850e1d5c393; exact-head CI #46876847543 and Verify #46876847236 succeeded. Host-specific Production smoke PR #405 merged at c5f98b149433c27820e3f8521e044a74a39ea86c; exact-head CI #46880169217 and Verify #46880169237 succeeded. Production History journey #46881675429 passed 8/8 desktop/mobile.
+- Node 24 Actions migration: PR #406 merged at abd8a098c0f7dba67c96359a81ca33f129a68477; exact-head CI #46886523324 and Verify #46886523296 succeeded. All 59 references across nine workflow files migrated. The observed GitHub runner was 2.338.2 (minimum compatible 2.327.1); setup-node cache restored about 136 MB / 1,308 packages. Application Node remains .nvmrc = 22.16.0, pnpm remains 9.11.0. Issue #404 is closed.
+- Crontab Generator: PR #407 merged to Main 991d66696ea635da7dea0f303ff4e9be4b7a35e2; production check #46907181566 passed exact build-SHA, route and visual smoke.
+- SEO crawl: artifact #15616544775 records 260/260 HTTP 200, zero 404/redirect/HTTP/transport errors. The quality-gate failure is only the single-artifact output-directory assumption. PR #408 updates the output path and current documentation; the fix itself has not yet reached an observed terminal CI/Verify result.
+
+### Work queue after these releases
+1. PR #408: validate exact current head 54830087b9ccff03f1016a18865bef99750e206f; merge only on full CI/Verify acceptance. No Production deploy required for this report-reader correction.
+2. API Studio #303: next P1 is Collection / Folder / Request auth inheritance. The source audit and exact file map are in #303 comments. This is not implemented yet. Deliver schema + legacy migration + one pure resolver + Postman v2.1 import/export + backup v4 + safe redaction + passive no-Relay validation + explicit Send/Runner + responsive E2E as one complete candidate. Preserve already accepted History and response inspector.
+3. #400: preferred event candidate is Cloudflare Pages Project updates → authenticated generic webhook → read-only Pages deployment lookup → match Production project, Main branch, successful deploy stage and exact immutable commit hash → join with exact successful Main Verify SHA → deduplicate → wake the release gate. Capture a real success/failure payload first and verify schema. Account-side notification, webhook secret, least-privilege API token and/or receiver secrets require an authorized Cloudflare owner; none were created in this session. Retain the safe bounded poller until a real end-to-end proof passes. GitHub check_run/check_suite alone is not a safe assumed fallback because same-SHA recursion suppression is documented.
+4. Resume each of the ten product experiences using its own brand/competitor/method and existing investment tier. Do not represent nine core sites + API Studio as ten completed redesigns.
+
+### CI efficiency decision
+The nine-workflow migration and prior Main/API Studio validation-lane experiment are complete. Current evidence does not justify raising concurrency limits or increasing parallel work: measured queue wait was 0 seconds in the recorded comparison, while a single directional benchmark showed a runner-cost / critical-path trade-off. Preserve the independent Main/API Studio validation lanes, required fail-closed aggregation, PR-only cancellation, docs-only classification, exact-tree merge reuse and production ancestry gates. The largest avoidable cost identified remains repeated candidate SHAs and full validation starts before a change batch is ready. Batch cohesive changes, trigger one exact-head CI/Verify pair, inspect terminal outcome once, then merge and inspect only affected production evidence. Do not create documentation-only PRs per task.
+
+---
+
+---
+
+# CURRENT CONTINUATION — 2026-12-02 (Main 991d666; Crontab #407 shipped; crawl report fix PR #408)
+
+**Repository:** `yqh-core/dev-tools` · **Main:** `991d66696ea635da7dea0f303ff4e9be4b7a35e2` · **Release:** [PR #407](https://github.com/yqh-core/dev-tools/pull/407) · **Next product:** [API Studio issue #303](https://github.com/yqh-core/dev-tools/issues/303)
+
+## Confirmed release
+- PR #407 merged 2026-12-02 from exact head `3cc1dcf85dfa59a948550ddce5f03fc9de93e115`. PR CI #46905208855 and Verify/build #46905208790 passed; exact-head CoderKit Preview passed.
+- Merge-SHA CI #46907097242 and Verify #46907097241 passed; Cloudflare Pages checks for `coderkit` and `apistudio` passed.
+- Postdeploy run #46907181566 passed. Production smoke verified the exact Main build, homepage routes/metadata and Crontab Generator route: HTTP 200, self-canonical, indexable, five-field Unix scope. Homepage visual smoke passed.
+- Crontab Generator is shipped. Do not reopen absent a reproduced defect.
+
+## SEO crawler — verified result and separate aggregator defect
+- Main crawl in #46907181485 succeeded and uploaded artifact #15616544775. I downloaded and inspected the archive: `main.json` is at its root.
+- Report: **260 URLs, all HTTP 200; zero 404s, redirects, HTTP errors or crawler transport errors**. robots.txt loaded successfully; required title, meta description and canonical checks are all OK. SiteOne raised only title/description length notices for some pages.
+- The aggregation job failed with ENOENT because one matching artifact is extracted directly to the download path, while the gate expected an artifact-named subdirectory. This is a report-layout defect, not a failed crawl.
+- PR #408 sets `merge-multiple: true` for collision-free slug-prefixed reports and reads `reports/<slug>.json`; it retains every quality assertion.
+
+## API Studio remains the highest product priority
+- The independent product remains at `https://apistudio.digdevbox.com`; Collection Run History Production acceptance #46881675429 passed 8/8 on desktop/mobile. Do not duplicate delivered History or response-inspector behavior.
+- Product Execution automation run/result `b3cf82b1-fd64-832d-a0ef-cc0588e98cc3` completed today's source and competitor audit. Next P1 is #303 Collection / Folder / Request auth inheritance: a pure resolver, explicit No Auth break, legacy request-local migration, safe Postman import/export and backup migration, fail-closed unsupported imports, zero Relay calls during passive editing/readiness/history, and explicit Send/Run only.
+- Keep API Studio's navy/mint workbench identity; use mature competitor task patterns, not wholesale visual or feature copying.
+
+## CI and portfolio order
+1. Complete PR #408 exact-head CI/Verify; merge only when terminal-success.
+2. Build #303 as one complete product slice: source, schema migration, tests, UI, import/export, backup, Runner/Send consistency, concise help and methodology.
+3. Keep #400 event-driven Pages orchestration deferred until an authorized Cloudflare owner configures Project updates and a real webhook payload proves immutable Production deployment/SHA identity. Retain the safe bounded poller in the meantime.
+4. Continue improving all ten distinct product experiences (nine core sites plus API Studio); do not claim all ten have been redesigned. Each site keeps its own art direction, competitors, first-fold task message, tool layout, professional terminology, guides and responsive acceptance. Preserve existing HOLD/FROZEN/MAINTAIN-ONLY and account/runner owner gates.
+5. Low-sample GSC/GA4/AdSense stays monitor-only; technical crawl is a regression gate, not a recurring analytics project.
+
+## Automation reconciliation
+- API Studio Product Execution: run and latest result both `b3cf82b1-fd64-832d-a0ef-cc0588e98cc3`, completed; source/competitor audit only, no implementation/tests claimed.
+- Weekday Product UX QA: latest completed run/result `60f06897-6cdc-832c-b16b-448ad7e1673f` is 2026-12-01 Unit Converter SI/IEC review only, not a ten-site sweep.
+- Both tasks remain enabled; schedules and timezones were not changed.
+
+---
+
+# HISTORICAL CHECKPOINT — 2026-12-02 (Main abd8a098; API Studio History accepted; Crontab PR #407 active)
 
 **Repository:** `yqh-core/dev-tools` · **Main:** `abd8a098c0f7dba67c96359a81ca33f129a68477` · **Current product PR:** [#407 — Crontab Generator](https://github.com/yqh-core/dev-tools/pull/407)
 
