@@ -169,3 +169,8 @@ Complete product implementation, unit coverage, task E2E, privacy contract, user
 - The complete latest Git tree is consolidated directly on current Main `79715b7137d0db94542c02b79fc22424602ce4` as one feature commit, preserving the 13-file product/test/docs diff. This follows the one-outcome → one frozen PR head → one validation-set method.
 - PR #403 remains the only active product-code WIP. Resolve the authoritative final commit SHA and the new CI / Verify / Preview statuses from live PR #403 metadata; do not reuse any earlier run.
 - No merge or Production release is claimed. Accept only terminal-success exact-head checks, then verify the merge-SHA and independent API Studio Production task journey.
+
+
+## Validation trigger method — 2026-12-02
+
+The consolidated product/test/docs tree was created as a single Git commit and published through the Git Data ref API. That ref update changed the PR head but did not immediately create PR-triggered workflow runs. To avoid a false “waiting for checks” state, the final handoff note is committed through the repository Contents API once; this creates the normal PR synchronize event for the exact resulting head. This is one bounded trigger commit after the consolidated tree, not a series of per-file commits. Future Git-data-based batch publication should verify that the exact PR synchronize event and required workflows actually appeared before assuming validation has started.
