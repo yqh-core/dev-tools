@@ -2,78 +2,66 @@
 
 This repository contains the DigDevBox main developer-tools site (CoderKit) and the independent API Studio product build. The two production surfaces share source code but have separate Pages projects and release configurations.
 
-# CURRENT CONTINUATION — 2026-12-02 (Main 3c174535; PR #395 shipped; API Studio integrated acceptance active)
+# CURRENT CONTINUATION — 2026-12-02 (Main 79715b7; PR #396 merged; API Studio #397 implementation)
 
-**Current Main HEAD:** `3c174535da82f781e5f3f0f8858bdf6d92f2d581`.
+**Current Main HEAD:** 79715b7137d0db94542c02b79fc22424602ce4ec.
 
-## Confirmed release state
+## Confirmed release and acceptance state
 
-- PR [#395](https://github.com/yqh-core/dev-tools/pull/395) is merged at `3c174535`. HTTP Status Checker now has a single-URL redirect trace with per-hop response status, request method, elapsed time, final URL/headers and honestly named Edge check time. Per-hop SSRF revalidation, three-followed-redirect cap, HEAD-first / GET-only-on-transport-failure, no browser cookies, Set-Cookie omission and the 60-header cap remain intact.
-- Exact PR-head CI / Verify and Main Pages Preview passed. After merge, Main Push CI #46802652313, Verify #46802652304, Cloudflare Pages deployment and Production smoke #46802694877 succeeded on the merge SHA. Production crawl run #46802694833 was not used as a user-facing analytics input.
-- The existing post-deploy smoke proves the correct Main SHA was deployed and selected route contracts passed. It still lacks a route-specific production contract for HTTP Status Checker redirect-trace text and EN/ZH interaction; track this as a follow-up to #393 rather than claiming the route-specific production contract already exists.
-- API Studio remains Production-accepted at `2853fadc` from PR #385. Body / Headers / Tests inspector, accessible tabs, MIME-aware JSON display, safe response rendering and local result-to-request navigation are shipped.
+- PR #395 shipped the single-URL HTTP Status Checker redirect trace and honestly named Edge check time. Main merge-SHA CI, Verify, Cloudflare Pages deployment and Production smoke passed; the route-specific redirect-trace EN/ZH production contract remains a follow-up.
+- PR #396 merged at 79715b7137d0db94542c02b79fc22424602ce4ec. It adds a test-only integrated journey on the real independent API Studio /app/ surface: environment → scoped variables → nested ordered Collection → explicit Runner → PASS / upstream assertion FAIL / local NOT SENT → manual repair → deliberate rerun. Exact-head CI #46812355950 and Verify #46812355961 succeeded, including Main baseline and independent API Studio validation. It changes no product runtime or production configuration; it is an acceptance test delivery, not a new product release.
+- API Studio's response inspector remains Production-accepted from PR #385 at 2853fadc: Body / Headers / Tests, accessible tabs, MIME-aware formatting, safe text rendering and local response navigation are shipped.
 
-## Active candidate — API Studio task-level E2E only
+## Current active product WIP — API Studio #397
 
-- PR [#396](https://github.com/yqh-core/dev-tools/pull/396), branch `test/api-studio-integrated-task-journey`, current exact head `63d7907b33855e0736efeec022760a484651e7b6`.
-- It adds one integrated Playwright journey and wires it into the explicit Main Verify path. It changes **no API Studio product runtime/UI code**.
-- Journey: UI-create/select environment and scoped variables → build nested ordered collection → explicit Runner execution → PASS / upstream assertion FAIL / local NOT SENT → filter and reopen without Relay traffic → repair expected status and missing variable → deliberate second Run → redacted report + desktop/mobile overflow checks.
-- CI #46805736198: **SUCCESS**. Verify #46805736139: **IN_PROGRESS at last recorded check**. The independent API Studio validation job completed SUCCESS; the Main validation job was still in CJK-font provisioning before Chromium install and the Main E2E batch. Do not call the PR green or merge until the exact current head's Verify aggregate succeeds.
-- Previous candidate failures were test-fixture issues, not product runtime defects: lint import sorting and one combined desktop+mobile test exceeding the default 30s test timeout. The final candidate corrects the import and gives independent 90s desktop/mobile task tests.
+- Implementation branch: feat/api-studio-local-collection-run-history, based on Main 79715b7.
+- Current candidate changes four files: src/tools/api-debugger/collection-run-history.ts, its unit tests, src/pages/ApiStudio.page.vue and the standalone API Studio integrated E2E journey.
+- Scope: versioned browser-local history, up to 25 runs / 30 days, up to 100 request-result summaries per run and a 512 KiB serialized storage ceiling. Persist only run metadata, collection/environment labels, method, outcome, upstream status, elapsed time and allow-listed diagnostic category. Do not retain URLs, query values, headers, request/response bodies, response headers, scripts, data-row values, environment values or raw error text.
+- Historical reports are read-only. Opening/filtering/downloading/deleting history never resends a request; new network activity still requires the explicit workspace Run action. Clear-one and clear-all are available. Storage quota/unavailable handling must keep the current live run result readable and show concise recovery feedback.
+- PR #401 and the subsequent validation-trigger recovery PR #402 were both closed unmerged; neither is a product release. The source/test/docs tree is preserved on the same feature branch and is being submitted as one final PR #403 for its opened-event CI / Verify set.
+- The first CI attempt on the original PR #401 candidate (#46818819126) failed only at Lint with 38 style errors across the four product/test files. Its job log was inspected once and the reported `prefer-template`, import-order, blank-line and `prefer-includes` findings were corrected without relaxing rules or excluding files. The old Verify #46818819129 was on a superseded head and is not current-head evidence. PR #402's provisional runs were not accepted and were closed as part of finalizing the documentation/source tree.
+- PR #403 is the sole current validation candidate. Read its live PR head for the exact SHA; use only its terminal CI / Verify / applicable Preview set. No local test execution is claimed: this session has GitHub repository/Actions access, not a checked-out build runtime. The eight focused unit cases and desktop/mobile task tests are source-level coverage until the new PR completes.
 
-## CI / execution method — second-pass evidence
+## CI and engineering execution method
 
-- The controlled serial-vs-parallel sample remains 847 vs 686 runner-seconds, critical path ~725 vs 396 seconds, with zero observed queue wait in both samples. One-off sample only.
-- A separate latest-100 Actions snapshot spanning about 12 hours contained 38 CI + 38 Verify runs and 30 distinct PR candidate heads. Twelve of those heads had at least one cancelled run; eleven had at least one failed run; seven had a complete successful CI/Verify pair at snapshot time. A CI experiment branch created seven candidate SHAs in about 40 seconds, all superseded/cancelled. This is evidence of candidate fragmentation and trigger fan-out, not evidence that hosted runner queueing is the dominant bottleneck.
-- Working rule: one coherent code/test/copy/docs batch → one frozen PR head → one CI/Verify/Preview set. Do not push micro-commits while a heavy lane is running. Read one exact-head result after meaningful work; no repeated polling.
-- Next CI architecture batch is issue [#386](https://github.com/yqh-core/dev-tools/issues/386): event-driven join of Cloudflare Pages check completion and successful Main Verify, exact App/name/branch/SHA/ancestry, deterministic event ordering, duplicate-run idempotency, no-cache build marker, and manual recovery. This frees Actions runner occupancy during Cloudflare's actual build; it does **not** shorten Cloudflare's build time.
-- Main Verify currently installs Noto CJK fonts and Chromium in both Main and API Studio lanes before browser E2E. Preserve Chinese screenshot legibility. The Playwright lockfile resolves to 1.32.3, a large gap from the current official stable 1.65.x line; schedule a separate controlled version/image upgrade. Playwright's official CI guide says browser binary caching is generally not recommended because restore time can equal download time and Linux system dependencies are not cacheable. Compare a version-matched official container with pinned Noto fonts before deciding.
+- Current .github/workflows/ci.yml and verify.yml use push only on main, plus pull_request and manual dispatch. Feature-branch commits therefore do not start the Main push workflows; the PR is opened only after one coherent implementation/test/docs candidate is frozen. This is intentional batching, not a disabled release gate.
+- Keep independent Main and API Studio Verify lanes and the existing CI checks. Open one PR for this complete #397 batch, allow one exact-head CI / Verify / required Preview set, and inspect its terminal result once. Fix a demonstrated failure in one consolidated next candidate; do not micro-commit during a running validation and do not busy-poll.
+- The controlled serial/parallel sample was 847 vs 686 runner-seconds and ~725s vs 396s critical path, with zero observed queue wait in both one-off samples. The 100-run snapshot showed candidate fragmentation, not proof of general runner queue saturation. Do not increase concurrency, workers or caches without comparable measurements.
+- Old Issue #386 is closed and superseded. The active CI architecture item is #400. First prove a real Cloudflare Pages check_run.completed event reaches a no-side-effect probe (App ID 85455, exact check Cloudflare Pages: coderkit, main, payload head_sha). Do not replace the safe poller unless that real event is observed. No production smoke, deploy, account or Cloudflare changes in phase 0.
 
-## Product roadmap — updated order
+## Ordered product roadmap
 
-1. Finish exact-head PR #396 validation and merge only when CI + Verify aggregate succeed.
-2. Implement issue #386 event-driven, idempotent post-deploy gate; retain every production identity/ancestry check.
-3. API Studio issue [#397](https://github.com/yqh-core/dev-tools/issues/397): bounded local Collection Run History with metadata allow-list only, read-only reopen and explicit rerun.
-4. Main issue [#398](https://github.com/yqh-core/dev-tools/issues/398): Crontab Generator correctness/UX vertical slice — correct four-field examples, clearly distinguish five-field Unix cron from optional seconds dialect, and add timezone/DST-aware next-five preview that the guides currently promise but the component does not render.
-5. Forge Notes: keep #31 draft/noindex; reconcile #36/#37 from a fresh Main-based branch into one content batch and one validation set.
-6. Continue the rest of the portfolio according to the tier and owner/privacy gates below.
+1. Finish #397 implementation, unit and desktop/mobile task acceptance in one PR; merge only on exact-head green gates and then verify the merge-SHA / applicable Production journey.
+2. Run #400's phase-0 event proof, then implement event-driven release orchestration only if the actual provider signal is delivered and duplicate/idempotency fixtures pass.
+3. Main Crontab Generator #398: correct four-field helper examples, clearly separate five-field Unix cron from any explicit seconds dialect, and implement deterministic next-five schedule preview with IANA timezone / DST handling and concise EN/ZH guidance.
+4. Reconcile Forge Notes #36/#37 on a fresh Main-based branch as one content batch; #31 remains draft/noindex.
+5. Continue selective portfolio maintenance within the established site tiers and owner/privacy gates.
 
-## Homepage, tools and portfolio
+## Homepage, tools and ten-product portfolio
 
-- Homepage discovery is already task-led: five groups remain API / JSON / JWT / Conversion / Network; API Studio is the full workspace and API Debugger is the quick single-request path; the complete `/tools` catalogue stays. Do not add a duplicate Popular/Featured grid or fabricated counters.
-- Current Main source inventory: 121 public tool directories; 42 have a colocated E2E file; 64 have any colocated unit/E2E test; 57 have no colocated test file. Absence of a colocated test is not proof of zero central coverage. Build a registry-based coverage matrix; do not add 121 indiscriminate browser suites.
-- The Main next tool candidate is Cron Generator #398, selected due to concrete EN/ZH guide/component mismatch and four-field helper examples. Regex Tester is a strong later curated candidate; do not crowd the first fold without evidence.
-- Portfolio remains nine core sites plus independent API Studio = ten product experiences. Each keeps its own visual identity; share methodology and quality standards, not a universal skin.
-
-| Product | Current verified boundary / next action |
-|---|---|
-| Main CoderKit / DigDevBox | Active core; Main SHA `3c174535`; #395 shipped; #396 acceptance active. |
-| API Studio | Independent Production product; #385 accepted; #396 integrated task E2E; #397 local run history next. |
-| DigImg | Tier A, but Windows Runner security audit A–D remains an owner gate. #38 open; #40/#41/#42 drafts. Do not rebase/dispatch/merge work that assumes the persistent Windows host is trusted before the gate closes. |
-| StreamPlay | Selective; HLS/DASH PR #1 open. Fix reproduced manifest/player/CORS/recovery/mobile-consent friction only. |
-| IP Locator | Selective; keep lookup/privacy boundaries; address the reproduced mobile consent target issue without changing data flow. |
-| Forge Notes | Editorial support; #31 stays draft/noindex; #36/#37 are stale relative to current Main and must be reconciled together. |
-| Fangdai / Mortgage Calc | Repo confirmed: `yqh-core/mortgage-calc`; **MAINTAIN ONLY**. Issue #2 is CSP/CORS + semantic accessibility. Resolve the domain discrepancy (repo CNAME `fangdai.fktool.com` vs README / older issue reference `fangdai.digdevbox.com`) before any production-header change. Preserve financial assumptions and formulas. |
-| ImageForge / Draw | HOLD; ImageForge #16 diagnostics and #17 service-worker header / #10 production `/index.js` reliability only. Draw's separate repo identity remains unconfirmed; do not guess. |
-| DigTTSReader | HOLD; reconcile #23 / #1 against Main, token and privacy boundaries before work. |
-| Geek Typing | FROZEN; no feature or cosmetic expansion. |
+- Main homepage keeps API / JSON / JWT / Conversion / Network; API Studio is the full workspace flagship, API Debugger remains quick single-request, and /tools stays complete. No duplicate Popular/Featured grid or invented counters.
+- Ten experiences = nine core sites plus independent API Studio. Each keeps its own palette, typography, composition and audience; share quality standards and methodology, not a universal skin.
+- DigImg stays owner-gated by Windows Runner security A–D; StreamPlay and IP Locator are selective; Forge Notes is editorial support; Fangdai is MAINTAIN ONLY; ImageForge/Draw and DigTTSReader remain HOLD; Geek Typing remains FROZEN.
+- Low-sample GSC / GA4 / AdSense is monitor-only. Technical route, privacy, browser and production smoke coverage remain release gates.
 
 ## Scheduled-task reconciliation
 
-- API Studio Product Execution task ID `6b07931a698c8191a5a948c912d627ba`, daily 08:00 America/Chicago. Last run `34aa1ebb-ace0-8327-8207-1fa04e665fa2`, completed 2026-12-01 14:20:14Z; it reviewed PR #385's earlier head and is historical, not today's #396 result.
-- Weekday Product UX QA task ID `6b07931b2678819186ee54e818945c69`, Mon–Fri 15:00 America/Chicago. Last run `60f06897-6cdc-832c-b16b-448ad7e1673f`, completed 2026-12-01 21:18:31Z; it audited Unit Converter production content, not all ten sites.
-- Both tasks were enabled and unchanged at lookup. Keep automation task IDs distinct from run IDs; older handoff notes confused them.
+- API Studio Product Execution ID 6b07931a698c8191a5a948c912d627ba, enabled daily, America/Chicago. Last completed run 34aa1ebb-ace0-8327-8207-1fa04e665fa2 (Dec 1) reviewed an earlier #385 candidate; it is not today's #397 result.
+- Weekday Product UX QA ID 6b07931b2678819186ee54e818945c69, enabled weekdays, America/Chicago. Last completed run 60f06897-6cdc-832c-b16b-448ad7e1673f (Dec 1) was a Unit Converter-only review, not a ten-site audit.
+- The last-run IDs match their latest-result IDs. Schedules, enabled states, task IDs and timezones remain unchanged. An attempted automation prompt update returned Action not found; saved prompts were not modified. Weekly SEO automation presence remains UNKNOWN.
 
 ## Read next
 
-1. `AGENTS.md`
-2. `strategy/DIGDEVBOX_EXECUTION_CONTROL_BOARD.md`
-3. `strategy/DIGDEVBOX_TEN_SITE_IMPROVEMENT_MATRIX_2026-11-30.md`
-4. `strategy/DIGDEVBOX_ENGINEERING_EXECUTION_EFFICIENCY_METHOD.md`
-5. `strategy/DIGDEVBOX_PRODUCT_UX_CONTENT_METHOD.md`
-6. `strategy/DIGDEVBOX_LONG_TERM_EXECUTION_ROADMAP_2026-11-30.md`
-7. `DEVELOPER_HANDOFF.md` (latest block at top; older blocks are historical)
+1. AGENTS.md
+2. strategy/DIGDEVBOX_EXECUTION_CONTROL_BOARD.md
+3. strategy/DIGDEVBOX_TEN_SITE_IMPROVEMENT_MATRIX_2026-11-30.md
+4. strategy/DIGDEVBOX_ENGINEERING_EXECUTION_EFFICIENCY_METHOD.md
+5. strategy/DIGDEVBOX_PRODUCT_UX_CONTENT_METHOD.md
+6. strategy/API_STUDIO_COMPETITOR_UX_REVIEW_2026-12-01.md
+7. strategy/DIGDEVBOX_LONG_TERM_EXECUTION_ROADMAP_2026-11-30.md
+8. DEVELOPER_HANDOFF.md
 
+---
 
 ## Previous continuation (2026-12-02 — PR #392 merged; CI topology measured; product queue refreshed)
 

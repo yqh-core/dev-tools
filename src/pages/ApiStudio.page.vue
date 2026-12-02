@@ -52,8 +52,21 @@ import {
   pushApiStudioHistory,
   removeApiStudioHistory,
   serializeApiStudioHistory,
+  type ApiStudioHistoryEntry,
 } from '@/tools/api-debugger/request-history';
-import type { ApiStudioHistoryEntry } from '@/tools/api-debugger/request-history';
+import {
+  COLLECTION_RUN_HISTORY_KEY,
+  clearCollectionRunHistory,
+  createCollectionRunHistoryEntry,
+  formatCollectionRunHistoryReportText,
+  parseCollectionRunHistory,
+  pushCollectionRunHistory,
+  removeCollectionRunHistoryEntry,
+  serializeCollectionRunHistory,
+  type CollectionRunHistoryEntry,
+  type CollectionRunHistoryResult,
+} from '@/tools/api-debugger/collection-run-history';
+
 import * as assertionEngine from '@/tools/api-debugger/assertions';
 import { buildUrlWithQuery, parseQueryParams } from '@/tools/api-debugger/query';
 import type { CollectionRunSummary, RunnerResponse, SendFn } from '@/tools/api-debugger/runner';
@@ -106,6 +119,29 @@ const LEGACY_SAVED_KEY = ['api-debugger', 'saved'].join(':');
 const LEGACY_SCRIPTS_KEY = ['api-debugger', 'collection-scripts'].join(':');
 const requestHistory = ref<ApiStudioHistoryEntry[]>([]);
 const historyNotice = ref('');
+const collectionRunHistory = ref<CollectionRunHistoryEntry[]>([]);
+const selectedCollectionRunId = ref<string | null>(null);
+const collectionRunHistoryNotice = ref('');
+const collectionRunHistoryFilter = ref<'all' | 'failed' | 'not-sent'>('all');
+const selectedCollectionRun = computed(() => collectionRunHistory.value.find(entry => entry.id === selectedCollectionRunId.value) ?? null);
+const collectionRunHistoryResultCounts = computed(() => {
+  const results = selectedCollectionRun.value?.results ?? [];
+  return {
+    all: results.length,
+    failed: results.filter(result => result.sent && !result.passed).length,
+    notSent: results.filter(result => !result.sent).length,
+  };
+});
+const filteredCollectionRunHistoryResults = computed(() => {
+  const results = selectedCollectionRun.value?.results ?? [];
+  if (collectionRunHistoryFilter.value === 'failed') {
+    return results.filter(result => result.sent && !result.passed);
+  }
+  if (collectionRunHistoryFilter.value === 'not-sent') {
+    return results.filter(result => !result.sent);
+  }
+  return results;
+});
 
 const tree = ref<CollectionNode>(emptyRoot());
 const selectedId = ref<string | null>(null);
@@ -262,6 +298,78 @@ function loadRequestHistory(): void {
   }
 }
 
+function persistCollectionRunHistory(): void {
+  try {
+    const serialized = serializeCollectionRunHistory(collectionRunHistory.value);
+    localStorage.setItem(COLLECTION_RUN_HISTORY_KEY, serialized);
+    const stored = parseCollectionRunHistory(JSON.parse(serialized), Date.now());
+    const trimmed = stored.length < collectionRunHistory.value.length;
+    collectionRunHistory.value = stored;
+    if (selectedCollectionRunId.value && !stored.some(entry => entry.id === selectedCollectionRunId.value)) {
+      selectedCollectionRunId.value = null;
+    }
+    collectionRunHistoryNotice.value = trimmed
+      ? 'Older run records were removed to stay within this browser’s storage limit.'
+      : '';
+  }
+  catch {
+    collectionRunHistoryNotice.value = 'This history change is only available in this tab because browser storage is unavailable.';
+  }
+}
+
+function loadCollectionRunHistory(): void {
+  let raw: string | null;
+  try {
+    raw = localStorage.getItem(COLLECTION_RUN_HISTORY_KEY);
+  }
+  catch {
+    collectionRunHistory.value = [];
+    collectionRunHistoryNotice.value = 'Collection run history could not be read from this browser profile.';
+    return;
+  }
+
+  if (!raw) {
+    collectionRunHistory.value = [];
+    return;
+  }
+
+  let parsed: unknown = null;
+  try {
+    parsed = JSON.parse(raw);
+  }
+  catch {
+    parsed = null;
+  }
+  collectionRunHistory.value = parseCollectionRunHistory(parsed, Date.now());
+
+  // Normalization is best-effort. Keep successfully parsed history in memory
+  // when storage is read-only or a cleanup write is rejected by the browser.
+  const normalized = serializeCollectionRunHistory(collectionRunHistory.value);
+  if (raw !== normalized) {
+    try {
+      localStorage.setItem(COLLECTION_RUN_HISTORY_KEY, normalized);
+    }
+    catch {
+      collectionRunHistoryNotice.value = 'Saved history is readable, but this browser could not update its stored copy.';
+    }
+  }
+}
+
+function recordCollectionRun(summary: CollectionRunSummary): void {
+  const runId = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+    ? crypto.randomUUID()
+    : `run-${summary.startedAt}-${summary.finishedAt}-${Math.random().toString(36).slice(2, 10)}`;
+  const entry = createCollectionRunHistoryEntry({
+    id: runId,
+    summary,
+    collectionName: tree.value.name,
+    environmentName: selectedEnv.value,
+    secretValues: runSecretValues.value,
+  });
+  collectionRunHistory.value = pushCollectionRunHistory(collectionRunHistory.value, entry);
+  persistCollectionRunHistory();
+}
+
 onMounted(() => {
   if (typeof window === 'undefined') {
     return;
@@ -298,6 +406,7 @@ onMounted(() => {
   }
   renameEnvDraft.value = selectedEnv.value;
   loadRequestHistory();
+  loadCollectionRunHistory();
 });
 
 // ── 扁平可见行（按折叠状态展开，depth 决定缩进）───────────────────────
@@ -2177,6 +2286,7 @@ async function onRun() {
   running.value = true;
   runOutput.value = '';
   runSummary.value = null;
+  selectedCollectionRunId.value = null;
   runResultFilter.value = 'all';
   try {
     const summary = await runCollectionTree(tree.value, env.value, runnerSend, {
@@ -2191,6 +2301,7 @@ async function onRun() {
     });
     runSummary.value = summary;
     runOutput.value = formatCollectionReportText(summary, { secretValues: runSecretValues.value });
+    recordCollectionRun(summary);
     if (summary.cancelled) {
       banner.value = `Run cancelled — ${summary.results.length} of ${summary.total} planned request(s) completed.`;
     }
@@ -2217,6 +2328,55 @@ async function onRun() {
     running.value = false;
     runSignal.value = null;
   }
+}
+
+function viewCollectionRunHistory(id: string): void {
+  selectedCollectionRunId.value = id;
+  collectionRunHistoryFilter.value = 'all';
+}
+
+function deleteCollectionRunHistory(id: string): void {
+  collectionRunHistory.value = removeCollectionRunHistoryEntry(collectionRunHistory.value, id);
+  if (selectedCollectionRunId.value === id) {
+    selectedCollectionRunId.value = null;
+  }
+  persistCollectionRunHistory();
+}
+
+function clearAllCollectionRunHistory(): void {
+  if (!collectionRunHistory.value.length || !window.confirm('Clear all saved collection run history from this browser? This cannot be undone.')) {
+    return;
+  }
+  collectionRunHistory.value = clearCollectionRunHistory();
+  selectedCollectionRunId.value = null;
+  collectionRunHistoryFilter.value = 'all';
+  persistCollectionRunHistory();
+}
+
+function collectionRunHistoryErrorLabel(result: CollectionRunHistoryResult): string {
+  switch (result.errorOrigin) {
+    case 'local-preflight': return 'Local validation';
+    case 'browser-network': return 'Browser → API relay';
+    case 'relay-http': return 'API relay response';
+    case 'relay-unreadable': return 'Unreadable API relay response';
+    case 'script': return 'Script execution / test';
+    case 'assertion': return 'Response assertion';
+    case 'execution': return 'Request execution';
+    default: return '';
+  }
+}
+
+function downloadCollectionRunHistoryReport(): void {
+  if (!selectedCollectionRun.value) {
+    return;
+  }
+  const content = formatCollectionRunHistoryReportText(selectedCollectionRun.value);
+  const ok = downloadTextFile({
+    content,
+    filename: buildDownloadFilename('api-studio', 'collection-run-history.txt'),
+    mimeType: 'text/plain',
+  });
+  banner.value = ok ? 'Safe collection run history report downloaded.' : 'Could not download the history report.';
 }
 
 function dismissRun() {
@@ -3503,6 +3663,113 @@ function onMenuSelect(key: string, node: TreeNode) {
           </details>
         </div>
       </div>
+
+      <details class="api-run-history" data-test-id="collection-run-history">
+        <summary class="api-run-history-summary">
+          <span>
+            <strong>Collection run history</strong>
+            <small>{{ collectionRunHistory.length }} saved run(s) · stored in this browser only</small>
+          </span>
+          <span aria-hidden="true">⌄</span>
+        </summary>
+        <div class="api-run-history-content">
+          <p class="api-run-history-note">
+            History keeps safe run metadata only. Request URLs, query values, headers, bodies, response content, scripts and environment values are not retained.
+          </p>
+          <p v-if="collectionRunHistoryNotice" class="api-run-history-notice" role="status" data-test-id="collection-run-history-notice">
+            {{ collectionRunHistoryNotice }}
+          </p>
+          <p v-if="!collectionRunHistory.length" class="api-run-history-empty" data-test-id="collection-run-history-empty">
+            No saved collection runs yet. Run a collection to keep a private summary here.
+          </p>
+          <ol v-else class="api-run-history-list">
+            <li
+              v-for="entry in collectionRunHistory"
+              :key="entry.id"
+              class="api-run-history-item"
+              data-test-id="collection-run-history-item"
+            >
+              <div class="api-run-history-item-copy">
+                <strong>{{ entry.collectionName }}</strong>
+                <span>{{ entry.environmentName }} · {{ new Date(entry.startedAt).toLocaleString() }}</span>
+                <span>{{ entry.passed }} passed · {{ entry.failed }} failed · {{ entry.notSent }} not sent · {{ entry.durationMs }} ms</span>
+              </div>
+              <div class="api-run-history-item-actions">
+                <button
+                  class="api-tool-btn"
+                  type="button"
+                  data-test-id="collection-run-history-open"
+                  :aria-pressed="selectedCollectionRunId === entry.id"
+                  @click="viewCollectionRunHistory(entry.id)"
+                >
+                  View report
+                </button>
+                <button
+                  class="api-tool-btn"
+                  type="button"
+                  data-test-id="collection-run-history-delete"
+                  :aria-label="`Delete run from ${new Date(entry.startedAt).toLocaleString()}`"
+                  @click="deleteCollectionRunHistory(entry.id)"
+                >
+                  Delete
+                </button>
+              </div>
+            </li>
+          </ol>
+          <div v-if="collectionRunHistory.length" class="api-run-history-footer">
+            <span>{{ collectionRunHistory.length }} of 25 saved runs · 30-day retention</span>
+            <button class="api-tool-btn" type="button" data-test-id="collection-run-history-clear" @click="clearAllCollectionRunHistory">
+              Clear all
+            </button>
+          </div>
+
+          <section v-if="selectedCollectionRun" class="api-run-history-detail" data-test-id="collection-run-history-detail" aria-label="Read-only historical collection run">
+            <div class="api-run-history-detail-head">
+              <div>
+                <strong>{{ selectedCollectionRun.collectionName }} · {{ selectedCollectionRun.environmentName }}</strong>
+                <span>{{ new Date(selectedCollectionRun.startedAt).toLocaleString() }} · {{ selectedCollectionRun.durationMs }} ms</span>
+              </div>
+              <button class="api-tool-btn" type="button" data-test-id="collection-run-history-download" @click="downloadCollectionRunHistoryReport">
+                Download safe report
+              </button>
+            </div>
+            <p class="api-run-history-note">
+              Read-only historical summary. Reopening does not send requests. Use the workspace Run button for a new execution.
+            </p>
+            <div class="api-run-history-filters" role="group" aria-label="Filter historical request results">
+              <button class="api-run-filter-button" type="button" data-test-id="collection-run-history-filter-all" :aria-pressed="collectionRunHistoryFilter === 'all'" @click="collectionRunHistoryFilter = 'all'">All <span>{{ collectionRunHistoryResultCounts.all }}</span></button>
+              <button class="api-run-filter-button" type="button" data-test-id="collection-run-history-filter-failed" :aria-pressed="collectionRunHistoryFilter === 'failed'" @click="collectionRunHistoryFilter = 'failed'">Failed <span>{{ collectionRunHistoryResultCounts.failed }}</span></button>
+              <button class="api-run-filter-button" type="button" data-test-id="collection-run-history-filter-not-sent" :aria-pressed="collectionRunHistoryFilter === 'not-sent'" @click="collectionRunHistoryFilter = 'not-sent'">Not sent <span>{{ collectionRunHistoryResultCounts.notSent }}</span></button>
+            </div>
+            <p v-if="!filteredCollectionRunHistoryResults.length" class="api-run-detail-muted">No requests match this filter.</p>
+            <ol v-else class="api-run-request-list">
+              <li
+                v-for="(result, index) in filteredCollectionRunHistoryResults"
+                :key="`${index}-${result.id}`"
+                class="api-run-history-result"
+                data-test-id="collection-run-history-result"
+                :data-outcome="!result.sent ? 'not-sent' : result.passed ? 'passed' : 'failed'"
+              >
+                <span class="api-run-outcome" :data-outcome="!result.sent ? 'not-sent' : result.passed ? 'passed' : 'failed'">
+                  {{ !result.sent ? 'NOT SENT' : result.passed ? 'PASS' : 'FAIL' }}
+                </span>
+                <strong>{{ result.name }}</strong>
+                <code>{{ result.method }}</code>
+                <span v-if="result.sent" class="api-run-request-meta">{{ result.status ?? '—' }} · {{ result.elapsedMs ?? '—' }} ms</span>
+                <span v-if="collectionRunHistoryErrorLabel(result)" class="api-run-history-origin">
+                  {{ collectionRunHistoryErrorLabel(result) }}
+                </span>
+              </li>
+            </ol>
+            <p v-if="selectedCollectionRun.resultsTruncated" class="api-run-history-note">
+              The collection was larger than the history detail limit. Only the first 100 request results are retained.
+            </p>
+            <p class="api-run-history-note">
+              Detailed request and response data was intentionally not saved. Open the current collection and select Run to obtain a fresh full report.
+            </p>
+          </section>
+        </div>
+      </details>
     </section>
 
     <!-- 删除确认 -->
@@ -4879,6 +5146,172 @@ function onMenuSelect(key: string, node: TreeNode) {
 
 .api-run-report-actions {
   margin: 9px 0;
+}
+
+.api-run-history {
+  margin-top: 12px;
+  border: 1px solid var(--api-border);
+  border-radius: var(--api-radius);
+  background: var(--api-surface);
+  overflow: hidden;
+}
+
+.api-run-history-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 9px 12px;
+  color: var(--api-text);
+  cursor: pointer;
+}
+
+.api-run-history-summary > span:first-child {
+  display: grid;
+  gap: 3px;
+}
+
+.api-run-history-summary small,
+.api-run-history-item-copy span,
+.api-run-history-detail-head span {
+  color: var(--api-text-muted);
+  font-size: var(--api-fs-xs);
+}
+
+.api-run-history-content {
+  display: grid;
+  gap: 10px;
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--api-border);
+}
+
+.api-run-history-note,
+.api-run-history-notice,
+.api-run-history-empty {
+  margin: 0;
+  color: var(--api-text-soft);
+  font-size: var(--api-fs-sm);
+  line-height: 1.5;
+}
+
+.api-run-history-notice {
+  color: var(--api-warning, var(--api-text));
+}
+
+.api-run-history-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.api-run-history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--api-border);
+  border-radius: var(--api-radius-sm);
+}
+
+.api-run-history-item-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.api-run-history-item-copy strong,
+.api-run-history-item-copy span {
+  overflow-wrap: anywhere;
+}
+
+.api-run-history-item-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.api-run-history-item-actions .api-tool-btn,
+.api-run-history-footer .api-tool-btn,
+.api-run-history-detail-head .api-tool-btn {
+  min-height: 40px;
+}
+
+.api-run-history-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--api-text-muted);
+  font-size: var(--api-fs-xs);
+}
+
+.api-run-history-detail {
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--api-border);
+}
+
+.api-run-history-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.api-run-history-detail-head > div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.api-run-history-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.api-run-history-result {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--api-border);
+}
+
+.api-run-history-result strong {
+  overflow-wrap: anywhere;
+}
+
+.api-run-history-origin {
+  color: var(--api-text-muted);
+  font-size: var(--api-fs-xs);
+}
+
+@media (max-width: 640px) {
+  .api-run-history-item,
+  .api-run-history-detail-head {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .api-run-history-item-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .api-run-history-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
 
 .api-editor-empty {

@@ -182,6 +182,73 @@ async function runJourney(page: Page, viewportName: string, testInfo: TestInfo) 
   expect(dimensions.document, `${viewportName} workspace must not overflow horizontally`).toBeLessThanOrEqual(dimensions.viewport);
 
   await page.screenshot({ path: testInfo.outputPath(`integrated-journey-${viewportName}.png`), fullPage: true });
+
+  // Two complete runs are retained in a browser-local metadata-only history.
+  const history = page.getByTestId('collection-run-history');
+  await history.locator('summary').click();
+  const historyItems = history.getByTestId('collection-run-history-item');
+  await expect(historyItems).toHaveCount(2);
+  const storageKey = ['api-studio', 'collection-run-history'].join(':');
+  const historyRaw = await page.evaluate(key => localStorage.getItem(key), storageKey);
+  expect(historyRaw).toBeTruthy();
+  expect(historyRaw).not.toContain(SECRET_VALUE);
+  expect(historyRaw).not.toContain('https://api.test');
+  expect(historyRaw).not.toContain('token=');
+  const envelope = JSON.parse(historyRaw!) as { version: number; entries: Record<string, unknown>[] };
+  expect(envelope.version).toBe(1);
+  expect(Object.keys(envelope.entries[0]).sort()).toEqual([
+    'assertionsPassed', 'assertionsTotal', 'cancelled', 'collectionName', 'durationMs',
+    'environmentName', 'failed', 'finishedAt', 'id', 'notSent', 'passed', 'results',
+    'resultsTruncated', 'scriptTestsPassed', 'scriptTestsTotal', 'sent', 'startedAt',
+    'stoppedEarly', 'total',
+  ]);
+  expect(Object.keys((envelope.entries[0].results as Record<string, unknown>[])[0]).sort()).toEqual([
+    'elapsedMs', 'errorOrigin', 'id', 'method', 'name', 'passed', 'sent', 'status',
+  ]);
+
+  // Reload restores both runs. Opening and filtering a historical run must not contact Relay.
+  await page.reload();
+  await expect(page.getByTestId('api-studio-root')).toBeVisible();
+  const reloadedHistory = page.getByTestId('collection-run-history');
+  await reloadedHistory.locator('summary').click();
+  const reloadedItems = reloadedHistory.getByTestId('collection-run-history-item');
+  await expect(reloadedItems).toHaveCount(2);
+  const firstRun = reloadedItems.last();
+  await firstRun.getByTestId('collection-run-history-open').click();
+  const historicalDetail = reloadedHistory.getByTestId('collection-run-history-detail');
+  await expect(historicalDetail).toBeVisible();
+  await expect(historicalDetail.getByTestId('collection-run-history-result')).toHaveCount(3);
+  await historicalDetail.getByTestId('collection-run-history-filter-failed').click();
+  await expect(historicalDetail.getByTestId('collection-run-history-result')).toHaveCount(1);
+  await expect(historicalDetail.getByTestId('collection-run-history-result')).toHaveAttribute('data-outcome', 'failed');
+  await historicalDetail.getByTestId('collection-run-history-filter-not-sent').click();
+  await expect(historicalDetail.getByTestId('collection-run-history-result')).toHaveCount(1);
+  await expect(historicalDetail.getByTestId('collection-run-history-result')).toHaveAttribute('data-outcome', 'not-sent');
+  await historicalDetail.getByTestId('collection-run-history-download').click();
+  expect(relayUrls).toHaveLength(5);
+
+  // Clear one run, then clear all; neither action is allowed to re-run a request.
+  await firstRun.getByTestId('collection-run-history-delete').click();
+  await expect(reloadedItems).toHaveCount(1);
+  page.once('dialog', dialog => dialog.accept());
+  await reloadedHistory.getByTestId('collection-run-history-clear').click();
+  await expect(reloadedItems).toHaveCount(0);
+  expect(relayUrls).toHaveLength(5);
+
+  // Browser storage quota failures must not hide the current live run result.
+  await page.evaluate((key) => {
+    const originalSetItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (name: string, value: string) {
+      if (name === key) {
+        throw new DOMException('Synthetic quota exceeded', 'QuotaExceededError');
+      }
+      return originalSetItem.call(this, name, value);
+    };
+  }, storageKey);
+  await page.getByTestId('run-collection').click();
+  await expect(page.getByTestId('run-result-status')).toHaveText('All checks passed');
+  await expect(page.getByTestId('collection-run-history-notice')).toContainText('only available in this tab');
+  expect(relayUrls).toHaveLength(8);
 }
 
 for (const viewport of [

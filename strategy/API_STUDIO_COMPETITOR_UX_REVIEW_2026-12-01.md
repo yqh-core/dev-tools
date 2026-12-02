@@ -9,6 +9,14 @@ This is a workflow benchmark, not a feature-count contest.
 - **Postman API Client:** broad benchmark for multi-protocol requests, authentication, collections/environments, pre/post JavaScript scripting and response inspection. Borrow the response-diagnosis information hierarchy, not its whole account/team/monitoring platform. Official overview: https://www.postman.com/product/api-client/
 - **JetBrains HTTP Client:** differentiates transient scratch requests from durable physical `.http` files, links executions to response output/history, and offers environment-aware run configurations. Transfer the distinction between experiment, durable request and execution result; do not copy desktop docking complexity into mobile. Official docs: https://www.jetbrains.com/help/idea/http-client-in-product-code-editor.html
 
+### API Studio Collection Run History — current product translation (2026-12-02)
+
+- Postman's collection-run history is a workflow benchmark for timestamps, outcome counts, filters and reopening results. API Studio's local-first translation deliberately avoids hosted/team history.
+- PR #396 now validates the complete user journey on the independent /app/ product surface; it is merged test-only at Main 79715b7.
+- Issue #397 implements the next missing lifecycle step: browser-local, bounded run metadata; safe status/method/time/outcome summaries; read-only reopen and filter; explicit Run is the only action that sends requests. Deletion and storage-failure feedback are first-class.
+- Keep single-request history distinct from Collection Run History. Use a separate versioned schema. Do not persist URL/query/header/body/response/script/environment values or raw errors. A browser-local record is not an encrypted vault and is not synced across devices.
+- The implementation candidate is in one frozen feature branch with unit and desktop/mobile E2E. It is not yet accepted or Production-deployed.
+
 ### Product application
 
 - API Studio remains the independent flagship at https://apistudio.digdevbox.com. Shipped response-inspection behavior includes Body / Headers / Tests, keyboard-accessible tabs, strict application JSON formatting, text-only safe rendering, header/body search and local-only response-section navigation.
