@@ -1,3 +1,44 @@
+# CURRENT EXECUTION BOARD — 2026-12-02 (Main d53ad19; #390 merged; route Production acceptance pending)
+
+**Current Main:** `d53ad195cf53f3644a70968069004514e8e9ee74`.
+
+## Release state
+
+- API Studio PR #385 remains Production-accepted at `2853fadc4793f49cdac4f3ff2c3cdffceb45ddad`; response inspection Body / Headers / Tests and keyboard-accessible navigation are shipped.
+- Unit Converter PR #388 merged at `df06658a214710633160153df09a42695bddf4ab`. Its exact CI/Verify/Preview and subsequent Main CI / Verify, API Studio Production smoke, homepage smoke and nine-site crawl all completed successfully.
+- That Main homepage smoke proved the deployed homepage SHA only. A public route read still showed old 11-category copy and the obsolete `KB = 1024 bytes` statement; the earlier production gate did not inspect `/unit-converter/`.
+- PR #390 merged at `d53ad195cf53f3644a70968069004514e8e9ee74` from tested head `6eca50956162daeadc5a8fb9c96c1176d8085f71`. Exact PR CI #46776909423 and Verify #46776909313 passed. It added:
+  - HTTP 200 + final URL + self-canonical checks for `/unit-converter/`;
+  - 14-category, SI decimal (kB/MB) and IEC binary (KiB/MiB), mass/force copy assertions;
+  - rejection of old 11-category and `KB = 1024 bytes` phrases;
+  - real EN/ZH Production browser acceptance at 320 / 360 / 390 / 1440 under the existing post-deploy job, triggered when the smoke contract itself changes.
+- **Pending:** Main's post-merge execution of the new #390 route contract and browser job. A browser page-reader still showed old copy during this session, but no direct no-cache network response was obtained here, so the serving/root cause is unconfirmed. Do not mark Unit Converter Production-accepted until the exact route and interaction checks succeed on Main.
+
+## CI findings and immediate method
+
+- PR #388 exact-head baseline: CI 168s + Verify 679s = 847 runner-seconds; all-green critical path about 725s. One sample; queue wait close to zero was observed for this run.
+- The broader audit shows repeated intermediate heads, stale-run cancellation and excess starts. This is currently better-supported as the avoidable waste than a runner queue bottleneck. Queue, runner duration and Cloudflare readiness must be measured separately.
+- Keep one coherent PR head per product outcome. Complete source, tests, copy, methodology and static ownership tests before pushing. Use focused local checks while editing; only then run the final GitHub CI / Verify / Preview pair. Inspect results once at meaningful milestones, not a tight polling loop.
+- Keep PR-scoped cancellation, Main uncancelled, fail-closed docs-only classification, exact-tree reuse, stable required check identities, every current E2E and diagnostic artifact, and the release smoke. No `queue: max` for cancellable PR checks.
+
+## Ordered continuation
+
+1. Wait for the Main #390 Unit Converter no-cache route assertion and live EN/ZH browser journey. If it fails, fix the real route/serving/build issue; never weaken the gate to get green.
+2. Rebase Issue #386's parallel-product-lanes experiment from old base `df06658` onto current Main `d53ad195cf53f3644a70968069004514e8e9ee74`, merging #390's workflow-ownership assertions. Benchmark critical path **and** total runner-seconds; keep only when the time saved justifies extra runner cost.
+3. Advance API Studio's first request → collection save/organize → environment reuse → ordered Runner → failure explanation/recovery flow. Existing features first; add only evidence-backed bounded improvements.
+4. Audit the five current homepage task destinations and choose Featured tools by task value, reliability, privacy, mobile fit and guide quality. Keep API Studio flagship, API Debugger single-request path and full `/tools` catalogue.
+5. Improve one Main tool page end-to-end: visual hierarchy, precise terminology, accessible input/result, helpful states, concise professional guide and responsive acceptance.
+6. Continue the ten-product matrix. Each site has its own visual language; standardize the development method, not the design skin.
+
+## Portfolio and controls
+
+- Ten product experiences = nine core sites plus independent API Studio. Existing investment/owner boundaries remain unchanged: DigImg owner-gated; StreamPlay / IP Locator selective; Forge Notes editorial; Fangdai MAINTAIN ONLY; ImageForge / Draw and DigTTSReader HOLD; Geek Typing FROZEN.
+- Low-sample SEO / GSC / GA4 / AdSense remains monitor-only. Technical crawl is a release regression gate.
+- Prior automated results are scope-limited: Weekday UX QA covered Collection readiness, not all ten sites. No newer scheduler result was independently verified here; no schedules were changed.
+- No DNS, WAF, Worker/Pages binding, secret, billing, API Relay capacity, brand/trademark or runner-security gate was changed.
+
+---
+
 # CURRENT EXECUTION BOARD — 2026-12-01 (Unit Converter PR #388 exact-head checks green; Production acceptance pending)
 
 **Current Main:** `a1c25fb1c323da6ee11f15857c09be83c61ba854`.

@@ -1,6 +1,6 @@
 # DigDevBox engineering execution efficiency method
 
-**Version:** 1.7 · **Effective:** 2026-12-01
+**Version:** 1.8 · **Effective:** 2026-12-02
 
 The objective is completed product outcomes, not commit count, workflow count or visible activity. Preserve meaningful quality gates while removing redundant starts, stale runs, repeated polling and fragmented work.
 
@@ -222,3 +222,32 @@ References checked 2026-12-01:
 - GitHub dependency caching: https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching
 - GitHub workflow artifacts: https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts
 - CI backlog: https://github.com/yqh-core/dev-tools/issues/386
+
+
+## 14. Production route guard and measured CI batch discipline — 2026-12-02
+
+### Route-level release acceptance
+
+- Main Unit Converter PR #388 merged at `df06658a214710633160153df09a42695bddf4ab`. The earlier Main post-deploy SEO smoke was green, but its contract checked homepage build identity and crawler basics—not the Unit Converter route's rendered guide copy.
+- A production route discrepancy was then found: the public route still exposed the old 11-category description and the conflicting `KB = 1024 bytes` note while the merged source had the 14-category / SI-IEC correction.
+- PR #390 merged at `d53ad195cf53f3644a70968069004514e8e9ee74` adds a no-cache route contract plus EN/ZH live browser journey inside the existing post-deploy smoke. This is a concrete lesson: a homepage build marker is not route-level product acceptance. Each changed high-value page needs one representative content contract and one real interaction path; don't replace a full portfolio crawl with a single page test, or vice versa.
+- The new Main post-merge route/browser result is still pending at this handoff. A public page-reader showed the old text but did not provide an independent uncached HTTP response; do not diagnose a Cloudflare edge-cache bug until the exact route gate provides evidence.
+
+### CI diagnosis from exact runs
+
+- PR #388 exact-head CI/Verify: CI 168s + Verify 679s = 847 runner-seconds, with approximately 725s end-to-end all-green path. Queue wait was close to zero in that observed pair. One sample does not prove the queue is always healthy.
+- The audit and issue history show repeated intermediate PR heads and stale-run cancellations, while the above exact pair did not show significant queue delay. The first corrective action is therefore to stop pushing every micro-change as a new head: complete a coherent batch, validate locally, push one final head, and inspect one CI/Verify/Preview pair at meaningful milestones.
+- Do not trade away coverage or quality for badge speed. Keep the current ownership boundary, required contexts, PR cancellation, Main protection, safe docs-only classifier, exact-tree reuse and all current browser/artifact acceptance.
+
+### How to judge the parallel Verify experiment (#386)
+
+- The staged branch `ci/verify-parallel-product-lanes-experiment` is based on `df06658` and predates PR #390. It must be rebased on `d53ad195cf53f3644a70968069004514e8e9ee74` and merge the new Unit Converter smoke ownership assertions before it can be tested.
+- Compare: exact final-head queue wait (created → started), each lane's setup/build/browser-step duration, all-green critical path, total runner-seconds, and artifact upload/transfer. Record Cloudflare deployment readiness separately.
+- Parallel jobs can shorten the critical path but repeat dependency, font and browser setup on a second runner. Keep the topology only if the wall-clock benefit justifies added runner-seconds and workflow complexity. If it does not, abandon the split rather than preserving it because code has already been written.
+- Keep `cancel-in-progress` for PR heads; do not add `queue: max` to cancellable validation. Use workflow-run events and bounded deployment probes, not active polling loops. Retry failed jobs only.
+
+### Batch delivery rule reinforced
+
+`one user outcome → complete code + tests + copy + method → focused local validation → one final PR head → one CI/Verify/Preview set → affected Production smoke`.
+
+Do not push speculative commits while a final-head workflow is running. Keep one product-code WIP active; read-only research and documentation consolidation may proceed without triggering expensive product validations.
