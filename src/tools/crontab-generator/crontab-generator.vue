@@ -26,7 +26,7 @@ onBeforeUnmount(() => {
 });
 
 const parsed = computed(() => parseCronExpression(cron.value));
-const expressionFields = computed(() => cron.value.trim().split(/\s+/));
+const expressionFields = computed(() => (parsed.value.normalizedExpression || cron.value).trim().split(/\s+/));
 const fieldRows = computed(() => [
   { key: 'minute', label: t('tools.crontab-generator.fieldMinute'), range: t('tools.crontab-generator.rangeMinute') },
   { key: 'hour', label: t('tools.crontab-generator.fieldHour'), range: t('tools.crontab-generator.rangeHour') },
@@ -62,7 +62,7 @@ const timeZoneNames = computed(() => {
 const timeZoneOptions = computed(() => timeZoneNames.value.map(value => ({ label: value, value })));
 
 const nextRuns = computed(() => {
-  if (!parsed.value.valid) return [];
+  if (!parsed.value.valid || !parsed.value.fields) return [];
   try {
     return getNextCronRuns(cron.value, timeZone.value, now.value, 5);
   }
@@ -104,8 +104,10 @@ const runRows = computed(() => {
 const presets = [
   { id: 'every-minute', label: 'presetEveryMinute', expression: '* * * * *' },
   { id: 'every-five', label: 'presetEveryFiveMinutes', expression: '*/5 * * * *' },
+  { id: 'every-fifteen', label: 'presetEveryFifteenMinutes', expression: '*/15 * * * *' },
   { id: 'hourly', label: 'presetHourly', expression: '0 * * * *' },
   { id: 'weekdays', label: 'presetWeekdays', expression: '0 9 * * 1-5' },
+  { id: 'weekly', label: 'presetWeekly', expression: '0 9 * * 1' },
   { id: 'monthly', label: 'presetMonthly', expression: '0 0 1 * *' },
   { id: 'daily', label: 'presetDaily', expression: '0 0 * * *' },
 ];
@@ -194,7 +196,7 @@ async function copyExpression() {
       </n-alert>
     </section>
 
-    <section v-if="parsed.valid" class="cron-tool__panel" data-test-id="cron-valid-result">
+    <section v-if="parsed.valid && parsed.fields" class="cron-tool__panel" data-test-id="cron-valid-result">
       <div class="cron-tool__section-heading">
         <div>
           <h3>{{ t('tools.crontab-generator.meaningTitle') }}</h3>
@@ -215,7 +217,7 @@ async function copyExpression() {
       </div>
     </section>
 
-    <section v-if="parsed.valid" class="cron-tool__panel" data-test-id="cron-next-runs">
+    <section v-if="parsed.valid && parsed.fields" class="cron-tool__panel" data-test-id="cron-next-runs">
       <div class="cron-tool__section-heading">
         <div>
           <h3>{{ t('tools.crontab-generator.nextRunsTitle') }}</h3>
@@ -256,6 +258,12 @@ async function copyExpression() {
       </p>
     </section>
 
+    <section v-if="parsed.valid && parsed.macro === '@reboot'" class="cron-tool__panel" data-test-id="cron-event-based">
+      <h3>{{ t('tools.crontab-generator.eventBasedTitle') }}</h3>
+      <p class="cron-tool__meaning">{{ description }}</p>
+      <p class="cron-tool__note">{{ t('tools.crontab-generator.eventBasedNote') }}</p>
+    </section>
+
     <section class="cron-tool__panel cron-tool__reference">
       <div class="cron-tool__section-heading">
         <div>
@@ -273,6 +281,9 @@ async function copyExpression() {
         <li>{{ t('tools.crontab-generator.syntaxRange') }}</li>
         <li>{{ t('tools.crontab-generator.syntaxStep') }}</li>
       </ul>
+      <p class="cron-tool__note">
+        {{ t('tools.crontab-generator.macroNote') }}
+      </p>
       <p class="cron-tool__note">
         {{ t('tools.crontab-generator.dayRule') }}
       </p>

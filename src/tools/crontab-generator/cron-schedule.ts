@@ -14,6 +14,8 @@ export interface ParsedCron {
 export interface CronParseResult {
   valid: boolean;
   fields?: ParsedCron;
+  normalizedExpression?: string;
+  macro?: string;
   error?: string;
   errorField?: number;
 }
@@ -26,6 +28,25 @@ const FIELD_DEFINITIONS = [
   { name: 'Day of week', min: 0, max: 7 },
 ] as const;
 
+const MONTH_ALIASES: Record<string, number> = {
+  jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6,
+  jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12,
+};
+
+const DAY_OF_WEEK_ALIASES: Record<string, number> = {
+  sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6,
+};
+
+const CRON_MACROS: Record<string, string> = {
+  '@yearly': '0 0 1 1 *',
+  '@annually': '0 0 1 1 *',
+  '@monthly': '0 0 1 * *',
+  '@weekly': '0 0 * * 0',
+  '@daily': '0 0 * * *',
+  '@midnight': '0 0 * * *',
+  '@hourly': '0 * * * *',
+};
+
 function parseInteger(value: string): number | undefined {
   if (!/^\d+$/.test(value)) {
     return undefined;
@@ -34,10 +55,25 @@ function parseInteger(value: string): number | undefined {
   return Number.isSafeInteger(parsed) ? parsed : undefined;
 }
 
+function parseValue(
+  value: string,
+  min: number,
+  max: number,
+  aliases: Record<string, number>,
+): number | undefined {
+  const numeric = parseInteger(value);
+  const parsed = numeric ?? aliases[value.toLowerCase()];
+  if (parsed === undefined || parsed < min || parsed > max) {
+    return undefined;
+  }
+  return parsed;
+}
+
 function parseField(
   expression: string,
   min: number,
   max: number,
+  aliases: Record<string, number> = {},
   allowSundayAlias = false,
 ): CronField | undefined {
   if (!expression) {
@@ -73,18 +109,17 @@ function parseField(
       if (range.length !== 2) {
         return undefined;
       }
-      const rangeStart = parseInteger(range[0]);
-      const rangeEnd = parseInteger(range[1]);
-      if (rangeStart === undefined || rangeEnd === undefined
-        || rangeStart < min || rangeEnd > max || rangeStart > rangeEnd) {
+      const rangeStart = parseValue(range[0], min, max, aliases);
+      const rangeEnd = parseValue(range[1], min, max, aliases);
+      if (rangeStart === undefined || rangeEnd === undefined || rangeStart > rangeEnd) {
         return undefined;
       }
       start = rangeStart;
       end = rangeEnd;
     }
     else {
-      const single = parseInteger(base);
-      if (single === undefined || single < min || single > max) {
+      const single = parseValue(base, min, max, aliases);
+      if (single === undefined) {
         return undefined;
       }
       start = single;
@@ -107,7 +142,16 @@ function parseField(
 }
 
 export function parseCronExpression(expression: string): CronParseResult {
-  const tokens = expression.trim().split(/\s+/);
+  const raw = expression.trim();
+  const macro = raw.toLowerCase();
+
+  if (macro === '@reboot') {
+    return { valid: true, macro: '@reboot' };
+  }
+
+  const expanded = CRON_MACROS[macro];
+  const normalizedExpression = expanded || raw;
+  const tokens = normalizedExpression.split(/\s+/);
   if (tokens.length !== 5 || tokens.some(token => !token)) {
     return {
       valid: false,
@@ -115,10 +159,13 @@ export function parseCronExpression(expression: string): CronParseResult {
     };
   }
 
-  const parsed = tokens.map((token, index) => {
-    const definition = FIELD_DEFINITIONS[index];
-    return parseField(token, definition.min, definition.max, index === 4);
-  });
+  const parsed = [
+    parseField(tokens[0], 0, 59),
+    parseField(tokens[1], 0, 23),
+    parseField(tokens[2], 1, 31),
+    parseField(tokens[3], 1, 12, MONTH_ALIASES),
+    parseField(tokens[4], 0, 7, DAY_OF_WEEK_ALIASES, true),
+  ];
 
   const invalidIndex = parsed.findIndex(field => !field);
   if (invalidIndex !== -1) {
@@ -126,7 +173,7 @@ export function parseCronExpression(expression: string): CronParseResult {
     return {
       valid: false,
       errorField: invalidIndex,
-      error: `${definition.name} field must use values from ${definition.min} to ${definition.max}, with valid lists, ranges or positive steps.`,
+      error: definition.name + ' field must use values from ' + definition.min + ' to ' + definition.max + ', with valid lists, ranges or positive steps.',
     };
   }
 
@@ -139,6 +186,8 @@ export function parseCronExpression(expression: string): CronParseResult {
       month: parsed[3]!,
       dayOfWeek: parsed[4]!,
     },
+    normalizedExpression,
+    macro: expanded ? macro : undefined,
   };
 }
 
@@ -247,7 +296,6 @@ export function getNextCronRuns(
       continue;
     }
 
-    // Sampling around the local date captures both offsets on a daylight-saving transition day.
     const anchor = Date.UTC(year, month - 1, day, 12);
     const offsets = new Set([
       offsetAt(anchor - 36 * 3_600_000, formatter),

@@ -30,18 +30,30 @@ test('Cron Generator validates Unix syntax and previews the next five runs', asy
   await expect(page.getByTestId('cron-meaning')).toContainText(/5 minutes/i);
   await expect(page.getByTestId('cron-run')).toHaveCount(5);
 
-  await page.getByTestId('cron-copy').click();
+  await expression.focus();
+  await page.keyboard.press('Tab');
+  await expect(page.getByTestId('cron-copy')).toBeFocused();
+  await page.keyboard.press('Enter');
   await expect(page.getByTestId('cron-copy')).toContainText('Copied');
   expect(await page.evaluate(() => Reflect.get(window, '__cronClipboard'))).toBe('*/5 * * * *');
 
   await page.getByTestId('cron-preset-weekdays').click();
   await expect(expression).toHaveValue('0 9 * * 1-5');
   await expect(page.getByTestId('cron-meaning')).toContainText(/Monday|weekday/i);
+  await page.getByTestId('cron-preset-weekly').click();
+  await expect(expression).toHaveValue('0 9 * * 1');
+  await page.getByTestId('cron-preset-weekdays').click();
 
   await page.locator('.cron-tool__timezone .n-base-selection').click();
   await page.getByText('UTC', { exact: true }).last().click();
   await expect(page.getByTestId('cron-run')).toHaveCount(5);
   await expect(page.getByTestId('cron-next-runs')).toContainText('UTC');
+
+  await expression.fill('0 9 * JAN MON-FRI');
+  await expect(page.getByTestId('cron-valid-result')).toBeVisible();
+  await expression.fill('@reboot');
+  await expect(page.getByTestId('cron-event-based')).toBeVisible();
+  await expect(page.getByTestId('cron-next-runs')).toHaveCount(0);
 
   await expression.fill('0 0 0 * * *');
   await expect(page.getByTestId('cron-validation-error')).toBeVisible();
