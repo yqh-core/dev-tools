@@ -206,10 +206,12 @@ function upstreamFail(error, details) {
   const message = abortLike(error)
     ? '目标站点响应超时，请稍后重试。'
     : '无法连接到目标站点（可能不存在、拒绝访问或网络不可达）。'
+  const { totalStartedAt, ...result } = details ?? {}
   return Response.json({
     error: message,
     status: null,
     headers: {},
-    ...details,
+    ...result,
+    ...(typeof totalStartedAt === 'number' ? { totalElapsedMs: elapsedSince(totalStartedAt) } : {}),
   }, { status: 502 })
 }
