@@ -46,6 +46,7 @@ test('Cron Generator validates Unix syntax and previews the next five runs', asy
   await expression.fill('0 0 0 * * *');
   await expect(page.getByTestId('cron-validation-error')).toBeVisible();
   await expect(page.getByTestId('cron-next-runs')).toHaveCount(0);
+  await page.getByTestId('cron-preset-weekdays').click();
 
   for (const width of [320, 360, 390, 1440]) {
     await page.setViewportSize({ width, height: 900 });

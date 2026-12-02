@@ -149,10 +149,9 @@ async function copyExpression() {
       </label>
       <div class="cron-tool__expression-row">
         <n-input
-          id="cron-expression"
           v-model:value="cron"
           data-test-id="cron-expression"
-          :aria-label="t('tools.crontab-generator.expressionLabel')"
+          :input-props="{ id: 'cron-expression', 'aria-label': t('tools.crontab-generator.expressionLabel') }"
           :placeholder="t('tools.crontab-generator.expressionPlaceholder')"
           size="large"
           spellcheck="false"
@@ -207,7 +206,7 @@ async function copyExpression() {
         {{ description }}
       </p>
 
-      <div class="cron-tool__fields" :aria-label="t('tools.crontab-generator.fieldBreakdown')">
+      <div class="cron-tool__fields" role="group" :aria-label="t('tools.crontab-generator.fieldBreakdown')">
         <div v-for="field in fieldRows" :key="field.key" class="cron-tool__field">
           <span>{{ field.label }}</span>
           <code>{{ field.value }}</code>
@@ -228,6 +227,7 @@ async function copyExpression() {
             id="cron-timezone"
             v-model:value="timeZone"
             data-test-id="cron-timezone"
+            :aria-label="t('tools.crontab-generator.timeZoneLabel')"
             :options="timeZoneOptions"
             filterable
             size="small"
