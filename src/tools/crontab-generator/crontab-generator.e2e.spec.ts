@@ -55,6 +55,11 @@ test('Cron Generator validates Unix syntax and previews the next five runs', asy
   await expect(expression).toHaveValue('30 8 * * 1-5');
   await expect(page.getByTestId('cron-meaning')).toContainText(/08:30/);
   await page.getByText('Edit by field', { exact: true }).click();
+  await page.getByText('Advanced display options', { exact: true }).click();
+  await expect(page.getByTestId('cron-verbose-switch')).toBeVisible();
+  await expect(page.getByTestId('cron-24-hour-switch')).toBeVisible();
+  await page.getByTestId('cron-verbose-switch').click();
+  await page.getByText('Advanced display options', { exact: true }).click();
   await page.getByTestId('cron-preset-weekly').click();
   await expect(expression).toHaveValue('0 9 * * 1');
   await page.getByTestId('cron-preset-weekdays').click();

@@ -47,7 +47,7 @@ const fieldRows = computed(() => [
 watch(cron, (value) => {
   const result = parseCronExpression(value);
   if (!result.valid || !result.fields || !result.normalizedExpression) return;
-  const fields = result.normalizedExpression.split(/\\s+/);
+  const fields = result.normalizedExpression.split(/\s+/);
   fieldDraft.minute = fields[0];
   fieldDraft.hour = fields[1];
   fieldDraft.dayOfMonth = fields[2];
