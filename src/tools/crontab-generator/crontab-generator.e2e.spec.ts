@@ -71,11 +71,10 @@ test('Cron Generator validates Unix syntax and previews the next five runs', asy
 
   const timezoneSelect = page.getByTestId('cron-timezone');
   await timezoneSelect.locator('.n-base-selection').click();
-  const timezoneSearch = timezoneSelect.locator('input[role="combobox"]');
-  await timezoneSearch.fill('UTC');
-  const utcOption = page.getByRole('option', { name: 'UTC', exact: true });
-  await expect(utcOption).toBeVisible();
-  await utcOption.click();
+  // Naive UI renders the filterable options in a portal-backed virtual list,
+  // not as an input nested inside the select. Use its supported keyboard path.
+  await page.keyboard.press('End');
+  await page.keyboard.press('Enter');
   await expect(timezoneSelect).toContainText('UTC');
   await expect(page.getByTestId('cron-run')).toHaveCount(5);
   await expect(page.getByTestId('cron-next-runs')).toContainText('UTC');
