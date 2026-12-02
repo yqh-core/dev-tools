@@ -105,7 +105,16 @@ test('API Studio lane is path-gated and fails closed when the classifier is unav
   assert.ok(buildGate.includes('API_STUDIO_VALIDATION_REQUIRED: ${{ needs.classify-docs-only.outputs.api_studio_validation }}'));
   assert.ok(aggregate.includes('apiStudioValidationRequired'));
   assert.ok(classifier.includes("'api_studio_validation=' + String(apiStudioValidation)"));
-  assert.ok(!ciWorkflow.includes('pnpm run build'), 'CI must not duplicate the Main build owned by Verify');
+  const manualBuildGuard = "if: ${{ github.event_name == 'workflow_dispatch' }}\\n        run: pnpm run build";
+  assert.ok(
+    ciWorkflow.includes(manualBuildGuard),
+    'CI may keep the explicit manual-dispatch recovery build, but must not run the Main build automatically',
+  );
+  assert.equal(
+    ciWorkflow.split('run: pnpm run build').length - 1,
+    1,
+    'CI must contain only the one manual-dispatch Main build; Verify owns PR/push builds',
+  );
   assert.ok(verify.includes('run: pnpm run build'), 'Verify owns the Main production build used by browser E2E');
 });
 
