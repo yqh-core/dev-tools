@@ -1,3 +1,15 @@
+# CURRENT DEVELOPER HANDOFF — 2026-12-02 (Main 0b348f8; API Studio PR #409 blocked)
+
+Main is `0b348f855efd40b5ed4ddbaf06663835cdbc08ca`. PR #408 is merged. The only current product-code WIP is [PR #409](https://github.com/yqh-core/dev-tools/pull/409), exact head `fc41a773a7f355014cff49b21939ef750e7adf52`, for Collection / Folder / Request auth inheritance.
+
+Exact-head CI #46946858135 fails lint (150 errors / 901 warnings). Verify #46946858133 fails TypeScript (missing readinessCounts, CollectionNode type mismatches, undefined req) and API Studio browser acceptance (12 passed / 30 failed, timeouts / Target closed). The candidate is not mergeable by evidence; do not claim Production acceptance. QA detail: [2026-12-02-ux-qa.md](ops/engineering-sessions/2026-12-02-ux-qa.md), with PR comment on #409.
+
+Next action: correct lint and TS errors, then diagnose the first causal E2E failure without raising timeouts. Freeze one corrected head and run one exact CI/Verify/Preview set. After release, verify the independent API Studio host. Keep Postman v2.1 scope, backup v4, fail-closed unsupported auth, localStorage-not-encrypted disclosure and explicit Send/Run boundary. No Relay/account/Cloudflare/secret/Runner changes.
+
+Weekday QA run/result identity is mismatched: current last_run `093bb19b-b5d8-8332-b2f7-e6c5401c8459` is in progress; latest surfaced result `60f06897-6cdc-832c-b16b-448ad7e1673f` is the previous Unit Converter-only QA. Do not attribute it to the current run.
+
+---
+
 # CURRENT DEVELOPER HANDOFF — 2026-12-02 (post #406 / #407; #408 current)
 
 Read the 2026-12-02 full portfolio and CI reconciliation block in START_HERE.md first. Main is 991d66696ea635da7dea0f303ff4e9be4b7a35e2. PR #403/#405 History and Production smoke, PR #406 Node 24 migration, and PR #407 Crontab Generator are all merged and exact acceptance evidence is recorded. PR #408 is the only current candidate, head 54830087b9ccff03f1016a18865bef99750e206f, for the single-artifact crawl path fix; no exact-head terminal CI/Verify result has been observed at last inspection.
