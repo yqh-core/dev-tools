@@ -25,6 +25,10 @@ describe('shared production deployment boundary', () => {
       'scripts/detect-api-studio-smoke.test.mjs',
       'scripts/lib/site-file-classifier.mjs',
       'scripts/lib/deployment-polling.mjs',
+      'scripts/lib/unit-converter-production-smoke.mjs',
+      'scripts/smoke-unit-converter-production.mjs',
+      'scripts/unit-converter-production-smoke.node-check.mjs',
+      'scripts/workflow-validation-ownership.check.mjs',
       'src/pages/homepage-visual-baseline.e2e.spec.ts',
     ]) {
       expect(isDeployableSiteFile(file), file).toBe(false);
