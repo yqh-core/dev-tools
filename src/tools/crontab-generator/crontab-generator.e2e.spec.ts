@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test';
 
+// Keep the default browser zone non-UTC so selecting UTC exercises a real change.
+test.use({ timezoneId: 'Asia/Tokyo' });
+
 async function assertNoHorizontalOverflow(page: import('@playwright/test').Page) {
   const geometry = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
@@ -66,8 +69,14 @@ test('Cron Generator validates Unix syntax and previews the next five runs', asy
   await expect(expression).toHaveValue('0 9 * * 1');
   await page.getByTestId('cron-preset-weekdays').click();
 
-  await page.locator('.cron-tool__timezone .n-base-selection').click();
-  await page.getByText('UTC', { exact: true }).last().click();
+  const timezoneSelect = page.getByTestId('cron-timezone');
+  await timezoneSelect.locator('.n-base-selection').click();
+  const timezoneSearch = timezoneSelect.locator('input[role="combobox"]');
+  await timezoneSearch.fill('UTC');
+  const utcOption = page.getByRole('option', { name: 'UTC', exact: true });
+  await expect(utcOption).toBeVisible();
+  await utcOption.click();
+  await expect(timezoneSelect).toContainText('UTC');
   await expect(page.getByTestId('cron-run')).toHaveCount(5);
   await expect(page.getByTestId('cron-next-runs')).toContainText('UTC');
 
@@ -104,7 +113,7 @@ test('Cron Generator explains five-field Unix cron in Chinese', async ({ browser
     await page.goto('/crontab-generator/');
     await expect(page.getByText('创建 Cron 排期', { exact: true })).toBeVisible();
     await expect(page.getByText('接下来五次执行时间', { exact: true })).toBeVisible();
-    await expect(page.getByText(/标准五字段 Unix cron/)).toBeVisible();
+    await expect(page.locator('.guide-intro')).toContainText('标准五字段 Unix cron');
     await expect(page.getByTestId('cron-run')).toHaveCount(5);
     await expect(page.getByTestId('cron-meaning')).toContainText(/分钟/);
     await assertNoHorizontalOverflow(page);
