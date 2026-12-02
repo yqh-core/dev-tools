@@ -21,6 +21,17 @@ export function inspectCrontabGeneratorProductionPage({ status, finalUrl, body, 
     failures.push('title must identify the Crontab Generator');
   }
 
+  const heading = body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || '';
+  if (!/Crontab Generator/i.test(heading)) {
+    failures.push('page heading must identify the Crontab Generator');
+  }
+  if (!/five[- ]field|five fields/i.test(body)) {
+    failures.push('page content must explain the five-field grammar');
+  }
+  if (!/next five|upcoming runs|coming run times/i.test(body)) {
+    failures.push('page content must explain the upcoming-run preview');
+  }
+
   const descriptionTag = tags.find(tag => /^<meta\b/i.test(tag) && /\bname=["']description["']/i.test(tag));
   const description = descriptionTag?.match(/\bcontent=["']([^"']*)["']/i)?.[1] || '';
   if (!/five-field Unix cron/i.test(description)) {
@@ -32,5 +43,5 @@ export function inspectCrontabGeneratorProductionPage({ status, finalUrl, body, 
     failures.push('production route must not be marked noindex');
   }
 
-  return { ok: failures.length === 0, failures, requiredChecks: 6 };
+  return { ok: failures.length === 0, failures, requiredChecks: 9 };
 }

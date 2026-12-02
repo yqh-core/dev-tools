@@ -664,12 +664,14 @@ Collection Run History is a secondary workflow but an important post-task action
 
 ### Shipped candidate behavior
 
-- The default contract is standard five-field Unix cron: minute, hour, day-of-month, month and day-of-week. The editor accepts numeric values, lists, inclusive ranges and positive steps; Sunday accepts 0 or 7.
-- Seconds, month/day names, macros, Quartz, Spring and AWS EventBridge dialects are explicitly out of scope. Never imply that one cron dialect is portable to every scheduler.
+- The default contract is standard five-field Unix cron: minute, hour, day-of-month, month and day-of-week. The editor accepts numeric values, English month/day names, lists, inclusive ranges and positive steps; Sunday accepts 0 or 7. It preserves common @hourly/@daily/@weekly/@monthly/@yearly shortcuts and @reboot as an event-based macro without a wall-clock preview.
+- Six-field seconds syntax is intentionally out of scope rather than silently mixed into the five-field editor. Quartz/Spring and AWS EventBridge use other formats; GitHub Actions also uses five fields but runs in UTC with platform-specific limits. Never imply that one cron dialect is portable to every scheduler.
 - Day-of-month/day-of-week matching follows common Unix OR semantics when both fields are restricted. This rule is explained beside the syntax reference and in both language guides.
 - Next-five calculations use IANA time-zone data via the browser Intl API. Nonexistent spring-forward wall times are skipped; ambiguous fall-back wall times can map to two UTC instants. The interface explicitly says that actual daemon behavior is host-implementation-specific and that selecting a zone changes preview only.
 - Parsing and preview are browser-local. No expression is uploaded, no scheduler is configured, and no job is executed.
 - EN/ZH UI labels and guides now agree with tested behavior. The copy is concise, technically explicit and avoids claiming server execution or universal DST guarantees.
+
+Research references: [Crontab.guru](https://crontab.guru/), [Crontab.io](https://crontab.io/), [CronToolkit](https://crontoolkit.com/), [VibeFather](https://vibefather.ai/), [cRonstrue](https://github.com/bradymholt/cronstrue).
 
 ### Acceptance evidence required
 

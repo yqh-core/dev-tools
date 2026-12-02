@@ -192,7 +192,7 @@ test('Post-deploy Production smoke verifies the Crontab Generator route and its 
   assert.ok(postDeploySmoke.includes('run: node scripts/smoke-crontab-generator-production.mjs'));
   assert.ok(crontabSmoke.includes("new URL('/crontab-generator/', origin)"));
   assert.ok(crontabSmoke.includes('inspectCrontabGeneratorProductionPage'));
-  const validHtml = '<!doctype html><html><head><title>Crontab Generator — Unix Cron Schedule</title><meta name="description" content="Validate five-field Unix cron expressions, understand their meaning and preview upcoming runs in an IANA time zone."><link rel="canonical" href="https://www.digdevbox.com/crontab-generator/"></head><body></body></html>';
+  const validHtml = '<!doctype html><html><head><title>Crontab Generator — Unix Cron Schedule</title><meta name="description" content="Validate five-field Unix cron expressions, understand their meaning and preview upcoming runs in an IANA time zone."><link rel="canonical" href="https://www.digdevbox.com/crontab-generator/"></head><body><h1>Crontab Generator</h1><p>Standard five-field Unix cron with next five scheduled times.</p></body></html>';
   const accepted = inspectCrontabGeneratorProductionPage({
     status: 200,
     finalUrl: 'https://www.digdevbox.com/crontab-generator/',
