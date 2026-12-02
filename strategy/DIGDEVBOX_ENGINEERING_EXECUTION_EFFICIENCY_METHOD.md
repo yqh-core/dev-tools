@@ -1,6 +1,6 @@
 # DigDevBox engineering execution efficiency method
 
-**Version:** 1.8 · **Effective:** 2026-12-02
+**Version:** 1.9 · **Effective:** 2026-12-02
 
 The objective is completed product outcomes, not commit count, workflow count or visible activity. Preserve meaningful quality gates while removing redundant starts, stale runs, repeated polling and fragmented work.
 
@@ -251,3 +251,21 @@ References checked 2026-12-01:
 `one user outcome → complete code + tests + copy + method → focused local validation → one final PR head → one CI/Verify/Preview set → affected Production smoke`.
 
 Do not push speculative commits while a final-head workflow is running. Keep one product-code WIP active; read-only research and documentation consolidation may proceed without triggering expensive product validations.
+
+
+## 15. Pre-run Production detector gating — 2026-12-02
+
+### Problem and design
+
+- The Post-deploy SEO smoke listens to completed Verify runs. Filtering a PR or failed Main Verify only inside the detector script still allocates a GitHub-hosted runner for work that cannot perform Production acceptance.
+- Move the event predicate to the detect-site-changes job-level condition: allow explicit workflow_dispatch, or a workflow_run whose source event is push, whose head branch is main, and whose conclusion is success.
+- Keep existing ancestry, deployable-file, exact-SHA and fail-closed checks. Keep downstream Production smoke conditional on its classified output. Manual dispatch remains available.
+- Add a static regression assertion for the job-level guard to the existing workflow-ownership test, which both CI and Verify classifier jobs already execute.
+- Expected effect: avoid detector-runner starts for PR Verify completions and unsuccessful Main Verify completions. This is an expectation, not a measured saving; compare run counts after merge.
+
+### Validation boundary
+
+- Do not use top-level workflow path filters or remove workflow_run / manual triggers; required Main check and Production release semantics must remain intact.
+- The predicate checks upstream event (push), branch (main) and conclusion (success); branch filtering alone is not the source-event proof.
+- Successful Main push Verify enters the detector; PR Verify and failed Main Verify do not allocate it; manual dispatch still enters.
+- The CI parallel-lane experiment remains separately measurable in the same candidate PR. Preserve stable ci / build contexts, all Main E2E and artifacts, API Studio E2E, exact-tree reuse, PR cancellation and fail-closed aggregation.
