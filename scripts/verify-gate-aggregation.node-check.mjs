@@ -12,16 +12,31 @@ test('docs-only PR safely accepts skipped product lanes', () => {
   }), { ok: true, skipped: true, reason: 'docs-only or exact-tree Main check reuse' });
 });
 
-test('exact-tree Main check reuse safely accepts skipped product lanes', () => {
+test('exact-tree Main check reuse skips Main but still requires the API Studio lane when relevant', () => {
+  const result = evaluateVerifyGate({
+    classifierResult: 'success',
+    docsOnly: 'false',
+    reuseMainChecks: 'true',
+    mainValidationResult: 'skipped',
+    apiStudioValidationResult: 'success',
+    apiStudioValidationRequired: 'true',
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.skipped, false);
+  assert.match(result.reason, /Main checks reused/);
+});
+
+test('exact-tree Main check reuse permits the API Studio lane to skip for Main-only changes', () => {
   const result = evaluateVerifyGate({
     classifierResult: 'success',
     docsOnly: 'false',
     reuseMainChecks: 'true',
     mainValidationResult: 'skipped',
     apiStudioValidationResult: 'skipped',
+    apiStudioValidationRequired: 'false',
   });
   assert.equal(result.ok, true);
-  assert.equal(result.skipped, true);
+  assert.equal(result.skipped, false);
 });
 
 test('workflow_dispatch with no classifier requires both validation lanes', () => {

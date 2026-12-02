@@ -10,18 +10,18 @@ export function evaluateVerifyGate({
   apiStudioValidationResult,
   apiStudioValidationRequired,
 }) {
-  const safeNoOp = classifierResult === 'success'
-    && (docsOnly === 'true' || reuseMainChecks === 'true');
-
-  if (safeNoOp) {
-    return { ok: true, skipped: true, reason: 'docs-only or exact-tree Main check reuse' };
+  const docsOnlyNoOp = classifierResult === 'success' && docsOnly === 'true';
+  if (docsOnlyNoOp) {
+    return { ok: true, skipped: true, reason: 'docs-only change set' };
   }
 
+  const mainChecksReused = classifierResult === 'success' && reuseMainChecks === 'true';
+  const mainRequired = !mainChecksReused;
+  const apiStudioRequired = apiStudioValidationRequired !== 'false';
   const failedLanes = [];
-  if (mainValidationResult !== 'success') {
+  if (mainRequired && mainValidationResult !== 'success') {
     failedLanes.push(`Main validation: ${mainValidationResult || 'missing'}`);
   }
-  const apiStudioRequired = apiStudioValidationRequired !== 'false';
   if (apiStudioRequired && apiStudioValidationResult !== 'success') {
     failedLanes.push(`API Studio validation: ${apiStudioValidationResult || 'missing'}`);
   }
@@ -33,9 +33,10 @@ export function evaluateVerifyGate({
   return {
     ok: true,
     skipped: false,
-    reason: apiStudioRequired
-      ? 'Main and API Studio validation succeeded'
-      : 'Main validation succeeded; API Studio validation is not required for this change set',
+    reason: [
+      mainChecksReused ? 'Main checks reused for an exact-tree merge' : 'Main validation succeeded',
+      apiStudioRequired ? 'API Studio validation succeeded' : 'API Studio validation not required for this change set',
+    ].join('; '),
   };
 }
 
