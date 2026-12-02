@@ -35,6 +35,8 @@ const NON_DEPLOYABLE_FILES = new Set([
   'scripts/lib/site-file-classifier.test.mjs',
   'scripts/lib/deployment-polling.mjs',
   'scripts/lib/unit-converter-production-smoke.mjs',
+  'scripts/lib/crontab-generator-production-smoke.mjs',
+  'scripts/smoke-crontab-generator-production.mjs',
   'scripts/smoke-unit-converter-production.mjs',
   'scripts/unit-converter-production-smoke.node-check.mjs',
   'scripts/workflow-validation-ownership.check.mjs',

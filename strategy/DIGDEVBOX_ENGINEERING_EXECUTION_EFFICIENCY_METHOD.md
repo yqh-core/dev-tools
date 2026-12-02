@@ -444,3 +444,10 @@ Correction: keep the Preview trigger for `public/_headers`, the CSP browser spec
 Operational rule: do not rerun a stale fixed-alias Preview merely because its wait loop timed out. First establish whether the PR changed the build inputs that the alias is intended to represent. If not, correct trigger ownership; if yes, diagnose Pages deployment readiness separately from app correctness. Do not add long waits or repeated polling to hide a mismatched preview source.
 
 This is a targeted reduction of one demonstrated false-positive Preview dispatch, not a general claim that all workflow-only PRs should skip all integration checks. Keep the fast static workflow guard in CI/Verify and preserve exact-head required checks.
+
+
+## 2026-12-02 route-smoke files are control-plane inputs, not deployable assets
+
+- The Crontab Generator route source and locale/guide content remain deployable site inputs. The two new Production smoke files are not site assets: add them to `NON_DEPLOYABLE_FILES` so a smoke-script-only edit cannot accidentally trigger Cloudflare Pages deployment.
+- Add the same two paths to `PRODUCTION_SMOKE_CONTROL_FILES`. A smoke-contract-only edit should run the relevant Production route check against the current site without waiting for a new deployment; a source/locale change still waits for the exact Main deployment before the smoke.
+- Unit tests in `site-file-classifier.test.mjs` and `detect-post-deploy-release.test.mjs` enforce both sides of this boundary. This keeps release assurance while avoiding a false deploy from test harness changes.
