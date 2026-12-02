@@ -1,6 +1,24 @@
+## Product improvement decision — 2026-12-02
+
+### API Studio: next work is auth inheritance, not another homepage redesign
+The independent homepage and navy/mint workbench direction already exist. Keep that product identity. The next high-value job is one end-to-end Collection / Folder / Request auth inheritance workflow under #303, with a visible inherited source, **Edit parent**, **Override**, **Use inherited** and **No Auth** controls.
+
+The interface's first-use copy should be short and task-specific: “Set authentication once for a collection or folder. Requests inherit the nearest setting and can override it or choose No Auth.” Keep details about supported auth profiles and storage/credential boundaries in concise inline help. Browser localStorage is not encrypted at rest and is not a secret vault.
+
+Acceptance is not just an editor control: the same pure resolver must feed readiness, Send, Collection Runner, diagnostics and redaction; Postman v2.1 import/export and backup v4 must round-trip root/folder/request intent; v1-v3 archives and legacy saved requests must retain their old request-local semantics; unsupported declared auth must fail closed; passive editing/readiness/import/history must not call Relay or materialize credentials; only explicit Send/Run transmits. Cover nested precedence, explicit No Auth, migration, reparenting and 390×844 / 1440×900.
+
+Competitor translation stays disciplined: Postman's visible inheritance/Edit in Parent, Bruno's collection auth and value-preserving OpenAPI sync, JetBrains' separation of scratch requests and durable requests, and Hoppscotch's recovery/reliability. Do not claim hosted-vault, enterprise collaboration or full compatibility.
+
+### Shared ten-site quality bar, distinct art directions
+For each product, improve first-fold task clarity before decorative polish; make the primary tool action obvious; put field names, status, output and next action in a predictable visual hierarchy; provide useful empty/error/success/recovery states; use standard domain terminology; write the minimum instructions necessary to complete the task, with a short example and a deeper guide only when the task warrants it. Validate the actual desktop and mobile workflow, not screenshots alone.
+
+---
+
+---
+
 # DigDevBox product UX and content method
 
-**Version:** 1.25 · **Updated:** 2026-12-02  
+**Version:** 1.26 · **Updated:** 2026-12-02  
 **Applies to:** the ten DigDevBox product/site experiences, including the independent API Studio product.
 
 This is the shared working method for improving product quality, homepage presentation, tool layouts, settings, tutorials and editorial content. It is a method standard, **not a shared visual template**. Each product keeps its own audience, brand, typography, color language, density and interaction model.

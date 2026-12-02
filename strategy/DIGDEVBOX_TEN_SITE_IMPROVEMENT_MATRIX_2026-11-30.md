@@ -1,4 +1,21 @@
-# CURRENT TEN-PRODUCT EXECUTION MATRIX — 2026-12-02 (Main abd8a098c0; Crontab #398 next)
+# CURRENT TEN-PRODUCT MATRIX UPDATE — 2026-12-02 (Main 991d666; Crontab #407 shipped)
+
+**Portfolio count:** ten product experiences = nine core websites plus independent API Studio. This is the delivery scope, not a claim that all ten redesigns are complete.
+
+| Investment priority | Product | Current evidence | Next action |
+|---|---|---|---|
+| P0 product | API Studio | Independent production host live; Collection Run History passed 8/8 desktop/mobile. The 2026-12-02 Product Execution run completed source/competitor audit only. | After CI correction #408 is accepted, implement #303 Collection / Folder / Request auth inheritance as one full product slice. |
+| Active core | DigDevBox Main | Main `991d666`; Crontab Generator #407 merged and route accepted in production; Main crawl returned 260/260 HTTP 200. | Continue homepage discovery and task-led tools after the API Studio batch; feature only genuinely proven flagship tools in the main homepage. |
+| Guarded | DigImg, StreamPlay, IP Locator, Forge Notes, Fangdai, ImageForge/Draw, DigTTSReader, Geek Typing | Existing investment tiers and owner gates remain authoritative. | Resume each by current matrix: respect runner security gates, selective scope, editorial review, MAINTAIN ONLY, HOLD and FROZEN states. No reactivation by convenience. |
+
+## Portfolio-wide acceptance
+Each product needs its own competitor set, visual language, first-fold task promise, core tool task audit, precise terminology, concise tutorial, 390px mobile and desktop verification and production evidence. Share the methodology, not a universal design system. A promoted tool should show proven user value and a complete core workflow, not be selected from low-sample analytics.
+
+---
+
+---
+
+# HISTORICAL TEN-PRODUCT EXECUTION MATRIX — 2026-12-02 (Main abd8a098c0; Crontab #398 next)
 
 **Portfolio:** nine core sites plus independent API Studio = ten product experiences. This is portfolio scope, not a claim that all ten have been redesigned or are release-ready.
 

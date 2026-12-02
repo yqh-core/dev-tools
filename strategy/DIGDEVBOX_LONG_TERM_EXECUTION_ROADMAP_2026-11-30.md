@@ -1,4 +1,20 @@
-# CURRENT LONG-TERM EXECUTION ORDER — 2026-12-02 (Main abd8a098; Crontab PR #407 active)
+# CURRENT LONG-TERM EXECUTION ORDER — 2026-12-02 (Main 991d666; Crontab shipped)
+
+## Outcome-first order
+1. **Accept CI correction #408.** Normalize SiteOne artifact layout for one-site and multi-site matrices; keep the strict crawl checks. Crontab Generator #407 has shipped and its Production route is accepted.
+2. **API Studio P0 product focus: implement #303 auth inheritance.** One vertical slice: schema/legacy migration, pure resolver, visible inherited source and override controls, no-network readiness, explicit Send and Runner, Postman import/export, backup v4, safe redaction, fail-closed unsupported auth, responsive E2E and concise help.
+3. **Keep #400 deferred at the Cloudflare account boundary.** Retain the bounded poller until an authorized owner configures Pages Project updates, an actual event payload is captured, and immutable deployment ID/Main SHA are proven together. No assumed webhook/check_run contract.
+4. **Resume the ten-product programme by existing investment tiers.** Each product retains its own art direction and competitors. Prioritize homepage first-fold task clarity, core tool completion, precise professional copy, helpful guides, mobile flows, recovery states and production evidence. Preserve HOLD/FROZEN/MAINTAIN-ONLY and runner/account owner gates.
+5. **Keep low-sample GSC/GA4/AdSense monitor-only.** Maintain technical crawl as a release regression gate; do not turn sparse analytics into a recurring project.
+
+## Verified release and crawl evidence
+Main `991d66696ea635da7dea0f303ff4e9be4b7a35e2` contains merged PR #407. Exact PR CI/Verify/Preview, Main merge-SHA CI/Verify and Cloudflare Pages checks passed. Postdeploy #46907181566 accepted the Crontab production route. Main crawl artifact #15616544775 contains 260/260 HTTP 200 URLs with no 404, redirect, HTTP or crawler transport errors. The quality aggregator's only failure was a one-artifact path assumption, now corrected in PR #408 without relaxing checks.
+
+---
+
+---
+
+# HISTORICAL LONG-TERM EXECUTION ORDER — 2026-12-02 (Main abd8a098; Crontab PR #407 active)
 
 ## North-star
 
