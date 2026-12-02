@@ -580,4 +580,3 @@ for (const viewport of [
     await runProductionHistoryJourney(page, viewport.name, viewport.width, viewport.height, testInfo);
   });
 }
-
