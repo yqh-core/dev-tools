@@ -24,6 +24,8 @@ async function createFolder(page: Page, name: string) {
 
 async function createNestedFolder(page: Page, parentName: string, name: string) {
   const parent = page.locator(`[data-test-id="tree-row"][data-node-name="${parentName}"]`);
+  // Inline tree actions are revealed on hover, matching the visible product interaction.
+  await parent.hover();
   await parent.getByRole('button', { name: 'More actions' }).click();
   await page.getByText('Add folder', { exact: true }).click();
   await renamePendingNode(page, name);
@@ -31,6 +33,8 @@ async function createNestedFolder(page: Page, parentName: string, name: string) 
 
 async function createRequest(page: Page, folderName: string, name: string, url: string) {
   const folder = page.locator(`[data-test-id="tree-row"][data-node-name="${folderName}"]`);
+  // Add-request is also a hover-revealed row action in the actual workspace.
+  await folder.hover();
   await folder.getByTestId('add-request-into').click();
   await renamePendingNode(page, name);
 
