@@ -312,8 +312,8 @@ export const CLUSTER_KEYWORD_ENTRIES: KeywordMapEntry[] = [
     competition: 'low',
     article: 'devops-tools-guide',
     landed: true,
-    lockedTitle: 'Crontab Generator — Plain-English Cron',
-    note: '簇 6。⛔ 两个 intent 混杂（crontab generator 含命令+系统字段 vs 纯 5 字段表达式），页面需先做意图分流。',
+    lockedTitle: 'Crontab Generator — Unix Cron Schedule',
+    note: '簇 6。意图收敛为标准五字段 Unix cron 表达式生成与下一次运行预览；不执行系统命令、不安装或托管调度任务。Quartz/Spring 与 AWS EventBridge 保持独立方言。',
   },
   {
     path: '/yaml-prettify',
