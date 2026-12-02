@@ -147,6 +147,13 @@ test('Both classifier jobs run the ownership and aggregate-gate tests', () => {
   assert.ok(verify.includes(command));
 });
 
+test('Post-deploy detector allocates a runner only for successful Main push Verify or manual dispatch', () => {
+  const detectorJob = postDeploySmoke.match(/^  detect-site-changes:\\n([\\s\\S]*?)(?=^  production-smoke:)/m)?.[1] ?? '';
+  assert.ok(detectorJob, 'Production detector job must exist');
+  assert.match(detectorJob, /^    if: \\${\\{ github\\.event_name == 'workflow_dispatch' \\|\\| \\(github\\.event_name == 'workflow_run' && github\\.event\\.workflow_run\\.event == 'push' && github\\.event\\.workflow_run\\.head_branch == 'main' && github\\.event\\.workflow_run\\.conclusion == 'success'\\) \\}\\}$/m);
+  assert.match(postDeploySmoke, /^  production-smoke:\\n    needs: detect-site-changes/m);
+});
+
 test('Post-deploy SEO smoke description stays synchronized with the JSON Workspace feature copy', () => {
   const description = 'Format and validate JSON, search an interactive tree, copy JSONPath and node values, query with JSONPath, infer JSON Schema, and convert to YAML or CSV in your browser.';
   assert.ok(localesEn.includes(description), 'English JSON Workspace locale copy changed; review its smoke baseline');
