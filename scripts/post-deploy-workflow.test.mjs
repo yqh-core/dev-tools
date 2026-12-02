@@ -8,7 +8,7 @@ const productionJob = workflow.split('\n  production-smoke:\n')[1] ?? '';
 
 describe('post-deploy production checkout contract', () => {
   it('checks out the exact deployable SHA selected by the classifier, not the trigger commit', () => {
-    expect(productionJob).toMatch(/uses: actions\/checkout@v4[\s\S]*?ref: \$\{\{ needs\.detect-site-changes\.outputs\.deploy_sha \}\}/);
+    expect(productionJob).toMatch(/uses: actions\/checkout@v7.0.1[\s\S]*?ref: \$\{\{ needs\.detect-site-changes\.outputs\.deploy_sha \}\}/);
     expect(productionJob).not.toMatch(/workflow_run\.head_sha \|\| github\.sha/);
   });
 

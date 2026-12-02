@@ -7,7 +7,7 @@ name: ci
 #
 # 相对上游的改动：
 # - Node 20 → .nvmrc（22.16.0，与 Cloudflare Pages v3 构建镜像默认值一致）
-# - corepack enable → pnpm/action-setup@v4 钉死 9.11.0（与 package.json 的
+# - corepack enable → pnpm/action-setup@v6.1.0 钉死 9.11.0（与 package.json 的
 #   packageManager 字段一致）。corepack enable 会临时去网络取包，属多余的不确定性。
 on:
   push:
@@ -32,7 +32,7 @@ jobs:
       docs_only: ${{ steps.classify.outputs.docs_only }}
       reuse_main_checks: ${{ steps.reuse.outputs.reuse_main_checks }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
       - name: Test the docs-only classifier
         run: node --test scripts/classify-docs-only.check.mjs
       - name: Classify changed paths (fail closed)
@@ -46,7 +46,7 @@ jobs:
       - name: Test safe Main merge-check reuse and crawl scoping
         run: node --test scripts/detect-main-merge-reuse.node-check.mjs scripts/seo-crawl-gate-selection.node-check.mjs
       - name: Test CI and Verify validation ownership
-        run: node --test scripts/workflow-validation-ownership.check.mjs scripts/verify-gate-aggregation.node-check.mjs scripts/unit-converter-production-smoke.node-check.mjs
+        run: node --test scripts/workflow-validation-ownership.check.mjs scripts/verify-gate-aggregation.node-check.mjs scripts/unit-converter-production-smoke.node-check.mjs scripts/workflow-action-runtime.node-check.mjs
       - name: Reuse only successful checks for a tree-identical merged PR
         id: reuse
         env:
@@ -65,13 +65,13 @@ jobs:
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6.1.0
         with:
           version: 9.11.0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.1.0
         with:
           node-version-file: .nvmrc
           cache: pnpm

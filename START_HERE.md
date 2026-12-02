@@ -1,3 +1,40 @@
+# CURRENT CONTINUATION — 2026-12-02 (API Studio history shipped; Actions migration in final correction)
+
+**Repository:** `yqh-core/dev-tools` · **Main baseline:** `c5f98b149433c27820e3f8521e044a74a39ea86c` · **Active PR:** [#406 — Node 24 Actions migration](https://github.com/yqh-core/dev-tools/pull/406)
+
+## Verified product state
+
+- PR #403 (API Studio local Collection Run History) merged as PR #403; PR #405 added the missing live custom-host desktop/mobile acceptance for the history lifecycle and merged at Main `c5f98b1`.
+- Main CI #46881607382 and Verify #46881606818 passed for `c5f98b1`; API Studio Production smoke #46881675429, Post-deploy SEO smoke #46881675326 and SEO production crawl #46881674994 completed successfully for that Main SHA.
+- API Studio history acceptance is now shipped/production-checked; do not reopen it absent a reproduced defect.
+
+## Active engineering maintenance
+
+- PR #406 updates 59 Action references across the nine audited workflow files to Node 24-compatible action releases; application Node remains `.nvmrc` 22.16.0 and pnpm remains 9.11.0.
+- Exact-head CI #46883089987 and Verify #46883090217 passed on original head `7b2b7ca`.
+- CSP Preview #46883089976 failed after 36 × 10-second waits: fixed alias `csp-observe.coderkit.pages.dev` returned an older app build marker. Logs show the PR changed workflow orchestration, while the CSP workflow self-triggered on its own YAML path. This is a trigger-scope defect, not a product/CSP regression.
+- Current correction removes the workflow's own YAML from the Preview path filter and adds a static Node contract test. Keep real CSP browser/security acceptance when its actual page/header/build inputs change. Revalidate one final frozen PR head; no busy polling or whole-workflow reruns.
+
+## Efficiency policy
+
+- One coherent implementation + tests + user copy + guide + durable method batch → one frozen PR head → one exact CI/Verify/required Preview set.
+- Run fast local checks during development; reserve hosted browser/build/Preview work for the frozen candidate.
+- Diagnose one failed job from its own log and one relevant trace. Rerun only a transient failed job on the same unchanged SHA; never reuse checks from an older head.
+- Keep independent Main/API Studio lanes, stable required check identities, fail-closed aggregation, privacy/security/accessibility tests and Production acceptance.
+- Measure queue wait, runner compute, artifact transfer and Cloudflare readiness separately. The 12/02 serial/parallel sample showed 847 vs 686 runner-seconds and ~725s vs ~396s critical path, with ~0s observed queue wait in both single samples; this supports batching/trigger-scope improvements, not a claim of systemic runner saturation.
+
+## Next product slice
+
+After PR #406 is terminal and merged, proceed with Issue #398 — Crontab Generator. Deliver one complete task-led vertical slice: standard five-field Unix grammar by default, explicit dialect boundary, correct examples, next-five execution preview with IANA timezone/DST handling, precise EN/ZH copy, presets, accessible responsive UI, deterministic unit tests, desktop/mobile E2E and a truthful Production route contract. Do not claim the browser preview executes or guarantees a server schedule.
+
+## Safety boundaries
+
+- Issue #400 remains phase-0 only: prove the actual Cloudflare App 85455 / `Cloudflare Pages: coderkit` `check_run.completed` event with payload `head_sha` using a no-side-effect probe. Retain the current safe poller until delivery is proven; do not change production orchestration from assumption.
+- Do not change Cloudflare settings, DNS, secrets, Workers/Pages bindings, billing, WAF or production Relay configuration in this work.
+- Ten-product visual systems remain distinct; share research, UX, copy, accessibility and release methods rather than imposing one common skin.
+
+---
+
 # CURRENT CONTINUATION — 2026-12-02 (API Studio Collection Run History UX correction)
 
 **Main baseline:** `79715b7137d0db94542c02b79fc22424602ce4`  

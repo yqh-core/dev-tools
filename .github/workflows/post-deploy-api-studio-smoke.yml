@@ -20,7 +20,7 @@ jobs:
       wait_for_deploy: ${{ steps.detect.outputs.wait_for_deploy }}
     steps:
       - name: Check out the exact Verify commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
@@ -39,7 +39,7 @@ jobs:
       BASE_URL: https://apistudio.digdevbox.com
       NO_WEB_SERVER: 'true'
     steps:
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.1.0
         with:
           node-version: '22'
 
@@ -134,15 +134,15 @@ jobs:
           }
           NODE
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs.detect-api-studio-change.outputs.deploy_sha }}
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6.1.0
         with:
           version: 9.11.0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.1.0
         with:
           node-version: '22'
           cache: pnpm
@@ -158,7 +158,7 @@ jobs:
 
       - name: Upload API Studio production screenshots and traces
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.0
         with:
           name: api-studio-production-smoke-${{ github.run_id }}
           path: |

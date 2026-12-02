@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.1.0
         with:
           node-version: '22'
       - name: Install Playwright Chromium
@@ -234,7 +234,7 @@ jobs:
           NODE
       - name: Upload mobile preview screenshots and metrics
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.0
         with:
           name: mobile-nav-preview-chromium-audit
           path: mobile-nav-audit/

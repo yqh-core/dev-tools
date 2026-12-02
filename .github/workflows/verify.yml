@@ -30,7 +30,7 @@ jobs:
       docs_only: ${{ steps.classify.outputs.docs_only }}
       reuse_main_checks: ${{ steps.reuse.outputs.reuse_main_checks }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
       - name: Test the docs-only classifier
         run: node --test scripts/classify-docs-only.check.mjs
       - name: Classify changed paths (fail closed)
@@ -44,7 +44,7 @@ jobs:
       - name: Test safe Main merge-check reuse and crawl scoping
         run: node --test scripts/detect-main-merge-reuse.node-check.mjs scripts/seo-crawl-gate-selection.node-check.mjs
       - name: Test CI and Verify validation ownership
-        run: node --test scripts/workflow-validation-ownership.check.mjs scripts/verify-gate-aggregation.node-check.mjs scripts/unit-converter-production-smoke.node-check.mjs
+        run: node --test scripts/workflow-validation-ownership.check.mjs scripts/verify-gate-aggregation.node-check.mjs scripts/unit-converter-production-smoke.node-check.mjs scripts/workflow-action-runtime.node-check.mjs
       - name: Reuse only successful checks for a tree-identical merged PR
         id: reuse
         env:
@@ -63,13 +63,13 @@ jobs:
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6.1.0
         with:
           version: 9.11.0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.1.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
@@ -132,7 +132,7 @@ jobs:
 
       - name: Upload consent and privacy settings responsive screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.0
         with:
           name: privacy-consent-responsive-${{ github.sha }}
           path: test-results/**/privacy-consent-*.png
@@ -141,7 +141,7 @@ jobs:
 
       - name: Upload HTTP Status Codes Playwright traces and responsive screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.0
         with:
           name: http-status-codes-diagnostics-${{ github.sha }}
           path: |
@@ -151,7 +151,7 @@ jobs:
           retention-days: 3
       - name: Upload HTTP Status Checker responsive screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.0
         with:
           name: http-tools-responsive-${{ github.sha }}
           path: test-results/http-status-checker/
@@ -160,7 +160,7 @@ jobs:
 
       - name: Upload API Studio retry-state screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.0
         with:
           name: api-studio-retry-state-${{ github.sha }}
           path: |
@@ -175,7 +175,7 @@ jobs:
 
       - name: Upload tool-category disclosure screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.0
         with:
           name: tool-category-disclosures-${{ github.sha }}
           path: test-results/**/tool-category-*.png
@@ -184,7 +184,7 @@ jobs:
 
       - name: Upload homepage visual baseline artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.0
         with:
           name: homepage-first-fold-${{ github.sha }}
           path: artifacts/homepage-visual/
@@ -193,7 +193,7 @@ jobs:
 
       - name: Upload JSON Workspace responsive screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.0
         with:
           name: json-workspace-responsive-${{ github.sha }}
           path: test-results/**/json-workspace-*.png
@@ -202,7 +202,7 @@ jobs:
 
       - name: Upload Percentage Calculator responsive screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.0
         with:
           name: percentage-calculator-responsive-${{ github.sha }}
           path: test-results/**/percentage-calculator-*.png
@@ -211,7 +211,7 @@ jobs:
 
       - name: Upload ETA Calculator responsive screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.0
         with:
           name: eta-calculator-responsive-${{ github.sha }}
           path: test-results/**/eta-calculator-*.png
@@ -220,7 +220,7 @@ jobs:
 
       - name: Upload JWT Parser responsive screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.0
         with:
           name: jwt-parser-responsive-${{ github.sha }}
           path: test-results/**/jwt-parser-*.png
@@ -230,7 +230,7 @@ jobs:
 
       - name: Upload Unit Converter responsive screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.0
         with:
           name: unit-converter-responsive-${{ github.sha }}
           path: test-results/**/unit-converter-*.png
@@ -259,7 +259,7 @@ jobs:
 
       - name: 上传产物（便于人工核对）
         continue-on-error: true
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.0
         with:
           name: dist
           path: dist
@@ -273,13 +273,13 @@ jobs:
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6.1.0
         with:
           version: 9.11.0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.1.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
@@ -317,7 +317,7 @@ jobs:
       - name: 上传 API Studio 独立站构建产物
         if: always()
         continue-on-error: true
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.0
         with:
           name: api-studio-product-dist
           path: dist-api-studio
@@ -326,7 +326,7 @@ jobs:
       - name: 上传 API Studio 首页和移动工作台视觉验收截图
         if: always()
         continue-on-error: true
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.0
         with:
           name: api-studio-product-visual
           path: test-results/api-studio-product/
@@ -338,7 +338,7 @@ jobs:
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
 
       - name: Aggregate required Main and API Studio validation lanes
         env:
