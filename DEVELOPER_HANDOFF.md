@@ -1,16 +1,14 @@
-# CURRENT DEVELOPER HANDOFF — 2026-12-03 (Main c731751; API Studio auth inheritance E2E correction)
+# CURRENT DEVELOPER HANDOFF — 2026-12-03 (Main c731751; API Studio E2E correction)
 
-Main is `c731751e6c8f67d5537441acdd2fd6a5f338dd1d`; exact Main CI #46969881125 / Verify #46969881234 and Main Production checks #46970033950, #46970034001 and #46970034014 passed. PR #409 is based on Main and GitHub currently reports it mergeable (0 commits behind).
+Current Main `c731751e6c8f67d5537441acdd2fd6a5f338dd1d` passed exact Main CI/Verify and relevant production smoke/crawl checks. PR #409 is based on current Main (0 behind, mergeable=true).
 
-Predecessor `587ca3fd0fa970882fb44de90e7f895ca14c543f` had successful CoderKit and API Studio Pages previews, but CI #47009664587 failed Lint (2 `antfu/if-newline` / `curly` errors in Basic Auth redaction export) and Verify #47009664560 failed both API Studio and Main validation.
+Candidate `587ca3f` produced terminal evidence: both Pages previews green; CI failed on two Basic Auth redaction Lint errors; Verify main lane 198/199 and API Studio lane 41/42. The two browser failures were stale test contracts: a new request now inherits auth by default so the legacy editor test must click `Override for this request` before opening auth type; the Main test used `toBeDisabled()` on a Naive UI wrapper div, so it must check that the disabled selector does not open any visible options and retain the native password input disabled check.
 
-API Studio browser: 41 passed / 1 failed. The old editor test tried to open the Authorization select before explicitly switching a new request out of the default `inherit` mode. The screenshot proved the product rendered the correct inherited No Auth source and explicit Override control. The test now follows that user path and keeps the zero-Relay-before-Send assertion.
+Candidate `a2f2c44790f988b57b41a561183f1c3e04356b70` fixed those roots and the two Lint rules. One duplicate click in the revised Bearer-selection test was introduced by the edit itself and removed in the immediate follow-up candidate. Validate only the latest live PR SHA; do not merge based on older previews/tests.
 
-Main browser: 198 passed / 1 failed. Its assertion called Playwright `toBeDisabled()` on Naive UI's wrapper `div`, which reports as enabled because the wrapper is not a native control. The test now verifies the actual behavior (clicking the inherited selector yields no visible options) and retains native disabled-input verification. Do not change product inheritance semantics just to satisfy an unsuitable matcher.
+Require exact-head CI and Verify terminal-success, both Pages previews and independent-host API Studio Production acceptance. No merge/Production acceptance yet. Preserve explicit Send/Run-only networking, no inherited credential persistence, unsupported-auth fail-closed and truthful localStorage disclosure.
 
-The next candidate is one consolidated tree/commit on the same parent, covering the Basic Auth Lint fix, both aligned E2E tests and handoff/method records. It has not yet been pushed. After pushing, require fresh exact-head CI, Verify, both Pages Previews and the independent-host Production smoke. Keep the PR open until terminal-success; no merge/Production acceptance yet.
-
-After #409: complete #393 route-specific Production acceptance without reimplementing PR #395, then Main homepage first-fold/five-group refinements and complete tool vertical slices, then Forge Notes editorial/editor UX, selective StreamPlay/IP Locator, and DigImg only after its Windows Runner owner security gate.
+After #409, close #393 route Production acceptance (do not reimplement PR #395), then continue Main homepage five-group first-fold and selected tools, Forge Notes editorial/editor UX, selective StreamPlay/IP Locator and owner-gated DigImg. Preserve all investment tiers.
 ---
 
 ---

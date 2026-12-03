@@ -608,7 +608,6 @@ test('Authorization editor keeps credentials local until Send and preserves manu
   expect(relayCalls).toBe(0);
   await authMode.click();
   await page.locator('.n-base-select-option').filter({ hasText: 'Bearer Token' }).click();
-  await page.locator('.n-base-select-option').filter({ hasText: 'Bearer Token' }).click();
   const bearerInput = page.getByTestId('auth-bearer-token');
   await expect(bearerInput).toHaveAttribute('type', 'password');
   await bearerInput.fill('sensitive-bearer-token');

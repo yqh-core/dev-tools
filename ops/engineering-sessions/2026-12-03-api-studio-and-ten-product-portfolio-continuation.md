@@ -169,3 +169,8 @@ The exact run `47009664560` reached terminal `failure` after its aggregate job; 
 - Verify aggregate `build` job #143927998626 completed failure because both required validation lanes failed. All tests did run; no workflow/runner initialization fault or queue delay is indicated.
 
 Consolidated source/test correction: braces around the Basic Auth redaction/export return (Lint), update the API Studio product E2E to explicitly override before auth profile editing, and replace the Naive UI wrapper matcher in Main E2E with a disabled-menu behavior assertion. No product security behavior, default inheritance, assertions, timeouts or workflow gates are weakened.
+
+
+## 11. 2026-12-03 final diff review — remove duplicate option click
+
+A source diff review of candidate `a2f2c44790f988b57b41a561183f1c3e04356b70` found that the replacement had retained the original Bearer option click after adding one in the new explicit-Override block, resulting in two identical clicks. This is a test-edit defect caught before claiming validation. The immediate follow-up removes the duplicate while preserving the sequence: assert inherited No Auth → click explicit Override → choose Bearer once → test local credentials/response redaction/manual header → later test API Key query. The latest PR head is the sole source for fresh checks.

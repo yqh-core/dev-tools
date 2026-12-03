@@ -1,28 +1,21 @@
-## CURRENT CONTINUATION — 2026-12-03 (Main c731751; API Studio auth inheritance E2E correction)
+## CURRENT CONTINUATION — 2026-12-03 (Main c731751; API Studio PR #409 E2E correction consolidated)
 
 ### Verified Main baseline
-- Current Main: `c731751e6c8f67d5537441acdd2fd6a5f338dd1d`. Main CI #46969881125, Verify #46969881234, API Studio production smoke #46970033950, post-deploy SEO smoke #46970034001 and crawl/quality #46970034014 succeeded.
-- PR #409 is aligned to current Main: ahead 1 / behind 0, merge base equals Main, GitHub mergeable=true.
+- Current Main: `c731751e6c8f67d5537441acdd2fd6a5f338dd1d`; exact CI #46969881125 / Verify #46969881234 and Production API Studio smoke #46970033950, SEO smoke #46970034001 and crawl #46970034014 passed.
+- PR #409 is aligned to Main with 0 commits behind and GitHub mergeable=true.
 
-### Active WIP — API Studio auth inheritance (#303 / PR #409)
-- PR: https://github.com/yqh-core/dev-tools/pull/409 · branch `feat/api-studio-auth-inheritance`; current candidate head must be read live.
-- Complete feature slice: Collection → nearest Folder → Request inheritance; explicit override/No Auth; visible source/Edit parent; Postman v2.1 import/export; backup v4 with v1–v3 restore; shared resolver across readiness/Send/Runner; fail-closed unsupported auth; credential redaction; reparent confirmation; guide and desktop/mobile E2E.
-- Exact tested predecessor `587ca3fd0fa970882fb44de90e7f895ca14c543f`: both Pages previews SUCCESS (CoderKit #143924335378, API Studio #143923891374). CI #47009664587 FAILED at Lint with exactly two errors at `collection.ts:154` (`antfu/if-newline`, `curly`) in multi-line Basic Auth redaction return. Corrective code adds braces only; no gate changed.
-- Verify #47009664560 completed FAILED. API Studio E2E: 41 passed / 1 failed; existing `site.e2e.spec.ts` edited the auth selector while a new request remained in inherited mode. Trace screenshot showed intended No Auth inheritance with disabled selector and explicit Override action. Corrective test now asserts inheritance and clicks Override before changing to Bearer; it keeps Relay count at zero until explicit Send.
-- Main E2E: 198 passed / 1 failed; its test used Playwright `toBeDisabled()` on the Naive UI wrapper `<div data-test-id=auth-mode>`, which does not expose the native disabled contract to that matcher. Corrective test verifies actual behavior instead: clicking the inherited selector exposes zero visible options, while the password input remains natively disabled. This preserves the user-facing requirement without changing product behavior.
-- Verify's aggregate job completed after both failures and failed closed, as required. No older SHA is treated as accepted; no tests, retries, privacy/security boundaries or workflow requirements are removed.
-- Require a fresh exact-head CI + Verify + both Pages previews, then independent-host Production journey on https://apistudio.digdevbox.com. No merge or Production acceptance yet.
-- Safety: passive navigation/edit/readiness/history = zero Relay; only explicit Send/Run builds the request; inherited credentials are never copied into child requests/history/reports; unsupported declared auth blocks parent fallback; localStorage is not encrypted at rest.
+### Active API Studio WIP
+- PR #409: https://github.com/yqh-core/dev-tools/pull/409. Feature slice remains Collection → nearest Folder → Request inheritance, explicit Override/No Auth, visible source/Edit parent, Postman v2.1, backup v4/v1-v3 restore, one auth resolver for readiness/Send/Runner, unsupported-auth fail-closed, safe redaction and responsive guidance.
+- Predecessor `587ca3f` exact validation: Pages previews both SUCCESS; CI failed only on two Basic Auth export Lint rules; Verify Main E2E 198/199 and API Studio E2E 41/42. Detailed root causes and the corrective test contract are recorded in the dated session log.
+- Current candidate `a2f2c44790f988b57b41a561183f1c3e04356b70` contains the lint block fix, explicit Override path in the legacy editor E2E, and correct disabled-menu behavior assertion in the Main API Studio E2E. A duplicate Bearer-option click introduced during the test rewrite was removed in the next single-file correction candidate; do not attribute any old checks to that correction SHA.
+- Next exact-head release gate: CI lint/unit/type; Verify main + independent API Studio browser suites and aggregate; both CoderKit/API Studio Pages previews; then independent API Studio Production smoke. No merge/Production acceptance until terminal success.
+- Safety remains passive edit/readiness/history = no Relay, explicit Send/Run only, no inherited credentials saved into children/history/reports, unsupported auth fails closed, and localStorage is not encrypted at rest.
 
-### Scheduled-task reconciliation
-- API Studio Product Execution `b3cf82b1-fd64-832d-a0ef-cc0588e98cc3`: completed source/competitor audit only. Weekday UX QA `093bb19b-b5d8-8332-b2f7-e6c5401c8459`: predecessor failure review only, not a ten-site sweep. Older `60f06897-6cdc-832c-b16b-448ad7e1673f` remains Dec 1 Unit Converter-only QA. Both task settings unchanged.
+### Portfolio and governance
+1. API Studio #409; 2. HTTP Status Checker Production acceptance #393; 3. Main first-fold/five groups and complete selected-tool vertical slices; 4. Forge Notes editorial/editor UX; 5. selective StreamPlay/IP Locator; 6. DigImg only after Windows Runner owner audit A–D.
+- Retain all HOLD/FROZEN/MAINTAIN-ONLY tiers and each product's distinct brand visual direction. Low-sample growth analytics remains monitor-only.
 
-### Portfolio execution order
-1. Finish API Studio #409 and independent Production acceptance.
-2. Verify HTTP Status Checker redirect trace #393 on Production; do not rebuild PR #395.
-3. Refine Main homepage first-fold and five task groups; then promote only complete, useful tools with precise instructions/tutorials and Production acceptance.
-4. Forge Notes editorial accuracy/editor UX; selective StreamPlay/IP Locator; DigImg only after Windows Runner owner security audit A–D.
-5. Preserve nine core sites + independent API Studio as ten distinct brands. Keep Fangdai MAINTAIN-ONLY, ImageForge/Draw and DigTTSReader HOLD, Geek Typing FROZEN; do not impose a shared visual skin.
+---
 ---
 
 ---

@@ -1,3 +1,8 @@
+## 2026-12-03 follow-up: remove a duplicate test action before validation
+
+The `a2f2c44` candidate updated the API Studio auth E2E to explicitly enter Override, but inspection of the exact diff found that the Bearer option click was duplicated. This is an edit defect, not a product defect. Remove the duplicate so the test performs one selection, then runs the unchanged secret masking/manual-header/no-relay assertions. Future source diffs must be reviewed for duplicated action lines in the same tree before the branch ref is advanced.
+
+---
 ## 2026-12-03: final API Studio E2E precondition and component-matcher correction
 
 Candidate `587ca3f` validation evidence: CI failed only on two Basic Auth export lint rules; Verify reported API Studio 41/42 and Main 198/199.
