@@ -1,7 +1,7 @@
 # API Studio — Postman Environment JSON interoperability plan
 
 **Date:** 2026-12-03  
-**Status:** next implementation candidate; design and source audit complete, code not started  
+**Status:** implementation candidate prepared on `feat/api-studio-finalize-postman-environment-v5`; exact-head automation and Production acceptance pending  
 **Owner product:** API Studio at https://apistudio.digdevbox.com  
 **Tracking:** dev-tools issue #303
 
@@ -9,7 +9,7 @@
 
 API Studio has shipped Collection / Folder / Request auth inheritance (#409), response assertion filters and local re-evaluation (#412), Collection Run History (#403/#405), and the response inspector (#385). Do not rebuild those features.
 
-A source-level audit found that environments are browser-local and support Environment → Collection → Global variable precedence. The app already offers a custom “Export variables” JSON action, but it serializes a flattened effective-variable view rather than a Postman environment file. Workspace tools offer Collection import/export and app backup, but there is no explicit .postman_environment.json import/export workflow.
+A source-level audit found that environments were browser-local strings with Environment → Collection → Global precedence. The custom “Export resolved variables” remains a separate flattened format. This closeout candidate adds per-scope variable metadata, Postman Environment JSON import/export and backup v5 without pretending that Collection `variable[]` is collection-isolated.
 
 Postman documents collection and environment/global import/export as separate data operations:
 - Exporting data: https://learning.postman.com/latest-v-12/docs/getting-started/importing-and-exporting/exporting-data
@@ -160,3 +160,17 @@ Security:
 > Environments are stored in this browser. Browser storage is not encrypted at rest.
 
 Use concise labels: **Import environment**, **Preview changes**, **Create new**, **Merge**, **Replace**, **Export Postman environment**, **Export with secret values**. Avoid “sync” because this is a local file operation.
+
+
+## 11. Closeout candidate implementation notes — 2026-12-03
+
+The candidate changes the environment contract as follows:
+- Old environment records migrate with every existing value enabled and `default`; the legacy name-wide secret marker remains effective and is materialized into every matching scope/environment before a new scoped type edit.
+- `enabled=false` returns an empty string while retaining the variable's precedence slot. A disabled Environment value therefore cannot reveal a broader Collection or Global fallback.
+- Import rejects duplicate keys, invalid shapes, unsupported variable types and invalid enabled flags before any write. Unknown extra metadata appears in a warning list without exposing values.
+- Import preview is read-only and offers create, merge and replace. Merge defaults to keeping existing keys and allows a per-key explicit incoming choice. Replace requires a destructive browser confirmation.
+- Safe Postman export blanks only the scoped Secret values, retains `type: secret`, and preserves enabled/type state. Exporting literal secrets is a separate confirmed action.
+- Backup v5 strictly validates scoped metadata and still reads v1-v4. Older data keeps its established values, scope precedence and legacy secret behavior.
+- UI E2E verifies the full import-preview-conflict-export flow on desktop and mobile, reload persistence, safe/full export and zero Relay calls. Unit tests cover migration, disabled-shadowing, duplicates, unsupported fields, conflict modes, safe export and v5/legacy backup compatibility.
+
+Release rule remains unchanged: this is not accepted until exact-head CI, Verify, both Pages Preview lanes and the independent Production-host acceptance pass for the same merged revision.

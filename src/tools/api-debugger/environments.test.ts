@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { activeVars, addEnv, deleteEnv, emptyStore, envNames, exportableVars, isSecret, migrateEnv, removeEnvVar, removeScopeVar, renameEnv, scopeOf, scopeVars, setEnvVar, setScopeVar, setSecret } from './environments';
+import { activeVars, addEnv, deleteEnv, emptyStore, envNames, exportableVars, getVariableMetadata, isSecret, isVariableEnabled, isVariableSecret, migrateEnv, removeEnvVar, removeScopeVar, renameEnv, scopeOf, scopeVars, setEnvVar, setScopeVar, setSecret, setVariableMetadata } from './environments';
 
 describe('migrateEnv (backward-compat, idempotent)', () => {
   it('flat legacy record → Default env, variables preserved', () => {
@@ -193,5 +193,89 @@ describe('API-005 migration preserves layers (backward-compat)', () => {
     expect(s.global).toEqual({ ok: '1' });
     expect(s.collection).toBeUndefined();
     expect(s.secrets).toEqual(['a']);
+  });
+});
+
+describe('Postman-compatible environment metadata', () => {
+  it('migrates old string-only stores as enabled default variables without changing their values', () => {
+    const migrated = migrateEnv({
+      active: 'Development',
+      envs: { Development: { baseUrl: 'https://dev.example.test', token: 'legacy-token' } },
+      global: { region: 'global-region' },
+      secrets: ['token'],
+    });
+    expect(activeVars(migrated)).toEqual({
+      baseUrl: 'https://dev.example.test',
+      token: 'legacy-token',
+      region: 'global-region',
+    });
+    expect(getVariableMetadata(migrated, 'environment', 'baseUrl')).toEqual({ enabled: true, type: 'default' });
+    expect(getVariableMetadata(migrated, 'environment', 'token')).toEqual({ enabled: true, type: 'secret' });
+    expect(migrateEnv(migrated)).toEqual(migrated);
+  });
+
+  it('keeps a disabled narrow-scope variable unavailable instead of falling back to a broader value', () => {
+    let store = emptyStore();
+    store = setScopeVar(store, 'global', 'baseUrl', 'https://global.example.test');
+    store = setScopeVar(store, 'environment', 'baseUrl', 'https://dev.example.test');
+    store = setVariableMetadata(store, 'environment', 'baseUrl', { enabled: false, type: 'default' });
+    expect(activeVars(store).baseUrl).toBe('');
+    expect(isVariableEnabled(store, 'environment', 'baseUrl')).toBe(false);
+    expect(isVariableEnabled(store, 'global', 'baseUrl')).toBe(true);
+  });
+
+  it('preserves the secret type per environment and exposes it to broad redaction checks', () => {
+    let store = emptyStore();
+    store = setScopeVar(store, 'environment', 'token', 'development-secret');
+    store = setVariableMetadata(store, 'environment', 'token', { enabled: true, type: 'secret' });
+    store = store.active === 'Default'
+      ? { ...store, envs: { Default: store.envs.Default, Production: { token: 'production-secret' } } }
+      : store;
+    store = setVariableMetadata(store, 'environment', 'token', { enabled: true, type: 'secret' }, 'Production');
+    expect(isVariableSecret(store, 'environment', 'token', 'Default')).toBe(true);
+    expect(isVariableSecret(store, 'environment', 'token', 'Production')).toBe(true);
+    expect(activeVars(store).token).toBe('development-secret');
+  });
+
+  it('moves and removes environment metadata with the environment name', () => {
+    let store = emptyStore();
+    store = setScopeVar(store, 'environment', 'token', 'secret-value');
+    store = setVariableMetadata(store, 'environment', 'token', { enabled: false, type: 'secret' });
+    store = { ...store, envs: { ...store.envs, Production: { token: 'production-value' } } };
+    store = setVariableMetadata(store, 'environment', 'token', { enabled: true, type: 'any' }, 'Production');
+    const renamed = renameEnv(store, 'Production', 'Staging');
+    expect(getVariableMetadata(renamed, 'environment', 'token', 'Staging')).toEqual({ enabled: true, type: 'any' });
+    const deleted = deleteEnv(renamed, 'Staging');
+    expect(deleted.variableMetadata?.envs?.Staging).toBeUndefined();
+  });
+  it('materializes a legacy name-wide secret marker across every environment before a per-scope override', () => {
+    let store = migrateEnv({
+      active: 'Development',
+      envs: {
+        Development: { token: 'dev-secret' },
+        Production: { token: 'prod-secret' },
+      },
+      secrets: ['token'],
+    });
+    store = setVariableMetadata(store, 'environment', 'token', { enabled: true, type: 'default' }, 'Development');
+    expect(isVariableSecret(store, 'environment', 'token', 'Development')).toBe(false);
+    expect(isVariableSecret(store, 'environment', 'token', 'Production')).toBe(true);
+    expect(store.secrets).toBeUndefined();
+  });
+
+  it('keeps the legacy setSecret helper broad while the new metadata setter remains scope-specific', () => {
+    let store = migrateEnv({
+      active: 'Development',
+      envs: { Development: { token: 'dev-token' }, Production: { token: 'prod-token' } },
+      global: { token: 'global-token' },
+    });
+    store = setSecret(store, 'token', true);
+    expect(isVariableSecret(store, 'environment', 'token', 'Development')).toBe(true);
+    expect(isVariableSecret(store, 'environment', 'token', 'Production')).toBe(true);
+    expect(isVariableSecret(store, 'global', 'token')).toBe(true);
+    store = setVariableMetadata(store, 'environment', 'token', { enabled: true, type: 'default' }, 'Development');
+    expect(isVariableSecret(store, 'environment', 'token', 'Development')).toBe(false);
+    expect(isVariableSecret(store, 'environment', 'token', 'Production')).toBe(true);
+    expect(isVariableSecret(store, 'global', 'token')).toBe(true);
   });
 });
