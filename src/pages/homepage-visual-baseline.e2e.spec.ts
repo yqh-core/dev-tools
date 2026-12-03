@@ -6,8 +6,12 @@ const CONSENT_KEY = 'digdevbox.analytics-consent.v1';
 
 test('renders the task-first hero headline in both supported locales', async ({ browser }, testInfo) => {
   const cases = [
+    { name: 'english-narrow-320', locale: 'en-US', htmlLang: 'en', title: 'Tools for real developer tasks.', width: 320, height: 740 },
+    { name: 'english-mobile-360', locale: 'en-US', htmlLang: 'en', title: 'Tools for real developer tasks.', width: 360, height: 800 },
     { name: 'english-mobile', locale: 'en-US', htmlLang: 'en', title: 'Tools for real developer tasks.', width: 390, height: 844 },
     { name: 'english-desktop', locale: 'en-US', htmlLang: 'en', title: 'Tools for real developer tasks.', width: 1440, height: 900 },
+    { name: 'chinese-narrow-320', locale: 'zh-CN', htmlLang: 'zh-CN', title: '面向真实开发任务的工具。', width: 320, height: 740 },
+    { name: 'chinese-mobile-360', locale: 'zh-CN', htmlLang: 'zh-CN', title: '面向真实开发任务的工具。', width: 360, height: 800 },
     { name: 'chinese-mobile', locale: 'zh-CN', htmlLang: 'zh-CN', title: '面向真实开发任务的工具。', width: 390, height: 844 },
     { name: 'chinese-desktop', locale: 'zh-CN', htmlLang: 'zh-CN', title: '面向真实开发任务的工具。', width: 1440, height: 900 },
   ] as const;
@@ -59,6 +63,8 @@ test('restores a saved locale when the browser language prefers the other locale
     },
   ] as const;
   const viewports = [
+    { name: 'mobile-320x740', width: 320, height: 740 },
+    { name: 'mobile-360x800', width: 360, height: 800 },
     { name: 'mobile-390x844', width: 390, height: 844 },
     { name: 'desktop-1440x900', width: 1440, height: 900 },
   ] as const;
@@ -120,6 +126,8 @@ test('restores a saved locale when the browser language prefers the other locale
 
 test('captures a non-blocking homepage first fold at mobile and desktop viewports', async ({ page }, testInfo) => {
   const cases = [
+    { name: 'mobile-320x740', width: 320, height: 740 },
+    { name: 'mobile-360x800', width: 360, height: 800 },
     { name: 'mobile-390x844', width: 390, height: 844 },
     { name: 'desktop-1440x900', width: 1440, height: 900 },
   ] as const;
@@ -193,9 +201,37 @@ test('captures a non-blocking homepage first fold at mobile and desktop viewport
       const previewRect = elements.preview;
       const firstCardRect = elements.firstFeaturedCard;
 
+      const toolbar = document.querySelector('.privacy-settings-toolbar')?.parentElement;
+      const privacyButton = document.querySelector('.privacy-settings-toolbar');
+      const searchButton = toolbar
+        ? [...toolbar.querySelectorAll('button')].find(button => /search/i.test(button.textContent ?? ''))
+        : null;
+      const toolbarRect = toolbar?.getBoundingClientRect();
+      const buttonMetrics = (element: Element | null | undefined) => {
+        if (!element) return null;
+        const box = element.getBoundingClientRect();
+        return {
+          left: Math.round(box.left),
+          right: Math.round(box.right),
+          width: Math.round(box.width),
+          height: Math.round(box.height),
+          clientWidth: (element as HTMLElement).clientWidth,
+          scrollWidth: (element as HTMLElement).scrollWidth,
+        };
+      };
+
       return {
         viewport: { width: window.innerWidth, height: window.innerHeight },
         documentWidth: document.documentElement.scrollWidth,
+        toolbar: toolbarRect ? {
+          left: Math.round(toolbarRect.left),
+          right: Math.round(toolbarRect.right),
+          width: Math.round(toolbarRect.width),
+          scrollWidth: toolbar ? (toolbar as HTMLElement).scrollWidth : 0,
+          clientWidth: toolbar ? (toolbar as HTMLElement).clientWidth : 0,
+        } : null,
+        privacyButton: buttonMetrics(privacyButton),
+        searchButton: buttonMetrics(searchButton),
         consentPlacement: consentElement?.getAttribute('data-placement') ?? null,
         consentPosition: consentElement ? getComputedStyle(consentElement).position : null,
         consentAcceptHeight: acceptButton ? Math.round(acceptButton.getBoundingClientRect().height) : 0,
@@ -208,6 +244,14 @@ test('captures a non-blocking homepage first fold at mobile and desktop viewport
     });
 
     expect(metrics.documentWidth).toBeLessThanOrEqual(viewport.width);
+    expect(metrics.toolbar).not.toBeNull();
+    expect(metrics.toolbar!.left).toBeGreaterThanOrEqual(0);
+    expect(metrics.toolbar!.right).toBeLessThanOrEqual(viewport.width);
+    expect(metrics.privacyButton).not.toBeNull();
+    expect(metrics.privacyButton!.right).toBeLessThanOrEqual(viewport.width);
+    expect(metrics.privacyButton!.scrollWidth).toBeLessThanOrEqual(metrics.privacyButton!.clientWidth + 1);
+    expect(metrics.searchButton).not.toBeNull();
+    expect(metrics.searchButton!.scrollWidth).toBeLessThanOrEqual(metrics.searchButton!.clientWidth + 1);
     expect(metrics.elements.quickSearch?.insideViewport).toBe(true);
     expect(metrics.consentPlacement).toBe('home-inline');
     expect(metrics.consentPosition).toBe('relative');
@@ -223,7 +267,9 @@ test('captures a non-blocking homepage first fold at mobile and desktop viewport
       expect(metrics.elements.preview!.top).toBeLessThan(viewport.height);
       expect(metrics.elements.previewCta).not.toBeNull();
       expect(metrics.elements.previewCta!.top).toBeGreaterThanOrEqual(0);
-      expect(metrics.elements.previewCta!.bottom).toBeLessThanOrEqual(viewport.height);
+      if (viewport.width >= 390) {
+        expect(metrics.elements.previewCta!.bottom).toBeLessThanOrEqual(viewport.height);
+      }
     }
 
     const screenshot = await page.screenshot({
@@ -358,6 +404,8 @@ test('captures the violet palette in light and dark modes', async ({ page }, tes
     { theme: 'dark', dark: true, primary: 'rgb(167, 139, 250)', onPrimary: 'rgb(32, 19, 56)', info: 'rgb(185, 163, 255)' },
   ] as const;
   const viewports = [
+    { name: 'mobile-320x740', width: 320, height: 740 },
+    { name: 'mobile-360x800', width: 360, height: 800 },
     { name: 'mobile-390x844', width: 390, height: 844 },
     { name: 'desktop-1440x900', width: 1440, height: 900 },
   ] as const;
