@@ -1,48 +1,103 @@
 /**
- * API-005 · 环境作用域分层（对标 Postman variables：global / collection / environment）。
- *
- * 优先级（窄域覆盖宽域，与 Postman 一致）：environment > collection > global。
- * 存储形态 EnvStore = { active, envs:{ 名:{变量:值} }, global?, collection?, secrets? }。
- *  · envs = 环境作用域（每个命名环境一份变量表）；global/collection 为可选的共享层；
- *  · secrets = 标记为敏感的变量名集合（任意作用域）：UI 遮罩、导出/共享剥离其值；
- *  · 旧版扁平 Record 与早期 { active, envs } 经 migrateEnv 幂等迁移，不丢用户已有变量；
- *    迁移只在输入确有 global/collection/secrets 时保留它们（不无中生有，保证幂等 passthrough）。
- * 所有写操作返回新对象（不可变），便于响应式与单测。
- *
- * 敏感值边界（诚实）：secret 仅本机 localStorage 明文存储 + UI 遮罩 + 导出剥离，
- * 不提供对 XSS/浏览器配置文件泄露的防护；发送请求时 secret 值仍会按 {{var}} 替换进请求
- * （这是变量替换的本意），分享 cURL 的脱敏只剔凭据头不剔 body（既有边界，文案已明示）。
+ * Browser-local variable stores with Postman-compatible environment metadata.
+ * Resolution order remains Environment > Collection > Global. Disabled values
+ * shadow broader scopes but resolve as empty, matching Postman's unavailable-variable
+ * semantics; they never fall through to a lower-scope credential.
  */
 export type VarScope = 'global' | 'collection' | 'environment';
+export type PostmanVariableType = 'default' | 'secret' | 'any';
+
+export interface VariableMetadata {
+  enabled: boolean
+  type: PostmanVariableType
+}
+
+export interface VariableMetadataStore {
+  envs?: Record<string, Record<string, VariableMetadata>>
+  global?: Record<string, VariableMetadata>
+  collection?: Record<string, VariableMetadata>
+}
 
 export interface EnvStore {
   active: string
   envs: Record<string, Record<string, string>>
   global?: Record<string, string>
   collection?: Record<string, string>
+  /** Legacy name-wide markers are retained for backwards compatibility. */
   secrets?: string[]
+  /** v5 metadata: enabled/type are stored per scope and environment. */
+  variableMetadata?: VariableMetadataStore
 }
 
 export const DEFAULT_ENV = 'Default';
 export const VAR_SCOPES: VarScope[] = ['environment', 'collection', 'global'];
+const VARIABLE_TYPES = new Set<PostmanVariableType>(['default', 'secret', 'any']);
 
 export function emptyStore(): EnvStore {
   return { active: DEFAULT_ENV, envs: { [DEFAULT_ENV]: {} } };
 }
 
-function isRecord(v: unknown): v is Record<string, unknown> {
-  return !!v && typeof v === 'object' && !Array.isArray(v);
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return !!value && typeof value === 'object' && !Array.isArray(value);
 }
 
-function cleanStringMap(v: unknown): Record<string, string> | null {
-  if (!isRecord(v)) {
+function cleanStringMap(value: unknown): Record<string, string> | null {
+  if (!isRecord(value)) {
     return null;
   }
-  return Object.fromEntries(Object.entries(v).filter(([, x]) => typeof x === 'string')) as Record<string, string>;
+  return Object.fromEntries(Object.entries(value).filter(([, item]) => typeof item === 'string')) as Record<string, string>;
 }
 
-/** 幂等迁移：已是 EnvStore 原样返回（仅净化）；扁平 Record 包成 Default；非法→空 Default。
- *  global/collection/secrets 仅在输入存在且合法时保留，绝不无中生有。 */
+function cleanVariableMetadataMap(value: unknown): Record<string, VariableMetadata> | null {
+  if (!isRecord(value)) {
+    return null;
+  }
+  const out: Record<string, VariableMetadata> = {};
+  for (const [name, raw] of Object.entries(value)) {
+    if (!isRecord(raw)) {
+      continue;
+    }
+    if (typeof raw.enabled !== 'boolean' || typeof raw.type !== 'string' || !VARIABLE_TYPES.has(raw.type as PostmanVariableType)) {
+      continue;
+    }
+    const metadata = { enabled: raw.enabled, type: raw.type as PostmanVariableType };
+    if (!metadata.enabled || metadata.type !== 'default') {
+      out[name] = metadata;
+    }
+  }
+  return out;
+}
+
+function cleanVariableMetadata(value: unknown): VariableMetadataStore | undefined {
+  if (!isRecord(value)) {
+    return undefined;
+  }
+  const out: VariableMetadataStore = {};
+  const envs = isRecord(value.envs) ? value.envs : null;
+  if (envs) {
+    const next: Record<string, Record<string, VariableMetadata>> = {};
+    for (const [environment, raw] of Object.entries(envs)) {
+      const map = cleanVariableMetadataMap(raw);
+      if (map && Object.keys(map).length) {
+        next[environment] = map;
+      }
+    }
+    if (Object.keys(next).length) {
+      out.envs = next;
+    }
+  }
+  const global = cleanVariableMetadataMap(value.global);
+  if (global && Object.keys(global).length) {
+    out.global = global;
+  }
+  const collection = cleanVariableMetadataMap(value.collection);
+  if (collection && Object.keys(collection).length) {
+    out.collection = collection;
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+
+/** Idempotent migration. Old string-only records remain enabled/default by default. */
 export function migrateEnv(raw: unknown): EnvStore {
   if (isRecord(raw) && typeof raw.active === 'string' && isRecord(raw.envs)) {
     const envs: Record<string, Record<string, string>> = {};
@@ -57,18 +112,49 @@ export function migrateEnv(raw: unknown): EnvStore {
     }
     const active = typeof envs[raw.active] !== 'undefined' ? raw.active : Object.keys(envs)[0];
     const out: EnvStore = { active, envs };
-    const g = cleanStringMap(raw.global);
-    if (g) {
-      out.global = g;
+    const global = cleanStringMap(raw.global);
+    if (global) {
+      out.global = global;
     }
-    const c = cleanStringMap(raw.collection);
-    if (c) {
-      out.collection = c;
+    const collection = cleanStringMap(raw.collection);
+    if (collection) {
+      out.collection = collection;
     }
     if (Array.isArray(raw.secrets)) {
-      const s = raw.secrets.filter((x): x is string => typeof x === 'string');
-      if (s.length) {
-        out.secrets = [...new Set(s)];
+      const secrets = raw.secrets.filter((item): item is string => typeof item === 'string');
+      if (secrets.length) {
+        out.secrets = [...new Set(secrets)];
+      }
+    }
+    const metadata = cleanVariableMetadata(raw.variableMetadata);
+    if (metadata) {
+      // Metadata for deleted variables is discarded, not resurrected.
+      if (metadata.envs) {
+        for (const [environment, map] of Object.entries(metadata.envs)) {
+          const values = envs[environment] ?? {};
+          metadata.envs[environment] = Object.fromEntries(Object.entries(map).filter(([name]) => Object.prototype.hasOwnProperty.call(values, name)));
+          if (!Object.keys(metadata.envs[environment]).length) {
+            delete metadata.envs[environment];
+          }
+        }
+        if (!Object.keys(metadata.envs).length) {
+          delete metadata.envs;
+        }
+      }
+      if (metadata.global) {
+        metadata.global = Object.fromEntries(Object.entries(metadata.global).filter(([name]) => Object.prototype.hasOwnProperty.call(out.global ?? {}, name)));
+        if (!Object.keys(metadata.global).length) {
+          delete metadata.global;
+        }
+      }
+      if (metadata.collection) {
+        metadata.collection = Object.fromEntries(Object.entries(metadata.collection).filter(([name]) => Object.prototype.hasOwnProperty.call(out.collection ?? {}, name)));
+        if (!Object.keys(metadata.collection).length) {
+          delete metadata.collection;
+        }
+      }
+      if (Object.keys(metadata).length) {
+        out.variableMetadata = metadata;
       }
     }
     return out;
@@ -80,25 +166,174 @@ export function migrateEnv(raw: unknown): EnvStore {
   return emptyStore();
 }
 
-/** 某作用域的原始变量表（environment = 当前激活环境）。 */
-export function scopeVars(store: EnvStore, scope: VarScope): Record<string, string> {
+function valuesForScope(store: EnvStore, scope: VarScope, environment = store.active): Record<string, string> {
   if (scope === 'global') {
     return store.global ?? {};
   }
   if (scope === 'collection') {
     return store.collection ?? {};
   }
-  return store.envs[store.active] ?? {};
+  return store.envs[environment] ?? {};
 }
 
-/** 解析后的有效变量：environment 覆盖 collection 覆盖 global（窄域优先）。 */
-export function activeVars(store: EnvStore): Record<string, string> {
-  return { ...(store.global ?? {}), ...(store.collection ?? {}), ...(store.envs[store.active] ?? {}) };
+function metadataForScope(store: EnvStore, scope: VarScope, environment = store.active): Record<string, VariableMetadata> {
+  if (scope === 'global') {
+    return store.variableMetadata?.global ?? {};
+  }
+  if (scope === 'collection') {
+    return store.variableMetadata?.collection ?? {};
+  }
+  return store.variableMetadata?.envs?.[environment] ?? {};
 }
 
-/** 某变量名当前由哪个作用域提供（窄域优先）；都不存在→null。 */
-export function scopeOf(store: EnvStore, name: string): VarScope | null {
-  if (Object.prototype.hasOwnProperty.call(store.envs[store.active] ?? {}, name)) {
+/** Raw values for a scope. Environment can be selected without changing store.active. */
+export function scopeVars(store: EnvStore, scope: VarScope, environment = store.active): Record<string, string> {
+  return valuesForScope(store, scope, environment);
+}
+
+/** Variable metadata defaults to enabled/default for pre-v5 and manually-created values. */
+export function getVariableMetadata(
+  store: EnvStore,
+  scope: VarScope,
+  name: string,
+  environment = store.active,
+): VariableMetadata {
+  const explicit = metadataForScope(store, scope, environment)[name];
+  if (explicit) {
+    return { ...explicit };
+  }
+  return {
+    enabled: true,
+    type: (store.secrets ?? []).includes(name) ? 'secret' : 'default',
+  };
+}
+
+export function isVariableEnabled(store: EnvStore, scope: VarScope, name: string, environment = store.active): boolean {
+  return getVariableMetadata(store, scope, name, environment).enabled;
+}
+
+export function isVariableSecret(store: EnvStore, scope: VarScope, name: string, environment = store.active): boolean {
+  return getVariableMetadata(store, scope, name, environment).type === 'secret';
+}
+
+function withMetadataMap(
+  store: EnvStore,
+  scope: VarScope,
+  name: string,
+  metadata: VariableMetadata | null,
+  environment = store.active,
+): EnvStore {
+  const root: VariableMetadataStore = {
+    ...(store.variableMetadata ?? {}),
+    ...(store.variableMetadata?.envs ? { envs: { ...store.variableMetadata.envs } } : {}),
+    ...(store.variableMetadata?.global ? { global: { ...store.variableMetadata.global } } : {}),
+    ...(store.variableMetadata?.collection ? { collection: { ...store.variableMetadata.collection } } : {}),
+  };
+  if (scope === 'global') {
+    const next = { ...(root.global ?? {}) };
+    if (metadata && (metadata.enabled === false || metadata.type !== 'default')) {
+      next[name] = { ...metadata };
+    }
+    else {
+      delete next[name];
+    }
+    if (Object.keys(next).length) {
+      root.global = next;
+    }
+    else {
+      delete root.global;
+    }
+  }
+  else if (scope === 'collection') {
+    const next = { ...(root.collection ?? {}) };
+    if (metadata && (metadata.enabled === false || metadata.type !== 'default')) {
+      next[name] = { ...metadata };
+    }
+    else {
+      delete next[name];
+    }
+    if (Object.keys(next).length) {
+      root.collection = next;
+    }
+    else {
+      delete root.collection;
+    }
+  }
+  else {
+    const envs = { ...(root.envs ?? {}) };
+    const next = { ...(envs[environment] ?? {}) };
+    if (metadata && (metadata.enabled === false || metadata.type !== 'default')) {
+      next[name] = { ...metadata };
+    }
+    else {
+      delete next[name];
+    }
+    if (Object.keys(next).length) {
+      envs[environment] = next;
+    }
+    else {
+      delete envs[environment];
+    }
+    if (Object.keys(envs).length) {
+      root.envs = envs;
+    }
+    else {
+      delete root.envs;
+    }
+  }
+  const out: EnvStore = { ...store };
+  if (Object.keys(root).length) {
+    out.variableMetadata = root;
+  }
+  else {
+    delete out.variableMetadata;
+  }
+  return out;
+}
+
+/** Set metadata for one scope. Legacy name-wide secret markers are materialized first. */
+export function setVariableMetadata(
+  store: EnvStore,
+  scope: VarScope,
+  name: string,
+  metadata: VariableMetadata,
+  environment = store.active,
+): EnvStore {
+  let next = store;
+  if ((store.secrets ?? []).includes(name)) {
+    // A legacy secret marker applied to every matching scope and every saved environment.
+    // Materialize that meaning before converting this one scope to an explicit type.
+    for (const candidateScope of VAR_SCOPES) {
+      const environments = candidateScope === 'environment' ? Object.keys(store.envs) : [environment];
+      for (const candidateEnvironment of environments) {
+        if (Object.prototype.hasOwnProperty.call(valuesForScope(store, candidateScope, candidateEnvironment), name)) {
+          const current = getVariableMetadata(next, candidateScope, name, candidateEnvironment);
+          next = withMetadataMap(next, candidateScope, name, { ...current, type: 'secret' }, candidateEnvironment);
+        }
+      }
+    }
+    next = { ...next, secrets: (next.secrets ?? []).filter(item => item !== name) };
+    if (!next.secrets?.length) {
+      delete next.secrets;
+    }
+  }
+  return withMetadataMap(next, scope, name, metadata, environment);
+}
+
+/** Disabled variables resolve to an empty value and still shadow lower scopes. */
+export function activeVars(store: EnvStore, environment = store.active): Record<string, string> {
+  const result: Record<string, string> = {};
+  for (const scope of ['global', 'collection', 'environment'] as const) {
+    const values = valuesForScope(store, scope, environment);
+    for (const [name, value] of Object.entries(values)) {
+      result[name] = isVariableEnabled(store, scope, name, environment) ? value : '';
+    }
+  }
+  return result;
+}
+
+export function scopeOf(store: EnvStore, name: string, environment = store.active): VarScope | null {
+  if (Object.prototype.hasOwnProperty.call(valuesForScope(store, 'environment', environment), name)) {
     return 'environment';
   }
   if (Object.prototype.hasOwnProperty.call(store.collection ?? {}, name)) {
@@ -114,38 +349,40 @@ export function envNames(store: EnvStore): string[] {
   return Object.keys(store.envs);
 }
 
-/** 写入指定作用域（不可变）。environment 写当前激活环境。 */
-export function setScopeVar(store: EnvStore, scope: VarScope, name: string, value: string): EnvStore {
-  const n = name.trim();
-  if (!n) {
+export function setScopeVar(store: EnvStore, scope: VarScope, name: string, value: string, environment = store.active): EnvStore {
+  const cleanName = name.trim();
+  if (!cleanName) {
     return store;
   }
   if (scope === 'global') {
-    return { ...store, global: { ...(store.global ?? {}), [n]: value } };
+    return { ...store, global: { ...(store.global ?? {}), [cleanName]: value } };
   }
   if (scope === 'collection') {
-    return { ...store, collection: { ...(store.collection ?? {}), [n]: value } };
+    return { ...store, collection: { ...(store.collection ?? {}), [cleanName]: value } };
   }
-  return { ...store, envs: { ...store.envs, [store.active]: { ...(store.envs[store.active] ?? {}), [n]: value } } };
+  return { ...store, envs: { ...store.envs, [environment]: { ...(store.envs[environment] ?? {}), [cleanName]: value } } };
 }
 
-export function removeScopeVar(store: EnvStore, scope: VarScope, name: string): EnvStore {
+export function removeScopeVar(store: EnvStore, scope: VarScope, name: string, environment = store.active): EnvStore {
+  let next: EnvStore;
   if (scope === 'global') {
-    const next = { ...(store.global ?? {}) };
-    delete next[name];
-    return { ...store, global: next };
+    const values = { ...(store.global ?? {}) };
+    delete values[name];
+    next = { ...store, global: values };
   }
-  if (scope === 'collection') {
-    const next = { ...(store.collection ?? {}) };
-    delete next[name];
-    return { ...store, collection: next };
+  else if (scope === 'collection') {
+    const values = { ...(store.collection ?? {}) };
+    delete values[name];
+    next = { ...store, collection: values };
   }
-  const next = { ...(store.envs[store.active] ?? {}) };
-  delete next[name];
-  return { ...store, envs: { ...store.envs, [store.active]: next } };
+  else {
+    const values = { ...(store.envs[environment] ?? {}) };
+    delete values[name];
+    next = { ...store, envs: { ...store.envs, [environment]: values } };
+  }
+  return withMetadataMap(next, scope, name, null, environment);
 }
 
-/** 兼容旧接口：写当前激活环境。 */
 export function setEnvVar(store: EnvStore, name: string, value: string): EnvStore {
   return setScopeVar(store, 'environment', name, value);
 }
@@ -154,85 +391,135 @@ export function removeEnvVar(store: EnvStore, name: string): EnvStore {
   return removeScopeVar(store, 'environment', name);
 }
 
+/** True if any stored scope for the name is secret; safe for broad redaction. */
 export function isSecret(store: EnvStore, name: string): boolean {
-  return (store.secrets ?? []).includes(name);
+  if ((store.secrets ?? []).includes(name)) {
+    return true;
+  }
+  const maps = [
+    store.variableMetadata?.global ?? {},
+    store.variableMetadata?.collection ?? {},
+    ...Object.values(store.variableMetadata?.envs ?? {}),
+  ];
+  return maps.some(map => map[name]?.type === 'secret');
 }
 
-/** E3 终审 P0-2：收集所有层已标记 secret 的变量**值**（报告 redact 用）。
- *  值长度 >3 才收集（短值误伤登记）；名字本身不进值集合；去重。 */
 export function collectSecretValues(store: EnvStore): string[] {
-  const names = new Set(store.secrets ?? []);
-  if (!names.size) {
-    return [];
-  }
-  const layers: Record<string, string>[] = [store.global ?? {}, store.collection ?? {}, ...Object.values(store.envs ?? {})];
   const values: string[] = [];
-  for (const layer of layers) {
-    for (const name of names) {
-      const v = layer[name];
-      if (typeof v === 'string' && v.length > 3 && !values.includes(v)) {
-        values.push(v);
+  const collect = (scope: VarScope, environment = store.active) => {
+    for (const [name, value] of Object.entries(valuesForScope(store, scope, environment))) {
+      if (isVariableSecret(store, scope, name, environment) && value.length > 3 && !values.includes(value)) {
+        values.push(value);
       }
     }
+  };
+  collect('global');
+  collect('collection');
+  for (const environment of Object.keys(store.envs)) {
+    collect('environment', environment);
   }
   return values;
 }
 
-/** 标记/取消敏感（按变量名，跨作用域生效）。 */
+/** Legacy convenience API: marks/unmarks a variable name across all scopes. */
 export function setSecret(store: EnvStore, name: string, secret: boolean): EnvStore {
-  const cur = new Set(store.secrets ?? []);
+  let next = store;
   if (secret) {
-    cur.add(name);
+    let found = false;
+    for (const scope of VAR_SCOPES) {
+      const environments = scope === 'environment' ? Object.keys(next.envs) : [next.active];
+      for (const environment of environments) {
+        if (Object.prototype.hasOwnProperty.call(valuesForScope(next, scope, environment), name)) {
+          found = true;
+          const current = getVariableMetadata(next, scope, name, environment);
+          next = setVariableMetadata(next, scope, name, { ...current, type: 'secret' }, environment);
+        }
+      }
+    }
+    // Preserve the legacy marker only for callers that mark a name before a value exists.
+    if (!found) {
+      next = { ...next, secrets: [...new Set([...(next.secrets ?? []), name])] };
+    }
+    return next;
   }
-  else {
-    cur.delete(name);
+
+  next = { ...next, secrets: (next.secrets ?? []).filter(item => item !== name) };
+  if (!next.secrets?.length) {
+    delete next.secrets;
   }
-  const arr = [...cur];
-  if (arr.length === 0) {
-    const rest = { ...store };
-    delete rest.secrets;
-    return rest;
+  for (const scope of VAR_SCOPES) {
+    const environments = scope === 'environment' ? Object.keys(next.envs) : [next.active];
+    for (const environment of environments) {
+      if (Object.prototype.hasOwnProperty.call(valuesForScope(next, scope, environment), name)
+        && getVariableMetadata(next, scope, name, environment).type === 'secret') {
+        const current = getVariableMetadata(next, scope, name, environment);
+        next = withMetadataMap(next, scope, name, { ...current, type: 'default' }, environment);
+      }
+    }
   }
-  return { ...store, secrets: arr };
+  return next;
 }
 
-/** 导出/共享用：解析后的变量，敏感值以空串替换（结构保留、值不外泄）。 */
 export function exportableVars(store: EnvStore): Record<string, string> {
   const resolved = activeVars(store);
   const out: Record<string, string> = {};
-  for (const [k, v] of Object.entries(resolved)) {
-    out[k] = isSecret(store, k) ? '' : v;
+  for (const [name, value] of Object.entries(resolved)) {
+    out[name] = isSecret(store, name) ? '' : value;
   }
   return out;
 }
 
 export function addEnv(store: EnvStore, name: string): EnvStore {
-  const n = name.trim();
-  if (!n || store.envs[n]) {
+  const cleanName = name.trim();
+  if (!cleanName || Object.prototype.hasOwnProperty.call(store.envs, cleanName)) {
     return store;
   }
-  return { ...store, active: n, envs: { ...store.envs, [n]: {} } };
+  return { ...store, active: cleanName, envs: { ...store.envs, [cleanName]: {} } };
 }
 
 export function renameEnv(store: EnvStore, oldName: string, newName: string): EnvStore {
-  const n = newName.trim();
-  if (!n || n === oldName || !store.envs[oldName] || store.envs[n]) {
+  const cleanName = newName.trim();
+  if (!cleanName || cleanName === oldName || !store.envs[oldName] || store.envs[cleanName]) {
     return store;
   }
   const envs: Record<string, Record<string, string>> = {};
-  for (const [k, v] of Object.entries(store.envs)) {
-    envs[k === oldName ? n : k] = v;
+  for (const [name, vars] of Object.entries(store.envs)) {
+    envs[name === oldName ? cleanName : name] = vars;
   }
-  return { ...store, active: store.active === oldName ? n : store.active, envs };
+  const variableMetadata = store.variableMetadata ? { ...store.variableMetadata, ...(store.variableMetadata.envs ? { envs: { ...store.variableMetadata.envs } } : {}) } : undefined;
+  if (variableMetadata?.envs?.[oldName]) {
+    variableMetadata.envs[cleanName] = variableMetadata.envs[oldName];
+    delete variableMetadata.envs[oldName];
+  }
+  return {
+    ...store,
+    active: store.active === oldName ? cleanName : store.active,
+    envs,
+    ...(variableMetadata ? { variableMetadata } : {}),
+  };
 }
 
 export function deleteEnv(store: EnvStore, name: string): EnvStore {
   const names = Object.keys(store.envs);
-  if (!store.envs[name] || names.length <= 1) {
-    return store; // 最后一个环境不可删
+  if (!Object.prototype.hasOwnProperty.call(store.envs, name) || names.length <= 1) {
+    return store;
   }
   const envs = { ...store.envs };
   delete envs[name];
+  const variableMetadata = store.variableMetadata ? { ...store.variableMetadata, ...(store.variableMetadata.envs ? { envs: { ...store.variableMetadata.envs } } : {}) } : undefined;
+  if (variableMetadata?.envs) {
+    delete variableMetadata.envs[name];
+    if (!Object.keys(variableMetadata.envs).length) {
+      delete variableMetadata.envs;
+    }
+  }
   const active = store.active === name ? Object.keys(envs)[0] : store.active;
-  return { ...store, active, envs };
+  const next: EnvStore = { ...store, active, envs };
+  if (variableMetadata && Object.keys(variableMetadata).length) {
+    next.variableMetadata = variableMetadata;
+  }
+  else {
+    delete next.variableMetadata;
+  }
+  return next;
 }

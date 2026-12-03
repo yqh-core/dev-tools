@@ -9,10 +9,10 @@ import {
   parseOpenApiSyncMetadata,
 } from './collection-tree';
 import { type ApiRequestState, type RequestAuthConfig, isRequestAuthConfig, sanitizeForShare } from './engine';
-import { type EnvStore, collectSecretValues } from './environments';
+import { type EnvStore, collectSecretValues, isVariableSecret } from './environments';
 
 export const API_STUDIO_BACKUP_FORMAT = 'digdevbox-api-studio-backup';
-export const API_STUDIO_BACKUP_VERSION = 4;
+export const API_STUDIO_BACKUP_VERSION = 5;
 export const API_STUDIO_BACKUP_MAX_BYTES = 10 * 1024 * 1024;
 export const API_STUDIO_BACKUP_REDACTED = '[REDACTED]';
 
@@ -49,9 +49,13 @@ export interface ApiStudioBackupV4 extends ApiStudioBackupBase {
   version: 4
 }
 
-/** v4 adds collection/folder auth inheritance; v1-v3 remain restorable. */
-export type ApiStudioBackupArchive = ApiStudioBackupV1 | ApiStudioBackupV2 | ApiStudioBackupV3 | ApiStudioBackupV4;
-type BackupVersion = 1 | 2 | 3 | 4;
+export interface ApiStudioBackupV5 extends ApiStudioBackupBase {
+  version: 5
+}
+
+/** v5 adds per-variable enabled/type metadata; v1-v4 remain restorable. */
+export type ApiStudioBackupArchive = ApiStudioBackupV1 | ApiStudioBackupV2 | ApiStudioBackupV3 | ApiStudioBackupV4 | ApiStudioBackupV5;
+type BackupVersion = 1 | 2 | 3 | 4 | 5;
 
 export type BackupRestoreStrategy = 'replace' | 'merge';
 
@@ -264,11 +268,16 @@ function validateCollection(value: unknown, backupVersion: BackupVersion): Colle
   return parsed;
 }
 
-function validateEnvironments(value: unknown): EnvStore {
+function validateEnvironments(value: unknown, backupVersion: BackupVersion): EnvStore {
   if (!isRecord(value)) {
     throw new TypeError('The backup environments field must be an object.');
   }
-  assertOnlyKeys(value, ['active', 'envs', 'global', 'collection', 'secrets'], 'environments');
+  if (backupVersion < 5 && 'variableMetadata' in value) {
+    throw new TypeError('Environment variable metadata requires backup version 5.');
+  }
+  assertOnlyKeys(value, backupVersion >= 5
+    ? ['active', 'envs', 'global', 'collection', 'secrets', 'variableMetadata']
+    : ['active', 'envs', 'global', 'collection', 'secrets'], 'environments');
   if (typeof value.active !== 'string' || !isRecord(value.envs)) {
     throw new TypeError('The backup environments field has an invalid shape.');
   }
@@ -290,6 +299,44 @@ function validateEnvironments(value: unknown): EnvStore {
     || new Set(value.secrets).size !== value.secrets.length
   )) {
     throw new TypeError('environments.secrets must be a unique array of variable names.');
+  }
+  if (value.variableMetadata !== undefined) {
+    if (backupVersion < 5 || !isRecord(value.variableMetadata)) {
+      throw new TypeError('Environment variable metadata requires backup version 5.');
+    }
+    assertOnlyKeys(value.variableMetadata, ['envs', 'global', 'collection'], 'environments.variableMetadata');
+    const validateMetadataMap = (raw: unknown, where: string, values: Record<string, string>) => {
+      if (!isRecord(raw)) {
+        throw new TypeError(`${where} must be an object.`);
+      }
+      for (const [name, metadata] of Object.entries(raw)) {
+        if (!Object.prototype.hasOwnProperty.call(values, name) || !isRecord(metadata)) {
+          throw new TypeError(`${where}["${name}"] does not match a stored variable.`);
+        }
+        assertOnlyKeys(metadata, ['enabled', 'type'], `${where}["${name}"]`);
+        if (typeof metadata.enabled !== 'boolean' || !['default', 'secret', 'any'].includes(String(metadata.type))) {
+          throw new TypeError(`${where}["${name}"] has an invalid enabled/type value.`);
+        }
+      }
+    };
+    const metadata = value.variableMetadata;
+    if (metadata.envs !== undefined) {
+      if (!isRecord(metadata.envs)) {
+        throw new TypeError('environments.variableMetadata.envs must be an object.');
+      }
+      for (const [environment, map] of Object.entries(metadata.envs)) {
+        if (!Object.prototype.hasOwnProperty.call(value.envs, environment)) {
+          throw new TypeError(`Metadata refers to missing environment "${environment}".`);
+        }
+        validateMetadataMap(map, `environments.variableMetadata.envs["${environment}"]`, value.envs[environment] as Record<string, string>);
+      }
+    }
+    if (metadata.global !== undefined) {
+      validateMetadataMap(metadata.global, 'environments.variableMetadata.global', (value.global as Record<string, string> | undefined) ?? {});
+    }
+    if (metadata.collection !== undefined) {
+      validateMetadataMap(metadata.collection, 'environments.variableMetadata.collection', (value.collection as Record<string, string> | undefined) ?? {});
+    }
   }
   return JSON.parse(JSON.stringify(value)) as EnvStore;
 }
@@ -388,9 +435,14 @@ export function createApiStudioBackup(
   collection: CollectionNode,
   environments: EnvStore,
   options: { includeSecrets?: boolean; exportedAt?: string } = {},
-): ApiStudioBackupV4 {
+): ApiStudioBackupV5 {
   const includeSecrets = options.includeSecrets === true;
-  const secretNames = [...new Set(environments.secrets ?? [])];
+  const metadataSecretNames = [
+    ...Object.entries(environments.variableMetadata?.global ?? {}).filter(([, item]) => item.type === 'secret').map(([name]) => name),
+    ...Object.entries(environments.variableMetadata?.collection ?? {}).filter(([, item]) => item.type === 'secret').map(([name]) => name),
+    ...Object.values(environments.variableMetadata?.envs ?? {}).flatMap(map => Object.entries(map).filter(([, item]) => item.type === 'secret').map(([name]) => name)),
+  ];
+  const secretNames = [...new Set([...(environments.secrets ?? []), ...metadataSecretNames])];
   const secretValues = includeSecrets
     ? []
     : collectSecretValues(environments).sort((a, b) => b.length - a.length);
@@ -465,10 +517,10 @@ export function createApiStudioBackup(
         ...environments,
         envs: Object.fromEntries(Object.entries(environments.envs).map(([name, vars]) => [
           name,
-          Object.fromEntries(Object.entries(vars).map(([key, value]) => [key, secretNames.includes(key) ? '' : value])),
+          Object.fromEntries(Object.entries(vars).map(([key, value]) => [key, isVariableSecret(environments, 'environment', key, name) ? '' : value])),
         ])),
-        ...(environments.global ? { global: Object.fromEntries(Object.entries(environments.global).map(([key, value]) => [key, secretNames.includes(key) ? '' : value])) } : {}),
-        ...(environments.collection ? { collection: Object.fromEntries(Object.entries(environments.collection).map(([key, value]) => [key, secretNames.includes(key) ? '' : value])) } : {}),
+        ...(environments.global ? { global: Object.fromEntries(Object.entries(environments.global).map(([key, value]) => [key, isVariableSecret(environments, 'global', key) ? '' : value])) } : {}),
+        ...(environments.collection ? { collection: Object.fromEntries(Object.entries(environments.collection).map(([key, value]) => [key, isVariableSecret(environments, 'collection', key) ? '' : value])) } : {}),
       };
   const omittedSecretVariables = includeSecrets ? [] : secretNames;
   const shortSecretNames = includeSecrets
@@ -526,7 +578,7 @@ export function parseApiStudioBackup(text: string): ApiStudioBackupArchive {
     throw new TypeError('The selected file is not an API Studio backup.');
   }
   assertOnlyKeys(raw, ['format', 'version', 'exportedAt', 'collection', 'environments', 'security'], 'backup');
-  if (raw.format !== API_STUDIO_BACKUP_FORMAT || (raw.version !== 1 && raw.version !== 2 && raw.version !== 3 && raw.version !== 4)) {
+  if (raw.format !== API_STUDIO_BACKUP_FORMAT || (raw.version !== 1 && raw.version !== 2 && raw.version !== 3 && raw.version !== 4 && raw.version !== 5)) {
     throw new TypeError('Unsupported API Studio backup format or version.');
   }
   if (typeof raw.exportedAt !== 'string' || Number.isNaN(Date.parse(raw.exportedAt))) {
@@ -560,7 +612,7 @@ export function parseApiStudioBackup(text: string): ApiStudioBackupArchive {
     version: raw.version,
     exportedAt: raw.exportedAt,
     collection: validateCollection(raw.collection, raw.version),
-    environments: validateEnvironments(raw.environments),
+    environments: validateEnvironments(raw.environments, raw.version),
     security: JSON.parse(JSON.stringify(raw.security)) as ApiStudioBackupSecurity,
   } as ApiStudioBackupArchive;
 }

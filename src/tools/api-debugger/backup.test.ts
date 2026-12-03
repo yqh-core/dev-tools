@@ -78,6 +78,7 @@ describe('API Studio portable backup', () => {
     const serialized = serializeApiStudioBackup(backup);
     expect(backup.format).toBe(API_STUDIO_BACKUP_FORMAT);
     expect(backup.version).toBe(API_STUDIO_BACKUP_VERSION);
+    expect(backup.version).toBe(5);
     expect(backup.exportedAt).toBe('2026-11-27T00:00:00.000Z');
     for (const secret of ['env-secret-value', 'prod-secret-value', 'global-secret-value', 'collection-secret-value', 'header-secret-value']) {
       expect(serialized).not.toContain(secret);
@@ -147,7 +148,7 @@ describe('API Studio portable backup', () => {
     folder.auth = { type: 'basic', username: 'folder-user', password: 'folder-auth-secret' };
 
     const safe = createApiStudioBackup(source, envs());
-    expect(safe.version).toBe(4);
+    expect(safe.version).toBe(5);
     expect(safe.collection.auth).toEqual({ type: 'bearer', token: '' });
     const safeFolder = safe.collection.items[0];
     if (!('items' in safeFolder)) {
@@ -205,13 +206,18 @@ describe('API Studio portable backup', () => {
       }],
     };
     const source = { ...tree(), openApiSync: metadata };
-    const v4 = createApiStudioBackup(source, envs(), { includeSecrets: true });
-    expect(v4.version).toBe(4);
-    const restoredV4 = parseApiStudioBackup(serializeApiStudioBackup(v4));
+    const v5 = createApiStudioBackup(source, envs(), { includeSecrets: true });
+    expect(v5.version).toBe(5);
+    const restoredV5 = parseApiStudioBackup(serializeApiStudioBackup(v5));
+    expect(restoredV5.version).toBe(5);
+    expect(restoredV5.collection.openApiSync).toEqual(metadata);
+
+    const v4 = { ...v5, version: 4 as const };
+    const restoredV4 = parseApiStudioBackup(JSON.stringify(v4));
     expect(restoredV4.version).toBe(4);
     expect(restoredV4.collection.openApiSync).toEqual(metadata);
 
-    const v2Archive = { ...v4, version: 2 as const };
+    const v2Archive = { ...v5, version: 2 as const };
     const restoredV2 = parseApiStudioBackup(JSON.stringify(v2Archive));
     expect(restoredV2.version).toBe(2);
     expect(restoredV2.collection.openApiSync).toEqual(metadata);
@@ -314,4 +320,47 @@ describe('API Studio portable backup', () => {
     expect(replace.collection.name).toBe('Workspace');
     expect(replace.environments.envs.Development.token).toBe('env-secret-value');
   });
+  it('v5 round-trips per-variable enabled/type metadata and redacts secret values by default', () => {
+    const source = tree();
+    const metadataEnvironments: EnvStore = {
+      ...envs(),
+      variableMetadata: {
+        envs: {
+          Development: {
+            token: { enabled: true, type: 'secret' },
+            disabled: { enabled: false, type: 'any' },
+          },
+          Production: {
+            token: { enabled: true, type: 'secret' },
+          },
+        },
+      },
+    };
+    const safe = createApiStudioBackup(source, metadataEnvironments);
+    expect(safe.version).toBe(5);
+    expect(safe.environments.variableMetadata).toEqual(metadataEnvironments.variableMetadata);
+    expect(safe.environments.envs.Development.token).toBe('');
+    expect(safe.environments.envs.Production.token).toBe('');
+    const serialized = serializeApiStudioBackup(safe);
+    expect(serialized).not.toContain('env-secret-value');
+    expect(serialized).not.toContain('prod-secret-value');
+    expect(parseApiStudioBackup(serialized).environments.variableMetadata).toEqual(metadataEnvironments.variableMetadata);
+
+    const full = createApiStudioBackup(source, metadataEnvironments, { includeSecrets: true });
+    expect(full.environments.envs.Development.token).toBe('env-secret-value');
+  });
+
+  it('rejects variable metadata in v4 and keeps v1-v4 restore compatibility', () => {
+    const current = createApiStudioBackup(tree(), {
+      active: 'Default',
+      envs: { Default: { token: 'secret-value' } },
+      variableMetadata: { envs: { Default: { token: { enabled: false, type: 'secret' } } } },
+    });
+    const legacyV4 = { ...current, version: 4 as const };
+    delete (legacyV4.environments as EnvStore).variableMetadata;
+    expect(parseApiStudioBackup(JSON.stringify(legacyV4)).version).toBe(4);
+    const invalidV4 = { ...current, version: 4 as const };
+    expect(() => parseApiStudioBackup(JSON.stringify(invalidV4))).toThrow('requires backup version 5');
+  });
+
 });

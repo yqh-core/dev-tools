@@ -45,7 +45,7 @@ Authentication profiles are stored in this browser's local storage. **Browser lo
 
 ## Portable backups
 
-New backups use format v4 to preserve Collection/Folder profiles, request inheritance intent and blocked imports. Older v1–v3 backups remain restorable with their prior request-local behavior. Safe backups remove literal credentials while preserving variable references; full-secret export remains an explicit opt-in.
+New backups use format v5 to preserve Collection/Folder profiles, request inheritance intent, blocked imports and per-variable environment metadata. Older v1–v4 backups remain restorable; values without metadata migrate as enabled/default and legacy secret markers remain secret. Safe backups remove literal credentials while preserving variable references; full-secret export remains an explicit opt-in.
 
 
 ## Competitor behavior and safe local-first adaptation
@@ -58,3 +58,14 @@ Official references:
 - Postman v12: https://learning.postman.com/latest-v-12/docs/use/send-requests/authorization/specifying-authorization-details
 - Bruno changelog: https://www.usebruno.com/changelog
 - Hoppscotch v2026.11.1 reliability patch: https://github.com/hoppscotch/hoppscotch/releases
+
+
+## Postman Environment files
+
+The Environment manager can import a local `.postman_environment.json` file and export the selected environment in Postman's Environment JSON shape. Import validates and previews the file before changing storage. Choose **Create new**, **Merge** (existing values are kept unless you select the incoming value per key), or **Replace** (requires confirmation). Duplicate keys and unsupported variable types are rejected; unsupported extra metadata is listed as a warning.
+
+Variables preserve `enabled` plus the supported `default`, `secret` and `any` types. A disabled value resolves as an empty string and still overrides a broader-scope value with the same name. Resolution remains Environment → Collection → Global. The old **Export resolved variables** action remains a separate API Studio-specific flattened format.
+
+**Export Postman environment** is safe by default: secret values are blanked and remain marked `secret`. **Export with secrets…** asks for confirmation and writes literal credentials to the downloaded file. Keep that file private.
+
+Portability boundary: this release handles Environment-scope files only. Postman Collection `variable[]` and Global-scope files are not imported because the current Collection scope is shared by the workspace, not isolated by Collection ID. Browser storage is plaintext at rest; these import/export controls do not encrypt or sync data.

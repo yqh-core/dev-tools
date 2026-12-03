@@ -86,6 +86,13 @@ import {
 } from '@/tools/api-debugger/response';
 import { runScriptIsolated } from '@/tools/api-debugger/script-sandbox';
 import * as environmentEngine from '@/tools/api-debugger/environments';
+import {
+  exportPostmanEnvironment,
+  importPostmanEnvironment,
+  parsePostmanEnvironment,
+  postmanEnvironmentConflicts as getPostmanEnvironmentConflicts,
+} from '@/tools/api-debugger/postman-environment';
+import type { PostmanEnvironmentDocument, PostmanEnvironmentImportMode } from '@/tools/api-debugger/postman-environment';
 import { exportCollectionTree, importCollectionTree } from '@/tools/api-debugger/collection';
 import { importOpenApi } from '@/tools/api-debugger/openapi';
 import type { ImportedRequest } from '@/tools/api-debugger/openapi';
@@ -205,9 +212,15 @@ const runResultStatus = computed(() => {
   return summary.cancelled ? 'Cancelled' : summary.stoppedEarly ? 'Stopped early' : summary.allPassed ? 'All checks passed' : 'Completed with issues';
 });
 
-// Postman 导入/导出：filePicker=隐藏文件选择器；importWarnings=上次导入的兼容性提示（UI 可见，不静默丢弃）
+// Postman collection and environment importers are separate, local-only workflows.
 const filePicker = ref<HTMLInputElement | null>(null);
 const importWarnings = ref<string[]>([]);
+const postmanEnvironmentFilePicker = ref<HTMLInputElement | null>(null);
+const postmanEnvironmentDocument = ref<PostmanEnvironmentDocument | null>(null);
+const postmanEnvironmentFileName = ref('');
+const postmanEnvironmentMode = ref<PostmanEnvironmentImportMode>('create');
+const postmanEnvironmentTargetName = ref('');
+const postmanEnvironmentConflictChoices = ref<Record<string, 'keep' | 'incoming'>>({});
 const openApiFilePicker = ref<HTMLInputElement | null>(null);
 const openApiFileName = ref('');
 const openApiSpecText = ref('');
@@ -1959,6 +1972,22 @@ const newEnvName = ref('');
 const newVarName = ref('');
 const newVarValue = ref('');
 const newVarSecret = ref(false);
+const postmanEnvironmentConflicts = computed(() => postmanEnvironmentDocument.value
+  ? postmanEnvironmentConflictsForTarget()
+  : []);
+function postmanEnvironmentConflictsForTarget(): string[] {
+  if (
+    !postmanEnvironmentDocument.value
+    || !Object.prototype.hasOwnProperty.call(envStore.value.envs, postmanEnvironmentTargetName.value)
+  ) {
+    return [];
+  }
+  return getPostmanEnvironmentConflicts(
+    selectedEnvStore.value,
+    postmanEnvironmentTargetName.value,
+    postmanEnvironmentDocument.value,
+  );
+}
 
 const selectedEnvStore = computed<EnvStore>(() => ({
   ...envStore.value,
@@ -2126,7 +2155,9 @@ const scopeRows = computed(() => Object.entries(environmentEngine.scopeVars(sele
   .map(([name, value]) => ({
     name,
     value,
-    secret: environmentEngine.isSecret(selectedEnvStore.value, name),
+    secret: environmentEngine.isVariableSecret(selectedEnvStore.value, activeScope.value, name),
+    enabled: environmentEngine.isVariableEnabled(selectedEnvStore.value, activeScope.value, name),
+    variableType: environmentEngine.getVariableMetadata(selectedEnvStore.value, activeScope.value, name).type,
     effectiveScope: environmentEngine.scopeOf(selectedEnvStore.value, name),
   })));
 
@@ -2259,12 +2290,10 @@ function renameScopeVariable(oldName: string, newNameValue: string, value: strin
     banner.value = 'A variable with that name already exists in this scope.';
     return;
   }
-  const wasSecret = environmentEngine.isSecret(current, oldName);
+  const metadata = environmentEngine.getVariableMetadata(current, activeScope.value, oldName);
   let next = environmentEngine.removeScopeVar(current, activeScope.value, oldName);
   next = environmentEngine.setScopeVar(next, activeScope.value, newName, value);
-  if (wasSecret) {
-    next = environmentEngine.setSecret(next, newName, true);
-  }
+  next = environmentEngine.setVariableMetadata(next, activeScope.value, newName, metadata);
   if (!variableExistsInAnyScope(next, oldName)) {
     next = environmentEngine.setSecret(next, oldName, false);
   }
@@ -2283,9 +2312,10 @@ function addScopeVariable() {
     return;
   }
   let next = environmentEngine.setScopeVar(current, activeScope.value, name, newVarValue.value);
-  if (newVarSecret.value) {
-    next = environmentEngine.setSecret(next, name, true);
-  }
+  next = environmentEngine.setVariableMetadata(next, activeScope.value, name, {
+    enabled: true,
+    type: newVarSecret.value ? 'secret' : 'default',
+  });
   persistEnvStore(next);
   newVarName.value = '';
   newVarValue.value = '';
@@ -2304,11 +2334,24 @@ function removeScopeVariable(name: string) {
 
 function toggleScopeSecret(name: string) {
   const current = selectedEnvStore.value;
-  const secret = !environmentEngine.isSecret(current, name);
-  persistEnvStore(environmentEngine.setSecret(current, name, secret));
+  const metadata = environmentEngine.getVariableMetadata(current, activeScope.value, name);
+  const secret = metadata.type !== 'secret';
+  persistEnvStore(environmentEngine.setVariableMetadata(current, activeScope.value, name, {
+    ...metadata,
+    type: secret ? 'secret' : 'default',
+  }));
   banner.value = secret
-    ? `Marked "${name}" as secret. This masks the value and blanks it in exports; it does not encrypt browser storage.`
-    : `Removed the secret marker from "${name}".`;
+    ? `Marked "${name}" as secret in ${scopeLabel(activeScope.value)}. Safe exports omit its value; browser storage is not encrypted.`
+    : `Removed the secret type from "${name}" in ${scopeLabel(activeScope.value)}.`;
+}
+
+function setScopeVariableEnabled(name: string, enabled: boolean) {
+  const current = selectedEnvStore.value;
+  const metadata = environmentEngine.getVariableMetadata(current, activeScope.value, name);
+  persistEnvStore(environmentEngine.setVariableMetadata(current, activeScope.value, name, { ...metadata, enabled }));
+  banner.value = enabled
+    ? `Enabled variable "${name}" in ${scopeLabel(activeScope.value)}.`
+    : `Disabled variable "${name}" in ${scopeLabel(activeScope.value)}. References resolve as empty and do not fall back to a broader scope.`;
 }
 
 function isVariableRevealed(name: string): boolean {
@@ -2341,6 +2384,98 @@ function exportEnvironmentVariables() {
   banner.value = ok
     ? 'Exported resolved variables. Secret-marked values were replaced with empty strings.'
     : 'Could not start the variables download. Check browser download permissions.';
+}
+
+function openPostmanEnvironmentPicker() {
+  postmanEnvironmentFilePicker.value?.click();
+}
+
+function onPostmanEnvironmentFilePicked(event: Event) {
+  const input = event.target as HTMLInputElement;
+  const file = input.files?.[0];
+  input.value = '';
+  if (!file) {
+    return;
+  }
+  if (file.size > 2 * 1024 * 1024) {
+    banner.value = 'The Postman environment file is too large (maximum 2 MB).';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = parsePostmanEnvironment(String(reader.result ?? ''));
+      postmanEnvironmentDocument.value = parsed;
+      postmanEnvironmentFileName.value = file.name;
+      postmanEnvironmentTargetName.value = parsed.name;
+      postmanEnvironmentMode.value = Object.prototype.hasOwnProperty.call(envStore.value.envs, parsed.name) ? 'merge' : 'create';
+      postmanEnvironmentConflictChoices.value = {};
+      banner.value = 'Review the environment import preview. Nothing has been changed yet.';
+    }
+    catch (error) {
+      postmanEnvironmentDocument.value = null;
+      banner.value = error instanceof Error ? error.message : 'Could not read that Postman environment file.';
+    }
+  };
+  reader.onerror = () => {
+    banner.value = 'Could not read that file. Check the file and try again.';
+  };
+  reader.readAsText(file);
+}
+
+function cancelPostmanEnvironmentImport() {
+  postmanEnvironmentDocument.value = null;
+  postmanEnvironmentFileName.value = '';
+  postmanEnvironmentConflictChoices.value = {};
+}
+
+function changePostmanEnvironmentMode(mode: PostmanEnvironmentImportMode) {
+  postmanEnvironmentMode.value = mode;
+  if (mode !== 'create' && !Object.prototype.hasOwnProperty.call(envStore.value.envs, postmanEnvironmentTargetName.value)) {
+    postmanEnvironmentTargetName.value = selectedEnv.value;
+  }
+  else if (mode === 'create' && postmanEnvironmentDocument.value) {
+    postmanEnvironmentTargetName.value = postmanEnvironmentDocument.value.name;
+  }
+  postmanEnvironmentConflictChoices.value = {};
+}
+
+function applyPostmanEnvironmentImport() {
+  const document = postmanEnvironmentDocument.value;
+  if (!document) {
+    return;
+  }
+  if (postmanEnvironmentMode.value === 'replace'
+    && !window.confirm(`Replace every variable in "${postmanEnvironmentTargetName.value}" with the imported environment? This cannot be undone.`)) {
+    return;
+  }
+  try {
+    const result = importPostmanEnvironment(selectedEnvStore.value, document, {
+      mode: postmanEnvironmentMode.value,
+      targetName: postmanEnvironmentTargetName.value,
+      conflicts: postmanEnvironmentConflictChoices.value,
+    });
+    persistEnvStore(result.store, result.targetName);
+    cancelPostmanEnvironmentImport();
+    banner.value = `Imported "${result.targetName}": ${result.added} added, ${result.updated} updated, ${result.kept} kept, ${result.disabled} disabled, ${result.secrets} secret.`;
+  }
+  catch (error) {
+    banner.value = error instanceof Error ? error.message : 'The environment could not be imported. Existing data was not changed.';
+  }
+}
+
+function exportPostmanEnvironmentFile(includeSecrets = false) {
+  if (includeSecrets && !window.confirm(`Export literal secret values from "${selectedEnv.value}"? The downloaded JSON will contain credentials in plain text.`)) {
+    return;
+  }
+  const content = JSON.stringify(exportPostmanEnvironment(selectedEnvStore.value, selectedEnv.value, { includeSecrets }), null, 2);
+  const filename = buildDownloadFilename('api-studio', `${selectedEnv.value}.postman_environment.json`);
+  const ok = downloadTextFile({ content, filename, mimeType: 'application/json' });
+  banner.value = ok
+    ? includeSecrets
+      ? 'Exported Postman environment with literal secret values. Keep this file private.'
+      : 'Exported a safe Postman environment. Secret values were blanked; browser storage is not encrypted.'
+    : 'Could not start the environment download. Check browser download permissions.';
 }
 
 // ── 运行 ────────────────────────────────────────────────────────────
@@ -2933,6 +3068,14 @@ function onMenuSelect(key: string, node: TreeNode) {
         @change="onOpenApiFilePicked"
       >
       <input
+        ref="postmanEnvironmentFilePicker"
+        type="file"
+        accept=".postman_environment.json,.json,application/json"
+        class="api-file-input"
+        data-test-id="postman-environment-file"
+        @change="onPostmanEnvironmentFilePicked"
+      >
+      <input
         ref="backupFilePicker"
         type="file"
         accept=".json,application/json"
@@ -3433,7 +3576,57 @@ function onMenuSelect(key: string, node: TreeNode) {
             >
               Export resolved variables
             </button>
+            <button class="api-mini-action" type="button" data-test-id="import-postman-environment" @click="openPostmanEnvironmentPicker">
+              Import Postman environment
+            </button>
+            <button class="api-mini-action" type="button" data-test-id="export-postman-environment" @click="exportPostmanEnvironmentFile(false)">
+              Export Postman environment
+            </button>
+            <button class="api-mini-action" type="button" data-test-id="export-postman-environment-with-secrets" @click="exportPostmanEnvironmentFile(true)">
+              Export with secrets…
+            </button>
           </div>
+
+          <section v-if="postmanEnvironmentDocument" class="api-import-notes api-backup-preview" data-test-id="postman-environment-preview" aria-label="Postman environment import preview">
+            <div class="api-import-notes-head">Postman environment import preview</div>
+            <p><strong>{{ postmanEnvironmentFileName }}</strong> · {{ postmanEnvironmentDocument.name }} · {{ postmanEnvironmentDocument.variables.length }} variable(s)</p>
+            <p>{{ postmanEnvironmentDocument.variables.filter(item => item.type === 'secret').length }} secret · {{ postmanEnvironmentDocument.variables.filter(item => !item.enabled).length }} disabled · values are hidden in this preview</p>
+            <div class="api-io-row" role="group" aria-label="Environment import strategy">
+              <label class="api-openapi-field">
+                <span>Import action</span>
+                <select :value="postmanEnvironmentMode" data-test-id="postman-environment-mode" @change="changePostmanEnvironmentMode(($event.target as HTMLSelectElement).value as PostmanEnvironmentImportMode)">
+                  <option value="create">Create new environment</option>
+                  <option value="merge">Merge into existing</option>
+                  <option value="replace">Replace existing environment</option>
+                </select>
+              </label>
+              <label class="api-openapi-field">
+                <span>Target environment</span>
+                <input v-if="postmanEnvironmentMode === 'create'" v-model="postmanEnvironmentTargetName" data-test-id="postman-environment-target-new" aria-label="New environment name">
+                <select v-else v-model="postmanEnvironmentTargetName" data-test-id="postman-environment-target-existing" aria-label="Target existing environment">
+                  <option v-for="option in envOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
+                </select>
+              </label>
+            </div>
+            <div v-if="postmanEnvironmentMode === 'merge' && postmanEnvironmentConflicts.length" class="api-env-import-conflicts" data-test-id="postman-environment-conflicts">
+              <p>Choose what to do with each existing key. Existing values are kept by default.</p>
+              <label v-for="key in postmanEnvironmentConflicts" :key="key" class="api-env-import-conflict">
+                <code>{{ key }}</code>
+                <select :value="postmanEnvironmentConflictChoices[key] ?? 'keep'" :data-test-id="`postman-environment-conflict-${key}`" @change="postmanEnvironmentConflictChoices = { ...postmanEnvironmentConflictChoices, [key]: ($event.target as HTMLSelectElement).value as 'keep' | 'incoming' }">
+                  <option value="keep">Keep existing value</option>
+                  <option value="incoming">Use imported value</option>
+                </select>
+              </label>
+            </div>
+            <ul v-if="postmanEnvironmentDocument.warnings.length">
+              <li v-for="warning in postmanEnvironmentDocument.warnings" :key="warning">{{ warning }}</li>
+            </ul>
+            <p>Import is processed in this browser. It does not send requests or contact the API relay.</p>
+            <div class="api-io-row">
+              <button class="api-mini-action" type="button" data-test-id="apply-postman-environment-import" @click="applyPostmanEnvironmentImport">Apply import</button>
+              <button class="api-mini-action" type="button" data-test-id="cancel-postman-environment-import" @click="cancelPostmanEnvironmentImport">Cancel</button>
+            </div>
+          </section>
 
           <div v-if="scopeRows.length" class="api-env-variable-list" data-test-id="variable-list">
             <div
@@ -3472,16 +3665,23 @@ function onMenuSelect(key: string, node: TreeNode) {
               </div>
               <span class="api-env-origin" data-test-id="scope-origin">
                 {{ row.effectiveScope === activeScope ? 'Effective' : `Overridden by ${scopeLabel(row.effectiveScope)}` }}
+                · {{ row.variableType }}
               </span>
-              <button
-                class="api-mini-action"
-                :class="{ 'is-secret': row.secret }"
-                type="button"
-                data-test-id="toggle-variable-secret"
-                @click="toggleScopeSecret(row.name)"
-              >
-                {{ row.secret ? 'Secret ✓' : 'Make secret' }}
-              </button>
+              <div class="api-env-variable-actions">
+                <label class="api-env-enabled-toggle">
+                  <input type="checkbox" :checked="row.enabled" :data-test-id="`var-enabled-${row.name}`" @change="setScopeVariableEnabled(row.name, ($event.target as HTMLInputElement).checked)">
+                  Enabled
+                </label>
+                <button
+                  class="api-mini-action"
+                  :class="{ 'is-secret': row.secret }"
+                  type="button"
+                  data-test-id="toggle-variable-secret"
+                  @click="toggleScopeSecret(row.name)"
+                >
+                  {{ row.secret ? 'Secret ✓' : 'Make secret' }}
+                </button>
+              </div>
               <button
                 class="api-mini-action api-env-remove"
                 type="button"
@@ -3524,7 +3724,7 @@ function onMenuSelect(key: string, node: TreeNode) {
         </div>
 
         <p class="api-env-disclosure" data-test-id="environment-disclosure">
-          Saved in this browser's localStorage for this website's origin. Environment names and all three scopes share the legacy API Debugger store; the selection made here does not change its default environment. Secret marking applies to a variable name across scopes, masks its value here and blanks it in exports; it does not encrypt the value at rest. Variables are substituted into requests sent through the first-party API relay.
+          Saved in this browser's localStorage for this website's origin. Environment names and all three scopes share the API Debugger store; the selection made here does not change its default environment. Variable type and enabled state are preserved in backups and Postman environment files. Disabled values resolve as empty and still override broader scopes. Secret values are masked and omitted from safe exports, but browser storage is not encrypted at rest. Variables are substituted into requests sent through the first-party API relay.
         </p>
       </section>
 
@@ -6383,7 +6583,7 @@ function onMenuSelect(key: string, node: TreeNode) {
 }
 .api-env-variable-row {
   display: grid;
-  grid-template-columns: minmax(115px, 0.85fr) minmax(180px, 1.35fr) minmax(110px, 0.8fr) auto auto;
+  grid-template-columns: minmax(115px, 0.85fr) minmax(180px, 1.35fr) minmax(110px, 0.8fr) auto;
   align-items: center;
   gap: 7px;
   padding: 8px;
@@ -6399,6 +6599,31 @@ function onMenuSelect(key: string, node: TreeNode) {
 }
 .api-env-variable-value input {
   flex: 1 1 auto;
+}
+.api-env-variable-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.api-env-enabled-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--api-text-soft);
+  font-size: var(--api-fs-xs);
+  white-space: nowrap;
+}
+.api-env-import-conflicts {
+  display: grid;
+  gap: 7px;
+}
+.api-env-import-conflict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 .api-env-origin {
   color: var(--api-text-faint);
@@ -6471,15 +6696,17 @@ function onMenuSelect(key: string, node: TreeNode) {
   }
   .api-env-variable-name,
   .api-env-variable-value,
-  .api-env-origin {
+  .api-env-origin,
+  .api-env-variable-actions {
     grid-column: 1 / -1;
   }
   .api-env-variable-value {
-    grid-column: 1;
+    grid-column: 1 / -1;
   }
   .api-env-variable-row .api-env-remove {
     grid-column: 2;
-    grid-row: 2;
+    grid-row: auto;
+    justify-self: end;
   }
   .api-env-variable-add {
     grid-template-columns: minmax(0, 1fr) auto;
