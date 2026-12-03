@@ -3724,7 +3724,7 @@ function onMenuSelect(key: string, node: TreeNode) {
         </div>
 
         <p class="api-env-disclosure" data-test-id="environment-disclosure">
-          Saved in this browser's localStorage for this website's origin. Environment names and all three scopes share the API Debugger store; the selection made here does not change its default environment. Variable type and enabled state are preserved in backups and Postman environment files. Disabled values resolve as empty and still override broader scopes. Secret values are masked and omitted from safe exports, but browser storage is not encrypted at rest. Variables are substituted into requests sent through the first-party API relay.
+          Saved in this browser's localStorage for this website's origin. Environment names and all three scopes share the API Debugger store; the selection made here does not change its default environment. Variable type and enabled state are preserved in backups and Postman environment files. Disabled values resolve as empty and still override broader scopes. Secret values are masked and omitted from safe exports; this does not encrypt the value at rest. Variables are substituted into requests sent through the first-party API relay.
         </p>
       </section>
 
