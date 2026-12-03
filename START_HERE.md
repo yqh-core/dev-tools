@@ -1,3 +1,28 @@
+# CURRENT AUTHORITATIVE CLOSEOUT — 2026-12-03 (API Studio FROZEN)
+
+This block supersedes older API Studio continuation instructions and roadmap snapshots below. Do not reopen API Studio feature work merely because an older section still lists it as the next product candidate.
+
+## API Studio — final release accepted
+- Product: **API Studio — by DigDevBox**, independent Production host: https://apistudio.digdevbox.com.
+- Closeout PR [#415](https://github.com/yqh-core/dev-tools/pull/415) merged at `143b3ebe9f0c380bd4075c886169517bb6693bdc`.
+- Exact candidate head: `1ecad7e1093f597a05f31b9c283c551a7eae3b78`.
+- Candidate CI [#47128890220](https://github.com/yqh-core/dev-tools/actions/runs/47128890220): SUCCESS — 145 test files / 1,653 unit tests.
+- Candidate Verify [#47128890206](https://github.com/yqh-core/dev-tools/actions/runs/47128890206): SUCCESS — Main E2E 201/201; API Studio E2E 44/44; API Studio build output contract 58/58.
+- API Studio E2E includes the integrated environment → collection → diagnose → recover journey on desktop/mobile; Postman Environment import/conflict/safe-export on desktop/mobile; OpenAPI refresh value preservation and atomic cancellation; first request, History reopen without re-send, auth/privacy, response inspection and responsive acceptance.
+- Post-merge Verify [#47130633848](https://github.com/yqh-core/dev-tools/actions/runs/47130633848): SUCCESS; independent API Studio validation 44/44.
+- Exact merged-SHA Cloudflare Pages `apistudio` deployment succeeded. Production smoke [#47131200986](https://github.com/yqh-core/dev-tools/actions/runs/47131200986): SUCCESS — 8/8 production Chromium checks.
+- Main post-deploy smoke [#47131200791](https://github.com/yqh-core/dev-tools/actions/runs/47131200791) and production crawl/quality audit [#47131200871](https://github.com/yqh-core/dev-tools/actions/runs/47131200871): SUCCESS.
+- Delivered: scoped variable metadata and legacy migration; Environment → Collection → Global precedence with disabled shadowing; strict Postman Environment JSON preview/create/merge/replace; safe export and explicit full-secret confirmation; Backup v5 with v1–v4 restore; Guide 02 and support/handoff documentation.
+
+## Freeze boundary
+API Studio is **FROZEN / independently production-operated**. No planned feature work, protocol expansion, OAuth2, hosted Vault, team sync, cloud storage or CLI/CI runner work. Reopen only for critical security, production availability/incident, reproducible release-blocking regression, or explicit owner instruction. Normal platform maintenance continues.
+
+Do not overclaim: Postman Environment scope only; Postman Collection `variable[]` and Global-scope files remain deferred. Browser localStorage is plaintext at rest; secret masking/redaction is not encryption or a hosted vault. Issue [#221](https://github.com/yqh-core/dev-tools/issues/221) still tracks Relay capacity / real-IP / multi-IP / lease / cost-quota / rollback owner evidence. Issue [#219](https://github.com/yqh-core/dev-tools/issues/219) still tracks trademark/counsel review; CNIPA remains UNKNOWN. Software CI does not resolve these external gates.
+
+Durable closeout and portfolio handoff: [Issue #303](https://github.com/yqh-core/dev-tools/issues/303) and [Issue #325](https://github.com/yqh-core/dev-tools/issues/325).
+
+---
+
 ## 2026-12-03 POST-MERGE CONTINUATION — VERIFIED CURRENT STATE
 
 **Main HEAD:** `d9cd888112f4bf551db7ca42918b5d4bbdc7eda1` (PR #413 merged). This section supersedes earlier "current" snapshots below; older entries remain historical evidence, not the live branch state.
