@@ -112,7 +112,7 @@ test.describe('Homepage task discovery', () => {
     await expect(preview.locator('a.hero-preview-link')).toHaveAttribute('href', '/regex-tester/');
   });
 
-  test('keeps the preview teaser in the mobile first fold and expands on demand', async ({ page }) => {
+  test('keeps the preview teaser in the mobile first fold and expands on demand', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto('/');
@@ -124,10 +124,27 @@ test.describe('Homepage task discovery', () => {
     await expect(summary).toBeVisible();
     await expect(disclosure).not.toHaveAttribute('open', '');
 
-    const teaserBox = await summary.boundingBox();
-    expect(teaserBox).not.toBeNull();
-    expect(teaserBox!.y + teaserBox!.height).toBeLessThanOrEqual(844);
-    expect(teaserBox!.height).toBeGreaterThanOrEqual(44);
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+    });
+    const teaserMetrics = await summary.evaluate(element => {
+      const rect = element.getBoundingClientRect();
+      return {
+        top: Math.round(rect.top * 100) / 100,
+        bottom: Math.round(rect.bottom * 100) / 100,
+        height: Math.round(rect.height * 100) / 100,
+        viewportHeight: window.innerHeight,
+        scrollY: window.scrollY,
+      };
+    });
+    await testInfo.attach('homepage-mobile-teaser-viewport-metrics', {
+      body: JSON.stringify(teaserMetrics, null, 2),
+      contentType: 'application/json',
+    });
+    expect(teaserMetrics.scrollY).toBe(0);
+    expect(teaserMetrics.top).toBeGreaterThanOrEqual(0);
+    expect(teaserMetrics.bottom).toBeLessThanOrEqual(teaserMetrics.viewportHeight);
+    expect(teaserMetrics.height).toBeGreaterThanOrEqual(44);
 
     await summary.focus();
     await page.keyboard.press('Enter');
@@ -159,9 +176,12 @@ test.describe('Homepage task discovery', () => {
       const copyBox = await copyButton.boundingBox();
       expect(copyBox?.height).toBeGreaterThanOrEqual(44);
       await copyButton.click();
-      const cta = await preview.locator('a.hero-preview-link').boundingBox();
-      expect(cta).not.toBeNull();
-      expect(cta!.y + cta!.height).toBeLessThanOrEqual(844);
+      const cta = await preview.locator('a.hero-preview-link').evaluate(element => {
+        const rect = element.getBoundingClientRect();
+        return { top: rect.top, bottom: rect.bottom, viewportHeight: window.innerHeight };
+      });
+      expect(cta.top).toBeGreaterThanOrEqual(0);
+      expect(cta.bottom).toBeLessThanOrEqual(cta.viewportHeight);
       const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
       expect(documentWidth).toBeLessThanOrEqual(390);
     }
@@ -178,11 +198,23 @@ test.describe('Homepage task discovery', () => {
       await expect(summary).toBeVisible();
       await expect(disclosure).not.toHaveAttribute('open', '');
 
-      const box = await summary.boundingBox();
-      expect(box).not.toBeNull();
-      expect(box!.y).toBeGreaterThanOrEqual(0);
-      expect(box!.y + box!.height).toBeLessThanOrEqual(viewport.height);
-      expect(box!.height).toBeGreaterThanOrEqual(44);
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+      });
+      const box = await summary.evaluate(element => {
+        const rect = element.getBoundingClientRect();
+        return {
+          top: rect.top,
+          bottom: rect.bottom,
+          height: rect.height,
+          viewportHeight: window.innerHeight,
+          scrollY: window.scrollY,
+        };
+      });
+      expect(box.scrollY).toBe(0);
+      expect(box.top).toBeGreaterThanOrEqual(0);
+      expect(box.bottom).toBeLessThanOrEqual(box.viewportHeight);
+      expect(box.height).toBeGreaterThanOrEqual(44);
 
       const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
       expect(documentWidth).toBeLessThanOrEqual(viewport.width);
