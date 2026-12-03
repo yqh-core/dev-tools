@@ -446,6 +446,12 @@ test('captures the violet palette in light and dark modes', async ({ page }, tes
       await expect.poll(() => page.evaluate(() => document.documentElement.classList.contains('dark')))
         .toBe(themeCase.dark);
 
+      const previewDisclosure = page.locator('details.home-hero-preview-disclosure');
+      const previewIsOpen = await previewDisclosure.evaluate(element => (element as HTMLDetailsElement).open);
+      if (!previewIsOpen) {
+        await page.locator('summary.hero-preview-topline-mobile').click();
+      }
+
       const previewCta = page.locator('.hero-preview-link');
       const secondaryCta = page.locator('.hero-cta:not(.hero-cta-workspace)');
       await expect(previewCta).toBeVisible();

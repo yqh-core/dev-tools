@@ -598,7 +598,7 @@ onBeforeUnmount(() => {
               :open="!isCompactHomePreview || isHomeDemoExpanded"
               @toggle="onHomeDemoDisclosureToggle"
             >
-              <summary class="hero-preview-topline-mobile">
+              <summary class="hero-preview-topline hero-preview-topline-mobile">
                 <span class="hero-preview-status" aria-hidden="true" />
                 <span>{{ t('home.demo.eyebrow') }}</span>
               </summary>
@@ -2215,7 +2215,7 @@ onBeforeUnmount(() => {
 @media (max-width: 600px) {
   .home-hero {
     margin-bottom: 18px;
-    padding: 18px 16px 16px;
+    padding: 14px 16px 10px;
 
     .home-hero-title {
       margin-bottom: 6px;
@@ -2230,7 +2230,7 @@ onBeforeUnmount(() => {
   }
 
   .home-hero-layout {
-    gap: 8px;
+    gap: 4px;
   }
 
   .hero-badges {

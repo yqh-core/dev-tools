@@ -42,3 +42,18 @@ After acceptance: audit five homepage tasks; select the next Main tool by a repr
 ## Scheduled work attribution
 
 Product Execution run `b3cf82b1-fd64-832d-a0ef-cc0588e98cc3` was a source/competitor audit, not code implementation. UX QA run `093bb19b-b5d8-8332-b2f7-e6c5401c8459` reviewed the then-failing auth candidate, not all ten products. Both schedules were left unchanged; verify current IDs before attributing future results.
+
+
+## 2026-12-03 exact-head failure and remediation
+
+PR #413 prior head `ee7550a444907c85bc4448abcdb7308201700cf8`: CI SUCCESS; Verify Main validation FAILED with 199 passed / 2 failed; API Studio validation and both Pages previews SUCCESS.
+
+Root causes from exact Actions log:
+- At 390×844 the summary's bottom was y=856.09, 12.09px below the viewport.
+- The light/dark palette test expected an internal preview CTA to remain visible while its parent disclosure was correctly collapsed.
+
+The corrected candidate shares the existing eyebrow class, trims only compact-mobile hero spacing by 14px and explicitly expands the work surface in the palette test. The first-fold test still requires a closed summary inside the viewport; task-flow E2E still opens it by keyboard Enter and runs/copies JSON, JWT and Regex outputs.
+
+A small CI optimization is included in this remediation batch: classify exactly `Home.page.vue` and the two Main homepage E2E specs as Main-only, with regression tests proving `ApiStudio.page.vue`, unknown pages and shared paths remain fail-closed. The previous candidate's extra API Studio validation passed but was unrelated; the new exact-head run must prove the lane is safely skipped.
+
+Do not reuse any successful check from the failed old SHA. Require new CI, Verify Main E2E and both Pages previews before merge, then check Production identity and visual behavior.
