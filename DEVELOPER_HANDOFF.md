@@ -1,14 +1,14 @@
-# CURRENT DEVELOPER HANDOFF — 2026-12-03 (Main c731751; API Studio E2E correction)
+# CURRENT DEVELOPER HANDOFF — 2026-12-03 (Main c731751; API Studio tree test correction)
 
-Current Main `c731751e6c8f67d5537441acdd2fd6a5f338dd1d` passed exact Main CI/Verify and relevant production smoke/crawl checks. PR #409 is based on current Main (0 behind, mergeable=true).
+Main `c731751e6c8f67d5537441acdd2fd6a5f338dd1d` has exact CI/Verify and relevant Production smoke/crawl SUCCESS. PR #409 is aligned to Main with 0 commits behind and mergeable=true.
 
-Candidate `587ca3f` produced terminal evidence: both Pages previews green; CI failed on two Basic Auth redaction Lint errors; Verify main lane 198/199 and API Studio lane 41/42. The two browser failures were stale test contracts: a new request now inherits auth by default so the legacy editor test must click `Override for this request` before opening auth type; the Main test used `toBeDisabled()` on a Naive UI wrapper div, so it must check that the disabled selector does not open any visible options and retain the native password input disabled check.
+Candidate `25de1f2` passed both Pages previews; CI unit tests reported 1,632/1,635 tests passing with three failures in `collection-tree.test.ts`. The three failures are stale fixtures, not production-source defects: (1) imported request's `_postman_id` is `inherited-request`, while the test looked up `inherited`; (2) persistence test added a request-level auth profile while leaving mode inherit, correctly rejected by `updateRequestNode`; (3) legacy-tree test mapped only root-folder children and missed the nested Request. The correction uses the real imported id, sets `authMode:'override'` in the persistence test and asserts round-trip mode, and recursively clears authMode for the intended legacy request.
 
-Candidate `a2f2c44790f988b57b41a561183f1c3e04356b70` fixed those roots and the two Lint rules. One duplicate click in the revised Bearer-selection test was introduced by the edit itself and removed in the immediate follow-up candidate. Validate only the latest live PR SHA; do not merge based on older previews/tests.
+Verify `47011354997`: independent API Studio Validation SUCCESS; Main Validation still executing its tool E2E matrix at last check. The test correction is prepared but must not be pushed until Main Validation reaches terminal, to avoid cancelling that run.
 
-Require exact-head CI and Verify terminal-success, both Pages previews and independent-host API Studio Production acceptance. No merge/Production acceptance yet. Preserve explicit Send/Run-only networking, no inherited credential persistence, unsupported-auth fail-closed and truthful localStorage disclosure.
+Fresh exact-head CI/Verify and both Pages previews are required after the correction. No merge or Production acceptance yet. Keep product inheritance default, explicit override, Relay privacy, fail-closed unsupported auth and localStorage disclosure intact.
 
-After #409, close #393 route Production acceptance (do not reimplement PR #395), then continue Main homepage five-group first-fold and selected tools, Forge Notes editorial/editor UX, selective StreamPlay/IP Locator and owner-gated DigImg. Preserve all investment tiers.
+After #409, continue #393 Production acceptance, Main homepage/five-group plus selected tools, Forge Notes, selective StreamPlay/IP Locator, and owner-gated DigImg. Preserve all investment tiers.
 ---
 
 ---

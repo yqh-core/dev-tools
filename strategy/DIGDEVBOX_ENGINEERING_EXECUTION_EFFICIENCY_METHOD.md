@@ -1,3 +1,13 @@
+## 2026-12-03: unit-test fixture corrections for auth inheritance
+
+Candidate `25de1f2` CI reported 1,632/1,635 passing; all three failed in `collection-tree.test.ts`:
+1. Postman import fixture uses `_postman_id: 'inherited-request'` but the test called the resolver with `'inherited'`. Correct the test to use the persisted stable id for original, full round-trip and safe round-trip assertions.
+2. Persistence test adds a request-level API Key profile to a request created in inherit mode. `updateRequestNode` correctly rejects storing child auth while `authMode === 'inherit'`. Make the test intent explicit by patching `authMode:'override'` and assert that this survives serialize/restore.
+3. Legacy compatibility test changes only direct children of the root folder, but its request is nested under a second Folder. Build the legacy fixture with a recursive `TreeNode` traversal and remove `authMode` only from the intended nested request. Then resolver should retain old request-local semantics rather than inherit the parent's Basic profile.
+
+These are test-fixture/identifier defects, not reasons to relax `updateRequestNode`, Postman fail-closed parsing or the resolver. Keep source guards unchanged.
+
+---
 ## 2026-12-03 follow-up: remove a duplicate test action before validation
 
 The `a2f2c44` candidate updated the API Studio auth E2E to explicitly enter Override, but inspection of the exact diff found that the Bearer option click was duplicated. This is an edit defect, not a product defect. Remove the duplicate so the test performs one selection, then runs the unchanged secret masking/manual-header/no-relay assertions. Future source diffs must be reviewed for duplicated action lines in the same tree before the branch ref is advanced.

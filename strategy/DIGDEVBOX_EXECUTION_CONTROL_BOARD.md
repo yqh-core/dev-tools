@@ -1,21 +1,22 @@
-## CURRENT CONTINUATION — 2026-12-03 (Main c731751; API Studio PR #409 E2E correction consolidated)
+## CURRENT CONTINUATION — 2026-12-03 (Main c731751; API Studio exact-head test fixes)
 
 ### Verified Main baseline
-- Current Main: `c731751e6c8f67d5537441acdd2fd6a5f338dd1d`; exact CI #46969881125 / Verify #46969881234 and Production API Studio smoke #46970033950, SEO smoke #46970034001 and crawl #46970034014 passed.
-- PR #409 is aligned to Main with 0 commits behind and GitHub mergeable=true.
+- Current Main is `c731751e6c8f67d5537441acdd2fd6a5f338dd1d`; exact Main CI #46969881125 / Verify #46969881234, API Studio Production smoke #46970033950, SEO smoke #46970034001 and technical crawl #46970034014 passed.
+- PR #409 remains based on current Main and GitHub mergeability is true (0 commits behind).
 
-### Active API Studio WIP
-- PR #409: https://github.com/yqh-core/dev-tools/pull/409. Feature slice remains Collection → nearest Folder → Request inheritance, explicit Override/No Auth, visible source/Edit parent, Postman v2.1, backup v4/v1-v3 restore, one auth resolver for readiness/Send/Runner, unsupported-auth fail-closed, safe redaction and responsive guidance.
-- Predecessor `587ca3f` exact validation: Pages previews both SUCCESS; CI failed only on two Basic Auth export Lint rules; Verify Main E2E 198/199 and API Studio E2E 41/42. Detailed root causes and the corrective test contract are recorded in the dated session log.
-- Current candidate `a2f2c44790f988b57b41a561183f1c3e04356b70` contains the lint block fix, explicit Override path in the legacy editor E2E, and correct disabled-menu behavior assertion in the Main API Studio E2E. A duplicate Bearer-option click introduced during the test rewrite was removed in the next single-file correction candidate; do not attribute any old checks to that correction SHA.
-- Next exact-head release gate: CI lint/unit/type; Verify main + independent API Studio browser suites and aggregate; both CoderKit/API Studio Pages previews; then independent API Studio Production smoke. No merge/Production acceptance until terminal success.
-- Safety remains passive edit/readiness/history = no Relay, explicit Send/Run only, no inherited credentials saved into children/history/reports, unsupported auth fails closed, and localStorage is not encrypted at rest.
+### API Studio active WIP — PR #409
+- Live PR: https://github.com/yqh-core/dev-tools/pull/409. Always read its current head before attributing tests.
+- Product scope: Collection → nearest Folder → Request auth inheritance; explicit Override and No Auth; parent source/Edit parent; Postman v2.1 import/export; backup v4 with v1-v3 restore; shared resolver across readiness/Send/Runner; unsupported auth fail-closed; safe redaction; desktop/mobile help and tests.
+- Candidate `25de1f2` had both Pages previews green; CI #47011354942 failed only on three test cases in `collection-tree.test.ts`, while 1,632/1,635 unit tests passed. Root causes: Postman fixture's Request id is `inherited-request`, but the test looked up `inherited`; persistence test saved a request auth profile without explicitly changing `authMode` from inherit to override; legacy test's mapper only traversed one folder depth and did not strip `authMode` from the nested request.
+- The next consolidated correction updates the lookup ids, marks the persisted test profile as `override`, asserts that mode round-trips, and recursively constructs the legacy request-local tree. No production behavior is being weakened.
+- Verify #47011354997: API Studio Validation completed SUCCESS; Main Validation remained in progress at the last snapshot. The new test correction waits for that job to reach terminal before branch update; the predecessor's checks will not be reused.
+- Earlier E2E fixes remain in current candidate: explicit Override step in product-site editor journey, behavioral no-options assertion for disabled Naive UI auth selector, and two-rule Basic Auth export lint formatting fix.
+- Release requires fresh exact-head CI/Verify, both Pages previews, then independent Production smoke on https://apistudio.digdevbox.com. Do not merge or claim Production acceptance early.
+- Safety invariants: passive editing/readiness/history makes zero Relay calls; only explicit Send/Run materializes credentials; inherited credentials do not persist to child/history/report; unsupported declared auth blocks parent fallback; localStorage is not encrypted at rest.
 
-### Portfolio and governance
-1. API Studio #409; 2. HTTP Status Checker Production acceptance #393; 3. Main first-fold/five groups and complete selected-tool vertical slices; 4. Forge Notes editorial/editor UX; 5. selective StreamPlay/IP Locator; 6. DigImg only after Windows Runner owner audit A–D.
-- Retain all HOLD/FROZEN/MAINTAIN-ONLY tiers and each product's distinct brand visual direction. Low-sample growth analytics remains monitor-only.
-
----
+### Ten-product order
+1. API Studio #409; 2. HTTP Status Checker Production acceptance #393; 3. Main homepage first-fold/five groups and selected complete tool improvements; 4. Forge Notes editorial/editor UX; 5. selective StreamPlay/IP Locator; 6. DigImg only after Windows Runner owner security gate A–D.
+- Nine core sites plus independent API Studio remain ten distinct brands. Preserve all HOLD/FROZEN/MAINTAIN-ONLY tiers.
 ---
 
 ---

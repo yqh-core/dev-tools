@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   type CollectionNode,
   type ScriptEvents,
+  type TreeNode,
   addFolder,
   addRequest,
   ancestorFolders,
@@ -357,11 +358,11 @@ describe('树互操作 round-trip（importCollectionTree ↔ exportCollectionTre
     expect(folder && 'items' in folder ? folder.auth : undefined).toEqual({
       type: 'basic', username: 'service-user', password: 'folder-password',
     });
-    expect(resolveEffectiveAuth(imported.tree, 'inherited')).toMatchObject({
+    expect(resolveEffectiveAuth(imported.tree, 'inherited-request')).toMatchObject({
       auth: { type: 'basic', username: 'service-user', password: 'folder-password' },
       source: { level: 'folder', id: 'auth-folder' },
     });
-    expect(findRequestNode(imported.tree, 'inherited')?.authMode).toBe('inherit');
+    expect(findRequestNode(imported.tree, 'inherited-request')?.authMode).toBe('inherit');
     expect(resolveEffectiveAuth(imported.tree, 'no-auth-request')).toMatchObject({
       auth: { type: 'none' },
       source: { level: 'request', id: 'no-auth-request' },
@@ -372,7 +373,7 @@ describe('树互操作 round-trip（importCollectionTree ↔ exportCollectionTre
 
     const full = exportCollectionTree(imported.tree, false);
     const fullRoundTrip = importCollectionTree(JSON.stringify(full)).tree;
-    expect(resolveEffectiveAuth(fullRoundTrip, 'inherited').auth).toEqual({ type: 'basic', username: 'service-user', password: 'folder-password' });
+    expect(resolveEffectiveAuth(fullRoundTrip, 'inherited-request').auth).toEqual({ type: 'basic', username: 'service-user', password: 'folder-password' });
     expect(resolveEffectiveAuth(fullRoundTrip, 'no-auth-request').auth).toEqual({ type: 'none' });
     expect(resolveEffectiveAuth(fullRoundTrip, 'unsupported-request').blocked).toContain('unsupported');
 
@@ -382,7 +383,7 @@ describe('树互操作 round-trip（importCollectionTree ↔ exportCollectionTre
     expect(safeText).not.toContain('folder-password');
     expect(safeText).not.toContain('service-user');
     const safeRoundTrip = importCollectionTree(safeText).tree;
-    expect(resolveEffectiveAuth(safeRoundTrip, 'inherited').auth).toEqual({ type: 'basic', username: '', password: '' });
+    expect(resolveEffectiveAuth(safeRoundTrip, 'inherited-request').auth).toEqual({ type: 'basic', username: '', password: '' });
   });
 
   it('导出保形 + 再导入：嵌套结构与节点 ID round-trip 一致', () => {
@@ -415,6 +416,7 @@ describe('持久化（serializeCollectionTree / loadCollectionTree）', () => {
     const request = findRequestNode(original, 'rA1')!;
     const updated = updateRequestNode(original, 'rA1', {
       request: { ...request.request, auth: { type: 'api-key-query', key: 'client_key', value: '{{CLIENT_KEY}}' } },
+      authMode: 'override',
     });
     expect(updated.error).toBeUndefined();
     const loaded = loadCollectionTree(serializeCollectionTree(updated.tree!), null, null);
@@ -422,6 +424,7 @@ describe('持久化（serializeCollectionTree / loadCollectionTree）', () => {
     expect(findRequestNode(loaded.tree, 'rA1')?.request.auth).toEqual({
       type: 'api-key-query', key: 'client_key', value: '{{CLIENT_KEY}}',
     });
+    expect(findRequestNode(loaded.tree, 'rA1')?.authMode).toBe('override');
     const unsupportedAuthTree = parseCollectionTree({
       ...updated.tree!,
       items: [{
@@ -516,12 +519,13 @@ describe('authentication inheritance', () => {
       source: { level: 'request', id: 'no-auth' },
     });
 
-    const legacy = {
-      ...tree,
-      items: tree.items.map(folder => 'items' in folder
-        ? { ...folder, items: folder.items.map(item => item.id === 'inherited' ? { ...item, authMode: undefined, request: req() } : item) }
-        : folder),
-    } as CollectionNode;
+    const toLegacyRequestLocal = (node: TreeNode): TreeNode => {
+      if ('items' in node) {
+        return { ...node, items: node.items.map(toLegacyRequestLocal) };
+      }
+      return node.id === 'inherited' ? { ...node, authMode: undefined, request: req() } : node;
+    };
+    const legacy: CollectionNode = { ...tree, items: tree.items.map(toLegacyRequestLocal) };
     expect(resolveEffectiveAuth(legacy, 'inherited')).toMatchObject({
       auth: { type: 'none' },
       source: { level: 'request', id: 'inherited' },

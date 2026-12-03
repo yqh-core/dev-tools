@@ -174,3 +174,16 @@ Consolidated source/test correction: braces around the Basic Auth redaction/expo
 ## 11. 2026-12-03 final diff review — remove duplicate option click
 
 A source diff review of candidate `a2f2c44790f988b57b41a561183f1c3e04356b70` found that the replacement had retained the original Bearer option click after adding one in the new explicit-Override block, resulting in two identical clicks. This is a test-edit defect caught before claiming validation. The immediate follow-up removes the duplicate while preserving the sequence: assert inherited No Auth → click explicit Override → choose Bearer once → test local credentials/response redaction/manual header → later test API Key query. The latest PR head is the sole source for fresh checks.
+
+
+## 12. 2026-12-03 CI unit-test result — three fixture defects identified
+
+Exact candidate `25de1f24cc828531bd4b6099a73768e6dc6c7d07`:
+- Pages: CoderKit SUCCESS (#143930747722); API Studio SUCCESS (#143931055880).
+- CI #47011354942: 1,632/1,635 passed; all three failures were in `src/tools/api-debugger/collection-tree.test.ts`.
+- Fail #1 (Postman import round-trip): fixture's imported Request uses `_postman_id = inherited-request`; assertion called `resolveEffectiveAuth(..., 'inherited')`, resulting in the correct `Request not found` fail-closed response. Correct the test to use stable request ID `inherited-request` for imported, full and safe round-trip assertions.
+- Fail #2 (persisted request auth): test called `updateRequestNode()` with a new request-level API Key auth while the original request remains `authMode:'inherit'`. Production guard correctly rejected it. Mark the test request as `override` and assert the mode remains override after serialization/restoration.
+- Fail #3 (legacy semantics): test's conversion mapped only root-level folder children, but target request is nested under Reports → Admin. Recursively transform the target request to remove authMode while retaining a request-local No Auth state; then resolver should return No Auth from the request.
+- Verify #47011354997: API Studio Validation completed SUCCESS; Main Validation was still running its Main E2E tool matrix. No branch update until this predecessor Verify run is terminal.
+
+No source auth contract is changed to satisfy these tests. Next candidate is one tree/commit with three test fixture fixes and updated execution handoff; then fresh CI/Verify/Pages and independent-host Production smoke are required.
