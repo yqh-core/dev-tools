@@ -97,7 +97,7 @@ test.describe('Tool - HTTP status checker redirect diagnostics', () => {
     try {
       await page.goto(new URL('/http-status-checker/', baseUrl).toString());
       await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
-      await expect(page.getByText('网址', { exact: true })).toBeVisible();
+      await expect(page.getByTestId('status-url')).toBeVisible();
 
       for (const viewport of [
         { name: 'narrow-320', width: 320, height: 844 },
