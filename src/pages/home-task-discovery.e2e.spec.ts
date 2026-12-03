@@ -181,10 +181,21 @@ test.describe('Homepage task discovery', () => {
       await expect(ctaLink).toBeVisible();
       const cta = await ctaLink.evaluate((element) => {
         const rect = element.getBoundingClientRect();
-        return { top: rect.top, bottom: rect.bottom, viewportHeight: window.innerHeight };
+        const centerX = rect.left + (rect.width / 2);
+        const centerY = rect.top + (rect.height / 2);
+        const hit = document.elementFromPoint(centerX, centerY);
+        return {
+          top: rect.top,
+          bottom: rect.bottom,
+          viewportWidth: window.innerWidth,
+          viewportHeight: window.innerHeight,
+          centerInViewport: centerX >= 0 && centerX < window.innerWidth
+            && centerY >= 0 && centerY < window.innerHeight,
+          centerIsReachable: Boolean(hit && (hit === element || element.contains(hit))),
+        };
       });
-      expect(cta.top).toBeGreaterThanOrEqual(0);
-      expect(cta.bottom).toBeLessThanOrEqual(cta.viewportHeight);
+      expect(cta.centerInViewport).toBe(true);
+      expect(cta.centerIsReachable).toBe(true);
       const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
       expect(documentWidth).toBeLessThanOrEqual(390);
     }
