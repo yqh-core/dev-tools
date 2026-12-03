@@ -12,7 +12,7 @@ import { type ApiRequestState, type RequestAuthConfig, isRequestAuthConfig, sani
 import { type EnvStore, collectSecretValues } from './environments';
 
 export const API_STUDIO_BACKUP_FORMAT = 'digdevbox-api-studio-backup';
-export const API_STUDIO_BACKUP_VERSION = 3;
+export const API_STUDIO_BACKUP_VERSION = 4;
 export const API_STUDIO_BACKUP_MAX_BYTES = 10 * 1024 * 1024;
 export const API_STUDIO_BACKUP_REDACTED = '[REDACTED]';
 
@@ -45,8 +45,13 @@ export interface ApiStudioBackupV3 extends ApiStudioBackupBase {
   version: 3
 }
 
-/** New exports use v3 auth profiles; restores continue to accept v1/v2 archives. */
-export type ApiStudioBackupArchive = ApiStudioBackupV1 | ApiStudioBackupV2 | ApiStudioBackupV3;
+export interface ApiStudioBackupV4 extends ApiStudioBackupBase {
+  version: 4
+}
+
+/** v4 adds collection/folder auth inheritance; v1-v3 remain restorable. */
+export type ApiStudioBackupArchive = ApiStudioBackupV1 | ApiStudioBackupV2 | ApiStudioBackupV3 | ApiStudioBackupV4;
+type BackupVersion = 1 | 2 | 3 | 4;
 
 export type BackupRestoreStrategy = 'replace' | 'merge';
 
@@ -154,7 +159,7 @@ function validateAssertion(value: unknown, where: string): void {
   }
 }
 
-function validateRequest(value: unknown, where: string, backupVersion: 1 | 2 | 3): void {
+function validateRequest(value: unknown, where: string, backupVersion: BackupVersion): void {
   if (!isRecord(value)) {
     throw new TypeError(`${where} must be an object.`);
   }
@@ -181,7 +186,7 @@ function validateRequest(value: unknown, where: string, backupVersion: 1 | 2 | 3
   });
 }
 
-function validateTreeNode(value: unknown, ids: Set<string>, where: string, allowOpenApiSync = false, backupVersion: 1 | 2 | 3 = 2): void {
+function validateTreeNode(value: unknown, ids: Set<string>, where: string, allowOpenApiSync = false, backupVersion: BackupVersion = 2): void {
   if (!isRecord(value) || typeof value.id !== 'string' || !value.id.trim() || typeof value.name !== 'string') {
     throw new TypeError(`${where} has an invalid node identity.`);
   }
@@ -192,9 +197,25 @@ function validateTreeNode(value: unknown, ids: Set<string>, where: string, allow
   validateScripts(value.scripts, `${where}.scripts`);
 
   if ('items' in value) {
-    assertOnlyKeys(value, allowOpenApiSync
-      ? ['id', 'name', 'items', 'scripts', 'openApiSync']
-      : ['id', 'name', 'items', 'scripts'], where);
+    const allowedFolderKeys = ['id', 'name', 'items', 'scripts'];
+    if (allowOpenApiSync) {
+      allowedFolderKeys.push('openApiSync');
+    }
+    if (backupVersion >= 4) {
+      allowedFolderKeys.push('auth', 'authBlocked');
+    }
+    assertOnlyKeys(value, allowedFolderKeys, where);
+    if (backupVersion >= 4) {
+      if (value.auth !== undefined && !isRequestAuthConfig(value.auth)) {
+        throw new TypeError(`${where}.auth has an invalid parent auth profile.`);
+      }
+      if (value.authBlocked !== undefined && (typeof value.authBlocked !== 'string' || !value.authBlocked.trim() || value.authBlocked.length > 512)) {
+        throw new TypeError(`${where}.authBlocked has an invalid shape.`);
+      }
+      if (value.auth !== undefined && value.authBlocked !== undefined) {
+        throw new TypeError(`${where} cannot include both auth and authBlocked.`);
+      }
+    }
     if (allowOpenApiSync && value.openApiSync !== undefined && !parseOpenApiSyncMetadata(value.openApiSync)) {
       throw new TypeError(`${where}.openApiSync has an invalid shape.`);
     }
@@ -205,7 +226,22 @@ function validateTreeNode(value: unknown, ids: Set<string>, where: string, allow
     return;
   }
 
-  assertOnlyKeys(value, ['id', 'name', 'request', 'assertions', 'scripts'], where);
+  const allowedRequestKeys = ['id', 'name', 'request', 'assertions', 'scripts'];
+  if (backupVersion >= 4) {
+    allowedRequestKeys.push('authMode', 'authBlocked');
+  }
+  assertOnlyKeys(value, allowedRequestKeys, where);
+  if (backupVersion >= 4) {
+    if (value.authMode !== undefined && value.authMode !== 'inherit' && value.authMode !== 'override') {
+      throw new TypeError(`${where}.authMode is invalid.`);
+    }
+    if (value.authBlocked !== undefined && (typeof value.authBlocked !== 'string' || !value.authBlocked.trim() || value.authBlocked.length > 512)) {
+      throw new TypeError(`${where}.authBlocked has an invalid shape.`);
+    }
+    if ((value.authBlocked !== undefined || value.authMode === 'inherit') && isRecord(value.request) && value.request.auth !== undefined) {
+      throw new TypeError(`${where} cannot store a request auth profile while inheriting or blocking authentication.`);
+    }
+  }
   validateRequest(value.request, `${where}.request`, backupVersion);
   if (value.assertions !== undefined) {
     if (!Array.isArray(value.assertions)) {
@@ -215,7 +251,7 @@ function validateTreeNode(value: unknown, ids: Set<string>, where: string, allow
   }
 }
 
-function validateCollection(value: unknown, backupVersion: 1 | 2 | 3): CollectionNode {
+function validateCollection(value: unknown, backupVersion: BackupVersion): CollectionNode {
   if (!isRecord(value) || !Array.isArray(value.items) || typeof value.id !== 'string' || typeof value.name !== 'string') {
     throw new TypeError('The backup does not contain a valid collection tree.');
   }
@@ -352,7 +388,7 @@ export function createApiStudioBackup(
   collection: CollectionNode,
   environments: EnvStore,
   options: { includeSecrets?: boolean; exportedAt?: string } = {},
-): ApiStudioBackupV3 {
+): ApiStudioBackupV4 {
   const includeSecrets = options.includeSecrets === true;
   const secretNames = [...new Set(environments.secrets ?? [])];
   const secretValues = includeSecrets
@@ -368,9 +404,14 @@ export function createApiStudioBackup(
       if (isFolderNode(node)) {
         const scrubbed = redactArbitraryStrings(node.scripts ?? {}, secretValues);
         redactedValues += scrubbed.redacted;
+        const safeAuth = node.auth ? redactAuthProfileForBackup(node.auth) : undefined;
+        if (safeAuth && node.auth) {
+          redactedValues += authCredentialValues(node.auth).filter(value => value.length > 0 && !isVariableReference(value)).length;
+        }
         return {
           ...node,
           ...(node.scripts ? { scripts: scrubbed.value as typeof node.scripts } : {}),
+          ...(safeAuth ? { auth: safeAuth } : {}),
           items: node.items.map(scrubNode),
         };
       }
@@ -403,9 +444,14 @@ export function createApiStudioBackup(
         ...(safe.assertions ? { assertions: safe.assertions } : {}),
       };
     };
+    const safeRootAuth = collection.auth ? redactAuthProfileForBackup(collection.auth) : undefined;
+    if (safeRootAuth && collection.auth) {
+      redactedValues += authCredentialValues(collection.auth).filter(value => value.length > 0 && !isVariableReference(value)).length;
+    }
     safeCollection = {
       ...collection,
       ...(collection.scripts ? { scripts: redactArbitraryStrings(collection.scripts, secretValues).value } : {}),
+      ...(safeRootAuth ? { auth: safeRootAuth } : {}),
       items: collection.items.map(scrubNode),
     };
     if (collection.scripts) {
@@ -480,7 +526,7 @@ export function parseApiStudioBackup(text: string): ApiStudioBackupArchive {
     throw new TypeError('The selected file is not an API Studio backup.');
   }
   assertOnlyKeys(raw, ['format', 'version', 'exportedAt', 'collection', 'environments', 'security'], 'backup');
-  if (raw.format !== API_STUDIO_BACKUP_FORMAT || (raw.version !== 1 && raw.version !== 2 && raw.version !== 3)) {
+  if (raw.format !== API_STUDIO_BACKUP_FORMAT || (raw.version !== 1 && raw.version !== 2 && raw.version !== 3 && raw.version !== 4)) {
     throw new TypeError('Unsupported API Studio backup format or version.');
   }
   if (typeof raw.exportedAt !== 'string' || Number.isNaN(Date.parse(raw.exportedAt))) {

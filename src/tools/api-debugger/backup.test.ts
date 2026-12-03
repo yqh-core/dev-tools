@@ -125,6 +125,48 @@ describe('API Studio portable backup', () => {
     expect(parsed.security).toEqual(backup.security);
   });
 
+  it('rejects v4 requests that store child credentials while inheriting', () => {
+    const archive = createApiStudioBackup(treeWithAuth(), envs(), { includeSecrets: true });
+    const folder = archive.collection.items[0];
+    if (!('items' in folder)) {
+      throw new Error('folder missing');
+    }
+    const request = folder.items[0] as { authMode?: string; request: { auth?: unknown } };
+    request.authMode = 'inherit';
+    request.request.auth = { type: 'bearer', token: 'stale-secret' };
+    expect(() => parseApiStudioBackup(JSON.stringify(archive))).toThrow(/cannot store a request auth profile/);
+  });
+
+  it('v4 safely retains collection/folder auth profiles while removing literal credentials', () => {
+    const source = treeWithAuth();
+    source.auth = { type: 'bearer', token: 'root-auth-secret' };
+    const folder = source.items[0];
+    if (!('items' in folder)) {
+      throw new Error('folder missing');
+    }
+    folder.auth = { type: 'basic', username: 'folder-user', password: 'folder-auth-secret' };
+
+    const safe = createApiStudioBackup(source, envs());
+    expect(safe.version).toBe(4);
+    expect(safe.collection.auth).toEqual({ type: 'bearer', token: '' });
+    const safeFolder = safe.collection.items[0];
+    if (!('items' in safeFolder)) {
+      throw new Error('safe folder missing');
+    }
+    expect(safeFolder.auth).toEqual({ type: 'basic', username: '', password: '' });
+    const safeJson = serializeApiStudioBackup(safe);
+    expect(safeJson).not.toContain('root-auth-secret');
+    expect(safeJson).not.toContain('folder-auth-secret');
+    expect(safeJson).not.toContain('folder-user');
+    const restored = parseApiStudioBackup(safeJson);
+    expect(restored.collection.auth).toEqual({ type: 'bearer', token: '' });
+    expect((restored.collection.items[0] as CollectionNode).auth).toEqual({ type: 'basic', username: '', password: '' });
+
+    const protectedBackup = createApiStudioBackup(source, envs(), { includeSecrets: true });
+    expect(protectedBackup.collection.auth).toEqual({ type: 'bearer', token: 'root-auth-secret' });
+    expect((protectedBackup.collection.items[0] as CollectionNode).auth).toEqual({ type: 'basic', username: 'folder-user', password: 'folder-auth-secret' });
+  });
+
   it('rejects malformed, oversized, unknown-version and unknown-field archives', () => {
     expect(() => parseApiStudioBackup('{')).toThrow('valid JSON');
     expect(() => parseApiStudioBackup(' '.repeat(API_STUDIO_BACKUP_MAX_BYTES + 1))).toThrow('too large');
@@ -163,16 +205,25 @@ describe('API Studio portable backup', () => {
       }],
     };
     const source = { ...tree(), openApiSync: metadata };
-    const v3 = createApiStudioBackup(source, envs(), { includeSecrets: true });
-    expect(v3.version).toBe(3);
-    const restoredV3 = parseApiStudioBackup(serializeApiStudioBackup(v3));
-    expect(restoredV3.version).toBe(3);
-    expect(restoredV3.collection.openApiSync).toEqual(metadata);
+    const v4 = createApiStudioBackup(source, envs(), { includeSecrets: true });
+    expect(v4.version).toBe(4);
+    const restoredV4 = parseApiStudioBackup(serializeApiStudioBackup(v4));
+    expect(restoredV4.version).toBe(4);
+    expect(restoredV4.collection.openApiSync).toEqual(metadata);
 
-    const v2Archive = { ...v3, version: 2 as const };
+    const v2Archive = { ...v4, version: 2 as const };
     const restoredV2 = parseApiStudioBackup(JSON.stringify(v2Archive));
     expect(restoredV2.version).toBe(2);
     expect(restoredV2.collection.openApiSync).toEqual(metadata);
+
+    const v3Archive = { ...createApiStudioBackup(treeWithAuth(), envs(), { includeSecrets: true }), version: 3 as const };
+    const restoredV3 = parseApiStudioBackup(JSON.stringify(v3Archive));
+    expect(restoredV3.version).toBe(3);
+    const v3Folder = restoredV3.collection.items[0];
+    if (!('items' in v3Folder)) {
+      throw new Error('v3 folder missing');
+    }
+    expect((v3Folder.items[0] as { request: { auth?: unknown } }).request.auth).toEqual({ type: 'bearer', token: 'request-auth-secret' });
 
     const oldArchive = { ...createApiStudioBackup(tree(), envs(), { includeSecrets: true }), version: 1 as const };
     const restoredV1 = parseApiStudioBackup(JSON.stringify(oldArchive));

@@ -1,3 +1,27 @@
+## 2026-12-03 API Studio auth inheritance candidate — validation still pending
+
+PR #409 now contains the Collection → nearest Folder → Request auth inheritance vertical slice, visible source/Edit parent interaction, request override and explicit No Auth, Postman v2.1 interop, backup v4 with v1-v3 restore, unified explicit Send/Runner resolution, blocked unsupported auth, and credential redaction. The feature is a candidate, not released. The exact predecessor failed lint/typecheck and its browser suite had 12 passes / 30 failures; START_HERE.md and the dated remediation session record the actual causes. Keep the same user-task and privacy acceptance; do not treat a code-complete UI as an accepted user workflow.
+
+Before assessing this interaction as finished, require a clean exact-head CI/Verify/Preview set and independent-host Production journey. After release, choose the next API Studio task only from a reproduced user friction point; do not duplicate History, response inspector or OpenAPI refresh already delivered.
+
+---
+
+## Current UX application — API Studio auth inheritance (#409, 2026-12-02)
+
+User-facing first-use copy should remain task-led:
+
+> Set authentication once for a collection or folder. Requests inherit the nearest setting and can override it or choose No Auth.
+
+Keep these interaction labels explicit and consistent: **Inherited from Collection**, **Inherited from Folder**, **Request override**, **Edit parent**, **Override for this request**, **Use inherited auth**, **No Auth**. Do not expose credential values in the source label; mask literal values in destination previews while keeping `{{VARIABLE}}` references readable.
+
+The parent-auth editor supports No Auth, Bearer, Basic and API Key (header/query). The request editor displays the effective source and disables local profile editing while inheriting; a user must explicitly choose Override before editing the request profile. Clearing a folder profile restores inheritance from its parent. Reparenting warns when descendant effective-auth sources/profiles change. Unsupported declared Postman auth remains blocked and must be replaced with a supported profile or explicit No Auth.
+
+The product guide must state that profiles are stored in this browser and localStorage is not encrypted at rest. Recommend secret environment variables for reusable credentials, but do not imply those values are encrypted by the browser. Passive navigation/readiness never contacts Relay; only Send/Run sends. Do not include a generated Authorization header or query credential in history, saved request data or diagnostic copy.
+
+---
+
+---
+
 ## Product improvement decision — 2026-12-02
 
 ### API Studio: next work is auth inheritance, not another homepage redesign
@@ -705,3 +729,12 @@ Research references: [Crontab.guru](https://crontab.guru/), [Crontab.io](https:/
 - Desktop/mobile Playwright task flow: presets → inspect meaning → edit minute/hour fields and round-trip the expression → change IANA zone → verify five upcoming rows → month/day aliases → @reboot event mode → invalid six-field expression → recovery. Check keyboard focus, 320/360/390/1440 px overflow, and confirm neither Relay nor expression-bearing requests occur.
 - Production route smoke checks HTTP 200, canonical URL, H1/title, indexable state, five-field grammar, next-five preview copy and an accurate meta description. EN/ZH browser journeys verify the actual interactive panel and translated natural-language summary.
 - cRonstrue is used only for natural-language descriptions; its upstream documentation states that it does not calculate the next occurrence. A maintained alternative, cron-parser, documents IANA time-zone and DST-aware iterator APIs. It was evaluated but not added as a runtime dependency for this deliberately narrow five-field implementation; if additional dialects or scheduler-specific guarantees are required, replace the custom bounded evaluator with cron-parser rather than extending it ad hoc. Until then, keep deterministic DST fixtures and the 40-year search bound.
+
+
+### Competitor evidence refinement — 2026-12-02
+Postman v12's official documentation now explicitly describes the Inherited selector section, Edit in Parent, generated auth placement preview, and the fact that generated auth headers/query parameters are not stored as ordinary request fields. Bruno v4.4.0 (2026-11-24) specifically improved nested-folder auth inheritance and No Auth correctness. Those are now direct regression criteria: nearest-Folder wins, No Auth breaks the chain, and the stored request remains free of inherited auth. Bruno's value-preserving OpenAPI Sync remains a separate follow-on capability; don't claim it is implemented by PR #409.
+
+References:
+- https://learning.postman.com/latest-v-12/docs/use/send-requests/authorization/specifying-authorization-details
+- https://www.usebruno.com/changelog
+- https://github.com/hoppscotch/hoppscotch/releases

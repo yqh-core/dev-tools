@@ -1,4 +1,22 @@
-# CURRENT TEN-PRODUCT MATRIX UPDATE — 2026-12-02 (Main 991d666; Crontab #407 shipped)
+# CURRENT TEN-PRODUCT PRIORITY — 2026-12-02 (Main 0b348f8; API Studio #409 candidate)
+
+| Priority | Product | Current focus | Acceptance / boundary |
+|---|---|---|---|
+| P0 | API Studio | PR #409 Collection / Folder / Request auth inheritance | Exact CI/Verify/Preview, safe import/backup/migration, Send/Runner parity, zero passive Relay calls, desktop/mobile; then independent-host Production smoke |
+| P1 | DigDevBox Main | HTTP Status Checker #393 Production acceptance; then existing five homepage task groups and first-fold refinement | No duplicate Popular/Featured grid; retain API Studio flagship, API Debugger quick path, service-backed demos and complete `/tools` |
+| P1 | Main flagship tools | Audit representatives from API/JSON/JWT/Conversion/Network | Function completeness, trustworthy output, concise expert terminology, practical examples, tested guide, error recovery and mobile acceptance before homepage promotion |
+| P2 | Forge Notes | Editorial content quality and editor workflow | Original, technically reviewed, reproducible content; no thin SEO volume |
+| Selective | StreamPlay / IP Locator | Only reproduced user-task, network or mobile issues | No feature breadth without a real use case |
+| Owner-gated | DigImg | Windows Runner security audit A–D | No trust assumption, dispatch or runner-sensitive ZIP work before owner evidence closes |
+| Maintain / hold / freeze | Fangdai, ImageForge/Draw, DigTTSReader, Geek Typing | Preserve prior investment tiers | Fangdai MAINTAIN ONLY; ImageForge/Draw and DigTTSReader HOLD; Geek Typing FROZEN |
+
+Ten product experiences = nine core websites plus independent API Studio. Each retains its own brand, art direction, palette, typography, density and competitor set. The methodology is shared; the UI skin is not.
+
+---
+
+---
+
+# HISTORICAL TEN-PRODUCT MATRIX UPDATE — 2026-12-02 (Main 991d666; Crontab #407 shipped; superseded)
 
 **Portfolio count:** ten product experiences = nine core websites plus independent API Studio. This is the delivery scope, not a claim that all ten redesigns are complete.
 

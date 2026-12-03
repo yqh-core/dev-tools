@@ -1,16 +1,21 @@
-# CURRENT DEVELOPER HANDOFF — 2026-12-02 (Main 0b348f8; API Studio PR #409 blocked)
+# CURRENT DEVELOPER HANDOFF — 2026-12-03 (Main c731751; API Studio PR #409 aligned)
 
-Main is `0b348f855efd40b5ed4ddbaf06663835cdbc08ca`. PR #408 is merged. The only current product-code WIP is [PR #409](https://github.com/yqh-core/dev-tools/pull/409), exact head `fc41a773a7f355014cff49b21939ef750e7adf52`, for Collection / Folder / Request auth inheritance.
+Read `START_HERE.md` and the current execution-control block first. Current Main is `c731751e6c8f67d5537441acdd2fd6a5f338dd1d`; Main CI #46969881125 and Verify #46969881234 passed, API Studio Production smoke #46970033950 and production crawl/quality #46970034014 passed on that Main release lineage. Main changes since product baseline `0b348f8` were four QA/documentation-only commits, now reconciled into this branch.
 
-Exact-head CI #46946858135 fails lint (150 errors / 901 warnings). Verify #46946858133 fails TypeScript (missing readinessCounts, CollectionNode type mismatches, undefined req) and API Studio browser acceptance (12 passed / 30 failed, timeouts / Target closed). The candidate is not mergeable by evidence; do not claim Production acceptance. QA detail: [2026-12-02-ux-qa.md](ops/engineering-sessions/2026-12-02-ux-qa.md), with PR comment on #409.
+PR #409 remains the only product-code WIP. Its full Collection → nearest Folder → Request auth inheritance candidate (schema, compatibility migration, pure resolver, Postman v2.1 interop, backup v4/v1-v3, UI, Send/Runner, blocked unsupported auth, redaction, tests and guide) has been realigned onto current Main in one Git tree/commit/ref update. The predecessor `7f8d92d` had both Pages previews green but no Actions runs; it was 4 commits behind current Main and GitHub reported `dirty`. Main's intervening changes were docs-only and overlapped the candidate handoff files. GitHub states `pull_request` workflows do not run on PRs with merge conflicts. The earlier unconfirmed GITHUB_TOKEN hypothesis is superseded by this evidence.
 
-Next action: correct lint and TS errors, then diagnose the first causal E2E failure without raising timeouts. Freeze one corrected head and run one exact CI/Verify/Preview set. After release, verify the independent API Studio host. Keep Postman v2.1 scope, backup v4, fail-closed unsupported auth, localStorage-not-encrypted disclosure and explicit Send/Run boundary. No Relay/account/Cloudflare/secret/Runner changes.
+The older tested head `fc41a77` failed Lint/TypeScript and API Studio browser E2E (12 passed / 30 failed); those precise findings and their remediation remain documented in the dated session logs. All old exact-head check results expire after the rebase. Read the live PR head and require fresh CI, Verify, both applicable Pages previews, then independent-host Production smoke. No merge or Production acceptance is claimed yet.
 
-Weekday QA run/result identity is mismatched: current last_run `093bb19b-b5d8-8332-b2f7-e6c5401c8459` is in progress; latest surfaced result `60f06897-6cdc-832c-b16b-448ad7e1673f` is the previous Unit Converter-only QA. Do not attribute it to the current run.
+Do not raise E2E timeouts, remove assertions or skip the suite. Passive editing/readiness/history must remain Relay-free; only explicit Send/Run materializes credentials. Unsupported declared auth must fail closed; localStorage is not encrypted at rest.
+
+After #409 is accepted, complete #393's focused Production acceptance (do not reimplement PR #395), then Main homepage five-group first-fold refinement and selected tools, then Forge Notes editorial/editor UX, followed by selective StreamPlay/IP Locator work. DigImg remains behind its Windows Runner owner gate; preserve all HOLD/FROZEN/MAINTAIN-ONLY tiers and distinct brand direction across all ten products.
+
+Scheduled tasks were reconciled: Product Execution `b3cf82b1-fd64-832d-a0ef-cc0588e98cc3` was a completed source/competitor audit; Weekday UX QA `093bb19b-b5d8-8332-b2f7-e6c5401c8459` was a completed PR #409 predecessor failure investigation, not a ten-site sweep. Both task configurations remain unchanged.
+---
 
 ---
 
-# CURRENT DEVELOPER HANDOFF — 2026-12-02 (post #406 / #407; #408 current)
+# HISTORICAL DEVELOPER HANDOFF — 2026-12-02 (post #406 / #407; #408 current; superseded)
 
 Read the 2026-12-02 full portfolio and CI reconciliation block in START_HERE.md first. Main is 991d66696ea635da7dea0f303ff4e9be4b7a35e2. PR #403/#405 History and Production smoke, PR #406 Node 24 migration, and PR #407 Crontab Generator are all merged and exact acceptance evidence is recorded. PR #408 is the only current candidate, head 54830087b9ccff03f1016a18865bef99750e206f, for the single-artifact crawl path fix; no exact-head terminal CI/Verify result has been observed at last inspection.
 

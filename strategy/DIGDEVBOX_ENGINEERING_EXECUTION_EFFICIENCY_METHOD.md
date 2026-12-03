@@ -1,3 +1,34 @@
+## 2026-12-03 follow-up: Cloudflare Preview is not Actions acceptance
+
+Predecessor `bbc307cf3042a3e454ef2cb4d7a0fbb843e78509` has successful CoderKit and API Studio Pages previews, but no Actions workflow runs for either `push` or `pull_request`, no combined status contexts and no job to rerun. This is not queue saturation: there is no runner job. GitHub's documented `GITHUB_TOKEN` event-suppression/approval behavior is a plausible explanation, but the connector does not expose token provenance. It has no workflow-dispatch action; a repository writer must approve an approval-required PR run or dispatch both existing `ci.yml` and `verify.yml` against the final candidate branch through GitHub Actions UI. Never merge based on Cloudflare Preview alone.
+
+Do not create a synthetic commit merely to cause a workflow event, disable branch protections or change workflow permissions/security configuration to bypass the gate. Keep the candidate frozen while awaiting exact-SHA validation.
+
+---
+## 2026-12-03: exact-head triage — distinguish candidate defects from CI capacity
+
+PR #409 predecessor head fc41a773a7f355014cff49b21939ef750e7adf52 did not stall in a queue: CI #46946858135 and Verify #46946858133 both started and terminated. CI logged 150 lint rule violations (151 ##[error] lines included the final workflow-failure marker); Verify found a missing page-level readinessCounts, a parsed authMode type-inference issue, narrow literal-inferred test-tree variables and a missing runner-test req() helper. API Studio E2E was 12 passed / 30 failed; the first /app workspace test failed before subsequent Target closed/timeout cascades. This evidence calls for source corrections, not more concurrency, longer timeouts or disabling tests.
+
+Reusable lesson: make the browser app bootstrap/typecheck/lint green before investigating downstream E2E timeouts. For any browser suite with repeated Target closed, start from the first failed test and its first browser/console exception; later closed-page retries are not independent product defects unless reproduced after the first cause is fixed. Keep the aggregate fail-closed.
+
+A coherent correction to an existing candidate should be committed as one Git tree + one commit + one compare-and-swap branch ref update. The exact new SHA then receives one CI/Verify/required Preview set. Do not perform multiple Contents API commits to the same branch, do not use stale check runs, and do not busy-poll. If no local checkout exists, record that limitation and use GitHub checks as the first executable validation; do not describe an unrun local lint/typecheck as successful. For subsequent tasks, secure a working checkout/runtime before opening a PR so lint/type/build can run before the first candidate head.
+
+---
+
+## 2026-12-02: cohesive product vertical-slice delivery
+
+PR #409 is the current example of the preferred work shape: the auth tree model, effective resolver, Postman v2.1 import/export, backup v4, editor actions, Runner integration, safe redaction, unit tests, browser E2E and user-facing guide are grouped into one candidate. Do not split these into multiple PRs whose intermediate states cannot be accepted safely.
+
+Before final validation, run a source-level contract review across persistence, imports, execution, reporting and mobile UI. Then freeze the final candidate SHA. Do not append documentation or minor UI changes while its validation set is active: each code-bearing push invalidates the previous exact-head evidence. Add documentation and static regression checks before the final push, then run one CI / Verify / Preview set and inspect the terminal outcomes once.
+
+A no-Auth / inherited-auth regression must test actual sender payload and local storage, not only the visual source label. The invariant is: passive editor/readiness performs zero Relay calls; inherited credentials are resolved only at explicit Send/Run and never copied into child request storage or history. Unsupported imported auth is not a warning-only omission: it is a blocked state that fails closed.
+
+For a docs-heavy branch, preserve the docs-only classifier rather than rebuilding Main browser suites. However a product feature PR that includes user guidance and tests must remain code-classified and use the normal exact-head quality gates. Do not avoid required validation by moving functional files into a docs-only path.
+
+---
+
+---
+
 ## 2026-12-02 validation efficiency: evidence and operating rule
 
 - Node 24 Action migration is complete across all nine workflows / 59 references (PR #406). Exact-head CI #46886523324 and Verify #46886523296 passed on runner 2.338.2. Keep Node 22.16.0 for application builds and pnpm 9.11.0; do not conflate Action runtime with application runtime.
@@ -10,7 +41,7 @@
 
 # DigDevBox engineering execution efficiency method
 
-**Version:** 2.7 · **Effective:** 2026-12-02
+**Version:** 2.8 · **Effective:** 2026-12-02
 
 The objective is completed product outcomes, not commit count, workflow count or visible activity. Preserve meaningful quality gates while removing redundant starts, stale runs, repeated polling and fragmented work.
 

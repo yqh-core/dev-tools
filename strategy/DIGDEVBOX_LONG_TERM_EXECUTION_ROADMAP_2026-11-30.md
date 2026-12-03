@@ -1,4 +1,21 @@
-## 2026-12-02 full portfolio and CI reconciliation (latest verified)
+# CURRENT LONG-TERM EXECUTION ORDER — 2026-12-02 (Main 0b348f8; API Studio #409)
+
+1. **Finish API Studio PR #409.** Exact final-head CI / Verify / API Studio Pages Preview and independent-host Production journey must pass. The feature must preserve legacy request-local semantics, fail closed on unsupported auth, keep inherited credentials ephemeral and pass desktop/mobile E2E.
+2. **Close HTTP Status Checker #393 acceptance.** Verify the already-merged redirect-trace runtime in current Main Production: real route/content, EN/ZH UI, one-hop/multi-hop/loop/cap display with controlled responses, final URL copy and 320/360/390/1440 layout. Keep the established SSRF/no-cookie/3-hop/60-header contract.
+3. **Main homepage refinement.** Preserve API, JSON, JWT, Conversion, Network and actual JSON/JWT/Regex demos. Improve first-fold hierarchy and the quality of existing task destinations; API Studio remains API flagship and API Debugger remains one-request path. No duplicate Popular/Featured grid or fabricated social proof.
+4. **Flagship tools and tutorials.** Audit each current homepage representative. Only promote a tool once output trustworthiness, capability completeness, concise domain-specific copy, worked example, empty/error/success recovery, guide and mobile interaction are accepted.
+5. **Forge Notes editorial / editor experience.** Continue original expert-reviewed content and writing workflow; no generic SEO filler or thin-volume expansion.
+6. **Selective satellite improvements.** StreamPlay/IP Locator only against reproduced playback/network task friction. DigImg remains gated by Windows Runner security A–D. Keep Fangdai MAINTAIN ONLY; ImageForge/Draw and DigTTSReader HOLD; Geek Typing FROZEN.
+
+Each of the ten experiences keeps its own visual language. The reusable method shares research, terminology review, accessibility, task acceptance and release evidence—not a universal design skin. Low-sample GSC/GA4/AdSense remains monitor-only.
+
+CI operating model: one complete candidate, one final SHA, one CI/Verify/Preview set, one terminal review, then merge and affected Production evidence. Do not create additional candidates during active validation or increase concurrency without measured benefit. Keep #400's safe bounded poller until a real Cloudflare Pages event sample and immutable deployment/SHA join are proven with authorized account setup.
+
+---
+
+---
+
+## HISTORICAL CHECKPOINT — 2026-12-02 full portfolio and CI reconciliation (superseded)
 
 ### Completed, exact-head verified
 - API Studio Run History: PR #403 merged at 2902372d4b9218a649e3f1dbc4378850e1d5c393; exact-head CI #46876847543 and Verify #46876847236 succeeded. Host-specific Production smoke PR #405 merged at c5f98b149433c27820e3f8521e044a74a39ea86c; exact-head CI #46880169217 and Verify #46880169237 succeeded. Production History journey #46881675429 passed 8/8 desktop/mobile.

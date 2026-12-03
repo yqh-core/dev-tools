@@ -1,15 +1,44 @@
-# CURRENT QA / WIP UPDATE — 2026-12-02 (Main 0b348f8; API Studio PR #409 blocked by exact-head checks)
+## CURRENT CONTINUATION — 2026-12-03 (Main c731751; API Studio PR #409 aligned to current Main)
 
-- Main HEAD at start of this QA: `0b348f855efd40b5ed4ddbaf06663835cdbc08ca` (PR #408 merged; SiteOne artifact path fix retained all crawl assertions).
-- Active product-code WIP: [API Studio PR #409](https://github.com/yqh-core/dev-tools/pull/409), exact head `fc41a773a7f355014cff49b21939ef750e7adf52`, Collection / Folder / Request auth inheritance.
-- Exact-head CI #46946858135 FAILED at lint (150 errors / 901 warnings); Verify #46946858133 FAILED: Main TS errors (missing readinessCounts, CollectionNode type mismatch, undefined req) and API Studio E2E 12 passed / 30 failed with timeouts / Target closed. Do not merge, rerun, or claim Production acceptance.
-- QA record: [2026-12-02-ux-qa.md](ops/engineering-sessions/2026-12-02-ux-qa.md); findings posted to PR #409. Production interactive acceptance remains UNKNOWN.
-- **Single next action:** fix lint + TS failures, then diagnose first causal API Studio browser failure and batch corrections into one new candidate head; only then one exact CI/Verify/Preview set. Preserve one product WIP and all local-first / no-Relay-until-explicit-Send / no-encryption claims.
-- Automation reconciliation: Weekday UX QA last_run `093bb19b-b5d8-8332-b2f7-e6c5401c8459` is IN_PROGRESS; surfaced latest_result `60f06897-6cdc-832c-b16b-448ad7e1673f` is a different Dec 1 Unit Converter-only run. No status attribution made.
+### Verified Main baseline
+- Current Main: `c731751e6c8f67d5537441acdd2fd6a5f338dd1d`. Since the prior product-code baseline `0b348f8`, Main received four QA/documentation-only commits; no product source or workflow file changed in that interval.
+- Exact Main CI #46969881125 and Verify #46969881234 passed on `c731751`. API Studio Production smoke #46970033950, post-deploy SEO smoke #46970034001 and production crawl/quality #46970034014 completed successfully on the same Main release lineage.
+- The 2026-12-02 UX QA record is carried forward at `ops/engineering-sessions/2026-12-02-ux-qa.md`. It documents the failed predecessor `fc41a77`, not the rebased candidate.
+- Earlier shipped milestones remain accepted: PR #407 Crontab Generator Production smoke #46907181566; API Studio History PRs #403/#405 Production journey #46881675429 passed 8/8 desktop/mobile; Node 24 Actions migration PR #406 covers 59 references across nine workflows while app Node 22.16.0 and pnpm 9.11.0 remain unchanged.
+
+### Active WIP — API Studio authentication inheritance (#303 / PR #409)
+- PR: https://github.com/yqh-core/dev-tools/pull/409 · branch `feat/api-studio-auth-inheritance`. Read the live PR head before attributing checks.
+- Product slice: Collection → nearest Folder → Request inheritance; explicit request override and No Auth; visible source/Edit parent; Postman v2.1 import/export; backup v4 with v1–v3 restore; shared resolver across readiness, Send and Runner; unsupported-auth blocking; safe redaction; reparent confirmation and user guidance.
+- The predecessor `7f8d92d` had successful exact-head Cloudflare previews for both CoderKit and API Studio, but no Actions runs. It was 17 commits ahead and 4 commits behind current Main; GitHub reported `mergeable_state=dirty`. The four Main-side changes were documentation-only and overlapped the branch handoff/control-board files. GitHub documents that `pull_request` workflows do not run while a PR has merge conflicts; this supersedes the earlier GITHUB_TOKEN hypothesis. Official docs: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows.
+- The full source/test candidate is being realigned onto current Main in one tree/commit/ref update while retaining the latest Main QA record. All pre-rebase Preview/CI evidence is historical; the rebased SHA needs fresh exact-head checks.
+- Predecessor `fc41a77` failures remain recorded accurately: CI #46946858135 lint failed (150 rule violations); Verify #46946858133 failed TypeScript and API Studio browser E2E was 12 passed / 30 failed. The corrective batch addresses readiness counts, auth-parser typing, CollectionNode test roots, Runner request factory and lint formatting. No assertions, timeouts or security gates were removed.
+- Release boundary: require exact current-head CI, Verify, both applicable Pages previews and independent Production smoke at https://apistudio.digdevbox.com. Do not merge on stale evidence or Preview alone. Production acceptance is UNKNOWN until the independent-host user journey passes.
+- Safety invariants: passive editing/readiness/history causes zero Relay calls; only explicit Send/Run materializes credentials; inherited auth is never persisted into child requests/history/reports; unsupported declared auth blocks parent fallback; browser localStorage is not encrypted at rest. Supported types remain No Auth, Bearer, Basic and API Key header/query only.
+
+### Scheduled task reconciliation — current records checked 2026-12-03
+- API Studio Product Execution task `6b07931a698c8191a5a948c912d627ba`: last_run = latest_result = `b3cf82b1-fd64-832d-a0ef-cc0588e98cc3`, completed; source/competitor audit only, no code implementation or QA.
+- Weekday Product UX QA task `6b07931b2678819186ee54e818945c69`: last_run = latest_result = `093bb19b-b5d8-8332-b2f7-e6c5401c8459`, completed; reviewed predecessor `fc41a77` and recorded failed exact-head validation. It was not a ten-site sweep. Older `60f06897-6cdc-832c-b16b-448ad7e1673f` remains the Dec 1 Unit Converter-only review.
+- Both schedules, timezones, prompts and enabled states remain unchanged.
+
+### Portfolio continuation and acceptance order
+1. Finish API Studio #409 exact-head validation and independent Production acceptance; then work the next reproduced API Studio task gap. History, response inspector and OpenAPI refresh already delivered must not be duplicated.
+2. Close HTTP Status Checker redirect-trace Production acceptance (#393) by checking the shipped timeline, hop/loop/cap labels, EN/ZH flow and final-URL copy; do not reimplement PR #395 runtime.
+3. Refine Main homepage first fold and the five existing task groups (API, JSON, JWT, Conversion, Network). Preserve real JSON/JWT/Regex demos, API Studio flagship entry, quick API Debugger path and full `/tools` catalogue. No duplicate Popular grid or fabricated usage/video.
+4. Promote selected tools only after complete function/edge cases, professional task-focused copy, concise instructions, detailed scannable guide, error/recovery states, keyboard/touch and 320/360/390/1440 checks, then route-specific Production acceptance.
+5. Forge Notes: editorial accuracy, original content and editor usability. StreamPlay/IP Locator: selective changes only for reproduced task/network/mobile issues. DigImg: preserve Windows Runner owner security gate A–D; do not dispatch or mutate persistent runner/credentials.
+6. Keep nine core sites plus independent API Studio as ten distinct product experiences. Preserve Fangdai MAINTAIN-ONLY, ImageForge/Draw and DigTTSReader HOLD, Geek Typing FROZEN, and existing selective/owner-gated tiers. Share methodology, never impose one visual skin.
+
+### CI and release method
+- The observed PR blocker was branch drift and dirty mergeability, not proven runner queue saturation. Main-side changes since `0b348f8` were documentation-only; earlier measured queue wait was 0 seconds in the comparison.
+- One cohesive code/test/copy/method batch; one Git tree and commit; align with current Main before validating the PR; then one exact-head CI/Verify/Preview set. Inspect terminal status once. If a job fails, inspect the first causal failure once and batch the correction. Never poll nonexistent jobs or reuse old-SHA checks.
+- Preserve independent Main/API Studio validation lanes, fail-closed aggregation, docs-only classification, privacy/accessibility/security gates and exact Production ancestry checks. Do not increase concurrency or browser workers without equivalent measured evidence.
+- #400 event-driven Pages remains owner-gated until a real Pages Project update payload and authorized account configuration prove exact immutable Production deployment/SHA matching. Retain the safe bounded poller. No Cloudflare, Relay, billing, DNS, secret or Windows Runner owner configuration changed.
+- Low-sample GSC/GA4/AdSense remains monitor-only; technical crawl is a regression gate, not a recurring traffic-analysis project.
+---
 
 ---
 
-## 2026-12-02 full portfolio and CI reconciliation (latest verified)
+## HISTORICAL CHECKPOINT — 2026-12-02 full portfolio and CI reconciliation (superseded)
 
 ### Completed, exact-head verified
 - API Studio Run History: PR #403 merged at 2902372d4b9218a649e3f1dbc4378850e1d5c393; exact-head CI #46876847543 and Verify #46876847236 succeeded. Host-specific Production smoke PR #405 merged at c5f98b149433c27820e3f8521e044a74a39ea86c; exact-head CI #46880169217 and Verify #46880169237 succeeded. Production History journey #46881675429 passed 8/8 desktop/mobile.
