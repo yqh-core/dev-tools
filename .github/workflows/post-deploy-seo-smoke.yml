@@ -1072,7 +1072,7 @@ jobs:
       - name: Run HTTP Status Checker mocked journeys against Production in EN/ZH at 320–1440px
         run: pnpm exec playwright test src/tools/http-status-checker/http-status-checker.e2e.spec.ts --project=chromium --reporter=line
 
-      - name: Capture the live production homepage at 390px and 1440px
+      - name: Capture the live production homepage at 320px, 360px, 390px and 1440px
         run: pnpm exec playwright test src/pages/homepage-visual-baseline.e2e.spec.ts --project=chromium --reporter=line
 
       - name: Upload production homepage screenshots and geometry
