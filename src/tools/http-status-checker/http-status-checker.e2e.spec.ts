@@ -6,6 +6,7 @@ test.describe('Tool - HTTP status checker redirect diagnostics', () => {
   });
 
   test('shows a received 404 and an ordered redirect trace without calling it a lookup failure', async ({ page }, testInfo) => {
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
     let requestedUrl = '';
     await page.route('**/api/webstatus?*', async (route) => {
       requestedUrl = route.request().url();
@@ -59,6 +60,79 @@ test.describe('Tool - HTTP status checker redirect diagnostics', () => {
     }
     await expect(page.getByTestId('response-headers')).toContainText('x-edge-result');
     await expect(page.getByTestId('lookup-error')).toHaveCount(0);
+    await page.getByTestId('copy-final-url').click();
+    await expect(page.getByTestId('copy-final-url')).toHaveText('URL copied');
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe('https://example.com/final-page');
+  });
+
+  test('localizes the mocked redirect journey in Chinese at every supported viewport', async ({ browser }, testInfo) => {
+    const baseUrl = String(testInfo.project.use.baseURL ?? 'http://localhost:5050');
+    const context = await browser.newContext({
+      locale: 'zh-CN',
+      viewport: { width: 390, height: 844 },
+    });
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    const page = await context.newPage();
+    let requestedUrl = '';
+
+    await page.route('**/api/webstatus?*', async (route) => {
+      requestedUrl = route.request().url();
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          url: 'https://example.com/final-page',
+          status: 404,
+          headers: { 'content-type': 'text/html' },
+          hops: [
+            { url: 'https://example.com/start', status: 301, method: 'HEAD', elapsedMs: 8, redirectTo: 'https://www.example.com/final-page' },
+            { url: 'https://www.example.com/final-page', status: 404, method: 'HEAD', elapsedMs: 12 },
+          ],
+          totalElapsedMs: 23,
+          traceState: 'complete',
+        }),
+      });
+    });
+
+    try {
+      await page.goto(new URL('/http-status-checker/', baseUrl).toString());
+      await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+      await expect(page.getByTestId('status-url')).toBeVisible();
+
+      for (const viewport of [
+        { name: 'narrow-320', width: 320, height: 844 },
+        { name: 'mobile-360', width: 360, height: 844 },
+        { name: 'mobile-390', width: 390, height: 844 },
+        { name: 'desktop-1440', width: 1440, height: 900 },
+      ]) {
+        await page.setViewportSize({ width: viewport.width, height: viewport.height });
+        await page.goto(new URL('/http-status-checker/', baseUrl).toString());
+        await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+        await page.getByTestId('status-url').locator('input').fill('example.com/start');
+        await page.getByTestId('status-url').locator('input').press('Enter');
+        await expect.poll(() => requestedUrl ? new URL(requestedUrl).searchParams.get('url') : '').toBe('https://example.com/start');
+
+        await expect(page.getByTestId('lookup-success')).toBeVisible();
+        await expect(page.getByTestId('upstream-status')).toHaveText('404');
+        const trace = page.getByTestId('redirect-trace');
+        await expect(trace).toContainText('重定向链');
+        await expect(trace.getByTestId('edge-check-time')).toContainText('边缘检测耗时');
+        await expect(trace.getByTestId('edge-check-time')).toContainText('23 ms');
+        await expect(trace).toContainText('不会下载响应正文');
+        await expect(page.getByTestId('final-url')).toHaveText('https://example.com/final-page');
+        await page.getByTestId('copy-final-url').click();
+        await expect(page.getByTestId('copy-final-url')).toHaveText('URL 已复制');
+        await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe('https://example.com/final-page');
+        await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(viewport.width);
+        await page.screenshot({
+          path: testInfo.outputPath(`http-status-checker-zh-${viewport.name}.png`),
+          fullPage: true,
+        });
+      }
+    }
+    finally {
+      await context.close();
+    }
   });
 
   test('explains incomplete redirect traces when a loop or hop limit stops following', async ({ page }) => {
