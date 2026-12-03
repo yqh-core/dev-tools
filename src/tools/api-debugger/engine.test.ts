@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { decodeLink } from '../json-workspace/workspace-link';
-import { buildProxyPayload, inspectRequestReadiness, isRequestAuthConfig, redactAuthQueryUrl, redactAuthSensitiveText, responseToWorkspaceLink, sanitizeForShare, substituteVars } from './engine';
+import { buildProxyPayload, inspectAuthConfig, inspectRequestReadiness, isRequestAuthConfig, redactAuthQueryUrl, redactAuthSensitiveText, responseToWorkspaceLink, sanitizeForShare, substituteVars } from './engine';
 
 describe('substituteVars', () => {
   it('replaces known variables and lists missing ones', () => {
@@ -11,6 +11,20 @@ describe('substituteVars', () => {
 
   it('leaves text without tokens untouched', () => {
     expect(substituteVars('plain', {}).text).toBe('plain');
+  });
+});
+
+describe('inspectAuthConfig (passive validation)', () => {
+  it('returns validation state without exposing the resolved credential or a proxy payload', () => {
+    const result = inspectAuthConfig(
+      { type: 'bearer', token: '{{ACCESS_TOKEN}}' },
+      [],
+      'https://api.example.test/health',
+      { ACCESS_TOKEN: 'do-not-return-this-token' },
+    );
+    expect(result).toEqual({ missing: [] });
+    expect(JSON.stringify(result)).not.toContain('do-not-return-this-token');
+    expect(result).not.toHaveProperty('payload');
   });
 });
 

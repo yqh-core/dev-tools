@@ -1,15 +1,27 @@
-# CURRENT QA / WIP UPDATE — 2026-12-02 (Main 0b348f8; API Studio PR #409 blocked by exact-head checks)
+## CURRENT CONTINUATION — 2026-12-03 (Main c731751; API Studio exact-head test fixes)
 
-- Main HEAD at start of this QA: `0b348f855efd40b5ed4ddbaf06663835cdbc08ca` (PR #408 merged; SiteOne artifact path fix retained all crawl assertions).
-- Active product-code WIP: [API Studio PR #409](https://github.com/yqh-core/dev-tools/pull/409), exact head `fc41a773a7f355014cff49b21939ef750e7adf52`, Collection / Folder / Request auth inheritance.
-- Exact-head CI #46946858135 FAILED at lint (150 errors / 901 warnings); Verify #46946858133 FAILED: Main TS errors (missing readinessCounts, CollectionNode type mismatch, undefined req) and API Studio E2E 12 passed / 30 failed with timeouts / Target closed. Do not merge, rerun, or claim Production acceptance.
-- QA record: [2026-12-02-ux-qa.md](ops/engineering-sessions/2026-12-02-ux-qa.md); findings posted to PR #409. Production interactive acceptance remains UNKNOWN.
-- **Single next action:** fix lint + TS failures, then diagnose first causal API Studio browser failure and batch corrections into one new candidate head; only then one exact CI/Verify/Preview set. Preserve one product WIP and all local-first / no-Relay-until-explicit-Send / no-encryption claims.
-- Automation reconciliation: Weekday UX QA last_run `093bb19b-b5d8-8332-b2f7-e6c5401c8459` is IN_PROGRESS; surfaced latest_result `60f06897-6cdc-832c-b16b-448ad7e1673f` is a different Dec 1 Unit Converter-only run. No status attribution made.
+### Verified Main baseline
+- Current Main is `c731751e6c8f67d5537441acdd2fd6a5f338dd1d`; exact Main CI #46969881125 / Verify #46969881234, API Studio Production smoke #46970033950, SEO smoke #46970034001 and technical crawl #46970034014 passed.
+- PR #409 remains based on current Main and GitHub mergeability is true (0 commits behind).
+
+### API Studio active WIP — PR #409
+- Live PR: https://github.com/yqh-core/dev-tools/pull/409. Always read its current head before attributing tests.
+- Product scope: Collection → nearest Folder → Request auth inheritance; explicit Override and No Auth; parent source/Edit parent; Postman v2.1 import/export; backup v4 with v1-v3 restore; shared resolver across readiness/Send/Runner; unsupported auth fail-closed; safe redaction; desktop/mobile help and tests.
+- Candidate `25de1f2` had both Pages previews green; CI #47011354942 failed only on three test cases in `collection-tree.test.ts`, while 1,632/1,635 unit tests passed. Root causes: Postman fixture's Request id is `inherited-request`, but the test looked up `inherited`; persistence test saved a request auth profile without explicitly changing `authMode` from inherit to override; legacy test's mapper only traversed one folder depth and did not strip `authMode` from the nested request.
+- The next consolidated correction updates the lookup ids, marks the persisted test profile as `override`, asserts that mode round-trips, and recursively constructs the legacy request-local tree. No production behavior is being weakened.
+- Verify #47011354997: API Studio Validation completed SUCCESS; Main Validation remained in progress at the last snapshot. The new test correction waits for that job to reach terminal before branch update; the predecessor's checks will not be reused.
+- Earlier E2E fixes remain in current candidate: explicit Override step in product-site editor journey, behavioral no-options assertion for disabled Naive UI auth selector, and two-rule Basic Auth export lint formatting fix.
+- Release requires fresh exact-head CI/Verify, both Pages previews, then independent Production smoke on https://apistudio.digdevbox.com. Do not merge or claim Production acceptance early.
+- Safety invariants: passive editing/readiness/history makes zero Relay calls; only explicit Send/Run materializes credentials; inherited credentials do not persist to child/history/report; unsupported declared auth blocks parent fallback; localStorage is not encrypted at rest.
+
+### Ten-product order
+1. API Studio #409; 2. HTTP Status Checker Production acceptance #393; 3. Main homepage first-fold/five groups and selected complete tool improvements; 4. Forge Notes editorial/editor UX; 5. selective StreamPlay/IP Locator; 6. DigImg only after Windows Runner owner security gate A–D.
+- Nine core sites plus independent API Studio remain ten distinct brands. Preserve all HOLD/FROZEN/MAINTAIN-ONLY tiers.
+---
 
 ---
 
-## 2026-12-02 full portfolio and CI reconciliation (latest verified)
+## HISTORICAL CHECKPOINT — 2026-12-02 full portfolio and CI reconciliation (superseded)
 
 ### Completed, exact-head verified
 - API Studio Run History: PR #403 merged at 2902372d4b9218a649e3f1dbc4378850e1d5c393; exact-head CI #46876847543 and Verify #46876847236 succeeded. Host-specific Production smoke PR #405 merged at c5f98b149433c27820e3f8521e044a74a39ea86c; exact-head CI #46880169217 and Verify #46880169237 succeeded. Production History journey #46881675429 passed 8/8 desktop/mobile.

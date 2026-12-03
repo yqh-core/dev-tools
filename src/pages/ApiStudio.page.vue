@@ -30,7 +30,9 @@ import {
   reorderNode,
   reparentNode,
   requestNodeFromImported,
+  resolveEffectiveAuth,
   serializeCollectionTree,
+  updateFolderAuth,
   updateFolderScripts,
   updateRequestNode,
 } from '@/tools/api-debugger/collection-tree';
@@ -40,9 +42,11 @@ import {
   type RequestAuthConfig,
   type RequestReadiness,
   buildProxyPayload,
+  inspectAuthConfig,
   inspectRequestReadiness,
   redactAuthQueryUrl,
   redactAuthSensitiveText,
+  substituteVars,
 } from '@/tools/api-debugger/engine';
 import {
   API_STUDIO_HISTORY_CAP,
@@ -1204,9 +1208,13 @@ function deleteNodeConfirmed() {
 }
 
 function moveNode(id: string, targetFolderId: string | null) {
-  const r = reparentNode(tree.value, id, targetFolderId);
+  const before = tree.value;
+  const r = reparentNode(before, id, targetFolderId);
   if (r.error) {
     banner.value = r.error;
+    return;
+  }
+  if (!updateTreeAuthSourceAfterMove(before, r.tree, id)) {
     return;
   }
   if (targetFolderId) {
@@ -1236,6 +1244,7 @@ const edBody = ref('');
 const edHeaders = ref<KV[]>([]);
 const edQueryParams = ref<KV[]>([]);
 const edAssertions = ref<Assertion[]>([]);
+const edRequestAuthMode = ref<'inherit' | 'override'>('override');
 const edAuthMode = ref<RequestAuthConfig['type']>('none');
 const edAuthToken = ref('');
 const edAuthUsername = ref('');
@@ -1263,24 +1272,232 @@ const authModeOptions = [
   { label: 'API Key · Header', value: 'api-key-header' },
   { label: 'API Key · Query', value: 'api-key-query' },
 ];
-const authLocationPreview = computed(() => {
-  const mask = (value: string) => /^\s*\{\{[^{}]+\}\}\s*$/.test(value) ? value : value ? '••••••' : '(not set)';
-  if (edAuth.value.type === 'none') {
+function loadAuthDraft(auth: RequestAuthConfig | undefined) {
+  const value = auth ?? { type: 'none' as const };
+  edAuthMode.value = value.type;
+  edAuthToken.value = value.type === 'bearer' ? value.token : '';
+  edAuthUsername.value = value.type === 'basic' ? value.username : '';
+  edAuthPassword.value = value.type === 'basic' ? value.password : '';
+  edAuthKey.value = value.type === 'api-key-header' || value.type === 'api-key-query'
+    ? value.key
+    : 'X-API-Key';
+  edAuthValue.value = value.type === 'api-key-header' || value.type === 'api-key-query' ? value.value : '';
+  authReveal.value = false;
+}
+
+const requestAuthResolution = computed(() => selectedRequest.value
+  ? resolveEffectiveAuth(tree.value, selectedRequest.value.id)
+  : null);
+const authEditorDisabled = computed(() => !!selectedRequest.value && edRequestAuthMode.value === 'inherit');
+const authProfileForEditor = computed<RequestAuthConfig>(() => {
+  if (selectedRequest.value && edRequestAuthMode.value === 'inherit') {
+    return requestAuthResolution.value?.auth ?? { type: 'none' };
+  }
+  return edAuth.value;
+});
+
+function authTypeLabel(auth: RequestAuthConfig | undefined): string {
+  switch (auth?.type ?? 'none') {
+    case 'bearer': return 'Bearer';
+    case 'basic': return 'Basic Auth';
+    case 'api-key-header': return 'API Key (header)';
+    case 'api-key-query': return 'API Key (query)';
+    default: return 'No Auth';
+  }
+}
+
+function inheritedAuthForFolder(node: CollectionNode): RequestAuthConfig {
+  if (node.id === tree.value.id) {
+    return { type: 'none' };
+  }
+  const ancestors = [...ancestorFolders(tree.value, node.id)].reverse();
+  for (const parent of ancestors) {
+    if (parent.authBlocked) {
+      return { type: 'none' };
+    }
+    if (parent.auth) {
+      return parent.auth;
+    }
+  }
+  if (tree.value.authBlocked) {
+    return { type: 'none' };
+  }
+  return tree.value.auth ?? { type: 'none' };
+}
+
+const requestAuthSourceLabel = computed(() => {
+  const resolution = requestAuthResolution.value;
+  if (!resolution) {
     return '';
   }
-  if (edAuth.value.type === 'bearer') {
-    return `Authorization: Bearer ${mask(edAuth.value.token)}`;
+  if (resolution.blocked) {
+    return `Blocked · ${resolution.blocked}`;
   }
-  if (edAuth.value.type === 'basic') {
+  if (resolution.source.level === 'request') {
+    return `Request override · ${authTypeLabel(resolution.auth)}`;
+  }
+  if (resolution.source.level === 'folder') {
+    return `Inherited from Folder “${resolution.source.name}” · ${authTypeLabel(resolution.auth)}`;
+  }
+  if (resolution.source.level === 'collection') {
+    return `Inherited from Collection “${resolution.source.name}” · ${authTypeLabel(resolution.auth)}`;
+  }
+  return 'No Auth · no parent profile is configured';
+});
+
+const selectedParentAuthSourceLabel = computed(() => {
+  const node = selectedNode.value;
+  if (!node || !isFolderNode(node)) {
+    return '';
+  }
+  if (node.authBlocked) {
+    return `Blocked · ${node.authBlocked}`;
+  }
+  if (node.auth) {
+    return `This ${node.id === tree.value.id ? 'collection' : 'folder'} defines ${authTypeLabel(node.auth)}`;
+  }
+  if (node.id === tree.value.id) {
+    return 'No collection default · requests without overrides use No Auth';
+  }
+  const ancestors = [...ancestorFolders(tree.value, node.id)].reverse();
+  const parent = ancestors.find(folder => folder.authBlocked || folder.auth) ?? (tree.value.authBlocked || tree.value.auth ? tree.value : null);
+  if (!parent) {
+    return 'Inherits No Auth · no parent profile is configured';
+  }
+  if (parent.authBlocked) {
+    return `Blocked by ${parent.id === tree.value.id ? 'Collection' : 'Folder'} “${parent.name}”`;
+  }
+  return `Inherits from ${parent.id === tree.value.id ? 'Collection' : 'Folder'} “${parent.name}” · ${authTypeLabel(parent.auth)}`;
+});
+
+const singleResponse = ref<RunnerResponse | null>(null);
+const singleAssertionReport = ref<AssertionReport | null>(null);
+const singleError = ref('');
+
+function saveParentAuth(auth: RequestAuthConfig = edAuth.value) {
+  const node = selectedNode.value;
+  if (!node || !isFolderNode(node)) {
+    return;
+  }
+  const result = updateFolderAuth(tree.value, node.id, auth);
+  if (result.error) {
+    banner.value = result.error;
+    return;
+  }
+  applyTree(result.tree);
+  authCollisionChoice.value = null;
+  singleResponse.value = null;
+  singleAssertionReport.value = null;
+  singleError.value = '';
+}
+
+function clearParentAuth() {
+  const node = selectedNode.value;
+  if (!node || !isFolderNode(node) || node.id === tree.value.id) {
+    return;
+  }
+  const result = updateFolderAuth(tree.value, node.id);
+  if (result.error) {
+    banner.value = result.error;
+    return;
+  }
+  applyTree(result.tree);
+  loadAuthDraft(inheritedAuthForFolder(findInTree(result.tree, node.id) as CollectionNode));
+  banner.value = 'This folder now inherits authentication from its parent.';
+}
+
+function overrideRequestAuth() {
+  const selected = selectedRequest.value;
+  if (!selected) {
+    return;
+  }
+  loadAuthDraft(requestAuthResolution.value?.auth ?? { type: 'none' });
+  edRequestAuthMode.value = 'override';
+  commitAuth();
+}
+
+function useInheritedRequestAuth() {
+  const selected = selectedRequest.value;
+  if (!selected) {
+    return;
+  }
+  const { auth: _auth, ...requestWithoutAuth } = selected.request;
+  const result = updateRequestNode(tree.value, selected.id, {
+    request: requestWithoutAuth,
+    authMode: 'inherit',
+    authBlocked: null,
+  });
+  if (result.error) {
+    banner.value = result.error;
+    return;
+  }
+  applyTree(result.tree);
+  edRequestAuthMode.value = 'inherit';
+  loadAuthDraft(resolveEffectiveAuth(result.tree, selected.id).auth);
+  authCollisionChoice.value = null;
+  singleResponse.value = null;
+  singleAssertionReport.value = null;
+  singleError.value = '';
+}
+
+function editAuthParent() {
+  const source = requestAuthResolution.value?.source;
+  if (!source) {
+    return;
+  }
+  selectNode(source.level === 'none' ? tree.value.id : source.id);
+}
+
+function updateTreeAuthSourceAfterMove(treeBefore: CollectionNode, treeAfter: CollectionNode, nodeId: string): boolean {
+  const moved = findInTree(treeBefore, nodeId);
+  if (!moved) {
+    return true;
+  }
+  const requestIds: string[] = [];
+  const collect = (node: TreeNode) => {
+    if (isFolderNode(node)) {
+      node.items.forEach(collect);
+    }
+    else {
+      requestIds.push(node.id);
+    }
+  };
+  collect(moved);
+  const changed = requestIds.map(id => ({
+    before: resolveEffectiveAuth(treeBefore, id),
+    after: resolveEffectiveAuth(treeAfter, id),
+  })).filter(item => JSON.stringify(item.before) !== JSON.stringify(item.after));
+  if (!changed.length) {
+    return true;
+  }
+  const first = changed[0].after;
+  const destination = first.blocked
+    ? 'a blocked authentication state'
+    : first.source.level === 'none'
+      ? 'No Auth'
+      : `${first.source.level === 'folder' ? 'Folder' : first.source.level === 'collection' ? 'Collection' : 'Request'} “${first.source.name}” (${authTypeLabel(first.auth)})`;
+  return window.confirm(`Moving this item changes the authentication source for ${changed.length} request(s). They will use ${destination}. Continue?`);
+}
+
+const authLocationPreview = computed(() => {
+  const auth = authProfileForEditor.value;
+  const mask = (value: string) => /^\s*\{\{[^{}]+\}\}\s*$/.test(value) ? value : value ? '••••••' : '(not set)';
+  if (auth.type === 'none') {
+    return '';
+  }
+  if (auth.type === 'bearer') {
+    return `Authorization: Bearer ${mask(auth.token)}`;
+  }
+  if (auth.type === 'basic') {
     return 'Authorization: Basic ••••••';
   }
-  if (edAuth.value.type === 'api-key-header') {
-    return `${edAuth.value.key || 'X-API-Key'}: ${mask(edAuth.value.value)}`;
+  if (auth.type === 'api-key-header') {
+    return `${auth.key || 'X-API-Key'}: ${mask(auth.value)}`;
   }
-  return `Query parameter ${edAuth.value.key || 'api_key'}=${mask(edAuth.value.value)}`;
+  return `Query parameter ${auth.key || 'api_key'}=${mask(auth.value)}`;
 });
 const sendingSingle = ref(false);
-const singleResponse = ref<RunnerResponse | null>(null);
+
 const responseSectionOrder = ['body', 'headers', 'tests'] as const;
 type ResponseSection = typeof responseSectionOrder[number];
 const singleResponseSection = ref<ResponseSection>('body');
@@ -1337,7 +1554,7 @@ watch([singleResponse, selectedId], () => {
   singleResponseHeaderQuery.value = '';
   singleResponseSection.value = 'body';
 });
-const singleAssertionReport = ref<AssertionReport | null>(null);
+
 type SingleRelayFailureContext =
   | { kind: 'network' }
   | { kind: 'http'; status: number; statusText: string }
@@ -1346,7 +1563,7 @@ type SingleRelayError = Error & {
   retryable?: boolean
   relayFailure?: SingleRelayFailureContext
 };
-const singleError = ref('');
+
 const singleErrorContext = ref<SingleRelayFailureContext | null>(null);
 const singleErrorOriginLabel = computed(() => {
   const failure = singleErrorContext.value;
@@ -1376,13 +1593,11 @@ watch(() => selectedNode.value?.id, () => {
   edHeaders.value = (r?.request.headers ?? []).map(h => ({ ...h }));
   edQueryParams.value = parseQueryParams(r?.request.url ?? '');
   edAssertions.value = (r?.assertions ?? []).map(assertion => ({ ...assertion }));
-  const auth = r?.request.auth ?? { type: 'none' as const };
-  edAuthMode.value = auth.type;
-  edAuthToken.value = auth.type === 'bearer' ? auth.token : '';
-  edAuthUsername.value = auth.type === 'basic' ? auth.username : '';
-  edAuthPassword.value = auth.type === 'basic' ? auth.password : '';
-  edAuthKey.value = auth.type === 'api-key-header' || auth.type === 'api-key-query' ? auth.key : 'X-API-Key';
-  edAuthValue.value = auth.type === 'api-key-header' || auth.type === 'api-key-query' ? auth.value : '';
+  edRequestAuthMode.value = r ? (r.authMode ?? 'override') : 'override';
+  const auth = r
+    ? (r.authMode === 'inherit' ? resolveEffectiveAuth(tree.value, r.id).auth : r.request.auth ?? { type: 'none' as const })
+    : (n && isFolderNode(n) ? (n.auth ?? inheritedAuthForFolder(n)) : { type: 'none' as const });
+  loadAuthDraft(auth);
   authReveal.value = false;
   authCollisionChoice.value = null;
   singleResponse.value = null;
@@ -1421,15 +1636,16 @@ function commitRequest() {
   singleErrorContext.value = null;
   singleCanRetry.value = false;
   authCollisionChoice.value = null;
+  const { auth: _savedAuth, ...requestBase } = s.request;
   const request = {
-    ...s.request,
+    ...requestBase,
     method: edMethod.value,
     url: edUrl.value,
     headers: edHeaders.value.filter(h => h.name.trim()),
     body: edBody.value,
-    auth: edAuth.value,
+    ...(edRequestAuthMode.value === 'override' ? { auth: edAuth.value } : {}),
   };
-  const r = updateRequestNode(tree.value, s.id, { name: edName.value, request });
+  const r = updateRequestNode(tree.value, s.id, { name: edName.value, request, authMode: edRequestAuthMode.value });
   if (r.error) {
     banner.value = r.error;
   }
@@ -1439,8 +1655,11 @@ function commitRequest() {
 }
 
 function commitAuth() {
-  const selected = selectedRequest.value;
-  if (!selected) {
+  const node = selectedNode.value;
+  if (!node) {
+    return;
+  }
+  if (selectedRequest.value && edRequestAuthMode.value === 'inherit') {
     return;
   }
   authCollisionChoice.value = null;
@@ -1450,13 +1669,25 @@ function commitAuth() {
   singleError.value = '';
   singleErrorContext.value = null;
   singleCanRetry.value = false;
-  const request = { ...selected.request, auth: edAuth.value };
-  const result = updateRequestNode(tree.value, selected.id, { request });
-  if (result.error) {
-    banner.value = result.error;
+  if (selectedRequest.value) {
+    const selected = selectedRequest.value;
+    const request = { ...selected.request, auth: edAuth.value };
+    const result = updateRequestNode(tree.value, selected.id, {
+      request,
+      authMode: 'override',
+      authBlocked: null,
+    });
+    if (result.error) {
+      banner.value = result.error;
+      return;
+    }
+    edRequestAuthMode.value = 'override';
+    applyTree(result.tree);
     return;
   }
-  applyTree(result.tree);
+  if (isFolderNode(node)) {
+    saveParentAuth(edAuth.value);
+  }
 }
 
 function onAuthModeChange(value: unknown) {
@@ -1660,11 +1891,12 @@ function onDropRow(row: Row) {
   }
   const finalIndex = pos === 'before' ? refPos : refPos + 1;
   const targetFolderId = row.parentId && row.parentId !== tree.value.id ? row.parentId : null;
-  const r = reparentNode(tree.value, id, targetFolderId, finalIndex);
+  const before = tree.value;
+  const r = reparentNode(before, id, targetFolderId, finalIndex);
   if (r.error) {
     banner.value = r.error;
   }
-  else {
+  else if (updateTreeAuthSourceAfterMove(before, r.tree, id)) {
     applyTree(r.tree);
   }
 }
@@ -1696,7 +1928,7 @@ const editorReadinessRequest = computed<ApiRequestState>(() => ({
   url: buildUrlWithQuery(edUrl.value, edQueryParams.value),
   headers: edHeaders.value.filter(header => header.name.trim()),
   body: edBody.value,
-  auth: edAuth.value,
+  auth: authProfileForEditor.value,
 }));
 
 const requestReadinessById = computed(() => {
@@ -1707,10 +1939,18 @@ const requestReadinessById = computed(() => {
         walk(item);
       }
       else {
+        const resolution = resolveEffectiveAuth(tree.value, item.id);
         const request = selectedRequest.value?.id === item.id
           ? editorReadinessRequest.value
-          : item.request;
-        result.set(item.id, inspectRequestReadiness(request, env.value));
+          : { ...item.request, auth: resolution.auth };
+        const readiness = inspectRequestReadiness(request, env.value);
+        result.set(item.id, resolution.blocked
+          ? {
+              needsAttention: true,
+              reasonCodes: [...new Set([...readiness.reasonCodes, 'auth-invalid' as const])],
+              missingVariables: readiness.missingVariables,
+            }
+          : readiness);
       }
     }
   };
@@ -1768,13 +2008,12 @@ function readinessReasonLabel(reason: RequestReadiness['reasonCodes'][number]): 
   }
 }
 
-const authPreview = computed(() => buildProxyPayload({
-  method: edMethod.value,
-  url: buildUrlWithQuery(edUrl.value, edQueryParams.value),
-  headers: edHeaders.value.filter(header => header.name.trim()),
-  body: edBody.value,
-  auth: edAuth.value,
-}, env.value));
+const authPreview = computed(() => inspectAuthConfig(
+  authProfileForEditor.value,
+  edHeaders.value.filter(header => header.name.trim()),
+  buildUrlWithQuery(edUrl.value, edQueryParams.value),
+  env.value,
+));
 
 function markedSecretValues(): string[] {
   const store = selectedEnvStore.value;
@@ -2098,16 +2337,35 @@ async function sendSelectedRequest() {
     return;
   }
 
-  const request = {
+  const resolution = resolveEffectiveAuth(tree.value, selected.id);
+  if (resolution.blocked) {
+    singleResponse.value = null;
+    singleError.value = resolution.blocked;
+    singleCanRetry.value = false;
+    return;
+  }
+  const { auth: _savedAuth, ...requestBase } = selected.request;
+  const requestForStorage: ApiRequestState = {
+    ...requestBase,
     method: edMethod.value,
     url: buildUrlWithQuery(edUrl.value, edQueryParams.value),
     headers: edHeaders.value.filter(h => h.name.trim()),
     body: edBody.value,
-    auth: edAuth.value,
+    ...(edRequestAuthMode.value === 'override' ? { auth: edAuth.value } : {}),
   };
-  // Persist only the user-authored request profile; generated auth headers/query values stay transient.
-  edUrl.value = request.url;
-  const saved = updateRequestNode(tree.value, selected.id, { name: edName.value, request, assertions: edAssertions.value });
+  const request: ApiRequestState = {
+    ...requestForStorage,
+    auth: edRequestAuthMode.value === 'inherit' ? resolution.auth : edAuth.value,
+  };
+  // Inherited credentials exist only in this explicit Send snapshot, never in the saved request.
+  edUrl.value = requestForStorage.url;
+  const saved = updateRequestNode(tree.value, selected.id, {
+    name: edName.value,
+    request: requestForStorage,
+    authMode: edRequestAuthMode.value,
+    authBlocked: null,
+    assertions: edAssertions.value,
+  });
   if (saved.error) {
     singleResponse.value = null;
     singleErrorContext.value = null;
@@ -2158,7 +2416,7 @@ async function sendSelectedRequest() {
     if (response.note) {
       response.note = redactAuthSensitiveText(response.note, request.auth, env.value);
     }
-    recordRequestHistory(request, response.status, response.elapsedMs);
+    recordRequestHistory(requestForStorage, response.status, response.elapsedMs);
     singleResponse.value = response;
     // The relay wraps upstream HTTP statuses in a 200 JSON envelope; classify the
     // upstream status too so a returned 503 has a nearby manual retry action.
@@ -2180,7 +2438,7 @@ async function sendSelectedRequest() {
     banner.value = `Received HTTP ${response.status} in ${response.elapsedMs} ms.`;
   }
   catch (e) {
-    recordRequestHistory(request, null, Date.now() - sendStartedAt);
+    recordRequestHistory(requestForStorage, null, Date.now() - sendStartedAt);
     const relayFailure = e instanceof Error ? (e as SingleRelayError).relayFailure : undefined;
     singleErrorContext.value = relayFailure
       ? relayFailure.kind === 'http'
@@ -2281,7 +2539,38 @@ async function onRun() {
   const signal = { aborted: false };
   runSignal.value = signal;
   cancelRequested.value = false;
-  runSecretValues.value = environmentEngine.collectSecretValues(envStore.value);
+  const runSecrets = environmentEngine.collectSecretValues(envStore.value);
+  const addAuthSecrets = (auth: RequestAuthConfig) => {
+    const values = auth.type === 'bearer'
+      ? [auth.token]
+      : auth.type === 'basic'
+        ? [auth.username, auth.password]
+        : auth.type === 'api-key-header' || auth.type === 'api-key-query'
+          ? [auth.value]
+          : [];
+    for (const value of values) {
+      if (!value || runSecrets.includes(value)) {
+        continue;
+      }
+      runSecrets.push(value);
+      const resolved = substituteVars(value, env.value);
+      if (!resolved.missing.length && resolved.text && !runSecrets.includes(resolved.text)) {
+        runSecrets.push(resolved.text);
+      }
+    }
+  };
+  const collectAuth = (node: CollectionNode) => {
+    for (const item of node.items) {
+      if (isFolderNode(item)) {
+        collectAuth(item);
+      }
+      else {
+        addAuthSecrets(resolveEffectiveAuth(tree.value, item.id).auth);
+      }
+    }
+  };
+  collectAuth(tree.value);
+  runSecretValues.value = runSecrets;
   runProgress.value = { completed: 0, total: countRequests(tree.value), current: null };
   running.value = true;
   runOutput.value = '';
@@ -3158,39 +3447,46 @@ function onMenuSelect(key: string, node: TreeNode) {
           <section class="api-request-section api-auth-section" aria-label="Authorization" data-test-id="request-auth">
             <div class="api-request-section-head">
               <span>Authorization</span>
-              <n-select :value="edAuthMode" :options="authModeOptions" class="api-auth-mode" data-test-id="auth-mode" @update:value="onAuthModeChange" />
+              <n-select :value="edAuthMode" :options="authModeOptions" class="api-auth-mode" data-test-id="auth-mode" :disabled="authEditorDisabled" @update:value="onAuthModeChange" />
             </div>
+            <p class="api-field-hint" data-test-id="auth-inheritance-source">{{ requestAuthSourceLabel }}</p>
+            <div class="api-auth-conflict-actions" data-test-id="auth-inheritance-actions">
+              <button v-if="edRequestAuthMode === 'inherit' || requestAuthResolution?.blocked" class="api-mini-action api-auth-action" type="button" data-test-id="auth-override" @click="overrideRequestAuth">{{ requestAuthResolution?.blocked ? 'Replace blocked auth' : 'Override for this request' }}</button>
+              <button v-else class="api-mini-action api-auth-action" type="button" data-test-id="auth-use-inherited" @click="useInheritedRequestAuth">Use inherited auth</button>
+              <button v-if="requestAuthResolution && requestAuthResolution.source.level !== 'request'" class="api-mini-action api-auth-action" type="button" data-test-id="auth-edit-parent" @click="editAuthParent">Edit parent</button>
+            </div>
+            <p v-if="requestAuthResolution?.blocked" class="api-auth-error" role="alert" data-test-id="auth-blocked">{{ requestAuthResolution.blocked }}</p>
 
             <div v-if="edAuthMode === 'bearer'" class="api-auth-fields">
               <label class="api-auth-field">
                 <span>Bearer token</span>
-                <input v-model="edAuthToken" class="api-kv-input api-auth-input" :type="authReveal ? 'text' : 'password'" autocomplete="off" placeholder="Token or secret variable" data-test-id="auth-bearer-token" @change="commitAuth">
+                <input v-model="edAuthToken" class="api-kv-input api-auth-input" :type="authReveal ? 'text' : 'password'" autocomplete="off" placeholder="Token or secret variable" data-test-id="auth-bearer-token" :disabled="authEditorDisabled" @change="commitAuth">
               </label>
-              <button class="api-mini-action api-auth-action" type="button" :aria-pressed="authReveal" data-test-id="auth-reveal" @click="authReveal = !authReveal">{{ authReveal ? 'Hide value' : 'Show value' }}</button>
+              <button class="api-mini-action api-auth-action" type="button" :aria-pressed="authReveal" data-test-id="auth-reveal" :disabled="authEditorDisabled" @click="authReveal = !authReveal">{{ authReveal ? 'Hide value' : 'Show value' }}</button>
             </div>
 
             <div v-else-if="edAuthMode === 'basic'" class="api-auth-fields api-auth-grid">
               <label class="api-auth-field">
                 <span>Username</span>
-                <input v-model="edAuthUsername" class="api-kv-input api-auth-input" autocomplete="username" placeholder="Username" data-test-id="auth-basic-username" @change="commitAuth">
+                <input v-model="edAuthUsername" class="api-kv-input api-auth-input" autocomplete="username" placeholder="Username" data-test-id="auth-basic-username" :disabled="authEditorDisabled" @change="commitAuth">
               </label>
               <label class="api-auth-field">
                 <span>Password</span>
-                <input v-model="edAuthPassword" class="api-kv-input api-auth-input" :type="authReveal ? 'text' : 'password'" autocomplete="current-password" placeholder="Password" data-test-id="auth-basic-password" @change="commitAuth">
+                <input v-model="edAuthPassword" class="api-kv-input api-auth-input" :type="authReveal ? 'text' : 'password'" autocomplete="current-password" placeholder="Password" data-test-id="auth-basic-password" :disabled="authEditorDisabled" @change="commitAuth">
               </label>
-              <button class="api-mini-action api-auth-action" type="button" :aria-pressed="authReveal" data-test-id="auth-reveal" @click="authReveal = !authReveal">{{ authReveal ? 'Hide password' : 'Show password' }}</button>
+              <button class="api-mini-action api-auth-action" type="button" :aria-pressed="authReveal" data-test-id="auth-reveal" :disabled="authEditorDisabled" @click="authReveal = !authReveal">{{ authReveal ? 'Hide password' : 'Show password' }}</button>
             </div>
 
             <div v-else-if="edAuthMode === 'api-key-header' || edAuthMode === 'api-key-query'" class="api-auth-fields api-auth-grid">
               <label class="api-auth-field">
                 <span>Key name</span>
-                <input v-model="edAuthKey" class="api-kv-input api-auth-input" autocomplete="off" placeholder="X-API-Key" data-test-id="auth-api-key-name" @change="commitAuth">
+                <input v-model="edAuthKey" class="api-kv-input api-auth-input" autocomplete="off" placeholder="X-API-Key" data-test-id="auth-api-key-name" :disabled="authEditorDisabled" @change="commitAuth">
               </label>
               <label class="api-auth-field">
                 <span>Key value</span>
-                <input v-model="edAuthValue" class="api-kv-input api-auth-input" :type="authReveal ? 'text' : 'password'" autocomplete="off" placeholder="Key value or secret variable" data-test-id="auth-api-key-value" @change="commitAuth">
+                <input v-model="edAuthValue" class="api-kv-input api-auth-input" :type="authReveal ? 'text' : 'password'" autocomplete="off" placeholder="Key value or secret variable" data-test-id="auth-api-key-value" :disabled="authEditorDisabled" @change="commitAuth">
               </label>
-              <button class="api-mini-action api-auth-action" type="button" :aria-pressed="authReveal" data-test-id="auth-reveal" @click="authReveal = !authReveal">{{ authReveal ? 'Hide value' : 'Show value' }}</button>
+              <button class="api-mini-action api-auth-action" type="button" :aria-pressed="authReveal" data-test-id="auth-reveal" :disabled="authEditorDisabled" @click="authReveal = !authReveal">{{ authReveal ? 'Hide value' : 'Show value' }}</button>
             </div>
 
             <div v-if="authLocationPreview" class="api-auth-preview" data-test-id="auth-destination">
@@ -3510,6 +3806,33 @@ function onMenuSelect(key: string, node: TreeNode) {
             </section>
           </section>
         </template>
+
+        <section v-if="selectedNode && isFolderNode(selectedNode)" class="api-request-section api-auth-section" aria-label="Collection or folder authorization" data-test-id="parent-auth-editor">
+          <div class="api-request-section-head">
+            <span>{{ selectedNode.id === tree.id ? 'Collection authorization' : 'Folder authorization' }}</span>
+            <n-select :value="edAuthMode" :options="authModeOptions" class="api-auth-mode" data-test-id="parent-auth-mode" @update:value="onAuthModeChange" />
+          </div>
+          <p class="api-field-hint" data-test-id="parent-auth-source">{{ selectedParentAuthSourceLabel }}</p>
+          <div class="api-auth-conflict-actions">
+            <button v-if="selectedNode.authBlocked" class="api-mini-action api-auth-action" type="button" data-test-id="parent-auth-use-none" @click="saveParentAuth({ type: 'none' })">Replace with No Auth</button>
+            <button v-if="selectedNode.id !== tree.id && selectedNode.auth" class="api-mini-action api-auth-action" type="button" data-test-id="parent-auth-inherit" @click="clearParentAuth">Inherit from parent</button>
+          </div>
+          <div v-if="edAuthMode === 'bearer'" class="api-auth-fields">
+            <label class="api-auth-field"><span>Bearer token</span><input v-model="edAuthToken" class="api-kv-input api-auth-input" :type="authReveal ? 'text' : 'password'" autocomplete="off" placeholder="Token or secret variable" data-test-id="parent-auth-bearer" @change="commitAuth"></label>
+            <button class="api-mini-action api-auth-action" type="button" :aria-pressed="authReveal" @click="authReveal = !authReveal">{{ authReveal ? 'Hide value' : 'Show value' }}</button>
+          </div>
+          <div v-else-if="edAuthMode === 'basic'" class="api-auth-fields api-auth-grid">
+            <label class="api-auth-field"><span>Username</span><input v-model="edAuthUsername" class="api-kv-input api-auth-input" autocomplete="username" placeholder="Username" data-test-id="parent-auth-username" @change="commitAuth"></label>
+            <label class="api-auth-field"><span>Password</span><input v-model="edAuthPassword" class="api-kv-input api-auth-input" :type="authReveal ? 'text' : 'password'" autocomplete="current-password" placeholder="Password" data-test-id="parent-auth-password" @change="commitAuth"></label>
+          </div>
+          <div v-else-if="edAuthMode === 'api-key-header' || edAuthMode === 'api-key-query'" class="api-auth-fields api-auth-grid">
+            <label class="api-auth-field"><span>Key name</span><input v-model="edAuthKey" class="api-kv-input api-auth-input" autocomplete="off" placeholder="X-API-Key" data-test-id="parent-auth-key-name" @change="commitAuth"></label>
+            <label class="api-auth-field"><span>Key value</span><input v-model="edAuthValue" class="api-kv-input api-auth-input" :type="authReveal ? 'text' : 'password'" autocomplete="off" placeholder="Key value or secret variable" data-test-id="parent-auth-key-value" @change="commitAuth"></label>
+          </div>
+          <p v-if="authLocationPreview" class="api-auth-preview" data-test-id="parent-auth-destination"><span class="api-field-hint">Generated destination</span><code>{{ authLocationPreview }}</code></p>
+          <p class="api-field-hint">Descendant requests inherit the nearest configured profile. A request can override it or explicitly choose No Auth.</p>
+          <p class="api-auth-disclosure">Profiles remain in this browser's localStorage and are not encrypted at rest. Use a secret environment variable for reusable credentials.</p>
+        </section>
 
         <!-- 脚本面板 + 三层继承链 -->
         <div class="api-scripts" data-test-id="script-panel">

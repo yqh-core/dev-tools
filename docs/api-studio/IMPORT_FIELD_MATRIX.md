@@ -57,3 +57,24 @@ flat `SavedRequest + ScriptEvents` 保留为迁移源与回归锁。导入/导�
 
 导入 warning 列表在 API Studio 页面导入区展示（`postmanWarnings`），与 OpenAPI 导入
 warning 同一展示面；未知条目不静默跳过（本矩阵每行即判据）。
+
+
+## 认证字段 — tree 标准路径（2026-12-02）
+
+| Postman v2.1 字段 / 层级 | 处理 | API Studio 行为 |
+|---|---|---|
+| Collection `auth` | SUPPORTED / PARTIAL | 保留 No Auth、Bearer、Basic、API Key Header/Query；未声明则不设置集合默认认证 |
+| Folder `auth` | SUPPORTED / PARTIAL | 每层独立保存，未声明时继续向父级继承 |
+| Request `auth` omitted | SUPPORTED | 新导入请求设为 `inherit`，继承最近的 Folder 或 Collection |
+| Request `auth.type = noauth` | SUPPORTED | 显式 No Auth，切断父级认证 |
+| Request 声明受支持的 auth | SUPPORTED / PARTIAL | 设为请求级 override；凭据留在本地配置，不在被动读取时发送 |
+| 声明不支持的 auth type / malformed auth shape | UNSUPPORTED / BLOCKED | 记录 warning，并在对应 Collection/Folder/Request 设为 blocked；绝不静默降级为未配置并继承父级凭据 |
+
+支持的认证配置：No Auth、Bearer Token、Basic Auth、API Key（Header / Query）。OAuth 及其他 Postman 类型在本产品当前版本中不支持；导入后必须由用户显式替换为受支持配置或 No Auth。
+
+### 导出与迁移边界
+- 完整 Postman 导出保留 Collection、Folder、Request 认证层级和显式 No Auth。
+- Safe export 剔除字面量凭据，同时保留完整的 `{{VARIABLE}}` 引用；它不是完整秘密保管库。
+- Unsupported auth 以明确的 DigDevBox 扩展标记导出，以便再次导入时继续 blocked，而不是意外继承。
+- 新备份格式 v4 支持 root/folder auth、request `authMode` 和 blocked 状态；v1–v3 继续按旧 request-local 语义恢复。
+- 任何读取/预览/编辑都不发送请求。只有用户明确点击 Send 或 Run 才创建带认证的出站请求。

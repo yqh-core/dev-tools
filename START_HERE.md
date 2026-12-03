@@ -1,16 +1,27 @@
-# CURRENT CONTINUATION — 2026-12-02 (Main 0b348f8; API Studio PR #409 exact-head failures)
+## CURRENT CONTINUATION — 2026-12-03 (Main c731751; API Studio exact-head test fixes)
 
-Main HEAD: `0b348f855efd40b5ed4ddbaf06663835cdbc08ca`. PR #408 is merged; artifact-layout correction retained strict crawl assertions. Current single product-code WIP is [API Studio PR #409](https://github.com/yqh-core/dev-tools/pull/409), exact head `fc41a773a7f355014cff49b21939ef750e7adf52`.
+### Verified Main baseline
+- Current Main is `c731751e6c8f67d5537441acdd2fd6a5f338dd1d`; exact Main CI #46969881125 / Verify #46969881234, API Studio Production smoke #46970033950, SEO smoke #46970034001 and technical crawl #46970034014 passed.
+- PR #409 remains based on current Main and GitHub mergeability is true (0 commits behind).
 
-- Exact-head CI #46946858135 FAILED at lint (150 errors / 901 warnings).
-- Exact-head Verify #46946858133 FAILED: missing `readinessCounts`, CollectionNode type incompatibilities and undefined `req`; API Studio E2E 12 passed / 30 failed with timeouts / Target closed.
-- QA log: [2026-12-02-ux-qa.md](ops/engineering-sessions/2026-12-02-ux-qa.md). PR #409 has the detailed QA comment. Production acceptance UNKNOWN; no real credentials, Relay, account, Cloudflare or Windows Runner changes.
-- Next: fix lint and TypeScript first, then isolate the earliest causal browser failure; consolidate one correction head and one exact CI/Verify/Preview set. Do not merge on stale or failed checks.
-- Weekday UX QA automation last_run `093bb19b-b5d8-8332-b2f7-e6c5401c8459` is IN_PROGRESS; latest_result `60f06897-6cdc-832c-b16b-448ad7e1673f` belongs to the prior Dec 1 Unit Converter-only run, not this execution.
+### API Studio active WIP — PR #409
+- Live PR: https://github.com/yqh-core/dev-tools/pull/409. Always read its current head before attributing tests.
+- Product scope: Collection → nearest Folder → Request auth inheritance; explicit Override and No Auth; parent source/Edit parent; Postman v2.1 import/export; backup v4 with v1-v3 restore; shared resolver across readiness/Send/Runner; unsupported auth fail-closed; safe redaction; desktop/mobile help and tests.
+- Candidate `25de1f2` had both Pages previews green; CI #47011354942 failed only on three test cases in `collection-tree.test.ts`, while 1,632/1,635 unit tests passed. Root causes: Postman fixture's Request id is `inherited-request`, but the test looked up `inherited`; persistence test saved a request auth profile without explicitly changing `authMode` from inherit to override; legacy test's mapper only traversed one folder depth and did not strip `authMode` from the nested request.
+- The next consolidated correction updates the lookup ids, marks the persisted test profile as `override`, asserts that mode round-trips, and recursively constructs the legacy request-local tree. No production behavior is being weakened.
+- Verify #47011354997: API Studio Validation completed SUCCESS; Main Validation remained in progress at the last snapshot. The new test correction waits for that job to reach terminal before branch update; the predecessor's checks will not be reused.
+- Earlier E2E fixes remain in current candidate: explicit Override step in product-site editor journey, behavioral no-options assertion for disabled Naive UI auth selector, and two-rule Basic Auth export lint formatting fix.
+- Release requires fresh exact-head CI/Verify, both Pages previews, then independent Production smoke on https://apistudio.digdevbox.com. Do not merge or claim Production acceptance early.
+- Safety invariants: passive editing/readiness/history makes zero Relay calls; only explicit Send/Run materializes credentials; inherited credentials do not persist to child/history/report; unsupported declared auth blocks parent fallback; localStorage is not encrypted at rest.
+
+### Ten-product order
+1. API Studio #409; 2. HTTP Status Checker Production acceptance #393; 3. Main homepage first-fold/five groups and selected complete tool improvements; 4. Forge Notes editorial/editor UX; 5. selective StreamPlay/IP Locator; 6. DigImg only after Windows Runner owner security gate A–D.
+- Nine core sites plus independent API Studio remain ten distinct brands. Preserve all HOLD/FROZEN/MAINTAIN-ONLY tiers.
+---
 
 ---
 
-## 2026-12-02 full portfolio and CI reconciliation (latest verified)
+## HISTORICAL CHECKPOINT — 2026-12-02 full portfolio and CI reconciliation (superseded by current continuation above)
 
 ### Completed, exact-head verified
 - API Studio Run History: PR #403 merged at 2902372d4b9218a649e3f1dbc4378850e1d5c393; exact-head CI #46876847543 and Verify #46876847236 succeeded. Host-specific Production smoke PR #405 merged at c5f98b149433c27820e3f8521e044a74a39ea86c; exact-head CI #46880169217 and Verify #46880169237 succeeded. Production History journey #46881675429 passed 8/8 desktop/mobile.
@@ -210,3 +221,53 @@ This repository contains the DigDevBox main developer-tools site (CoderKit) and 
 - Implementation/release status lives in the current comments and acceptance evidence on [#214](https://github.com/yqh-core/dev-tools/issues/214), [#221](https://github.com/yqh-core/dev-tools/issues/221) and [#219](https://github.com/yqh-core/dev-tools/issues/219).
 - A green GitHub Actions run proves only the checks that actually ran. It does not prove a separate Cloudflare account configuration, trademark clearance, Google indexing, revenue, or load capacity.
 - Do not change production DNS, Worker/Pages bindings, secrets, WAF, billing/spend limits, brand identity or redirects based only on a stale README or an old issue paragraph. Re-read the latest evidence and use the appropriate owner/operator approval path.
+
+
+# CURRENT CONTINUATION — 2026-12-03 (supersedes prior snapshots above)
+
+**Main HEAD:** `0b348f855efd40b5ed4ddbaf06663835cdbc08ca` (PR #408 merged).  
+**Active API Studio product candidate:** [PR #409](https://github.com/yqh-core/dev-tools/pull/409), branch `feat/api-studio-auth-inheritance`. At the snapshot before this handoff sync, its head was `9fc80b0ad7c21def583404e910d3ded5cf02687f`, 14 commits ahead / zero behind Main, 23 changed files.
+
+## Current release evidence
+
+- Main CI [#46929905833](https://github.com/yqh-core/dev-tools/actions/runs/46929905833) and Verify [#46929905876](https://github.com/yqh-core/dev-tools/actions/runs/46929905876): SUCCESS on the exact Main SHA above.
+- API Studio post-deploy smoke [#46932643970](https://github.com/yqh-core/dev-tools/actions/runs/46932643970), Main post-deploy SEO smoke [#46932643958](https://github.com/yqh-core/dev-tools/actions/runs/46932643958), and technical crawl + quality aggregation [#46932643981](https://github.com/yqh-core/dev-tools/actions/runs/46932643981): SUCCESS on that Main release.
+- PR #409 has successful Cloudflare CoderKit and API Studio Preview checks. The exact candidate still has zero GitHub Actions CI/Verify runs and zero Actions status contexts; tests added to the branch have **not** been executed. A close/reopen attempt did not produce a run. Do not merge or describe the feature as shipped until exact-head CI + Verify and applicable Previews pass, followed by the independent `https://apistudio.digdevbox.com` Production smoke.
+- The current candidate commit messages contain no GitHub skip-check instruction. The Main `.github/workflows/ci.yml` and `verify.yml` both declare `pull_request`. The cause of missing runs is not established; do not label it a product-code failure or assume repository-wide Actions outage.
+
+## API Studio competitor position and product direction
+
+- **Postman v12:** visible Inherited auth selector, Edit in Parent, inherited Collection/Folder auth, generated-auth placement inspection; generated auth headers/query parameters are not saved as ordinary request values. Official reference: https://learning.postman.com/latest-v-12/docs/use/send-requests/authorization/specifying-authorization-details
+- **Bruno v4.4.0 (2026-11-24):** improved nested-folder auth inheritance and No Auth; Collection auth in OpenAPI import/sync; preserves existing values during OpenAPI sync; 1Password secret manager and clearer sensitive-field warnings; more robust collection Runner. Official changelog: https://www.usebruno.com/changelog
+- **Hoppscotch release page:** v2026.11.0 (2026-11-23) distinguishes personal from shared workspaces and adds export/migration capabilities. Use this as a later collaboration/portability benchmark, not a reason to make login/team sync a prerequisite: https://hoppscotch.com/releases
+- **API Studio's adopted P1:** Collection → nearest Folder → Request override, explicit No Auth break, visible effective source, explicit parent editing/override, consistent Send/Runner resolution, Postman v2.1 import/export, backup v4 and v1-v3 restore, fail-closed unsupported auth, secret redaction and no inherited credential persistence. Supported auth remains No Auth/Bearer/Basic/API Key (header/query); no OAuth or Vault parity is claimed.
+- Existing product foundation includes the independent product host, request editor/sender, Body/Headers/Tests response inspection, collections/folders, environments/scoped variables, the documented `pm.*` scripting subset, ordered Collection Runner, request and Collection Run History, Postman/OpenAPI import, conflict-aware local OpenAPI refresh and portable backup/restore. Verify parity from the support matrix before changing scope; do not clone competitor feature counts.
+- Priority after #409: exact-head validation and Production acceptance first; then task-based reliability improvements (OpenAPI refresh edge cases, auth diagnostics and recovery, runner result navigation and script/test feedback). OAuth2/PKCE and managed secret integration need a separately reviewed credential lifecycle. GraphQL/gRPC/WebSocket/MQTT, cloud/team sync and hosted vault remain demand/security/cost gated.
+
+## Ten-product execution order
+
+1. API Studio core workflow, exact release validation and the next highest-value task gaps.
+2. Main homepage's existing five task groups — API, JSON, JWT, Conversion and Network — refine first-screen hierarchy and actual task discovery. Keep API Studio as flagship, API Debugger as quick single-request path, full `/tools` catalogue, and do not add duplicate grids, invented usage counts or fake live video.
+3. Selected Main tools: implement complete feature + concise expert-reviewed explanation/tutorial + empty/error/success/recovery states + desktop/mobile E2E + Production route acceptance before promotion to the homepage.
+4. Forge Notes: original content quality, technical accuracy and editor workflow.
+5. StreamPlay and IP Locator: only reproduced user-task, network or responsive defects.
+6. DigImg: maintain the Windows Runner security gate; no dispatch/rebase/secret or persistent-runner mutation before owner gates close.
+7. Preserve the original HOLD / FROZEN / MAINTAIN-ONLY investment rules for the remaining products.
+
+Ten products means nine core sites plus the independent API Studio. Keep each brand's own visual direction; share the improvement method, not a universal skin. Do not claim all ten have been redesigned or commercially validated.
+
+## Working method — reduce waste, not quality
+
+- One coherent product batch: source + tests + visible copy/tutorial + responsive behavior + method/handoff. Freeze the candidate SHA before running CI.
+- Run CI and Verify once in parallel on the exact SHA, then wait for terminal outcomes. Inspect one actionable failing job/trace and batch evidence-backed fixes; do not commit one small change per check cycle or busy-poll.
+- Cloudflare Preview proves only the rendered branch build. It is not unit, type, browser or Production acceptance.
+- After merge, verify merge-SHA checks and only affected production surfaces. Keep Main and independent API Studio build lanes distinct. Reuse only successful exact-tree checks under existing fail-closed rules.
+- Do not reduce CI concurrency or weaken safety gates without measured evidence. Historical samples showed zero queue wait; current waste signal is fragmented candidate heads / repeated starts rather than proven runner saturation.
+- Automated browser/unit/production acceptance is the release gate; do not require a separate manual user test as a substitute, but do not claim checks that did not run.
+- Scheduled Product Execution run `b3cf82b1-fd64-832d-a0ef-cc0588e98cc3` was a source/competitor audit only, not implementation or QA. Weekday UX QA run `60f06897-6cdc-832c-b16b-448ad7e1673f` was Unit Converter SI/IEC only, not a ten-site sweep. Both existing schedules remain enabled and unchanged.
+
+**Detailed execution record:** [2026-12-03 API Studio and ten-product continuation](ops/engineering-sessions/2026-12-03-api-studio-and-ten-product-portfolio-continuation.md)  
+**Authoritative product backlog:** [Issue #303](https://github.com/yqh-core/dev-tools/issues/303)  
+**Portfolio program:** [Issue #325](https://github.com/yqh-core/dev-tools/issues/325)  
+**HTTP Status Checker Production acceptance:** [Issue #393](https://github.com/yqh-core/dev-tools/issues/393)  
+**Cloudflare event-driven release-gate investigation:** [Issue #400](https://github.com/yqh-core/dev-tools/issues/400)

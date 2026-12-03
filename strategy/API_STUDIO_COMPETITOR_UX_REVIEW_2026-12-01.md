@@ -1,3 +1,18 @@
+## Implementation checkpoint — Collection / Folder / Request authentication (#409, 2026-12-02)
+
+The Postman v12 pattern has now been translated into the current API Studio candidate rather than left as a visual reference:
+- Effective auth source resolves Collection → nearest Folder → Request override.
+- The request editor identifies the inherited source; it offers **Edit parent**, **Override for this request**, **Use inherited auth** and explicit No Auth.
+- Bruno's collection auth idea is adapted to local Collection/Folder profiles; OpenAPI synchronization must remain value-preserving and non-destructive.
+- JetBrains' scratch-vs-durable distinction is reflected in the persistence boundary: resolved parent credentials exist only in explicit execution snapshots.
+- Hoppscotch reliability/portability influences fail-closed import behavior, v1–v3 backup restore and zero-passive-network requirements.
+
+PR #409 implements the source model, Postman v2.1 tree import/export, backup v4, Runner, single Send, editor and unit/browser tests. Its exact final-head CI/Verify/Pages status must be read from the live PR before calling it accepted. A production smoke on `apistudio.digdevbox.com` is required after merge. No hosted vault, team sync, OAuth, gRPC or protocol-parity claim is added.
+
+---
+
+---
+
 ## API Studio next-step decision — 2026-12-02 portfolio reconciliation
 
 The previous Run History feature has been delivered, merged and Production accepted (PR #403/#405; #46881675429, 8/8 desktop/mobile). Node 24 Actions migration is also complete (PR #406); Crontab Generator is live (PR #407). Do not repeat these tasks.
@@ -277,3 +292,13 @@ The competitor review is a guide for selecting useful behavior and validating ta
 ## First-screen usability lesson — 2026-12-02
 
 Competitor parity is not just the presence of a feature. A correct capability buried below a long result surface is functionally difficult to discover. API Studio now places Collection Run History at the top of the editor when saved history exists, while keeping first-use clear. This aligns with a dedicated Runs surface without copying cloud/team or dockable-desktop complexity.
+
+
+
+### Competitor evidence refinement — 2026-12-02
+Postman v12's official documentation now explicitly describes the Inherited selector section, Edit in Parent, generated auth placement preview, and the fact that generated auth headers/query parameters are not stored as ordinary request fields. Bruno v4.4.0 (2026-11-24) specifically improved nested-folder auth inheritance and No Auth correctness. Those are now direct regression criteria: nearest-Folder wins, No Auth breaks the chain, and the stored request remains free of inherited auth. Bruno's value-preserving OpenAPI Sync remains a separate follow-on capability; don't claim it is implemented by PR #409.
+
+References:
+- https://learning.postman.com/latest-v-12/docs/use/send-requests/authorization/specifying-authorization-details
+- https://www.usebruno.com/changelog
+- https://github.com/hoppscotch/hoppscotch/releases

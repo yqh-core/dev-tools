@@ -281,7 +281,13 @@ async function executeSequence(
         takeMutations(r.outcome);
       }
 
-      const built = buildProxyPayload(workingReq, mergedForSubstitution());
+      const built = e.authError
+        ? {
+            payload: { url: workingReq.url, method: workingReq.method, headers: workingReq.headers, body: workingReq.body },
+            missing: [] as string[],
+            error: e.authError,
+          }
+        : buildProxyPayload(workingReq, mergedForSubstitution());
       const { payload, missing } = built;
       opts.onRequestStart?.({ id: e.id, name: e.name, method: payload.method, url: redactAuthQueryUrl(payload.url, workingReq.auth, mergedForSubstitution()) }, globalIdx, totalRequests);
       let result: RequestRunResult;

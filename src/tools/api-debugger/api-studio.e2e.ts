@@ -1418,3 +1418,97 @@ test('shows local request readiness in the Collection tree without contacting th
   }
   expect(relayRequests).toEqual([]);
 });
+
+test('inherits Collection and Folder auth, supports request overrides, and only sends on explicit action', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const treeSeed = {
+    id: 'auth-root',
+    name: 'Auth API',
+    auth: { type: 'bearer', token: 'root-token-secret' },
+    items: [{
+      id: 'auth-folder',
+      name: 'Private API',
+      auth: { type: 'basic', username: 'svc', password: 'folder-pass-secret' },
+      items: [{
+        id: 'auth-request',
+        name: 'Get account',
+        authMode: 'inherit',
+        request: { method: 'GET', url: 'https://api.example.test/account', headers: [], body: '' },
+      }],
+    }],
+  };
+  await page.addInitScript(
+    ([key, value]) => localStorage.setItem(key, value),
+    [TREE_KEY, JSON.stringify(treeSeed)] as [string, string],
+  );
+
+  let relayCalls = 0;
+  let sentPayload: { url: string; method: string; headers: { name: string; value: string }[]; body: string } | null = null;
+  await page.route(/\/api\/apiproxy/, async (route) => {
+    relayCalls += 1;
+    sentPayload = route.request().postDataJSON() as typeof sentPayload;
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        url: 'https://api.example.test/account',
+        status: 200,
+        statusText: 'OK',
+        headers: { 'content-type': 'application/json' },
+        body: '{"account":"ready"}',
+        elapsedMs: 10,
+      }),
+    });
+  });
+
+  await page.goto('/api-studio');
+  await page.getByRole('button', { name: 'Reject analytics' }).click();
+  await page.locator('[data-test-id="tree-row"]', { hasText: 'Get account' }).click();
+  await expect(page.getByTestId('auth-inheritance-source')).toContainText('Inherited from Folder “Private API” · Basic Auth');
+  await expect(page.getByTestId('auth-destination')).toContainText('Authorization: Basic');
+  const authMode = page.getByTestId('auth-mode');
+  await authMode.click();
+  await expect(page.locator('.n-base-select-option:visible')).toHaveCount(0);
+  await expect(page.getByTestId('auth-basic-password')).toBeDisabled();
+  expect(relayCalls).toBe(0);
+
+  // Make a request-level override, then return to inheritance without leaving
+  // credentials copied onto the request's persisted profile.
+  await page.getByTestId('auth-override').click();
+  let stored = await page.evaluate(key => JSON.parse(localStorage.getItem(key) ?? 'null'), TREE_KEY);
+  expect(stored.items[0].items[0].authMode).toBe('override');
+  expect(stored.items[0].items[0].request.auth).toEqual({ type: 'basic', username: 'svc', password: 'folder-pass-secret' });
+  await page.getByTestId('auth-use-inherited').click();
+  stored = await page.evaluate(key => JSON.parse(localStorage.getItem(key) ?? 'null'), TREE_KEY);
+  expect(stored.items[0].items[0].authMode).toBe('inherit');
+  expect(stored.items[0].items[0].request.auth).toBeUndefined();
+  expect(relayCalls).toBe(0);
+
+  // Clearing the folder profile exposes the Collection Bearer profile to its descendants.
+  await page.locator('[data-test-id="tree-row"]', { hasText: 'Private API' }).click();
+  await expect(page.getByTestId('parent-auth-editor')).toBeVisible();
+  await expect(page.getByTestId('parent-auth-source')).toContainText('This folder defines Basic Auth');
+  await page.getByTestId('parent-auth-inherit').click();
+  await expect(page.getByTestId('parent-auth-source')).toContainText('Inherits from Collection “Auth API” · Bearer');
+
+  await page.locator('[data-test-id="tree-row"]', { hasText: 'Get account' }).click();
+  await expect(page.getByTestId('auth-inheritance-source')).toContainText('Inherited from Collection “Auth API” · Bearer');
+  expect(relayCalls).toBe(0);
+
+  await page.getByTestId('send-request').click();
+  await expect(page.getByTestId('single-response')).toContainText('200 OK');
+  expect(relayCalls).toBe(1);
+  expect(sentPayload?.headers).toContainEqual({ name: 'Authorization', value: 'Bearer root-token-secret' });
+
+  stored = await page.evaluate(key => JSON.parse(localStorage.getItem(key) ?? 'null'), TREE_KEY);
+  expect(stored.auth).toEqual({ type: 'bearer', token: 'root-token-secret' });
+  expect(stored.items[0].auth).toBeUndefined();
+  expect(stored.items[0].items[0].authMode).toBe('inherit');
+  expect(stored.items[0].items[0].request.auth).toBeUndefined();
+
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth,
+  }));
+  expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
+});

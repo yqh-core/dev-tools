@@ -1,7 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 import { type Assertion, makeAssertion } from './assertions';
-import { type RunnerPayload, type RunnerResponse, type SendFn, formatCollectionReportText, runCollection } from './runner';
+import { type RunnerPayload, type RunnerResponse, type SendFn, formatCollectionReportText, runCollection, runCollectionTree } from './runner';
 import type { SavedRequest } from './store';
+import { addFolder, addRequest, findRequestNode, updateFolderAuth } from './collection-tree';
+import type { CollectionNode } from './collection-tree';
 
 function resp(patch: Partial<RunnerResponse> = {}): RunnerResponse {
   return { url: 'https://x.test/', status: 200, statusText: 'OK', headers: { 'content-type': 'application/json' }, body: '{"ok":true,"id":42}', elapsedMs: 100, ...patch };
@@ -19,6 +21,10 @@ function saved(name: string, patch: Partial<SavedRequest['request']> = {}, asser
     ...(assertions === undefined ? {} : { assertions }),
   };
 }
+function req() {
+  return { method: 'GET', url: 'https://x.test/', headers: [], body: '' };
+}
+
 function statusAssertion(expected: string): Assertion {
   return { ...makeAssertion(`a-${seq}-${expected}`, 'status'), operator: 'eq', expected };
 }
@@ -310,6 +316,42 @@ describe('runCollection control flow', () => {
     const sum = await runCollection([saved('a'), saved('b')], {}, send, { now });
     expect(sum.totalDurationMs).toBe(100);
     expect(sum.avgResponseMs).toBe(200);
+  });
+});
+
+describe('runCollectionTree authentication inheritance', () => {
+  it('sends the nearest parent profile without mutating the saved request', async () => {
+    let tree: CollectionNode = { id: 'root', name: 'API', auth: { type: 'bearer', token: 'root-token' }, items: [] };
+    tree = addFolder(tree, null, 'Admin', 'admin').tree!;
+    tree = updateFolderAuth(tree, 'admin', { type: 'basic', username: 'svc', password: 'folder-pass' }).tree;
+    tree = addRequest(tree, 'admin', { id: 'health', name: 'Health', request: { method: 'GET', url: 'https://api.example.test/health', headers: [], body: '' } }).tree!;
+    const sent: RunnerPayload[] = [];
+    const send: SendFn = async (payload) => {
+      sent.push(payload);
+      return resp();
+    };
+    const summary = await runCollectionTree(tree, {}, send);
+    expect(summary.sent).toBe(1);
+    expect(sent).toHaveLength(1);
+    expect(sent[0].headers).toContainEqual({ name: 'Authorization', value: 'Basic c3ZjOmZvbGRlci1wYXNz' });
+    expect(findRequestNode(tree, 'health')?.request.auth).toBeUndefined();
+  });
+
+  it('fails closed on an unsupported inherited auth profile without calling Relay', async () => {
+    let tree: CollectionNode = { id: 'root', name: 'API', auth: { type: 'bearer', token: 'root-token' }, items: [] };
+    tree = addFolder(tree, null, 'OAuth', 'oauth').tree!;
+    tree = updateFolderAuth(tree, 'oauth', undefined, 'Unsupported OAuth2 authentication.').tree;
+    tree = addRequest(tree, 'oauth', { id: 'protected', name: 'Protected', request: req() }).tree!;
+    const sent: RunnerPayload[] = [];
+    const send: SendFn = async (payload) => {
+      sent.push(payload);
+      return resp();
+    };
+    const summary = await runCollectionTree(tree, {}, send);
+    expect(summary.sent).toBe(0);
+    expect(summary.results[0].sent).toBe(false);
+    expect(summary.results[0].error).toContain('Unsupported OAuth2');
+    expect(sent).toHaveLength(0);
   });
 });
 

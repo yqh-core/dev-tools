@@ -1,16 +1,19 @@
-# CURRENT DEVELOPER HANDOFF — 2026-12-02 (Main 0b348f8; API Studio PR #409 blocked)
+# CURRENT DEVELOPER HANDOFF — 2026-12-03 (Main c731751; API Studio tree test correction)
 
-Main is `0b348f855efd40b5ed4ddbaf06663835cdbc08ca`. PR #408 is merged. The only current product-code WIP is [PR #409](https://github.com/yqh-core/dev-tools/pull/409), exact head `fc41a773a7f355014cff49b21939ef750e7adf52`, for Collection / Folder / Request auth inheritance.
+Main `c731751e6c8f67d5537441acdd2fd6a5f338dd1d` has exact CI/Verify and relevant Production smoke/crawl SUCCESS. PR #409 is aligned to Main with 0 commits behind and mergeable=true.
 
-Exact-head CI #46946858135 fails lint (150 errors / 901 warnings). Verify #46946858133 fails TypeScript (missing readinessCounts, CollectionNode type mismatches, undefined req) and API Studio browser acceptance (12 passed / 30 failed, timeouts / Target closed). The candidate is not mergeable by evidence; do not claim Production acceptance. QA detail: [2026-12-02-ux-qa.md](ops/engineering-sessions/2026-12-02-ux-qa.md), with PR comment on #409.
+Candidate `25de1f2` passed both Pages previews; CI unit tests reported 1,632/1,635 tests passing with three failures in `collection-tree.test.ts`. The three failures are stale fixtures, not production-source defects: (1) imported request's `_postman_id` is `inherited-request`, while the test looked up `inherited`; (2) persistence test added a request-level auth profile while leaving mode inherit, correctly rejected by `updateRequestNode`; (3) legacy-tree test mapped only root-folder children and missed the nested Request. The correction uses the real imported id, sets `authMode:'override'` in the persistence test and asserts round-trip mode, and recursively clears authMode for the intended legacy request.
 
-Next action: correct lint and TS errors, then diagnose the first causal E2E failure without raising timeouts. Freeze one corrected head and run one exact CI/Verify/Preview set. After release, verify the independent API Studio host. Keep Postman v2.1 scope, backup v4, fail-closed unsupported auth, localStorage-not-encrypted disclosure and explicit Send/Run boundary. No Relay/account/Cloudflare/secret/Runner changes.
+Verify `47011354997`: independent API Studio Validation SUCCESS; Main Validation still executing its tool E2E matrix at last check. The test correction is prepared but must not be pushed until Main Validation reaches terminal, to avoid cancelling that run.
 
-Weekday QA run/result identity is mismatched: current last_run `093bb19b-b5d8-8332-b2f7-e6c5401c8459` is in progress; latest surfaced result `60f06897-6cdc-832c-b16b-448ad7e1673f` is the previous Unit Converter-only QA. Do not attribute it to the current run.
+Fresh exact-head CI/Verify and both Pages previews are required after the correction. No merge or Production acceptance yet. Keep product inheritance default, explicit override, Relay privacy, fail-closed unsupported auth and localStorage disclosure intact.
+
+After #409, continue #393 Production acceptance, Main homepage/five-group plus selected tools, Forge Notes, selective StreamPlay/IP Locator, and owner-gated DigImg. Preserve all investment tiers.
+---
 
 ---
 
-# CURRENT DEVELOPER HANDOFF — 2026-12-02 (post #406 / #407; #408 current)
+# HISTORICAL DEVELOPER HANDOFF — 2026-12-02 (post #406 / #407; #408 current; superseded)
 
 Read the 2026-12-02 full portfolio and CI reconciliation block in START_HERE.md first. Main is 991d66696ea635da7dea0f303ff4e9be4b7a35e2. PR #403/#405 History and Production smoke, PR #406 Node 24 migration, and PR #407 Crontab Generator are all merged and exact acceptance evidence is recorded. PR #408 is the only current candidate, head 54830087b9ccff03f1016a18865bef99750e206f, for the single-artifact crawl path fix; no exact-head terminal CI/Verify result has been observed at last inspection.
 

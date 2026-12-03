@@ -9,7 +9,7 @@
  *  · 全部纯函数 + 不可变更新（返回新树），与 store 快照纪律一致；脏存储 fail-closed（parseCollectionTree 返回 null）；
  *  · ID 口径：导入取 Postman `_postman_id ?? id`，缺失用 path+name 确定性哈希（重导入幂等）；手动保存 newNodeId()。
  */
-import { type ApiRequestState, isRequestAuthConfig } from './engine';
+import { type ApiRequestState, type RequestAuthConfig, isRequestAuthConfig } from './engine';
 import { NAME_MAX, SAVED_CAP, type SavedRequest, cloneRequest, isValidName, parseSaved } from './store';
 import { type Assertion, cloneAssertions, parseAssertions } from './assertions';
 import type { ImportedRequest } from './openapi';
@@ -18,10 +18,16 @@ import type { ImportedRequest } from './openapi';
 export interface ScriptEvents { prerequest?: string; test?: string }
 
 /** 请求节点（树叶子）。 */
+export type RequestAuthMode = 'inherit' | 'override';
+
 export interface RequestNode {
   id: string
   name: string
   request: ApiRequestState
+  /** Missing on pre-inheritance data means legacy request-local behavior. */
+  authMode?: RequestAuthMode
+  /** Unsupported declared Postman auth; blocks parent fallback until repaired. */
+  authBlocked?: string
   assertions?: Assertion[]
   scripts?: ScriptEvents
 }
@@ -50,6 +56,10 @@ export interface CollectionNode {
   id: string
   name: string
   scripts?: ScriptEvents
+  /** Collection/folder auth profile inherited by descendants when present. */
+  auth?: RequestAuthConfig
+  /** Unsupported declared parent auth blocks descendants until explicitly repaired. */
+  authBlocked?: string
   items: TreeNode[]
   openApiSync?: OpenApiSyncMetadata
 }
@@ -67,6 +77,8 @@ export interface ExecutableRequest {
   assertions?: Assertion[]
   prerequest: string
   test: string
+  authError?: string
+  authSource?: EffectiveAuthSource
 }
 
 export const isFolderNode = (n: TreeNode): n is CollectionNode => 'items' in n;
@@ -145,6 +157,58 @@ export function ancestorFolders(tree: CollectionNode, id: string): CollectionNod
 }
 
 /** 节点路径名（祖先 folder 名；root 除外）。请求展示路径 = pathNames + 自身名。 */
+export interface EffectiveAuthSource {
+  level: 'request' | 'folder' | 'collection' | 'none'
+  id: string
+  name: string
+}
+
+export interface EffectiveAuthResolution {
+  auth: RequestAuthConfig
+  source: EffectiveAuthSource
+  blocked?: string
+}
+
+/** Resolve Collection → nearest Folder → Request without mutating or materializing a payload. */
+export function resolveEffectiveAuth(tree: CollectionNode, requestId: string): EffectiveAuthResolution {
+  const request = findRequestNode(tree, requestId);
+  if (!request) {
+    return { auth: { type: 'none' }, source: { level: 'none', id: tree.id, name: 'No Auth' }, blocked: 'Request not found.' };
+  }
+  if (request.authBlocked) {
+    return { auth: { type: 'none' }, source: { level: 'request', id: request.id, name: request.name }, blocked: request.authBlocked };
+  }
+  // Missing authMode is intentionally legacy request-local behavior.
+  if (request.authMode !== 'inherit') {
+    if (request.request.auth !== undefined && !isRequestAuthConfig(request.request.auth)) {
+      return { auth: { type: 'none' }, source: { level: 'request', id: request.id, name: request.name }, blocked: 'The request authentication profile is invalid.' };
+    }
+    return { auth: request.request.auth ?? { type: 'none' }, source: { level: 'request', id: request.id, name: request.name } };
+  }
+  const parents = [...ancestorFolders(tree, requestId)].reverse();
+  for (const folder of parents) {
+    if (folder.authBlocked) {
+      return { auth: { type: 'none' }, source: { level: 'folder', id: folder.id, name: folder.name }, blocked: folder.authBlocked };
+    }
+    if (folder.auth !== undefined) {
+      if (!isRequestAuthConfig(folder.auth)) {
+        return { auth: { type: 'none' }, source: { level: 'folder', id: folder.id, name: folder.name }, blocked: 'The folder authentication profile is invalid.' };
+      }
+      return { auth: folder.auth, source: { level: 'folder', id: folder.id, name: folder.name } };
+    }
+  }
+  if (tree.authBlocked) {
+    return { auth: { type: 'none' }, source: { level: 'collection', id: tree.id, name: tree.name }, blocked: tree.authBlocked };
+  }
+  if (tree.auth !== undefined) {
+    if (!isRequestAuthConfig(tree.auth)) {
+      return { auth: { type: 'none' }, source: { level: 'collection', id: tree.id, name: tree.name }, blocked: 'The collection authentication profile is invalid.' };
+    }
+    return { auth: tree.auth, source: { level: 'collection', id: tree.id, name: tree.name } };
+  }
+  return { auth: { type: 'none' }, source: { level: 'none', id: tree.id, name: 'No Auth' } };
+}
+
 export function pathNames(tree: CollectionNode, id: string): string[] {
   return ancestorFolders(tree, id).map(f => f.name);
 }
@@ -303,12 +367,15 @@ export function executablesFromTree(tree: CollectionNode): ExecutableRequest[] {
       }
       const chain = scriptChain(tree, it.id);
       const p = folders.map(f => f.name);
+      const auth = resolveEffectiveAuth(tree, it.id);
       out.push({
         id: it.id,
         name: p.length ? `${p.join(' / ')} / ${it.name}` : it.name,
         method: it.request.method,
         url: it.request.url,
-        request: it.request,
+        request: { ...it.request, auth: auth.auth },
+        ...(auth.blocked ? { authError: auth.blocked } : {}),
+        authSource: auth.source,
         ...(it.assertions ? { assertions: it.assertions } : {}),
         prerequest: chain.pre,
         test: chain.test,
@@ -396,7 +463,7 @@ export function addFolder(tree: CollectionNode, parentFolderId: string | null, n
   return r.error ? { tree, node: null, error: r.error } : { tree: r.tree, node };
 }
 
-export interface AddRequestInput { id?: string; name: string; request: ApiRequestState; assertions?: Assertion[]; scripts?: ScriptEvents }
+export interface AddRequestInput { id?: string; name: string; request: ApiRequestState; authMode?: RequestAuthMode; assertions?: Assertion[]; scripts?: ScriptEvents }
 
 export function addRequest(tree: CollectionNode, parentFolderId: string | null, input: AddRequestInput, cap: number = SAVED_CAP): { tree: CollectionNode; node: RequestNode | null; error?: string } {
   if (!isValidName(input.name)) {
@@ -409,6 +476,7 @@ export function addRequest(tree: CollectionNode, parentFolderId: string | null, 
     id: input.id ?? newNodeId(),
     name: input.name.trim(),
     request: cloneRequest(input.request),
+    authMode: input.authMode ?? (input.request.auth !== undefined ? 'override' : 'inherit'),
     ...(input.assertions ? { assertions: cloneAssertions(input.assertions) } : {}),
     ...(cleanScriptEvents(input.scripts) ? { scripts: cleanScriptEvents(input.scripts) } : {}),
   };
@@ -523,7 +591,7 @@ export function updateFolderScripts(tree: CollectionNode, id: string, scripts: S
 }
 
 /** 请求节点更新（快照深拷贝切断引用；name 可选改名）。 */
-export function updateRequestNode(tree: CollectionNode, id: string, patch: { name?: string; request?: ApiRequestState; assertions?: Assertion[]; scripts?: ScriptEvents }): { tree: CollectionNode; node: RequestNode | null; error?: string } {
+export function updateRequestNode(tree: CollectionNode, id: string, patch: { name?: string; request?: ApiRequestState; authMode?: RequestAuthMode; authBlocked?: string | null; assertions?: Assertion[]; scripts?: ScriptEvents }): { tree: CollectionNode; node: RequestNode | null; error?: string } {
   const f = findNode(tree, id);
   if (!f || isFolderNode(f.node)) {
     return { tree, node: null, error: `Request not found: ${id}` };
@@ -532,12 +600,25 @@ export function updateRequestNode(tree: CollectionNode, id: string, patch: { nam
   if (!isValidName(name)) {
     return { tree, node: null, error: `Name must be 1-${NAME_MAX} characters.` };
   }
+  const nextRequest = patch.request ?? f.node.request;
+  const nextAuthMode = patch.authMode ?? f.node.authMode;
+  if (nextAuthMode === 'inherit' && nextRequest.auth !== undefined) {
+    return { tree, node: null, error: 'A request that inherits authentication cannot also store a request-level auth profile.' };
+  }
+  const nextAuthBlocked = patch.authBlocked !== undefined ? patch.authBlocked : f.node.authBlocked;
+  if (nextAuthBlocked && nextRequest.auth !== undefined) {
+    return { tree, node: null, error: 'A blocked authentication declaration cannot also store a request-level auth profile.' };
+  }
   const rebuild = (n: TreeNode): TreeNode => {
     if (n.id === id) {
+      const { authBlocked: _oldBlocked, ...withoutOldBlocked } = n;
+      const authBlocked = patch.authBlocked !== undefined ? (patch.authBlocked || undefined) : n.authBlocked;
       return {
-        ...n,
+        ...withoutOldBlocked,
         name,
         ...(patch.request !== undefined ? { request: cloneRequest(patch.request) } : {}),
+        ...(patch.authMode !== undefined ? { authMode: patch.authMode } : {}),
+        ...(authBlocked ? { authBlocked } : {}),
         ...(patch.assertions !== undefined ? { assertions: cloneAssertions(patch.assertions) } : {}),
         ...(patch.scripts !== undefined ? { scripts: cleanScriptEvents(patch.scripts) } : {}),
       } as RequestNode;
@@ -549,6 +630,45 @@ export function updateRequestNode(tree: CollectionNode, id: string, patch: { nam
   };
   const next = { ...tree, items: tree.items.map(rebuild) } as CollectionNode;
   return { tree: next, node: findRequestNode(next, id) };
+}
+
+/** Set or clear a collection/folder auth profile. Clearing a folder profile restores parent inheritance. */
+export function updateFolderAuth(
+  tree: CollectionNode,
+  id: string,
+  auth?: RequestAuthConfig,
+  authBlocked?: string,
+): { tree: CollectionNode; error?: string } {
+  if (auth !== undefined && !isRequestAuthConfig(auth)) {
+    return { tree, error: 'Authentication profile is invalid.' };
+  }
+  if (authBlocked && (!authBlocked.trim() || authBlocked.length > 512)) {
+    return { tree, error: 'Blocked authentication message must be 1–512 characters.' };
+  }
+  if (auth !== undefined && authBlocked) {
+    return { tree, error: 'A node cannot contain both a supported auth profile and a blocked auth declaration.' };
+  }
+  const patch = (node: CollectionNode): CollectionNode => {
+    const { auth: _oldAuth, authBlocked: _oldBlocked, ...withoutAuth } = node;
+    return { ...withoutAuth, ...(auth !== undefined ? { auth } : {}), ...(authBlocked ? { authBlocked } : {}) };
+  };
+  if (tree.id === id) {
+    return { tree: patch(tree) };
+  }
+  const found = findNode(tree, id);
+  if (!found || !isFolderNode(found.node)) {
+    return { tree, error: `Folder not found: ${id}` };
+  }
+  const rebuild = (node: TreeNode): TreeNode => {
+    if (!isFolderNode(node)) {
+      return node;
+    }
+    if (node.id === id) {
+      return patch(node);
+    }
+    return { ...node, items: node.items.map(rebuild) };
+  };
+  return { tree: { ...tree, items: tree.items.map(rebuild) } };
 }
 
 // ── 存储解析（白名单形状校验；脏数据 fail-closed）─────────────────────
@@ -583,7 +703,7 @@ function parseScriptEvents(raw: unknown): ScriptEvents | undefined {
   return Object.keys(out).length ? out : undefined;
 }
 
-function parseNode(raw: unknown, seen: Set<string>): TreeNode | null {
+function parseNode(raw: unknown, seen: Set<string>, invalidAuth: { value: boolean }): TreeNode | null {
   if (!raw || typeof raw !== 'object') {
     return null;
   }
@@ -592,27 +712,69 @@ function parseNode(raw: unknown, seen: Set<string>): TreeNode | null {
     return null;
   }
   const scripts = parseScriptEvents(n.scripts);
+  let auth: RequestAuthConfig | undefined | null;
+  if (n.auth === undefined) {
+    auth = undefined;
+  }
+  else if (isRequestAuthConfig(n.auth)) {
+    auth = n.auth;
+  }
+  else {
+    auth = null;
+  }
+  let authBlocked: string | undefined | null;
+  if (n.authBlocked === undefined) {
+    authBlocked = undefined;
+  }
+  else if (typeof n.authBlocked === 'string' && n.authBlocked.trim() && n.authBlocked.length <= 512) {
+    authBlocked = n.authBlocked;
+  }
+  else {
+    authBlocked = null;
+  }
+  if ((n.auth !== undefined && !auth) || (n.authBlocked !== undefined && !authBlocked) || (auth && authBlocked)) {
+    invalidAuth.value = true;
+    return null;
+  }
   if (Array.isArray(n.items)) {
     seen.add(n.id);
     const items: TreeNode[] = [];
     for (const it of n.items) {
-      const p = parseNode(it, seen);
+      const p = parseNode(it, seen, invalidAuth);
       if (p) {
         items.push(p);
       }
     }
-    return { id: n.id, name: n.name, items, ...(scripts ? { scripts } : {}) };
+    return { id: n.id, name: n.name, items, ...(scripts ? { scripts } : {}), ...(auth ? { auth } : {}), ...(authBlocked ? { authBlocked } : {}) };
+  }
+  let authMode: RequestAuthMode | undefined;
+  if (n.authMode === undefined) {
+    authMode = undefined;
+  }
+  else if (n.authMode === 'inherit' || n.authMode === 'override') {
+    authMode = n.authMode;
+  }
+  else {
+    invalidAuth.value = true;
+    return null;
+  }
+  if (n.request && typeof n.request === 'object' && !Array.isArray(n.request)
+      && (n.request as Record<string, unknown>).auth !== undefined
+      && !isRequestAuthConfig((n.request as Record<string, unknown>).auth)) {
+    invalidAuth.value = true;
+    return null;
+  }
+  if (
+    (authBlocked && (n.request as Record<string, unknown> | undefined)?.auth !== undefined)
+    || (authMode === 'inherit' && (n.request as Record<string, unknown> | undefined)?.auth !== undefined)
+  ) {
+    invalidAuth.value = true;
+    return null;
   }
   if (isRequestShape(n.request)) {
     seen.add(n.id);
     const assertions = n.assertions === undefined ? undefined : parseAssertions(n.assertions);
-    return {
-      id: n.id,
-      name: n.name,
-      request: n.request,
-      ...(assertions !== undefined ? { assertions } : {}),
-      ...(scripts ? { scripts } : {}),
-    };
+    return { id: n.id, name: n.name, request: n.request, ...(authMode ? { authMode } : {}), ...(authBlocked ? { authBlocked } : {}), ...(assertions !== undefined ? { assertions } : {}), ...(scripts ? { scripts } : {}) };
   }
   return null;
 }
@@ -690,26 +852,44 @@ export function parseCollectionTree(raw: unknown): CollectionNode | null {
   }
   const id = typeof n.id === 'string' ? n.id : newNodeId();
   const name = typeof n.name === 'string' && n.name.trim() ? n.name : 'Collection';
+  let rootAuth: RequestAuthConfig | undefined | null;
+  if (n.auth === undefined) {
+    rootAuth = undefined;
+  }
+  else if (isRequestAuthConfig(n.auth)) {
+    rootAuth = n.auth;
+  }
+  else {
+    rootAuth = null;
+  }
+  let rootAuthBlocked: string | undefined | null;
+  if (n.authBlocked === undefined) {
+    rootAuthBlocked = undefined;
+  }
+  else if (typeof n.authBlocked === 'string' && n.authBlocked.trim() && n.authBlocked.length <= 512) {
+    rootAuthBlocked = n.authBlocked;
+  }
+  else {
+    rootAuthBlocked = null;
+  }
+  if ((n.auth !== undefined && !rootAuth) || (n.authBlocked !== undefined && !rootAuthBlocked) || (rootAuth && rootAuthBlocked)) {
+    return null;
+  }
   const seen = new Set<string>([id]);
+  const invalidAuth = { value: false };
   const items: TreeNode[] = [];
   for (const it of n.items) {
-    const p = parseNode(it, seen);
+    const p = parseNode(it, seen, invalidAuth);
     if (p) {
       items.push(p);
     }
   }
   const scripts = parseScriptEvents(n.scripts);
   const openApiSync = n.openApiSync === undefined ? undefined : parseOpenApiSyncMetadata(n.openApiSync);
-  if (n.openApiSync !== undefined && !openApiSync) {
+  if (invalidAuth.value || (n.openApiSync !== undefined && !openApiSync)) {
     return null;
   }
-  return {
-    id,
-    name,
-    items,
-    ...(scripts ? { scripts } : {}),
-    ...(openApiSync ? { openApiSync } : {}),
-  };
+  return { id, name, items, ...(scripts ? { scripts } : {}), ...(rootAuth ? { auth: rootAuth } : {}), ...(rootAuthBlocked ? { authBlocked: rootAuthBlocked } : {}), ...(openApiSync ? { openApiSync } : {}) };
 }
 
 // ── 持久化（localStorage 契约；与 UI 框架无关的纯函数面）──────────────
@@ -770,7 +950,7 @@ export function migrateLegacyCollection(saved: SavedRequest[], collectionScripts
     id: newNodeId(),
     name: 'Collection',
     items: saved.map((s) => {
-      const node: RequestNode = { id: s.id, name: s.name, request: s.request };
+      const node: RequestNode = { id: s.id, name: s.name, request: s.request, authMode: 'override' };
       if (s.assertions) {
         node.assertions = s.assertions;
       }
@@ -790,6 +970,7 @@ export function requestNodeFromImported(imp: ImportedRequest): RequestNode {
     id: deterministicNodeId(`openapi:${imp.name}:${imp.request.method}:${imp.request.url}`),
     name: imp.name,
     request: imp.request,
+    authMode: imp.request.auth !== undefined ? 'override' : 'inherit',
     ...(imp.scriptEvents ? { scripts: imp.scriptEvents } : {}),
   };
 }
@@ -812,6 +993,10 @@ export function mergeImportedTree(existing: CollectionNode, imported: Collection
   if (imported.scripts) {
     const mergedScripts = mergeScriptEvents(next.scripts, imported.scripts);
     next = { ...next, ...(mergedScripts ? { scripts: mergedScripts } : { scripts: undefined }) };
+  }
+  if (imported.auth !== undefined || imported.authBlocked !== undefined) {
+    const { auth: _oldAuth, authBlocked: _oldBlocked, ...withoutAuth } = next;
+    next = { ...withoutAuth, ...(imported.auth !== undefined ? { auth: imported.auth } : {}), ...(imported.authBlocked ? { authBlocked: imported.authBlocked } : {}) };
   }
   const process = (items: TreeNode[]): TreeNode[] => {
     const out: TreeNode[] = [];
