@@ -1,13 +1,13 @@
 import { readBuildSha } from './build-marker.mjs';
 
 function getAttribute(tag, name) {
-  return tag.match(new RegExp('\\\\b' + name + '=["\\\\']([^"\\\\']*)["\\\\']', 'i'))?.[1] ?? '';
+  return tag.match(new RegExp('\\b' + name + '=["\']([^"\']*)["\']', 'i'))?.[1] ?? '';
 }
 
 function stripMarkup(value) {
   return String(value ?? '')
-    .replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, ' ')
-    .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi, ' ')
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;|&#160;/gi, ' ')
     .replace(/&amp;/gi, '&')
@@ -15,7 +15,7 @@ function stripMarkup(value) {
     .replace(/&#39;|&apos;/gi, "'")
     .replace(/&lt;/gi, '<')
     .replace(/&gt;/gi, '>')
-    .replace(/\\s+/g, ' ')
+    .replace(/\s+/g, ' ')
     .trim();
 }
 
@@ -31,7 +31,7 @@ export function inspectHttpStatusCheckerProductionPage({
   const html = String(body ?? '');
   const tags = html.match(/<[^>]+>/g) || [];
   const findMeta = name => tags.find(tag =>
-    /^<meta\\b/i.test(tag) && new RegExp('\\\\bname=["\\\\']' + name + '["\\\\']', 'i').test(tag)
+    /^<meta\b/i.test(tag) && getAttribute(tag, 'name').toLowerCase() === name
   );
 
   if (status !== 200) failures.push('HTTP status must be 200; received ' + status);
@@ -46,15 +46,15 @@ export function inspectHttpStatusCheckerProductionPage({
   }
 
   const canonicalTag = tags.find(tag =>
-    /^<link\\b/i.test(tag) && /\\brel=["\\']canonical["\\']/i.test(tag)
+    /^<link\b/i.test(tag) && getAttribute(tag, 'rel').toLowerCase() === 'canonical'
   );
   const canonical = canonicalTag ? getAttribute(canonicalTag, 'href') : '';
   if (canonical !== expectedUrl) failures.push('canonical must be ' + expectedUrl + '; received ' + (canonical || 'missing'));
 
-  const title = stripMarkup(html.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1] || '');
+  const title = stripMarkup(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '');
   if (!/HTTP status checker/i.test(title)) failures.push('title must identify the HTTP Status Checker');
 
-  const heading = stripMarkup(html.match(/<h1[^>]*>([\\s\\S]*?)<\\/h1>/i)?.[1] || '');
+  const heading = stripMarkup(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || '');
   if (!/HTTP status checker/i.test(heading)) failures.push('visible heading must identify the HTTP Status Checker');
 
   const pageText = stripMarkup(html);
