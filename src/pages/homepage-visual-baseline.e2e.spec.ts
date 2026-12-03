@@ -208,7 +208,9 @@ test('captures a non-blocking homepage first fold at mobile and desktop viewport
         : null;
       const toolbarRect = toolbar?.getBoundingClientRect();
       const buttonMetrics = (element: Element | null | undefined) => {
-        if (!element) return null;
+        if (!element) {
+          return null;
+        }
         const box = element.getBoundingClientRect();
         return {
           left: Math.round(box.left),
@@ -223,13 +225,15 @@ test('captures a non-blocking homepage first fold at mobile and desktop viewport
       return {
         viewport: { width: window.innerWidth, height: window.innerHeight },
         documentWidth: document.documentElement.scrollWidth,
-        toolbar: toolbarRect ? {
-          left: Math.round(toolbarRect.left),
-          right: Math.round(toolbarRect.right),
-          width: Math.round(toolbarRect.width),
-          scrollWidth: toolbar ? (toolbar as HTMLElement).scrollWidth : 0,
-          clientWidth: toolbar ? (toolbar as HTMLElement).clientWidth : 0,
-        } : null,
+        toolbar: toolbarRect
+          ? {
+              left: Math.round(toolbarRect.left),
+              right: Math.round(toolbarRect.right),
+              width: Math.round(toolbarRect.width),
+              scrollWidth: toolbar ? (toolbar as HTMLElement).scrollWidth : 0,
+              clientWidth: toolbar ? (toolbar as HTMLElement).clientWidth : 0,
+            }
+          : null,
         privacyButton: buttonMetrics(privacyButton),
         searchButton: buttonMetrics(searchButton),
         consentPlacement: consentElement?.getAttribute('data-placement') ?? null,
