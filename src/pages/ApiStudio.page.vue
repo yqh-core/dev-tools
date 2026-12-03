@@ -3665,7 +3665,7 @@ function onMenuSelect(key: string, node: TreeNode) {
               </div>
               <span class="api-env-origin" data-test-id="scope-origin">
                 {{ row.effectiveScope === activeScope ? 'Effective' : `Overridden by ${scopeLabel(row.effectiveScope)}` }}
-                · {{ row.variableType }}
+                <span v-if="row.variableType !== 'default'"> · {{ row.variableType }}</span>
               </span>
               <div class="api-env-variable-actions">
                 <label class="api-env-enabled-toggle">
