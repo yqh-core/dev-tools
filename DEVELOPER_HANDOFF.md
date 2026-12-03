@@ -1519,3 +1519,15 @@ See [Cloudflare Pages Serving Pages](https://developers.cloudflare.com/pages/con
 
 ---
 
+
+## 2026-12-03 second exact-head refinement
+
+The exact-head run for dd67779cad44e3c9eda60f721e585cfc4dbda03d completed CI SUCCESS, both Pages previews SUCCESS, and API Studio validation safely SKIPPED. Verify Main E2E completed with **200 passed / 1 failed**. The only failure remained the 390×844 preview summary first-fold assertion: bottom edge 848.09375px versus viewport 844px (4.09px overflow); the 320/360 disclosure checks, real demo interactions and palette tests passed.
+
+The next compact-mobile refinement is intentionally limited to vertical rhythm above the preview:
+- .home-hero padding changes from 14px 16px 10px to 10px 16px 10px (4px).
+- .hero-search top margin changes from 10px to 8px (2px).
+- .hero-quick-search top margin changes from 6px to 4px (2px).
+Total expected reduction is 8px, preserving the 44px summary/control targets, 10px card bottom breathing room, brand typography and all desktop values. These are layout corrections, not relaxed test thresholds.
+
+The prior SHA's green checks are stale. Re-run a full exact-head CI/Verify/Pages set for the corrected commit and merge only after Verify/Main E2E is terminal-success.

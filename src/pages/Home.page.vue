@@ -2215,7 +2215,7 @@ onBeforeUnmount(() => {
 @media (max-width: 600px) {
   .home-hero {
     margin-bottom: 18px;
-    padding: 14px 16px 10px;
+    padding: 10px 16px 10px;
 
     .home-hero-title {
       margin-bottom: 6px;
@@ -2244,7 +2244,7 @@ onBeforeUnmount(() => {
   }
 
   .hero-search {
-    margin-top: 10px;
+    margin-top: 8px;
   }
 
   .search-bar {
@@ -2255,7 +2255,7 @@ onBeforeUnmount(() => {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
-    margin-top: 6px;
+    margin-top: 4px;
   }
 
   .hero-quick-search-label {
