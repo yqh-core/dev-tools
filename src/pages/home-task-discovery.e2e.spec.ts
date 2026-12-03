@@ -127,7 +127,7 @@ test.describe('Homepage task discovery', () => {
     await page.evaluate(async () => {
       await document.fonts.ready;
     });
-    const teaserMetrics = await summary.evaluate(element => {
+    const teaserMetrics = await summary.evaluate((element) => {
       const rect = element.getBoundingClientRect();
       return {
         top: Math.round(rect.top * 100) / 100,
@@ -176,7 +176,7 @@ test.describe('Homepage task discovery', () => {
       const copyBox = await copyButton.boundingBox();
       expect(copyBox?.height).toBeGreaterThanOrEqual(44);
       await copyButton.click();
-      const cta = await preview.locator('a.hero-preview-link').evaluate(element => {
+      const cta = await preview.locator('a.hero-preview-link').evaluate((element) => {
         const rect = element.getBoundingClientRect();
         return { top: rect.top, bottom: rect.bottom, viewportHeight: window.innerHeight };
       });
@@ -201,7 +201,7 @@ test.describe('Homepage task discovery', () => {
       await page.evaluate(async () => {
         await document.fonts.ready;
       });
-      const box = await summary.evaluate(element => {
+      const box = await summary.evaluate((element) => {
         const rect = element.getBoundingClientRect();
         return {
           top: rect.top,
