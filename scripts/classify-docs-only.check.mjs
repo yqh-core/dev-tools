@@ -4,14 +4,17 @@ import { classifyDocsOnlyFiles, classifyDocsOnlyPushEvent, isDocsOnlyPath, shoul
 
 test('accepts root handoff and strategy / engineering-session Markdown', () => {
   for (const path of ['AGENTS.md', 'START_HERE.md', 'DEVELOPER_HANDOFF.md', 'strategy/roadmap.md', 'ops/engineering-sessions/session.md']) assert.equal(isDocsOnlyPath(path), true, path);
+  for (const path of ['docs/api-studio/AUTHENTICATION.md', 'docs/api-studio/IMPORT_FIELD_MATRIX.md', 'docs/api-studio/POSTMAN_ENVIRONMENT_INTEROP_PLAN_2026-12-03.md']) assert.equal(isDocsOnlyPath(path), true, path);
 });
 
 test('rejects source, package, workflow, product-guide and security documentation', () => {
-  for (const path of ['src/app.ts', 'package.json', 'pnpm-lock.yaml', '.github/workflows/ci.yml', 'product-api-studio/docs/first-request/index.html', 'docs/security/API_RELAY.md', 'scripts/release.mjs', 'public/logo.svg']) assert.equal(isDocsOnlyPath(path), false, path);
+  for (const path of ['src/app.ts', 'package.json', 'pnpm-lock.yaml', '.github/workflows/ci.yml', 'product-api-studio/docs/first-request/index.html', 'docs/security/API_RELAY.md', 'docs/api-studio/credentials.json', 'docs/api-studio/assets/preview.png', 'scripts/release.mjs', 'public/logo.svg']) assert.equal(isDocsOnlyPath(path), false, path);
 });
 
 test('mixed changes, renames, empty and truncated lists run full checks', () => {
   assert.equal(classifyDocsOnlyFiles(['START_HERE.md', 'src/app.ts']).docsOnly, false);
+  assert.equal(classifyDocsOnlyFiles(['docs/api-studio/AUTHENTICATION.md', 'docs/api-studio/credentials.json']).docsOnly, false);
+  assert.equal(classifyDocsOnlyFiles([{ filename: 'docs/api-studio/renamed.md', previous_filename: 'src/runtime.ts', status: 'renamed' }]).docsOnly, false);
   assert.equal(classifyDocsOnlyFiles([{ filename: 'strategy/renamed.md', previous_filename: 'src/app.ts', status: 'renamed' }]).docsOnly, false);
   assert.equal(classifyDocsOnlyFiles([]).docsOnly, false);
   assert.equal(classifyDocsOnlyFiles(Array.from({ length: 300 }, (_, i) => 'strategy/' + i + '.md')).docsOnly, false);
