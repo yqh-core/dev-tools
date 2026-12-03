@@ -9,7 +9,7 @@ import {
   parseOpenApiSyncMetadata,
 } from './collection-tree';
 import { type ApiRequestState, type RequestAuthConfig, isRequestAuthConfig, sanitizeForShare } from './engine';
-import { type EnvStore, collectSecretValues, isVariableSecret } from './environments';
+import { type EnvStore, collectSecretValues, getVariableMetadata, isVariableSecret, setVariableMetadata } from './environments';
 
 export const API_STUDIO_BACKUP_FORMAT = 'digdevbox-api-studio-backup';
 export const API_STUDIO_BACKUP_VERSION = 5;
@@ -648,15 +648,45 @@ export function previewApiStudioBackup(
   };
 }
 
+function materializeLegacySecretMarkers(store: EnvStore): EnvStore {
+  let next = store;
+  for (const name of store.secrets ?? []) {
+    const environmentName = Object.keys(next.envs).find(environment => Object.prototype.hasOwnProperty.call(next.envs[environment], name));
+    if (environmentName) {
+      const metadata = getVariableMetadata(next, 'environment', name, environmentName);
+      next = setVariableMetadata(next, 'environment', name, { ...metadata, type: 'secret' }, environmentName);
+      continue;
+    }
+    if (Object.prototype.hasOwnProperty.call(next.collection ?? {}, name)) {
+      const metadata = getVariableMetadata(next, 'collection', name);
+      next = setVariableMetadata(next, 'collection', name, { ...metadata, type: 'secret' });
+      continue;
+    }
+    if (Object.prototype.hasOwnProperty.call(next.global ?? {}, name)) {
+      const metadata = getVariableMetadata(next, 'global', name);
+      next = setVariableMetadata(next, 'global', name, { ...metadata, type: 'secret' });
+    }
+  }
+  if (next.secrets?.length) {
+    next = { ...next };
+    delete next.secrets;
+  }
+  return next;
+}
+
 function mergeEnvironmentStores(current: EnvStore, incoming: EnvStore): { environments: EnvStore; addedEnvironments: number; preservedEnvironmentValues: number } {
-  const envs: EnvStore['envs'] = { ...incoming.envs };
+  // Convert legacy name-wide markers before merging so their secret meaning is
+  // preserved at every scope and cannot override newer per-scope metadata.
+  const currentStore = materializeLegacySecretMarkers(current);
+  const incomingStore = materializeLegacySecretMarkers(incoming);
+  const envs: EnvStore['envs'] = { ...incomingStore.envs };
   let preservedEnvironmentValues = 0;
-  for (const [name, vars] of Object.entries(current.envs)) {
+  for (const [name, vars] of Object.entries(currentStore.envs)) {
     if (!envs[name]) {
       envs[name] = { ...vars };
       continue;
     }
-    const merged = { ...incoming.envs[name] };
+    const merged = { ...incomingStore.envs[name] };
     for (const [key, value] of Object.entries(vars)) {
       if (Object.prototype.hasOwnProperty.call(merged, key)) {
         preservedEnvironmentValues++;
@@ -665,6 +695,7 @@ function mergeEnvironmentStores(current: EnvStore, incoming: EnvStore): { enviro
     }
     envs[name] = merged;
   }
+
   const mergeScope = (incomingScope?: Record<string, string>, currentScope?: Record<string, string>) => {
     const merged = { ...(incomingScope ?? {}) };
     for (const [key, value] of Object.entries(currentScope ?? {})) {
@@ -675,18 +706,60 @@ function mergeEnvironmentStores(current: EnvStore, incoming: EnvStore): { enviro
     }
     return Object.keys(merged).length ? merged : undefined;
   };
-  const global = mergeScope(incoming.global, current.global);
-  const collection = mergeScope(incoming.collection, current.collection);
-  const secrets = [...new Set([...(incoming.secrets ?? []), ...(current.secrets ?? [])])];
+  const global = mergeScope(incomingStore.global, currentStore.global);
+  const collection = mergeScope(incomingStore.collection, currentStore.collection);
+
+  const mergeMetadata = (
+    scope: 'environment' | 'collection' | 'global',
+    environmentName: string | undefined,
+    mergedValues: Record<string, string>,
+    currentValues: Record<string, string> | undefined,
+  ) => {
+    const metadata: Record<string, { enabled: boolean; type: 'default' | 'secret' | 'any' }> = {};
+    for (const name of Object.keys(mergedValues)) {
+      const currentOwnsValue = Object.prototype.hasOwnProperty.call(currentValues ?? {}, name);
+      const source = currentOwnsValue ? currentStore : incomingStore;
+      const valueMetadata = getVariableMetadata(source, scope, name, environmentName);
+      if (!valueMetadata.enabled || valueMetadata.type !== 'default') {
+        metadata[name] = valueMetadata;
+      }
+    }
+    return Object.keys(metadata).length ? metadata : undefined;
+  };
+
+  const metadataEnvs: Record<string, Record<string, { enabled: boolean; type: 'default' | 'secret' | 'any' }>> = {};
+  for (const [name, vars] of Object.entries(envs)) {
+    const metadata = mergeMetadata(
+      'environment',
+      name,
+      vars,
+      currentStore.envs[name],
+    );
+    if (metadata) {
+      metadataEnvs[name] = metadata;
+    }
+  }
+  const globalMetadata = global
+    ? mergeMetadata('global', undefined, global, currentStore.global)
+    : undefined;
+  const collectionMetadata = collection
+    ? mergeMetadata('collection', undefined, collection, currentStore.collection)
+    : undefined;
+  const variableMetadata = {
+    ...(Object.keys(metadataEnvs).length ? { envs: metadataEnvs } : {}),
+    ...(globalMetadata ? { global: globalMetadata } : {}),
+    ...(collectionMetadata ? { collection: collectionMetadata } : {}),
+  };
+
   return {
     environments: {
-      active: Object.prototype.hasOwnProperty.call(envs, current.active) ? current.active : incoming.active,
+      active: Object.prototype.hasOwnProperty.call(envs, currentStore.active) ? currentStore.active : incomingStore.active,
       envs,
       ...(global ? { global } : {}),
       ...(collection ? { collection } : {}),
-      ...(secrets.length ? { secrets } : {}),
+      ...(Object.keys(variableMetadata).length ? { variableMetadata } : {}),
     },
-    addedEnvironments: Object.keys(incoming.envs).filter(name => !Object.prototype.hasOwnProperty.call(current.envs, name)).length,
+    addedEnvironments: Object.keys(incomingStore.envs).filter(name => !Object.prototype.hasOwnProperty.call(currentStore.envs, name)).length,
     preservedEnvironmentValues,
   };
 }
