@@ -176,7 +176,10 @@ test.describe('Homepage task discovery', () => {
       const copyBox = await copyButton.boundingBox();
       expect(copyBox?.height).toBeGreaterThanOrEqual(44);
       await copyButton.click();
-      const cta = await preview.locator('a.hero-preview-link').evaluate((element) => {
+      const ctaLink = preview.locator('a.hero-preview-link');
+      await ctaLink.scrollIntoViewIfNeeded();
+      await expect(ctaLink).toBeVisible();
+      const cta = await ctaLink.evaluate((element) => {
         const rect = element.getBoundingClientRect();
         return { top: rect.top, bottom: rect.bottom, viewportHeight: window.innerHeight };
       });
