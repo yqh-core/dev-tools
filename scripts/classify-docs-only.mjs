@@ -52,6 +52,9 @@ export function isDocsOnlyPath(value) {
   if (ROOT_ALLOWLIST.has(path)) return true;
   if (path.startsWith('strategy/') && path.endsWith('.md')) return true;
   if (path.startsWith('ops/engineering-sessions/') && path.endsWith('.md')) return true;
+  // Internal API Studio engineering docs are source-of-truth Markdown, not deployed app assets.
+  // Keep this allowlist narrow: do not exempt all of docs/ or product-api-studio/.
+  if (path.startsWith('docs/api-studio/') && path.endsWith('.md')) return true;
   return false;
 }
 
