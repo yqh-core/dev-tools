@@ -2235,7 +2235,7 @@ onBeforeUnmount(() => {
 
   .hero-badges {
     gap: 6px;
-    margin-top: 8px;
+    margin-top: 6px;
   }
 
   .hero-badge {
@@ -2244,7 +2244,7 @@ onBeforeUnmount(() => {
   }
 
   .hero-search {
-    margin-top: 8px;
+    margin-top: 6px;
   }
 
   .search-bar {
@@ -2255,7 +2255,7 @@ onBeforeUnmount(() => {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
-    margin-top: 4px;
+    margin-top: 2px;
   }
 
   .hero-quick-search-label {
