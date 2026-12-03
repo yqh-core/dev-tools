@@ -1,7 +1,8 @@
 import { readBuildSha } from './build-marker.mjs';
 
 function getAttribute(tag, name) {
-  return tag.match(new RegExp('\\b' + name + '=["\']([^"\']*)["\']', 'i'))?.[1] ?? '';
+  const match = tag.match(new RegExp("\\b" + name + "\\s*=\\s*(\"([^\"]*)\"|'([^']*)')", "i"));
+  return match?.[2] ?? match?.[3] ?? '';
 }
 
 function stripMarkup(value) {
