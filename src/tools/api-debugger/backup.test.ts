@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { CollectionNode } from './collection-tree';
-import { getVariableMetadata, isVariableSecret, type EnvStore } from './environments';
+import { type EnvStore, getVariableMetadata, isVariableSecret } from './environments';
 import {
   API_STUDIO_BACKUP_FORMAT,
   API_STUDIO_BACKUP_MAX_BYTES,
@@ -387,5 +387,4 @@ describe('API Studio portable backup', () => {
     expect(isVariableSecret(merged, 'global', 'globalSecret')).toBe(true);
     expect(merged.global?.shared).toBe('current-global');
   });
-
 });
