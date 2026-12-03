@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { IconDragDrop, IconHeart, IconSearch, IconX } from '@tabler/icons-vue';
-import { computed, defineAsyncComponent, ref } from 'vue';
+import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref } from 'vue';
 import ColoredCard from '../components/ColoredCard.vue';
 import ToolCard from '../components/ToolCard.vue';
 import { useToolStore } from '@/tools/tools.store';
@@ -454,6 +454,37 @@ const featuredTasks = computed(() =>
 function onUpdateFavoriteTools() {
   toolStore.updateFavoriteTools(favoriteTools.value); // Update the store with the new order
 }
+
+// On narrow viewports, keep the live sample available without letting the workbench
+// push the task search and primary destinations below the first screen.
+const isCompactHomePreview = ref(false);
+const isHomeDemoExpanded = ref(false);
+let homePreviewMediaQuery: MediaQueryList | undefined;
+
+function syncCompactHomePreview() {
+  const compact = homePreviewMediaQuery?.matches ?? false;
+  if (compact !== isCompactHomePreview.value) {
+    isCompactHomePreview.value = compact;
+    isHomeDemoExpanded.value = !compact;
+  }
+}
+
+function onHomeDemoDisclosureToggle(event: Event) {
+  if (isCompactHomePreview.value) {
+    isHomeDemoExpanded.value = (event.currentTarget as HTMLDetailsElement).open;
+  }
+}
+
+onMounted(() => {
+  homePreviewMediaQuery = window.matchMedia('(max-width: 600px)');
+  syncCompactHomePreview();
+  homePreviewMediaQuery.addEventListener('change', syncCompactHomePreview);
+});
+
+onBeforeUnmount(() => {
+  homePreviewMediaQuery?.removeEventListener('change', syncCompactHomePreview);
+  homePreviewMediaQuery = undefined;
+});
 </script>
 
 <template>
@@ -558,11 +589,21 @@ function onUpdateFavoriteTools() {
 
           </div>
           <aside class="home-hero-preview" aria-labelledby="home-hero-preview-title">
-            <div class="hero-preview-topline">
+            <div class="hero-preview-topline hero-preview-topline-desktop">
               <span class="hero-preview-status" aria-hidden="true" />
               <span>{{ t('home.demo.eyebrow') }}</span>
             </div>
-            <div class="hero-preview-selector" role="group" :aria-label="t('home.demo.selectorLabel')">
+            <details
+              class="home-hero-preview-disclosure"
+              :open="!isCompactHomePreview || isHomeDemoExpanded"
+              @toggle="onHomeDemoDisclosureToggle"
+            >
+              <summary class="hero-preview-topline-mobile">
+                <span class="hero-preview-status" aria-hidden="true" />
+                <span>{{ t('home.demo.eyebrow') }}</span>
+              </summary>
+              <div class="hero-preview-content">
+                <div class="hero-preview-selector" role="group" :aria-label="t('home.demo.selectorLabel')">
               <button
                 v-for="demoId in HOME_DEMO_IDS"
                 :key="demoId"
@@ -619,6 +660,8 @@ function onUpdateFavoriteTools() {
               {{ t(`home.demo.${activeHomeDemo}.cta`) }}
               <span aria-hidden="true">→</span>
             </RouterLink>
+              </div>
+            </details>
           </aside>
         </div>
             </header>
@@ -1038,6 +1081,43 @@ function onUpdateFavoriteTools() {
   font-weight: 650;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+.hero-preview-topline-mobile {
+  display: none;
+  min-height: 32px;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:focus-visible {
+    border-radius: 6px;
+    outline: 2px solid var(--dd-primary);
+    outline-offset: 3px;
+  }
+}
+
+.hero-preview-topline-mobile::after {
+  display: none;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  border: 1px solid var(--dd-border);
+  border-radius: 8px;
+  color: var(--dd-primary);
+  content: '+';
+  font-size: 18px;
+  line-height: 1;
+}
+
+.home-hero-preview-disclosure[open] > .hero-preview-topline-mobile::after {
+  content: '−';
 }
 
 .hero-preview-status {
@@ -2208,7 +2288,29 @@ function onUpdateFavoriteTools() {
   }
 
   .home-hero-preview {
-    padding: 12px;
+    padding: 8px 12px;
+  }
+
+  .hero-preview-topline-desktop {
+    display: none;
+  }
+
+  .hero-preview-topline-mobile {
+    display: flex;
+    min-height: 44px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+
+  .hero-preview-topline-mobile::after {
+    display: inline-flex;
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+  }
+
+  .hero-preview-content {
+    padding-top: 8px;
   }
 
   .hero-preview-copy {

@@ -1,15 +1,28 @@
-# CURRENT DEVELOPER HANDOFF — 2026-12-03 (Main c731751; API Studio tree test correction)
+# CURRENT DEVELOPER HANDOFF — 2026-12-03 (Main 1ad9ee4; homepage compact-demo candidate)
 
-Main `c731751e6c8f67d5537441acdd2fd6a5f338dd1d` has exact CI/Verify and relevant Production smoke/crawl SUCCESS. PR #409 is aligned to Main with 0 commits behind and mergeable=true.
+Main `1ad9ee464139874d3350e3611f90fb62795857b6` has exact CI #47042491328 / Verify #47042491339 SUCCESS. API Studio Production smoke #47042833587, SEO smoke #47042833614 and crawl #47042833654 all passed; independent Pages `apistudio` deployment completed before smoke.
 
-Candidate `25de1f2` passed both Pages previews; CI unit tests reported 1,632/1,635 tests passing with three failures in `collection-tree.test.ts`. The three failures are stale fixtures, not production-source defects: (1) imported request's `_postman_id` is `inherited-request`, while the test looked up `inherited`; (2) persistence test added a request-level auth profile while leaving mode inherit, correctly rejected by `updateRequestNode`; (3) legacy-tree test mapped only root-folder children and missed the nested Request. The correction uses the real imported id, sets `authMode:'override'` in the persistence test and asserts round-trip mode, and recursively clears authMode for the intended legacy request.
+## Delivered and accepted
+- PR #409: Collection / nearest Folder / Request auth inheritance, explicit override and No Auth, Postman v2.1 import/export, backup v4/v1–v3 restore, fail-closed unsupported auth and Send/Runner/redaction parity.
+- PR #412: All / Passed / Failed assertion filters and local re-evaluation against the last explicit response; no HTTP/Relay call or arbitrary script replay; original elapsed time and snapshot privacy invalidation preserved.
+- PR #410 / issue #393: HTTP Status Checker redirect-hop trace and Edge check time; Production accepted.
+- PR #411: 320/360 privacy-toolbar responsive correction; Production visual E2E 8/8.
+- PR #408: crawl artifact contract fixed; latest 260-URL crawl quality gate passed.
+- PR #406: Node 24 Actions migration (nine workflows, 59 references); application runtime stays Node 22.16.0 / pnpm 9.11.0.
+- PR #388/#390 Unit Converter SI/IEC, PR #407 Crontab Generator, PR #403/#405 Collection Run History accepted; do not duplicate.
 
-Verify `47011354997`: independent API Studio Validation SUCCESS; Main Validation still executing its tool E2E matrix at last check. The test correction is prepared but must not be pushed until Main Validation reaches terminal, to avoid cancelling that run.
+## Active candidate
+Branch `feat/homepage-mobile-first-fold-disclosure` contains the Main homepage mobile disclosure. Native `details/summary` keeps the truthful local JSON/JWT/Regex demo but collapses the detailed workbench at 320–600px; desktop stays expanded. The 320/360/390/1440 task and visual E2E cases are updated. Read the current branch SHA before attributing checks. No merge/Production acceptance is claimed until exact-head CI, Verify, both site Preview lanes and post-merge Production checks pass.
 
-Fresh exact-head CI/Verify and both Pages previews are required after the correction. No merge or Production acceptance yet. Keep product inheritance default, explicit override, Relay privacy, fail-closed unsupported auth and localStorage disclosure intact.
+## Portfolio continuation
+Finish homepage, review five task destinations, select Main tools by real task gaps, then reconcile Forge Notes PR #36/#37 against live Main and recover the Actions empty-step issue in one consolidated branch. StreamPlay/IP Locator remain issue-led. DigImg remains behind Windows Runner owner gates A–D. Fangdai MAINTAIN-ONLY; ImageForge/Draw and DigTTSReader HOLD; Geek Typing FROZEN.
 
-After #409, continue #393 Production acceptance, Main homepage/five-group plus selected tools, Forge Notes, selective StreamPlay/IP Locator, and owner-gated DigImg. Preserve all investment tiers.
----
+Latest crawl #47042833654: 260 URLs, 9.0/10 overall (performance 10, SEO 9.7, security 8.5, accessibility 8.4, best practices 8.5), no 404/redirect failures. Remaining findings are on noindex API Studio/legacy or archive routes; no broad crawl-score remediation is warranted.
+
+## Execution rules
+One active code WIP; batch related changes; freeze one SHA; one exact-head CI/Verify/Preview set; no duplicate dispatch/polling; reuse only tree-identical checks. Do not raise CI parallelism without queue evidence. Issue #400 event-driven Pages gate remains unproven; keep the safe Production gate. Read `START_HERE.md`, the ten-product matrix and latest dated engineering-session record before continuing.
+
+Scheduled run attribution: Product Execution `b3cf82b1-fd64-832d-a0ef-cc0588e98cc3` was source/competitor audit; UX QA `093bb19b-b5d8-8332-b2f7-e6c5401c8459` reviewed an auth candidate, not portfolio-wide UX. Existing schedules remain unchanged.
 
 ---
 

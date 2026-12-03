@@ -1,18 +1,27 @@
-# CURRENT TEN-PRODUCT PRIORITY — 2026-12-02 (Main 0b348f8; API Studio #409 candidate)
+# CURRENT TEN-PRODUCT PRIORITY — 2026-12-03 (Main 1ad9ee4; homepage mobile discovery active)
 
-| Priority | Product | Current focus | Acceptance / boundary |
+| Priority | Product | Current evidence / next work | Acceptance boundary |
 |---|---|---|---|
-| P0 | API Studio | PR #409 Collection / Folder / Request auth inheritance | Exact CI/Verify/Preview, safe import/backup/migration, Send/Runner parity, zero passive Relay calls, desktop/mobile; then independent-host Production smoke |
-| P1 | DigDevBox Main | HTTP Status Checker #393 Production acceptance; then existing five homepage task groups and first-fold refinement | No duplicate Popular/Featured grid; retain API Studio flagship, API Debugger quick path, service-backed demos and complete `/tools` |
-| P1 | Main flagship tools | Audit representatives from API/JSON/JWT/Conversion/Network | Function completeness, trustworthy output, concise expert terminology, practical examples, tested guide, error recovery and mobile acceptance before homepage promotion |
-| P2 | Forge Notes | Editorial content quality and editor workflow | Original, technically reviewed, reproducible content; no thin SEO volume |
-| Selective | StreamPlay / IP Locator | Only reproduced user-task, network or mobile issues | No feature breadth without a real use case |
-| Owner-gated | DigImg | Windows Runner security audit A–D | No trust assumption, dispatch or runner-sensitive ZIP work before owner evidence closes |
-| Maintain / hold / freeze | Fangdai, ImageForge/Draw, DigTTSReader, Geek Typing | Preserve prior investment tiers | Fangdai MAINTAIN ONLY; ImageForge/Draw and DigTTSReader HOLD; Geek Typing FROZEN |
+| P0 | API Studio | Auth inheritance (#409), Collection Run History (#403/#405), response workspace and assertion feedback (#412) delivered and Production accepted. Next feature only after a reproduced task gap in roadmap #303. | Local-first constraints stay explicit: localStorage is not encrypted at rest; no hosted vault/team sync/OAuth parity claims; only explicit Send/Run contacts Relay. |
+| P1 | DigDevBox Main | Task-first hero and five task groups exist; candidate `feat/homepage-mobile-first-fold-disclosure` compactly discloses the mobile demo while keeping desktop preview. Next review: five destinations and flagship tools. | 320/360/390/1440, EN/ZH, themes, genuine demo output; no duplicate grids or fabricated usage claims. |
+| P1 | Main flagship tools | Select by task completeness, correctness, trust, tutorial quality and recovery—not sparse analytics. Recent work: Unit Converter SI/IEC (#388/#390), Crontab (#407), HTTP Status Checker (#395/#410). | Professional purpose/input/output/limits, worked examples, concise steps, useful errors, keyboard/touch and EN/ZH. |
+| P2 | Forge Notes | Reconcile PR #36 (article dates/reading time) and #37 (EN/ZH hero clarity) with current Main; recover old empty-step Actions only on a refreshed branch. Keep #31 Draft/noindex. | Original, technically reviewed content; VitePress build, metadata contract, sitemap/noindex, desktop/mobile and Preview. |
+| Selective | StreamPlay / IP Locator | Playback, playlist parsing, network/data-quality and mobile issues only when reproduced. | No feature breadth without a real user task and regression path. |
+| Owner-gated | DigImg | Windows Runner security gates A–D remain required. | No runner dispatch, trust change or sensitive ZIP work before owner proof. |
+| Maintain / hold / freeze | Fangdai; ImageForge/Draw; DigTTSReader; Geek Typing | Fangdai MAINTAIN-ONLY; ImageForge/Draw and DigTTSReader HOLD; Geek Typing FROZEN. | Preserve the prior investment boundaries. |
 
-Ten product experiences = nine core websites plus independent API Studio. Each retains its own brand, art direction, palette, typography, density and competitor set. The methodology is shared; the UI skin is not.
+**Portfolio count:** ten product experiences = nine core products plus independent API Studio. Each keeps its own brand, visual direction and competitor set. Shared methodology does not imply a shared skin. This is scope, not proof that all ten redesigns are complete.
 
----
+## Repeatable improvement method
+1. Inspect the real Production user task and correctness; use repro evidence over low-sample traffic data.
+2. Compare mature competitors on the same workflow; record task-completion, feedback and recovery improvements, not only colors or screenshots.
+3. Deliver a vertical slice: working function, clear hierarchy, precise professional terminology, concise purpose/input/output/limits, practical steps, examples, error recovery and privacy/network notes.
+4. Test deterministic unit/contracts plus targeted Playwright flows at 320/360/390/1440, locale/theme, keyboard/touch, realistic outputs and error states.
+5. Release by exact SHA with CI/Verify/Preview, safe merge and affected Production smoke/crawl.
+6. Record before/after evidence, competitor sources, defects and the next task friction in the product plan and latest dated session note.
+
+## CI / Actions operating model
+One cohesive candidate and one final validation set. PR validation cancels stale heads; Main Production release gates remain serialized and fail closed. Reuse only identical-tree results. Do not change concurrency/queueing without measured queue delay. Issue #400 event-triggered Pages replacement stays behind real provider-event proof.
 
 ---
 

@@ -1,23 +1,49 @@
-## CURRENT CONTINUATION — 2026-12-03 (Main c731751; API Studio exact-head test fixes)
+## CURRENT CONTINUATION — 2026-12-03 (Main 1ad9ee4; API Studio and HTTP diagnostics accepted; homepage mobile first-fold active)
 
-### Verified Main baseline
-- Current Main is `c731751e6c8f67d5537441acdd2fd6a5f338dd1d`; exact Main CI #46969881125 / Verify #46969881234, API Studio Production smoke #46970033950, SEO smoke #46970034001 and technical crawl #46970034014 passed.
-- PR #409 remains based on current Main and GitHub mergeability is true (0 commits behind).
+**Main HEAD:** `1ad9ee464139874d3350e3611f90fb62795857b6`. **Active candidate:** `feat/homepage-mobile-first-fold-disclosure`.
 
-### API Studio active WIP — PR #409
-- Live PR: https://github.com/yqh-core/dev-tools/pull/409. Always read its current head before attributing tests.
-- Product scope: Collection → nearest Folder → Request auth inheritance; explicit Override and No Auth; parent source/Edit parent; Postman v2.1 import/export; backup v4 with v1-v3 restore; shared resolver across readiness/Send/Runner; unsupported auth fail-closed; safe redaction; desktop/mobile help and tests.
-- Candidate `25de1f2` had both Pages previews green; CI #47011354942 failed only on three test cases in `collection-tree.test.ts`, while 1,632/1,635 unit tests passed. Root causes: Postman fixture's Request id is `inherited-request`, but the test looked up `inherited`; persistence test saved a request auth profile without explicitly changing `authMode` from inherit to override; legacy test's mapper only traversed one folder depth and did not strip `authMode` from the nested request.
-- The next consolidated correction updates the lookup ids, marks the persisted test profile as `override`, asserts that mode round-trips, and recursively constructs the legacy request-local tree. No production behavior is being weakened.
-- Verify #47011354997: API Studio Validation completed SUCCESS; Main Validation remained in progress at the last snapshot. The new test correction waits for that job to reach terminal before branch update; the predecessor's checks will not be reused.
-- Earlier E2E fixes remain in current candidate: explicit Override step in product-site editor journey, behavioral no-options assertion for disabled Naive UI auth selector, and two-rule Basic Auth export lint formatting fix.
-- Release requires fresh exact-head CI/Verify, both Pages previews, then independent Production smoke on https://apistudio.digdevbox.com. Do not merge or claim Production acceptance early.
-- Safety invariants: passive editing/readiness/history makes zero Relay calls; only explicit Send/Run materializes credentials; inherited credentials do not persist to child/history/report; unsupported declared auth blocks parent fallback; localStorage is not encrypted at rest.
+### Verified Main release baseline
+- Main CI #47042491328 and Verify #47042491339 passed.
+- API Studio Production smoke #47042833587, post-deploy SEO smoke #47042833614 and production crawl #47042833654 passed; the independent Pages `apistudio` deployment check completed before smoke.
+- Latest crawl: 260 unique URLs; SiteOne 9.0/10 (performance 10.0, SEO 9.7, security 8.5, accessibility 8.4, best practices 8.5), no 404 or redirect failures. Remaining H1 findings are on noindex API Studio/legacy routes; form-label findings are on legacy archives. Do not reuse stale broad-accessibility counts or optimize noindex archives without a real task.
 
-### Ten-product order
-1. API Studio #409; 2. HTTP Status Checker Production acceptance #393; 3. Main homepage first-fold/five groups and selected complete tool improvements; 4. Forge Notes editorial/editor UX; 5. selective StreamPlay/IP Locator; 6. DigImg only after Windows Runner owner security gate A–D.
-- Nine core sites plus independent API Studio remain ten distinct brands. Preserve all HOLD/FROZEN/MAINTAIN-ONLY tiers.
----
+### Delivered since the stale c731751 handoff
+- **PR #409 — API Studio auth inheritance:** Collection → nearest Folder → Request inheritance, explicit override and No Auth, Postman v2.1 auth import/export, backup v4 with v1–v3 restore, shared readiness/Send/Runner resolver, fail-closed unsupported auth and redaction; independent host `https://apistudio.digdevbox.com`.
+- **PR #410 / issue #393 — HTTP Status Checker:** ordered redirect hops, method and per-hop timing, explicit Edge check time, three-hop/SSRF/privacy limits; Production accepted.
+- **PR #411 — Main homepage responsive correction:** 320/360px privacy toolbar labels and fit fixed; visual E2E passed 8/8.
+- **PR #412 — API Studio response feedback:** All / Passed / Failed filters and local assertion re-evaluation against the last explicit Send; no HTTP/Relay call or arbitrary test-script replay; original elapsed time retained, in-memory-only response snapshot, redacted output; Production accepted on `1ad9ee4`.
+- **PR #408 — SEO crawl artifact contract** fixed without relaxing the quality gate.
+- **PR #406 — Actions:** nine workflows / 59 action references migrated to Node 24; application runtime remains Node 22.16.0 / pnpm 9.11.0.
+- **PR #388 / #390 — Unit Converter** SI/IEC distinctions and localization accepted.
+- **PR #407 — Crontab Generator** timezone-aware five-field workbench accepted.
+
+### Active homepage work
+Production Playwright artifact `production-homepage-visual-47039135519` measured:
+- 320×740: hero 841px; demo y=577–944; CTA bottom 931; first featured card y=1419.
+- 360×800: hero 737px; CTA bottom 827; first featured card y=1283.
+- 390×844: hero 712px; CTA bottom 802; first featured card y=1238.
+The mobile first screen is consumed by the entire live demo even though search, quick queries and the API Studio CTA already work. The active branch retains JSON/JWT/Regex behavior but places the demo behind a keyboard-operable native disclosure at 320–600px; desktop remains expanded. This is a candidate only until exact-head CI, Verify, both site Preview lanes and post-merge Production checks pass.
+
+### Portfolio order — preserve earlier commitments
+1. Finish the homepage slice and review the five existing task destinations (API, JSON, JWT, Conversion, Network); no duplicate Popular/Featured grid.
+2. Complete selected Main tool vertical slices where a real task gap exists: correct behavior, trustworthy output, expert terminology, concise purpose/input/output/limits, practical steps, examples, error recovery, EN/ZH, keyboard/touch and Production acceptance. Percentage Calculator, Unit Converter, Crontab and HTTP Status Checker already received recent focused work; do not rebuild them.
+3. Forge Notes: reconcile PR #36/#37 against live Main and intervening commits; recover the old empty-step Actions issue only on a refreshed branch. Keep #31 Draft/noindex.
+4. StreamPlay and IP Locator: issue-led playback, parsing, network/data-quality and mobile fixes only.
+5. DigImg: retain Windows Runner owner security gates A–D; no runner dispatch or trust-boundary changes without owner proof.
+6. Fangdai MAINTAIN-ONLY; ImageForge/Draw and DigTTSReader HOLD; Geek Typing FROZEN. Ten product experiences are nine core products plus independent API Studio; scope is not proof that ten redesigns are complete.
+
+### CI and delivery policy
+- One coherent product-code WIP; batch related changes, freeze one final tree SHA and run one exact-head CI / Verify / required Preview set.
+- Reuse Main checks only for a tree-identical merge; keep independent API Studio validation for shared/API Studio changes. Merge after required gates are terminal-success, then verify Production.
+- PR checks may cancel stale heads. Do not add PR `queue:max`, raise workers, duplicate full dispatches or poll non-existent runs. The current evidence does not establish queue wait as the bottleneck; the runner's limited CPU makes indiscriminate browser parallelism risky.
+- Issue #400's event-driven Cloudflare gate is phase-0 only. Do not replace the safe poller before a real provider event confirms App ID/name/branch/SHA and GitHub `check_run` recursion behavior.
+- Automated tests are the release gate; screenshots/layout metrics are review artifacts, not requests for owner manual testing.
+
+### Scheduled task attribution
+Product Execution run `b3cf82b1-fd64-832d-a0ef-cc0588e98cc3` was a source/competitor audit, not implementation. Weekday Product UX QA run `093bb19b-b5d8-8332-b2f7-e6c5401c8459` reviewed the then-failing auth candidate, not all ten products. Both schedules remained unchanged; verify fresh run IDs before attributing new outcomes.
+
+### Reusable methodology
+Identify the user's job → inspect live Production → compare mature competitors by workflow, not skin → record the task gap → deliver a vertical slice combining function, precise copy, concise tutorial, recovery and privacy/network boundaries → test desktop/mobile, keyboard/touch, localization and output correctness → merge by exact SHA → verify Production → record evidence and next friction. Share the method, not a universal design skin.
 
 ---
 

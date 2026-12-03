@@ -1,0 +1,44 @@
+# Homepage first-fold continuation — 2026-12-03
+
+## Measured friction
+
+This is a bounded mobile UX correction, not a wholesale homepage redesign. Preserve task-first search, API Studio flagship CTA, API Debugger quick path, five task groups, full `/tools` directory, and genuine JSON/JWT/Regex service-backed examples.
+
+Production Playwright artifact #47039135519 measured:
+
+| Viewport | Hero height | Demo panel | Demo CTA bottom | First featured card |
+|---|---:|---:|---:|---:|
+| 320×740 | 841px | y=577–944 | 931px | y=1419 |
+| 360×800 | 737px | y=528–840 | 827px | y=1283 |
+| 390×844 | 712px | y=520–815 | 802px | y=1238 |
+
+The mobile first screen is occupied by the complete demo panel. It is clipped at 320px, its CTA is clipped at 360px, and at 390px it pushes all five task cards far below the fold.
+
+## Candidate
+
+Branch: `feat/homepage-mobile-first-fold-disclosure`
+
+- Keep the desktop preview and its eyebrow presentation unchanged.
+- On 320–600px, show a 44px native disclosure summary and collapse the full workbench by default.
+- Support keyboard/touch expansion and preserve open state across tab/run/copy updates and viewport changes.
+- Preserve service-backed samples, Run/Copy, routes and JWT `NOT VERIFIED` warning.
+
+Files: `src/pages/Home.page.vue`, `src/pages/home-task-discovery.e2e.spec.ts`, `src/pages/homepage-visual-baseline.e2e.spec.ts`.
+
+Acceptance: 320×740 and 360×800 summary visible/collapsed/no overflow; 390×844 Enter expansion and all three demo paths with 44px controls; 1440×900 desktop preview remains expanded. Visual artifacts include open/closed state.
+
+No Production acceptance until fresh exact-head CI, Verify, both required Pages lanes and post-merge Production browser checks pass.
+
+## Design translation
+
+Use progressive disclosure from mature developer tools to reduce first-screen complexity while retaining a truthful working example as product proof. Transfer workflow principles, not another company's skin. Keep each product's palette, typography, density and art direction distinct.
+
+## Delivery and follow-on
+
+One cohesive candidate, one exact-head CI/Verify/Preview set, retain independent API Studio validation for shared code. Do not increase Actions concurrency or replace the serialized release gate without evidence; issue #400's Cloudflare event path remains unproven.
+
+After acceptance: audit five homepage tasks; select the next Main tool by a reproduced task gap; reconcile Forge Notes #36/#37 against live Main and recover old empty-step Actions in one consolidated branch; then selective StreamPlay/IP Locator. DigImg remains owner-gated by Windows Runner proof A–D; Fangdai MAINTAIN-ONLY, ImageForge/Draw and DigTTSReader HOLD, Geek Typing FROZEN.
+
+## Scheduled work attribution
+
+Product Execution run `b3cf82b1-fd64-832d-a0ef-cc0588e98cc3` was a source/competitor audit, not code implementation. UX QA run `093bb19b-b5d8-8332-b2f7-e6c5401c8459` reviewed the then-failing auth candidate, not all ten products. Both schedules were left unchanged; verify current IDs before attributing future results.
