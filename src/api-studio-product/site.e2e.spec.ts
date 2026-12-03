@@ -2450,7 +2450,7 @@ test('response inspector separates Body, Headers and Tests with safe media-type-
     {
       contentType: 'application/json; charset=utf-8',
       body: '{"ok":true,"message":"JSON fixture"}',
-      headers: { 'Content-Type': 'application/json; charset=utf-8', 'X-Request-Id': 'trace-first', 'x-cache': 'MISS' },
+      headers: { 'Content-Type': 'application/json; charset=utf-8', 'X-Request-Id': 'trace-first API_STUDIO_RESPONSE_ONLY_20261203', 'x-cache': 'MISS' },
     },
     {
       contentType: 'text/plain; charset=utf-8',
@@ -2542,6 +2542,7 @@ test('response inspector separates Body, Headers and Tests with safe media-type-
   await expect(page.getByTestId('response-header-list').getByTestId('response-header-entry')).toHaveCount(1);
   await expect(page.getByTestId('response-header-list')).toContainText('X-Request-Id');
   await expect(page.getByTestId('response-header-list')).toContainText('trace-first');
+  await expect(page.getByTestId('response-header-list')).toContainText('API_STUDIO_RESPONSE_ONLY_20261203');
   await expect(page.getByTestId('response-header-search-count')).toContainText('1 / 3 headers');
   await headerSearch.fill('header-that-is-not-present');
   await expect(page.getByTestId('response-header-search-count')).toContainText('0 / 3 headers');
@@ -2562,6 +2563,47 @@ test('response inspector separates Body, Headers and Tests with safe media-type-
   await expect(assertionReport.locator('[data-passed="false"]')).toHaveCount(1);
   expect(relayAttempts).toBe(1);
 
+  const allAssertions = page.getByTestId('assertion-filter-all');
+  const passedAssertions = page.getByTestId('assertion-filter-passed');
+  const failedAssertions = page.getByTestId('assertion-filter-failed');
+  await expect(allAssertions).toContainText('All 2');
+  await expect(passedAssertions).toContainText('Passed 1');
+  await expect(failedAssertions).toContainText('Failed 1');
+  await passedAssertions.click();
+  await expect(assertionReport.getByTestId('assertion-result')).toHaveCount(1);
+  await expect(assertionReport.locator('[data-passed="true"]')).toHaveCount(1);
+  await failedAssertions.click();
+  await expect(assertionReport.getByTestId('assertion-result')).toHaveCount(1);
+  await expect(assertionReport.locator('[data-passed="false"]')).toHaveCount(1);
+  await allAssertions.click();
+  await page.getByTestId('assertion-expected').last().fill('200');
+  await page.getByTestId('assertion-expected').last().press('Tab');
+  await expect(assertionReport).toHaveCount(0);
+  await expect(page.getByTestId('reevaluate-assertions')).toBeVisible();
+  const recheckBounds = await page.getByTestId('reevaluate-assertions').boundingBox();
+  expect(recheckBounds?.height).toBeGreaterThanOrEqual(44);
+  await page.getByTestId('reevaluate-assertions').click();
+  await expect(assertionReport).toContainText('2/2 assertions passed');
+  await expect(assertionReport.getByTestId('assertion-result')).toHaveCount(2);
+  await expect(assertionReport.locator('[data-passed="true"]')).toHaveCount(2);
+  await expect(page.getByTestId('single-response-meta')).toContainText('8 ms');
+  await failedAssertions.click();
+  await expect(page.getByTestId('assertion-result')).toHaveCount(0);
+  await expect(page.getByTestId('assertion-filter-empty')).toContainText('No failed assertions');
+  await allAssertions.click();
+  expect(relayAttempts).toBe(1);
+  await expect(page.getByText('Assertions re-evaluated against the last response. No request was sent.')).toBeVisible();
+  const rawResponsePersisted = await page.evaluate(() => {
+    const values = Array.from({ length: localStorage.length }, (_, index) => {
+      const key = localStorage.key(index);
+      return key ? localStorage.getItem(key) ?? '' : '';
+    });
+    return values.some(value => value.includes('API_STUDIO_RESPONSE_ONLY_20261203') || value.includes('trace-first'));
+  });
+  expect(rawResponsePersisted).toBe(false);
+
+  await testsTab.focus();
+  await expect(testsTab).toBeFocused();
   await page.keyboard.press('ArrowRight');
   await expect(bodyTab).toBeFocused();
   await expect(bodyTab).toHaveAttribute('aria-selected', 'true');
@@ -2581,6 +2623,10 @@ test('response inspector separates Body, Headers and Tests with safe media-type-
   await page.getByTestId('response-body-search').clear();
   await expect(page.getByTestId('single-response-no-match')).toHaveCount(0);
   expect(relayAttempts).toBe(1);
+  // The current response panel must be Tests before measuring its filter controls.
+  await testsTab.click();
+  await expect(testsTab).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByTestId('assertion-result-filters')).toBeVisible();
 
   // Panel navigation and searching must reflow without horizontal scrolling at phone widths.
   for (const width of [320, 390, 1440]) {
@@ -2596,8 +2642,21 @@ test('response inspector separates Body, Headers and Tests with safe media-type-
       expect(bounds?.height).toBeGreaterThanOrEqual(44);
       await expect(button).toBeVisible();
     }
+    const filterRow = page.getByTestId('assertion-result-filters');
+    await expect(filterRow).toBeVisible();
+    for (const id of ['assertion-filter-all', 'assertion-filter-passed', 'assertion-filter-failed']) {
+      const button = page.getByTestId(id);
+      const bounds = await button.boundingBox();
+      expect(bounds?.height).toBeGreaterThanOrEqual(44);
+      if (bounds) {
+        expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
+      }
+    }
     await page.screenshot({ path: testInfo.outputPath(`response-inspector-${width}.png`), fullPage: true });
   }
+  await page.getByTestId('clear-response').click();
+  await expect(page.getByTestId('single-response')).toHaveCount(0);
+  await expect(page.getByTestId('reevaluate-assertions')).toHaveCount(0);
 
   const expectedBodies = [
     '{"plain":true}',
