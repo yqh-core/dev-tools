@@ -145,7 +145,8 @@ const tools = computed<ToolCategory[]>(() => [
           aria-controls="digdevbox-privacy-settings"
           :aria-label="$t('legal.privacySettings')"
         >
-          {{ $t('legal.privacySettings') }}
+          <span class="privacy-settings-toolbar__wide">{{ $t('legal.privacySettings') }}</span>
+          <span class="privacy-settings-toolbar__compact" aria-hidden="true">{{ $t('legal.privacySettingsShort') }}</span>
         </button>
 
         <locale-selector v-if="!styleStore.isSmallScreen" />

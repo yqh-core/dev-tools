@@ -235,6 +235,13 @@ test('captures a non-blocking homepage first fold at mobile and desktop viewport
             }
           : null,
         privacyButton: buttonMetrics(privacyButton),
+        privacyLabels: {
+          ariaLabel: privacyButton?.getAttribute('aria-label') ?? null,
+          wideVisible: Boolean(privacyButton?.querySelector('.privacy-settings-toolbar__wide')
+            && getComputedStyle(privacyButton.querySelector('.privacy-settings-toolbar__wide')!).display !== 'none'),
+          compactVisible: Boolean(privacyButton?.querySelector('.privacy-settings-toolbar__compact')
+            && getComputedStyle(privacyButton.querySelector('.privacy-settings-toolbar__compact')!).display !== 'none'),
+        },
         searchButton: buttonMetrics(searchButton),
         consentPlacement: consentElement?.getAttribute('data-placement') ?? null,
         consentPosition: consentElement ? getComputedStyle(consentElement).position : null,
@@ -254,6 +261,15 @@ test('captures a non-blocking homepage first fold at mobile and desktop viewport
     expect(metrics.privacyButton).not.toBeNull();
     expect(metrics.privacyButton!.right).toBeLessThanOrEqual(viewport.width);
     expect(metrics.privacyButton!.scrollWidth).toBeLessThanOrEqual(metrics.privacyButton!.clientWidth + 1);
+    expect(metrics.privacyLabels.ariaLabel).toBeTruthy();
+    if (viewport.width <= 380) {
+      expect(metrics.privacyLabels.wideVisible).toBe(false);
+      expect(metrics.privacyLabels.compactVisible).toBe(true);
+    }
+    else {
+      expect(metrics.privacyLabels.wideVisible).toBe(true);
+      expect(metrics.privacyLabels.compactVisible).toBe(false);
+    }
     expect(metrics.searchButton).not.toBeNull();
     expect(metrics.searchButton!.scrollWidth).toBeLessThanOrEqual(metrics.searchButton!.clientWidth + 1);
     expect(metrics.elements.quickSearch?.insideViewport).toBe(true);
