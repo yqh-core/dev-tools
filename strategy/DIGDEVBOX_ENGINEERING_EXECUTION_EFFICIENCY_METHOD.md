@@ -1,3 +1,14 @@
+## 2026-12-03: final API Studio E2E precondition and component-matcher correction
+
+Candidate `587ca3f` validation evidence: CI failed only on two Basic Auth export lint rules; Verify reported API Studio 41/42 and Main 198/199.
+
+API Studio failure: `site.e2e.spec.ts` opened the auth mode selector on a newly created request without first leaving `inherit`. The captured UI showed a correct No Auth inherited source and explicit Override action. The test must follow the user flow: assert the inherited source, click Override, preserve zero Relay calls, then open the selector and continue the manual-header/credential tests.
+
+Main failure: `api-studio.e2e.ts` asserted `toBeDisabled()` on a Naive UI `<div>` wrapper. Playwright reported that wrapper enabled even though the actual control was disabled. Do not weaken product behavior or assume screenshot appearance is enough. Assert the real observable contract: clicking the inherited selector does not reveal any visible options, and the secret input remains a native disabled input. That tests the user interaction rather than a non-native wrapper attribute.
+
+Both test corrections and the 2-rule source formatting correction are in one candidate tree/commit. Keep all existing privacy and security assertions; no timeouts or workflow concurrency changed.
+
+---
 ## 2026-12-03 follow-up: Cloudflare Preview is not Actions acceptance
 
 Predecessor `bbc307cf3042a3e454ef2cb4d7a0fbb843e78509` has successful CoderKit and API Studio Pages previews, but no Actions workflow runs for either `push` or `pull_request`, no combined status contexts and no job to rerun. This is not queue saturation: there is no runner job. GitHub's documented `GITHUB_TOKEN` event-suppression/approval behavior is a plausible explanation, but the connector does not expose token provenance. It has no workflow-dispatch action; a repository writer must approve an approval-required PR run or dispatch both existing `ci.yml` and `verify.yml` against the final candidate branch through GitHub Actions UI. Never merge based on Cloudflare Preview alone.

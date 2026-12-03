@@ -1,39 +1,28 @@
-## CURRENT CONTINUATION — 2026-12-03 (Main c731751; API Studio PR #409 aligned to current Main)
+## CURRENT CONTINUATION — 2026-12-03 (Main c731751; API Studio auth inheritance E2E correction)
 
 ### Verified Main baseline
-- Current Main: `c731751e6c8f67d5537441acdd2fd6a5f338dd1d`. Since the prior product-code baseline `0b348f8`, Main received four QA/documentation-only commits; no product source or workflow file changed in that interval.
-- Exact Main CI #46969881125 and Verify #46969881234 passed on `c731751`. API Studio Production smoke #46970033950, post-deploy SEO smoke #46970034001 and production crawl/quality #46970034014 completed successfully on the same Main release lineage.
-- The 2026-12-02 UX QA record is carried forward at `ops/engineering-sessions/2026-12-02-ux-qa.md`. It documents the failed predecessor `fc41a77`, not the rebased candidate.
-- Earlier shipped milestones remain accepted: PR #407 Crontab Generator Production smoke #46907181566; API Studio History PRs #403/#405 Production journey #46881675429 passed 8/8 desktop/mobile; Node 24 Actions migration PR #406 covers 59 references across nine workflows while app Node 22.16.0 and pnpm 9.11.0 remain unchanged.
+- Current Main: `c731751e6c8f67d5537441acdd2fd6a5f338dd1d`. Main CI #46969881125, Verify #46969881234, API Studio production smoke #46970033950, post-deploy SEO smoke #46970034001 and crawl/quality #46970034014 succeeded.
+- PR #409 is aligned to current Main: ahead 1 / behind 0, merge base equals Main, GitHub mergeable=true.
 
-### Active WIP — API Studio authentication inheritance (#303 / PR #409)
-- PR: https://github.com/yqh-core/dev-tools/pull/409 · branch `feat/api-studio-auth-inheritance`. Read the live PR head before attributing checks.
-- Product slice: Collection → nearest Folder → Request inheritance; explicit request override and No Auth; visible source/Edit parent; Postman v2.1 import/export; backup v4 with v1–v3 restore; shared resolver across readiness, Send and Runner; unsupported-auth blocking; safe redaction; reparent confirmation and user guidance.
-- The predecessor `7f8d92d` had successful exact-head Cloudflare previews for both CoderKit and API Studio, but no Actions runs. It was 17 commits ahead and 4 commits behind current Main; GitHub reported `mergeable_state=dirty`. The four Main-side changes were documentation-only and overlapped the branch handoff/control-board files. GitHub documents that `pull_request` workflows do not run while a PR has merge conflicts; this supersedes the earlier GITHUB_TOKEN hypothesis. Official docs: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows.
-- The full source/test candidate is being realigned onto current Main in one tree/commit/ref update while retaining the latest Main QA record. All pre-rebase Preview/CI evidence is historical; the rebased SHA needs fresh exact-head checks.
-- Predecessor `fc41a77` failures remain recorded accurately: CI #46946858135 lint failed (150 rule violations); Verify #46946858133 failed TypeScript and API Studio browser E2E was 12 passed / 30 failed. The corrective batch addresses readiness counts, auth-parser typing, CollectionNode test roots, Runner request factory and lint formatting. No assertions, timeouts or security gates were removed.
-- Release boundary: require exact current-head CI, Verify, both applicable Pages previews and independent Production smoke at https://apistudio.digdevbox.com. Do not merge on stale evidence or Preview alone. Production acceptance is UNKNOWN until the independent-host user journey passes.
-- Safety invariants: passive editing/readiness/history causes zero Relay calls; only explicit Send/Run materializes credentials; inherited auth is never persisted into child requests/history/reports; unsupported declared auth blocks parent fallback; browser localStorage is not encrypted at rest. Supported types remain No Auth, Bearer, Basic and API Key header/query only.
+### Active WIP — API Studio auth inheritance (#303 / PR #409)
+- PR: https://github.com/yqh-core/dev-tools/pull/409 · branch `feat/api-studio-auth-inheritance`; current candidate head must be read live.
+- Complete feature slice: Collection → nearest Folder → Request inheritance; explicit override/No Auth; visible source/Edit parent; Postman v2.1 import/export; backup v4 with v1–v3 restore; shared resolver across readiness/Send/Runner; fail-closed unsupported auth; credential redaction; reparent confirmation; guide and desktop/mobile E2E.
+- Exact tested predecessor `587ca3fd0fa970882fb44de90e7f895ca14c543f`: both Pages previews SUCCESS (CoderKit #143924335378, API Studio #143923891374). CI #47009664587 FAILED at Lint with exactly two errors at `collection.ts:154` (`antfu/if-newline`, `curly`) in multi-line Basic Auth redaction return. Corrective code adds braces only; no gate changed.
+- Verify #47009664560 completed FAILED. API Studio E2E: 41 passed / 1 failed; existing `site.e2e.spec.ts` edited the auth selector while a new request remained in inherited mode. Trace screenshot showed intended No Auth inheritance with disabled selector and explicit Override action. Corrective test now asserts inheritance and clicks Override before changing to Bearer; it keeps Relay count at zero until explicit Send.
+- Main E2E: 198 passed / 1 failed; its test used Playwright `toBeDisabled()` on the Naive UI wrapper `<div data-test-id=auth-mode>`, which does not expose the native disabled contract to that matcher. Corrective test verifies actual behavior instead: clicking the inherited selector exposes zero visible options, while the password input remains natively disabled. This preserves the user-facing requirement without changing product behavior.
+- Verify's aggregate job completed after both failures and failed closed, as required. No older SHA is treated as accepted; no tests, retries, privacy/security boundaries or workflow requirements are removed.
+- Require a fresh exact-head CI + Verify + both Pages previews, then independent-host Production journey on https://apistudio.digdevbox.com. No merge or Production acceptance yet.
+- Safety: passive navigation/edit/readiness/history = zero Relay; only explicit Send/Run builds the request; inherited credentials are never copied into child requests/history/reports; unsupported declared auth blocks parent fallback; localStorage is not encrypted at rest.
 
-### Scheduled task reconciliation — current records checked 2026-12-03
-- API Studio Product Execution task `6b07931a698c8191a5a948c912d627ba`: last_run = latest_result = `b3cf82b1-fd64-832d-a0ef-cc0588e98cc3`, completed; source/competitor audit only, no code implementation or QA.
-- Weekday Product UX QA task `6b07931b2678819186ee54e818945c69`: last_run = latest_result = `093bb19b-b5d8-8332-b2f7-e6c5401c8459`, completed; reviewed predecessor `fc41a77` and recorded failed exact-head validation. It was not a ten-site sweep. Older `60f06897-6cdc-832c-b16b-448ad7e1673f` remains the Dec 1 Unit Converter-only review.
-- Both schedules, timezones, prompts and enabled states remain unchanged.
+### Scheduled-task reconciliation
+- API Studio Product Execution `b3cf82b1-fd64-832d-a0ef-cc0588e98cc3`: completed source/competitor audit only. Weekday UX QA `093bb19b-b5d8-8332-b2f7-e6c5401c8459`: predecessor failure review only, not a ten-site sweep. Older `60f06897-6cdc-832c-b16b-448ad7e1673f` remains Dec 1 Unit Converter-only QA. Both task settings unchanged.
 
-### Portfolio continuation and acceptance order
-1. Finish API Studio #409 exact-head validation and independent Production acceptance; then work the next reproduced API Studio task gap. History, response inspector and OpenAPI refresh already delivered must not be duplicated.
-2. Close HTTP Status Checker redirect-trace Production acceptance (#393) by checking the shipped timeline, hop/loop/cap labels, EN/ZH flow and final-URL copy; do not reimplement PR #395 runtime.
-3. Refine Main homepage first fold and the five existing task groups (API, JSON, JWT, Conversion, Network). Preserve real JSON/JWT/Regex demos, API Studio flagship entry, quick API Debugger path and full `/tools` catalogue. No duplicate Popular grid or fabricated usage/video.
-4. Promote selected tools only after complete function/edge cases, professional task-focused copy, concise instructions, detailed scannable guide, error/recovery states, keyboard/touch and 320/360/390/1440 checks, then route-specific Production acceptance.
-5. Forge Notes: editorial accuracy, original content and editor usability. StreamPlay/IP Locator: selective changes only for reproduced task/network/mobile issues. DigImg: preserve Windows Runner owner security gate A–D; do not dispatch or mutate persistent runner/credentials.
-6. Keep nine core sites plus independent API Studio as ten distinct product experiences. Preserve Fangdai MAINTAIN-ONLY, ImageForge/Draw and DigTTSReader HOLD, Geek Typing FROZEN, and existing selective/owner-gated tiers. Share methodology, never impose one visual skin.
-
-### CI and release method
-- The observed PR blocker was branch drift and dirty mergeability, not proven runner queue saturation. Main-side changes since `0b348f8` were documentation-only; earlier measured queue wait was 0 seconds in the comparison.
-- One cohesive code/test/copy/method batch; one Git tree and commit; align with current Main before validating the PR; then one exact-head CI/Verify/Preview set. Inspect terminal status once. If a job fails, inspect the first causal failure once and batch the correction. Never poll nonexistent jobs or reuse old-SHA checks.
-- Preserve independent Main/API Studio validation lanes, fail-closed aggregation, docs-only classification, privacy/accessibility/security gates and exact Production ancestry checks. Do not increase concurrency or browser workers without equivalent measured evidence.
-- #400 event-driven Pages remains owner-gated until a real Pages Project update payload and authorized account configuration prove exact immutable Production deployment/SHA matching. Retain the safe bounded poller. No Cloudflare, Relay, billing, DNS, secret or Windows Runner owner configuration changed.
-- Low-sample GSC/GA4/AdSense remains monitor-only; technical crawl is a regression gate, not a recurring traffic-analysis project.
+### Portfolio execution order
+1. Finish API Studio #409 and independent Production acceptance.
+2. Verify HTTP Status Checker redirect trace #393 on Production; do not rebuild PR #395.
+3. Refine Main homepage first-fold and five task groups; then promote only complete, useful tools with precise instructions/tutorials and Production acceptance.
+4. Forge Notes editorial accuracy/editor UX; selective StreamPlay/IP Locator; DigImg only after Windows Runner owner security audit A–D.
+5. Preserve nine core sites + independent API Studio as ten distinct brands. Keep Fangdai MAINTAIN-ONLY, ImageForge/Draw and DigTTSReader HOLD, Geek Typing FROZEN; do not impose a shared visual skin.
 ---
 
 ---

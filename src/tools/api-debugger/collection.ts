@@ -151,11 +151,13 @@ function redactAuthForPostman(auth: RequestAuthConfig): RequestAuthConfig {
   if (auth.type === 'bearer') {
     return { type: 'bearer', token: ref(auth.token) ? auth.token : '' };
   }
-  if (auth.type === 'basic') return {
-    type: 'basic',
-    username: ref(auth.username) ? auth.username : '',
-    password: ref(auth.password) ? auth.password : '',
-  };
+  if (auth.type === 'basic') {
+    return {
+      type: 'basic',
+      username: ref(auth.username) ? auth.username : '',
+      password: ref(auth.password) ? auth.password : '',
+    };
+  }
   return { type: auth.type, key: auth.key, value: ref(auth.value) ? auth.value : '' };
 }
 

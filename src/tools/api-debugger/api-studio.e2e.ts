@@ -1466,7 +1466,9 @@ test('inherits Collection and Folder auth, supports request overrides, and only 
   await page.locator('[data-test-id="tree-row"]', { hasText: 'Get account' }).click();
   await expect(page.getByTestId('auth-inheritance-source')).toContainText('Inherited from Folder “Private API” · Basic Auth');
   await expect(page.getByTestId('auth-destination')).toContainText('Authorization: Basic');
-  await expect(page.getByTestId('auth-mode')).toBeDisabled();
+  const authMode = page.getByTestId('auth-mode');
+  await authMode.click();
+  await expect(page.locator('.n-base-select-option:visible')).toHaveCount(0);
   await expect(page.getByTestId('auth-basic-password')).toBeDisabled();
   expect(relayCalls).toBe(0);
 

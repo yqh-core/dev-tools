@@ -160,3 +160,12 @@ Live refs checked after predecessor `7f8d92d` unexpectedly returned `mergeable=f
 - Main exact SHA c731751 passed CI #46969881125 and Verify #46969881234; API Studio Production smoke #46970033950, post-deploy SEO smoke #46970034001 and production crawl/quality #46970034014 passed.
 - Resolution: preserve the full API Studio candidate source/test tree, reconcile the four Main-side documentation changes (including the UX QA record) and create one new candidate commit whose parent is current Main, then compare for 0 commits behind and confirm GitHub reports clean mergeability. This is one atomic branch realignment, not a product redesign or quality-gate change.
 - All `7f8d92d` Preview evidence is historical after realignment. The new head must receive fresh CI/Verify and both Pages previews before Production acceptance.
+
+## 10. 2026-12-03 full Verify outcome — both E2E defects are test-contract mismatches
+
+The exact run `47009664560` reached terminal `failure` after its aggregate job; the underlying evidence is:
+- API Studio Validation: 41 passed / 1 failed in 2.3m. The failed scenario in `src/api-studio-product/site.e2e.spec.ts` edited the auth type selector before changing a newly created request from `inherit` to `override`. The failure trace/screenshot showed `No Auth · no parent profile is configured`, the correctly disabled selector and the `Override for this request` action. Fix the test to click the explicit Override action and verify no Relay calls before the selector can be opened.
+- Main Validation: 198 passed / 1 failed in 4.8m. The failed scenario in `src/tools/api-debugger/api-studio.e2e.ts` used Playwright `toBeDisabled()` on the Naive UI wrapper `<div data-test-id="auth-mode">`. Playwright reports the wrapper enabled; it is not a native button/input. Correct the test to assert actual behavior by clicking and verifying no visible `.n-base-select-option`, while retaining the native disabled assertion for the Basic password input.
+- Verify aggregate `build` job #143927998626 completed failure because both required validation lanes failed. All tests did run; no workflow/runner initialization fault or queue delay is indicated.
+
+Consolidated source/test correction: braces around the Basic Auth redaction/export return (Lint), update the API Studio product E2E to explicitly override before auth profile editing, and replace the Naive UI wrapper matcher in Main E2E with a disabled-menu behavior assertion. No product security behavior, default inheritance, assertions, timeouts or workflow gates are weakened.

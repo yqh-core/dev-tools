@@ -602,7 +602,12 @@ test('Authorization editor keeps credentials local until Send and preserves manu
   await page.getByTestId('header-value').last().press('Tab');
 
   const authMode = page.getByTestId('auth-mode');
+  await expect(page.getByTestId('auth-inheritance-source')).toContainText('No Auth');
+  await expect(page.getByTestId('auth-override')).toHaveText('Override for this request');
+  await page.getByTestId('auth-override').click();
+  expect(relayCalls).toBe(0);
   await authMode.click();
+  await page.locator('.n-base-select-option').filter({ hasText: 'Bearer Token' }).click();
   await page.locator('.n-base-select-option').filter({ hasText: 'Bearer Token' }).click();
   const bearerInput = page.getByTestId('auth-bearer-token');
   await expect(bearerInput).toHaveAttribute('type', 'password');
