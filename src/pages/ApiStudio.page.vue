@@ -9,7 +9,7 @@
 //    传输走同源 /api/apiproxy，pm.* 脚本走隔离 Worker（与工具页同一套沙箱，不重复造轮子）。
 //
 // 渲染用「扁平缩进列表」而非递归组件：可控、可键盘访问、缩进即层级，拖拽/脚本面板在后续步骤接入。
-import { nextTick } from 'vue';
+import { nextTick, onBeforeUnmount } from 'vue';
 import type { DropdownOption } from 'naive-ui';
 import type { ChainSource, CollectionNode, RequestNode, TreeNode } from '@/tools/api-debugger/collection-tree';
 import {
@@ -113,6 +113,7 @@ import type {
 type Assertion = assertionEngine.Assertion;
 type AssertionReport = assertionEngine.AssertionReport;
 type AssertionType = assertionEngine.AssertionType;
+type SingleAssertionSnapshot = assertionEngine.AssertableResponse & { requestId: string };
 type EnvStore = environmentEngine.EnvStore;
 type VarScope = environmentEngine.VarScope;
 
@@ -1127,6 +1128,7 @@ function applyBackupRestore() {
       : 'Restore and automatic rollback both encountered a browser-storage error. Do not refresh this tab until you have exported or copied any unsaved workspace data.';
     return;
   }
+  clearSingleResponse();
   tree.value = next.collection;
   envStore.value = next.environments;
   selectedEnv.value = next.environments.active;
@@ -1217,6 +1219,8 @@ function moveNode(id: string, targetFolderId: string | null) {
   if (!updateTreeAuthSourceAfterMove(before, r.tree, id)) {
     return;
   }
+  // Reparenting can change the effective inherited auth profile for the selected request.
+  clearSingleResponse();
   if (targetFolderId) {
     collapsed.value = new Set([...collapsed.value].filter(x => x !== targetFolderId));
   }
@@ -1372,6 +1376,27 @@ const selectedParentAuthSourceLabel = computed(() => {
 
 const singleResponse = ref<RunnerResponse | null>(null);
 const singleAssertionReport = ref<AssertionReport | null>(null);
+// Raw response fields exist only in component memory for local, no-network assertion re-evaluation.
+const singleAssertionSnapshot = ref<SingleAssertionSnapshot | null>(null);
+const singleAssertionFilter = ref<'all' | 'passed' | 'failed'>('all');
+const singleAssertionResultCounts = computed(() => {
+  const results = singleAssertionReport.value?.results ?? [];
+  return {
+    all: results.length,
+    passed: results.filter(result => result.passed).length,
+    failed: results.filter(result => !result.passed).length,
+  };
+});
+const filteredSingleAssertionResults = computed(() => {
+  const results = singleAssertionReport.value?.results ?? [];
+  if (singleAssertionFilter.value === 'passed') {
+    return results.filter(result => result.passed);
+  }
+  if (singleAssertionFilter.value === 'failed') {
+    return results.filter(result => !result.passed);
+  }
+  return results;
+});
 const singleError = ref('');
 
 function saveParentAuth(auth: RequestAuthConfig = edAuth.value) {
@@ -1387,6 +1412,7 @@ function saveParentAuth(auth: RequestAuthConfig = edAuth.value) {
   applyTree(result.tree);
   authCollisionChoice.value = null;
   singleResponse.value = null;
+  singleAssertionSnapshot.value = null;
   singleAssertionReport.value = null;
   singleError.value = '';
 }
@@ -1403,6 +1429,7 @@ function clearParentAuth() {
   }
   applyTree(result.tree);
   loadAuthDraft(inheritedAuthForFolder(findInTree(result.tree, node.id) as CollectionNode));
+  clearSingleResponse();
   banner.value = 'This folder now inherits authentication from its parent.';
 }
 
@@ -1436,6 +1463,7 @@ function useInheritedRequestAuth() {
   loadAuthDraft(resolveEffectiveAuth(result.tree, selected.id).auth);
   authCollisionChoice.value = null;
   singleResponse.value = null;
+  singleAssertionSnapshot.value = null;
   singleAssertionReport.value = null;
   singleError.value = '';
 }
@@ -1553,6 +1581,7 @@ watch([singleResponse, selectedId], () => {
   singleResponseBodyQuery.value = '';
   singleResponseHeaderQuery.value = '';
   singleResponseSection.value = 'body';
+  singleAssertionFilter.value = 'all';
 });
 
 type SingleRelayFailureContext =
@@ -1580,6 +1609,19 @@ const singleErrorOriginLabel = computed(() => {
   return `API relay · HTTP ${failure.status}${statusText ? ` ${statusText}` : ''}`;
 });
 const singleCanRetry = ref(false);
+
+function clearSingleResponse(): void {
+  singleAssertionSnapshot.value = null;
+  singleAssertionReport.value = null;
+  singleResponse.value = null;
+  singleCanRetry.value = false;
+  singleAssertionFilter.value = 'all';
+}
+
+onBeforeUnmount(() => {
+  singleAssertionSnapshot.value = null;
+});
+
 const edPre = ref('');
 const edTest = ref('');
 // 仅在切换选中节点（id 变化）时回填，避免每次提交后 clobber 用户正在编辑的内容。
@@ -1601,6 +1643,7 @@ watch(() => selectedNode.value?.id, () => {
   authReveal.value = false;
   authCollisionChoice.value = null;
   singleResponse.value = null;
+  singleAssertionSnapshot.value = null;
   singleAssertionReport.value = null;
   singleError.value = '';
   singleErrorContext.value = null;
@@ -1632,6 +1675,7 @@ function commitRequest() {
   }
   // A changed request must not leave an older response looking like the result of the new input.
   singleResponse.value = null;
+  singleAssertionSnapshot.value = null;
   singleError.value = '';
   singleErrorContext.value = null;
   singleCanRetry.value = false;
@@ -1665,6 +1709,7 @@ function commitAuth() {
   authCollisionChoice.value = null;
   authReveal.value = false;
   singleResponse.value = null;
+  singleAssertionSnapshot.value = null;
   singleAssertionReport.value = null;
   singleError.value = '';
   singleErrorContext.value = null;
@@ -1816,6 +1861,7 @@ function useRedirectTarget() {
   edUrl.value = target;
   onUrlChange();
   singleResponse.value = null;
+  singleAssertionSnapshot.value = null;
   singleError.value = '';
   singleErrorContext.value = null;
 }
@@ -2095,6 +2141,8 @@ function scopeLabel(scope: VarScope | null): string {
 }
 
 function persistEnvStore(next: EnvStore, preferredEnvironment = selectedEnv.value) {
+  // Credentials may affect response redaction; discard the raw snapshot before any environment mutation.
+  singleAssertionSnapshot.value = null;
   // Studio edits a temporary active environment; keep the legacy API Debugger default unchanged.
   const legacyActive = envStore.value.active;
   const active = Object.prototype.hasOwnProperty.call(next.envs, legacyActive) ? legacyActive : next.active;
@@ -2119,6 +2167,7 @@ function onEnvChange(v: unknown) {
   if (!Object.prototype.hasOwnProperty.call(envStore.value.envs, name)) {
     return;
   }
+  singleAssertionSnapshot.value = null;
   selectedEnv.value = name;
   renameEnvDraft.value = name;
   persistSelectedEnvironment(name);
@@ -2340,6 +2389,7 @@ async function sendSelectedRequest() {
   const resolution = resolveEffectiveAuth(tree.value, selected.id);
   if (resolution.blocked) {
     singleResponse.value = null;
+    singleAssertionSnapshot.value = null;
     singleError.value = resolution.blocked;
     singleCanRetry.value = false;
     return;
@@ -2368,6 +2418,7 @@ async function sendSelectedRequest() {
   });
   if (saved.error) {
     singleResponse.value = null;
+    singleAssertionSnapshot.value = null;
     singleErrorContext.value = null;
     singleError.value = saved.error;
     singleCanRetry.value = false;
@@ -2380,6 +2431,7 @@ async function sendSelectedRequest() {
   const { payload, missing } = built;
   if (built.error || built.collision) {
     singleResponse.value = null;
+    singleAssertionSnapshot.value = null;
     singleErrorContext.value = null;
     singleError.value = built.error ?? `Authentication ${built.collision?.target} "${built.collision?.name}" conflicts with a manually configured field. Choose how to resolve it above.`;
     singleCanRetry.value = false;
@@ -2387,6 +2439,7 @@ async function sendSelectedRequest() {
   }
   if (missing.length) {
     singleResponse.value = null;
+    singleAssertionSnapshot.value = null;
     singleErrorContext.value = null;
     singleError.value = `Missing variables: ${missing.join(', ')}. Define them in the selected environment.`;
     singleCanRetry.value = false;
@@ -2394,6 +2447,9 @@ async function sendSelectedRequest() {
   }
 
   singleCanRetry.value = false;
+  singleAssertionSnapshot.value = null;
+  singleAssertionReport.value = null;
+  singleAssertionFilter.value = 'all';
   sendingSingle.value = true;
   singleError.value = '';
   singleErrorContext.value = null;
@@ -2404,6 +2460,14 @@ async function sendSelectedRequest() {
     // Evaluate against the real response, then redact only the values shown to the user.
     const assertionBody = response.body;
     const assertionHeaders = response.headers;
+    singleAssertionSnapshot.value = {
+      requestId: selected.id,
+      status: response.status,
+      headers: { ...assertionHeaders },
+      body: assertionBody,
+      elapsedMs: response.elapsedMs,
+    };
+    singleAssertionFilter.value = 'all';
     response.url = redactAuthQueryUrl(response.url, request.auth, env.value);
     response.body = redactAuthSensitiveText(assertionBody, request.auth, env.value);
     response.statusText = redactAuthSensitiveText(response.statusText, request.auth, env.value);
@@ -2431,6 +2495,7 @@ async function sendSelectedRequest() {
       ...assertionReport,
       results: assertionReport.results.map(item => ({
         ...item,
+        label: redactAuthSensitiveText(item.label, request.auth, env.value),
         actual: redactAuthSensitiveText(item.actual, request.auth, env.value),
         message: redactAuthSensitiveText(item.message, request.auth, env.value),
       })),
@@ -2438,6 +2503,7 @@ async function sendSelectedRequest() {
     banner.value = `Received HTTP ${response.status} in ${response.elapsedMs} ms.`;
   }
   catch (e) {
+    singleAssertionSnapshot.value = null;
     recordRequestHistory(requestForStorage, null, Date.now() - sendStartedAt);
     const relayFailure = e instanceof Error ? (e as SingleRelayError).relayFailure : undefined;
     singleErrorContext.value = relayFailure
@@ -2453,6 +2519,43 @@ async function sendSelectedRequest() {
   finally {
     sendingSingle.value = false;
   }
+}
+
+function reevaluateSingleAssertions(): void {
+  const snapshot = singleAssertionSnapshot.value;
+  const selected = selectedRequest.value;
+  if (!snapshot || !selected || selected.id !== snapshot.requestId || !singleResponse.value) {
+    clearSingleResponse();
+    banner.value = 'The previous response is no longer available. Send the request again before re-evaluating assertions.';
+    return;
+  }
+
+  const resolution = resolveEffectiveAuth(tree.value, selected.id);
+  if (resolution.blocked) {
+    clearSingleResponse();
+    singleError.value = resolution.blocked;
+    banner.value = 'Authentication must be resolved before these assertions can be re-evaluated.';
+    return;
+  }
+
+  const report = assertionEngine.runAssertions(edAssertions.value, {
+    status: snapshot.status,
+    headers: { ...snapshot.headers },
+    body: snapshot.body,
+    elapsedMs: snapshot.elapsedMs,
+  });
+  singleAssertionReport.value = {
+    ...report,
+    results: report.results.map(item => ({
+      ...item,
+      label: redactAuthSensitiveText(item.label, resolution.auth, env.value),
+      actual: redactAuthSensitiveText(item.actual, resolution.auth, env.value),
+      message: redactAuthSensitiveText(item.message, resolution.auth, env.value),
+    })),
+  };
+  singleAssertionFilter.value = 'all';
+  singleResponseSection.value = 'tests';
+  banner.value = 'Assertions re-evaluated against the last response. No request was sent.';
 }
 
 function redactRunText(value: string): string {
@@ -3651,7 +3754,7 @@ function onMenuSelect(key: string, node: TreeNode) {
                 >
                   Retry request
                 </button>
-                <button class="api-mini-action" type="button" data-test-id="clear-response" @click="singleResponse = null; singleCanRetry = false">Clear</button>
+                <button class="api-mini-action" type="button" data-test-id="clear-response" @click="clearSingleResponse">Clear</button>
               </div>
             </div>
             <p v-if="singleResponse.note" class="api-response-note">{{ singleResponse.note }}</p>
@@ -3785,13 +3888,25 @@ function onMenuSelect(key: string, node: TreeNode) {
             </section>
 
             <section v-show="singleResponseSection === 'tests'" id="api-studio-response-panel-tests" class="api-response-section-panel" role="tabpanel" aria-labelledby="api-studio-response-tab-tests" tabindex="0" data-test-id="response-tests-panel" aria-label="Response tests">
+              <div v-if="singleAssertionSnapshot" class="api-assertion-recheck" data-test-id="assertion-recheck">
+                <p>Uses the last response only. No request or response-test script is run again; response-time checks keep the original elapsed time.</p>
+                <button class="api-mini-action api-assertion-recheck-button" type="button" data-test-id="reevaluate-assertions" @click="reevaluateSingleAssertions">Re-evaluate assertions</button>
+              </div>
               <section v-if="singleAssertionReport" class="api-assertion-results" data-test-id="single-assertion-report" aria-label="Test results">
                 <div class="api-assertion-results-head">
                   <strong>{{ singleAssertionReport.total === 0 ? 'Request sent · no enabled assertions' : `${singleAssertionReport.passed}/${singleAssertionReport.total} assertions passed` }}</strong>
                   <span v-if="singleAssertionReport.failed" class="api-assertion-failed-count">{{ singleAssertionReport.failed }} failed</span>
                 </div>
-                <ul v-if="singleAssertionReport.total" class="api-assertion-result-list">
-                  <li v-for="result in singleAssertionReport.results" :key="result.id" :data-passed="result.passed" data-test-id="assertion-result">
+                <div v-if="singleAssertionReport.total" class="api-assertion-filter-row" role="group" aria-label="Filter assertion results" data-test-id="assertion-result-filters">
+                  <button class="api-assertion-filter" type="button" data-test-id="assertion-filter-all" :aria-pressed="singleAssertionFilter === 'all'" @click="singleAssertionFilter = 'all'">All <span>{{ singleAssertionResultCounts.all }}</span></button>
+                  <button class="api-assertion-filter" type="button" data-test-id="assertion-filter-passed" :aria-pressed="singleAssertionFilter === 'passed'" @click="singleAssertionFilter = 'passed'">Passed <span>{{ singleAssertionResultCounts.passed }}</span></button>
+                  <button class="api-assertion-filter" type="button" data-test-id="assertion-filter-failed" :aria-pressed="singleAssertionFilter === 'failed'" @click="singleAssertionFilter = 'failed'">Failed <span>{{ singleAssertionResultCounts.failed }}</span></button>
+                </div>
+                <p v-if="singleAssertionReport.total && !filteredSingleAssertionResults.length" class="api-response-empty" data-test-id="assertion-filter-empty">
+                  No {{ singleAssertionFilter }} assertions.
+                </p>
+                <ul v-else-if="filteredSingleAssertionResults.length" class="api-assertion-result-list">
+                  <li v-for="result in filteredSingleAssertionResults" :key="result.id" :data-passed="result.passed" data-test-id="assertion-result">
                     <span class="api-assertion-result-state">{{ result.passed ? 'PASS' : 'FAIL' }}</span>
                     <div class="api-assertion-result-copy">
                       <strong>{{ result.label }}</strong>
@@ -6036,6 +6151,64 @@ function onMenuSelect(key: string, node: TreeNode) {
 .api-assertion-failed-count {
   color: var(--api-danger, #c44);
   font-size: var(--api-fs-xs);
+}
+.api-assertion-recheck {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 10px 0;
+  padding: 9px 10px;
+  border: 1px solid var(--api-border);
+  border-radius: var(--api-radius-sm);
+  background: var(--api-surface-2);
+}
+.api-assertion-recheck p {
+  flex: 1 1 240px;
+  margin: 0;
+  color: var(--api-text-soft);
+  font-size: var(--api-fs-xs);
+  line-height: 1.55;
+}
+.api-assertion-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 9px;
+}
+.api-assertion-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 7px 12px;
+  border: 1px solid var(--api-border);
+  border-radius: 999px;
+  background: var(--api-surface-2);
+  color: var(--api-text-soft);
+  font: inherit;
+  font-size: var(--api-fs-xs);
+  cursor: pointer;
+}
+.api-assertion-recheck-button {
+  min-height: 44px;
+  padding-inline: 14px;
+}
+.api-assertion-filter:focus-visible,
+.api-assertion-recheck-button:focus-visible {
+  outline: 2px solid var(--api-primary, currentColor);
+  outline-offset: 2px;
+}
+.api-assertion-filter[aria-pressed="true"] {
+  border-color: var(--api-accent, var(--api-border));
+  background: var(--api-surface-3);
+  color: var(--api-text);
+  font-weight: 650;
+}
+.api-assertion-filter span {
+  color: var(--api-text);
+  font-variant-numeric: tabular-nums;
 }
 .api-assertion-result-list {
   display: grid;
