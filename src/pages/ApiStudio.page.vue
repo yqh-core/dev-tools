@@ -88,9 +88,9 @@ import { runScriptIsolated } from '@/tools/api-debugger/script-sandbox';
 import * as environmentEngine from '@/tools/api-debugger/environments';
 import {
   exportPostmanEnvironment,
+  postmanEnvironmentConflicts as getPostmanEnvironmentConflicts,
   importPostmanEnvironment,
   parsePostmanEnvironment,
-  postmanEnvironmentConflicts as getPostmanEnvironmentConflicts,
 } from '@/tools/api-debugger/postman-environment';
 import type { PostmanEnvironmentDocument, PostmanEnvironmentImportMode } from '@/tools/api-debugger/postman-environment';
 import { exportCollectionTree, importCollectionTree } from '@/tools/api-debugger/collection';
@@ -1983,7 +1983,7 @@ function postmanEnvironmentConflictsForTarget(): string[] {
     return [];
   }
   return getPostmanEnvironmentConflicts(
-    selectedEnvStore.value,
+    { ...envStore.value, active: postmanEnvironmentTargetName.value },
     postmanEnvironmentTargetName.value,
     postmanEnvironmentDocument.value,
   );

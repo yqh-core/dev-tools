@@ -196,7 +196,6 @@ describe('API-005 migration preserves layers (backward-compat)', () => {
   });
 });
 
-
 describe('Postman-compatible environment metadata', () => {
   it('migrates old string-only stores as enabled default variables without changing their values', () => {
     const migrated = migrateEnv({
@@ -279,5 +278,4 @@ describe('Postman-compatible environment metadata', () => {
     expect(isVariableSecret(store, 'environment', 'token', 'Production')).toBe(true);
     expect(isVariableSecret(store, 'global', 'token')).toBe(true);
   });
-
 });

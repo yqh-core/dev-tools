@@ -363,7 +363,6 @@ describe('API Studio portable backup', () => {
         },
       },
     };
-
     const archive = parseApiStudioBackup(serializeApiStudioBackup(
       createApiStudioBackup(tree(), incomingEnvironments, { includeSecrets: true }),
     ));

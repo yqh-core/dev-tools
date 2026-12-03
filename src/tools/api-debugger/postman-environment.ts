@@ -1,4 +1,6 @@
 import {
+  type EnvStore,
+  type PostmanVariableType,
   addEnv,
   getVariableMetadata,
   isVariableSecret,
@@ -6,8 +8,6 @@ import {
   scopeVars,
   setScopeVar,
   setVariableMetadata,
-  type EnvStore,
-  type PostmanVariableType,
 } from './environments';
 
 export const POSTMAN_ENVIRONMENT_MAX_BYTES = 2 * 1024 * 1024;

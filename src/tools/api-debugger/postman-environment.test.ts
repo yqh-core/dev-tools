@@ -136,5 +136,4 @@ describe('Postman Environment v2 JSON interoperability', () => {
     expect(parsed.warnings).toContain('Additional metadata "vendorHint" for "token" is not stored by API Studio.');
     expect(parsed.warnings.join(' ')).not.toContain('never-echo-this-value');
   });
-
 });
