@@ -1,4 +1,29 @@
-## 2026-12-03: unit-test fixture corrections for auth inheritance
+## 2026-12-03 method update — batch delivery, exact-tree check reuse and path-scoped validation
+
+**Current release example:** Main PR #413 → merged SHA `d9cd888112f4bf551db7ca42918b5d4bbdc7eda1`. CI/Verify passed on tested candidate `cfca581`; merge commit tree was byte-identical, so Main CI/Verify reused only those exact successful checks. Production Smoke #47102430047 and SEO Crawl #47102430152 then passed; production visual checks recorded 8/8 homepage tests and 5/5 HTTP Status Checker journeys. This establishes the following repeatable method:
+
+1. **One coherent WIP:** implement a complete user journey, not a stream of tiny PRs. Group runtime, UI, accurate copy/help, privacy boundaries, regression tests and docs.
+2. **Root-cause first:** read the first failed step and earliest browser/console exception. Do not treat downstream page-closed/timeouts as independent failures. Correct fixtures/types/source; never disable the assertion or inflate timeouts as a substitute.
+3. **Freeze one tree:** commit the complete candidate, record exact SHA/tree and changed files. Avoid repeated Contents API commits to the same branch during validation.
+4. **Validate affected products only:** exact enumerated path classifiers may skip unrelated product lanes. Unknown/renamed/shared/runtime/dependency changes fail closed. Keep a regression test for the classifier itself.
+5. **Reuse after merge only with proof:** compare the merge commit tree SHA to the tested PR head tree. Reuse Main CI/Verify only when tree IDs are identical and exact-head checks are terminal-success. Otherwise run full validation on the merge SHA.
+6. **Deployment and Production are separate evidence:** Cloudflare Preview does not equal Actions; Actions do not equal Production. Verify exact preview SHA, merge SHA deployment, affected product Production smoke and responsive user flow.
+7. **Do not poll busywork:** inspect once for workflow/check run IDs, then fetch job details/logs at meaningful milestones. A queued run is queue time; a zero-step failure is runner initialization; a source-step failure is code/test. Do not call all three "CI congestion."
+8. **Keep capacity bounded:** cancel superseded PR heads, use existing workflow ownership, one Chromium worker where memory constrained, one Main Production deployment verification. Do not raise worker/parallelism counts without measured queue evidence.
+9. **Avoid redundant Cloudflare project builds separately:** GitHub path classification does not configure Pages Build Watch Paths. Issue #400 tracks the independent Cloudflare setting; account changes need owner authorization and two-direction tests. Keep the proven exact-deployment poller until real provider webhook correlation/deduplication is proven.
+
+### Production facts after PR #413
+- Production Smoke #47102430047 SUCCESS: Crawler-facing pages, Unit Converter SI/IEC and Crontab Generator five-field contract.
+- Production visual E2E: homepage at 320/360/390/1440, 8/8; HTTP Status Checker mocked journeys 5/5; Unit Converter EN/ZH interactions.
+- SEO crawl #47102430152 SUCCESS: 260/260 HTTP 200, 0 404, 0 redirect hops, 0 crawler transport errors.
+- API Studio product smoke was skipped because the exact diff was Main-only. Do not describe this as an AP Studio smoke pass.
+
+### Current API Studio next contract
+#409 auth inheritance and #412 local assertion re-evaluation are merged; #403/#405 History already shipped. Next candidate is Postman Environment JSON import/export, not another auth rewrite or protocol expansion. See `docs/api-studio/POSTMAN_ENVIRONMENT_INTEROP_PLAN_2026-12-03.md` and issue #303. Do not import Collection `variable[]` until collection-specific scope semantics exist; localStorage is plaintext at rest.
+
+---
+
+## ARCHIVED EXECUTION LOG — API Studio auth inheritance fixture corrections (2026-12-03)
 
 Candidate `25de1f2` CI reported 1,632/1,635 passing; all three failed in `collection-tree.test.ts`:
 1. Postman import fixture uses `_postman_id: 'inherited-request'` but the test called the resolver with `'inherited'`. Correct the test to use the persisted stable id for original, full round-trip and safe round-trip assertions.

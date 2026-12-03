@@ -1,4 +1,33 @@
-## 2026-12-03 API Studio auth inheritance candidate — validation still pending
+## 2026-12-03 product UX method update — accepted delivery and next workflow
+
+This method applies to ten distinct DigDevBox product/site experiences. The visual identity stays product-specific; only the quality method is shared.
+
+### Current accepted example: Dev Tools homepage
+PR #413 is merged to Main `d9cd888`. Its measured mobile first fold had been occupied by a tall demo workbench; the released solution uses progressive disclosure at 320–600px while preserving a full desktop demo and all JSON/JWT/Regex interactions. Exact-head browser tests protected 320/360/390/1440, 44px touch target, keyboard expansion and CTA hit reachability. Production visual acceptance passed 8/8. This is a UX improvement based on measured task friction, not a decorative redesign.
+
+### Product-quality sequence
+For each individual product:
+1. Identify a real first-time user job and first destination; don't begin by changing colors.
+2. Capture the actual production page at compact mobile and desktop. Measure visible hierarchy, primary action reachability, content density and navigation.
+3. Benchmark at least two mature products in the same workflow. Record the useful interaction principle and what must not be copied; never imply we have features we don't ship.
+4. Improve one coherent vertical slice: the task works; field terminology is accurate; purpose/input/output/limits are discoverable; show one short example; explain failure/recovery; protect keyboard/touch and locale behavior.
+5. Keep homepage first impression and tool workflow aligned with the product's own art direction. Never unify all ten sites into one template.
+6. Write the minimum guidance needed at point of use; provide a separate deep guide only when the workflow has meaningful edge cases. Error text must say what happened, its consequence and next action.
+7. Test the user's entire path, not just component snapshots. At minimum cover 390×844 and 1440×900; add 320/360 where first-fold/fit matters. Include keyboard and all supported locales.
+8. Gate privacy, data retention, network side effects and exact compatibility statements. Never say local storage is encrypted or describe a safe mask as a vault.
+
+### API Studio copy and portability update
+- #409 auth inheritance and #412 assertion result filters/local reevaluation are already merged. #403/#405 run history and #385 response inspector must not be duplicated.
+- Next workflow: Postman Environment JSON import/export; readable preview; explicit create/merge/replace; explicit duplicates; exact type/enabled/secret handling; default-redacted export; zero Relay calls. See `POSTMAN_ENVIRONMENT_INTEROP_PLAN_2026-12-03.md`.
+- Keep Collection variables on HOLD until per-Collection scope semantics are reconciled. Current one shared Collection variable scope is not equivalent to Postman's per-collection variables.
+- Distinguish safe redaction from encryption. Browser localStorage is plaintext at rest.
+
+### Forge Notes recovered
+Old PR #36/#37 were stale and Actions did not execute. Their changes now live in combined current-Main PR #40: bilingual editorial publication date/read-time, specific EN/ZH value proposition, plus CI regression. Exact PR #40 Preview passed; exact Actions run #47103773820 has executed content, metadata, build, sitemap and URL gates successfully; later link/breadcrumb/architecture gates were still running at last snapshot. No merge until the whole exact run is green and both locale pages have been reviewed.
+
+---
+
+## ARCHIVED UX DECISION — API Studio auth inheritance candidate (2026-12-03; subsequently shipped)
 
 PR #409 now contains the Collection → nearest Folder → Request auth inheritance vertical slice, visible source/Edit parent interaction, request override and explicit No Auth, Postman v2.1 interop, backup v4 with v1-v3 restore, unified explicit Send/Runner resolution, blocked unsupported auth, and credential redaction. The feature is a candidate, not released. The exact predecessor failed lint/typecheck and its browser suite had 12 passes / 30 failures; START_HERE.md and the dated remediation session record the actual causes. Keep the same user-task and privacy acceptance; do not treat a code-complete UI as an accepted user workflow.
 

@@ -80,3 +80,16 @@ Exact head be51944957809ecf65be519d43ac4a8f381d84b4: CI SUCCESS, both Cloudflare
 The visual baseline itself passed the strict viewport bottom assertion and emitted screenshots. This is inconsistent with the task test's Locator.boundingBox measurement. Do not make further CSS changes on this evidence alone.
 
 The next candidate changes only the E2E measurement: await document.fonts.ready, use the browser DOM getBoundingClientRect() viewport geometry, assert initial scrollY=0 and actual innerHeight, and attach the metrics JSON. Apply the same coordinate model to 320/360 and the expanded CTA. The viewport threshold and 44px hit-target assertions remain strict. The implementation CSS remains as-is pending this diagnostic run.
+
+
+## 2026-12-03 post-merge release outcome
+
+Main PR #413 was merged as `d9cd888112f4bf551db7ca42918b5d4bbdc7eda1`. Tested candidate `cfca5812aa8ebc232c64b3d85bbe8a61f9b61db4` passed CI #47090546613 and Verify #47090546563; CoderKit Preview succeeded. Because the merge tree exactly matched the accepted candidate tree, Main push CI #47102351719 and Verify #47102351798 safely reused exact-head checks.
+
+Production validation is complete:
+- Post-deploy Production Smoke #47102430047: SUCCESS.
+- Production homepage visual job: SUCCESS; homepage responsive baseline 8/8 and HTTP Status Checker mocked journeys 5/5; Unit Converter EN/ZH interactions at 320–1440px; homepage captures 320/360/390/1440.
+- SEO production crawl #47102430152: SUCCESS — 260/260 HTTP 200, zero 404, zero redirect hops, zero crawler transport errors.
+- API Studio production smoke was skipped because the exact diff did not touch API Studio. No API Studio behavior changed.
+
+Next homepage work is a separate five-destination audit (API, JSON, JWT, Conversion, Network), not another hero redesign. API Studio's next product gap is Postman Environment file portability after issue #303's source audit.
