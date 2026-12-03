@@ -126,7 +126,8 @@ describe('API Studio portable backup', () => {
   });
 
   it('rejects v4 requests that store child credentials while inheriting', () => {
-    const archive = createApiStudioBackup(treeWithAuth(), envs(), { includeSecrets: true });
+    const current = createApiStudioBackup(treeWithAuth(), envs(), { includeSecrets: true });
+    const archive = { ...current, version: 4 as const };
     const folder = archive.collection.items[0];
     if (!('items' in folder)) {
       throw new Error('folder missing');
@@ -137,7 +138,7 @@ describe('API Studio portable backup', () => {
     expect(() => parseApiStudioBackup(JSON.stringify(archive))).toThrow(/cannot store a request auth profile/);
   });
 
-  it('v4 safely retains collection/folder auth profiles while removing literal credentials', () => {
+  it('v5 safely retains collection/folder auth profiles while removing literal credentials', () => {
     const source = treeWithAuth();
     source.auth = { type: 'bearer', token: 'root-auth-secret' };
     const folder = source.items[0];
@@ -147,7 +148,7 @@ describe('API Studio portable backup', () => {
     folder.auth = { type: 'basic', username: 'folder-user', password: 'folder-auth-secret' };
 
     const safe = createApiStudioBackup(source, envs());
-    expect(safe.version).toBe(4);
+    expect(safe.version).toBe(5);
     expect(safe.collection.auth).toEqual({ type: 'bearer', token: '' });
     const safeFolder = safe.collection.items[0];
     if (!('items' in safeFolder)) {
@@ -205,13 +206,18 @@ describe('API Studio portable backup', () => {
       }],
     };
     const source = { ...tree(), openApiSync: metadata };
-    const v4 = createApiStudioBackup(source, envs(), { includeSecrets: true });
-    expect(v4.version).toBe(4);
-    const restoredV4 = parseApiStudioBackup(serializeApiStudioBackup(v4));
+    const v5 = createApiStudioBackup(source, envs(), { includeSecrets: true });
+    expect(v5.version).toBe(5);
+    const restoredV5 = parseApiStudioBackup(serializeApiStudioBackup(v5));
+    expect(restoredV5.version).toBe(5);
+    expect(restoredV5.collection.openApiSync).toEqual(metadata);
+
+    const v4Archive = { ...v5, version: 4 as const };
+    const restoredV4 = parseApiStudioBackup(JSON.stringify(v4Archive));
     expect(restoredV4.version).toBe(4);
     expect(restoredV4.collection.openApiSync).toEqual(metadata);
 
-    const v2Archive = { ...v4, version: 2 as const };
+    const v2Archive = { ...v5, version: 2 as const };
     const restoredV2 = parseApiStudioBackup(JSON.stringify(v2Archive));
     expect(restoredV2.version).toBe(2);
     expect(restoredV2.collection.openApiSync).toEqual(metadata);
