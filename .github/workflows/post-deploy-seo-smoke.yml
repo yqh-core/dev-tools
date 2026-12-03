@@ -1015,8 +1015,62 @@ jobs:
       - name: Install Chromium for the production screenshot
         run: pnpm exec playwright install chromium
 
+      - name: Verify HTTP Status Checker Production route with no-cache same-build HTML
+        env:
+          SITE_ORIGIN: https://www.digdevbox.com
+        run: |
+          node --input-type=module <<'NODE'
+          import { readBuildSha } from './scripts/lib/build-marker.mjs';
+          import { inspectHttpStatusCheckerProductionPage } from './scripts/lib/http-status-checker-production-smoke.mjs';
+
+          const origin = new URL(process.env.SITE_ORIGIN).origin;
+          async function probe(path) {
+            const url = new URL(path, origin).toString();
+            const response = await fetch(url, {
+              headers: {
+                accept: 'text/html',
+                'accept-language': 'en-US',
+                'cache-control': 'no-cache',
+                pragma: 'no-cache',
+              },
+              redirect: 'manual',
+              signal: AbortSignal.timeout(15000),
+            });
+            return {
+              status: response.status,
+              finalUrl: response.url,
+              body: await response.text(),
+              cfCacheStatus: response.headers.get('cf-cache-status') || 'unreported',
+              cacheControl: response.headers.get('cache-control') || 'unreported',
+            };
+          }
+
+          const [home, checker] = await Promise.all([probe('/'), probe('/http-status-checker/')]);
+          if (home.status !== 200 || home.finalUrl !== new URL('/', origin).toString()) {
+            throw new Error('No-cache Production homepage identity probe failed: HTTP ' + home.status + ', URL ' + home.finalUrl);
+          }
+          const homeSha = readBuildSha(home.body);
+          if (!/^[a-f0-9]{40}$/i.test(homeSha)) {
+            throw new Error('No-cache Production homepage is missing its immutable build marker.');
+          }
+
+          const result = inspectHttpStatusCheckerProductionPage({
+            ...checker,
+            origin,
+            expectedBuildSha: homeSha,
+          });
+          if (!result.ok) {
+            throw new Error('HTTP Status Checker Production route failed: ' + result.failures.join('; '));
+          }
+          console.log('PASS: no-cache Production route is HTTP 200, indexable, canonical, contains the redirect-trace / Edge check time contract, and serves the same build SHA as the homepage (' + result.buildSha + ').');
+          console.log('Cache evidence: cf-cache-status=' + checker.cfCacheStatus + '; cache-control=' + checker.cacheControl + '; requests sent Cache-Control: no-cache and Pragma: no-cache.');
+          NODE
+
       - name: Verify Unit Converter Production interactions in EN/ZH at 320–1440px
         run: pnpm exec playwright test src/tools/unit-converter/unit-converter.e2e.spec.ts --project=chromium --reporter=line
+
+      - name: Run HTTP Status Checker mocked journeys against Production in EN/ZH at 320–1440px
+        run: pnpm exec playwright test src/tools/http-status-checker/http-status-checker.e2e.spec.ts --project=chromium --reporter=line
 
       - name: Capture the live production homepage at 390px and 1440px
         run: pnpm exec playwright test src/pages/homepage-visual-baseline.e2e.spec.ts --project=chromium --reporter=line
