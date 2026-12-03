@@ -160,7 +160,7 @@ test('captures a non-blocking homepage first fold at mobile and desktop viewport
         ['search', '.hero-search'],
         ['quickSearch', '.hero-quick-search'],
         ['preview', '.home-hero-preview'],
-        ['previewCta', '.hero-preview-link'],
+        ['previewTeaser', '.hero-preview-topline-mobile'],
         ['featuredTasks', '#home-featured'],
         ['firstFeaturedCard', '#home-featured .featured-task-card'],
         ['consent', '#digdevbox-analytics-consent'],
@@ -193,6 +193,7 @@ test('captures a non-blocking homepage first fold at mobile and desktop viewport
       };
 
       const elements = Object.fromEntries(selectors.map(([name, selector]) => [name, rect(selector)]));
+      const previewDisclosure = document.querySelector('details.home-hero-preview-disclosure');
       const consentElement = document.querySelector('#digdevbox-analytics-consent');
       const acceptButton = consentElement?.querySelector('button');
       const rejectButton = consentElement?.querySelectorAll('button')[1];
@@ -243,6 +244,7 @@ test('captures a non-blocking homepage first fold at mobile and desktop viewport
             && getComputedStyle(privacyButton.querySelector('.privacy-settings-toolbar__compact')!).display !== 'none'),
         },
         searchButton: buttonMetrics(searchButton),
+        previewExpanded: previewDisclosure?.hasAttribute('open') ?? false,
         consentPlacement: consentElement?.getAttribute('data-placement') ?? null,
         consentPosition: consentElement ? getComputedStyle(consentElement).position : null,
         consentAcceptHeight: acceptButton ? Math.round(acceptButton.getBoundingClientRect().height) : 0,
@@ -285,11 +287,10 @@ test('captures a non-blocking homepage first fold at mobile and desktop viewport
       expect(metrics.elements.preview).not.toBeNull();
       expect(metrics.elements.preview!.top).toBeLessThanOrEqual(720);
       expect(metrics.elements.preview!.top).toBeLessThan(viewport.height);
-      expect(metrics.elements.previewCta).not.toBeNull();
-      expect(metrics.elements.previewCta!.top).toBeGreaterThanOrEqual(0);
-      if (viewport.width >= 390) {
-        expect(metrics.elements.previewCta!.bottom).toBeLessThanOrEqual(viewport.height);
-      }
+      expect(metrics.elements.previewTeaser).not.toBeNull();
+      expect(metrics.elements.previewTeaser!.top).toBeGreaterThanOrEqual(0);
+      expect(metrics.elements.previewTeaser!.bottom).toBeLessThanOrEqual(viewport.height);
+      expect(metrics.previewExpanded).toBe(false);
     }
 
     const screenshot = await page.screenshot({
@@ -444,6 +445,12 @@ test('captures the violet palette in light and dark modes', async ({ page }, tes
       await page.goto('/');
       await expect.poll(() => page.evaluate(() => document.documentElement.classList.contains('dark')))
         .toBe(themeCase.dark);
+
+      const previewDisclosure = page.locator('details.home-hero-preview-disclosure');
+      const previewIsOpen = await previewDisclosure.evaluate(element => (element as HTMLDetailsElement).open);
+      if (!previewIsOpen) {
+        await page.locator('summary.hero-preview-topline-mobile').click();
+      }
 
       const previewCta = page.locator('.hero-preview-link');
       const secondaryCta = page.locator('.hero-cta:not(.hero-cta-workspace)');

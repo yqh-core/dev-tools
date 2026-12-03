@@ -42,6 +42,9 @@ test('initial, identical or unproven push identities fail closed', () => {
 test('Main-only tool, locale, guide and release-script changes skip the independent API Studio lane', () => {
   for (const path of [
     'src/tools/crontab-generator/crontab-generator.vue',
+    'src/pages/Home.page.vue',
+    'src/pages/home-task-discovery.e2e.spec.ts',
+    'src/pages/homepage-visual-baseline.e2e.spec.ts',
     'src/tools/crontab-generator/cron-schedule.test.ts',
     'src/tools/guides.en.ts',
     'locales/en.yml',
@@ -55,6 +58,16 @@ test('Main-only tool, locale, guide and release-script changes skip the independ
   ]) {
     assert.equal(shouldRunApiStudioValidation([path]), false, path);
   }
+});
+
+test('only exact Main homepage files skip API Studio; unknown and API Studio pages fail closed', () => {
+  assert.equal(shouldRunApiStudioValidation([
+    'src/pages/Home.page.vue',
+    'src/pages/home-task-discovery.e2e.spec.ts',
+    'src/pages/homepage-visual-baseline.e2e.spec.ts',
+  ]), false);
+  assert.equal(shouldRunApiStudioValidation(['src/pages/ApiStudio.page.vue']), true);
+  assert.equal(shouldRunApiStudioValidation(['src/pages/UnclassifiedProduct.page.vue']), true);
 });
 
 test('API Studio product, its E2E, shared runtime and build dependencies require the independent lane', () => {

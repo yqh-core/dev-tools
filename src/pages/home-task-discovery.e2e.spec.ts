@@ -112,13 +112,44 @@ test.describe('Homepage task discovery', () => {
     await expect(preview.locator('a.hero-preview-link')).toHaveAttribute('href', '/regex-tester/');
   });
 
-  test('keeps the selectable preview usable within the mobile first fold', async ({ page }) => {
+  test('keeps the preview teaser in the mobile first fold and expands on demand', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto('/');
 
     const preview = page.locator('.home-hero-preview');
+    const disclosure = preview.locator('details.home-hero-preview-disclosure');
+    const summary = preview.locator('summary.hero-preview-topline-mobile');
     await expect(preview).toBeVisible();
+    await expect(summary).toBeVisible();
+    await expect(disclosure).not.toHaveAttribute('open', '');
+
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+    });
+    const teaserMetrics = await summary.evaluate((element) => {
+      const rect = element.getBoundingClientRect();
+      return {
+        top: Math.round(rect.top * 100) / 100,
+        bottom: Math.round(rect.bottom * 100) / 100,
+        height: Math.round(rect.height * 100) / 100,
+        viewportHeight: window.innerHeight,
+        scrollY: window.scrollY,
+      };
+    });
+    await testInfo.attach('homepage-mobile-teaser-viewport-metrics', {
+      body: JSON.stringify(teaserMetrics, null, 2),
+      contentType: 'application/json',
+    });
+    expect(teaserMetrics.scrollY).toBe(0);
+    expect(teaserMetrics.top).toBeGreaterThanOrEqual(0);
+    expect(teaserMetrics.bottom).toBeLessThanOrEqual(teaserMetrics.viewportHeight);
+    expect(teaserMetrics.height).toBeGreaterThanOrEqual(44);
+
+    await summary.focus();
+    await page.keyboard.press('Enter');
+    await expect(disclosure).toHaveAttribute('open', '');
+
     const tabs = preview.locator('.hero-preview-tab');
     await expect(tabs).toHaveCount(3);
 
@@ -145,11 +176,62 @@ test.describe('Homepage task discovery', () => {
       const copyBox = await copyButton.boundingBox();
       expect(copyBox?.height).toBeGreaterThanOrEqual(44);
       await copyButton.click();
-      const cta = await preview.locator('a.hero-preview-link').boundingBox();
-      expect(cta).not.toBeNull();
-      expect(cta!.y + cta!.height).toBeLessThanOrEqual(844);
+      const ctaLink = preview.locator('a.hero-preview-link');
+      await ctaLink.scrollIntoViewIfNeeded();
+      await expect(ctaLink).toBeVisible();
+      const cta = await ctaLink.evaluate((element) => {
+        const rect = element.getBoundingClientRect();
+        const centerX = rect.left + (rect.width / 2);
+        const centerY = rect.top + (rect.height / 2);
+        const hit = document.elementFromPoint(centerX, centerY);
+        return {
+          top: rect.top,
+          bottom: rect.bottom,
+          viewportWidth: window.innerWidth,
+          viewportHeight: window.innerHeight,
+          centerInViewport: centerX >= 0 && centerX < window.innerWidth
+            && centerY >= 0 && centerY < window.innerHeight,
+          centerIsReachable: Boolean(hit && (hit === element || element.contains(hit))),
+        };
+      });
+      expect(cta.centerInViewport).toBe(true);
+      expect(cta.centerIsReachable).toBe(true);
       const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
       expect(documentWidth).toBeLessThanOrEqual(390);
+    }
+  });
+
+  test('keeps the compact demo disclosure inside 320px and 360px first folds', async ({ page }) => {
+    for (const viewport of [{ width: 320, height: 740 }, { width: 360, height: 800 }]) {
+      await page.setViewportSize(viewport);
+      await page.goto('/');
+
+      const preview = page.locator('.home-hero-preview');
+      const disclosure = preview.locator('details.home-hero-preview-disclosure');
+      const summary = preview.locator('summary.hero-preview-topline-mobile');
+      await expect(summary).toBeVisible();
+      await expect(disclosure).not.toHaveAttribute('open', '');
+
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+      });
+      const box = await summary.evaluate((element) => {
+        const rect = element.getBoundingClientRect();
+        return {
+          top: rect.top,
+          bottom: rect.bottom,
+          height: rect.height,
+          viewportHeight: window.innerHeight,
+          scrollY: window.scrollY,
+        };
+      });
+      expect(box.scrollY).toBe(0);
+      expect(box.top).toBeGreaterThanOrEqual(0);
+      expect(box.bottom).toBeLessThanOrEqual(box.viewportHeight);
+      expect(box.height).toBeGreaterThanOrEqual(44);
+
+      const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(documentWidth).toBeLessThanOrEqual(viewport.width);
     }
   });
 

@@ -1,15 +1,57 @@
-# CURRENT DEVELOPER HANDOFF — 2026-12-03 (Main c731751; API Studio tree test correction)
+## 2026-12-03 latest continuation — PR #413 E2E root-cause correction and CI scope optimization
 
-Main `c731751e6c8f67d5537441acdd2fd6a5f338dd1d` has exact CI/Verify and relevant Production smoke/crawl SUCCESS. PR #409 is aligned to Main with 0 commits behind and mergeable=true.
+**Main remains:** `1ad9ee464139874d3350e3611f90fb62795857b6`.  
+**Active candidate:** [PR #413](https://github.com/yqh-core/dev-tools/pull/413), branch `feat/homepage-mobile-first-fold-disclosure`. Prior head `ee7550a444907c85bc4448abcdb7308201700cf8` is NOT accepted: CI passed, but Verify Main browser lane failed with 199 passed / 2 failed.
 
-Candidate `25de1f2` passed both Pages previews; CI unit tests reported 1,632/1,635 tests passing with three failures in `collection-tree.test.ts`. The three failures are stale fixtures, not production-source defects: (1) imported request's `_postman_id` is `inherited-request`, while the test looked up `inherited`; (2) persistence test added a request-level auth profile while leaving mode inherit, correctly rejected by `updateRequestNode`; (3) legacy-tree test mapped only root-folder children and missed the nested Request. The correction uses the real imported id, sets `authMode:'override'` in the persistence test and asserts round-trip mode, and recursively clears authMode for the intended legacy request.
+### Exact failure analysis
+1. `home-task-discovery.e2e.spec.ts`: 390×844 compact preview summary ended at y=856.09, 12.1px below the viewport. The preview collapsed correctly; the preceding mobile hero spacing still pushed the teaser just below the fold.
+2. `homepage-visual-baseline.e2e.spec.ts`: the light/dark palette test asserted `.hero-preview-link` was visible at every viewport. On compact screens it is correctly inside a closed native disclosure; the visual test must open the actual disclosure before testing the contained CTA colors.
+3. 199 other E2E tests passed; Main typecheck/build passed; independent API Studio validation and both Pages previews passed on the prior SHA.
 
-Verify `47011354997`: independent API Studio Validation SUCCESS; Main Validation still executing its tool E2E matrix at last check. The test correction is prepared but must not be pushed until Main Validation reaches terminal, to avoid cancelling that run.
+### Current candidate corrections
+- Reuse `.hero-preview-topline` on the mobile `summary` so typography, alignment, status dot and spacing match the brand component.
+- Reduce only narrow-screen vertical hero padding and the gap before the preview by a measured 14px. Keep the 44px summary hit area and desktop spacing unchanged.
+- Update the palette test to open the collapsed preview before asserting internal CTA and theme colors; the first-fold baseline separately asserts the preview starts collapsed.
+- Add exact, fail-closed Main-only path classification for `Home.page.vue` and the two Main homepage E2E specs. Unknown `src/pages/**`, `ApiStudio.page.vue`, shared components/runtime, renames and truncated changed-file lists still require API Studio validation. Do not allowlist the whole pages directory.
 
-Fresh exact-head CI/Verify and both Pages previews are required after the correction. No merge or Production acceptance yet. Keep product inheritance default, explicit override, Relay privacy, fail-closed unsupported auth and localStorage disclosure intact.
+### CI efficiency learning
+The previous PR #413 ran the API Studio lane because Main homepage files were unknown to the classifier. That lane passed but was unrelated. The exact-path classifier and regression tests are included in this remediation batch, so the new Verify should keep Main validation while safely skipping only this unrelated independent build. No test gate is removed; shared and unknown paths remain fail-closed.
 
-After #409, continue #393 Production acceptance, Main homepage/five-group plus selected tools, Forge Notes, selective StreamPlay/IP Locator, and owner-gated DigImg. Preserve all investment tiers.
----
+### Release rule
+Prior green CI, API Studio validation and Pages previews belong to `ee7550a`; they cannot be used to claim the corrected SHA is green. Require new exact-head CI, Verify Main E2E and both Pages checks. Merge only after terminal success, then verify Main Production visual/task discovery and deployed commit identity.
+
+### Portfolio follow-through
+1. After PR #413 is Production accepted, audit the five existing Main task destinations (API, JSON, JWT, Conversion, Network); preserve API Studio as the full workspace flagship and API Debugger as the one-request quick path.
+2. Select the next Main tool by a reproduced user-task gap and deliver function, professional terminology, concise guide, examples and recovery together.
+3. Reconcile Forge Notes #36 (reading-time/date metadata) and #37 (EN/ZH hero proposition) onto current Main in one content/editorial batch. Preserve its independent publication identity and PR #31 Draft/noindex.
+4. Continue API Studio canonical-flow reliability audit; do not duplicate History, auth inheritance or local assertion re-evaluation already delivered.
+5. Keep StreamPlay/IP Locator issue-led, DigImg owner-gated by Windows Runner A–D, Fangdai MAINTAIN-ONLY, ImageForge/Draw and DigTTSReader HOLD, Geek Typing FROZEN.
+
+# CURRENT DEVELOPER HANDOFF — 2026-12-03 (Main 1ad9ee4; homepage compact-demo candidate)
+
+Main `1ad9ee464139874d3350e3611f90fb62795857b6` has exact CI #47042491328 / Verify #47042491339 SUCCESS. API Studio Production smoke #47042833587, SEO smoke #47042833614 and crawl #47042833654 all passed; independent Pages `apistudio` deployment completed before smoke.
+
+## Delivered and accepted
+- PR #409: Collection / nearest Folder / Request auth inheritance, explicit override and No Auth, Postman v2.1 import/export, backup v4/v1–v3 restore, fail-closed unsupported auth and Send/Runner/redaction parity.
+- PR #412: All / Passed / Failed assertion filters and local re-evaluation against the last explicit response; no HTTP/Relay call or arbitrary script replay; original elapsed time and snapshot privacy invalidation preserved.
+- PR #410 / issue #393: HTTP Status Checker redirect-hop trace and Edge check time; Production accepted.
+- PR #411: 320/360 privacy-toolbar responsive correction; Production visual E2E 8/8.
+- PR #408: crawl artifact contract fixed; latest 260-URL crawl quality gate passed.
+- PR #406: Node 24 Actions migration (nine workflows, 59 references); application runtime stays Node 22.16.0 / pnpm 9.11.0.
+- PR #388/#390 Unit Converter SI/IEC, PR #407 Crontab Generator, PR #403/#405 Collection Run History accepted; do not duplicate.
+
+## Active candidate
+Branch `feat/homepage-mobile-first-fold-disclosure` contains the Main homepage mobile disclosure. Native `details/summary` keeps the truthful local JSON/JWT/Regex demo but collapses the detailed workbench at 320–600px; desktop stays expanded. The 320/360/390/1440 task and visual E2E cases are updated. Read the current branch SHA before attributing checks. No merge/Production acceptance is claimed until exact-head CI, Verify, both site Preview lanes and post-merge Production checks pass.
+
+## Portfolio continuation
+Finish homepage, review five task destinations, select Main tools by real task gaps, then reconcile Forge Notes PR #36/#37 against live Main and recover the Actions empty-step issue in one consolidated branch. StreamPlay/IP Locator remain issue-led. DigImg remains behind Windows Runner owner gates A–D. Fangdai MAINTAIN-ONLY; ImageForge/Draw and DigTTSReader HOLD; Geek Typing FROZEN.
+
+Latest crawl #47042833654: 260 URLs, 9.0/10 overall (performance 10, SEO 9.7, security 8.5, accessibility 8.4, best practices 8.5), no 404/redirect failures. Remaining findings are on noindex API Studio/legacy or archive routes; no broad crawl-score remediation is warranted.
+
+## Execution rules
+One active code WIP; batch related changes; freeze one SHA; one exact-head CI/Verify/Preview set; no duplicate dispatch/polling; reuse only tree-identical checks. Do not raise CI parallelism without queue evidence. Issue #400 event-driven Pages gate remains unproven; keep the safe Production gate. Read `START_HERE.md`, the ten-product matrix and latest dated engineering-session record before continuing.
+
+Scheduled run attribution: Product Execution `b3cf82b1-fd64-832d-a0ef-cc0588e98cc3` was source/competitor audit; UX QA `093bb19b-b5d8-8332-b2f7-e6c5401c8459` reviewed an auth candidate, not portfolio-wide UX. Existing schedules remain unchanged.
 
 ---
 
@@ -1477,3 +1519,26 @@ See [Cloudflare Pages Serving Pages](https://developers.cloudflare.com/pages/con
 
 ---
 
+
+## 2026-12-03 second exact-head refinement
+
+The exact-head run for dd67779cad44e3c9eda60f721e585cfc4dbda03d completed CI SUCCESS, both Pages previews SUCCESS, and API Studio validation safely SKIPPED. Verify Main E2E completed with **200 passed / 1 failed**. The only failure remained the 390×844 preview summary first-fold assertion: bottom edge 848.09375px versus viewport 844px (4.09px overflow); the 320/360 disclosure checks, real demo interactions and palette tests passed.
+
+The next compact-mobile refinement is intentionally limited to vertical rhythm above the preview:
+- .home-hero padding changes from 14px 16px 10px to 10px 16px 10px (4px).
+- .hero-search top margin changes from 10px to 8px (2px).
+- .hero-quick-search top margin changes from 6px to 4px (2px).
+Total expected reduction is 8px, preserving the 44px summary/control targets, 10px card bottom breathing room, brand typography and all desktop values. These are layout corrections, not relaxed test thresholds.
+
+The prior SHA's green checks are stale. Re-run a full exact-head CI/Verify/Pages set for the corrected commit and merge only after Verify/Main E2E is terminal-success.
+
+## 2026-12-03 third exact-head diagnostic — DOM viewport geometry
+
+Exact head be51944957809ecf65be519d43ac4a8f381d84b4: CI SUCCESS, both Cloudflare Pages previews SUCCESS, API Studio validation SKIPPED by exact classifier; Verify Main E2E failed one task-discovery assertion. The test reported teaser bottom 856.28125px, while the first-fold artifact from the same run measured the same DOM summary using getBoundingClientRect() at:
+- 390×844: y=513–557 (44px high)
+- 360×800: y=521–565 (44px high)
+- 320×740: y=570–614 (44px high)
+
+The visual baseline itself passed the strict viewport bottom assertion and emitted screenshots. This is inconsistent with the task test's Locator.boundingBox measurement. Do not make further CSS changes on this evidence alone.
+
+The next candidate changes only the E2E measurement: await document.fonts.ready, use the browser DOM getBoundingClientRect() viewport geometry, assert initial scrollY=0 and actual innerHeight, and attach the metrics JSON. Apply the same coordinate model to 320/360 and the expanded CTA. The viewport threshold and 44px hit-target assertions remain strict. The implementation CSS remains as-is pending this diagnostic run.
