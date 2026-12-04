@@ -1,3 +1,22 @@
+# CURRENT PORTFOLIO EXECUTION — 2026-12-04 (DigImg Production B.2 accepted; #62 open)
+
+## DigImg — current Production and QA state
+- Batch A PR #46 merged at `96bba461e70097e7ea2905fe9e45c3950131f902`; Batch B PRs #48–#52 merged; Batch B.2 PR #54 merged at `3447ebabe8ea39c82fa70751af3d40d9597ad61c`. Issue [#45](https://github.com/yqh-core/digimg/issues/45) records Production verification.
+- Latest deployed Production code SHA: `2870dd431c6fa87c1782a13851ff595340153f1e`; exact Production acceptance [#47398796036](https://github.com/yqh-core/digimg/actions/runs/47398796036) and CI [#47398796077](https://github.com/yqh-core/digimg/actions/runs/47398796077) succeeded.
+- New defect [DigImg #62](https://github.com/yqh-core/digimg/issues/62): fixed consent panel covers lower task-history rows and partially obscures “Re-select & restart” in retained Production screenshot artifact [#15876381926](https://github.com/yqh-core/digimg/actions/runs/47398796036/artifacts/15876381926), 1280×757. General browser acceptance passing did not catch this overlap.
+- Required fix is layout-only. Preserve analytics default-denied and equally prominent Accept/Reject. Add exact 390×844 and 1440×900 assertions with consent visible and each choice; check upload, compression, results, history, recovery, focus/keyboard, touch targets, zoom/reflow and screen-reader semantics. Do not claim the recovery handler is broken.
+- Windows self-hosted compatibility remains separately gated pending standard-account identity isolation. No self-hosted jobs dispatched; no Runner access. This does not invalidate the current GitHub-hosted Production release.
+- Pro sync contract is local-only; no Pages Functions/D1/Better Auth account flow, cross-device sync, checkout or revenue is Production-active.
+
+## Portfolio next action
+Complete DigImg #62 as one bounded GitHub-hosted implementation + regression-test + Preview/Production acceptance batch. Then resume the Main five-task-destination audit. API Studio remains FROZEN; StreamPlay/IP Locator issue-led; Forge Notes editorial support; Fangdai MAINTAIN ONLY; ImageForge/Draw and DigTTSReader HOLD; Geek Typing FROZEN.
+
+## Latest QA evidence
+- [2026-12-04 DigImg consent/history UX QA](ops/engineering-sessions/2026-12-04-ux-qa.md): retained Production artifact review, source inspection, exact SHA/run IDs, reproduced visual obstruction and remaining acceptance boundaries.
+- Main repository HEAD at this update's start: `4bc6ca0e2ed3eb5addcb4293dedebc84cbdcc097`. Documentation updates do not imply product-code or Production changes.
+
+---
+
 ## 2026-12-03 POST-MERGE CONTINUATION — VERIFIED CURRENT STATE
 
 **Main HEAD:** `d9cd888112f4bf551db7ca42918b5d4bbdc7eda1` (PR #413 merged). This section supersedes earlier "current" snapshots below; older entries remain historical evidence, not the live branch state.
