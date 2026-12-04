@@ -1,5 +1,16 @@
 # CURRENT AUTHORITATIVE CLOSEOUT — 2026-12-03 (API Studio FROZEN)
 
+
+## 2026-12-04 operational refresh — DigImg recovery and portfolio sequencing
+
+- **DigImg Windows CI host:** owner reports 7/7 self-hosted foreground listeners restored and reporting `Listening for Jobs`. The seven runner `.env` files now set both `NO_PROXY` and `no_proxy` for GitHub domains, bypassing the unstable WinINET/Clash system proxy fallback for GitHub/broker traffic. TLS verification remains enabled; temporary plaintext credential and registration-token files have been removed.
+- **DigImg security boundary:** non-admin `ghrunner` service migration is paused. DPAPI identity binding is confirmed; the Session 0/profile-loading service path remains an environment-specific unverified route. Current fleet still runs as Administrator in foreground sessions. Do not describe the non-admin migration as complete or dispatch broad changes to the host without a bounded, reversible pilot.
+- **DigImg product delivery:** PR #46 remains the active consolidated product batch. Current exact candidate is `286c4a5bf8eb3f48a2af5110cddb3b5154ff7d00`. Its latest fallback acceptance passed 30/30, including exact Cloudflare Preview build SHA verification and browser checks. Windows benchmark and Windows CI are still running/queued at this handoff snapshot; do not merge or release until their exact-head terminal results and benchmark artifacts are inspected.
+- **Forge Notes:** PR #40 merged as `2cf5eb8516c2153e3bafd5d5afe232f252e16785`; exact merge-SHA CI, Cloudflare Pages and post-deploy SEO smoke checks passed. Treat the previous “PR #40 active” snapshot below as historical.
+- **API Studio:** remains FROZEN / independently production-operated per the 2026-12-03 closeout above. Do not reopen feature work without explicit owner direction or a critical security/availability/release-blocking incident.
+- **Next sequence:** finish DigImg PR #46 release gates first; then resume the current Main-site task-destination audit and choose one reproducible tool/task gap for a complete function + UX + tutorial + automated acceptance batch. Keep StreamPlay/IP Locator issue-led; preserve each site's own brand; do not reopen HOLD/FROZEN products by default.
+- **Validation governance:** no interviews, recruitment, manual user sessions or human-testing tasks. Use competitor research, deterministic synthetic fixtures, automated unit/integration/browser/accessibility/privacy/network checks, and exact-SHA Preview/Production acceptance. Price-option clicks are concept telemetry only, never willingness-to-pay or revenue evidence.
+
 This block supersedes older API Studio continuation instructions and roadmap snapshots below. Do not reopen API Studio feature work merely because an older section still lists it as the next product candidate.
 
 ## API Studio — final release accepted
