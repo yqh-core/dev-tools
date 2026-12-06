@@ -382,7 +382,7 @@ test.describe('JSON Workspace import, state portability and recovery', () => {
     expect(state.v).toBe(1);
     expect(state.nodes).toHaveLength(2);
     expect(state.nodes[1].op).toBe('query');
-    expect(state.nodes[1].input).toBe('{"user":"Ada","active":true}');
+    expect(state.nodes[1].input).toBe(JSON.stringify({ user: 'Ada', active: true }, null, 2));
 
     await page.getByTestId('state-file-input').setInputFiles({
       name: 'workspace-state.json',
