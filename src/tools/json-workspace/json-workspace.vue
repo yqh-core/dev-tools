@@ -269,7 +269,7 @@ onMounted(() => {
       <n-button size="small" data-test-id="import-file" @click="fileInput?.click()">
         Import file
       </n-button>
-      <n-button size="small" @click="stateFileInput?.click()">
+      <n-button size="small" data-test-id="import-state" @click="stateFileInput?.click()">
         Import state
       </n-button>
       <n-button size="small" data-test-id="export-state" @click="exportState">
@@ -278,8 +278,8 @@ onMounted(() => {
       <n-button size="small" quaternary data-test-id="reset" @click="resetAll">
         Reset
       </n-button>
-      <input ref="fileInput" type="file" accept=".json,.json5,.yaml,.yml,.csv,.xml,.toml,.txt,.env" style="display: none" @change="onFilePick">
-      <input ref="stateFileInput" type="file" accept=".json" style="display: none" @change="onStateFilePick">
+      <input ref="fileInput" data-test-id="input-file" type="file" accept=".json,.json5,.yaml,.yml,.csv,.xml,.toml,.txt,.env" style="display: none" @change="onFilePick">
+      <input ref="stateFileInput" data-test-id="state-file-input" type="file" accept=".json" style="display: none" @change="onStateFilePick">
     </div>
 
     <section class="workflow-disclosure" aria-label="Workflow storage and sharing information" data-test-id="workflow-disclosure">
