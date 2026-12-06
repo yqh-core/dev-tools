@@ -317,7 +317,7 @@ test.describe('JSON Workspace import, state portability and recovery', () => {
     await page.getByTestId('input-file').setInputFiles({
       name: 'service.yaml',
       mimeType: 'text/yaml',
-      buffer: Buffer.from('service:\\n  name: api\\n  enabled: true\\n'),
+      buffer: Buffer.from('service:\n  name: api\n  enabled: true\n'),
     });
 
     await expect(page.getByTestId('banner')).toContainText('YAML imported');
@@ -326,7 +326,7 @@ test.describe('JSON Workspace import, state portability and recovery', () => {
 
     await page.evaluate(() => {
       const transfer = new DataTransfer();
-      transfer.items.add(new File(['APP_ENV=preview\\nPORT=8787\\n'], 'app.env', { type: 'text/plain' }));
+      transfer.items.add(new File(['APP_ENV=preview\nPORT=8787\n'], 'app.env', { type: 'text/plain' }));
       document.querySelector('.json-workspace')?.dispatchEvent(new DragEvent('drop', {
         bubbles: true,
         cancelable: true,
@@ -422,10 +422,12 @@ test.describe('JSON Workspace import, state portability and recovery', () => {
     expect(shared.search).toBe('');
     expect(shared.hash).toMatch(/^#w=/);
 
-    await page.goto(link);
-    await expect(page.getByTestId('banner')).toContainText('Workspace restored from link');
-    await expect(page.getByTestId('json-input')).toHaveValue('{"user":"Ada"}');
-    await expect(page.getByTestId('query-output').getByTestId('area-content')).toContainText('"Ada"');
+    const restored = await page.context().newPage();
+    await restored.goto(link);
+    await expect(restored.getByTestId('banner')).toContainText('Workspace restored from link.');
+    await expect(restored.getByTestId('json-input')).toHaveValue('{"user":"Ada"}');
+    await expect(restored.getByTestId('query-output').getByTestId('area-content')).toContainText('"Ada"');
+    await restored.close();
 
     await page.getByTestId('json-input').fill(JSON.stringify({ payload: 'x'.repeat(9000) }));
     await page.getByTestId('share-link').click();
@@ -438,7 +440,7 @@ test.describe('JSON Workspace import, state portability and recovery', () => {
     await page.getByTestId('input-file').setInputFiles({
       name: 'service.yaml',
       mimeType: 'text/yaml',
-      buffer: Buffer.from('service:\\n  name: api\\n'),
+      buffer: Buffer.from('service:\n  name: api\n'),
     });
     await expect(page.getByTestId('format-output').getByTestId('area-content')).toContainText('"name": "api"');
 
@@ -446,7 +448,7 @@ test.describe('JSON Workspace import, state portability and recovery', () => {
     await expect(page.getByTestId('step-0-error')).toBeVisible();
     await expect(page.getByTestId('step-1-error')).toBeVisible();
 
-    await page.getByTestId('json-input').fill('service:\\n  name: recovered\\n');
+    await page.getByTestId('json-input').fill('service:\n  name: recovered\n');
     await expect(page.getByTestId('step-0-error')).toHaveCount(0);
     await expect(page.getByTestId('step-1-error')).toHaveCount(0);
     await expect(page.getByTestId('format-output').getByTestId('area-content')).toContainText('"name": "recovered"');
@@ -454,7 +456,7 @@ test.describe('JSON Workspace import, state portability and recovery', () => {
     const secondStep = page.locator('.step-card').nth(1);
     await secondStep.locator('details summary').click();
     await secondStep.getByRole('button', { name: 'Pin / edit input' }).click();
-    await page.getByTestId('json-input').fill('service:\\n  name: changed-upstream\\n');
+    await page.getByTestId('json-input').fill('service:\n  name: changed-upstream\n');
     await expect(page.getByTestId('format-output').getByTestId('area-content')).toContainText('"name": "recovered"');
     await secondStep.getByRole('button', { name: 'Re-attach to previous output' }).click();
     await expect(page.getByTestId('format-output').getByTestId('area-content')).toContainText('"name": "changed-upstream"');
