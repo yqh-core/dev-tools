@@ -1,3 +1,4 @@
+import { Buffer } from 'node:buffer';
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
@@ -305,7 +306,6 @@ test('renders the Main violet-blue palette on the JSON tool surface in both them
   }
 });
 
-
 test.describe('JSON Workspace import, state portability and recovery', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/json-workspace');
@@ -376,8 +376,8 @@ test.describe('JSON Workspace import, state portability and recovery', () => {
     const downloadPath = await download.path();
     expect(downloadPath).not.toBeNull();
     const state = JSON.parse(readFileSync(downloadPath!, 'utf8')) as {
-      v: number;
-      nodes: Array<{ op: string; input?: string; params: Record<string, unknown> }>;
+      v: number,
+      nodes: Array<{ op: string; input?: string; params: Record<string, unknown> }>,
     };
     expect(state.v).toBe(1);
     expect(state.nodes).toHaveLength(2);
