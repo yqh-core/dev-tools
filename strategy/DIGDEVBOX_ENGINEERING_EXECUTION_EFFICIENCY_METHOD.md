@@ -1,3 +1,18 @@
+## 2026-12-07 — exact-head completion and production-boundary lesson
+
+PR #416 is a useful release-method example: the complete JSON Workspace import/recovery browser task was delivered in one candidate, validated once, then squash-merged.
+
+- Candidate head `feef322b6783e79c9d679b5279429f3cee27d605`; Main base `e10db6d20eb6c4e68c63c81f845a687e79b2ff63`; merge SHA `f0996aafa36bf0d3097eaf86653b112cfb2ca3be`.
+- CI #47663749421 and Verify #47663749432 terminal-success; Cloudflare CoderKit Preview successful on exact candidate.
+- Main push CI #47847343033 and Verify #47847342982 terminal-success at path-classifier / aggregation level; heavy product lanes skipped as designed for this narrow JSON Workspace testability diff.
+- Do not equate a successful Preview or skipped post-merge lane with Production acceptance. The merged-SHA Production deployment and live task journey remain a separate gate.
+- No local tests are claimed: this run used GitHub Actions only.
+- Keep the API Studio product freeze and all Relay owner gates intact.
+
+Reusable rule: test-only/product-selector changes still require exact candidate checks and Preview; after merge, independently confirm the deployment SHA and the affected live workflow. If the available tools cannot establish Production state, record it as UNKNOWN and leave the release gate open rather than infer from a Preview.
+
+---
+
 ## 2026-12-03 method update — batch delivery, exact-tree check reuse and path-scoped validation
 
 **Current release example:** Main PR #413 → merged SHA `d9cd888112f4bf551db7ca42918b5d4bbdc7eda1`. CI/Verify passed on tested candidate `cfca581`; merge commit tree was byte-identical, so Main CI/Verify reused only those exact successful checks. Production Smoke #47102430047 and SEO Crawl #47102430152 then passed; production visual checks recorded 8/8 homepage tests and 5/5 HTTP Status Checker journeys. This establishes the following repeatable method:
