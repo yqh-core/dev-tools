@@ -1,3 +1,22 @@
+## 2026-12-07 — JSON Workspace task-completion batch accepted
+
+PR #416 was merged as `f0996aafa36bf0d3097eaf86653b112cfb2ca3be` from exact head `feef322b6783e79c9d679b5279429f3cee27d605`.
+
+- CI #47663749421: SUCCESS (Lint, Relay/DO lint + no-deploy bundle, unit tests, typecheck).
+- Verify #47663749432: SUCCESS (Main validation and targeted JSON Workspace E2E; API Studio lane skipped by exact path scope).
+- CoderKit Pages Preview: successful for `feef322`, URL https://46aa5a1a.coderkit.pages.dev.
+- Post-merge CI #47847343033: classifier SUCCESS; heavy CI skipped.
+- Post-merge Verify #47847342982: classifier and required build aggregation SUCCESS; Main and API Studio lanes skipped by scope.
+- No local checkout/runtime was used; all executable test evidence is from GitHub Actions.
+- No new API Studio behavior, Relay configuration, Cloudflare account settings or production secrets changed.
+- Production is NOT yet accepted for this merge SHA. Confirm the deployed Main SHA and execute the JSON Workspace production user journey before marking the release complete.
+
+The batch adds browser-level coverage for file-picker YAML import, drag/drop .env import, the existing 5 MiB guard preserving current input, pinned multi-step state export/import, fragment-only share-link restore and oversized-link refusal without clipboard mutation. Existing limits and local-first behavior are unchanged.
+
+Next action: confirm the merged-SHA CoderKit Production deployment and verify import → pipeline → recovery → state portability on the live route; then audit the five Main task destinations.
+
+---
+
 
 
 ## 2026-12-04 live production refresh — DigImg B.2 delivered; consent-history UX defect open
