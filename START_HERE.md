@@ -1,3 +1,18 @@
+# CURRENT EXECUTION — 2026-12-07 (JSON Workspace recovery journey merged; Production check pending)
+
+- Main baseline at start: `e10db6d20eb6c4e68c63c81f845a687e79b2ff63`.
+- [PR #416](https://github.com/yqh-core/dev-tools/pull/416) merged by squash as `f0996aafa36bf0d3097eaf86653b112cfb2ca3be`; exact candidate `feef322b6783e79c9d679b5279429f3cee27d605`.
+- Exact candidate CI [#47663749421](https://github.com/yqh-core/dev-tools/actions/runs/47663749421) SUCCESS: lint, Relay/DO lint and bundle, unit tests and typecheck. Exact candidate Verify [#47663749432](https://github.com/yqh-core/dev-tools/actions/runs/47663749432) SUCCESS: Main validation and JSON Workspace browser acceptance; API Studio lane correctly skipped because the diff did not touch API Studio.
+- Exact candidate CoderKit Pages Preview succeeded at https://46aa5a1a.coderkit.pages.dev (Cloudflare PR comment identifies latest commit `feef322`).
+- Scope: browser E2E coverage for YAML file import, .env drop import, >5 MiB rejection preserving current input, pinned-state export/import, fragment-only share/restore and oversized-share fail-closed behavior, plus stable test selectors. No new JSON operations, remote fetch, AI repair or network behavior.
+- Post-merge Main runs on `f0996aa`: CI [#47847343033](https://github.com/yqh-core/dev-tools/actions/runs/47847343033) completed with docs/test-scope classifier SUCCESS and heavy CI skipped; Verify [#47847342982](https://github.com/yqh-core/dev-tools/actions/runs/47847342982) completed with classifier/build aggregation SUCCESS and Main/API Studio validation lanes skipped by scope.
+- **Production boundary:** exact PR Preview is verified. A merged-SHA Production deployment and live JSON Workspace user journey were not independently confirmed in this run; do not call this Production acceptance. The direct public route was not fetchable through the available web reader.
+- API Studio remains FROZEN / independently Production-operated. No API Studio code changed. Relay owner gates under #221 remain open.
+- DigImg #62 was verified CLOSED on 2026-12-06; this closes that specific consent/history obstruction, not the separate self-hosted Runner security audit A–D.
+- Next: verify the merged-SHA CoderKit deployment and JSON Workspace Production journey; then resume the Main five-task-destination audit. Do not reopen API Studio or dispatch DigImg self-hosted jobs without the required gate/authorization.
+
+---
+
 # CURRENT AUTHORITATIVE CLOSEOUT — 2026-12-03 (API Studio FROZEN)
 
 
