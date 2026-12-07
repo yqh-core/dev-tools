@@ -1,3 +1,14 @@
+# CURRENT EXECUTION UPDATE — 2026-12-07
+
+- PR #416 JSON Workspace import/recovery E2E batch merged at `f0996aafa36bf0d3097eaf86653b112cfb2ca3be` from exact candidate `feef322b6783e79c9d679b5279429f3cee27d605`.
+- Candidate CI #47663749421 and Verify #47663749432: terminal SUCCESS. CoderKit Preview for `feef322`: deployed successfully.
+- Post-merge CI #47847343033 and Verify #47847342982: terminal SUCCESS at classifier/build-aggregation level; product Main and API Studio lanes were intentionally skipped because the merged diff was limited to JSON Workspace testability/E2E scope. Production deployment/user-journey confirmation remains outstanding.
+- DigImg #62 is now CLOSED (2026-12-06 13:58 UTC). This does not close Windows Runner security audit A–D.
+- API Studio remains FROZEN. No new API Studio WIP is authorized by this run.
+- Next portfolio action: verify JSON Workspace merged-SHA Production behavior, then perform the Main five-task-destination audit. Keep DigImg runner, Relay, billing, account, DNS, Worker/DO and secret settings behind their existing owner gates.
+
+---
+
 # CURRENT PORTFOLIO EXECUTION — 2026-12-04 (DigImg Production B.2 accepted; #62 open)
 
 ## DigImg — current Production and QA state
