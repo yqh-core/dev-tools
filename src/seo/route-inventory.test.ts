@@ -42,13 +42,16 @@ describe('inspectSeoRouteInventory', () => {
 
   it('rejects relative, query-bearing, fragment-bearing and ambiguous paths', () => {
     const result = inspectSeoRouteInventory([
-      { kind: 'tool', routes: [
-        { path: 'relative' },
-        { path: '/tool?mode=1' },
-        { path: '/tool#example' },
-        { path: '/double//slash' },
-        { path: '/dot/../segment' },
-      ] },
+      {
+        kind: 'tool',
+        routes: [
+          { path: 'relative' },
+          { path: '/tool?mode=1' },
+          { path: '/tool#example' },
+          { path: '/double//slash' },
+          { path: '/dot/../segment' },
+        ],
+      },
     ]);
 
     expect(result.total).toBe(0);
