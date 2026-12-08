@@ -1,3 +1,14 @@
+## 2026-12-08 QA state correction — JSON Workspace candidate accepted; Production task still unverified
+
+- DigImg consent/history obstruction [#62](https://github.com/yqh-core/digimg/issues/62) is **CLOSED**, fixed through [PR #66](https://github.com/yqh-core/digimg/pull/66), merged at `c2fac6c940ad2fa8272f0da82f77a1a46a4f80e0`. The recorded exact Production acceptance [#47611703500](https://github.com/yqh-core/digimg/actions/runs/47611703500) passed 54/54. This closes the UI defect only; Windows Runner security audit A–D remains a separate owner gate. Do not leave older “#62 open” status blocks as current.
+- Main JSON Workspace task-completion [PR #416](https://github.com/yqh-core/dev-tools/pull/416) merged at `f0996aafa36bf0d3097eaf86653b112cfb2ca3be`, candidate `feef322b6783e79c9d679b5279429f3cee27d605`. Candidate CI [#47663749421](https://github.com/yqh-core/dev-tools/actions/runs/47663749421) and Verify [#47663749432](https://github.com/yqh-core/dev-tools/actions/runs/47663749432) succeeded; candidate Verify's Main E2E step completed with the new five JSON Workspace scenarios.
+- Merge-SHA CI/Verify [#47847343033](https://github.com/yqh-core/dev-tools/actions/runs/47847343033) / [#47847342982](https://github.com/yqh-core/dev-tools/actions/runs/47847342982) completed with docs-only classifier/aggregation; the Main product-validation lane was skipped. Post-deploy smoke [#47847441131](https://github.com/yqh-core/dev-tools/actions/runs/47847441131) did not exercise JSON Workspace. Therefore **candidate browser E2E is verified; merged-SHA Production task acceptance remains UNKNOWN**.
+- Main at the 2026-12-08 QA inspection: `7f90acf77850e397b21e25adb1010a3b649fd22f`. Three commits after the JSON Workspace merge changed SEO docs/scripts/tests only; no JSON Workspace source changed.
+- Dated evidence: [2026-12-08 UX QA](ops/engineering-sessions/2026-12-08-ux-qa.md). Next action remains a real Production browser run of the five-scenario workflow at 390×844 and 1440×900, with network and keyboard/focus evidence. Do not repeat candidate CI.
+- Current open code PR at inspection: [#426](https://github.com/yqh-core/dev-tools/pull/426), SEO structured-data/config-converter reconciliation; no additional product-code WIP was opened by this QA.
+
+---
+
 # CURRENT AUTHORITATIVE CLOSEOUT — 2026-12-03 (API Studio FROZEN)
 
 
