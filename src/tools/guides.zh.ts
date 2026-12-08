@@ -1891,11 +1891,15 @@ export const GUIDES: Record<string, ToolGuide> = {
     intro: '把 TOML 配置转成 YAML，在不同配置格式之间迁移时用。',
     steps: ['粘贴 TOML', '得到 YAML 结果', '复制使用'],
     example: { label: '填入示例 TOML', text: 'title = "demo"\n\n[server]\nport = 8080' },
+    notes: [
+      'TOML 注释属于源文件文本，不属于解析后的数据结构，因此不会复制到 YAML。空白、键的排版和引号样式也可能改变。',
+      'TOML 表会变成嵌套 YAML 映射，表数组会变成 YAML 的映射序列。转换保留解析后的数据值，不保留源文件格式。',
+    ],
     about: '把 TOML 转成 YAML——当 Rust 或 Python 项目文件要变成 CI 变量文件、K8s 周边配置，或者只是换成队友一眼能看懂的格式时，你需要这个方向。TOML 表映射为嵌套 YAML 映射，表数组映射为 YAML 列表。',
     faqs: [
-      { q: '[tool.x] 这类表头会变成什么？', a: '每个点分表头变成等价的嵌套映射：[tool.pytest] 变成 tool: pytest: {...}。转回 TOML 时结构能完整还原。' },
-      { q: '表数组支持吗？', a: '支持——[[products]] 风格的数组变成 YAML 的映射列表，这正是 YAML 表达同类数据的标准方式。' },
-      { q: '为什么有些值被加上了引号？', a: 'YAML 有很多隐式类型陷阱（挪威问题：「no」会被解析成布尔 false）。在类型可能歧义的地方输出引号，能保证转换后的文档忠实于 TOML 的类型。' },
+      { q: '[tool.x] 这类表头会变成什么？', a: '每个点分表头变成等价的嵌套映射：[tool.pytest] 变成 tool: pytest: {...}。数据层级会保留，但注释和原 TOML 排版不会保留。' },
+      { q: '表数组支持吗？', a: '支持——[[products]] 风格的数组会变成 YAML 的映射序列，这是 YAML 表达同类记录的方式。' },
+      { q: '为什么有些值被加上了引号？', a: 'YAML 有很多隐式类型陷阱（挪威问题：「no」会被解析成布尔 false）。在值可能被误判为其他 YAML 类型时输出引号，有助于保留 TOML 解析出的数据值。' },
     ],
   },
 
@@ -2136,18 +2140,17 @@ export const GUIDES: Record<string, ToolGuide> = {
     intro: '把 YAML 转成 TOML 格式，配置迁移时用。',
     steps: ['粘贴 YAML', '得到 TOML 结果', '复制使用'],
     example: { label: '填入示例 YAML', text: 'title: demo\nserver:\n  port: 8080' },
+    notes: [
+      'TOML 要求文档根节点是表，且没有 null 类型。根标量、根列表和包含 null 的 YAML 值会被拒绝，并显示对应的输入校验提示。',
+      'YAML 注释和锚点语法不会复制到 TOML；别名会在解析时展开为实际值。多行字符串的文本会保留，但引号和格式可能改变。',
+    ],
     about: '把 YAML 配置转换成 TOML。典型场景：工具或语言生态要 TOML（Cargo、pyproject.toml、Netlify），而你的笔记或模板是 YAML——粘贴一侧，复制另一侧，嵌套结构映射为 TOML 表。',
     faqs: [
       { q: '嵌套的 YAML map 会变成什么样的 TOML？', a: '嵌套映射变成 TOML 表头（[section]、[section.sub]）。输出仍然可读，但很深的嵌套会产生很长的点分表名——这是格式本身的特性，不是 bug。' },
-      { q: 'YAML 列表和混合类型怎么转？', a: '列表映射为 TOML 数组；map 列表变成内联表数组（[{...}]）。同质列表完美保留，奇怪的混合类型可能形状略有变化。' },
-      { q: 'YAML 锚点和多行字符串会转换吗？', a: '锚点在解析时展开为值——TOML 输出永远没有锚点。块标量转成普通字符串，换行保留。' },
+      { q: 'YAML 列表和混合类型怎么转？', a: '列表映射为 TOML 数组；受支持的映射列表会变成内联表数组。TOML 没有 null 类型，因此包含 null 的 YAML 列表或映射不能转换，页面会在生成输出前给出提示。' },
+      { q: 'YAML 锚点、注释和多行字符串会保留吗？', a: '锚点和别名会在解析时展开为值，YAML 注释不会保留。多行字符串的文本会保留，但源格式和引号会按 TOML 语法重新生成。' },
     ],
   },
-
-  // —— 第二批（2026-09-19 补）：新增工具的使用说明 ——
-  // 以上 86 条按路径字母序排列；这 15 条按补写顺序追加在末尾，不重排以免产生
-  // 数百行纯位移的 diff。内容一律取自该工具的界面与源码实际行为，
-  // 界面里没有的参数、没有实测过的兼容性都不写（见方案 STEP 3 的工程红线）。
 
   '/htpasswd-generator': {
     intro: '生成 .htpasswd 文件里「用户名:哈希」那一行，给 Apache / Nginx 加 Basic 认证；也能反向校验已有条目是否匹配某个密码。',

@@ -1899,11 +1899,15 @@ export const GUIDES: Record<string, ToolGuide> = {
     intro: 'Converts TOML configuration into YAML, for migrating between configuration formats.',
     steps: ['Paste the TOML', 'Get the YAML result', 'Copy and use it'],
     example: { label: 'Fill in sample TOML', text: 'title = "demo"\n\n[server]\nport = 8080' },
+    notes: [
+      'TOML comments are not part of the parsed value model and are not copied into the YAML output. Whitespace, key formatting and quote style may also change.',
+      'TOML tables become nested YAML mappings, and arrays of tables become YAML sequences of mappings. The conversion preserves parsed data values, not source formatting.',
+    ],
     about: 'Convert TOML into YAML — the direction you need when a Rust or Python project file must become a CI variable file, a Kubernetes-adjacent config, or simply a format your teammates can eyeball. TOML tables map to nested YAML mappings, arrays of tables to YAML lists.',
     faqs: [
-      { q: 'What happens to [tool.x] style table headers?', a: 'Each dotted header becomes the equivalent nested mapping, so [tool.pytest] turns into tool: pytest: {...}. Round-tripping back to TOML reproduces the original structure.' },
-      { q: 'Are arrays of tables supported?', a: 'Yes — [[products]] style arrays become YAML lists of mappings, which is the standard way to express the same data in YAML.' },
-      { q: 'Why does the YAML output quote some values?', a: 'YAML has many implicit-type pitfalls (the Norway problem: "no" parses as false). Emitting quotes where the type could be ambiguous keeps the converted document faithful to the TOML types.' },
+      { q: 'What happens to [tool.x] style table headers?', a: 'Each dotted header becomes the equivalent nested mapping, so [tool.pytest] turns into tool: pytest: {...}. The data hierarchy is retained, but comments and the original TOML formatting are not.' },
+      { q: 'Are arrays of tables supported?', a: 'Yes — [[products]] style arrays become YAML sequences of mappings, which is the standard way to express the same records in YAML.' },
+      { q: 'Why does the YAML output quote some values?', a: 'YAML has many implicit-type pitfalls (the Norway problem: "no" parses as false). Emitting quotes where a value could otherwise be interpreted as another YAML type helps retain the parsed TOML value.' },
     ],
   },
 
@@ -2144,11 +2148,15 @@ export const GUIDES: Record<string, ToolGuide> = {
     intro: 'Converts YAML into TOML format, for configuration migrations.',
     steps: ['Paste the YAML', 'Get the TOML result', 'Copy and use it'],
     example: { label: 'Fill in sample YAML', text: 'title: demo\nserver:\n  port: 8080' },
+    notes: [
+      'TOML requires a top-level table and has no null value. Root scalars, root sequences and YAML null values are rejected with an input-specific validation message.',
+      'YAML comments and anchor syntax are not copied into TOML. Aliases are resolved to their values, and multiline string values are retained even though quoting and formatting can change.',
+    ],
     about: 'Convert YAML configuration into TOML. Typical situation: a tool or language ecosystem expects TOML (Cargo, pyproject.toml, Netlify) while your notes or templates are in YAML — paste one side, copy the other, with nested structures mapped to TOML tables.',
     faqs: [
       { q: 'How do nested YAML maps become TOML?', a: 'Nested mappings become TOML table headers ([section], [section.sub]). The output stays readable, but very deep nesting produces long dotted table names — that is the format\'s nature, not a bug.' },
-      { q: 'What about YAML lists and mixed types?', a: 'Lists map to TOML arrays; lists of maps become arrays of inline tables ([{...}]). Homogeneous lists survive perfectly; exotic mixes may change shape slightly.' },
-      { q: 'Are YAML anchors and multi-line strings converted?', a: 'Anchors are resolved to their values during parsing — the TOML output is always anchor-free. Block scalars become ordinary strings with the newlines preserved.' },
+      { q: 'What about YAML lists and mixed types?', a: 'Lists map to TOML arrays; supported lists of mappings become arrays of inline tables. TOML has no null value, so a YAML list or mapping containing null cannot be converted and is reported before output is generated.' },
+      { q: 'Are YAML anchors, comments and multiline strings preserved?', a: 'Anchors and aliases are resolved into values during parsing, while YAML comments are discarded. Multiline string values remain text, but their source formatting and quoting are rewritten for TOML.' },
     ],
   },
 
