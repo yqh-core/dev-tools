@@ -2154,7 +2154,7 @@ export const GUIDES: Record<string, ToolGuide> = {
     ],
     about: 'Convert YAML configuration into TOML. Typical situation: a tool or language ecosystem expects TOML (Cargo, pyproject.toml, Netlify) while your notes or templates are in YAML — paste one side, copy the other, with nested structures mapped to TOML tables.',
     faqs: [
-      { q: 'How do nested YAML maps become TOML?', a: 'Nested mappings become TOML table headers ([section], [section.sub]). The output stays readable, but very deep nesting produces long dotted table names — that is the format\\'s nature, not a bug.' },
+      { q: 'How do nested YAML maps become TOML?', a: 'Nested mappings become TOML table headers ([section], [section.sub]). The output stays readable, but very deep nesting produces long dotted table names — that is the format\'s nature, not a bug.' },
       { q: 'What about YAML lists and mixed types?', a: 'Lists map to TOML arrays; supported lists of mappings become arrays of inline tables. TOML has no null value, so a YAML list or mapping containing null cannot be converted and is reported before output is generated.' },
       { q: 'Are YAML anchors, comments and multiline strings preserved?', a: 'Anchors and aliases are resolved into values during parsing, while YAML comments are discarded. Multiline string values remain text, but their source formatting and quoting are rewritten for TOML.' },
     ],
