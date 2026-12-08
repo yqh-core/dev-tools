@@ -2,9 +2,31 @@
 
 Baseline: 2026-12-08  
 Parent review: methodology/digdevbox-global-review-2026-12-08.md  
-Status: proposed, not execution authorization.
+Status: active evidence-led execution ledger; runtime changes and production actions retain their separate approval gates.
 
 This backlog reuses the existing repository issues. It is not intended to replace Issues #57, #58, #59 or #64.
+
+## Execution update — 2026-12-08 (first-party data linked and read)
+
+This update supersedes the earlier assumption that current GSC/GA4 data are unavailable. Full evidence and caveats are in `../live-evidence/2026-12-08-gsc-ga4-serp-baseline.md`.
+
+| Track | Current state | Next gate |
+|---|---|---|
+| A1 GSC 28/90-day data | **DONE — initial snapshot read** for `sc-domain:digdevbox.com`; small query sample, 73 page rows over 90 days | Report www-main pages separately from subdomains |
+| A2 Bing Webmaster | **BLOCKED / NOT REFRESHED**; only dated November evidence exists in current repo history | Obtain current query/page export or record connector unavailability |
+| A3 Search Console AI reporting | **TO_VERIFY**; do not interpret an unavailable report as zero AI exposure | Check property UI availability and record what is actually exposed |
+| A4 indexing / URL examples | **PARTIAL** — 19 URLs inspected; seven primary www targets confirmed indexed, Text Statistics canonical record is stale (last crawl 2026-09-28), JSON Workspace is unknown to Google | Recheck only verified canonical targets and finish URL-level exports through #58/#59 |
+| A5 analytics / event delivery | **PARTIAL** — GA4 connected; 4 organic sessions / 2 active users / 0 key events in 2026-11-08..12-05; code confirms opt-in page_view-only tracking | Define consent-respecting tool events and production verification; do not enable enhanced measurement by default |
+| B1 route inventory | **PARTIAL** — current source registry was counted at 121 tools and route-map coverage; static/guide built-sitemap totals still need exact generated artifact | Derive same-build counts from registries and sitemap |
+| B2 homepage / sitemap comparison | **TO_VERIFY** | Compare exact current generated counts; do not reuse 210-URL November snapshot as current |
+| C existing landing pages | **RERANKED** — Percentage Calculator remains the leading GSC impression candidate (224 impressions, 0 clicks over 90 days across URL variants); its current title/description already match the actual seven-mode capability | Hold copy until canonical-normalized post-recrawl data and current snippet evidence are available |
+
+Important corrections:
+- The Search Opportunity join matched 0 of 44 GSC pages to 3 GA4 organic landing-page rows. Its scores are not usable yet because the source host coverage, URL normalization and timezones differ.
+- The current GA4 property includes nine web streams. Main-site reports must filter `hostName = www.digdevbox.com`; GSC main-site reports must filter the domain property to www URLs. Exclude Pages Preview hosts.
+- The main-site consent script explicitly sends page views only after acceptance. Do not enable GA4 Enhanced Measurement, site search, or new key events without a separately reviewed event/consent design.
+- The Percentage Calculator title `Percentage Calculator — 7 Modes` and current description already describe implemented calculation modes. Do not rewrite it solely because aggregate CTR is zero; visible query data are sparse and its canonical target is indexed.
+
 
 ## Track A — Re-establish current measurement truth
 

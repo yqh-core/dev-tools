@@ -26,6 +26,7 @@ The six source files are full-text archival transcriptions of the original DOCX 
 - GSC live snapshot: gsc-live-snapshot-2026-11-20.md
 - US/EU keyword clusters: us-keyword-clusters-2026-11.md
 - Percentage Calculator seven-mode release evidence: percentage-calculator-seven-modes-release-2026-11-24.md
+- Current GSC / GA4 / SERP baseline and measurement findings (2026-12-08): live-evidence/2026-12-08-gsc-ga4-serp-baseline.md
 
 Related GitHub tracking:
 - Issue #57 — recover/reconcile old commercial-overhaul work without overwriting newer mainline SEO architecture.
