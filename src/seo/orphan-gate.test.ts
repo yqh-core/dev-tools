@@ -4,7 +4,7 @@ import { TOOL_SEO_PAGES, findOrphanPages } from './tool-page';
 import { STANDALONE_ALLOWLIST } from './clusters';
 
 // F5 防回归门禁的**证伪自检**：证明 findOrphanPages 既是「摆设的反面」（能判红），
-// 又不过度误伤（链到 / 豁免即判绿）。全部用合成小数据，不依赖真实工具页顺序。
+// 又不过度误伤（链到 / 豁免即判绿）。全部用合成小数据，不依赖真实工具路由数量或顺序。
 type Page = Parameters<typeof findOrphanPages>[0][number];
 const rel = (p: string) => ({ path: p, name: p });
 const wf = (p: string, current = false) => ({ path: p, name: p, current });
