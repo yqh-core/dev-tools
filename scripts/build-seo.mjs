@@ -10,11 +10,13 @@
  * 输出 dist/<route>/index.html。复用同一份 vite.config.ts，因此 ?raw / ?component
  * / unplugin 等全部生效，且不需要额外产出 SSR bundle。
  *
- * 预渲染范围（106 个页面）：
- *   - 静态页 5 个  ← src/seo/routes.ts   的 STATIC_ROUTES
- *   - 工具页 101 个 ← src/seo/tool-page.ts 的 TOOL_SEO_PAGES
- * 两处都是**单一事实来源**，本脚本不自己推导清单 —— 页面与 sitemap 用同一个数组，
- * 从根上避免「页面生成了但 sitemap 没有」或反之。
+ * 预渲染清单始终由单一来源动态驱动：
+ *   - 静态页：src/seo/routes.ts 的 STATIC_ROUTES
+ *   - 工具页：src/seo/tool-page.ts 的 TOOL_SEO_PAGES
+ *   - 指南页：src/seo/guide-articles.ts 的 GUIDE_ARTICLE_PAGES
+ *   - 客户端应用壳：APP_ROUTES 单独生成，不进入 sitemap，必须 noindex,follow
+ * 指南页会全部生成，但只有同时满足内容形状与实测信息增量门槛的页面进入 sitemap。
+ * 本脚本不手写路由总数或收录数量，避免文档数字与单一事实来源漂移。
  *
  * 为什么同时生成 sitemap：sitemap 此前是手写的 public/sitemap.xml，与真实路由
  * 各存一份，已经悄悄漏掉了 3 个新建的法务页。改为构建期从同一份路由数据生成，
