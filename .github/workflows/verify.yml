@@ -255,7 +255,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7.0.0
         with:
-          name: config-converter-responsive-\${{ github.sha }}
+          name: config-converter-responsive-${{ github.sha }}
           path: test-results/**/config-converter-*.png
           if-no-files-found: warn
           retention-days: 3
