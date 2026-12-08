@@ -337,11 +337,12 @@ export const TOOL_CLUSTERS: ToolCluster[] = [
  * 显式「独立工具」白名单：这些页**故意不归入任何簇**，因为没有语义合适的近邻，
  * 硬塞进某个簇反而违反「关联入口要符合用户真实任务」的簇设计原则（见文件头）。
  *
- * 它们不靠簇内链获得入度，靠分类兜底的「相关工具」区块即可（若兜底也够不到，
- * 则由构建门禁 `auditToolSeoData` 拦截）。列在此处的每一个 path 都要写清「为什么没有近邻」，
- * 由 `tool-page.ts` 的 F5 防回归门禁校验：**白名单之外的孤立页会让 `npm run build` 直接失败。**
+ * 这些工具仍可向用户提供同分类的下一步入口，但当前没有其它工具页会自然地反向链接到它们；
+ * 因而必须显式记录为独立页，避免孤立页门禁把「无合适近邻」误当成缺陷。
+ * 列在此处的每一个 path 都要写清「为什么没有近邻」，由 `tool-page.ts` 的 F5 防回归门禁校验：
+ * **白名单之外的孤立页会让 `npm run build` 直接失败。**
  *
- * 新增条目的门槛：全站 116 个工具里确实找不到同任务伙伴，而不是「暂时没想好放哪」。
+ * 新增条目的门槛：全站工具里确实找不到同任务伙伴，而不是「暂时没想好放哪」。
  */
 export const STANDALONE_ALLOWLIST: ReadonlySet<string> = new Set([
   // JS 键盘事件码实时查询器：全站唯一一件「按下一个键读 keyCode/code/修饰键」的工具，
@@ -349,6 +350,12 @@ export const STANDALONE_ALLOWLIST: ReadonlySet<string> = new Set([
   '/keycode-info',
   // 「历史上的今天」：联网资讯型工具，与任何开发者换算 / 转换 / 编码任务都不同源。
   '/today-in-history',
+  // 随机端口号生成：当前工具集中没有端口分配、端口占用探测或端口服务发现工具；
+  // IPv4 子网 / WHOIS 等网络工具解决的是不同任务，硬归入 IP 簇会制造误导性关联。
+  '/random-port-generator',
+  // Emoji 搜索与复制：当前没有 emoji 词典、表情检索或表情文本处理的第二个工具；
+  // Unicode 编码转换虽涉及字符表示，但不是按名称/类别查找并复制 emoji 的同一任务。
+  '/emoji-picker',
 ]);
 
 /** 主簇索引：path → 第一个包含它的簇（多归属时的取值规则，见文件头）。 */
@@ -372,7 +379,7 @@ export const CLUSTER_IDS: string[] = TOOL_CLUSTERS.map(cluster => cluster.id);
 export interface RelatedOptions<T extends { path: string; category?: string }> {
   /** 当前工具路由（不带尾斜杠）。 */
   path: string
-  /** 当前工具所属分类，用于簇内成员不足时兜底。 */
+  /** 当前工具所属分类；仅当工具没有任何任务簇时用于兜底。 */
   category: string
   /** 候选集：客户端是 store 里的 tools（当前语言），构建期是 toolsWithCategory（en）。 */
   tools: T[]
@@ -381,12 +388,12 @@ export interface RelatedOptions<T extends { path: string; category?: string }> {
 }
 
 /**
- * 相关工具：按定义顺序聚合同一工具所属的全部簇 → 同分类兜底。
+ * 相关工具：按定义顺序聚合同一工具所属的全部簇；仅无任务簇的工具才使用同分类兜底。
  *
  * 一个工具可以有多个任务关系（例如 Text Replacer 既是文本转换工具，也能实际应用正则表达式）。
- * related 聚合这些关系，让跨任务的下一步可发现；每个簇按自己的成员顺序输出，
- * 同一路径去重，最后再用同分类补齐。resolveWorkflow 仍只使用第一个主簇，
- * 因此多簇关系不会改变工具的主要工作流。
+ * related 聚合这些关系，让跨任务的下一步可发现；每个簇按自己的成员顺序输出并去重。
+ * 有任务簇时不以宽泛分类补齐；无任务簇时才按同分类提供兜底入口。
+ * resolveWorkflow 仍只使用第一个主簇，因此多簇关系不会改变工具的主要工作流。
  */
 export function resolveRelated<T extends { path: string; category?: string }>(
   { path, category, tools, max = 6 }: RelatedOptions<T>,
