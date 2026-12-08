@@ -28,6 +28,34 @@ Important corrections:
 - The Percentage Calculator title `Percentage Calculator — 7 Modes` and current description already describe implemented calculation modes. Do not rewrite it solely because aggregate CTR is zero; visible query data are sparse and its canonical target is indexed.
 
 
+
+## Execution update — 2026-12-08 (host-normalized page data and task/SERP fit)
+
+The latest main-host-normalized report is in `../live-evidence/2026-12-08-gsc-ga4-serp-baseline.md`.
+
+| Track | Refined state | Decision |
+|---|---|---|
+| A1 GSC | **DONE — host/path normalized**; current 28d 3 clicks / 30 impressions across 21 main-site URL families; prior 28d 1 / 15 across 11; 90d 5 / 357 across 41 | Keep both apex + www rows, exclude subdomains, normalize to www canonical path; small samples only |
+| A2 Bing | **BLOCKED / not refreshed** | Retain dated November evidence; no unsupported current Bing claims |
+| A3 AI Search reporting | **TO_VERIFY** | Check actual property/report availability; no zero-exposure inference |
+| A4 indexing | **PARTIAL, clarified**; JSON Workspace = discovered-not-indexed; Text Statistics alternate canonical to non-www with last Google crawl 2026-09-28, before 2026-11-19 source-host change | Monitor post-migration Google recrawl; no page rebuild or bulk indexing |
+| A5 measurement | **PARTIAL**; GA4 4 organic sessions / 2 users / 0 key events for 2026-11-08..12-05; 181 page views in 10 main-host all-channel rows; consent code page_view only | Main-host/path normalization; define event contract separately without weakening consent |
+| B1/B2 technical counts | **PARTIAL**; 121 tools and seven static routes are source-confirmed; homepage and directory both render 121; one noindex app route excluded. Exact current guide count and deployed sitemap total are not freshly verified | Read exact generated artifact from a full current build before correcting count comments |
+| C existing pages | **RERANKED** by current GSC + task SERP fit | Numeronym first candidate for bounded content review; Percentage Calculator hold; ETA keep software/build task positioning; Regex defer broad SEO rewrite |
+
+### Page-specific decisions
+- **Numeronym Generator:** 12 main-site impressions/0 clicks over 90d across URL variants; visible `numeronym` query around positions 6–8.5. SERP has definition plus dedicated-generator intent; existing single page already supports both generation and lookups. Keep current canonical; no new definition page. Next authorized editorial review: make the definition and generator action immediately clear in first-screen copy.
+- **Percentage Calculator:** 224 impressions/0 clicks; current seven-mode title/description match product features. Hold snippet while query sample remains tiny.
+- **ETA Calculator:** broad ETA SERP is travel/maritime; product is software-build/CI/migration/batch completion-time estimation. Retain `ETA Calculator — Software Build & Task Completion`; do not chase travel queries.
+- **Regex Tester:** 12 impressions and page rank around 78 in 90d; crowded SERP. Keep explicit JavaScript flavor; no broad copy-only rewrite without a product/long-tail opportunity.
+- **JSON Workspace:** Google now reports Discovered — currently not indexed, rather than unknown. Homepage featured task, JSON cluster and generated sitemap source all include the route; current targeted crawl is 200 / one H1 / 1,126 words. Monitor a later Google fetch; do not recreate or bulk-submit.
+
+### Technical / analytics corrections
+- The GSC connector's strict www-only filter omitted main-host non-www rows. Correct main-site reporting is both `digdevbox.com` and `www.digdevbox.com`, excluding subdomains, then canonical path normalization.
+- The automated Search Opportunity join still matched zero rows. It is not a usable priority score; only homepage has an obvious path overlap in the manual view. Timezones also differ.
+- Text Statistics' Google-selected non-www canonical was last crawled 2026-09-28. Repository source aligned the canonical host to www on 2026-11-19 (commit `abbbecc6516c77c4b9c783c431fadb8756ed2be5`). Wait for a fresh post-change Google crawl before remediation.
+- Do not use the 210-URL November sitemap as a current count. The source derives tool/static entries and applies a guide novelty gate; exact fresh generated total is still unknown.
+
 ## Track A — Re-establish current measurement truth
 
 | Order | Work | Evidence/input | Completion condition |

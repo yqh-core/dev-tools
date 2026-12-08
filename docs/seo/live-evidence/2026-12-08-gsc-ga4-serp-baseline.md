@@ -126,3 +126,72 @@ Google says title links are generated automatically using page titles, headings,
 ## 9. Change boundary
 
 This evidence refresh changes no website code, metadata, routes, sitemap output, consent behavior, tracking configuration, DNS, Cloudflare settings, AdSense status or production deployment. Implementation remains scoped to `yqh-core/dev-tools`; subdomain products and separate repositories are not modified.
+
+
+## 10. Main-host normalized follow-up — 2026-12-08 11:37Z
+
+The initial page report was reprocessed without dropping non-www rows. The connected property is a domain property and returns both `digdevbox.com` and `www.digdevbox.com`; filtering only for www would incorrectly omit most observed main-site URLs. For the main-site view, retain exactly those two hosts (exclude subdomains), then normalize scheme, hostname and trailing slash into the current www canonical form. This is a reporting normalization, not a change to the site.
+
+| Window | Raw GSC page rows (all hosts) | Main-site canonical path families | Main-site clicks | Main-site impressions |
+|---|---:|---:|---:|---:|
+| 2026-11-08..2026-12-05 | 44 | 21 | 3 | 30 |
+| Previous 28-day period 2026-10-11..2026-11-07 | 20 | 11 | 1 | 15 |
+| 2026-09-05..2026-12-05 | 73 | 41 | 5 | 357 |
+
+The recent main-site counts (3 clicks / 30 impressions versus 1 / 15 in the previous window) are still a very small sample and must not be described as a confirmed growth trend. The 90-day main-site page-family subtotal is 357 impressions / 5 clicks. The largest page families are:
+
+| Canonical page family | Impressions | Clicks | Note |
+|---|---:|---:|---|
+| Percentage Calculator | 224 | 0 | Existing seven-mode page; average positions on the two observed URL rows were 8.3 and 9.2 |
+| ETA Calculator | 21 | 0 | Average position 39.6; generic ETA SERP intent is not the product's intended task |
+| Homepage | 14 | 4 | GSC row was recorded on non-www; normalize for reporting only |
+| Numeronym Generator | 12 | 0 | Two host/path variants; positions observed around 6.8 and 8.5 |
+| Regex Tester | 12 | 0 | Average position on the slash row was 78.3 |
+| RMB Uppercase | 11 | 0 | Small page/query sample |
+| Camera Recorder | 6 | 0 | Small page/query sample |
+| Temperature Converter | 5 | 0 | Small page/query sample |
+| Text Statistics | 4 | 0 | Very small sample; URL Inspection canonical record is stale |
+
+GSC query/page report returned 40 rows over 90 days, but only a subset was visible for main-site paths; the query dimension is privacy-limited and is not an exhaustive ledger. For the latest 28 days, the main-site query/page sample returned only two visible rows (`eta in project` and `mac address converter`, one impression each). Do not optimize page text around this tiny query sample.
+
+## 11. Rechecked index state and canonical chronology
+
+A fresh URL Inspection call returned:
+
+- `https://www.digdevbox.com/json-workspace/`: **Discovered — currently not indexed**; fetch state and crawl date are unspecified. The source route is registered as a tool; the homepage JSON task card names it as the primary route; it is in the JSON task cluster; the English guide includes steps, limitations, a worked example and FAQs; `scripts/build-seo.mjs` derives tool sitemap entries from `TOOL_SEO_PAGES`. A separate 10-page production crawl returned HTTP 200, one H1, 1,126 words and crawler-indexable status. No sitemap or orphan defect has been established. Monitor Google fetch/indexing; do not create a duplicate page or batch-submit.
+- `https://www.digdevbox.com/text-statistics/`: Google still reports **Alternate page with proper canonical tag**, selecting `https://digdevbox.com/text-statistics/`; last Google crawl remains **2026-09-28**. The non-www URL is reported submitted and indexed. This recorded state predates the repository's canonical-host change: commit `abbbecc6516c77c4b9c783c431fadb8756ed2be5` aligned `SITE_ORIGIN` to `https://www.digdevbox.com` on **2026-11-19**. The current 10-page production crawl served the www URL with HTTP 200, one H1, 738 words and crawler-indexable status, without a reported canonical-conflict issue. Its exact canonical field was not exposed by that crawler. Treat Google's September inspection as stale pre-migration state; wait for a post-November-19 Google crawl before changing anything.
+- `/api-studio` remains intentionally `noindex,follow`; it is not a discovery/indexing target.
+
+The exact current sitemap URL count remains **not freshly verified**. Source code proves static routes and all tool routes feed the generated sitemap; guide inclusion is conditional on the build's shape and novelty checks. Do not infer an exact total from the November 210-URL historical count or the 50-page crawler sample.
+
+## 12. Refined existing-page priorities from query + SERP fit
+
+### Numeronym Generator — first candidate for a bounded content review, not a new URL
+
+GSC shows 12 page impressions across URL variants over 90 days; the visible `numeronym` query rows put the page around positions 6–8.5. A current US-English desktop SERP for `numeronym` has an explanatory/definition intent; for `numeronym generator`, dedicated generators such as it-tools.tech, Piloterr, BinaryLabs and Tiny File Tools appear prominently. The existing page already supports generation, reverse lookup of established forms, multiple terms, Unicode letter clusters, hyphen/apostrophe compounds, breakdowns and a reference table. Its locked title is `Numeronym Generator — i18n, a11y & k8s`.
+
+Decision: keep the one existing canonical page. A future authorized review should check whether the first-screen explanatory definition and the generator action are both immediately clear, and distinguish the “numeronym” definition intent from “numeronym generator” action intent. No evidence justifies a separate definition page yet.
+
+### ETA Calculator — protect the intended task
+
+The current product estimates software-build, CI, migration and batch-processing completion from total/completed units, observed throughput or configured rate, buffer, pauses and optional weekday working hours. The locked title is `ETA Calculator — Software Build & Task Completion`. The broad US SERP for `eta calculator` is dominated by estimated-arrival tools for driving, travel and maritime voyages. GSC's visible query family includes project/work ETA variants, but most sit far back (roughly positions 41–98).
+
+Decision: do not retitle this page around travel ETA and do not create a route calculator it does not support. Future research should use exact task-completion/build/migration phrases and only edit if those SERPs show a coherent achievable opportunity.
+
+### Regex Tester — strong feature parity requirement, weak current visibility
+
+The 90-day page family has 12 impressions and a low page rank (the observed slash row averaged 78.3). A current `regular expression tester` SERP is led by regex101, OpenReplay, W3Schools and RegexStorm. The product uses the browser's native JavaScript RegExp engine, a worker with timeout protection, preset patterns, pattern/flag explanations, capture/match results and multi-case testing. It should be described as JavaScript regex, not as a multi-runtime tester.
+
+Decision: retain the locked title `Regular Expression Tester — JavaScript Regex`; do not spend the next SEO edit on a broad snippet rewrite while the page remains far beyond the first page. Product differentiation and exact long-tail SERPs must lead any future work.
+
+### Percentage Calculator — continue holding its current snippet
+
+The page remains the largest GSC impression opportunity (224 / 0 over 90 days) and has a seven-mode title/description that matches actual functionality. The query sample is sparse and mostly arithmetic strings; generic SERPs are crowded broad calculator pages. No copy rewrite or duplicate task page is justified on the evidence currently available.
+
+## 13. Revised operating decision
+
+1. Use canonical-normalized GSC views containing both root and www host variants; do not filter only to www.
+2. Keep the cross-source Search Opportunity score disabled for prioritization until it has a path-based join that handles the domain-property host variants and the nine-stream GA4 property. An internal manual path check found the homepage as the only overlap between the three GA4 organic landing pages and the current main-site GSC page rows; GA4 also reported `/api-studio` (intentionally noindex) and `/regex-memo`. These sources use different timezones and are not a causal comparison.
+3. Track JSON Workspace as discovered-but-not-yet-indexed; the current production crawl/source audit does not establish a technical eligibility defect.
+4. Treat Text Statistics' Google canonical observation as pre-migration data (September 28 versus November 19 source-host change); do not change redirects/canonical without fresh post-migration Google evidence.
+5. After the SEO freeze has been authoritatively cleared and a bounded page-edit batch is explicitly approved, review Numeronym first; preserve the intended ETA task niche; hold Percentage Calculator copy; defer broad Regex Tester SEO rewrite.
