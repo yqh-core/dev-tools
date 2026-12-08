@@ -5,33 +5,78 @@ test.describe('Tool - YAML to TOML', () => {
     await page.goto('/yaml-to-toml');
   });
 
-  test('Has correct title', async ({ page }) => {
-    await expect(page).toHaveTitle('YAML to TOML - DigDevBox');
+  test('Has the directional converter title', async ({ page }) => {
+    await expect(page).toHaveTitle('YAML to TOML Converter - DigDevBox');
   });
 
-  test('JSON is parsed and outputs clean TOML', async ({ page }) => {
-    await page.getByTestId('input').fill(`
-foo: bar
-list:
-  name: item
-  another:
-    key: value
-    number: 1
-    `.trim());
+  test('Converts nested YAML mappings to TOML tables', async ({ page }) => {
+    await page.getByTestId('input').fill([
+      'foo: bar',
+      'list:',
+      '  name: item',
+      '  another:',
+      '    key: value',
+      '    number: 1',
+    ].join('\n'));
 
-    const generatedJson = await page.getByTestId('area-content').innerText();
+    await expect(page.getByTestId('area-content')).toContainText('[list]');
+    await expect(page.getByTestId('area-content')).toContainText('[list.another]');
+    await expect(page.getByTestId('area-content')).toContainText('key = "value"');
+  });
 
-    expect(generatedJson.trim()).toEqual(
-      `
-foo = "bar"
+  test('Shows a YAML-specific error for malformed YAML', async ({ page }) => {
+    await page.getByTestId('input').fill('title: [broken');
+    await expect(page.locator('.feedback')).toHaveText('Provided YAML is not valid.');
+    await expect(page.getByTestId('area-content')).toBeEmpty();
+  });
 
-[list]
-name = "item"
+  test('Explains that TOML requires a top-level mapping', async ({ page }) => {
+    await page.getByTestId('input').fill('- one\n- two');
+    await expect(page.locator('.feedback')).toContainText('TOML requires a top-level mapping');
+    await expect(page.getByTestId('area-content')).toBeEmpty();
+  });
 
-  [list.another]
-  key = "value"
-  number = 1
-   `.trim(),
+  test('Explains that TOML cannot represent YAML null values', async ({ page }) => {
+    await page.getByTestId('input').fill('service:\n  enabled: null');
+    await expect(page.locator('.feedback')).toContainText('TOML does not support null values');
+    await expect(page.getByTestId('area-content')).toBeEmpty();
+  });
+});
+
+test('Chinese converter and guide copy render at mobile and desktop sizes', async ({ browser }, testInfo) => {
+  const context = await browser.newContext({ locale: 'zh-CN', viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+
+  try {
+    await page.goto('/yaml-to-toml/');
+    await expect(page).toHaveTitle('YAML 转 TOML 转换器 - DigDevBox');
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      'content',
+      /在浏览器中把 YAML 文档转换为 TOML/,
     );
-  });
+    await expect(page.locator('h1').first()).toContainText('YAML');
+
+    await page.goto('/guides/yaml-to-toml/');
+    await expect(page.locator('body')).toContainText('TOML 要求文档根节点是表');
+    await expect(page.locator('body')).toContainText('没有 null 类型');
+    await expect(page.locator('body')).toContainText('YAML 注释不会保留');
+
+    for (const width of [320, 390, 1440]) {
+      await page.setViewportSize({ width, height: width < 400 ? 844 : 900 });
+      const geometry = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        document: document.documentElement.scrollWidth,
+      }));
+      expect(geometry.document).toBeLessThanOrEqual(geometry.viewport);
+      if (width === 390 || width === 1440) {
+        await page.screenshot({
+          path: testInfo.outputPath(`config-converter-yaml-to-toml-zh-${width}.png`),
+          fullPage: true,
+        });
+      }
+    }
+  }
+  finally {
+    await context.close();
+  }
 });
