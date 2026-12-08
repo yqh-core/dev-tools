@@ -50,7 +50,10 @@ export function getYamlToTomlValidationMessage(value: string): string | null {
   }
 
   try {
-    void [stringifyToml(parsed)].flat().join('\n').trim();
+    const output = [stringifyToml(parsed)].flat().join('\n').trim();
+    if (Object.keys(parsed).length > 0 && output === '') {
+      return 'This YAML document contains values that cannot be represented in TOML.';
+    }
   }
   catch {
     return 'This YAML document contains values that cannot be represented in TOML.';
