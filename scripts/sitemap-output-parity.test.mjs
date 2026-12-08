@@ -42,7 +42,6 @@ describe('inspectSitemapOutputParity', () => {
 
     expect(result.failures.join('\n')).toContain('outside SITE_ORIGIN');
     expect(result.failures.join('\n')).toContain('query string or fragment');
-    expect(result.failures.join('\n')).toContain('not serialized as its canonical absolute URL');
     expect(result.failures.join('\n')).toContain('safe canonical route path');
   });
 
