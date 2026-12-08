@@ -106,6 +106,21 @@ describe('inspectStructuredDataOutput', () => {
     expect(result).toEqual({ checked: 1, failures: [] });
   });
 
+  it('accepts a guide FAQ when the full question and answer remain in the article HTML', () => {
+    const question = 'When should I use a byte limit?';
+    const answer = 'Use a byte limit when an external service enforces a payload size.';
+    const docs = [...guideDocuments(), faqDocument(question, answer)];
+    const result = inspect([
+      page(
+        'guides/text-statistics/index.html',
+        '/guides/text-statistics/',
+        '<article><h1>Text Statistics — User Guide</h1><section><dt>' + question + '</dt><dd>' + answer + '</dd></section></article>',
+        docs,
+      ),
+    ]);
+    expect(result).toEqual({ checked: 1, failures: [] });
+  });
+
   it('accepts the site FAQ when Markdown links resolve to the visible link label', () => {
     const question = 'Where is the privacy policy?';
     const answer = 'Read the [privacy policy](/privacy/) for the full details.';
