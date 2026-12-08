@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { analyzeInternalLinkGraph } from './internal-link-graph.mjs';
+import { inspectSitemapOutputParity } from './sitemap-output-parity.mjs';
 
 const root = path.resolve('dist');
 const siteSource = fs.readFileSync(path.resolve('src/seo/site.ts'), 'utf8');
@@ -213,6 +214,19 @@ console.log('[internal canonical links] PASS: ' + checked + ' internal route lin
 
 const sitemapText = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 const sitemapUrls = [...sitemapText.matchAll(/<loc>([^<]+)<\/loc>/gi)].map(match => match[1]);
+const sitemapParity = inspectSitemapOutputParity(sitemapUrls, origin, pathname => {
+  const relativeFile = pathname === '/' ? 'index.html' : pathname.slice(1) + 'index.html';
+  const file = path.resolve(root, relativeFile);
+  if (file !== root && !file.startsWith(root + path.sep)) return null;
+  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+});
+if (sitemapParity.failures.length > 0) {
+  console.error('[sitemap output parity] FAIL: ' + sitemapParity.failures.length + ' issue(s)');
+  for (const failure of sitemapParity.failures.slice(0, 100)) console.error(' - ' + failure);
+  if (sitemapParity.failures.length > 100) console.error(' ... and ' + (sitemapParity.failures.length - 100) + ' more');
+  process.exit(1);
+}
+console.log('[sitemap output parity] PASS: ' + sitemapParity.checked + ' entries map to generated, self-canonical, indexable HTML');
 const linkGraph = analyzeInternalLinkGraph(graphPages, sitemapUrls, origin);
 const bands = linkGraph.distribution;
 
