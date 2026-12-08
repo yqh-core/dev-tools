@@ -85,42 +85,63 @@ function isSchemaContext(context) {
 function parseJsonLd(html, label, failures) {
   const scripts = [...String(html ?? '').matchAll(/<script\b[^>]*>/gi)];
   const documents = [];
+  let scriptIndex = 0;
   for (const match of scripts) {
     const type = readAttribute(match[0], 'type')?.split(';')[0].trim().toLowerCase();
     if (type !== 'application/ld+json') continue;
+    scriptIndex += 1;
+    const scriptLabel = label + ' JSON-LD script #' + scriptIndex;
     const contentStart = match.index + match[0].length;
     const closing = String(html).slice(contentStart).match(/^[\s\S]*?<\/script\s*>/i);
     if (!closing) {
-      failures.push(label + ' JSON-LD script #' + (documents.length + 1) + ' is not closed');
+      failures.push(scriptLabel + ' is not closed');
       continue;
     }
     const raw = closing[0].replace(/<\/script\s*>$/i, '').trim();
     if (!raw) {
-      failures.push(label + ' JSON-LD script #' + (documents.length + 1) + ' is empty');
+      failures.push(scriptLabel + ' is empty');
       continue;
     }
     let parsed;
     try { parsed = JSON.parse(raw); } catch (error) {
-      failures.push(label + ' JSON-LD script #' + (documents.length + 1) + ' is invalid JSON: ' + error.message);
+      failures.push(scriptLabel + ' is invalid JSON: ' + error.message);
       continue;
     }
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-      failures.push(label + ' JSON-LD script #' + (documents.length + 1) + ' must be a JSON object');
+      failures.push(scriptLabel + ' must be a JSON object');
       continue;
     }
     if (!isSchemaContext(parsed['@context'])) {
-      failures.push(label + ' JSON-LD script #' + (documents.length + 1) + ' has an invalid Schema.org @context');
+      failures.push(scriptLabel + ' has an invalid Schema.org @context');
       continue;
     }
-    if (typeof parsed['@type'] !== 'string' || !parsed['@type'].trim()) {
-      failures.push(label + ' JSON-LD script #' + (documents.length + 1) + ' has no single @type');
+
+    // JSON-LD may use a top-level @graph container. Its nodes inherit the
+    // script-level @context and must be validated as individual entities.
+    const nodes = Object.prototype.hasOwnProperty.call(parsed, '@graph') ? parsed['@graph'] : [parsed];
+    if (!Array.isArray(nodes) || nodes.length === 0) {
+      failures.push(scriptLabel + ' @graph must be a non-empty array when present');
       continue;
     }
-    documents.push(parsed);
+    for (const [nodeIndex, node] of nodes.entries()) {
+      const nodeLabel = nodes.length > 1 ? scriptLabel + ' graph node #' + (nodeIndex + 1) : scriptLabel;
+      if (!node || typeof node !== 'object' || Array.isArray(node)) {
+        failures.push(nodeLabel + ' must be a JSON object');
+        continue;
+      }
+      if (!isSchemaContext(node['@context'] ?? parsed['@context'])) {
+        failures.push(nodeLabel + ' has an invalid inherited Schema.org @context');
+        continue;
+      }
+      if (typeof node['@type'] !== 'string' || !node['@type'].trim()) {
+        failures.push(nodeLabel + ' has no single @type');
+        continue;
+      }
+      documents.push({ ...node, '@context': node['@context'] ?? parsed['@context'] });
+    }
   }
   return documents;
 }
-
 function validateBreadcrumbs(document, expectedItems, canonical, label, failures) {
   const items = document?.itemListElement;
   if (!Array.isArray(items) || items.length !== expectedItems.length) {
@@ -163,6 +184,24 @@ function validateFaqPage(document, visibleText, label, failures) {
     }
     if (!visibleText.includes(normalizeVisibleText(question.name))) failures.push(prefix + ' is not present in rendered page text');
     if (!visibleText.includes(normalizeVisibleText(answer.text, true))) failures.push(prefix + ' answer is not present in rendered page text');
+  }
+}
+
+function validateSiteEntities(byType, origin, label, failures) {
+  const website = byType.get('WebSite');
+  const organization = byType.get('Organization');
+  if (!website) {
+    failures.push(label + ' must include the shared WebSite entity from the site-level @graph');
+  } else if (website['@id'] !== origin + '/#website' || website.url !== origin + '/'
+    || website.name !== 'DigDevBox' || typeof website.description !== 'string' || !website.description.trim()) {
+    failures.push(label + ' shared WebSite entity has invalid identity or homepage references');
+  }
+  if (!organization) {
+    failures.push(label + ' must include the shared Organization entity from the site-level @graph');
+  } else if (organization['@id'] !== origin + '/#organization' || organization.url !== origin + '/'
+    || organization.name !== 'DigDevBox' || organization.logo?.['@type'] !== 'ImageObject'
+    || typeof organization.logo?.url !== 'string' || !organization.logo.url.startsWith(origin + '/')) {
+    failures.push(label + ' shared Organization entity has invalid identity, homepage or logo references');
   }
 }
 
@@ -238,19 +277,22 @@ export function inspectStructuredDataOutput(pages, sitemapUrls, origin) {
     const duplicates = types.filter((type, index) => types.indexOf(type) !== index);
     for (const type of new Set(duplicates)) failures.push(label + ' contains duplicate JSON-LD @type ' + type);
 
-    const allowedTypes = new Set(['SoftwareApplication', 'BreadcrumbList', 'Article', 'FAQPage']);
+    const globalTypes = new Set(['WebSite', 'Organization']);
+    const pageTypes = types.filter(type => !globalTypes.has(type));
+    const allowedTypes = new Set([...globalTypes, 'SoftwareApplication', 'BreadcrumbList', 'Article', 'FAQPage']);
     for (const type of types) {
       if (!allowedTypes.has(type)) failures.push(label + ' emits an unsupported current-page schema type: ' + type);
     }
     const byType = new Map(documents.map(document => [document['@type'], document]));
+    validateSiteEntities(byType, canonicalOrigin, label, failures);
     const visibleText = visibleHtmlText(html);
     const isGuide = route.startsWith('/guides/');
     const isTool = /class=["'][^"']*\bdd-tool-seo\b[^"']*["']/i.test(html);
     const isSiteFaq = route === '/faq/';
 
     if (!isGuide && !isTool && !isSiteFaq) {
-      if (documents.length > 0) failures.push(label + ' must not emit indexable-page JSON-LD for a static page or app shell');
-      if (sitemapPaths.has(route) && /<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html)) {
+      if (pageTypes.length > 0) failures.push(label + ' must not emit page-level JSON-LD for a static page or app shell');
+      if (sitemapPaths.has(route) && /<meta\b[^>]*name=["'][^"']*content=["'][^"']*noindex/i.test(html)) {
         failures.push(label + ' is listed in the sitemap while its robots metadata declares noindex');
       }
       continue;
@@ -260,7 +302,7 @@ export function inspectStructuredDataOutput(pages, sitemapUrls, origin) {
     if (isGuide) {
       if (!byType.has('Article') || !byType.has('BreadcrumbList')) failures.push(label + ' guide pages require Article and BreadcrumbList JSON-LD');
       if (byType.has('SoftwareApplication')) failures.push(label + ' guide pages must not emit SoftwareApplication JSON-LD');
-      if (documents.length !== (byType.has('FAQPage') ? 3 : 2)) failures.push(label + ' guide page contains an unexpected JSON-LD type combination');
+      if (pageTypes.length !== (byType.has('FAQPage') ? 3 : 2)) failures.push(label + ' guide page contains an unexpected page-level JSON-LD type combination');
       if (canonical) {
         const toolPath = route.replace(/^\/guides/, '').replace(/\/$/, '') + '/';
         const toolUrl = canonicalOrigin + toolPath;
@@ -270,13 +312,13 @@ export function inspectStructuredDataOutput(pages, sitemapUrls, origin) {
     } else if (isTool) {
       if (!byType.has('SoftwareApplication') || !byType.has('BreadcrumbList')) failures.push(label + ' tool pages require SoftwareApplication and BreadcrumbList JSON-LD');
       if (byType.has('Article')) failures.push(label + ' tool pages must not emit Article JSON-LD');
-      if (documents.length !== (byType.has('FAQPage') ? 3 : 2)) failures.push(label + ' tool page contains an unexpected JSON-LD type combination');
+      if (pageTypes.length !== (byType.has('FAQPage') ? 3 : 2)) failures.push(label + ' tool page contains an unexpected page-level JSON-LD type combination');
       if (canonical) {
         if (byType.has('SoftwareApplication')) validateSoftwareApplication(byType.get('SoftwareApplication'), canonical, label, failures);
         if (byType.has('BreadcrumbList')) validateBreadcrumbs(byType.get('BreadcrumbList'), [canonicalOrigin + '/', canonical], canonical, label, failures);
       }
     } else {
-      if (!byType.has('FAQPage') || documents.length !== 1) failures.push(label + ' site FAQ page must emit exactly one FAQPage JSON-LD document');
+      if (!byType.has('FAQPage') || pageTypes.length !== 1) failures.push(label + ' site FAQ page must emit exactly one FAQPage in addition to shared site entities');
     }
 
     if (byType.has('FAQPage')) validateFaqPage(byType.get('FAQPage'), visibleText, label, failures);
