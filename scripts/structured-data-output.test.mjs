@@ -269,6 +269,24 @@ describe('inspectStructuredDataOutput', () => {
     expect(inspectStructuredDataOutput([staticPage, appShell], [], origin)).toEqual({ checked: 2, failures: [] });
   });
 
+  it('accepts the standalone noindex 404 fallback without the shared site graph', () => {
+    const fallback = {
+      file: '404.html',
+      html: '<html><head><meta name="robots" content="noindex"><title>404 - Page not found</title></head><body><h1>Page not found</h1></body></html>',
+    };
+    expect(inspectStructuredDataOutput([fallback], [], origin)).toEqual({ checked: 1, failures: [] });
+  });
+
+  it('rejects JSON-LD added to the standalone noindex 404 fallback', () => {
+    const fallback = {
+      file: '404.html',
+      html: '<html><head><meta name="robots" content="noindex"></head><body><h1>Page not found</h1>' + jsonLd(siteGraph) + '</body></html>',
+    };
+    expect(inspectStructuredDataOutput([fallback], [], origin).failures).toEqual([
+      '/404.html (404.html) noindex 404 fallback must not emit JSON-LD',
+    ]);
+  });
+
   it('fails closed when the generated page list is empty', () => {
     expect(inspectStructuredDataOutput([], [], origin).failures).toEqual([
       'no generated HTML pages were supplied for structured-data validation',
