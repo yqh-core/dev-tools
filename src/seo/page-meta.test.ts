@@ -14,7 +14,6 @@ describe('static trust-page SEO descriptions', () => {
   });
 });
 
-
 describe('static-route SEO description coverage', () => {
   it.each(['en', 'zh'] as const)('keeps every static route populated and distinct for %s', (locale) => {
     const paths = STATIC_ROUTES.map(route => route.path);
