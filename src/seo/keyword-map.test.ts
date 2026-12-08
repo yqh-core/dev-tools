@@ -220,8 +220,6 @@ describe('evidence-backed SEO keyword targets', () => {
   });
 
   it.each([
-    ['/toml-to-yaml', 'TOML to YAML converter', 'convert'],
-    ['/yaml-to-toml', 'YAML to TOML converter', 'convert'],
     ['/mac-address-lookup', 'MAC address vendor lookup', 'lookup'],
     ['/unit-converter', 'unit converter online', 'convert'],
   ])('keeps source-audited candidates %s capability-matched', (path, keyword, intent) => {
@@ -233,6 +231,21 @@ describe('evidence-backed SEO keyword targets', () => {
     expect(entry?.landed).toBe(false);
     expect((entry?.keywords ?? []).length).toBeGreaterThanOrEqual(4);
     expect(entry?.note).toContain('Candidate mapping only');
+  });
+
+  it.each([
+    ['/yaml-to-toml', 'YAML to TOML converter', 'YAML to TOML Converter'],
+    ['/toml-to-yaml', 'TOML to YAML converter', 'TOML to YAML Converter'],
+  ])('locks the landed directional converter title for %s', (path, keyword, title) => {
+    const entry = CLUSTER_KEYWORD_ENTRIES.find(item => item.path === path);
+
+    expect(entry).toBeDefined();
+    expect(entry?.keyword).toBe(keyword);
+    expect(entry?.intent).toBe('convert');
+    expect(entry?.priority).toBe('P2');
+    expect(entry?.landed).toBe(true);
+    expect(entry?.lockedTitle).toBe(title);
+    expect((entry?.keywords ?? []).length).toBeGreaterThanOrEqual(4);
   });
 
   it.each([
