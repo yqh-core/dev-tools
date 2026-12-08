@@ -984,8 +984,9 @@ export const CLUSTER_KEYWORD_ENTRIES: KeywordMapEntry[] = [
     intent: 'convert',
     priority: 'P2',
     competition: 'medium',
-    landed: false,
-    note: 'Source confirms TOML parsing and YAML serialization. Candidate mapping only; no volume/KD/SERP evidence.',
+    landed: true,
+    lockedTitle: 'TOML to YAML Converter',
+    note: '2026-12-08 US-English research confirms a distinct TOML-to-YAML informational intent and a separate directional SERP page. The title matches the existing one-way parser/serializer; table hierarchy and arrays of tables are described without promising preservation of comments or source formatting. Volume/KD evidence is stored in the OpenSEO research log, not treated as a traffic forecast.',
   },
   {
     path: '/yaml-to-toml',
@@ -994,8 +995,9 @@ export const CLUSTER_KEYWORD_ENTRIES: KeywordMapEntry[] = [
     intent: 'convert',
     priority: 'P2',
     competition: 'medium',
-    landed: false,
-    note: 'Source confirms YAML parsing and TOML serialization. Candidate mapping only; no volume/KD/SERP evidence.',
+    landed: true,
+    lockedTitle: 'YAML to TOML Converter',
+    note: '2026-12-08 US-English research confirms a distinct YAML-to-TOML informational intent and a separate directional SERP page. The title now matches the existing one-way parser/serializer; root mappings and TOML-representable values are required. Volume/KD evidence is stored in the OpenSEO research log, not treated as a traffic forecast.',
   },
   {
     path: '/json-to-get-params',
