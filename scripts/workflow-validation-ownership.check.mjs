@@ -55,6 +55,7 @@ const mainArtifacts = [
   'jwt-parser-responsive',
   'unit-converter-responsive',
   'crontab-generator-responsive',
+  'config-converter-responsive',
 ];
 
 function jobSection(name, nextName) {
