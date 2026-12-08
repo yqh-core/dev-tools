@@ -1901,6 +1901,7 @@ export const GUIDES: Record<string, ToolGuide> = {
       { q: '表数组支持吗？', a: '支持——[[products]] 风格的数组会变成 YAML 的映射序列，这是 YAML 表达同类记录的方式。' },
       { q: '为什么有些值被加上了引号？', a: 'YAML 有很多隐式类型陷阱（挪威问题：「no」会被解析成布尔 false）。在值可能被误判为其他 YAML 类型时输出引号，有助于保留 TOML 解析出的数据值。' },
     ],
+  },
 
   '/nanoid-generator': {
     intro: '用 64 个字符的字母表生成本地随机的短 ID，长度最长 256，一次最多 200 个，随机数来自浏览器的密码学安全接口。',
@@ -2149,6 +2150,7 @@ export const GUIDES: Record<string, ToolGuide> = {
       { q: 'YAML 列表和混合类型怎么转？', a: '列表映射为 TOML 数组；受支持的映射列表会变成内联表数组。TOML 没有 null 类型，因此包含 null 的 YAML 列表或映射不能转换，页面会在生成输出前给出提示。' },
       { q: 'YAML 锚点、注释和多行字符串会保留吗？', a: '锚点和别名会在解析时展开为值，YAML 注释不会保留。多行字符串的文本会保留，但源格式和引号会按 TOML 语法重新生成。' },
     ],
+  },
 
   '/htpasswd-generator': {
     intro: '生成 .htpasswd 文件里「用户名:哈希」那一行，给 Apache / Nginx 加 Basic 认证；也能反向校验已有条目是否匹配某个密码。',
