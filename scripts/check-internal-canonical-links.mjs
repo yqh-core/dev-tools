@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { analyzeInternalLinkGraph } from './internal-link-graph.mjs';
 import { inspectSitemapOutputParity } from './sitemap-output-parity.mjs';
+import { inspectStructuredDataOutput } from './structured-data-output.mjs';
 
 const root = path.resolve('dist');
 const siteSource = fs.readFileSync(path.resolve('src/seo/site.ts'), 'utf8');
@@ -227,6 +228,14 @@ if (sitemapParity.failures.length > 0) {
   process.exit(1);
 }
 console.log('[sitemap output parity] PASS: ' + sitemapParity.checked + ' entries map to generated, self-canonical, indexable HTML');
+const structuredData = inspectStructuredDataOutput(graphPages, sitemapUrls, origin);
+if (structuredData.failures.length > 0) {
+  console.error('[structured data output] FAIL: ' + structuredData.failures.length + ' issue(s)');
+  for (const failure of structuredData.failures.slice(0, 100)) console.error(' - ' + failure);
+  if (structuredData.failures.length > 100) console.error(' ... and ' + (structuredData.failures.length - 100) + ' more');
+  process.exit(1);
+}
+console.log('[structured data output] PASS: parsed and checked ' + structuredData.checked + ' generated HTML pages');
 const linkGraph = analyzeInternalLinkGraph(graphPages, sitemapUrls, origin);
 const bands = linkGraph.distribution;
 
