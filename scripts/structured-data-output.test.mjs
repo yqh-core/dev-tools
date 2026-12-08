@@ -4,6 +4,26 @@ import { inspectStructuredDataOutput } from './structured-data-output.mjs';
 const origin = 'https://www.example.com';
 const schema = (type, fields = {}) => ({ '@context': 'https://schema.org', '@type': type, ...fields });
 const jsonLd = document => '<script type="application/ld+json">' + JSON.stringify(document) + '</script>';
+const siteGraph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': origin + '/#website',
+      url: origin + '/',
+      name: 'DigDevBox',
+      description: 'Practical online tools for developers.',
+      inLanguage: 'en',
+    },
+    {
+      '@type': 'Organization',
+      '@id': origin + '/#organization',
+      name: 'DigDevBox',
+      url: origin + '/',
+      logo: { '@type': 'ImageObject', url: origin + '/og-image.jpg' },
+    },
+  ],
+};
 const canonical = route => '<link rel="canonical" href="' + origin + route + '">';
 
 function toolDocuments(route = '/text-statistics/') {
@@ -60,7 +80,7 @@ function page(file, route, body, documents = [], extras = '') {
   return {
     file,
     html: '<html><head>' + canonical(route) + extras + '</head><body>' + body
-      + documents.map(jsonLd).join('') + '</body></html>',
+      + jsonLd(siteGraph) + documents.map(jsonLd).join('') + '</body></html>',
   };
 }
 
@@ -209,17 +229,28 @@ describe('inspectStructuredDataOutput', () => {
   it('rejects indexable-page schema on a noindex app shell and accepts schema-free static pages', () => {
     const noindexShell = {
       file: 'api-studio/index.html',
-      html: '<html><head><meta name="robots" content="noindex,follow"></head><body><div id="app"></div>' + jsonLd(schema('FAQPage', { mainEntity: [] })) + '</body></html>',
+      html: '<html><head><meta name="robots" content="noindex,follow"></head><body><div id="app"></div>' + jsonLd(siteGraph) + jsonLd(schema('FAQPage', { mainEntity: [] })) + '</body></html>',
     };
     const staticPage = {
       file: 'about/index.html',
-      html: '<html><head>' + canonical('/about/') + '</head><body><h1>About</h1></body></html>',
+      html: '<html><head>' + canonical('/about/') + '</head><body><h1>About</h1>' + jsonLd(siteGraph) + '</body></html>',
     };
     const result = inspect([noindexShell, staticPage]);
-    expect(result.failures.join('\n')).toContain('must not emit indexable-page JSON-LD');
+    expect(result.failures.join('\n')).toContain('must not emit page-level JSON-LD for a static page or app shell');
     expect(result.failures).toHaveLength(1);
-    expect(result.failures[0]).toContain('static page or app shell');
     expect(result.checked).toBe(2);
+  });
+
+  it('accepts the existing shared WebSite and Organization @graph on static and noindex pages', () => {
+    const staticPage = {
+      file: 'about/index.html',
+      html: '<html><head>' + canonical('/about/') + '</head><body><h1>About</h1>' + jsonLd(siteGraph) + '</body></html>',
+    };
+    const appShell = {
+      file: 'api-studio/index.html',
+      html: '<html><head><meta name="robots" content="noindex,follow"></head><body><div id="app"></div>' + jsonLd(siteGraph) + '</body></html>',
+    };
+    expect(inspectStructuredDataOutput([staticPage, appShell], [], origin)).toEqual({ checked: 2, failures: [] });
   });
 
   it('fails closed when the generated page list is empty', () => {
