@@ -1909,6 +1909,7 @@ export const GUIDES: Record<string, ToolGuide> = {
       { q: 'Are arrays of tables supported?', a: 'Yes — [[products]] style arrays become YAML sequences of mappings, which is the standard way to express the same records in YAML.' },
       { q: 'Why does the YAML output quote some values?', a: 'YAML has many implicit-type pitfalls (the Norway problem: "no" parses as false). Emitting quotes where a value could otherwise be interpreted as another YAML type helps retain the parsed TOML value.' },
     ],
+  },
 
   '/nanoid-generator': {
     intro: 'Generates short, URL-safe random identifiers from a 64-character alphabet, in any length up to 256 and in batches up to 200, using crypto-grade randomness in the browser.',
@@ -2157,6 +2158,7 @@ export const GUIDES: Record<string, ToolGuide> = {
       { q: 'What about YAML lists and mixed types?', a: 'Lists map to TOML arrays; supported lists of mappings become arrays of inline tables. TOML has no null value, so a YAML list or mapping containing null cannot be converted and is reported before output is generated.' },
       { q: 'Are YAML anchors, comments and multiline strings preserved?', a: 'Anchors and aliases are resolved into values during parsing, while YAML comments are discarded. Multiline string values remain text, but their source formatting and quoting are rewritten for TOML.' },
     ],
+  },
 
   '/htpasswd-generator': {
     intro: 'Build a complete .htpasswd file with one line per user for Apache or Nginx Basic Auth, then verify an existing username:hash line locally.',
