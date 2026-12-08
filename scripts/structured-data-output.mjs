@@ -292,7 +292,7 @@ export function inspectStructuredDataOutput(pages, sitemapUrls, origin) {
 
     if (!isGuide && !isTool && !isSiteFaq) {
       if (pageTypes.length > 0) failures.push(label + ' must not emit page-level JSON-LD for a static page or app shell');
-      if (sitemapPaths.has(route) && /<meta\b[^>]*name=["'][^"']*content=["'][^"']*noindex/i.test(html)) {
+      if (sitemapPaths.has(route) && /<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html)) {
         failures.push(label + ' is listed in the sitemap while its robots metadata declares noindex');
       }
       continue;
