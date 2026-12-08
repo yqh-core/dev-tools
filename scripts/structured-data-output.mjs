@@ -42,17 +42,18 @@ function markdownText(value) {
 
 function normalizeVisibleText(value, markdown = false) {
   const source = markdown ? markdownText(value) : value;
-  return decodeHtmlEntities(source).normalize('NFC').replace(/[\s\u00a0\u200b]+/g, '').trim();
+  // JSON-LD strings are source text, not HTML: preserve literal entity spellings
+  // such as "&amp;" while the rendered HTML side is decoded exactly once.
+  return String(source ?? '').normalize('NFC').replace(/[\s\u00a0\u200b]+/g, '').trim();
 }
-
 function visibleHtmlText(html) {
   const withoutNonContent = String(html ?? '')
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<head\b[^>]*>[\s\S]*?<\/head\s*>/gi, ' ')
     .replace(/<(script|style|noscript|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ');
-  return normalizeVisibleText(withoutNonContent.replace(/<[^>]*>/g, ' '));
+  const text = withoutNonContent.replace(/<[^>]*>/g, ' ');
+  return normalizeVisibleText(decodeHtmlEntities(text));
 }
-
 function extractCanonical(html, route, origin, failures, label) {
   const tags = [...html.matchAll(/<link\b[^>]*>/gi)]
     .map(match => match[0])
@@ -164,7 +165,7 @@ function validateBreadcrumbs(document, expectedItems, canonical, label, failures
   }
 }
 
-function validateFaqPage(document, visibleText, label, failures) {
+function validateFaqPage(document, visibleText, label, failures, markdownAnswers = false) {
   const questions = document?.mainEntity;
   if (!Array.isArray(questions) || questions.length === 0) {
     failures.push(label + ' FAQPage mainEntity must be a non-empty array');
@@ -183,7 +184,7 @@ function validateFaqPage(document, visibleText, label, failures) {
       continue;
     }
     if (!visibleText.includes(normalizeVisibleText(question.name))) failures.push(prefix + ' is not present in rendered page text');
-    if (!visibleText.includes(normalizeVisibleText(answer.text, true))) failures.push(prefix + ' answer is not present in rendered page text');
+    if (!visibleText.includes(normalizeVisibleText(answer.text, markdownAnswers))) failures.push(prefix + ' answer is not present in rendered page text');
   }
 }
 
@@ -321,7 +322,7 @@ export function inspectStructuredDataOutput(pages, sitemapUrls, origin) {
       if (!byType.has('FAQPage') || pageTypes.length !== 1) failures.push(label + ' site FAQ page must emit exactly one FAQPage in addition to shared site entities');
     }
 
-    if (byType.has('FAQPage')) validateFaqPage(byType.get('FAQPage'), visibleText, label, failures);
+    if (byType.has('FAQPage')) validateFaqPage(byType.get('FAQPage'), visibleText, label, failures, isSiteFaq);
   }
 
   return { checked, failures };
