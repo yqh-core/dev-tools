@@ -1091,7 +1091,7 @@ tools:
 
   toml-to-yaml:
     title: TOML 转 YAML 转换器
-    description: 在浏览器中把 TOML 文档转换为 YAML，将表结构和表数组转换为嵌套映射与列表。
+    description: 在浏览器中把 TOML 文档转换为 YAML，将表结构和表数组转换为嵌套映射与列表，适合配置格式迁移。
 
   math-evaluator:
     title: 数学计算器
@@ -1225,7 +1225,7 @@ tools:
 
   yaml-to-toml:
     title: YAML 转 TOML 转换器
-    description: 在浏览器中把 YAML 文档转换为 TOML，支持嵌套表和数组，并提示 TOML 无法表示的值。
+    description: 在浏览器中把 YAML 文档转换为 TOML，支持嵌套表和数组，并提示 TOML 无法表示的值，适合配置格式迁移。
 
   mac-address-generator:
     title: MAC 地址生成器
