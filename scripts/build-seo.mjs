@@ -518,7 +518,7 @@ try {
     { kind: 'app', routes: APP_ROUTES },
   ]);
   if (routeInventory.invalid.length > 0) {
-    throw new Error(`[build-seo] 路由注册表含非法路径: ${routeInventory.invalid
+    throw new Error(`[build-seo] 路由注册表存在路径或索引策略错误: ${routeInventory.invalid
       .map(item => `${item.kind}:${JSON.stringify(item.path)} (${item.reason})`).join(', ')}`);
   }
   if (routeInventory.collisions.length > 0) {

@@ -7,7 +7,7 @@ describe('inspectSeoRouteInventory', () => {
       { kind: 'static', routes: [{ path: '/' }, { path: '/about' }] },
       { kind: 'tool', routes: [{ path: '/json-prettify' }] },
       { kind: 'guide', routes: [{ path: '/guides/json-prettify' }] },
-      { kind: 'app', routes: [{ path: '/api-studio' }] },
+      { kind: 'app', routes: [{ path: '/api-studio', robots: 'noindex,follow' }] },
     ]);
 
     expect(result).toEqual({ total: 5, invalid: [], collisions: [] });
@@ -57,6 +57,32 @@ describe('inspectSeoRouteInventory', () => {
     expect(result.total).toBe(0);
     expect(result.invalid).toHaveLength(5);
     expect(result.collisions).toEqual([]);
+  });
+
+  it('requires noindex,follow for client-rendered app routes', () => {
+    const result = inspectSeoRouteInventory([
+      {
+        kind: 'app',
+        routes: [
+          { path: '/api-studio', robots: 'index,follow' },
+          { path: '/private-workspace', robots: 'noindex,nofollow' },
+        ],
+      },
+    ]);
+
+    expect(result.total).toBe(2);
+    expect(result.invalid).toEqual([
+      {
+        kind: 'app',
+        path: '/api-studio',
+        reason: 'app routes must declare both noindex and follow robots directives',
+      },
+      {
+        kind: 'app',
+        path: '/private-workspace',
+        reason: 'app routes must declare both noindex and follow robots directives',
+      },
+    ]);
   });
 
   it('accepts the root route as the unique canonical root', () => {

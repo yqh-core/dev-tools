@@ -8,6 +8,7 @@
 
 export interface SeoRouteOwner {
   path: string
+  robots?: string
 }
 
 export interface SeoRouteGroup {
@@ -38,6 +39,13 @@ function canonicalPath(path: string): string {
  * Check all output registries together, including noindex app shells.
  * A route may be present in only one output registry after canonical normalization.
  */
+function hasAppNoindexPolicy(robots?: string): boolean {
+  const directives = new Set(
+    (robots ?? '').toLowerCase().split(',').map(directive => directive.trim()),
+  );
+  return directives.has('noindex') && directives.has('follow');
+}
+
 export function inspectSeoRouteInventory(groups: readonly SeoRouteGroup[]): SeoRouteInventoryResult {
   const owners = new Map<string, { kind: string; path: string }[]>();
   const invalid: SeoRouteInventoryResult['invalid'] = [];
@@ -65,6 +73,13 @@ export function inspectSeoRouteInventory(groups: readonly SeoRouteGroup[]): SeoR
       }
 
       total += 1;
+      if (group.kind === 'app' && !hasAppNoindexPolicy(route.robots)) {
+        invalid.push({
+          kind: group.kind,
+          path: rawPath,
+          reason: 'app routes must declare both noindex and follow robots directives',
+        });
+      }
       const key = canonicalPath(rawPath);
       const list = owners.get(key) ?? [];
       list.push({ kind: group.kind, path: rawPath });
