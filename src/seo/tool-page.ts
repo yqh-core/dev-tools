@@ -45,7 +45,7 @@ export interface ToolSeoEntry {
   /** 人工编写的使用说明；无则为 null，此时骨架不输出使用说明段落。 */
   guide: ToolGuide | null
   /**
-   * 同任务（簇）优先的相关工具，簇内不足时由同分类补齐。
+   * 同任务簇优先；只有没有任何任务簇的工具才使用同分类兜底。
    *
    * 旧的「同分类前 8」会把 `/json-prettify` 链向 `/git-memo`（同属 Development），
    * 对用户毫无意义，也把内链权重散给不相干页面。详见 `src/seo/clusters.ts`。
