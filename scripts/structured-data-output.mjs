@@ -48,6 +48,7 @@ function normalizeVisibleText(value, markdown = false) {
 function visibleHtmlText(html) {
   const withoutNonContent = String(html ?? '')
     .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<head\b[^>]*>[\s\S]*?<\/head\s*>/gi, ' ')
     .replace(/<(script|style|noscript|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ');
   return normalizeVisibleText(withoutNonContent.replace(/<[^>]*>/g, ' '));
 }
