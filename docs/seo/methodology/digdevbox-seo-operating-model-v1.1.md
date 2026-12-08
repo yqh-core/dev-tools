@@ -87,6 +87,19 @@ No release until:
 - event instrumentation and privacy implications are understood;
 - exact scope and deploy action are approved.
 
+
+
+## Construction-stage execution mode — owner directive 2026-12-08
+
+DigDevBox is still in its construction phase and has a small organic-search sample. The current owner priority is **comprehensive SEO implementation, not repeated low-volume reporting**. This changes the work order, not the evidence standards:
+
+- Do not block implementation on fresh GSC/Bing/GA4 exports, AI-visibility reports or repeated audits. Do not ask the owner to export Bing reports as a prerequisite.
+- Use the source registries, actual product behavior, archived research, existing SERP observations and current build gates to choose and validate work. When a task requires fresh SERP verification, do that targeted research; do not substitute a low-volume analytics export for user-intent research.
+- Prioritize shared technical integrity and crawl/index controls, then improve existing canonical tool and guide experiences, task-cluster discovery, information architecture, structured data, mobile usability, performance and accessibility.
+- Work within the S1′ freeze: do not edit protected page content before an authoritative release/clearance. Continue shared architecture and other permitted non-frozen work; prepare page-quality batches for execution after clearance.
+- Prefer no-cost changes. Do not start paid tools, AI prompt tracking, ads, paid links or promotion without separate explicit cost approval.
+- Search/analytics data remain useful as occasional regression checks and later iteration evidence. Small samples are not a reason to postpone useful site construction and are not a basis for claims about growth.
+
 ## Measurement and experimentation
 Use the same reporting windows and property scope across comparisons. Preserve anonymization and aggregation caveats in Search Console. Track search impressions/clicks/CTR by query/page/country/device, AI Search reports where available, tool starts/successes/failures, subsequent usage, and actual revenue/conversions.
 

@@ -6,6 +6,32 @@ Status: active evidence-led execution ledger; runtime changes and production act
 
 This backlog reuses the existing repository issues. It is not intended to replace Issues #57, #58, #59 or #64.
 
+## Owner direction — build-first SEO (effective 2026-12-08)
+
+This section supersedes the earlier measurement-first ordering below. The owner clarified that DigDevBox is still being built and the current task is comprehensive SEO construction, not repeated analysis of a very small traffic sample.
+
+- Do not request Bing Search Performance or Bing AI Performance exports, GSC exports, or other owner-prepared reports as a prerequisite to work.
+- Do not make a low-volume query sample, an AI visibility report, an analytics event funnel or a fresh full-site audit a gate for implementation.
+- Work from existing source architecture, actual product capability, archived six-video research, the SEO Growth Engineering Skill, existing SERP work and build/crawl checks.
+- Prioritize technical SEO and source integrity, then page usefulness and intent alignment, internal discovery, information architecture, structured data, mobile usability, performance and accessibility.
+- Respect the S1′ freeze: do not change protected page copy until authoritative clearance. Continue only safe shared-architecture and non-frozen tasks; prepare a cohesive page-quality batch for after clearance.
+- Use existing free resources. No paid SEO tool, paid tracker, paid link, ad, promotion or other spend without separate explicit cost approval.
+- Traffic and search reports are supporting diagnostics only. Reuse the current baseline and refresh it only when a concrete release/regression question makes it useful.
+
+### Current build baseline
+
+The exact-head Verify evidence recorded in Issue #64 comment #7516067324 reports 249 generated HTML pages (7 static + 121 tools + 121 guides) and 206 sitemap URLs. The sitemap includes 78 guides that pass the current shape and measured-novelty rules. This is build evidence, not a Google indexation count.
+
+### Build-first execution order
+
+1. Preserve and strengthen shared technical SEO controls without changing frozen page content.
+2. Reconcile source/build inventory and remove stale count documentation.
+3. Prepare and, after freeze clearance, execute a systematic quality pass across existing tool pages: real task promise, supported inputs/outputs, first-screen usability, precise metadata, worked examples, limitations, privacy/data flow and relevant tool/guide links.
+4. Improve existing guide pages for independent explanatory value, examples, troubleshooting, content freshness and contextual links. Do not add pages or link volume by quota.
+5. Refine homepage and directory discovery, category/task navigation and paths from discovery to successful tool completion when those surfaces are authorized for editing.
+6. Maintain structured data, canonical/robots/sitemap parity, mobile performance, accessibility and post-build verification.
+7. Review search data periodically after meaningful site changes; do not let low current traffic displace the build backlog.
+
 ## Execution update — 2026-12-08 (first-party data linked and read)
 
 This update supersedes the earlier assumption that current GSC/GA4 data are unavailable. Full evidence and caveats are in `../live-evidence/2026-12-08-gsc-ga4-serp-baseline.md`.
@@ -13,12 +39,12 @@ This update supersedes the earlier assumption that current GSC/GA4 data are unav
 | Track | Current state | Next gate |
 |---|---|---|
 | A1 GSC 28/90-day data | **DONE — initial snapshot read** for `sc-domain:digdevbox.com`; small query sample, 73 page rows over 90 days | Report www-main pages separately from subdomains |
-| A2 Bing Webmaster | **BLOCKED / NOT REFRESHED**; only dated November evidence exists in current repo history | Obtain current query/page export or record connector unavailability |
-| A3 Search Console AI reporting | **TO_VERIFY**; do not interpret an unavailable report as zero AI exposure | Check property UI availability and record what is actually exposed |
+| A2 Bing Webmaster | **DEFERRED — not a prerequisite**; November data remains historical | Do not request owner exports for current SEO work; use only as optional future diagnostics |
+| A3 Search Console AI reporting | **OPTIONAL / DEFERRED**; report availability does not gate implementation | Revisit only when it informs a concrete decision; absence is not zero exposure |
 | A4 indexing / URL examples | **PARTIAL** — 19 URLs inspected; seven primary www targets confirmed indexed, Text Statistics canonical record is stale (last crawl 2026-09-28), JSON Workspace is unknown to Google | Recheck only verified canonical targets and finish URL-level exports through #58/#59 |
-| A5 analytics / event delivery | **PARTIAL** — GA4 connected; 4 organic sessions / 2 active users / 0 key events in 2026-11-08..12-05; code confirms opt-in page_view-only tracking | Define consent-respecting tool events and production verification; do not enable enhanced measurement by default |
-| B1 route inventory | **PARTIAL** — current source registry was counted at 121 tools and route-map coverage; static/guide built-sitemap totals still need exact generated artifact | Derive same-build counts from registries and sitemap |
-| B2 homepage / sitemap comparison | **TO_VERIFY** | Compare exact current generated counts; do not reuse 210-URL November snapshot as current |
+| A5 analytics / event delivery | **DEFERRED** for the current SEO build phase; GA4 remains consent-limited and page_view-only | Do not add events or alter consent as a prerequisite; design instrumentation later if separately authorized |
+| B1 route inventory | **DONE** — exact-head build reports 7 static + 121 tools + 121 guides = 249 generated HTML pages | Re-derive from registries on material route/inclusion changes |
+| B2 homepage / sitemap comparison | **DONE** — 206 sitemap URLs = 7 static + 121 tools + 78 qualifying guides; 43 generated guides are not submitted in sitemap | Keep homepage/tool count tied to the source registry; never call 249 generated pages or 206 sitemap URLs “indexed pages” |
 | C existing landing pages | **RERANKED** — Percentage Calculator remains the leading GSC impression candidate (224 impressions, 0 clicks over 90 days across URL variants); its current title/description already match the actual seven-mode capability | Hold copy until canonical-normalized post-recrawl data and current snippet evidence are available |
 
 Important corrections:
@@ -56,30 +82,31 @@ The latest main-host-normalized report is in `../live-evidence/2026-12-08-gsc-ga
 - Text Statistics' Google-selected non-www canonical was last crawled 2026-09-28. Repository source aligned the canonical host to www on 2026-11-19 (commit `abbbecc6516c77c4b9c783c431fadb8756ed2be5`). Wait for a fresh post-change Google crawl before remediation.
 - Do not use the 210-URL November sitemap as a current count. The source derives tool/static entries and applies a guide novelty gate; exact fresh generated total is still unknown.
 
-## Track A — Re-establish current measurement truth
+## Track A — Optional supporting measurement (deferred during construction)
 
 | Order | Work | Evidence/input | Completion condition |
 |---|---|---|---|
-| A1 | Pull current GSC 28/90-day reports and previous-period comparisons | Domain/property scope, query/page/country/device | Dated export with scope, aggregation caveats and extraction timestamp |
-| A2 | Pull current Bing Webmaster query/page evidence | Same reporting window where available | Candidate page/query pairs identified without claiming cross-engine equivalence |
-| A3 | Check new Search Console AI reporting views | AI clicks/CTR, AI query groups and impression share if surfaced | Property-level availability recorded; absence is not interpreted as zero |
-| A4 | Refresh index coverage and exact URL examples | Page indexing report + URL Inspection/live tests | Each still-relevant URL is classified by intended state and current evidence |
-| A5 | Verify analytics/event pipeline | Consent behavior, production environment, event definitions and delivery | Documented limits and a trustworthy tool_start → tool_success funnel where instrumented |
+| A1 | Reuse the dated GSC/GA4 baseline already in this repository | Exact property scope, host normalization and reporting windows | Keep figures labelled BASELINE; no refresh required before implementation |
+| A2 | Bing Webmaster Web/AI reports | Owner-side CSV/XLSX only if later useful and volunteered | Optional diagnostics only; do not request exports or block construction |
+| A3 | Search Console AI reporting views | Property UI when naturally available | Optional context only; absence is not interpreted as zero exposure |
+| A4 | Targeted index/URL inspection | Only when a release or concrete crawl/index anomaly needs resolution | Resolve the exact URL and intended state; no bulk export exercise |
+| A5 | Analytics/event delivery | Existing consent-limited configuration | Deferred; no consent weakening or measurement infrastructure change without separate approval |
 
-Do not start with a broad SEO code audit while this baseline is missing.
+Low traffic is expected at this stage and is not a reason to pause SEO construction. Reuse existing verified evidence; do not repeat full reports merely to restate small samples.
 
-## Track B — Reconcile the technical inventory
+## Track B — Technical SEO and source integrity
 
 | Order | Work | Completion condition |
 |---|---|---|
-| B1 | Derive tool/static/guide/app/redirect route counts from source registries | One deterministic count report |
-| B2 | Compare the registry report with built sitemap and homepage displayed count | Values and definitions are consistent or explicitly explained |
-| B3 | Correct stale comments in build scripts only after B1/B2 | Narrow source-only change; no page output changes |
-| B4 | Reconcile Issue #58/#59 URL-level findings | Only evidenced URL changes; intentional exclusions retained |
+| B1 | Route inventory and sitemap counts | **DONE** — exact-head build evidence is 249 generated HTML pages / 206 sitemap URLs |
+| B2 | Route/canonical/sitemap/app-shell parity | Existing build gates validate uniqueness, slash normalization, noindex app-shell exclusion and sitemap inclusion rules; retain these as hard checks |
+| B3 | Remove stale hardcoded page-count comments in source/tests | Source-only change; no rendered page output change |
+| B4 | Reuse and selectively improve crawl/build gates | No repeated full audit; add a regression test only for a concrete unguarded failure mode |
+| B5 | Reconcile Issue #58/#59 URL-level findings | Only evidenced URL changes; preserve intentional redirects/noindex/canonical states |
 
 ## Track C — Improve existing landing pages
 
-Choose a small batch only after Track A data confirms the opportunities. Candidate set from the November evidence, not a current priority ranking:
+Do not gate these tasks on low-volume traffic exports. While the S1′ freeze remains in force, do not edit protected page content. Prepare implementation briefs from actual tool capability, existing keyword/SERP research and the Skill; after authoritative freeze clearance, execute cohesive batches across the current canonical pages rather than waiting for a large traffic sample. Candidate set from existing evidence, not a ranking forecast:
 - Percentage Calculator: verify current snippet/query performance after the seven-mode production release.
 - Basic Auth Generator and Safe Links Decoder: refresh Bing queries and current snippets before any edit.
 - Numeronym Generator, ETA Calculator, Text Statistics and IP Locator: rerank from current query/page data.
@@ -109,4 +136,4 @@ Geek Typing remains technical-health-only for the US/EU growth plan until Englis
 
 ## Cadence
 
-Run A first, then B where count drift is verified. Track C should be a bounded batch, not a sitewide rewrite. Track D and E remain selective and evidence-gated.
+Run build-first work from Track B and the existing source architecture. Keep Track A deferred and optional. Prepare Track C page-quality batches while S1′ is frozen, then execute after clearance. Work in coherent batches with focused tests and one required CI/Verify cycle; do not run repeated audits or trigger workflows for tiny edits. Track D and E remain selective, no-cost and product-readiness-gated.
