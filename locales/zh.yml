@@ -1090,8 +1090,8 @@ tools:
     description: 将字符串编码和解码为其 Base64 格式表示形式即可。
 
   toml-to-yaml:
-    title: TOML 到 YAML
-    description: Parse and convert TOML to YAML.
+    title: TOML 转 YAML 转换器
+    description: 在浏览器中把 TOML 文档转换为 YAML，将表结构和表数组转换为嵌套映射与列表。
 
   math-evaluator:
     title: 数学计算器
@@ -1224,8 +1224,8 @@ tools:
     description: 在线HTML编辑器具有功能丰富的所见即所得编辑器，立即获得内容的源代码。
 
   yaml-to-toml:
-    title: YAML 到 TOML
-    description: 解析YAML并将其转换为TOML。
+    title: YAML 转 TOML 转换器
+    description: 在浏览器中把 YAML 文档转换为 TOML，支持嵌套表和数组，并提示 TOML 无法表示的值。
 
   mac-address-generator:
     title: MAC 地址生成器
