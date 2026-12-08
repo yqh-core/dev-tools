@@ -4,7 +4,7 @@ import { TOOL_SEO_PAGES, findOrphanPages } from './tool-page';
 import { STANDALONE_ALLOWLIST } from './clusters';
 
 // F5 防回归门禁的**证伪自检**：证明 findOrphanPages 既是「摆设的反面」（能判红），
-// 又不过度误伤（链到 / 豁免即判绿）。全部用合成小数据，不依赖真实 116 页顺序。
+// 又不过度误伤（链到 / 豁免即判绿）。合成样例不依赖真实工具路由数量或顺序。
 type Page = Parameters<typeof findOrphanPages>[0][number];
 const rel = (p: string) => ({ path: p, name: p });
 const wf = (p: string, current = false) => ({ path: p, name: p, current });
@@ -83,7 +83,7 @@ describe('findOrphanPages — 真实数据当前必须 0 孤立（锁死 F5-02 �
     expect(STANDALONE_ALLOWLIST.size).toBeGreaterThan(0);
   });
 
-  it('116 页里，非豁免工具全部至少有一个语境入口', () => {
+  it('所有当前注册工具页里，非豁免工具全部至少有一个语境入口', () => {
     const orphans = findOrphanPages(TOOL_SEO_PAGES, STANDALONE_ALLOWLIST);
     // 若这里变红，说明新增/改簇让某个工具重新掉成 R=W=0 且没进白名单。
     expect(orphans).toEqual([]);

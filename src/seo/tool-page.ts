@@ -1,5 +1,5 @@
 /**
- * 工具页 SEO 数据层 —— 101 个工具页的**唯一来源**。
+ * 工具页 SEO 数据层 —— 当前注册工具页的**唯一来源**。
  *
  * 被两处消费，因此必须集中定义（同 `src/seo/routes.ts` 的理由）：
  *   1. `scripts/build-seo.mjs` —— 逐工具页渲染骨架 + 生成 sitemap 的工具部分
@@ -9,8 +9,8 @@
  *
  * 本模块**不生产任何新文案**，只把既有真实数据组装起来：
  *   - 工具名 / 一句话描述 ← `defineTool()` 里的 `tools.<key>.title` / `description`
- *     （101/101 均为真实差异化文案，非模板拼接；按 i18n 默认语言 en 取值）
- *   - 使用说明 ← `src/tools/guides.en.ts` 的 `GUIDES[path]`（101/101 条人工编写，
+ *     （使用真实差异化文案，非模板拼接；按 i18n 默认语言 en 取值）
+ *   - 使用说明 ← `src/tools/guides.en.ts` 的 `GUIDES[path]`（人工编写，
  *     与 `guides.zh.ts` 的 key 一一对应，由 `auditToolSeoData` 强制校验）
  *   - 分类 ← `toolsByCategory` 的聚合结果
  *
@@ -80,7 +80,7 @@ function buildEntries(): ToolSeoEntry[] {
   for (const tool of toolsWithCategory) {
     const path = tool.path;
 
-    // —— 数据完整性：这里抛错比构建出 101 个错误页面便宜得多 ——
+    // —— 数据完整性：这里抛错比构建出错误页面后再排查便宜得多 ——
     if (!path || !path.startsWith('/') || path === '/') {
       throw new Error(`[seo/tool-page] 工具路径非法: ${JSON.stringify(path)}（必须是以 / 开头且非根路径）`);
     }
@@ -331,10 +331,9 @@ export function auditToolSeoData() {
     guideLocales: ['en', 'zh'] as const,
     withAbout: TOOL_SEO_PAGES.filter(entry => entry.guide?.about).length,
     withFaqs: TOOL_SEO_PAGES.filter(entry => entry.guide?.faqs?.length).length,
-    // relatedNotes 覆盖：x/101。首页 Blog 区块从这份数据反向聚合，所以这个数字
-    // 同时是「首页会有几篇文章」的上游来源 —— 掉下来肉眼立刻能看出首页少了几张卡。
+    // relatedNotes 覆盖：当前工具路由中的配套文章数量。首页 Blog 区块从这份数据反向聚合。
     withRelatedNotes: TOOL_SEO_PAGES.filter(entry => entry.guide?.relatedNotes?.length).length,
-    // 簇覆盖：x/101。数字掉下来 = 有工具被移出簇或簇数据丢了，肉眼可见。
+    // 簇覆盖：当前工具路由中具有任务工作流关系的数量。
     withCluster: TOOL_SEO_PAGES.filter(entry => entry.cluster).length,
     clusterIds: CLUSTER_IDS,
   };
