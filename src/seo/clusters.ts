@@ -19,8 +19,8 @@
  *    取值行为因此是确定的、可测的 —— 不要把顺序当无关紧要的东西随便调整。
  * 2. **顺序即工作流**：簇内顺序表达「先做什么、再做什么」，workflow 区块按这个顺序
  *    渲染。调顺序 = 改产品语义。
- * 3. **簇成员不足时由同分类兜底补齐**（见 `resolveRelated`）。簇是「优先」，不是「唯一」，
- *    这样单个小簇（如 regex 只有 2 个成员）也能给出够用的推荐，不会退化成空区块。
+ * 3. **有任务簇时只推荐簇内成员**。小簇允许输出少于 max 条，不能用宽泛分类项
+ *    为了填满版面而引入弱相关链接；只有没有任何任务簇的工具才使用同分类兜底。
  * 4. 成员 path 必须是真实存在的工具路由 —— 由 `src/seo/tool-page.ts` 的
  *    `auditToolSeoData()` 在构建期校验，写错会让 `npm run build` 直接失败。
  *
@@ -409,7 +409,10 @@ export function resolveRelated<T extends { path: string; category?: string }>(
     }
   }
 
-  if (picked.length < max && category) {
+  // A task cluster is an explicit relevance contract. Do not dilute it with broad
+  // category neighbours merely to fill the UI; sparse clusters are intentional.
+  // Category fallback remains useful for tools that have no task-cluster membership.
+  if (clusters.length === 0 && picked.length < max && category) {
     for (const tool of tools) {
       if (tool.category === category) {
         push(tool);
