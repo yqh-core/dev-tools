@@ -16,7 +16,7 @@ describe('inspectSeoRouteInventory', () => {
   it('detects a collision between different output registries', () => {
     const result = inspectSeoRouteInventory([
       { kind: 'tool', routes: [{ path: '/api-studio' }] },
-      { kind: 'app', routes: [{ path: '/api-studio' }] },
+      { kind: 'app', routes: [{ path: '/api-studio', robots: 'noindex,follow' }] },
     ]);
 
     expect(result.invalid).toEqual([]);
