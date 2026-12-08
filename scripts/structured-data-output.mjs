@@ -1,5 +1,5 @@
 function readAttribute(tag, name) {
-  const match = tag.match(new RegExp('(?:^|\\s)' + name + '\\s*=\\s*(["\\'])(.*?)\\1', 'i'));
+  const match = tag.match(new RegExp("(?:^|\\s)" + name + "\\s*=\\s*([\"'])(.*?)\\1", "i"));
   return match?.[2] ?? null;
 }
 
@@ -11,7 +11,7 @@ function routeFromFile(file) {
 }
 
 function decodeHtmlEntities(value) {
-  return String(value ?? '').replace(/&(#x[0-9a-f]+|#\\d+|amp|lt|gt|quot|apos|nbsp);/gi, (entity, token) => {
+  return String(value ?? '').replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi, (entity, token) => {
     const lower = token.toLowerCase();
     if (lower === 'amp') return '&';
     if (lower === 'lt') return '<';
@@ -29,33 +29,33 @@ function markdownText(value) {
   const tick = String.fromCharCode(96);
   const inlineCode = new RegExp(tick + '{1,3}([^' + tick + ']*?)' + tick + '{1,3}', 'g');
   return String(value ?? '')
-    .replace(/!\\[([\\s\\S]*?)\\]\\([^)]*\\)/g, '$1')
-    .replace(/\\[([^\\]]+)\\]\\([^)]*\\)/g, '$1')
-    .replace(/<https?:\\/\\/[^>]+>/g, '')
+    .replace(/!\[([\s\S]*?)\]\([^)]*\)/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/<https?:\/\/[^>]+>/g, '')
     .replace(inlineCode, '$1')
-    .replace(/\\*\\*([^*]+)\\*\\*/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
     .replace(/__([^_]+)__/g, '$1')
     .replace(/~~([^~]+)~~/g, '$1')
-    .replace(/(^|\\s)[*_]([^*_]+)[*_](?=\\s|$)/g, '$1$2')
-    .replace(/\\\\([\\\\*_{}\\[\\]()#+\\-.!])/g, '$1');
+    .replace(/(^|\s)[*_]([^*_]+)[*_](?=\s|$)/g, '$1$2')
+    .replace(/\\([\\*_{}\[\]()#+\-.!])/g, '$1');
 }
 
 function normalizeVisibleText(value, markdown = false) {
   const source = markdown ? markdownText(value) : value;
-  return decodeHtmlEntities(source).normalize('NFC').replace(/[\\s\\u00a0\\u200b]+/g, '').trim();
+  return decodeHtmlEntities(source).normalize('NFC').replace(/[\s\u00a0\u200b]+/g, '').trim();
 }
 
 function visibleHtmlText(html) {
   const withoutNonContent = String(html ?? '')
-    .replace(/<!--[\\s\\S]*?-->/g, '')
-    .replace(/<(script|style|noscript|template)\\b[^>]*>[\\s\\S]*?<\\/\\1\\s*>/gi, ' ');
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<(script|style|noscript|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ');
   return normalizeVisibleText(withoutNonContent.replace(/<[^>]*>/g, ' '));
 }
 
 function extractCanonical(html, route, origin, failures, label) {
-  const tags = [...html.matchAll(/<link\\b[^>]*>/gi)]
+  const tags = [...html.matchAll(/<link\b[^>]*>/gi)]
     .map(match => match[0])
-    .filter(tag => (readAttribute(tag, 'rel') ?? '').toLowerCase().split(/\\s+/).includes('canonical'));
+    .filter(tag => (readAttribute(tag, 'rel') ?? '').toLowerCase().split(/\s+/).includes('canonical'));
   if (tags.length !== 1) {
     failures.push(label + ' must contain exactly one canonical link (found ' + tags.length + ')');
     return null;
@@ -82,18 +82,18 @@ function isSchemaContext(context) {
 }
 
 function parseJsonLd(html, label, failures) {
-  const scripts = [...String(html ?? '').matchAll(/<script\\b[^>]*>/gi)];
+  const scripts = [...String(html ?? '').matchAll(/<script\b[^>]*>/gi)];
   const documents = [];
   for (const match of scripts) {
     const type = readAttribute(match[0], 'type')?.split(';')[0].trim().toLowerCase();
     if (type !== 'application/ld+json') continue;
     const contentStart = match.index + match[0].length;
-    const closing = String(html).slice(contentStart).match(/^[\\s\\S]*?<\\/script\\s*>/i);
+    const closing = String(html).slice(contentStart).match(/^[\s\S]*?<\/script\s*>/i);
     if (!closing) {
       failures.push(label + ' JSON-LD script #' + (documents.length + 1) + ' is not closed');
       continue;
     }
-    const raw = closing[0].replace(/<\\/script\\s*>$/i, '').trim();
+    const raw = closing[0].replace(/<\/script\s*>$/i, '').trim();
     if (!raw) {
       failures.push(label + ' JSON-LD script #' + (documents.length + 1) + ' is empty');
       continue;
@@ -211,6 +211,16 @@ export function inspectStructuredDataOutput(pages, sitemapUrls, origin) {
     return { checked: 0, failures: ['no generated HTML pages were supplied for structured-data validation'] };
   }
 
+  const sitemapPaths = new Set();
+  for (const rawUrl of sitemapUrls ?? []) {
+    try {
+      const url = new URL(rawUrl);
+      if (url.origin === canonicalOrigin) sitemapPaths.add(url.pathname);
+    } catch {
+      // Sitemap URL validation has its own fail-closed gate.
+    }
+  }
+
   let checked = 0;
   for (const page of pages) {
     const file = String(page?.file ?? '');
@@ -234,11 +244,14 @@ export function inspectStructuredDataOutput(pages, sitemapUrls, origin) {
     const byType = new Map(documents.map(document => [document['@type'], document]));
     const visibleText = visibleHtmlText(html);
     const isGuide = route.startsWith('/guides/');
-    const isTool = /class=["'][^"']*\\bdd-tool-seo\\b[^"']*["']/i.test(html);
+    const isTool = /class=["'][^"']*\bdd-tool-seo\b[^"']*["']/i.test(html);
     const isSiteFaq = route === '/faq/';
 
     if (!isGuide && !isTool && !isSiteFaq) {
       if (documents.length > 0) failures.push(label + ' must not emit indexable-page JSON-LD for a static page or app shell');
+      if (sitemapPaths.has(route) && /<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html)) {
+        failures.push(label + ' is listed in the sitemap while its robots metadata declares noindex');
+      }
       continue;
     }
 
@@ -248,7 +261,7 @@ export function inspectStructuredDataOutput(pages, sitemapUrls, origin) {
       if (byType.has('SoftwareApplication')) failures.push(label + ' guide pages must not emit SoftwareApplication JSON-LD');
       if (documents.length !== (byType.has('FAQPage') ? 3 : 2)) failures.push(label + ' guide page contains an unexpected JSON-LD type combination');
       if (canonical) {
-        const toolPath = route.replace(/^\\/guides/, '').replace(/\\/$/, '') + '/';
+        const toolPath = route.replace(/^\/guides/, '').replace(/\/$/, '') + '/';
         const toolUrl = canonicalOrigin + toolPath;
         if (byType.has('Article')) validateArticle(byType.get('Article'), canonical, toolUrl, label, failures);
         if (byType.has('BreadcrumbList')) validateBreadcrumbs(byType.get('BreadcrumbList'), [canonicalOrigin + '/', toolUrl, canonical], canonical, label, failures);
@@ -263,10 +276,10 @@ export function inspectStructuredDataOutput(pages, sitemapUrls, origin) {
       }
     } else {
       if (!byType.has('FAQPage') || documents.length !== 1) failures.push(label + ' site FAQ page must emit exactly one FAQPage JSON-LD document');
-      if (canonical) validateFaqPage(byType.get('FAQPage'), visibleText, label, failures);
     }
 
     if (byType.has('FAQPage')) validateFaqPage(byType.get('FAQPage'), visibleText, label, failures);
   }
+
   return { checked, failures };
 }
