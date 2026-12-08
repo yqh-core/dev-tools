@@ -18,6 +18,13 @@ const tools: Tool[] = [
   { path: '/jwt-parser', category: 'Development' },
   { path: '/base64-string-converter', category: 'Converter' },
   { path: '/base64-file-converter', category: 'Converter' },
+  { path: '/text-to-unicode', category: 'Text' },
+  { path: '/text-to-binary', category: 'Text' },
+  { path: '/text-to-nato-alphabet', category: 'Text' },
+  { path: '/morse-code-converter', category: 'Text' },
+  { path: '/numeronym-generator', category: 'Text' },
+  { path: '/ascii-text-drawer', category: 'Text' },
+  { path: '/emoji-picker', category: 'Text' },
   { path: '/category-only-a', category: 'Standalone' },
   { path: '/category-only-b', category: 'Standalone' },
 ];
@@ -87,6 +94,40 @@ describe('resolveRelated — cross-task cluster membership', () => {
 
     expect(related.map(tool => tool.path)).toEqual(['/regex-memo', '/text-replacer']);
     expect(related).toHaveLength(2);
+  });
+
+  it('connects Emoji Picker with Unicode code-point conversion inside the text-encoding task', () => {
+    const expected = [
+      '/text-to-unicode',
+      '/text-to-binary',
+      '/text-to-nato-alphabet',
+      '/morse-code-converter',
+      '/numeronym-generator',
+      '/ascii-text-drawer',
+    ];
+    const related = resolveRelated({
+      path: '/emoji-picker',
+      category: 'Text',
+      tools,
+    }).map(tool => tool.path);
+
+    expect(related).toEqual(expected);
+    expect(resolveRelated({
+      path: '/text-to-unicode',
+      category: 'Text',
+      tools,
+    }).map(tool => tool.path)).toContain('/emoji-picker');
+    expect(clusterOf('/emoji-picker')?.id).toBe('text-encoding');
+    expect(clusterOf('/text-to-unicode')?.id).toBe('text-encoding');
+    expect(resolveWorkflow({ path: '/emoji-picker', tools }).map(item => item.item.path)).toEqual([
+      '/text-to-unicode',
+      '/text-to-binary',
+      '/text-to-nato-alphabet',
+      '/morse-code-converter',
+      '/numeronym-generator',
+      '/ascii-text-drawer',
+      '/emoji-picker',
+    ]);
   });
 
   it('keeps category fallback when a tool does not belong to any cluster', () => {
