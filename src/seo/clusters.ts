@@ -274,11 +274,10 @@ export const TOOL_CLUSTERS: ToolCluster[] = [
       '/htpasswd-generator',
     ],
   },
-  // —— 原单一 `text` 簇有 15 个成员，而 resolveRelated 按簇内顺序 slice(0, max=6)：
-  //    第 7 位及以后的工具（rmb-uppercase 第15、numeronym-generator 第12、
-  //    morse-code-converter 第11）在任何同簇页的「相关工具」里结构性不出现，
-  //    与语义相关性无关。拆成三个 ≤6 成员的语义小簇修掉该缺陷（F5-01，2026-10-20）。
-  //    三个簇互不相交 ⇒ 主簇归属唯一、workflow 顺序仍在各自任务内成立。
+  // —— 原单一 `text` 簇有 15 个成员，而 resolveRelated 每页最多展示 6 个近邻：
+  //    拆成语义任务簇后，编码簇保持 6 个推荐位；Emoji Picker 与 Text to Unicode
+  //    围绕字符选择 / Unicode 码点查看形成直接上下游，因此编码簇扩为 7 个成员，
+  //    每个成员仍恰好能看到其余 6 个近邻（F5-01，2026-10-20 起持续维护）。
   {
     // 把文本转成另一种编码 / 表示形式。
     id: 'text-encoding',
@@ -289,6 +288,7 @@ export const TOOL_CLUSTERS: ToolCluster[] = [
       '/morse-code-converter',
       '/numeronym-generator',
       '/ascii-text-drawer',
+      '/emoji-picker',
     ],
   },
   {
@@ -353,9 +353,6 @@ export const STANDALONE_ALLOWLIST: ReadonlySet<string> = new Set([
   // 随机端口号生成：当前工具集中没有端口分配、端口占用探测或端口服务发现工具；
   // IPv4 子网 / WHOIS 等网络工具解决的是不同任务，硬归入 IP 簇会制造误导性关联。
   '/random-port-generator',
-  // Emoji 搜索与复制：当前没有 emoji 词典、表情检索或表情文本处理的第二个工具；
-  // Unicode 编码转换虽涉及字符表示，但不是按名称/类别查找并复制 emoji 的同一任务。
-  '/emoji-picker',
 ]);
 
 /** 主簇索引：path → 第一个包含它的簇（多归属时的取值规则，见文件头）。 */
