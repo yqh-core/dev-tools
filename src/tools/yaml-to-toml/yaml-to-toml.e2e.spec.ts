@@ -43,7 +43,6 @@ test.describe('Tool - YAML to TOML', () => {
   });
 });
 
-
 test('Chinese converter and guide copy render at mobile and desktop sizes', async ({ browser }, testInfo) => {
   const context = await browser.newContext({ locale: 'zh-CN', viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
@@ -71,7 +70,7 @@ test('Chinese converter and guide copy render at mobile and desktop sizes', asyn
       expect(geometry.document).toBeLessThanOrEqual(geometry.viewport);
       if (width === 390 || width === 1440) {
         await page.screenshot({
-          path: testInfo.outputPath('config-converter-yaml-to-toml-zh-' + width + '.png'),
+          path: testInfo.outputPath(`config-converter-yaml-to-toml-zh-${width}.png`),
           fullPage: true,
         });
       }
