@@ -901,8 +901,8 @@ tools:
     description: Encode and decode Base64 online — URL-safe base64url, padding options, binary-safe text, with RFC 4648 and atob()/btoa() notes. Free, in your browser.
 
   toml-to-yaml:
-    title: TOML to YAML
-    description: Parse and convert TOML to YAML.
+    title: TOML to YAML Converter
+    description: Convert TOML documents to YAML in your browser. Preserve table structure and arrays of tables as YAML mappings and lists.
 
   math-evaluator:
     title: Math evaluator
@@ -1035,8 +1035,8 @@ tools:
     description: "Format text visually with headings, paragraphs, lists, quotes, inline formatting and code blocks, then copy the generated HTML. Tables, images, links and direct source editing are not supported."
 
   yaml-to-toml:
-    title: YAML to TOML
-    description: Parse and convert YAML to TOML.
+    title: YAML to TOML Converter
+    description: Convert YAML documents to TOML in your browser. Check nested tables, arrays, and values TOML can represent.
 
   mac-address-generator:
     title: MAC address generator
