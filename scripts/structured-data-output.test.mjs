@@ -193,7 +193,8 @@ describe('inspectStructuredDataOutput', () => {
     };
     const result = inspect([noindexShell, staticPage]);
     expect(result.failures.join('\n')).toContain('must not emit indexable-page JSON-LD');
-    expect(result.failures).not.toContain(expect.stringContaining('static page'));
+    expect(result.failures).toHaveLength(1);
+    expect(result.failures[0]).toContain('static page or app shell');
     expect(result.checked).toBe(2);
   });
 
