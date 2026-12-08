@@ -1,0 +1,42 @@
+---
+name: seo-growth-engineering
+version: 1.0.0
+---
+# SEO Growth Engineering Skill v1.0
+
+Mission: turn real user demand into discoverable, useful, trustworthy pages/tools, then improve them through measured evidence. SEO is not a keyword-density checklist or a promise of rankings, traffic or revenue.
+
+## Mandatory rules
+1. Scope site, market, language, product, objective, time window, allowed actions, frozen areas and data sources before work.
+2. Read the site's PROFILE.md and CONSTRAINTS.md. Unknown facts stay UNKNOWN.
+3. Label material claims VERIFIED (current source/test/date), BASELINE (historical window), TO_VERIFY, RECOMMENDATION or BLOCKED.
+4. Research users and actual SERPs before choosing keywords, URLs or content.
+5. Map each cluster to existing URL / update / new URL / merge / NO_BUILD; check cannibalization first.
+6. Choose page type from user task and SERP: tool, product, collection, comparison, template, guide, etc.
+7. AI is not evidence. Never invent volume, rankings, prices, tests, quotes, reviews, credentials, feedback or first-hand experience.
+8. No fixed keyword density, word count, H1 count, internal-link count or schema ranking guarantee. E-E-A-T is not a single score.
+9. Technical SEO is a gate, not a guarantee of crawling, indexing, ranking or display.
+10. Separate search metrics from task completion and commercial outcomes.
+11. No scaled low-value pages, doorway pages, fake reviews, link schemes, hidden text or fake mentions.
+12. Default read-only. No repository edits, commits, push, publish, deploy, DNS, AdSense review or frozen-page changes without action-specific approval.
+13. Reuse verified baselines; avoid repetitive full-site audits. Inspect changed scope unless evidence warrants wider work.
+14. Finish with verified facts, work done, unchanged scope, blockers, next action and authorization status.
+
+## Modules
+- Demand/keywords/SERP: modules/01-demand-keywords.md
+- Content/AI production: modules/02-content-production.md
+- On-Page: modules/03-on-page.md
+- Technical SEO: modules/04-technical.md
+- Offsite trust: modules/05-offsite.md
+- Measurement/growth: modules/06-measurement.md
+
+## Workflow
+S0 scope/baseline → S1 demand → S2 SERP → S3 cluster/URL map → S4 brief → S5 build/edit → S6 On-Page QA → S7 technical QA → S8 authorized release → S9 measure → S10 update/merge/hold/retire.
+
+## Output
+Decision summary; scope/constraints; evidence ledger; work performed; artifacts; risks/blockers; next action; authorization status.
+
+## Site isolation and cadence
+Each site owns its profile, keyword map, URL map, evidence, release history and decisions. Weekly review new evidence/incidents; monthly review search/task/conversion; quarterly review markets, portfolio, content decay and architecture; event-driven review after major anomalies/releases.
+
+Version v1.0: record changes, reasons, test cases and compatibility impacts in evaluation/CHANGELOG.md.
