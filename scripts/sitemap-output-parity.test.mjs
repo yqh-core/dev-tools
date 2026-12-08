@@ -46,6 +46,17 @@ describe('inspectSitemapOutputParity', () => {
     expect(result.failures.join('\n')).toContain('safe canonical route path');
   });
 
+  it('rejects URLs whose absolute serialization normalizes a default port', () => {
+    const result = inspect(
+      ['https://www.example.com:443/tools/'],
+      new Map([['/tools/', page(origin + '/tools/')]]),
+    );
+
+    expect(result.failures).toContain(
+      'sitemap entry #1 is not serialized as its canonical absolute URL: https://www.example.com:443/tools/',
+    );
+  });
+
   it('rejects duplicate route paths even when the sitemap repeats the same URL', () => {
     const result = inspect(
       [origin + '/tools/', origin + '/tools/'],
