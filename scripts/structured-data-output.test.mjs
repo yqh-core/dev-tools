@@ -141,6 +141,22 @@ describe('inspectStructuredDataOutput', () => {
     expect(result).toEqual({ checked: 1, failures: [] });
   });
 
+  it('preserves literal HTML entity and markup examples in plain-text guide FAQs', () => {
+    const question = 'What is the difference between named and numeric entities?';
+    const answer = 'Named ones (&amp;, &lt;) are readable; numeric ones (&#38;, &#x26;) work for every character. Literal tags such as <strong> stay text here.';
+    const escapeText = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    const body = '<article><h1>HTML Entities Guide</h1><dl><dt>' + escapeText(question) + '</dt><dd>' + escapeText(answer) + '</dd></dl></article>';
+    const result = inspect([
+      page(
+        'guides/html-entities/index.html',
+        '/guides/html-entities/',
+        body,
+        [...guideDocuments('/guides/html-entities/', '/html-entities/'), faqDocument(question, answer)],
+      ),
+    ]);
+    expect(result).toEqual({ checked: 1, failures: [] });
+  });
+
   it('accepts the site FAQ when Markdown links resolve to the visible link label', () => {
     const question = 'Where is the privacy policy?';
     const answer = 'Read the [privacy policy](/privacy/) for the full details.';
