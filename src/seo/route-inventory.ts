@@ -27,8 +27,11 @@ export interface SeoRouteInventoryResult {
 }
 
 function canonicalPath(path: string): string {
-  if (path === '/') return '/'
-  return `/${path.replace(/^\/+|\/+$/g, '')}/`
+  if (path === '/') {
+    return '/';
+  }
+
+  return `/${path.replace(/^\/+|\/+$/g, '')}/`;
 }
 
 /**
@@ -36,13 +39,13 @@ function canonicalPath(path: string): string {
  * A route may be present in only one output registry after canonical normalization.
  */
 export function inspectSeoRouteInventory(groups: readonly SeoRouteGroup[]): SeoRouteInventoryResult {
-  const owners = new Map<string, { kind: string; path: string }[]>()
-  const invalid: SeoRouteInventoryResult['invalid'] = []
-  let total = 0
+  const owners = new Map<string, { kind: string; path: string }[]>();
+  const invalid: SeoRouteInventoryResult['invalid'] = [];
+  let total = 0;
 
   for (const group of groups) {
     for (const route of group.routes) {
-      const rawPath: unknown = route?.path
+      const rawPath: unknown = route?.path;
       if (
         typeof rawPath !== 'string'
         || rawPath.length === 0
@@ -57,21 +60,21 @@ export function inspectSeoRouteInventory(groups: readonly SeoRouteGroup[]): SeoR
           kind: group.kind,
           path: rawPath,
           reason: 'expected an absolute route path without query, fragment, duplicate slashes or dot segments',
-        })
-        continue
+        });
+        continue;
       }
 
-      total += 1
-      const key = canonicalPath(rawPath)
-      const list = owners.get(key) ?? []
-      list.push({ kind: group.kind, path: rawPath })
-      owners.set(key, list)
+      total += 1;
+      const key = canonicalPath(rawPath);
+      const list = owners.get(key) ?? [];
+      list.push({ kind: group.kind, path: rawPath });
+      owners.set(key, list);
     }
   }
 
   const collisions = [...owners.entries()]
     .filter(([, list]) => list.length > 1)
-    .map(([path, list]) => ({ path, owners: list }))
+    .map(([path, list]) => ({ path, owners: list }));
 
-  return { total, invalid, collisions }
+  return { total, invalid, collisions };
 }

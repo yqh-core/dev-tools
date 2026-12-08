@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
-import { inspectSeoRouteInventory } from './route-inventory'
+import { describe, expect, it } from 'vitest';
+import { inspectSeoRouteInventory } from './route-inventory';
 
 describe('inspectSeoRouteInventory', () => {
   it('accepts distinct static, tool, guide and app-shell routes', () => {
@@ -8,18 +8,18 @@ describe('inspectSeoRouteInventory', () => {
       { kind: 'tool', routes: [{ path: '/json-prettify' }] },
       { kind: 'guide', routes: [{ path: '/guides/json-prettify' }] },
       { kind: 'app', routes: [{ path: '/api-studio' }] },
-    ])
+    ]);
 
-    expect(result).toEqual({ total: 5, invalid: [], collisions: [] })
-  })
+    expect(result).toEqual({ total: 5, invalid: [], collisions: [] });
+  });
 
   it('detects a collision between different output registries', () => {
     const result = inspectSeoRouteInventory([
       { kind: 'tool', routes: [{ path: '/api-studio' }] },
       { kind: 'app', routes: [{ path: '/api-studio' }] },
-    ])
+    ]);
 
-    expect(result.invalid).toEqual([])
+    expect(result.invalid).toEqual([]);
     expect(result.collisions).toEqual([
       {
         path: '/api-studio/',
@@ -28,17 +28,17 @@ describe('inspectSeoRouteInventory', () => {
           { kind: 'app', path: '/api-studio' },
         ],
       },
-    ])
-  })
+    ]);
+  });
 
   it('detects canonical slash aliases before they can write the same output path', () => {
     const result = inspectSeoRouteInventory([
       { kind: 'static', routes: [{ path: '/about' }] },
       { kind: 'tool', routes: [{ path: '/about/' }] },
-    ])
+    ]);
 
-    expect(result.collisions[0]?.path).toBe('/about/')
-  })
+    expect(result.collisions[0]?.path).toBe('/about/');
+  });
 
   it('rejects relative, query-bearing, fragment-bearing and ambiguous paths', () => {
     const result = inspectSeoRouteInventory([
@@ -49,18 +49,18 @@ describe('inspectSeoRouteInventory', () => {
         { path: '/double//slash' },
         { path: '/dot/../segment' },
       ] },
-    ])
+    ]);
 
-    expect(result.total).toBe(0)
-    expect(result.invalid).toHaveLength(5)
-    expect(result.collisions).toEqual([])
-  })
+    expect(result.total).toBe(0);
+    expect(result.invalid).toHaveLength(5);
+    expect(result.collisions).toEqual([]);
+  });
 
   it('accepts the root route as the unique canonical root', () => {
     const result = inspectSeoRouteInventory([
       { kind: 'static', routes: [{ path: '/' }] },
-    ])
+    ]);
 
-    expect(result).toEqual({ total: 1, invalid: [], collisions: [] })
-  })
-})
+    expect(result).toEqual({ total: 1, invalid: [], collisions: [] });
+  });
+});
