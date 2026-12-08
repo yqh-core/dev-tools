@@ -23,15 +23,18 @@ const tools: Tool[] = [
 ];
 
 describe('resolveRelated — cross-task cluster membership', () => {
-  it('links Regex Tester to the actual regex replacement tool', () => {
+  it('keeps Regex Tester recommendations inside its task cluster instead of filling with broad category neighbours', () => {
     const related = resolveRelated({
       path: '/regex-tester',
       category: 'Development',
       tools,
     }).map(tool => tool.path);
 
-    expect(related).toContain('/regex-memo');
-    expect(related).toContain('/text-replacer');
+    expect(related).toEqual(['/regex-memo', '/text-replacer']);
+    expect(related).not.toContain('/git-memo');
+    expect(related).not.toContain('/random-port-generator');
+    expect(related).not.toContain('/crontab-generator');
+    expect(related).not.toContain('/json-viewer');
   });
 
   it('links Text Replacer back to Regex Tester without changing its primary text workflow', () => {
@@ -72,6 +75,18 @@ describe('resolveRelated — cross-task cluster membership', () => {
     ]);
     expect(related).toContain('/base64-file-converter');
     expect(new Set(related).size).toBe(related.length);
+  });
+
+  it('allows a sparse task cluster to return fewer than max instead of adding weak category matches', () => {
+    const related = resolveRelated({
+      path: '/regex-tester',
+      category: 'Development',
+      tools,
+      max: 6,
+    });
+
+    expect(related.map(tool => tool.path)).toEqual(['/regex-memo', '/text-replacer']);
+    expect(related).toHaveLength(2);
   });
 
   it('keeps category fallback when a tool does not belong to any cluster', () => {
