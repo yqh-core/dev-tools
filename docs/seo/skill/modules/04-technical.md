@@ -1,0 +1,5 @@
+# SEO-04 Technical SEO
+
+Release gate: HTTP/status and server stability; robots access; correct meta robots/noindex; canonical consistency with links/sitemap/redirects; sitemap contains canonical indexable URLs; important pages discoverable through links; JS/rendered core content; mobile completeness; Core Web Vitals/user experience; valid structured data; GSC Page indexing/Sitemaps/URL Inspection/Performance. Combine GSC with live HTML, logs and canonical/noindex checks.
+
+Sitemap submission does not guarantee indexing. robots.txt is not a deindexing method. URL Inspection API is not a bulk submission API. Google Indexing API has narrow eligible use cases, not ordinary webpages. Crawl budget is not a fixed quota; ordinary sites should first fix quality, duplication, server response, links and discovery. Technical pass does not guarantee crawl, index or rank. No code change or deployment without specific approval.

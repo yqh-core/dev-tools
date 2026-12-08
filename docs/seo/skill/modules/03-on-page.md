@@ -1,0 +1,3 @@
+# SEO-03 On-Page
+
+Check unique and accurate Title/Meta; logical heading structure; complete task-focused content; stable readable URL; crawlable contextual internal links; relevant images and accurate Alt; valid structured data matching visible content; appropriate CTA; mobile usability and accessibility. Do not prescribe fixed character formulas, keyword density, word count, H1 count or link count. Schema does not guarantee display or ranking. FAQ content may help users, but do not target FAQ rich results as Google Search stopped displaying them (2026-05-07 official update in research baseline). E-E-A-T is not a single ranking score. Return URL-specific QA and proposed edits; do not change files without authorization.
