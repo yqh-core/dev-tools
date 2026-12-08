@@ -83,7 +83,7 @@ describe('findOrphanPages — 真实数据当前必须 0 孤立（锁死 F5-02 �
     expect(STANDALONE_ALLOWLIST.size).toBeGreaterThan(0);
   });
 
-  it('所有非豁免工具页都至少有一个语境入口', () => {
+  it('所有当前注册工具页里，非豁免工具全部至少有一个语境入口', () => {
     const orphans = findOrphanPages(TOOL_SEO_PAGES, STANDALONE_ALLOWLIST);
     // 若这里变红，说明新增/改簇让某个工具重新掉成 R=W=0 且没进白名单。
     expect(orphans).toEqual([]);
