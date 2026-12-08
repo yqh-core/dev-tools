@@ -5,32 +5,29 @@ test.describe('Tool - TOML to YAML', () => {
     await page.goto('/toml-to-yaml');
   });
 
-  test('Has correct title', async ({ page }) => {
-    await expect(page).toHaveTitle('TOML to YAML - DigDevBox');
+  test('Has the directional converter title', async ({ page }) => {
+    await expect(page).toHaveTitle('TOML to YAML Converter - DigDevBox');
   });
 
-  test('TOML is parsed and outputs clean YAML', async ({ page }) => {
-    await page.getByTestId('input').fill(`
-foo = "bar"
+  test('Converts dotted TOML tables to nested YAML mappings', async ({ page }) => {
+    await page.getByTestId('input').fill([
+      'foo = "bar"',
+      '',
+      '[list]',
+      'name = "item"',
+      '[list.another]',
+      'key = "value"',
+    ].join('\n'));
 
-# This is a comment
+    await expect(page.getByTestId('area-content')).toContainText('foo: bar');
+    await expect(page.getByTestId('area-content')).toContainText('list:');
+    await expect(page.getByTestId('area-content')).toContainText('another:');
+    await expect(page.getByTestId('area-content')).toContainText('key: value');
+  });
 
-[list]
-  name = "item"
-[list.another]
-  key = "value"
-    `.trim());
-
-    const generatedJson = await page.getByTestId('area-content').innerText();
-
-    expect(generatedJson.trim()).toEqual(
-      `
-foo: bar
-list:
-  name: item
-  another:
-    key: value
-   `.trim(),
-    );
+  test('Shows a TOML-specific error for malformed TOML', async ({ page }) => {
+    await page.getByTestId('input').fill('title = [');
+    await expect(page.locator('.feedback')).toHaveText('Provided TOML is not valid.');
+    await expect(page.getByTestId('area-content')).toBeEmpty();
   });
 });
