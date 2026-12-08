@@ -183,6 +183,15 @@ describe('inspectStructuredDataOutput', () => {
     expect(result.failures.join('\n')).toContain('BreadcrumbList item 2 must reference');
   });
 
+  it('does not treat FAQ text in document metadata as visible body content', () => {
+    const question = 'Is the FAQ answer displayed?';
+    const answer = 'This sentence belongs in the visible FAQ body.';
+    const html = '<html><head>' + canonical('/faq/') + '<title>' + question + answer + '</title></head><body><p>Other body content.</p></body></html>';
+    const result = inspect([{ file: 'faq/index.html', html: html.replace('</body>', jsonLd(faqDocument(question, answer)) + '</body>') }]);
+    expect(result.failures.join('\n')).toContain('is not present in rendered page text');
+    expect(result.failures.join('\n')).toContain('answer is not present in rendered page text');
+  });
+
   it('rejects FAQ entries with malformed answer shape or text absent from the page', () => {
     const invalidShape = faqDocument('Visible question?', 'Visible answer.');
     invalidShape.mainEntity[0].acceptedAnswer = { '@type': 'Question', text: 'Visible answer.' };
