@@ -250,6 +250,16 @@ jobs:
           if-no-files-found: warn
           retention-days: 3
 
+
+      - name: Upload YAML and TOML converter localized screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: config-converter-responsive-\${{ github.sha }}
+          path: test-results/**/config-converter-*.png
+          if-no-files-found: warn
+          retention-days: 3
+
       - name: 校验产物
         run: |
           set -euo pipefail
