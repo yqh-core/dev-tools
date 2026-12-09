@@ -1,17 +1,14 @@
-# DigDevBox SEO knowledge base
-
-## Latest execution checkpoint — 2026-12-09 (PR #471 browser locator corrections underway)
+## Latest execution checkpoint — 2026-12-09 (PR #471: one remaining SQL test assertion corrected)
 
 Current Main: `2204d907b94e6216294b9ea072ebc26480f00c42`.
 
 ### Current P1 batch — CSV-to-JSON + SQL Formatter
 
-PR [#471](https://github.com/yqh-core/dev-tools/pull/471) remains OPEN / UNMERGED. Its latest tested head `aa7e166294d52a522815fd712963ef4ff9e8536e` passed CI but Verify Chromium found four locator-only failures:
-- CSV preview assertions used exact text matching even though the heading contains a nested row/column summary span; use a text regex for `Data preview`.
-- SQL custom selectors were indexed globally, where the main-site locale selector occupies the first `.c-select`; identify the page controls via their visible `Dialect` / `Keyword case` labels, then interact with the nested option list.
-- The observed failures are Playwright element selection timeouts, not CSV parser or SQL formatter output mismatches. Other existing-suite tests passed; the batch remains unmerged pending a fresh complete exact-head run.
+PR [#471](https://github.com/yqh-core/dev-tools/pull/471) remains OPEN / UNMERGED pending fresh exact-head validation. The corrected head `ca222439406e481b708055bcb0e2b3d42a2b645f` passed CI [#48292806222](https://github.com/yqh-core/dev-tools/actions/runs/48292806222), while Verify [#48292806201](https://github.com/yqh-core/dev-tools/actions/runs/48292806201) completed Main build/typecheck and SEO gates, then reported **299 Chromium tests passed / 1 failed**.
 
-The tests remain source-backed. No runtime, page copy, title/H1/meta, keyword map, route, canonical, robots, Sitemap, locale, analytics/consent or production settings are changed.
+The single failure was a stale page-global selector assertion: `.c-select`.nth(0) resolves to the site locale control (`English`), not SQL Formatter's Dialect selector. The label-scoped helper had already selected `MySQL` within the labelled Dialect control and verified the selected value. The redundant global assertion has now been removed; formatted/minified output assertions remain. This is a test-only correction, not an observed product defect.
+
+The earlier CSV preview and SQL dropdown locator mismatches are corrected. No runtime, page copy, title/H1/meta, keyword map, route, canonical, robots, Sitemap, locale, analytics/consent, production settings or spend are changed. Fresh exact-head CI and Verify are required before merge.
 
 ### Prior completed batch
 
