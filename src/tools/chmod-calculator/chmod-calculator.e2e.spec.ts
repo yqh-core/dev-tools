@@ -24,7 +24,7 @@ test.describe('Tool - Chmod Calculator', () => {
 
     const results = page.locator('.octal-result');
     await expect(results.nth(0)).toHaveText('421');
-    await expect(results.nth(1)).toHaveText('r----w---x');
+    await expect(results.nth(1)).toHaveText('r---w---x');
     await expect(page.getByRole('textbox').first()).toBeVisible();
 
     await checkboxes.nth(0).click();

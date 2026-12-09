@@ -17,7 +17,7 @@ test.describe('Tool - Nano ID Generator', () => {
   });
 
   test('applies custom length and quantity settings', async ({ page }) => {
-    const fields = page.getByRole('spinbutton');
+    const fields = page.locator('.n-input-number input');
     await expect(fields).toHaveCount(2);
 
     await fields.nth(0).fill('12');
@@ -32,19 +32,23 @@ test.describe('Tool - Nano ID Generator', () => {
     }
   });
 
-  test('rejects a one-character alphabet and uses distinct custom characters after correction', async ({ page }) => {
+  test('explains the minimum custom alphabet size and normalizes duplicate characters', async ({ page }) => {
     const alphabet = page.getByPlaceholder('Leave empty to use the preset above', { exact: true });
+    const refresh = page.getByTestId('refresh');
+    const output = page.getByTestId('nanoids');
+
     await alphabet.fill('a');
 
-    await expect(page.getByText('Add at least two distinct characters', { exact: true })).toBeVisible();
-    await expect(page.getByTestId('refresh')).toBeDisabled();
-    await expect(page.getByTestId('nanoids')).toHaveCount(0);
+    await expect(page.getByText('Needs at least two distinct characters.', { exact: true })).toBeVisible();
+    await expect(refresh).toBeDisabled();
+    await expect(output).toHaveCount(0);
 
     await alphabet.fill('aab');
-    await expect(page.getByText('Add at least two distinct characters', { exact: true })).toHaveCount(0);
-    await page.getByTestId('refresh').click();
+    await expect(page.getByText('Needs at least two distinct characters.', { exact: true })).toHaveCount(0);
+    await expect(page.getByText('2 characters in the alphabet, about 21 bits of entropy per ID.', { exact: true })).toBeVisible();
+    await refresh.click();
 
-    const values = (await page.getByTestId('nanoids').locator('pre').innerText()).trim().split(/\r?\n/);
+    const values = (await output.locator('pre').innerText()).trim().split(/\r?\n/);
     expect(values).toHaveLength(5);
     for (const value of values) {
       expect(value).toHaveLength(21);
