@@ -1,4 +1,33 @@
-## Latest execution checkpoint — 2026-12-09 (PR #474 integrated; PR #476 assertion correction underway)
+## Latest execution checkpoint — 2026-12-09 (PR #476 integrated; structured-converter acceptance batch opened)
+
+Current Main: `d1bf588694b59a88704976b0568435b17e860536`.
+
+### Completed — PR #476 XML Formatter + YAML Prettify browser acceptance
+
+PR [#476](https://github.com/yqh-core/dev-tools/pull/476) was squash-merged as `d1bf588694b59a88704976b0568435b17e860536`.
+- Corrected exact-head CI #48321389193: SUCCESS on `c11c8d5811018c1d6cd0fa457d333888a318b712`.
+- Corrected exact-head Verify #48321389072: SUCCESS, including Main build/typecheck, SEO/example gates, full selected Chromium E2E, XML Formatter/YAML Prettify responsive screenshots, artifact validation/upload and aggregate gate.
+- PR mergeability/head were re-fetched before integration; squash merge completed.
+- Post-merge Main CI #48323616218 and Verify #48323616252: SUCCESS on the merge commit.
+- Post-merge read-only SEO Crawl Audit #48323735956, Post-deploy SEO Smoke #48323735860 and API Studio Smoke #48323735929: SUCCESS.
+- The PR changed E2E expectations/coverage, the existing Main Verify selection and ownership/action inventories, and SEO engineering records only. No product runtime or public content changed. These read-only workflow results are not a Production deployment or a new indexation/ranking/traffic claim.
+
+### Active — existing JSON / TOML / YAML converter acceptance
+
+Branch: `test/seo-p1-json-toml-yaml-converter-acceptance-2026-12-09`, based on the current Main above.
+- Existing routes: `/json-to-toml/`, `/toml-to-json/`, `/yaml-to-json-converter/`. All three are already represented in the JSON conversion task cluster and qualitative P1 landed keyword map; that label is not search-volume or traffic evidence.
+- Reconcile existing browser specs with current locked titles; add malformed-input feedback/recovery and 320px mobile checks; YAML conversion retains explicit merge-key coverage.
+- Register all three tests in the existing Main Chromium Verify and ownership lists; add one grouped screenshot artifact. Upload-artifact inventory moves 28 → 29. No new workflow/job/runner.
+- This batch does not change converter runtime, visible page copy, title/H1/meta, keyword map, URLs, canonical, robots, Sitemap or locale.
+- Exact-head CI and Verify are required; merge only after both succeed and the exact PR head is re-fetched as mergeable.
+
+### Protected boundaries
+
+S1′ editorial freeze remains active. No Production publishing/deployment, DNS/Cloudflare/Pages/Worker setting change, analytics/consent change, AdSense action, paid SEO service or spend. Technical browser acceptance is not search indexation, ranking, traffic or revenue evidence.
+
+---
+
+## Historical checkpoint — 2026-12-09 (PR #474 integrated; PR #476 assertion correction underway)
 
 Current Main: `713064c87a4f0958c7d9090754d74a3f132a1a96`.
 
