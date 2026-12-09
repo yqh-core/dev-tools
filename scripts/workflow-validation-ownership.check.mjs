@@ -65,6 +65,8 @@ const mainSpecs = [
   'src/tools/user-agent-parser/user-agent-parser.e2e.spec.ts',
   'src/tools/temperature-converter/temperature-converter.e2e.spec.ts',
   'src/tools/px-rem-converter/px-rem-converter.e2e.spec.ts',
+  'src/tools/url-parser/url-parser.e2e.spec.ts',
+  'src/tools/json-to-get-params/json-to-get-params.e2e.spec.ts',
   'src/pages/home-task-discovery.e2e.spec.ts',
   'src/pages/homepage-visual-baseline.e2e.spec.ts',
   'src/components/CollapsibleToolMenu.e2e.spec.ts',
