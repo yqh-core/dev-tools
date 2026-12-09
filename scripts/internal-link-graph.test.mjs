@@ -49,6 +49,8 @@ describe('analyzeInternalLinkGraph', () => {
     const pages = [{
       file: 'index.html',
       html: '<link rel="canonical" href="https://www.example.com/">'
+        + '<!-- <a href="/target/">Commented-out link</a> -->'
+        + '<script>const sample = \'<a href="/target/">Script text</a>\';</script>'
         + '<a data-href="/target/">Data attribute only</a>'
         + '<a href="/target/" rel="nofollow">Explicit nofollow</a>'
         + '<a href="/target/" data-rel="nofollow">Real href with unrelated data attribute</a>',
