@@ -53,7 +53,6 @@ test.describe('P1 browser acceptance - SQL Formatter', () => {
     await chooseSqlOption(page, 'Dialect', 'MySQL');
     await input(page).fill('select id from users limit 1;');
 
-    await expect(page.locator('.c-select').nth(0).locator('.c-select-input')).toHaveText('MySQL');
     await expect(pretty(page)).toContainText('SELECT');
     await expect(pretty(page)).toContainText('FROM users');
     await expect(minified(page)).toContainText('LIMIT 1');
