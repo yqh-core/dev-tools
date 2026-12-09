@@ -83,6 +83,7 @@ test.describe('Tool - Numeronym generator', () => {
     await expect(input).toBeVisible();
     const reference = page.getByRole('table', { name: 'Common developer numeronym reference' });
     await expect(reference.getByRole('columnheader')).toHaveCount(3);
+    expect(await reference.locator('th').evaluateAll(headers => headers.every(header => header.getAttribute('scope') === 'col'))).toBe(true);
     await expect(page.getByTestId('numeronym-reference-scroll')).toHaveCSS('overflow-x', 'auto');
   });
 

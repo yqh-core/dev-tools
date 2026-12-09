@@ -75,6 +75,7 @@ test.describe('Tool - text statistics', () => {
       await expect(input).toBeVisible();
       await expect(table).toBeVisible();
       await expect(table.getByRole('columnheader')).toHaveCount(3);
+      expect(await table.locator('th').evaluateAll(headers => headers.every(header => header.getAttribute('scope') === 'col'))).toBe(true);
       await expect(page.getByTestId('top-terms-table-scroll')).toHaveCSS('overflow-x', 'auto');
       const dimensions = await page.evaluate(() => ({
         documentWidth: document.documentElement.scrollWidth,

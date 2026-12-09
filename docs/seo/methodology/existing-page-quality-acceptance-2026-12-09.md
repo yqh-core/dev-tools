@@ -8,7 +8,7 @@ The 2026-12-08 P0 browser-test inventory in Issue #64 comment `7522249080` is su
 
 Also already integrated:
 - PR #425: task-cluster related-tool relevance.
-- PR #423: static-route EN/ZH metadata regression tests.
+- Current Main test `src/seo/page-meta.test.ts`: static-route EN/ZH metadata completeness and uniqueness.
 - PR #450: static server-rendered internal-link discovery.
 
 ## Source findings and implementation

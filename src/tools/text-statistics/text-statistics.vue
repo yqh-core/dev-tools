@@ -213,13 +213,13 @@ const summary = computed(() => [
       <p mb-2 text-xs opacity-70 data-test-id="term-denominator">
         {{ t('tools.text-statistics.analyzedTokens', { count: termAnalysis.totalTokens }) }}
       </p>
-      <div class="w-full max-w-full overflow-x-auto" data-test-id="top-terms-table-scroll">
-  <table v-if="termAnalysis.terms.length" w-full border-collapse text-sm :aria-label="t('tools.text-statistics.topTerms')">
+      <div v-if="termAnalysis.terms.length" class="w-full max-w-full overflow-x-auto" data-test-id="top-terms-table-scroll">
+          <table w-full border-collapse text-sm :aria-label="t('tools.text-statistics.topTerms')">
           <thead>
             <tr border-b text-left>
-              <th py-2 pr-2>{{ t('tools.text-statistics.termColumn') }}</th>
-              <th py-2 pr-2 text-right>{{ t('tools.text-statistics.countColumn') }}</th>
-              <th py-2 text-right>{{ t('tools.text-statistics.shareColumn') }}</th>
+              <th scope="col" py-2 pr-2>{{ t('tools.text-statistics.termColumn') }}</th>
+              <th scope="col" py-2 pr-2 text-right>{{ t('tools.text-statistics.countColumn') }}</th>
+              <th scope="col" py-2 text-right>{{ t('tools.text-statistics.shareColumn') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -230,7 +230,7 @@ const summary = computed(() => [
             </tr>
           </tbody>
         </table>
-</div>
+      </div>
       <p v-else text-sm opacity-70 data-test-id="no-terms">
         {{ t('tools.text-statistics.noTerms') }}
       </p>
