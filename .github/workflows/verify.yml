@@ -146,6 +146,8 @@ jobs:
           src/tools/ipv4-subnet-calculator/ipv4-subnet-calculator.e2e.spec.ts
           src/tools/xml-to-json/xml-to-json.e2e.spec.ts
           src/tools/markdown-to-html/markdown-to-html.e2e.spec.ts
+          src/tools/case-converter/case-converter.e2e.spec.ts
+          src/tools/user-agent-parser/user-agent-parser.e2e.spec.ts
           src/pages/home-task-discovery.e2e.spec.ts
           src/pages/static-html-discovery.e2e.spec.ts
           src/pages/homepage-visual-baseline.e2e.spec.ts
@@ -194,6 +196,17 @@ jobs:
           path: |
             test-results/**/seo-p1-xml-to-json-320.png
             test-results/**/seo-p1-markdown-to-html-320.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload Case Converter and User Agent Parser responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: case-converter-user-agent-parser-responsive-${{ github.sha }}
+          path: |
+            test-results/**/seo-p1-case-converter-320.png
+            test-results/**/seo-p1-user-agent-parser-320.png
           if-no-files-found: warn
           retention-days: 3
 

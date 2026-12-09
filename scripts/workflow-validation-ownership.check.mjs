@@ -55,6 +55,8 @@ const mainSpecs = [
   'src/tools/ipv4-subnet-calculator/ipv4-subnet-calculator.e2e.spec.ts',
   'src/tools/xml-to-json/xml-to-json.e2e.spec.ts',
   'src/tools/markdown-to-html/markdown-to-html.e2e.spec.ts',
+  'src/tools/case-converter/case-converter.e2e.spec.ts',
+  'src/tools/user-agent-parser/user-agent-parser.e2e.spec.ts',
   'src/pages/home-task-discovery.e2e.spec.ts',
   'src/pages/homepage-visual-baseline.e2e.spec.ts',
   'src/components/CollapsibleToolMenu.e2e.spec.ts',
@@ -80,6 +82,7 @@ const mainArtifacts = [
   'csv-to-json-sql-prettify-responsive',
   'base64-file-ipv4-subnet-responsive',
   'xml-to-json-markdown-to-html-responsive',
+  'case-converter-user-agent-parser-responsive',
 ];
 
 function jobSection(name, nextName) {
