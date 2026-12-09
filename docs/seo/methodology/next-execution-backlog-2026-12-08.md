@@ -14,13 +14,12 @@ PR [#471](https://github.com/yqh-core/dev-tools/pull/471) was squash-merged as `
 
 ### Current batch — Base64 File Converter + IPv4 Subnet Calculator
 
-Branch: `test/seo-p1-base64-file-ipv4-subnet-browser-acceptance-2026-12-09`, based on Main `abe5fa309f3922e7845b4a1978625f85af9fce79`; current recorded head at documentation update `f8cf69786de8346d9a78565bf03ab6915e3b7046`. No PR is open yet.
+PR [#472](https://github.com/yqh-core/dev-tools/pull/472) is OPEN on branch `test/seo-p1-base64-file-ipv4-subnet-browser-acceptance-2026-12-09`, based on Main `abe5fa309f3922e7845b4a1978625f85af9fce79`.
 
 - Base64 File Converter: test upload-to-Base64 fidelity, invalid-input gating, valid download name/extension, valid PNG preview decode and 320px layout.
 - IPv4 Subnet Calculator: test default /24 calculations, custom /27 calculations, next/previous blocks, invalid prefix feedback and 320px scrollable result table.
-- Add two new specs to the existing Main Chromium Verify step, the exact Main/API validation ownership check, and a single combined responsive screenshot artifact. Keep the existing one-runner build + browser-validation design; no new lane/workflow.
-- Action runtime inventory is updated for one additional `actions/upload-artifact@v7.0.0` reference (24 → 25). No action versions or permissions change.
-- Current branch tests have been authored and wired, but exact-head CI and Verify have not yet been run. Treat all results as PENDING until the PR workflows return success.
+- Both specs are registered in the existing Main Chromium Verify step, exact Main/API validation ownership check, and a single combined responsive screenshot artifact. The audited upload-artifact count is 25; action versions and permissions remain unchanged.
+- First CI on head `a8dff79bc12af15ed6ceab2456d12ff3688752e0` failed Lint on five uses of global `Buffer` (repository rule `n/prefer-global/buffer`). The two specs now explicitly import `Buffer` from `node:buffer`; the dated acceptance record documents the finding and correction. Fresh exact-head CI/Verify are required; the initial head is not merge evidence.
 - No product runtime, public copy, title/H1/meta, keyword map, route, canonical, robots, Sitemap, locale, analytics/consent or Production configuration change.
 
 ### Invariants and release boundary
