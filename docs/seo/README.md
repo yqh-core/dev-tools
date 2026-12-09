@@ -1,24 +1,25 @@
 # DigDevBox SEO knowledge base
 
-## Latest Main checkpoint — 2026-12-09 (PR #461 integrated; P1 converter coverage next)
+## Latest Main checkpoint — 2026-12-09 (PR #462 integrated; Nanoid / Chmod acceptance next)
 
-Current Main: `2f379118d3a89b615c1fbb44a6cd0309079d4870`.
+Current Main: `0c22afcbf91be3d37e2b482c88406010932b79cb`.
 
-[PR #461](https://github.com/yqh-core/dev-tools/pull/461) merged at `2f379118d3a89b615c1fbb44a6cd0309079d4870` after exact-head CI #48247744288 SUCCESS and Verify #48247744295 SUCCESS. The Verify run completed the Main build, SEO prechecks, full selected Chromium E2E suite, responsive screenshot checks and artifact upload. Post-merge Main CI #48249332227 and Verify #48249332157 also completed SUCCESS.
+[PR #462](https://github.com/yqh-core/dev-tools/pull/462) merged at `0c22afcbf91be3d37e2b482c88406010932b79cb` after exact-head CI #48250084197 SUCCESS and Verify #48250084137 SUCCESS. Verify included the corrected Main/API Studio ownership guard, Main build/typecheck, SEO checks, the full selected Chromium suite, responsive screenshots and artifact uploads. Post-merge Main CI #48251428324 and Verify #48251428306 also completed SUCCESS.
 
-The PR integrated browser regression only for the existing Math Evaluator and Percentage Calculator workflows, updated the existing Chromium Verify selection, and synchronized these SEO documents. No Vue component, product behavior, visible page copy, title/H1/meta description, keyword map, route, canonical, robots, Sitemap, locale, analytics/consent, Cloudflare production configuration or deployment setting changed.
+PR #462 added only tests, existing Verify workflow selection, Main/API Studio ownership assertions and SEO documentation. Base64 String Converter coverage now includes Unicode round-trip, URL-safe Base64, invalid-input recovery and 320px fit. URL Encoder coverage includes reserved-character percent-encoding, malformed escape recovery and 320px fit. No Vue component, product behavior, protected copy, metadata, route, canonical, robots, Sitemap, locale, analytics/consent, Cloudflare production setting or Production deployment changed.
 
-PR #458 is closed as superseded. PRs #448, #451 and #452 remain open **Draft** and release-held: #448's native Math Evaluator input label is a separate rendered-markup change; #451 changes the production SEO build artifact; #452 retains the remaining Numeronym, ETA and Text Statistics UI/localization changes. The Percentage Calculator E2E-only case from #452 was extracted into #461.
+PR #458 is closed as superseded. PRs #448, #451 and #452 remain Draft and release-held: #448's visible Math input label is a rendered-markup change; #451 changes private SEO build output; #452 retains Numeronym Generator, ETA Calculator and Text Statistics UI/localization changes. The Percentage Calculator E2E-only test from #452 was extracted into #461.
 
 ### Next P1 existing-tool browser acceptance
 
-Prepare focused browser regressions for the existing `/base64-string-converter/` and `/url-encoder/` routes. The current keyword-map records mark both as P1 / high competition and landed; this is planning state, not search-volume, ranking or indexation evidence.
+Continue with the existing canonical routes `/nanoid-generator/` and `/chmod-calculator/`. Both are marked P1 / landed in the source keyword map; this is a project priority, not measured search volume, ranking, indexation or traffic.
 
-- Base64 String Converter: verify Unicode round-trip, URL-safe Base64 encoding/decoding, invalid-input feedback and recovery, plus 320px viewport fit.
-- URL Encoder: verify `encodeURIComponent` percent-encoding round-trip, malformed escape feedback and recovery, plus 320px viewport fit.
-- Add both specs to the existing Main Chromium Verify command. No new workflow lane, page, guide, URL, metadata or copy change is needed.
+- Nano ID Generator: validate default 21-character URL-safe IDs, requested length/quantity, custom-alphabet validation and duplicate-character normalization, and 320px fit.
+- Chmod Calculator: validate the default no-permission state, owner/group/public permission mapping to octal and symbolic forms, generated command text, reversible checkbox interaction and 320px fit.
+- Add both specs to the existing Main Chromium Verify job and its workflow-ownership test. Do not create a new workflow lane.
 
-These are test-only changes. If a real mobile overflow or usability defect is found, record it separately and keep any rendered UI correction behind the Production publication gate.
+Only browser tests, the existing Verify selection, ownership checks and SEO documentation are in scope. If a real page markup defect is observed, document it separately and keep any rendered UI fix release-held until its own Production publication decision.
+
 
 This directory is the version-controlled SEO knowledge base for the DigDevBox main-site repository. It combines the six-video research set, integrated methodology, DigDevBox-specific commercial SEO method, reusable SEO Growth Engineering Skill, project evidence and an evidence-led operating review.
 
