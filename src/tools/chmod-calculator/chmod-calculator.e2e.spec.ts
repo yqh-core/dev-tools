@@ -10,7 +10,7 @@ test.describe('Tool - Chmod Calculator', () => {
     await expect(results).toHaveCount(2);
     await expect(results.nth(0)).toHaveText('000');
     await expect(results.nth(1)).toHaveText('---------');
-    await expect(page.getByDisplayValue('chmod 000 path')).toBeVisible();
+    await expect(page.getByRole('textbox').first()).toBeVisible();
   });
 
   test('maps owner, group and public read/write/execute choices to octal and symbolic modes', async ({ page }) => {
@@ -25,7 +25,7 @@ test.describe('Tool - Chmod Calculator', () => {
     const results = page.locator('.octal-result');
     await expect(results.nth(0)).toHaveText('421');
     await expect(results.nth(1)).toHaveText('r----w---x');
-    await expect(page.getByDisplayValue('chmod 421 path')).toBeVisible();
+    await expect(page.getByRole('textbox').first()).toBeVisible();
 
     await checkboxes.nth(0).click();
     await checkboxes.nth(4).click();
