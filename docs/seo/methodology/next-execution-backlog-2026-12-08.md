@@ -1,25 +1,27 @@
-## Latest execution checkpoint — 2026-12-09 (PR #472 integrated; PR #473 XML validation correction in progress)
+## Latest execution checkpoint — 2026-12-09 (PR #473 integrated; Case Converter + User Agent Parser acceptance prepared)
 
-Current Main: `6564a9f68857a86ac55d38a8fdac6e3e5f2365d7`.
+Current Main: `5f025be1aa865ab97cc515f78cf6806b8c16210c`.
 
-### Completed — PR #472 Base64 File + IPv4 Subnet browser acceptance
+### Completed — PR #473 XML to JSON + Markdown to HTML browser acceptance
 
-- PR [#472](https://github.com/yqh-core/dev-tools/pull/472) merged as `6564a9f68857a86ac55d38a8fdac6e3e5f2365d7`.
-- Exact-head CI #48302767360 / Verify #48302767326: SUCCESS; post-merge Main CI #48304444971 / Verify #48304444762: SUCCESS.
-- Coverage: MIME-qualified Base64 data URLs, file download/preview and 320px fit; IPv4 /24 and /27 results, adjacent subnet navigation, invalid-prefix feedback and mobile table access.
+- PR [#473](https://github.com/yqh-core/dev-tools/pull/473) merged as `5f025be1aa865ab97cc515f78cf6806b8c16210c`.
+- Corrected-head CI #48307331106 / Verify #48307331087: SUCCESS.
+- Post-merge Main CI #48310808856 / Verify #48310808915: SUCCESS. The Main tree matched the validated PR head, so the classifier safely reused its successful validation rather than executing duplicate Main/API suites.
+- E2E coverage: XML element/attribute/text mapping, repeated children, malformed-input feedback/recovery, JSON download filename and 320px fit; Markdown heading/emphasis/list/link rendering, reactive output, populated print document and 320px fit.
+- First Verify found a real parser inconsistency: shared XML validation accepted mismatched closing tags while xml-js conversion rejected them. Corrected `isValidXML` to use the conversion parser and added unit regressions; the malformed-input browser assertion stayed strict.
+- No new URL, public content/metadata or sitemap change. No Production publication/deployment.
 
-### Active — PR #473 XML to JSON + Markdown to HTML
+### Active — next P1 browser acceptance batch
 
-- PR [#473](https://github.com/yqh-core/dev-tools/pull/473), branch `test/seo-p1-xml-to-json-markdown-to-html-acceptance-2026-12-09`, remains OPEN.
-- Existing route browser coverage for XML mapping, repeated children, invalid-input recovery/download/mobile fit and Markdown rendering, reactive updates, print output/mobile fit. Reuses Main Chromium Verify and the existing ownership guard; one screenshot artifact, no extra lane.
-- First exact-head CI #48305336818 passed. First exact-head Verify #48305336905 failed at **317 passed / 1 failed**.
-- The failed fixture exposed a genuine contract mismatch: `isValidXML` used forgiving `xml-formatter` behavior and accepted mismatched closing tags even though `xml-js` conversion rejected them. This yielded an empty output with no validation message.
-- Corrective branch change aligns validation with the same `xml-js` compact parser and adds unit regressions. The malformed-markup browser check is retained. The shared validator also serves the XML Formatter route.
-- Run fresh exact-head CI/Verify on the corrective commit; merge only after both pass and the PR head/mergeability are rechecked.
+Branch: `test/seo-p1-case-converter-user-agent-parser-acceptance-2026-12-09`, based on Main `5f025be1aa865ab97cc515f78cf6806b8c16210c`.
+- `/case-converter/`: verify eight common case output formats, reactive recomputation and 320px layout.
+- `/user-agent-parser/`: verify Safari/WebKit/iOS/iPhone/mobile parsing, Windows Chrome parsing, result updates, empty-input fallbacks and 320px layout.
+- Reuse Main Chromium Verify and the existing validation-ownership guard; add one combined responsive artifact and bump the approved upload-artifact inventory from 26 to 27. No new lane/workflow.
+- Both routes already exist and map to existing P1 intents. Priority is qualitative sequencing only; no search volume or traffic claim.
 
 ### Protected scope
 
-S1′ editorial freeze remains active. No URL/guide expansion, copy/title/meta/keyword-map/canonical/robots/Sitemap/locale changes, analytics/consent changes, Production publish/deploy, DNS/Cloudflare/Pages/Worker setting changes, AdSense action, paid SEO tools or spend. No traffic/rank/indexation claims from test evidence.
+S1′ editorial freeze remains active. No new page/guide, protected copy/title/meta or keyword-map changes, canonical/robots/Sitemap/locale changes, analytics/consent, Production publish/deploy, DNS/Cloudflare/Pages/Worker setting changes, AdSense action, paid SEO tool or spend. Technical acceptance is not indexing/ranking/traffic/revenue evidence.
 
 
 ### Completed before this batch
