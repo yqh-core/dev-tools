@@ -156,6 +156,9 @@ jobs:
           src/tools/user-agent-parser/user-agent-parser.e2e.spec.ts
           src/tools/temperature-converter/temperature-converter.e2e.spec.ts
           src/tools/px-rem-converter/px-rem-converter.e2e.spec.ts
+          src/tools/image-resize/image-resize.e2e.spec.ts
+          src/tools/image-crop/image-crop.e2e.spec.ts
+          src/tools/image-color-picker/image-color-picker.e2e.spec.ts
           src/pages/home-task-discovery.e2e.spec.ts
           src/pages/static-html-discovery.e2e.spec.ts
           src/pages/homepage-visual-baseline.e2e.spec.ts
@@ -250,6 +253,18 @@ jobs:
           path: |
             test-results/**/seo-p1-temperature-converter-320.png
             test-results/**/seo-p1-px-rem-converter-320.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload Image Resize, Crop and Color Picker responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: image-tools-responsive-${{ github.sha }}
+          path: |
+            test-results/**/seo-p1-image-resize-320.png
+            test-results/**/seo-p1-image-crop-320.png
+            test-results/**/seo-p1-image-color-picker-320.png
           if-no-files-found: warn
           retention-days: 3
 
