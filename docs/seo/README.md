@@ -12,16 +12,15 @@ PR [#471](https://github.com/yqh-core/dev-tools/pull/471) was squash-merged as `
 - Post-merge Main Verify [#48298090302](https://github.com/yqh-core/dev-tools/actions/runs/48298090302): SUCCESS; required Verify build and aggregate gate passed, with Main/API validation lanes safely reused/skipped.
 - Issue #64 has the dated progress record. No runtime, page copy, title/H1/meta, route, canonical, robots, Sitemap, locale, analytics/consent or production configuration changed. Merge was test/workflow/docs only; no production publish or deployment was initiated.
 
-### Active next batch — existing Base64 File Converter + IPv4 Subnet Calculator
+### Active batch — Base64 File Converter + IPv4 Subnet Calculator
 
-Branch: `test/seo-p1-base64-file-ipv4-subnet-browser-acceptance-2026-12-09`  
-Current implementation head: `f8cf69786de8346d9a78565bf03ab6915e3b7046` (based on Main `abe5fa309f3922e7845b4a1978625f85af9fce79`); PR has not yet been opened.
+PR [#472](https://github.com/yqh-core/dev-tools/pull/472) is OPEN on branch `test/seo-p1-base64-file-ipv4-subnet-browser-acceptance-2026-12-09`, based on Main `abe5fa309f3922e7845b4a1978625f85af9fce79`.
 
 - `/base64-file-converter/`: real browser coverage for file upload → exact Base64 output, invalid-input action gating, valid file download/name/extension, PNG preview decode and 320px responsive layout.
 - `/ipv4-subnet-calculator/`: default /24 outputs, custom /27 calculation, adjacent block navigation, invalid prefix feedback and 320px scrollable-table use.
 - Both specs are registered in the existing Main Chromium Verify lane and Main/API Studio validation ownership guard. One combined screenshot artifact is added; the approved upload-artifact inventory is updated from 24 to 25.
-- Changes are test/workflow/docs only. No new URL, app runtime, visible copy, title/H1/meta, keyword map, canonical/robots/Sitemap, locale, analytics/consent or production setting is changed.
-- Exact-head CI and Verify have not yet run for this branch; do not claim PASS until both workflows complete successfully.
+- First exact-head CI on `a8dff79bc12af15ed6ceab2456d12ff3688752e0` failed five Lint findings, all from direct use of global `Buffer`. Both specs now import `Buffer` from `node:buffer`, and the acceptance record documents the correction. Fresh exact-head CI and Verify must pass; first-head results are historical only.
+- Changes are test/workflow/docs only. No new page, app runtime, visible copy, title/H1/meta, keyword map, canonical/robots/Sitemap, locale, analytics/consent or production setting is changed.
 
 ### Protected boundaries
 
