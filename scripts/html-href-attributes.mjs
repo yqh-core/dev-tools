@@ -111,9 +111,9 @@ export function extractHtmlStartTags(html, tagNameFilter = null) {
     index = end + 1;
 
     // Ignore declarations, processing instructions and closing tags.
-    if (/^<\\s*[!?/]/.test(tag)) continue;
+    if (/^<\s*[!?/]/.test(tag)) continue;
 
-    const nameMatch = /^<\\s*([a-z][a-z0-9:-]*)\\b/i.exec(tag);
+    const nameMatch = /^<\s*([a-z][a-z0-9:-]*)\b/i.exec(tag);
     if (!nameMatch) continue;
     const tagName = nameMatch[1].toLowerCase();
 
