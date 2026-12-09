@@ -6,6 +6,29 @@ Status: active evidence-led execution ledger; runtime changes and production act
 
 This backlog reuses the existing repository issues. It is not intended to replace Issues #57, #58, #59 or #64.
 
+## Execution update — 2026-12-09 (build-first technical continuity)
+
+### Integrated on the current mainline
+The latest verified Main commit is `0a435203d6ae0929d1b0d1d5d92751d156afd63a` (PR #432). The following SEO-related batches are already merged and have completed their exact-head CI/Verify gates and post-merge Main checks:
+
+- PR #429: removed the stale “100+ free online developer tools” wording from the standalone noindex 404 fallback while preserving noindex/no-canonical/no-schema behavior.
+- PR #430: documented the real locale/indexation boundary. English remains the default prerendered document; runtime Chinese switching does not create a separately crawlable Chinese URL set.
+- PR #431: corrected internal-link graph parsing to count real anchors and exclude explicit `nofollow` links.
+- PR #432: shared exact HTML start-tag/attribute parsing between internal-link and canonical/redirect gates, avoiding `data-href` / `xlink:href` false positives and embedded inert markup.
+
+No sitemap expansion, protected editorial rewrite, production deployment, analytics-consent change, paid service or AdSense action was performed in these batches.
+
+### Current implementation batch
+Add a source-derived, private build inventory report and a hard membership check that makes the distinction between:
+- prerendered static, tool and guide HTML;
+- separately generated noindex app shells;
+- guides included in or excluded from the sitemap by the existing quality gates; and
+- actual sitemap URL count.
+
+The check must prove that the sitemap exactly matches all static routes, tool routes and content-qualified guide routes, while excluding app shells and guides that did not meet the current inclusion rules. The generated report remains in `.build/`, outside `dist/`; its numbers are build-output counts, never Google-indexed page counts. Existing route, canonical, sitemap, structured-data and orphan gates remain strict.
+
+Next after this control: continue safe, shared technical quality and accessibility work; prepare canonical tool/guide quality batches without modifying S1′-protected copy until authoritative clearance is present. Preserve the English-first single-URL indexation model; locale expansion and any production action remain separately gated.
+
 ## Owner direction — build-first SEO (effective 2026-12-08)
 
 This section supersedes the earlier measurement-first ordering below. The owner clarified that DigDevBox is still being built and the current task is comprehensive SEO construction, not repeated analysis of a very small traffic sample.
@@ -139,40 +162,31 @@ Geek Typing remains technical-health-only for the US/EU growth plan until Englis
 Run build-first work from Track B and the existing source architecture. Keep Track A deferred and optional. Prepare Track C page-quality batches while S1′ is frozen, then execute after clearance. Work in coherent batches with focused tests and one required CI/Verify cycle; do not run repeated audits or trigger workflows for tiny edits. Track D and E remain selective, no-cost and product-readiness-gated.
 
 
-
-## Execution update — 2026-12-09 (technical integrity and next page brief)
+## Execution update — 2026-12-09 (mainline integration and next technical gate)
 
 ### Mainline integration verified
-The following SEO batches are now merged to the current `main` and have their recorded exact-head acceptance:
+The current mainline baseline at this update is `51175572f84180215db69a8caec25492ab7273b8`.
 
-- PRs #418–#422: archived SEO research/operating model, route inventory and app-shell robots integrity, sitemap-to-generated-HTML parity, JSON-LD output integrity, and YAML/TOML reliability.
-- PRs #425–#426: task-cluster internal discovery/static-route metadata coverage, and structured-data/converter regression coverage. Superseded #423/#424 were closed.
-- PRs #428–#432: main-site SEO profile/constraints and Skill v1.0.1; accurate noindex 404 fallback and narrowly scoped SEO-doc validation; explicit single-URL locale boundary; exact real-anchor / nofollow internal-link graph; shared exact HTML href parsing for canonical/redirect/link gates.
-- PR #432 merge SHA: `0a435203d6ae0929d1b0d1d5d92751d156afd63a`. Exact-head CI #48199938001 and Verify #48199937960 passed. Post-merge Main CI #48201516798 and Verify #48201516843 passed. The exact-head acceptance included 152 test files / 1,707 tests, build/crawl validation, targeted Chromium and artifact integrity.
+- **PR #433** merged as `6a09f4295f295e9effae9b1f8d30182511be3524`: the shared exact-element scanner now validates actual canonical links, robots directives and JSON-LD script blocks across generated Sitemap and structured-data gates. Exact-head CI #48202661995 and Verify #48202661948 both succeeded. Post-merge Main CI #48204260323 succeeded; post-merge Main Verify #48204260321 is still in progress at this checkpoint.
+- **PR #434** merged as `a9d062b92bf265cbb23c1991585c8e089bd15b15`: build-time source-derived inventory and exact Sitemap membership checks were added, with eight regression tests. Build counts are source/build evidence, not indexation or traffic.
+- **PR #436** merged as `5719f03c5ae63e09b271b243e68b7571e1b1bf66`: SEO Growth Engineering Skill v1.0.2 now requires actual-element/exact-attribute validation and adversarial generated-HTML test fixtures. Main CI #48204120140 and Verify #48204120221 both succeeded.
+- **PR #437** merged as `51175572f84180215db69a8caec25492ab7273b8`: documentation-only route-inventory acceptance record. Main CI #48204512412 succeeded; Main Verify #48204512416 is pending/in progress at this checkpoint.
 
-PR #433 is a separate open continuation for exact HTML element parsing in sitemap and structured-data output gates. It must complete exact-head CI and Verify before merge; do not duplicate its implementation or treat it as integrated while open.
+No production deployment, public page-content edit, URL/locale/Sitemap expansion, analytics-consent change, DNS/Cloudflare production setting or AdSense action was included in these integrations.
 
-### B3 source-count comment hygiene — implementation candidate
+### Numeronym Generator post-freeze brief
+`docs/seo/briefs/2026-12-09-numeronym-generator-post-freeze-review.md` remains a preparation artifact. It records verified product behavior, existing guide ownership, the current low-sample GSC/SERP observation and the no-new-URL decision. It does not authorize editing title, H1, description, body copy or links while S1′ remains protected.
 
-The source review found two stale fixed counts in `src/seo/ToolSeoPage.vue` comments ("101 tool components" and "101/101 guides"). The current route registry has evolved beyond those old values. This batch removes the hard-coded figures and describes guide coverage as route-driven and checked by `auditToolSeoData()`; it does not change rendering or page copy.
+### Remaining robots metadata gate
+The shared scanner and `hasHtmlNoindexDirective()` helper now cover the structured-data 404 and sitemap-listed static/app noindex checks. The remaining legacy archive policy check is being updated separately to require exactly one real generic robots meta containing both `noindex` and `follow`; comments, raw-text, inert templates and attribute lookalikes must not satisfy it. See PR #438. Its exact-head CI/Verify and Preview remain required.
 
-Candidate branch: `seo/remove-stale-route-count-comments-2026-12-09`. The branch also adds the prepared brief:
-`docs/seo/briefs/2026-12-09-numeronym-generator-post-freeze-review.md`.
-
-The comment-only source correction and the brief must be validated on the exact PR head. Do not call B3 complete until the PR is merged and its required Main checks are complete.
-
-### Existing-page work prepared, not released
-
-Numeronym Generator is prepared as the first bounded page-quality review after authoritative S1′ clearance. The new brief records the current tool capabilities, existing guide and SERP/task split, low-sample GSC observation, no-new-URL decision, title lock and post-clearance acceptance checklist.
-
-No protected page copy, title, H1, metadata, route, link, canonical or sitemap entry was changed. No freeze clearance was inferred from the brief.
+### Current candidate
+PR #435 refreshes the stale fixed route-count comments in `src/seo/ToolSeoPage.vue` and includes the Numeronym brief. Its earlier exact-head CI/Verify succeeded, but the backlog update in this new commit refreshes the execution record against current Main; treat the new PR head as unvalidated until its own CI/Verify complete.
 
 ### Next order
+1. Complete post-merge Main Verify for #433 and #437.
+2. Revalidate the refreshed #435 exact head and integrate only after CI, Verify and applicable Preview are terminal-success.
+3. Complete #438 exact-head CI/Verify and Preview; confirm the legacy noindex check still fails closed against generated HTML.
+4. Continue safe shared technical SEO and accessibility work. After authoritative S1′ clearance only, execute the existing Numeronym brief; otherwise leave protected page copy unchanged.
 
-1. Validate and integrate PR #433 only after its exact-head CI/Verify pass.
-2. Validate the source-comment + post-freeze brief batch on its exact head; keep the count correction separate from user-facing content.
-3. Continue safe technical SEO improvements from actual false-positive or crawl/render failures; do not create duplicate gates or repeat whole-site audits.
-4. Once an authoritative S1′ clearance exists, execute the Numeronym review from the prepared brief; otherwise continue non-frozen architecture, accessibility and performance work.
-5. Keep production publishing/deployment, Cloudflare/DNS, analytics consent, paid spend and AdSense actions separately gated.
-
-This update records repository/build evidence only; it does not claim production deployment, Google indexing, ranking improvement, organic traffic growth or revenue.
+This record reflects repository and build validation only. It does not claim Google/Bing indexation, ranking, organic traffic growth or revenue.
