@@ -1,6 +1,16 @@
 # DigDevBox SEO knowledge base
 
-## Latest Main checkpoint — 2026-12-09 (PR #466 integrated; Docker converter next)
+## Latest execution checkpoint — 2026-12-09 (PR #467 Docker acceptance: assertion correction pending re-verification)
+
+Current Main remains `bb2bed2d5fda2eee38bb67b6bb17d190d0a92c41`. PR [#467](https://github.com/yqh-core/dev-tools/pull/467) remains OPEN; production changes are not in scope.
+
+- Exact-head CI [#48271802700](https://github.com/yqh-core/dev-tools/actions/runs/48271802700): SUCCESS.
+- Exact-head Verify [#48271802649](https://github.com/yqh-core/dev-tools/actions/runs/48271802649): Main build/typecheck, SEO gates and setup passed; Chromium E2E completed with **271 passed / 2 failed**. The two failures are test assertions only: the E2E expected unquoted `image: nginx:alpine`, while the actual `composerize-ts@0.6.2` YAML correctly serializes the colon-containing tag as `image: 'nginx:alpine'`. No converter runtime defect was established.
+- The browser spec now uses quote-tolerant assertions for the image value. This correction is isolated to E2E expectations; no application/runtime behavior is changed. Fresh exact-head CI and Verify are required before merge.
+- Cloudflare Pages PR preview checks for `apistudio` and `coderkit` passed; these are preview checks, not Production deployment.
+- The current Mainline verification state is still **NOT PASSED** until the corrected head's full Chromium suite and Verify aggregate gate succeed.
+
+## Historical checkpoint — 2026-12-09 (PR #466 integrated; before initial PR #467 validation)
 
 Current Main: `bb2bed2d5fda2eee38bb67b6bb17d190d0a92c41`.
 

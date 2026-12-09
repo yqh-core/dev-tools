@@ -1,6 +1,14 @@
 # DigDevBox SEO next-execution backlog
 
-## Latest Main checkpoint — 2026-12-09 (PR #466 integrated; Docker converter next)
+## Latest execution checkpoint — 2026-12-09 (PR #467 Docker assertions corrected; fresh gates pending)
+
+- PR [#467](https://github.com/yqh-core/dev-tools/pull/467) remains OPEN on the test-only Docker Run to Compose acceptance branch.
+- Exact-head CI #48271802700 completed SUCCESS.
+- Exact-head Verify #48271802649 completed the Main build/typecheck and SEO gates, then Chromium E2E reported 271 passed / 2 failed. Both failures were serializer-sensitive test expectations for `nginx:alpine`: the real YAML includes single quotes around the image value. This is not evidence of a converter runtime defect.
+- The E2E assertions now accept either quoted or unquoted YAML scalar representation. Only the browser spec and SEO documentation changed; no runtime code or public page behavior is modified.
+- Fresh exact-head CI/Verify must pass before merge. No Production deployment/publication.
+
+## Historical checkpoint — 2026-12-09 (PR #466 integrated; before initial PR #467 validation)
 
 Current Main: `bb2bed2d5fda2eee38bb67b6bb17d190d0a92c41`.
 

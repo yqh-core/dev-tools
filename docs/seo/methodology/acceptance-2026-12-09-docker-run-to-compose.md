@@ -4,7 +4,16 @@ Date: 2026-12-09
 Route: `/docker-run-to-docker-compose-converter/`  
 Baseline Main: `bb2bed2d5fda2eee38bb67b6bb17d190d0a92c41` (PR #466 integrated and post-merge CI/Verify passed)  
 Dependency: `composerize-ts@0.6.2` (pinned in `pnpm-lock.yaml`)  
-Status: PREPARED / exact-head CI and Verify pending
+Status: IN PROGRESS / first Verify exposed two serializer-sensitive assertions; corrected head pending fresh validation
+
+## First exact-head validation and correction
+
+Exact-head CI [#48271802700](https://github.com/yqh-core/dev-tools/actions/runs/48271802700) passed. Verify [#48271802649](https://github.com/yqh-core/dev-tools/actions/runs/48271802649) completed the Main SEO gates, typecheck/build and setup, then ran 273 Chromium tests: 271 passed and two assertions failed.
+
+Both failures were caused by an expectation that the generated image scalar would be unquoted. The actual pinned `composerize-ts@0.6.2` output is valid YAML with `image: 'nginx:alpine'`; the two failing cases were the reactive edit and `--rm` warning workflows. The parser/error and remaining Docker acceptance checks passed. No converter implementation defect was observed.
+
+The E2E spec was corrected to tolerate quoted or unquoted scalar syntax. This changes only the test assertions. Fresh exact-head CI and Verify are pending; the PR remains unmerged until both and the full Chromium/aggregate checks pass.
+
 
 ## Source behavior
 

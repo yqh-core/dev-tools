@@ -23,7 +23,7 @@ test.describe('Tool - Docker Run to Docker Compose Converter', () => {
     const yaml = output(page);
     await page.getByLabel('Your docker run command:').fill('docker run --name web -p 8080:80 nginx:alpine');
 
-    await expect(yaml).toContainText('image: nginx:alpine');
+    await expect(yaml).toContainText(/image:\s*['"]?nginx:alpine['"]?/);
     await expect(yaml).toContainText('container_name: web');
     await expect(yaml).toContainText('8080:80');
     await expect(yaml).not.toContainText('/var/run/docker.sock:/tmp/docker.sock:ro');
@@ -33,7 +33,7 @@ test.describe('Tool - Docker Run to Docker Compose Converter', () => {
     await page.getByLabel('Your docker run command:').fill('docker run --rm -p 8080:80 nginx:alpine');
 
     await expect(page.getByText('The option "--rm" could not be translated to docker-compose.yml.', { exact: true })).toBeVisible();
-    await expect(output(page)).toContainText('image: nginx:alpine');
+    await expect(output(page)).toContainText(/image:\s*['"]?nginx:alpine['"]?/);
     await expect(output(page)).toContainText('8080:80');
   });
 
