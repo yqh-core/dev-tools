@@ -51,32 +51,32 @@ test.describe('P1 browser acceptance - Image Color Picker', () => {
       await page.goto('/image-color-picker/');
       await page.locator('input[type="file"]').setInputFiles(await makeImageFixture(page));
 
-    const canvas = page.getByTestId('picker-canvas');
-    await expect(canvas).toBeVisible();
-    await expect.poll(() => canvas.evaluate(element => (element as HTMLCanvasElement).width)).toBe(40);
-    await expect.poll(() => canvas.evaluate(element => (element as HTMLCanvasElement).height)).toBe(20);
+      const canvas = page.getByTestId('picker-canvas');
+      await expect(canvas).toBeVisible();
+      await expect.poll(() => canvas.evaluate(element => (element as HTMLCanvasElement).width)).toBe(40);
+      await expect.poll(() => canvas.evaluate(element => (element as HTMLCanvasElement).height)).toBe(20);
 
-    await expect.poll(() => canvas.evaluate((element) => {
-      const data = (element as HTMLCanvasElement).getContext('2d')?.getImageData(25, 5, 1, 1).data;
-      return data ? Array.from(data) : [];
-    })).toEqual([0, 255, 0, 255]);
-    const canvasBounds = await canvas.boundingBox();
-    expect(canvasBounds).not.toBeNull();
-    expect(canvasBounds!.width).toBeGreaterThanOrEqual(40);
-    await page.touchscreen.tap(canvasBounds!.x + 25, canvasBounds!.y + 5);
+      await expect.poll(() => canvas.evaluate((element) => {
+        const data = (element as HTMLCanvasElement).getContext('2d')?.getImageData(25, 5, 1, 1).data;
+        return data ? Array.from(data) : [];
+      })).toEqual([0, 255, 0, 255]);
+      const canvasBounds = await canvas.boundingBox();
+      expect(canvasBounds).not.toBeNull();
+      expect(canvasBounds!.width).toBeGreaterThanOrEqual(40);
+      await page.touchscreen.tap(canvasBounds!.x + 25, canvasBounds!.y + 5);
 
-    await expect(page.getByTestId('picker-result')).toContainText('#00FF00');
-    await expect(page.getByTestId('value-rgb')).toHaveText('rgb(0, 255, 0)');
-    await expect(page.getByTestId('value-hsl')).toHaveText('hsl(120, 100%, 50%)');
-    await expect(page.getByTestId('picked-pos')).toHaveText('x=25 · y=5');
+      await expect(page.getByTestId('picker-result')).toContainText('#00FF00');
+      await expect(page.getByTestId('value-rgb')).toHaveText('rgb(0, 255, 0)');
+      await expect(page.getByTestId('value-hsl')).toHaveText('hsl(120, 100%, 50%)');
+      await expect(page.getByTestId('picked-pos')).toHaveText('x=25 · y=5');
 
-    await page.getByTestId('copy-hex').click();
-    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe('#00FF00');
-    await expectNoHorizontalOverflow(page);
-    await page.screenshot({
-      path: testInfo.outputPath('seo-p1-image-color-picker-320.png'),
-      fullPage: true,
-    });
+      await page.getByTestId('copy-hex').click();
+      await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe('#00FF00');
+      await expectNoHorizontalOverflow(page);
+      await page.screenshot({
+        path: testInfo.outputPath('seo-p1-image-color-picker-320.png'),
+        fullPage: true,
+      });
     }
     finally {
       await context.close();
