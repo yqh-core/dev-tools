@@ -53,6 +53,14 @@ Initial PR head `8291fa380bb5d67ced404e7494c8d166c2343736`:
 - The corrective change updates the expected count to 24 only. The approved action version remains `v7.0.0`; no lane, job, permission or required gate is removed.
 - Fresh exact-head CI and Verify must complete after this correction. Any initial-head results are historical and do not validate the corrected commit.
 
+## Second browser validation — stale page-global selector assertion
+
+On the corrected PR head `ca222439406e481b708055bcb0e2b3d42a2b645f`, exact-head CI [#48292806222](https://github.com/yqh-core/dev-tools/actions/runs/48292806222) succeeded. Verify [#48292806201](https://github.com/yqh-core/dev-tools/actions/runs/48292806201) completed build/typecheck and SEO prechecks, then ran the selected Chromium suite with **299 passed / 1 failed**.
+
+The only remaining failure was the SQL dialect scenario's final assertion using the page-global `.c-select` first element. That element is the site's locale selector (displaying `English`), not the SQL Formatter's Dialect control. The preceding `chooseSqlOption(page, 'Dialect', 'MySQL')` helper had already located the labelled Dialect component, selected MySQL within its own dropdown, and asserted the nested value. The final page-global assertion was therefore stale and redundant, not evidence of a converter/runtime defect.
+
+Correction: remove that global `.nth(0)` assertion. Keep the helper's label-scoped selected-value assertion and the formatted/minified output assertions. No application source or production output is changed. Fresh exact-head CI and Verify are required.
+
 ## Browser acceptance
 
 | Page | Workflow | Assertion |
