@@ -38,6 +38,13 @@ After the action-reference count was updated, the ownership self-check passed. C
 
 The SQL test file now follows the required import ordering and quote style. No product source/runtime changes are needed. Fresh exact-head CI and Verify must pass before merge.
 
+## First browser validation — locator mismatches
+
+On corrected head `aa7e166294d52a522815fd712963ef4ff9e8536e`, exact-head CI succeeded, but Verify reported four failures confined to the new tests:
+- Two CSV preview cases timed out on `getByText('Data preview', { exact: true })`. In the real template the heading contains a nested span for row/column counts, so exact matching the standalone text cannot match the parent element. The locator now uses a regex for the heading text.
+- Two SQL selector cases timed out because the document-level `.c-select` collection includes the site's locale selector before the three SQL Formatter controls. The helper now finds the control by its visible `Dialect` / `Keyword case` label, then selects the nested option. The component template confirms the options are descendants of the labeled wrapper.
+- No CSV conversion or SQL minification output assertion failure was reported. Product runtime remains unchanged.
+
 ## First exact-head validation and correction
 
 Initial PR head `8291fa380bb5d67ced404e7494c8d166c2343736`:

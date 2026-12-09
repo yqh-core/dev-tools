@@ -1,8 +1,27 @@
 # DigDevBox SEO knowledge base
 
-## Latest execution checkpoint — 2026-12-09 (PR #471 workflow inventory correction in progress)
+## Latest execution checkpoint — 2026-12-09 (PR #471 browser locator corrections underway)
 
 Current Main: `2204d907b94e6216294b9ea072ebc26480f00c42`.
+
+### Current P1 batch — CSV-to-JSON + SQL Formatter
+
+PR [#471](https://github.com/yqh-core/dev-tools/pull/471) remains OPEN / UNMERGED. Its latest tested head `aa7e166294d52a522815fd712963ef4ff9e8536e` passed CI but Verify Chromium found four locator-only failures:
+- CSV preview assertions used exact text matching even though the heading contains a nested row/column summary span; use a text regex for `Data preview`.
+- SQL custom selectors were indexed globally, where the main-site locale selector occupies the first `.c-select`; identify the page controls via their visible `Dialect` / `Keyword case` labels, then interact with the nested option list.
+- The observed failures are Playwright element selection timeouts, not CSV parser or SQL formatter output mismatches. Other existing-suite tests passed; the batch remains unmerged pending a fresh complete exact-head run.
+
+The tests remain source-backed. No runtime, page copy, title/H1/meta, keyword map, route, canonical, robots, Sitemap, locale, analytics/consent or production settings are changed.
+
+### Prior completed batch
+
+PR #469 ULID acceptance merged at `4d3d34dadd6ab7482a1ce0a076765c80e39bfc98`. PR #470 SEO knowledge/backlog closeout merged at `2204d907b94e6216294b9ea072ebc26480f00c42`; their CI/Verify and post-merge checks succeeded.
+
+### Protected boundaries
+
+S1′ editorial freeze remains active. No new URL, guide expansion, production publishing/deployment, DNS/Cloudflare change, analytics/consent change, AdSense action, paid tools or spend. Technical checks are not indexing/ranking/traffic/revenue evidence.
+
+
 
 ### Current P1 batch — existing CSV-to-JSON and SQL Formatter
 

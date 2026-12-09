@@ -1,27 +1,21 @@
 # DigDevBox SEO next-execution backlog
 
-## Latest execution checkpoint — 2026-12-09 (PR #471 workflow action count correction)
+## Latest execution checkpoint — 2026-12-09 (PR #471 browser locator corrections)
 
 Current Main: `2204d907b94e6216294b9ea072ebc26480f00c42`.
 
 ### Current — CSV-to-JSON + SQL Formatter browser acceptance
 
-PR [#471](https://github.com/yqh-core/dev-tools/pull/471) is open at initial head `8291fa380bb5d67ced404e7494c8d166c2343736`. It adds two E2E specs, the existing Main Verify selection / ownership registration, one screenshot artifact and SEO documentation.
+PR [#471](https://github.com/yqh-core/dev-tools/pull/471) latest previously tested head `aa7e166294d52a522815fd712963ef4ff9e8536e):
+- Exact-head CI #48290744539: SUCCESS.
+- Exact-head Verify #48290744604: Main build and SEO checks passed, but Chromium E2E reported four test locator timeouts.
+- CSV reason: the `Data preview` heading shares its parent text with a nested row/column summary span, so exact text matching does not match the full element.
+- SQL reason: the document includes the main-site locale `.c-select` before the three tool selectors; fixed indexes selected the wrong control. Resolve controls by their visible label and search the nested option list within the labeled component.
+- These are test selector issues. No app/runtime behavior failure is established. Correct the two selectors only, document the finding, and rerun exact-head CI/Verify.
 
-### Follow-up correction — SQL spec lint style
+### Invariants and release boundary
 
-The first lint run found four SQL spec style errors (type-import order and double-quoted strings). After correcting quote style, the next exact-head Lint narrowed the remaining errors to the `Page` type import position in both new specs. Move uppercase `Page` ahead of lowercase `expect` and `test`; no application code changes. Fresh exact-head CI/Verify are mandatory.
-
-### Validation finding and correction
-
-- Initial CI/Verify path classification reached the shared workflow ownership self-check, where `scripts/workflow-action-runtime.node-check.mjs` failed one exact action-count assertion.
-- The new screenshot artifact introduced one additional use of the existing approved `actions/upload-artifact@v7.0.0`: actual workflow count 24, while the inventory still expected 23.
-- Update the expected count to 24 only. Preserve the pinned action version and all existing required gates. Do not classify the self-check failure as an application/test defect.
-- Require fresh exact-head CI/Verify after the inventory correction. Do not use checks from the superseded head.
-
-### Unchanged implementation scope
-
-CSV and SQL browser tests only; no product Vue/service component, public copy, SEO metadata, keyword map, route, canonical, robots, Sitemap, locale, analytics/consent or production setting change. S1′ freeze, no-production and no-spend boundaries remain active.
+Use the existing Main Chromium Verify lane, exact Main/API ownership guard and combined responsive artifact. No new workflow lane, URL, product runtime, copy, metadata, keyword map, canonical/robots/Sitemap, locale, analytics/consent, production deployment, DNS/Cloudflare, AdSense or spend. S1′ freeze remains active.
 
 
 

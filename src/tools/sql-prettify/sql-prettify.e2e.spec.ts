@@ -8,8 +8,11 @@ async function expectNoHorizontalOverflow(page: Page) {
   expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
 }
 
-async function chooseSqlOption(page: Page, selectIndex: number, optionLabel: string) {
-  const select = page.locator('.c-select').nth(selectIndex);
+async function chooseSqlOption(page: Page, selectLabel: string, optionLabel: string) {
+  const label = page.getByText(selectLabel, { exact: true });
+  await expect(label).toHaveCount(1);
+  const select = label.locator('xpath=..').locator('.c-select');
+  await expect(select).toHaveCount(1);
   await select.locator('.c-select-input').click();
 
   const option = select.locator('.c-select-dropdown-option').filter({ hasText: optionLabel });
@@ -37,7 +40,7 @@ test.describe('P1 browser acceptance - SQL Formatter', () => {
   });
 
   test('applies the selected keyword case to formatted and minified output', async ({ page }) => {
-    await chooseSqlOption(page, 1, 'lowercase');
+    await chooseSqlOption(page, 'Keyword case', 'lowercase');
     await input(page).fill('SELECT id FROM users WHERE active = 1;');
 
     await expect(pretty(page)).toContainText('select');
@@ -47,7 +50,7 @@ test.describe('P1 browser acceptance - SQL Formatter', () => {
   });
 
   test('switches SQL dialect and keeps formatting available', async ({ page }) => {
-    await chooseSqlOption(page, 0, 'MySQL');
+    await chooseSqlOption(page, 'Dialect', 'MySQL');
     await input(page).fill('select id from users limit 1;');
 
     await expect(page.locator('.c-select').nth(0).locator('.c-select-input')).toHaveText('MySQL');

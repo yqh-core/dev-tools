@@ -19,7 +19,7 @@ test.describe('P1 browser acceptance - CSV to JSON', () => {
   test('maps the first row to JSON object keys and renders a matching preview', async ({ page }) => {
     await input(page).fill('name,age\nalice,30\nbob,25');
 
-    await expect(page.getByText('Data preview', { exact: true })).toBeVisible();
+    await expect(page.getByText(/Data preview/)).toBeVisible();
     await expect(page.getByText('(2 rows × 2 cols)', { exact: true })).toBeVisible();
     await expect(page.locator('table tbody')).toContainText('alice');
     await expect(page.locator('table tbody')).toContainText('bob');
@@ -71,7 +71,7 @@ test.describe('P1 browser acceptance - CSV to JSON', () => {
     await input(page).fill('id,name,role,department,location,status,created,notes\n1,alice,admin,engineering,remote,active,2026,ok');
 
     await expect(output(page)).toBeVisible();
-    await expect(page.getByText('Data preview', { exact: true })).toBeVisible();
+    await expect(page.getByText(/Data preview/)).toBeVisible();
     await expectNoHorizontalOverflow(page);
     await page.screenshot({
       path: testInfo.outputPath('seo-p1-csv-to-json-320.png'),
