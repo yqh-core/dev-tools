@@ -310,3 +310,14 @@ Workflow: [SEO production crawl audit #48228686489](https://github.com/yqh-core/
 4. WebP/AVIF warnings indicate that this crawl found no such image resources. They are not a reason to invent decorative images for a utility-first product; revisit only when meaningful image assets are introduced.
 
 The crawl is a technical baseline and bounded issue-finder. Its successful gate does not convert the diagnostic warnings into a publishing authorization, and it does not justify repeating analytics/traffic audits while site usage is still low.
+
+## Execution update — 2026-12-09 (ETA 320px acceptance correction)
+
+PR #452 exact-head CI #48238778811 passed, but Verify #48238778810 failed in the Chromium lane: 237/238 tests passed. The sole failure was the new ETA Calculator 320px combined-state test. Playwright found the additional-pause input in the DOM but it was not visible/editable at the narrow viewport; the form item had the number input and its help paragraph as competing sibling content.
+
+Corrective change on the active PR branch:
+- Place the additional-pause input and helper text in one `w-full min-w-0` vertical container, with the number input explicitly full width.
+- Make the mobile test helper assert that each target input is visible before attempting to fill it, so future regressions identify the affected field clearly.
+- Update the page-quality acceptance record with the exact failed run and corrective implementation.
+
+The corrected head requires a fresh exact-head CI and Verify cycle. The previous failed Verify is not reusable as a pass. Numeronym and Text Statistics rendered-markup changes remain release-held; all Main merge / Production publication boundaries remain unchanged. No production deployment, page-copy edit, Sitemap change, analytics/consent change, AdSense action, paid service or spend occurred.

@@ -54,7 +54,9 @@ test('ETA Calculator scenario controls are keyboard-operable and expose focus', 
 test('ETA Calculator projects remaining work and adds an optional buffer', async ({ page }) => {
   await page.goto('/eta-calculator');
   const fill = async (id: string, value: string) => {
-    await page.getByTestId(id).locator('input').fill(value);
+    const input = page.getByTestId(id).locator('input');
+    await expect(input, `Expected ${id} to remain visible and editable at 320px`).toBeVisible();
+    await input.fill(value);
   };
 
   await fill('eta-total', '500');
@@ -447,5 +449,43 @@ test.describe('ETA Calculator weekday schedule in the device timezone', () => {
       content: document.documentElement.scrollWidth,
     }));
     expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
+  });
+});
+
+test('ETA Calculator keeps observed pace, weekday schedule and deadline usable at 320px', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto('/eta-calculator');
+  await page.getByTestId('eta-scenario-migration').click();
+  await page.getByTestId('eta-mode-observed').click();
+  const fill = async (id: string, value: string) => {
+    await page.getByTestId(id).locator('input').fill(value);
+  };
+  await fill('eta-total', '500');
+  await fill('eta-completed', '200');
+  await fill('eta-elapsed-hours', '2');
+  await fill('eta-elapsed-minutes', '0');
+  await fill('eta-elapsed-seconds', '0');
+  await page.getByTestId('eta-schedule-weekdays').click();
+  await fill('eta-buffer', '10');
+  await fill('eta-pause-minutes', '15');
+  const deadline = page.getByTestId('eta-deadline-input');
+  await deadline.fill(await page.evaluate(() => {
+    const date = new Date(Date.now() + 6 * 60 * 60 * 1000);
+    const pad = (value: number) => String(value).padStart(2, '0');
+    const datePart = [date.getFullYear(), pad(date.getMonth() + 1), pad(date.getDate())].join('-');
+    return `${datePart}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  }));
+  await expect(page.getByTestId('eta-observed-rate')).toContainText('100');
+  await expect(page.getByTestId('eta-working-start')).toBeVisible();
+  await expect(page.getByTestId('eta-working-end')).toBeVisible();
+  await expect(page.getByTestId('eta-deadline-result')).toBeVisible();
+  const dimensions = await page.evaluate(() => ({
+    documentWidth: document.documentElement.scrollWidth,
+    viewportWidth: document.documentElement.clientWidth,
+  }));
+  expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth + 1);
+  await page.screenshot({
+    path: testInfo.outputPath('eta-calculator-observed-weekday-deadline-320.png'),
+    fullPage: true,
   });
 });

@@ -6,6 +6,22 @@ This directory is the version-controlled SEO knowledge base for the DigDevBox ma
 
 PR [#434](https://github.com/yqh-core/dev-tools/pull/434) merged to `main` at `a9d062b92bf265cbb23c1991585c8e089bd15b15`. The source-derived private route/Sitemap inventory guard is now part of the production build. Verified output: 249 prerendered pages (7 static + 121 tools + 121 guides), 1 separately generated `noindex,follow` app shell, and 206 Sitemap URLs (7 static + 121 tools + 78 qualifying guides; 43 generated guides remain outside the Sitemap). All 206 Sitemap URLs mapped to generated, self-canonical, indexable HTML; the internal-link graph reported zero orphaned Sitemap routes. These are generated-output and discovery checks, not Google indexation counts. Exact-head CI and Verify passed; Verify's targeted browser suite passed 216 tests. Post-merge Main CI and Verify both completed successfully using the repository's tree-identical validation reuse. No deployment, editorial freeze change, analytics/consent change, AdSense review or paid service was performed. Full evidence and limitations are recorded in [the 2026-12-09 acceptance record](methodology/acceptance-2026-12-09-route-inventory.md) and Issue #64.
 
+## Latest existing-page quality batch — 2026-12-09
+
+A current-Main recheck retired stale tasks: PR #444 already closed the four P0 browser-coverage gaps (JSON Prettify, Password Generator, UUID Generator and Regex Memo); PR #425 already corrected task-cluster related-tool relevance; static-route EN/ZH metadata regression tests are already integrated. These items are not being duplicated.
+
+The active PR [#452](https://github.com/yqh-core/dev-tools/pull/452) batches:
+- Numeronym Generator: localized accessible input name, named/scoped tables, bounded local scrolling, and keyboard + 320px/390px acceptance.
+- Text Statistics: native localized input label, named/scoped term table, bounded local scrolling, and keyboard + 320px/390px acceptance.
+- ETA Calculator: 320px observed-pace + weekday-schedule + deadline acceptance, including a correction to the additional-pause input layout so it remains visible/editable at 320px.
+- Percentage Calculator: keyboard Tab/Enter mode switching and seven-mode, batch/sequential overflow acceptance at 320px.
+
+Exact-head status:
+- CI #48238778811 on superseded head `35687fd97743308108a91cffb86c15eee4a606c1`: SUCCESS.
+- Verify #48238778810 on that same head: FAILURE, 237/238 Chromium tests passed. The one failure was the new ETA 320px pause-input visibility case; all other browser cases passed and responsive screenshot artifacts were uploaded.
+- The ETA form layout and test helper have been corrected on the active branch. A fresh exact-head CI/Verify cycle is required; no earlier result is reused.
+
+The Numeronym and Text Statistics Vue changes alter rendered markup, so PR #452 remains **release-held** under the separate production-publication gate. The batch changes no URLs, page SEO copy, protected editorial copy, canonical, robots, Sitemap or locale URL strategy. No production deploy, analytics/consent change, AdSense action, paid service or spend was performed. See the [detailed acceptance record](methodology/existing-page-quality-acceptance-2026-12-09.md) and [SEO Growth Plan #64](https://github.com/yqh-core/dev-tools/issues/64).
 ## Start here
 1. Site profile and source-of-truth map: PROFILE.md
 2. Content, cost, privacy, release and merge boundaries: CONSTRAINTS.md

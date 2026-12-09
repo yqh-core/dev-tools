@@ -100,7 +100,7 @@ const summary = computed(() => [
 <template>
   <div flex flex-col gap-3>
     <c-card title="Text to analyze">
-      <c-input-text v-model:value="text" multiline placeholder="Paste or type your text here..." rows="7" data-test-id="text-input" />
+      <c-input-text v-model:value="text" :label="t('tools.text-statistics.inputLabel')" multiline placeholder="Paste or type your text here..." rows="7" data-test-id="text-input" />
       <div mt-3 flex flex-wrap items-center justify-between gap-2>
         <c-select v-model:value="analysisLocale" :options="languageOptions" label="Text language for word segmentation" />
         <p text-xs opacity-70>
@@ -213,22 +213,24 @@ const summary = computed(() => [
       <p mb-2 text-xs opacity-70 data-test-id="term-denominator">
         {{ t('tools.text-statistics.analyzedTokens', { count: termAnalysis.totalTokens }) }}
       </p>
-      <table v-if="termAnalysis.terms.length" w-full border-collapse text-sm>
-        <thead>
-          <tr border-b text-left>
-            <th py-2 pr-2>{{ t('tools.text-statistics.termColumn') }}</th>
-            <th py-2 pr-2 text-right>{{ t('tools.text-statistics.countColumn') }}</th>
-            <th py-2 text-right>{{ t('tools.text-statistics.shareColumn') }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="term in termAnalysis.terms" :key="term.term" border-b border-gray-200 dark:border-gray-700>
-            <td py-2 pr-2 break-all>{{ term.term }}</td>
-            <td py-2 pr-2 text-right tabular-nums>{{ term.count }}</td>
-            <td py-2 text-right tabular-nums>{{ (term.share * 100).toFixed(1) }}%</td>
-          </tr>
-        </tbody>
-      </table>
+      <div v-if="termAnalysis.terms.length" class="w-full max-w-full overflow-x-auto" data-test-id="top-terms-table-scroll">
+          <table w-full border-collapse text-sm :aria-label="t('tools.text-statistics.topTerms')">
+          <thead>
+            <tr border-b text-left>
+              <th scope="col" py-2 pr-2>{{ t('tools.text-statistics.termColumn') }}</th>
+              <th scope="col" py-2 pr-2 text-right>{{ t('tools.text-statistics.countColumn') }}</th>
+              <th scope="col" py-2 text-right>{{ t('tools.text-statistics.shareColumn') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="term in termAnalysis.terms" :key="term.term" border-b border-gray-200 dark:border-gray-700>
+              <td py-2 pr-2 break-all>{{ term.term }}</td>
+              <td py-2 pr-2 text-right tabular-nums>{{ term.count }}</td>
+              <td py-2 text-right tabular-nums>{{ (term.share * 100).toFixed(1) }}%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p v-else text-sm opacity-70 data-test-id="no-terms">
         {{ t('tools.text-statistics.noTerms') }}
       </p>
