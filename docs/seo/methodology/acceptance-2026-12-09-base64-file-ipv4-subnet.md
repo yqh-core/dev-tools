@@ -37,6 +37,10 @@ The new Chromium checks cover:
 
 These checks do not change the component's calculation model or imply support for IPv6.
 
+## First exact-head CI lint finding
+
+Initial CI on the first PR head `a8dff79bc12af15ed6ceab2456d12ff3688752e0` reached Lint and failed five rules in the two new browser specs. All five were `n/prefer-global/buffer`: the repository requires explicit `node:buffer` import rather than direct use of the Node global `Buffer`. The specs now import `Buffer` from `node:buffer`; no production code or lint rule was changed. The current corrected head requires fresh exact-head CI and Verify.
+
 ## Workflow integration
 
 - Add both specs once to the existing Main Chromium Verify invocation.
