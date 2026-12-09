@@ -1,4 +1,4 @@
-import { readHtmlAttribute } from './html-href-attributes.mjs';
+import { extractHtmlStartTags, readHtmlAttribute } from './html-href-attributes.mjs';
 
 function canonicalPathFromHtml(html, origin) {
   for (const tag of html.match(/<link\b[^>]*>/gi) ?? []) {
@@ -56,8 +56,7 @@ export function analyzeInternalLinkGraph(pages, sitemapUrls, origin) {
     if (!sourcePath || !routePaths.has(sourcePath)) continue;
 
     const sourceUrl = new URL(sourcePath, canonicalOrigin + '/');
-    for (const match of page.html.matchAll(/<a\b[^>]*>/gi)) {
-      const anchor = match[0];
+    for (const anchor of extractHtmlStartTags(page.html, 'a')) {
       const rel = readHtmlAttribute(anchor, 'rel')?.toLowerCase().split(/\s+/) ?? [];
       // Explicit nofollow anchors are not counted as crawlable internal navigation.
       if (rel.includes('nofollow')) continue;
