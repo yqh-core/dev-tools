@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, ref } from 'vue';
+import { computed, nextTick, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useMessage } from 'naive-ui';
 import { loadImageFromFile } from '@/lib/image-io';
@@ -11,7 +11,6 @@ const message = useMessage();
 const source = ref<LoadedImage | null>(null);
 const error = ref<string | null>(null);
 const canvasEl = ref<HTMLCanvasElement | null>(null);
-const ctx2d = ref<CanvasRenderingContext2D | null>(null);
 
 const picked = ref<{ x: number; y: number; r: number; g: number; b: number } | null>(null);
 const hover = ref<{ x: number; y: number } | null>(null);
@@ -46,7 +45,6 @@ async function draw() {
   }
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(source.value.bitmap, 0, 0);
-  ctx2d.value = ctx;
 }
 
 // 显示尺寸自适应容器，但坐标一律换算回**原图像素**，避免缩放态下取错像素
@@ -60,7 +58,7 @@ const displayStyle = computed(() => {
 });
 
 function toImageCoords(e: MouseEvent) {
-  const canvas = canvasEl.value;
+  const canvas = e.currentTarget instanceof HTMLCanvasElement ? e.currentTarget : canvasEl.value;
   const img = source.value;
   if (!canvas || !img) {
     return null;
@@ -85,13 +83,15 @@ function onLeave() {
   hover.value = null;
 }
 
-function onPointerDown(e: PointerEvent) {
+function onPointerDown(e: MouseEvent) {
+  const canvas = e.currentTarget instanceof HTMLCanvasElement ? e.currentTarget : canvasEl.value;
   const pos = toImageCoords(e);
-  const ctx = ctx2d.value;
-  if (!pos || !ctx) {
+  const ctx = canvas?.getContext('2d');
+  if (!canvas || !pos || !ctx) {
     return;
   }
-  // 取 1×1 像素：这就是"这个点是什么颜色"的严格定义，不做任何平均
+  // Read from the live canvas targeted by the event, not a separately cached context reference.
+  // This keeps sampling valid after the canvas is resized during image decoding and on touch input.
   const d = ctx.getImageData(pos.x, pos.y, 1, 1).data;
   picked.value = { x: pos.x, y: pos.y, r: d[0], g: d[1], b: d[2] };
 }
@@ -150,10 +150,6 @@ async function copy(value: string, label: string) {
     message.error('clipboard unavailable');
   }
 }
-
-onBeforeUnmount(() => {
-  ctx2d.value = null;
-});
 </script>
 
 <template>
@@ -178,6 +174,7 @@ onBeforeUnmount(() => {
           @mousemove="onMove"
           @mouseleave="onLeave"
           @pointerdown="onPointerDown"
+          @click="onPointerDown"
         />
 
         <div v-if="picked" mt-4 data-test-id="picker-result">
