@@ -1,27 +1,27 @@
-## Latest execution checkpoint — 2026-12-09 (PR #474 integrated; PR #476 assertion correction underway)
+## Latest execution checkpoint — 2026-12-09 (PR #476 integrated; temperature + PX/REM next)
 
-Current Main: `713064c87a4f0958c7d9090754d74a3f132a1a96`.
+Current Main: `d1bf588694b59a88704976b0568435b17e860536`.
 
-### Completed — PR #474 Case Converter + User Agent Parser browser acceptance
+### Completed — PR #476 XML Formatter + YAML Prettify browser acceptance
 
-PR [#474](https://github.com/yqh-core/dev-tools/pull/474) was squash-merged as `713064c87a4f0958c7d9090754d74a3f132a1a96`.
-- Exact-head CI [#48314383046](https://github.com/yqh-core/dev-tools/actions/runs/48314383046): SUCCESS.
-- Exact-head Verify [#48314383018](https://github.com/yqh-core/dev-tools/actions/runs/48314383018): SUCCESS, including SEO/example gates, Main build/typecheck, selected Chromium E2E, responsive artifact uploads, artifact checks and aggregate validation. API Studio validation was correctly skipped for Main-only scope.
-- The initial Verify title mismatch was corrected to expect the parser's Mobile Safari label; no runtime change.
-- Post-merge Main CI #48316638983 and Verify #48316639114: SUCCESS. Read-only crawl/smoke follow-ups #48316706300 / #48316706284 / #48316706237: SUCCESS. No production deployment was initiated.
+PR [#476](https://github.com/yqh-core/dev-tools/pull/476) was squash-merged as `d1bf588694b59a88704976b0568435b17e860536`.
+- Exact-head CI #48321389193: SUCCESS.
+- Exact-head Verify #48321389072: SUCCESS, including SEO/example gates, Main build/typecheck, the full selected Chromium E2E suite, all responsive screenshot uploads, artifact validation, manual artifact archive and aggregate required validation. API Studio validation was correctly skipped for Main-only scope.
+- The initial Verify run had 330 passed / 2 failed due to test expectations only (global title suffix and non-empty n-code wrapper). Both were corrected without runtime changes; the corrected exact head passed.
+- Post-merge Main CI #48323616218 and Verify #48323616252: SUCCESS. Main/API app validation was safely skipped because the merge tree was identical to the validated PR head.
+- Read-only follow-up SEO crawl, Post-deploy SEO smoke and API Studio smoke for this Main commit were triggered; they are separate read-only checks, not a Production deployment.
 
-### Active — PR #476 XML Formatter + YAML Prettify browser acceptance
+### Active — Temperature Converter + PX to REM Converter browser acceptance
 
-PR [#476](https://github.com/yqh-core/dev-tools/pull/476), branch `test/seo-p1-yaml-xml-formatter-acceptance-2026-12-09-mainline`, is based on Main `713064c87a4f0958c7d9090754d74a3f132a1a96`.
-- `/yaml-prettify/`: nested formatting, malformed-input feedback/recovery, key sorting, indentation, clipboard and 390px/320px responsive checks.
-- `/xml-formatter/`: current rendered title including the shared ` - DigDevBox` suffix, formatted/repeated-child output, Minify behavior, malformed-input feedback/recovery and 320px responsive check.
-- Initial exact-head CI #48317753678: SUCCESS. Initial Verify #48317753596: FAILURE, **330 passed / 2 failed**. Both failures were assertions only: the expected title omitted the global site suffix, and the test treated the shared `n-code` output wrapper as a literal empty node during invalid input.
-- Corrective test-only changes now assert the full rendered title and verify invalid-input feedback followed by successful recovery, without changing product code, validator behavior or public copy. Fresh exact-head CI and Verify are required; the initial green CI and failed Verify do not validate the corrected head.
-- One combined responsive screenshot artifact is used in the existing Main Chromium lane. The upload-artifact inventory moves 27 → 28; no new workflow/job/runner/lane. API Studio remains correctly skipped for Main-only scope.
+Branch: `test/seo-p1-temperature-px-rem-browser-acceptance-2026-12-09-mainline`, based on Main `d1bf588694b59a88704976b0568435b17e860536`.
+- `/temperature-converter/`: reference 100°C values across all eight scales, reverse recalculation from 32°F, rounding accuracy and 320px/390px layout.
+- `/px-rem-converter/`: batch parsing, configurable root size, decimal precision, reverse conversion, invalid-token fallback, clipboard and 320px layout.
+- One combined screenshot artifact in the existing Main Chromium lane. Audited upload-artifact references move from 28 to 29; no new workflow/job/runner/lane.
+- Exact-head CI/Verify have not yet run on this branch. No validation is claimed.
 
 ### Protected boundaries
 
-S1′ editorial freeze remains active. No new URL/guide, protected copy/title/H1/meta or keyword-map changes, canonical/robots/Sitemap/locale changes, analytics/consent changes, Production publish/deploy, DNS/Cloudflare/Pages/Worker setting changes, AdSense action, paid SEO tools or spend. Technical browser acceptance is not indexation, ranking, traffic or revenue evidence.
+S1′ editorial freeze remains active. No new URL/guide, protected copy/title/H1/meta or keyword-map changes, canonical/robots/Sitemap/locale changes, analytics/consent changes, Production publish/deploy, DNS/Cloudflare/Pages/Worker settings, AdSense action, paid SEO tools or spend. Technical browser acceptance is not indexation, ranking, traffic or revenue evidence.
 
 ### Prior completed batch
 
