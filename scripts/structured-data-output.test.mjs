@@ -288,6 +288,43 @@ describe('inspectStructuredDataOutput', () => {
     ]);
   });
 
+  it('ignores commented canonical, robots, tool-marker and JSON-LD examples', () => {
+    const valid = page(
+      'text-statistics/index.html',
+      '/text-statistics/',
+      '<article class="dd-tool-seo"><h1>Text Statistics</h1></article>'
+        + '<!-- <link rel="canonical" href="' + origin + '/wrong/">'
+        + '<meta name="robots" content="noindex">'
+        + '<article class="dd-tool-seo"></article>'
+        + '<script type="application/ld+json">{not valid JSON}</script> -->',
+      toolDocuments(),
+    );
+    expect(inspect([valid])).toEqual({ checked: 1, failures: [] });
+  });
+
+  it('does not classify a static page as a tool from a commented-out tool marker', () => {
+    const documents = toolDocuments('/about/');
+    const html = page(
+      'about/index.html',
+      '/about/',
+      '<h1>About DigDevBox</h1><!-- <article class="dd-tool-seo"></article> -->',
+      documents,
+    );
+    const result = inspect([html]);
+    expect(result.failures.join('\\n')).toContain('must not emit page-level JSON-LD for a static page or app shell');
+  });
+
+  it('ignores JSON-LD-looking script markup inside comments on the standalone 404 fallback', () => {
+    const fallback = {
+      file: '404.html',
+      html: '<html><head><meta name="robots" content="noindex"></head><body>'
+        + '<h1>Page not found</h1>'
+        + '<!-- <script type="application/ld+json">{not valid JSON}</script> -->'
+        + '</body></html>',
+    };
+    expect(inspectStructuredDataOutput([fallback], [], origin)).toEqual({ checked: 1, failures: [] });
+  });
+
   it('fails closed when the generated page list is empty', () => {
     expect(inspectStructuredDataOutput([], [], origin).failures).toEqual([
       'no generated HTML pages were supplied for structured-data validation',
