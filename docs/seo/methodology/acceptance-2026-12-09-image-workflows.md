@@ -11,7 +11,7 @@ These are already implemented canonical tool routes. This batch adds reproducibl
 
 ## Shared test fixture
 
-Each spec creates a deterministic 40×20 PNG inside the browser using a canvas, with a red left half and green right half. The resulting Blob bytes are passed to the existing file input. This avoids external network/image fixtures and avoids adding binary files to the repository.
+Each spec creates its PNG fixture inside the browser using a canvas, with a red left half and green right half. The standard interaction cases use 40×20 pixels; the narrow-screen Image Crop case uses 1200×600 pixels so a negative or clipped preview width cannot be hidden by a tiny source image. The resulting Blob bytes are passed to the existing file input. This avoids external network/image fixtures and avoids adding binary files to the repository.
 
 The shared image I/O implementation uses `createImageBitmap`, canvas drawing and `canvas.toBlob`. Input decoding accepts PNG, JPEG, WebP, BMP and GIF. Export options are probed at runtime from PNG, JPEG and WebP candidates; unsupported encoders are not offered. Tests assert the supported Chromium formats they actually exercise and the download extension returned by the application.
 
