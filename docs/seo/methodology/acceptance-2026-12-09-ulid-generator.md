@@ -3,7 +3,7 @@
 Date: 2026-12-09  
 Route: `/ulid-generator/`  
 Baseline Main: `3cc3e0dde0cafd48f21c903b93c4ffa34a7e3855` (Prepare Deployment acceptance merged; post-merge Main CI/Verify successful)  
-Status: PREPARED / new exact-head CI and Verify pending
+Status: CORRECTION REQUIRED / first exact-head Verify found three test assertion failures; production runtime unchanged
 
 ## Source behavior verified
 
@@ -31,6 +31,17 @@ The expanded existing spec should verify:
 | Mobile | 320px viewport has no horizontal document overflow; capture a responsive screenshot |
 
 Crockford alphabet validation uses `^[0-9A-HJKMNP-TV-Z]{26}$`; this avoids accepting letters excluded from standard ULID encoding.
+
+## First exact-head validation and correction
+
+On head `93afb987fe270f54d0006f6e1b360885a7a0cc6e`:
+- CI #48284627015: SUCCESS.
+- Verify #48284626995: Main SEO gates, typecheck/build and ownership checks passed; Chromium reported three failures in the new ULID suite.
+- The title assertion used an old title string. The actual generated title matches the existing locked SEO title `ULID Generator — Time-Ordered, Sortable IDs Online`, with the `- DigDevBox` site suffix.
+- The JSON mode tests used `getByTestId('json')`, but the custom selector wrapper does not expose that ID as a DOM test attribute. The rendered control is a button named `JSON`. The corrected locator uses that accessible name. Two timeout/closed-page errors were downstream of this missing selector.
+- No product runtime, public page content or locked metadata change is justified by these failures.
+
+The spec was corrected to assert the real locked title and select JSON by visible button name. Fresh exact-head CI and Verify must pass before merge.
 
 ## Integration and validation
 

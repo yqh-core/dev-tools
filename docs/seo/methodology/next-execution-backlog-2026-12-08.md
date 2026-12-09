@@ -1,29 +1,31 @@
 # DigDevBox SEO next-execution backlog
 
-## Latest execution checkpoint — 2026-12-09 (PR #468 merged; ULID Generator P0 browser acceptance next)
+## Latest execution checkpoint — 2026-12-09 (PR #469 first Verify found test-only title / selector mismatches)
 
 Current Main: `3cc3e0dde0cafd48f21c903b93c4ffa34a7e3855`.
 
-### Completed — Prepare Deployment browser acceptance
+### Current — ULID Generator P0 browser acceptance
 
-PR [#468](https://github.com/yqh-core/dev-tools/pull/468) squash-merged at `3cc3e0dde0cafd48f21c903b93c4ffa34a7e3855`.
-- Exact-head CI #48277310601 and Verify #48277310643: SUCCESS on `e8efae1956e2e1e5b1596b0036ca176591c47d11`.
-- Nine browser scenarios covered the existing Prepare Deployment route's empty, healthy, blocked and warning states; JSON/Markdown report, clipboard and 320px responsive layout.
-- Post-merge Main CI #48283932422 and Verify #48283932371: SUCCESS.
-- Automatic post-deploy SEO smoke #48283993085, SEO production crawl audit #48283992908 and API Studio production smoke #48283992850: SUCCESS. Record these as technical workflow checks only; they are not evidence of Google indexation, ranking, traffic, revenue or a production release.
-- The batch changed tests, current Verify selection, exact ownership guard and evidence docs only. No product runtime or protected content changed.
+PR [#469](https://github.com/yqh-core/dev-tools/pull/469) is OPEN / UNMERGED.
 
-### Next — ULID Generator P0 browser acceptance
+- Exact-head CI #48284627015: SUCCESS on `93afb987fe270f54d0006f6e1b360885a7a0cc6e`.
+- Exact-head Verify #48284626995: build/typecheck and SEO checks passed; the full Chromium E2E step reported three failures in the new ULID spec.
+- One failure was an outdated expected title; the actual generated title comes from the locked SEO title `ULID Generator — Time-Ordered, Sortable IDs Online`.
+- Two subsequent failures/timeouts came from targeting a missing `data-testid=json` on a custom button-select. Use the visible JSON button name instead.
+- Corrected both assertions only. No ULID runtime, public copy or SEO metadata change.
+- Fresh CI/Verify on the corrected exact head are mandatory before merge. Post-merge Main CI/Verify remain mandatory.
 
-- Existing route: `/ulid-generator/`; reuse it and its existing `uuid-vs-ulid-guide` relationship. No new URL.
-- Existing source supports quantity 1–100, Raw newline output, JSON array output, refresh and copy. The previous spec covered title and refresh only.
-- Add browser cases for valid 26-character Crockford ULIDs, requested quantity, JSON serialization, clipboard fidelity and 320px no-overflow with a responsive screenshot.
-- Add this exact spec to the existing Main Chromium Verify list and Main/API Studio ownership guard. Reuse the existing screenshot artifact glob; no new workflow lane.
-- Test-only; do not edit the ULID component, page copy, metadata, keyword map, route, canonical, robots, Sitemap or locale.
+### Next cohesive batch — existing CSV-to-JSON and SQL Formatter routes
+
+Source and test inventory review confirms these two existing P1 routes have service/unit coverage but no dedicated browser spec:
+- `/csv-to-json/`: header vs headerless mapping, preview, duplicate-column and row-shape warnings, malformed CSV, JSON download, 320px fit.
+- `/sql-prettify/`: formatted output, minified output, keyword-case/dialect selection, string/comment preservation, 320px fit.
+
+Both remain existing canonical pages. Their keyword-map P1 labels are qualitative priority only. Plan a single test-only PR after ULID is integrated; reuse the current Main Chromium Verify lane, current ownership guard and screenshot artifact mechanism. No new workflow lane and no runtime/copy/metadata/route changes.
 
 ### Boundaries
 
-S1′ editorial copy remains frozen. No new URL, guide expansion, analytics/consent change, Production deployment/publication, DNS/Cloudflare setting, AdSense action, paid SEO service or spend. Exact-head CI and Verify must both pass and GitHub must report the PR mergeable before integration. Post-merge Main CI/Verify remain required.
+S1′ content remains frozen. No new URL, guide expansion, production publish/deploy, DNS/Cloudflare/production setting, analytics/consent, AdSense, paid service or spend. Exact-head CI and Verify plus post-merge Main CI/Verify remain required.
 
 
 

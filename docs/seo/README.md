@@ -1,29 +1,31 @@
 # DigDevBox SEO knowledge base
 
-## Latest execution checkpoint — 2026-12-09 (PR #468 integrated; ULID Generator acceptance next)
+## Latest execution checkpoint — 2026-12-09 (PR #469 first Verify isolated title and selector assertions; correction underway)
 
 Current Main: `3cc3e0dde0cafd48f21c903b93c4ffa34a7e3855`.
 
-### Integrated — Prepare Deployment browser acceptance
+### Latest batch — ULID Generator browser acceptance
 
-PR [#468](https://github.com/yqh-core/dev-tools/pull/468) was squash-merged as `3cc3e0dde0cafd48f21c903b93c4ffa34a7e3855`.
-- Exact-head CI [#48277310601](https://github.com/yqh-core/dev-tools/actions/runs/48277310601) and Verify [#48277310643](https://github.com/yqh-core/dev-tools/actions/runs/48277310643): SUCCESS on `e8efae1956e2e1e5b1596b0036ca176591c47d11`.
-- Verify covered nine browser scenarios on the existing `/prepare-deployment/` route: NOT_ASSESSED, READY, BLOCKED findings, READY_WITH_WARNINGS, report exports/copy and 320px layout.
-- Post-merge Main CI [#48283932422](https://github.com/yqh-core/dev-tools/actions/runs/48283932422) and Verify [#48283932371](https://github.com/yqh-core/dev-tools/actions/runs/48283932371): SUCCESS.
-- The automatic Post-deploy SEO smoke [#48283993085](https://github.com/yqh-core/dev-tools/actions/runs/48283993085), SEO production crawl audit [#48283992908](https://github.com/yqh-core/dev-tools/actions/runs/48283992908) and API Studio production smoke [#48283992850](https://github.com/yqh-core/dev-tools/actions/runs/48283992850): SUCCESS. These are technical workflow checks; they do not establish Google indexation, ranking, traffic or revenue.
-- The merged batch changed browser tests, existing Verify selection, ownership registration and engineering evidence only. No application runtime or protected page content changed.
+PR [#469](https://github.com/yqh-core/dev-tools/pull/469) remains OPEN / UNMERGED.
 
-### Next existing P0 route — ULID Generator
+- Head `93afb987fe270f54d0006f6e1b360885a7a0cc6e): CI [#48284627015](https://github.com/yqh-core/dev-tools/actions/runs/48284627015) SUCCESS.
+- Verify [#48284626995](https://github.com/yqh-core/dev-tools/actions/runs/48284626995): Main build/typecheck and SEO self-checks passed; the full selected Chromium step completed with three failures confined to the new ULID spec.
+- Failure 1: the test asserted an obsolete title. The current locked SEO title is `ULID Generator — Time-Ordered, Sortable IDs Online`; the generated browser title includes the site suffix. The test must assert that actual locked title, not rewrite production metadata.
+- Failures 2–3: the `json` test ID was not exposed by the custom button-select wrapper. The JSON mode is visibly rendered as a button, so the test now selects it by accessible button name. The later timeout/closed-page messages are consequences of the missing selector.
+- Refresh, Raw quantity and 320px checks were not listed as failures in this run. No production tool/runtime defect was established.
+- Correction is test-only plus the dated acceptance/backlog record. Fresh exact-head CI and Verify are required; do not merge the failed head.
 
-- Existing canonical route: `/ulid-generator/`. The keyword-map P0 / low-competition / landed fields are qualitative sequencing labels from archived SERP review, not current search-volume, ranking or traffic measurements.
-- Source behavior: quantity 1–100; Raw newline-separated output; JSON array output; refresh and copy. The previous E2E spec checked only the page title and one refresh-generated ID.
-- Extend the existing test file to check the 26-character Crockford ULID alphabet, requested batch quantity, Raw/JSON formats, clipboard output and 320px overflow.
-- Register the spec once in the current Main Chromium Verify suite and exact Main/API Studio ownership guard. Reuse existing screenshot artifact upload; add no workflow lane.
-- Do not change tool runtime, public copy, title/H1/meta, keyword map, route, canonical, robots, Sitemap or locale.
+### Next existing P1 candidates after ULID
+
+Two existing routes have complete service/unit coverage but no dedicated browser acceptance in the current E2E inventory:
+- `/csv-to-json/`: validate header mode, JSON objects, duplicate-column/mismatched-row warnings, malformed-CSV feedback, output download and narrow-screen preview.
+- `/sql-prettify/`: validate formatted/minified output, keyword-case and dialect controls, preserved string/comment content and narrow-screen fit.
+
+These are proposed as one cohesive test-only batch after PR #469 is integrated. Their P1 keyword-map labels are qualitative sequencing, not volume/ranking evidence. No copy, metadata, route or runtime changes are proposed.
 
 ### Protected boundaries
 
-S1′ editorial content remains frozen. No new URL, guide expansion, production publish/deploy, DNS/Cloudflare/production setting, analytics/consent, AdSense action, paid service or spend is included. Main CI/crawl checks are repository/technical evidence only, not proof of organic growth.
+S1′ content remains frozen. No URL expansion, production publishing/deployment, DNS/Cloudflare/production setting, analytics/consent, AdSense, paid service or spend is included.
 
 
 

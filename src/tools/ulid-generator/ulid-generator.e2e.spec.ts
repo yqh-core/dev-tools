@@ -15,7 +15,7 @@ test.describe('P0 browser acceptance - ULID Generator', () => {
   });
 
   test('renders the existing page title', async ({ page }) => {
-    await expect(page).toHaveTitle('ULID generator - DigDevBox');
+    await expect(page).toHaveTitle('ULID Generator — Time-Ordered, Sortable IDs Online - DigDevBox');
   });
 
   test('refresh generates a different valid ULID', async ({ page }) => {
@@ -45,7 +45,7 @@ test.describe('P0 browser acceptance - ULID Generator', () => {
     const quantity = page.locator('.n-input-number input');
     const output = page.getByTestId('ulids').locator('pre');
 
-    await page.getByTestId('json').click();
+    await page.getByRole('button', { name: 'JSON', exact: true }).click();
     await quantity.fill('4');
     await page.getByTestId('refresh').click();
 
@@ -56,7 +56,7 @@ test.describe('P0 browser acceptance - ULID Generator', () => {
 
   test('copies the selected JSON output to the clipboard', async ({ page }) => {
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
-    await page.getByTestId('json').click();
+    await page.getByRole('button', { name: 'JSON', exact: true }).click();
     await page.getByTestId('refresh').click();
 
     const output = page.getByTestId('ulids').locator('pre');
