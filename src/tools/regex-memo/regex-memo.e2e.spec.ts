@@ -32,7 +32,7 @@ test.describe('P0 browser acceptance - Regex Memo', () => {
       expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
 
       await page.screenshot({
-        path: testInfo.outputPath('p0-seo-regex-memo-' + width + '.png'),
+        path: testInfo.outputPath(`p0-seo-regex-memo-${width}.png`),
         fullPage: true,
       });
     }

@@ -65,7 +65,7 @@ test.describe('P0 browser acceptance - JSON Prettify', () => {
       expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
 
       await page.screenshot({
-        path: testInfo.outputPath('p0-seo-json-prettify-' + width + '.png'),
+        path: testInfo.outputPath(`p0-seo-json-prettify-${width}.png`),
         fullPage: true,
       });
     }
