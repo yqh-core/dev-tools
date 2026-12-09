@@ -35,7 +35,7 @@ Main is now `a9e82580194b0aefcaddf3b68b1849a4940dec0c`.
 
 ### Integrated work
 
-- PR #453, merge commit `bbfc01a6da0ed262b7b7e9888f765fbb43ab9b0f): reciprocal initial-HTML tool↔guide discovery browser checks for four existing task pages (Numeronym Generator, Percentage Calculator, ETA Calculator and Text Statistics), plus exact Main-only API Studio lane classification for the discovery E2E file.
+- PR #453, merge commit `bbfc01a6da0ed262b7b7e9888f765fbb43ab9b0f`: reciprocal initial-HTML tool↔guide discovery browser checks for four existing task pages (Numeronym Generator, Percentage Calculator, ETA Calculator and Text Statistics), plus exact Main-only API Studio lane classification for the discovery E2E file.
 - PR #454, merge commit `a9e82580194b0aefcaddf3b68b1849a4940dec0c`: `noscript` raw-text handling in the shared generated-HTML scanner and regressions for active script extraction, href links, robots noindex and structured-data parsing; exact validation-only helper marked non-deployable.
 
 ### Exact-head and post-merge validation
