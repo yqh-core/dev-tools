@@ -1,11 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
-  extractHtmlStartTagRecords,
   inspectLegacyToolNotice,
   normalizeLegacyCanonicalMetadata,
-  readHtmlAttribute,
   rewriteLegacyAbsoluteHrefs,
 } from './legacy-canonical-transform.mjs';
+import { extractHtmlStartTagRecords, readHtmlAttribute } from './html-href-attributes.mjs';
 
 const target = 'https://www.digdevbox.com/encryption/';
 
