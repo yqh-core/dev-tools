@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
+  extractHtmlEndTagRecords,
   extractHtmlHrefAttributes,
   extractHtmlScriptBlocks,
+  extractHtmlStartTagRecords,
   extractHtmlStartTags,
   hasHtmlNoindexDirective,
   readHtmlAttribute,
@@ -119,5 +121,29 @@ describe('extractHtmlHrefAttributes', () => {
   it('returns an empty list for empty or non-markup input', () => {
     expect(extractHtmlHrefAttributes('')).toEqual([]);
     expect(extractHtmlHrefAttributes('hello href="/not-a-tag/"')).toEqual([]);
+  });
+});
+
+
+describe('source-offset element records', () => {
+  it('returns active start and end tags with exact source ranges only', () => {
+    const html = '<!-- <head><meta name="robots"> -->'
+      + '<html><head><script>const fake = "</head>";</script>'
+      + '<template><meta name="robots" content="index"></template>'
+      + '<meta name="robots" content="noindex,follow"></head></html>';
+    const starts = extractHtmlStartTagRecords(html, 'meta');
+    const ends = extractHtmlEndTagRecords(html, 'head');
+    expect(starts).toHaveLength(1);
+    expect(html.slice(starts[0].start, starts[0].end)).toBe(starts[0].tag);
+    expect(ends).toHaveLength(1);
+    expect(html.slice(ends[0].start, ends[0].end)).toBe('</head>');
+  });
+
+  it('captures real raw-text closing tags without scanning their contents', () => {
+    const html = '<style>/* fake </head> markup */</style><head></head>';
+    const ends = extractHtmlEndTagRecords(html, 'style');
+    expect(ends).toHaveLength(1);
+    expect(ends[0].tag).toBe('</style>');
+    expect(html.slice(ends[0].start, ends[0].end)).toBe('</style>');
   });
 });
