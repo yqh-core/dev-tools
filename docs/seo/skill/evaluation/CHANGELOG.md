@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 — 2026-12-09
+- Add generated-HTML assertion integrity requirements: actual start elements, exact attribute names, and exclusion of comments, raw-text and inert template content.
+- Add adversarial cases for fake metadata/links and attribute lookalikes so false-positive fixtures cannot satisfy or trigger crawl/indexability gates.
+- Record the reusable lesson from the DigDevBox route/link/Sitemap/structured-data gate review; no current page content, routes, metadata, or production behavior is changed by this Skill update.
+- Validation: documentation-only diff; exact-head CI and Verify required; integration remains subject to repository docs-only classifier and Main post-merge checks.
+
 ## 1.0.1 — 2026-12-09
 - Require the DigDevBox main-site `PROFILE.md` and `CONSTRAINTS.md` as mandatory entry points before planning or implementation.
 - Clarify that authorization for repository work, integration, production release, paid services and protected content are distinct action scopes.
