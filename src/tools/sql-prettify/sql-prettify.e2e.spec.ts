@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 
 async function expectNoHorizontalOverflow(page: Page) {
   const dimensions = await page.evaluate(() => ({
@@ -57,9 +57,9 @@ test.describe('P1 browser acceptance - SQL Formatter', () => {
   });
 
   test('preserves repeated whitespace and comment markers inside string literals when minifying', async ({ page }) => {
-    await input(page).fill("SELECT 'a  b--c' AS label FROM records;");
+    await input(page).fill('SELECT \'a  b--c\' AS label FROM records;');
 
-    await expect(minified(page)).toContainText("'a  b--c'");
+    await expect(minified(page)).toContainText('\'a  b--c\'');
     await expect(minified(page)).toContainText('FROM records');
   });
 
@@ -72,7 +72,7 @@ test.describe('P1 browser acceptance - SQL Formatter', () => {
 
   test('keeps both SQL outputs within a 320px mobile viewport', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 320, height: 844 });
-    await input(page).fill("SELECT 'a  b--c' AS label FROM records WHERE status = 'active';");
+    await input(page).fill('SELECT \'a  b--c\' AS label FROM records WHERE status = \'active\';');
 
     await expect(pretty(page)).toBeVisible();
     await expect(minified(page)).toBeVisible();

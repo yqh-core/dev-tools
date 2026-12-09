@@ -8,6 +8,11 @@ Current Main: `2204d907b94e6216294b9ea072ebc26480f00c42`.
 
 PR [#471](https://github.com/yqh-core/dev-tools/pull/471) adds six real-browser scenarios for each existing route, uses the current Main Chromium Verify lane, adds one combined screenshot artifact, and changes no product runtime or public content.
 
+### Corrected-head validation notes
+
+- The first corrected head passed the action-path ownership check, but CI Lint found four style errors in the SQL browser spec (sorted type import and three quote-style violations). No source/runtime issue was reported.
+- The spec now follows repository import ordering and single-quote conventions. A fresh exact-head CI/Verify run is required after this style-only correction.
+
 ### First exact-head validation — workflow inventory correction
 
 - Initial head `8291fa380bb5d67ced404e7494c8d166c2343736`: the path classifier reached the shared workflow ownership self-check, which failed one exact action-reference count.

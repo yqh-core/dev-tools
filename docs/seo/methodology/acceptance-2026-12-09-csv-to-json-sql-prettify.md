@@ -24,6 +24,14 @@ Status: CORRECTION REQUIRED / initial workflow ownership self-check exposed one 
 - Single/double-quoted strings, backtick identifiers and block comments are preserved as tokens. Line comments are converted to block comments before line whitespace is folded.
 - This tool does not claim to validate SQL grammar. Browser tests verify output and preservation behavior, not the validity of arbitrary statements against a database.
 
+## First corrected-head CI lint finding
+
+After the action-reference count was updated, the ownership self-check passed. CI Lint then reported four formatting errors in the new SQL E2E spec:
+- Import member ordering for `Page`.
+- Three double-quoted string literals, contrary to the repository's single-quote rule.
+
+The SQL test file now follows the required import ordering and quote style. No product source/runtime changes are needed. Fresh exact-head CI and Verify must pass before merge.
+
 ## First exact-head validation and correction
 
 Initial PR head `8291fa380bb5d67ced404e7494c8d166c2343736`:

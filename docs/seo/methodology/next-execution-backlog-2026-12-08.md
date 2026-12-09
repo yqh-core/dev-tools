@@ -8,6 +8,10 @@ Current Main: `2204d907b94e6216294b9ea072ebc26480f00c42`.
 
 PR [#471](https://github.com/yqh-core/dev-tools/pull/471) is open at initial head `8291fa380bb5d67ced404e7494c8d166c2343736`. It adds two E2E specs, the existing Main Verify selection / ownership registration, one screenshot artifact and SEO documentation.
 
+### Follow-up correction — SQL spec lint style
+
+The first corrected inventory head passed the shared action ownership check but CI Lint found four SQL spec formatting errors (type-import member order and double-quoted strings). Only the E2E source style is corrected; application code is unchanged. Fresh exact-head CI/Verify are mandatory.
+
 ### Validation finding and correction
 
 - Initial CI/Verify path classification reached the shared workflow ownership self-check, where `scripts/workflow-action-runtime.node-check.mjs` failed one exact action-count assertion.
