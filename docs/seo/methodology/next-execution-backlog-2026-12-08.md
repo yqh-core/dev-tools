@@ -1,19 +1,31 @@
-## Latest execution checkpoint — 2026-12-09 (PR #471: SQL selector assertion corrected)
+## Latest execution checkpoint — 2026-12-09 (PR #471 integrated; Base64 File + IPv4 Subnet browser checks in preparation)
 
-Current Main: `2204d907b94e6216294b9ea072ebc26480f00c42`.
+Current Main: `abe5fa309f3922e7845b4a1978625f85af9fce79`.
 
-### Current — CSV-to-JSON + SQL Formatter browser acceptance
+### Integrated — CSV-to-JSON + SQL Formatter browser acceptance
 
-PR [#471](https://github.com/yqh-core/dev-tools/pull/471) corrected head `ca222439406e481b708055bcb0e2b3d42a2b645f`:
-- Exact-head CI #48292806222: SUCCESS.
-- Exact-head Verify #48292806201: build/typecheck and SEO checks passed; Chromium finished 299 passed / 1 failed.
-- Remaining failure was an incorrect page-global `.c-select`.nth(0) assertion, which selected the site's English locale control rather than SQL Formatter's Dialect selector. The label-scoped helper had already selected MySQL and verified its selected state.
-- Removed the redundant page-global assertion. The helper's scoped value check and real formatted/minified output assertions remain.
-- This correction changes only a test assertion. No product defect was established. Fresh exact-head CI and Verify are required.
+PR [#471](https://github.com/yqh-core/dev-tools/pull/471) was squash-merged as `abe5fa309f3922e7845b4a1978625f85af9fce79`.
+- Exact-head CI #48296081682: SUCCESS.
+- Exact-head Verify #48296081761: SUCCESS, including Main build/typecheck, SEO self-checks, the selected Chromium suite, screenshot uploads, artifact validation and aggregate gate.
+- The previous 299/300 run's sole failure was a stale global selector assertion that selected the locale dropdown instead of the labelled SQL Dialect control. The redundant assertion was removed; the label-scoped helper remains the actual check.
+- Post-merge Main CI #48298090293: SUCCESS (product lane safely skipped by exact changed-path/tree-identical reuse).
+- Post-merge Main Verify #48298090302: SUCCESS (Verify build and aggregate passed; unchanged Main/API validation lanes were safely reused/skipped).
+- Issue #64 progress entry records the closeout. No runtime or public SEO page content changed; no Production deployment.
+
+### Current batch — Base64 File Converter + IPv4 Subnet Calculator
+
+Branch: `test/seo-p1-base64-file-ipv4-subnet-browser-acceptance-2026-12-09`, based on Main `abe5fa309f3922e7845b4a1978625f85af9fce79`; current recorded head at documentation update `f8cf69786de8346d9a78565bf03ab6915e3b7046`. No PR is open yet.
+
+- Base64 File Converter: test upload-to-Base64 fidelity, invalid-input gating, valid download name/extension, valid PNG preview decode and 320px layout.
+- IPv4 Subnet Calculator: test default /24 calculations, custom /27 calculations, next/previous blocks, invalid prefix feedback and 320px scrollable result table.
+- Add two new specs to the existing Main Chromium Verify step, the exact Main/API validation ownership check, and a single combined responsive screenshot artifact. Keep the existing one-runner build + browser-validation design; no new lane/workflow.
+- Action runtime inventory is updated for one additional `actions/upload-artifact@v7.0.0` reference (24 → 25). No action versions or permissions change.
+- Current branch tests have been authored and wired, but exact-head CI and Verify have not yet been run. Treat all results as PENDING until the PR workflows return success.
+- No product runtime, public copy, title/H1/meta, keyword map, route, canonical, robots, Sitemap, locale, analytics/consent or Production configuration change.
 
 ### Invariants and release boundary
 
-Reuse the existing Main Chromium Verify lane, exact Main/API ownership guard and combined responsive artifact. No new workflow lane, URL, runtime, copy, metadata, keyword map, canonical/robots/Sitemap, locale, analytics/consent, production deployment, DNS/Cloudflare, AdSense or spend. S1′ freeze remains active.
+S1′ freeze remains active. Do not add routes/guides, edit protected editorial copy, request AdSense review, change analytics consent, publish/deploy production, alter DNS/Cloudflare/Workers/Pages or spend money. Merge only after exact-head CI + Verify success and mergeability; re-fetch exact PR head before squash. After merge, check Main push CI and Verify. Technical tests do not prove indexation, rankings, traffic or revenue.
 
 ### Current implementation batch
 
