@@ -1,30 +1,43 @@
-## Latest execution checkpoint — 2026-12-09 (PR #480 integrated; Temperature + PX/REM re-based)
+## Latest execution checkpoint — 2026-12-10 (PR #481 integrated; PR #482 blocked on Verify)
 
-Current Main: `d3f7a5d4e81a79178dccf457309d8e2b760e450b`.
+Current Main: `b8cdc568ac8e501d68fd1eda1a8c90fbc0ce69aa`.
 
-### Completed — PR #480 IPv4 Range to CIDR browser acceptance
+### Completed — PR #481 Temperature Converter + PX to REM browser acceptance
 
-PR [#480](https://github.com/yqh-core/dev-tools/pull/480) was squash-merged as `d3f7a5d4e81a79178dccf457309d8e2b760e450b`.
-- Exact-head CI [#48331294060](https://github.com/yqh-core/dev-tools/actions/runs/48331294060): SUCCESS.
-- Exact-head Verify [#48331294159](https://github.com/yqh-core/dev-tools/actions/runs/48331294159): SUCCESS; **351 Chromium tests passed / 0 failed**, including IPv4 range valid/invalid/reversed-range recovery, endpoint switching, responsive checks and screenshot artifact handling.
-- Cloudflare Pages `coderkit` and `apistudio` PR Preview checks: SUCCESS. These are Preview checks, not production-release evidence.
-- Post-merge Main CI [#48335695654](https://github.com/yqh-core/dev-tools/actions/runs/48335695654) and Main Verify [#48335695868](https://github.com/yqh-core/dev-tools/actions/runs/48335695868): workflow SUCCESS. The merge tree matched the already-validated PR tree exactly; the repository reuse detector verified the exact PR-head CI/Verify were successful and safely reused Main validation. The required aggregate gate passed. Main product lanes were not rerun unnecessarily.
-- No runtime, public page copy, title/H1/meta, keyword map, route, canonical, robots, Sitemap, locale or analytics/consent changes were made.
+PR [#481](https://github.com/yqh-core/dev-tools/pull/481) was squash-merged as `b8cdc568ac8e501d68fd1eda1a8c90fbc0ce69aa`.
+- Exact-head CI [#48336202569](https://github.com/yqh-core/dev-tools/actions/runs/48336202569): SUCCESS.
+- Independent Verify [#48336202654](https://github.com/yqh-core/dev-tools/actions/runs/48336202654): SUCCESS; **358 Chromium tests passed / 0 failed**, including temperature scale references, reverse conversion, PX/REM batch conversion, invalid-token fallback, clipboard and responsive checks.
+- Post-merge Main Verify [#48338651697](https://github.com/yqh-core/dev-tools/actions/runs/48338651697): SUCCESS. Main-only validation reuse was applied safely to the tree-identical test/workflow/docs change.
+- No product runtime, protected public copy, title/H1/meta, keyword map, route, canonical, robots, Sitemap, locale, analytics/consent or Production setting changed. No Production deployment is claimed.
 
-### Active — Temperature Converter + PX to REM browser acceptance, current-Main branch
+### Blocked — PR #482 Image Resize, Crop and Color Picker browser acceptance
 
-Branch: [`test/seo-p1-temperature-px-rem-browser-acceptance-2026-12-09-current-main`](https://github.com/yqh-core/dev-tools/tree/test/seo-p1-temperature-px-rem-browser-acceptance-2026-12-09-current-main), based directly on current Main `d3f7a5d4e81a79178dccf457309d8e2b760e450b`.
-- Reapplies the two existing-tool E2E specs from superseded PR #477; that old branch was based on pre-#478 Main and is not suitable for direct merge.
-- Temperature: all eight scales, 100°C reference including exact 212°F display, reverse-source 32°F calculation, 320px/390px fit and no API relay calls.
-- PX/REM: batch conversion, configurable root size and precision, reverse conversion through the actual accessible `rem → px` button, invalid-token fallback, clipboard and 320px fit.
-- The prior PX/REM Verify failure was a selector timeout caused by assuming an unsupported `rem2px` test-id. The new branch uses the visible accessible button name; no conversion runtime defect was established.
-- Existing Main Chromium Verify lane and ownership guard only; one grouped responsive screenshot artifact. Audited `actions/upload-artifact@v7.0.0` inventory increases 29 → 30. No new workflow/job/runner/Playwright lane.
-- Current branch adds only two E2E specs, existing workflow/ownership wiring and SEO records. Exact-head CI and independent Verify are PENDING. Do not merge until both pass and GitHub reports clean mergeability.
-- No tool runtime, protected public copy, title/H1/meta, keyword-map, route, canonical, robots, Sitemap, locale, analytics/consent or Production setting change.
+PR [#482](https://github.com/yqh-core/dev-tools/pull/482) is open on branch `test/seo-p1-image-workflows-acceptance-2026-12-09-mainline`, based on Main `b8cdc568ac8e501d68fd1eda1a8c90fbc0ce69aa`.
+- Exact-head CI [#48340099706](https://github.com/yqh-core/dev-tools/actions/runs/48340099706): SUCCESS.
+- Independent Verify [#48340099596](https://github.com/yqh-core/dev-tools/actions/runs/48340099596): FAILURE. Build/typecheck, example coverage and SEO crawl-gate self-check passed; the Main Chromium suite ran **363 tests: 359 passed / 4 failed**. API Studio was correctly skipped for Main-only scope.
+- Failures: Color Picker did not show a selected pixel after the expected canvas click; Crop did not expose the 1:1 option after opening the ratio control; Resize did not update the expected height after width entry; Resize did not expose the expected JPEG option after opening the format control.
+- These results do not yet distinguish test locator/timing defects from real product interaction defects. Reproduce and inspect the rendered control behavior before changing runtime code. The Crop component's existing `window.innerWidth - 340` display-width calculation remains a separately documented narrow-screen risk, not an approved runtime change in this test-only batch.
+- **DO NOT MERGE** while Verify and the aggregate gate are red. Correct the smallest demonstrated issue, then require fresh exact-head CI + Verify, zero Chromium failures, artifact validation and clean mergeability. The PR description now records this exact status and evidence.
+
+### GSC and index-coverage refresh — latest available 28 days
+
+Connected property: `sc-domain:digdevbox.com`; latest available window `2026-11-09..2026-12-06`.
+- Page report returned 34 rows across the root site and separate subdomains. The apex homepage row was 3 clicks / 7 impressions / average position 21.1; the www homepage row was 0 clicks / 1 impression / position 99. This is a tiny host-split sample, not a defensible growth or canonical-page performance claim. Query+page filter for positions 5–20 and at least 5 impressions returned 0 rows.
+- URL Inspection: `https://www.digdevbox.com/` and `/percentage-calculator/` are submitted and indexed with matching canonicals; the homepage's last recorded crawl was 2026-11-27 and Percentage Calculator was 2026-12-06.
+- `/tools/` is currently unknown to Google; `/json-workspace/` and `/yaml-to-toml/` are Discovered — currently not indexed; `/toml-to-yaml/` is unknown.
+- `/text-statistics/` still reports an alternate-page canonical to the non-www URL, last crawled 2026-09-28. This inspection is stale relative to the later www source migration; do not change the live canonical based on that old inspection. Wait for a fresh Google crawl and compare again.
+- No traffic, ranking, indexation or revenue growth is inferred from this small dataset. The dated result and full caveats are also recorded in the OpenSEO project research log.
+
+### Next execution order
+
+1. Keep PR #482 blocked until its four browser failures are isolated and its exact-head gates pass.
+2. Verify sitemap inclusion and crawlable internal discovery for the `/tools/`, JSON Workspace and directional YAML/TOML routes; preserve existing URLs and do not request copy/title churn from this small sample.
+3. Recheck Text Statistics only after Google records a post-migration crawl; do not act on the September inspection.
+4. Continue source-backed browser acceptance for existing P1 routes through the existing Chromium lane; do not add a workflow/job/runner or expand URL inventory.
 
 ### Protected boundaries
 
-S1′ editorial freeze remains active. DigDevBox remains build-first: no repeated low-volume traffic analysis, no invented metrics, no thin/new URLs and no paid SEO services/spend. Do not treat CI, Preview or technical acceptance as search indexation, rankings, organic traffic, revenue or Production release evidence. Production deployment/publication, DNS/Cloudflare/Pages/Worker settings, analytics/consent changes and AdSense actions remain separately gated.
+S1′ editorial freeze remains active. DigDevBox remains build-first: no thin/new URLs, no invented metrics, no paid SEO services/spend. CI, Preview and technical acceptance are not Google indexation, ranking, organic traffic, revenue or Production release evidence. Production deployment/publication, DNS/Cloudflare/Pages/Worker settings, analytics/consent changes and AdSense actions remain separately gated.
 ---
 
 
