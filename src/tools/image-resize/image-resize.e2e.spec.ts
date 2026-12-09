@@ -2,7 +2,7 @@ import { Buffer } from 'node:buffer';
 import { type Page, expect, test } from '@playwright/test';
 
 async function makeImageFixture(page: Page, width = 40, height = 20) {
-  const bytes = await page.evaluate(async () => {
+  const bytes = await page.evaluate(async ({ width, height }) => {
     const canvas = document.createElement('canvas');
     canvas.width = width;
     canvas.height = height;
@@ -19,7 +19,7 @@ async function makeImageFixture(page: Page, width = 40, height = 20) {
       canvas.toBlob(value => value ? resolve(value) : reject(new Error('PNG fixture encoding failed')), 'image/png');
     });
     return Array.from(new Uint8Array(await blob.arrayBuffer()));
-  });
+  }, { width, height });
 
   return {
     name: 'fixture.png',
