@@ -5,11 +5,11 @@ test.describe('Tool - IPv4 range expander', () => {
     await page.goto('/ipv4-range-expander');
   });
 
-  test('Has correct title', async ({ page }) => {
-    await expect(page).toHaveTitle('IPv4 range expander - DigDevBox');
+  test('Has the current locked title', async ({ page }) => {
+    await expect(page).toHaveTitle('IP Range to CIDR Converter - DigDevBox');
   });
 
-  test('Calculates correct for valid input', async ({ page }) => {
+  test('Calculates the covering CIDR for a valid IPv4 range', async ({ page }) => {
     await page.getByPlaceholder('Start IPv4 address...').fill('192.168.1.1');
     await page.getByPlaceholder('End IPv4 address...').fill('192.168.7.255');
 
@@ -23,7 +23,7 @@ test.describe('Tool - IPv4 range expander', () => {
     expect(await page.getByTestId('cidr.new').textContent()).toEqual('192.168.0.0/21');
   });
 
-  test('Calculates correct for valid input, where first octet is lower than 128', async ({ page }) => {
+  test('Calculates correctly for a range with a first octet below 128', async ({ page }) => {
     await page.getByPlaceholder('Start IPv4 address...').fill('10.0.0.1');
     await page.getByPlaceholder('End IPv4 address...').fill('10.0.0.17');
 
@@ -37,10 +37,49 @@ test.describe('Tool - IPv4 range expander', () => {
     expect(await page.getByTestId('cidr.new').textContent()).toEqual('10.0.0.0/27');
   });
 
-  test('Hides result for invalid input', async ({ page }) => {
-    await page.getByPlaceholder('Start IPv4 address...').fill('192.168.1.1');
-    await page.getByPlaceholder('End IPv4 address...').fill('192.168.0.255');
+  test('Shows IPv4 validation feedback and recovers after a corrected address', async ({ page }) => {
+    const start = page.getByPlaceholder('Start IPv4 address...');
 
+    await start.fill('192.168.1.256');
+    await expect(page.getByText('Invalid ipv4 address')).toBeVisible();
     await expect(page.getByTestId('result')).not.toBeVisible();
+
+    await start.fill('192.168.1.1');
+    await expect(page.getByText('Invalid ipv4 address')).toHaveCount(0);
+    await expect(page.getByTestId('result')).toBeVisible();
+  });
+
+  test('Switches reversed endpoints and recovers with a valid CIDR result', async ({ page }) => {
+    const start = page.getByPlaceholder('Start IPv4 address...');
+    const end = page.getByPlaceholder('End IPv4 address...');
+
+    await start.fill('192.168.2.1');
+    await end.fill('192.168.1.1');
+    await expect(page.getByText('Invalid combination of start and end IPv4 address')).toBeVisible();
+
+    await page.getByRole('button', { name: 'Switch start and end IPv4 address' }).click();
+
+    await expect(start).toHaveValue('192.168.1.1');
+    await expect(end).toHaveValue('192.168.2.1');
+    await expect(page.getByTestId('result')).toBeVisible();
+    await expect(page.getByTestId('cidr.new')).toHaveText('192.168.0.0/22');
+  });
+
+  test('Keeps the IPv4 range converter usable at 320px without document overflow', async ({ page }, testInfo) => {
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.getByPlaceholder('Start IPv4 address...').fill('10.0.0.1');
+    await page.getByPlaceholder('End IPv4 address...').fill('10.0.0.17');
+    await expect(page.getByTestId('cidr.new')).toHaveText('10.0.0.0/27');
+
+    const dimensions = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: document.documentElement.clientWidth,
+    }));
+    expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+
+    await page.screenshot({
+      path: testInfo.outputPath('seo-p1-ipv4-range-expander-320.png'),
+      fullPage: true,
+    });
   });
 });
