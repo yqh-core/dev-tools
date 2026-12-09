@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { extractHtmlHrefAttributes } from './html-href-attributes.mjs';
 import { analyzeInternalLinkGraph } from './internal-link-graph.mjs';
 import { inspectSitemapOutputParity } from './sitemap-output-parity.mjs';
 import { inspectStructuredDataOutput } from './structured-data-output.mjs';
@@ -147,8 +148,8 @@ function walk(dir) {
       if (exactRedirectRules.has(servedPath)) continue;
       // Check every served page, including noindex legacy pages: their links can still send crawlers
       // through a redirect before they reach a current canonical destination.
-      for (const match of html.matchAll(/\bhref\s*=\s*(["'])(.*?)\1/gi)) {
-        const raw = match[2].trim();
+      for (const href of extractHtmlHrefAttributes(html)) {
+        const raw = href.trim();
         if (!raw || raw.startsWith('#') || raw.startsWith('?')) continue;
         let url;
         try {
@@ -168,8 +169,8 @@ function walk(dir) {
       }
 
       graphPages.push({ file: relativeFile, html });
-      for (const match of html.matchAll(/\bhref\s*=\s*(["'])(.*?)\1/gi)) {
-        const raw = match[2].trim();
+      for (const href of extractHtmlHrefAttributes(html)) {
+        const raw = href.trim();
         if (!raw || raw.startsWith('#') || raw.startsWith('?')) continue;
         let url;
         try {
