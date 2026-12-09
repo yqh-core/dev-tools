@@ -4,6 +4,7 @@ import {
   extractHtmlScriptBlocks,
   extractHtmlStartTags,
   hasHtmlNoindexDirective,
+  hasExactlyOneHtmlNoindexFollowDirective,
   readHtmlAttribute,
 } from './html-href-attributes.mjs';
 
