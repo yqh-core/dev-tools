@@ -40,6 +40,9 @@ test.describe('P0 browser acceptance - UUID Generator', () => {
 
     await page.getByRole('button', { name: 'v5', exact: true }).click();
     await expect(output).toHaveValue('21f7f8de-8051-5b89-8680-0195ef798b6a');
+
+    await page.getByRole('button', { name: 'NIL', exact: true }).click();
+    await expect(output).toHaveValue('00000000-0000-0000-0000-000000000000');
   });
 
   test('shows invalid namespace feedback instead of exposing a generated value', async ({ page }) => {
