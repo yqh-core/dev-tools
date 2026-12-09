@@ -27,6 +27,7 @@ const mainSpecs = [
   'src/tools/nanoid-generator/nanoid-generator.e2e.spec.ts',
   'src/tools/hmac-generator/hmac-generator.e2e.spec.ts',
   'src/tools/color-contrast-checker/color-contrast-checker.e2e.spec.ts',
+  'src/tools/docker-run-to-docker-compose-converter/docker-run-to-docker-compose-converter.e2e.spec.ts',
   'src/tools/regex-memo/regex-memo.e2e.spec.ts',
   'src/tools/percentage-calculator/percentage-calculator.e2e.spec.ts',
   'src/tools/numeronym-generator/numeronym-generator.e2e.spec.ts',
