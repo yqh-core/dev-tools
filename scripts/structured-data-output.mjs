@@ -286,14 +286,16 @@ export function inspectStructuredDataOutput(pages, sitemapUrls, origin) {
     const byType = new Map(documents.map(document => [document['@type'], document]));
     const visibleText = visibleHtmlText(html);
     const isGuide = route.startsWith('/guides/');
-    const isTool = /class=["'][^"']*\bdd-tool-seo\b[^"']*["']/i.test(html);
+    const isTool = extractHtmlStartTags(html).some(tag =>
+      (readHtmlAttribute(tag, 'class') ?? '').split(/\s+/).includes('dd-tool-seo'),
+    );
     const isSiteFaq = route === '/faq/';
 
     // Cloudflare Pages serves public/404.html as a standalone noindex fallback,
     // not as one of build-seo.mjs's generated site routes. It has no shared graph
     // by design and must remain free of page-level structured data.
     if (route === '/404.html') {
-      if (!/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html)) {
+      if (!hasHtmlNoindexDirective(html, ['robots'])) {
         failures.push(label + ' fallback page must retain its noindex robots directive');
       }
       if (documents.length > 0) {
@@ -306,7 +308,7 @@ export function inspectStructuredDataOutput(pages, sitemapUrls, origin) {
 
     if (!isGuide && !isTool && !isSiteFaq) {
       if (pageTypes.length > 0) failures.push(label + ' must not emit page-level JSON-LD for a static page or app shell');
-      if (sitemapPaths.has(route) && /<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html)) {
+      if (sitemapPaths.has(route) && hasHtmlNoindexDirective(html)) {
         failures.push(label + ' is listed in the sitemap while its robots metadata declares noindex');
       }
       continue;
