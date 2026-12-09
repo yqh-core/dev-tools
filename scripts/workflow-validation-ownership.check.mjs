@@ -25,6 +25,8 @@ const mainSpecs = [
   'src/tools/url-encoder/url-encoder.e2e.spec.ts',
   'src/tools/url-parser/url-parser.e2e.spec.ts',
   'src/tools/json-to-get-params/json-to-get-params.e2e.spec.ts',
+  'src/tools/chmod-calculator/chmod-calculator.e2e.spec.ts',
+  'src/tools/nanoid-generator/nanoid-generator.e2e.spec.ts',
   'src/tools/regex-memo/regex-memo.e2e.spec.ts',
   'src/tools/percentage-calculator/percentage-calculator.e2e.spec.ts',
   'src/tools/numeronym-generator/numeronym-generator.e2e.spec.ts',
