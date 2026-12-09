@@ -10,10 +10,18 @@ PR [#434](https://github.com/yqh-core/dev-tools/pull/434) merged to `main` at `a
 
 A current-Main recheck retired stale tasks: PR #444 already closed the four P0 browser-coverage gaps (JSON Prettify, Password Generator, UUID Generator and Regex Memo); PR #425 already corrected task-cluster related-tool relevance; static-route EN/ZH metadata regression tests are already integrated. These items are not being duplicated.
 
-The active batch adds a real localized accessible name and semantic, locally scrollable tables to Numeronym Generator and Text Statistics, plus browser acceptance for Numeronym/Statistics at 320px and 390px, ETA Calculator's 320px observed-pace + weekday-schedule + deadline state, and Percentage Calculator's keyboard-driven seven-mode switching and expanded batch/sequential states at 320px. Protected SEO copy, titles, metadata, canonical URLs and Sitemap rules remain unchanged.
+The active PR [#452](https://github.com/yqh-core/dev-tools/pull/452) batches:
+- Numeronym Generator: localized accessible input name, named/scoped tables, bounded local scrolling, and keyboard + 320px/390px acceptance.
+- Text Statistics: native localized input label, named/scoped term table, bounded local scrolling, and keyboard + 320px/390px acceptance.
+- ETA Calculator: 320px observed-pace + weekday-schedule + deadline acceptance, including a correction to the additional-pause input layout so it remains visible/editable at 320px.
+- Percentage Calculator: keyboard Tab/Enter mode switching and seven-mode, batch/sequential overflow acceptance at 320px.
 
-The rendered markup updates on Numeronym Generator and Text Statistics are release-held. Exact-head CI/Verify and PR Preview evidence do not authorize Main merge or Production publication. See Issue #64 for current check evidence and next actions.
+Exact-head status:
+- CI #48238778811 on superseded head `35687fd97743308108a91cffb86c15eee4a606c1`: SUCCESS.
+- Verify #48238778810 on that same head: FAILURE, 237/238 Chromium tests passed. The one failure was the new ETA 320px pause-input visibility case; all other browser cases passed and responsive screenshot artifacts were uploaded.
+- The ETA form layout and test helper have been corrected on the active branch. A fresh exact-head CI/Verify cycle is required; no earlier result is reused.
 
+The Numeronym and Text Statistics Vue changes alter rendered markup, so PR #452 remains **release-held** under the separate production-publication gate. The batch changes no URLs, page SEO copy, protected editorial copy, canonical, robots, Sitemap or locale URL strategy. No production deploy, analytics/consent change, AdSense action, paid service or spend was performed. See the [detailed acceptance record](methodology/existing-page-quality-acceptance-2026-12-09.md) and [SEO Growth Plan #64](https://github.com/yqh-core/dev-tools/issues/64).
 ## Start here
 1. Site profile and source-of-truth map: PROFILE.md
 2. Content, cost, privacy, release and merge boundaries: CONSTRAINTS.md
