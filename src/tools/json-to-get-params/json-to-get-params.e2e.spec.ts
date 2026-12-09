@@ -18,7 +18,7 @@ test.describe('Tool - JSON to GET Params', () => {
   });
 
   test('decodes a full URL with nested query parameters into JSON', async ({ page }) => {
-    await page.getByTestId('to-json').click();
+    await page.getByRole('button', { name: 'GET params → JSON' }).click();
     await page.getByLabel('Input:').fill(
       'https://example.com/search?filter%5Btag%5D=red%20blue&ids%5B0%5D=1&ids%5B1%5D=2',
     );
@@ -31,7 +31,7 @@ test.describe('Tool - JSON to GET Params', () => {
   });
 
   test('reports malformed percent escapes and recovers on valid query input', async ({ page }) => {
-    await page.getByTestId('to-json').click();
+    await page.getByRole('button', { name: 'GET params → JSON' }).click();
     const input = page.getByLabel('Input:');
 
     await input.fill('?name=%E0%A4%A');
