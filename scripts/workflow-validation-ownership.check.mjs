@@ -65,6 +65,9 @@ const mainSpecs = [
   'src/tools/user-agent-parser/user-agent-parser.e2e.spec.ts',
   'src/tools/temperature-converter/temperature-converter.e2e.spec.ts',
   'src/tools/px-rem-converter/px-rem-converter.e2e.spec.ts',
+  'src/tools/image-resize/image-resize.e2e.spec.ts',
+  'src/tools/image-crop/image-crop.e2e.spec.ts',
+  'src/tools/image-color-picker/image-color-picker.e2e.spec.ts',
   'src/pages/home-task-discovery.e2e.spec.ts',
   'src/pages/homepage-visual-baseline.e2e.spec.ts',
   'src/components/CollapsibleToolMenu.e2e.spec.ts',
@@ -94,6 +97,7 @@ const mainArtifacts = [
   'xml-formatter-yaml-prettify-responsive',
   'json-toml-yaml-converters-responsive',
   'temperature-px-rem-responsive',
+  'image-tools-responsive',
 ];
 
 function jobSection(name, nextName) {
@@ -182,6 +186,7 @@ test('All original Main screenshot and trace artifacts remain in the Main lane',
   }
   assert.ok(mainValidation.includes('name: Upload Unit Converter responsive screenshots'));
   assert.ok(mainValidation.includes('name: Upload Crontab Generator responsive screenshots'));
+  assert.ok(mainValidation.includes('name: Upload Image Resize, Crop and Color Picker responsive screenshots'));
   assert.ok(mainValidation.includes('name: 上传产物（便于人工核对）'));
 });
 
