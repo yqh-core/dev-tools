@@ -122,7 +122,7 @@ test.describe('Tool - Numeronym generator', () => {
       await expect(page.getByTestId('numeronym-batch-scroll')).toHaveCSS('overflow-x', 'auto');
       await assertPageFits();
       await page.screenshot({
-        path: `testInfo.outputPath(`p0-seo-numeronym-batch-${width}.png`)`,
+        path: testInfo.outputPath(`p0-seo-numeronym-batch-${width}.png`),
         fullPage: true,
       });
       await input.fill('');
