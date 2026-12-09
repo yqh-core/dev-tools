@@ -674,3 +674,16 @@ Refreshed current Main branch comparisons using `main...PR-head`:
 - #452: 12 commits ahead / 6 behind Main; diverged.
 
 These branches remain open and non-mergeable. Historical green checks apply only to their listed exact heads. Any future reuse requires rebase/reconciliation, fresh exact-head CI/Verify and the separate release decision. S1′ content freeze and Production publication boundaries are unchanged.
+
+
+## Execution update — 2026-12-10 (re-based guide Sitemap policy semantics)
+
+Current Main inspection reconfirmed that `.build/guides-index-policy.json` still used `indexed` for locally selected Sitemap members. That is a misleading provider-indexation label: the build does not query Google or Bing. The correction is replayed on current Main `b79f9b9aff784602e1fbc549b8d65f213e3c7d6c` as a bounded private build-artifact schema change.
+
+- Rename the ignored sidecar to `.build/guides-sitemap-policy.json`.
+- Record `guides.generatedUrls`, `guides.includedInSitemap`, and `guides.excludedFromSitemap` separately.
+- Record `searchEngineIndexation.status = not_measured`; no Google/Bing state is inferred from the Sitemap.
+- Keep the policy constructor pure and test full route partitioning, duplicate/unknown URLs, invalid thresholds and the not-measured state.
+- Keep the artifact outside `dist`; rendered HTML, sitemap.xml, route registry, canonical, robots and page content are unchanged.
+
+This is a build-output evidence correction, not a live indexation fix. Fresh exact-head CI/Verify and generated-output checks are required. No production deploy or Google indexing request is part of this change.
