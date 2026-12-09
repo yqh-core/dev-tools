@@ -50,7 +50,6 @@ test.describe('Static HTML internal-link discovery', () => {
     expect(breadcrumbPaths).toContain('/json-workspace/');
   });
 
-
   const representativeToolGuidePairs = [
     { toolPath: '/numeronym-generator/', guidePath: '/guides/numeronym-generator/' },
     { toolPath: '/percentage-calculator/', guidePath: '/guides/percentage-calculator/' },
