@@ -1,29 +1,26 @@
-## Latest execution checkpoint — 2026-12-09 (PR #472 integrated; XML / Markdown acceptance batch prepared)
+## Latest execution checkpoint — 2026-12-09 (PR #472 integrated; PR #473 XML validation correction in progress)
 
 Current Main: `6564a9f68857a86ac55d38a8fdac6e3e5f2365d7`.
 
 ### Completed — PR #472 Base64 File + IPv4 Subnet browser acceptance
 
-- PR [#472](https://github.com/yqh-core/dev-tools/pull/472) merged at `6564a9f68857a86ac55d38a8fdac6e3e5f2365d7`.
-- Exact-head CI #48302767360 and Verify #48302767326: SUCCESS on `33e0b584dd1fff835d30f4ca1063f00fe3ab4ee1`.
-- Post-merge Main CI #48304444971 and Verify #48304444762: SUCCESS.
-- Browser coverage now verifies Base64 file-upload MIME-qualified data URLs, invalid action gating, valid download/PNG preview and 320px layout; IPv4 /24 and /27 calculations, adjacent blocks, invalid-prefix feedback and narrow-screen result-table access.
-- The earlier Base64 assertion failures were caused by expecting a bare Base64 payload. The test now asserts the component's actual `data:text/plain;base64,<payload>` output. No runtime code or editorial page content changed.
-- One combined responsive artifact was added; Main's audited upload-artifact inventory is 25. Merge was test/workflow/docs-only and did not initiate Production publishing/deployment.
+- PR [#472](https://github.com/yqh-core/dev-tools/pull/472) merged as `6564a9f68857a86ac55d38a8fdac6e3e5f2365d7`.
+- Exact-head CI #48302767360 / Verify #48302767326: SUCCESS; post-merge Main CI #48304444971 / Verify #48304444762: SUCCESS.
+- Coverage: MIME-qualified Base64 data URLs, file download/preview and 320px fit; IPv4 /24 and /27 results, adjacent subnet navigation, invalid-prefix feedback and mobile table access.
 
-### Current batch — XML to JSON + Markdown to HTML
+### Active — PR #473 XML to JSON + Markdown to HTML
 
-Branch: `test/seo-p1-xml-to-json-markdown-to-html-acceptance-2026-12-09`, based on Main `6564a9f68857a86ac55d38a8fdac6e3e5f2365d7`.
+- PR [#473](https://github.com/yqh-core/dev-tools/pull/473), branch `test/seo-p1-xml-to-json-markdown-to-html-acceptance-2026-12-09`, remains OPEN.
+- Existing route browser coverage for XML mapping, repeated children, invalid-input recovery/download/mobile fit and Markdown rendering, reactive updates, print output/mobile fit. Reuses Main Chromium Verify and the existing ownership guard; one screenshot artifact, no extra lane.
+- First exact-head CI #48305336818 passed. First exact-head Verify #48305336905 failed at **317 passed / 1 failed**.
+- The failed fixture exposed a genuine contract mismatch: `isValidXML` used forgiving `xml-formatter` behavior and accepted mismatched closing tags even though `xml-js` conversion rejected them. This yielded an empty output with no validation message.
+- Corrective branch change aligns validation with the same `xml-js` compact parser and adds unit regressions. The malformed-markup browser check is retained. The shared validator also serves the XML Formatter route.
+- Run fresh exact-head CI/Verify on the corrective commit; merge only after both pass and the PR head/mergeability are rechecked.
 
-- XML → JSON: assert actual `xml-js` compact structure for element text and attributes, repeated child arrays, malformed input feedback/recovery, `converted.json` download naming and 320px layout.
-- Markdown → HTML: assert actual Markdown-it output for headings, emphasis, lists and links; reactive updates, populated print popup, and 320px layout.
-- Two new browser specs are added to the existing Main Verify invocation and ownership self-check. A single combined screenshot artifact is added; no new job/lane/workflow is created.
-- Update the upload-artifact action inventory from 25 to 26 to match the one additional existing-lane screenshot upload. Do not change action versions.
-- No app runtime, protected page text, title/H1/description, keyword map, route, canonical, robots, Sitemap, locale, analytics/consent or Production settings change.
+### Protected scope
 
-### Invariants and release boundary
+S1′ editorial freeze remains active. No URL/guide expansion, copy/title/meta/keyword-map/canonical/robots/Sitemap/locale changes, analytics/consent changes, Production publish/deploy, DNS/Cloudflare/Pages/Worker setting changes, AdSense action, paid SEO tools or spend. No traffic/rank/indexation claims from test evidence.
 
-S1′ editorial freeze remains active. No new URL or guide, no paid tools or spend, no analytics/consent change, no DNS/Cloudflare/Pages/Worker or Production environment change, no AdSense action, and no Production publication/deployment. Require exact-head CI and Verify success, re-fetch the exact PR head and confirm mergeability before squash; then check post-merge Main CI/Verify. No traffic, ranking or indexation lift is inferred from browser acceptance.
 
 ### Completed before this batch
 

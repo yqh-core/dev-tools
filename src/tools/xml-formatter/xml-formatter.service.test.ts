@@ -1,7 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { formatXml, minifyXml } from './xml-formatter.service';
+import { formatXml, isValidXML, minifyXml } from './xml-formatter.service';
 
 describe('xml-formatter service', () => {
+  describe('isValidXML', () => {
+    it('rejects malformed closing tags and non-XML text', () => {
+      expect(isValidXML('<root><item></root>')).toBe(false);
+      expect(isValidXML('hello world')).toBe(false);
+    });
+
+    it('accepts well-formed XML and preserves the empty-input behavior', () => {
+      expect(isValidXML('<root><item>valid</item></root>')).toBe(true);
+      expect(isValidXML('')).toBe(true);
+    });
+  });
+
   describe('formatXml', () => {
     it('converts XML into a human readable format', () => {
       const initString = '<hello><world>foo</world><world>bar</world></hello>';

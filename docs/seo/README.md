@@ -1,26 +1,28 @@
-## Latest execution checkpoint — 2026-12-09 (PR #472 integrated; XML and Markdown conversion acceptance prepared)
+## Latest execution checkpoint — 2026-12-09 (PR #472 integrated; PR #473 XML validation correction in progress)
 
 Current Main: `6564a9f68857a86ac55d38a8fdac6e3e5f2365d7`.
 
 ### Completed — Base64 File Converter + IPv4 Subnet Calculator
 
 PR [#472](https://github.com/yqh-core/dev-tools/pull/472) was squash-merged as `6564a9f68857a86ac55d38a8fdac6e3e5f2365d7`.
-- Exact-head CI [#48302767360](https://github.com/yqh-core/dev-tools/actions/runs/48302767360): SUCCESS on `33e0b584dd1fff835d30f4ca1063f00fe3ab4ee1`.
-- Exact-head Verify [#48302767326](https://github.com/yqh-core/dev-tools/actions/runs/48302767326): SUCCESS. The selected Main Chromium suite, SEO/build gates, responsive screenshots, artifact validation/upload and aggregate gate all passed; independent API Studio validation was correctly skipped.
-- The first Verify on the earlier head reported 307 passed / 2 failed because the new Base64 test expected a bare payload instead of the actual `data:text/plain;base64,<payload>` returned by VueUse `useBase64`. The exact assertion was corrected on the final head; no product runtime defect or code change was needed.
-- Post-merge Main CI [#48304444971](https://github.com/yqh-core/dev-tools/actions/runs/48304444971): SUCCESS.
-- Post-merge Main Verify [#48304444762](https://github.com/yqh-core/dev-tools/actions/runs/48304444762): SUCCESS.
-- Main now contains the two new existing-route browser specs and one responsive screenshot artifact. This was a test/workflow/docs-only merge; no page/runtime copy, titles/H1/meta, route, keyword map, canonical, robots, Sitemap, locale, analytics/consent or production configuration changed. No production publication/deployment was initiated.
+- Exact-head CI [#48302767360](https://github.com/yqh-core/dev-tools/actions/runs/48302767360) and Verify [#48302767326](https://github.com/yqh-core/dev-tools/actions/runs/48302767326): SUCCESS.
+- Post-merge Main CI [#48304444971](https://github.com/yqh-core/dev-tools/actions/runs/48304444971) and Verify [#48304444762](https://github.com/yqh-core/dev-tools/actions/runs/48304444762): SUCCESS.
+- Coverage validates MIME-qualified Base64 data URLs, invalid-action gating, valid download/PNG preview and 320px layout; IPv4 /24 and /27 calculations, adjacent blocks, invalid-prefix feedback and narrow-screen results.
+- This was a test/workflow/docs-only merge; no Production publication or deployment was initiated.
 
-### Active batch — XML to JSON + Markdown to HTML
+### Active — XML to JSON + Markdown to HTML
 
-Branch: `test/seo-p1-xml-to-json-markdown-to-html-acceptance-2026-12-09`, based on current Main `6564a9f68857a86ac55d38a8fdac6e3e5f2365d7`.
+PR [#473](https://github.com/yqh-core/dev-tools/pull/473) is OPEN on `test/seo-p1-xml-to-json-markdown-to-html-acceptance-2026-12-09`.
+- Existing-route coverage: XML element/attribute/text mapping, repeated-child arrays, malformed-input feedback/recovery, JSON download name and 320px fit; Markdown headings/emphasis/lists/links, reactive update, populated print document and 320px fit.
+- Reuses the existing Main Chromium Verify lane and Main/API Studio ownership guard. One combined responsive screenshot artifact is used; no new workflow/job/lane is added. The approved upload-artifact inventory is 26.
+- First exact-head CI #48305336818: SUCCESS on the initial branch head `ce3d4cf7fa607a4a63b61d8357f43b99d255afb6`.
+- First exact-head Verify #48305336905: FAILURE on that same head, with **317 passed / 1 failed**. The XML malformed-closing-tag case exposed a real validation mismatch: the shared validator accepted malformed markup that the xml-js conversion rejected, leaving an empty output without invalid-input feedback.
+- The PR branch now includes a narrow correction: `isValidXML` uses the same strict xml-js parser as the converter; unit regressions cover mismatched close tags, plain text, valid XML and empty input. The browser case remains strict and unchanged. The shared validator also protects the XML Formatter page.
+- Fresh exact-head CI and Verify must pass before merge. Earlier-head CI success does not validate this corrective commit; no merge while Verify is red.
 
-- `/xml-to-json/`: browser acceptance for XML element/attribute/text representation, repeated-child arrays, malformed-XML feedback and recovery, JSON download filename, and 320px layout.
-- `/markdown-to-html/`: browser acceptance for heading/emphasis/list/link rendering, live input updates, populated print-document behavior, and 320px layout.
-- Reuse the current Main Chromium Verify lane and exact Main/API Studio ownership guard. One combined responsive screenshot artifact is added; action versions and workflows remain unchanged. The approved `actions/upload-artifact@v7.0.0` count moves from 25 to 26.
-- Existing page copy, title/H1/meta, keyword map, canonical, routes, sitemap, robots, locale, product runtime and production settings remain unchanged. These P1 classifications are project sequencing metadata, not search-volume or traffic evidence.
+### Protected boundaries
 
+S1′ editorial freeze remains active. No new URL or guide, protected copy/title/H1/meta changes, keyword-map changes, canonical/robots/Sitemap/locale changes, analytics/consent changes, DNS/Cloudflare/Pages/Worker or Production environment changes, AdSense action, paid tools or spend. Technical acceptance is not evidence of indexation, rankings, traffic or revenue.
 ### Protected boundaries
 
 S1′ editorial freeze remains active. No new URL/guide expansion, Production publishing/deployment, DNS/Cloudflare/Worker/Pages or production environment changes, analytics/consent changes, AdSense action, paid tools or spend. Technical validation does not establish Google indexation, ranking, traffic or revenue.

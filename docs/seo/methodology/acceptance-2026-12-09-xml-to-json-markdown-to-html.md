@@ -3,7 +3,7 @@
 Date: 2026-12-09  
 Baseline Main: `6564a9f68857a86ac55d38a8fdac6e3e5f2365d7`  
 Routes: `/xml-to-json/`, `/markdown-to-html/`  
-Status: IMPLEMENTED ON A TEST-ONLY BRANCH / EXACT-HEAD CI AND VERIFY REQUIRED
+Status: XML validation correction added on the PR branch / fresh exact-head CI and Verify required
 
 ## Why these routes
 
@@ -25,6 +25,20 @@ Browser acceptance:
 5. Verify usable input/output and no document-level horizontal overflow at 320px; capture a screenshot.
 
 The tests do not claim schema validation, XML canonicalization, namespace normalization, or lossless round-trip conversion.
+
+## First exact-head Verify finding and correction
+
+The first exact-head Verify run [#48305336905](https://github.com/yqh-core/dev-tools/actions/runs/48305336905) reported **317 passed / 1 failed**. The failed case supplied a mismatched closing tag and expected the existing input-validation message. The UI instead showed no validation feedback and an empty conversion result.
+
+This was a real validation inconsistency, not a selector issue: the shared `isValidXML` helper used `xml-formatter`, which tolerated the malformed closing-tag structure, while the XML-to-JSON conversion itself uses the stricter `xml-js` parser. The user therefore saw an empty result without the promised invalid-input feedback.
+
+The corrective change now on this PR branch:
+- Makes `isValidXML` use the same `xml-js` compact parser as the XML-to-JSON converter.
+- Adds unit regressions for mismatched closing tags, plain text, valid nested XML and the existing empty-input behavior.
+- Keeps the browser assertion on the malformed closing-tag case, so the regression is checked end-to-end rather than weakened to a less meaningful fixture.
+- Also improves the XML Formatter page because it shares the same validator; no labels, visible copy or metadata change.
+
+Fresh exact-head CI and Verify are required on the corrected commit. The failing run remains historical evidence and is not treated as a pass.
 
 ## Markdown to HTML — verified source contract
 
@@ -50,6 +64,6 @@ The tests do not assert unsupported Markdown extensions or claim a server-side c
 
 ## Boundaries
 
-Only two browser specs, the existing Verify selection, validation-ownership self-check, screenshot artifact inventory, action-count audit and SEO engineering documents. No app/runtime code, public copy, title/H1/meta, keyword map, URL, canonical, robots, Sitemap, locale, analytics/consent, Production setting or environment is changed. S1′ content freeze remains active. No Production publication/deployment, AdSense action, paid service or spend is included.
+Scope includes two browser specs, a narrow shared XML validation correction with unit regressions, the existing Verify selection, validation-ownership self-check, screenshot artifact inventory, action-count audit and SEO engineering documents. No public copy, title/H1/meta, keyword map, URL, canonical, robots, Sitemap, locale, analytics/consent, Production setting or environment is changed. S1′ content freeze remains active. No Production publication/deployment, AdSense action, paid service or spend is included.
 
 Exact-head CI and Verify must both pass before merge. Re-fetch the PR head and confirm mergeability; post-merge Main CI and Verify must also succeed.
