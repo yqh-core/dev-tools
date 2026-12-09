@@ -183,3 +183,18 @@ export function hasHtmlNoindexDirective(html, agents = ['robots', 'googlebot', '
     return directives.has('noindex') || directives.has('none');
   });
 }
+
+/** Require exactly one real robots meta element with both noindex and follow. */
+export function hasExactlyOneRobotsNoindexFollow(html) {
+  const robotsTags = extractHtmlStartTags(html, 'meta')
+    .filter(tag => (readHtmlAttribute(tag, 'name') ?? '').trim().toLowerCase() === 'robots');
+  if (robotsTags.length !== 1) return false;
+
+  const directives = new Set(
+    (readHtmlAttribute(robotsTags[0], 'content') ?? '')
+      .toLowerCase()
+      .split(',')
+      .map(value => value.trim()),
+  );
+  return directives.has('noindex') && directives.has('follow');
+}
