@@ -167,3 +167,19 @@ export function extractHtmlHrefAttributes(html) {
     .map(tag => readHtmlAttribute(tag, 'href'))
     .filter(href => href !== null);
 }
+
+/** Return true when a real robots meta element excludes the document from indexing. */
+export function hasHtmlNoindexDirective(html, agents = ['robots', 'googlebot', 'bingbot']) {
+  const allowedAgents = new Set(agents.map(agent => String(agent).toLowerCase()));
+  return extractHtmlStartTags(html, 'meta').some(tag => {
+    const agent = readHtmlAttribute(tag, 'name')?.trim().toLowerCase();
+    if (!allowedAgents.has(agent)) return false;
+    const directives = new Set(
+      (readHtmlAttribute(tag, 'content') ?? '')
+        .toLowerCase()
+        .split(',')
+        .map(value => value.trim()),
+    );
+    return directives.has('noindex') || directives.has('none');
+  });
+}
