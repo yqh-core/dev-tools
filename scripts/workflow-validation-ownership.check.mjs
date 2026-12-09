@@ -54,6 +54,7 @@ const mainSpecs = [
   'src/tools/sql-prettify/sql-prettify.e2e.spec.ts',
   'src/tools/base64-file-converter/base64-file-converter.e2e.spec.ts',
   'src/tools/ipv4-subnet-calculator/ipv4-subnet-calculator.e2e.spec.ts',
+  'src/tools/xml-formatter/xml-formatter.e2e.spec.ts',
   'src/tools/xml-to-json/xml-to-json.e2e.spec.ts',
   'src/tools/markdown-to-html/markdown-to-html.e2e.spec.ts',
   'src/pages/home-task-discovery.e2e.spec.ts',
@@ -81,7 +82,7 @@ const mainArtifacts = [
   'csv-to-json-sql-prettify-responsive',
   'base64-file-ipv4-subnet-responsive',
   'xml-to-json-markdown-to-html-responsive',
-  'yaml-prettify-responsive',
+  'xml-formatter-yaml-prettify-responsive',
 ];
 
 function jobSection(name, nextName) {
@@ -170,7 +171,7 @@ test('All original Main screenshot and trace artifacts remain in the Main lane',
   }
   assert.ok(mainValidation.includes('name: Upload Unit Converter responsive screenshots'));
   assert.ok(mainValidation.includes('name: Upload Crontab Generator responsive screenshots'));
-  assert.ok(mainValidation.includes('name: Upload YAML Prettify responsive screenshots'));
+  assert.ok(mainValidation.includes('name: Upload XML Formatter and YAML Prettify responsive screenshots'));
   assert.ok(mainValidation.includes('name: 上传产物（便于人工核对）'));
 });
 
