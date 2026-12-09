@@ -310,3 +310,24 @@ Workflow: [SEO production crawl audit #48228686489](https://github.com/yqh-core/
 4. WebP/AVIF warnings indicate that this crawl found no such image resources. They are not a reason to invent decorative images for a utility-first product; revisit only when meaningful image assets are introduced.
 
 The crawl is a technical baseline and bounded issue-finder. Its successful gate does not convert the diagnostic warnings into a publishing authorization, and it does not justify repeating analytics/traffic audits while site usage is still low.
+
+## Execution update — 2026-12-09 (representative canonical tool↔guide static links)
+
+The existing Chromium static-HTML discovery spec already proves:
+- Homepage → Tools directory / JSON Workspace.
+- JSON Workspace → JSON Prettify workflow / JSON Diff related-tool route.
+- JSON Workspace guide → its canonical tool route.
+
+This batch extends the same initial-response, no-script jsdom check to four representative existing canonical task pages:
+- Numeronym Generator ↔ its generated guide.
+- Percentage Calculator ↔ its generated guide.
+- ETA Calculator ↔ its generated guide.
+- Text Statistics ↔ its generated guide.
+
+For each pair, the test checks the real rendered `.dd-tool-guide-article a[href]` entry from the tool page and the real `article > nav a[href]` breadcrumb from the guide. These four guide records are source-backed in `src/tools/guides.en.ts`; each has at least two steps and an example or notes, satisfying the existing generated-guide shape rule. No page is added.
+
+The new cases are added to `src/pages/static-html-discovery.e2e.spec.ts`, which is already selected by the existing Main Chromium Verify lane. No workflow lane or runtime template change is needed. This is browser regression coverage for those eight URLs only; it does not claim crawler discovery beyond the tested anchors, Google indexing, ranking or traffic. S1′ copy, page metadata, route registry, canonical, robots, Sitemap, locale, analytics/consent, production configuration and deployment remain unchanged.
+
+### Verify scope efficiency
+
+The classifier also recognizes `src/pages/static-html-discovery.e2e.spec.ts` as one exact Main-only browser test. It skips the independent API Studio validation lane for this file while preserving fail-closed behavior for all other unknown `src/pages/**` paths. The exact-path regression is included in `scripts/classify-docs-only.check.mjs`; this avoids spending a second product's full build/E2E lane on a Main-only static-link test without broadening the allowlist.

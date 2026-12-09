@@ -54,12 +54,13 @@ test('initial, identical or unproven push identities fail closed', () => {
   assert.equal(classifyDocsOnlyPushEvent({ ref: 'refs/heads/main', before: sha('a'), after: sha('b'), comparison: { ...valid, commits: [] } }).docsOnly, false);
 });
 
-test('Main-only tool, locale, guide and release-script changes skip the independent API Studio lane', () => {
+test('Main-only page, tool, locale, guide and release-script changes skip the independent API Studio lane', () => {
   for (const path of [
     'src/tools/crontab-generator/crontab-generator.vue',
     'src/pages/Home.page.vue',
     'src/pages/home-task-discovery.e2e.spec.ts',
     'src/pages/homepage-visual-baseline.e2e.spec.ts',
+    'src/pages/static-html-discovery.e2e.spec.ts',
     'src/tools/crontab-generator/cron-schedule.test.ts',
     'src/tools/guides.en.ts',
     'locales/en.yml',

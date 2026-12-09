@@ -29,6 +29,7 @@ const MAIN_ONLY_EXACT_PATHS = new Set([
   'src/pages/Home.page.vue',
   'src/pages/home-task-discovery.e2e.spec.ts',
   'src/pages/homepage-visual-baseline.e2e.spec.ts',
+  'src/pages/static-html-discovery.e2e.spec.ts',
 ]);
 
 const API_STUDIO_PREFIXES = [
@@ -69,7 +70,7 @@ export function shouldRunApiStudioValidation(files) {
     const path = typeof file === 'string' ? file : file?.filename;
     if (!path || path.startsWith('/') || path.includes('..')) return true;
 
-    // These exact Main homepage files cannot feed the independent API Studio build.
+    // These exact Main-only pages and browser specs cannot feed the independent API Studio build.
     // Do not allowlist src/pages/ broadly: ApiStudio.page.vue and unknown pages remain fail-closed.
     if (MAIN_ONLY_EXACT_PATHS.has(path)) return false;
 

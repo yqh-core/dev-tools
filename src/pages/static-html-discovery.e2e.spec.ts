@@ -49,4 +49,23 @@ test.describe('Static HTML internal-link discovery', () => {
 
     expect(breadcrumbPaths).toContain('/json-workspace/');
   });
+
+  const representativeToolGuidePairs = [
+    { toolPath: '/numeronym-generator/', guidePath: '/guides/numeronym-generator/' },
+    { toolPath: '/percentage-calculator/', guidePath: '/guides/percentage-calculator/' },
+    { toolPath: '/eta-calculator/', guidePath: '/guides/eta-calculator/' },
+    { toolPath: '/text-statistics/', guidePath: '/guides/text-statistics/' },
+  ] as const;
+
+  for (const { toolPath, guidePath } of representativeToolGuidePairs) {
+    test(`${toolPath} exposes its guide entry and the guide links back in initial HTML`, async ({ request }) => {
+      const toolDocument = await fetchStaticDocument(request, toolPath);
+      const guideEntryPaths = hrefPaths(toolDocument, '.dd-tool-guide-article a[href]');
+      expect(guideEntryPaths).toContain(guidePath);
+
+      const guideDocument = await fetchStaticDocument(request, guidePath);
+      const breadcrumbPaths = hrefPaths(guideDocument, 'article > nav a[href]');
+      expect(breadcrumbPaths).toContain(toolPath);
+    });
+  }
 });
