@@ -30,7 +30,7 @@ describe('extractHtmlHrefAttributes', () => {
       '<!-- <a href="/comment/">comment markup is not a link -->',
       '<script>const sample = \'<a href="/script/">\';</script>',
       '<style>.demo::after { content: \'<a href="/style/">\'; }</style>',
-      '<template><a href="/template/">inert template</a></template>',
+      '<template><template><a href="/nested-template/">nested inert</a></template><a href="/template/">inert template</a></template>',
       '</head><body>',
       '<a data-href="/data/">data attr only</a>',
       '<svg><use xlink:href="/svg-symbol/"></use></svg>',
