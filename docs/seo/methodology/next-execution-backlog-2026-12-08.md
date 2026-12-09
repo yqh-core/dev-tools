@@ -6,6 +6,29 @@ Status: active evidence-led execution ledger; runtime changes and production act
 
 This backlog reuses the existing repository issues. It is not intended to replace Issues #57, #58, #59 or #64.
 
+## Execution update — 2026-12-09 (build-first technical continuity)
+
+### Integrated on the current mainline
+The latest verified Main commit is `0a435203d6ae0929d1b0d1d5d92751d156afd63a` (PR #432). The following SEO-related batches are already merged and have completed their exact-head CI/Verify gates and post-merge Main checks:
+
+- PR #429: removed the stale “100+ free online developer tools” wording from the standalone noindex 404 fallback while preserving noindex/no-canonical/no-schema behavior.
+- PR #430: documented the real locale/indexation boundary. English remains the default prerendered document; runtime Chinese switching does not create a separately crawlable Chinese URL set.
+- PR #431: corrected internal-link graph parsing to count real anchors and exclude explicit `nofollow` links.
+- PR #432: shared exact HTML start-tag/attribute parsing between internal-link and canonical/redirect gates, avoiding `data-href` / `xlink:href` false positives and embedded inert markup.
+
+No sitemap expansion, protected editorial rewrite, production deployment, analytics-consent change, paid service or AdSense action was performed in these batches.
+
+### Current implementation batch
+Add a source-derived, private build inventory report and a hard membership check that makes the distinction between:
+- prerendered static, tool and guide HTML;
+- separately generated noindex app shells;
+- guides included in or excluded from the sitemap by the existing quality gates; and
+- actual sitemap URL count.
+
+The check must prove that the sitemap exactly matches all static routes, tool routes and content-qualified guide routes, while excluding app shells and guides that did not meet the current inclusion rules. The generated report remains in `.build/`, outside `dist/`; its numbers are build-output counts, never Google-indexed page counts. Existing route, canonical, sitemap, structured-data and orphan gates remain strict.
+
+Next after this control: continue safe, shared technical quality and accessibility work; prepare canonical tool/guide quality batches without modifying S1′-protected copy until authoritative clearance is present. Preserve the English-first single-URL indexation model; locale expansion and any production action remain separately gated.
+
 ## Owner direction — build-first SEO (effective 2026-12-08)
 
 This section supersedes the earlier measurement-first ordering below. The owner clarified that DigDevBox is still being built and the current task is comprehensive SEO construction, not repeated analysis of a very small traffic sample.
