@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { applyLegacyNoindexMeta } from './legacy-noindex-transform.mjs';
 import { extractHtmlStartTagRecords, readHtmlAttribute } from './html-href-attributes.mjs';
+import { applyLegacyNoindexMeta } from './legacy-noindex-transform.mjs';
 
 describe('applyLegacyNoindexMeta', () => {
   it('inserts one noindex,follow meta into the real head when none exists', () => {

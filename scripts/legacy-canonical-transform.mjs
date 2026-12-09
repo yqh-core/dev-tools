@@ -97,7 +97,7 @@ export function inspectLegacyToolNotice(html) {
 
 function rewriteHrefStartTag(tag) {
   const replaceValue = (value) => value.replace(
-    /^https:\/\/digdevbox\.com(?=$|[/?#])/i,
+    /^https:\/\/digdevbox\.com(?=$|[:/?#])/i,
     'https://www.digdevbox.com',
   );
   const quoted = /(\s+href\s*=\s*)(["'])([\s\S]*?)\2/i.exec(tag);
