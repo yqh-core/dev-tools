@@ -1,6 +1,31 @@
 # DigDevBox SEO knowledge base
 
-## Latest Main checkpoint — 2026-12-09 (PR #462 integrated; Nanoid / Chmod acceptance next)
+## Latest Main checkpoint — 2026-12-09 (PR #464 integrated; HMAC browser acceptance prepared)
+
+Current Main: `675450ca6d7d87ed9470cd180897c3e5052ed739`.
+
+[PR #464](https://github.com/yqh-core/dev-tools/pull/464) merged by squash at `675450ca6d7d87ed9470cd180897c3e5052ed739` after exact-head CI #48253770263 and Verify #48253770356 SUCCESS. Post-merge Main CI #48255665213 and Verify #48255665309 also completed SUCCESS. Post-merge Post-deploy SEO smoke #48255723848, API Studio smoke #48255723829 and SEO production crawl audit #48255723885 completed SUCCESS. These are repository workflow checks, not search-indexation, ranking or traffic evidence.
+
+PR #464 integrated test-only browser coverage for Nano ID Generator and Chmod Calculator, the existing Main Chromium Verify selection, ownership assertions and SEO documentation. It changed no product runtime components or protected editorial content.
+
+### Current URL Query release hold
+
+PR #463 is being reconciled and validated separately for the URL Parser repeated-query display correction and JSON ↔ GET Params browser acceptance. It remains Draft / release-held because the URL Parser change affects runtime output. The working branch has been reconciled with this Main; exact-head CI/Verify results for its current head are pending at this documentation checkpoint. This PR is not a production publication authorization.
+
+### Next test-only batch — HMAC Generator
+
+The existing `/hmac-generator/` route is already marked P1 / landed in `src/seo/keyword-map.ts`. That is a repository sequencing classification, not measured search demand, ranking or traffic.
+
+Source inspection confirms eight HMAC algorithms (MD5, RIPEMD160, SHA1, SHA3, SHA224, SHA256, SHA384 and SHA512) and four output encodings (Binary, Hex, Base64 and Base64url). Add real-browser acceptance for:
+- a standard SHA-256 HMAC vector;
+- algorithm switching with a standard SHA-1 vector;
+- URL-safe Base64 output;
+- reactive recomputation after changing the secret and visible copy affordance;
+- 320px viewport fit.
+
+The test is added to the existing Main Chromium Verify lane and Main/API Studio ownership guard only. The custom select tests locate each control through its rendered label row, open that exact control, assert the dropdown is visible and the expected option is highlighted after keyboard navigation, then confirm the selected label and digest. This avoids fragile global selector indexes and hidden-option clicks. No component, guide, metadata, route, keyword map, copy, canonical, robots, Sitemap, locale, analytics/consent or production settings change. Do not add another CI/Verify lane.
+
+## Previous Main checkpoint — 2026-12-09 (PR #462 integrated; before PR #464)
 
 Current Main: `0c22afcbf91be3d37e2b482c88406010932b79cb`.
 
