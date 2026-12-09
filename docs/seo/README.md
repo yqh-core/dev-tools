@@ -20,20 +20,26 @@ The existing content freeze is unchanged: S1′ protected titles, H1s, descripti
 
 ## Latest integrated technical SEO controls — 2026-12-09
 
-Integrated source/test base: `a9e82580194b0aefcaddf3b68b1849a4940dec0c`; docs sync merge: `4a0477f0fefd6c9892b94950881c5fd1f3ce2be6`; later documentation-only checkpoint: `45cb8a71c3fe82e5eb227da2599c8d29441efcec`.
+Integrated source/test base: `a9e82580194b0aefcaddf3b68b1849a4940dec0c`; docs sync merge: `4a0477f0fefd6c9892b94950881c5fd1f3ce2be6`; follow-on docs baseline: `45cb8a71c3fe82e5eb227da2599c8d29441efcec`; current Main at this review: `778fc722db4968611a3d565f4d9b4cc14c65ce94`.
 
 Two source-integrity batches have been integrated after exact-head validation:
 
 - [PR #453](https://github.com/yqh-core/dev-tools/pull/453), merge commit `bbfc01a6da0ed262b7b7e9888f765fbb43ab9b0f`: adds no-script static-HTML reciprocal tool↔guide discovery checks for Numeronym Generator, Percentage Calculator, ETA Calculator and Text Statistics; the exact Main-only E2E path is exempted from the independent API Studio validation lane while unknown `src/pages/**` files remain fail-closed.
 - [PR #454](https://github.com/yqh-core/dev-tools/pull/454), merge commit `a9e82580194b0aefcaddf3b68b1849a4940dec0c`: treats `noscript` content as raw text for the scripting-enabled `text/html` parser used by generated-HTML validators; adds regression tests for scripts, links, robots metadata and JSON-LD, and records the exact validation-only helper as non-deployable.
+- [PR #455](https://github.com/yqh-core/dev-tools/pull/455), merge commit `4a0477f0fefd6c9892b94950881c5fd1f3ce2be6`: syncs #453/#454 Mainline evidence and closes B3 as a source-count audit with no production route-count constants to remove.
+- [PR #456](https://github.com/yqh-core/dev-tools/pull/456), merge commit `778fc722db4968611a3d565f4d9b4cc14c65ce94`: prepares source-backed post-freeze briefs for Percentage Calculator, ETA Calculator and Text Statistics; no protected page copy or runtime source was changed.
 
 Exact-head checks:
 - PR #453: CI #48240849962 SUCCESS; Verify #48240850014 SUCCESS.
 - PR #454: CI #48243246628 SUCCESS; Verify #48243246459 SUCCESS, including Main build, targeted Chromium E2E and responsive/diagnostic artifact checks.
+- PR #455: CI #48244989027 workflow SUCCESS (CI lane skipped); Verify #48244988845 workflow SUCCESS with aggregate build SUCCESS.
+- PR #456: CI #48245993657 workflow SUCCESS (CI lane skipped); Verify #48245993633 workflow SUCCESS with aggregate build SUCCESS.
 
 Post-merge Main validation:
 - PR #453: CI #48242874486 workflow SUCCESS; Verify #48242874339 workflow SUCCESS with aggregate build SUCCESS.
 - PR #454: CI #48244688862 workflow SUCCESS; Verify #48244689400 workflow SUCCESS with aggregate build SUCCESS.
+- PR #455: CI #48245061729 workflow SUCCESS; Verify #48245061406 workflow SUCCESS with aggregate build SUCCESS.
+- PR #456: CI #48246093369 workflow SUCCESS; Verify #48246093693 workflow SUCCESS with aggregate build SUCCESS.
 - The post-merge CI / Verify path classifiers correctly skipped application validation lanes for these documentation, tests and validation-helper-only commits. This is repository integration evidence, not a production deployment or live crawl.
 
 B3 source-count hygiene audit is complete: route totals are derived from the route registries and generated Sitemap inventory, not fixed production constants. Small integer counts in unit tests are synthetic fixture expectations; the 116-guide novelty sample and comment-count measurements are historical evidence, not current page counts. See Issue #64 for the source-by-source audit.
