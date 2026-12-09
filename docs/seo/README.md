@@ -1,6 +1,66 @@
-# DigDevBox SEO knowledge base
+## Latest execution checkpoint — 2026-12-09 (PR #471: one remaining SQL test assertion corrected)
 
-## Latest execution checkpoint — 2026-12-09 (PR #469 integrated; CSV-to-JSON + SQL Formatter next)
+Current Main: `2204d907b94e6216294b9ea072ebc26480f00c42`.
+
+### Current P1 batch — CSV-to-JSON + SQL Formatter
+
+PR [#471](https://github.com/yqh-core/dev-tools/pull/471) remains OPEN / UNMERGED pending fresh exact-head validation. The corrected head `ca222439406e481b708055bcb0e2b3d42a2b645f` passed CI [#48292806222](https://github.com/yqh-core/dev-tools/actions/runs/48292806222), while Verify [#48292806201](https://github.com/yqh-core/dev-tools/actions/runs/48292806201) completed Main build/typecheck and SEO gates, then reported **299 Chromium tests passed / 1 failed**.
+
+The single failure was a stale page-global selector assertion: `.c-select`.nth(0) resolves to the site locale control (`English`), not SQL Formatter's Dialect selector. The label-scoped helper had already selected `MySQL` within the labelled Dialect control and verified the selected value. The redundant global assertion has now been removed; formatted/minified output assertions remain. This is a test-only correction, not an observed product defect.
+
+The earlier CSV preview and SQL dropdown locator mismatches are corrected. No runtime, page copy, title/H1/meta, keyword map, route, canonical, robots, Sitemap, locale, analytics/consent, production settings or spend are changed. Fresh exact-head CI and Verify are required before merge.
+
+### Prior completed batch
+
+PR #469 ULID acceptance merged at `4d3d34dadd6ab7482a1ce0a076765c80e39bfc98`. PR #470 SEO knowledge/backlog closeout merged at `2204d907b94e6216294b9ea072ebc26480f00c42`; their CI/Verify and post-merge checks succeeded.
+
+### Protected boundaries
+
+S1′ editorial freeze remains active. No new URL, guide expansion, production publishing/deployment, DNS/Cloudflare change, analytics/consent change, AdSense action, paid tools or spend. Technical checks are not indexing/ranking/traffic/revenue evidence.
+
+
+
+### Current P1 batch — existing CSV-to-JSON and SQL Formatter
+
+PR [#471](https://github.com/yqh-core/dev-tools/pull/471) adds six real-browser scenarios for each existing route, uses the current Main Chromium Verify lane, adds one combined screenshot artifact, and changes no product runtime or public content.
+
+### Corrected-head validation notes
+
+- The first corrected head passed the action-path ownership check, but CI Lint found four style errors in the SQL browser spec (sorted type import and three quote-style violations). No source/runtime issue was reported.
+- Single-quote violations were corrected; the next Lint run narrowed the remaining issue to the `Page` type import position in both new specs. The final import fix places uppercase `Page` before lowercase `expect` and `test`, matching the repository's case-sensitive sort rule. Fresh exact-head CI/Verify remain required.
+
+### First exact-head validation — workflow inventory correction
+
+- Initial head `8291fa380bb5d67ced404e7494c8d166c2343736`: the path classifier reached the shared workflow ownership self-check, which failed one exact action-reference count.
+- Root cause: `scripts/workflow-action-runtime.node-check.mjs` records approved GitHub Action references and exact counts. Adding one legitimate `actions/upload-artifact@v7.0.0` screenshot step changed the real count from 23 to 24; the inventory still expected 23.
+- Corrective change: update only the approved reference count to 24, matching the actual workflow. No action version or CI lane is changed, and no validation is weakened.
+- Fresh exact-head CI and Verify are required. Checks on the initial head do not validate the corrected commit.
+
+### Protected boundaries
+
+S1′ editorial content remains frozen. No new URL, runtime change, page copy/metadata, keyword map, canonical/robots/Sitemap, locale, analytics/consent, Production setting/deployment, DNS/Cloudflare, AdSense, paid service or spend is included. Technical validation is not evidence of indexing, rankings, traffic or revenue.
+
+
+
+### Current batch — existing CSV-to-JSON and SQL Formatter routes
+
+The active batch adds six browser scenarios per route without changing either application component or published page:
+- CSV-to-JSON: header-to-object mapping with matching preview, headerless mode, duplicate-column and short/extra-row warnings, line-specific malformed-quote error, JSON download filename, and 320px layout.
+- SQL Formatter: formatted/minified output, accessible keyword-case selection, dialect selection, preservation of whitespace/comment markers inside a string literal, line-comment conversion without losing the following SQL, and 320px layout.
+- Both specs reuse the existing Main Chromium Verify lane; one combined responsive screenshot artifact step is added to the same lane.
+- The E2E selections and screenshot artifact are also registered in the exact Main/API Studio validation ownership guard. API Studio remains independent and safely skipped for Main-only changes.
+- No runtime, visible copy, title/H1/meta, keyword map, route, canonical, robots, Sitemap, locale, analytics/consent or production settings are changed.
+
+The source/unit contracts were inspected before writing these tests. CSV tests assert the existing `__extra_N` preservation and `__2` duplicate-column naming. SQL tests avoid claiming syntax validation; they assert the actual formatter/minifier token-preservation behavior.
+
+### Completed immediately before this batch
+
+- PR #469 ULID browser acceptance merged as `4d3d34dadd6ab7482a1ce0a076765c80e39bfc98`; exact-head CI/Verify and post-merge Main CI/Verify passed.
+- PR #470 documentation closeout merged as `2204d907b94e6216294b9ea072ebc26480f00c42`; docs-only CI/Verify and post-merge Main CI/Verify passed.
+
+### Protected boundaries
+
+S1′ editorial content remains frozen. No new URL, guide expansion, Production deployment/publication, DNS/Cloudflare setting, analytics/consent change, AdSense action, paid service or spend. Technical validation is not evidence of organic indexation, rankings, traffic or revenue.
 
 Current Main: `4d3d34dadd6ab7482a1ce0a076765c80e39bfc98`.
 

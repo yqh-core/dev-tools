@@ -140,6 +140,8 @@ jobs:
           src/tools/crontab-generator/crontab-generator.e2e.spec.ts
           src/tools/yaml-to-toml/yaml-to-toml.e2e.spec.ts
           src/tools/toml-to-yaml/toml-to-yaml.e2e.spec.ts
+          src/tools/csv-to-json/csv-to-json.e2e.spec.ts
+          src/tools/sql-prettify/sql-prettify.e2e.spec.ts
           src/pages/home-task-discovery.e2e.spec.ts
           src/pages/static-html-discovery.e2e.spec.ts
           src/pages/homepage-visual-baseline.e2e.spec.ts
@@ -155,6 +157,17 @@ jobs:
         with:
           name: p0-seo-tool-responsive-${{ github.sha }}
           path: test-results/**/p0-seo-*.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload CSV-to-JSON and SQL Formatter responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: csv-to-json-sql-prettify-responsive-${{ github.sha }}
+          path: |
+            test-results/**/seo-p1-csv-to-json-320.png
+            test-results/**/seo-p1-sql-prettify-320.png
           if-no-files-found: warn
           retention-days: 3
 
