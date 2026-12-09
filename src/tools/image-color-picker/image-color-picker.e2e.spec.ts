@@ -36,14 +36,20 @@ async function expectNoHorizontalOverflow(page: Page) {
 }
 
 test.describe('P1 browser acceptance - Image Color Picker', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto('/image-color-picker/');
-    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
-  });
+  test('samples a known pixel by touch and copies its exact HEX, RGB and HSL values at 320px', async ({ browser }, testInfo) => {
+    const baseURL = testInfo.project.use.baseURL;
+    expect(baseURL).toBeTruthy();
+    const context = await browser.newContext({
+      baseURL,
+      viewport: { width: 320, height: 844 },
+      hasTouch: true,
+    });
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    const page = await context.newPage();
 
-  test('samples a known pixel and copies its exact HEX, RGB and HSL values at 320px', async ({ page }, testInfo) => {
-    await page.setViewportSize({ width: 320, height: 844 });
-    await page.locator('input[type="file"]').setInputFiles(await makeImageFixture(page));
+    try {
+      await page.goto('/image-color-picker/');
+      await page.locator('input[type="file"]').setInputFiles(await makeImageFixture(page));
 
     const canvas = page.getByTestId('picker-canvas');
     await expect(canvas).toBeVisible();
@@ -57,7 +63,7 @@ test.describe('P1 browser acceptance - Image Color Picker', () => {
     const canvasBounds = await canvas.boundingBox();
     expect(canvasBounds).not.toBeNull();
     expect(canvasBounds!.width).toBeGreaterThanOrEqual(40);
-    await page.mouse.click(canvasBounds!.x + 25, canvasBounds!.y + 5);
+    await page.touchscreen.tap(canvasBounds!.x + 25, canvasBounds!.y + 5);
 
     await expect(page.getByTestId('picker-result')).toContainText('#00FF00');
     await expect(page.getByTestId('value-rgb')).toHaveText('rgb(0, 255, 0)');
@@ -71,5 +77,9 @@ test.describe('P1 browser acceptance - Image Color Picker', () => {
       path: testInfo.outputPath('seo-p1-image-color-picker-320.png'),
       fullPage: true,
     });
+    }
+    finally {
+      await context.close();
+    }
   });
 });
