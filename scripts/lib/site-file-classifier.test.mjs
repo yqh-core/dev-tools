@@ -2,6 +2,52 @@ import { describe, expect, it } from 'vitest';
 import { isCrawlControlFile, isDeployableSiteFile } from './site-file-classifier.mjs';
 
 describe('shared production deployment boundary', () => {
+  it('does not treat SEO knowledge-base documents as a site deployment', () => {
+    for (const file of [
+      'docs/seo/README.md',
+      'docs/seo/PROFILE.md',
+      'docs/seo/CONSTRAINTS.md',
+      'docs/seo/skill/SKILL.md',
+      'docs/seo/methodology/next-execution-backlog-2026-12-08.md',
+      'docs/seo/briefs/2026-12-09-numeronym-generator-post-freeze-review.md',
+    ]) {
+      expect(isDeployableSiteFile(file), file).toBe(false);
+    }
+    // Do not turn this into a blanket docs/** exclusion.
+    expect(isDeployableSiteFile('docs/site-copy/landing-page.md')).toBe(true);
+    expect(isDeployableSiteFile('src/seo/routes.ts')).toBe(true);
+    expect(isDeployableSiteFile('scripts/build-seo.mjs')).toBe(true);
+  });
+
+  it('treats source-tree tests and repository node checks as non-deployable', () => {
+    for (const file of [
+      'src/tools/json-viewer/json-viewer.e2e.spec.ts',
+      'src/tools/password-generator/password-generator.e2e.spec.ts',
+      'src/tools/uuid-generator/uuid-generator.e2e.spec.ts',
+      'src/tools/regex-memo/regex-memo.e2e.spec.ts',
+      'src/tools/example/example.service.test.ts',
+      'src/tools/example/example.e2e.ts',
+      'scripts/workflow-action-runtime.node-check.mjs',
+      'scripts/another-helper.test.mjs',
+    ]) {
+      expect(isDeployableSiteFile(file), file).toBe(false);
+    }
+    for (const file of [
+      'src/tools/json-viewer/json-viewer.vue',
+      'src/tools/password-generator/password-generator.tool.vue',
+      'src/tools/uuid-generator/uuid-generator.vue',
+      'src/tools/regex-memo/regex-memo.vue',
+      'src/seo/routes.ts',
+      'scripts/build-seo.mjs',
+      'scripts/legacy-noindex.mjs',
+      'locales/en.yml',
+      'public/_headers',
+    ]) {
+      expect(isDeployableSiteFile(file), file).toBe(true);
+    }
+    // Fail closed for unrecognized paths rather than silently skipping new site inputs.
+    expect(isDeployableSiteFile('src/features/new-runtime/unknown.ts')).toBe(true);
+  });
   it('skips only explicit control-plane paths and project documentation', () => {
     for (const file of [
       '.github/workflows/verify.yml',
