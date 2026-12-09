@@ -1,35 +1,41 @@
 # DigDevBox SEO next-execution backlog
-## Latest Main checkpoint — 2026-12-09 (PR #461 integrated; Base64 / URL Encoder next)
 
-Current Main: `2f379118d3a89b615c1fbb44a6cd0309079d4870`.
+## Latest Main checkpoint — 2026-12-09 (PR #462 integrated; Nanoid / Chmod acceptance next)
 
-PR #461 merged at `2f379118d3a89b615c1fbb44a6cd0309079d4870`. Exact-head CI #48247744288 and Verify #48247744295 both SUCCESS; Verify included typecheck/build, SEO checks, full selected Chromium E2E, screenshot validation and artifact uploads. Post-merge Main CI #48249332227 and Verify #48249332157 both SUCCESS.
+Current Main: `0c22afcbf91be3d37e2b482c88406010932b79cb`.
 
-### Integrated test-only work
+PR #462 was squash-merged as `0c22afcbf91be3d37e2b482c88406010932b79cb`.
 
-- Math Evaluator: live evaluation, invalid-input recovery, fractional result, empty state and 320px fit.
-- Percentage Calculator: keyboard switching across seven modes, 320px fit and expanded batch/sequential panels.
-- Only E2E specs, the existing Verify file list and SEO documentation were changed. No app/Vue component, page copy, title/H1/meta description, keyword map, route, canonical, robots, Sitemap, locale, consent or Production setting changed.
+Exact-head checks on `fcde0234b8a96b846ab0843b41b5d49284a8dd93`: CI #48250084197 SUCCESS; Verify #48250084137 SUCCESS. The first CI/Verify attempt failed the repository's stable Main E2E job-name ownership contract; the corrected head restored the `E2E — JSON Workspace privacy` prefix and extended `scripts/workflow-validation-ownership.check.mjs` to assert Math Evaluator, Base64 String Converter and URL Encoder are Main-only specs.
 
-### Verify workflow contract correction
+Post-merge Main checks on `0c22afcbf91be3d37e2b482c88406010932b79cb`: CI #48251428324 SUCCESS; Verify #48251428306 SUCCESS. The docs/test classifier correctly skipped app validation lanes while the Verify aggregate build remained successful.
 
-The first PR #462 run exposed a stable step-name contract in `scripts/workflow-validation-ownership.check.mjs`: the Main Chromium E2E step must keep the `E2E — JSON Workspace privacy` prefix. The workflow label preserves that prefix while naming the additional tool families, and the ownership test now explicitly verifies that the Math Evaluator, Base64 String Converter and URL Encoder specs belong to Main exactly once and are absent from API Studio.
+### Integrated test-only coverage
 
-### Current release holds
+- Math Evaluator: current MathJS expression behavior, invalid input recovery, fractional result, empty state and 320px fit (PR #461).
+- Percentage Calculator: seven-mode keyboard navigation, 320px fit and expanded batch/sequential panel checks (PR #461).
+- Base64 String Converter: Unicode round-trip, URL-safe Base64 encode/decode, invalid input recovery and 320px fit (PR #462).
+- URL Encoder: reserved-character percent-encoding round-trip, malformed escape recovery and 320px fit (PR #462).
 
-- PR #448 remains Draft; its browser tests are superseded by #461, but the proposed native Math input label is still a rendered-markup change and release-held.
-- PR #451 remains Draft; its private build artifact/schema change affects SEO production build output and requires a separate Production publication decision.
-- PR #452 remains Draft; the Percentage E2E case was extracted, while remaining Numeronym Generator, ETA and Text Statistics UI/localization changes stay release-held.
+These batches modified E2E specs, the existing Main Chromium Verify selection, workflow ownership tests and SEO docs only. No Vue components, product behavior, protected page/guide copy, titles, metadata, keyword map, URLs, canonicals, robots, Sitemap, locales, analytics/consent or production environment changed.
+
+### Release-held work remains separate
+
+- PR #448 is Draft; Math Evaluator browser tests are superseded by #461, while its visible/native input label remains a separate rendered-markup change.
+- PR #451 is Draft and release-held; it changes `scripts/build-seo.mjs` and the private generated SEO build artifact. Do not merge/publish absent the separate Production publication decision.
+- PR #452 is Draft and release-held for remaining Numeronym Generator, ETA Calculator and Text Statistics UI/localization changes. Its Percentage Calculator E2E-only case was extracted into #461.
 - PR #458 is closed as superseded.
 
 ### Next batch — two existing P1 utilities
 
-Source-backed keyword-map records mark `/base64-string-converter/` (Base64 decode / URL-safe Base64) and `/url-encoder/` (URL encoder / decoder / percent-encoding) as P1 / high competition and already landed. This is planning state only, not measured search volume, ranking or indexation.
+Source records in `src/seo/keyword-map.ts` mark `/nanoid-generator/` and `/chmod-calculator/` as P1 / landed. Priority is a sequencing input only; it is not search volume, ranking, indexation or revenue evidence.
 
-Add browser tests for Unicode Base64 round-trip, URL-safe Base64 encode/decode, invalid Base64 feedback/recovery, URL percent-encoding round-trip, malformed percent-escape feedback/recovery, and 320px fit. Wire both specs into the existing Chromium Verify step. Keep component, guide, keyword map, locked title, route and page metadata unchanged.
+Add browser acceptance against actual current functionality:
+- Nanoid: default five 21-character URL-safe IDs; length/quantity controls; one-character custom-alphabet validation; duplicate-character normalization; output within 320px.
+- Chmod: default `000` / `---------`; owner/group/public checkbox mapping to octal and symbolic modes; command text; reversibility; 320px matrix and result fit.
+- Add both specs to the existing Chromium Verify step and Main/API Studio ownership test. No new workflow lane.
 
-No new pages/URLs, paid research, Analytics/consent changes, AdSense action, DNS/Cloudflare change, Production publication or sibling-site work is part of the next batch.
-
+No new URLs, guides, protected content edits, paid research, analytics/consent changes, AdSense action, DNS/Cloudflare setting or Production publication is included.
 
 Baseline: 2026-12-08  
 Parent review: methodology/digdevbox-global-review-2026-12-08.md  
