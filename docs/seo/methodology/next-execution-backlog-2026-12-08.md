@@ -384,3 +384,13 @@ Reference: [WHATWG HTML Standard — parsing in the body with scripting enabled]
 ### Boundaries
 
 This is parser/validator/test and engineering-documentation work only. It does not modify generated page markup, title/H1/description, page copy, URL registry, canonical, robots, Sitemap, locale, analytics/consent, Cloudflare/DNS/production settings or any paid service. S1′ editorial freeze remains unchanged. The existing CI and Verify workflows remain the required exact-head gates; no new workflow lane is added.
+
+## Execution update — 2026-12-09 (three-page post-freeze preparation)
+
+Prepared `docs/seo/briefs/2026-12-09-percentage-eta-text-statistics-post-freeze-review.md` for the existing Percentage Calculator, ETA Calculator and Text Statistics canonical routes.
+
+The briefs are grounded in current Main UI/service/tests, the EN guide entries, the existing keyword map and task clusters. They document the seven percentage tasks and batch/sequential workflow; manual throughput-based ETA with calendar/weekday/deadline constraints; and Text Statistics Unicode, segmentation, byte/limit, term-frequency and time-estimate behavior. They retain the existing title locks and primary keyword ownership, and explicitly reject travel ETA, live telemetry, currency/tax-rule, search-volume/SEO-score and perfect CJK-fallback claims.
+
+This is **PREPARED / NOT AUTHORIZED FOR PAGE-COPY EXECUTION**. The existing S1′ freeze remains in force. No runtime code, page title/H1/description/body/FAQ/example, keyword-map entry, task cluster, route, canonical, robots or Sitemap changed. No new URL was proposed. Any later content change requires an authoritative clearance record, fresh intent/SERP review and exact-head CI/Verify; Production publication remains a separate decision.
+
+The existing PR #452 Text Statistics label and ETA 320px layout changes remain unmerged/release-held and are not treated as Mainline features in the brief.
