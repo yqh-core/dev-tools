@@ -1,31 +1,31 @@
 # DigDevBox SEO knowledge base
 
-## Latest execution checkpoint — 2026-12-09 (PR #469 first Verify isolated title and selector assertions; correction underway)
+## Latest execution checkpoint — 2026-12-09 (PR #469 integrated; CSV-to-JSON + SQL Formatter next)
 
-Current Main: `3cc3e0dde0cafd48f21c903b93c4ffa34a7e3855`.
+Current Main: `4d3d34dadd6ab7482a1ce0a076765c80e39bfc98`.
 
-### Latest batch — ULID Generator browser acceptance
+### Completed — ULID Generator browser acceptance
 
-PR [#469](https://github.com/yqh-core/dev-tools/pull/469) remains OPEN / UNMERGED.
+PR [#469](https://github.com/yqh-core/dev-tools/pull/469) was squash-merged as `4d3d34dadd6ab7482a1ce0a076765c80e39bfc98`.
+- Corrected-head CI [#48286801255](https://github.com/yqh-core/dev-tools/actions/runs/48286801255): SUCCESS on `c46ed5d034748273748513425c6574956bafb6c9`.
+- Corrected-head Verify [#48286801253](https://github.com/yqh-core/dev-tools/actions/runs/48286801253): SUCCESS. Main build/typecheck, SEO self-checks, the full selected Chromium E2E suite, responsive screenshot uploads, build artifact validation/upload and aggregate gate all passed.
+- Browser coverage now validates the current locked SEO title, single ID refresh, 26-character Crockford alphabet, Raw batch quantity, JSON array output, clipboard fidelity and 320px mobile overflow.
+- The initial test head failed three cases only because of an obsolete expected title and a missing custom-selector test ID. Both assertions were corrected to match the real locked title and accessible JSON button; no tool runtime or production metadata changed.
+- Post-merge Main CI [#48288383728](https://github.com/yqh-core/dev-tools/actions/runs/48288383728): workflow SUCCESS. The CI product job was safely skipped for the test/workflow/docs-only merge.
+- Post-merge Main Verify [#48288383727](https://github.com/yqh-core/dev-tools/actions/runs/48288383727): workflow SUCCESS. Main and API Studio validation jobs were safely skipped under changed-path/tree-identical validation reuse; the required aggregate gate passed.
+- No Production deployment/publication, page-copy change, metadata change or new URL was included.
 
-- Head `93afb987fe270f54d0006f6e1b360885a7a0cc6e): CI [#48284627015](https://github.com/yqh-core/dev-tools/actions/runs/48284627015) SUCCESS.
-- Verify [#48284626995](https://github.com/yqh-core/dev-tools/actions/runs/48284626995): Main build/typecheck and SEO self-checks passed; the full selected Chromium step completed with three failures confined to the new ULID spec.
-- Failure 1: the test asserted an obsolete title. The current locked SEO title is `ULID Generator — Time-Ordered, Sortable IDs Online`; the generated browser title includes the site suffix. The test must assert that actual locked title, not rewrite production metadata.
-- Failures 2–3: the `json` test ID was not exposed by the custom button-select wrapper. The JSON mode is visibly rendered as a button, so the test now selects it by accessible button name. The later timeout/closed-page messages are consequences of the missing selector.
-- Refresh, Raw quantity and 320px checks were not listed as failures in this run. No production tool/runtime defect was established.
-- Correction is test-only plus the dated acceptance/backlog record. Fresh exact-head CI and Verify are required; do not merge the failed head.
+### Next cohesive P1 batch — existing CSV-to-JSON and SQL Formatter routes
 
-### Next existing P1 candidates after ULID
+These are existing canonical pages with service/unit coverage but no dedicated browser E2E spec in the current inventory:
+- `/csv-to-json/`: verify header and headerless modes, JSON object mapping, duplicate-column renaming, short/extra-row warnings, malformed CSV feedback, JSON download and 320px fit.
+- `/sql-prettify/`: verify formatted and minified output, keyword-case and dialect selection, string/comment preservation, and 320px fit.
 
-Two existing routes have complete service/unit coverage but no dedicated browser acceptance in the current E2E inventory:
-- `/csv-to-json/`: validate header mode, JSON objects, duplicate-column/mismatched-row warnings, malformed-CSV feedback, output download and narrow-screen preview.
-- `/sql-prettify/`: validate formatted/minified output, keyword-case and dialect controls, preserved string/comment content and narrow-screen fit.
-
-These are proposed as one cohesive test-only batch after PR #469 is integrated. Their P1 keyword-map labels are qualitative sequencing, not volume/ranking evidence. No copy, metadata, route or runtime changes are proposed.
+Implementation remains one test-only PR after PR #469. Reuse the existing Main Chromium Verify lane and Main/API Studio ownership guard, plus the same screenshot artifact mechanism. Add no new workflow lane. Do not alter app runtime, page copy, titles/H1/descriptions, keyword map, routes, canonical/robots/Sitemap or locale.
 
 ### Protected boundaries
 
-S1′ content remains frozen. No URL expansion, production publishing/deployment, DNS/Cloudflare/production setting, analytics/consent, AdSense, paid service or spend is included.
+S1′ editorial content remains frozen. No URL expansion, guide expansion, analytics/consent change, Production publishing/deployment, DNS/Cloudflare/production setting, AdSense action, paid SEO service or spend. Technical workflow checks do not establish Google indexation, ranking, traffic or revenue.
 
 
 
