@@ -680,3 +680,8 @@ Refreshed current Main branch comparisons using `main...PR-head`:
 - #452: 12 commits ahead / 6 behind Main; diverged.
 
 These branches remain open and non-mergeable. Historical green checks apply only to their listed exact heads. Any future reuse requires rebase/reconciliation, fresh exact-head CI/Verify and the separate release decision. S1′ content freeze and Production publication boundaries are unchanged.
+
+
+## Execution update — 2026-12-10 (Color Picker touch-path correction)
+
+The current image-workflow head `c3c5fdc` ran 363 Chromium cases with 362 passing. Crop and Resize passed; Color Picker remained the sole failure even though the canvas pixel itself was read correctly. The follow-up now samples through the event's current canvas target and its live 2D context, adds click fallback beside pointerdown, and tests an actual touch-enabled Playwright context at 320px with `touchscreen.tap`. Require new exact-head CI/Verify and screenshot/artifact gates. Do not reuse #48352312128 as a pass.
