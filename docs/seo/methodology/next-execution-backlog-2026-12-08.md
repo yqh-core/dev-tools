@@ -435,7 +435,8 @@ Prepared `docs/seo/briefs/2026-12-09-math-evaluator-post-freeze-review.md` for t
 - The current EN guide says “or after you click evaluate”; this conflicts with the live-computation component and is recorded as a post-clearance copy reconciliation item.
 - Keyword map entry is `math expression evaluator`, compute, P2, high competition and `landed: false`. This is candidate mapping state only, not indexation or demand evidence.
 - The current math task cluster contains Math Evaluator and Percentage Calculator.
-- PR #448 adds a visible/programmatic expression label and E2E acceptance. Exact CI #48229053598 and Verify #48229053610 succeeded on that historical head, but the branch is 2 ahead / 6 behind current Main, diverged and non-mergeable. Rendered-markup change remains release-held.
+- PR #448 adds a visible/programmatic expression label and an E2E suite, but the Vue markup change is release-held and its branch is stale/diverged.
+- The overlapping browser acceptance is split into test-only PR #458. It adds `src/tools/math-evaluator/math-evaluator.e2e.spec.ts` and includes it in the existing Main Chromium Verify lane without changing the page component or adding an accessible label. The test locates the input by its existing placeholder; the label remains a separate future release decision.
 
 Decision: keep the existing canonical route; do not expand SEO copy or create scientific-calculator, graphing, symbolic-algebra or equation-solving pages. Product/intent validation and a fresh dated SERP review are prerequisites after S1′ clearance. No copy, title, keyword-map, cluster, route, canonical, robots, Sitemap, app code, production setting or spend changed.
 
@@ -461,3 +462,14 @@ Refreshed current Main branch comparisons using `main...PR-head`:
 - #452: 12 commits ahead / 6 behind Main; diverged.
 
 These branches remain open and non-mergeable. Historical green checks apply only to their listed exact heads. Any future reuse requires rebase/reconciliation, fresh exact-head CI/Verify and the separate release decision. S1′ content freeze and Production publication boundaries are unchanged.
+
+## Execution update — 2026-12-09 (Math Evaluator browser acceptance split)
+
+PR #458 is reconciled with Main baseline `f65943cbb3a208af85556784ded53d6f9ad5242e` as a merge commit. Its scoped changes are:
+- `src/tools/math-evaluator/math-evaluator.e2e.spec.ts`: common functions/constants, invalid-expression feedback/recovery, fractional output, empty-state reset and 320px overflow.
+- `.github/workflows/verify.yml`: include that spec in the existing Chromium Verify command.
+- README/backlog notes separating test-only acceptance from the release-held accessible input-label markup.
+
+The Math Evaluator component, visible copy, placeholder, locale strings, title/H1/description, route, canonical, robots, Sitemap and production settings remain unchanged. Tests use the current placeholder because the native/programmatic input label is not authorized for release. PR #448 remains release-held for its rendered label change; its overlapping E2E coverage is superseded by this test-only path.
+
+The historical PR #458 head `1db8f436b2419122eeae2c668c262e6ab26d398b` had CI #48246448560 SUCCESS and Verify #48246448553 SUCCESS, but the reconciled head must pass a fresh exact-head CI/Verify cycle before integration. Historical green checks are not reused as current-head evidence.

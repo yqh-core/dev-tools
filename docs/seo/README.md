@@ -4,15 +4,15 @@ This directory is the version-controlled SEO knowledge base for the DigDevBox ma
 
 ## Execution checkpoint — 2026-12-09 (current Main and release-held follow-ons)
 
-Current Main at this review: `93392f325ab0e3b293a6a61a193f88e3b111e50e`. PR #459 added the Math Evaluator post-freeze product/page brief; exact-head and post-merge CI/Verify workflows and aggregate build all passed, with application validation skipped by the documentation-only classifiers. No product, guide, keyword-map or cluster source changed.
+Current Main baseline for this test-only Math Evaluator acceptance integration: `f65943cbb3a208af85556784ded53d6f9ad5242e`. PR #459's source-backed Math Evaluator post-freeze brief is already integrated; the present batch adds browser verification only, without changing application markup or SEO copy.
 
-The next existing-page quality work is prepared in three already-open PRs. Their recorded checks are successful on their respective exact historical heads, but none is currently mergeable against Main:
+The remaining production-output follow-ons are in three release-held PRs. Math Evaluator browser acceptance is handled separately as a test-only change; its accessible input-label markup remains a distinct release decision:
 
 | PR | Scope | Exact PR head | CI | Verify | Branch relation to current Main | Release disposition |
 |---|---|---|---|---|---|---|
-| [#448](https://github.com/yqh-core/dev-tools/pull/448) | Math Evaluator accessible field label and real browser task acceptance | `c387eee2b7ce293052b0cbad8bda5a1900ccbc70` | #48229053598 SUCCESS | #48229053610 SUCCESS | 2 ahead / 7 behind; diverged | Hold; rendered Vue markup changes |
-| [#451](https://github.com/yqh-core/dev-tools/pull/451) | Explicit Sitemap-membership vs. search-engine-indexation state | `2551ebd7bec462c8124cbc0309096057c59d9468` | #48236475139 SUCCESS | #48236475099 SUCCESS | 2 ahead / 6 behind; diverged | Hold; changes the production SEO build input |
-| [#452](https://github.com/yqh-core/dev-tools/pull/452) | 320px/390px, keyboard, input labels and table-overflow acceptance for existing tools | `232c76bb6a629384de230cf6aa9299c0b8dd1fbe` | #48240347329 SUCCESS | #48240347380 SUCCESS | 12 ahead / 6 behind; diverged | Hold; rendered Vue markup and localized UI labels change |
+| [#448](https://github.com/yqh-core/dev-tools/pull/448) | Math Evaluator programmatic input label (rendered markup) | `c387eee2b7ce293052b0cbad8bda5a1900ccbc70` | #48229053598 SUCCESS | #48229053610 SUCCESS | 2 ahead / 8 behind; diverged | Hold; browser tests separated into #458; input-label markup remains release-held |
+| [#451](https://github.com/yqh-core/dev-tools/pull/451) | Explicit Sitemap-membership vs. search-engine-indexation state | `2551ebd7bec462c8124cbc0309096057c59d9468` | #48236475139 SUCCESS | #48236475099 SUCCESS | 2 ahead / 7 behind; diverged | Hold; changes the production SEO build input |
+| [#452](https://github.com/yqh-core/dev-tools/pull/452) | 320px/390px, keyboard, input labels and table-overflow acceptance for existing tools | `232c76bb6a629384de230cf6aa9299c0b8dd1fbe` | #48240347329 SUCCESS | #48240347380 SUCCESS | 12 ahead / 7 behind; diverged | Hold; rendered Vue markup and localized UI labels change |
 
 The run results above prove only the exact PR heads named in the table. Rebase or any code update invalidates that exact-head evidence and requires a fresh CI + Verify cycle. Do not merge a stale/diverged branch, treat an old green run as current validation, or infer production publication from a passing preview/build.
 
@@ -74,6 +74,12 @@ Prepared source-backed briefs for the existing Percentage Calculator, ETA Calcul
 The document records the verified calculation/analysis features, current keyword-map primary and candidate terms, locked titles, existing guide/task-cluster relationships, product limitations and post-clearance QA questions. It is explicitly PREPARED / NOT AUTHORIZED FOR PAGE-COPY EXECUTION. Candidate phrases are mapped terms, not measured demand. No new URL, keyword-map entry, task cluster, page-copy edit, title/metadata change, application code, Sitemap, canonical, robots, analytics/consent, production change or spend is included.
 
 The current Main distinctions are preserved: PR #452's proposed Text Statistics native input label and ETA 320px pause-input layout correction are still unmerged/release-held and are not described as shipped.
+
+## Math Evaluator browser acceptance — test-only separation — 2026-12-09
+
+PR #458 splits real-browser task coverage away from PR #448's rendered input-label change. The new `src/tools/math-evaluator/math-evaluator.e2e.spec.ts` covers common functions/constants, invalid-expression feedback and recovery, fractional output, empty state and 320px overflow. The spec is included in the existing Main Chromium Verify lane.
+
+The test intentionally locates the current textarea by its existing placeholder. It does not add a native/programmatic label or alter `math-evaluator.vue`, visible copy, title, metadata, route, canonical, robots, Sitemap, locale, analytics/consent or production output. PR #448 remains release-held for the separate rendered accessible-label proposal; its overlapping browser coverage is superseded by this test-only batch.
 
 ## Math Evaluator post-freeze product/page review — 2026-12-09
 
