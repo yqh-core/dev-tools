@@ -22,8 +22,9 @@ This batch changes the test expectation, not the public title or page metadata.
 
 1. Assert the exact current locked title, without changing the public title.
 2. Retain the existing formatted-output / repeated-child regression.
-3. Enter a mismatched closing tag; verify the input validation message and empty output; correct the input and verify recovery.
-4. At 320px, verify usable input/output, no document-level horizontal overflow, and capture a screenshot.
+3. Select Minify mode; verify tags are compacted to one line while meaningful element text remains intact.
+4. Enter a mismatched closing tag; verify the input validation message and empty output; correct the input and verify recovery.
+5. At 320px, verify usable input/output, no document-level horizontal overflow, and capture a screenshot.
 
 ## Combined workflow integration with YAML Prettify
 
