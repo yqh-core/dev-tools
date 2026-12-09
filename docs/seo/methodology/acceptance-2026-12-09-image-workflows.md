@@ -73,3 +73,12 @@ Exact-head CI for PR #484 passed. Independent Verify reached the full 363-test C
 - Image Resize's dimension input was not visible/editable at 320px because the two-column dimension grid left insufficient width for its number controls. The control layout now stacks into one column at viewport widths ≤420px, keeps a two-column layout above that breakpoint, and gives each Naive UI number input the full available width.
 
 The corresponding browser specs now require the resize controls to be visible at 320px before interacting, and use a viewport-relative real mouse click for the picker. Fresh exact-head CI, full Chromium Verify, screenshot artifact validation and aggregate gate are required again; the previous 361/363 run is not reused.
+
+
+## 2026-12-10 third exact-head result — Color Picker touch path
+
+Fresh head `c3c5fdccb534c0f5e2093f2aabd4826ca25fa530` completed CI successfully. Verify ran the full 363-case Chromium suite: **362 passed / 1 failed**. Crop (including the 1200×600 source at 320px) and Resize (visible stacked controls at 320px) passed. All screenshot upload steps succeeded; the artifact contained the Crop and Resize images. The only failure remained Image Color Picker: its canvas had the expected green pixel, but the selected-result panel remained empty after the browser pointer interaction.
+
+The next correction removes the separately cached `ctx2d` reference from the sampling path. The event handler now resolves the current target canvas and reads its live 2D context; the canvas has both `pointerdown` and `click` bindings for touch and mouse compatibility. The 320px E2E now creates a real Playwright touch-enabled context and uses `touchscreen.tap`, rather than a desktop mouse event at a mobile viewport.
+
+This is an explicit touch-path regression check, not an assertion relaxation. Fresh exact-head CI/Verify and artifact validation are required again; the 362/363 result is not reused.
