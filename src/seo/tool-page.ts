@@ -1,5 +1,5 @@
 /**
- * 工具页 SEO 数据层 —— 当前注册工具页的**唯一来源**。
+ * 工具页 SEO 数据层 —— 所有可索引工具页的**唯一来源**。
  *
  * 被两处消费，因此必须集中定义（同 `src/seo/routes.ts` 的理由）：
  *   1. `scripts/build-seo.mjs` —— 逐工具页渲染骨架 + 生成 sitemap 的工具部分
@@ -9,7 +9,7 @@
  *
  * 本模块**不生产任何新文案**，只把既有真实数据组装起来：
  *   - 工具名 / 一句话描述 ← `defineTool()` 里的 `tools.<key>.title` / `description`
- *     （使用真实差异化文案，非模板拼接；按 i18n 默认语言 en 取值）
+ *     （取自每个工具的真实定义，非模板拼接；按 i18n 默认语言 en 取值）
  *   - 使用说明 ← `src/tools/guides.en.ts` 的 `GUIDES[path]`（人工编写，
  *     与 `guides.zh.ts` 的 key 一一对应，由 `auditToolSeoData` 强制校验）
  *   - 分类 ← `toolsByCategory` 的聚合结果
