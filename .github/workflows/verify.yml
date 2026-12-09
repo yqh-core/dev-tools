@@ -103,11 +103,15 @@ jobs:
       - name: Install Chromium for targeted E2E
         run: pnpm exec playwright install chromium
 
-      - name: E2E — JSON Workspace privacy, JSON Diff, percentage, numeronym, ETA, IPv6 ULA, text statistics, HTTP Headers, Slugify, Unit Converter, Crontab Generator, Basic Auth and Safe Links, YAML and TOML configuration conversion
+      - name: E2E — Core P0 browser acceptance: JSON Workspace, JSON Prettify, JSON Diff, Password, UUID, Regex Memo, Percentage, Numeronym, ETA, IPv6 ULA, Text Statistics, HTTP Headers, Slugify, Unit Converter, Crontab, Basic Auth, Safe Links, YAML and TOML
         run: >-
           pnpm exec playwright test
           src/tools/json-workspace/json-workspace.e2e.spec.ts
           src/tools/json-diff/json-diff.e2e.spec.ts
+          src/tools/json-viewer/json-viewer.e2e.spec.ts
+          src/tools/password-generator/password-generator.e2e.spec.ts
+          src/tools/uuid-generator/uuid-generator.e2e.spec.ts
+          src/tools/regex-memo/regex-memo.e2e.spec.ts
           src/tools/percentage-calculator/percentage-calculator.e2e.spec.ts
           src/tools/numeronym-generator/numeronym-generator.e2e.spec.ts
           src/tools/eta-calculator/eta-calculator.e2e.spec.ts
@@ -133,6 +137,15 @@ jobs:
           src/tools/jwt-parser/jwt-parser.e2e.spec.ts
           src/analytics-consent.e2e.spec.ts
           --project=chromium
+
+      - name: Upload P0 SEO tool responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: p0-seo-tool-responsive-${{ github.sha }}
+          path: test-results/**/p0-seo-*.png
+          if-no-files-found: warn
+          retention-days: 3
 
       - name: Upload consent and privacy settings responsive screenshots
         if: always()
