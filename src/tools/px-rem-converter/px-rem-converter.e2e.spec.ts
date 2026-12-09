@@ -48,7 +48,7 @@ test.describe('P1 browser acceptance - PX to REM Converter', () => {
   test('switches to rem-to-px and marks unparseable tokens', async ({ page }) => {
     const input = page.getByLabel('Values:');
     const output = page.getByTestId('area-content');
-    await page.getByTestId('rem2px').click();
+    await page.getByRole('button', { name: 'rem → px', exact: true }).click();
     await input.fill('1rem, 1.5rem; 2rem oops');
 
     await expect(output).toContainText('1rem → 16px');
