@@ -22,6 +22,10 @@ These are test-only changes. If a real mobile overflow or usability defect is fo
 
 This directory is the version-controlled SEO knowledge base for the DigDevBox main-site repository. It combines the six-video research set, integrated methodology, DigDevBox-specific commercial SEO method, reusable SEO Growth Engineering Skill, project evidence and an evidence-led operating review.
 
+### Verify ownership guard
+
+The Main Chromium E2E step retains its stable `E2E — JSON Workspace privacy` name prefix because `scripts/workflow-validation-ownership.check.mjs` asserts that ownership contract. The ownership test now explicitly includes the Math Evaluator, Base64 String Converter and URL Encoder specs, and verifies they run once in Main and never in the independent API Studio lane.
+
 ## Previous Main checkpoint — 2026-12-09 (after PR #460, before PR #461)
 
 Main at that earlier checkpoint: `f65943cbb3a208af85556784ded53d6f9ad5242e`. PR #459 added the Math Evaluator post-freeze product/page brief; exact-head and post-merge CI/Verify workflows and aggregate build all passed, with application validation skipped by the documentation-only classifiers. No product, guide, keyword-map or cluster source changed.

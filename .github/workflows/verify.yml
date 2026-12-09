@@ -103,7 +103,7 @@ jobs:
       - name: Install Chromium for targeted E2E
         run: pnpm exec playwright install chromium
 
-      - name: E2E — P0 tools, Math/Percentage, Base64/URL Encoder, key existing workflows and content conversions
+      - name: E2E — JSON Workspace privacy, JSON Diff, P0 tools, Math/Percentage, Base64/URL Encoder, key existing workflows and content conversions
         run: >-
           pnpm exec playwright test
           src/tools/json-workspace/json-workspace.e2e.spec.ts

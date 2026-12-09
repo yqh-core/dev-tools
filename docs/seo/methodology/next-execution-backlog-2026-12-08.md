@@ -11,6 +11,10 @@ PR #461 merged at `2f379118d3a89b615c1fbb44a6cd0309079d4870`. Exact-head CI #482
 - Percentage Calculator: keyboard switching across seven modes, 320px fit and expanded batch/sequential panels.
 - Only E2E specs, the existing Verify file list and SEO documentation were changed. No app/Vue component, page copy, title/H1/meta description, keyword map, route, canonical, robots, Sitemap, locale, consent or Production setting changed.
 
+### Verify workflow contract correction
+
+The first PR #462 run exposed a stable step-name contract in `scripts/workflow-validation-ownership.check.mjs`: the Main Chromium E2E step must keep the `E2E — JSON Workspace privacy` prefix. The workflow label preserves that prefix while naming the additional tool families, and the ownership test now explicitly verifies that the Math Evaluator, Base64 String Converter and URL Encoder specs belong to Main exactly once and are absent from API Studio.
+
 ### Current release holds
 
 - PR #448 remains Draft; its browser tests are superseded by #461, but the proposed native Math input label is still a rendered-markup change and release-held.
