@@ -9,7 +9,7 @@ PR [#434](https://github.com/yqh-core/dev-tools/pull/434) merged to `main` at `a
 
 ## Representative tool↔guide discovery coverage — 2026-12-09
 
-The Main static-HTML browser regression already covers homepage discovery and the JSON Workspace tool/workflow/guide path. A new test-only branch extends the same no-script initial-HTML check to reciprocal tool↔guide anchors for four existing canonical pages: Numeronym Generator, Percentage Calculator, ETA Calculator and Text Statistics. It checks actual anchors in server-returned HTML, not links added after hydration. The spec is already included in the existing Verify Chromium lane. Exact-head CI/Verify are required before integration; no page output, copy, route, metadata or production setting is changed.
+The Main static-HTML browser regression already covers homepage discovery and the JSON Workspace tool/workflow/guide path. A new test-only branch extends the same no-script initial-HTML check to reciprocal tool↔guide anchors for four existing canonical pages: Numeronym Generator, Percentage Calculator, ETA Calculator and Text Statistics. It checks actual anchors in server-returned HTML, not links added after hydration. The spec is already included in the existing Verify Chromium lane. The workflow classifier treats this one E2E path as Main-only so the separate API Studio build/E2E lane can be skipped; unknown `src/pages/**` paths remain fail-closed. Exact-head CI/Verify are required before integration; no page output, copy, route, metadata or production setting is changed.
 
 ## Start here
 1. Site profile and source-of-truth map: PROFILE.md
