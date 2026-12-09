@@ -7,6 +7,7 @@
  */
 const NON_DEPLOYABLE_PREFIXES = [
   '.github/',
+  'docs/seo/',
   'strategy/',
   'ops/',
   'product-api-studio/',
@@ -60,8 +61,18 @@ export function isCrawlControlFile(filename) {
   return CRAWL_CONTROL_FILES.has(String(filename ?? ''));
 }
 
+const TEST_ONLY_SOURCE_SUFFIX = /\.(?:test|spec|e2e(?:\.spec)?|node-check)\.[cm]?[jt]sx?$/i;
+
+function isTestOnlySourceFile(path) {
+  // These paths are inputs to Vitest/Playwright or repository self-checks, not
+  // the prerendered site. Keep unknown non-test files deployable by default.
+  const codeArea = path.startsWith('src/') || path.startsWith('scripts/');
+  return codeArea && TEST_ONLY_SOURCE_SUFFIX.test(path);
+}
+
 export function isDeployableSiteFile(filename) {
   const path = String(filename ?? '');
   return !NON_DEPLOYABLE_PREFIXES.some(prefix => path.startsWith(prefix))
-    && !NON_DEPLOYABLE_FILES.has(path);
+    && !NON_DEPLOYABLE_FILES.has(path)
+    && !isTestOnlySourceFile(path);
 }
