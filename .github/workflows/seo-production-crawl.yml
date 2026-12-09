@@ -2,6 +2,15 @@ name: SEO production crawl audit
 
 on:
   workflow_dispatch:
+    inputs:
+      site_scope:
+        description: "Crawl scope. Default is the DigDevBox Main site; use all only for an intentional read-only portfolio audit."
+        required: true
+        default: main
+        type: choice
+        options:
+          - main
+          - all
   schedule:
     - cron: "23 3 * * 1"
   workflow_run:
