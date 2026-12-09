@@ -4,7 +4,7 @@ Date: 2026-12-09
 Route: `/docker-run-to-docker-compose-converter/`  
 Baseline Main: `bb2bed2d5fda2eee38bb67b6bb17d190d0a92c41` (PR #466 integrated and post-merge CI/Verify passed)  
 Dependency: `composerize-ts@0.6.2` (pinned in `pnpm-lock.yaml`)  
-Status: IN PROGRESS / first Verify exposed two serializer-sensitive assertions; corrected head pending fresh validation
+Status: PASSED / MERGED
 
 ## First exact-head validation and correction
 
@@ -14,6 +14,15 @@ Both failures were caused by an expectation that the generated image scalar woul
 
 The E2E spec was corrected to tolerate quoted or unquoted scalar syntax. This changes only the test assertions. Fresh exact-head CI and Verify are pending; the PR remains unmerged until both and the full Chromium/aggregate checks pass.
 
+
+## Final validation and merge
+
+- Corrected-head CI [#48273808717](https://github.com/yqh-core/dev-tools/actions/runs/48273808717): SUCCESS.
+- Corrected-head Verify [#48273808698](https://github.com/yqh-core/dev-tools/actions/runs/48273808698): SUCCESS, including Main typecheck/build, SEO gates, full selected Chromium E2E with all seven Docker cases, responsive screenshot capture and artifact validation/upload.
+- PR [#467](https://github.com/yqh-core/dev-tools/pull/467) squash-merged to Main as `64a515d94ccec54ee5fb9767d050d266dd640521`.
+- Post-merge Main CI [#48275429021](https://github.com/yqh-core/dev-tools/actions/runs/48275429021) and Verify [#48275429041](https://github.com/yqh-core/dev-tools/actions/runs/48275429041): SUCCESS. Changed-path ownership protection correctly skipped app-validation lanes for the test/docs-only merge.
+- The initial 271/2 run was an assertion-format mismatch only; the serializer's quoted image scalar is valid YAML. The corrected full browser suite passed. No converter runtime code changed.
+- No production deployment/publication occurred; no search/ranking/traffic claim is made.
 
 ## Source behavior
 
