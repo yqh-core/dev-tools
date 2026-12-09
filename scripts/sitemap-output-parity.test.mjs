@@ -91,6 +91,20 @@ describe('inspectSitemapOutputParity', () => {
     expect(duplicate.failures.join('\n')).toContain('exactly one canonical link');
   });
 
+  it('ignores canonical and robots examples inside HTML comments', () => {
+    const html = page(
+      origin + '/tools/',
+      '<!-- <link rel="canonical" href="' + origin + '/wrong/">'
+        + '<meta name="robots" content="noindex"> -->',
+    );
+    const result = inspect(
+      [origin + '/tools/'],
+      new Map([['/tools/', html]]),
+    );
+
+    expect(result).toEqual({ checked: 1, failures: [] });
+  });
+
   it('rejects noindex and none robots directives on sitemap-listed pages', () => {
     const noindex = inspect(
       [origin + '/private/'],

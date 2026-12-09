@@ -1,9 +1,9 @@
 /**
- * Read exact HTML attributes and extract href values from actual start tags.
+ * Read exact HTML attributes and extract values from actual HTML start tags.
  *
- * This avoids word-boundary regexes such as /\bhref=/, which also match
- * data-href and xlink:href. Comments and raw-text/template contents are not
- * navigable document links and are excluded from the href scan.
+ * Avoid word-boundary patterns such as /\bhref=/, which also match data-href
+ * and xlink:href. The scanner respects quoted delimiters and ignores markup in
+ * comments, raw-text elements and inert template contents.
  */
 
 function findTagEnd(source, start) {
@@ -70,23 +70,17 @@ export function readHtmlAttribute(tag, name) {
   return null;
 }
 
-function skipRawTextElement(source, contentStart, tagName) {
+function findRawTextElementEnd(source, contentStart, tagName) {
   const closingTag = new RegExp('</\\s*' + tagName + '\\s*>', 'ig');
   closingTag.lastIndex = contentStart;
   const match = closingTag.exec(source);
-  return match ? closingTag.lastIndex : source.length;
+  if (!match) return { contentEnd: source.length, nextIndex: source.length, closed: false };
+  return { contentEnd: match.index, nextIndex: closingTag.lastIndex, closed: true };
 }
 
-/**
- * Extract href attributes from real HTML start tags.
- *
- * The scanner respects quoted '>' characters, skips comments, declarations,
- * closing tags and script/style/template contents, and returns only exact
- * href attributes (never data-href or xlink:href).
- */
-export function extractHtmlStartTags(html, tagNameFilter = null) {
+function scanHtmlStartTagRecords(html, tagNameFilter = null, captureScriptContent = false) {
   const source = String(html ?? '');
-  const tags = [];
+  const records = [];
   const requestedTagName = tagNameFilter == null ? null : String(tagNameFilter).toLowerCase();
   const rawTextElements = new Set([
     'script', 'style', 'textarea', 'title', 'xmp',
@@ -111,7 +105,7 @@ export function extractHtmlStartTags(html, tagNameFilter = null) {
     const tag = source.slice(opening, end + 1);
     index = end + 1;
 
-    // Track template nesting so anchors in inert nested templates stay excluded.
+    // Track template nesting so inert descendants never become live metadata/links.
     const closingMatch = /^<\s*\/\s*([a-z][a-z0-9:-]*)\s*>/i.exec(tag);
     if (closingMatch) {
       if (closingMatch[1].toLowerCase() === 'template' && templateDepth > 0) templateDepth -= 1;
@@ -124,21 +118,47 @@ export function extractHtmlStartTags(html, tagNameFilter = null) {
     const nameMatch = /^<\s*([a-z][a-z0-9:-]*)\b/i.exec(tag);
     if (!nameMatch) continue;
     const tagName = nameMatch[1].toLowerCase();
+    const shouldCapture = templateDepth === 0 && (requestedTagName === null || requestedTagName === tagName);
 
     if (tagName === 'template') {
+      if (shouldCapture) records.push({ tag, tagName, start: opening, end: end + 1, content: null });
       templateDepth += 1;
       continue;
     }
 
     if (rawTextElements.has(tagName)) {
-      index = tagName === 'plaintext' ? source.length : skipRawTextElement(source, index, tagName);
+      const bounds = findRawTextElementEnd(source, index, tagName);
+      if (shouldCapture) {
+        records.push({
+          tag,
+          tagName,
+          start: opening,
+          end: end + 1,
+          content: captureScriptContent && tagName === 'script'
+            ? source.slice(index, bounds.contentEnd)
+            : null,
+          closed: bounds.closed,
+        });
+      }
+      index = tagName === 'plaintext' ? source.length : bounds.nextIndex;
       continue;
     }
 
-    if (templateDepth === 0 && (requestedTagName === null || requestedTagName === tagName)) tags.push(tag);
+    if (shouldCapture) records.push({ tag, tagName, start: opening, end: end + 1, content: null });
   }
 
-  return tags;
+  return records;
+}
+
+/** Extract actual start tags, optionally restricted to one tag name. */
+export function extractHtmlStartTags(html, tagNameFilter = null) {
+  return scanHtmlStartTagRecords(html, tagNameFilter).map(record => record.tag);
+}
+
+/** Extract actual script elements with their raw text contents and source offsets. */
+export function extractHtmlScriptBlocks(html) {
+  return scanHtmlStartTagRecords(html, 'script', true)
+    .map(({ tag, content, start, end, closed }) => ({ tag, content, start, end, closed }));
 }
 
 /** Extract exact href attribute values from actual HTML start tags. */
@@ -146,4 +166,20 @@ export function extractHtmlHrefAttributes(html) {
   return extractHtmlStartTags(html)
     .map(tag => readHtmlAttribute(tag, 'href'))
     .filter(href => href !== null);
+}
+
+/** Return true when a real robots meta element excludes the document from indexing. */
+export function hasHtmlNoindexDirective(html, agents = ['robots', 'googlebot', 'bingbot']) {
+  const allowedAgents = new Set(agents.map(agent => String(agent).toLowerCase()));
+  return extractHtmlStartTags(html, 'meta').some(tag => {
+    const agent = readHtmlAttribute(tag, 'name')?.trim().toLowerCase();
+    if (!allowedAgents.has(agent)) return false;
+    const directives = new Set(
+      (readHtmlAttribute(tag, 'content') ?? '')
+        .toLowerCase()
+        .split(',')
+        .map(value => value.trim()),
+    );
+    return directives.has('noindex') || directives.has('none');
+  });
 }
