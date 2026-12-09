@@ -137,3 +137,42 @@ Geek Typing remains technical-health-only for the US/EU growth plan until Englis
 ## Cadence
 
 Run build-first work from Track B and the existing source architecture. Keep Track A deferred and optional. Prepare Track C page-quality batches while S1′ is frozen, then execute after clearance. Work in coherent batches with focused tests and one required CI/Verify cycle; do not run repeated audits or trigger workflows for tiny edits. Track D and E remain selective, no-cost and product-readiness-gated.
+
+
+
+## Execution update — 2026-12-09 (technical integrity and next page brief)
+
+### Mainline integration verified
+The following SEO batches are now merged to the current `main` and have their recorded exact-head acceptance:
+
+- PRs #418–#422: archived SEO research/operating model, route inventory and app-shell robots integrity, sitemap-to-generated-HTML parity, JSON-LD output integrity, and YAML/TOML reliability.
+- PRs #425–#426: task-cluster internal discovery/static-route metadata coverage, and structured-data/converter regression coverage. Superseded #423/#424 were closed.
+- PRs #428–#432: main-site SEO profile/constraints and Skill v1.0.1; accurate noindex 404 fallback and narrowly scoped SEO-doc validation; explicit single-URL locale boundary; exact real-anchor / nofollow internal-link graph; shared exact HTML href parsing for canonical/redirect/link gates.
+- PR #432 merge SHA: `0a435203d6ae0929d1b0d1d5d92751d156afd63a`. Exact-head CI #48199938001 and Verify #48199937960 passed. Post-merge Main CI #48201516798 and Verify #48201516843 passed. The exact-head acceptance included 152 test files / 1,707 tests, build/crawl validation, targeted Chromium and artifact integrity.
+
+PR #433 is a separate open continuation for exact HTML element parsing in sitemap and structured-data output gates. It must complete exact-head CI and Verify before merge; do not duplicate its implementation or treat it as integrated while open.
+
+### B3 source-count comment hygiene — implementation candidate
+
+The source review found two stale fixed counts in `src/seo/ToolSeoPage.vue` comments ("101 tool components" and "101/101 guides"). The current route registry has evolved beyond those old values. This batch removes the hard-coded figures and describes guide coverage as route-driven and checked by `auditToolSeoData()`; it does not change rendering or page copy.
+
+Candidate branch: `seo/remove-stale-route-count-comments-2026-12-09`. The branch also adds the prepared brief:
+`docs/seo/briefs/2026-12-09-numeronym-generator-post-freeze-review.md`.
+
+The comment-only source correction and the brief must be validated on the exact PR head. Do not call B3 complete until the PR is merged and its required Main checks are complete.
+
+### Existing-page work prepared, not released
+
+Numeronym Generator is prepared as the first bounded page-quality review after authoritative S1′ clearance. The new brief records the current tool capabilities, existing guide and SERP/task split, low-sample GSC observation, no-new-URL decision, title lock and post-clearance acceptance checklist.
+
+No protected page copy, title, H1, metadata, route, link, canonical or sitemap entry was changed. No freeze clearance was inferred from the brief.
+
+### Next order
+
+1. Validate and integrate PR #433 only after its exact-head CI/Verify pass.
+2. Validate the source-comment + post-freeze brief batch on its exact head; keep the count correction separate from user-facing content.
+3. Continue safe technical SEO improvements from actual false-positive or crawl/render failures; do not create duplicate gates or repeat whole-site audits.
+4. Once an authoritative S1′ clearance exists, execute the Numeronym review from the prepared brief; otherwise continue non-frozen architecture, accessibility and performance work.
+5. Keep production publishing/deployment, Cloudflare/DNS, analytics consent, paid spend and AdSense actions separately gated.
+
+This update records repository/build evidence only; it does not claim production deployment, Google indexing, ranking improvement, organic traffic growth or revenue.
