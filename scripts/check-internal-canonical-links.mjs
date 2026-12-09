@@ -62,6 +62,7 @@ function assertLegacyNoindexPolicy() {
   for (const file of legacyHtmlFiles) {
     const html = fs.readFileSync(file, 'utf8');
     if (!hasExactlyOneRobotsNoindexFollow(html)) {
+      legacyMetaFailures.push(path.relative(root, file).split(path.sep).join('/'));
     }
   }
   if (legacyMetaFailures.length > 0) {
