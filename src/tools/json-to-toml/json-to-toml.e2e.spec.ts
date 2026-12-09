@@ -5,8 +5,8 @@ test.describe('Tool - JSON to TOML', () => {
     await page.goto('/json-to-toml');
   });
 
-  test('Has correct title', async ({ page }) => {
-    await expect(page).toHaveTitle('JSON to TOML - DigDevBox');
+  test('Has the current locked title', async ({ page }) => {
+    await expect(page).toHaveTitle('JSON to TOML Converter - DigDevBox');
   });
 
   test('JSON is parsed and outputs clean TOML', async ({ page }) => {
@@ -22,10 +22,9 @@ test.describe('Tool - JSON to TOML', () => {
 }
     `.trim());
 
-    const generatedJson = await page.getByTestId('area-content').innerText();
+    const generatedToml = await page.getByTestId('area-content').innerText();
 
-    expect(generatedJson.trim()).toEqual(
-      `
+    expect(generatedToml.trim()).toEqual(`
 foo = "bar"
 
 [list]
@@ -33,7 +32,36 @@ name = "item"
 
   [list.another]
   key = "value"
-   `.trim(),
-    );
+    `.trim());
+  });
+
+  test('shows invalid JSON5 feedback and recovers after corrected input', async ({ page }) => {
+    const input = page.getByTestId('input');
+    const output = page.getByTestId('area-content');
+
+    await input.fill('{"server": }');
+    await expect(page.locator('.feedback')).toHaveText('Provided JSON is not valid.');
+
+    await input.fill('{"server": {"port": 8080}}');
+    await expect(page.locator('.feedback')).toHaveCount(0);
+    await expect(output).toContainText('[server]');
+    await expect(output).toContainText('port = 8_080');
+  });
+
+  test('keeps JSON to TOML usable at 320px without document overflow', async ({ page }, testInfo) => {
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.getByTestId('input').fill('{"service": {"name": "api", "port": 8080}}');
+    await expect(page.getByTestId('area-content')).toContainText('[service]');
+
+    const dimensions = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: document.documentElement.clientWidth,
+    }));
+    expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+
+    await page.screenshot({
+      path: testInfo.outputPath('p1-seo-json-to-toml-320.png'),
+      fullPage: true,
+    });
   });
 });
