@@ -103,7 +103,7 @@ jobs:
       - name: Install Chromium for targeted E2E
         run: pnpm exec playwright install chromium
 
-      - name: E2E — JSON Workspace privacy, JSON Diff, P0 tools, Math/Percentage, Base64/URL Encoder, key existing workflows and content conversions
+      - name: E2E — JSON Workspace privacy, JSON Diff, P0 tools, Base64/URL Encoder and File Converter, IPv4 Subnet, key existing workflows and content conversions
         run: >-
           pnpm exec playwright test
           src/tools/json-workspace/json-workspace.e2e.spec.ts
@@ -142,6 +142,8 @@ jobs:
           src/tools/toml-to-yaml/toml-to-yaml.e2e.spec.ts
           src/tools/csv-to-json/csv-to-json.e2e.spec.ts
           src/tools/sql-prettify/sql-prettify.e2e.spec.ts
+          src/tools/base64-file-converter/base64-file-converter.e2e.spec.ts
+          src/tools/ipv4-subnet-calculator/ipv4-subnet-calculator.e2e.spec.ts
           src/pages/home-task-discovery.e2e.spec.ts
           src/pages/static-html-discovery.e2e.spec.ts
           src/pages/homepage-visual-baseline.e2e.spec.ts
@@ -168,6 +170,17 @@ jobs:
           path: |
             test-results/**/seo-p1-csv-to-json-320.png
             test-results/**/seo-p1-sql-prettify-320.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload Base64 File Converter and IPv4 Subnet responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: base64-file-ipv4-subnet-responsive-${{ github.sha }}
+          path: |
+            test-results/**/seo-p1-base64-file-converter-320.png
+            test-results/**/seo-p1-ipv4-subnet-calculator-320.png
           if-no-files-found: warn
           retention-days: 3
 

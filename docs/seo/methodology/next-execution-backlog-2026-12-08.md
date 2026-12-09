@@ -1,19 +1,30 @@
-## Latest execution checkpoint — 2026-12-09 (PR #471: SQL selector assertion corrected)
+## Latest execution checkpoint — 2026-12-09 (PR #471 integrated; Base64 File + IPv4 Subnet browser checks in preparation)
 
-Current Main: `2204d907b94e6216294b9ea072ebc26480f00c42`.
+Current Main: `abe5fa309f3922e7845b4a1978625f85af9fce79`.
 
-### Current — CSV-to-JSON + SQL Formatter browser acceptance
+### Integrated — CSV-to-JSON + SQL Formatter browser acceptance
 
-PR [#471](https://github.com/yqh-core/dev-tools/pull/471) corrected head `ca222439406e481b708055bcb0e2b3d42a2b645f`:
-- Exact-head CI #48292806222: SUCCESS.
-- Exact-head Verify #48292806201: build/typecheck and SEO checks passed; Chromium finished 299 passed / 1 failed.
-- Remaining failure was an incorrect page-global `.c-select`.nth(0) assertion, which selected the site's English locale control rather than SQL Formatter's Dialect selector. The label-scoped helper had already selected MySQL and verified its selected state.
-- Removed the redundant page-global assertion. The helper's scoped value check and real formatted/minified output assertions remain.
-- This correction changes only a test assertion. No product defect was established. Fresh exact-head CI and Verify are required.
+PR [#471](https://github.com/yqh-core/dev-tools/pull/471) was squash-merged as `abe5fa309f3922e7845b4a1978625f85af9fce79`.
+- Exact-head CI #48296081682: SUCCESS.
+- Exact-head Verify #48296081761: SUCCESS, including Main build/typecheck, SEO self-checks, the selected Chromium suite, screenshot uploads, artifact validation and aggregate gate.
+- The previous 299/300 run's sole failure was a stale global selector assertion that selected the locale dropdown instead of the labelled SQL Dialect control. The redundant assertion was removed; the label-scoped helper remains the actual check.
+- Post-merge Main CI #48298090293: SUCCESS (product lane safely skipped by exact changed-path/tree-identical reuse).
+- Post-merge Main Verify #48298090302: SUCCESS (Verify build and aggregate passed; unchanged Main/API validation lanes were safely reused/skipped).
+- Issue #64 progress entry records the closeout. No runtime or public SEO page content changed; no Production deployment.
+
+### Current batch — Base64 File Converter + IPv4 Subnet Calculator
+
+PR [#472](https://github.com/yqh-core/dev-tools/pull/472) is OPEN on branch `test/seo-p1-base64-file-ipv4-subnet-browser-acceptance-2026-12-09`, based on Main `abe5fa309f3922e7845b4a1978625f85af9fce79`.
+
+- Base64 File Converter: test upload-to-MIME-qualified-Base64-data-URL fidelity (prefix + exact payload), invalid-input gating, valid download name/extension, valid PNG preview decode and 320px layout.
+- IPv4 Subnet Calculator: test default /24 calculations, custom /27 calculations, next/previous blocks, invalid prefix feedback and 320px scrollable result table.
+- Both specs are registered in the existing Main Chromium Verify step, exact Main/API validation ownership check, and a single combined responsive screenshot artifact. The audited upload-artifact count is 25; action versions and permissions remain unchanged.
+- First CI on head `a8dff79bc12af15ed6ceab2456d12ff3688752e0` failed Lint on five uses of global `Buffer` (repository rule `n/prefer-global/buffer`). Only the Base64 spec imports `Buffer` from `node:buffer`; the IPv4 spec has no Buffer dependency, so its unused import was removed after the follow-up Lint finding. The dated acceptance record documents both findings. Fresh exact-head CI/Verify are required; earlier heads are not merge evidence. The Verify run on `fb59976511e7d5ec6ad0a392e24a14a359189e35` completed build/typecheck/SEO checks, then found 307 passed / 2 failed: both new Base64 upload assertions expected a bare payload although the component's VueUse `useBase64` output is `data:text/plain;base64,<payload>`. The spec now expects the full data URL on desktop and 320px paths. This is a test-only correction; fresh exact-head CI/Verify are required.
+- No product runtime, public copy, title/H1/meta, keyword map, route, canonical, robots, Sitemap, locale, analytics/consent or Production configuration change.
 
 ### Invariants and release boundary
 
-Reuse the existing Main Chromium Verify lane, exact Main/API ownership guard and combined responsive artifact. No new workflow lane, URL, runtime, copy, metadata, keyword map, canonical/robots/Sitemap, locale, analytics/consent, production deployment, DNS/Cloudflare, AdSense or spend. S1′ freeze remains active.
+S1′ freeze remains active. Do not add routes/guides, edit protected editorial copy, request AdSense review, change analytics consent, publish/deploy production, alter DNS/Cloudflare/Workers/Pages or spend money. Merge only after exact-head CI + Verify success and mergeability; re-fetch exact PR head before squash. After merge, check Main push CI and Verify. Technical tests do not prove indexation, rankings, traffic or revenue.
 
 ### Current implementation batch
 
