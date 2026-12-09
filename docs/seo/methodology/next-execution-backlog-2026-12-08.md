@@ -1,6 +1,32 @@
 # DigDevBox SEO next-execution backlog
 
-## Latest execution checkpoint — 2026-12-09 (PR #467 Docker assertions corrected; fresh gates pending)
+## Latest execution checkpoint — 2026-12-09 (PR #467 merged; Prepare Deployment next)
+
+Current Main: `64a515d94ccec54ee5fb9767d050d266dd640521`.
+
+### Completed — Docker Run to Compose acceptance
+
+PR [#467](https://github.com/yqh-core/dev-tools/pull/467) merged at `64a515d94ccec54ee5fb9767d050d266dd640521`.
+- Corrected-head CI #48273808717: SUCCESS.
+- Corrected-head Verify #48273808698: SUCCESS; Main typecheck/build, SEO gates, full selected Chromium E2E including seven Docker checks, responsive screenshots and artifact upload passed.
+- First Verify #48271802649 reported 271 passed / 2 failed due only to YAML quote-sensitive assertions for `nginx:alpine`; the E2E expectation was corrected and all tests passed on the new head.
+- Post-merge Main CI #48275429021 and Verify #48275429041: SUCCESS. Production app validation correctly skipped because the merge only changed test/workflow/documentation files.
+
+### Next — Prepare Deployment browser acceptance
+
+- Existing route: `/prepare-deployment/`; no new URL.
+- The source release gate derives `NOT_ASSESSED`, `BLOCKED`, `READY_WITH_WARNINGS` and `READY` from project files/findings (not user-supplied status).
+- Source rules: malformed package JSON, missing lockfile, unpinned base image, missing non-root USER, unsafe `pull_request_target` PR-head checkout, missing CI test and hard-coded credentials.
+- Scanner import: Trivy, Checkov, Hadolint, SARIF and actionlint. Critical Trivy finding/secret becomes a blocking issue; Checkov/medium finding can degrade to warnings.
+- Browser coverage: no-input gate; healthy sample READY; malformed package JSON blocked; unsafe PR workflow blocked; fake hard-coded credential blocked; Trivy CRITICAL blocked; warning-only project yields READY_WITH_WARNINGS; JSON/Markdown export + clipboard; 320px no-overflow.
+- Changes are test-only plus existing Verify selection / ownership registration and evidence docs. Reuse the current Main Chromium lane; do not add a new lane or change the runtime evaluator.
+
+### Boundaries
+
+S1′ page/guide copy remains frozen. No runtime change, visible copy, title/H1/meta, new route, canonical/robots/Sitemap/locale, analytics/consent, Production setting, DNS/Cloudflare, AdSense, spend or production deployment is in this batch.
+
+
+## Historical checkpoint — 2026-12-09 (PR #467 first validation; before corrected-head merge)
 
 - PR [#467](https://github.com/yqh-core/dev-tools/pull/467) remains OPEN on the test-only Docker Run to Compose acceptance branch.
 - Exact-head CI #48271802700 completed SUCCESS.

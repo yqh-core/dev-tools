@@ -1,6 +1,32 @@
 # DigDevBox SEO knowledge base
 
-## Latest execution checkpoint — 2026-12-09 (PR #467 Docker acceptance: assertion correction pending re-verification)
+## Latest execution checkpoint — 2026-12-09 (PR #467 closed; Prepare Deployment acceptance next)
+
+Current Main: `64a515d94ccec54ee5fb9767d050d266dd640521`.
+
+### Integrated — Docker Run to Compose browser acceptance
+
+[PR #467](https://github.com/yqh-core/dev-tools/pull/467) was squash-merged as `64a515d94ccec54ee5fb9767d050d266dd640521`.
+- Corrected-head CI [#48273808717](https://github.com/yqh-core/dev-tools/actions/runs/48273808717): SUCCESS.
+- Corrected-head Verify [#48273808698](https://github.com/yqh-core/dev-tools/actions/runs/48273808698): SUCCESS; Main typecheck/build, SEO gates, full selected Chromium E2E (including seven Docker cases), responsive screenshots and artifact verification/upload all passed.
+- The first Verify run #48271802649 had 271 passed / 2 failed because two assertions assumed unquoted YAML image output. Actual `composerize-ts@0.6.2` output correctly quoted `nginx:alpine`; assertions were corrected on the new head and the complete suite passed.
+- Post-merge Main CI [#48275429021](https://github.com/yqh-core/dev-tools/actions/runs/48275429021) and Verify [#48275429041](https://github.com/yqh-core/dev-tools/actions/runs/48275429041): SUCCESS. The changed-path classifier correctly skipped app validation for this test/documentation-only merge.
+
+### Next existing route — Prepare Deployment
+
+- Existing route: `/prepare-deployment/`; do not create a new URL or alter its published copy/metadata.
+- Source implements a fail-closed release gate: `NOT_ASSESSED`, `BLOCKED`, `READY_WITH_WARNINGS`, `READY`. Inputs include package.json, lockfile, Dockerfile, CI YAML and scanner output.
+- Static rules cover reproducible dependency inputs, Docker base pinning/non-root user, unsafe `pull_request_target` PR-head checkout, missing CI test step and hard-coded credentials.
+- Scanner import recognizes Trivy, Checkov, Hadolint, SARIF and actionlint text. Trivy CRITICAL / secrets map to blocked findings; scanner evidence feeds the same release gate.
+- Prepared browser acceptance validates the empty-input state, healthy sample, malformed manifest, unsafe CI workflow, hard-coded credential, Trivy critical finding, warning-only result, report exports/copy and 320px layout.
+- This batch reuses the existing Main Chromium Verify lane and Main/API Studio ownership guard. It changes no runtime component or visible copy and adds no CI lane.
+
+### Protected boundaries
+
+S1′ protected editorial content remains frozen. No title/H1/meta/canonical/robots/Sitemap/locale policy, route, production setting, analytics/consent, DNS/Cloudflare, AdSense, spending or Production publication/deployment change is included. Passing browser tests validates the implemented checks, not a production deployment authorization or a guarantee that every external scanner finding is interpreted.
+
+
+## Historical checkpoint — 2026-12-09 (PR #467 first validation; before corrected-head merge)
 
 Current Main remains `bb2bed2d5fda2eee38bb67b6bb17d190d0a92c41`. PR [#467](https://github.com/yqh-core/dev-tools/pull/467) remains OPEN; production changes are not in scope.
 
