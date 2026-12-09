@@ -275,3 +275,38 @@ This batch changes the operating default:
 - Main application deployable changes still wait for the exact Main Cloudflare deployment and then crawl Main only.
 
 This is an automation-scope correction in `yqh-core/dev-tools` only. It does not modify sibling-site content, code, DNS, Cloudflare configuration, deployment behavior, analytics consent, S1′ page copy, URLs or Sitemap entries. No scheduled/manual crawl is being launched by this PR.
+
+
+## Execution update — 2026-12-09 (static HTML internal-link discovery regression)
+
+### Scope
+
+A new browser-request regression checks the HTML response before client JavaScript executes:
+- Homepage `/`: server-rendered anchors to `/tools/` and `/json-workspace/`.
+- JSON Workspace `/json-workspace/`: JSON workflow link to `/json-prettify/` and related-tool link to `/json-diff/`.
+- JSON Workspace guide `/guides/json-workspace/`: breadcrumb link back to `/json-workspace/`.
+
+The test fetches the built route using Playwright's API request fixture and parses the response with jsdom without enabling scripts or loading external resources. It inspects actual `a[href]` elements, not hydrated browser DOM, template source, or string matches that could be satisfied by scripts/comments.
+
+### Technical and editorial boundary
+
+This batch changes only the Chromium Verify test list, the new E2E spec, and this backlog entry. It does not change page templates, page copy, title/H1/meta description, route registry, canonical, robots, Sitemap, locale, analytics/consent, or production deployment settings. S1′ editorial copy remains frozen. A successful test proves only the specified initial-HTML links are present; it does not claim Google indexing, rankings, or traffic.
+
+
+## Production validation — 2026-12-09 (Main-only crawl after PR #449)
+
+Workflow: [SEO production crawl audit #48228686489](https://github.com/yqh-core/dev-tools/actions/runs/48228686489), exact Main Verify commit `42f50f87698a7b4694f05a56aad3a5aea7650533`; report artifact: [seo-crawl-main](https://github.com/yqh-core/dev-tools/actions/runs/48228686489/artifacts/16249452635).
+
+- Detection selected `site_scope=main` (one site); the deployment-wait job received `WAIT_FOR_DEPLOY=false`. This was a read-only inspection of the already-running production site, not a deployment or release.
+- SiteOne visited 260 URLs: 260 HTTP 200, zero 404, zero redirect hops, zero crawler transport errors, zero accepted false positives. 26 cross-host URLs were intentionally skipped by the Main-only host scope; these are not counted as broken links.
+- The Main production crawl and its quality-gate job both passed. The gate confirmed title, meta description and canonical on indexable pages, with no missing titles/descriptions/canonicals and no duplicate-title threshold breach. SiteOne's report scored SEO 10.0/10, Performance 10.0/10, Accessibility 9.2/10, Security 8.5/10, Best Practices 8.5/10 and overall 9.2/10. These are crawler diagnostics, not Google indexing, ranking or traffic metrics.
+- The crawler also lists 40 titles outside its recommended 10–60 character band and 35 descriptions outside 50–160 characters; it finds one duplicated description string across two pages. Those are review candidates only. S1′ title/H1/meta/editorial copy remains frozen; do not rewrite copy from crawler heuristics without a separate content-release decision.
+
+### Findings to investigate without automatic production changes
+
+1. SiteOne reports two broad header warnings across 251 HTML pages: `Access-Control-Allow-Origin: *` and a CSP containing `'unsafe-inline'` (502 warning hits total). The report does not establish an exploitable vulnerability. Review the actual public-resource/CORS needs and CSP inline-script dependencies before proposing any header change; this requires a separate deployment review.
+2. SiteOne marks Brotli unavailable on 251 pages, but the independent edge probe in the same workflow recorded `HTTP 200`, `Accept-Encoding: br`, `Content-Encoding: br` for the homepage. Treat the crawler result as a measurement discrepancy until representative HTML routes and hashed JS/CSS assets are checked; do not alter Cloudflare compression settings based on this warning alone.
+3. Accessibility findings include one unlabeled form input on `/legacy/` (the route is served with `X-Robots-Tag: noindex, follow`), two non-clickable phone-number occurrences on the phone-parser guide, and a missing-main-landmark warning. Triage the real user-facing impact and distinguish legacy/noindex surfaces from indexable product pages before editing.
+4. WebP/AVIF warnings indicate that this crawl found no such image resources. They are not a reason to invent decorative images for a utility-first product; revisit only when meaningful image assets are introduced.
+
+The crawl is a technical baseline and bounded issue-finder. Its successful gate does not convert the diagnostic warnings into a publishing authorization, and it does not justify repeating analytics/traffic audits while site usage is still low.
