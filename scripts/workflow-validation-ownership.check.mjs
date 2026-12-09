@@ -53,6 +53,8 @@ const mainSpecs = [
   'src/tools/sql-prettify/sql-prettify.e2e.spec.ts',
   'src/tools/base64-file-converter/base64-file-converter.e2e.spec.ts',
   'src/tools/ipv4-subnet-calculator/ipv4-subnet-calculator.e2e.spec.ts',
+  'src/tools/xml-to-json/xml-to-json.e2e.spec.ts',
+  'src/tools/markdown-to-html/markdown-to-html.e2e.spec.ts',
   'src/pages/home-task-discovery.e2e.spec.ts',
   'src/pages/homepage-visual-baseline.e2e.spec.ts',
   'src/components/CollapsibleToolMenu.e2e.spec.ts',
@@ -77,6 +79,7 @@ const mainArtifacts = [
   'config-converter-responsive',
   'csv-to-json-sql-prettify-responsive',
   'base64-file-ipv4-subnet-responsive',
+  'xml-to-json-markdown-to-html-responsive',
 ];
 
 function jobSection(name, nextName) {

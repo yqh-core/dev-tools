@@ -103,7 +103,7 @@ jobs:
       - name: Install Chromium for targeted E2E
         run: pnpm exec playwright install chromium
 
-      - name: E2E — JSON Workspace privacy, JSON Diff, P0 tools, Base64/URL Encoder and File Converter, IPv4 Subnet, key existing workflows and content conversions
+      - name: E2E — JSON Workspace privacy, P0 tools, Base64/IPv4, XML and Markdown conversions, key workflows
         run: >-
           pnpm exec playwright test
           src/tools/json-workspace/json-workspace.e2e.spec.ts
@@ -144,6 +144,8 @@ jobs:
           src/tools/sql-prettify/sql-prettify.e2e.spec.ts
           src/tools/base64-file-converter/base64-file-converter.e2e.spec.ts
           src/tools/ipv4-subnet-calculator/ipv4-subnet-calculator.e2e.spec.ts
+          src/tools/xml-to-json/xml-to-json.e2e.spec.ts
+          src/tools/markdown-to-html/markdown-to-html.e2e.spec.ts
           src/pages/home-task-discovery.e2e.spec.ts
           src/pages/static-html-discovery.e2e.spec.ts
           src/pages/homepage-visual-baseline.e2e.spec.ts
@@ -181,6 +183,17 @@ jobs:
           path: |
             test-results/**/seo-p1-base64-file-converter-320.png
             test-results/**/seo-p1-ipv4-subnet-calculator-320.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload XML to JSON and Markdown to HTML responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: xml-to-json-markdown-to-html-responsive-${{ github.sha }}
+          path: |
+            test-results/**/seo-p1-xml-to-json-320.png
+            test-results/**/seo-p1-markdown-to-html-320.png
           if-no-files-found: warn
           retention-days: 3
 

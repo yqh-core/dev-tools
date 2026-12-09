@@ -3,7 +3,7 @@
 Date: 2026-12-09  
 Baseline Main: `abe5fa309f3922e7845b4a1978625f85af9fce79`  
 Routes: `/base64-file-converter/`, `/ipv4-subnet-calculator/`  
-Status: IMPLEMENTED ON A TEST-ONLY BRANCH / CORRECTIVE ASSERTION COMMITTED; FRESH EXACT-HEAD CI AND VERIFY REQUIRED
+Status: MERGED — PR #472, exact-head and post-merge Main validation successful
 
 ## Why these routes
 
@@ -61,3 +61,15 @@ Exact-head CI and Verify must both pass before merge. Re-fetch the PR head and c
 On PR head `fb59976511e7d5ec6ad0a392e24a14a359189e35`, the Verify run `48299255920` completed the Main build, typecheck and SEO gates successfully, then ran 309 selected Chromium tests: 307 passed and 2 failed. Both failures were in the new Base64 File Converter cases. The component uses VueUse `useBase64`, which returns a data URL; the real output was `data:text/plain;base64,aGVsbG8gZnJvbSBEaWdEZXZCb3g=`, while the test expected only the Base64 payload. The 320px scenario had the same incorrect expectation. This was an assertion mismatch, not evidence of a runtime defect.
 
 The tests now assert the exact MIME-qualified data URL on both upload scenarios. No product component, service, public copy or production behavior was changed. A fresh exact-head CI and Verify run is required; the earlier Verify result remains a failure for its original head.
+
+
+## Final merge and validation record
+
+- PR [#472](https://github.com/yqh-core/dev-tools/pull/472) merged by squash on 2026-12-09 at 12:42:49 UTC.
+- Merge / Main commit: `6564a9f68857a86ac55d38a8fdac6e3e5f2365d7`.
+- Final PR head: `33e0b584dd1fff835d30f4ca1063f00fe3ab4ee1`.
+- Exact-head CI [#48302767360](https://github.com/yqh-core/dev-tools/actions/runs/48302767360): SUCCESS.
+- Exact-head Verify [#48302767326](https://github.com/yqh-core/dev-tools/actions/runs/48302767326): SUCCESS; Main build, SEO checks, selected Chromium tests, responsive screenshot uploads, artifact verification and aggregate gate passed. API Studio validation was correctly skipped by scope.
+- Post-merge Main CI [#48304444971](https://github.com/yqh-core/dev-tools/actions/runs/48304444971): SUCCESS.
+- Post-merge Main Verify [#48304444762](https://github.com/yqh-core/dev-tools/actions/runs/48304444762): SUCCESS.
+- No Production publication/deployment, title/H1/description, canonical/robots/Sitemap, locale, analytics/consent or runtime change was included.
