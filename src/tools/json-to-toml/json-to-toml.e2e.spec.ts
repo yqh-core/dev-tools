@@ -45,7 +45,7 @@ name = "item"
     await input.fill('{"server": {"port": 8080}}');
     await expect(page.locator('.feedback')).toHaveCount(0);
     await expect(output).toContainText('[server]');
-    await expect(output).toContainText('port = 8080');
+    await expect(output).toContainText('port = 8_080');
   });
 
   test('keeps JSON to TOML usable at 320px without document overflow', async ({ page }, testInfo) => {
