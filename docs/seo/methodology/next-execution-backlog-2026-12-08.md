@@ -1,6 +1,28 @@
 # DigDevBox SEO next-execution backlog
 
-## Latest Main checkpoint — 2026-12-09 (PR #462 integrated; Nanoid / Chmod acceptance next)
+## Latest Main checkpoint — 2026-12-09 (PR #464 integrated; HMAC browser acceptance next)
+
+Current Main: `675450ca6d7d87ed9470cd180897c3e5052ed739`.
+
+PR #464 was merged at `675450ca6d7d87ed9470cd180897c3e5052ed739` after exact-head CI #48253770263 SUCCESS and Verify #48253770356 SUCCESS. The post-merge Main CI #48255665213 and Verify #48255665309 also passed. Post-merge Post-deploy SEO smoke #48255723848, API Studio smoke #48255723829 and SEO production crawl audit #48255723885 completed SUCCESS.
+
+### Integrated Nano ID / Chmod browser coverage
+
+- Nano ID: default five 21-character URL-safe IDs, requested length/quantity, one-character custom alphabet rejection, duplicate-character normalization and 320px fit.
+- Chmod: default `000` / `---------`, owner/group/public permission-to-octal/symbolic mapping, reversible checkbox interaction and 320px fit.
+- Only E2E specs, existing Verify selection, ownership guard and SEO documentation changed; no Vue component or protected page content changed.
+
+### Next P1 existing route — HMAC Generator
+
+The source keyword map classifies `/hmac-generator/` as P1 / landed. This is project priority metadata only, not search-volume, ranking, indexation or traffic evidence.
+
+Current source implements MD5, RIPEMD160, SHA1, SHA3, SHA224, SHA256, SHA384 and SHA512, with Binary, Hexadecimal, Base64 and Base64url output encodings. Add test-only browser acceptance for SHA256/SHA1 reference vectors, algorithm and encoding switching, recalculation when the secret changes, copy affordance and 320px fit. Reuse the existing Main Chromium Verify lane and ownership guard. Do not create a new workflow lane or change product code.
+
+### Release and publication boundary
+
+PR #463's URL Parser runtime correction remains Draft / release-held and separately validated. No Production publication is authorized by this test batch. Keep S1′ copy frozen and do not change routes, canonical, robots, Sitemap, locale policy, analytics/consent, DNS/Cloudflare settings, AdSense or spend.
+
+## Previous Main checkpoint — 2026-12-09 (PR #462 integrated; before PR #464)
 
 Current Main: `0c22afcbf91be3d37e2b482c88406010932b79cb`.
 
