@@ -1,4 +1,4 @@
-import { extractHtmlStartTags, readHtmlAttribute } from './html-href-attributes.mjs';
+import { extractHtmlStartTags, hasHtmlNoindexDirective, readHtmlAttribute } from './html-href-attributes.mjs';
 function isCanonicalPath(pathname) {
   if (!pathname.startsWith('/') || (pathname !== '/' && !pathname.endsWith('/'))) return false;
   if (pathname.includes('//')) return false;
@@ -16,14 +16,7 @@ function isCanonicalPath(pathname) {
   return true;
 }
 function robotsHasNoindex(html) {
-  for (const tag of tags) {
-    const name = readHtmlAttribute(tag, 'name')?.toLowerCase();
-    if (!['robots', 'googlebot', 'bingbot'].includes(name)) continue;
-    const content = readHtmlAttribute(tag, 'content') ?? '';
-    const directives = new Set(content.toLowerCase().split(',').map(value => value.trim()));
-    if (directives.has('noindex') || directives.has('none')) return true;
-  }
-  return false;
+  return hasHtmlNoindexDirective(html);
 }
 /**
  * Verify that every sitemap URL maps to one real, indexable HTML document
