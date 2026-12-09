@@ -35,6 +35,8 @@ const NON_DEPLOYABLE_FILES = new Set([
   'scripts/detect-api-studio-smoke.test.mjs',
   'scripts/seo-crawl-gate.mjs',
   'scripts/seo-crawl-gate.test.mjs',
+  // Shared HTML start-tag scanner used by SEO build/crawl validation only.
+  'scripts/html-href-attributes.mjs',
   'scripts/lib/site-file-classifier.mjs',
   'scripts/lib/site-file-classifier.test.mjs',
   'scripts/lib/deployment-polling.mjs',

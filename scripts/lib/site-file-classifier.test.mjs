@@ -63,6 +63,7 @@ describe('shared production deployment boundary', () => {
       'scripts/api-studio-seo.mjs',
       'scripts/detect-seo-production-crawl.mjs',
       'scripts/seo-crawl-gate.mjs',
+      'scripts/html-href-attributes.mjs',
       'scripts/detect-post-deploy-release.mjs',
       'scripts/lib/deployment-identity.mjs',
       'scripts/lib/deployment-identity.test.mjs',
