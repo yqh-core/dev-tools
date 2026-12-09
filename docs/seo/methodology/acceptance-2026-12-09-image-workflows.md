@@ -64,3 +64,12 @@ The current branch corrects the interactions using the source component's access
 New mobile acceptance uses a deterministic 1200×600 fixture at 320px, verifies that the stage occupies the available content width without horizontal overflow, and checks that the exported PNG remains 1200×600. This is a narrow responsive runtime correction, not a page-copy or SEO metadata change.
 
 No route, title, H1, description, keyword map, canonical, robots, sitemap, locale, analytics/consent, DNS/Cloudflare/Pages/Worker setting or AdSense action is changed. Production deployment is not performed by this PR.
+
+
+## 2026-12-10 follow-up — first exact-head Chromium result and corrective changes
+
+Exact-head CI for PR #484 passed. Independent Verify reached the full 363-test Chromium suite: **361 passed / 2 failed**. The responsive crop test passed with a 1200×600 source at 320px, and the crop screenshot artifact was uploaded. The two remaining failures were source-backed interaction defects:
+- Image Color Picker's result remained empty after a canvas click at 320px. The handler was mouse-click-only, so it did not explicitly support the pointer/touch interaction path used on mobile. The picker now samples on `pointerdown`, retaining the same original-pixel coordinate mapping.
+- Image Resize's dimension input was not visible/editable at 320px because the two-column dimension grid left insufficient width for its number controls. The control layout now stacks into one column at viewport widths ≤420px, keeps a two-column layout above that breakpoint, and gives each Naive UI number input the full available width.
+
+The corresponding browser specs now require the resize controls to be visible at 320px before interacting, and use a viewport-relative real mouse click for the picker. Fresh exact-head CI, full Chromium Verify, screenshot artifact validation and aggregate gate are required again; the previous 361/363 run is not reused.
