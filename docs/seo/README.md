@@ -4,19 +4,25 @@ This directory is the version-controlled SEO knowledge base for the DigDevBox ma
 
 ## Execution checkpoint — 2026-12-09 (current Main and release-held follow-ons)
 
-Main baseline at the start of this documentation refresh: `45cb8a71c3fe82e5eb227da2599c8d29441efcec`. The preceding docs checkpoint commit changed only this README and the SEO execution backlog; the three calculator UI/service/test/guide/keyword/cluster source snapshots referenced below remain unchanged from the product/source baseline `4a0477f0fefd6c9892b94950881c5fd1f3ce2be6`. Main push validation for that prior checkpoint was CI #48245061729 SUCCESS and Verify #48245061406 SUCCESS.
+Latest verified Main is `778fc722db4968611a3d565f4d9b4cc14c65ce94` (PR #456, source-backed page-quality preparation only). Post-merge Main CI #48246093369 and Verify #48246093693 both completed SUCCESS; the merged changes were Markdown documentation only. The three-page Percentage / ETA / Text Statistics brief is PREPARED / NOT AUTHORIZED FOR PAGE-COPY EXECUTION.
 
 The next existing-page quality work is prepared in three already-open PRs. Their recorded checks are successful on their respective exact historical heads, but none is currently mergeable against Main:
 
 | PR | Scope | Exact PR head | CI | Verify | Branch relation to current Main | Release disposition |
 |---|---|---|---|---|---|---|
-| [#448](https://github.com/yqh-core/dev-tools/pull/448) | Math Evaluator accessible field label and real browser task acceptance | `c387eee2b7ce293052b0cbad8bda5a1900ccbc70` | #48229053598 SUCCESS | #48229053610 SUCCESS | 2 ahead / 4 behind; diverged | Hold; rendered Vue markup changes |
-| [#451](https://github.com/yqh-core/dev-tools/pull/451) | Explicit Sitemap-membership vs. search-engine-indexation state | `2551ebd7bec462c8124cbc0309096057c59d9468` | #48236475139 SUCCESS | #48236475099 SUCCESS | 2 ahead / 3 behind; diverged | Hold; changes the production SEO build input |
-| [#452](https://github.com/yqh-core/dev-tools/pull/452) | 320px/390px, keyboard, input labels and table-overflow acceptance for existing tools | `232c76bb6a629384de230cf6aa9299c0b8dd1fbe` | #48240347329 SUCCESS | #48240347380 SUCCESS | 12 ahead / 3 behind; diverged | Hold; rendered Vue markup and localized UI labels change |
+| [#448](https://github.com/yqh-core/dev-tools/pull/448) | Math Evaluator accessible field label and real browser task acceptance | `c387eee2b7ce293052b0cbad8bda5a1900ccbc70` | #48229053598 SUCCESS | #48229053610 SUCCESS | 2 ahead / 6 behind; diverged | Split tests-only coverage; keep Vue label separate and release-held |
+| [#451](https://github.com/yqh-core/dev-tools/pull/451) | Explicit Sitemap-membership vs. search-engine-indexation state | `2551ebd7bec462c8124cbc0309096057c59d9468` | #48236475139 SUCCESS | #48236475099 SUCCESS | 2 ahead / 5 behind; diverged | Hold; changes the production SEO build input |
+| [#452](https://github.com/yqh-core/dev-tools/pull/452) | 320px/390px, keyboard, input labels and table-overflow acceptance for existing tools | `232c76bb6a629384de230cf6aa9299c0b8dd1fbe` | #48240347329 SUCCESS | #48240347380 SUCCESS | 12 ahead / 5 behind; diverged | Keep release-held; rendered Vue markup and localized UI labels change |
 
 The run results above prove only the exact PR heads named in the table. Rebase or any code update invalidates that exact-head evidence and requires a fresh CI + Verify cycle. Do not merge a stale/diverged branch, treat an old green run as current validation, or infer production publication from a passing preview/build.
 
 The existing content freeze is unchanged: S1′ protected titles, H1s, descriptions, body copy, FAQs, examples and links remain locked absent an authoritative clearance record. No new URLs, paid tools, analytics/consent changes, AdSense action, DNS/Cloudflare change or Production publication is included in this checkpoint.
+
+## Math Evaluator browser acceptance split — 2026-12-09
+
+The original [PR #448](https://github.com/yqh-core/dev-tools/pull/448) combined a one-line visible accessible-name change in `math-evaluator.vue` with valuable real-browser task coverage. The current Main page still has no associated `Math expression` label. To keep the test work from implicitly changing production HTML, the browser suite is being separated into a test-only batch and will locate the current textarea by its existing placeholder.
+
+The test-only coverage verifies real `mathjs` expressions, invalid-input feedback and recovery, fractional output, the empty state and 320px horizontal overflow. It changes no application component, visible copy, route, metadata, canonical, robots, Sitemap, locale, analytics/consent or deployment setting. The accessible field label remains a separate page-markup improvement and stays release-held; the old #448 branch must not be merged as-is.
 
 ## Latest integrated technical SEO controls — 2026-12-09
 

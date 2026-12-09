@@ -6,6 +6,26 @@ Status: active evidence-led execution ledger; runtime changes and production act
 
 This backlog reuses the existing repository issues. It is not intended to replace Issues #57, #58, #59 or #64.
 
+## Latest execution checkpoint — 2026-12-09 (Main 778fc72; test-only split)
+
+Current Main: `778fc722db4968611a3d565f4d9b4cc14c65ce94`. Main CI #48246093369 and Verify #48246093693 both completed SUCCESS after documentation-only PR #456. PR #456 added source-backed post-freeze briefs for the existing Percentage Calculator, ETA Calculator and Text Statistics routes; these are preparation only and do not clear the S1′ editorial freeze.
+
+The old follow-on branches are increasingly stale against this Main:
+- #448: 2 ahead / 6 behind, diverged. It combines a UI label change with E2E coverage.
+- #451: 2 ahead / 5 behind, diverged. It changes `scripts/build-seo.mjs` and stays release-held because it affects production build output.
+- #452: 12 ahead / 5 behind, diverged. It combines accessible markup / mobile layout changes with browser tests and stays release-held.
+
+### Safe separation of Math Evaluator browser tests
+
+The current Main component `src/tools/math-evaluator/math-evaluator.vue` already distinguishes empty, successful and invalid expression states, but its input has no native accessible label and no Main E2E spec currently covers the task. The tests can be integrated independently without changing rendered markup:
+
+- Locate the existing textarea using the current exact placeholder, not a new accessible name that does not yet exist.
+- Exercise `sqrt(81) + abs(-3)`, `sin(pi / 2)`, invalid `2 +` followed by valid recovery, fractional `2^-2`, clearing to the empty state and a 320px no-overflow viewport.
+- Add only the E2E spec and its entry in the existing Chromium Verify list, plus this documentation record.
+- Keep the proposed `label="Math expression"` in the original #448 separate and release-held. It changes rendered application HTML and is not included in this test-only batch.
+
+The test-only batch does not change the production component, SEO copy, URLs, canonicals, robots, Sitemap, localization, analytics/consent, or deployment configuration. It adds no new workflow lane; the existing Main Chromium Verify job runs the new spec.
+
 ## Execution checkpoint — 2026-12-09 (exact-head and branch-integrity refresh)
 
 Current Main: `4a0477f0fefd6c9892b94950881c5fd1f3ce2be6`. Main push CI #48245061729 and Verify #48245061406 both completed SUCCESS. This latest Main commit is a documentation/source-count-hygiene follow-up after integrated PRs #453 and #454.
