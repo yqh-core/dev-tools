@@ -2,15 +2,30 @@
 
 This directory is the version-controlled SEO knowledge base for the DigDevBox main-site repository. It combines the six-video research set, integrated methodology, DigDevBox-specific commercial SEO method, reusable SEO Growth Engineering Skill, project evidence and an evidence-led operating review.
 
+## Execution checkpoint — 2026-12-09 (current Main and release-held follow-ons)
+
+Main baseline at the start of this documentation refresh: `45cb8a71c3fe82e5eb227da2599c8d29441efcec`. The preceding docs checkpoint commit changed only this README and the SEO execution backlog; the three calculator UI/service/test/guide/keyword/cluster source snapshots referenced below remain unchanged from the product/source baseline `4a0477f0fefd6c9892b94950881c5fd1f3ce2be6`. Main push validation for that prior checkpoint was CI #48245061729 SUCCESS and Verify #48245061406 SUCCESS.
+
+The next existing-page quality work is prepared in three already-open PRs. Their recorded checks are successful on their respective exact historical heads, but none is currently mergeable against Main:
+
+| PR | Scope | Exact PR head | CI | Verify | Branch relation to current Main | Release disposition |
+|---|---|---|---|---|---|---|
+| [#448](https://github.com/yqh-core/dev-tools/pull/448) | Math Evaluator accessible field label and real browser task acceptance | `c387eee2b7ce293052b0cbad8bda5a1900ccbc70` | #48229053598 SUCCESS | #48229053610 SUCCESS | 2 ahead / 4 behind; diverged | Hold; rendered Vue markup changes |
+| [#451](https://github.com/yqh-core/dev-tools/pull/451) | Explicit Sitemap-membership vs. search-engine-indexation state | `2551ebd7bec462c8124cbc0309096057c59d9468` | #48236475139 SUCCESS | #48236475099 SUCCESS | 2 ahead / 3 behind; diverged | Hold; changes the production SEO build input |
+| [#452](https://github.com/yqh-core/dev-tools/pull/452) | 320px/390px, keyboard, input labels and table-overflow acceptance for existing tools | `232c76bb6a629384de230cf6aa9299c0b8dd1fbe` | #48240347329 SUCCESS | #48240347380 SUCCESS | 12 ahead / 3 behind; diverged | Hold; rendered Vue markup and localized UI labels change |
+
+The run results above prove only the exact PR heads named in the table. Rebase or any code update invalidates that exact-head evidence and requires a fresh CI + Verify cycle. Do not merge a stale/diverged branch, treat an old green run as current validation, or infer production publication from a passing preview/build.
+
+The existing content freeze is unchanged: S1′ protected titles, H1s, descriptions, body copy, FAQs, examples and links remain locked absent an authoritative clearance record. No new URLs, paid tools, analytics/consent changes, AdSense action, DNS/Cloudflare change or Production publication is included in this checkpoint.
+
 ## Latest integrated technical SEO controls — 2026-12-09
 
-Current Main: `4a0477f0fefd6c9892b94950881c5fd1f3ce2be6`.
+Integrated source/test base: `a9e82580194b0aefcaddf3b68b1849a4940dec0c`; docs sync merge: `4a0477f0fefd6c9892b94950881c5fd1f3ce2be6`; later documentation-only checkpoint: `45cb8a71c3fe82e5eb227da2599c8d29441efcec`.
 
 Two source-integrity batches have been integrated after exact-head validation:
 
 - [PR #453](https://github.com/yqh-core/dev-tools/pull/453), merge commit `bbfc01a6da0ed262b7b7e9888f765fbb43ab9b0f`: adds no-script static-HTML reciprocal tool↔guide discovery checks for Numeronym Generator, Percentage Calculator, ETA Calculator and Text Statistics; the exact Main-only E2E path is exempted from the independent API Studio validation lane while unknown `src/pages/**` files remain fail-closed.
 - [PR #454](https://github.com/yqh-core/dev-tools/pull/454), merge commit `a9e82580194b0aefcaddf3b68b1849a4940dec0c`: treats `noscript` content as raw text for the scripting-enabled `text/html` parser used by generated-HTML validators; adds regression tests for scripts, links, robots metadata and JSON-LD, and records the exact validation-only helper as non-deployable.
-- [PR #455](https://github.com/yqh-core/dev-tools/pull/455), merge commit `4a0477f0fefd6c9892b94950881c5fd1f3ce2be6`: synchronizes the README and long-running backlog with the #453/#454 integration evidence and records B3 as a completed source-count audit.
 
 Exact-head checks:
 - PR #453: CI #48240849962 SUCCESS; Verify #48240850014 SUCCESS.
@@ -19,7 +34,6 @@ Exact-head checks:
 Post-merge Main validation:
 - PR #453: CI #48242874486 workflow SUCCESS; Verify #48242874339 workflow SUCCESS with aggregate build SUCCESS.
 - PR #454: CI #48244688862 workflow SUCCESS; Verify #48244689400 workflow SUCCESS with aggregate build SUCCESS.
-- PR #455: CI #48245061729 workflow SUCCESS; Verify #48245061406 workflow SUCCESS with aggregate build SUCCESS.
 - The post-merge CI / Verify path classifiers correctly skipped application validation lanes for these documentation, tests and validation-helper-only commits. This is repository integration evidence, not a production deployment or live crawl.
 
 B3 source-count hygiene audit is complete: route totals are derived from the route registries and generated Sitemap inventory, not fixed production constants. Small integer counts in unit tests are synthetic fixture expectations; the 116-guide novelty sample and comment-count measurements are historical evidence, not current page counts. See Issue #64 for the source-by-source audit.
@@ -43,10 +57,14 @@ PR #454 integrated the `noscript` raw-text correction into the shared HTML start
 
 The parser is a validation-only helper, not a site asset or page generator; the production deployability classifier records that exact helper path as non-deployable. Unknown script/build paths remain deployable by default. PR #454 exact-head CI/Verify and post-merge Main aggregate build all passed. No generated HTML, routes, page copy, canonical, robots, Sitemap, locale, analytics/consent or production environment was changed.
 
-
 ## Post-freeze page-quality preparation — 2026-12-09
 
-Prepared source-backed briefs for the existing Percentage Calculator, ETA Calculator and Text Statistics routes. The brief records product facts, current keyword-map ownership, title locks, limitations, existing guide/cluster relationships, release-held dependencies and post-clearance acceptance questions. It is preparation only: no S1′ page title, H1, description, body, FAQ, example, URL, canonical, robots, Sitemap or application code was changed. No new URL or keyword-map entry was added. See [the three-page post-freeze brief](briefs/2026-12-09-percentage-eta-text-statistics-post-freeze-review.md).
+Prepared source-backed briefs for the existing Percentage Calculator, ETA Calculator and Text Statistics routes:
+- [Three-page post-freeze review](briefs/2026-12-09-percentage-eta-text-statistics-post-freeze-review.md).
+
+The document records the verified calculation/analysis features, current keyword-map primary and candidate terms, locked titles, existing guide/task-cluster relationships, product limitations and post-clearance QA questions. It is explicitly PREPARED / NOT AUTHORIZED FOR PAGE-COPY EXECUTION. Candidate phrases are mapped terms, not measured demand. No new URL, keyword-map entry, task cluster, page-copy edit, title/metadata change, application code, Sitemap, canonical, robots, analytics/consent, production change or spend is included.
+
+The current Main distinctions are preserved: PR #452's proposed Text Statistics native input label and ETA 320px pause-input layout correction are still unmerged/release-held and are not described as shipped.
 
 ## Start here
 1. Site profile and source-of-truth map: PROFILE.md

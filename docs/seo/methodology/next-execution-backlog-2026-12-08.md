@@ -6,6 +6,36 @@ Status: active evidence-led execution ledger; runtime changes and production act
 
 This backlog reuses the existing repository issues. It is not intended to replace Issues #57, #58, #59 or #64.
 
+## Execution checkpoint — 2026-12-09 (exact-head and branch-integrity refresh)
+
+Current Main: `4a0477f0fefd6c9892b94950881c5fd1f3ce2be6`. Main push CI #48245061729 and Verify #48245061406 both completed SUCCESS. This latest Main commit is a documentation/source-count-hygiene follow-up after integrated PRs #453 and #454.
+
+### Existing quality batches, refreshed against current Main
+
+| PR | Exact head checked | CI | Verify | Compare with current Main | Current action |
+|---|---|---|---|---|---|
+| #448 Math Evaluator browser acceptance | `c387eee2b7ce293052b0cbad8bda5a1900ccbc70` | #48229053598 SUCCESS | #48229053610 SUCCESS | 2 ahead / 4 behind; diverged | Keep release-held; rebase before any further integration review |
+| #451 Guide Sitemap state semantics | `2551ebd7bec462c8124cbc0309096057c59d9468` | #48236475139 SUCCESS | #48236475099 SUCCESS | 2 ahead / 3 behind; diverged | Keep release-held; it changes `scripts/build-seo.mjs`, so do not merge/publish without the separate production-publication decision |
+| #452 Existing-page mobile/accessibility acceptance | `232c76bb6a629384de230cf6aa9299c0b8dd1fbe` | #48240347329 SUCCESS | #48240347380 SUCCESS | 12 ahead / 3 behind; diverged | Keep release-held; includes rendered Vue markup and locale label changes; rebase before any further integration review |
+
+All three PRs are open and GitHub currently reports them non-mergeable. The listed green runs apply only to those exact commits; a rebase or changed head requires new exact-head CI and Verify. Do not merge by bypassing branch-integrity or release gates.
+
+### Work already represented in this queue
+
+- #448 covers Math Evaluator accessible naming and success/error/recovery/function/fractional/reset/320px browser acceptance.
+- #452 covers the remaining Numeronym Generator, Text Statistics, ETA Calculator and Percentage Calculator 320px/390px, keyboard and overflow acceptance, including the reproduced ETA pause-field visibility defect.
+- #451 separates generated guide routes, Sitemap inclusion/exclusion and search-engine indexation status in the private build artifact; the last state must remain explicitly `not_measured` unless a search-engine source is actually queried.
+- Four missing P0 canonical-tool browser tests were already integrated via PR #444; reciprocal static HTML tool↔guide discovery coverage was integrated via #453; the `noscript` parser regression was integrated via #454.
+
+### Next controlled sequence
+
+1. Keep S1′ editorial changes frozen; do not use these technical PRs as implicit clearance to rewrite page copy.
+2. Reconcile each open PR against current Main without force-push or stale stacked merges. Prefer one controlled branch-integrity pass, preserving each PR's separate acceptance scope.
+3. For any rebased head, rerun CI and independent Verify on that exact head and inspect the actual browser evidence for #448/#452. For #451, inspect generated private build JSON and confirm there is no provider-indexation claim.
+4. Keep production-output and rendered-markup changes release-held until the separate Production publication action is explicitly authorized. No DNS/Cloudflare environment, deployment, AdSense, analytics/consent or spend action is implied by this queue.
+5. Continue with safe source/test/documentation SEO work that does not alter protected editorial content or public production behavior; avoid repeated low-volume analytics exports and sitewide audits.
+
+
 ## Execution update — 2026-12-09 (build-first technical continuity)
 
 ### Integrated on the current mainline
@@ -385,12 +415,14 @@ Reference: [WHATWG HTML Standard — parsing in the body with scripting enabled]
 
 This is parser/validator/test and engineering-documentation work only. It does not modify generated page markup, title/H1/description, page copy, URL registry, canonical, robots, Sitemap, locale, analytics/consent, Cloudflare/DNS/production settings or any paid service. S1′ editorial freeze remains unchanged. The existing CI and Verify workflows remain the required exact-head gates; no new workflow lane is added.
 
-## Execution update — 2026-12-09 (three-page post-freeze preparation)
+## Execution update — 2026-12-09 (Percentage / ETA / Text Statistics post-freeze briefs)
 
-Prepared `docs/seo/briefs/2026-12-09-percentage-eta-text-statistics-post-freeze-review.md` for the existing Percentage Calculator, ETA Calculator and Text Statistics canonical routes.
+Prepared `docs/seo/briefs/2026-12-09-percentage-eta-text-statistics-post-freeze-review.md` against the current source-of-truth set for three existing canonical routes:
 
-The briefs are grounded in current Main UI/service/tests, the EN guide entries, the existing keyword map and task clusters. They document the seven percentage tasks and batch/sequential workflow; manual throughput-based ETA with calendar/weekday/deadline constraints; and Text Statistics Unicode, segmentation, byte/limit, term-frequency and time-estimate behavior. They retain the existing title locks and primary keyword ownership, and explicitly reject travel ETA, live telemetry, currency/tax-rule, search-volume/SEO-score and perfect CJK-fallback claims.
+- Percentage Calculator: seven compute modes, batch rows, CSV/TSV, browser-local history and the sequential adjustment workflow; denominator/reverse-rate/percentage-point constraints are recorded.
+- ETA Calculator: known-rate or manually observed throughput, remaining-work estimate, buffer, planned pauses, continuous or weekday windows, device-timezone behavior and deadline pace; live telemetry, travel routing and holiday calendars are explicitly out of scope.
+- Text Statistics: Unicode/encoding metrics, locale segmentation, custom character budget, top-term denominator, English-only stop-word filter and estimated reading/speaking times; search-volume/SEO-score claims and perfect legacy-browser CJK segmentation are explicitly excluded.
 
-This is **PREPARED / NOT AUTHORIZED FOR PAGE-COPY EXECUTION**. The existing S1′ freeze remains in force. No runtime code, page title/H1/description/body/FAQ/example, keyword-map entry, task cluster, route, canonical, robots or Sitemap changed. No new URL was proposed. Any later content change requires an authoritative clearance record, fresh intent/SERP review and exact-head CI/Verify; Production publication remains a separate decision.
+The existing keyword-map ownership and title locks are retained. No keyword, URL or task-cluster change is proposed. No fresh SERP claim is made; a dated SERP/task-format review is required after S1′ clearance before any query ownership, title or page-format change.
 
-The existing PR #452 Text Statistics label and ETA 320px layout changes remain unmerged/release-held and are not treated as Mainline features in the brief.
+Status: **PREPARED / NOT AUTHORIZED FOR PAGE-COPY EXECUTION**. No protected content, metadata, route, canonical, robots, Sitemap, app code or production setting changed. No new URL, spend, AdSense action or analytics/consent action occurred. The held PR #452 label/layout corrections are not treated as Mainline features.

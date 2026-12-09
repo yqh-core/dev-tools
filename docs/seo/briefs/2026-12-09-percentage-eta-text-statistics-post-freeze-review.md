@@ -194,7 +194,7 @@ Only after a repository-authoritative S1′ clearance record exists:
 
 ## 8. Source-of-truth references
 
-Repository Main baseline: `4a0477f0fefd6c9892b94950881c5fd1f3ce2be6`.
+Product/source inspection baseline: `4a0477f0fefd6c9892b94950881c5fd1f3ce2be6`. The subsequent Main commit `45cb8a71c3fe82e5eb227da2599c8d29441efcec` changed only README/backlog documentation; the application, EN guide, keyword map and task-cluster sources inspected for these briefs were unchanged.
 
 - Skill: `docs/seo/skill/SKILL.md` (S0–S10, evidence ledger, page-type/SERP fit, exact-source generated-HTML safeguards).
 - Constraints: `docs/seo/CONSTRAINTS.md` (S1′ freeze, no-new-URL, canonical/locale/release boundaries).
