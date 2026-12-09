@@ -2,20 +2,44 @@
 
 This directory is the version-controlled SEO knowledge base for the DigDevBox main-site repository. It combines the six-video research set, integrated methodology, DigDevBox-specific commercial SEO method, reusable SEO Growth Engineering Skill, project evidence and an evidence-led operating review.
 
-## Latest build-first execution — 2026-12-09
+## Latest integrated technical SEO controls — 2026-12-09
+
+Current Main: `a9e82580194b0aefcaddf3b68b1849a4940dec0c`.
+
+Two source-integrity batches have been integrated after exact-head validation:
+
+- [PR #453](https://github.com/yqh-core/dev-tools/pull/453), merge commit `bbfc01a6da0ed262b7b7e9888f765fbb43ab9b0f`: adds no-script static-HTML reciprocal tool↔guide discovery checks for Numeronym Generator, Percentage Calculator, ETA Calculator and Text Statistics; the exact Main-only E2E path is exempted from the independent API Studio validation lane while unknown `src/pages/**` files remain fail-closed.
+- [PR #454](https://github.com/yqh-core/dev-tools/pull/454), merge commit `a9e82580194b0aefcaddf3b68b1849a4940dec0c`: treats `noscript` content as raw text for the scripting-enabled `text/html` parser used by generated-HTML validators; adds regression tests for scripts, links, robots metadata and JSON-LD, and records the exact validation-only helper as non-deployable.
+
+Exact-head checks:
+- PR #453: CI #48240849962 SUCCESS; Verify #48240850014 SUCCESS.
+- PR #454: CI #48243246628 SUCCESS; Verify #48243246459 SUCCESS, including Main build, targeted Chromium E2E and responsive/diagnostic artifact checks.
+
+Post-merge Main validation:
+- PR #453: CI #48242874486 workflow SUCCESS; Verify #48242874339 workflow SUCCESS with aggregate build SUCCESS.
+- PR #454: CI #48244688862 workflow SUCCESS; Verify #48244689400 workflow SUCCESS with aggregate build SUCCESS.
+- The post-merge CI / Verify path classifiers correctly skipped application validation lanes for these documentation, tests and validation-helper-only commits. This is repository integration evidence, not a production deployment or live crawl.
+
+B3 source-count hygiene audit is complete: route totals are derived from the route registries and generated Sitemap inventory, not fixed production constants. Small integer counts in unit tests are synthetic fixture expectations; the 116-guide novelty sample and comment-count measurements are historical evidence, not current page counts. See Issue #64 for the source-by-source audit.
+
+PR #452 remains open and release-held because it changes rendered page markup and its branch is based on superseded Main. Do not merge it without its separate release decision and a fresh exact-head cycle.
+
+No Production deployment/publication, DNS/Cloudflare environment change, analytics/consent change, AdSense action, paid service or spend occurred. S1′ editorial copy remains frozen.
+
+## Build-first route/Sitemap inventory baseline — 2026-12-09
 
 PR [#434](https://github.com/yqh-core/dev-tools/pull/434) merged to `main` at `a9d062b92bf265cbb23c1991585c8e089bd15b15`. The source-derived private route/Sitemap inventory guard is now part of the production build. Verified output: 249 prerendered pages (7 static + 121 tools + 121 guides), 1 separately generated `noindex,follow` app shell, and 206 Sitemap URLs (7 static + 121 tools + 78 qualifying guides; 43 generated guides remain outside the Sitemap). All 206 Sitemap URLs mapped to generated, self-canonical, indexable HTML; the internal-link graph reported zero orphaned Sitemap routes. These are generated-output and discovery checks, not Google indexation counts. Exact-head CI and Verify passed; Verify's targeted browser suite passed 216 tests. Post-merge Main CI and Verify both completed successfully using the repository's tree-identical validation reuse. No deployment, editorial freeze change, analytics/consent change, AdSense review or paid service was performed. Full evidence and limitations are recorded in [the 2026-12-09 acceptance record](methodology/acceptance-2026-12-09-route-inventory.md) and Issue #64.
 
 
-## Representative tool↔guide discovery coverage — 2026-12-09
+## Representative tool↔guide discovery coverage — integrated 2026-12-09
 
-The Main static-HTML browser regression already covers homepage discovery and the JSON Workspace tool/workflow/guide path. A new test-only branch extends the same no-script initial-HTML check to reciprocal tool↔guide anchors for four existing canonical pages: Numeronym Generator, Percentage Calculator, ETA Calculator and Text Statistics. It checks actual anchors in server-returned HTML, not links added after hydration. The spec is already included in the existing Verify Chromium lane. The workflow classifier treats this one E2E path as Main-only so the separate API Studio build/E2E lane can be skipped; unknown `src/pages/**` paths remain fail-closed. Exact-head CI/Verify are required before integration; no page output, copy, route, metadata or production setting is changed.
+The Main static-HTML browser regression now covers homepage discovery, the JSON Workspace tool/workflow/guide path, and reciprocal tool↔guide anchors for four existing canonical pages: Numeronym Generator, Percentage Calculator, ETA Calculator and Text Statistics. PR #453 integrated the cases into the existing Verify Chromium lane. Assertions inspect actual anchors in the server-returned initial HTML, not links added after hydration. The workflow classifier treats only the exact `src/pages/static-html-discovery.e2e.spec.ts` path as Main-only for the independent API Studio lane; unknown `src/pages/**` paths remain fail-closed. No page output, copy, route, metadata or production setting changed.
 
-## Generated HTML parser edge-case hardening — 2026-12-09
+## Generated HTML parser edge-case hardening — integrated 2026-12-09
 
-The shared HTML start-tag scanner now models the normal scripting-enabled `text/html` parse mode for `noscript`: its contents are raw text rather than live metadata, links or JSON-LD. This closes a false-positive path in canonical / robots / tool-marker / structured-data validation. Regression coverage spans script extraction, href extraction, noindex detection, the structured-data output gate and the production deployability classifier. The scanner's explicit mode assumption and the HTML Standard reference are documented beside the parser implementation.
+PR #454 integrated the `noscript` raw-text correction into the shared HTML start-tag scanner used by generated-HTML validation. Under the documented scripting-enabled `text/html` parsing mode, markup-looking content inside `noscript` is not treated as active metadata, links or JSON-LD. Regression coverage spans script extraction, href extraction, noindex detection and the structured-data output gate. The parser links to the HTML Standard and explicitly documents that it does not emulate the disabled-scripting parse mode.
 
-The parser is a validation-only helper, not a site asset or page generator; the production deployability classifier now records that exact helper path as non-deployable. Unknown script/build paths remain deployable by default. No generated HTML, routes, page copy, canonical, robots, Sitemap, locale, analytics/consent or production environment is changed.
+The parser is a validation-only helper, not a site asset or page generator; the production deployability classifier records that exact helper path as non-deployable. Unknown script/build paths remain deployable by default. PR #454 exact-head CI/Verify and post-merge Main aggregate build all passed. No generated HTML, routes, page copy, canonical, robots, Sitemap, locale, analytics/consent or production environment was changed.
 
 ## Start here
 1. Site profile and source-of-truth map: PROFILE.md
