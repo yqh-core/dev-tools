@@ -29,6 +29,7 @@ import { createServer } from 'vite';
 import { parse } from 'yaml';
 import { parseRegistry } from './lib/locale-registry.mjs';
 import { createSocialCardPng } from './social-cards.mjs';
+import { createSeoBuildInventory } from './seo-build-inventory.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DRY_RUN = process.argv.includes('--dry-run');
@@ -814,6 +815,25 @@ try {
     }
     seen.add(loc);
   }
+  const seoBuildInventory = createSeoBuildInventory({
+    generatedAt: new Date().toISOString(),
+    siteOrigin: SITE_ORIGIN,
+    staticRoutes: STATIC_ROUTES.map(({ path }) => path),
+    toolRoutes: TOOL_SEO_PAGES.map(({ path }) => path),
+    guideRoutes: GUIDE_ARTICLE_PAGES.map(({ path }) => path),
+    sitemapGuideRoutes: novelPass.map(({ path }) => path),
+    appRoutes: APP_ROUTES.map(({ path }) => path),
+    sitemapUrls: sitemapEntries.map(({ loc }) => loc),
+  });
+  const { routeHtml, guides, sitemap } = seoBuildInventory;
+  console.log(
+    '[seo-build-inventory] HTML routes: '
+    + routeHtml.prerendered.totalPages + ' prerendered + ' + routeHtml.appShell.pages
+    + ' noindex app shells = ' + routeHtml.totalRegisteredRouteHtml
+    + '; sitemap: ' + sitemap.totalUrls
+    + ' URLs (' + sitemap.staticPages + ' static + ' + sitemap.toolPages + ' tools + '
+    + sitemap.guidePages + ' guides); guide sitemap exclusions: ' + guides.excludedFromSitemap,
+  );
   if (TOOL_SEO_PAGES.length === 0) {
     throw new Error('[build-seo] 未取到任何工具页，src/seo/tool-page.ts 的解析可能已失效');
   }
@@ -1164,6 +1184,12 @@ try {
       await writeFile(file, out, 'utf8');
     }
     console.log(`[app-shell] ${route.path.padEnd(42)} 空壳已产出（正文由客户端渲染）robots=${route.robots}; sitemap=excluded`);
+  }
+
+  if (!DRY_RUN) {
+    const inventoryFile = join(root, '.build/seo-build-inventory.json');
+    await mkdir(dirname(inventoryFile), { recursive: true });
+    await writeFile(inventoryFile, JSON.stringify(seoBuildInventory, null, 2) + '\n', 'utf8');
   }
 
   console.log(
