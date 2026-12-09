@@ -1,9 +1,59 @@
 import { describe, expect, it } from 'vitest';
 import {
   extractHtmlHrefAttributes,
+  extractHtmlScriptBlocks,
   extractHtmlStartTags,
+  hasHtmlNoindexDirective,
   readHtmlAttribute,
 } from './html-href-attributes.mjs';
+
+describe('extractHtmlScriptBlocks', () => {
+  it('returns only real script elements with their exact content and closing state', () => {
+    const html = '<!-- <script type="application/ld+json">{fake}</script> -->'
+      + '<template><script type="application/ld+json">{inert}</script></template>'
+      + '<script type="application/ld+json">{"@type":"WebSite"}</script>'
+      + '<script type="text/plain">sample</script>';
+    expect(extractHtmlScriptBlocks(html)).toEqual([
+      expect.objectContaining({
+        tag: '<script type="application/ld+json">',
+        content: '{"@type":"WebSite"}',
+        closed: true,
+      }),
+      expect.objectContaining({
+        tag: '<script type="text/plain">',
+        content: 'sample',
+        closed: true,
+      }),
+    ]);
+  });
+
+  it('marks an actual script without a closing tag as unterminated', () => {
+    expect(extractHtmlScriptBlocks('<script type="application/ld+json">{"@type":"WebSite"}'))
+      .toEqual([
+        expect.objectContaining({
+          content: '{"@type":"WebSite"}',
+          closed: false,
+        }),
+      ]);
+  });
+});
+
+describe('hasHtmlNoindexDirective', () => {
+  it('detects real robots directives but ignores comments and data-name lookalikes', () => {
+    const commented = '<!-- <meta name="robots" content="noindex"> -->'
+      + '<meta data-name="robots" name="description" content="noindex mention">';
+    expect(hasHtmlNoindexDirective(commented)).toBe(false);
+    expect(hasHtmlNoindexDirective(commented + '<meta name="googlebot" content="none">')).toBe(true);
+    expect(hasHtmlNoindexDirective('<meta name="robots" content="index,follow">')).toBe(false);
+  });
+
+  it('supports an explicit subset of crawler meta names', () => {
+    const html = '<meta name="googlebot" content="noindex">'
+      + '<meta name="robots" content="noindex">';
+    expect(hasHtmlNoindexDirective(html, ['robots'])).toBe(true);
+    expect(hasHtmlNoindexDirective(html, [])).toBe(false);
+  });
+});
 
 describe('readHtmlAttribute', () => {
   it('matches the exact attribute name without data- or namespace-prefixed false positives', () => {
