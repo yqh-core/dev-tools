@@ -257,3 +257,21 @@ PR #446, **fix(ci): skip SEO docs and source-only tests in production deploy gat
 - PR #443's legacy HTML metadata transform remains OPEN. Its prior exact-head CI/Verify passed, but it is based on the earlier Main SHA `212a383`; it must be rebased onto current Main and revalidated before any integration decision. It changes the legacy build output and remains separately gated by production-release authorization.
 - The S1′ editorial freeze remains in force. Numeronym and other page-quality briefs are preparation only, not clearance to edit protected copy.
 - Continue with safe shared technical quality, test coverage and documentation. Keep source/build changes that alter production output in a release-held PR until the separate production action is authorized.
+
+
+
+## Execution update — 2026-12-09 (production crawl scope aligned to DigDevBox)
+
+### Confirmed issue and correction
+
+The scheduled/manual SEO crawl previously defaulted to all nine portfolio properties, while the current owner instruction and this Issue #64 workstream cover only `yqh-core/dev-tools` / `www.digdevbox.com`.
+
+This batch changes the operating default:
+- Scheduled crawls select **Main DigDevBox only**.
+- Manual dispatch defaults to **Main DigDevBox only**.
+- A manual `site_scope=all` choice explicitly opts into the existing nine-site, read-only portfolio crawl.
+- Unsupported scope values fail closed rather than widening or silently returning no sites.
+- Changes to the crawl workflow orchestration trigger a Main-only read-only verification; changes to the shared crawler quality-gate implementation retain the full nine-site verification because the same gate applies to every selected property.
+- Main application deployable changes still wait for the exact Main Cloudflare deployment and then crawl Main only.
+
+This is an automation-scope correction in `yqh-core/dev-tools` only. It does not modify sibling-site content, code, DNS, Cloudflare configuration, deployment behavior, analytics consent, S1′ page copy, URLs or Sitemap entries. No scheduled/manual crawl is being launched by this PR.
