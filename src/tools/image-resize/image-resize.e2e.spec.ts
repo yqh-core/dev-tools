@@ -46,8 +46,10 @@ test.describe('P1 browser acceptance - Image Resize', () => {
     await page.locator('input[type="file"]').setInputFiles(await makeImageFixture(page));
     await expect(page.getByTestId('source-info')).toContainText('40×20');
 
-    const width = page.getByTestId('target-width').locator('input');
-    const height = page.getByTestId('target-height').locator('input');
+    const width = page.getByTestId('target-width').locator('input:visible');
+    const height = page.getByTestId('target-height').locator('input:visible');
+    await expect(width).toBeVisible();
+    await expect(height).toBeVisible();
     await width.fill('80');
     await width.press('Tab');
     await expect(width).toHaveValue('80');
@@ -75,8 +77,10 @@ test.describe('P1 browser acceptance - Image Resize', () => {
     await expect(page.getByTestId('source-info')).toContainText('40×20');
 
     await page.getByTestId('lock-aspect').click();
-    const width = page.getByTestId('target-width').locator('input');
-    const height = page.getByTestId('target-height').locator('input');
+    const width = page.getByTestId('target-width').locator('input:visible');
+    const height = page.getByTestId('target-height').locator('input:visible');
+    await expect(width).toBeVisible();
+    await expect(height).toBeVisible();
     await width.fill('64');
     await width.press('Tab');
     await height.fill('24');
