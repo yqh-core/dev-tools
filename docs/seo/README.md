@@ -1,6 +1,21 @@
 # DigDevBox SEO knowledge base
 
-## Latest Main checkpoint — 2026-12-09 (PR #461 integrated; P1 converter coverage next)
+## Current execution checkpoint — 2026-12-09 (URL query workflow correctness)
+
+Working base: `main` at `0c22afcbf91be3d37e2b482c88406010932b79cb`. The preceding P1 Base64 String Converter / URL Encoder browser-acceptance batch was merged as PR #462 at this Main SHA after exact-head CI and Verify success.
+
+### Current controlled batch
+
+- Existing routes only: `/url-parser/` and `/json-to-get-params/`. Both are already represented in the current keyword map; no new keyword, title, page, guide or URL is proposed.
+- Source inspection found that URL Parser used `Object.fromEntries(URLSearchParams.entries())`, which collapses repeated query keys and drops earlier values. The batch changes the rendered parameter list to preserve each ordered key/value entry and its occurrence.
+- Add browser acceptance for URL component extraction, duplicate query parameters, invalid-input recovery and mobile viewport fit; add JSON ↔ GET parameter tests for nested objects/arrays, URL decoding, malformed escapes and recovery.
+- Extend the existing Main Chromium Verify suite and exact workflow-ownership guard. No additional validation lane is introduced.
+
+### Publication boundary
+
+The URL Parser correction changes existing runtime output. Exact-head CI/Verify and branch Preview, if available, are validation evidence only. This PR remains Draft / release-held and must not be merged to Main or published to Production without the separate production-publication authorization. No S1′ protected copy, metadata, route, canonical, robots, Sitemap, locale strategy, consent, DNS/Cloudflare settings, AdSense, paid service or spend is changed.
+
+## Previous Main checkpoint — 2026-12-09 (PR #461 integrated; P1 converter coverage next)
 
 Current Main: `2f379118d3a89b615c1fbb44a6cd0309079d4870`.
 

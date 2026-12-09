@@ -1,5 +1,24 @@
 # DigDevBox SEO next-execution backlog
-## Latest Main checkpoint — 2026-12-09 (PR #461 integrated; Base64 / URL Encoder next)
+## Current execution checkpoint — 2026-12-09 (URL query workflow correctness)
+
+Working base: `main` at `0c22afcbf91be3d37e2b482c88406010932b79cb`; PR #462's Base64 / URL Encoder browser acceptance is integrated.
+
+### Source finding and narrow correction
+
+The current URL Parser builds its query-parameter display through `Object.fromEntries(urlParsed.searchParams.entries())`. Since an object has one value per key, repeated URL parameters such as `tag=alpha&tag=beta` lose the earlier occurrence. The proposed correction iterates the ordered `URLSearchParams.entries()` pairs directly and gives each occurrence a unique rendering key. This does not change URL parsing semantics or metadata; it makes the UI show the values the platform parser already provides.
+
+### Acceptance scope
+
+- URL Parser: parse protocol, user information, hostname, port, path and query; preserve repeated query keys; clear stale outputs for invalid input and recover when a valid URL is entered; check mobile viewport width.
+- JSON to GET Params: encode nested objects/arrays, decode bracket-path query parameters, accept a full URL/query prefix, and show malformed-escape feedback with recovery.
+- Add both browser specs to the existing Main Chromium Verify step and ownership test. Do not add another workflow lane.
+- Keep titles, descriptions, H1, body copy, guides, keyword map, routes, canonical, robots, Sitemap and locale strategy unchanged.
+
+Status at preparation: implementation and exact-head CI/Verify are pending. Because the URL Parser output changes, keep this PR Draft / release-held even after checks pass. No merge/Production publication, production DNS/Cloudflare action, consent/analytics change, AdSense review, paid research or spend is included.
+
+---
+
+## Previous Main checkpoint — 2026-12-09 (PR #461 integrated; Base64 / URL Encoder next)
 
 Current Main: `2f379118d3a89b615c1fbb44a6cd0309079d4870`.
 
