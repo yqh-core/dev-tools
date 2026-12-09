@@ -1,6 +1,34 @@
 # DigDevBox SEO next-execution backlog
 
-## Latest Main checkpoint — 2026-12-09 (PR #464 integrated; HMAC browser acceptance next)
+## Latest Main checkpoint — 2026-12-09 (PR #465 integrated; Color Contrast acceptance next)
+
+Current Main: `f9967a57ccd7183c012b0e030373c78d59f9c9f2`.
+
+### Integrated — HMAC Generator browser acceptance
+
+PR [#465](https://github.com/yqh-core/dev-tools/pull/465) was squash-merged as `f9967a57ccd7183c012b0e030373c78d59f9c9f2`.
+- Exact-head CI #48261079669: SUCCESS.
+- Exact-head Verify #48261079765: SUCCESS; Main Chromium validation and aggregate gate completed; API Studio validation was correctly skipped by the Main-only ownership guard.
+- Scope: HMAC-SHA256/SHA1 reference vectors, Base64url encoding, secret-change recomputation/copy affordance, 320px layout, existing Verify selection, ownership guard and SEO evidence. No product runtime component or page copy changed.
+
+Post-merge Main CI #48268585776 and Verify #48268585911 were IN_PROGRESS at this checkpoint. Recheck their exact commit results before reporting Mainline closeout.
+
+### Next batch — Color Contrast Checker
+
+- Canonical route: `/color-contrast-checker/`; existing keyword-map state P1 / high competition / landed is sequencing metadata only.
+- Source facts: #rgb/#rrggbb/rgb()/rgba() input; alpha is ignored by current implementation; four AA/AAA verdicts compare the unrounded raw ratio; display is rounded to two decimals.
+- Existing unit tests cover the important 4.48:1 / 4.54:1 boundary.
+- Six browser cases are prepared: default result/verdict matrix; #777777 and #767676 boundary pairs; invalid-input recovery; foreground/background swap symmetry; summary clipboard; 320px no-overflow.
+- Clean Mainline branch: `test/seo-color-contrast-checker-browser-acceptance-2026-12-09-mainline`, derived from current Main `f9967a57ccd7183c012b0e030373c78d59f9c9f2`. It reuses the existing Main Chromium Verify lane and ownership guard only. No PR/Actions run is claimed yet; open the PR after the post-merge Main CI/Verify close and run fresh exact-head CI/Verify.
+
+### Held and protected work
+
+- PR #463 remains Draft / release-held because its URL Parser fix changes runtime output.
+- PR #451 changes private SEO build output and remains release-held.
+- PR #452 contains rendered UI/locale changes and remains release-held.
+- S1′ protected page/guide copy stays frozen. No new URL, metadata rewrite, canonical/robots/Sitemap/locale policy change, analytics/consent weakening, DNS/Cloudflare setting, Production publication, AdSense action or spend is included.
+
+## Historical checkpoint — 2026-12-09 (PR #464 integrated; before PR #465)
 
 Current Main: `675450ca6d7d87ed9470cd180897c3e5052ed739`.
 
@@ -16,7 +44,17 @@ PR #464 was merged at `675450ca6d7d87ed9470cd180897c3e5052ed739` after exact-hea
 
 The source keyword map classifies `/hmac-generator/` as P1 / landed. This is project priority metadata only, not search-volume, ranking, indexation or traffic evidence.
 
-Current source implements MD5, RIPEMD160, SHA1, SHA3, SHA224, SHA256, SHA384 and SHA512, with Binary, Hexadecimal, Base64 and Base64url output encodings. Add test-only browser acceptance for SHA256/SHA1 reference vectors, algorithm and encoding switching, recalculation when the secret changes, copy affordance and 320px fit. Reuse the existing Main Chromium Verify lane and ownership guard. The app's custom select uses keyboard interaction; tests select algorithm/encoding through the component's Enter/ArrowDown/Enter behavior rather than targeting hidden dropdown options. Do not create a new workflow lane or change product code.
+Current source implements MD5, RIPEMD160, SHA1, SHA3, SHA224, SHA256, SHA384 and SHA512, with Binary, Hexadecimal, Base64 and Base64url output encodings. Add test-only browser acceptance for SHA256/SHA1 reference vectors, algorithm and encoding switching, recalculation when the secret changes, copy affordance and 320px fit. Reuse the existing Main Chromium Verify lane and ownership guard. Do not create a new workflow lane or change product code.
+
+PR #465 is open at exact head `d7696afb4a77e053c3fdd5b00c89dd2e7b1d2429`. Its first Verify run showed two hidden-dropdown click timeouts; the tests now use the custom select's source-backed keyboard interaction. Fresh CI #48258870442 is SUCCESS; fresh Verify #48258870563 is still in the Main Chromium suite. Do not reuse earlier check results for the current head.
+
+Current HMAC PR #465 head: `479d6dbff01ca3ed2b983d1edb98ed72c16f8289`. Earlier Verify attempts exposed two categories of selector-test defects: first hidden dropdown clicks, then page-global select indexes resolving to the wrong control. The current test helper scopes each control through its rendered label row, confirms its own dropdown is visible, checks the highlighted option after keyboard navigation and verifies the selected label before the digest. Fresh exact-head CI/Verify are running; no result is claimed yet.
+
+### Prepared follow-on — Color Contrast Checker
+
+The next existing-tool candidate is `/color-contrast-checker/`, mapped P1 / high competition / landed. Source and unit tests confirm raw-ratio WCAG decisions, including the 4.48 / 4.54 boundary, plus an existing four-row AA/AAA result matrix. A separate branch is prepared with six real-browser cases for the default calculation, threshold matrix, invalid-input recovery, swap symmetry, copy summary and 320px fit.
+
+Branch `test/seo-color-contrast-checker-browser-acceptance-2026-12-09` currently points at `bbc5cf83263b5cd837a3dc74218281dcc4405384`. It includes the latest HMAC keyboard-selector correction and the Color Contrast tests/docs, but has no PR and no Actions runs. It must be reconciled with the final merged Main after #465 is integrated before PR creation. No runtime product changes are in this branch.
 
 ### Release and publication boundary
 
