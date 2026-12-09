@@ -14,11 +14,13 @@ PR [#473](https://github.com/yqh-core/dev-tools/pull/473) was squash-merged as `
 ### Active — Case Converter + User Agent Parser
 
 Branch: `test/seo-p1-case-converter-user-agent-parser-acceptance-2026-12-09`, based on Main `5f025be1aa865ab97cc515f78cf6806b8c16210c`.
-- `/case-converter/`: verify eight common case output formats, reactive recomputation and 320px fit with a responsive screenshot.
-- `/user-agent-parser/`: verify browser/engine/OS/device parsing from representative iPhone Safari and Windows Chrome strings, reactive updates, empty-input fallbacks and 320px fit with a screenshot.
-- Reuse the Main Chromium Verify lane and existing Main/API Studio ownership guard. One combined responsive screenshot artifact; upload-artifact inventory moves from 26 to 27. No new workflow/job/lane.
-- Both routes already exist. P1 is qualitative project sequencing only; no keyword map or editorial text is changed.
-
+- `/case-converter/`: eight common case outputs, reactive recomputation and 320px responsive screenshot.
+- `/user-agent-parser/`: representative iPhone Mobile Safari and Windows Chrome parsing, browser/engine/OS/device values, reactive updates, empty-input fallbacks and 320px responsive screenshot.
+- Exact-head CI #48311442673: SUCCESS. Initial Verify #48311442786: FAILURE in the new iPhone assertion because the test expected exact `Safari` text instead of the parser's mobile-browser label. Product build and SEO gates passed; the failure is confined to the new E2E assertion.
+- Corrective test-only update changes the expected browser label to `Mobile Safari`. It preserves strict parsing, empty-state and responsive assertions. Fresh exact-head CI and Verify are required; this branch must not merge while either is incomplete or red.
+- Reuse the existing Main Chromium Verify lane and Main/API Studio ownership guard. One combined responsive screenshot artifact; upload-artifact inventory moves from 26 to 27. No new workflow/job/lane.
+- Both routes already exist. P1 is qualitative project sequencing only; no search-volume, ranking or traffic claim, no keyword-map or editorial change.
+ 
 ### Protected boundaries
 
 S1′ editorial freeze remains active. No new URL/guide, protected copy/title/H1/meta or keyword-map changes, canonical/robots/Sitemap/locale changes, analytics/consent changes, DNS/Cloudflare/Pages/Worker or Production environment changes, AdSense action, paid SEO tools or spend. No Production publication/deployment. Technical browser acceptance does not establish indexation, rankings, traffic or revenue.
