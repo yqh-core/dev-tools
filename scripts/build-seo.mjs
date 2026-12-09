@@ -834,12 +834,6 @@ try {
     + ' URLs (' + sitemap.staticPages + ' static + ' + sitemap.toolPages + ' tools + '
     + sitemap.guidePages + ' guides); guide sitemap exclusions: ' + guides.excludedFromSitemap,
   );
-  if (!DRY_RUN) {
-    const inventoryFile = join(root, '.build/seo-build-inventory.json');
-    await mkdir(dirname(inventoryFile), { recursive: true });
-    await writeFile(inventoryFile, JSON.stringify(seoBuildInventory, null, 2) + '\n', 'utf8');
-  }
-
   if (TOOL_SEO_PAGES.length === 0) {
     throw new Error('[build-seo] 未取到任何工具页，src/seo/tool-page.ts 的解析可能已失效');
   }
@@ -1190,6 +1184,12 @@ try {
       await writeFile(file, out, 'utf8');
     }
     console.log(`[app-shell] ${route.path.padEnd(42)} 空壳已产出（正文由客户端渲染）robots=${route.robots}; sitemap=excluded`);
+  }
+
+  if (!DRY_RUN) {
+    const inventoryFile = join(root, '.build/seo-build-inventory.json');
+    await mkdir(dirname(inventoryFile), { recursive: true });
+    await writeFile(inventoryFile, JSON.stringify(seoBuildInventory, null, 2) + '\n', 'utf8');
   }
 
   console.log(
