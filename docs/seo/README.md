@@ -1,28 +1,24 @@
-## Latest execution checkpoint — 2026-12-09 (PR #476 integrated; PR #478 Verify assertion correction in progress)
+## Latest execution checkpoint — 2026-12-09 (PR #478 integrated; IPv4 range acceptance batch opened)
 
-Current Main: `d1bf588694b59a88704976b0568435b17e860536`.
+Current Main: `cc6f349037c3dd9a8695454efeae2df13f6a4239`.
 
-### Completed — PR #476 XML Formatter + YAML Prettify browser acceptance
+### Completed — PR #478 JSON / TOML / YAML converter browser acceptance
 
-PR [#476](https://github.com/yqh-core/dev-tools/pull/476) was squash-merged as `d1bf588694b59a88704976b0568435b17e860536`.
-- Exact-head CI #48321389193 and Verify #48321389072: SUCCESS.
-- Post-merge Main CI #48323616218 and Verify #48323616252: SUCCESS.
-- Read-only SEO Crawl Audit #48323735956, Post-deploy SEO Smoke #48323735860 and API Studio Smoke #48323735929: SUCCESS. These are validation observations, not a new Production deployment or ranking/traffic claim.
-- No product runtime or protected page content was changed.
+PR [#478](https://github.com/yqh-core/dev-tools/pull/478) was squash-merged as `cc6f349037c3dd9a8695454efeae2df13f6a4239`.
+- Corrected exact-head CI [#48327437048](https://github.com/yqh-core/dev-tools/actions/runs/48327437048): SUCCESS on `256e57b8ed3012668b9c75d573fbdff9cf043782`.
+- Corrected exact-head Verify [#48327437045](https://github.com/yqh-core/dev-tools/actions/runs/48327437045): SUCCESS; all selected Chromium E2E passed (**345 passed / 0 failed**), including the three structured-format converter routes, screenshot uploads and aggregate Verify gate.
+- The earlier 344/1 result was an assertion-only mismatch: the TOML serializer emitted `port = 8_080`; the corrected test now asserts the real rendered output. No converter runtime change was needed.
+- Post-merge Main CI [#48330495340](https://github.com/yqh-core/dev-tools/actions/runs/48330495340) and Main Verify [#48330495517](https://github.com/yqh-core/dev-tools/actions/runs/48330495517): SUCCESS on the merge commit. The docs/test/workflow-only change classifier skipped product CI/Main/API Studio lanes as expected; Verify aggregate build succeeded.
+- Cloudflare Pages `apistudio` PR preview check was still reported as `Building / IN_PROGRESS` at merge time. It is not recorded as successful and is not a Production deployment. The repository's required exact-head CI/Verify gates and GitHub mergeability condition were satisfied.
+- No product runtime, public page copy, title/H1/meta, route, keyword map or Production setting changed.
 
-### Active — PR #478 structured-format converter browser acceptance
+### Active — existing IPv4 Range to CIDR browser acceptance
 
-PR [#478](https://github.com/yqh-core/dev-tools/pull/478), branch `test/seo-p1-json-toml-yaml-converter-acceptance-2026-12-09`, head `dc831658f3c3a91bc80acd9c95abf6f11aac6678`.
-- Scope: existing routes `/json-to-toml/`, `/toml-to-json/`, and `/yaml-to-json-converter/`; update locked-title assertions, cover real conversions, validation recovery and 320px behavior, with YAML merge-key coverage.
-- Uses the existing Main Chromium Verify lane and ownership guard; one grouped responsive artifact; no new workflow/job/runner. The audited artifact upload inventory is 29.
-- Exact-head CI [#48324507607](https://github.com/yqh-core/dev-tools/actions/runs/48324507607): SUCCESS.
-- Exact-head Verify [#48324507516](https://github.com/yqh-core/dev-tools/actions/runs/48324507516): FAILURE at the E2E step; **344 passed / 1 failed**. The sole failure is an assertion mismatch in the JSON-to-TOML recovery test: actual serializer output is `port = 8_080`, while the test expected `port = 8080`. The converter successfully produced TOML and cleared feedback; this reflects the serializer's numeric underscore formatting, not an established runtime defect.
-- Corrective test-only commit now aligns the assertion to the observed output. Fresh exact-head CI and independent Verify are required; do not merge based on the previous green CI or failed Verify. Re-fetch the exact final head and mergeability before any squash merge.
-- No converter runtime, visible copy, title/H1/meta, keyword map, route, canonical, robots, Sitemap or locale change.
-
-### Next queued batch — IPv4 Range to CIDR browser acceptance
-
-The existing `/ipv4-range-expander/` route is already mapped in the repository keyword map. Once PR #478 integrates, extend the existing browser acceptance for the locked title, invalid/reversed range recovery and switch-start/end interaction; capture a 320px responsive check. Reuse the existing Main Chromium lane and ownership guard. Do not overlap changes to shared Verify/ownership files while #478 remains open.
+Branch: `test/seo-p1-ipv4-range-to-cidr-acceptance-2026-12-09`, based on the post-merge Main above.
+- Existing route: `/ipv4-range-expander/`; source-locked English title: `IP Range to CIDR Converter`. The P1 label is qualitative sequencing metadata, not volume/rank/traffic evidence.
+- Update the stale browser title expectation; retain existing valid-range checks; add invalid-address feedback/recovery, reversed-range prompt and real endpoint-swap recovery, plus 320px no-overflow screenshot coverage.
+- Reuse the existing Main Chromium Verify lane and the current Base64/IPv4 responsive screenshot artifact group. The existing artifact is expanded/renamed rather than adding an upload action, job or runner; audited `actions/upload-artifact@v7.0.0` count remains 29.
+- Exact-head CI and independent Verify are required before merge. No product runtime, visible copy, title/H1/meta, keyword map, URL, canonical, robots, Sitemap or locale change is included.
 
 ### Protected boundaries
 
