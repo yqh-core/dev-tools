@@ -83,7 +83,7 @@ test.describe('Tool - text statistics', () => {
       }));
       expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth + 1);
       await page.screenshot({
-        path: testInfo.outputPath(`text-statistics-${width}.png`),
+        path: testInfo.outputPath(`p0-seo-text-statistics-${width}.png`),
         fullPage: true,
       });
     }
