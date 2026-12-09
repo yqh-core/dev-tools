@@ -49,6 +49,9 @@ const mainSpecs = [
   'src/tools/crontab-generator/crontab-generator.e2e.spec.ts',
   'src/tools/yaml-to-toml/yaml-to-toml.e2e.spec.ts',
   'src/tools/toml-to-yaml/toml-to-yaml.e2e.spec.ts',
+  'src/tools/json-to-toml/json-to-toml.e2e.spec.ts',
+  'src/tools/toml-to-json/toml-to-json.e2e.spec.ts',
+  'src/tools/yaml-to-json-converter/yaml-to-json.e2e.spec.ts',
   'src/tools/yaml-viewer/yaml-viewer.e2e.spec.ts',
   'src/tools/csv-to-json/csv-to-json.e2e.spec.ts',
   'src/tools/sql-prettify/sql-prettify.e2e.spec.ts',
@@ -86,6 +89,7 @@ const mainArtifacts = [
   'xml-to-json-markdown-to-html-responsive',
   'case-converter-user-agent-parser-responsive',
   'xml-formatter-yaml-prettify-responsive',
+  'json-toml-yaml-converters-responsive',
 ];
 
 function jobSection(name, nextName) {
