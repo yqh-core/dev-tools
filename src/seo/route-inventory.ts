@@ -27,6 +27,19 @@ export interface SeoRouteInventoryResult {
   collisions: SeoRouteCollision[]
 }
 
+function hasUnsafePathSegment(path: string): boolean {
+  return path.split('/').some((segment) => {
+    let decoded: string;
+    try {
+      decoded = decodeURIComponent(segment);
+    }
+    catch {
+      return true;
+    }
+    return decoded === '.' || decoded === '..' || decoded.includes('/') || decoded.includes('\\');
+  });
+}
+
 function canonicalPath(path: string): string {
   if (path === '/') {
     return '/';
@@ -62,12 +75,12 @@ export function inspectSeoRouteInventory(groups: readonly SeoRouteGroup[]): SeoR
         || rawPath.includes('?')
         || rawPath.includes('#')
         || rawPath.includes('//')
-        || rawPath.split('/').some(segment => segment === '.' || segment === '..')
+        || hasUnsafePathSegment(rawPath)
       ) {
         invalid.push({
           kind: group.kind,
           path: rawPath,
-          reason: 'expected an absolute route path without query, fragment, duplicate slashes or dot segments',
+          reason: 'expected an absolute route path without query, fragment, duplicate slashes, malformed escapes, encoded separators or dot segments',
         });
         continue;
       }

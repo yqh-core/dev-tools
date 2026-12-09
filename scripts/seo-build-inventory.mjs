@@ -7,7 +7,17 @@ function canonicalPath(value, label) {
   if (value === '/') return '/';
   const withoutTrailingSlash = value.replace(/\/+$/, '');
   const segments = withoutTrailingSlash.slice(1).split('/');
-  if (!withoutTrailingSlash || segments.some(segment => !segment || segment === '.' || segment === '..')) {
+  const hasUnsafeSegment = segments.some(segment => {
+    if (!segment) return true;
+    let decoded;
+    try {
+      decoded = decodeURIComponent(segment);
+    } catch {
+      return true;
+    }
+    return decoded === '.' || decoded === '..' || decoded.includes('/') || decoded.includes('\\');
+  });
+  if (!withoutTrailingSlash || hasUnsafeSegment) {
     throw new Error('[seo-build-inventory] ' + label + ' has an ambiguous route path: ' + value);
   }
   return withoutTrailingSlash + '/';

@@ -71,6 +71,20 @@ describe('createSeoBuildInventory', () => {
     expect(() => createSeoBuildInventory(input)).toThrow(/not a canonical same-origin URL/);
   });
 
+  it('rejects encoded dot segments, encoded separators, backslashes and malformed escapes', () => {
+    for (const path of [
+      '/safe/%2e/',
+      '/safe/%2e%2e/admin',
+      '/safe/%2Fadmin',
+      '/safe/%5cadmin',
+      '/safe\\admin',
+      '/safe/%',
+    ]) {
+      expect(() => createSeoBuildInventory({ ...base, staticRoutes: [path] }))
+        .toThrow(/ambiguous route path|invalid route path/);
+    }
+  });
+
   it('rejects malformed source route paths and invalid site origins', () => {
     expect(() => createSeoBuildInventory({ ...base, staticRoutes: ['/about?draft=1'] })).toThrow(/invalid route path/);
     expect(() => createSeoBuildInventory({ ...base, siteOrigin: origin + '/path' })).toThrow(/origin-only/);
