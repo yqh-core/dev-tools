@@ -1,5 +1,5 @@
 function readAttribute(tag, name) {
-  const attributes = [...tag.matchAll(/(?:^|\s)([^\s=/>]+)\s*=\s*(["'])(.*?)\\2/g)];
+  const attributes = [...tag.matchAll(/(?:^|\s)([^\s=/>]+)\s*=\s*(["'])(.*?)\2/g)];
   const match = attributes.find(([, attributeName]) => attributeName.toLowerCase() === name.toLowerCase());
   return match?.[3] ?? null;
 }
