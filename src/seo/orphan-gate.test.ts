@@ -78,7 +78,7 @@ describe('findOrphanPages — 真实数据当前必须 0 孤立（锁死 F5-02 �
 
   it('白名单非空（清空会让反向自检 0 迭代假通过）', () => {
     // vitest 的 for 循环体 0 次迭代 = 测试静默绿；此处给反向自检补一个
-    // 不依赖循环的对照组：当前恰好 2 条豁免（keycode-info / today-in-history），
+    // 不依赖循环的对照组：当前豁免项均需有独立工具理由；新增条目也必须经过外部入度反向自检，
     // 若将来有人删除白名单，先在这里变红，而不是让 §反向自检 空转。
     expect(STANDALONE_ALLOWLIST.size).toBeGreaterThan(0);
   });
@@ -92,11 +92,6 @@ describe('findOrphanPages — 真实数据当前必须 0 孤立（锁死 F5-02 �
   it('白名单里的页确实是真的“无近邻”（防止白名单变成藏污纳垢的兜底）', () => {
     // 反向自检：STANDALONE_ALLOWLIST 每个成员在真实数据里必须 R=W=0，
     // 否则它早该归簇、不该躺在白名单里。
-    const asPage = (e: typeof TOOL_SEO_PAGES[number]): Page => ({
-      path: e.path,
-      related: e.related,
-      workflow: e.workflow,
-    });
     // 去掉 allowlist 后，这些页**本应**被判为孤立——用「只喂它自己 + 一个对照」来验证
     // 它在真实 related/workflow 里确实没有外部入度。
     for (const allowPath of STANDALONE_ALLOWLIST) {
