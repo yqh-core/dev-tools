@@ -1,7 +1,7 @@
 import { extractHtmlStartTags, readHtmlAttribute } from './html-href-attributes.mjs';
 
 function canonicalPathFromHtml(html, origin) {
-  for (const tag of html.match(/<link\b[^>]*>/gi) ?? []) {
+  for (const tag of extractHtmlStartTags(html, 'link')) {
     const rel = readHtmlAttribute(tag, 'rel');
     if (!rel?.toLowerCase().split(/\s+/).includes('canonical')) continue;
 
