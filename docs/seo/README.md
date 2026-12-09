@@ -2,9 +2,25 @@
 
 This directory is the version-controlled SEO knowledge base for the DigDevBox main-site repository. It combines the six-video research set, integrated methodology, DigDevBox-specific commercial SEO method, reusable SEO Growth Engineering Skill, project evidence and an evidence-led operating review.
 
+## Execution checkpoint — 2026-12-09 (current Main and release-held follow-ons)
+
+Current Main is `4a0477f0fefd6c9892b94950881c5fd1f3ce2be6`. Its push-triggered validation is complete: CI #48245061729 SUCCESS and Verify #48245061406 SUCCESS. This commit records the source-count hygiene audit; it does not change rendered pages, SEO metadata, routes, Sitemap, robots, locale, analytics/consent or production settings.
+
+The next existing-page quality work is prepared in three already-open PRs. Their recorded checks are successful on their respective exact historical heads, but none is currently mergeable against Main:
+
+| PR | Scope | Exact PR head | CI | Verify | Branch relation to current Main | Release disposition |
+|---|---|---|---|---|---|---|
+| [#448](https://github.com/yqh-core/dev-tools/pull/448) | Math Evaluator accessible field label and real browser task acceptance | `c387eee2b7ce293052b0cbad8bda5a1900ccbc70` | #48229053598 SUCCESS | #48229053610 SUCCESS | 2 ahead / 4 behind; diverged | Hold; rendered Vue markup changes |
+| [#451](https://github.com/yqh-core/dev-tools/pull/451) | Explicit Sitemap-membership vs. search-engine-indexation state | `2551ebd7bec462c8124cbc0309096057c59d9468` | #48236475139 SUCCESS | #48236475099 SUCCESS | 2 ahead / 3 behind; diverged | Hold; changes the production SEO build input |
+| [#452](https://github.com/yqh-core/dev-tools/pull/452) | 320px/390px, keyboard, input labels and table-overflow acceptance for existing tools | `232c76bb6a629384de230cf6aa9299c0b8dd1fbe` | #48240347329 SUCCESS | #48240347380 SUCCESS | 12 ahead / 3 behind; diverged | Hold; rendered Vue markup and localized UI labels change |
+
+The run results above prove only the exact PR heads named in the table. Rebase or any code update invalidates that exact-head evidence and requires a fresh CI + Verify cycle. Do not merge a stale/diverged branch, treat an old green run as current validation, or infer production publication from a passing preview/build.
+
+The existing content freeze is unchanged: S1′ protected titles, H1s, descriptions, body copy, FAQs, examples and links remain locked absent an authoritative clearance record. No new URLs, paid tools, analytics/consent changes, AdSense action, DNS/Cloudflare change or Production publication is included in this checkpoint.
+
 ## Latest integrated technical SEO controls — 2026-12-09
 
-Current Main: `a9e82580194b0aefcaddf3b68b1849a4940dec0c`.
+Current Main: `4a0477f0fefd6c9892b94950881c5fd1f3ce2be6` (latest follow-up records the B3 source-count audit; PR #453/#454 remain the latest integrated SEO source/test controls).
 
 Two source-integrity batches have been integrated after exact-head validation:
 
