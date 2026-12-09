@@ -1,7 +1,9 @@
-function readAttribute(tag, name) {
-  const match = tag.match(new RegExp("(?:^|\\s)" + name + "\\s*=\\s*([\"'])(.*?)\\1", "i"));
-  return match?.[2] ?? null;
-}
+import {
+  extractHtmlScriptBlocks,
+  extractHtmlStartTags,
+  hasHtmlNoindexDirective,
+  readHtmlAttribute,
+} from './html-href-attributes.mjs';
 
 function routeFromFile(file) {
   const normalized = String(file ?? '').replace(/\\/g, '/');
@@ -55,14 +57,13 @@ function visibleHtmlText(html) {
   return normalizeVisibleText(decodeHtmlEntities(text));
 }
 function extractCanonical(html, route, origin, failures, label) {
-  const tags = [...html.matchAll(/<link\b[^>]*>/gi)]
-    .map(match => match[0])
-    .filter(tag => (readAttribute(tag, 'rel') ?? '').toLowerCase().split(/\s+/).includes('canonical'));
+  const tags = extractHtmlStartTags(html, 'link')
+    .filter(tag => (readHtmlAttribute(tag, 'rel') ?? '').toLowerCase().split(/\s+/).includes('canonical'));
   if (tags.length !== 1) {
     failures.push(label + ' must contain exactly one canonical link (found ' + tags.length + ')');
     return null;
   }
-  const href = readAttribute(tags[0], 'href');
+  const href = readHtmlAttribute(tags[0], 'href');
   if (!href) {
     failures.push(label + ' canonical link is missing href');
     return null;
@@ -88,7 +89,7 @@ function parseJsonLd(html, label, failures) {
   const documents = [];
   let scriptIndex = 0;
   for (const match of scripts) {
-    const type = readAttribute(match[0], 'type')?.split(';')[0].trim().toLowerCase();
+    const type = readHtmlAttribute(match[0], 'type')?.split(';')[0].trim().toLowerCase();
     if (type !== 'application/ld+json') continue;
     scriptIndex += 1;
     const scriptLabel = label + ' JSON-LD script #' + scriptIndex;
