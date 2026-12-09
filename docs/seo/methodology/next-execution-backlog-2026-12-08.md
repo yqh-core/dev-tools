@@ -1,4 +1,31 @@
 # DigDevBox SEO next-execution backlog
+## Latest Main checkpoint — 2026-12-09 (PR #461 integrated; Base64 / URL Encoder next)
+
+Current Main: `2f379118d3a89b615c1fbb44a6cd0309079d4870`.
+
+PR #461 merged at `2f379118d3a89b615c1fbb44a6cd0309079d4870`. Exact-head CI #48247744288 and Verify #48247744295 both SUCCESS; Verify included typecheck/build, SEO checks, full selected Chromium E2E, screenshot validation and artifact uploads. Post-merge Main CI #48249332227 and Verify #48249332157 both SUCCESS.
+
+### Integrated test-only work
+
+- Math Evaluator: live evaluation, invalid-input recovery, fractional result, empty state and 320px fit.
+- Percentage Calculator: keyboard switching across seven modes, 320px fit and expanded batch/sequential panels.
+- Only E2E specs, the existing Verify file list and SEO documentation were changed. No app/Vue component, page copy, title/H1/meta description, keyword map, route, canonical, robots, Sitemap, locale, consent or Production setting changed.
+
+### Current release holds
+
+- PR #448 remains Draft; its browser tests are superseded by #461, but the proposed native Math input label is still a rendered-markup change and release-held.
+- PR #451 remains Draft; its private build artifact/schema change affects SEO production build output and requires a separate Production publication decision.
+- PR #452 remains Draft; the Percentage E2E case was extracted, while remaining Numeronym Generator, ETA and Text Statistics UI/localization changes stay release-held.
+- PR #458 is closed as superseded.
+
+### Next batch — two existing P1 utilities
+
+Source-backed keyword-map records mark `/base64-string-converter/` (Base64 decode / URL-safe Base64) and `/url-encoder/` (URL encoder / decoder / percent-encoding) as P1 / high competition and already landed. This is planning state only, not measured search volume, ranking or indexation.
+
+Add browser tests for Unicode Base64 round-trip, URL-safe Base64 encode/decode, invalid Base64 feedback/recovery, URL percent-encoding round-trip, malformed percent-escape feedback/recovery, and 320px fit. Wire both specs into the existing Chromium Verify step. Keep component, guide, keyword map, locked title, route and page metadata unchanged.
+
+No new pages/URLs, paid research, Analytics/consent changes, AdSense action, DNS/Cloudflare change, Production publication or sibling-site work is part of the next batch.
+
 
 Baseline: 2026-12-08  
 Parent review: methodology/digdevbox-global-review-2026-12-08.md  
