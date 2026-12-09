@@ -28,11 +28,12 @@ export interface SeoRouteInventoryResult {
 }
 
 function hasUnsafePathSegment(path: string): boolean {
-  return path.split('/').some(segment => {
+  return path.split('/').some((segment) => {
     let decoded: string;
     try {
       decoded = decodeURIComponent(segment);
-    } catch {
+    }
+    catch {
       return true;
     }
     return decoded === '.' || decoded === '..' || decoded.includes('/') || decoded.includes('\\');
