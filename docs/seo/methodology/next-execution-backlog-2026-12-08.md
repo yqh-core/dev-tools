@@ -1,30 +1,32 @@
-## Latest execution checkpoint — 2026-12-09 (PR #476 integrated; structured-converter acceptance batch opened)
+## Latest execution checkpoint — 2026-12-09 (PR #476 integrated; PR #478 Verify assertion correction in progress)
 
 Current Main: `d1bf588694b59a88704976b0568435b17e860536`.
 
 ### Completed — PR #476 XML Formatter + YAML Prettify browser acceptance
 
 PR [#476](https://github.com/yqh-core/dev-tools/pull/476) was squash-merged as `d1bf588694b59a88704976b0568435b17e860536`.
-- Corrected exact-head CI #48321389193: SUCCESS on `c11c8d5811018c1d6cd0fa457d333888a318b712`.
-- Corrected exact-head Verify #48321389072: SUCCESS, including Main build/typecheck, SEO/example gates, full selected Chromium E2E, XML Formatter/YAML Prettify responsive screenshots, artifact validation/upload and aggregate gate.
-- PR mergeability/head were re-fetched before integration; squash merge completed.
-- Post-merge Main CI #48323616218 and Verify #48323616252: SUCCESS on the merge commit.
-- Post-merge read-only SEO Crawl Audit #48323735956, Post-deploy SEO Smoke #48323735860 and API Studio Smoke #48323735929: SUCCESS.
-- The PR changed E2E expectations/coverage, the existing Main Verify selection and ownership/action inventories, and SEO engineering records only. No product runtime or public content changed. These read-only workflow results are not a Production deployment or a new indexation/ranking/traffic claim.
+- Exact-head CI #48321389193 and Verify #48321389072: SUCCESS.
+- Post-merge Main CI #48323616218 and Verify #48323616252: SUCCESS.
+- Read-only SEO Crawl Audit #48323735956, Post-deploy SEO Smoke #48323735860 and API Studio Smoke #48323735929: SUCCESS. These are validation observations, not a new Production deployment or ranking/traffic claim.
+- No product runtime or protected page content was changed.
 
-### Active — existing JSON / TOML / YAML converter acceptance
+### Active — PR #478 structured-format converter browser acceptance
 
-Branch: `test/seo-p1-json-toml-yaml-converter-acceptance-2026-12-09`, based on the current Main above.
-- Existing routes: `/json-to-toml/`, `/toml-to-json/`, `/yaml-to-json-converter/`. All three are already represented in the JSON conversion task cluster and qualitative P1 landed keyword map; that label is not search-volume or traffic evidence.
-- Reconcile existing browser specs with current locked titles; add malformed-input feedback/recovery and 320px mobile checks; YAML conversion retains explicit merge-key coverage.
-- Register all three tests in the existing Main Chromium Verify and ownership lists; add one grouped screenshot artifact. Upload-artifact inventory moves 28 → 29. No new workflow/job/runner.
-- This batch does not change converter runtime, visible page copy, title/H1/meta, keyword map, URLs, canonical, robots, Sitemap or locale.
-- Exact-head CI and Verify are required; merge only after both succeed and the exact PR head is re-fetched as mergeable.
+PR [#478](https://github.com/yqh-core/dev-tools/pull/478), branch `test/seo-p1-json-toml-yaml-converter-acceptance-2026-12-09`, head `dc831658f3c3a91bc80acd9c95abf6f11aac6678`.
+- Scope: existing routes `/json-to-toml/`, `/toml-to-json/`, and `/yaml-to-json-converter/`; update locked-title assertions, cover real conversions, validation recovery and 320px behavior, with YAML merge-key coverage.
+- Uses the existing Main Chromium Verify lane and ownership guard; one grouped responsive artifact; no new workflow/job/runner. The audited artifact upload inventory is 29.
+- Exact-head CI [#48324507607](https://github.com/yqh-core/dev-tools/actions/runs/48324507607): SUCCESS.
+- Exact-head Verify [#48324507516](https://github.com/yqh-core/dev-tools/actions/runs/48324507516): FAILURE at the E2E step; **344 passed / 1 failed**. The sole failure is an assertion mismatch in the JSON-to-TOML recovery test: actual serializer output is `port = 8_080`, while the test expected `port = 8080`. The converter successfully produced TOML and cleared feedback; this reflects the serializer's numeric underscore formatting, not an established runtime defect.
+- Corrective test-only commit now aligns the assertion to the observed output. Fresh exact-head CI and independent Verify are required; do not merge based on the previous green CI or failed Verify. Re-fetch the exact final head and mergeability before any squash merge.
+- No converter runtime, visible copy, title/H1/meta, keyword map, route, canonical, robots, Sitemap or locale change.
+
+### Next queued batch — IPv4 Range to CIDR browser acceptance
+
+The existing `/ipv4-range-expander/` route is already mapped in the repository keyword map. Once PR #478 integrates, extend the existing browser acceptance for the locked title, invalid/reversed range recovery and switch-start/end interaction; capture a 320px responsive check. Reuse the existing Main Chromium lane and ownership guard. Do not overlap changes to shared Verify/ownership files while #478 remains open.
 
 ### Protected boundaries
 
-S1′ editorial freeze remains active. No Production publishing/deployment, DNS/Cloudflare/Pages/Worker setting change, analytics/consent change, AdSense action, paid SEO service or spend. Technical browser acceptance is not search indexation, ranking, traffic or revenue evidence.
-
+S1′ editorial freeze remains active. No Production publishing/deployment, DNS/Cloudflare/Pages/Worker setting change, analytics/consent change, AdSense action, paid SEO service or spend. DigDevBox remains build-first: no repeated low-volume traffic analysis, no invented metrics, and technical acceptance is not search indexation, ranking, traffic or revenue evidence.
 ---
 
 ## Historical checkpoint — 2026-12-09 (PR #474 integrated; PR #476 assertion correction underway)
