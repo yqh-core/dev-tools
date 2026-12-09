@@ -18,6 +18,14 @@ The source keyword map classifies `/hmac-generator/` as P1 / landed. This is pro
 
 Current source implements MD5, RIPEMD160, SHA1, SHA3, SHA224, SHA256, SHA384 and SHA512, with Binary, Hexadecimal, Base64 and Base64url output encodings. Add test-only browser acceptance for SHA256/SHA1 reference vectors, algorithm and encoding switching, recalculation when the secret changes, copy affordance and 320px fit. Reuse the existing Main Chromium Verify lane and ownership guard. Do not create a new workflow lane or change product code.
 
+PR #465 is open at exact head `d7696afb4a77e053c3fdd5b00c89dd2e7b1d2429`. Its first Verify run showed two hidden-dropdown click timeouts; the tests now use the custom select's source-backed keyboard interaction. Fresh CI #48258870442 is SUCCESS; fresh Verify #48258870563 is still in the Main Chromium suite. Do not reuse earlier check results for the current head.
+
+### Prepared follow-on — Color Contrast Checker
+
+The next existing-tool candidate is `/color-contrast-checker/`, mapped P1 / high competition / landed. Source and unit tests confirm raw-ratio WCAG decisions, including the 4.48 / 4.54 boundary, plus an existing four-row AA/AAA result matrix. A separate branch is prepared with six real-browser cases for the default calculation, threshold matrix, invalid-input recovery, swap symmetry, copy summary and 320px fit.
+
+Branch `test/seo-color-contrast-checker-browser-acceptance-2026-12-09` currently points at `bbc5cf83263b5cd837a3dc74218281dcc4405384`. It includes the latest HMAC keyboard-selector correction and the Color Contrast tests/docs, but has no PR and no Actions runs. It must be reconciled with the final merged Main after #465 is integrated before PR creation. No runtime product changes are in this branch.
+
 ### Release and publication boundary
 
 PR #463's URL Parser runtime correction remains Draft / release-held and separately validated. No Production publication is authorized by this test batch. Keep S1′ copy frozen and do not change routes, canonical, robots, Sitemap, locale policy, analytics/consent, DNS/Cloudflare settings, AdSense or spend.
