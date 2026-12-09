@@ -17,7 +17,7 @@ test.describe('P1 browser acceptance - Base64 File Converter', () => {
   const base64Input = (page: Page) => page.getByPlaceholder('Put your base64 file string here...');
   const fileOutput = (page: Page) => page.getByPlaceholder('File in base64 will be here');
 
-  test('converts an uploaded text file into a Base64 string', async ({ page }) => {
+  test('converts an uploaded text file into a MIME-qualified Base64 data URL', async ({ page }) => {
     const content = 'hello from DigDevBox';
     await page.locator('input[type="file"]').setInputFiles({
       name: 'sample.txt',
@@ -25,7 +25,7 @@ test.describe('P1 browser acceptance - Base64 File Converter', () => {
       buffer: Buffer.from(content),
     });
 
-    await expect(fileOutput(page)).toHaveValue(Buffer.from(content).toString('base64'));
+    await expect(fileOutput(page)).toHaveValue(`data:text/plain;base64,${Buffer.from(content).toString('base64')}`);
   });
 
   test('blocks invalid Base64 and downloads a valid file with the requested name', async ({ page }) => {
@@ -71,7 +71,7 @@ test.describe('P1 browser acceptance - Base64 File Converter', () => {
       buffer: Buffer.from('mobile check'),
     });
 
-    await expect(fileOutput(page)).toHaveValue(Buffer.from('mobile check').toString('base64'));
+    await expect(fileOutput(page)).toHaveValue(`data:text/plain;base64,${Buffer.from('mobile check').toString('base64')}`);
     await expect(base64Input(page)).toBeVisible();
     await expectNoHorizontalOverflow(page);
     await page.screenshot({

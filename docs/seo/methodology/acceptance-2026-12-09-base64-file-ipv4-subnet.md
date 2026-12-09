@@ -3,7 +3,7 @@
 Date: 2026-12-09  
 Baseline Main: `abe5fa309f3922e7845b4a1978625f85af9fce79`  
 Routes: `/base64-file-converter/`, `/ipv4-subnet-calculator/`  
-Status: IMPLEMENTED ON A TEST-ONLY BRANCH / EXACT-HEAD CI AND VERIFY REQUIRED
+Status: IMPLEMENTED ON A TEST-ONLY BRANCH / CORRECTIVE ASSERTION COMMITTED; FRESH EXACT-HEAD CI AND VERIFY REQUIRED
 
 ## Why these routes
 
@@ -12,12 +12,12 @@ Both are existing canonical tools already present in the route and keyword regis
 ## Base64 File Converter — source-backed behavior
 
 The current component supports both directions:
-- File upload → Base64 text in a read-only output field, using the existing browser file-upload component and VueUse Base64 conversion.
+- File upload → a MIME-qualified Base64 data URL in a read-only output field (for example, `data:text/plain;base64,...`), using the existing browser file-upload component and VueUse `useBase64` conversion.
 - Base64 text → image preview or downloadable file, with filename and extension fields.
 - Invalid Base64 prevents preview and download actions; detected MIME signatures may suggest an extension.
 
 The new Chromium checks cover:
-1. Upload a text file and verify its exact Base64 output.
+1. Upload a text file and verify the exact MIME-qualified data URL, including the `data:text/plain;base64,` prefix and byte-derived Base64 payload.
 2. Confirm empty/invalid Base64 disables preview and download, then download valid content with the user-selected filename and extension.
 3. Preview a valid one-pixel PNG data URI and wait for image decode.
 4. Keep both panels usable at 320px without document-level horizontal overflow; capture a responsive screenshot.
@@ -54,3 +54,10 @@ Initial CI on the first PR head `a8dff79bc12af15ed6ceab2456d12ff3688752e0` reach
 Test specs, existing Verify selection, workflow ownership inventory, screenshot artifact and SEO engineering documentation only. No product runtime, visible copy, title/H1/meta description, keyword map, route, canonical, robots, Sitemap, locale, analytics/consent or production configuration change. S1′ content freeze remains active. No production deployment, AdSense action, paid service or spend is included.
 
 Exact-head CI and Verify must both pass before merge. Re-fetch the PR head and confirm mergeability; post-merge Main CI and Verify must also succeed.
+
+
+## First Verify result and assertion correction
+
+On PR head `fb59976511e7d5ec6ad0a392e24a14a359189e35`, the Verify run `48299255920` completed the Main build, typecheck and SEO gates successfully, then ran 309 selected Chromium tests: 307 passed and 2 failed. Both failures were in the new Base64 File Converter cases. The component uses VueUse `useBase64`, which returns a data URL; the real output was `data:text/plain;base64,aGVsbG8gZnJvbSBEaWdEZXZCb3g=`, while the test expected only the Base64 payload. The 320px scenario had the same incorrect expectation. This was an assertion mismatch, not evidence of a runtime defect.
+
+The tests now assert the exact MIME-qualified data URL on both upload scenarios. No product component, service, public copy or production behavior was changed. A fresh exact-head CI and Verify run is required; the earlier Verify result remains a failure for its original head.
