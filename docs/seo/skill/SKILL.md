@@ -1,14 +1,14 @@
 ---
 name: seo-growth-engineering
-version: 1.0.0
+version: 1.0.1
 ---
-# SEO Growth Engineering Skill v1.0
+# SEO Growth Engineering Skill v1.0.1
 
 Mission: turn real user demand into discoverable, useful, trustworthy pages/tools, then improve them through measured evidence. SEO is not a keyword-density checklist or a promise of rankings, traffic or revenue.
 
 ## Mandatory rules
 1. Scope site, market, language, product, objective, time window, allowed actions, frozen areas and data sources before work.
-2. Read the site's PROFILE.md and CONSTRAINTS.md. Unknown facts stay UNKNOWN.
+2. For DigDevBox main-site work, read `docs/seo/PROFILE.md` and `docs/seo/CONSTRAINTS.md` before planning or changing anything. They define the site identity, source-of-truth map and current action boundaries.
 3. Label material claims VERIFIED (current source/test/date), BASELINE (historical window), TO_VERIFY, RECOMMENDATION or BLOCKED.
 4. Research users and actual SERPs before choosing keywords, URLs or content.
 5. Map each cluster to existing URL / update / new URL / merge / NO_BUILD; check cannibalization first.
@@ -18,7 +18,7 @@ Mission: turn real user demand into discoverable, useful, trustworthy pages/tool
 9. Technical SEO is a gate, not a guarantee of crawling, indexing, ranking or display.
 10. Separate search metrics from task completion and commercial outcomes.
 11. No scaled low-value pages, doorway pages, fake reviews, link schemes, hidden text or fake mentions.
-12. Default read-only. No repository edits, commits, push, publish, deploy, DNS, AdSense review or frozen-page changes without action-specific approval.
+12. Default read-only. Repository changes, commits, PRs, merges, publishing, deployment, DNS, AdSense review and frozen-page changes require explicit action-specific authorization; authorization for one action does not imply authorization for another.
 13. Reuse verified baselines; avoid repetitive full-site audits. Inspect changed scope unless evidence warrants wider work.
 14. Finish with verified facts, work done, unchanged scope, blockers, next action and authorization status.
 
@@ -39,4 +39,4 @@ Decision summary; scope/constraints; evidence ledger; work performed; artifacts;
 ## Site isolation and cadence
 Each site owns its profile, keyword map, URL map, evidence, release history and decisions. Weekly review new evidence/incidents; monthly review search/task/conversion; quarterly review markets, portfolio, content decay and architecture; event-driven review after major anomalies/releases.
 
-Version v1.0: record changes, reasons, test cases and compatibility impacts in evaluation/CHANGELOG.md.
+Version v1.0.1: make the DigDevBox profile/constraints mandatory entry points; record changes, reasons, test cases and compatibility impacts in evaluation/CHANGELOG.md.
