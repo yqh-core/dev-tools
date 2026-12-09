@@ -39,7 +39,7 @@ These checks do not change the component's calculation model or imply support fo
 
 ## First exact-head CI lint finding
 
-Initial CI on the first PR head `a8dff79bc12af15ed6ceab2456d12ff3688752e0` reached Lint and failed five rules in the two new browser specs. All five were `n/prefer-global/buffer`: the repository requires explicit `node:buffer` import rather than direct use of the Node global `Buffer`. The specs now import `Buffer` from `node:buffer`; no production code or lint rule was changed. The current corrected head requires fresh exact-head CI and Verify.
+Initial CI on the first PR head `a8dff79bc12af15ed6ceab2456d12ff3688752e0` reached Lint and failed five rules in the two new browser specs. All five were `n/prefer-global/buffer`: the repository requires explicit `node:buffer` import rather than direct use of the Node global `Buffer`. Only the Base64 spec needs binary buffers for file fixtures, so it imports `Buffer` from `node:buffer`; the IPv4 spec does not need Buffer and its unused import has been removed after the follow-up Lint run reported it. No production code or lint rule was changed. Fresh exact-head CI and Verify are required.
 
 ## Workflow integration
 
