@@ -1,6 +1,29 @@
 # DigDevBox SEO knowledge base
 
-## Latest Main checkpoint — 2026-12-09 (PR #464 integrated; HMAC browser acceptance prepared)
+## Latest Main checkpoint — 2026-12-09 (PR #465 integrated; Color Contrast next)
+
+Current Main: `f9967a57ccd7183c012b0e030373c78d59f9c9f2`.
+
+[PR #465](https://github.com/yqh-core/dev-tools/pull/465) was squash-merged as `f9967a57ccd7183c012b0e030373c78d59f9c9f2`. Its exact-head CI [#48261079669](https://github.com/yqh-core/dev-tools/actions/runs/48261079669) and Verify [#48261079765](https://github.com/yqh-core/dev-tools/actions/runs/48261079765) completed SUCCESS on head `479d6dbff01ca3ed2b983d1edb98ed72c16f8289`. The Verify Main validation, full selected Chromium suite and aggregate gate passed; the Main-only ownership classifier correctly skipped API Studio validation. PR #465 added HMAC Generator browser acceptance, existing Verify/ownership registration and SEO documentation only; no HMAC runtime, page copy, metadata or route changed.
+
+Post-merge Main CI [#48268585776](https://github.com/yqh-core/dev-tools/actions/runs/48268585776) and Verify [#48268585911](https://github.com/yqh-core/dev-tools/actions/runs/48268585911) were **IN_PROGRESS** at this documentation checkpoint. Do not treat them as passed until their exact results are checked.
+
+### Next test-only batch — Color Contrast Checker
+
+The existing `/color-contrast-checker/` route is marked P1 / high competition / landed in the source keyword map. This is qualitative sequencing metadata, not measured demand, ranking or traffic.
+
+Source review confirms the component computes all four WCAG verdicts using the raw ratio while displaying a two-decimal rounded ratio. The existing service tests cover the `#777777` / white 4.48:1 and `#767676` / white 4.54:1 boundary. The prepared six-case browser spec checks default output, both boundary states, invalid-input recovery, swap symmetry, clipboard summary and 320px overflow.
+
+The prepared follow-on is being carried onto a clean branch from this Main commit: `test/seo-color-contrast-checker-browser-acceptance-2026-12-09-mainline`. It changes only the Color Contrast E2E spec, existing Verify selection, exact Main/API Studio ownership guard and SEO documentation. The PR is not opened until the post-merge Main CI/Verify results are confirmed. No new workflow lane is added.
+
+### Held work and unchanged boundaries
+
+- PR #463 remains Draft / release-held for URL Parser runtime output changes; its green validation does not authorize publication.
+- PR #451 and #452 remain separately release-held; do not merge stale/diverged heads or treat earlier checks as current evidence.
+- S1′ protected editorial content remains frozen. No page-copy rewrite, title/H1/description, new URL, canonical, robots, Sitemap, locale, analytics/consent, production setting, DNS/Cloudflare, AdSense or spend change is part of this batch.
+- No production deployment/publication has been performed or authorized by this test-only work.
+
+## Historical checkpoint — 2026-12-09 (PR #464 integrated; before PR #465)
 
 Current Main: `675450ca6d7d87ed9470cd180897c3e5052ed739`.
 
@@ -23,7 +46,7 @@ Source inspection confirms eight HMAC algorithms (MD5, RIPEMD160, SHA1, SHA3, SH
 - reactive recomputation after changing the secret and visible copy affordance;
 - 320px viewport fit.
 
-The test is added to the existing Main Chromium Verify lane and Main/API Studio ownership guard only. The custom select tests locate each control through its rendered label row, open that exact control, assert the dropdown is visible and the expected option is highlighted after keyboard navigation, then confirm the selected label and digest. This avoids fragile global selector indexes and hidden-option clicks. No component, guide, metadata, route, keyword map, copy, canonical, robots, Sitemap, locale, analytics/consent or production settings change. Do not add another CI/Verify lane.
+The test is added to the existing Main Chromium Verify lane and Main/API Studio ownership guard only. No component, guide, metadata, route, keyword map, copy, canonical, robots, Sitemap, locale, analytics/consent or production settings change. Do not add another CI/Verify lane.
 
 ## Previous Main checkpoint — 2026-12-09 (PR #462 integrated; before PR #464)
 
@@ -47,6 +70,14 @@ Only browser tests, the existing Verify selection, ownership checks and SEO docu
 
 
 This directory is the version-controlled SEO knowledge base for the DigDevBox main-site repository. It combines the six-video research set, integrated methodology, DigDevBox-specific commercial SEO method, reusable SEO Growth Engineering Skill, project evidence and an evidence-led operating review.
+
+### Next existing-tool browser acceptance — Color Contrast Checker
+
+The next candidate after the HMAC Generator batch is the existing `/color-contrast-checker/` route, classified P1 / high competition / landed in the source keyword map. This is project priority metadata, not demand or ranking evidence.
+
+Source review confirms input support for `#rgb`, `#rrggbb`, `rgb()` and `rgba()`; the existing UI computes four WCAG thresholds from the unrounded raw ratio and exposes invalid-pair handling, colour swapping, a summary-copy action and responsive layout. The service's unit tests already cover the 4.48 / 4.54 AA boundary.
+
+Proposed test-only acceptance: default ratio and verdict matrix; `#777777` vs white (4.48:1) and `#767676` vs white (4.54:1) across normal/large AA/AAA rows; invalid-input recovery; swap symmetry; clipboard summary; 320px no-overflow. Keep the existing Main Chromium lane and Main/API Studio ownership guard. No page UI, copy, metadata, route, keyword-map or production setting change is proposed.
 
 ### Verify ownership guard
 
