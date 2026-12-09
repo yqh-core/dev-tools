@@ -58,14 +58,34 @@ test.describe('Tool - text statistics', () => {
     await expect(page.getByTestId('copy-statistics')).toBeVisible();
   });
 
-  test('keeps the tool usable on a narrow mobile viewport', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.getByTestId('text-input').locator('textarea').fill('Hello 👋');
-    const dimensions = await page.evaluate(() => ({
-      documentWidth: document.documentElement.scrollWidth,
-      viewportWidth: document.documentElement.clientWidth,
-    }));
-    expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+  test('exposes a native label and accepts keyboard entry', async ({ page }) => {
+    const input = page.getByLabel('Your text');
+    await expect(input).toBeVisible();
+    await input.focus();
+    await page.keyboard.type('one two three four');
+    await expect(page.getByTestId('words')).toContainText('4');
+  });
+
+  test('keeps long-term analysis usable at 390px and 320px', async ({ page }, testInfo) => {
+    const input = page.getByLabel('Your text');
+    await input.fill('supercalifragilisticexpialidociouswithoutspaces '.repeat(3) + ' emoji 👨‍👩‍👧 statistics');
+    const table = page.getByRole('table', { name: 'Top terms' });
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      await expect(input).toBeVisible();
+      await expect(table).toBeVisible();
+      await expect(table.getByRole('columnheader')).toHaveCount(3);
+      await expect(page.getByTestId('top-terms-table-scroll')).toHaveCSS('overflow-x', 'auto');
+      const dimensions = await page.evaluate(() => ({
+        documentWidth: document.documentElement.scrollWidth,
+        viewportWidth: document.documentElement.clientWidth,
+      }));
+      expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth + 1);
+      await page.screenshot({
+        path: testInfo.outputPath('text-statistics-' + width + '.png'),
+        fullPage: true,
+      });
+    }
   });
 
   test('shows zero metrics for empty input', async ({ page }) => {

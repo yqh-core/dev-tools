@@ -6,6 +6,14 @@ This directory is the version-controlled SEO knowledge base for the DigDevBox ma
 
 PR [#434](https://github.com/yqh-core/dev-tools/pull/434) merged to `main` at `a9d062b92bf265cbb23c1991585c8e089bd15b15`. The source-derived private route/Sitemap inventory guard is now part of the production build. Verified output: 249 prerendered pages (7 static + 121 tools + 121 guides), 1 separately generated `noindex,follow` app shell, and 206 Sitemap URLs (7 static + 121 tools + 78 qualifying guides; 43 generated guides remain outside the Sitemap). All 206 Sitemap URLs mapped to generated, self-canonical, indexable HTML; the internal-link graph reported zero orphaned Sitemap routes. These are generated-output and discovery checks, not Google indexation counts. Exact-head CI and Verify passed; Verify's targeted browser suite passed 216 tests. Post-merge Main CI and Verify both completed successfully using the repository's tree-identical validation reuse. No deployment, editorial freeze change, analytics/consent change, AdSense review or paid service was performed. Full evidence and limitations are recorded in [the 2026-12-09 acceptance record](methodology/acceptance-2026-12-09-route-inventory.md) and Issue #64.
 
+## Latest existing-page quality batch — 2026-12-09
+
+A current-Main recheck retired stale tasks: PR #444 already closed the four P0 browser-coverage gaps (JSON Prettify, Password Generator, UUID Generator and Regex Memo); PR #425 already corrected task-cluster related-tool relevance; static-route EN/ZH metadata regression tests are already integrated. These items are not being duplicated.
+
+The active batch adds a real localized accessible name and semantic, locally scrollable tables to Numeronym Generator and Text Statistics, plus browser acceptance for Numeronym/Statistics at 320px and 390px, ETA Calculator's 320px observed-pace + weekday-schedule + deadline state, and Percentage Calculator's keyboard-driven seven-mode switching and expanded batch/sequential states at 320px. Protected SEO copy, titles, metadata, canonical URLs and Sitemap rules remain unchanged.
+
+The rendered markup updates on Numeronym Generator and Text Statistics are release-held. Exact-head CI/Verify and PR Preview evidence do not authorize Main merge or Production publication. See Issue #64 for current check evidence and next actions.
+
 ## Start here
 1. Site profile and source-of-truth map: PROFILE.md
 2. Content, cost, privacy, release and merge boundaries: CONSTRAINTS.md
