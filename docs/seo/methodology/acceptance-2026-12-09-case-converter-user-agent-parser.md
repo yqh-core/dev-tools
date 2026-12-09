@@ -3,7 +3,7 @@
 Date: 2026-12-09  
 Baseline Main: `5f025be1aa865ab97cc515f78cf6806b8c16210c`  
 Routes: `/case-converter/`, `/user-agent-parser/`  
-Status: IMPLEMENTED ON A TEST-ONLY BRANCH / EXACT-HEAD CI AND VERIFY REQUIRED
+Status: CORRECTIVE E2E ASSERTION UPDATE / FRESH EXACT-HEAD CI AND VERIFY REQUIRED
 
 ## Why these routes
 
@@ -30,11 +30,15 @@ Current implementation: `src/tools/user-agent-parser/user-agent-parser.vue`.
 - Missing fields display explicit fallback text. Parsed values depend on the supplied string and parser version; this is parsing, not device attestation.
 
 Browser acceptance:
-1. Verify a representative iPhone Safari string yields Safari, WebKit, iOS, Apple, iPhone and mobile details.
+1. Verify a representative iPhone Safari string yields Mobile Safari, WebKit, iOS, Apple, iPhone and mobile details. The pinned ua-parser-js 1.0.35 distinguishes the iPhone browser label as Mobile Safari; it must not be asserted as the desktop Safari label.
 2. Verify changing to a Windows Chrome string updates results; clearing input removes stale values and shows empty-field fallbacks.
 3. Verify usable input/result cards and no document-level horizontal overflow at 320px; capture a screenshot.
 
 The tests do not claim that a user-agent string proves the actual device, that all clients can be identified, or that CPU/device fields will always be present.
+
+## First Verify failure and correction
+
+The first exact-head Verify run exposed a test expectation mismatch in the new User Agent Parser browser check: the iPhone fixture was checked for an exact `Safari` text node, but the parser reports the mobile browser label separately. The product component already renders the parser-provided browser name. The spec now expects the explicit `Mobile Safari` label while retaining strict WebKit, iOS, Apple vendor, iPhone model, mobile type, Windows Chrome, update/empty-state and 320px checks. No application runtime, parser version or editorial content is changed; a fresh exact-head CI and Verify run is required.
 
 ## Workflow integration
 
