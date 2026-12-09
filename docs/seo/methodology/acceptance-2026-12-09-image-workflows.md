@@ -1,9 +1,9 @@
 # Image Resize, Image Crop and Image Color Picker — browser acceptance record
 
 Date: 2026-12-09
-Baseline Main: `b8cdc568ac8e501d68fd1eda1a8c90fbc0ce69aa`
+Baseline Main: `6cb303fcfb94b446d03111fb94a075476a84c3f9`
 Existing routes: `/image-resize/`, `/image-crop/`, `/image-color-picker/`
-Status: IMPLEMENTED ON CURRENT-MAIN BRANCH; EXACT-HEAD CI AND VERIFY PENDING
+Status: REBASED ON CURRENT MAIN; EXACT-HEAD CI AND VERIFY PENDING
 
 ## Why these routes
 
@@ -30,7 +30,7 @@ Source: `src/tools/image-crop/image-crop.vue`.
 - Available ratios are free, 1:1, 4:3, 3:2, 16:9 and original.
 - Selection coordinates are converted from displayed coordinates back to source-image pixels. The crop operation draws directly from the original image bitmap into a result canvas.
 - The selection supports pointer-based movement and four corner handles. Browser acceptance exercises 1:1 selection, movement of the crop rectangle, result dimensions and download name.
-- The current responsive display-width calculation is `Math.min(640, window.innerWidth - 340)`. At narrow viewport widths this can produce a non-positive value. The 320px case is included as an explicit verification target; if it exposes a real usability defect, record it separately because this batch is test/workflow/docs only and does not authorize a Production runtime change.
+- The prior responsive display-width calculation used `window.innerWidth - 340`, which becomes negative at 320px. A narrow source-backed correction now measures the actual `.c-card` content width after subtracting its computed horizontal padding, clamps the result to 1–640px, and observes card resizes. The E2E fixture is 1200×600 at 320px so this cannot be hidden by a tiny 40×20 source image.
 
 ## Image Color Picker — source contract
 
@@ -49,7 +49,7 @@ Source: `src/tools/image-color-picker/image-color-picker.vue`.
 
 ## Boundaries
 
-This acceptance batch is limited to browser specs, existing workflow wiring, ownership/action inventory and SEO engineering records. It does not change application runtime, public page copy, title/H1/meta, keyword map, route, canonical, robots, Sitemap, locale, analytics/consent or Production settings. S1′ editorial freeze remains active. No Production deployment, DNS/Cloudflare setting change, AdSense action, paid service or spend is included.
+This batch includes browser specs, existing workflow wiring, ownership/action inventory, SEO engineering records, and one narrowly scoped Image Crop responsive runtime correction. It does not change public page copy, title/H1/meta, keyword map, route, canonical, robots, Sitemap, locale, analytics/consent or Production settings. S1′ editorial freeze remains active. No Production deployment, DNS/Cloudflare setting change, AdSense action, paid service or spend is included.
 
 
 ## 2026-12-10 correction — responsive crop sizing and exact UI interaction
