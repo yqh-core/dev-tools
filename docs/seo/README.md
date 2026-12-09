@@ -1,14 +1,16 @@
 # DigDevBox SEO knowledge base
 
-This directory is the version-controlled SEO knowledge base for the DigDevBox main-site repository. It combines the six-video research set, integrated methodology, DigDevBox-specific commercial SEO method, reusable SEO Growth Engineering Skill, existing project evidence, and an evidence-led operating review.
+This directory is the version-controlled SEO knowledge base for the DigDevBox main-site repository. It combines the six-video research set, integrated methodology, DigDevBox-specific commercial SEO method, reusable SEO Growth Engineering Skill, project evidence and an evidence-led operating review.
 
 ## Start here
-1. Global DigDevBox SEO review — 2026-12-08: methodology/digdevbox-global-review-2026-12-08.md
-2. DigDevBox SEO operating model v1.1: methodology/digdevbox-seo-operating-model-v1.1.md
-3. Six-video integrated methodology v1.0: methodology/six-video-integrated-methodology-v1.0.md
-4. DigDevBox SEO methodology and commercialization v1.0: methodology/digdevbox-seo-methodology-commercialization-v1.0.md
-5. SEO Growth Engineering Skill: skill/SKILL.md
-6. Official Google Search updates checked 2026-12-08: references/google-search-updates-2026-12-08.md
+1. Site profile and source-of-truth map: PROFILE.md
+2. Content, cost, privacy, release and merge boundaries: CONSTRAINTS.md
+3. Global DigDevBox SEO review — 2026-12-08: methodology/digdevbox-global-review-2026-12-08.md
+4. DigDevBox SEO operating model v1.1: methodology/digdevbox-seo-operating-model-v1.1.md
+5. Six-video integrated methodology v1.0: methodology/six-video-integrated-methodology-v1.0.md
+6. DigDevBox SEO methodology and commercialization v1.0: methodology/digdevbox-seo-methodology-commercialization-v1.0.md
+7. SEO Growth Engineering Skill: skill/SKILL.md
+8. Official Google Search updates checked 2026-12-08: references/google-search-updates-2026-12-08.md
 
 ## Archived research
 - Video 01 — SERP and SEO foundations: source-research/video-01-serp-foundations.md
