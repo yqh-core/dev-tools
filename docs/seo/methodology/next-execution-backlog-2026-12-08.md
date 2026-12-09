@@ -173,7 +173,7 @@ The current mainline includes the following verified technical SEO work:
 - PR #437: SEO README and durable route-inventory acceptance record.
 - PR #439: exact-one-real-robots-meta validation for the retained legacy archive, preserving `noindex,follow` fail-closed behavior.
 
-PR #441 is a separate route-safety follow-up for percent-encoded dot segments, encoded separators and malformed escapes. It is being validated against the current mainline; do not call it integrated until its refreshed exact-head CI and Verify succeed.
+PR #441 merged to Main as `7a9a44e1279e4a61fe79c15666951b7094665afc`. It rejects percent-encoded dot segments, encoded separators, literal backslashes and malformed percent escapes in both route-inventory validators. Exact-head CI #48206639191 and Verify #48206639154 succeeded. Post-merge Main CI #48207899192 and Verify #48207899210 are currently running; keep their status pending until both finish successfully.
 
 ### Source-count comment hygiene
 
