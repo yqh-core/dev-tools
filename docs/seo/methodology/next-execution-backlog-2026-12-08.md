@@ -29,6 +29,40 @@ The check must prove that the sitemap exactly matches all static routes, tool ro
 
 Next after this control: continue safe, shared technical quality and accessibility work; prepare canonical tool/guide quality batches without modifying S1′-protected copy until authoritative clearance is present. Preserve the English-first single-URL indexation model; locale expansion and any production action remain separately gated.
 
+## Execution update — 2026-12-09 (integrated technical controls and B3 count hygiene)
+
+Main is now `a9e82580194b0aefcaddf3b68b1849a4940dec0c`.
+
+### Integrated work
+
+- PR #453, merge commit `bbfc01a6da0ed262b7b7e9888f765fbb43ab9b0f): reciprocal initial-HTML tool↔guide discovery browser checks for four existing task pages (Numeronym Generator, Percentage Calculator, ETA Calculator and Text Statistics), plus exact Main-only API Studio lane classification for the discovery E2E file.
+- PR #454, merge commit `a9e82580194b0aefcaddf3b68b1849a4940dec0c`: `noscript` raw-text handling in the shared generated-HTML scanner and regressions for active script extraction, href links, robots noindex and structured-data parsing; exact validation-only helper marked non-deployable.
+
+### Exact-head and post-merge validation
+
+| Change | Exact-head CI | Exact-head Verify | Post-merge CI | Post-merge Verify |
+|---|---|---|---|---|
+| PR #453 | #48240849962 SUCCESS | #48240850014 SUCCESS | #48242874486 workflow SUCCESS (CI lane skipped by classifier) | #48242874339 workflow SUCCESS; aggregate build SUCCESS |
+| PR #454 | #48243246628 SUCCESS | #48243246459 SUCCESS (Main build, Chromium E2E and artifacts passed) | #48244688862 workflow SUCCESS (CI lane skipped by classifier) | #48244689400 workflow SUCCESS; aggregate build SUCCESS |
+
+Post-merge Main validation lanes were skipped because these batches contain browser tests, validation helpers and Markdown documentation only. This is GitHub integration/build evidence; it is not a production deployment or live production crawl.
+
+### B3 — source-count hygiene audit complete
+
+Reviewed:
+- `src/seo/route-inventory.ts`: route total is derived by iterating all registered route groups.
+- `scripts/build-seo.mjs`: static, tool and guide counts are derived from `STATIC_ROUTES`, `TOOL_SEO_PAGES`, `GUIDE_ARTICLE_PAGES` and generated result arrays.
+- `scripts/seo-build-inventory.mjs`: the private build report derives route/Sitemap partitions from supplied route groups and actual Sitemap paths.
+- `scripts/seo-build-inventory.test.mjs`: small fixed counts are synthetic fixtures proving the formulas and exclusions, not production totals.
+- `src/seo/guide-articles.test.ts`: fixed 3/4/5 counts assert specific article-only section structure, not the total number of routes/pages.
+- `src/seo/route-inventory.test.ts`: five invalid path fixtures test rejection cases; they do not encode a current route count.
+
+No stale fixed production totals such as 121 tools, 249 generated pages or 206 Sitemap URLs were found in these source/build controls. Keep the 116-guide novelty measurement dated 2026-10-17 and the earlier 9 / 1012 comment-count observation as historical baselines, not current inventory. No source count constant needed removal; B3 is complete as a verified no-change audit.
+
+PR #452 remains release-held because it changes rendered existing-page markup and its branch is based on superseded Main. It requires a separate release decision and a fresh exact-head cycle before any merge decision.
+
+No Production deployment/publication, DNS/Cloudflare environment change, analytics/consent change, AdSense action, paid service or spend occurred. S1′ editorial copy remains frozen.
+
 ## Owner direction — build-first SEO (effective 2026-12-08)
 
 This section supersedes the earlier measurement-first ordering below. The owner clarified that DigDevBox is still being built and the current task is comprehensive SEO construction, not repeated analysis of a very small traffic sample.
@@ -123,7 +157,7 @@ Low traffic is expected at this stage and is not a reason to pause SEO construct
 |---|---|---|
 | B1 | Route inventory and sitemap counts | **DONE** — exact-head build evidence is 249 generated HTML pages / 206 sitemap URLs |
 | B2 | Route/canonical/sitemap/app-shell parity | Existing build gates validate uniqueness, slash normalization, noindex app-shell exclusion and sitemap inclusion rules; retain these as hard checks |
-| B3 | Remove stale hardcoded page-count comments in source/tests | Source-only change; no rendered page output change |
+| B3 | Remove stale hardcoded page-count comments in source/tests | **DONE — source audit found no stale production route-count constants to remove; retain explicitly historical measured samples and synthetic test fixtures.** |
 | B4 | Reuse and selectively improve crawl/build gates | No repeated full audit; add a regression test only for a concrete unguarded failure mode |
 | B5 | Reconcile Issue #58/#59 URL-level findings | Only evidenced URL changes; preserve intentional redirects/noindex/canonical states |
 
