@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   extractHtmlStartTagRecords,
   inspectLegacyToolNotice,
+  readHtmlAttribute,
   normalizeLegacyCanonicalMetadata,
   rewriteLegacyAbsoluteHrefs,
 } from './legacy-canonical-transform.mjs';
@@ -21,13 +22,13 @@ describe('normalizeLegacyCanonicalMetadata', () => {
 
   it('inserts missing canonical and og:url before the real head close only', () => {
     const html = '<html><head><!-- <link rel="canonical" href="https://fake.example/"> -->'
-      + '<script>const fake = \\'<meta property="og:url" content="https://fake.example/">\\';</script>'
+      + '<script>const fake = \'<meta property="og:url" content="https://fake.example/">\';</script>'
       + '</head><body></body></html>';
     const result = normalizeLegacyCanonicalMetadata(html, target).html;
     expect(result).toContain('<link rel="canonical" href="' + target + '" />');
     expect(result).toContain('<meta property="og:url" content="' + target + '" />');
     expect(result).toContain('<!-- <link rel="canonical" href="https://fake.example/"> -->');
-    expect(result).toContain('const fake = \\'<meta property="og:url" content="https://fake.example/">\\';');
+    expect(result).toContain('const fake = \'<meta property="og:url" content="https://fake.example/">\';');
   });
 
   it('collapses duplicate real metadata but leaves inert examples untouched', () => {
@@ -40,9 +41,9 @@ describe('normalizeLegacyCanonicalMetadata', () => {
       + fake + '</head></html>';
     const result = normalizeLegacyCanonicalMetadata(html, target).html;
     const links = extractHtmlStartTagRecords(result, 'link')
-      .filter(record => (record.tag.match(/\brel=["']([^"']*)["']/i)?.[1] ?? '').split(/\s+/).includes('canonical'));
+      .filter(record => (readHtmlAttribute(record.tag, 'rel') ?? '').split(/\s+/).includes('canonical'));
     const metas = extractHtmlStartTagRecords(result, 'meta')
-      .filter(record => (record.tag.match(/\bproperty=["']([^"']*)["']/i)?.[1] ?? '').toLowerCase() === 'og:url');
+      .filter(record => (readHtmlAttribute(record.tag, 'property') ?? '').toLowerCase() === 'og:url');
     expect(links).toHaveLength(1);
     expect(metas).toHaveLength(1);
     expect(result).toContain(fake);
@@ -58,7 +59,7 @@ describe('normalizeLegacyCanonicalMetadata', () => {
 describe('rewriteLegacyAbsoluteHrefs', () => {
   it('rewrites only real href attributes and preserves script/comment examples and lookalikes', () => {
     const html = '<!-- <a href="https://digdevbox.com/fake/"> -->'
-      + '<script>const sample = \\'https://digdevbox.com/in-code/\\';</script>'
+      + '<script>const sample = \'https://digdevbox.com/in-code/\';</script>'
       + '<a data-href="https://digdevbox.com/data/" href="https://digdevbox.com/real/">Real</a>';
     const result = rewriteLegacyAbsoluteHrefs(html);
     expect(result.rewritten).toBe(1);
@@ -80,7 +81,7 @@ describe('inspectLegacyToolNotice', () => {
 
   it('ignores fake notice markup and returns no link when the real notice is missing an anchor', () => {
     const fake = '<!-- <div class="dd-toolnotice"><a href="/fake/"> -->'
-      + '<script>const sample = \\'<div class="dd-toolnotice"><a href="/script/">\\';</script>'
+      + '<script>const sample = \'<div class="dd-toolnotice"><a href="/script/">\';</script>'
       + '<template><div class="dd-toolnotice"><a href="/template/"></a></div></template>';
     expect(inspectLegacyToolNotice(fake)).toEqual({ found: false, href: null });
     expect(inspectLegacyToolNotice(fake + '<div class="dd-toolnotice">No link</div>'))

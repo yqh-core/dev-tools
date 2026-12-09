@@ -21,8 +21,8 @@ describe('applyLegacyNoindexMeta', () => {
 
   it('retains fake metadata examples in comments, raw text and templates unchanged', () => {
     const examples = '<!-- <meta name="robots" content="index,follow"> -->'
-      + '<script>const example = \\'<meta name="robots" content="index,follow">\\';</script>'
-      + '<style>.sample::after { content: \\'<meta name="robots" content="index,follow">\\'; }</style>'
+      + '<script>const example = \'<meta name="robots" content="index,follow">\';</script>'
+      + '<style>.sample::after { content: \'<meta name="robots" content="index,follow">\'; }</style>'
       + '<textarea><meta name="robots" content="index,follow"></textarea>'
       + '<title>Example: <meta name="robots" content="index,follow"></title>'
       + '<template><meta name="robots" content="index,follow"></template>'
@@ -36,7 +36,7 @@ describe('applyLegacyNoindexMeta', () => {
 
   it('replaces only actual duplicate robots meta elements and preserves fake examples', () => {
     const fake = '<!-- <meta name="robots" content="noindex,follow"> -->'
-      + '<script>const r = \\'<meta name="robots" content="noindex,follow">\\';</script>';
+      + '<script>const r = \'<meta name="robots" content="noindex,follow">\';</script>';
     const html = '<html><head><meta name="robots" content="index,follow">'
       + '<meta content="noindex" name="robots">' + fake + '</head></html>';
     const result = applyLegacyNoindexMeta(html);
