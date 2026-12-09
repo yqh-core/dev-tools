@@ -1,23 +1,19 @@
-# DigDevBox SEO next-execution backlog
-
-## Latest execution checkpoint — 2026-12-09 (PR #471 browser locator corrections)
+## Latest execution checkpoint — 2026-12-09 (PR #471: SQL selector assertion corrected)
 
 Current Main: `2204d907b94e6216294b9ea072ebc26480f00c42`.
 
 ### Current — CSV-to-JSON + SQL Formatter browser acceptance
 
-PR [#471](https://github.com/yqh-core/dev-tools/pull/471) latest previously tested head `aa7e166294d52a522815fd712963ef4ff9e8536e):
-- Exact-head CI #48290744539: SUCCESS.
-- Exact-head Verify #48290744604: Main build and SEO checks passed, but Chromium E2E reported four test locator timeouts.
-- CSV reason: the `Data preview` heading shares its parent text with a nested row/column summary span, so exact text matching does not match the full element.
-- SQL reason: the document includes the main-site locale `.c-select` before the three tool selectors; fixed indexes selected the wrong control. Resolve controls by their visible label and search the nested option list within the labeled component.
-- These are test selector issues. No app/runtime behavior failure is established. Correct the two selectors only, document the finding, and rerun exact-head CI/Verify.
+PR [#471](https://github.com/yqh-core/dev-tools/pull/471) corrected head `ca222439406e481b708055bcb0e2b3d42a2b645f`:
+- Exact-head CI #48292806222: SUCCESS.
+- Exact-head Verify #48292806201: build/typecheck and SEO checks passed; Chromium finished 299 passed / 1 failed.
+- Remaining failure was an incorrect page-global `.c-select`.nth(0) assertion, which selected the site's English locale control rather than SQL Formatter's Dialect selector. The label-scoped helper had already selected MySQL and verified its selected state.
+- Removed the redundant page-global assertion. The helper's scoped value check and real formatted/minified output assertions remain.
+- This correction changes only a test assertion. No product defect was established. Fresh exact-head CI and Verify are required.
 
 ### Invariants and release boundary
 
-Use the existing Main Chromium Verify lane, exact Main/API ownership guard and combined responsive artifact. No new workflow lane, URL, product runtime, copy, metadata, keyword map, canonical/robots/Sitemap, locale, analytics/consent, production deployment, DNS/Cloudflare, AdSense or spend. S1′ freeze remains active.
-
-
+Reuse the existing Main Chromium Verify lane, exact Main/API ownership guard and combined responsive artifact. No new workflow lane, URL, runtime, copy, metadata, keyword map, canonical/robots/Sitemap, locale, analytics/consent, production deployment, DNS/Cloudflare, AdSense or spend. S1′ freeze remains active.
 
 ### Current implementation batch
 
