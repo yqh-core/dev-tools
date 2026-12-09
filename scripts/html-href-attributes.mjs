@@ -74,8 +74,8 @@ function findRawTextElementEnd(source, contentStart, tagName) {
   const closingTag = new RegExp('</\\s*' + tagName + '\\s*>', 'ig');
   closingTag.lastIndex = contentStart;
   const match = closingTag.exec(source);
-  if (!match) return { contentEnd: source.length, nextIndex: source.length };
-  return { contentEnd: match.index, nextIndex: closingTag.lastIndex };
+  if (!match) return { contentEnd: source.length, nextIndex: source.length, closed: false };
+  return { contentEnd: match.index, nextIndex: closingTag.lastIndex, closed: true };
 }
 
 function scanHtmlStartTagRecords(html, tagNameFilter = null, captureScriptContent = false) {
@@ -137,6 +137,7 @@ function scanHtmlStartTagRecords(html, tagNameFilter = null, captureScriptConten
           content: captureScriptContent && tagName === 'script'
             ? source.slice(index, bounds.contentEnd)
             : null,
+          closed: bounds.closed,
         });
       }
       index = tagName === 'plaintext' ? source.length : bounds.nextIndex;
@@ -157,7 +158,7 @@ export function extractHtmlStartTags(html, tagNameFilter = null) {
 /** Extract actual script elements with their raw text contents and source offsets. */
 export function extractHtmlScriptBlocks(html) {
   return scanHtmlStartTagRecords(html, 'script', true)
-    .map(({ tag, content, start, end }) => ({ tag, content, start, end }));
+    .map(({ tag, content, start, end, closed }) => ({ tag, content, start, end, closed }));
 }
 
 /** Extract exact href attribute values from actual HTML start tags. */
