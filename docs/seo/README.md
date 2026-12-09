@@ -1,6 +1,34 @@
 # DigDevBox SEO knowledge base
 
-## Latest Main checkpoint — 2026-12-09 (PR #465 integrated; Color Contrast next)
+## Latest Main checkpoint — 2026-12-09 (PR #466 integrated; Docker converter next)
+
+Current Main: `bb2bed2d5fda2eee38bb67b6bb17d190d0a92c41`.
+
+[PR #465](https://github.com/yqh-core/dev-tools/pull/465) integrated HMAC Generator browser acceptance as `f9967a57ccd7183c012b0e030373c78d59f9c9f2`. Exact-head CI #48261079669 and Verify #48261079765 passed; post-merge Main CI #48268585776 and Verify #48268585911 also passed.
+
+[PR #466](https://github.com/yqh-core/dev-tools/pull/466) integrated six Color Contrast Checker browser acceptance cases by squash at `bb2bed2d5fda2eee38bb67b6bb17d190d0a92c41`.
+- Exact-head CI [#48269000828](https://github.com/yqh-core/dev-tools/actions/runs/48269000828): SUCCESS.
+- Exact-head Verify [#48269000826](https://github.com/yqh-core/dev-tools/actions/runs/48269000826): SUCCESS; Main typecheck/build, SEO gates, full selected Chromium E2E, responsive screenshot captures and artifact validation/upload all completed. API Studio validation was correctly skipped by the Main-only ownership guard.
+- Cloudflare Pages `apistudio` and `coderkit` PR preview checks passed; these were not Production deployments.
+- Post-merge Main CI [#48271361996](https://github.com/yqh-core/dev-tools/actions/runs/48271361996) and Verify [#48271361844](https://github.com/yqh-core/dev-tools/actions/runs/48271361844): SUCCESS. The changed-path classifier correctly skipped app validation lanes for this test/documentation-only merge.
+
+PR #466 changed one E2E spec, the existing Main Verify selection, the exact Main/API Studio ownership guard and SEO records only. It added no UI/runtime/page-copy/metadata/route changes.
+
+### Next existing route — Docker Run to Compose
+
+- Canonical route: `/docker-run-to-docker-compose-converter/`; `src/seo/keyword-map.ts` classifies it P1 / low competition / landed. This is a project sequencing label, not search-volume, ranking or traffic evidence.
+- The application is pinned to `composerize-ts@0.6.2` in `pnpm-lock.yaml`. The converter exposes distinct messages for options that cannot be translated, options not yet implemented, and parse/conversion errors.
+- Add test-only browser acceptance for the default Compose output, reactive command changes, `--rm` non-translatable notice, `--cidfile` not-yet-implemented notice, unknown-option error, clipboard/download behavior and 320px layout.
+- Reuse the existing Main Chromium Verify lane and Main/API Studio ownership guard; do not add a workflow lane or alter the converter implementation without a separately verified defect.
+
+### Protected work and boundaries
+
+- PR #463 remains Draft / release-held for URL Parser runtime behavior changes.
+- PR #451 remains held for private SEO build output changes; PR #452 remains held for rendered UI/localization changes.
+- S1′ protected editorial content remains frozen. No new URL, page-copy rewrite, title/H1/description, canonical, robots, Sitemap, locale policy, analytics/consent, production setting, DNS/Cloudflare change, AdSense action or spend is included.
+- No Production publication or deployment was performed by PR #465 or #466.
+
+## Historical checkpoint — 2026-12-09 (PR #465 integrated; before PR #466)
 
 Current Main: `f9967a57ccd7183c012b0e030373c78d59f9c9f2`.
 

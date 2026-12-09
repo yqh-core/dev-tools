@@ -1,6 +1,41 @@
 # DigDevBox SEO next-execution backlog
 
-## Latest Main checkpoint — 2026-12-09 (PR #465 integrated; Color Contrast acceptance next)
+## Latest Main checkpoint — 2026-12-09 (PR #466 integrated; Docker converter next)
+
+Current Main: `bb2bed2d5fda2eee38bb67b6bb17d190d0a92c41`.
+
+### Integrated — Color Contrast Checker browser acceptance
+
+PR [#466](https://github.com/yqh-core/dev-tools/pull/466) was squash-merged as `bb2bed2d5fda2eee38bb67b6bb17d190d0a92c41`.
+- Exact-head CI #48269000828: SUCCESS.
+- Exact-head Verify #48269000826: SUCCESS. Main validation passed example/SEO gates, typecheck/build, the full selected Chromium E2E suite (including all six Color Contrast cases), responsive screenshot capture, artifact checks and upload. Main/API Studio ownership correctly skipped the API Studio validation lane.
+- PR preview checks for Cloudflare Pages `apistudio` and `coderkit`: SUCCESS (not Production deployment).
+- Post-merge Main CI #48271361996 and Verify #48271361844: SUCCESS; the classifier skipped app-validation lanes for this test/documentation-only change.
+
+The six browser checks cover default output/verdict matrix; the raw-ratio 4.48:1 / 4.54:1 WCAG boundary; invalid-input recovery; swap symmetry; clipboard summary; and 320px no-overflow. The PR changed only E2E, existing Verify selection, exact Main/API Studio ownership guard and SEO records. No product runtime or editorial page content changed.
+
+### Next batch — Docker Run to Compose converter
+
+- Existing route: `/docker-run-to-docker-compose-converter/`; keyword map classifies it P1 / low competition / landed. This is sequencing metadata, not measured search demand or traffic.
+- Runtime is pinned to `composerize-ts@0.6.2`. Source separates `notTranslatable`, `notImplemented` and `errorDuringConversion` messages.
+- Browser acceptance plan: default Compose output; update output after editing the Docker command; `--rm` non-translatable warning; `--cidfile` not-yet-implemented warning; unknown option error; clipboard and `docker-compose.yml` download; 320px no overflow.
+- Reuse the existing Main Chromium Verify lane and the ownership guard. No new workflow lane and no converter runtime changes planned.
+
+### Previous integrated batch — HMAC Generator
+
+PR [#465](https://github.com/yqh-core/dev-tools/pull/465) merged at `f9967a57ccd7183c012b0e030373c78d59f9c9f2`.
+- Exact-head CI #48261079669 and Verify #48261079765: SUCCESS.
+- Post-merge Main CI #48268585776 and Verify #48268585911: SUCCESS.
+- Test-only browser coverage: HMAC-SHA256/SHA1 vectors, Base64url encoding, reactive secret change/copy affordance and 320px layout.
+
+### Held and protected work
+
+- PR #463 remains Draft / release-held because its URL Parser fix changes runtime output.
+- PR #451 changes private SEO build output and remains release-held.
+- PR #452 contains rendered UI/locale changes and remains release-held.
+- S1′ protected editorial content stays frozen. No new URL, metadata rewrite, canonical/robots/Sitemap/locale change, analytics/consent weakening, DNS/Cloudflare setting, Production publication, AdSense action or spend is included.
+
+## Historical checkpoint — 2026-12-09 (PR #465 integrated; before PR #466)
 
 Current Main: `f9967a57ccd7183c012b0e030373c78d59f9c9f2`.
 
