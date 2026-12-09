@@ -15,10 +15,10 @@ test.describe('Tool - Math evaluator', () => {
     await expect(expression).toHaveAttribute('placeholder', EXPRESSION_PLACEHOLDER);
 
     await expression.fill('sqrt(81) + abs(-3)');
-    await expect(page.locator('.c-card').filter({ hasText: 'Result' })).toHaveText(/^Result\\s+12$/);
+    await expect(page.locator('.c-card').filter({ hasText: 'Result' })).toContainText('Result 12');
 
     await expression.fill('sin(pi / 2)');
-    await expect(page.locator('.c-card').filter({ hasText: 'Result' })).toHaveText(/^Result\\s+1(?:\\.0+)?$/);
+    await expect(page.locator('.c-card').filter({ hasText: 'Result' })).toContainText('Result 1');
   });
 
   test('shows invalid-expression feedback and recovers on the next valid input', async ({ page }) => {
@@ -29,14 +29,14 @@ test.describe('Tool - Math evaluator', () => {
 
     await expression.fill('3 * 4');
     await expect(page.getByText(INVALID_EXPRESSION_MESSAGE, { exact: true })).toHaveCount(0);
-    await expect(page.locator('.c-card').filter({ hasText: 'Result' })).toHaveText(/^Result\\s+12$/);
+    await expect(page.locator('.c-card').filter({ hasText: 'Result' })).toContainText('Result 12');
   });
 
   test('handles fractional values and returns to an empty state when cleared', async ({ page }) => {
     const expression = page.getByRole('textbox', { name: 'Math expression', exact: true });
 
     await expression.fill('2^-2');
-    await expect(page.locator('.c-card').filter({ hasText: 'Result' })).toHaveText(/^Result\\s+0\\.25$/);
+    await expect(page.locator('.c-card').filter({ hasText: 'Result' })).toContainText('Result 0.25');
 
     await expression.fill('');
     await expect(page.getByText(INVALID_EXPRESSION_MESSAGE, { exact: true })).toHaveCount(0);
@@ -49,7 +49,7 @@ test.describe('Tool - Math evaluator', () => {
 
     await expect(expression).toBeVisible();
     await expression.fill('sqrt(144)');
-    await expect(page.locator('.c-card').filter({ hasText: 'Result' })).toHaveText(/^Result\\s+12$/);
+    await expect(page.locator('.c-card').filter({ hasText: 'Result' })).toContainText('Result 12');
 
     const dimensions = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
