@@ -160,3 +160,27 @@ Geek Typing remains technical-health-only for the US/EU growth plan until Englis
 ## Cadence
 
 Run build-first work from Track B and the existing source architecture. Keep Track A deferred and optional. Prepare Track C page-quality batches while S1′ is frozen, then execute after clearance. Work in coherent batches with focused tests and one required CI/Verify cycle; do not run repeated audits or trigger workflows for tiny edits. Track D and E remain selective, no-cost and product-readiness-gated.
+
+
+## Execution update — 2026-12-09 (source-count hygiene and page-quality preparation)
+
+### Mainline baseline refreshed
+
+The current mainline includes the following verified technical SEO work:
+- PR #433: shared actual-element scanning for canonical links, robots metadata, JSON-LD scripts and tool markers; adversarial comment/raw-text/template fixtures.
+- PR #434: source-derived build inventory and exact Sitemap membership validation; acceptance evidence is in `methodology/acceptance-2026-12-09-route-inventory.md`.
+- PR #436: SEO Growth Engineering Skill v1.0.2, including the generated-HTML assertion-integrity rule.
+- PR #437: SEO README and durable route-inventory acceptance record.
+- PR #439: exact-one-real-robots-meta validation for the retained legacy archive, preserving `noindex,follow` fail-closed behavior.
+
+PR #441 merged to Main as `7a9a44e1279e4a61fe79c15666951b7094665afc`. It rejects percent-encoded dot segments, encoded separators, literal backslashes and malformed percent escapes in both route-inventory validators. Exact-head CI #48206639191 and Verify #48206639154 succeeded. Post-merge Main CI #48207899192 and Verify #48207899210 both completed successfully on Main SHA `7a9a44e1279e4a61fe79c15666951b7094665afc`. This closes the route-safety integration validation; it does not constitute a production deployment.
+
+### Numeronym Generator — prepared, not authorized for copy changes
+
+The post-freeze review brief is stored at `docs/seo/briefs/2026-12-09-numeronym-generator-post-freeze-review.md`. It records tested capability boundaries, the existing canonical URL, the relationship between explanatory and generator intent, the title lock, source references and a bounded first-screen review checklist. The decision is to improve the existing canonical page only after authoritative S1′ clearance; no new URL is proposed.
+
+Do not edit the page title, H1, description, body text, FAQs, examples, links or indexability from this brief while the S1′ freeze remains active. This document is preparation, not clearance.
+
+### Unchanged release boundaries
+
+No sitemap expansion, locale URL activation, production deployment, Cloudflare/DNS configuration, analytics/consent change, AdSense review, paid SEO service or spend occurred in this batch. Keep all such actions separately gated.
