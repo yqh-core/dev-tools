@@ -85,21 +85,19 @@ function isSchemaContext(context) {
 }
 
 function parseJsonLd(html, label, failures) {
-  const scripts = [...String(html ?? '').matchAll(/<script\b[^>]*>/gi)];
+  const scripts = extractHtmlScriptBlocks(html);
   const documents = [];
   let scriptIndex = 0;
-  for (const match of scripts) {
-    const type = readHtmlAttribute(match[0], 'type')?.split(';')[0].trim().toLowerCase();
+  for (const script of scripts) {
+    const type = readHtmlAttribute(script.tag, 'type')?.split(';')[0].trim().toLowerCase();
     if (type !== 'application/ld+json') continue;
     scriptIndex += 1;
     const scriptLabel = label + ' JSON-LD script #' + scriptIndex;
-    const contentStart = match.index + match[0].length;
-    const closing = String(html).slice(contentStart).match(/^[\s\S]*?<\/script\s*>/i);
-    if (!closing) {
+    if (!script.closed) {
       failures.push(scriptLabel + ' is not closed');
       continue;
     }
-    const raw = closing[0].replace(/<\/script\s*>$/i, '').trim();
+    const raw = String(script.content ?? '').trim();
     if (!raw) {
       failures.push(scriptLabel + ' is empty');
       continue;
