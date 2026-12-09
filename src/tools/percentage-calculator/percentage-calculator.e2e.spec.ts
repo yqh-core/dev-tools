@@ -502,3 +502,38 @@ test.describe('Percentage calculator batch Chinese localization', () => {
     await expect(panel).toContainText('\u603B\u6298\u6263\u662F 28%');
   });
 });
+
+test('keeps seven calculation modes and expanded panels usable at 320px by keyboard', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto('/percentage-calculator');
+  const modes = page.locator('.percentage-mode-button');
+  await expect(modes).toHaveCount(7);
+  await modes.nth(0).focus();
+  await page.keyboard.press('Tab');
+  await expect(modes.nth(1)).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(modes.nth(1)).toHaveAttribute('aria-pressed', 'true');
+
+  const assertPageFits = async () => {
+    const dimensions = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: document.documentElement.clientWidth,
+    }));
+    expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth + 1);
+  };
+  for (let index = 0; index < 7; index += 1) {
+    await modes.nth(index).click();
+    await expect(modes.nth(index)).toHaveAttribute('aria-pressed', 'true');
+    await assertPageFits();
+  }
+  await page.getByTestId('percentage-batch-panel').locator('summary').click();
+  await expect(page.getByTestId('percentage-batch-panel')).toHaveAttribute('open', '');
+  await assertPageFits();
+  await page.getByTestId('percentage-sequential-panel').locator('summary').click();
+  await expect(page.getByTestId('percentage-sequential-panel')).toHaveAttribute('open', '');
+  await assertPageFits();
+  await page.screenshot({
+    path: testInfo.outputPath('percentage-calculator-320px-expanded-workflows.png'),
+    fullPage: true,
+  });
+});
