@@ -310,3 +310,20 @@ Workflow: [SEO production crawl audit #48228686489](https://github.com/yqh-core/
 4. WebP/AVIF warnings indicate that this crawl found no such image resources. They are not a reason to invent decorative images for a utility-first product; revisit only when meaningful image assets are introduced.
 
 The crawl is a technical baseline and bounded issue-finder. Its successful gate does not convert the diagnostic warnings into a publishing authorization, and it does not justify repeating analytics/traffic audits while site usage is still low.
+
+
+## Execution update — 2026-12-09 (guide Sitemap-state terminology)
+
+### Source finding
+
+The ignored build sidecar previously used the property name `indexed` for the URLs selected by the local guide shape + novelty rule and emitted to `sitemap.xml`. The builder itself did not query Google or Bing indexation. This name blurred three different states: HTML generated, URL included in the Sitemap, and search-engine indexation.
+
+### Bounded correction
+
+- Rename the private sidecar to `.build/guides-sitemap-policy.json`.
+- Replace `indexed` / ambiguous `excluded` fields with explicit `guides.generatedUrls`, `guides.includedInSitemap` and `guides.excludedFromSitemap` fields.
+- Add `searchEngineIndexation.status = not_measured` so no build artifact can be misread as provider-observed indexation.
+- Extract the policy constructor into a pure helper and test route partitioning, duplicate/unknown paths, ratio bounds and the explicit not-measured state.
+- Keep the artifact outside `dist`; the rendered HTML, Sitemap XML, canonical, robots, route registry and user-facing copy are unchanged.
+
+This is a build-evidence/schema correction only. The production build input changes, so Main integration remains release-held until the relevant publication authorization is separately available. Exact-head CI/Verify and generated-output checks remain required; no production deployment is initiated by this change.

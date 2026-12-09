@@ -30,6 +30,7 @@ import { parse } from 'yaml';
 import { parseRegistry } from './lib/locale-registry.mjs';
 import { createSocialCardPng } from './social-cards.mjs';
 import { createSeoBuildInventory } from './seo-build-inventory.mjs';
+import { createGuideSitemapPolicy } from './guide-sitemap-policy.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DRY_RUN = process.argv.includes('--dry-run');
@@ -866,28 +867,18 @@ try {
     + ` = ${sitemapEntries.length} 条（重定向源不收录，未收录 /legacy/*）`,
   );
 
-  // 把这次收录决策落成机器可读的产物：静态检查（verify 脚本）因此不必自己重算正则，
-  // 只要比对 sitemap 与这份清单；实测值也留在里面，改门槛时能看见当初是按什么定的。
-  //
-  // 刻意写在 dist **外面**：dist 整个会被部署，`/guides/_index-policy.json` 会变成
-  // 任何人都能取到的公开文件（把我们自己的重复度实测值发给竞争对手和爬虫）。
+  // This private build artifact records generated-guide and Sitemap membership states.
+  // Sitemap membership is a discovery signal, not observed Google/Bing indexation.
+  // Keep the file outside dist: it contains internal content-quality measurements.
   if (!DRY_RUN) {
-    const policy = {
+    const policy = createGuideSitemapPolicy({
       generatedAt: new Date().toISOString(),
       rule: guideAudit.rule,
       minNovelRatio: GUIDE_MIN_NOVEL_RATIO,
-      measured: {
-        min: Math.min(...ratios),
-        median: ratios.slice().sort((a, b) => a - b)[ratios.length >> 1],
-        max: Math.max(...ratios),
-      },
-      generated: GUIDE_ARTICLE_PAGES.length,
-      indexed: novelPass.map(p => canonicalUrl(p.path)),
-      excluded: excludedDetail,
-      excludedTally: excludedDetail.reduce((acc, e) => {
-        acc[e.reason] = (acc[e.reason] || 0) + 1;
-        return acc;
-      }, {}),
+      ratios,
+      generatedGuideUrls: GUIDE_ARTICLE_PAGES.map(page => canonicalUrl(page.path)),
+      includedInSitemapUrls: novelPass.map(page => canonicalUrl(page.path)),
+      excludedFromSitemap: excludedDetail,
       crossLinkScan: { checked: linkScan.checked, dangling: linkScan.dangling },
       entryLinks: {
         expected: entryScan.expected,
@@ -902,10 +893,10 @@ try {
         orphans,
         orphansWithoutToolEdges: orphansNoToolEdge.length,
       },
-    };
-    const policyFile = join(root, '.build/guides-index-policy.json');
+    });
+    const policyFile = join(root, '.build/guides-sitemap-policy.json');
     await mkdir(dirname(policyFile), { recursive: true });
-    await writeFile(policyFile, `${JSON.stringify(policy, null, 2)}\n`, 'utf8');
+    await writeFile(policyFile, `${JSON.stringify(policy, null, 2)}\\n`, 'utf8');
   }
 
   let thinPages = 0;
