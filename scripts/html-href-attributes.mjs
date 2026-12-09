@@ -1,9 +1,9 @@
 /**
  * Read exact HTML attributes and extract href values from actual start tags.
  *
- * This deliberately avoids word-boundary regexes such as /\\bhref=/, which
- * also match data-href and xlink:href. Comments and raw-text/template contents
- * are not navigable document links and are excluded from the href scan.
+ * This avoids word-boundary regexes such as /\bhref=/, which also match
+ * data-href and xlink:href. Comments and raw-text/template contents are not
+ * navigable document links and are excluded from the href scan.
  */
 
 function findTagEnd(source, start) {
@@ -21,34 +21,34 @@ function findTagEnd(source, start) {
   return -1;
 }
 
-/** Return the decoded-as-authored string for one exact attribute name. */
+/** Return the authored string for one exact attribute name. */
 export function readHtmlAttribute(tag, name) {
   const source = String(tag ?? '');
   const target = String(name ?? '').toLowerCase();
   if (!target) return null;
 
-  const tagName = /^<\\s*[^\\s/>]+/.exec(source);
+  const tagName = /^<\s*[^\s/>]+/.exec(source);
   if (!tagName) return null;
 
   let index = tagName[0].length;
   while (index < source.length) {
-    while (/\\s/.test(source[index] ?? '')) index += 1;
+    while (/\s/.test(source[index] ?? '')) index += 1;
     if (index >= source.length || source[index] === '>' || source[index] === '/') break;
 
     const nameStart = index;
-    while (index < source.length && !/[\\s=/>]/.test(source[index])) index += 1;
+    while (index < source.length && !/[\s=/>]/.test(source[index])) index += 1;
     if (index === nameStart) {
       index += 1;
       continue;
     }
 
     const attributeName = source.slice(nameStart, index).toLowerCase();
-    while (/\\s/.test(source[index] ?? '')) index += 1;
+    while (/\s/.test(source[index] ?? '')) index += 1;
 
     let value = null;
     if (source[index] === '=') {
       index += 1;
-      while (/\\s/.test(source[index] ?? '')) index += 1;
+      while (/\s/.test(source[index] ?? '')) index += 1;
 
       const quote = source[index];
       if (quote === '"' || quote === "'") {
@@ -59,7 +59,7 @@ export function readHtmlAttribute(tag, name) {
         if (source[index] === quote) index += 1;
       } else {
         const valueStart = index;
-        while (index < source.length && !/[\\s>]/.test(source[index])) index += 1;
+        while (index < source.length && !/[\s>]/.test(source[index])) index += 1;
         value = source.slice(valueStart, index);
       }
     }
@@ -71,7 +71,7 @@ export function readHtmlAttribute(tag, name) {
 }
 
 function skipRawTextElement(source, contentStart, tagName) {
-  const closingTag = new RegExp('</\\\\s*' + tagName + '\\\\s*>', 'ig');
+  const closingTag = new RegExp('</\\s*' + tagName + '\\s*>', 'ig');
   closingTag.lastIndex = contentStart;
   const match = closingTag.exec(source);
   return match ? closingTag.lastIndex : source.length;
@@ -107,9 +107,9 @@ export function extractHtmlHrefAttributes(html) {
     index = end + 1;
 
     // Ignore declarations, processing instructions and closing tags.
-    if (/^<\\s*[!?/]/.test(tag)) continue;
+    if (/^<\s*[!?/]/.test(tag)) continue;
 
-    const nameMatch = /^<\\s*([a-z][a-z0-9:-]*)\\b/i.exec(tag);
+    const nameMatch = /^<\s*([a-z][a-z0-9:-]*)\b/i.exec(tag);
     if (!nameMatch) continue;
     const tagName = nameMatch[1].toLowerCase();
 
