@@ -4,7 +4,7 @@ This directory is the version-controlled SEO knowledge base for the DigDevBox ma
 
 ## Execution checkpoint — 2026-12-09 (current Main and release-held follow-ons)
 
-Current Main is `4a0477f0fefd6c9892b94950881c5fd1f3ce2be6`. Its push-triggered validation is complete: CI #48245061729 SUCCESS and Verify #48245061406 SUCCESS. This commit records the source-count hygiene audit; it does not change rendered pages, SEO metadata, routes, Sitemap, robots, locale, analytics/consent or production settings.
+Main baseline at the start of this documentation refresh: `45cb8a71c3fe82e5eb227da2599c8d29441efcec`. The preceding docs checkpoint commit changed only this README and the SEO execution backlog; the three calculator UI/service/test/guide/keyword/cluster source snapshots referenced below remain unchanged from the product/source baseline `4a0477f0fefd6c9892b94950881c5fd1f3ce2be6`. Main push validation for that prior checkpoint was CI #48245061729 SUCCESS and Verify #48245061406 SUCCESS.
 
 The next existing-page quality work is prepared in three already-open PRs. Their recorded checks are successful on their respective exact historical heads, but none is currently mergeable against Main:
 
@@ -20,7 +20,7 @@ The existing content freeze is unchanged: S1′ protected titles, H1s, descripti
 
 ## Latest integrated technical SEO controls — 2026-12-09
 
-Current Main: `4a0477f0fefd6c9892b94950881c5fd1f3ce2be6` (latest follow-up records the B3 source-count audit; PR #453/#454 remain the latest integrated SEO source/test controls).
+Integrated source/test base: `a9e82580194b0aefcaddf3b68b1849a4940dec0c`; docs sync merge: `4a0477f0fefd6c9892b94950881c5fd1f3ce2be6`; later documentation-only checkpoint: `45cb8a71c3fe82e5eb227da2599c8d29441efcec`.
 
 Two source-integrity batches have been integrated after exact-head validation:
 
@@ -56,6 +56,15 @@ The Main static-HTML browser regression now covers homepage discovery, the JSON 
 PR #454 integrated the `noscript` raw-text correction into the shared HTML start-tag scanner used by generated-HTML validation. Under the documented scripting-enabled `text/html` parsing mode, markup-looking content inside `noscript` is not treated as active metadata, links or JSON-LD. Regression coverage spans script extraction, href extraction, noindex detection and the structured-data output gate. The parser links to the HTML Standard and explicitly documents that it does not emulate the disabled-scripting parse mode.
 
 The parser is a validation-only helper, not a site asset or page generator; the production deployability classifier records that exact helper path as non-deployable. Unknown script/build paths remain deployable by default. PR #454 exact-head CI/Verify and post-merge Main aggregate build all passed. No generated HTML, routes, page copy, canonical, robots, Sitemap, locale, analytics/consent or production environment was changed.
+
+## Post-freeze page-quality preparation — 2026-12-09
+
+Prepared source-backed briefs for the existing Percentage Calculator, ETA Calculator and Text Statistics routes:
+- [Three-page post-freeze review](briefs/2026-12-09-percentage-eta-text-statistics-post-freeze-review.md).
+
+The document records the verified calculation/analysis features, current keyword-map primary and candidate terms, locked titles, existing guide/task-cluster relationships, product limitations and post-clearance QA questions. It is explicitly PREPARED / NOT AUTHORIZED FOR PAGE-COPY EXECUTION. Candidate phrases are mapped terms, not measured demand. No new URL, keyword-map entry, task cluster, page-copy edit, title/metadata change, application code, Sitemap, canonical, robots, analytics/consent, production change or spend is included.
+
+The current Main distinctions are preserved: PR #452's proposed Text Statistics native input label and ETA 320px pause-input layout correction are still unmerged/release-held and are not described as shipped.
 
 ## Start here
 1. Site profile and source-of-truth map: PROFILE.md

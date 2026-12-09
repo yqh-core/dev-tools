@@ -414,3 +414,15 @@ Reference: [WHATWG HTML Standard — parsing in the body with scripting enabled]
 ### Boundaries
 
 This is parser/validator/test and engineering-documentation work only. It does not modify generated page markup, title/H1/description, page copy, URL registry, canonical, robots, Sitemap, locale, analytics/consent, Cloudflare/DNS/production settings or any paid service. S1′ editorial freeze remains unchanged. The existing CI and Verify workflows remain the required exact-head gates; no new workflow lane is added.
+
+## Execution update — 2026-12-09 (Percentage / ETA / Text Statistics post-freeze briefs)
+
+Prepared `docs/seo/briefs/2026-12-09-percentage-eta-text-statistics-post-freeze-review.md` against the current source-of-truth set for three existing canonical routes:
+
+- Percentage Calculator: seven compute modes, batch rows, CSV/TSV, browser-local history and the sequential adjustment workflow; denominator/reverse-rate/percentage-point constraints are recorded.
+- ETA Calculator: known-rate or manually observed throughput, remaining-work estimate, buffer, planned pauses, continuous or weekday windows, device-timezone behavior and deadline pace; live telemetry, travel routing and holiday calendars are explicitly out of scope.
+- Text Statistics: Unicode/encoding metrics, locale segmentation, custom character budget, top-term denominator, English-only stop-word filter and estimated reading/speaking times; search-volume/SEO-score claims and perfect legacy-browser CJK segmentation are explicitly excluded.
+
+The existing keyword-map ownership and title locks are retained. No keyword, URL or task-cluster change is proposed. No fresh SERP claim is made; a dated SERP/task-format review is required after S1′ clearance before any query ownership, title or page-format change.
+
+Status: **PREPARED / NOT AUTHORIZED FOR PAGE-COPY EXECUTION**. No protected content, metadata, route, canonical, robots, Sitemap, app code or production setting changed. No new URL, spend, AdSense action or analytics/consent action occurred. The held PR #452 label/layout corrections are not treated as Mainline features.
