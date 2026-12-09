@@ -20,6 +20,8 @@ Current source implements MD5, RIPEMD160, SHA1, SHA3, SHA224, SHA256, SHA384 and
 
 PR #465 is open at exact head `d7696afb4a77e053c3fdd5b00c89dd2e7b1d2429`. Its first Verify run showed two hidden-dropdown click timeouts; the tests now use the custom select's source-backed keyboard interaction. Fresh CI #48258870442 is SUCCESS; fresh Verify #48258870563 is still in the Main Chromium suite. Do not reuse earlier check results for the current head.
 
+Current HMAC PR #465 head: `479d6dbff01ca3ed2b983d1edb98ed72c16f8289`. Earlier Verify attempts exposed two categories of selector-test defects: first hidden dropdown clicks, then page-global select indexes resolving to the wrong control. The current test helper scopes each control through its rendered label row, confirms its own dropdown is visible, checks the highlighted option after keyboard navigation and verifies the selected label before the digest. Fresh exact-head CI/Verify are running; no result is claimed yet.
+
 ### Prepared follow-on — Color Contrast Checker
 
 The next existing-tool candidate is `/color-contrast-checker/`, mapped P1 / high competition / landed. Source and unit tests confirm raw-ratio WCAG decisions, including the 4.48 / 4.54 boundary, plus an existing four-row AA/AAA result matrix. A separate branch is prepared with six real-browser cases for the default calculation, threshold matrix, invalid-input recovery, swap symmetry, copy summary and 320px fit.

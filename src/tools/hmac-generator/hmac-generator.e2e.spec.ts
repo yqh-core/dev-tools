@@ -5,16 +5,36 @@ test.describe('Tool - HMAC Generator', () => {
     await page.goto('/hmac-generator/');
   });
 
-  async function chooseSelectOptionWithKeyboard(page: import('@playwright/test').Page, selectIndex: number, optionIndex: number) {
-    const control = page.locator('.c-select-input').nth(selectIndex);
+  async function chooseSelectOptionWithKeyboard(
+    page: import('@playwright/test').Page,
+    label: string,
+    initialOption: string,
+    optionIndex: number,
+    expectedOption: string,
+  ) {
+    const labelElement = page.getByText(label, { exact: true });
+    const labelRow = labelElement.locator('xpath=..');
+    const selectRoot = labelRow.locator('.c-select');
+    const control = selectRoot.locator('.c-select-input');
+    const dropdown = selectRoot.locator('.c-select-dropdown');
+    const highlightedOption = dropdown.locator('.c-select-dropdown-option.hover');
+
+    await expect(control).toHaveText(label === 'Hashing function' ? 'SHA256' : 'Hexadecimal (base 16)');
     await control.focus();
     await control.press('Enter');
+
+    await expect(dropdown).toBeVisible();
+    await expect(highlightedOption).toHaveText(initialOption);
 
     for (let index = 0; index < optionIndex; index++) {
       await control.press('ArrowDown');
     }
 
+    await expect(highlightedOption).toHaveText(expectedOption);
     await control.press('Enter');
+    await expect(dropdown).toBeHidden();
+    await expect(control).toHaveText(expectedOption);
+
     return control;
   }
 
@@ -31,8 +51,7 @@ test.describe('Tool - HMAC Generator', () => {
     await page.getByLabel('Plain text to compute the hash').fill('The quick brown fox jumps over the lazy dog');
     await page.getByLabel('Secret key').fill('key');
 
-    const algorithm = await chooseSelectOptionWithKeyboard(page, 0, 2);
-    await expect(algorithm).toContainText('SHA1');
+    await chooseSelectOptionWithKeyboard(page, 'Hashing function', 'MD5', 2, 'SHA1');
     await expect(page.getByLabel('HMAC of your text')).toHaveValue(
       'de7c9b85b8b78aa6bc8a7a36f70a90701c9db4d9',
     );
@@ -42,8 +61,7 @@ test.describe('Tool - HMAC Generator', () => {
     await page.getByLabel('Plain text to compute the hash').fill('The quick brown fox jumps over the lazy dog');
     await page.getByLabel('Secret key').fill('key');
 
-    const encoding = await chooseSelectOptionWithKeyboard(page, 1, 3);
-    await expect(encoding).toContainText('Base64-url');
+    await chooseSelectOptionWithKeyboard(page, 'Output encoding', 'Binary (base 2)', 3, 'Base64-url (base 64 with url safe chars)');
     await expect(page.getByLabel('HMAC of your text')).toHaveValue(
       /^97yD9DBThCSxMpjmqm-xQ-9NWaFJRhdZl0edvC0aPNg=?$/,
     );
