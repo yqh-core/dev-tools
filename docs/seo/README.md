@@ -1,26 +1,50 @@
 # DigDevBox SEO knowledge base
 
+## Latest Main checkpoint — 2026-12-09 (PR #461 integrated; P1 converter coverage next)
+
+Current Main: `2f379118d3a89b615c1fbb44a6cd0309079d4870`.
+
+[PR #461](https://github.com/yqh-core/dev-tools/pull/461) merged at `2f379118d3a89b615c1fbb44a6cd0309079d4870` after exact-head CI #48247744288 SUCCESS and Verify #48247744295 SUCCESS. The Verify run completed the Main build, SEO prechecks, full selected Chromium E2E suite, responsive screenshot checks and artifact upload. Post-merge Main CI #48249332227 and Verify #48249332157 also completed SUCCESS.
+
+The PR integrated browser regression only for the existing Math Evaluator and Percentage Calculator workflows, updated the existing Chromium Verify selection, and synchronized these SEO documents. No Vue component, product behavior, visible page copy, title/H1/meta description, keyword map, route, canonical, robots, Sitemap, locale, analytics/consent, Cloudflare production configuration or deployment setting changed.
+
+PR #458 is closed as superseded. PRs #448, #451 and #452 remain open **Draft** and release-held: #448's native Math Evaluator input label is a separate rendered-markup change; #451 changes the production SEO build artifact; #452 retains the remaining Numeronym, ETA and Text Statistics UI/localization changes. The Percentage Calculator E2E-only case from #452 was extracted into #461.
+
+### Next P1 existing-tool browser acceptance
+
+Prepare focused browser regressions for the existing `/base64-string-converter/` and `/url-encoder/` routes. The current keyword-map records mark both as P1 / high competition and landed; this is planning state, not search-volume, ranking or indexation evidence.
+
+- Base64 String Converter: verify Unicode round-trip, URL-safe Base64 encoding/decoding, invalid-input feedback and recovery, plus 320px viewport fit.
+- URL Encoder: verify `encodeURIComponent` percent-encoding round-trip, malformed escape feedback and recovery, plus 320px viewport fit.
+- Add both specs to the existing Main Chromium Verify command. No new workflow lane, page, guide, URL, metadata or copy change is needed.
+
+These are test-only changes. If a real mobile overflow or usability defect is found, record it separately and keep any rendered UI correction behind the Production publication gate.
+
 This directory is the version-controlled SEO knowledge base for the DigDevBox main-site repository. It combines the six-video research set, integrated methodology, DigDevBox-specific commercial SEO method, reusable SEO Growth Engineering Skill, project evidence and an evidence-led operating review.
 
-## Execution checkpoint — 2026-12-09 (current Main and release-held follow-ons)
+### Verify ownership guard
 
-Current Main at this review: `f65943cbb3a208af85556784ded53d6f9ad5242e`. PR #459 added the Math Evaluator post-freeze product/page brief; exact-head and post-merge CI/Verify workflows and aggregate build all passed, with application validation skipped by the documentation-only classifiers. No product, guide, keyword-map or cluster source changed.
+The Main Chromium E2E step retains its stable `E2E — JSON Workspace privacy` name prefix because `scripts/workflow-validation-ownership.check.mjs` asserts that ownership contract. The ownership test now explicitly includes the Math Evaluator, Base64 String Converter and URL Encoder specs, and verifies they run once in Main and never in the independent API Studio lane.
+
+## Previous Main checkpoint — 2026-12-09 (after PR #460, before PR #461)
+
+Main at that earlier checkpoint: `f65943cbb3a208af85556784ded53d6f9ad5242e`. PR #459 added the Math Evaluator post-freeze product/page brief; exact-head and post-merge CI/Verify workflows and aggregate build all passed, with application validation skipped by the documentation-only classifiers. No product, guide, keyword-map or cluster source changed.
 
 The next existing-page quality work is prepared in three already-open PRs. Their recorded checks are successful on their respective exact historical heads, but none is currently mergeable against Main:
 
 | PR | Scope | Exact PR head | CI | Verify | Branch relation to current Main | Release disposition |
 |---|---|---|---|---|---|---|
-| [#448](https://github.com/yqh-core/dev-tools/pull/448) | Math Evaluator accessible field label and real browser task acceptance | `c387eee2b7ce293052b0cbad8bda5a1900ccbc70` | #48229053598 SUCCESS | #48229053610 SUCCESS | 2 ahead / 8 behind; diverged | Browser tests extracted to a test-only follow-up; native input label remains release-held |
-| [#451](https://github.com/yqh-core/dev-tools/pull/451) | Explicit Sitemap-membership vs. search-engine-indexation state | `2551ebd7bec462c8124cbc0309096057c59d9468` | #48236475139 SUCCESS | #48236475099 SUCCESS | 2 ahead / 7 behind; diverged | Hold; changes the production SEO build input |
-| [#452](https://github.com/yqh-core/dev-tools/pull/452) | 320px/390px, keyboard, input labels and table-overflow acceptance for existing tools | `232c76bb6a629384de230cf6aa9299c0b8dd1fbe` | #48240347329 SUCCESS | #48240347380 SUCCESS | 12 ahead / 7 behind; diverged | Hold; remaining rendered UI changes stay release-held; Percentage E2E is extracted |
+| [#448](https://github.com/yqh-core/dev-tools/pull/448) | Math Evaluator accessible field label and real browser task acceptance | `c387eee2b7ce293052b0cbad8bda5a1900ccbc70` | #48229053598 SUCCESS | #48229053610 SUCCESS | 2 ahead / 9 behind; diverged | Draft; browser tests integrated in #461; native input label remains release-held |
+| [#451](https://github.com/yqh-core/dev-tools/pull/451) | Explicit Sitemap-membership vs. search-engine-indexation state | `2551ebd7bec462c8124cbc0309096057c59d9468` | #48236475139 SUCCESS | #48236475099 SUCCESS | 2 ahead / 8 behind; diverged | Draft / release-held; changes the production SEO build input |
+| [#452](https://github.com/yqh-core/dev-tools/pull/452) | 320px/390px, keyboard, input labels and table-overflow acceptance for existing tools | `232c76bb6a629384de230cf6aa9299c0b8dd1fbe` | #48240347329 SUCCESS | #48240347380 SUCCESS | 12 ahead / 8 behind; diverged | Draft / release-held; remaining rendered UI changes stay release-held; Percentage E2E is extracted |
 
 The run results above prove only the exact PR heads named in the table. Rebase or any code update invalidates that exact-head evidence and requires a fresh CI + Verify cycle. Do not merge a stale/diverged branch, treat an old green run as current validation, or infer production publication from a passing preview/build.
 
 The existing content freeze is unchanged: S1′ protected titles, H1s, descriptions, body copy, FAQs, examples and links remain locked absent an authoritative clearance record. No new URLs, paid tools, analytics/consent changes, AdSense action, DNS/Cloudflare change or Production publication is included in this checkpoint.
 
-## Existing-tool browser acceptance — Math Evaluator and Percentage Calculator (test-only)
+## Integrated browser acceptance — Math Evaluator and Percentage Calculator (PR #461)
 
-Prepared from current Main `f65943cbb3a208af85556784ded53d6f9ad5242e`, after the Math Evaluator post-freeze brief and the Main/release-hold documentation checkpoint were integrated.
+Integrated to Main at `2f379118d3a89b615c1fbb44a6cd0309079d4870` after the Math Evaluator post-freeze brief and Main/release-hold documentation checkpoint.
 
 This batch separates safe browser regression work from stale PR branches without importing rendered UI changes:
 
@@ -28,13 +52,13 @@ This batch separates safe browser regression work from stale PR branches without
 - **Percentage Calculator:** test keyboard-only navigation across all seven calculation modes, 320px no-overflow behavior, and expanded batch/sequential workflow panels. The page component and selectors already exist in Main; only the E2E spec changes.
 - **Verify:** add the Math Evaluator test to the existing Main Chromium selection. Percentage Calculator is already selected; no new workflow lane is added.
 
-The previous Math test branch had exact CI #48246448560 SUCCESS and Verify #48246448553 SUCCESS, including the full selected Chromium suite. Those checks used the pre-#459/#460 Main and are historical only; this branch reruns them on current Main.
+The old #458 head's CI #48246448560 and Verify #48246448553 also succeeded, but its base was superseded by #459/#460. PR #461 replayed the test coverage on current Main and added Percentage Calculator keyboard/mobile coverage before its own exact-head checks.
 
 No Vue component, app behavior, visible copy, guide text, title/H1/meta description, keyword map, route, canonical, robots, Sitemap, locale, analytics/consent, Cloudflare production setting, DNS, AdSense, paid service or Production deployment is changed. The visible Math Evaluator input label and other UI/accessibility changes from PRs #448/#452 remain release-held.
 
 ## Latest integrated technical SEO controls — 2026-12-09
 
-Integrated source/test base: `a9e82580194b0aefcaddf3b68b1849a4940dec0c`; docs sync merge: `4a0477f0fefd6c9892b94950881c5fd1f3ce2be6`; follow-on docs baseline: `45cb8a71c3fe82e5eb227da2599c8d29441efcec`; current Main at this review: `f65943cbb3a208af85556784ded53d6f9ad5242e`.
+Integrated source/test base: `a9e82580194b0aefcaddf3b68b1849a4940dec0c`; docs sync merge: `4a0477f0fefd6c9892b94950881c5fd1f3ce2be6`; follow-on docs baseline: `45cb8a71c3fe82e5eb227da2599c8d29441efcec`; current Main at this review: `2f379118d3a89b615c1fbb44a6cd0309079d4870`.
 
 Two source-integrity batches have been integrated after exact-head validation:
 
@@ -50,6 +74,7 @@ Exact-head checks:
 - PR #459: CI #48247037307 workflow SUCCESS; Verify #48247037277 workflow SUCCESS with aggregate build SUCCESS.
 - PR #455: CI #48244989027 workflow SUCCESS (CI lane skipped); Verify #48244988845 workflow SUCCESS with aggregate build SUCCESS.
 - PR #456: CI #48245993657 workflow SUCCESS (CI lane skipped); Verify #48245993633 workflow SUCCESS with aggregate build SUCCESS.
+- PR #461: exact-head CI #48247744288 SUCCESS; Verify #48247744295 SUCCESS including full selected Chromium E2E and artifact checks; post-merge Main CI #48249332227 and Verify #48249332157 SUCCESS.
 
 Post-merge Main validation:
 - PR #453: CI #48242874486 workflow SUCCESS; Verify #48242874339 workflow SUCCESS with aggregate build SUCCESS.
