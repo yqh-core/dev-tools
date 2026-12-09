@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { inspectStructuredDataOutput } from './structured-data-output.mjs';
 
@@ -291,5 +292,23 @@ describe('inspectStructuredDataOutput', () => {
     expect(inspectStructuredDataOutput([], [], origin).failures).toEqual([
       'no generated HTML pages were supplied for structured-data validation',
     ]);
+  });
+});
+
+
+describe('standalone 404 fallback copy and recovery path', () => {
+  const fallback = readFileSync(new URL('../public/404.html', import.meta.url), 'utf8');
+
+  it('keeps the 404 noindex and does not advertise an unsupported tool count', () => {
+    expect(fallback).toMatch(/<meta name="robots" content="noindex"\s*\/>/i);
+    expect(fallback).toMatch(/<meta name="description" content="[^"]+"\s*\/>/i);
+    expect(fallback).not.toMatch(/100\+|free online developer tools/i);
+    expect(fallback).not.toMatch(/<link\b[^>]*rel=["']canonical["']/i);
+    expect(fallback).toMatch(/<h1>Page not found<\/h1>/i);
+  });
+
+  it('provides a direct homepage recovery link with clear action text', () => {
+    expect(fallback).toMatch(/<a class="btn" href="\/">Browse developer tools<\/a>/i);
+    expect(fallback).toMatch(/<a class="sub" href="\/about\/">About DigDevBox<\/a>/i);
   });
 });
