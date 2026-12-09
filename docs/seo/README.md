@@ -48,6 +48,14 @@ Only browser tests, the existing Verify selection, ownership checks and SEO docu
 
 This directory is the version-controlled SEO knowledge base for the DigDevBox main-site repository. It combines the six-video research set, integrated methodology, DigDevBox-specific commercial SEO method, reusable SEO Growth Engineering Skill, project evidence and an evidence-led operating review.
 
+### Next existing-tool browser acceptance — Color Contrast Checker
+
+The next candidate after the HMAC Generator batch is the existing `/color-contrast-checker/` route, classified P1 / high competition / landed in the source keyword map. This is project priority metadata, not demand or ranking evidence.
+
+Source review confirms input support for `#rgb`, `#rrggbb`, `rgb()` and `rgba()`; the existing UI computes four WCAG thresholds from the unrounded raw ratio and exposes invalid-pair handling, colour swapping, a summary-copy action and responsive layout. The service's unit tests already cover the 4.48 / 4.54 AA boundary.
+
+Proposed test-only acceptance: default ratio and verdict matrix; `#777777` vs white (4.48:1) and `#767676` vs white (4.54:1) across normal/large AA/AAA rows; invalid-input recovery; swap symmetry; clipboard summary; 320px no-overflow. Keep the existing Main Chromium lane and Main/API Studio ownership guard. No page UI, copy, metadata, route, keyword-map or production setting change is proposed.
+
 ### Verify ownership guard
 
 The Main Chromium E2E step retains its stable `E2E — JSON Workspace privacy` name prefix because `scripts/workflow-validation-ownership.check.mjs` asserts that ownership contract. The ownership test now explicitly includes the Math Evaluator, Base64 String Converter and URL Encoder specs, and verifies they run once in Main and never in the independent API Studio lane.
