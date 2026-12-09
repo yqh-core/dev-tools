@@ -1,3 +1,13 @@
+## 2026-12-09 execution sequencing — API Studio collection-scope slice
+
+The next API Studio product-code change is deliberately queued behind the currently open product-code PR batch. A product's priority does not justify violating the one-code-WIP rule or branching from stale Main. Reconcile existing code PRs first, then branch from a freshly read Main SHA.
+
+The implementation should be one coherent vertical slice: stable collection identity + scoped value/metadata model + old-store/backup migration + shared resolver and script context + import/export + tests + user guidance. Do not create an early UI-only or importer-only PR that depends on an unfinished storage model.
+
+Freeze one candidate SHA, run one exact-head CI/Verify/affected Pages Preview set, inspect results at a meaningful milestone, and verify the merge SHA and Production journey after merge. Do not claim local validation when only GitHub API source inspection was available.
+
+---
+
 ## 2026-12-03 method update — batch delivery, exact-tree check reuse and path-scoped validation
 
 **Current release example:** Main PR #413 → merged SHA `d9cd888112f4bf551db7ca42918b5d4bbdc7eda1`. CI/Verify passed on tested candidate `cfca581`; merge commit tree was byte-identical, so Main CI/Verify reused only those exact successful checks. Production Smoke #47102430047 and SEO Crawl #47102430152 then passed; production visual checks recorded 8/8 homepage tests and 5/5 HTTP Status Checker journeys. This establishes the following repeatable method:

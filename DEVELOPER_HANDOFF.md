@@ -1,3 +1,16 @@
+## 2026-12-09 owner-directed API Studio continuation — collection variable isolation
+
+- Owner explicitly re-prioritized API Studio and authorized renewed product work, superseding the 2026-12-04 feature freeze for the next evidence-led slice only.
+- Main discovery SHA: `d1bf588694b59a88704976b0568435b17e860536`.
+- Finding: `src/tools/api-debugger/environments.ts` stores Collection variables in one workspace-wide `collection` map and metadata in one workspace-wide `variableMetadata.collection` map. This is insufficient for multiple independent collections with same-named keys and prevents safe Postman Collection `variable[]` mapping.
+- Selected slice and exact acceptance/migration/security requirements: [Issue #303](https://github.com/yqh-core/dev-tools/issues/303), 2026-12-09 owner-directed addendum.
+- Official competitor evidence checked 2026-12-09: Postman v12 defines collection variables as scoped to a collection and resolves the narrowest scope; Bruno's OpenCollection is a portable file format; JetBrains HTTP Client 2026.3 is an editor-first alternative. Links and limitations are recorded in #303.
+- Seven product-code PRs were open at inspection (#478, #477, #463, #452, #451, #448, #443). Do not open a second code WIP. No local tests ran; this was GitHub source inspection, not a checkout execution.
+- Next: reconcile the active code queue, inspect stable collection identity, then implement collection-scoped values+metadata and backward-compatible migration before any Postman UI expansion. Re-read `docs/api-studio/PM_SUPPORT_MATRIX.md` before modifying script context; unsupported APIs remain fail-closed.
+- No product code, workflow, Relay, Cloudflare, DNS, billing, secret, or Production setting was changed.
+
+---
+
 
 
 ## 2026-12-04 live production refresh — DigImg B.2 delivered; consent-history UX defect open

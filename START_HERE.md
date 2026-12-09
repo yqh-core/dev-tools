@@ -1,3 +1,15 @@
+# CURRENT OWNER-DIRECTED CONTINUATION — 2026-12-09 (API Studio collection-scope isolation selected; implementation queued)
+
+- Owner explicitly re-prioritized API Studio as the highest product priority and authorized renewed evidence-led work. This supersedes the 2026-12-04 feature freeze for the next bounded slice only; no hosted Vault/team sync, protocol expansion, Relay/account/Cloudflare changes or security-gate relaxation is authorized.
+- Current Main at discovery: `d1bf588694b59a88704976b0568435b17e860536`.
+- Selected next slice: per-collection variable isolation. Current `src/tools/api-debugger/environments.ts` has a single workspace-wide Collection map and metadata map, so two collections cannot independently define the same collection-scope key. This is a concrete model limitation and blocks safe Postman Collection `variable[]` round trips.
+- Exact source evidence, competitor references, migration/acceptance requirements and execution sequencing are recorded in [Issue #303](https://github.com/yqh-core/dev-tools/issues/303), 2026-12-09 addendum.
+- **No API Studio product code is changed in this discovery pass.** Main had seven open product-code PRs (#478, #477, #463, #452, #451, #448, #443) at inspection. Respect one product-code WIP at a time; reconcile that queue before opening the API Studio implementation branch.
+- Keep API Studio browser-local/no-account, explicit-Send/Run-only network behavior, immutable response attempts, safe secret redaction and fail-closed unsupported `pm.*` APIs. Browser localStorage remains plaintext at rest.
+- Next action: once the active code PR queue is reconciled, inspect stable collection/request identity and implement the scoped data model + backward-compatible migration first, then resolver/script/backup/import/export/UI/E2E as one vertical slice.
+
+---
+
 # CURRENT AUTHORITATIVE CLOSEOUT — 2026-12-03 (API Studio FROZEN)
 
 

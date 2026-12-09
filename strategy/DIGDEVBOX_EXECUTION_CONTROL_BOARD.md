@@ -1,3 +1,15 @@
+## API Studio — owner-directed reopening and next slice (2026-12-09)
+
+- The owner explicitly re-prioritized API Studio as the highest product priority. This instruction supersedes the 2026-12-04 feature freeze for one bounded, evidence-led continuation; it does not authorize hosted Vault/team sync, protocol expansion, owner-gated infrastructure, or weakening security/privacy gates.
+- Main discovery SHA: `d1bf588694b59a88704976b0568435b17e860536`.
+- Reproduced model limitation: Collection variables and their metadata are stored in one workspace-wide map, not keyed by collection identity (`src/tools/api-debugger/environments.ts`, blob `2a349f53572c46e039e52aac5242e2546f7cf54f`). Two collections therefore cannot maintain independent same-name Collection-scope values.
+- Selected vertical slice: per-collection variable values + metadata, stable collection ownership across nested folders/requests, backward-compatible migration, resolver/script/runner integration, backup/restore and Postman v2.1 `variable[]` round-trip, with secret-safe exports and passive-action no-network tests.
+- Detailed scope, acceptance and official competitor sources are on [Issue #303](https://github.com/yqh-core/dev-tools/issues/303).
+- At inspection, #478/#477/#463/#452/#451/#448/#443 were open product-code PRs. Implementation must wait until the current code WIP queue is reconciled; no competing API Studio branch was opened.
+- API Studio remains no-account/browser-local. LocalStorage is plaintext at rest; masking/redaction is not encryption. Relay owner gates under #221 remain separate and closed.
+
+---
+
 # CURRENT PORTFOLIO EXECUTION — 2026-12-04 (DigImg Production B.2 accepted; #62 open)
 
 ## DigImg — current Production and QA state

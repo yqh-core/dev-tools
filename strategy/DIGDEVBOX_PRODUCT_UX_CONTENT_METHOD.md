@@ -1,3 +1,18 @@
+## 2026-12-09 API Studio collection-scope discovery method
+
+For a mature API workspace, verify data ownership before expanding interoperability UI. A variable's scope must be tied to the actual owning collection ID, not a display name, selected row, array index or global workspace map. Test the same key with different values in two collections through request editing, folder nesting, explicit Send, ordered Runner, History reopen, import/export and backup/restore.
+
+Competitor evidence reviewed 2026-12-09:
+- Postman v12 documents collection variables as available throughout one collection and independent of the active environment; its resolution uses the narrowest scope.
+- Bruno's OpenCollection models requests, environments, variables, auth, scripts and tests in portable YAML.
+- JetBrains HTTP Client 2026.3 remains an editor-first request-file workflow, not a reason to copy IDE/CLI architecture into a browser-local product.
+
+For API Studio, translate the useful pattern into per-collection isolation while preserving Environment → current Collection → Global precedence and local-first behavior. Never copy legacy shared collection values into every collection during migration. Include explicit conflict/warning states and secret-safe export. Do not imply vault-grade encryption for local storage.
+
+The detailed selected slice and source links are tracked in Issue #303 (2026-12-09 owner-directed addendum).
+
+---
+
 ## 2026-12-03 product UX method update — accepted delivery and next workflow
 
 This method applies to ten distinct DigDevBox product/site experiences. The visual identity stays product-specific; only the quality method is shared.
