@@ -10,7 +10,7 @@ PR [#471](https://github.com/yqh-core/dev-tools/pull/471) is open at initial hea
 
 ### Follow-up correction — SQL spec lint style
 
-The first corrected inventory head passed the shared action ownership check but CI Lint found four SQL spec formatting errors (type-import member order and double-quoted strings). Only the E2E source style is corrected; application code is unchanged. Fresh exact-head CI/Verify are mandatory.
+The first lint run found four SQL spec style errors (type-import order and double-quoted strings). After correcting quote style, the next exact-head Lint narrowed the remaining errors to the `Page` type import position in both new specs. Move uppercase `Page` ahead of lowercase `expect` and `test`; no application code changes. Fresh exact-head CI/Verify are mandatory.
 
 ### Validation finding and correction
 

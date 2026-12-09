@@ -24,6 +24,12 @@ Status: CORRECTION REQUIRED / initial workflow ownership self-check exposed one 
 - Single/double-quoted strings, backtick identifiers and block comments are preserved as tokens. Line comments are converted to block comments before line whitespace is folded.
 - This tool does not claim to validate SQL grammar. Browser tests verify output and preservation behavior, not the validity of arbitrary statements against a database.
 
+## Follow-up CI lint finding — import member order
+
+The first lint correction removed the three double-quoted string violations. The next exact-head Lint then found two remaining errors: the `Page` type member was still sorted after lowercase value imports in both new specs. The case-sensitive rule expects uppercase `Page` before `expect` and `test`.
+
+Both spec imports now use `import { type Page, expect, test } from '@playwright/test';`. This is a style-only change.
+
 ## First corrected-head CI lint finding
 
 After the action-reference count was updated, the ownership self-check passed. CI Lint then reported four formatting errors in the new SQL E2E spec:

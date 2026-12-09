@@ -11,7 +11,7 @@ PR [#471](https://github.com/yqh-core/dev-tools/pull/471) adds six real-browser 
 ### Corrected-head validation notes
 
 - The first corrected head passed the action-path ownership check, but CI Lint found four style errors in the SQL browser spec (sorted type import and three quote-style violations). No source/runtime issue was reported.
-- The spec now follows repository import ordering and single-quote conventions. A fresh exact-head CI/Verify run is required after this style-only correction.
+- Single-quote violations were corrected; the next Lint run narrowed the remaining issue to the `Page` type import position in both new specs. The final import fix places uppercase `Page` before lowercase `expect` and `test`, matching the repository's case-sensitive sort rule. Fresh exact-head CI/Verify remain required.
 
 ### First exact-head validation — workflow inventory correction
 
