@@ -22,7 +22,7 @@ Scope: existing DigDevBox main-site route only
 | Recalculation | Change the secret and confirm the digest changes; confirm copy action remains available |
 | Mobile | 320px viewport has no horizontal document overflow |
 
-The new spec is assigned to the existing Main Chromium Verify suite and existing Main/API Studio ownership test. No new job/lane is proposed.
+The new spec is assigned to the existing Main Chromium Verify suite and existing Main/API Studio ownership test. Algorithm and encoding changes use the component's supported keyboard interaction (Enter to open, ArrowDown to move, Enter to select), avoiding mouse clicks against dropdown options that remain hidden before the menu is open. No new job/lane is proposed.
 
 ## Scope and limits
 
