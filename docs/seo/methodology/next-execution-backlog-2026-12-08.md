@@ -1,3 +1,7 @@
+## Execution update — 2026-12-10 (current-Main image workflow acceptance)
+
+PR #482's first exact-head Verify reported 359/363 Chromium tests passing. The work is being rebased onto the Dec 10 current Main after the documentation checkpoint merge. The 1:1/JPEG option selection now targets the inner Naive UI selection control and waits for the visible option; numeric input is blurred before checking its dependent value; Color Picker waits for the deterministic canvas pixel and uses a locator-relative click. A separate source-backed mobile crop defect is now fixed: crop display width measures the actual card content area rather than subtracting a hard-coded 340px from the viewport. A 1200×600 fixture at 320px verifies display fit and original-resolution crop output. Exact-head CI/Verify are required on the new branch; do not reuse the earlier failed run.
+
 ## Latest execution checkpoint — 2026-12-09 (PR #481 integrated; image workflow acceptance active)
 
 Current Main: `b8cdc568ac8e501d68fd1eda1a8c90fbc0ce69aa`.
