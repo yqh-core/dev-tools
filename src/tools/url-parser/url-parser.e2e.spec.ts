@@ -19,9 +19,12 @@ test.describe('Tool - URL Parser', () => {
     await expect(page.getByLabel('Path')).toHaveValue('/docs/page');
     await expect(page.getByLabel('Params')).toHaveValue('?tag=alpha&tag=beta&campaign=launch%20day');
 
-    await expect(page.getByDisplayValue('alpha')).toBeVisible();
-    await expect(page.getByDisplayValue('beta')).toBeVisible();
-    await expect(page.getByDisplayValue('launch day')).toBeVisible();
+    const displayedValues = await page.locator('input').evaluateAll(inputs =>
+      inputs.map(input => (input as HTMLInputElement).value),
+    );
+    expect(displayedValues).toContain('alpha');
+    expect(displayedValues).toContain('beta');
+    expect(displayedValues).toContain('launch day');
   });
 
   test('clears parsed fields for an invalid URL and recovers after valid input', async ({ page }) => {
