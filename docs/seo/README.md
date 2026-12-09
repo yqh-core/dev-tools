@@ -19,7 +19,7 @@ PR [#472](https://github.com/yqh-core/dev-tools/pull/472) is OPEN on branch `tes
 - `/base64-file-converter/`: real browser coverage for file upload → exact Base64 output, invalid-input action gating, valid file download/name/extension, PNG preview decode and 320px responsive layout.
 - `/ipv4-subnet-calculator/`: default /24 outputs, custom /27 calculation, adjacent block navigation, invalid prefix feedback and 320px scrollable-table use.
 - Both specs are registered in the existing Main Chromium Verify lane and Main/API Studio validation ownership guard. One combined screenshot artifact is added; the approved upload-artifact inventory is updated from 24 to 25.
-- First exact-head CI on `a8dff79bc12af15ed6ceab2456d12ff3688752e0` failed five Lint findings, all from direct use of global `Buffer`. Both specs now import `Buffer` from `node:buffer`, and the acceptance record documents the correction. Fresh exact-head CI and Verify must pass; first-head results are historical only.
+- First exact-head CI on `a8dff79bc12af15ed6ceab2456d12ff3688752e0` failed five Lint findings, all from direct use of global `Buffer`. The Base64 spec imports `Buffer` from `node:buffer`; the IPv4 spec has no Buffer dependency and its unused import was removed after the follow-up Lint finding. The acceptance record documents both corrections. Fresh exact-head CI and Verify must pass; earlier-head results are historical only.
 - Changes are test/workflow/docs only. No new page, app runtime, visible copy, title/H1/meta, keyword map, canonical/robots/Sitemap, locale, analytics/consent or production setting is changed.
 
 ### Protected boundaries
