@@ -26,7 +26,12 @@ Changes: add localized native `CInputText.label`; add accessible table name, sco
 ### ETA Calculator
 Existing coverage already includes keyboard scenario controls, 390px/desktop, calculations, weekday scheduling, deadline comparisons and timezone behavior. The remaining combined state was not covered at 320px.
 
-Change: add one 320px test for observed-pace inputs, weekday work windows, a live deadline result and document-width integrity. Preserve existing 390px, desktop, keyboard, date and DST cases.
+Changes:
+- Add one 320px test for observed-pace inputs, weekday work windows, a live deadline result and document-width integrity. Preserve existing 390px, desktop, keyboard, date and DST cases.
+- The first exact-head Verify run exposed one real mobile usability issue: at 320px, the additional-pause number input was not visible/editable because its help text shared the form-item content row as a sibling. The field and help text are now grouped in a full-width, min-width-zero vertical container, and the input itself receives full width.
+- The browser helper now asserts each target input is visible before filling it, so future mobile failures report the specific field instead of only timing out.
+
+Validation on superseded exact head `35687fd97743308108a91cffb86c15eee4a606c1`: CI #48238778811 SUCCESS; Verify #48238778810 FAILURE with 237/238 Chromium tests passing. The sole failure was the new ETA 320px input visibility case; build/typecheck and screenshot uploads passed. The correction is on the current branch and requires a fresh exact-head CI/Verify cycle.
 
 ### Percentage Calculator
 Existing coverage includes all seven calculations, input labels, `aria-pressed`, localization, batch/sequential workflows, and 390px/desktop screenshots, but not keyboard Tab/Enter switching and page-width integrity at 320px across all seven modes and expanded panels.
