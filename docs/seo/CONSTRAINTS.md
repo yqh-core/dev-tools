@@ -15,6 +15,21 @@ These constraints are release and content safeguards. Where a fact is unknown, k
 5. Keep route, canonical, sitemap, robots/noindex, locale and task-cluster registries as single sources of truth. Never weaken a gate merely to make a build pass.
 6. No arbitrary related links. A link must represent a genuine next step in the visitor's task.
 
+## Locale and independent indexation
+
+The verified current setup is English-default, single-URL delivery (`DEFAULT_LOCALE = 'en'`, `URL_LOCALIZED = false`). Chinese runtime strings and client-side language switching do not constitute a separate indexable Chinese page. Planned but disabled languages are not launch coverage.
+
+Do not enable a locale URL scheme, add translated sitemap entries or emit reciprocal localized `hreflang` solely because translations exist. Before a separate locale can become an SEO landing-page set, require:
+
+1. A genuinely distinct URL for each localized document, with unique translated page content that serves the same intent in that language.
+2. Stable, self-referencing canonical URLs for each language; no multiple-language alternates pointing to identical HTML.
+3. Complete reciprocal `hreflang` links including `x-default`, generated from a single locale/route registry.
+4. The same localized URL set in prerendered output, crawlable internal links, sitemap and route validation.
+5. Localized title/description/body, examples and product behavior tested in the target language; do not machine-translate protected copy or infer demand.
+6. Locale-specific route, rendering, canonical, sitemap and mobile regression tests; verify with exact-head CI/Verify before release.
+
+Until all gates pass and a separate implementation decision is recorded, keep the current single-URL English indexation boundary unchanged. An `og:locale:alternate` tag is not a substitute for localized canonical URLs or `hreflang`.
+
 ## Product claims and trust
 
 - Never claim a feature, option, file format, browser compatibility, performance result or deployment state unless verified in source or a reproducible test.
