@@ -59,6 +59,24 @@ describe('inspectSeoRouteInventory', () => {
     expect(result.collisions).toEqual([]);
   });
 
+  it('rejects encoded dot segments, encoded separators, backslashes and malformed escapes', () => {
+    const unsafePaths = [
+      '/safe/%2e/',
+      '/safe/%2e%2e/admin',
+      '/safe/%2Fadmin',
+      '/safe/%5cadmin',
+      '/safe\\admin',
+      '/safe/%',
+    ];
+    const result = inspectSeoRouteInventory([
+      { kind: 'tool', routes: unsafePaths.map(path => ({ path })) },
+    ]);
+
+    expect(result.total).toBe(0);
+    expect(result.invalid.map(item => item.path)).toEqual(unsafePaths);
+    expect(result.collisions).toEqual([]);
+  });
+
   it('requires noindex,follow for client-rendered app routes', () => {
     const result = inspectSeoRouteInventory([
       {
