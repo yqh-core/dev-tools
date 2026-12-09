@@ -15,7 +15,7 @@ async function makeImageFixture(page: Page) {
     context.fillStyle = '#00FF00';
     context.fillRect(20, 0, 20, 20);
     const blob = await new Promise<Blob>((resolve, reject) => {
-      canvas.toBlob((value) => value ? resolve(value) : reject(new Error('PNG fixture encoding failed')), 'image/png');
+      canvas.toBlob(value => value ? resolve(value) : reject(new Error('PNG fixture encoding failed')), 'image/png');
     });
     return Array.from(new Uint8Array(await blob.arrayBuffer()));
   });
