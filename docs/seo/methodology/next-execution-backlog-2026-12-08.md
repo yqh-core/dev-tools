@@ -275,3 +275,32 @@ This batch changes the operating default:
 - Main application deployable changes still wait for the exact Main Cloudflare deployment and then crawl Main only.
 
 This is an automation-scope correction in `yqh-core/dev-tools` only. It does not modify sibling-site content, code, DNS, Cloudflare configuration, deployment behavior, analytics consent, S1′ page copy, URLs or Sitemap entries. No scheduled/manual crawl is being launched by this PR.
+
+
+## Execution update — 2026-12-09 (Math Evaluator browser acceptance batch)
+
+A focused PR is being prepared for the existing canonical `/math-evaluator/` route. It adds a programmatic accessible name to the expression textbox and wires one real-browser acceptance spec into the existing Chromium Verify lane.
+
+Acceptance scope:
+- Named textbox and unchanged existing placeholder.
+- Real `mathjs` function/constant evaluation (`sqrt`, `abs`, `sin`, `pi`).
+- Invalid expression feedback followed by successful recovery.
+- Fractional negative-exponent behavior and empty-input reset.
+- 320px mobile visibility and horizontal-overflow check, with a responsive screenshot artifact.
+
+This is an existing-page accessibility/test improvement only. It does not add a URL, change title/H1/meta description, edit frozen editorial copy, change canonical/robots/Sitemap/locale, add analytics or weaken consent. Because the accessible-name attribute changes the rendered application HTML, any eventual Main integration remains a separate production-publication decision; this PR will be validated but not merged or published without that authorization.
+
+
+### PR #448 exact-head Verify failure — result selector mismatch and corrective test
+
+The PR-head Verify run #48226742197 completed with 230 Chromium tests passing and three Math Evaluator assertions failing. The named textbox was found successfully with the component's native `label` prop. The failed assertions attempted to locate the result as a standalone exact text node (`getByText('12', { exact: true })` / `0.25`).
+
+Source inspection of `src/ui/c-card/c-card.vue` confirmed the result card renders its title and default-slot result text inside the same `.c-card` element. The strict text locator therefore cannot isolate the result value as a separate text-bearing element. This is a test-selector defect, not evidence that math evaluation failed; the mobile viewport test itself passed in the same run.
+
+Correction on the rebased PR branch:
+- Preserve the real, visible, programmatically associated `Math expression` label using the existing `c-input-text` API.
+- Assert the combined result-card text (`Result 12`, `Result 1`, `Result 0.25`) instead of searching for a non-existent isolated text node.
+- Assert the card disappears on empty input and retain invalid-expression feedback/recovery, 320px viewport and horizontal-overflow checks.
+- Rebase the four-file PR diff onto the verified Main commit after PR #449, preserving the Main-only crawler changes.
+
+The revised exact-head CI and Verify must pass before this accessibility/test batch can be called validated. PR #448 remains release-held because the visible field label changes rendered application HTML; no merge or production publication is authorized by the validation result.
