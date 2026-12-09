@@ -84,10 +84,14 @@ function skipRawTextElement(source, contentStart, tagName) {
  * closing tags and script/style/template contents, and returns only exact
  * href attributes (never data-href or xlink:href).
  */
-export function extractHtmlHrefAttributes(html) {
+export function extractHtmlStartTags(html, tagNameFilter = null) {
   const source = String(html ?? '');
-  const hrefs = [];
-  const rawTextElements = new Set(['script', 'style', 'template']);
+  const tags = [];
+  const requestedTagName = tagNameFilter == null ? null : String(tagNameFilter).toLowerCase();
+  const rawTextElements = new Set([
+    'script', 'style', 'template', 'textarea', 'title', 'xmp',
+    'iframe', 'noembed', 'noframes', 'plaintext',
+  ]);
   let index = 0;
 
   while (index < source.length) {
@@ -107,20 +111,26 @@ export function extractHtmlHrefAttributes(html) {
     index = end + 1;
 
     // Ignore declarations, processing instructions and closing tags.
-    if (/^<\s*[!?/]/.test(tag)) continue;
+    if (/^<\\s*[!?/]/.test(tag)) continue;
 
-    const nameMatch = /^<\s*([a-z][a-z0-9:-]*)\b/i.exec(tag);
+    const nameMatch = /^<\\s*([a-z][a-z0-9:-]*)\\b/i.exec(tag);
     if (!nameMatch) continue;
     const tagName = nameMatch[1].toLowerCase();
 
     if (rawTextElements.has(tagName)) {
-      index = skipRawTextElement(source, index, tagName);
+      index = tagName === 'plaintext' ? source.length : skipRawTextElement(source, index, tagName);
       continue;
     }
 
-    const href = readHtmlAttribute(tag, 'href');
-    if (href !== null) hrefs.push(href);
+    if (requestedTagName === null || requestedTagName === tagName) tags.push(tag);
   }
 
-  return hrefs;
+  return tags;
+}
+
+/** Extract exact href attribute values from actual HTML start tags. */
+export function extractHtmlHrefAttributes(html) {
+  return extractHtmlStartTags(html)
+    .map(tag => readHtmlAttribute(tag, 'href'))
+    .filter(href => href !== null);
 }
