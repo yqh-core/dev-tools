@@ -1,44 +1,29 @@
-## Latest execution checkpoint — 2026-12-09 (PR #471 integrated; Base64 File + IPv4 Subnet browser checks in preparation)
+## Latest execution checkpoint — 2026-12-09 (PR #472 integrated; XML / Markdown acceptance batch prepared)
 
-Current Main: `abe5fa309f3922e7845b4a1978625f85af9fce79`.
+Current Main: `6564a9f68857a86ac55d38a8fdac6e3e5f2365d7`.
 
-### Integrated — CSV-to-JSON + SQL Formatter browser acceptance
+### Completed — PR #472 Base64 File + IPv4 Subnet browser acceptance
 
-PR [#471](https://github.com/yqh-core/dev-tools/pull/471) was squash-merged as `abe5fa309f3922e7845b4a1978625f85af9fce79`.
-- Exact-head CI #48296081682: SUCCESS.
-- Exact-head Verify #48296081761: SUCCESS, including Main build/typecheck, SEO self-checks, the selected Chromium suite, screenshot uploads, artifact validation and aggregate gate.
-- The previous 299/300 run's sole failure was a stale global selector assertion that selected the locale dropdown instead of the labelled SQL Dialect control. The redundant assertion was removed; the label-scoped helper remains the actual check.
-- Post-merge Main CI #48298090293: SUCCESS (product lane safely skipped by exact changed-path/tree-identical reuse).
-- Post-merge Main Verify #48298090302: SUCCESS (Verify build and aggregate passed; unchanged Main/API validation lanes were safely reused/skipped).
-- Issue #64 progress entry records the closeout. No runtime or public SEO page content changed; no Production deployment.
+- PR [#472](https://github.com/yqh-core/dev-tools/pull/472) merged at `6564a9f68857a86ac55d38a8fdac6e3e5f2365d7`.
+- Exact-head CI #48302767360 and Verify #48302767326: SUCCESS on `33e0b584dd1fff835d30f4ca1063f00fe3ab4ee1`.
+- Post-merge Main CI #48304444971 and Verify #48304444762: SUCCESS.
+- Browser coverage now verifies Base64 file-upload MIME-qualified data URLs, invalid action gating, valid download/PNG preview and 320px layout; IPv4 /24 and /27 calculations, adjacent blocks, invalid-prefix feedback and narrow-screen result-table access.
+- The earlier Base64 assertion failures were caused by expecting a bare Base64 payload. The test now asserts the component's actual `data:text/plain;base64,<payload>` output. No runtime code or editorial page content changed.
+- One combined responsive artifact was added; Main's audited upload-artifact inventory is 25. Merge was test/workflow/docs-only and did not initiate Production publishing/deployment.
 
-### Current batch — Base64 File Converter + IPv4 Subnet Calculator
+### Current batch — XML to JSON + Markdown to HTML
 
-PR [#472](https://github.com/yqh-core/dev-tools/pull/472) is OPEN on branch `test/seo-p1-base64-file-ipv4-subnet-browser-acceptance-2026-12-09`, based on Main `abe5fa309f3922e7845b4a1978625f85af9fce79`.
+Branch: `test/seo-p1-xml-to-json-markdown-to-html-acceptance-2026-12-09`, based on Main `6564a9f68857a86ac55d38a8fdac6e3e5f2365d7`.
 
-- Base64 File Converter: test upload-to-MIME-qualified-Base64-data-URL fidelity (prefix + exact payload), invalid-input gating, valid download name/extension, valid PNG preview decode and 320px layout.
-- IPv4 Subnet Calculator: test default /24 calculations, custom /27 calculations, next/previous blocks, invalid prefix feedback and 320px scrollable result table.
-- Both specs are registered in the existing Main Chromium Verify step, exact Main/API validation ownership check, and a single combined responsive screenshot artifact. The audited upload-artifact count is 25; action versions and permissions remain unchanged.
-- First CI on head `a8dff79bc12af15ed6ceab2456d12ff3688752e0` failed Lint on five uses of global `Buffer` (repository rule `n/prefer-global/buffer`). Only the Base64 spec imports `Buffer` from `node:buffer`; the IPv4 spec has no Buffer dependency, so its unused import was removed after the follow-up Lint finding. The dated acceptance record documents both findings. Fresh exact-head CI/Verify are required; earlier heads are not merge evidence. The Verify run on `fb59976511e7d5ec6ad0a392e24a14a359189e35` completed build/typecheck/SEO checks, then found 307 passed / 2 failed: both new Base64 upload assertions expected a bare payload although the component's VueUse `useBase64` output is `data:text/plain;base64,<payload>`. The spec now expects the full data URL on desktop and 320px paths. This is a test-only correction; fresh exact-head CI/Verify are required.
-- No product runtime, public copy, title/H1/meta, keyword map, route, canonical, robots, Sitemap, locale, analytics/consent or Production configuration change.
+- XML → JSON: assert actual `xml-js` compact structure for element text and attributes, repeated child arrays, malformed input feedback/recovery, `converted.json` download naming and 320px layout.
+- Markdown → HTML: assert actual Markdown-it output for headings, emphasis, lists and links; reactive updates, populated print popup, and 320px layout.
+- Two new browser specs are added to the existing Main Verify invocation and ownership self-check. A single combined screenshot artifact is added; no new job/lane/workflow is created.
+- Update the upload-artifact action inventory from 25 to 26 to match the one additional existing-lane screenshot upload. Do not change action versions.
+- No app runtime, protected page text, title/H1/description, keyword map, route, canonical, robots, Sitemap, locale, analytics/consent or Production settings change.
 
 ### Invariants and release boundary
 
-S1′ freeze remains active. Do not add routes/guides, edit protected editorial copy, request AdSense review, change analytics consent, publish/deploy production, alter DNS/Cloudflare/Workers/Pages or spend money. Merge only after exact-head CI + Verify success and mergeability; re-fetch exact PR head before squash. After merge, check Main push CI and Verify. Technical tests do not prove indexation, rankings, traffic or revenue.
-
-### Current implementation batch
-
-One cohesive test-only pull request is being prepared from the existing Main:
-- `src/tools/csv-to-json/csv-to-json.e2e.spec.ts`: header / headerless output, JSON object mapping and preview consistency, duplicate header renaming, short/extra cell warnings, line-specific malformed CSV error, `converted.json` download, 320px no-overflow screenshot.
-- `src/tools/sql-prettify/sql-prettify.e2e.spec.ts`: formatted and minified output, keyword-case selector, SQL dialect selector, string literal whitespace/comment-marker preservation, line-comment conversion and following-statement retention, 320px screenshot.
-- Add both to the existing Main Chromium Verify selection and Main/API Studio ownership guard.
-- Add one combined screenshot artifact upload. Do not create a new job/lane, separate workflow or run the entire Playwright suite outside the existing Verify gate.
-- Keep product components, UI copy, SEO title/H1/description, keyword map, route, canonical/robots/Sitemap, locale and production settings unchanged.
-
-### Source-backed acceptance boundaries
-
-- CSV has no guessed parser features: only existing header mode, duplicate renaming, `__extra_N` extra-cell retention, empty-string missing-cell behavior, malformed quoted-field error, preview and JSON export are asserted.
-- SQL minification is not advertised as grammar validation. The accepted behavior comes from the current sql-formatter + token-aware whitespace/comment service; quoted strings and comments must not be corrupted.
+S1′ editorial freeze remains active. No new URL or guide, no paid tools or spend, no analytics/consent change, no DNS/Cloudflare/Pages/Worker or Production environment change, no AdSense action, and no Production publication/deployment. Require exact-head CI and Verify success, re-fetch the exact PR head and confirm mergeability before squash; then check post-merge Main CI/Verify. No traffic, ranking or indexation lift is inferred from browser acceptance.
 
 ### Completed before this batch
 
