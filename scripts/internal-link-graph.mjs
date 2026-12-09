@@ -1,5 +1,5 @@
 function readAttribute(tag, name) {
-  const attributes = [...tag.matchAll(/(?:^|\\s)([^\\s=/>]+)\\s*=\\s*(["'])(.*?)\\2/g)];
+  const attributes = [...tag.matchAll(/(?:^|\s)([^\s=/>]+)\s*=\s*(["'])(.*?)\\2/g)];
   const match = attributes.find(([, attributeName]) => attributeName.toLowerCase() === name.toLowerCase());
   return match?.[3] ?? null;
 }
@@ -60,9 +60,9 @@ export function analyzeInternalLinkGraph(pages, sitemapUrls, origin) {
     if (!sourcePath || !routePaths.has(sourcePath)) continue;
 
     const sourceUrl = new URL(sourcePath, canonicalOrigin + '/');
-    for (const match of page.html.matchAll(/<a\\b[^>]*>/gi)) {
+    for (const match of page.html.matchAll(/<a\b[^>]*>/gi)) {
       const anchor = match[0];
-      const rel = readAttribute(anchor, 'rel')?.toLowerCase().split(/\\s+/) ?? [];
+      const rel = readAttribute(anchor, 'rel')?.toLowerCase().split(/\s+/) ?? [];
       // Explicit nofollow anchors are not counted as crawlable internal navigation.
       if (rel.includes('nofollow')) continue;
 
