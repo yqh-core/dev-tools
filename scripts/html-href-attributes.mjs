@@ -74,11 +74,17 @@ function findRawTextElementEnd(source, contentStart, tagName) {
   const closingTag = new RegExp('</\\s*' + tagName + '\\s*>', 'ig');
   closingTag.lastIndex = contentStart;
   const match = closingTag.exec(source);
-  if (!match) return { contentEnd: source.length, nextIndex: source.length, closed: false };
-  return { contentEnd: match.index, nextIndex: closingTag.lastIndex, closed: true };
+  if (!match) return { contentEnd: source.length, nextIndex: source.length, closed: false, closeStart: null, closeEnd: null };
+  return {
+    contentEnd: match.index,
+    nextIndex: closingTag.lastIndex,
+    closed: true,
+    closeStart: match.index,
+    closeEnd: closingTag.lastIndex,
+  };
 }
 
-function scanHtmlStartTagRecords(html, tagNameFilter = null, captureScriptContent = false) {
+function scanHtmlStartTagRecords(html, tagNameFilter = null, captureScriptContent = false, captureEndTags = false) {
   const source = String(html ?? '');
   const records = [];
   const requestedTagName = tagNameFilter == null ? null : String(tagNameFilter).toLowerCase();
@@ -108,7 +114,13 @@ function scanHtmlStartTagRecords(html, tagNameFilter = null, captureScriptConten
     // Track template nesting so inert descendants never become live metadata/links.
     const closingMatch = /^<\s*\/\s*([a-z][a-z0-9:-]*)\s*>/i.exec(tag);
     if (closingMatch) {
-      if (closingMatch[1].toLowerCase() === 'template' && templateDepth > 0) templateDepth -= 1;
+      const closingTagName = closingMatch[1].toLowerCase();
+      const wasInTemplate = templateDepth > 0;
+      if (closingTagName === 'template' && templateDepth > 0) templateDepth -= 1;
+      if (captureEndTags && !wasInTemplate
+        && (requestedTagName === null || requestedTagName === closingTagName)) {
+        records.push({ tag, tagName: closingTagName, start: opening, end: end + 1, content: null, closing: true });
+      }
       continue;
     }
 
@@ -121,7 +133,7 @@ function scanHtmlStartTagRecords(html, tagNameFilter = null, captureScriptConten
     const shouldCapture = templateDepth === 0 && (requestedTagName === null || requestedTagName === tagName);
 
     if (tagName === 'template') {
-      if (shouldCapture) records.push({ tag, tagName, start: opening, end: end + 1, content: null });
+      if (shouldCapture) records.push({ tag, tagName, start: opening, end: end + 1, content: null, closing: false });
       templateDepth += 1;
       continue;
     }
@@ -138,6 +150,17 @@ function scanHtmlStartTagRecords(html, tagNameFilter = null, captureScriptConten
             ? source.slice(index, bounds.contentEnd)
             : null,
           closed: bounds.closed,
+          closing: false,
+        });
+      }
+      if (captureEndTags && bounds.closed && shouldCapture) {
+        records.push({
+          tag: source.slice(bounds.closeStart, bounds.closeEnd),
+          tagName,
+          start: bounds.closeStart,
+          end: bounds.closeEnd,
+          content: null,
+          closing: true,
         });
       }
       index = tagName === 'plaintext' ? source.length : bounds.nextIndex;
@@ -148,6 +171,24 @@ function scanHtmlStartTagRecords(html, tagNameFilter = null, captureScriptConten
   }
 
   return records;
+}
+
+/**
+ * Extract actual start-tag records with source offsets for safe transformations.
+ * Comments, raw-text contents and inert template descendants are excluded.
+ */
+export function extractHtmlStartTagRecords(html, tagNameFilter = null) {
+  return scanHtmlStartTagRecords(html, tagNameFilter)
+    .filter(record => record.closing !== true);
+}
+
+/**
+ * Extract actual closing-tag records with source offsets. Raw-text closing tags
+ * are recognized structurally; markup-looking text inside their contents is not.
+ */
+export function extractHtmlEndTagRecords(html, tagNameFilter = null) {
+  return scanHtmlStartTagRecords(html, tagNameFilter, false, true)
+    .filter(record => record.closing === true);
 }
 
 /** Extract actual start tags, optionally restricted to one tag name. */
