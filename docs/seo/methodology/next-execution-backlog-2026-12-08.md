@@ -29,6 +29,30 @@ The check must prove that the sitemap exactly matches all static routes, tool ro
 
 Next after this control: continue safe, shared technical quality and accessibility work; prepare canonical tool/guide quality batches without modifying S1′-protected copy until authoritative clearance is present. Preserve the English-first single-URL indexation model; locale expansion and any production action remain separately gated.
 
+## Acceptance outcome — 2026-12-09 (PR #434 merged)
+
+**VERIFIED — merged source:** PR [#434](https://github.com/yqh-core/dev-tools/pull/434) merged to `main` as `a9d062b92bf265cbb23c1991585c8e089bd15b15`. The merge contains:
+- `scripts/seo-build-inventory.mjs`: source-derived route/Sitemap inventory and exact set-membership validation;
+- `scripts/seo-build-inventory.test.mjs`: eight regression cases for route ownership, invalid paths/origins, duplicate/missing/unexpected Sitemap URLs, and exclusion rules;
+- `scripts/build-seo.mjs`: build-time validation and a private report at `.build/seo-build-inventory.json`, written only after all registered route HTML/app-shell outputs succeed and outside `dist/`;
+- this ledger's implementation history.
+
+**VERIFIED — exact PR-head checks** (`90ba22d15c7d8dd86de75771a43acc6d12295588`):
+- CI: success; 153 test files and 1,715 unit tests passed; Lint, Worker lint/bundle and typecheck passed.
+- Verify: success; example coverage and SEO crawl-gate self-tests passed; production typecheck/build passed; targeted Chromium suite passed 216 tests; requested responsive screenshots and build artifacts were uploaded and artifact validation passed.
+- Production build log: 249 prerendered pages = 7 static + 121 tools + 121 generated guides; separately 1 `/api-studio` app shell with `noindex,follow`; total registered route HTML = 250.
+- Sitemap: 206 URLs = 7 static + 121 tools + 78 guides that passed the existing shape and measured-novelty inclusion rules; 43 generated guides remain accessible but are excluded from the Sitemap.
+- Sitemap output parity: all 206 entries map to generated, self-canonical, indexable HTML.
+- Internal-link graph: 206 Sitemap routes; 0 orphan routes (21 have 1–2 inlinks, 68 have 3–6, and 117 have 7+). The 7+ grouping is a diagnostic heuristic, not a ranking-factor promise.
+
+**VERIFIED — post-merge Main:** CI run `48204006756` and Verify run `48204006802` both completed successfully for merge commit `a9d062b92bf265cbb23c1991585c8e089bd15b15`. The workflow safely reused exact successful checks because the merged tree was identical to the validated PR tree; Verify's aggregate validation lane and build job completed successfully.
+
+**Qualification:** these values count generated HTML, Sitemap entries and rendered-link reachability. They do not state how many URLs Google or Bing have crawled, indexed, ranked or served. Build logs also emitted a non-blocking Vue warning that a `component` prop expected an Object but received a Function; this was not an inventory-gate failure and remains a separate triage item.
+
+**Unchanged scope:** PR #434 did not edit page copy, titles/H1s, keyword map, canonicals, locale/hreflang, public Sitemap membership, robots policy, analytics/consent, production configuration or S1′-protected editorial content. No deployment, DNS/hosting change, AdSense review, paid service or spend occurred.
+
+**Next:** continue shared technical SEO/accessibility improvements and non-frozen QA preparation; retain the existing guide inclusion quality gate; keep S1′ copy frozen until authoritative clearance. Investigate the non-blocking Vue warning separately. Do not expand locales or Sitemap entries based on build counts alone.
+
 ## Owner direction — build-first SEO (effective 2026-12-08)
 
 This section supersedes the earlier measurement-first ordering below. The owner clarified that DigDevBox is still being built and the current task is comprehensive SEO construction, not repeated analysis of a very small traffic sample.
