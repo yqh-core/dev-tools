@@ -1,62 +1,26 @@
-## Latest execution checkpoint — 2026-12-09 (PR #473 integrated; Case Converter + User Agent Parser acceptance prepared)
+## Latest execution checkpoint — 2026-12-09 (PR #474 integrated; XML Formatter + YAML Prettify next)
 
-Current Main: `5f025be1aa865ab97cc515f78cf6806b8c16210c`.
+Current Main: `713064c87a4f0958c7d9090754d74a3f132a1a96`.
 
-### Completed — PR #473 XML to JSON + Markdown to HTML browser acceptance
+### Completed — PR #474 Case Converter + User Agent Parser browser acceptance
 
-- PR [#473](https://github.com/yqh-core/dev-tools/pull/473) merged as `5f025be1aa865ab97cc515f78cf6806b8c16210c`.
-- Corrected-head CI #48307331106 / Verify #48307331087: SUCCESS.
-- Post-merge Main CI #48310808856 / Verify #48310808915: SUCCESS. The Main tree matched the validated PR head, so the classifier safely reused its successful validation rather than executing duplicate Main/API suites.
-- E2E coverage: XML element/attribute/text mapping, repeated children, malformed-input feedback/recovery, JSON download filename and 320px fit; Markdown heading/emphasis/list/link rendering, reactive output, populated print document and 320px fit.
-- First Verify found a real parser inconsistency: shared XML validation accepted mismatched closing tags while xml-js conversion rejected them. Corrected `isValidXML` to use the conversion parser and added unit regressions; the malformed-input browser assertion stayed strict.
-- No new URL, public content/metadata or sitemap change. No Production publication/deployment.
+PR [#474](https://github.com/yqh-core/dev-tools/pull/474) was squash-merged as `713064c87a4f0958c7d9090754d74a3f132a1a96`.
+- Exact-head CI [#48314383046](https://github.com/yqh-core/dev-tools/actions/runs/48314383046): SUCCESS.
+- Exact-head Verify [#48314383018](https://github.com/yqh-core/dev-tools/actions/runs/48314383018): SUCCESS, including SEO/example gates, Main build/typecheck, selected Chromium E2E, responsive artifact uploads, artifact checks and aggregate validation. API Studio validation was correctly skipped for Main-only scope.
+- First Verify found a test-only label mismatch for the iPhone browser. The assertion was corrected to the parser's Mobile Safari label; WebKit/iOS/Apple/iPhone/mobile, Windows Chrome, reactive updates, empty input and 320px checks remained strict. No runtime change.
+- Corrected exact-head CI/Verify both passed before squash. The merge changed only browser tests, existing workflow/ownership/action audit and SEO engineering records, not public page content or Production configuration.
 
-### Active — next P1 browser acceptance batch
+### Active — XML Formatter + YAML Prettify browser acceptance
 
-Branch: `test/seo-p1-case-converter-user-agent-parser-acceptance-2026-12-09`, based on Main `5f025be1aa865ab97cc515f78cf6806b8c16210c`.
-- `/case-converter/`: verify eight common case output formats, reactive recomputation and 320px layout.
-- `/user-agent-parser/`: verify Safari/WebKit/iOS/iPhone/mobile parsing, Windows Chrome parsing, result updates, empty-input fallbacks and 320px layout.
-- Reuse Main Chromium Verify and the existing validation-ownership guard; add one combined responsive artifact and bump the approved upload-artifact inventory from 26 to 27. No new lane/workflow.
-- Both routes already exist and map to existing P1 intents. Priority is qualitative sequencing only; no search volume or traffic claim.
+Branch: `test/seo-p1-yaml-xml-formatter-acceptance-2026-12-09-mainline`, based on the new Main commit above.
+- `/xml-formatter/`: refresh the stale test-only title expectation to the current locked title; retain formatting/repeated-child behavior; add malformed-input feedback/recovery and 320px layout regression. This verifies the shared strict XML parser correction at the actual UI.
+- `/yaml-prettify/`: nested formatting, malformed-input feedback/recovery, key sorting, indentation, clipboard output, and 390px/320px layouts.
+- Reuses the existing Main Chromium Verify lane and exact Main/API Studio ownership guard. One combined responsive screenshot artifact. Audited `actions/upload-artifact@v7.0.0` inventory increases from 27 to 28; no new workflow/job/runner/lane.
+- This is re-applied onto current Main; closed PR #475 and its old branch are not merged. Exact-head CI/Verify have not yet run on this refreshed branch.
 
-### Protected scope
+### Protected boundaries
 
-S1′ editorial freeze remains active. No new page/guide, protected copy/title/meta or keyword-map changes, canonical/robots/Sitemap/locale changes, analytics/consent, Production publish/deploy, DNS/Cloudflare/Pages/Worker setting changes, AdSense action, paid SEO tool or spend. Technical acceptance is not indexing/ranking/traffic/revenue evidence.
-
-
-### Completed before this batch
-
-PR #469 (ULID acceptance) merged as `4d3d34dadd6ab7482a1ce0a076765c80e39bfc98`; corrected-head CI/Verify and post-merge Main CI/Verify succeeded. PR #470 (SEO record closeout) merged as `2204d907b94e6216294b9ea072ebc26480f00c42`; docs-only CI/Verify and post-merge Main CI/Verify succeeded.
-
-### Boundaries
-
-S1′ content remains frozen. No new URLs, guides, runtime changes, analytics/consent, Production deployment/publication, DNS/Cloudflare change, AdSense, paid tools or spend. Require exact-head CI and Verify, re-fetch the exact PR head, then verify post-merge Main CI/Verify.
-
-Current Main: `4d3d34dadd6ab7482a1ce0a076765c80e39bfc98`.
-
-### Completed — ULID Generator P0 browser acceptance
-
-PR [#469](https://github.com/yqh-core/dev-tools/pull/469) squash-merged as `4d3d34dadd6ab7482a1ce0a076765c80e39bfc98`.
-- Corrected-head CI #48286801255: SUCCESS.
-- Corrected-head Verify #48286801253: SUCCESS, including SEO gates, Main build/typecheck, full selected Chromium E2E, responsive screenshots, artifact validation/upload and aggregate gate.
-- Test coverage verifies current title, Crockford alphabet, refresh, Raw/JSON batch quantity, clipboard and 320px layout.
-- Initial three failures were isolated to stale title / custom-selector locator assertions. Only E2E expectations were corrected; no product behavior or production metadata changed.
-- Post-merge Main CI #48288383728: workflow SUCCESS, with the product CI job skipped under the safe changed-path rule.
-- Post-merge Main Verify #48288383727: workflow SUCCESS; Main/API validation lanes were skipped by changed-path/tree-identical check reuse and aggregate validation succeeded.
-
-### Next — one cohesive test-only batch for CSV-to-JSON + SQL Formatter
-
-Both routes already exist and remain mapped to their current canonical URLs. The P1 keyword-map labels are qualitative sequencing only, not measured search volume or ranking.
-- `/csv-to-json/`: cover header/no-header mode; JSON object field mapping; duplicate header renaming; short and extra row warnings; malformed quoted-field errors; JSON download; 320px no-overflow.
-- `/sql-prettify/`: cover formatted/minified outputs; keyword case and dialect controls; preservation of quoted whitespace and inline comments during minification; 320px no-overflow.
-- Add both specs to the existing Main Chromium Verify selection and exact Main/API Studio ownership guard. Use one combined responsive screenshot artifact step; do not add a workflow lane.
-- Add a dated acceptance record and keep the README/backlog current. No runtime, UI copy, title/H1/description, keyword-map, route, canonical, robots, Sitemap or locale change.
-
-### Boundaries
-
-S1′ content remains frozen. No new URL, guide expansion, analytics/consent action, Production publishing/deployment, DNS/Cloudflare change, AdSense action, paid service or spend. Require exact-head CI/Verify and mergeability, then re-check post-merge Main CI/Verify.
-
-
+S1′ editorial freeze remains active. No new URL/guide, protected copy/title/H1/meta or keyword-map changes, canonical/robots/Sitemap/locale changes, analytics/consent changes, Production publish/deploy, DNS/Cloudflare/Pages/Worker setting changes, AdSense action, paid SEO tools or spend. Technical browser acceptance is not indexation, ranking, traffic or revenue evidence.
 
 ## Historical checkpoint — 2026-12-09 (PR #467 first validation; before corrected-head merge)
 
