@@ -11,8 +11,22 @@ Repository: `yqh-core/dev-tools`
 - Canonical origin: `https://www.digdevbox.com` (source: `src/seo/site.ts`, `SITE_ORIGIN`).
 - Canonical host: `www.digdevbox.com`; non-root canonical paths use a trailing slash through `normalizePath()`.
 - Main audience: developers and technical users who want to complete a concrete everyday workflow quickly.
-- Current content strategy: English-first for the US/EU search scope, with Chinese localization where the product and guides support it. The enabled locale registry in `src/i18n/languages.ts` is authoritative; do not assume a fixed two-language ceiling.
+- Current content strategy: English-first for the US/EU search scope, with Chinese runtime localization where the product and guides support it.
+- Locale registry facts checked 2026-12-09: `DEFAULT_LOCALE = 'en'`; `ENABLED_LOCALES` currently contains `en` and `zh`; `PLANNED_LOCALES` lists `es`, `ja`, `de`, and `fr` but these are not enabled. Recheck `src/i18n/languages.ts` before reusing these values.
 
+## Locale delivery and indexation boundary — verified 2026-12-09
+
+The application supports English and Chinese runtime localization, but the current SEO delivery model is **single-URL / English-prerendered**, not a separate indexable URL set for each locale:
+
+- `src/i18n/languages.ts` has `URL_LOCALIZED = false` and `DEFAULT_LOCALE = 'en'`.
+- `scripts/build-seo.mjs` prerenders the default locale, so the generated crawl-facing HTML is English by default.
+- A visitor can switch the client-side interface and available guide copy to Chinese, but that switch does not create a distinct `/zh/` canonical route or a separately crawlable Chinese document.
+- `buildAlternateLinks()` deliberately emits the English self-reference and `x-default` to the same canonical URL in single-URL mode. It does not emit a Chinese `hreflang` pointing at that same English HTML.
+- Open Graph `og:locale:alternate` can describe a social locale alternative; it does not establish an independently indexable Chinese page.
+- Therefore describe current SEO indexation scope as **English-first, single-URL**. Do not claim that Chinese search landing pages or full multilingual SEO are live. The presence of Chinese UI/guide strings alone is not evidence of localized search coverage.
+
+This boundary is intentional and protected against false alternates. A future multilingual SEO project must meet the separate-URL requirements in `CONSTRAINTS.md` before changing `URL_LOCALIZED` or expanding the sitemap.
+ 
 ## Product and page model
 
 The main site is a product-led utility site, not a generic article directory. A successful tool task is the primary user outcome; reuse and commercial outcomes are downstream measures, not assumptions to insert into copy.
