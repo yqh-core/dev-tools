@@ -2,8 +2,8 @@
 
 Date: 2026-12-09  
 Route: `/ulid-generator/`  
-Baseline Main: `3cc3e0dde0cafd48f21c903b93c4ffa34a7e3855` (Prepare Deployment acceptance merged; post-merge Main CI/Verify successful)  
-Status: CORRECTION REQUIRED / first exact-head Verify found three test assertion failures; production runtime unchanged
+Baseline Main: `3cc3e0dde0cafd48f21c903b93c4ffa34a7e3855` (Prepare Deployment acceptance merged); merged Main: `4d3d34dadd6ab7482a1ce0a076765c80e39bfc98`  
+Status: PASSED / MERGED — PR #469; production runtime unchanged
 
 ## Source behavior verified
 
@@ -19,7 +19,7 @@ The current route is already in the SEO registry and keyword map. Its P0 / low-c
 
 ## Browser acceptance
 
-The expanded existing spec should verify:
+The expanded existing spec verifies:
 
 | Workflow | Assertion |
 |---|---|
@@ -41,7 +41,17 @@ On head `93afb987fe270f54d0006f6e1b360885a7a0cc6e`:
 - The JSON mode tests used `getByTestId('json')`, but the custom selector wrapper does not expose that ID as a DOM test attribute. The rendered control is a button named `JSON`. The corrected locator uses that accessible name. Two timeout/closed-page errors were downstream of this missing selector.
 - No product runtime, public page content or locked metadata change is justified by these failures.
 
-The spec was corrected to assert the real locked title and select JSON by visible button name. Fresh exact-head CI and Verify must pass before merge.
+The spec was corrected to assert the real locked title and select JSON by visible button name. Fresh corrected-head CI and Verify passed; PR #469 was then squash-merged. The initial failing head remains documented above for audit history.
+
+## Final validation and integration
+
+- Corrected head: `c46ed5d034748273748513425c6574956bafb6c9`.
+- Exact-head CI [#48286801255](https://github.com/yqh-core/dev-tools/actions/runs/48286801255): SUCCESS.
+- Exact-head Verify [#48286801253](https://github.com/yqh-core/dev-tools/actions/runs/48286801253): SUCCESS, including Main build, SEO gates, the full selected Chromium suite, responsive screenshot uploads, build artifact validation/upload and aggregate gate.
+- PR [#469](https://github.com/yqh-core/dev-tools/pull/469) squash-merged to Main as `4d3d34dadd6ab7482a1ce0a076765c80e39bfc98`.
+- Post-merge Main CI [#48288383728](https://github.com/yqh-core/dev-tools/actions/runs/48288383728): workflow SUCCESS; the product CI job was skipped for this test/docs-only change.
+- Post-merge Main Verify [#48288383727](https://github.com/yqh-core/dev-tools/actions/runs/48288383727): workflow SUCCESS; the Main/API product jobs were skipped under safe changed-path/tree-identical reuse and the aggregate validation passed.
+- No production deployment/publication was performed.
 
 ## Integration and validation
 
