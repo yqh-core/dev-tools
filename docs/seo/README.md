@@ -1,43 +1,56 @@
-## Latest execution checkpoint — 2026-12-10 (PR #481 integrated; PR #482 blocked on Verify)
+## Latest execution checkpoint — 2026-12-10 (PR #483 integrated; PR #484 corrected-head Verify running)
 
-Current Main: `b8cdc568ac8e501d68fd1eda1a8c90fbc0ce69aa`.
+Current Main: `6cb303fcfb94b446d03111fb94a075476a84c3f9`.
 
-### Completed — PR #481 Temperature Converter + PX to REM browser acceptance
+### Completed — PR #483 SEO execution checkpoint
+PR [#483](https://github.com/yqh-core/dev-tools/pull/483) is integrated. Main now carries the Dec 10 execution checkpoint, PR #481 acceptance evidence, the Dec 8 GSC/source audit baseline, and the current protected-work boundaries. This is a repository documentation merge, not a Production deployment.
 
-PR [#481](https://github.com/yqh-core/dev-tools/pull/481) was squash-merged as `b8cdc568ac8e501d68fd1eda1a8c90fbc0ce69aa`.
-- Exact-head CI [#48336202569](https://github.com/yqh-core/dev-tools/actions/runs/48336202569): SUCCESS.
-- Independent Verify [#48336202654](https://github.com/yqh-core/dev-tools/actions/runs/48336202654): SUCCESS; **358 Chromium tests passed / 0 failed**, including temperature scale references, reverse conversion, PX/REM batch conversion, invalid-token fallback, clipboard and responsive checks.
-- Post-merge Main Verify [#48338651697](https://github.com/yqh-core/dev-tools/actions/runs/48338651697): SUCCESS. Main-only validation reuse was applied safely to the tree-identical test/workflow/docs change.
-- No product runtime, protected public copy, title/H1/meta, keyword map, route, canonical, robots, Sitemap, locale, analytics/consent or Production setting changed. No Production deployment is claimed.
+### Active — PR #484 Image Resize, Crop and Color Picker browser acceptance
+PR [#484](https://github.com/yqh-core/dev-tools/pull/484) is open on branch `seo/image-tools-acceptance-current-main-2026-12-10`, based on Main `6cb303fcfb94b446d03111fb94a075476a84c3f9`.
 
-### Blocked — PR #482 Image Resize, Crop and Color Picker browser acceptance
+Routes remain existing canonical URLs: `/image-resize/`, `/image-crop/` and `/image-color-picker/`. The PR uses the existing Main Chromium Verify lane, existing ownership guard and one combined responsive screenshot artifact; no workflow/job/runner/Playwright lane was added.
 
-PR [#482](https://github.com/yqh-core/dev-tools/pull/482) is open on branch `test/seo-p1-image-workflows-acceptance-2026-12-09-mainline`, based on Main `b8cdc568ac8e501d68fd1eda1a8c90fbc0ce69aa`.
-- Exact-head CI [#48340099706](https://github.com/yqh-core/dev-tools/actions/runs/48340099706): SUCCESS.
-- Independent Verify [#48340099596](https://github.com/yqh-core/dev-tools/actions/runs/48340099596): FAILURE. Build/typecheck, example coverage and SEO crawl-gate self-check passed; the Main Chromium suite ran **363 tests: 359 passed / 4 failed**. API Studio was correctly skipped for Main-only scope.
-- Failures: Color Picker did not show a selected pixel after the expected canvas click; Crop did not expose the 1:1 option after opening the ratio control; Resize did not update the expected height after width entry; Resize did not expose the expected JPEG option after opening the format control.
-- These results do not yet distinguish test locator/timing defects from real product interaction defects. Reproduce and inspect the rendered control behavior before changing runtime code. The Crop component's existing `window.innerWidth - 340` display-width calculation remains a separately documented narrow-screen risk, not an approved runtime change in this test-only batch.
-- **DO NOT MERGE** while Verify and the aggregate gate are red. Correct the smallest demonstrated issue, then require fresh exact-head CI + Verify, zero Chromium failures, artifact validation and clean mergeability. The PR description now records this exact status and evidence.
+- The first exact-head run on `ee247fef243dc6bf6c0c3aae63aeb8ab79eeda15`: CI [#48347899794](https://github.com/yqh-core/dev-tools/actions/runs/48347899794) SUCCESS; Verify [#48347900065](https://github.com/yqh-core/dev-tools/actions/runs/48347900065) FAILURE, **361 passed / 2 failed** out of 363.
+- The 1200×600 Image Crop case passed at 320px: the preview fit the card and the export retained 1200×600 source pixels. Its screenshot artifact was uploaded.
+- The remaining failures were isolated: Color Picker produced no selected pixel after the mobile canvas interaction; Image Resize's dimension inputs were not visible/editable at 320px.
+- Corrective changes on new head `c3c5fdccb534c0f5e2093f2aabd4826ca25fa530`: Color Picker now samples on `pointerdown`; Resize dimensions stack to one column at ≤420px, with full-width inputs; tests require visible input controls and use viewport-relative pointer coordinates.
+- Fresh exact-head CI [#48352312280](https://github.com/yqh-core/dev-tools/actions/runs/48352312280) and Verify [#48352312128](https://github.com/yqh-core/dev-tools/actions/runs/48352312128) are running. **Do not merge** until the new head passes CI, all 363 Chromium tests, responsive artifact validation and the aggregate Verify gate, and GitHub reports clean mergeability.
 
-### GSC and index-coverage refresh — latest available 28 days
+The closed PR [#482](https://github.com/yqh-core/dev-tools/pull/482) remains an audit record of the superseded first attempt; do not merge or reuse its checks.
 
-Connected property: `sc-domain:digdevbox.com`; latest available window `2026-11-09..2026-12-06`.
-- Page report returned 34 rows across the root site and separate subdomains. The apex homepage row was 3 clicks / 7 impressions / average position 21.1; the www homepage row was 0 clicks / 1 impression / position 99. This is a tiny host-split sample, not a defensible growth or canonical-page performance claim. Query+page filter for positions 5–20 and at least 5 impressions returned 0 rows.
-- URL Inspection: `https://www.digdevbox.com/` and `/percentage-calculator/` are submitted and indexed with matching canonicals; the homepage's last recorded crawl was 2026-11-27 and Percentage Calculator was 2026-12-06.
-- `/tools/` is currently unknown to Google; `/json-workspace/` and `/yaml-to-toml/` are Discovered — currently not indexed; `/toml-to-yaml/` is unknown.
-- `/text-statistics/` still reports an alternate-page canonical to the non-www URL, last crawled 2026-09-28. This inspection is stale relative to the later www source migration; do not change the live canonical based on that old inspection. Wait for a fresh Google crawl and compare again.
-- No traffic, ranking, indexation or revenue growth is inferred from this small dataset. The dated result and full caveats are also recorded in the OpenSEO project research log.
+### GSC and index-coverage refresh — latest finalized data through 2026-12-06
+Connected property: `sc-domain:digdevbox.com`. The finalized 90-day window `2026-09-06..2026-12-06` returned 74 page rows across the apex site and separate subdomains:
+- Apex homepage: 4 clicks / 14 impressions / average position 18.3.
+- PDF Signature Checker: 1 click / 2 impressions / position 5.
+- Percentage Calculator slash/no-slash rows: 224 impressions / 0 clicks, average positions 8.3 and 9.2.
+- Text Statistics apex URL: 4 impressions / position 5.
+- ETA Calculator: 21 impressions / position 39.6; Regex Tester slash URL: 11 impressions / position 78.3.
+- IP Locator subdomain: 1 click / 29 impressions. Do not attribute subdomain traffic to the main site.
+
+These are small first-party samples, not a traffic-growth or revenue claim. Percentage Calculator's query/page rows are sparse and do not justify title/description changes under the active S1′ freeze.
+
+### Google URL Inspection and live crawl reconciliation — 2026-12-10
+- `https://www.digdevbox.com/`: Submitted and indexed; last crawl 2026-11-27; Google and declared canonical match www. Apex homepage: Page with redirect.
+- `/percentage-calculator/` on www: Submitted and indexed; last crawl 2026-12-06; canonical match. Apex counterpart: Page with redirect.
+- www `/tools/`, `/json-workspace/`, `/toml-to-yaml/` and `/yaml-to-toml/`: Discovered — currently not indexed. Apex equivalents: URL unknown to Google. Source inspection confirms the existing routes, generated-HTML/Sitemap registries and internal discovery paths; do not add duplicate URLs or arbitrary links.
+- Text Statistics on both hosts still reflects 2026-09-28 Google crawl data: apex is indexed with an apex self-canonical; www is alternate to apex. The Dec 8 read-only crawl fetched the www page HTTP 200, indexable and Sitemap-listed, with 738 words and 13 internal links. Exact live canonical was not exposed by that crawl. This Inspection predates the November www source-origin change; wait for a post-migration Google crawl before changing canonical/redirect behavior. No indexing request was issued.
+
+The Dec 8 general crawl fetched 50/50 sampled pages with HTTP 200, one H1 and indexable content, then stopped at the configured 50-page cap with 174 discovered URLs not crawled. Provider heuristics flagged 17 long titles, 16 long meta descriptions and 4 short descriptions; all were informational, not critical indexing/server defects. These are not automatic rewrite instructions.
+
+Full URL-level evidence and decisions are recorded in [the Dec 10 index coverage follow-up](methodology/index-coverage-followup-2026-12-10.md), Issue [#59](https://github.com/yqh-core/dev-tools/issues/59) and OpenSEO's dated project research log.
+
+### Product-accuracy checks — existing directional converters
+The existing TOML→YAML and YAML→TOML tools already have input-specific validation feedback and browser acceptance for malformed input, TOML root-mapping/null limitations, nested conversion, bilingual guide content and 320/390/1440px overflow. The latest Chromium run's two failures were confined to image tools; the converter tests and localized screenshot upload passed. Preserve both directional URLs and current implementation. No new route, title change or copy expansion is justified by the current low-volume sample.
 
 ### Next execution order
-
-1. Keep PR #482 blocked until its four browser failures are isolated and its exact-head gates pass.
-2. Verify sitemap inclusion and crawlable internal discovery for the `/tools/`, JSON Workspace and directional YAML/TOML routes; preserve existing URLs and do not request copy/title churn from this small sample.
-3. Recheck Text Statistics only after Google records a post-migration crawl; do not act on the September inspection.
-4. Continue source-backed browser acceptance for existing P1 routes through the existing Chromium lane; do not add a workflow/job/runner or expand URL inventory.
+1. Complete the fresh exact-head checks on PR #484; repair only demonstrated failures and hold merge until all gates are green.
+2. Continue selective existing-route browser acceptance, with IPv4 Address Converter and MAC Address Generator recorded as the next candidate cohort after #484.
+3. Recheck Text Statistics canonical/index state only after Google records a post-November crawl. Do not bulk-submit or alter canonical from the stale September inspection.
+4. Keep S1′ editorial freeze active; do not batch-rewrite informational title/meta length warnings or add thin URLs.
 
 ### Protected boundaries
+DigDevBox remains build-first. No invented metrics, thin/new URLs, paid SEO services/spend, bulk indexing requests, DNS/Cloudflare/Pages/Worker changes, analytics/consent changes, AdSense actions or Production deployment/publication are included. CI, Preview, source crawl and URL Inspection are distinct evidence types and must not be presented as one another.
 
-S1′ editorial freeze remains active. DigDevBox remains build-first: no thin/new URLs, no invented metrics, no paid SEO services/spend. CI, Preview and technical acceptance are not Google indexation, ranking, organic traffic, revenue or Production release evidence. Production deployment/publication, DNS/Cloudflare/Pages/Worker settings, analytics/consent changes and AdSense actions remain separately gated.
 ---
 
 
