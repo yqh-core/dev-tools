@@ -229,3 +229,31 @@ The follow-up adds:
 The classifier remains fail-closed for unknown non-test paths. This is repository release-classification logic only; it does not configure Cloudflare Pages Build Watch Paths, invoke a deployment or alter production settings.
 
 Pending: exact-head CI and Verify on the corrective PR, then merge only after both succeed and the PR remains mergeable. Post-merge checks must confirm docs/test-only paths skip deployment waiting while real page/build paths still require it.
+
+
+## Execution update — 2026-12-09 (non-runtime deploy-classifier correction integrated)
+
+### PR #446 merged and exact-head validation completed
+
+PR #446, **fix(ci): skip SEO docs and source-only tests in production deploy gates**, was squash-merged to Main as `48077c2fc9137643803811423b018ad0269cef77`.
+
+- Exact PR head: `e15d190cb3e148386113df76b2b5d2962d29b283`.
+- PR-head CI #48215241012: SUCCESS.
+- PR-head Verify #48215241036: SUCCESS.
+- Main push CI #48224025202: SUCCESS.
+- Main push Verify #48224025152: SUCCESS.
+- Main Verify's documentation/test-only classification completed successfully; full Main production-build validation and API Studio validation were correctly skipped for this non-runtime file set.
+
+### What changed
+
+- `docs/seo/**` is explicitly non-deployable without excluding unrelated `docs/**`.
+- Source-tree test-only suffixes (`.test.*`, `.spec.*`, `.e2e.*`, `.node-check.*`) are excluded from production deployment classification.
+- Real Vue tool pages, SEO route registries, SEO build scripts, locale files, public headers and unknown source paths remain deployable; unknown future paths still fail closed into deployment validation.
+- The merge touched only this backlog document, `scripts/lib/site-file-classifier.mjs` and its test. It did not change rendered page HTML, public routes, title/H1/description, canonical, robots, Sitemap, locale delivery, Cloudflare configuration or production settings.
+- No production deployment/publishing was initiated by this batch.
+
+### Remaining boundary and next action
+
+- PR #443's legacy HTML metadata transform remains OPEN. Its prior exact-head CI/Verify passed, but it is based on the earlier Main SHA `212a383`; it must be rebased onto current Main and revalidated before any integration decision. It changes the legacy build output and remains separately gated by production-release authorization.
+- The S1′ editorial freeze remains in force. Numeronym and other page-quality briefs are preparation only, not clearance to edit protected copy.
+- Continue with safe shared technical quality, test coverage and documentation. Keep source/build changes that alter production output in a release-held PR until the separate production action is authorized.
