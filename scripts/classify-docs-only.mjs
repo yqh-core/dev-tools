@@ -55,6 +55,9 @@ export function isDocsOnlyPath(value) {
   // Internal API Studio engineering docs are source-of-truth Markdown, not deployed app assets.
   // Keep this allowlist narrow: do not exempt all of docs/ or product-api-studio/.
   if (path.startsWith('docs/api-studio/') && path.endsWith('.md')) return true;
+  // DigDevBox SEO research, operating context and release evidence are Markdown-only knowledge assets.
+  // Non-Markdown files under docs/seo/ remain fail-closed and require the full validation lanes.
+  if (path.startsWith('docs/seo/') && path.endsWith('.md')) return true;
   return false;
 }
 

@@ -5,10 +5,22 @@ import { classifyDocsOnlyFiles, classifyDocsOnlyPushEvent, isDocsOnlyPath, shoul
 test('accepts root handoff and strategy / engineering-session Markdown', () => {
   for (const path of ['AGENTS.md', 'START_HERE.md', 'DEVELOPER_HANDOFF.md', 'strategy/roadmap.md', 'ops/engineering-sessions/session.md']) assert.equal(isDocsOnlyPath(path), true, path);
   for (const path of ['docs/api-studio/AUTHENTICATION.md', 'docs/api-studio/IMPORT_FIELD_MATRIX.md', 'docs/api-studio/POSTMAN_ENVIRONMENT_INTEROP_PLAN_2026-12-03.md']) assert.equal(isDocsOnlyPath(path), true, path);
+  for (const path of ['docs/seo/PROFILE.md', 'docs/seo/CONSTRAINTS.md', 'docs/seo/skill/SKILL.md', 'docs/seo/methodology/operating-model.md']) assert.equal(isDocsOnlyPath(path), true, path);
 });
 
 test('rejects source, package, workflow, product-guide and security documentation', () => {
-  for (const path of ['src/app.ts', 'package.json', 'pnpm-lock.yaml', '.github/workflows/ci.yml', 'product-api-studio/docs/first-request/index.html', 'docs/security/API_RELAY.md', 'docs/api-studio/credentials.json', 'docs/api-studio/assets/preview.png', 'scripts/release.mjs', 'public/logo.svg']) assert.equal(isDocsOnlyPath(path), false, path);
+  for (const path of ['src/app.ts', 'package.json', 'pnpm-lock.yaml', '.github/workflows/ci.yml', 'product-api-studio/docs/first-request/index.html', 'docs/security/API_RELAY.md', 'docs/api-studio/credentials.json', 'docs/api-studio/assets/preview.png', 'docs/seo/keyword-export.csv', 'docs/seo/assets/preview.png', 'docs/seo/metadata.json', 'scripts/release.mjs', 'public/logo.svg']) assert.equal(isDocsOnlyPath(path), false, path);
+});
+
+test('classifies SEO knowledge-base Markdown as docs-only without exempting data or assets', () => {
+  assert.equal(classifyDocsOnlyFiles([
+    'docs/seo/PROFILE.md',
+    'docs/seo/CONSTRAINTS.md',
+    'docs/seo/README.md',
+    'docs/seo/skill/SKILL.md',
+  ]).docsOnly, true);
+  assert.equal(classifyDocsOnlyFiles(['docs/seo/PROFILE.md', 'docs/seo/metadata.json']).docsOnly, false);
+  assert.equal(classifyDocsOnlyFiles(['docs/seo/PROFILE.md', 'src/seo/site.ts']).docsOnly, false);
 });
 
 test('mixed changes, renames, empty and truncated lists run full checks', () => {
@@ -58,6 +70,7 @@ test('Main-only tool, locale, guide and release-script changes skip the independ
     'START_HERE.md',
     'DEVELOPER_HANDOFF.md',
     'strategy/roadmap.md',
+    'docs/seo/PROFILE.md',
   ]) {
     assert.equal(shouldRunApiStudioValidation([path]), false, path);
   }
