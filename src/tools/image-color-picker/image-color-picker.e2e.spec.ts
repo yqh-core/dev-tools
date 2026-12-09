@@ -54,7 +54,10 @@ test.describe('P1 browser acceptance - Image Color Picker', () => {
       const data = (element as HTMLCanvasElement).getContext('2d')?.getImageData(25, 5, 1, 1).data;
       return data ? Array.from(data) : [];
     })).toEqual([0, 255, 0, 255]);
-    await canvas.click({ position: { x: 25, y: 5 } });
+    const canvasBounds = await canvas.boundingBox();
+    expect(canvasBounds).not.toBeNull();
+    expect(canvasBounds!.width).toBeGreaterThanOrEqual(40);
+    await page.mouse.click(canvasBounds!.x + 25, canvasBounds!.y + 5);
 
     await expect(page.getByTestId('picker-result')).toContainText('#00FF00');
     await expect(page.getByTestId('value-rgb')).toHaveText('rgb(0, 255, 0)');
