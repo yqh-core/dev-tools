@@ -4,7 +4,7 @@
  *
  * 为什么不用真实的工具页组件（`src/layouts/tool.layout.vue` + 工具组件）做预渲染：
  * tool.layout 外层是 base.layout，其导航栏用到 naive-ui 的 Follower（vueuc + css-render），
- * 在 setup 阶段就访问 `document`，Node 下必崩（STEP 1 实测）。而工具组件
+ * 在 setup 阶段就访问 `document`，Node 下必崩（STEP 1 实测）。而 101 个工具组件
  * 各自的浏览器 API 依赖（canvas / localStorage / WebRTC / FileReader）无法一次性验证完，
  * 逐个踩坑的成本远大于收益。
  *
@@ -38,7 +38,7 @@ usePageSeo(entry.path, `${pageToolTitle} - ${t('site.name')}`, entry.description
 /**
  * 第 2 项「工具用途简介」。
  *
- * 优先用人工编写的 guide.intro（按工具路由逐项维护，覆盖率由 auditToolSeoData() 校验）；
+ * 优先用人工编写的 guide.intro（当前 101/101 全覆盖，逐工具独有）；
  * 万一将来新增了还没写说明的工具，**不编造**用途，退回一句只陈述既有事实的分类说明。
  *
  * 骨架是给「不执行 JS 的抓取器」看的，所以这里的文案必须走 i18n 并落在**默认语言

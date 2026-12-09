@@ -32,6 +32,7 @@ The six source files are full-text archival transcriptions of the original DOCX 
 - GSC live snapshot: gsc-live-snapshot-2026-11-20.md
 - US/EU keyword clusters: us-keyword-clusters-2026-11.md
 - Percentage Calculator seven-mode release evidence: percentage-calculator-seven-modes-release-2026-11-24.md
+- Numeronym Generator post-freeze page-quality brief: briefs/2026-12-09-numeronym-generator-post-freeze-review.md (preparation only; not S1′ clearance).
 - Current GSC / GA4 / SERP baseline and measurement findings (2026-12-08): live-evidence/2026-12-08-gsc-ga4-serp-baseline.md
 
 Related GitHub tracking:

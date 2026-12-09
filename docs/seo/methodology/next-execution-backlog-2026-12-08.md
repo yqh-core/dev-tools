@@ -173,15 +173,11 @@ The current mainline includes the following verified technical SEO work:
 - PR #437: SEO README and durable route-inventory acceptance record.
 - PR #439: exact-one-real-robots-meta validation for the retained legacy archive, preserving `noindex,follow` fail-closed behavior.
 
-PR #441 merged to Main as `7a9a44e1279e4a61fe79c15666951b7094665afc`. It rejects percent-encoded dot segments, encoded separators, literal backslashes and malformed percent escapes in both route-inventory validators. Exact-head CI #48206639191 and Verify #48206639154 succeeded. Post-merge Main CI #48207899192 and Verify #48207899210 are currently running; keep their status pending until both finish successfully.
-
-### Source-count comment hygiene
-
-`src/seo/ToolSeoPage.vue` previously included fixed historical `101` tool/guide counts in source comments. These comments now describe the current route-driven coverage audit (`auditToolSeoData()`) without embedding a count that will become stale after registry changes. This is comment-only and does not change generated HTML, route metadata, page copy or rendering.
+PR #441 merged to Main as `7a9a44e1279e4a61fe79c15666951b7094665afc`. It rejects percent-encoded dot segments, encoded separators, literal backslashes and malformed percent escapes in both route-inventory validators. Exact-head CI #48206639191 and Verify #48206639154 succeeded. Post-merge Main CI #48207899192 and Verify #48207899210 both completed successfully on Main SHA `7a9a44e1279e4a61fe79c15666951b7094665afc`. This closes the route-safety integration validation; it does not constitute a production deployment.
 
 ### Numeronym Generator — prepared, not authorized for copy changes
 
-The post-freeze review brief is stored at `briefs/2026-12-09-numeronym-generator-post-freeze-review.md`. It records tested capability boundaries, the existing canonical URL, the relationship between explanatory and generator intent, the title lock, source references and a bounded first-screen review checklist. The decision is to improve the existing canonical page only after authoritative S1′ clearance; no new URL is proposed.
+The post-freeze review brief is stored at `docs/seo/briefs/2026-12-09-numeronym-generator-post-freeze-review.md`. It records tested capability boundaries, the existing canonical URL, the relationship between explanatory and generator intent, the title lock, source references and a bounded first-screen review checklist. The decision is to improve the existing canonical page only after authoritative S1′ clearance; no new URL is proposed.
 
 Do not edit the page title, H1, description, body text, FAQs, examples, links or indexability from this brief while the S1′ freeze remains active. This document is preparation, not clearance.
 
