@@ -13,7 +13,7 @@ PR [#474](https://github.com/yqh-core/dev-tools/pull/474) was squash-merged as `
 ### Active — XML Formatter + YAML Prettify browser acceptance
 
 Branch: `test/seo-p1-yaml-xml-formatter-acceptance-2026-12-09-mainline`, based on the new Main commit above.
-- `/xml-formatter/`: refresh the stale test-only title expectation to the current locked title; retain formatting/repeated-child behavior; add malformed-input feedback/recovery and 320px layout regression. This verifies the shared strict XML parser correction at the actual UI.
+- `/xml-formatter/`: refresh the stale test-only title expectation to the current locked title; retain formatting/repeated-child behavior; verify Minify output while preserving element text; add malformed-input feedback/recovery and 320px layout regression. This verifies the shared strict XML parser correction at the actual UI.
 - `/yaml-prettify/`: nested formatting, malformed-input feedback/recovery, key sorting, indentation, clipboard output, and 390px/320px layouts.
 - Reuses the existing Main Chromium Verify lane and exact Main/API Studio ownership guard. One combined responsive screenshot artifact. Audited `actions/upload-artifact@v7.0.0` inventory increases from 27 to 28; no new workflow/job/runner/lane.
 - This is re-applied onto current Main; closed PR #475 and its old branch are not merged. Exact-head CI/Verify have not yet run on this refreshed branch.
