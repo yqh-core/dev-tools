@@ -3,6 +3,7 @@ import {
   extractHtmlHrefAttributes,
   extractHtmlScriptBlocks,
   extractHtmlStartTags,
+  hasExactlyOneRobotsNoindexFollow,
   hasHtmlNoindexDirective,
   readHtmlAttribute,
 } from './html-href-attributes.mjs';
@@ -52,6 +53,33 @@ describe('hasHtmlNoindexDirective', () => {
       + '<meta name="robots" content="noindex">';
     expect(hasHtmlNoindexDirective(html, ['robots'])).toBe(true);
     expect(hasHtmlNoindexDirective(html, [])).toBe(false);
+  });
+});
+
+describe('hasExactlyOneRobotsNoindexFollow', () => {
+  it('requires exactly one real robots meta with both noindex and follow', () => {
+    expect(hasExactlyOneRobotsNoindexFollow('<meta name="robots" content="noindex,follow">')).toBe(true);
+    expect(hasExactlyOneRobotsNoindexFollow('<meta content="follow, noindex" name="robots">')).toBe(true);
+    expect(hasExactlyOneRobotsNoindexFollow('<meta name="robots" content="noindex">')).toBe(false);
+    expect(hasExactlyOneRobotsNoindexFollow('<meta name="robots" content="follow">')).toBe(false);
+  });
+
+  it('rejects duplicate, missing and lookalike robots elements', () => {
+    expect(hasExactlyOneRobotsNoindexFollow(
+      '<meta name="robots" content="noindex,follow"><meta name="robots" content="index,follow">',
+    )).toBe(false);
+    expect(hasExactlyOneRobotsNoindexFollow('<meta data-name="robots" name="description" content="noindex,follow">')).toBe(false);
+    expect(hasExactlyOneRobotsNoindexFollow('<meta name="googlebot" content="noindex,follow">')).toBe(false);
+  });
+
+  it('ignores commented, scripted and inert-template robots examples', () => {
+    const html = '<!-- <meta name="robots" content="noindex,follow"> -->'
+      + '<script><meta name="robots" content="noindex,follow"></script>'
+      + '<template><meta name="robots" content="noindex,follow"></template>';
+    expect(hasExactlyOneRobotsNoindexFollow(html)).toBe(false);
+    expect(hasExactlyOneRobotsNoindexFollow(
+      html + '<meta name="robots" content="noindex,follow">',
+    )).toBe(true);
   });
 });
 
