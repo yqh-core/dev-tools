@@ -5,6 +5,19 @@ test.describe('Tool - HMAC Generator', () => {
     await page.goto('/hmac-generator/');
   });
 
+  async function chooseSelectOptionWithKeyboard(page: import('@playwright/test').Page, selectIndex: number, optionIndex: number) {
+    const control = page.locator('.c-select-input').nth(selectIndex);
+    await control.focus();
+    await control.press('Enter');
+
+    for (let index = 0; index < optionIndex; index++) {
+      await control.press('ArrowDown');
+    }
+
+    await control.press('Enter');
+    return control;
+  }
+
   test('matches a standard HMAC-SHA256 test vector', async ({ page }) => {
     await page.getByLabel('Plain text to compute the hash').fill('The quick brown fox jumps over the lazy dog');
     await page.getByLabel('Secret key').fill('key');
@@ -14,27 +27,23 @@ test.describe('Tool - HMAC Generator', () => {
     );
   });
 
-  test('switches the digest algorithm and recalculates with the SHA1 test vector', async ({ page }) => {
+  test('switches the digest algorithm with keyboard interaction and matches the SHA1 vector', async ({ page }) => {
     await page.getByLabel('Plain text to compute the hash').fill('The quick brown fox jumps over the lazy dog');
     await page.getByLabel('Secret key').fill('key');
 
-    const algorithm = page.locator('.c-select-input').nth(0);
-    await algorithm.click();
-    await page.locator('.c-select-dropdown-option').filter({ hasText: /^SHA1$/ }).click();
-
+    const algorithm = await chooseSelectOptionWithKeyboard(page, 0, 2);
+    await expect(algorithm).toContainText('SHA1');
     await expect(page.getByLabel('HMAC of your text')).toHaveValue(
       'de7c9b85b8b78aa6bc8a7a36f70a90701c9db4d9',
     );
   });
 
-  test('switches output to URL-safe Base64 and preserves the standard digest value', async ({ page }) => {
+  test('switches output to URL-safe Base64 with keyboard interaction', async ({ page }) => {
     await page.getByLabel('Plain text to compute the hash').fill('The quick brown fox jumps over the lazy dog');
     await page.getByLabel('Secret key').fill('key');
 
-    const encoding = page.locator('.c-select-input').nth(1);
-    await encoding.click();
-    await page.locator('.c-select-dropdown-option').filter({ hasText: /^Base64-url/ }).click();
-
+    const encoding = await chooseSelectOptionWithKeyboard(page, 1, 3);
+    await expect(encoding).toContainText('Base64-url');
     await expect(page.getByLabel('HMAC of your text')).toHaveValue(
       /^97yD9DBThCSxMpjmqm-xQ-9NWaFJRhdZl0edvC0aPNg=?$/,
     );

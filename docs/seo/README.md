@@ -23,7 +23,7 @@ Source inspection confirms eight HMAC algorithms (MD5, RIPEMD160, SHA1, SHA3, SH
 - reactive recomputation after changing the secret and visible copy affordance;
 - 320px viewport fit.
 
-The test is added to the existing Main Chromium Verify lane and Main/API Studio ownership guard only. No component, guide, metadata, route, keyword map, copy, canonical, robots, Sitemap, locale, analytics/consent or production settings change. Do not add another CI/Verify lane.
+The test is added to the existing Main Chromium Verify lane and Main/API Studio ownership guard only. The custom select control's option list is hidden until opened, so algorithm/encoding changes are exercised through its source-backed keyboard behavior (Enter, ArrowDown, Enter), not mouse clicks against hidden dropdown options. No component, guide, metadata, route, keyword map, copy, canonical, robots, Sitemap, locale, analytics/consent or production settings change. Do not add another CI/Verify lane.
 
 ## Previous Main checkpoint — 2026-12-09 (PR #462 integrated; before PR #464)
 

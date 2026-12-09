@@ -16,7 +16,7 @@ PR #464 was merged at `675450ca6d7d87ed9470cd180897c3e5052ed739` after exact-hea
 
 The source keyword map classifies `/hmac-generator/` as P1 / landed. This is project priority metadata only, not search-volume, ranking, indexation or traffic evidence.
 
-Current source implements MD5, RIPEMD160, SHA1, SHA3, SHA224, SHA256, SHA384 and SHA512, with Binary, Hexadecimal, Base64 and Base64url output encodings. Add test-only browser acceptance for SHA256/SHA1 reference vectors, algorithm and encoding switching, recalculation when the secret changes, copy affordance and 320px fit. Reuse the existing Main Chromium Verify lane and ownership guard. Do not create a new workflow lane or change product code.
+Current source implements MD5, RIPEMD160, SHA1, SHA3, SHA224, SHA256, SHA384 and SHA512, with Binary, Hexadecimal, Base64 and Base64url output encodings. Add test-only browser acceptance for SHA256/SHA1 reference vectors, algorithm and encoding switching, recalculation when the secret changes, copy affordance and 320px fit. Reuse the existing Main Chromium Verify lane and ownership guard. The app's custom select uses keyboard interaction; tests select algorithm/encoding through the component's Enter/ArrowDown/Enter behavior rather than targeting hidden dropdown options. Do not create a new workflow lane or change product code.
 
 ### Release and publication boundary
 
