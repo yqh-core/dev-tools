@@ -1,15 +1,11 @@
-function readAttribute(tag, name) {
-  const attributes = [...tag.matchAll(/(?:^|\s)([^\s=/>]+)\s*=\s*(["'])(.*?)\2/g)];
-  const match = attributes.find(([, attributeName]) => attributeName.toLowerCase() === name.toLowerCase());
-  return match?.[3] ?? null;
-}
+import { extractHtmlStartTags, readHtmlAttribute } from './html-href-attributes.mjs';
 
 function canonicalPathFromHtml(html, origin) {
-  for (const tag of html.match(/<link\b[^>]*>/gi) ?? []) {
-    const rel = readAttribute(tag, 'rel');
+  for (const tag of extractHtmlStartTags(html, 'link')) {
+    const rel = readHtmlAttribute(tag, 'rel');
     if (!rel?.toLowerCase().split(/\s+/).includes('canonical')) continue;
 
-    const href = readAttribute(tag, 'href');
+    const href = readHtmlAttribute(tag, 'href');
     if (!href) continue;
 
     try {
@@ -60,14 +56,13 @@ export function analyzeInternalLinkGraph(pages, sitemapUrls, origin) {
     if (!sourcePath || !routePaths.has(sourcePath)) continue;
 
     const sourceUrl = new URL(sourcePath, canonicalOrigin + '/');
-    for (const match of page.html.matchAll(/<a\b[^>]*>/gi)) {
-      const anchor = match[0];
-      const rel = readAttribute(anchor, 'rel')?.toLowerCase().split(/\s+/) ?? [];
+    for (const anchor of extractHtmlStartTags(page.html, 'a')) {
+      const rel = readHtmlAttribute(anchor, 'rel')?.toLowerCase().split(/\s+/) ?? [];
       // Explicit nofollow anchors are not counted as crawlable internal navigation.
       if (rel.includes('nofollow')) continue;
 
       // Read the exact href attribute; data-href and other prefixed attributes are not links.
-      const raw = readAttribute(anchor, 'href')?.trim() ?? '';
+      const raw = readHtmlAttribute(anchor, 'href')?.trim() ?? '';
       if (!raw || raw.startsWith('#') || raw.startsWith('?')) continue;
 
       let target;
