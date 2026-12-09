@@ -1,29 +1,27 @@
-## Latest execution checkpoint — 2026-12-09 (PR #473 integrated; Case Converter + User Agent Parser acceptance prepared)
+## Latest execution checkpoint — 2026-12-09 (PR #474 integrated; PR #476 assertion correction underway)
 
-Current Main: `5f025be1aa865ab97cc515f78cf6806b8c16210c`.
+Current Main: `713064c87a4f0958c7d9090754d74a3f132a1a96`.
 
-### Completed — PR #473 XML to JSON + Markdown to HTML browser acceptance
+### Completed — PR #474 Case Converter + User Agent Parser browser acceptance
 
-PR [#473](https://github.com/yqh-core/dev-tools/pull/473) was squash-merged as `5f025be1aa865ab97cc515f78cf6806b8c16210c`.
-- Corrected exact-head CI [#48307331106](https://github.com/yqh-core/dev-tools/actions/runs/48307331106): SUCCESS on `627e8101ab8c5e13ba57fedc76213e2ca2dd0ff5`.
-- Corrected exact-head Verify [#48307331087](https://github.com/yqh-core/dev-tools/actions/runs/48307331087): SUCCESS, including SEO/build gates, Main Chromium E2E, XML/Markdown responsive screenshots, artifact validation/upload and aggregate validation. API Studio validation was correctly skipped for this Main-only scope.
-- The first Verify found one real malformed-XML validation inconsistency (317 passed / 1 failed): `xml-formatter` accepted mismatched closing tags that `xml-js` conversion rejected. The fix made `isValidXML` use the strict `xml-js` parser and added unit regressions. The browser assertion was retained; no test was weakened.
-- Post-merge Main CI [#48310808856](https://github.com/yqh-core/dev-tools/actions/runs/48310808856): SUCCESS. Post-merge Main Verify [#48310808915](https://github.com/yqh-core/dev-tools/actions/runs/48310808915): SUCCESS. Main/API validation jobs were safely skipped after the classifier confirmed the merged tree matched the corrected, already-validated PR head.
-- The XML validation correction also applies to XML Formatter through the shared helper; no visible copy, title/H1/meta or URL changed.
+PR [#474](https://github.com/yqh-core/dev-tools/pull/474) was squash-merged as `713064c87a4f0958c7d9090754d74a3f132a1a96`.
+- Exact-head CI [#48314383046](https://github.com/yqh-core/dev-tools/actions/runs/48314383046): SUCCESS.
+- Exact-head Verify [#48314383018](https://github.com/yqh-core/dev-tools/actions/runs/48314383018): SUCCESS, including SEO/example gates, Main build/typecheck, selected Chromium E2E, responsive artifact uploads, artifact checks and aggregate validation. API Studio validation was correctly skipped for Main-only scope.
+- The initial Verify title mismatch was corrected to expect the parser's Mobile Safari label; no runtime change.
+- Post-merge Main CI #48316638983 and Verify #48316639114: SUCCESS. Read-only crawl/smoke follow-ups #48316706300 / #48316706284 / #48316706237: SUCCESS. No production deployment was initiated.
 
-### Active — Case Converter + User Agent Parser
+### Active — PR #476 XML Formatter + YAML Prettify browser acceptance
 
-Branch: `test/seo-p1-case-converter-user-agent-parser-acceptance-2026-12-09`, based on Main `5f025be1aa865ab97cc515f78cf6806b8c16210c`.
-- `/case-converter/`: eight common case outputs, reactive recomputation and 320px responsive screenshot.
-- `/user-agent-parser/`: representative iPhone Mobile Safari and Windows Chrome parsing, browser/engine/OS/device values, reactive updates, empty-input fallbacks and 320px responsive screenshot.
-- Exact-head CI #48311442673: SUCCESS. Initial Verify #48311442786: FAILURE in the new iPhone assertion because the test expected exact `Safari` text instead of the parser's mobile-browser label. Product build and SEO gates passed; the failure is confined to the new E2E assertion.
-- Corrective test-only update changes the expected browser label to `Mobile Safari`. It preserves strict parsing, empty-state and responsive assertions. Fresh exact-head CI and Verify are required; this branch must not merge while either is incomplete or red.
-- Reuse the existing Main Chromium Verify lane and Main/API Studio ownership guard. One combined responsive screenshot artifact; upload-artifact inventory moves from 26 to 27. No new workflow/job/lane.
-- Both routes already exist. P1 is qualitative project sequencing only; no search-volume, ranking or traffic claim, no keyword-map or editorial change.
- 
+PR [#476](https://github.com/yqh-core/dev-tools/pull/476), branch `test/seo-p1-yaml-xml-formatter-acceptance-2026-12-09-mainline`, is based on Main `713064c87a4f0958c7d9090754d74a3f132a1a96`.
+- `/yaml-prettify/`: nested formatting, malformed-input feedback/recovery, key sorting, indentation, clipboard and 390px/320px responsive checks.
+- `/xml-formatter/`: current rendered title including the shared ` - DigDevBox` suffix, formatted/repeated-child output, Minify behavior, malformed-input feedback/recovery and 320px responsive check.
+- Initial exact-head CI #48317753678: SUCCESS. Initial Verify #48317753596: FAILURE, **330 passed / 2 failed**. Both failures were assertions only: the expected title omitted the global site suffix, and the test treated the shared `n-code` output wrapper as a literal empty node during invalid input.
+- Corrective test-only changes now assert the full rendered title and verify invalid-input feedback followed by successful recovery, without changing product code, validator behavior or public copy. Fresh exact-head CI and Verify are required; the initial green CI and failed Verify do not validate the corrected head.
+- One combined responsive screenshot artifact is used in the existing Main Chromium lane. The upload-artifact inventory moves 27 → 28; no new workflow/job/runner/lane. API Studio remains correctly skipped for Main-only scope.
+
 ### Protected boundaries
 
-S1′ editorial freeze remains active. No new URL/guide, protected copy/title/H1/meta or keyword-map changes, canonical/robots/Sitemap/locale changes, analytics/consent changes, DNS/Cloudflare/Pages/Worker or Production environment changes, AdSense action, paid SEO tools or spend. No Production publication/deployment. Technical browser acceptance does not establish indexation, rankings, traffic or revenue.
+S1′ editorial freeze remains active. No new URL/guide, protected copy/title/H1/meta or keyword-map changes, canonical/robots/Sitemap/locale changes, analytics/consent changes, Production publish/deploy, DNS/Cloudflare/Pages/Worker setting changes, AdSense action, paid SEO tools or spend. Technical browser acceptance is not indexation, ranking, traffic or revenue evidence.
 
 ### Prior completed batch
 
