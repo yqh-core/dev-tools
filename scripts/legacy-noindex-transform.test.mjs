@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { applyLegacyNoindexMeta } from './legacy-noindex-transform.mjs';
+import { extractHtmlStartTagRecords, readHtmlAttribute } from './html-href-attributes.mjs';
 
 describe('applyLegacyNoindexMeta', () => {
   it('inserts one noindex,follow meta into the real head when none exists', () => {
@@ -40,8 +41,9 @@ describe('applyLegacyNoindexMeta', () => {
       + '<meta content="noindex" name="robots">' + fake + '</head></html>';
     const result = applyLegacyNoindexMeta(html);
     expect(result).toContain(fake);
-    const active = result.match(/<meta\b[^>]*>/gi) ?? [];
-    expect(active.filter(tag => /<meta/i.test(tag) && /name="robots"/i.test(tag))).toHaveLength(1);
+    const activeRobots = extractHtmlStartTagRecords(result, 'meta')
+      .filter(record => readHtmlAttribute(record.tag, 'name')?.toLowerCase() === 'robots');
+    expect(activeRobots).toHaveLength(1);
     expect(result).toContain('<meta name="robots" content="noindex, follow">');
   });
 

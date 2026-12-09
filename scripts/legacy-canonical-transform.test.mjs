@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  extractHtmlStartTagRecords,
   inspectLegacyToolNotice,
   normalizeLegacyCanonicalMetadata,
   rewriteLegacyAbsoluteHrefs,
@@ -38,10 +39,12 @@ describe('normalizeLegacyCanonicalMetadata', () => {
       + '<meta content="https://older.example/" property="og:url">'
       + fake + '</head></html>';
     const result = normalizeLegacyCanonicalMetadata(html, target).html;
-    const links = result.match(/<link\b[^>]*>/gi) ?? [];
-    const metas = result.match(/<meta\b[^>]*>/gi) ?? [];
-    expect(links.filter(tag => /rel="canonical"/i.test(tag))).toHaveLength(1);
-    expect(metas.filter(tag => /property="og:url"/i.test(tag))).toHaveLength(1);
+    const links = extractHtmlStartTagRecords(result, 'link')
+      .filter(record => (record.tag.match(/\brel=["']([^"']*)["']/i)?.[1] ?? '').split(/\s+/).includes('canonical'));
+    const metas = extractHtmlStartTagRecords(result, 'meta')
+      .filter(record => (record.tag.match(/\bproperty=["']([^"']*)["']/i)?.[1] ?? '').toLowerCase() === 'og:url');
+    expect(links).toHaveLength(1);
+    expect(metas).toHaveLength(1);
     expect(result).toContain(fake);
   });
 
