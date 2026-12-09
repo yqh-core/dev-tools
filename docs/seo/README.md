@@ -1,29 +1,32 @@
-## Latest execution checkpoint — 2026-12-09 (PR #478 integrated; IPv4 range acceptance batch opened)
+## Latest execution checkpoint — 2026-12-09 (PR #480 integrated; Temperature + PX/REM re-based)
 
-Current Main: `cc6f349037c3dd9a8695454efeae2df13f6a4239`.
+Current Main: `d3f7a5d4e81a79178dccf457309d8e2b760e450b`.
 
-### Completed — PR #478 JSON / TOML / YAML converter browser acceptance
+### Completed — PR #480 IPv4 Range to CIDR browser acceptance
 
-PR [#478](https://github.com/yqh-core/dev-tools/pull/478) was squash-merged as `cc6f349037c3dd9a8695454efeae2df13f6a4239`.
-- Corrected exact-head CI [#48327437048](https://github.com/yqh-core/dev-tools/actions/runs/48327437048): SUCCESS on `256e57b8ed3012668b9c75d573fbdff9cf043782`.
-- Corrected exact-head Verify [#48327437045](https://github.com/yqh-core/dev-tools/actions/runs/48327437045): SUCCESS; all selected Chromium E2E passed (**345 passed / 0 failed**), including the three structured-format converter routes, screenshot uploads and aggregate Verify gate.
-- The earlier 344/1 result was an assertion-only mismatch: the TOML serializer emitted `port = 8_080`; the corrected test now asserts the real rendered output. No converter runtime change was needed.
-- Post-merge Main CI [#48330495340](https://github.com/yqh-core/dev-tools/actions/runs/48330495340) and Main Verify [#48330495517](https://github.com/yqh-core/dev-tools/actions/runs/48330495517): SUCCESS on the merge commit. The docs/test/workflow-only change classifier skipped product CI/Main/API Studio lanes as expected; Verify aggregate build succeeded.
-- Cloudflare Pages `apistudio` PR preview check was still reported as `Building / IN_PROGRESS` at merge time. It is not recorded as successful and is not a Production deployment. The repository's required exact-head CI/Verify gates and GitHub mergeability condition were satisfied.
-- No product runtime, public page copy, title/H1/meta, route, keyword map or Production setting changed.
+PR [#480](https://github.com/yqh-core/dev-tools/pull/480) was squash-merged as `d3f7a5d4e81a79178dccf457309d8e2b760e450b`.
+- Exact-head CI [#48331294060](https://github.com/yqh-core/dev-tools/actions/runs/48331294060): SUCCESS.
+- Exact-head Verify [#48331294159](https://github.com/yqh-core/dev-tools/actions/runs/48331294159): SUCCESS; **351 Chromium tests passed / 0 failed**, including IPv4 range valid/invalid/reversed-range recovery, endpoint switching, responsive checks and screenshot artifact handling.
+- Cloudflare Pages `coderkit` and `apistudio` PR Preview checks: SUCCESS. These are Preview checks, not production-release evidence.
+- Post-merge Main CI [#48335695654](https://github.com/yqh-core/dev-tools/actions/runs/48335695654) and Main Verify [#48335695868](https://github.com/yqh-core/dev-tools/actions/runs/48335695868): workflow SUCCESS. The merge tree matched the already-validated PR tree exactly; the repository reuse detector verified the exact PR-head CI/Verify were successful and safely reused Main validation. The required aggregate gate passed. Main product lanes were not rerun unnecessarily.
+- No runtime, public page copy, title/H1/meta, keyword map, route, canonical, robots, Sitemap, locale or analytics/consent changes were made.
 
-### Active — existing IPv4 Range to CIDR browser acceptance
+### Active — Temperature Converter + PX to REM browser acceptance, current-Main branch
 
-Branch: `test/seo-p1-ipv4-range-to-cidr-acceptance-2026-12-09`, based on the post-merge Main above.
-- Existing route: `/ipv4-range-expander/`; source-locked English title: `IP Range to CIDR Converter`. The P1 label is qualitative sequencing metadata, not volume/rank/traffic evidence.
-- Update the stale browser title expectation; retain existing valid-range checks; add invalid-address feedback/recovery, reversed-range prompt and real endpoint-swap recovery, plus 320px no-overflow screenshot coverage.
-- Reuse the existing Main Chromium Verify lane and the current Base64/IPv4 responsive screenshot artifact group. The existing artifact is expanded/renamed rather than adding an upload action, job or runner; audited `actions/upload-artifact@v7.0.0` count remains 29.
-- Exact-head CI and independent Verify are required before merge. No product runtime, visible copy, title/H1/meta, keyword map, URL, canonical, robots, Sitemap or locale change is included.
+Branch: [`test/seo-p1-temperature-px-rem-browser-acceptance-2026-12-09-current-main`](https://github.com/yqh-core/dev-tools/tree/test/seo-p1-temperature-px-rem-browser-acceptance-2026-12-09-current-main), based directly on current Main `d3f7a5d4e81a79178dccf457309d8e2b760e450b`.
+- Reapplies the two existing-tool E2E specs from superseded PR #477; that old branch was based on pre-#478 Main and is not suitable for direct merge.
+- Temperature: all eight scales, 100°C reference including exact 212°F display, reverse-source 32°F calculation, 320px/390px fit and no API relay calls.
+- PX/REM: batch conversion, configurable root size and precision, reverse conversion through the actual accessible `rem → px` button, invalid-token fallback, clipboard and 320px fit.
+- The prior PX/REM Verify failure was a selector timeout caused by assuming an unsupported `rem2px` test-id. The new branch uses the visible accessible button name; no conversion runtime defect was established.
+- Existing Main Chromium Verify lane and ownership guard only; one grouped responsive screenshot artifact. Audited `actions/upload-artifact@v7.0.0` inventory increases 29 → 30. No new workflow/job/runner/Playwright lane.
+- Current branch adds only two E2E specs, existing workflow/ownership wiring and SEO records. Exact-head CI and independent Verify are PENDING. Do not merge until both pass and GitHub reports clean mergeability.
+- No tool runtime, protected public copy, title/H1/meta, keyword-map, route, canonical, robots, Sitemap, locale, analytics/consent or Production setting change.
 
 ### Protected boundaries
 
-S1′ editorial freeze remains active. No Production publishing/deployment, DNS/Cloudflare/Pages/Worker setting change, analytics/consent change, AdSense action, paid SEO service or spend. DigDevBox remains build-first: no repeated low-volume traffic analysis, no invented metrics, and technical acceptance is not search indexation, ranking, traffic or revenue evidence.
+S1′ editorial freeze remains active. DigDevBox remains build-first: no repeated low-volume traffic analysis, no invented metrics, no thin/new URLs and no paid SEO services/spend. Do not treat CI, Preview or technical acceptance as search indexation, rankings, organic traffic, revenue or Production release evidence. Production deployment/publication, DNS/Cloudflare/Pages/Worker settings, analytics/consent changes and AdSense actions remain separately gated.
 ---
+
 
 ## Historical checkpoint — 2026-12-09 (PR #474 integrated; PR #476 assertion correction underway)
 

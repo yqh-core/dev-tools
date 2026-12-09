@@ -63,6 +63,8 @@ const mainSpecs = [
   'src/tools/markdown-to-html/markdown-to-html.e2e.spec.ts',
   'src/tools/case-converter/case-converter.e2e.spec.ts',
   'src/tools/user-agent-parser/user-agent-parser.e2e.spec.ts',
+  'src/tools/temperature-converter/temperature-converter.e2e.spec.ts',
+  'src/tools/px-rem-converter/px-rem-converter.e2e.spec.ts',
   'src/pages/home-task-discovery.e2e.spec.ts',
   'src/pages/homepage-visual-baseline.e2e.spec.ts',
   'src/components/CollapsibleToolMenu.e2e.spec.ts',
@@ -91,6 +93,7 @@ const mainArtifacts = [
   'case-converter-user-agent-parser-responsive',
   'xml-formatter-yaml-prettify-responsive',
   'json-toml-yaml-converters-responsive',
+  'temperature-px-rem-responsive',
 ];
 
 function jobSection(name, nextName) {

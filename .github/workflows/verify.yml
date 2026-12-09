@@ -154,6 +154,8 @@ jobs:
           src/tools/yaml-viewer/yaml-viewer.e2e.spec.ts
           src/tools/case-converter/case-converter.e2e.spec.ts
           src/tools/user-agent-parser/user-agent-parser.e2e.spec.ts
+          src/tools/temperature-converter/temperature-converter.e2e.spec.ts
+          src/tools/px-rem-converter/px-rem-converter.e2e.spec.ts
           src/pages/home-task-discovery.e2e.spec.ts
           src/pages/static-html-discovery.e2e.spec.ts
           src/pages/homepage-visual-baseline.e2e.spec.ts
@@ -237,6 +239,17 @@ jobs:
             test-results/**/p1-seo-json-to-toml-320.png
             test-results/**/p1-seo-toml-to-json-320.png
             test-results/**/p1-seo-yaml-to-json-320.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload Temperature and PX to REM responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: temperature-px-rem-responsive-${{ github.sha }}
+          path: |
+            test-results/**/seo-p1-temperature-converter-320.png
+            test-results/**/seo-p1-px-rem-converter-320.png
           if-no-files-found: warn
           retention-days: 3
 
