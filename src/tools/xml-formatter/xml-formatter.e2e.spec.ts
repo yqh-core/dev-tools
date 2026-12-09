@@ -14,7 +14,6 @@ async function chooseXmlMode(page: import('@playwright/test').Page, optionLabel:
 }
 
 test.describe('Tool - XML formatter', () => {
-
   test.beforeEach(async ({ page }) => {
     await page.goto('/xml-formatter');
   });
