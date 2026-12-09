@@ -1,8 +1,25 @@
 # DigDevBox SEO next-execution backlog
 
-## Latest execution checkpoint — 2026-12-09 (P1 CSV-to-JSON + SQL Formatter browser batch in progress)
+## Latest execution checkpoint — 2026-12-09 (PR #471 workflow action count correction)
 
 Current Main: `2204d907b94e6216294b9ea072ebc26480f00c42`.
+
+### Current — CSV-to-JSON + SQL Formatter browser acceptance
+
+PR [#471](https://github.com/yqh-core/dev-tools/pull/471) is open at initial head `8291fa380bb5d67ced404e7494c8d166c2343736`. It adds two E2E specs, the existing Main Verify selection / ownership registration, one screenshot artifact and SEO documentation.
+
+### Validation finding and correction
+
+- Initial CI/Verify path classification reached the shared workflow ownership self-check, where `scripts/workflow-action-runtime.node-check.mjs` failed one exact action-count assertion.
+- The new screenshot artifact introduced one additional use of the existing approved `actions/upload-artifact@v7.0.0`: actual workflow count 24, while the inventory still expected 23.
+- Update the expected count to 24 only. Preserve the pinned action version and all existing required gates. Do not classify the self-check failure as an application/test defect.
+- Require fresh exact-head CI/Verify after the inventory correction. Do not use checks from the superseded head.
+
+### Unchanged implementation scope
+
+CSV and SQL browser tests only; no product Vue/service component, public copy, SEO metadata, keyword map, route, canonical, robots, Sitemap, locale, analytics/consent or production setting change. S1′ freeze, no-production and no-spend boundaries remain active.
+
+
 
 ### Current implementation batch
 

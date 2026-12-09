@@ -3,7 +3,7 @@
 Date: 2026-12-09  
 Baseline Main: `2204d907b94e6216294b9ea072ebc26480f00c42`  
 Routes: `/csv-to-json/`, `/sql-prettify/`  
-Status: IN PROGRESS / test-only batch
+Status: CORRECTION REQUIRED / initial workflow ownership self-check exposed one outdated action reference count
 
 ## Source behavior verified
 
@@ -23,6 +23,14 @@ Status: IN PROGRESS / test-only batch
 - The minifier formats first, then collapses whitespace with a token-aware pass.
 - Single/double-quoted strings, backtick identifiers and block comments are preserved as tokens. Line comments are converted to block comments before line whitespace is folded.
 - This tool does not claim to validate SQL grammar. Browser tests verify output and preservation behavior, not the validity of arbitrary statements against a database.
+
+## First exact-head validation and correction
+
+Initial PR head `8291fa380bb5d67ced404e7494c8d166c2343736`:
+- CI and Verify path classification reached the shared workflow ownership self-check.
+- The only reported classifier failure was the exact reference count for `actions/upload-artifact@v7.0.0`: the workflow now contains 24 references after adding the combined screenshot artifact, while `scripts/workflow-action-runtime.node-check.mjs` still expected 23.
+- The corrective change updates the expected count to 24 only. The approved action version remains `v7.0.0`; no lane, job, permission or required gate is removed.
+- Fresh exact-head CI and Verify must complete after this correction. Any initial-head results are historical and do not validate the corrected commit.
 
 ## Browser acceptance
 

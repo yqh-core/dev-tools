@@ -1,8 +1,25 @@
 # DigDevBox SEO knowledge base
 
-## Latest execution checkpoint — 2026-12-09 (P1 CSV-to-JSON + SQL Formatter browser acceptance active)
+## Latest execution checkpoint — 2026-12-09 (PR #471 workflow inventory correction in progress)
 
 Current Main: `2204d907b94e6216294b9ea072ebc26480f00c42`.
+
+### Current P1 batch — existing CSV-to-JSON and SQL Formatter
+
+PR [#471](https://github.com/yqh-core/dev-tools/pull/471) adds six real-browser scenarios for each existing route, uses the current Main Chromium Verify lane, adds one combined screenshot artifact, and changes no product runtime or public content.
+
+### First exact-head validation — workflow inventory correction
+
+- Initial head `8291fa380bb5d67ced404e7494c8d166c2343736`: the path classifier reached the shared workflow ownership self-check, which failed one exact action-reference count.
+- Root cause: `scripts/workflow-action-runtime.node-check.mjs` records approved GitHub Action references and exact counts. Adding one legitimate `actions/upload-artifact@v7.0.0` screenshot step changed the real count from 23 to 24; the inventory still expected 23.
+- Corrective change: update only the approved reference count to 24, matching the actual workflow. No action version or CI lane is changed, and no validation is weakened.
+- Fresh exact-head CI and Verify are required. Checks on the initial head do not validate the corrected commit.
+
+### Protected boundaries
+
+S1′ editorial content remains frozen. No new URL, runtime change, page copy/metadata, keyword map, canonical/robots/Sitemap, locale, analytics/consent, Production setting/deployment, DNS/Cloudflare, AdSense, paid service or spend is included. Technical validation is not evidence of indexing, rankings, traffic or revenue.
+
+
 
 ### Current batch — existing CSV-to-JSON and SQL Formatter routes
 
