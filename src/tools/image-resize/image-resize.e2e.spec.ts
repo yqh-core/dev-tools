@@ -71,7 +71,7 @@ test.describe('P1 browser acceptance - Image Resize', () => {
     await page.locator('input[type="file"]').setInputFiles(await makeImageFixture(page));
     await expect(page.getByTestId('source-info')).toContainText('40×20');
 
-    await page.getByTestId('lock-aspect').locator('input').uncheck();
+    await page.getByTestId('lock-aspect').click();
     const width = page.getByTestId('target-width').locator('input');
     const height = page.getByTestId('target-height').locator('input');
     await width.fill('64');
