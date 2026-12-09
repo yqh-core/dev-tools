@@ -6,24 +6,44 @@ Status: active evidence-led execution ledger; runtime changes and production act
 
 This backlog reuses the existing repository issues. It is not intended to replace Issues #57, #58, #59 or #64.
 
+## Current Main execution checkpoint — 2026-12-09 (Math + Percentage test-only browser coverage)
+
+Current Main before this batch: `f65943cbb3a208af85556784ded53d6f9ad5242e`. PR #459 (Math Evaluator post-freeze product brief) and PR #460 (Main / release-held branch status refresh) are integrated. PR #460 exact-head CI #48247411735 and Verify #48247411861 passed; post-merge Main CI #48247491619 and Verify #48247491694 also passed.
+
+### Browser acceptance split from stale mixed-scope PRs
+
+- **Math Evaluator:** add real-browser coverage using the current placeholder for common MathJS functions/constants, invalid-expression feedback and recovery, fractional output, empty state, and 320px overflow. Do not add the proposed visible/native input label; it changes rendered HTML and remains release-held.
+- **Percentage Calculator:** add 320px keyboard switching across all seven modes, no-overflow assertions and expanded batch/sequential panel checks. The page component already has the selectors and no UI code change is needed.
+- **Existing Verify lane:** Math Evaluator is added to the current Main Chromium test selection; Percentage Calculator is already part of that same selection. No new workflow lane.
+
+The previous #458 exact head `1db8f436b2419122eeae2c668c262e6ab26d398b` completed CI #48246448560 SUCCESS and Verify #48246448553 SUCCESS, including the selected Chromium suite and artifact/output checks. The base was superseded by PR #459/#460 docs merges, so the tests are being replayed on the current Main and must pass fresh exact-head CI/Verify.
+
+### Remaining release-held work
+
+- **PR #448:** old Math Evaluator branch remains stale/diverged. Its browser acceptance is superseded by this test-only batch; the proposed native `Math expression` label remains separate and release-held.
+- **PR #451:** retain release hold; it changes `scripts/build-seo.mjs` and the private generated build artifact. Preserve explicit Sitemap-membership vs. provider-indexation distinction, with indexation status `not_measured` absent a search-engine data source.
+- **PR #452:** retain release hold for Numeronym Generator, ETA Calculator and Text Statistics rendered-markup/localization changes. Only its Percentage Calculator E2E test is extracted here; no Percentage Vue change is included.
+
+S1′ protected copy remains frozen. No new URL, paid tool, analytics/consent change, AdSense action, DNS/Cloudflare production setting or Production publication is authorized by this test-only work.
+
 ## Execution checkpoint — 2026-12-09 (exact-head and branch-integrity refresh)
 
-Current Main: `93392f325ab0e3b293a6a61a193f88e3b111e50e`. Main push CI #48247123758 and Verify #48247123695 both completed SUCCESS; aggregate Verify build SUCCESS. This docs-only merge records Math Evaluator's post-freeze product review.
+Current Main: `f65943cbb3a208af85556784ded53d6f9ad5242e`. Main push CI #48247491619 and Verify #48247491694 both completed SUCCESS; aggregate Verify build SUCCESS. This docs-only checkpoint records current release-held branch relationships.
 
 ### Existing quality batches, refreshed against current Main
 
 | PR | Exact head checked | CI | Verify | Compare with current Main | Current action |
 |---|---|---|---|---|---|
-| #448 Math Evaluator browser acceptance | `c387eee2b7ce293052b0cbad8bda5a1900ccbc70` | #48229053598 SUCCESS | #48229053610 SUCCESS | 2 ahead / 7 behind; diverged | Keep release-held; rebase before any further integration review |
-| #451 Guide Sitemap state semantics | `2551ebd7bec462c8124cbc0309096057c59d9468` | #48236475139 SUCCESS | #48236475099 SUCCESS | 2 ahead / 6 behind; diverged | Keep release-held; it changes `scripts/build-seo.mjs`, so do not merge/publish without the separate production-publication decision |
-| #452 Existing-page mobile/accessibility acceptance | `232c76bb6a629384de230cf6aa9299c0b8dd1fbe` | #48240347329 SUCCESS | #48240347380 SUCCESS | 12 ahead / 6 behind; diverged | Keep release-held; includes rendered Vue markup and locale label changes; rebase before any further integration review |
+| #448 Math Evaluator accessible label + browser acceptance | `c387eee2b7ce293052b0cbad8bda5a1900ccbc70` | #48229053598 SUCCESS | #48229053610 SUCCESS | 2 ahead / 8 behind; diverged | Browser tests extracted to a test-only follow-up; native label remains release-held |
+| #451 Guide Sitemap state semantics | `2551ebd7bec462c8124cbc0309096057c59d9468` | #48236475139 SUCCESS | #48236475099 SUCCESS | 2 ahead / 7 behind; diverged | Keep release-held; it changes `scripts/build-seo.mjs`, so do not merge/publish without the separate production-publication decision |
+| #452 Existing-page mobile/accessibility acceptance | `232c76bb6a629384de230cf6aa9299c0b8dd1fbe` | #48240347329 SUCCESS | #48240347380 SUCCESS | 12 ahead / 7 behind; diverged | Keep release-held for UI changes; Percentage E2E test extracted into a test-only batch |
 
 All three PRs are open and GitHub currently reports them non-mergeable. The listed green runs apply only to those exact commits; a rebase or changed head requires new exact-head CI and Verify. Do not merge by bypassing branch-integrity or release gates.
 
 ### Work already represented in this queue
 
-- #448 covers Math Evaluator accessible naming and success/error/recovery/function/fractional/reset/320px browser acceptance.
-- #452 covers the remaining Numeronym Generator, Text Statistics, ETA Calculator and Percentage Calculator 320px/390px, keyboard and overflow acceptance, including the reproduced ETA pause-field visibility defect.
+- #448's Math Evaluator browser coverage is superseded by the current test-only batch; its visible input label remains pending separate release authorization.
+- #452's Numeronym Generator, Text Statistics and ETA Calculator UI/browser work remains release-held; only its Percentage Calculator E2E test is extracted here, without corresponding UI changes.
 - #451 separates generated guide routes, Sitemap inclusion/exclusion and search-engine indexation status in the private build artifact; the last state must remain explicitly `not_measured` unless a search-engine source is actually queried.
 - Four missing P0 canonical-tool browser tests were already integrated via PR #444; reciprocal static HTML tool↔guide discovery coverage was integrated via #453; the `noscript` parser regression was integrated via #454.
 

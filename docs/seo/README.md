@@ -4,23 +4,37 @@ This directory is the version-controlled SEO knowledge base for the DigDevBox ma
 
 ## Execution checkpoint — 2026-12-09 (current Main and release-held follow-ons)
 
-Current Main at this review: `93392f325ab0e3b293a6a61a193f88e3b111e50e`. PR #459 added the Math Evaluator post-freeze product/page brief; exact-head and post-merge CI/Verify workflows and aggregate build all passed, with application validation skipped by the documentation-only classifiers. No product, guide, keyword-map or cluster source changed.
+Current Main at this review: `f65943cbb3a208af85556784ded53d6f9ad5242e`. PR #459 added the Math Evaluator post-freeze product/page brief; exact-head and post-merge CI/Verify workflows and aggregate build all passed, with application validation skipped by the documentation-only classifiers. No product, guide, keyword-map or cluster source changed.
 
 The next existing-page quality work is prepared in three already-open PRs. Their recorded checks are successful on their respective exact historical heads, but none is currently mergeable against Main:
 
 | PR | Scope | Exact PR head | CI | Verify | Branch relation to current Main | Release disposition |
 |---|---|---|---|---|---|---|
-| [#448](https://github.com/yqh-core/dev-tools/pull/448) | Math Evaluator accessible field label and real browser task acceptance | `c387eee2b7ce293052b0cbad8bda5a1900ccbc70` | #48229053598 SUCCESS | #48229053610 SUCCESS | 2 ahead / 7 behind; diverged | Hold; rendered Vue markup changes |
-| [#451](https://github.com/yqh-core/dev-tools/pull/451) | Explicit Sitemap-membership vs. search-engine-indexation state | `2551ebd7bec462c8124cbc0309096057c59d9468` | #48236475139 SUCCESS | #48236475099 SUCCESS | 2 ahead / 6 behind; diverged | Hold; changes the production SEO build input |
-| [#452](https://github.com/yqh-core/dev-tools/pull/452) | 320px/390px, keyboard, input labels and table-overflow acceptance for existing tools | `232c76bb6a629384de230cf6aa9299c0b8dd1fbe` | #48240347329 SUCCESS | #48240347380 SUCCESS | 12 ahead / 6 behind; diverged | Hold; rendered Vue markup and localized UI labels change |
+| [#448](https://github.com/yqh-core/dev-tools/pull/448) | Math Evaluator accessible field label and real browser task acceptance | `c387eee2b7ce293052b0cbad8bda5a1900ccbc70` | #48229053598 SUCCESS | #48229053610 SUCCESS | 2 ahead / 8 behind; diverged | Browser tests extracted to a test-only follow-up; native input label remains release-held |
+| [#451](https://github.com/yqh-core/dev-tools/pull/451) | Explicit Sitemap-membership vs. search-engine-indexation state | `2551ebd7bec462c8124cbc0309096057c59d9468` | #48236475139 SUCCESS | #48236475099 SUCCESS | 2 ahead / 7 behind; diverged | Hold; changes the production SEO build input |
+| [#452](https://github.com/yqh-core/dev-tools/pull/452) | 320px/390px, keyboard, input labels and table-overflow acceptance for existing tools | `232c76bb6a629384de230cf6aa9299c0b8dd1fbe` | #48240347329 SUCCESS | #48240347380 SUCCESS | 12 ahead / 7 behind; diverged | Hold; remaining rendered UI changes stay release-held; Percentage E2E is extracted |
 
 The run results above prove only the exact PR heads named in the table. Rebase or any code update invalidates that exact-head evidence and requires a fresh CI + Verify cycle. Do not merge a stale/diverged branch, treat an old green run as current validation, or infer production publication from a passing preview/build.
 
 The existing content freeze is unchanged: S1′ protected titles, H1s, descriptions, body copy, FAQs, examples and links remain locked absent an authoritative clearance record. No new URLs, paid tools, analytics/consent changes, AdSense action, DNS/Cloudflare change or Production publication is included in this checkpoint.
 
+## Existing-tool browser acceptance — Math Evaluator and Percentage Calculator (test-only)
+
+Prepared from current Main `f65943cbb3a208af85556784ded53d6f9ad5242e`, after the Math Evaluator post-freeze brief and the Main/release-hold documentation checkpoint were integrated.
+
+This batch separates safe browser regression work from stale PR branches without importing rendered UI changes:
+
+- **Math Evaluator:** use the existing input placeholder; test `sqrt` / `abs`, `sin` / `pi`, invalid-expression feedback and recovery, fractional output, empty reset, and 320px horizontal overflow.
+- **Percentage Calculator:** test keyboard-only navigation across all seven calculation modes, 320px no-overflow behavior, and expanded batch/sequential workflow panels. The page component and selectors already exist in Main; only the E2E spec changes.
+- **Verify:** add the Math Evaluator test to the existing Main Chromium selection. Percentage Calculator is already selected; no new workflow lane is added.
+
+The previous Math test branch had exact CI #48246448560 SUCCESS and Verify #48246448553 SUCCESS, including the full selected Chromium suite. Those checks used the pre-#459/#460 Main and are historical only; this branch reruns them on current Main.
+
+No Vue component, app behavior, visible copy, guide text, title/H1/meta description, keyword map, route, canonical, robots, Sitemap, locale, analytics/consent, Cloudflare production setting, DNS, AdSense, paid service or Production deployment is changed. The visible Math Evaluator input label and other UI/accessibility changes from PRs #448/#452 remain release-held.
+
 ## Latest integrated technical SEO controls — 2026-12-09
 
-Integrated source/test base: `a9e82580194b0aefcaddf3b68b1849a4940dec0c`; docs sync merge: `4a0477f0fefd6c9892b94950881c5fd1f3ce2be6`; follow-on docs baseline: `45cb8a71c3fe82e5eb227da2599c8d29441efcec`; current Main at this review: `93392f325ab0e3b293a6a61a193f88e3b111e50e`.
+Integrated source/test base: `a9e82580194b0aefcaddf3b68b1849a4940dec0c`; docs sync merge: `4a0477f0fefd6c9892b94950881c5fd1f3ce2be6`; follow-on docs baseline: `45cb8a71c3fe82e5eb227da2599c8d29441efcec`; current Main at this review: `f65943cbb3a208af85556784ded53d6f9ad5242e`.
 
 Two source-integrity batches have been integrated after exact-head validation:
 
