@@ -54,7 +54,9 @@ test('ETA Calculator scenario controls are keyboard-operable and expose focus', 
 test('ETA Calculator projects remaining work and adds an optional buffer', async ({ page }) => {
   await page.goto('/eta-calculator');
   const fill = async (id: string, value: string) => {
-    await page.getByTestId(id).locator('input').fill(value);
+    const input = page.getByTestId(id).locator('input');
+    await expect(input, `Expected ${id} to remain visible and editable at 320px`).toBeVisible();
+    await input.fill(value);
   };
 
   await fill('eta-total', '500');
