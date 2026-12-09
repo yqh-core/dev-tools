@@ -1,4 +1,4 @@
-## Latest execution checkpoint — 2026-12-09 (PR #474 integrated; XML Formatter + YAML Prettify next)
+## Latest execution checkpoint — 2026-12-09 (PR #474 integrated; PR #476 assertion correction underway)
 
 Current Main: `713064c87a4f0958c7d9090754d74a3f132a1a96`.
 
@@ -7,16 +7,17 @@ Current Main: `713064c87a4f0958c7d9090754d74a3f132a1a96`.
 PR [#474](https://github.com/yqh-core/dev-tools/pull/474) was squash-merged as `713064c87a4f0958c7d9090754d74a3f132a1a96`.
 - Exact-head CI [#48314383046](https://github.com/yqh-core/dev-tools/actions/runs/48314383046): SUCCESS.
 - Exact-head Verify [#48314383018](https://github.com/yqh-core/dev-tools/actions/runs/48314383018): SUCCESS, including SEO/example gates, Main build/typecheck, selected Chromium E2E, responsive artifact uploads, artifact checks and aggregate validation. API Studio validation was correctly skipped for Main-only scope.
-- First Verify found a test-only label mismatch for the iPhone browser. The assertion was corrected to the parser's Mobile Safari label; WebKit/iOS/Apple/iPhone/mobile, Windows Chrome, reactive updates, empty input and 320px checks remained strict. No runtime change.
-- Corrected exact-head CI/Verify both passed before squash. The merge changed only browser tests, existing workflow/ownership/action audit and SEO engineering records, not public page content or Production configuration.
+- The initial Verify title mismatch was corrected to expect the parser's Mobile Safari label; no runtime change.
+- Post-merge Main CI #48316638983 and Verify #48316639114: SUCCESS. Read-only crawl/smoke follow-ups #48316706300 / #48316706284 / #48316706237: SUCCESS. No production deployment was initiated.
 
-### Active — XML Formatter + YAML Prettify browser acceptance
+### Active — PR #476 XML Formatter + YAML Prettify browser acceptance
 
-Branch: `test/seo-p1-yaml-xml-formatter-acceptance-2026-12-09-mainline`, based on the new Main commit above.
-- `/xml-formatter/`: refresh the stale test-only title expectation to the current locked title; retain formatting/repeated-child behavior; verify Minify output while preserving element text; add malformed-input feedback/recovery and 320px layout regression. This verifies the shared strict XML parser correction at the actual UI.
-- `/yaml-prettify/`: nested formatting, malformed-input feedback/recovery, key sorting, indentation, clipboard output, and 390px/320px layouts.
-- Reuses the existing Main Chromium Verify lane and exact Main/API Studio ownership guard. One combined responsive screenshot artifact. Audited `actions/upload-artifact@v7.0.0` inventory increases from 27 to 28; no new workflow/job/runner/lane.
-- This is re-applied onto current Main; closed PR #475 and its old branch are not merged. Exact-head CI/Verify have not yet run on this refreshed branch.
+PR [#476](https://github.com/yqh-core/dev-tools/pull/476), branch `test/seo-p1-yaml-xml-formatter-acceptance-2026-12-09-mainline`, is based on Main `713064c87a4f0958c7d9090754d74a3f132a1a96`.
+- `/yaml-prettify/`: nested formatting, malformed-input feedback/recovery, key sorting, indentation, clipboard and 390px/320px responsive checks.
+- `/xml-formatter/`: current rendered title including the shared ` - DigDevBox` suffix, formatted/repeated-child output, Minify behavior, malformed-input feedback/recovery and 320px responsive check.
+- Initial exact-head CI #48317753678: SUCCESS. Initial Verify #48317753596: FAILURE, **330 passed / 2 failed**. Both failures were assertions only: the expected title omitted the global site suffix, and the test treated the shared `n-code` output wrapper as a literal empty node during invalid input.
+- Corrective test-only changes now assert the full rendered title and verify invalid-input feedback followed by successful recovery, without changing product code, validator behavior or public copy. Fresh exact-head CI and Verify are required; the initial green CI and failed Verify do not validate the corrected head.
+- One combined responsive screenshot artifact is used in the existing Main Chromium lane. The upload-artifact inventory moves 27 → 28; no new workflow/job/runner/lane. API Studio remains correctly skipped for Main-only scope.
 
 ### Protected boundaries
 
