@@ -1,6 +1,28 @@
 # DigDevBox SEO knowledge base
 
-## Latest execution checkpoint — 2026-12-09 (PR #469 integrated; CSV-to-JSON + SQL Formatter next)
+## Latest execution checkpoint — 2026-12-09 (P1 CSV-to-JSON + SQL Formatter browser acceptance active)
+
+Current Main: `2204d907b94e6216294b9ea072ebc26480f00c42`.
+
+### Current batch — existing CSV-to-JSON and SQL Formatter routes
+
+The active batch adds six browser scenarios per route without changing either application component or published page:
+- CSV-to-JSON: header-to-object mapping with matching preview, headerless mode, duplicate-column and short/extra-row warnings, line-specific malformed-quote error, JSON download filename, and 320px layout.
+- SQL Formatter: formatted/minified output, accessible keyword-case selection, dialect selection, preservation of whitespace/comment markers inside a string literal, line-comment conversion without losing the following SQL, and 320px layout.
+- Both specs reuse the existing Main Chromium Verify lane; one combined responsive screenshot artifact step is added to the same lane.
+- The E2E selections and screenshot artifact are also registered in the exact Main/API Studio validation ownership guard. API Studio remains independent and safely skipped for Main-only changes.
+- No runtime, visible copy, title/H1/meta, keyword map, route, canonical, robots, Sitemap, locale, analytics/consent or production settings are changed.
+
+The source/unit contracts were inspected before writing these tests. CSV tests assert the existing `__extra_N` preservation and `__2` duplicate-column naming. SQL tests avoid claiming syntax validation; they assert the actual formatter/minifier token-preservation behavior.
+
+### Completed immediately before this batch
+
+- PR #469 ULID browser acceptance merged as `4d3d34dadd6ab7482a1ce0a076765c80e39bfc98`; exact-head CI/Verify and post-merge Main CI/Verify passed.
+- PR #470 documentation closeout merged as `2204d907b94e6216294b9ea072ebc26480f00c42`; docs-only CI/Verify and post-merge Main CI/Verify passed.
+
+### Protected boundaries
+
+S1′ editorial content remains frozen. No new URL, guide expansion, Production deployment/publication, DNS/Cloudflare setting, analytics/consent change, AdSense action, paid service or spend. Technical validation is not evidence of organic indexation, rankings, traffic or revenue.
 
 Current Main: `4d3d34dadd6ab7482a1ce0a076765c80e39bfc98`.
 

@@ -1,6 +1,30 @@
 # DigDevBox SEO next-execution backlog
 
-## Latest execution checkpoint — 2026-12-09 (PR #469 merged; CSV-to-JSON + SQL Formatter next)
+## Latest execution checkpoint — 2026-12-09 (P1 CSV-to-JSON + SQL Formatter browser batch in progress)
+
+Current Main: `2204d907b94e6216294b9ea072ebc26480f00c42`.
+
+### Current implementation batch
+
+One cohesive test-only pull request is being prepared from the existing Main:
+- `src/tools/csv-to-json/csv-to-json.e2e.spec.ts`: header / headerless output, JSON object mapping and preview consistency, duplicate header renaming, short/extra cell warnings, line-specific malformed CSV error, `converted.json` download, 320px no-overflow screenshot.
+- `src/tools/sql-prettify/sql-prettify.e2e.spec.ts`: formatted and minified output, keyword-case selector, SQL dialect selector, string literal whitespace/comment-marker preservation, line-comment conversion and following-statement retention, 320px screenshot.
+- Add both to the existing Main Chromium Verify selection and Main/API Studio ownership guard.
+- Add one combined screenshot artifact upload. Do not create a new job/lane, separate workflow or run the entire Playwright suite outside the existing Verify gate.
+- Keep product components, UI copy, SEO title/H1/description, keyword map, route, canonical/robots/Sitemap, locale and production settings unchanged.
+
+### Source-backed acceptance boundaries
+
+- CSV has no guessed parser features: only existing header mode, duplicate renaming, `__extra_N` extra-cell retention, empty-string missing-cell behavior, malformed quoted-field error, preview and JSON export are asserted.
+- SQL minification is not advertised as grammar validation. The accepted behavior comes from the current sql-formatter + token-aware whitespace/comment service; quoted strings and comments must not be corrupted.
+
+### Completed before this batch
+
+PR #469 (ULID acceptance) merged as `4d3d34dadd6ab7482a1ce0a076765c80e39bfc98`; corrected-head CI/Verify and post-merge Main CI/Verify succeeded. PR #470 (SEO record closeout) merged as `2204d907b94e6216294b9ea072ebc26480f00c42`; docs-only CI/Verify and post-merge Main CI/Verify succeeded.
+
+### Boundaries
+
+S1′ content remains frozen. No new URLs, guides, runtime changes, analytics/consent, Production deployment/publication, DNS/Cloudflare change, AdSense, paid tools or spend. Require exact-head CI and Verify, re-fetch the exact PR head, then verify post-merge Main CI/Verify.
 
 Current Main: `4d3d34dadd6ab7482a1ce0a076765c80e39bfc98`.
 
