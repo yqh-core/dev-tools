@@ -3,7 +3,7 @@
 Date: 2026-12-09  
 Baseline Main: `5f025be1aa865ab97cc515f78cf6806b8c16210c`  
 Canonical route: `/yaml-prettify/`  
-Status: implementation submitted in PR #475; exact-head CI and Verify pending
+Status: PREPARED on a parked branch; PR #475 was closed without merge to avoid conflicting with PR #474
 
 ## Why this route
 
@@ -34,11 +34,11 @@ The tests do not claim schema validation, Kubernetes manifest policy validation,
 
 - Register the new spec in the existing Main Chromium Verify suite and the exact Main/API Studio validation ownership self-check.
 - Upload the 390px/320px screenshots using one artifact step in the existing Main validation job.
-- Increment the audited `actions/upload-artifact@v7.0.0` inventory from 26 to 27 without changing action versions, runner count, job count or workflow permissions.
+- In the parked branch based on Main 5f025be, one grouped screenshot artifact moves the audited actions/upload-artifact@v7.0.0 inventory from 26 to 27. After PR #474 integrates its separate artifact, reapply this batch to the updated Main and increment 27 to 28. Do not merge this stale branch directly.
 - Keep CI unit/type/build and Verify's Main browser suite as separate existing gates.
 
 ## Scope and boundaries
 
 The change is limited to one Playwright spec, existing Verify test selection, existing validation-ownership inventory, action-reference count and SEO evidence documents. No app runtime component, public copy, title/H1/meta, keyword map, route, canonical, robots, Sitemap, locale, analytics/consent or production configuration changes. S1′ editorial freeze remains active. No Production publishing/deployment, Cloudflare/DNS change, AdSense action, paid service or spend is included.
 
-Exact-head CI and Verify must both pass. Re-fetch the PR head and confirm mergeability before squash merge; post-merge Main CI and Verify remain required.
+The parked branch has not been validated. After PR #474 is integrated, reapply these changes onto the new Main, run exact-head CI and Verify, re-fetch the PR head and confirm mergeability before squash merge; post-merge Main CI and Verify remain required.
