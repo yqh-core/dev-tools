@@ -11,7 +11,7 @@ test.describe('P1 browser acceptance - User Agent Parser', () => {
   test('parses browser, engine, OS and Apple mobile device details', async ({ page }) => {
     await page.getByLabel('User agent string').fill(iphoneSafariUserAgent);
 
-    await expect(page.getByText('Safari', { exact: true })).toBeVisible();
+    await expect(page.getByText('Mobile Safari', { exact: true })).toBeVisible();
     await expect(page.getByText('WebKit', { exact: true })).toBeVisible();
     await expect(page.getByText('iOS', { exact: true })).toBeVisible();
     await expect(page.getByText('Apple', { exact: true })).toBeVisible();
@@ -26,7 +26,7 @@ test.describe('P1 browser acceptance - User Agent Parser', () => {
     await expect(page.getByText('Windows', { exact: true })).toBeVisible();
 
     await input.fill(iphoneSafariUserAgent);
-    await expect(page.getByText('Safari', { exact: true })).toBeVisible();
+    await expect(page.getByText('Mobile Safari', { exact: true })).toBeVisible();
     await expect(page.getByText('Chrome', { exact: true })).toHaveCount(0);
 
     await input.fill('');
@@ -41,7 +41,7 @@ test.describe('P1 browser acceptance - User Agent Parser', () => {
     await page.setViewportSize({ width: 320, height: 844 });
     await page.getByLabel('User agent string').fill(iphoneSafariUserAgent);
 
-    await expect(page.getByText('Safari', { exact: true })).toBeVisible();
+    await expect(page.getByText('Mobile Safari', { exact: true })).toBeVisible();
     await expect(page.getByText('iPhone', { exact: true })).toBeVisible();
     const dimensions = await page.evaluate(() => ({
       documentWidth: document.documentElement.scrollWidth,
