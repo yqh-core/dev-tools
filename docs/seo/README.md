@@ -21,6 +21,12 @@ Continue with the existing canonical routes `/nanoid-generator/` and `/chmod-cal
 Only browser tests, the existing Verify selection, ownership checks and SEO documentation are in scope. If a real page markup defect is observed, document it separately and keep any rendered UI fix release-held until its own Production publication decision.
 
 
+### Next P1 batch after PR #464 — HMAC Generator browser acceptance
+
+The next non-overlapping target is the existing `/hmac-generator/` page, already mapped as P1 in the source keyword map. Source inspection confirms eight implemented digest algorithms (MD5, RIPEMD160, SHA1, SHA3, SHA224, SHA256, SHA384 and SHA512) and four output encodings (Binary, Hex, Base64 and Base64url). Main does not yet contain a dedicated HMAC Generator browser spec.
+
+Prepare a test-only acceptance batch for known SHA256/SHA1 vectors, algorithm/encoding switching, recalculation when the message or secret changes, copy affordance and 320px layout. Add it to the existing Main Chromium Verify lane and ownership guard only. Do not change UI, copy, keyword mapping, route or metadata. The batch is sequenced after the active PR #463 and PR #464 to avoid overlapping workflow/document edits.
+
 This directory is the version-controlled SEO knowledge base for the DigDevBox main-site repository. It combines the six-video research set, integrated methodology, DigDevBox-specific commercial SEO method, reusable SEO Growth Engineering Skill, project evidence and an evidence-led operating review.
 
 ### Verify ownership guard

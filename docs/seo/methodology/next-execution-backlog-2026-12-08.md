@@ -1,4 +1,25 @@
 # DigDevBox SEO next-execution backlog
+## Next existing P1 browser-acceptance batch — HMAC Generator
+
+Prepare after PR #463 and PR #464 reach terminal exact-head CI/Verify results and are reconciled to Main.
+
+Source facts:
+- Existing keyword-map target: `/hmac-generator`, P1, landed; qualitative priority only, not demand/rank evidence.
+- Component implements MD5, RIPEMD160, SHA1, SHA3, SHA224, SHA256, SHA384 and SHA512.
+- Component offers Binary, Hex, Base64 and Base64url output.
+- No dedicated HMAC Generator browser spec exists on Main.
+
+Acceptance proposal:
+- Known HMAC-SHA256 and HMAC-SHA1 test vectors.
+- Switch digest algorithm and output encoding; assert exact digest and URL-safe Base64 output.
+- Change message/secret and assert digest recalculation.
+- Confirm copy control is present/usable and test 320px horizontal overflow.
+- Use the existing Main Chromium Verify lane and ownership guard; no additional workflow.
+
+Scope: E2E spec, existing Verify list/ownership guard and SEO work documents only. Do not alter HMAC component, visible copy, guide, metadata, keyword map, URL, canonical, robots, Sitemap, analytics/consent or production settings. Keep as test-only integration work; no production publication is implied.
+
+---
+
 
 ## Latest Main checkpoint — 2026-12-09 (PR #462 integrated; Nanoid / Chmod acceptance next)
 
