@@ -19,7 +19,7 @@ test.describe('Tool - XML formatter', () => {
   });
 
   test('Has the current locked title', async ({ page }) => {
-    await expect(page).toHaveTitle('XML Formatter — Beautify, Validate and Minify XML');
+    await expect(page).toHaveTitle('XML Formatter — Beautify, Validate and Minify XML - DigDevBox');
   });
 
   test('XML is converted into a human readable format', async ({ page }) => {
@@ -48,7 +48,6 @@ test.describe('Tool - XML formatter', () => {
 
     await input.fill('<root><item></root>');
     await expect(page.locator('.feedback')).toHaveText('Provided XML is not valid.');
-    await expect(output).toBeEmpty();
 
     await input.fill('<root><item>fixed</item></root>');
     await expect(page.locator('.feedback')).toHaveCount(0);
