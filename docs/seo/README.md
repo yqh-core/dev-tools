@@ -1,14 +1,31 @@
-## Latest execution checkpoint — 2026-12-09 (PR #471: one remaining SQL test assertion corrected)
+## Latest execution checkpoint — 2026-12-09 (PR #471 integrated; next P1 browser-acceptance batch)
 
-Current Main: `2204d907b94e6216294b9ea072ebc26480f00c42`.
+Current Main: `abe5fa309f3922e7845b4a1978625f85af9fce79`.
 
-### Current P1 batch — CSV-to-JSON + SQL Formatter
+### Completed — CSV-to-JSON + SQL Formatter browser acceptance
 
-PR [#471](https://github.com/yqh-core/dev-tools/pull/471) remains OPEN / UNMERGED pending fresh exact-head validation. The corrected head `ca222439406e481b708055bcb0e2b3d42a2b645f` passed CI [#48292806222](https://github.com/yqh-core/dev-tools/actions/runs/48292806222), while Verify [#48292806201](https://github.com/yqh-core/dev-tools/actions/runs/48292806201) completed Main build/typecheck and SEO gates, then reported **299 Chromium tests passed / 1 failed**.
+PR [#471](https://github.com/yqh-core/dev-tools/pull/471) was squash-merged as `abe5fa309f3922e7845b4a1978625f85af9fce79`.
+- Exact-head CI [#48296081682](https://github.com/yqh-core/dev-tools/actions/runs/48296081682): SUCCESS on `37e8b5e95ecf11d30bff4c030062d694bc6623e3`.
+- Exact-head Verify [#48296081761](https://github.com/yqh-core/dev-tools/actions/runs/48296081761): SUCCESS. Main build/typecheck, SEO example and production-crawl self-checks, the complete selected Chromium suite, responsive screenshots, artifact validation/upload and aggregate gate all passed.
+- The earlier 299 passed / 1 failed run was superseded by the corrected exact head. The only failure was an obsolete page-global SQL selector assertion resolving to the site's locale selector rather than the labelled Dialect control; the redundant assertion was removed while the label-scoped selection and output assertions remain.
+- Post-merge Main CI [#48298090293](https://github.com/yqh-core/dev-tools/actions/runs/48298090293): SUCCESS; product CI safely skipped by changed-path/tree-identical check reuse.
+- Post-merge Main Verify [#48298090302](https://github.com/yqh-core/dev-tools/actions/runs/48298090302): SUCCESS; required Verify build and aggregate gate passed, with Main/API validation lanes safely reused/skipped.
+- Issue #64 has the dated progress record. No runtime, page copy, title/H1/meta, route, canonical, robots, Sitemap, locale, analytics/consent or production configuration changed. Merge was test/workflow/docs only; no production publish or deployment was initiated.
 
-The single failure was a stale page-global selector assertion: `.c-select`.nth(0) resolves to the site locale control (`English`), not SQL Formatter's Dialect selector. The label-scoped helper had already selected `MySQL` within the labelled Dialect control and verified the selected value. The redundant global assertion has now been removed; formatted/minified output assertions remain. This is a test-only correction, not an observed product defect.
+### Active next batch — existing Base64 File Converter + IPv4 Subnet Calculator
 
-The earlier CSV preview and SQL dropdown locator mismatches are corrected. No runtime, page copy, title/H1/meta, keyword map, route, canonical, robots, Sitemap, locale, analytics/consent, production settings or spend are changed. Fresh exact-head CI and Verify are required before merge.
+Branch: `test/seo-p1-base64-file-ipv4-subnet-browser-acceptance-2026-12-09`  
+Current implementation head: `f8cf69786de8346d9a78565bf03ab6915e3b7046` (based on Main `abe5fa309f3922e7845b4a1978625f85af9fce79`); PR has not yet been opened.
+
+- `/base64-file-converter/`: real browser coverage for file upload → exact Base64 output, invalid-input action gating, valid file download/name/extension, PNG preview decode and 320px responsive layout.
+- `/ipv4-subnet-calculator/`: default /24 outputs, custom /27 calculation, adjacent block navigation, invalid prefix feedback and 320px scrollable-table use.
+- Both specs are registered in the existing Main Chromium Verify lane and Main/API Studio validation ownership guard. One combined screenshot artifact is added; the approved upload-artifact inventory is updated from 24 to 25.
+- Changes are test/workflow/docs only. No new URL, app runtime, visible copy, title/H1/meta, keyword map, canonical/robots/Sitemap, locale, analytics/consent or production setting is changed.
+- Exact-head CI and Verify have not yet run for this branch; do not claim PASS until both workflows complete successfully.
+
+### Protected boundaries
+
+S1′ editorial freeze remains active. No new guide/URL expansion, production publishing/deployment, DNS/Cloudflare/Worker/Pages or production environment change, analytics/consent change, AdSense action, paid tools or spend. Technical validation does not establish Google indexation, ranking, traffic or revenue.
 
 ### Prior completed batch
 
