@@ -17,6 +17,10 @@ const ciWorkflow = await readFile(new URL('../.github/workflows/ci.yml', import.
 const mainSpecs = [
   'src/tools/json-workspace/json-workspace.e2e.spec.ts',
   'src/tools/json-diff/json-diff.e2e.spec.ts',
+  'src/tools/json-viewer/json-viewer.e2e.spec.ts',
+  'src/tools/password-generator/password-generator.e2e.spec.ts',
+  'src/tools/uuid-generator/uuid-generator.e2e.spec.ts',
+  'src/tools/regex-memo/regex-memo.e2e.spec.ts',
   'src/tools/percentage-calculator/percentage-calculator.e2e.spec.ts',
   'src/tools/numeronym-generator/numeronym-generator.e2e.spec.ts',
   'src/tools/eta-calculator/eta-calculator.e2e.spec.ts',
@@ -50,6 +54,7 @@ const mainArtifacts = [
   'tool-category-disclosures',
   'homepage-first-fold',
   'json-workspace-responsive',
+  'p0-seo-tool-responsive',
   'percentage-calculator-responsive',
   'eta-calculator-responsive',
   'jwt-parser-responsive',
