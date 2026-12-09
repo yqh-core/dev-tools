@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   extractHtmlHrefAttributes,
+  extractHtmlStartTags,
   readHtmlAttribute,
 } from './html-href-attributes.mjs';
 
@@ -44,6 +45,24 @@ describe('extractHtmlHrefAttributes', () => {
       '/real-a/',
       '/real-area/',
       '/quoted-gt/',
+    ]);
+  });
+
+  it('returns real anchor start tags without treating embedded markup as navigation', () => {
+    const html = [
+      '<!-- <a href="/comment/">comment -->',
+      '<script>const sample = \'<a href="/script/">\';</script>',
+      '<style>.x { content: \'<a href="/style/">\'; }</style>',
+      '<template><a href="/template/">inert</a></template>',
+      '<a data-href="/data/">not a real href</a>',
+      '<a href="/one/">one</a>',
+      '<A HREF="/two/">two</A>',
+    ].join('');
+
+    expect(extractHtmlStartTags(html, 'a')).toEqual([
+      '<a data-href="/data/">',
+      '<a href="/one/">',
+      '<A HREF="/two/">',
     ]);
   });
 
