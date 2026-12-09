@@ -28,6 +28,7 @@ const evaluation = computed(() => {
       v-model:value="expression"
       rows="1"
       multiline
+      label="Math expression"
       placeholder="Your math expression (ex: 2*sqrt(6) )..."
       raw-text
       monospace
