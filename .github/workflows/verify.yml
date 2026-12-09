@@ -103,7 +103,7 @@ jobs:
       - name: Install Chromium for targeted E2E
         run: pnpm exec playwright install chromium
 
-      - name: E2E — Core P0 browser acceptance: JSON Workspace, JSON Prettify, JSON Diff, Password, UUID, Regex Memo, Percentage, Numeronym, ETA, IPv6 ULA, Text Statistics, HTTP Headers, Slugify, Unit Converter, Crontab, Basic Auth, Safe Links, YAML and TOML
+      - name: E2E — JSON Workspace privacy, JSON Diff, percentage, numeronym, ETA, IPv6 ULA, text statistics, HTTP Headers, Slugify, Unit Converter, Crontab Generator, Basic Auth and Safe Links, YAML and TOML configuration conversion
         run: >-
           pnpm exec playwright test
           src/tools/json-workspace/json-workspace.e2e.spec.ts
