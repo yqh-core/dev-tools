@@ -23,8 +23,16 @@ This batch changes the test expectation, not the public title or page metadata.
 1. Assert the exact current locked title, without changing the public title.
 2. Retain the existing formatted-output / repeated-child regression.
 3. Select Minify mode; verify tags are compacted to one line while meaningful element text remains intact.
-4. Enter a mismatched closing tag; verify the input validation message and empty output; correct the input and verify recovery.
+4. Enter a mismatched closing tag; verify the input validation feedback; correct the input and verify the feedback clears and formatted output recovers.
 5. At 320px, verify usable input/output, no document-level horizontal overflow, and capture a screenshot.
+
+## First Verify failure and assertion correction
+
+The first current-Main Verify run completed with 330 passed / 2 failed. Both failures were E2E expectation mismatches, not product/runtime defects:
+- The rendered browser title includes the site's shared ` - DigDevBox` suffix. The locked page title itself remains unchanged; the test now asserts the complete rendered title.
+- The output is rendered by the shared `TextareaCopyable` / `n-code` component. A malformed input correctly displays `Provided XML is not valid.`, but the code-rendering wrapper is not a literal empty DOM node, so `toBeEmpty()` was an invalid assertion. The test now verifies the validation feedback, then verifies the feedback clears and formatted output recovers after corrected XML. No validation rule or formatter behavior was weakened.
+
+Fresh exact-head CI and Verify are required on the corrected commit; the earlier CI success does not validate this new head.
 
 ## Combined workflow integration with YAML Prettify
 
