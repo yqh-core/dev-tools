@@ -10,11 +10,20 @@ test.describe('P0 browser acceptance - Password Generator', () => {
     const switches = page.getByRole('switch');
     await expect(switches).toHaveCount(5);
 
-    const lengthSlider = page.getByRole('slider');
-    await lengthSlider.press('Home');
+    const sliderRail = page.locator('.n-slider-rail');
+    await expect(sliderRail).toBeVisible();
+    const sliderBounds = await sliderRail.boundingBox();
+    expect(sliderBounds).not.toBeNull();
+
+    await sliderRail.click({ position: { x: 1, y: (sliderBounds?.height ?? 0) / 2 } });
     await expect.poll(async () => (await password.inputValue()).length).toBe(8);
 
-    await lengthSlider.press('End');
+    await sliderRail.click({
+      position: {
+        x: (sliderBounds?.width ?? 2) - 1,
+        y: (sliderBounds?.height ?? 0) / 2,
+      },
+    });
     await expect.poll(async () => (await password.inputValue()).length).toBe(128);
 
     // Keep uppercase enabled and remove lowercase and digits.

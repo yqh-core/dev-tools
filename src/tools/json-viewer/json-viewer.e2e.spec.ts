@@ -37,7 +37,7 @@ test.describe('P0 browser acceptance - JSON Prettify', () => {
     const unsortedOutput = await formatted.innerText();
     expect(unsortedOutput.indexOf('"z"')).toBeLessThan(unsortedOutput.indexOf('"a"'));
 
-    const indent = page.getByRole('spinbutton');
+    const indent = page.locator('.n-input-number input');
     await indent.fill('2');
     await indent.press('Enter');
     await expect(formatted).toContainText('  "z": 1');

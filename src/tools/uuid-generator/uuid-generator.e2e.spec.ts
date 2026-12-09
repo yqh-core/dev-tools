@@ -35,7 +35,7 @@ test.describe('P0 browser acceptance - UUID Generator', () => {
 
     await page.getByRole('button', { name: 'v3', exact: true }).click();
     await page.getByRole('button', { name: 'DNS', exact: true }).click();
-    await page.getByPlaceholder('Name').fill('www.widgets.com');
+    await page.getByPlaceholder('Name', { exact: true }).fill('www.widgets.com');
     await expect(output).toHaveValue('3d813cbb-47fb-32ba-91df-831e1593ac29');
 
     await page.getByRole('button', { name: 'v5', exact: true }).click();
