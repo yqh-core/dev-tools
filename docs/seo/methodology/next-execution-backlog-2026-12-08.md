@@ -19,7 +19,7 @@ PR [#472](https://github.com/yqh-core/dev-tools/pull/472) is OPEN on branch `tes
 - Base64 File Converter: test upload-to-Base64 fidelity, invalid-input gating, valid download name/extension, valid PNG preview decode and 320px layout.
 - IPv4 Subnet Calculator: test default /24 calculations, custom /27 calculations, next/previous blocks, invalid prefix feedback and 320px scrollable result table.
 - Both specs are registered in the existing Main Chromium Verify step, exact Main/API validation ownership check, and a single combined responsive screenshot artifact. The audited upload-artifact count is 25; action versions and permissions remain unchanged.
-- First CI on head `a8dff79bc12af15ed6ceab2456d12ff3688752e0` failed Lint on five uses of global `Buffer` (repository rule `n/prefer-global/buffer`). The two specs now explicitly import `Buffer` from `node:buffer`; the dated acceptance record documents the finding and correction. Fresh exact-head CI/Verify are required; the initial head is not merge evidence.
+- First CI on head `a8dff79bc12af15ed6ceab2456d12ff3688752e0` failed Lint on five uses of global `Buffer` (repository rule `n/prefer-global/buffer`). Only the Base64 spec imports `Buffer` from `node:buffer`; the IPv4 spec has no Buffer dependency, so its unused import was removed after the follow-up Lint finding. The dated acceptance record documents both findings. Fresh exact-head CI/Verify are required; earlier heads are not merge evidence.
 - No product runtime, public copy, title/H1/meta, keyword map, route, canonical, robots, Sitemap, locale, analytics/consent or Production configuration change.
 
 ### Invariants and release boundary
