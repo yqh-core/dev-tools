@@ -896,7 +896,7 @@ try {
     });
     const policyFile = join(root, '.build/guides-sitemap-policy.json');
     await mkdir(dirname(policyFile), { recursive: true });
-    await writeFile(policyFile, `${JSON.stringify(policy, null, 2)}\\n`, 'utf8');
+    await writeFile(policyFile, `${JSON.stringify(policy, null, 2)}\n`, 'utf8');
   }
 
   let thinPages = 0;
