@@ -7,6 +7,7 @@
  */
 const NON_DEPLOYABLE_PREFIXES = [
   '.github/',
+  'docs/seo/',
   'strategy/',
   'ops/',
   'product-api-studio/',

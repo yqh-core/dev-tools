@@ -2,6 +2,21 @@ import { describe, expect, it } from 'vitest';
 import { isCrawlControlFile, isDeployableSiteFile } from './site-file-classifier.mjs';
 
 describe('shared production deployment boundary', () => {
+  it('does not treat the versioned SEO knowledge base as a website release', () => {
+    for (const file of [
+      'docs/seo/README.md',
+      'docs/seo/PROFILE.md',
+      'docs/seo/CONSTRAINTS.md',
+      'docs/seo/skill/SKILL.md',
+      'docs/seo/briefs/2026-12-09-numeronym-generator-post-freeze-review.md',
+      'docs/seo/methodology/acceptance-2026-12-09-route-inventory.md',
+    ]) {
+      expect(isDeployableSiteFile(file), file).toBe(false);
+    }
+    expect(isDeployableSiteFile('src/seo/route-inventory.ts')).toBe(true);
+    expect(isDeployableSiteFile('scripts/build-seo.mjs')).toBe(true);
+  });
+
   it('skips only explicit control-plane paths and project documentation', () => {
     for (const file of [
       '.github/workflows/verify.yml',
