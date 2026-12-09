@@ -8,15 +8,15 @@ This backlog reuses the existing repository issues. It is not intended to replac
 
 ## Execution checkpoint — 2026-12-09 (exact-head and branch-integrity refresh)
 
-Current Main: `4a0477f0fefd6c9892b94950881c5fd1f3ce2be6`. Main push CI #48245061729 and Verify #48245061406 both completed SUCCESS. This latest Main commit is a documentation/source-count-hygiene follow-up after integrated PRs #453 and #454.
+Current Main: `93392f325ab0e3b293a6a61a193f88e3b111e50e`. Main push CI #48247123758 and Verify #48247123695 both completed SUCCESS; aggregate Verify build SUCCESS. This docs-only merge records Math Evaluator's post-freeze product review.
 
 ### Existing quality batches, refreshed against current Main
 
 | PR | Exact head checked | CI | Verify | Compare with current Main | Current action |
 |---|---|---|---|---|---|
-| #448 Math Evaluator browser acceptance | `c387eee2b7ce293052b0cbad8bda5a1900ccbc70` | #48229053598 SUCCESS | #48229053610 SUCCESS | 2 ahead / 4 behind; diverged | Keep release-held; rebase before any further integration review |
-| #451 Guide Sitemap state semantics | `2551ebd7bec462c8124cbc0309096057c59d9468` | #48236475139 SUCCESS | #48236475099 SUCCESS | 2 ahead / 3 behind; diverged | Keep release-held; it changes `scripts/build-seo.mjs`, so do not merge/publish without the separate production-publication decision |
-| #452 Existing-page mobile/accessibility acceptance | `232c76bb6a629384de230cf6aa9299c0b8dd1fbe` | #48240347329 SUCCESS | #48240347380 SUCCESS | 12 ahead / 3 behind; diverged | Keep release-held; includes rendered Vue markup and locale label changes; rebase before any further integration review |
+| #448 Math Evaluator browser acceptance | `c387eee2b7ce293052b0cbad8bda5a1900ccbc70` | #48229053598 SUCCESS | #48229053610 SUCCESS | 2 ahead / 7 behind; diverged | Keep release-held; rebase before any further integration review |
+| #451 Guide Sitemap state semantics | `2551ebd7bec462c8124cbc0309096057c59d9468` | #48236475139 SUCCESS | #48236475099 SUCCESS | 2 ahead / 6 behind; diverged | Keep release-held; it changes `scripts/build-seo.mjs`, so do not merge/publish without the separate production-publication decision |
+| #452 Existing-page mobile/accessibility acceptance | `232c76bb6a629384de230cf6aa9299c0b8dd1fbe` | #48240347329 SUCCESS | #48240347380 SUCCESS | 12 ahead / 6 behind; diverged | Keep release-held; includes rendered Vue markup and locale label changes; rebase before any further integration review |
 
 All three PRs are open and GitHub currently reports them non-mergeable. The listed green runs apply only to those exact commits; a rebase or changed head requires new exact-head CI and Verify. Do not merge by bypassing branch-integrity or release gates.
 
@@ -447,3 +447,17 @@ Decision: keep the existing canonical route; do not expand SEO copy or create sc
 - PR #448 remains 2 ahead / 6 behind Main, diverged; PR #451 2 ahead / 5 behind; PR #452 12 ahead / 5 behind. Their historical green runs are not current-head evidence and their release gates remain separate.
 
 All three post-freeze briefs are preparation only. S1′ protected copy remains frozen; production publishing and page-output changes remain separately gated.
+
+## Execution update — 2026-12-09 (Math Evaluator brief integrated and branch counts refreshed)
+
+- PR #459, exact head `9f6ada92fecdd225df278edb9185b04d340775b8`, base `778fc722db4968611a3d565f4d9b4cc14c65ce94`, merged as `93392f325ab0e3b293a6a61a193f88e3b111e50e`.
+- Exact-head CI #48247037307: workflow SUCCESS (CI lane skipped by Markdown-only path classification). Verify #48247037277: workflow SUCCESS; aggregate build SUCCESS; application lanes SKIPPED.
+- Post-merge CI #48247123758: workflow SUCCESS; post-merge Verify #48247123695: workflow SUCCESS; aggregate build SUCCESS; app validation lanes SKIPPED for docs-only scope.
+- The Math Evaluator brief records current live-expression behavior, the outdated guide wording “or after you click evaluate”, P2/high-competition candidate-only map state, current math-cluster membership and PR #448's stale/release-held accessibility proposal. It recommends product/intent validation first, not immediate copy expansion.
+
+Refreshed current Main branch comparisons using `main...PR-head`:
+- #448: 2 commits ahead / 7 behind Main; diverged.
+- #451: 2 commits ahead / 6 behind Main; diverged.
+- #452: 12 commits ahead / 6 behind Main; diverged.
+
+These branches remain open and non-mergeable. Historical green checks apply only to their listed exact heads. Any future reuse requires rebase/reconciliation, fresh exact-head CI/Verify and the separate release decision. S1′ content freeze and Production publication boundaries are unchanged.
