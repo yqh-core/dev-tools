@@ -3,7 +3,7 @@
 Date: 2026-12-09  
 Baseline Main: `5f025be1aa865ab97cc515f78cf6806b8c16210c`  
 Canonical route: `/yaml-prettify/`  
-Status: implementation submitted in PR #474; exact-head CI and Verify pending
+Status: implementation submitted in PR #475; exact-head CI and Verify pending
 
 ## Why this route
 
