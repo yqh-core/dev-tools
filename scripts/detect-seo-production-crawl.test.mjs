@@ -55,7 +55,7 @@ describe('SEO production crawl change classification', () => {
     expect(decision.siteMatrix.include).toEqual([]);
   });
 
-  it('runs the full nine-site audit only when crawl orchestration or gate code changes', () => {
+  it('keeps workflow orchestration changes Main-only and reserves full scope for shared crawl-gate changes', () => {
     const workflowChange = classifyProductionCrawl({
       eventName: 'workflow_run',
       source: { conclusion: 'success', head_branch: 'main' },
@@ -66,12 +66,16 @@ describe('SEO production crawl change classification', () => {
       source: { conclusion: 'success', head_branch: 'main' },
       changedFiles: ['scripts/seo-crawl-gate.mjs'],
     });
-    for (const decision of [workflowChange, gateChange]) {
-      expect(decision.shouldRun).toBe(true);
-      expect(decision.waitForDeploy).toBe(false);
-      expect(decision.siteScope).toBe('all');
-      expect(decision.siteMatrix.include).toHaveLength(9);
-    }
+
+    expect(workflowChange.shouldRun).toBe(true);
+    expect(workflowChange.waitForDeploy).toBe(false);
+    expect(workflowChange.siteScope).toBe('main');
+    expect(workflowChange.siteMatrix.include.map(site => site.slug)).toEqual(['main']);
+
+    expect(gateChange.shouldRun).toBe(true);
+    expect(gateChange.waitForDeploy).toBe(false);
+    expect(gateChange.siteScope).toBe('all');
+    expect(gateChange.siteMatrix.include).toHaveLength(9);
   });
 
   it('runs the crawl against current Production without a deployment wait for crawler-only changes', () => {
@@ -139,14 +143,32 @@ describe('SEO production crawl change classification', () => {
     expect(preview.waitForDeploy).toBe(false);
   });
 
-  it('manual and scheduled crawls inspect current Production without a new deployment wait', () => {
+  it('defaults scheduled and manual crawls to Main only', () => {
     for (const eventName of ['workflow_dispatch', 'schedule', 'push']) {
       const decision = classifyProductionCrawl({ eventName });
       expect(decision.shouldRun).toBe(true);
       expect(decision.waitForDeploy).toBe(false);
-      expect(decision.siteScope).toBe('all');
-      expect(decision.siteMatrix.include).toHaveLength(9);
+      expect(decision.siteScope).toBe('main');
+      expect(decision.siteMatrix.include.map(site => site.slug)).toEqual(['main']);
     }
+  });
+
+  it('allows the full nine-site audit only through explicit manual selection', () => {
+    const decision = classifyProductionCrawl({
+      eventName: 'workflow_dispatch',
+      requestedScope: 'all',
+    });
+    expect(decision.shouldRun).toBe(true);
+    expect(decision.waitForDeploy).toBe(false);
+    expect(decision.siteScope).toBe('all');
+    expect(decision.siteMatrix.include).toHaveLength(9);
+  });
+
+  it('rejects an unsupported manual crawl scope instead of widening silently', () => {
+    expect(() => classifyProductionCrawl({
+      eventName: 'workflow_dispatch',
+      requestedScope: 'unknown',
+    })).toThrow(/Unsupported manual crawl scope/);
   });
 
   it('keeps explicit production file boundaries rather than treating every Markdown file as a deployment', () => {

@@ -24,14 +24,32 @@ const matrixFor = scope => ({
       : [],
 });
 
-export function classifyProductionCrawl({ eventName, source, changedFiles = [] }) {
+export function classifyProductionCrawl({
+  eventName,
+  source,
+  changedFiles = [],
+  requestedScope = 'main',
+}) {
   if (eventName !== 'workflow_run') {
+    if (eventName === 'workflow_dispatch' && !['main', 'all'].includes(requestedScope)) {
+      throw new Error('Unsupported manual crawl scope: ' + requestedScope);
+    }
+    // DigDevBox main-site work defaults to Main only. A full portfolio crawl is
+    // available only through an explicit manual selection; schedules never fan out.
+    const siteScope = eventName === 'workflow_dispatch' && requestedScope === 'all'
+      ? 'all'
+      : 'main';
+    const reason = siteScope === 'all'
+      ? 'Manual full-portfolio crawl explicitly selected; inspect the current Production portfolio read-only.'
+      : eventName === 'schedule'
+        ? 'Scheduled crawl: inspect the DigDevBox Main site only; use explicit manual dispatch for a full portfolio audit.'
+        : 'Manual/default crawl: inspect the DigDevBox Main site only.';
     return {
       shouldRun: true,
       waitForDeploy: false,
-      siteScope: 'all',
-      siteMatrix: matrixFor('all'),
-      reason: 'Scheduled/manual crawl: inspect the full current Production portfolio.',
+      siteScope,
+      siteMatrix: matrixFor(siteScope),
+      reason,
       deployableFiles: [],
       crawlControlChanged: false,
     };
@@ -52,8 +70,12 @@ export function classifyProductionCrawl({ eventName, source, changedFiles = [] }
   const files = changedFiles.map(file => String(file));
   const deployableFiles = files.filter(isDeployableSiteFile);
   const crawlControlChanged = files.some(isCrawlControlFile);
+  // A shared crawl-gate implementation changes the checks applied to every
+  // selected site. A workflow orchestration edit, however, stays Main-only so
+  // DigDevBox maintenance cannot silently fan out across independent products.
+  const portfolioGateChanged = files.includes('scripts/seo-crawl-gate.mjs');
   const shouldRun = deployableFiles.length > 0 || crawlControlChanged;
-  const siteScope = !shouldRun ? 'none' : crawlControlChanged ? 'all' : 'main';
+  const siteScope = !shouldRun ? 'none' : portfolioGateChanged ? 'all' : 'main';
 
   return {
     shouldRun,
@@ -62,9 +84,11 @@ export function classifyProductionCrawl({ eventName, source, changedFiles = [] }
     siteMatrix: matrixFor(siteScope),
     reason: !shouldRun
       ? 'Only project-control documentation, test-only or classification scripts changed; skip the live crawl.'
-      : crawlControlChanged
-        ? 'Crawler orchestration or quality-gate code changed; validate the full Production portfolio.'
-        : 'Main deployable code changed; crawl only the affected Main site, leaving independent sites to the scheduled/manual portfolio audit.',
+      : portfolioGateChanged
+        ? 'Shared crawler quality-gate code changed; validate the full Production portfolio against the updated gate.'
+        : crawlControlChanged
+          ? 'Main crawler workflow orchestration changed; validate Main only. Full portfolio scope requires an explicit manual selection.'
+          : 'Main deployable code changed; crawl only the affected DigDevBox Main site.',
     deployableFiles,
     crawlControlChanged,
   };
@@ -117,7 +141,10 @@ async function main() {
     console.log('Changed files: ' + changedFiles.join(', '));
   }
 
-  const decision = classifyProductionCrawl({ eventName, source, changedFiles });
+  const requestedScope = eventName === 'workflow_dispatch'
+    ? (event.inputs?.site_scope ?? 'main')
+    : 'main';
+  const decision = classifyProductionCrawl({ eventName, source, changedFiles, requestedScope });
   console.log(decision.reason);
   console.log('Deployable production files: ' + decision.deployableFiles.join(', '));
   console.log('Crawler control-plane changed: ' + decision.crawlControlChanged);
