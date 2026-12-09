@@ -1,29 +1,28 @@
-# DigDevBox SEO knowledge base
+## Latest execution checkpoint — 2026-12-09 (PR #468 integrated; ULID Generator acceptance next)
 
-## Latest execution checkpoint — 2026-12-09 (PR #467 closed; Prepare Deployment acceptance next)
+Current Main: `3cc3e0dde0cafd48f21c903b93c4ffa34a7e3855`.
 
-Current Main: `64a515d94ccec54ee5fb9767d050d266dd640521`.
+### Integrated — Prepare Deployment browser acceptance
 
-### Integrated — Docker Run to Compose browser acceptance
+PR [#468](https://github.com/yqh-core/dev-tools/pull/468) was squash-merged as `3cc3e0dde0cafd48f21c903b93c4ffa34a7e3855`.
+- Exact-head CI [#48277310601](https://github.com/yqh-core/dev-tools/actions/runs/48277310601) and Verify [#48277310643](https://github.com/yqh-core/dev-tools/actions/runs/48277310643): SUCCESS on `e8efae1956e2e1e5b1596b0036ca176591c47d11`.
+- Verify covered nine browser scenarios on the existing `/prepare-deployment/` route: NOT_ASSESSED, READY, BLOCKED findings, READY_WITH_WARNINGS, report exports/copy and 320px layout.
+- Post-merge Main CI [#48283932422](https://github.com/yqh-core/dev-tools/actions/runs/48283932422) and Verify [#48283932371](https://github.com/yqh-core/dev-tools/actions/runs/48283932371): SUCCESS.
+- The automatic Post-deploy SEO smoke [#48283993085](https://github.com/yqh-core/dev-tools/actions/runs/48283993085), SEO production crawl audit [#48283992908](https://github.com/yqh-core/dev-tools/actions/runs/48283992908) and API Studio production smoke [#48283992850](https://github.com/yqh-core/dev-tools/actions/runs/48283992850): SUCCESS. These are technical workflow checks; they do not establish Google indexation, ranking, traffic or revenue.
+- The merged batch changed browser tests, existing Verify selection, ownership registration and engineering evidence only. No application runtime or protected page content changed.
 
-[PR #467](https://github.com/yqh-core/dev-tools/pull/467) was squash-merged as `64a515d94ccec54ee5fb9767d050d266dd640521`.
-- Corrected-head CI [#48273808717](https://github.com/yqh-core/dev-tools/actions/runs/48273808717): SUCCESS.
-- Corrected-head Verify [#48273808698](https://github.com/yqh-core/dev-tools/actions/runs/48273808698): SUCCESS; Main typecheck/build, SEO gates, full selected Chromium E2E (including seven Docker cases), responsive screenshots and artifact verification/upload all passed.
-- The first Verify run #48271802649 had 271 passed / 2 failed because two assertions assumed unquoted YAML image output. Actual `composerize-ts@0.6.2` output correctly quoted `nginx:alpine`; assertions were corrected on the new head and the complete suite passed.
-- Post-merge Main CI [#48275429021](https://github.com/yqh-core/dev-tools/actions/runs/48275429021) and Verify [#48275429041](https://github.com/yqh-core/dev-tools/actions/runs/48275429041): SUCCESS. The changed-path classifier correctly skipped app validation for this test/documentation-only merge.
+### Next existing P0 route — ULID Generator
 
-### Next existing route — Prepare Deployment
-
-- Existing route: `/prepare-deployment/`; do not create a new URL or alter its published copy/metadata.
-- Source implements a fail-closed release gate: `NOT_ASSESSED`, `BLOCKED`, `READY_WITH_WARNINGS`, `READY`. Inputs include package.json, lockfile, Dockerfile, CI YAML and scanner output.
-- Static rules cover reproducible dependency inputs, Docker base pinning/non-root user, unsafe `pull_request_target` PR-head checkout, missing CI test step and hard-coded credentials.
-- Scanner import recognizes Trivy, Checkov, Hadolint, SARIF and actionlint text. Trivy CRITICAL / secrets map to blocked findings; scanner evidence feeds the same release gate.
-- Prepared browser acceptance validates the empty-input state, healthy sample, malformed manifest, unsafe CI workflow, hard-coded credential, Trivy critical finding, warning-only result, report exports/copy and 320px layout.
-- This batch reuses the existing Main Chromium Verify lane and Main/API Studio ownership guard. It changes no runtime component or visible copy and adds no CI lane.
+- Existing canonical route: `/ulid-generator/`. The keyword-map P0 / low-competition / landed fields are qualitative sequencing labels from archived SERP review, not current search-volume, ranking or traffic measurements.
+- Source behavior: quantity 1–100; Raw newline-separated output; JSON array output; refresh and copy. The previous E2E spec checked only the page title and one refresh-generated ID.
+- Extend the existing test file to check the 26-character Crockford ULID alphabet, requested batch quantity, Raw/JSON formats, clipboard output and 320px overflow.
+- Register the spec once in the current Main Chromium Verify suite and exact Main/API Studio ownership guard. Reuse existing screenshot artifact upload; add no workflow lane.
+- Do not change tool runtime, public copy, title/H1/meta, keyword map, route, canonical, robots, Sitemap or locale.
 
 ### Protected boundaries
 
-S1′ protected editorial content remains frozen. No title/H1/meta/canonical/robots/Sitemap/locale policy, route, production setting, analytics/consent, DNS/Cloudflare, AdSense, spending or Production publication/deployment change is included. Passing browser tests validates the implemented checks, not a production deployment authorization or a guarantee that every external scanner finding is interpreted.
+S1′ editorial content remains frozen. No new URL, guide expansion, production publish/deploy, DNS/Cloudflare/production setting, analytics/consent, AdSense action, paid service or spend is included. Main CI/crawl checks are repository/technical evidence only, not proof of organic growth.
+
 
 
 ## Historical checkpoint — 2026-12-09 (PR #467 first validation; before corrected-head merge)

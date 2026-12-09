@@ -1,29 +1,28 @@
-# DigDevBox SEO next-execution backlog
+## Latest execution checkpoint — 2026-12-09 (PR #468 merged; ULID Generator P0 browser acceptance next)
 
-## Latest execution checkpoint — 2026-12-09 (PR #467 merged; Prepare Deployment next)
+Current Main: `3cc3e0dde0cafd48f21c903b93c4ffa34a7e3855`.
 
-Current Main: `64a515d94ccec54ee5fb9767d050d266dd640521`.
+### Completed — Prepare Deployment browser acceptance
 
-### Completed — Docker Run to Compose acceptance
+PR [#468](https://github.com/yqh-core/dev-tools/pull/468) squash-merged at `3cc3e0dde0cafd48f21c903b93c4ffa34a7e3855`.
+- Exact-head CI #48277310601 and Verify #48277310643: SUCCESS on `e8efae1956e2e1e5b1596b0036ca176591c47d11`.
+- Nine browser scenarios covered the existing Prepare Deployment route's empty, healthy, blocked and warning states; JSON/Markdown report, clipboard and 320px responsive layout.
+- Post-merge Main CI #48283932422 and Verify #48283932371: SUCCESS.
+- Automatic post-deploy SEO smoke #48283993085, SEO production crawl audit #48283992908 and API Studio production smoke #48283992850: SUCCESS. Record these as technical workflow checks only; they are not evidence of Google indexation, ranking, traffic, revenue or a production release.
+- The batch changed tests, current Verify selection, exact ownership guard and evidence docs only. No product runtime or protected content changed.
 
-PR [#467](https://github.com/yqh-core/dev-tools/pull/467) merged at `64a515d94ccec54ee5fb9767d050d266dd640521`.
-- Corrected-head CI #48273808717: SUCCESS.
-- Corrected-head Verify #48273808698: SUCCESS; Main typecheck/build, SEO gates, full selected Chromium E2E including seven Docker checks, responsive screenshots and artifact upload passed.
-- First Verify #48271802649 reported 271 passed / 2 failed due only to YAML quote-sensitive assertions for `nginx:alpine`; the E2E expectation was corrected and all tests passed on the new head.
-- Post-merge Main CI #48275429021 and Verify #48275429041: SUCCESS. Production app validation correctly skipped because the merge only changed test/workflow/documentation files.
+### Next — ULID Generator P0 browser acceptance
 
-### Next — Prepare Deployment browser acceptance
-
-- Existing route: `/prepare-deployment/`; no new URL.
-- The source release gate derives `NOT_ASSESSED`, `BLOCKED`, `READY_WITH_WARNINGS` and `READY` from project files/findings (not user-supplied status).
-- Source rules: malformed package JSON, missing lockfile, unpinned base image, missing non-root USER, unsafe `pull_request_target` PR-head checkout, missing CI test and hard-coded credentials.
-- Scanner import: Trivy, Checkov, Hadolint, SARIF and actionlint. Critical Trivy finding/secret becomes a blocking issue; Checkov/medium finding can degrade to warnings.
-- Browser coverage: no-input gate; healthy sample READY; malformed package JSON blocked; unsafe PR workflow blocked; fake hard-coded credential blocked; Trivy CRITICAL blocked; warning-only project yields READY_WITH_WARNINGS; JSON/Markdown export + clipboard; 320px no-overflow.
-- Changes are test-only plus existing Verify selection / ownership registration and evidence docs. Reuse the current Main Chromium lane; do not add a new lane or change the runtime evaluator.
+- Existing route: `/ulid-generator/`; reuse it and its existing `uuid-vs-ulid-guide` relationship. No new URL.
+- Existing source supports quantity 1–100, Raw newline output, JSON array output, refresh and copy. The previous spec covered title and refresh only.
+- Add browser cases for valid 26-character Crockford ULIDs, requested quantity, JSON serialization, clipboard fidelity and 320px no-overflow with a responsive screenshot.
+- Add this exact spec to the existing Main Chromium Verify list and Main/API Studio ownership guard. Reuse the existing screenshot artifact glob; no new workflow lane.
+- Test-only; do not edit the ULID component, page copy, metadata, keyword map, route, canonical, robots, Sitemap or locale.
 
 ### Boundaries
 
-S1′ page/guide copy remains frozen. No runtime change, visible copy, title/H1/meta, new route, canonical/robots/Sitemap/locale, analytics/consent, Production setting, DNS/Cloudflare, AdSense, spend or production deployment is in this batch.
+S1′ editorial copy remains frozen. No new URL, guide expansion, analytics/consent change, Production deployment/publication, DNS/Cloudflare setting, AdSense action, paid SEO service or spend. Exact-head CI and Verify must both pass and GitHub must report the PR mergeable before integration. Post-merge Main CI/Verify remain required.
+
 
 
 ## Historical checkpoint — 2026-12-09 (PR #467 first validation; before corrected-head merge)

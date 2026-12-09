@@ -20,6 +20,7 @@ const mainSpecs = [
   'src/tools/json-viewer/json-viewer.e2e.spec.ts',
   'src/tools/password-generator/password-generator.e2e.spec.ts',
   'src/tools/uuid-generator/uuid-generator.e2e.spec.ts',
+  'src/tools/ulid-generator/ulid-generator.e2e.spec.ts',
   'src/tools/math-evaluator/math-evaluator.e2e.spec.ts',
   'src/tools/base64-string-converter/base64-string-converter.e2e.spec.ts',
   'src/tools/url-encoder/url-encoder.e2e.spec.ts',
