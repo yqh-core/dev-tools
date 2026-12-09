@@ -89,9 +89,10 @@ export function extractHtmlStartTags(html, tagNameFilter = null) {
   const tags = [];
   const requestedTagName = tagNameFilter == null ? null : String(tagNameFilter).toLowerCase();
   const rawTextElements = new Set([
-    'script', 'style', 'template', 'textarea', 'title', 'xmp',
+    'script', 'style', 'textarea', 'title', 'xmp',
     'iframe', 'noembed', 'noframes', 'plaintext',
   ]);
+  let templateDepth = 0;
   let index = 0;
 
   while (index < source.length) {
@@ -110,19 +111,31 @@ export function extractHtmlStartTags(html, tagNameFilter = null) {
     const tag = source.slice(opening, end + 1);
     index = end + 1;
 
-    // Ignore declarations, processing instructions and closing tags.
-    if (/^<\s*[!?/]/.test(tag)) continue;
+    // Track template nesting so anchors in inert nested templates stay excluded.
+    const closingMatch = /^<\s*\/\s*([a-z][a-z0-9:-]*)\s*>/i.exec(tag);
+    if (closingMatch) {
+      if (closingMatch[1].toLowerCase() === 'template' && templateDepth > 0) templateDepth -= 1;
+      continue;
+    }
+
+    // Ignore declarations and processing instructions.
+    if (/^<\s*[!?]/.test(tag)) continue;
 
     const nameMatch = /^<\s*([a-z][a-z0-9:-]*)\b/i.exec(tag);
     if (!nameMatch) continue;
     const tagName = nameMatch[1].toLowerCase();
+
+    if (tagName === 'template') {
+      templateDepth += 1;
+      continue;
+    }
 
     if (rawTextElements.has(tagName)) {
       index = tagName === 'plaintext' ? source.length : skipRawTextElement(source, index, tagName);
       continue;
     }
 
-    if (requestedTagName === null || requestedTagName === tagName) tags.push(tag);
+    if (templateDepth === 0 && (requestedTagName === null || requestedTagName === tagName)) tags.push(tag);
   }
 
   return tags;
