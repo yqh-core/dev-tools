@@ -687,3 +687,15 @@ Current Main inspection reconfirmed that `.build/guides-index-policy.json` still
 - Keep the artifact outside `dist`; rendered HTML, sitemap.xml, route registry, canonical, robots and page content are unchanged.
 
 This is a build-output evidence correction, not a live indexation fix. Fresh exact-head CI/Verify and generated-output checks are required. No production deploy or Google indexing request is part of this change.
+
+
+## Execution update — 2026-12-10 (URL Parser repeated-query preservation)
+
+Current Main source still transformed URLSearchParams entries through `Object.fromEntries`, which collapses repeated query keys. The current-main branch `seo/url-parser-repeated-query-current-main-2026-12-10` now:
+- stores the ordered `URLSearchParams.entries()` as an array;
+- renders each name/value pair without collapsing duplicates and uses a name+index key;
+- covers `tag=alpha&tag=beta`, full URL components, invalid URL clearing/recovery and 390px fit;
+- adds a browser acceptance suite for the existing JSON→GET Params route, including nested arrays/objects, reverse parsing, malformed percent escapes and mobile overflow;
+- registers both specs in the existing Main Chromium Verify command and ownership guard, with no new workflow/job/runner.
+No route, public copy, title/meta, keyword map, canonical, robots, Sitemap, locale, analytics/consent or Production setting changes.
+Fresh exact-head CI/Verify required; no superseded PR #463 checks are reused.
