@@ -1,3 +1,5 @@
+# DigDevBox SEO knowledge base
+
 ## Latest execution checkpoint — 2026-12-09 (PR #468 integrated; ULID Generator acceptance next)
 
 Current Main: `3cc3e0dde0cafd48f21c903b93c4ffa34a7e3855`.
