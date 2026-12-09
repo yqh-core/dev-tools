@@ -116,6 +116,27 @@ describe('extractHtmlHrefAttributes', () => {
     ]);
   });
 
+  it('requires exactly one real robots meta with both noindex and follow', () => {
+    const valid = '<META content="noindex, Follow" NAME="ROBOTS">';
+    expect(hasExactlyOneHtmlNoindexFollowDirective(valid)).toBe(true);
+    expect(hasExactlyOneHtmlNoindexFollowDirective('<meta name="robots" content="noindex">')).toBe(false);
+    expect(hasExactlyOneHtmlNoindexFollowDirective('<meta name="robots" content="follow">')).toBe(false);
+  });
+
+  it('does not accept fake or duplicate robots metadata', () => {
+    const fake = [
+      '<!-- <meta name="robots" content="noindex,follow"> -->',
+      '<script>const sample = \'<meta name="robots" content="noindex,follow">\';</script>',
+      '<style>.sample::after { content: \'<meta name="robots" content="noindex,follow">\'; }</style>',
+      '<template><meta name="robots" content="noindex,follow"></template>',
+      '<meta data-name="robots" name="description" content="noindex,follow">',
+    ].join('');
+    expect(hasExactlyOneHtmlNoindexFollowDirective(fake)).toBe(false);
+    expect(hasExactlyOneHtmlNoindexFollowDirective(
+      '<meta name="robots" content="noindex,follow"><meta name="robots" content="noindex,follow">',
+    )).toBe(false);
+  });
+
   it('returns an empty list for empty or non-markup input', () => {
     expect(extractHtmlHrefAttributes('')).toEqual([]);
     expect(extractHtmlHrefAttributes('hello href="/not-a-tag/"')).toEqual([]);
