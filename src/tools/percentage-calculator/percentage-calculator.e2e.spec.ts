@@ -476,7 +476,6 @@ test.describe('Percentage calculator primary UI Chinese localization', () => {
   });
 });
 
-
 test('keeps seven calculation modes and expanded panels usable at 320px by keyboard', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 320, height: 844 });
   const modes = page.locator('.percentage-mode-button');

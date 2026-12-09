@@ -68,7 +68,7 @@ test.describe('Tool - text statistics', () => {
 
   test('keeps long-term analysis usable at 390px and 320px', async ({ page }, testInfo) => {
     const input = page.getByLabel('Your text');
-    await input.fill('supercalifragilisticexpialidociouswithoutspaces '.repeat(3) + ' emoji 👨‍👩‍👧 statistics');
+    await input.fill(`${'supercalifragilisticexpialidociouswithoutspaces '.repeat(3)} emoji 👨‍👩‍👧 statistics`);
     const table = page.getByRole('table', { name: 'Top terms' });
     for (const width of [390, 320]) {
       await page.setViewportSize({ width, height: 844 });
@@ -83,7 +83,7 @@ test.describe('Tool - text statistics', () => {
       }));
       expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth + 1);
       await page.screenshot({
-        path: testInfo.outputPath('text-statistics-' + width + '.png'),
+        path: `testInfo.outputPath(`text-statistics-${width}.png`)`,
         fullPage: true,
       });
     }

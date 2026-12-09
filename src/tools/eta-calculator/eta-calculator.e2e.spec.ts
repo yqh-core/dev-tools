@@ -471,7 +471,7 @@ test('ETA Calculator keeps observed pace, weekday schedule and deadline usable a
     const date = new Date(Date.now() + 6 * 60 * 60 * 1000);
     const pad = (value: number) => String(value).padStart(2, '0');
     const datePart = [date.getFullYear(), pad(date.getMonth() + 1), pad(date.getDate())].join('-');
-    return datePart + 'T' + pad(date.getHours()) + ':' + pad(date.getMinutes());
+    return `${datePart}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
   }));
   await expect(page.getByTestId('eta-observed-rate')).toContainText('100');
   await expect(page.getByTestId('eta-working-start')).toBeVisible();
