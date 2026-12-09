@@ -1,4 +1,3 @@
-import { Buffer } from 'node:buffer';
 import { type Page, expect, test } from '@playwright/test';
 
 async function expectNoHorizontalOverflow(page: Page) {
