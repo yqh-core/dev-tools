@@ -85,7 +85,7 @@ function onLeave() {
   hover.value = null;
 }
 
-function onClick(e: MouseEvent) {
+function onPointerDown(e: PointerEvent) {
   const pos = toImageCoords(e);
   const ctx = ctx2d.value;
   if (!pos || !ctx) {
@@ -177,7 +177,7 @@ onBeforeUnmount(() => {
           max-w-full
           @mousemove="onMove"
           @mouseleave="onLeave"
-          @click="onClick"
+          @pointerdown="onPointerDown"
         />
 
         <div v-if="picked" mt-4 data-test-id="picker-result">
