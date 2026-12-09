@@ -1,29 +1,32 @@
 # DigDevBox SEO knowledge base
 
-## Latest execution checkpoint — 2026-12-09 (PR #467 closed; Prepare Deployment acceptance next)
+## Latest execution checkpoint — 2026-12-09 (PR #469 first Verify isolated title and selector assertions; correction underway)
 
-Current Main: `64a515d94ccec54ee5fb9767d050d266dd640521`.
+Current Main: `3cc3e0dde0cafd48f21c903b93c4ffa34a7e3855`.
 
-### Integrated — Docker Run to Compose browser acceptance
+### Latest batch — ULID Generator browser acceptance
 
-[PR #467](https://github.com/yqh-core/dev-tools/pull/467) was squash-merged as `64a515d94ccec54ee5fb9767d050d266dd640521`.
-- Corrected-head CI [#48273808717](https://github.com/yqh-core/dev-tools/actions/runs/48273808717): SUCCESS.
-- Corrected-head Verify [#48273808698](https://github.com/yqh-core/dev-tools/actions/runs/48273808698): SUCCESS; Main typecheck/build, SEO gates, full selected Chromium E2E (including seven Docker cases), responsive screenshots and artifact verification/upload all passed.
-- The first Verify run #48271802649 had 271 passed / 2 failed because two assertions assumed unquoted YAML image output. Actual `composerize-ts@0.6.2` output correctly quoted `nginx:alpine`; assertions were corrected on the new head and the complete suite passed.
-- Post-merge Main CI [#48275429021](https://github.com/yqh-core/dev-tools/actions/runs/48275429021) and Verify [#48275429041](https://github.com/yqh-core/dev-tools/actions/runs/48275429041): SUCCESS. The changed-path classifier correctly skipped app validation for this test/documentation-only merge.
+PR [#469](https://github.com/yqh-core/dev-tools/pull/469) remains OPEN / UNMERGED.
 
-### Next existing route — Prepare Deployment
+- Head `93afb987fe270f54d0006f6e1b360885a7a0cc6e): CI [#48284627015](https://github.com/yqh-core/dev-tools/actions/runs/48284627015) SUCCESS.
+- Verify [#48284626995](https://github.com/yqh-core/dev-tools/actions/runs/48284626995): Main build/typecheck and SEO self-checks passed; the full selected Chromium step completed with three failures confined to the new ULID spec.
+- Failure 1: the test asserted an obsolete title. The current locked SEO title is `ULID Generator — Time-Ordered, Sortable IDs Online`; the generated browser title includes the site suffix. The test must assert that actual locked title, not rewrite production metadata.
+- Failures 2–3: the `json` test ID was not exposed by the custom button-select wrapper. The JSON mode is visibly rendered as a button, so the test now selects it by accessible button name. The later timeout/closed-page messages are consequences of the missing selector.
+- Refresh, Raw quantity and 320px checks were not listed as failures in this run. No production tool/runtime defect was established.
+- Correction is test-only plus the dated acceptance/backlog record. Fresh exact-head CI and Verify are required; do not merge the failed head.
 
-- Existing route: `/prepare-deployment/`; do not create a new URL or alter its published copy/metadata.
-- Source implements a fail-closed release gate: `NOT_ASSESSED`, `BLOCKED`, `READY_WITH_WARNINGS`, `READY`. Inputs include package.json, lockfile, Dockerfile, CI YAML and scanner output.
-- Static rules cover reproducible dependency inputs, Docker base pinning/non-root user, unsafe `pull_request_target` PR-head checkout, missing CI test step and hard-coded credentials.
-- Scanner import recognizes Trivy, Checkov, Hadolint, SARIF and actionlint text. Trivy CRITICAL / secrets map to blocked findings; scanner evidence feeds the same release gate.
-- Prepared browser acceptance validates the empty-input state, healthy sample, malformed manifest, unsafe CI workflow, hard-coded credential, Trivy critical finding, warning-only result, report exports/copy and 320px layout.
-- This batch reuses the existing Main Chromium Verify lane and Main/API Studio ownership guard. It changes no runtime component or visible copy and adds no CI lane.
+### Next existing P1 candidates after ULID
+
+Two existing routes have complete service/unit coverage but no dedicated browser acceptance in the current E2E inventory:
+- `/csv-to-json/`: validate header mode, JSON objects, duplicate-column/mismatched-row warnings, malformed-CSV feedback, output download and narrow-screen preview.
+- `/sql-prettify/`: validate formatted/minified output, keyword-case and dialect controls, preserved string/comment content and narrow-screen fit.
+
+These are proposed as one cohesive test-only batch after PR #469 is integrated. Their P1 keyword-map labels are qualitative sequencing, not volume/ranking evidence. No copy, metadata, route or runtime changes are proposed.
 
 ### Protected boundaries
 
-S1′ protected editorial content remains frozen. No title/H1/meta/canonical/robots/Sitemap/locale policy, route, production setting, analytics/consent, DNS/Cloudflare, AdSense, spending or Production publication/deployment change is included. Passing browser tests validates the implemented checks, not a production deployment authorization or a guarantee that every external scanner finding is interpreted.
+S1′ content remains frozen. No URL expansion, production publishing/deployment, DNS/Cloudflare/production setting, analytics/consent, AdSense, paid service or spend is included.
+
 
 
 ## Historical checkpoint — 2026-12-09 (PR #467 first validation; before corrected-head merge)
