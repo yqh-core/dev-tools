@@ -331,3 +331,22 @@ The new cases are added to `src/pages/static-html-discovery.e2e.spec.ts`, which 
 ### Verify scope efficiency
 
 The classifier also recognizes `src/pages/static-html-discovery.e2e.spec.ts` as one exact Main-only browser test. It skips the independent API Studio validation lane for this file while preserving fail-closed behavior for all other unknown `src/pages/**` paths. The exact-path regression is included in `scripts/classify-docs-only.check.mjs`; this avoids spending a second product's full build/E2E lane on a Main-only static-link test without broadening the allowlist.
+
+## Execution update — 2026-12-09 (noscript raw-text handling in generated-HTML validators)
+
+### Verified source gap
+
+The shared `scripts/html-href-attributes.mjs` scanner already ignores comments, script/style and other raw-text elements, and nested inert template content. It did not include `noscript` in its raw-text element set. In normal `text/html` parsing with scripting enabled, the HTML Standard treats `noscript` contents as text; markup-looking strings within it must not be counted as active metadata, canonical links, navigation anchors or JSON-LD scripts. The parser's prior behavior could therefore produce false positives for a malformed or adversarial generated HTML fixture.
+
+Reference: [WHATWG HTML Standard — parsing in the body with scripting enabled](https://html.spec.whatwg.org/multipage/parsing.html#parsing-main-inbody).
+
+### Change and regression coverage
+
+- Add `noscript` to the scanner's raw-text element set and document the parser's scripting-enabled `text/html` assumption beside the implementation.
+- Extend helper tests so a script, meta noindex directive, link and anchor inside `noscript` do not become active elements; ordinary active elements outside it remain discoverable.
+- Extend `inspectStructuredDataOutput` integration coverage with fake canonical, robots, tool marker and invalid JSON-LD inside `noscript`; the valid generated tool document must still pass.
+- Add the exact scanner helper path to the production deployability classifier's non-deployable allowlist. It is imported by SEO build/crawl validation and does not generate site assets. Unknown non-test scripts/build paths remain deployable by default; add an exact regression for this helper.
+
+### Boundaries
+
+This is parser/validator/test and engineering-documentation work only. It does not modify generated page markup, title/H1/description, page copy, URL registry, canonical, robots, Sitemap, locale, analytics/consent, Cloudflare/DNS/production settings or any paid service. S1′ editorial freeze remains unchanged. The existing CI and Verify workflows remain the required exact-head gates; no new workflow lane is added.

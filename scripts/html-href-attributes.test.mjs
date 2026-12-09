@@ -11,6 +11,7 @@ describe('extractHtmlScriptBlocks', () => {
   it('returns only real script elements with their exact content and closing state', () => {
     const html = '<!-- <script type="application/ld+json">{fake}</script> -->'
       + '<template><script type="application/ld+json">{inert}</script></template>'
+      + '<noscript><script type="application/ld+json">{inactive}</script></noscript>'
       + '<script type="application/ld+json">{"@type":"WebSite"}</script>'
       + '<script type="text/plain">sample</script>';
     expect(extractHtmlScriptBlocks(html)).toEqual([
@@ -41,6 +42,7 @@ describe('extractHtmlScriptBlocks', () => {
 describe('hasHtmlNoindexDirective', () => {
   it('detects real robots directives but ignores comments and data-name lookalikes', () => {
     const commented = '<!-- <meta name="robots" content="noindex"> -->'
+      + '<noscript><meta name="robots" content="noindex"></noscript>'
       + '<meta data-name="robots" name="description" content="noindex mention">';
     expect(hasHtmlNoindexDirective(commented)).toBe(false);
     expect(hasHtmlNoindexDirective(commented + '<meta name="googlebot" content="none">')).toBe(true);
@@ -81,6 +83,7 @@ describe('extractHtmlHrefAttributes', () => {
       '<script>const sample = \'<a href="/script/">\';</script>',
       '<style>.demo::after { content: \'<a href="/style/">\'; }</style>',
       '<template><template><a href="/nested-template/">nested inert</a></template><a href="/template/">inert template</a></template>',
+      '<noscript><a href="/noscript/">fallback markup is text when scripting is enabled</a></noscript>',
       '</head><body>',
       '<a data-href="/data/">data attr only</a>',
       '<svg><use xlink:href="/svg-symbol/"></use></svg>',
@@ -104,6 +107,7 @@ describe('extractHtmlHrefAttributes', () => {
       '<script>const sample = \'<a href="/script/">\';</script>',
       '<style>.x { content: \'<a href="/style/">\'; }</style>',
       '<template><a href="/template/">inert</a></template>',
+      '<noscript><a href="/noscript/">not an active link in scripting-enabled parsing</a></noscript>',
       '<a data-href="/data/">not a real href</a>',
       '<a href="/one/">one</a>',
       '<A HREF="/two/">two</A>',

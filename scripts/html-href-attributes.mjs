@@ -82,9 +82,14 @@ function scanHtmlStartTagRecords(html, tagNameFilter = null, captureScriptConten
   const source = String(html ?? '');
   const records = [];
   const requestedTagName = tagNameFilter == null ? null : String(tagNameFilter).toLowerCase();
+  // Model a normal text/html document with scripting enabled. In that parsing
+  // mode, noscript content is raw text, so fallback markup-looking strings are
+  // not active links, metadata or JSON-LD. The HTML Standard defines a different
+  // parse mode when scripting is disabled:
+  // https://html.spec.whatwg.org/multipage/parsing.html#parsing-main-inbody
   const rawTextElements = new Set([
     'script', 'style', 'textarea', 'title', 'xmp',
-    'iframe', 'noembed', 'noframes', 'plaintext',
+    'iframe', 'noembed', 'noframes', 'noscript', 'plaintext',
   ]);
   let templateDepth = 0;
   let index = 0;

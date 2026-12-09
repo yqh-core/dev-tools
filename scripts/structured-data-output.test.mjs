@@ -288,7 +288,7 @@ describe('inspectStructuredDataOutput', () => {
     ]);
   });
 
-  it('ignores commented canonical, robots, tool-marker and JSON-LD examples', () => {
+  it('ignores commented and noscript-only canonical, robots, tool-marker and JSON-LD examples', () => {
     const valid = page(
       'text-statistics/index.html',
       '/text-statistics/',
@@ -296,7 +296,13 @@ describe('inspectStructuredDataOutput', () => {
         + '<!-- <link rel="canonical" href="' + origin + '/wrong/">'
         + '<meta name="robots" content="noindex">'
         + '<article class="dd-tool-seo"></article>'
-        + '<script type="application/ld+json">{not valid JSON}</script> -->',
+        + '<script type="application/ld+json">{not valid JSON}</script> -->'
+        + '<noscript>'
+        + '<link rel="canonical" href="' + origin + '/wrong-noscript/">'
+        + '<meta name="robots" content="noindex">'
+        + '<article class="dd-tool-seo"></article>'
+        + '<script type="application/ld+json">{not valid JSON}</script>'
+        + '</noscript>',
       toolDocuments(),
     );
     expect(inspect([valid])).toEqual({ checked: 1, failures: [] });
