@@ -1,6 +1,7 @@
 import {
   extractHtmlEndTagRecords,
   extractHtmlStartTagRecords,
+  findHtmlAttributeValueSpan,
   readHtmlAttribute,
 } from './html-href-attributes.mjs';
 
@@ -96,26 +97,17 @@ export function inspectLegacyToolNotice(html) {
 }
 
 function rewriteHrefStartTag(tag) {
-  const replaceValue = (value) => value.replace(
+  const attribute = findHtmlAttributeValueSpan(tag, 'href');
+  if (!attribute) return tag;
+
+  const next = attribute.value.replace(
     /^https:\/\/digdevbox\.com(?=$|[:/?#])/i,
     'https://www.digdevbox.com',
   );
-  const quoted = /(\s+href\s*=\s*)(["'])([\s\S]*?)\2/i.exec(tag);
-  if (quoted) {
-    const next = replaceValue(quoted[3]);
-    if (next === quoted[3]) return tag;
-    return tag.slice(0, quoted.index)
-      + quoted[1] + quoted[2] + next + quoted[2]
-      + tag.slice(quoted.index + quoted[0].length);
-  }
+  if (next === attribute.value) return tag;
 
-  const unquoted = /(\s+href\s*=\s*)([^\s>]+)/i.exec(tag);
-  if (!unquoted) return tag;
-  const next = replaceValue(unquoted[2]);
-  if (next === unquoted[2]) return tag;
-  return tag.slice(0, unquoted.index)
-    + unquoted[1] + next
-    + tag.slice(unquoted.index + unquoted[0].length);
+  return tag.slice(0, attribute.start) + next + tag.slice(attribute.end);
+}
 }
 
 /** Normalize only real href attribute values, never URL examples in page text. */
