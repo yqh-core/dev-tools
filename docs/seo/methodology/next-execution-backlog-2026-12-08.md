@@ -1,30 +1,56 @@
-## Latest execution checkpoint — 2026-12-09 (PR #480 integrated; Temperature + PX/REM re-based)
+## Latest execution checkpoint — 2026-12-10 (PR #483 integrated; PR #484 corrected-head Verify running)
 
-Current Main: `d3f7a5d4e81a79178dccf457309d8e2b760e450b`.
+Current Main: `6cb303fcfb94b446d03111fb94a075476a84c3f9`.
 
-### Completed — PR #480 IPv4 Range to CIDR browser acceptance
+### Completed — PR #483 SEO execution checkpoint
+PR [#483](https://github.com/yqh-core/dev-tools/pull/483) is integrated. Main now carries the Dec 10 execution checkpoint, PR #481 acceptance evidence, the Dec 8 GSC/source audit baseline, and the current protected-work boundaries. This is a repository documentation merge, not a Production deployment.
 
-PR [#480](https://github.com/yqh-core/dev-tools/pull/480) was squash-merged as `d3f7a5d4e81a79178dccf457309d8e2b760e450b`.
-- Exact-head CI [#48331294060](https://github.com/yqh-core/dev-tools/actions/runs/48331294060): SUCCESS.
-- Exact-head Verify [#48331294159](https://github.com/yqh-core/dev-tools/actions/runs/48331294159): SUCCESS; **351 Chromium tests passed / 0 failed**, including IPv4 range valid/invalid/reversed-range recovery, endpoint switching, responsive checks and screenshot artifact handling.
-- Cloudflare Pages `coderkit` and `apistudio` PR Preview checks: SUCCESS. These are Preview checks, not production-release evidence.
-- Post-merge Main CI [#48335695654](https://github.com/yqh-core/dev-tools/actions/runs/48335695654) and Main Verify [#48335695868](https://github.com/yqh-core/dev-tools/actions/runs/48335695868): workflow SUCCESS. The merge tree matched the already-validated PR tree exactly; the repository reuse detector verified the exact PR-head CI/Verify were successful and safely reused Main validation. The required aggregate gate passed. Main product lanes were not rerun unnecessarily.
-- No runtime, public page copy, title/H1/meta, keyword map, route, canonical, robots, Sitemap, locale or analytics/consent changes were made.
+### Active — PR #484 Image Resize, Crop and Color Picker browser acceptance
+PR [#484](https://github.com/yqh-core/dev-tools/pull/484) is open on branch `seo/image-tools-acceptance-current-main-2026-12-10`, based on Main `6cb303fcfb94b446d03111fb94a075476a84c3f9`.
 
-### Active — Temperature Converter + PX to REM browser acceptance, current-Main branch
+Routes remain existing canonical URLs: `/image-resize/`, `/image-crop/` and `/image-color-picker/`. The PR uses the existing Main Chromium Verify lane, existing ownership guard and one combined responsive screenshot artifact; no workflow/job/runner/Playwright lane was added.
 
-Branch: [`test/seo-p1-temperature-px-rem-browser-acceptance-2026-12-09-current-main`](https://github.com/yqh-core/dev-tools/tree/test/seo-p1-temperature-px-rem-browser-acceptance-2026-12-09-current-main), based directly on current Main `d3f7a5d4e81a79178dccf457309d8e2b760e450b`.
-- Reapplies the two existing-tool E2E specs from superseded PR #477; that old branch was based on pre-#478 Main and is not suitable for direct merge.
-- Temperature: all eight scales, 100°C reference including exact 212°F display, reverse-source 32°F calculation, 320px/390px fit and no API relay calls.
-- PX/REM: batch conversion, configurable root size and precision, reverse conversion through the actual accessible `rem → px` button, invalid-token fallback, clipboard and 320px fit.
-- The prior PX/REM Verify failure was a selector timeout caused by assuming an unsupported `rem2px` test-id. The new branch uses the visible accessible button name; no conversion runtime defect was established.
-- Existing Main Chromium Verify lane and ownership guard only; one grouped responsive screenshot artifact. Audited `actions/upload-artifact@v7.0.0` inventory increases 29 → 30. No new workflow/job/runner/Playwright lane.
-- Current branch adds only two E2E specs, existing workflow/ownership wiring and SEO records. Exact-head CI and independent Verify are PENDING. Do not merge until both pass and GitHub reports clean mergeability.
-- No tool runtime, protected public copy, title/H1/meta, keyword-map, route, canonical, robots, Sitemap, locale, analytics/consent or Production setting change.
+- The first exact-head run on `ee247fef243dc6bf6c0c3aae63aeb8ab79eeda15`: CI [#48347899794](https://github.com/yqh-core/dev-tools/actions/runs/48347899794) SUCCESS; Verify [#48347900065](https://github.com/yqh-core/dev-tools/actions/runs/48347900065) FAILURE, **361 passed / 2 failed** out of 363.
+- The 1200×600 Image Crop case passed at 320px: the preview fit the card and the export retained 1200×600 source pixels. Its screenshot artifact was uploaded.
+- The remaining failures were isolated: Color Picker produced no selected pixel after the mobile canvas interaction; Image Resize's dimension inputs were not visible/editable at 320px.
+- Corrective changes on new head `c3c5fdccb534c0f5e2093f2aabd4826ca25fa530`: Color Picker now samples on `pointerdown`; Resize dimensions stack to one column at ≤420px, with full-width inputs; tests require visible input controls and use viewport-relative pointer coordinates.
+- Fresh exact-head CI [#48352312280](https://github.com/yqh-core/dev-tools/actions/runs/48352312280) and Verify [#48352312128](https://github.com/yqh-core/dev-tools/actions/runs/48352312128) are running. **Do not merge** until the new head passes CI, all 363 Chromium tests, responsive artifact validation and the aggregate Verify gate, and GitHub reports clean mergeability.
+
+The closed PR [#482](https://github.com/yqh-core/dev-tools/pull/482) remains an audit record of the superseded first attempt; do not merge or reuse its checks.
+
+### GSC and index-coverage refresh — latest finalized data through 2026-12-06
+Connected property: `sc-domain:digdevbox.com`. The finalized 90-day window `2026-09-06..2026-12-06` returned 74 page rows across the apex site and separate subdomains:
+- Apex homepage: 4 clicks / 14 impressions / average position 18.3.
+- PDF Signature Checker: 1 click / 2 impressions / position 5.
+- Percentage Calculator slash/no-slash rows: 224 impressions / 0 clicks, average positions 8.3 and 9.2.
+- Text Statistics apex URL: 4 impressions / position 5.
+- ETA Calculator: 21 impressions / position 39.6; Regex Tester slash URL: 11 impressions / position 78.3.
+- IP Locator subdomain: 1 click / 29 impressions. Do not attribute subdomain traffic to the main site.
+
+These are small first-party samples, not a traffic-growth or revenue claim. Percentage Calculator's query/page rows are sparse and do not justify title/description changes under the active S1′ freeze.
+
+### Google URL Inspection and live crawl reconciliation — 2026-12-10
+- `https://www.digdevbox.com/`: Submitted and indexed; last crawl 2026-11-27; Google and declared canonical match www. Apex homepage: Page with redirect.
+- `/percentage-calculator/` on www: Submitted and indexed; last crawl 2026-12-06; canonical match. Apex counterpart: Page with redirect.
+- www `/tools/`, `/json-workspace/`, `/toml-to-yaml/` and `/yaml-to-toml/`: Discovered — currently not indexed. Apex equivalents: URL unknown to Google. Source inspection confirms the existing routes, generated-HTML/Sitemap registries and internal discovery paths; do not add duplicate URLs or arbitrary links.
+- Text Statistics on both hosts still reflects 2026-09-28 Google crawl data: apex is indexed with an apex self-canonical; www is alternate to apex. The Dec 8 read-only crawl fetched the www page HTTP 200, indexable and Sitemap-listed, with 738 words and 13 internal links. Exact live canonical was not exposed by that crawl. This Inspection predates the November www source-origin change; wait for a post-migration Google crawl before changing canonical/redirect behavior. No indexing request was issued.
+
+The Dec 8 general crawl fetched 50/50 sampled pages with HTTP 200, one H1 and indexable content, then stopped at the configured 50-page cap with 174 discovered URLs not crawled. Provider heuristics flagged 17 long titles, 16 long meta descriptions and 4 short descriptions; all were informational, not critical indexing/server defects. These are not automatic rewrite instructions.
+
+Full URL-level evidence and decisions are recorded in [the Dec 10 index coverage follow-up](methodology/index-coverage-followup-2026-12-10.md), Issue [#59](https://github.com/yqh-core/dev-tools/issues/59) and OpenSEO's dated project research log.
+
+### Product-accuracy checks — existing directional converters
+The existing TOML→YAML and YAML→TOML tools already have input-specific validation feedback and browser acceptance for malformed input, TOML root-mapping/null limitations, nested conversion, bilingual guide content and 320/390/1440px overflow. The latest Chromium run's two failures were confined to image tools; the converter tests and localized screenshot upload passed. Preserve both directional URLs and current implementation. No new route, title change or copy expansion is justified by the current low-volume sample.
+
+### Next execution order
+1. Complete the fresh exact-head checks on PR #484; repair only demonstrated failures and hold merge until all gates are green.
+2. Continue selective existing-route browser acceptance, with IPv4 Address Converter and MAC Address Generator recorded as the next candidate cohort after #484.
+3. Recheck Text Statistics canonical/index state only after Google records a post-November crawl. Do not bulk-submit or alter canonical from the stale September inspection.
+4. Keep S1′ editorial freeze active; do not batch-rewrite informational title/meta length warnings or add thin URLs.
 
 ### Protected boundaries
+DigDevBox remains build-first. No invented metrics, thin/new URLs, paid SEO services/spend, bulk indexing requests, DNS/Cloudflare/Pages/Worker changes, analytics/consent changes, AdSense actions or Production deployment/publication are included. CI, Preview, source crawl and URL Inspection are distinct evidence types and must not be presented as one another.
 
-S1′ editorial freeze remains active. DigDevBox remains build-first: no repeated low-volume traffic analysis, no invented metrics, no thin/new URLs and no paid SEO services/spend. Do not treat CI, Preview or technical acceptance as search indexation, rankings, organic traffic, revenue or Production release evidence. Production deployment/publication, DNS/Cloudflare/Pages/Worker settings, analytics/consent changes and AdSense actions remain separately gated.
 ---
 
 
@@ -53,637 +79,360 @@ PR [#476](https://github.com/yqh-core/dev-tools/pull/476), branch `test/seo-p1-y
 
 S1′ editorial freeze remains active. No new URL/guide, protected copy/title/H1/meta or keyword-map changes, canonical/robots/Sitemap/locale changes, analytics/consent changes, Production publish/deploy, DNS/Cloudflare/Pages/Worker setting changes, AdSense action, paid SEO tools or spend. Technical browser acceptance is not indexation, ranking, traffic or revenue evidence.
 
+### Prior completed batch
+
+PR #469 ULID acceptance merged at `4d3d34dadd6ab7482a1ce0a076765c80e39bfc98`. PR #470 SEO knowledge/backlog closeout merged at `2204d907b94e6216294b9ea072ebc26480f00c42`; their CI/Verify and post-merge checks succeeded.
+
+### Protected boundaries
+
+S1′ editorial freeze remains active. No new URL, guide expansion, production publishing/deployment, DNS/Cloudflare change, analytics/consent change, AdSense action, paid tools or spend. Technical checks are not indexing/ranking/traffic/revenue evidence.
+
+
+
+### Current P1 batch — existing CSV-to-JSON and SQL Formatter
+
+PR [#471](https://github.com/yqh-core/dev-tools/pull/471) adds six real-browser scenarios for each existing route, uses the current Main Chromium Verify lane, adds one combined screenshot artifact, and changes no product runtime or public content.
+
+### Corrected-head validation notes
+
+- The first corrected head passed the action-path ownership check, but CI Lint found four style errors in the SQL browser spec (sorted type import and three quote-style violations). No source/runtime issue was reported.
+- Single-quote violations were corrected; the next Lint run narrowed the remaining issue to the `Page` type import position in both new specs. The final import fix places uppercase `Page` before lowercase `expect` and `test`, matching the repository's case-sensitive sort rule. Fresh exact-head CI/Verify remain required.
+
+### First exact-head validation — workflow inventory correction
+
+- Initial head `8291fa380bb5d67ced404e7494c8d166c2343736`: the path classifier reached the shared workflow ownership self-check, which failed one exact action-reference count.
+- Root cause: `scripts/workflow-action-runtime.node-check.mjs` records approved GitHub Action references and exact counts. Adding one legitimate `actions/upload-artifact@v7.0.0` screenshot step changed the real count from 23 to 24; the inventory still expected 23.
+- Corrective change: update only the approved reference count to 24, matching the actual workflow. No action version or CI lane is changed, and no validation is weakened.
+- Fresh exact-head CI and Verify are required. Checks on the initial head do not validate the corrected commit.
+
+### Protected boundaries
+
+S1′ editorial content remains frozen. No new URL, runtime change, page copy/metadata, keyword map, canonical/robots/Sitemap, locale, analytics/consent, Production setting/deployment, DNS/Cloudflare, AdSense, paid service or spend is included. Technical validation is not evidence of indexing, rankings, traffic or revenue.
+
+
+
+### Current batch — existing CSV-to-JSON and SQL Formatter routes
+
+The active batch adds six browser scenarios per route without changing either application component or published page:
+- CSV-to-JSON: header-to-object mapping with matching preview, headerless mode, duplicate-column and short/extra-row warnings, line-specific malformed-quote error, JSON download filename, and 320px layout.
+- SQL Formatter: formatted/minified output, accessible keyword-case selection, dialect selection, preservation of whitespace/comment markers inside a string literal, line-comment conversion without losing the following SQL, and 320px layout.
+- Both specs reuse the existing Main Chromium Verify lane; one combined responsive screenshot artifact step is added to the same lane.
+- The E2E selections and screenshot artifact are also registered in the exact Main/API Studio validation ownership guard. API Studio remains independent and safely skipped for Main-only changes.
+- No runtime, visible copy, title/H1/meta, keyword map, route, canonical, robots, Sitemap, locale, analytics/consent or production settings are changed.
+
+The source/unit contracts were inspected before writing these tests. CSV tests assert the existing `__extra_N` preservation and `__2` duplicate-column naming. SQL tests avoid claiming syntax validation; they assert the actual formatter/minifier token-preservation behavior.
+
+### Completed immediately before this batch
+
+- PR #469 ULID browser acceptance merged as `4d3d34dadd6ab7482a1ce0a076765c80e39bfc98`; exact-head CI/Verify and post-merge Main CI/Verify passed.
+- PR #470 documentation closeout merged as `2204d907b94e6216294b9ea072ebc26480f00c42`; docs-only CI/Verify and post-merge Main CI/Verify passed.
+
+### Protected boundaries
+
+S1′ editorial content remains frozen. No new URL, guide expansion, Production deployment/publication, DNS/Cloudflare setting, analytics/consent change, AdSense action, paid service or spend. Technical validation is not evidence of organic indexation, rankings, traffic or revenue.
+
+Current Main: `4d3d34dadd6ab7482a1ce0a076765c80e39bfc98`.
+
+### Completed — ULID Generator browser acceptance
+
+PR [#469](https://github.com/yqh-core/dev-tools/pull/469) was squash-merged as `4d3d34dadd6ab7482a1ce0a076765c80e39bfc98`.
+- Corrected-head CI [#48286801255](https://github.com/yqh-core/dev-tools/actions/runs/48286801255): SUCCESS on `c46ed5d034748273748513425c6574956bafb6c9`.
+- Corrected-head Verify [#48286801253](https://github.com/yqh-core/dev-tools/actions/runs/48286801253): SUCCESS. Main build/typecheck, SEO self-checks, the full selected Chromium E2E suite, responsive screenshot uploads, build artifact validation/upload and aggregate gate all passed.
+- Browser coverage now validates the current locked SEO title, single ID refresh, 26-character Crockford alphabet, Raw batch quantity, JSON array output, clipboard fidelity and 320px mobile overflow.
+- The initial test head failed three cases only because of an obsolete expected title and a missing custom-selector test ID. Both assertions were corrected to match the real locked title and accessible JSON button; no tool runtime or production metadata changed.
+- Post-merge Main CI [#48288383728](https://github.com/yqh-core/dev-tools/actions/runs/48288383728): workflow SUCCESS. The CI product job was safely skipped for the test/workflow/docs-only merge.
+- Post-merge Main Verify [#48288383727](https://github.com/yqh-core/dev-tools/actions/runs/48288383727): workflow SUCCESS. Main and API Studio validation jobs were safely skipped under changed-path/tree-identical validation reuse; the required aggregate gate passed.
+- No Production deployment/publication, page-copy change, metadata change or new URL was included.
+
+### Next cohesive P1 batch — existing CSV-to-JSON and SQL Formatter routes
+
+These are existing canonical pages with service/unit coverage but no dedicated browser E2E spec in the current inventory:
+- `/csv-to-json/`: verify header and headerless modes, JSON object mapping, duplicate-column renaming, short/extra-row warnings, malformed CSV feedback, JSON download and 320px fit.
+- `/sql-prettify/`: verify formatted and minified output, keyword-case and dialect selection, string/comment preservation, and 320px fit.
+
+Implementation remains one test-only PR after PR #469. Reuse the existing Main Chromium Verify lane and Main/API Studio ownership guard, plus the same screenshot artifact mechanism. Add no new workflow lane. Do not alter app runtime, page copy, titles/H1/descriptions, keyword map, routes, canonical/robots/Sitemap or locale.
+
+### Protected boundaries
+
+S1′ editorial content remains frozen. No URL expansion, guide expansion, analytics/consent change, Production publishing/deployment, DNS/Cloudflare/production setting, AdSense action, paid SEO service or spend. Technical workflow checks do not establish Google indexation, ranking, traffic or revenue.
+
+
+
 ## Historical checkpoint — 2026-12-09 (PR #467 first validation; before corrected-head merge)
 
-- PR [#467](https://github.com/yqh-core/dev-tools/pull/467) remains OPEN on the test-only Docker Run to Compose acceptance branch.
-- Exact-head CI #48271802700 completed SUCCESS.
-- Exact-head Verify #48271802649 completed the Main build/typecheck and SEO gates, then Chromium E2E reported 271 passed / 2 failed. Both failures were serializer-sensitive test expectations for `nginx:alpine`: the real YAML includes single quotes around the image value. This is not evidence of a converter runtime defect.
-- The E2E assertions now accept either quoted or unquoted YAML scalar representation. Only the browser spec and SEO documentation changed; no runtime code or public page behavior is modified.
-- Fresh exact-head CI/Verify must pass before merge. No Production deployment/publication.
+Current Main remains `bb2bed2d5fda2eee38bb67b6bb17d190d0a92c41`. PR [#467](https://github.com/yqh-core/dev-tools/pull/467) remains OPEN; production changes are not in scope.
+
+- Exact-head CI [#48271802700](https://github.com/yqh-core/dev-tools/actions/runs/48271802700): SUCCESS.
+- Exact-head Verify [#48271802649](https://github.com/yqh-core/dev-tools/actions/runs/48271802649): Main build/typecheck, SEO gates and setup passed; Chromium E2E completed with **271 passed / 2 failed**. The two failures are test assertions only: the E2E expected unquoted `image: nginx:alpine`, while the actual `composerize-ts@0.6.2` YAML correctly serializes the colon-containing tag as `image: 'nginx:alpine'`. No converter runtime defect was established.
+- The browser spec now uses quote-tolerant assertions for the image value. This correction is isolated to E2E expectations; no application/runtime behavior is changed. Fresh exact-head CI and Verify are required before merge.
+- Cloudflare Pages PR preview checks for `apistudio` and `coderkit` passed; these are preview checks, not Production deployment.
+- The current Mainline verification state is still **NOT PASSED** until the corrected head's full Chromium suite and Verify aggregate gate succeed.
 
 ## Historical checkpoint — 2026-12-09 (PR #466 integrated; before initial PR #467 validation)
 
 Current Main: `bb2bed2d5fda2eee38bb67b6bb17d190d0a92c41`.
 
-### Integrated — Color Contrast Checker browser acceptance
+[PR #465](https://github.com/yqh-core/dev-tools/pull/465) integrated HMAC Generator browser acceptance as `f9967a57ccd7183c012b0e030373c78d59f9c9f2`. Exact-head CI #48261079669 and Verify #48261079765 passed; post-merge Main CI #48268585776 and Verify #48268585911 also passed.
 
-PR [#466](https://github.com/yqh-core/dev-tools/pull/466) was squash-merged as `bb2bed2d5fda2eee38bb67b6bb17d190d0a92c41`.
-- Exact-head CI #48269000828: SUCCESS.
-- Exact-head Verify #48269000826: SUCCESS. Main validation passed example/SEO gates, typecheck/build, the full selected Chromium E2E suite (including all six Color Contrast cases), responsive screenshot capture, artifact checks and upload. Main/API Studio ownership correctly skipped the API Studio validation lane.
-- PR preview checks for Cloudflare Pages `apistudio` and `coderkit`: SUCCESS (not Production deployment).
-- Post-merge Main CI #48271361996 and Verify #48271361844: SUCCESS; the classifier skipped app-validation lanes for this test/documentation-only change.
+[PR #466](https://github.com/yqh-core/dev-tools/pull/466) integrated six Color Contrast Checker browser acceptance cases by squash at `bb2bed2d5fda2eee38bb67b6bb17d190d0a92c41`.
+- Exact-head CI [#48269000828](https://github.com/yqh-core/dev-tools/actions/runs/48269000828): SUCCESS.
+- Exact-head Verify [#48269000826](https://github.com/yqh-core/dev-tools/actions/runs/48269000826): SUCCESS; Main typecheck/build, SEO gates, full selected Chromium E2E, responsive screenshot captures and artifact validation/upload all completed. API Studio validation was correctly skipped by the Main-only ownership guard.
+- Cloudflare Pages `apistudio` and `coderkit` PR preview checks passed; these were not Production deployments.
+- Post-merge Main CI [#48271361996](https://github.com/yqh-core/dev-tools/actions/runs/48271361996) and Verify [#48271361844](https://github.com/yqh-core/dev-tools/actions/runs/48271361844): SUCCESS. The changed-path classifier correctly skipped app validation lanes for this test/documentation-only merge.
 
-The six browser checks cover default output/verdict matrix; the raw-ratio 4.48:1 / 4.54:1 WCAG boundary; invalid-input recovery; swap symmetry; clipboard summary; and 320px no-overflow. The PR changed only E2E, existing Verify selection, exact Main/API Studio ownership guard and SEO records. No product runtime or editorial page content changed.
+PR #466 changed one E2E spec, the existing Main Verify selection, the exact Main/API Studio ownership guard and SEO records only. It added no UI/runtime/page-copy/metadata/route changes.
 
-### Next batch — Docker Run to Compose converter
+### Next existing route — Docker Run to Compose
 
-- Existing route: `/docker-run-to-docker-compose-converter/`; keyword map classifies it P1 / low competition / landed. This is sequencing metadata, not measured search demand or traffic.
-- Runtime is pinned to `composerize-ts@0.6.2`. Source separates `notTranslatable`, `notImplemented` and `errorDuringConversion` messages.
-- Browser acceptance plan: default Compose output; update output after editing the Docker command; `--rm` non-translatable warning; `--cidfile` not-yet-implemented warning; unknown option error; clipboard and `docker-compose.yml` download; 320px no overflow.
-- Reuse the existing Main Chromium Verify lane and the ownership guard. No new workflow lane and no converter runtime changes planned.
+- Canonical route: `/docker-run-to-docker-compose-converter/`; `src/seo/keyword-map.ts` classifies it P1 / low competition / landed. This is a project sequencing label, not search-volume, ranking or traffic evidence.
+- The application is pinned to `composerize-ts@0.6.2` in `pnpm-lock.yaml`. The converter exposes distinct messages for options that cannot be translated, options not yet implemented, and parse/conversion errors.
+- Add test-only browser acceptance for the default Compose output, reactive command changes, `--rm` non-translatable notice, `--cidfile` not-yet-implemented notice, unknown-option error, clipboard/download behavior and 320px layout.
+- Reuse the existing Main Chromium Verify lane and Main/API Studio ownership guard; do not add a workflow lane or alter the converter implementation without a separately verified defect.
 
-### Previous integrated batch — HMAC Generator
+### Protected work and boundaries
 
-PR [#465](https://github.com/yqh-core/dev-tools/pull/465) merged at `f9967a57ccd7183c012b0e030373c78d59f9c9f2`.
-- Exact-head CI #48261079669 and Verify #48261079765: SUCCESS.
-- Post-merge Main CI #48268585776 and Verify #48268585911: SUCCESS.
-- Test-only browser coverage: HMAC-SHA256/SHA1 vectors, Base64url encoding, reactive secret change/copy affordance and 320px layout.
-
-### Held and protected work
-
-- PR #463 remains Draft / release-held because its URL Parser fix changes runtime output.
-- PR #451 changes private SEO build output and remains release-held.
-- PR #452 contains rendered UI/locale changes and remains release-held.
-- S1′ protected editorial content stays frozen. No new URL, metadata rewrite, canonical/robots/Sitemap/locale change, analytics/consent weakening, DNS/Cloudflare setting, Production publication, AdSense action or spend is included.
+- PR #463 remains Draft / release-held for URL Parser runtime behavior changes.
+- PR #451 remains held for private SEO build output changes; PR #452 remains held for rendered UI/localization changes.
+- S1′ protected editorial content remains frozen. No new URL, page-copy rewrite, title/H1/description, canonical, robots, Sitemap, locale policy, analytics/consent, production setting, DNS/Cloudflare change, AdSense action or spend is included.
+- No Production publication or deployment was performed by PR #465 or #466.
 
 ## Historical checkpoint — 2026-12-09 (PR #465 integrated; before PR #466)
 
 Current Main: `f9967a57ccd7183c012b0e030373c78d59f9c9f2`.
 
-### Integrated — HMAC Generator browser acceptance
+[PR #465](https://github.com/yqh-core/dev-tools/pull/465) was squash-merged as `f9967a57ccd7183c012b0e030373c78d59f9c9f2`. Its exact-head CI [#48261079669](https://github.com/yqh-core/dev-tools/actions/runs/48261079669) and Verify [#48261079765](https://github.com/yqh-core/dev-tools/actions/runs/48261079765) completed SUCCESS on head `479d6dbff01ca3ed2b983d1edb98ed72c16f8289`. The Verify Main validation, full selected Chromium suite and aggregate gate passed; the Main-only ownership classifier correctly skipped API Studio validation. PR #465 added HMAC Generator browser acceptance, existing Verify/ownership registration and SEO documentation only; no HMAC runtime, page copy, metadata or route changed.
 
-PR [#465](https://github.com/yqh-core/dev-tools/pull/465) was squash-merged as `f9967a57ccd7183c012b0e030373c78d59f9c9f2`.
-- Exact-head CI #48261079669: SUCCESS.
-- Exact-head Verify #48261079765: SUCCESS; Main Chromium validation and aggregate gate completed; API Studio validation was correctly skipped by the Main-only ownership guard.
-- Scope: HMAC-SHA256/SHA1 reference vectors, Base64url encoding, secret-change recomputation/copy affordance, 320px layout, existing Verify selection, ownership guard and SEO evidence. No product runtime component or page copy changed.
+Post-merge Main CI [#48268585776](https://github.com/yqh-core/dev-tools/actions/runs/48268585776) and Verify [#48268585911](https://github.com/yqh-core/dev-tools/actions/runs/48268585911) were **IN_PROGRESS** at this documentation checkpoint. Do not treat them as passed until their exact results are checked.
 
-Post-merge Main CI #48268585776 and Verify #48268585911 were IN_PROGRESS at this checkpoint. Recheck their exact commit results before reporting Mainline closeout.
+### Next test-only batch — Color Contrast Checker
 
-### Next batch — Color Contrast Checker
+The existing `/color-contrast-checker/` route is marked P1 / high competition / landed in the source keyword map. This is qualitative sequencing metadata, not measured demand, ranking or traffic.
 
-- Canonical route: `/color-contrast-checker/`; existing keyword-map state P1 / high competition / landed is sequencing metadata only.
-- Source facts: #rgb/#rrggbb/rgb()/rgba() input; alpha is ignored by current implementation; four AA/AAA verdicts compare the unrounded raw ratio; display is rounded to two decimals.
-- Existing unit tests cover the important 4.48:1 / 4.54:1 boundary.
-- Six browser cases are prepared: default result/verdict matrix; #777777 and #767676 boundary pairs; invalid-input recovery; foreground/background swap symmetry; summary clipboard; 320px no-overflow.
-- Clean Mainline branch: `test/seo-color-contrast-checker-browser-acceptance-2026-12-09-mainline`, derived from current Main `f9967a57ccd7183c012b0e030373c78d59f9c9f2`. It reuses the existing Main Chromium Verify lane and ownership guard only. No PR/Actions run is claimed yet; open the PR after the post-merge Main CI/Verify close and run fresh exact-head CI/Verify.
+Source review confirms the component computes all four WCAG verdicts using the raw ratio while displaying a two-decimal rounded ratio. The existing service tests cover the `#777777` / white 4.48:1 and `#767676` / white 4.54:1 boundary. The prepared six-case browser spec checks default output, both boundary states, invalid-input recovery, swap symmetry, clipboard summary and 320px overflow.
 
-### Held and protected work
+The prepared follow-on is being carried onto a clean branch from this Main commit: `test/seo-color-contrast-checker-browser-acceptance-2026-12-09-mainline`. It changes only the Color Contrast E2E spec, existing Verify selection, exact Main/API Studio ownership guard and SEO documentation. The PR is not opened until the post-merge Main CI/Verify results are confirmed. No new workflow lane is added.
 
-- PR #463 remains Draft / release-held because its URL Parser fix changes runtime output.
-- PR #451 changes private SEO build output and remains release-held.
-- PR #452 contains rendered UI/locale changes and remains release-held.
-- S1′ protected page/guide copy stays frozen. No new URL, metadata rewrite, canonical/robots/Sitemap/locale policy change, analytics/consent weakening, DNS/Cloudflare setting, Production publication, AdSense action or spend is included.
+### Held work and unchanged boundaries
+
+- PR #463 remains Draft / release-held for URL Parser runtime output changes; its green validation does not authorize publication.
+- PR #451 and #452 remain separately release-held; do not merge stale/diverged heads or treat earlier checks as current evidence.
+- S1′ protected editorial content remains frozen. No page-copy rewrite, title/H1/description, new URL, canonical, robots, Sitemap, locale, analytics/consent, production setting, DNS/Cloudflare, AdSense or spend change is part of this batch.
+- No production deployment/publication has been performed or authorized by this test-only work.
 
 ## Historical checkpoint — 2026-12-09 (PR #464 integrated; before PR #465)
 
 Current Main: `675450ca6d7d87ed9470cd180897c3e5052ed739`.
 
-PR #464 was merged at `675450ca6d7d87ed9470cd180897c3e5052ed739` after exact-head CI #48253770263 SUCCESS and Verify #48253770356 SUCCESS. The post-merge Main CI #48255665213 and Verify #48255665309 also passed. Post-merge Post-deploy SEO smoke #48255723848, API Studio smoke #48255723829 and SEO production crawl audit #48255723885 completed SUCCESS.
+[PR #464](https://github.com/yqh-core/dev-tools/pull/464) merged by squash at `675450ca6d7d87ed9470cd180897c3e5052ed739` after exact-head CI #48253770263 and Verify #48253770356 SUCCESS. Post-merge Main CI #48255665213 and Verify #48255665309 also completed SUCCESS. Post-merge Post-deploy SEO smoke #48255723848, API Studio smoke #48255723829 and SEO production crawl audit #48255723885 completed SUCCESS. These are repository workflow checks, not search-indexation, ranking or traffic evidence.
 
-### Integrated Nano ID / Chmod browser coverage
+PR #464 integrated test-only browser coverage for Nano ID Generator and Chmod Calculator, the existing Main Chromium Verify selection, ownership assertions and SEO documentation. It changed no product runtime components or protected editorial content.
 
-- Nano ID: default five 21-character URL-safe IDs, requested length/quantity, one-character custom alphabet rejection, duplicate-character normalization and 320px fit.
-- Chmod: default `000` / `---------`, owner/group/public permission-to-octal/symbolic mapping, reversible checkbox interaction and 320px fit.
-- Only E2E specs, existing Verify selection, ownership guard and SEO documentation changed; no Vue component or protected page content changed.
+### Current URL Query release hold
 
-### Next P1 existing route — HMAC Generator
+PR #463 is being reconciled and validated separately for the URL Parser repeated-query display correction and JSON ↔ GET Params browser acceptance. It remains Draft / release-held because the URL Parser change affects runtime output. The working branch has been reconciled with this Main; exact-head CI/Verify results for its current head are pending at this documentation checkpoint. This PR is not a production publication authorization.
 
-The source keyword map classifies `/hmac-generator/` as P1 / landed. This is project priority metadata only, not search-volume, ranking, indexation or traffic evidence.
+### Next test-only batch — HMAC Generator
 
-Current source implements MD5, RIPEMD160, SHA1, SHA3, SHA224, SHA256, SHA384 and SHA512, with Binary, Hexadecimal, Base64 and Base64url output encodings. Add test-only browser acceptance for SHA256/SHA1 reference vectors, algorithm and encoding switching, recalculation when the secret changes, copy affordance and 320px fit. Reuse the existing Main Chromium Verify lane and ownership guard. Do not create a new workflow lane or change product code.
+The existing `/hmac-generator/` route is already marked P1 / landed in `src/seo/keyword-map.ts`. That is a repository sequencing classification, not measured search demand, ranking or traffic.
 
-PR #465 is open at exact head `d7696afb4a77e053c3fdd5b00c89dd2e7b1d2429`. Its first Verify run showed two hidden-dropdown click timeouts; the tests now use the custom select's source-backed keyboard interaction. Fresh CI #48258870442 is SUCCESS; fresh Verify #48258870563 is still in the Main Chromium suite. Do not reuse earlier check results for the current head.
+Source inspection confirms eight HMAC algorithms (MD5, RIPEMD160, SHA1, SHA3, SHA224, SHA256, SHA384 and SHA512) and four output encodings (Binary, Hex, Base64 and Base64url). Add real-browser acceptance for:
+- a standard SHA-256 HMAC vector;
+- algorithm switching with a standard SHA-1 vector;
+- URL-safe Base64 output;
+- reactive recomputation after changing the secret and visible copy affordance;
+- 320px viewport fit.
 
-Current HMAC PR #465 head: `479d6dbff01ca3ed2b983d1edb98ed72c16f8289`. Earlier Verify attempts exposed two categories of selector-test defects: first hidden dropdown clicks, then page-global select indexes resolving to the wrong control. The current test helper scopes each control through its rendered label row, confirms its own dropdown is visible, checks the highlighted option after keyboard navigation and verifies the selected label before the digest. Fresh exact-head CI/Verify are running; no result is claimed yet.
-
-### Prepared follow-on — Color Contrast Checker
-
-The next existing-tool candidate is `/color-contrast-checker/`, mapped P1 / high competition / landed. Source and unit tests confirm raw-ratio WCAG decisions, including the 4.48 / 4.54 boundary, plus an existing four-row AA/AAA result matrix. A separate branch is prepared with six real-browser cases for the default calculation, threshold matrix, invalid-input recovery, swap symmetry, copy summary and 320px fit.
-
-Branch `test/seo-color-contrast-checker-browser-acceptance-2026-12-09` currently points at `bbc5cf83263b5cd837a3dc74218281dcc4405384`. It includes the latest HMAC keyboard-selector correction and the Color Contrast tests/docs, but has no PR and no Actions runs. It must be reconciled with the final merged Main after #465 is integrated before PR creation. No runtime product changes are in this branch.
-
-### Release and publication boundary
-
-PR #463's URL Parser runtime correction remains Draft / release-held and separately validated. No Production publication is authorized by this test batch. Keep S1′ copy frozen and do not change routes, canonical, robots, Sitemap, locale policy, analytics/consent, DNS/Cloudflare settings, AdSense or spend.
+The test is added to the existing Main Chromium Verify lane and Main/API Studio ownership guard only. No component, guide, metadata, route, keyword map, copy, canonical, robots, Sitemap, locale, analytics/consent or production settings change. Do not add another CI/Verify lane.
 
 ## Previous Main checkpoint — 2026-12-09 (PR #462 integrated; before PR #464)
 
 Current Main: `0c22afcbf91be3d37e2b482c88406010932b79cb`.
 
-PR #462 was squash-merged as `0c22afcbf91be3d37e2b482c88406010932b79cb`.
+[PR #462](https://github.com/yqh-core/dev-tools/pull/462) merged at `0c22afcbf91be3d37e2b482c88406010932b79cb` after exact-head CI #48250084197 SUCCESS and Verify #48250084137 SUCCESS. Verify included the corrected Main/API Studio ownership guard, Main build/typecheck, SEO checks, the full selected Chromium suite, responsive screenshots and artifact uploads. Post-merge Main CI #48251428324 and Verify #48251428306 also completed SUCCESS.
 
-Exact-head checks on `fcde0234b8a96b846ab0843b41b5d49284a8dd93`: CI #48250084197 SUCCESS; Verify #48250084137 SUCCESS. The first CI/Verify attempt failed the repository's stable Main E2E job-name ownership contract; the corrected head restored the `E2E — JSON Workspace privacy` prefix and extended `scripts/workflow-validation-ownership.check.mjs` to assert Math Evaluator, Base64 String Converter and URL Encoder are Main-only specs.
+PR #462 added only tests, existing Verify workflow selection, Main/API Studio ownership assertions and SEO documentation. Base64 String Converter coverage now includes Unicode round-trip, URL-safe Base64, invalid-input recovery and 320px fit. URL Encoder coverage includes reserved-character percent-encoding, malformed escape recovery and 320px fit. No Vue component, product behavior, protected copy, metadata, route, canonical, robots, Sitemap, locale, analytics/consent, Cloudflare production setting or Production deployment changed.
 
-Post-merge Main checks on `0c22afcbf91be3d37e2b482c88406010932b79cb`: CI #48251428324 SUCCESS; Verify #48251428306 SUCCESS. The docs/test classifier correctly skipped app validation lanes while the Verify aggregate build remained successful.
+PR #458 is closed as superseded. PRs #448, #451 and #452 remain Draft and release-held: #448's visible Math input label is a rendered-markup change; #451 changes private SEO build output; #452 retains Numeronym Generator, ETA Calculator and Text Statistics UI/localization changes. The Percentage Calculator E2E-only test from #452 was extracted into #461.
 
-### Integrated test-only coverage
+### Next P1 existing-tool browser acceptance
 
-- Math Evaluator: current MathJS expression behavior, invalid input recovery, fractional result, empty state and 320px fit (PR #461).
-- Percentage Calculator: seven-mode keyboard navigation, 320px fit and expanded batch/sequential panel checks (PR #461).
-- Base64 String Converter: Unicode round-trip, URL-safe Base64 encode/decode, invalid input recovery and 320px fit (PR #462).
-- URL Encoder: reserved-character percent-encoding round-trip, malformed escape recovery and 320px fit (PR #462).
+Continue with the existing canonical routes `/nanoid-generator/` and `/chmod-calculator/`. Both are marked P1 / landed in the source keyword map; this is a project priority, not measured search volume, ranking, indexation or traffic.
 
-These batches modified E2E specs, the existing Main Chromium Verify selection, workflow ownership tests and SEO docs only. No Vue components, product behavior, protected page/guide copy, titles, metadata, keyword map, URLs, canonicals, robots, Sitemap, locales, analytics/consent or production environment changed.
+- Nano ID Generator: validate default 21-character URL-safe IDs, requested length/quantity, custom-alphabet validation and duplicate-character normalization, and 320px fit.
+- Chmod Calculator: validate the default no-permission state, owner/group/public permission mapping to octal and symbolic forms, generated command text, reversible checkbox interaction and 320px fit.
+- Add both specs to the existing Main Chromium Verify job and its workflow-ownership test. Do not create a new workflow lane.
 
-### Release-held work remains separate
-
-- PR #448 is Draft; Math Evaluator browser tests are superseded by #461, while its visible/native input label remains a separate rendered-markup change.
-- PR #451 is Draft and release-held; it changes `scripts/build-seo.mjs` and the private generated SEO build artifact. Do not merge/publish absent the separate Production publication decision.
-- PR #452 is Draft and release-held for remaining Numeronym Generator, ETA Calculator and Text Statistics UI/localization changes. Its Percentage Calculator E2E-only case was extracted into #461.
-- PR #458 is closed as superseded.
-
-### Next batch — two existing P1 utilities
-
-Source records in `src/seo/keyword-map.ts` mark `/nanoid-generator/` and `/chmod-calculator/` as P1 / landed. Priority is a sequencing input only; it is not search volume, ranking, indexation or revenue evidence.
-
-Add browser acceptance against actual current functionality:
-- Nanoid: default five 21-character URL-safe IDs; length/quantity controls; one-character custom-alphabet validation; duplicate-character normalization; output within 320px.
-- Chmod: default `000` / `---------`; owner/group/public checkbox mapping to octal and symbolic modes; command text; reversibility; 320px matrix and result fit.
-- Add both specs to the existing Chromium Verify step and Main/API Studio ownership test. No new workflow lane.
-
-No new URLs, guides, protected content edits, paid research, analytics/consent changes, AdSense action, DNS/Cloudflare setting or Production publication is included.
-
-Baseline: 2026-12-08  
-Parent review: methodology/digdevbox-global-review-2026-12-08.md  
-Status: active evidence-led execution ledger; runtime changes and production actions retain their separate approval gates.
-
-This backlog reuses the existing repository issues. It is not intended to replace Issues #57, #58, #59 or #64.
-
-## Current Main execution checkpoint — 2026-12-09 (Math + Percentage test-only browser coverage)
-
-Current Main before this batch: `f65943cbb3a208af85556784ded53d6f9ad5242e`. PR #459 (Math Evaluator post-freeze product brief) and PR #460 (Main / release-held branch status refresh) are integrated. PR #460 exact-head CI #48247411735 and Verify #48247411861 passed; post-merge Main CI #48247491619 and Verify #48247491694 also passed.
-
-### Browser acceptance split from stale mixed-scope PRs
-
-- **Math Evaluator:** add real-browser coverage using the current placeholder for common MathJS functions/constants, invalid-expression feedback and recovery, fractional output, empty state, and 320px overflow. Do not add the proposed visible/native input label; it changes rendered HTML and remains release-held.
-- **Percentage Calculator:** add 320px keyboard switching across all seven modes, no-overflow assertions and expanded batch/sequential panel checks. The page component already has the selectors and no UI code change is needed.
-- **Existing Verify lane:** Math Evaluator is added to the current Main Chromium test selection; Percentage Calculator is already part of that same selection. No new workflow lane.
-
-The previous #458 exact head `1db8f436b2419122eeae2c668c262e6ab26d398b` completed CI #48246448560 SUCCESS and Verify #48246448553 SUCCESS, including the selected Chromium suite and artifact/output checks. The base was superseded by PR #459/#460 docs merges, so the tests are being replayed on the current Main and must pass fresh exact-head CI/Verify.
-
-### Remaining release-held work
-
-- **PR #448:** old Math Evaluator branch remains stale/diverged. Its browser acceptance is superseded by this test-only batch; the proposed native `Math expression` label remains separate and release-held.
-- **PR #451:** retain release hold; it changes `scripts/build-seo.mjs` and the private generated build artifact. Preserve explicit Sitemap-membership vs. provider-indexation distinction, with indexation status `not_measured` absent a search-engine data source.
-- **PR #452:** retain release hold for Numeronym Generator, ETA Calculator and Text Statistics rendered-markup/localization changes. Only its Percentage Calculator E2E test is extracted here; no Percentage Vue change is included.
-
-S1′ protected copy remains frozen. No new URL, paid tool, analytics/consent change, AdSense action, DNS/Cloudflare production setting or Production publication is authorized by this test-only work.
-
-## Execution checkpoint — 2026-12-09 (exact-head and branch-integrity refresh)
-
-Current Main: `f65943cbb3a208af85556784ded53d6f9ad5242e`. Main push CI #48247491619 and Verify #48247491694 both completed SUCCESS; aggregate Verify build SUCCESS. This docs-only checkpoint records current release-held branch relationships.
-
-### Existing quality batches, refreshed against current Main
-
-| PR | Exact head checked | CI | Verify | Compare with current Main | Current action |
-|---|---|---|---|---|---|
-| #448 Math Evaluator accessible label + browser acceptance | `c387eee2b7ce293052b0cbad8bda5a1900ccbc70` | #48229053598 SUCCESS | #48229053610 SUCCESS | 2 ahead / 8 behind; diverged | Browser tests extracted to a test-only follow-up; native label remains release-held |
-| #451 Guide Sitemap state semantics | `2551ebd7bec462c8124cbc0309096057c59d9468` | #48236475139 SUCCESS | #48236475099 SUCCESS | 2 ahead / 7 behind; diverged | Keep release-held; it changes `scripts/build-seo.mjs`, so do not merge/publish without the separate production-publication decision |
-| #452 Existing-page mobile/accessibility acceptance | `232c76bb6a629384de230cf6aa9299c0b8dd1fbe` | #48240347329 SUCCESS | #48240347380 SUCCESS | 12 ahead / 7 behind; diverged | Keep release-held for UI changes; Percentage E2E test extracted into a test-only batch |
-
-All three PRs are open and GitHub currently reports them non-mergeable. The listed green runs apply only to those exact commits; a rebase or changed head requires new exact-head CI and Verify. Do not merge by bypassing branch-integrity or release gates.
-
-### Work already represented in this queue
-
-- #448's Math Evaluator browser coverage is superseded by the current test-only batch; its visible input label remains pending separate release authorization.
-- #452's Numeronym Generator, Text Statistics and ETA Calculator UI/browser work remains release-held; only its Percentage Calculator E2E test is extracted here, without corresponding UI changes.
-- #451 separates generated guide routes, Sitemap inclusion/exclusion and search-engine indexation status in the private build artifact; the last state must remain explicitly `not_measured` unless a search-engine source is actually queried.
-- Four missing P0 canonical-tool browser tests were already integrated via PR #444; reciprocal static HTML tool↔guide discovery coverage was integrated via #453; the `noscript` parser regression was integrated via #454.
-
-### Next controlled sequence
-
-1. Keep S1′ editorial changes frozen; do not use these technical PRs as implicit clearance to rewrite page copy.
-2. Reconcile each open PR against current Main without force-push or stale stacked merges. Prefer one controlled branch-integrity pass, preserving each PR's separate acceptance scope.
-3. For any rebased head, rerun CI and independent Verify on that exact head and inspect the actual browser evidence for #448/#452. For #451, inspect generated private build JSON and confirm there is no provider-indexation claim.
-4. Keep production-output and rendered-markup changes release-held until the separate Production publication action is explicitly authorized. No DNS/Cloudflare environment, deployment, AdSense, analytics/consent or spend action is implied by this queue.
-5. Continue with safe source/test/documentation SEO work that does not alter protected editorial content or public production behavior; avoid repeated low-volume analytics exports and sitewide audits.
+Only browser tests, the existing Verify selection, ownership checks and SEO documentation are in scope. If a real page markup defect is observed, document it separately and keep any rendered UI fix release-held until its own Production publication decision.
 
 
-## Execution update — 2026-12-09 (build-first technical continuity)
+This directory is the version-controlled SEO knowledge base for the DigDevBox main-site repository. It combines the six-video research set, integrated methodology, DigDevBox-specific commercial SEO method, reusable SEO Growth Engineering Skill, project evidence and an evidence-led operating review.
 
-### Integrated on the current mainline
-The latest verified Main commit is `0a435203d6ae0929d1b0d1d5d92751d156afd63a` (PR #432). The following SEO-related batches are already merged and have completed their exact-head CI/Verify gates and post-merge Main checks:
+### Next existing-tool browser acceptance — Color Contrast Checker
 
-- PR #429: removed the stale “100+ free online developer tools” wording from the standalone noindex 404 fallback while preserving noindex/no-canonical/no-schema behavior.
-- PR #430: documented the real locale/indexation boundary. English remains the default prerendered document; runtime Chinese switching does not create a separately crawlable Chinese URL set.
-- PR #431: corrected internal-link graph parsing to count real anchors and exclude explicit `nofollow` links.
-- PR #432: shared exact HTML start-tag/attribute parsing between internal-link and canonical/redirect gates, avoiding `data-href` / `xlink:href` false positives and embedded inert markup.
+The next candidate after the HMAC Generator batch is the existing `/color-contrast-checker/` route, classified P1 / high competition / landed in the source keyword map. This is project priority metadata, not demand or ranking evidence.
 
-No sitemap expansion, protected editorial rewrite, production deployment, analytics-consent change, paid service or AdSense action was performed in these batches.
+Source review confirms input support for `#rgb`, `#rrggbb`, `rgb()` and `rgba()`; the existing UI computes four WCAG thresholds from the unrounded raw ratio and exposes invalid-pair handling, colour swapping, a summary-copy action and responsive layout. The service's unit tests already cover the 4.48 / 4.54 AA boundary.
 
-### Current implementation batch
-Add a source-derived, private build inventory report and a hard membership check that makes the distinction between:
-- prerendered static, tool and guide HTML;
-- separately generated noindex app shells;
-- guides included in or excluded from the sitemap by the existing quality gates; and
-- actual sitemap URL count.
+Proposed test-only acceptance: default ratio and verdict matrix; `#777777` vs white (4.48:1) and `#767676` vs white (4.54:1) across normal/large AA/AAA rows; invalid-input recovery; swap symmetry; clipboard summary; 320px no-overflow. Keep the existing Main Chromium lane and Main/API Studio ownership guard. No page UI, copy, metadata, route, keyword-map or production setting change is proposed.
 
-The check must prove that the sitemap exactly matches all static routes, tool routes and content-qualified guide routes, while excluding app shells and guides that did not meet the current inclusion rules. The generated report remains in `.build/`, outside `dist/`; its numbers are build-output counts, never Google-indexed page counts. Existing route, canonical, sitemap, structured-data and orphan gates remain strict.
+### Verify ownership guard
 
-Next after this control: continue safe, shared technical quality and accessibility work; prepare canonical tool/guide quality batches without modifying S1′-protected copy until authoritative clearance is present. Preserve the English-first single-URL indexation model; locale expansion and any production action remain separately gated.
+The Main Chromium E2E step retains its stable `E2E — JSON Workspace privacy` name prefix because `scripts/workflow-validation-ownership.check.mjs` asserts that ownership contract. The ownership test now explicitly includes the Math Evaluator, Base64 String Converter and URL Encoder specs, and verifies they run once in Main and never in the independent API Studio lane.
 
-## Execution update — 2026-12-09 (integrated technical controls and B3 count hygiene)
+## Previous Main checkpoint — 2026-12-09 (after PR #460, before PR #461)
 
-Main is now `a9e82580194b0aefcaddf3b68b1849a4940dec0c`.
+Main at that earlier checkpoint: `f65943cbb3a208af85556784ded53d6f9ad5242e`. PR #459 added the Math Evaluator post-freeze product/page brief; exact-head and post-merge CI/Verify workflows and aggregate build all passed, with application validation skipped by the documentation-only classifiers. No product, guide, keyword-map or cluster source changed.
 
-### Integrated work
+The next existing-page quality work is prepared in three already-open PRs. Their recorded checks are successful on their respective exact historical heads, but none is currently mergeable against Main:
 
-- PR #453, merge commit `bbfc01a6da0ed262b7b7e9888f765fbb43ab9b0f`: reciprocal initial-HTML tool↔guide discovery browser checks for four existing task pages (Numeronym Generator, Percentage Calculator, ETA Calculator and Text Statistics), plus exact Main-only API Studio lane classification for the discovery E2E file.
-- PR #454, merge commit `a9e82580194b0aefcaddf3b68b1849a4940dec0c`: `noscript` raw-text handling in the shared generated-HTML scanner and regressions for active script extraction, href links, robots noindex and structured-data parsing; exact validation-only helper marked non-deployable.
+| PR | Scope | Exact PR head | CI | Verify | Branch relation to current Main | Release disposition |
+|---|---|---|---|---|---|---|
+| [#448](https://github.com/yqh-core/dev-tools/pull/448) | Math Evaluator accessible field label and real browser task acceptance | `c387eee2b7ce293052b0cbad8bda5a1900ccbc70` | #48229053598 SUCCESS | #48229053610 SUCCESS | 2 ahead / 9 behind; diverged | Draft; browser tests integrated in #461; native input label remains release-held |
+| [#451](https://github.com/yqh-core/dev-tools/pull/451) | Explicit Sitemap-membership vs. search-engine-indexation state | `2551ebd7bec462c8124cbc0309096057c59d9468` | #48236475139 SUCCESS | #48236475099 SUCCESS | 2 ahead / 8 behind; diverged | Draft / release-held; changes the production SEO build input |
+| [#452](https://github.com/yqh-core/dev-tools/pull/452) | 320px/390px, keyboard, input labels and table-overflow acceptance for existing tools | `232c76bb6a629384de230cf6aa9299c0b8dd1fbe` | #48240347329 SUCCESS | #48240347380 SUCCESS | 12 ahead / 8 behind; diverged | Draft / release-held; remaining rendered UI changes stay release-held; Percentage E2E is extracted |
 
-### Exact-head and post-merge validation
+The run results above prove only the exact PR heads named in the table. Rebase or any code update invalidates that exact-head evidence and requires a fresh CI + Verify cycle. Do not merge a stale/diverged branch, treat an old green run as current validation, or infer production publication from a passing preview/build.
 
-| Change | Exact-head CI | Exact-head Verify | Post-merge CI | Post-merge Verify |
-|---|---|---|---|---|
-| PR #453 | #48240849962 SUCCESS | #48240850014 SUCCESS | #48242874486 workflow SUCCESS (CI lane skipped by classifier) | #48242874339 workflow SUCCESS; aggregate build SUCCESS |
-| PR #454 | #48243246628 SUCCESS | #48243246459 SUCCESS (Main build, Chromium E2E and artifacts passed) | #48244688862 workflow SUCCESS (CI lane skipped by classifier) | #48244689400 workflow SUCCESS; aggregate build SUCCESS |
+The existing content freeze is unchanged: S1′ protected titles, H1s, descriptions, body copy, FAQs, examples and links remain locked absent an authoritative clearance record. No new URLs, paid tools, analytics/consent changes, AdSense action, DNS/Cloudflare change or Production publication is included in this checkpoint.
 
-Post-merge Main validation lanes were skipped because these batches contain browser tests, validation helpers and Markdown documentation only. This is GitHub integration/build evidence; it is not a production deployment or live production crawl.
+## Integrated browser acceptance — Math Evaluator and Percentage Calculator (PR #461)
 
-### B3 — source-count hygiene audit complete
+Integrated to Main at `2f379118d3a89b615c1fbb44a6cd0309079d4870` after the Math Evaluator post-freeze brief and Main/release-hold documentation checkpoint.
 
-Reviewed:
-- `src/seo/route-inventory.ts`: route total is derived by iterating all registered route groups.
-- `scripts/build-seo.mjs`: static, tool and guide counts are derived from `STATIC_ROUTES`, `TOOL_SEO_PAGES`, `GUIDE_ARTICLE_PAGES` and generated result arrays.
-- `scripts/seo-build-inventory.mjs`: the private build report derives route/Sitemap partitions from supplied route groups and actual Sitemap paths.
-- `scripts/seo-build-inventory.test.mjs`: small fixed counts are synthetic fixtures proving the formulas and exclusions, not production totals.
-- `src/seo/guide-articles.test.ts`: fixed 3/4/5 counts assert specific article-only section structure, not the total number of routes/pages.
-- `src/seo/route-inventory.test.ts`: five invalid path fixtures test rejection cases; they do not encode a current route count.
+This batch separates safe browser regression work from stale PR branches without importing rendered UI changes:
 
-No stale fixed production totals such as 121 tools, 249 generated pages or 206 Sitemap URLs were found in these source/build controls. Keep the 116-guide novelty measurement dated 2026-10-17 and the earlier 9 / 1012 comment-count observation as historical baselines, not current inventory. No source count constant needed removal; B3 is complete as a verified no-change audit.
+- **Math Evaluator:** use the existing input placeholder; test `sqrt` / `abs`, `sin` / `pi`, invalid-expression feedback and recovery, fractional output, empty reset, and 320px horizontal overflow.
+- **Percentage Calculator:** test keyboard-only navigation across all seven calculation modes, 320px no-overflow behavior, and expanded batch/sequential workflow panels. The page component and selectors already exist in Main; only the E2E spec changes.
+- **Verify:** add the Math Evaluator test to the existing Main Chromium selection. Percentage Calculator is already selected; no new workflow lane is added.
 
-PR #452 remains release-held because it changes rendered existing-page markup and its branch is based on superseded Main. It requires a separate release decision and a fresh exact-head cycle before any merge decision.
+The old #458 head's CI #48246448560 and Verify #48246448553 also succeeded, but its base was superseded by #459/#460. PR #461 replayed the test coverage on current Main and added Percentage Calculator keyboard/mobile coverage before its own exact-head checks.
+
+No Vue component, app behavior, visible copy, guide text, title/H1/meta description, keyword map, route, canonical, robots, Sitemap, locale, analytics/consent, Cloudflare production setting, DNS, AdSense, paid service or Production deployment is changed. The visible Math Evaluator input label and other UI/accessibility changes from PRs #448/#452 remain release-held.
+
+## Latest integrated technical SEO controls — 2026-12-09
+
+Integrated source/test base: `a9e82580194b0aefcaddf3b68b1849a4940dec0c`; docs sync merge: `4a0477f0fefd6c9892b94950881c5fd1f3ce2be6`; follow-on docs baseline: `45cb8a71c3fe82e5eb227da2599c8d29441efcec`; current Main at this review: `2f379118d3a89b615c1fbb44a6cd0309079d4870`.
+
+Two source-integrity batches have been integrated after exact-head validation:
+
+- [PR #453](https://github.com/yqh-core/dev-tools/pull/453), merge commit `bbfc01a6da0ed262b7b7e9888f765fbb43ab9b0f`: adds no-script static-HTML reciprocal tool↔guide discovery checks for Numeronym Generator, Percentage Calculator, ETA Calculator and Text Statistics; the exact Main-only E2E path is exempted from the independent API Studio validation lane while unknown `src/pages/**` files remain fail-closed.
+- [PR #454](https://github.com/yqh-core/dev-tools/pull/454), merge commit `a9e82580194b0aefcaddf3b68b1849a4940dec0c`: treats `noscript` content as raw text for the scripting-enabled `text/html` parser used by generated-HTML validators; adds regression tests for scripts, links, robots metadata and JSON-LD, and records the exact validation-only helper as non-deployable.
+- [PR #459](https://github.com/yqh-core/dev-tools/pull/459), merge commit `93392f325ab0e3b293a6a61a193f88e3b111e50e`: adds a source-backed Math Evaluator post-freeze brief documenting P2/high-competition candidate-only mapping, live-expression behavior, a confirmed guide/UI wording mismatch and the release-held status of PR #448.
+- [PR #455](https://github.com/yqh-core/dev-tools/pull/455), merge commit `4a0477f0fefd6c9892b94950881c5fd1f3ce2be6`: syncs #453/#454 Mainline evidence and closes B3 as a source-count audit with no production route-count constants to remove.
+- [PR #456](https://github.com/yqh-core/dev-tools/pull/456), merge commit `778fc722db4968611a3d565f4d9b4cc14c65ce94`: prepares source-backed post-freeze briefs for Percentage Calculator, ETA Calculator and Text Statistics; no protected page copy or runtime source was changed.
+
+Exact-head checks:
+- PR #453: CI #48240849962 SUCCESS; Verify #48240850014 SUCCESS.
+- PR #454: CI #48243246628 SUCCESS; Verify #48243246459 SUCCESS, including Main build, targeted Chromium E2E and responsive/diagnostic artifact checks.
+- PR #459: CI #48247037307 workflow SUCCESS; Verify #48247037277 workflow SUCCESS with aggregate build SUCCESS.
+- PR #455: CI #48244989027 workflow SUCCESS (CI lane skipped); Verify #48244988845 workflow SUCCESS with aggregate build SUCCESS.
+- PR #456: CI #48245993657 workflow SUCCESS (CI lane skipped); Verify #48245993633 workflow SUCCESS with aggregate build SUCCESS.
+- PR #461: exact-head CI #48247744288 SUCCESS; Verify #48247744295 SUCCESS including full selected Chromium E2E and artifact checks; post-merge Main CI #48249332227 and Verify #48249332157 SUCCESS.
+
+Post-merge Main validation:
+- PR #453: CI #48242874486 workflow SUCCESS; Verify #48242874339 workflow SUCCESS with aggregate build SUCCESS.
+- PR #454: CI #48244688862 workflow SUCCESS; Verify #48244689400 workflow SUCCESS with aggregate build SUCCESS.
+- PR #459: CI #48247123758 workflow SUCCESS; Verify #48247123695 workflow SUCCESS with aggregate build SUCCESS.
+- PR #455: CI #48245061729 workflow SUCCESS; Verify #48245061406 workflow SUCCESS with aggregate build SUCCESS.
+- PR #456: CI #48246093369 workflow SUCCESS; Verify #48246093693 workflow SUCCESS with aggregate build SUCCESS.
+- The post-merge CI / Verify path classifiers correctly skipped application validation lanes for these documentation, tests and validation-helper-only commits. This is repository integration evidence, not a production deployment or live crawl.
+
+B3 source-count hygiene audit is complete: route totals are derived from the route registries and generated Sitemap inventory, not fixed production constants. Small integer counts in unit tests are synthetic fixture expectations; the 116-guide novelty sample and comment-count measurements are historical evidence, not current page counts. See Issue #64 for the source-by-source audit.
+
+PR #452 remains open and release-held because it changes rendered page markup and its branch is based on superseded Main. Do not merge it without its separate release decision and a fresh exact-head cycle.
 
 No Production deployment/publication, DNS/Cloudflare environment change, analytics/consent change, AdSense action, paid service or spend occurred. S1′ editorial copy remains frozen.
 
-## Owner direction — build-first SEO (effective 2026-12-08)
-
-This section supersedes the earlier measurement-first ordering below. The owner clarified that DigDevBox is still being built and the current task is comprehensive SEO construction, not repeated analysis of a very small traffic sample.
-
-- Do not request Bing Search Performance or Bing AI Performance exports, GSC exports, or other owner-prepared reports as a prerequisite to work.
-- Do not make a low-volume query sample, an AI visibility report, an analytics event funnel or a fresh full-site audit a gate for implementation.
-- Work from existing source architecture, actual product capability, archived six-video research, the SEO Growth Engineering Skill, existing SERP work and build/crawl checks.
-- Prioritize technical SEO and source integrity, then page usefulness and intent alignment, internal discovery, information architecture, structured data, mobile usability, performance and accessibility.
-- Respect the S1′ freeze: do not change protected page copy until authoritative clearance. Continue only safe shared-architecture and non-frozen tasks; prepare a cohesive page-quality batch for after clearance.
-- Use existing free resources. No paid SEO tool, paid tracker, paid link, ad, promotion or other spend without separate explicit cost approval.
-- Traffic and search reports are supporting diagnostics only. Reuse the current baseline and refresh it only when a concrete release/regression question makes it useful.
-
-### Current build baseline
-
-The exact-head Verify evidence recorded in Issue #64 comment #7516067324 reports 249 generated HTML pages (7 static + 121 tools + 121 guides) and 206 sitemap URLs. The sitemap includes 78 guides that pass the current shape and measured-novelty rules. This is build evidence, not a Google indexation count.
-
-### Build-first execution order
-
-1. Preserve and strengthen shared technical SEO controls without changing frozen page content.
-2. Reconcile source/build inventory and remove stale count documentation.
-3. Prepare and, after freeze clearance, execute a systematic quality pass across existing tool pages: real task promise, supported inputs/outputs, first-screen usability, precise metadata, worked examples, limitations, privacy/data flow and relevant tool/guide links.
-4. Improve existing guide pages for independent explanatory value, examples, troubleshooting, content freshness and contextual links. Do not add pages or link volume by quota.
-5. Refine homepage and directory discovery, category/task navigation and paths from discovery to successful tool completion when those surfaces are authorized for editing.
-6. Maintain structured data, canonical/robots/sitemap parity, mobile performance, accessibility and post-build verification.
-7. Review search data periodically after meaningful site changes; do not let low current traffic displace the build backlog.
-
-## Execution update — 2026-12-08 (first-party data linked and read)
-
-This update supersedes the earlier assumption that current GSC/GA4 data are unavailable. Full evidence and caveats are in `../live-evidence/2026-12-08-gsc-ga4-serp-baseline.md`.
-
-| Track | Current state | Next gate |
-|---|---|---|
-| A1 GSC 28/90-day data | **DONE — initial snapshot read** for `sc-domain:digdevbox.com`; small query sample, 73 page rows over 90 days | Report www-main pages separately from subdomains |
-| A2 Bing Webmaster | **DEFERRED — not a prerequisite**; November data remains historical | Do not request owner exports for current SEO work; use only as optional future diagnostics |
-| A3 Search Console AI reporting | **OPTIONAL / DEFERRED**; report availability does not gate implementation | Revisit only when it informs a concrete decision; absence is not zero exposure |
-| A4 indexing / URL examples | **PARTIAL** — 19 URLs inspected; seven primary www targets confirmed indexed, Text Statistics canonical record is stale (last crawl 2026-09-28), JSON Workspace is unknown to Google | Recheck only verified canonical targets and finish URL-level exports through #58/#59 |
-| A5 analytics / event delivery | **DEFERRED** for the current SEO build phase; GA4 remains consent-limited and page_view-only | Do not add events or alter consent as a prerequisite; design instrumentation later if separately authorized |
-| B1 route inventory | **DONE** — exact-head build reports 7 static + 121 tools + 121 guides = 249 generated HTML pages | Re-derive from registries on material route/inclusion changes |
-| B2 homepage / sitemap comparison | **DONE** — 206 sitemap URLs = 7 static + 121 tools + 78 qualifying guides; 43 generated guides are not submitted in sitemap | Keep homepage/tool count tied to the source registry; never call 249 generated pages or 206 sitemap URLs “indexed pages” |
-| C existing landing pages | **RERANKED** — Percentage Calculator remains the leading GSC impression candidate (224 impressions, 0 clicks over 90 days across URL variants); its current title/description already match the actual seven-mode capability | Hold copy until canonical-normalized post-recrawl data and current snippet evidence are available |
+## Build-first route/Sitemap inventory baseline — 2026-12-09
 
-Important corrections:
-- The Search Opportunity join matched 0 of 44 GSC pages to 3 GA4 organic landing-page rows. Its scores are not usable yet because the source host coverage, URL normalization and timezones differ.
-- The current GA4 property includes nine web streams. Main-site reports must filter `hostName = www.digdevbox.com`; GSC main-site reports must filter the domain property to www URLs. Exclude Pages Preview hosts.
-- The main-site consent script explicitly sends page views only after acceptance. Do not enable GA4 Enhanced Measurement, site search, or new key events without a separately reviewed event/consent design.
-- The Percentage Calculator title `Percentage Calculator — 7 Modes` and current description already describe implemented calculation modes. Do not rewrite it solely because aggregate CTR is zero; visible query data are sparse and its canonical target is indexed.
+PR [#434](https://github.com/yqh-core/dev-tools/pull/434) merged to `main` at `a9d062b92bf265cbb23c1991585c8e089bd15b15`. The source-derived private route/Sitemap inventory guard is now part of the production build. Verified output: 249 prerendered pages (7 static + 121 tools + 121 guides), 1 separately generated `noindex,follow` app shell, and 206 Sitemap URLs (7 static + 121 tools + 78 qualifying guides; 43 generated guides remain outside the Sitemap). All 206 Sitemap URLs mapped to generated, self-canonical, indexable HTML; the internal-link graph reported zero orphaned Sitemap routes. These are generated-output and discovery checks, not Google indexation counts. Exact-head CI and Verify passed; Verify's targeted browser suite passed 216 tests. Post-merge Main CI and Verify both completed successfully using the repository's tree-identical validation reuse. No deployment, editorial freeze change, analytics/consent change, AdSense review or paid service was performed. Full evidence and limitations are recorded in [the 2026-12-09 acceptance record](methodology/acceptance-2026-12-09-route-inventory.md) and Issue #64.
 
 
+## Representative tool↔guide discovery coverage — integrated 2026-12-09
 
-## Execution update — 2026-12-08 (host-normalized page data and task/SERP fit)
+The Main static-HTML browser regression now covers homepage discovery, the JSON Workspace tool/workflow/guide path, and reciprocal tool↔guide anchors for four existing canonical pages: Numeronym Generator, Percentage Calculator, ETA Calculator and Text Statistics. PR #453 integrated the cases into the existing Verify Chromium lane. Assertions inspect actual anchors in the server-returned initial HTML, not links added after hydration. The workflow classifier treats only the exact `src/pages/static-html-discovery.e2e.spec.ts` path as Main-only for the independent API Studio lane; unknown `src/pages/**` paths remain fail-closed. No page output, copy, route, metadata or production setting changed.
 
-The latest main-host-normalized report is in `../live-evidence/2026-12-08-gsc-ga4-serp-baseline.md`.
+## Generated HTML parser edge-case hardening — integrated 2026-12-09
 
-| Track | Refined state | Decision |
-|---|---|---|
-| A1 GSC | **DONE — host/path normalized**; current 28d 3 clicks / 30 impressions across 21 main-site URL families; prior 28d 1 / 15 across 11; 90d 5 / 357 across 41 | Keep both apex + www rows, exclude subdomains, normalize to www canonical path; small samples only |
-| A2 Bing | **BLOCKED / not refreshed** | Retain dated November evidence; no unsupported current Bing claims |
-| A3 AI Search reporting | **TO_VERIFY** | Check actual property/report availability; no zero-exposure inference |
-| A4 indexing | **PARTIAL, clarified**; JSON Workspace = discovered-not-indexed; Text Statistics alternate canonical to non-www with last Google crawl 2026-09-28, before 2026-11-19 source-host change | Monitor post-migration Google recrawl; no page rebuild or bulk indexing |
-| A5 measurement | **PARTIAL**; GA4 4 organic sessions / 2 users / 0 key events for 2026-11-08..12-05; 181 page views in 10 main-host all-channel rows; consent code page_view only | Main-host/path normalization; define event contract separately without weakening consent |
-| B1/B2 technical counts | **PARTIAL**; 121 tools and seven static routes are source-confirmed; homepage and directory both render 121; one noindex app route excluded. Exact current guide count and deployed sitemap total are not freshly verified | Read exact generated artifact from a full current build before correcting count comments |
-| C existing pages | **RERANKED** by current GSC + task SERP fit | Numeronym first candidate for bounded content review; Percentage Calculator hold; ETA keep software/build task positioning; Regex defer broad SEO rewrite |
+PR #454 integrated the `noscript` raw-text correction into the shared HTML start-tag scanner used by generated-HTML validation. Under the documented scripting-enabled `text/html` parsing mode, markup-looking content inside `noscript` is not treated as active metadata, links or JSON-LD. Regression coverage spans script extraction, href extraction, noindex detection and the structured-data output gate. The parser links to the HTML Standard and explicitly documents that it does not emulate the disabled-scripting parse mode.
 
-### Page-specific decisions
-- **Numeronym Generator:** 12 main-site impressions/0 clicks over 90d across URL variants; visible `numeronym` query around positions 6–8.5. SERP has definition plus dedicated-generator intent; existing single page already supports both generation and lookups. Keep current canonical; no new definition page. Next authorized editorial review: make the definition and generator action immediately clear in first-screen copy.
-- **Percentage Calculator:** 224 impressions/0 clicks; current seven-mode title/description match product features. Hold snippet while query sample remains tiny.
-- **ETA Calculator:** broad ETA SERP is travel/maritime; product is software-build/CI/migration/batch completion-time estimation. Retain `ETA Calculator — Software Build & Task Completion`; do not chase travel queries.
-- **Regex Tester:** 12 impressions and page rank around 78 in 90d; crowded SERP. Keep explicit JavaScript flavor; no broad copy-only rewrite without a product/long-tail opportunity.
-- **JSON Workspace:** Google now reports Discovered — currently not indexed, rather than unknown. Homepage featured task, JSON cluster and generated sitemap source all include the route; current targeted crawl is 200 / one H1 / 1,126 words. Monitor a later Google fetch; do not recreate or bulk-submit.
+The parser is a validation-only helper, not a site asset or page generator; the production deployability classifier records that exact helper path as non-deployable. Unknown script/build paths remain deployable by default. PR #454 exact-head CI/Verify and post-merge Main aggregate build all passed. No generated HTML, routes, page copy, canonical, robots, Sitemap, locale, analytics/consent or production environment was changed.
 
-### Technical / analytics corrections
-- The GSC connector's strict www-only filter omitted main-host non-www rows. Correct main-site reporting is both `digdevbox.com` and `www.digdevbox.com`, excluding subdomains, then canonical path normalization.
-- The automated Search Opportunity join still matched zero rows. It is not a usable priority score; only homepage has an obvious path overlap in the manual view. Timezones also differ.
-- Text Statistics' Google-selected non-www canonical was last crawled 2026-09-28. Repository source aligned the canonical host to www on 2026-11-19 (commit `abbbecc6516c77c4b9c783c431fadb8756ed2be5`). Wait for a fresh post-change Google crawl before remediation.
-- Do not use the 210-URL November sitemap as a current count. The source derives tool/static entries and applies a guide novelty gate; exact fresh generated total is still unknown.
+## Post-freeze page-quality preparation — 2026-12-09
 
-## Track A — Optional supporting measurement (deferred during construction)
+Prepared source-backed briefs for the existing Percentage Calculator, ETA Calculator and Text Statistics routes:
+- [Three-page post-freeze review](briefs/2026-12-09-percentage-eta-text-statistics-post-freeze-review.md).
 
-| Order | Work | Evidence/input | Completion condition |
-|---|---|---|---|
-| A1 | Reuse the dated GSC/GA4 baseline already in this repository | Exact property scope, host normalization and reporting windows | Keep figures labelled BASELINE; no refresh required before implementation |
-| A2 | Bing Webmaster Web/AI reports | Owner-side CSV/XLSX only if later useful and volunteered | Optional diagnostics only; do not request exports or block construction |
-| A3 | Search Console AI reporting views | Property UI when naturally available | Optional context only; absence is not interpreted as zero exposure |
-| A4 | Targeted index/URL inspection | Only when a release or concrete crawl/index anomaly needs resolution | Resolve the exact URL and intended state; no bulk export exercise |
-| A5 | Analytics/event delivery | Existing consent-limited configuration | Deferred; no consent weakening or measurement infrastructure change without separate approval |
+The document records the verified calculation/analysis features, current keyword-map primary and candidate terms, locked titles, existing guide/task-cluster relationships, product limitations and post-clearance QA questions. It is explicitly PREPARED / NOT AUTHORIZED FOR PAGE-COPY EXECUTION. Candidate phrases are mapped terms, not measured demand. No new URL, keyword-map entry, task cluster, page-copy edit, title/metadata change, application code, Sitemap, canonical, robots, analytics/consent, production change or spend is included.
 
-Low traffic is expected at this stage and is not a reason to pause SEO construction. Reuse existing verified evidence; do not repeat full reports merely to restate small samples.
+The current Main distinctions are preserved: PR #452's proposed Text Statistics native input label and ETA 320px pause-input layout correction are still unmerged/release-held and are not described as shipped.
 
-## Track B — Technical SEO and source integrity
+## Math Evaluator post-freeze product/page review — 2026-12-09
 
-| Order | Work | Completion condition |
-|---|---|---|
-| B1 | Route inventory and sitemap counts | **DONE** — exact-head build evidence is 249 generated HTML pages / 206 sitemap URLs |
-| B2 | Route/canonical/sitemap/app-shell parity | Existing build gates validate uniqueness, slash normalization, noindex app-shell exclusion and sitemap inclusion rules; retain these as hard checks |
-| B3 | Remove stale hardcoded page-count comments in source/tests | **DONE — source audit found no stale production route-count constants to remove; retain explicitly historical measured samples and synthetic test fixtures.** |
-| B4 | Reuse and selectively improve crawl/build gates | No repeated full audit; add a regression test only for a concrete unguarded failure mode |
-| B5 | Reconcile Issue #58/#59 URL-level findings | Only evidenced URL changes; preserve intentional redirects/noindex/canonical states |
+Prepared [a source-backed Math Evaluator brief](briefs/2026-12-09-math-evaluator-post-freeze-review.md). Current keyword-map state is compute / P2 / high competition / candidate mapping only; do not treat `landed: false` as Google indexation status. The current product is a MathJS expression evaluator with live result/error/empty states, not symbolic algebra or graphing. The EN guide says “or after you click evaluate”, but the component has no Evaluate button and recalculates automatically; this is a confirmed guide/UI mismatch for a later, separately cleared content review.
 
-## Track C — Improve existing landing pages
+PR #448 proposes a native “Math expression” label and browser acceptance, but its branch is stale/diverged and the markup change is release-held. It is not Mainline. This brief recommends product/intent validation first; no copy rewrite, new route, title, keyword map or app change is authorized.
 
-Do not gate these tasks on low-volume traffic exports. While the S1′ freeze remains in force, do not edit protected page content. Prepare implementation briefs from actual tool capability, existing keyword/SERP research and the Skill; after authoritative freeze clearance, execute cohesive batches across the current canonical pages rather than waiting for a large traffic sample. Candidate set from existing evidence, not a ranking forecast:
-- Percentage Calculator: verify current snippet/query performance after the seven-mode production release.
-- Basic Auth Generator and Safe Links Decoder: refresh Bing queries and current snippets before any edit.
-- Numeronym Generator, ETA Calculator, Text Statistics and IP Locator: rerank from current query/page data.
-- Regex Tester, JSON Formatter/Workspace, JWT/Auth and API testing: match the real query family to the actual product workflow.
+## Start here
+1. Site profile and source-of-truth map: PROFILE.md
+2. Content, cost, privacy, release and merge boundaries: CONSTRAINTS.md
+3. Global DigDevBox SEO review — 2026-12-08: methodology/digdevbox-global-review-2026-12-08.md
+4. DigDevBox SEO operating model v1.1: methodology/digdevbox-seo-operating-model-v1.1.md
+5. Six-video integrated methodology v1.0: methodology/six-video-integrated-methodology-v1.0.md
+6. DigDevBox SEO methodology and commercialization v1.0: methodology/digdevbox-seo-methodology-commercialization-v1.0.md
+7. SEO Growth Engineering Skill: skill/SKILL.md
+8. Official Google Search updates checked 2026-12-08: references/google-search-updates-2026-12-08.md
 
-For every page, require product-fact lock, SERP evidence, one canonical target, tested examples, limitations/privacy, contextual internal links, event definition and release gate.
+## Archived research
+- Video 01 — SERP and SEO foundations: source-research/video-01-serp-foundations.md
+- Video 02 — Keyword research and search intent: source-research/video-02-keyword-research.md
+- Video 03 — SEO foundations and Google Search: source-research/video-03-seo-basics-and-google-search.md
+- Video 04 — On-Page and structured data: source-research/video-04-on-page-and-structured-data.md
+- Video 05 — Technical SEO: source-research/video-05-technical-seo.md
+- Video 06 — Content and AI-assisted production: source-research/video-06-content-and-ai-production.md
 
-## Track D — Editorial assets and authority
+The six source files are full-text archival transcriptions of the original DOCX reports. Page boundaries are preserved. Tables and figures are searchable extracted text where available; consult the original DOCX for visual layout. Original video/media files are intentionally not copied into this public repository.
 
-- Forge Notes: retain guides only where the guide answers an independent task, has examples/troubleshooting or original tests, and connects to a relevant tool.
-- DigImg: strengthen reproducible compression comparisons with explicit image corpus, settings, byte counts, SSIM method and scope.
-- Main tools: consider public documentation, API examples and workflow references only when a useful working asset exists.
-- Community: contribute genuinely useful answers; no mass posting or paid/automated links.
+## Existing project evidence already maintained here
+- Product-site SERP research: product-site-serp-research-2026-11-20.md
+- Bing SERP and query research: bing-serp-research-2026-11-20.md
+- GSC live snapshot: gsc-live-snapshot-2026-11-20.md
+- US/EU keyword clusters: us-keyword-clusters-2026-11.md
+- Percentage Calculator seven-mode release evidence: percentage-calculator-seven-modes-release-2026-11-24.md
+- Numeronym Generator post-freeze page-quality brief: briefs/2026-12-09-numeronym-generator-post-freeze-review.md (preparation only; not S1′ clearance).
+- Current GSC / GA4 / SERP baseline and measurement findings (2026-12-08): live-evidence/2026-12-08-gsc-ga4-serp-baseline.md
 
-## Track E — International readiness
+Related GitHub tracking:
+- Issue #57 — recover/reconcile old commercial-overhaul work without overwriting newer mainline SEO architecture.
+- Issue #58 — historical GSC exclusion reason summary and remaining URL-level evidence.
+- Issue #59 — URL-level coverage triage and live redirect/sitemap reconciliation.
+- Issue #64 — keyword coverage, high-exposure page priorities, measurement limitations and organic acquisition backlog.
 
-Geek Typing remains technical-health-only for the US/EU growth plan until English content, page metadata, locale routing, canonical/hreflang and the product UX are complete. Do not roll out additional languages based only on translated keyword lists.
+## Evidence policy
+- VERIFIED — current source/test/live observation with date and scope.
+- BASELINE — historical measurement with its exact window.
+- TO_VERIFY — not checked against current source or production.
+- RECOMMENDATION — inference or proposed action.
+- BLOCKED — missing evidence, access or authorization.
 
-## Stop conditions
+Never convert keyword-map priority, third-party volume/KD, average position, a successful CI build, a production HTTP response, or a GSC indexing category into a stronger claim than the evidence supports.
 
-- No real task or SERP support → NO_BUILD.
-- Product does not support the promise → improve product before SEO copy.
-- Existing URL already serves the intent → update/merge before creating another.
-- GSC totals without URL detail → do not perform bulk indexation changes.
-- Events are not consent-compliant or verifiable → do not use them as a growth KPI.
-- No fresh measurement → do not present historical rankings or clicks as current.
+## Change control
+- Keep site/runtime code and SEO knowledge documents separate.
+- The six-video reports are source material; the operating model is the current synthesis.
+- Update date-sensitive Google guidance only after checking current Google Search Central/Search Console documentation.
+- Record evidence window, source URL, affected routes, decisions and reviewer.
+- Do not create a competing backlog; update/reconcile existing Issues #57/#58/#59/#64 where appropriate.
+- No production deployment, DNS, analytics-consent change, AdSense review or sitewide page expansion is authorized by this archive.
 
-## Cadence
 
-Run build-first work from Track B and the existing source architecture. Keep Track A deferred and optional. Prepare Track C page-quality batches while S1′ is frozen, then execute after clearance. Work in coherent batches with focused tests and one required CI/Verify cycle; do not run repeated audits or trigger workflows for tiny edits. Track D and E remain selective, no-cost and product-readiness-gated.
+## Execution update — 2026-12-10 (Image workflow acceptance re-based)
 
+- Documentation-only QA PR #487 was squash-merged as `2dcc633623cd6874a6b25881a327aea4ffc5dd12` after exact-head CI and Verify succeeded. Its 320px Image Crop note distinguishes Production source inspection from Preview E2E; it does not claim Production interaction.
+- Former image-workflow PR #484 is superseded for integration: its branch was 24 commits ahead / 2 behind Main and diverged. Its historical CI/Verify apply only to that exact head.
+- Exact-head Verify `48355735091` completed with 362/363 Chromium tests passing. The sole failure was Color Picker touch sampling. The browser-confirmed canvas pixel was correct, but the result stayed empty after raw absolute-coordinate touch.
+- The current-Main replacement branch `seo/image-tools-acceptance-main-2026-12-10b` carries the existing tool acceptance, source-backed Crop and Resize mobile corrections, and a bounded touch-test targeting change: scroll the canvas into view, then use locator-relative `canvas.tap({ position: { x: 25, y: 5 } })` with touch enabled. This remains TO_VERIFY until exact-head CI/Verify and artifact checks pass.
+- The branch reuses the existing Main Chromium lane, ownership self-check and grouped screenshot artifact. No new workflow/job/runner/Playwright lane, URL or guide is added.
+- Protected page content, title/H1/meta, keyword map, canonical, robots, Sitemap, locale, analytics/consent, DNS, Cloudflare settings, Production publishing/deployment, AdSense actions, paid services and spend remain unchanged.
 
-## Execution update — 2026-12-09 (source-count hygiene and page-quality preparation)
-
-### Mainline baseline refreshed
-
-The current mainline includes the following verified technical SEO work:
-- PR #433: shared actual-element scanning for canonical links, robots metadata, JSON-LD scripts and tool markers; adversarial comment/raw-text/template fixtures.
-- PR #434: source-derived build inventory and exact Sitemap membership validation; acceptance evidence is in `methodology/acceptance-2026-12-09-route-inventory.md`.
-- PR #436: SEO Growth Engineering Skill v1.0.2, including the generated-HTML assertion-integrity rule.
-- PR #437: SEO README and durable route-inventory acceptance record.
-- PR #439: exact-one-real-robots-meta validation for the retained legacy archive, preserving `noindex,follow` fail-closed behavior.
-
-PR #441 merged to Main as `7a9a44e1279e4a61fe79c15666951b7094665afc`. It rejects percent-encoded dot segments, encoded separators, literal backslashes and malformed percent escapes in both route-inventory validators. Exact-head CI #48206639191 and Verify #48206639154 succeeded. Post-merge Main CI #48207899192 and Verify #48207899210 both completed successfully on Main SHA `7a9a44e1279e4a61fe79c15666951b7094665afc`. This closes the route-safety integration validation; it does not constitute a production deployment.
-
-### Numeronym Generator — prepared, not authorized for copy changes
-
-The post-freeze review brief is stored at `docs/seo/briefs/2026-12-09-numeronym-generator-post-freeze-review.md`. It records tested capability boundaries, the existing canonical URL, the relationship between explanatory and generator intent, the title lock, source references and a bounded first-screen review checklist. The decision is to improve the existing canonical page only after authoritative S1′ clearance; no new URL is proposed.
-
-Do not edit the page title, H1, description, body text, FAQs, examples, links or indexability from this brief while the S1′ freeze remains active. This document is preparation, not clearance.
-
-### Unchanged release boundaries
-
-No sitemap expansion, locale URL activation, production deployment, Cloudflare/DNS configuration, analytics/consent change, AdSense review, paid SEO service or spend occurred in this batch. Keep all such actions separately gated.
-
-## Execution update — 2026-12-09 (P0 core-tool browser acceptance)
-
-The route-aware P0 source inventory recorded in Issue #64 identified four existing canonical tool routes that did not yet have a feature-level Playwright browser spec: /json-prettify (implemented under src/tools/json-viewer/), /password-generator, /uuid-generator and /regex-memo.
-
-This batch adds one focused Playwright spec for each existing route and wires all four into the Main Chromium acceptance step in .github/workflows/verify.yml:
-- JSON Prettify: valid formatting, invalid-input feedback and recovery, sort-key and indentation options, copy action, responsive width.
-- Password Generator: 8/128 length boundaries, enabled character-class behavior, empty-character-set behavior, refresh/copy and mobile width. The existing service unit tests remain the deterministic source-level checks.
-- UUID Generator: v4 batch format/quantity, refresh/copy, NIL output, standard DNS namespace v3/v5 test vectors, invalid namespace feedback and mobile width. No stochastic uniqueness assertion is added.
-- Regex Memo: semantic section headings, reference tables, MDN/RegExplained links and 390px/320px layout. It remains a static reference page; no calculator interaction is implied.
-
-The Verify workflow also uploads the responsive screenshots generated by this P0 suite for review. These tests check the real rendered tool behavior and browser layout; their presence does not establish indexing, rankings, traffic or conversion.
-
-S1′ remains frozen: this batch changes no title, H1, description, guide copy, route, canonical, internal-link destination, Sitemap membership or indexability directive. No production deployment, Cloudflare/DNS change, consent/analytics change, AdSense action, paid SEO service or spend is included. Required merge gates are exact-PR-head CI and Verify, followed by post-merge Main validation.
-
-
-## Execution update — 2026-12-09 (production deployability false-positive correction)
-
-### PR #444 integrated
-
-PR #444 merged to Main as `d2660b665c7ec37c8cb0cefd1ff3604e27a7c42b`.
-- Exact-head CI and Verify succeeded.
-- Verify's Main browser suite completed **229/229 Chromium tests passed**; the P0 responsive screenshot artifact and production build artifact were uploaded.
-- Four first-party browser specs now cover JSON Prettify, Password Generator, UUID Generator and Regex Memo.
-- S1′ remains frozen; this batch added tests and workflow wiring only, not page-copy, route, canonical, Sitemap or indexability changes.
-
-### Release-classifier false positive found in the subsequent Main hooks
-
-The automatic post-deploy smoke / production crawl triggered by the merge classified the following non-runtime changes as deployable:
-- `docs/seo/methodology/next-execution-backlog-2026-12-08.md`
-- four new `src/tools/*/*.e2e.spec.ts` files
-- `scripts/workflow-action-runtime.node-check.mjs`
-
-The exact Verify commit `d2660b6` therefore entered a Cloudflare deployment wait even though no website page or build input changed. Earlier `212a383` production checks also exposed the missing `docs/seo/**` exclusion. This is a deployment-boundary classifier defect, not evidence that the live site content is broken. The current automatically-triggered wait jobs are tied to the already-classified old commit and cannot be corrected retroactively by a later classifier change.
-
-### Corrective batch opened from current Main
-
-The follow-up adds:
-- explicit `docs/seo/**` non-deployable scope, without excluding all `docs/**`;
-- a narrow source-tree suffix rule for `.test.*`, `.spec.*`, `.e2e.*` and repository `.node-check.*` files under `src/` and `scripts/`;
-- positive controls proving real Vue pages, route registries, SEO build scripts, locales, headers and unknown future source paths remain deployable.
-
-The classifier remains fail-closed for unknown non-test paths. This is repository release-classification logic only; it does not configure Cloudflare Pages Build Watch Paths, invoke a deployment or alter production settings.
-
-Pending: exact-head CI and Verify on the corrective PR, then merge only after both succeed and the PR remains mergeable. Post-merge checks must confirm docs/test-only paths skip deployment waiting while real page/build paths still require it.
-
-
-## Execution update — 2026-12-09 (non-runtime deploy-classifier correction integrated)
-
-### PR #446 merged and exact-head validation completed
-
-PR #446, **fix(ci): skip SEO docs and source-only tests in production deploy gates**, was squash-merged to Main as `48077c2fc9137643803811423b018ad0269cef77`.
-
-- Exact PR head: `e15d190cb3e148386113df76b2b5d2962d29b283`.
-- PR-head CI #48215241012: SUCCESS.
-- PR-head Verify #48215241036: SUCCESS.
-- Main push CI #48224025202: SUCCESS.
-- Main push Verify #48224025152: SUCCESS.
-- Main Verify's documentation/test-only classification completed successfully; full Main production-build validation and API Studio validation were correctly skipped for this non-runtime file set.
-
-### What changed
-
-- `docs/seo/**` is explicitly non-deployable without excluding unrelated `docs/**`.
-- Source-tree test-only suffixes (`.test.*`, `.spec.*`, `.e2e.*`, `.node-check.*`) are excluded from production deployment classification.
-- Real Vue tool pages, SEO route registries, SEO build scripts, locale files, public headers and unknown source paths remain deployable; unknown future paths still fail closed into deployment validation.
-- The merge touched only this backlog document, `scripts/lib/site-file-classifier.mjs` and its test. It did not change rendered page HTML, public routes, title/H1/description, canonical, robots, Sitemap, locale delivery, Cloudflare configuration or production settings.
-- No production deployment/publishing was initiated by this batch.
-
-### Remaining boundary and next action
-
-- PR #443's legacy HTML metadata transform remains OPEN. Its prior exact-head CI/Verify passed, but it is based on the earlier Main SHA `212a383`; it must be rebased onto current Main and revalidated before any integration decision. It changes the legacy build output and remains separately gated by production-release authorization.
-- The S1′ editorial freeze remains in force. Numeronym and other page-quality briefs are preparation only, not clearance to edit protected copy.
-- Continue with safe shared technical quality, test coverage and documentation. Keep source/build changes that alter production output in a release-held PR until the separate production action is authorized.
-
-
-
-## Execution update — 2026-12-09 (production crawl scope aligned to DigDevBox)
-
-### Confirmed issue and correction
-
-The scheduled/manual SEO crawl previously defaulted to all nine portfolio properties, while the current owner instruction and this Issue #64 workstream cover only `yqh-core/dev-tools` / `www.digdevbox.com`.
-
-This batch changes the operating default:
-- Scheduled crawls select **Main DigDevBox only**.
-- Manual dispatch defaults to **Main DigDevBox only**.
-- A manual `site_scope=all` choice explicitly opts into the existing nine-site, read-only portfolio crawl.
-- Unsupported scope values fail closed rather than widening or silently returning no sites.
-- Changes to the crawl workflow orchestration trigger a Main-only read-only verification; changes to the shared crawler quality-gate implementation retain the full nine-site verification because the same gate applies to every selected property.
-- Main application deployable changes still wait for the exact Main Cloudflare deployment and then crawl Main only.
-
-This is an automation-scope correction in `yqh-core/dev-tools` only. It does not modify sibling-site content, code, DNS, Cloudflare configuration, deployment behavior, analytics consent, S1′ page copy, URLs or Sitemap entries. No scheduled/manual crawl is being launched by this PR.
-
-
-## Execution update — 2026-12-09 (static HTML internal-link discovery regression)
-
-### Scope
-
-A new browser-request regression checks the HTML response before client JavaScript executes:
-- Homepage `/`: server-rendered anchors to `/tools/` and `/json-workspace/`.
-- JSON Workspace `/json-workspace/`: JSON workflow link to `/json-prettify/` and related-tool link to `/json-diff/`.
-- JSON Workspace guide `/guides/json-workspace/`: breadcrumb link back to `/json-workspace/`.
-
-The test fetches the built route using Playwright's API request fixture and parses the response with jsdom without enabling scripts or loading external resources. It inspects actual `a[href]` elements, not hydrated browser DOM, template source, or string matches that could be satisfied by scripts/comments.
-
-### Technical and editorial boundary
-
-This batch changes only the Chromium Verify test list, the new E2E spec, and this backlog entry. It does not change page templates, page copy, title/H1/meta description, route registry, canonical, robots, Sitemap, locale, analytics/consent, or production deployment settings. S1′ editorial copy remains frozen. A successful test proves only the specified initial-HTML links are present; it does not claim Google indexing, rankings, or traffic.
-
-
-## Production validation — 2026-12-09 (Main-only crawl after PR #449)
-
-Workflow: [SEO production crawl audit #48228686489](https://github.com/yqh-core/dev-tools/actions/runs/48228686489), exact Main Verify commit `42f50f87698a7b4694f05a56aad3a5aea7650533`; report artifact: [seo-crawl-main](https://github.com/yqh-core/dev-tools/actions/runs/48228686489/artifacts/16249452635).
-
-- Detection selected `site_scope=main` (one site); the deployment-wait job received `WAIT_FOR_DEPLOY=false`. This was a read-only inspection of the already-running production site, not a deployment or release.
-- SiteOne visited 260 URLs: 260 HTTP 200, zero 404, zero redirect hops, zero crawler transport errors, zero accepted false positives. 26 cross-host URLs were intentionally skipped by the Main-only host scope; these are not counted as broken links.
-- The Main production crawl and its quality-gate job both passed. The gate confirmed title, meta description and canonical on indexable pages, with no missing titles/descriptions/canonicals and no duplicate-title threshold breach. SiteOne's report scored SEO 10.0/10, Performance 10.0/10, Accessibility 9.2/10, Security 8.5/10, Best Practices 8.5/10 and overall 9.2/10. These are crawler diagnostics, not Google indexing, ranking or traffic metrics.
-- The crawler also lists 40 titles outside its recommended 10–60 character band and 35 descriptions outside 50–160 characters; it finds one duplicated description string across two pages. Those are review candidates only. S1′ title/H1/meta/editorial copy remains frozen; do not rewrite copy from crawler heuristics without a separate content-release decision.
-
-### Findings to investigate without automatic production changes
-
-1. SiteOne reports two broad header warnings across 251 HTML pages: `Access-Control-Allow-Origin: *` and a CSP containing `'unsafe-inline'` (502 warning hits total). The report does not establish an exploitable vulnerability. Review the actual public-resource/CORS needs and CSP inline-script dependencies before proposing any header change; this requires a separate deployment review.
-2. SiteOne marks Brotli unavailable on 251 pages, but the independent edge probe in the same workflow recorded `HTTP 200`, `Accept-Encoding: br`, `Content-Encoding: br` for the homepage. Treat the crawler result as a measurement discrepancy until representative HTML routes and hashed JS/CSS assets are checked; do not alter Cloudflare compression settings based on this warning alone.
-3. Accessibility findings include one unlabeled form input on `/legacy/` (the route is served with `X-Robots-Tag: noindex, follow`), two non-clickable phone-number occurrences on the phone-parser guide, and a missing-main-landmark warning. Triage the real user-facing impact and distinguish legacy/noindex surfaces from indexable product pages before editing.
-4. WebP/AVIF warnings indicate that this crawl found no such image resources. They are not a reason to invent decorative images for a utility-first product; revisit only when meaningful image assets are introduced.
-
-The crawl is a technical baseline and bounded issue-finder. Its successful gate does not convert the diagnostic warnings into a publishing authorization, and it does not justify repeating analytics/traffic audits while site usage is still low.
-
-## Execution update — 2026-12-09 (representative canonical tool↔guide static links)
-
-The existing Chromium static-HTML discovery spec already proves:
-- Homepage → Tools directory / JSON Workspace.
-- JSON Workspace → JSON Prettify workflow / JSON Diff related-tool route.
-- JSON Workspace guide → its canonical tool route.
-
-This batch extends the same initial-response, no-script jsdom check to four representative existing canonical task pages:
-- Numeronym Generator ↔ its generated guide.
-- Percentage Calculator ↔ its generated guide.
-- ETA Calculator ↔ its generated guide.
-- Text Statistics ↔ its generated guide.
-
-For each pair, the test checks the real rendered `.dd-tool-guide-article a[href]` entry from the tool page and the real `article > nav a[href]` breadcrumb from the guide. These four guide records are source-backed in `src/tools/guides.en.ts`; each has at least two steps and an example or notes, satisfying the existing generated-guide shape rule. No page is added.
-
-The new cases are added to `src/pages/static-html-discovery.e2e.spec.ts`, which is already selected by the existing Main Chromium Verify lane. No workflow lane or runtime template change is needed. This is browser regression coverage for those eight URLs only; it does not claim crawler discovery beyond the tested anchors, Google indexing, ranking or traffic. S1′ copy, page metadata, route registry, canonical, robots, Sitemap, locale, analytics/consent, production configuration and deployment remain unchanged.
-
-### Verify scope efficiency
-
-The classifier also recognizes `src/pages/static-html-discovery.e2e.spec.ts` as one exact Main-only browser test. It skips the independent API Studio validation lane for this file while preserving fail-closed behavior for all other unknown `src/pages/**` paths. The exact-path regression is included in `scripts/classify-docs-only.check.mjs`; this avoids spending a second product's full build/E2E lane on a Main-only static-link test without broadening the allowlist.
-
-## Execution update — 2026-12-09 (noscript raw-text handling in generated-HTML validators)
-
-### Verified source gap
-
-The shared `scripts/html-href-attributes.mjs` scanner already ignores comments, script/style and other raw-text elements, and nested inert template content. It did not include `noscript` in its raw-text element set. In normal `text/html` parsing with scripting enabled, the HTML Standard treats `noscript` contents as text; markup-looking strings within it must not be counted as active metadata, canonical links, navigation anchors or JSON-LD scripts. The parser's prior behavior could therefore produce false positives for a malformed or adversarial generated HTML fixture.
-
-Reference: [WHATWG HTML Standard — parsing in the body with scripting enabled](https://html.spec.whatwg.org/multipage/parsing.html#parsing-main-inbody).
-
-### Change and regression coverage
-
-- Add `noscript` to the scanner's raw-text element set and document the parser's scripting-enabled `text/html` assumption beside the implementation.
-- Extend helper tests so a script, meta noindex directive, link and anchor inside `noscript` do not become active elements; ordinary active elements outside it remain discoverable.
-- Extend `inspectStructuredDataOutput` integration coverage with fake canonical, robots, tool marker and invalid JSON-LD inside `noscript`; the valid generated tool document must still pass.
-- Add the exact scanner helper path to the production deployability classifier's non-deployable allowlist. It is imported by SEO build/crawl validation and does not generate site assets. Unknown non-test scripts/build paths remain deployable by default; add an exact regression for this helper.
-
-### Boundaries
-
-This is parser/validator/test and engineering-documentation work only. It does not modify generated page markup, title/H1/description, page copy, URL registry, canonical, robots, Sitemap, locale, analytics/consent, Cloudflare/DNS/production settings or any paid service. S1′ editorial freeze remains unchanged. The existing CI and Verify workflows remain the required exact-head gates; no new workflow lane is added.
-
-## Execution update — 2026-12-09 (Percentage / ETA / Text Statistics post-freeze briefs)
-
-Prepared `docs/seo/briefs/2026-12-09-percentage-eta-text-statistics-post-freeze-review.md` against the current source-of-truth set for three existing canonical routes:
-
-- Percentage Calculator: seven compute modes, batch rows, CSV/TSV, browser-local history and the sequential adjustment workflow; denominator/reverse-rate/percentage-point constraints are recorded.
-- ETA Calculator: known-rate or manually observed throughput, remaining-work estimate, buffer, planned pauses, continuous or weekday windows, device-timezone behavior and deadline pace; live telemetry, travel routing and holiday calendars are explicitly out of scope.
-- Text Statistics: Unicode/encoding metrics, locale segmentation, custom character budget, top-term denominator, English-only stop-word filter and estimated reading/speaking times; search-volume/SEO-score claims and perfect legacy-browser CJK segmentation are explicitly excluded.
-
-The existing keyword-map ownership and title locks are retained. No keyword, URL or task-cluster change is proposed. No fresh SERP claim is made; a dated SERP/task-format review is required after S1′ clearance before any query ownership, title or page-format change.
-
-Status: **PREPARED / NOT AUTHORIZED FOR PAGE-COPY EXECUTION**. No protected content, metadata, route, canonical, robots, Sitemap, app code or production setting changed. No new URL, spend, AdSense action or analytics/consent action occurred. The held PR #452 label/layout corrections are not treated as Mainline features.
-
-## Execution update — 2026-12-09 (Math Evaluator post-freeze product/page review)
-
-Prepared `docs/seo/briefs/2026-12-09-math-evaluator-post-freeze-review.md` for the existing `/math-evaluator/` route.
-
-- Main UI uses MathJS `evaluate` and returns empty, successful-result or invalid-expression states. It recalculates on expression changes and has no separate Evaluate button, result trace or graph.
-- The current EN guide says “or after you click evaluate”; this conflicts with the live-computation component and is recorded as a post-clearance copy reconciliation item.
-- Keyword map entry is `math expression evaluator`, compute, P2, high competition and `landed: false`. This is candidate mapping state only, not indexation or demand evidence.
-- The current math task cluster contains Math Evaluator and Percentage Calculator.
-- PR #448 adds a visible/programmatic expression label and E2E acceptance. Exact CI #48229053598 and Verify #48229053610 succeeded on that historical head, but the branch is 2 ahead / 6 behind current Main, diverged and non-mergeable. Rendered-markup change remains release-held.
-
-Decision: keep the existing canonical route; do not expand SEO copy or create scientific-calculator, graphing, symbolic-algebra or equation-solving pages. Product/intent validation and a fresh dated SERP review are prerequisites after S1′ clearance. No copy, title, keyword-map, cluster, route, canonical, robots, Sitemap, app code, production setting or spend changed.
-
-## Execution update — 2026-12-09 (documentation integration closeout and Math Evaluator brief)
-
-- PR #455 synchronized the #453/#454 integration evidence and B3 source-count audit. Exact CI #48244989027 and Verify #48244988845 succeeded; post-merge CI #48245061729 and Verify #48245061406 succeeded.
-- PR #456 added the existing Percentage Calculator / ETA Calculator / Text Statistics post-freeze brief. The final head `177a6f8110c17552c8d15a2ebe7dbae43ccd8cba` was reconciled to Main `45cb8a71c3fe82e5eb227da2599c8d29441efcec`, then exact CI #48245993657 and Verify #48245993633 succeeded. Merge `778fc722db4968611a3d565f4d9b4cc14c65ce94`; post-merge CI #48246093369 and Verify #48246093693 succeeded.
-- A source-backed Math Evaluator post-freeze brief is prepared in `docs/seo/briefs/2026-12-09-math-evaluator-post-freeze-review.md`. It records the P2/high-competition candidate-only map, live-computation vs. non-existent Evaluate button guide mismatch, and PR #448's stale/release-held accessible-label proposal. It recommends product/intent validation before any content landing; no new route, keyword map entry or copy edit.
-- PR #448 remains 2 ahead / 6 behind Main, diverged; PR #451 2 ahead / 5 behind; PR #452 12 ahead / 5 behind. Their historical green runs are not current-head evidence and their release gates remain separate.
-
-All three post-freeze briefs are preparation only. S1′ protected copy remains frozen; production publishing and page-output changes remain separately gated.
-
-## Execution update — 2026-12-09 (Math Evaluator brief integrated and branch counts refreshed)
-
-- PR #459, exact head `9f6ada92fecdd225df278edb9185b04d340775b8`, base `778fc722db4968611a3d565f4d9b4cc14c65ce94`, merged as `93392f325ab0e3b293a6a61a193f88e3b111e50e`.
-- Exact-head CI #48247037307: workflow SUCCESS (CI lane skipped by Markdown-only path classification). Verify #48247037277: workflow SUCCESS; aggregate build SUCCESS; application lanes SKIPPED.
-- Post-merge CI #48247123758: workflow SUCCESS; post-merge Verify #48247123695: workflow SUCCESS; aggregate build SUCCESS; app validation lanes SKIPPED for docs-only scope.
-- The Math Evaluator brief records current live-expression behavior, the outdated guide wording “or after you click evaluate”, P2/high-competition candidate-only map state, current math-cluster membership and PR #448's stale/release-held accessibility proposal. It recommends product/intent validation first, not immediate copy expansion.
-
-Refreshed current Main branch comparisons using `main...PR-head`:
-- #448: 2 commits ahead / 7 behind Main; diverged.
-- #451: 2 commits ahead / 6 behind Main; diverged.
-- #452: 12 commits ahead / 6 behind Main; diverged.
-
-These branches remain open and non-mergeable. Historical green checks apply only to their listed exact heads. Any future reuse requires rebase/reconciliation, fresh exact-head CI/Verify and the separate release decision. S1′ content freeze and Production publication boundaries are unchanged.
-
-
-## Execution update — 2026-12-10 (re-based guide Sitemap policy semantics)
-
-Current Main inspection reconfirmed that `.build/guides-index-policy.json` still used `indexed` for locally selected Sitemap members. That is a misleading provider-indexation label: the build does not query Google or Bing. The correction is replayed on current Main `b79f9b9aff784602e1fbc549b8d65f213e3c7d6c` as a bounded private build-artifact schema change.
-
-- Rename the ignored sidecar to `.build/guides-sitemap-policy.json`.
-- Record `guides.generatedUrls`, `guides.includedInSitemap`, and `guides.excludedFromSitemap` separately.
-- Record `searchEngineIndexation.status = not_measured`; no Google/Bing state is inferred from the Sitemap.
-- Keep the policy constructor pure and test full route partitioning, duplicate/unknown URLs, invalid thresholds and the not-measured state.
-- Keep the artifact outside `dist`; rendered HTML, sitemap.xml, route registry, canonical, robots and page content are unchanged.
-
-This is a build-output evidence correction, not a live indexation fix. Fresh exact-head CI/Verify and generated-output checks are required. No production deploy or Google indexing request is part of this change.
+Do not infer Production deployment, Google indexation, ranking, traffic or revenue from CI/Preview evidence.

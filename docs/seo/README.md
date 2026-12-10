@@ -1,3 +1,36 @@
+## Latest execution checkpoint — 2026-12-10 (Image workflow acceptance re-based to current Main)
+
+Current Main at replacement-branch creation: `2dcc633623cd6874a6b25881a327aea4ffc5dd12`.
+
+### Completed — PR #487 mobile UX QA record
+
+PR [#487](https://github.com/yqh-core/dev-tools/pull/487) was squash-merged as `2dcc633623cd6874a6b25881a327aea4ffc5dd12`.
+- Exact-head CI [#48414993702](https://github.com/yqh-core/dev-tools/actions/runs/48414993702): SUCCESS.
+- Exact-head Verify [#48414993724](https://github.com/yqh-core/dev-tools/actions/runs/48414993724): SUCCESS; documentation-only classifier and aggregate gate passed.
+- The record distinguishes Production page/source inspection from Preview browser evidence. It does not claim Production interaction or keyboard/focus validation.
+
+### Active — Image Resize, Crop and Color Picker acceptance
+
+The prior PR [#484](https://github.com/yqh-core/dev-tools/pull/484) is superseded for integration. Its branch was 24 commits ahead / 2 behind current Main and diverged; GitHub reported it non-mergeable. Its historical CI/Verify evidence is not reused.
+
+The replacement branch is `seo/image-tools-acceptance-main-2026-12-10b`, created from the current Main above. It carries tests for three existing canonical routes and two bounded mobile corrections:
+- Image Resize: visible, full-width dimensions controls at narrow viewports.
+- Image Crop: measure preview against the actual card content width rather than subtracting a fixed viewport constant; preserve source-resolution export.
+- Image Color Picker: sample through the event canvas's live 2D context on pointer input, with click fallback.
+
+The latest old-head Verify [#48355735091](https://github.com/yqh-core/dev-tools/actions/runs/48355735091) passed 362/363 Chromium cases. The sole failure was Color Picker touch sampling; the canvas contained the expected green pixel, but the result panel remained empty after a raw absolute-coordinate touch. The replacement test scrolls the canvas into view and uses locator-relative `canvas.tap({ position: { x: 25, y: 5 } })` in a `hasTouch: true` context. This remains TO_VERIFY until fresh exact-head CI and Verify pass.
+
+No new workflow, runner or Playwright lane is added. The current Main Chromium lane, ownership guard and grouped responsive screenshot artifact are reused.
+
+### Next execution sequence
+
+1. Complete fresh exact-head CI and Verify for the replacement image workflow; require all selected Chromium tests, screenshot artifact validation, aggregate gate and clean mergeability.
+2. After this batch is accepted, continue with the next recorded existing-tool cohort: IPv4 Address Converter and MAC Address Generator.
+3. Keep S1′ page-content freeze active. Do not create URLs or rewrite page metadata from provider heuristics or low-volume GSC rows.
+4. Keep indexation, ranking, traffic and revenue as separately measured outcomes; no Production deployment is part of this branch.
+
+---
+
 ## Latest execution checkpoint — 2026-12-10 (PR #483 integrated; PR #484 corrected-head Verify running)
 
 Current Main: `6cb303fcfb94b446d03111fb94a075476a84c3f9`.

@@ -135,7 +135,7 @@ const downloadName = computed(() => {
         {{ sourceName }} · {{ source!.width }}×{{ source!.height }} · {{ formatBytes(sourceSize) }}
       </p>
 
-      <div v-if="source" grid grid-cols-2 mt-4 gap-3>
+      <div v-if="source" class="resize-dimensions">
         <div>
           <span text-sm>{{ t('tools.image-resize.width') }}</span>
           <n-input-number v-model:value="targetWidth" :min="1" :max="8000" data-test-id="target-width" @update:value="onWidthChange" />
@@ -196,3 +196,22 @@ const downloadName = computed(() => {
     </c-card>
   </div>
 </template>
+
+<style lang="less" scoped>
+.resize-dimensions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.resize-dimensions :deep(.n-input-number) {
+  width: 100%;
+}
+
+@media (max-width: 420px) {
+  .resize-dimensions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+</style>
