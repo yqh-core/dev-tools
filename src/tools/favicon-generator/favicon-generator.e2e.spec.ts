@@ -59,7 +59,9 @@ test.describe('P1 browser acceptance - Favicon Generator', () => {
       canvas.width = 64;
       canvas.height = 32;
       const context = canvas.getContext('2d');
-      if (!context) throw new Error('Canvas 2D context is unavailable');
+      if (!context) {
+        throw new Error('Canvas 2D context is unavailable');
+      }
       context.fillStyle = '#138a55';
       context.fillRect(24, 8, 16, 16);
       return canvas.toDataURL('image/png').split(',')[1] ?? '';
@@ -117,7 +119,9 @@ test.describe('P1 browser acceptance - Favicon Generator', () => {
       canvas.width = 64;
       canvas.height = 32;
       const context = canvas.getContext('2d');
-      if (!context) throw new Error('Canvas 2D context is unavailable');
+      if (!context) {
+        throw new Error('Canvas 2D context is unavailable');
+      }
       context.fillStyle = '#138a55';
       context.fillRect(24, 8, 16, 16);
       return canvas.toDataURL('image/png').split(',')[1] ?? '';
@@ -129,7 +133,9 @@ test.describe('P1 browser acceptance - Favicon Generator', () => {
     await page.getByTestId('favicon-submit').click();
     await expect(page.getByTestId('favicon-result')).toBeVisible();
     const appleTouchUrl = await page.locator('a[download="apple-touch-icon.png"]').getAttribute('href');
-    if (!appleTouchUrl) throw new Error('Apple touch icon download URL is missing');
+    if (!appleTouchUrl) {
+      throw new Error('Apple touch icon download URL is missing');
+    }
     expect(await readCornerPixel(page, appleTouchUrl)).toEqual([255, 255, 255, 255]);
   });
 });
