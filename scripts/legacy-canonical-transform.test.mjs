@@ -71,7 +71,18 @@ describe('rewriteLegacyAbsoluteHrefs', () => {
   });
 });
 
-describe('inspectLegacyToolNotice', () => {
+
+  it('rewrites href values without changing href-like text inside other attributes', () => {
+    const html = '<a title="example href=https://digdevbox.com/fake/" '
+      + 'href="https://digdevbox.com/real/">Real</a>';
+    const result = rewriteLegacyAbsoluteHrefs(html);
+    expect(result.rewritten).toBe(1);
+    expect(result.html).toBe(
+      '<a title="example href=https://digdevbox.com/fake/" '
+      + 'href="https://www.digdevbox.com/real/">Real</a>',
+    );
+  });
+\ndescribe('inspectLegacyToolNotice', () => {
   it('finds a real notice anchor even with attribute order variation', () => {
     const html = '<!-- <div class="dd-toolnotice"><a href="/fake/"> -->'
       + '<style>.dd-toolnotice { content: "href=/style/"; }</style>'
