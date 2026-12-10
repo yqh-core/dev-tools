@@ -95,10 +95,16 @@ test.describe('P1 browser acceptance - local PDF tools', () => {
     });
     await expect(page.getByText(/This document has 4 pages\./)).toBeVisible();
     await page.getByRole('radio', { name: 'Extract a page range' }).click();
-    const pageInputs = page.getByRole('spinbutton');
+    await expect(page.getByRole('radio', { name: 'Extract a page range' })).toBeChecked();
+    const pageInputs = page.locator('.n-input-number input');
+    await expect(page.locator('.n-input-number')).toHaveCount(2);
     await expect(pageInputs).toHaveCount(2);
+    await expect(pageInputs.nth(0)).toBeVisible();
+    await expect(pageInputs.nth(1)).toBeVisible();
     await pageInputs.nth(0).fill('2');
     await pageInputs.nth(1).fill('3');
+    await expect(pageInputs.nth(0)).toHaveValue('2');
+    await expect(pageInputs.nth(1)).toHaveValue('3');
     await page.getByRole('button', { name: 'Split PDF' }).click();
 
     const { document } = await downloadPdf(page, 'a[download="pages-2-3.pdf"]');
