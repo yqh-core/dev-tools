@@ -39,7 +39,7 @@ const { download } = useDownloadFileFromBase64({ source: base64 });
 
 <template>
   <div>
-    <n-form label-placement="left" label-width="100">
+    <n-form label-placement="top">
       <div class="svg-placeholder-form-row">
         <n-form-item label="Width (in px)" flex-1>
           <n-input-number v-model:value="width" placeholder="SVG width..." min="1" />
@@ -61,15 +61,9 @@ const { download } = useDownloadFileFromBase64({ source: base64 });
           <n-input-number v-model:value="fontSize" placeholder="Font size..." min="1" />
         </n-form-item>
 
-        <c-input-text
-          v-model:value="customText"
-          label="Custom text"
-          :placeholder="`Default is ${width}x${height}`"
-          label-position="left"
-          label-width="100px"
-          label-align="right"
-          flex-1
-        />
+        <n-form-item label="Custom text" flex-1>
+          <n-input v-model:value="customText" :placeholder="`Default is ${width}x${height}`" />
+        </n-form-item>
       </div>
       <n-form-item label="Use exact size" label-placement="left">
         <n-switch v-model:value="useExactSize" />
@@ -111,7 +105,9 @@ const { download } = useDownloadFileFromBase64({ source: base64 });
   }
 }
 
-.n-input-number {
+.n-input-number,
+.n-color-picker,
+.n-input {
   width: 100%;
 }
 
