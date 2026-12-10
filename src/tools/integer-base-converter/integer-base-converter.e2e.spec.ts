@@ -16,6 +16,17 @@ async function expectMobileShell(page: Page) {
   await expect(page.locator('.overlay')).toBeHidden();
 }
 
+async function resetPageScroll(page: Page) {
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    for (const element of document.querySelectorAll<HTMLElement>('*')) {
+      if (element.scrollTop > 0) {
+        element.scrollTop = 0;
+      }
+    }
+  });
+}
+
 async function setNumberInput(locator: Locator, value: string) {
   await locator.fill(value);
   await locator.press('Tab');
@@ -73,6 +84,9 @@ test.describe('P1 browser acceptance - Integer Base Converter', () => {
     await hexOutput.scrollIntoViewIfNeeded();
     await expect(hexOutput).toBeVisible();
     await expect(hexOutput).toHaveValue('ff');
+
+    // Keep the functional assertion above, but capture the genuine top-of-page view.
+    await resetPageScroll(page);
 
     const mobileDimensions = await page.evaluate(() => ({
       documentWidth: document.documentElement.scrollWidth,
