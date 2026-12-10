@@ -34,7 +34,7 @@ test.describe('P1 browser acceptance - WiFi QR Code Generator', () => {
     });
 
     await page.goto('/wifi-qrcode-generator/');
-    await expect(page).toHaveTitle('WiFi QR Code Generator — Create Network Login QR Codes');
+    await expect(page).toHaveTitle('WiFi QR Code Generator — Create Network Login QR Codes - DigDevBox');
     const ssidInput = page.getByPlaceholder('Your WiFi SSID...');
     const passwordInput = page.getByPlaceholder('Your WiFi Password...');
     const qrImage = page.locator('img[alt="wifi-qrcode"]');
