@@ -34,12 +34,14 @@ Acceptance covers real editor input, Bold formatting in the output, read-only ou
 
 A small accessibility improvement adds `aria-label` to toolbar buttons from their existing title. No visible copy is changed. The mobile horizontal scrollport is the inner `.menu-bar` element, not the outer `.editor-header` attribute wrapper. Chromium measures the actual scroll owner, exercises its horizontal scroll offset to reach the final toolbar action, and checks that the page itself does not overflow.
 
-## First exact-head browser run — correction record
+## Exact-head correction and final verification — 2026-12-10
 
-- PR #500 first exact head `92d638e07bb8a8d557a8a5c814bf925c1c22b304`: CI #48539291587 SUCCESS; Verify #48539291575 reported **396 passed / 2 failed** (Chromium).
-- WYSIWYG failure measured the `.editor-header` wrapper rather than the inner `.menu-bar` scroll owner; the assertion now verifies the actual scrollport and that the final action can be reached. The Base Converter failure exposed inadequate 320px width for read-only outputs with a fixed 170px label; the component now uses 124px labels and a stacked narrow-screen custom-base row, while the test checks the actual Hexadecimal output value.
-- The first grouped artifact #16404230012 contained one valid 320×844 HTML Entities screenshot only. It is incomplete and is not final acceptance evidence.
-- The follow-up run must pass the entire Main Chromium suite, artifact integrity gate, and produce three reviewed 320×844 screenshots before merge.
+- First exact code head `92d638e07bb8a8d557a8a5c814bf925c1c22b304`: CI #48539291587 SUCCESS; Verify #48539291575 reported **396 passed / 2 failed**. The WYSIWYG test measured the outer `.editor-header` instead of the actual `.menu-bar` scroll owner; the Base Converter test expected visibility from a hidden readonly input.
+- Correction head `68d751b3944e5f624f5898a67103cfa910d446bc`: CI #48542411338 SUCCESS; Verify #48542411432 SUCCESS, **398/398 Chromium tests passed**. Review of artifact #16403859468 found one evidence-framing issue: the Base Converter screenshot was captured after scrolling to the Hexadecimal result.
+- Final code head `29730d11ab5362251c47e01b4d3dcd4ca4aca089`: CI #48545151015 SUCCESS; independent Verify #48545151022 SUCCESS, **398/398 Chromium tests passed**. Main build/typecheck, full Chromium suite, all screenshot uploads, artifact integrity, output checks and aggregate gate passed; Cloudflare Pages `coderkit` and `apistudio` PR Previews also passed.
+- Final responsive artifact #16407525394 (`html-entities-base-wysiwyg-responsive-ac5b994a2fde86d0c23e8c638e83a6d9c7ea040d`) contains exactly three 320×844 PNGs. ZIP SHA-256: `e5b3bf5db20f6d30480cf4553c4e914e8a9e3b5e042116d7c9113ecb2adcdc35`; `unzip -t` passed.
+- Manual screenshot review: HTML Entities shows its heading and input area; Base Converter now starts at the page top with its heading, description and input; WYSIWYG starts at the top with the editor and formatting toolbar. All captures have the mobile navigation collapsed, no consent-choice overlay and no page-wide horizontal overflow.
+- The 68d751 artifact was superseded for final visual sign-off by the corrected 29730 artifact. The earlier failed/partial artifacts remain historical evidence only.
 
 ## Planned test coverage and evidence
 
@@ -50,7 +52,7 @@ Three Playwright specs are registered in the existing Main Chromium Verify lane:
 
 One grouped artifact, `html-entities-base-wysiwyg-responsive`, captures one real 320px screenshot per route. The existing workflow-validation ownership guard is extended for all three specs and this artifact. The `actions/upload-artifact@v7.0.0` reference count changes from 33 to 34; no new workflow, job, runner, browser project or dependency is added.
 
-Exact-head CI, independent Verify, Chromium tests, screenshot/artifact integrity and manual screenshot review remain required before merge. No test result is implied by this preparation record.
+Exact-head CI, independent Verify, Chromium tests, screenshot/artifact integrity and manual screenshot review are complete on head `29730d11`. The PR remains separate from Production publication.
 
 ## S1′ editorial discrepancy — protected, do not edit
 

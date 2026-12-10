@@ -1,31 +1,37 @@
-## Current Main execution checkpoint — 2026-12-10 (PR #499 integrated; PR #500 browser acceptance in correction cycle)
+## Current Main execution checkpoint — 2026-12-10 (PR #499 integrated; PR #500 verified; next P1 batch staged)
 
 Current Main: `09b7df0a5c4ec1b6490fa945ad1b27e37f7f70e6`.
 
 ### Integrated — PR #499: Favicon / QR / WiFi QR
 
-- PR [#499](https://github.com/yqh-core/dev-tools/pull/499) merged by squash as `09b7df0` after exact-head CI #48535648615 and Verify #48535648610 both succeeded; **387 Chromium tests passed / 0 failed**.
-- Responsive artifact #16402690101 contains three manually reviewed 320×844 screenshots. ZIP SHA-256 `826d68a2e19ed622d4957f82cc3453cf9685228ac68e1bdbd500185d9fe80484`; drawer and consent overlays are absent and each first screen is visible.
-- Post-merge Main CI #48537556860 and Verify #48537556854 succeeded; aggregate build passed. No Production deploy or indexing claim.
+- PR [#499](https://github.com/yqh-core/dev-tools/pull/499) merged by squash as `09b7df0`; exact-head CI #48535648615 and Verify #48535648610 succeeded, **387/387 Chromium tests passed**.
+- Artifact #16402690101 contains three reviewed 320×844 PNGs; ZIP SHA-256 `826d68a2e19ed622d4957f82cc3453cf9685228ac68e1bdbd500185d9fe80484`.
+- Post-merge Main CI #48537556860 and Verify #48537556854 succeeded. No Production deployment/indexing claim.
 
-### Active — PR #500: HTML Entities / Base Converter / HTML WYSIWYG
+### Verified — PR #500: HTML Entities / Base Converter / HTML WYSIWYG
 
-- PR [#500](https://github.com/yqh-core/dev-tools/pull/500), branch `test/seo-p1-html-entities-base-wysiwyg-current-main-2026-12-10`, based on Main `09b7df0`. Existing canonical routes only; no pages, URLs, guides, or keyword-map rows added.
-- Exact-head CI #48539291587 succeeded. Initial Verify #48539291575 ran **396 Chromium tests successfully and failed 2 assertions**: the WYSIWYG toolbar genuinely overflowed at 320px without a scrollport; the Base Converter test incorrectly expected a readonly input whose component intentionally renders `type=hidden` to be visible.
-- The WYSIWYG issue is a user-facing mobile usability defect, so the toolbar is being constrained to its available width with horizontal scrolling. Base Converter assertions retain the functional output-value checks and now target the visible field label/wrapper. Screenshots are captured before layout assertions so failed layout checks still leave useful evidence.
-- HTML Entities acceptance already passed, and its 320px screenshot was clean. The grouped artifact from the first run contained only that one PNG because the other two tests failed before capture; it is not accepted as final evidence.
-- Fresh exact-head CI, independent Verify, all Chromium tests, artifact integrity and review of all three screenshots are required. Previous-head checks and the partial artifact are historical only.
+- [PR #500](https://github.com/yqh-core/dev-tools/pull/500), branch `test/seo-p1-html-entities-base-wysiwyg-current-main-2026-12-10`, based on Main `09b7df0`; final code head `29730d11ab5362251c47e01b4d3dcd4ca4aca089`.
+- Exact-head CI #48545151015: SUCCESS. Independent Verify #48545151022: SUCCESS, **398 Chromium tests passed / 0 failed**; Main build/typecheck, responsive uploads, artifact integrity and aggregate gate all passed.
+- Cloudflare Pages PR Preview checks for `coderkit` and `apistudio`: SUCCESS.
+- Final artifact #16407525394 contains exactly three 320×844 PNGs (HTML Entities, Base Converter and WYSIWYG); ZIP SHA-256 `e5b3bf5db20f6d30480cf4553c4e914e8a9e3b5e042116d7c9113ecb2adcdc35`. ZIP integrity and all three images were inspected. All captures start at the top; no mobile drawer/consent overlay or document-wide overflow remains.
+- The Base Converter responsive result area now uses a compact 124px label and a stacked custom-base row below 480px. The WYSIWYG menu is horizontally scrollable at narrow widths. The source changes remain scoped to those existing tools.
+- Public HTML Entities guide discrepancy remains protected/frozen: literal `&copy;` is ampersand-encoded by the current Lodash escape implementation, contrary to the existing guide's pass-through wording. Do not edit without S1′ clearance.
+- PR is ready for review but not merged/published. Its limited rendered UI changes remain subject to the separate Production-release boundary.
 
-### Source-verified behavior boundaries
+### Next staged current-Main P1 cohort — Bcrypt / JSON Query / Git Memo
 
-- HTML escaping is output encoding, not sanitization. Lodash escape also encodes the ampersand in a literal `&copy;`; the protected guide wording is inaccurate, but remains unchanged under S1′ freeze.
-- Base Converter performs BigInt integer radix conversion for bases 2–64; it is not general text Base64 and does not imply fractional/negative input support.
-- WYSIWYG uses Tiptap StarterKit, browser-local draft storage, and a read-only formatted HTML output. Icon-only toolbar controls receive accessible names from their existing titles.
+Branch: `test/seo-p1-bcrypt-json-query-git-memo-current-main-2026-12-10c`, based on Main `09b7df0`.
+
+- Adds browser acceptance for `/bcrypt/`, `/json-to-get-params/`, `/git-memo/`; all are existing canonical routes with P1 / landed keyword-map entries. No new URL, Guide or keyword promotion.
+- Specs cover bcrypt hash format, compare match/mismatch, changed-input salt and the inexpensive 0→4 rounds boundary; nested JSON/query encoding and reverse parsing with invalid-input feedback; Git reference sections and the destructive `reset --hard` warning.
+- One grouped 320×844 artifact is added to the existing Main Chromium lane. Existing ownership guard and pinned action-count inventory are updated. No new workflow/job/runner/Playwright project.
+- The UI Salt count advertises 0–100 while locked bcryptjs 2.4.3 normalizes supported hash rounds to 4–31. This discrepancy is recorded; E2E does not benchmark high rounds and no UI fix is included.
+- This branch is prepared only. It has no PR or CI/Verify result yet; rebase and exact-head validation are required if Main changes before opening the PR.
 
 ### Guardrails
 
-No traffic, GSC, GA4, rankings, search-performance, keyword volume or analytics data. No protected title/H1/description/body/FAQ/example edits, new URL, guide or keyword-map entry, canonical/robots/Sitemap/locale change, consent/analytics config, DNS/Cloudflare, AdSense, paid spend or Production deployment. S1′ freeze remains active.
-
+No traffic, GSC, GA4, ranking, search-performance, search-volume or analytics data. S1′ editorial freeze, existing-route-only policy, English-first single URL and no-cost work remain active. No protected public copy, title/H1/meta, guide, keyword-map, canonical, robots, Sitemap, locale, consent/analytics, DNS/Cloudflare, AdSense, paid spend or Production deployment changed.
+ 
 ---
 
 ## Previous checkpoint — 2026-12-10 (before PR #496 merge): OTP, Password Strength and IBAN
