@@ -41,3 +41,21 @@ That evidence is retained as historical test-design validation only. The old bra
 ## Protected boundaries
 
 No product runtime/UI source, page copy, title/H1/description, keyword map, route, guide, canonical, robots, Sitemap, locale or consent implementation changes. No Search Console, GA4, traffic, ranking or search-performance data is accessed. No Production deployment, DNS/Cloudflare setting, AdSense action or paid spend is included. S1′ editorial freeze remains active.
+
+## Screenshot artifact review and deterministic capture refinement — 2026-12-10
+
+Initial current-Main run on `c34294bcfe2c4234e897ac35916b6177133bd6fb` completed:
+- CI #48529850495: SUCCESS.
+- Verify #48529848603: SUCCESS; Main Chromium validation, artifact-integrity validation and aggregate gate completed successfully.
+- Grouped artifact #16399312772 ZIP SHA-256: `6bee7f2138d604840f59a7b7c8d37a750ff299f300546b24123c9d98f2f50a83`; ZIP integrity and all three 320×844 PNG members were inspected.
+
+Manual image review found capture-quality issues despite green assertions: Favicon and WiFi QR screenshots included the optional analytics choice overlay; QR screenshot showed the inner scroll container at the generated-output region rather than the top of the tool page.
+
+The current test revision sets `digdevbox.analytics-consent.v1 = rejected` in the isolated browser context before navigation and resets window/scroll-container positions before screenshot capture. User journeys and real-output assertions remain unchanged. This is not a Production consent-default change.
+
+These edits create a new exact head; the `c34294bc` runs remain historical validation. Require fresh exact-head CI, Verify, ZIP review and aggregate gate before acceptance.
+
+## Next route sequence
+
+After this browser cohort closes, process the existing routes in order: `/html-entities/`, `/base-converter/`, `/html-wysiwyg-editor/`. Preserve capability and title locks; no new URL or guide is authorized.
+
