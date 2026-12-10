@@ -1,4 +1,31 @@
-## Latest execution checkpoint — 2026-12-10 (PR #483 integrated; PR #484 corrected-head Verify running)
+## Latest execution checkpoint — 2026-12-10 (PR #488 image acceptance; URL Parser correctness follow-up)
+
+Current Main: `2dcc633623cd6874a6b25881a327aea4ffc5dd12`.
+
+### Active image-workflow acceptance
+- PR [#488](https://github.com/yqh-core/dev-tools/pull/488) is based directly on this Main. Its exact head at checkpoint is `75dead0acc3029c619dde39e2a93b34940560d13`.
+- Exact-head CI [#48469813974](https://github.com/yqh-core/dev-tools/actions/runs/48469813974) completed SUCCESS.
+- Independent Verify [#48469814251](https://github.com/yqh-core/dev-tools/actions/runs/48469814251) is still running the Main Chromium suite at this checkpoint; the final browser result, screenshot artifact and aggregate gate are not yet available.
+- PR #488 remains open and release-held. Do not substitute earlier 362/363 runs for current-head verification.
+
+### URL Parser repeated-query correctness follow-up
+- Main source converted `URLSearchParams.entries()` to an object with `Object.fromEntries()`, which dropped repeated keys such as `?tag=alpha&tag=beta`.
+- The current follow-up branch fixes the projection by preserving ordered key/value entries and adds browser checks for repeated values, parsed components, invalid-input recovery and 390px overflow.
+- It uses the existing Main Chromium Verify job and workflow ownership guard; no additional lane or route.
+- The runtime PR is release-held pending fresh exact-head CI/Verify. No public page copy, title/H1/meta, keyword map or production setting is changed.
+
+### Next sequence
+1. Close exact-head image acceptance based only on PR #488's current-head CI, complete Chromium suite, screenshot/artifact checks and aggregate gate.
+2. Complete URL Parser exact-head CI/Verify; keep both runtime PRs separate from Production publication.
+3. Continue the already-triaged IPv4 Address Converter and MAC Address Generator browser acceptance cohort after URL Parser.
+4. Preserve the S1′ editorial freeze and no-new-URL policy. Use source-backed behavior, browser evidence, crawlability, accessibility and automatic validation as direct implementation criteria; no traffic snapshots in the work queue.
+
+### Boundaries
+No traffic/analytics reporting was performed for this checkpoint. No GSC/GA4 requests, consent/analytics setting changes, paid services/spend, new URLs, public copy/metadata changes, DNS/Cloudflare settings, AdSense action or Production deployment/publication are part of this work.
+
+---
+
+## Previous checkpoint — 2026-12-10 (PR #483 integrated; before current image acceptance follow-up)
 
 Current Main: `6cb303fcfb94b446d03111fb94a075476a84c3f9`.
 
