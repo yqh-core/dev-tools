@@ -13,6 +13,23 @@ async function downloadPng(page: Page) {
   return { filename: download.suggestedFilename(), bytes: await readFile(path!) };
 }
 
+async function rejectOptionalAnalytics(page: Page) {
+  await page.addInitScript(() => {
+    localStorage.setItem('digdevbox.analytics-consent.v1', 'rejected');
+  });
+}
+
+async function resetScrollContainers(page: Page) {
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    for (const element of document.querySelectorAll<HTMLElement>('*')) {
+      if (element.scrollTop > 0) {
+        element.scrollTop = 0;
+      }
+    }
+  });
+}
+
 async function expectNoHorizontalOverflow(page: Page) {
   const dimensions = await page.evaluate(() => ({
     documentWidth: document.documentElement.scrollWidth,
@@ -30,6 +47,7 @@ test.describe('P1 browser acceptance - QR Code Generator', () => {
       }
     });
 
+    await rejectOptionalAnalytics(page);
     await page.goto('/qrcode-generator/');
     await expect(page).toHaveTitle('QR Code Generator — Create & Download Custom QR Codes - DigDevBox');
     const qrImage = page.locator('.n-image img').last();
@@ -48,6 +66,7 @@ test.describe('P1 browser acceptance - QR Code Generator', () => {
 
     await page.setViewportSize({ width: 320, height: 844 });
     await expectNoHorizontalOverflow(page);
+    await resetScrollContainers(page);
     await page.screenshot({ path: testInfo.outputPath('seo-p1-qr-code-generator-320.png'), fullPage: true });
     await page.setViewportSize({ width: 390, height: 844 });
     await expectNoHorizontalOverflow(page);
