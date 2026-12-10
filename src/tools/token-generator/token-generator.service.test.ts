@@ -103,7 +103,8 @@ describe('token-generator', () => {
       try {
         expect(createToken({ length: 64 })).toHaveLength(64);
         expect(randomSpy).not.toHaveBeenCalled();
-      } finally {
+      }
+      finally {
         randomSpy.mockRestore();
       }
     });
