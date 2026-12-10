@@ -1,6 +1,6 @@
-import { expect, test } from '@playwright/test';
+import { type Page, expect, test } from '@playwright/test';
 
-async function expectNoHorizontalOverflow(page: import('@playwright/test').Page) {
+async function expectNoHorizontalOverflow(page: Page) {
   const dimensions = await page.evaluate(() => ({
     documentWidth: document.documentElement.scrollWidth,
     viewportWidth: document.documentElement.clientWidth,
@@ -24,7 +24,7 @@ test.describe('Tool - Token generator', () => {
 
     expect(newToken).not.toEqual(initialToken);
   });
-  
+
   test('keeps the generated token usable at 320px without horizontal overflow', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 320, height: 844 });
     const tokenInput = page.getByPlaceholder('The token...');
