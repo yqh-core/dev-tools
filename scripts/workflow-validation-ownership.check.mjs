@@ -79,6 +79,9 @@ const mainSpecs = [
   'src/tools/api-debugger/api-studio.e2e.ts',
   'src/tools/jwt-parser/jwt-parser.e2e.spec.ts',
   'src/analytics-consent.e2e.spec.ts',
+  'src/tools/bcrypt/bcrypt.e2e.spec.ts',
+  'src/tools/json-to-get-params/json-to-get-params.e2e.spec.ts',
+  'src/tools/git-memo/git-memo.e2e.spec.ts',
 ];
 const mainArtifacts = [
   'privacy-consent-responsive',
@@ -105,6 +108,7 @@ const mainArtifacts = [
   'xml-formatter-yaml-prettify-responsive',
   'json-toml-yaml-converters-responsive',
   'temperature-px-rem-responsive',
+  'bcrypt-json-get-params-git-memo-responsive',
 ];
 
 function jobSection(name, nextName) {
