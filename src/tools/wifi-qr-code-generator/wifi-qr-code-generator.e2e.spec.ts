@@ -46,7 +46,7 @@ async function selectOption(
     // Search can retain related methods; select the exact requested EAP option.
     const matchingOption = dropdown
       .locator('.c-select-dropdown-option')
-      .filter({ hasText: new RegExp('^' + option + '$') });
+      .getByText(option, { exact: true });
     await expect(matchingOption).toHaveCount(1);
     await matchingOption.click();
     await expect(select).toContainText(option);
