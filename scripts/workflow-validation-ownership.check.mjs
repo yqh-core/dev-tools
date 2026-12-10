@@ -65,6 +65,9 @@ const mainSpecs = [
   'src/tools/markdown-to-html/markdown-to-html.e2e.spec.ts',
   'src/tools/case-converter/case-converter.e2e.spec.ts',
   'src/tools/user-agent-parser/user-agent-parser.e2e.spec.ts',
+  'src/tools/favicon-generator/favicon-generator.e2e.spec.ts',
+  'src/tools/qr-code-generator/qr-code-generator.e2e.spec.ts',
+  'src/tools/wifi-qr-code-generator/wifi-qr-code-generator.e2e.spec.ts',
   'src/tools/temperature-converter/temperature-converter.e2e.spec.ts',
   'src/tools/px-rem-converter/px-rem-converter.e2e.spec.ts',
   'src/pages/home-task-discovery.e2e.spec.ts',
@@ -96,6 +99,7 @@ const mainArtifacts = [
   'case-converter-user-agent-parser-responsive',
   'xml-formatter-yaml-prettify-responsive',
   'json-toml-yaml-converters-responsive',
+  'favicon-qr-wifi-generators-responsive',
   'temperature-px-rem-responsive',
 ];
 

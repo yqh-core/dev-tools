@@ -1,3 +1,16 @@
+## Prepared next P1 cohort — 2026-12-10 (Favicon and QR generators)
+
+The next source-backed, existing-route-only browser acceptance cohort is prepared on a separate branch from Main `411aa720be786f3abc7250c31c969f2c3027a9d1`:
+
+- `/favicon-generator/`: validate ICO directory/entries, 180px and 512px PNG exports, transparent/white background behavior and HTML snippet.
+- `/qrcode-generator/`: validate live QR refresh after text/URL changes, valid 1024px PNG download and no API relay request.
+- `/wifi-qrcode-generator/`: validate WPA/open/WPA2-EAP QR refresh, hidden SSID, stale-output clearing, valid PNG download and no API relay request.
+- Reuse the Main Chromium lane and ownership guard; one grouped responsive screenshot artifact for 320px/390px checks. No new job, runner or Playwright project.
+
+The three routes already exist in the P1 landed keyword map. This is implementation sequencing only, not evidence of search volume or rankings. No public copy/metadata or Production configuration is changed. Detailed contracts and test boundaries: [Favicon and QR generator acceptance](methodology/acceptance-2026-12-10-favicon-qr-generators.md).
+
+---
+
 ## Latest execution checkpoint — 2026-12-10 (P1 PDF tool family integrated; next existing-tool acceptance cohort)
 
 Current Main: `60556407b23bf92cd81319fb3c81e4ab96f42221`.
