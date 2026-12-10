@@ -1,32 +1,30 @@
-## Current Main execution checkpoint — 2026-12-10 (P1 OTP/Password/IBAN merged; Favicon and QR rebase)
+## Current Main execution checkpoint — 2026-12-10 (PR #499 integrated; PR #500 browser acceptance in correction cycle)
 
-Current Main: `82c4a10be19cb5e7d016754eaaaeb5fb1723b61c`.
+Current Main: `09b7df0a5c4ec1b6490fa945ad1b27e37f7f70e6`.
 
-### Integrated — PR #496
+### Integrated — PR #499: Favicon / QR / WiFi QR
 
-- PR #496 merged by squash as `82c4a10`.
-- Tested source head `e2c6b86b5d5ca5749ad631e3da1cc5b44b898e98`: CI #48503002208 SUCCESS; Verify #48503001979 SUCCESS, **382/382 Chromium tests passed**; three genuine 320px screenshots inspected; Pages PR Previews succeeded.
-- This adds test coverage for three existing canonical tools only; no runtime source, public content or URL changes.
+- PR [#499](https://github.com/yqh-core/dev-tools/pull/499) merged by squash as `09b7df0` after exact-head CI #48535648615 and Verify #48535648610 both succeeded; **387 Chromium tests passed / 0 failed**.
+- Responsive artifact #16402690101 contains three manually reviewed 320×844 screenshots. ZIP SHA-256 `826d68a2e19ed622d4957f82cc3453cf9685228ac68e1bdbd500185d9fe80484`; drawer and consent overlays are absent and each first screen is visible.
+- Post-merge Main CI #48537556860 and Verify #48537556854 succeeded; aggregate build passed. No Production deploy or indexing claim.
 
-### Current-Main rebase — Favicon / QR / WiFi QR
+### Active — PR #500: HTML Entities / Base Converter / HTML WYSIWYG
 
-- New branch: `test/seo-p1-favicon-qr-wifi-generators-current-main-2026-12-10b`, based on `82c4a10`.
-- Reapplies the three existing-route Playwright specs, adds them to the existing Main Chromium list and extends the current ownership/artifact guard. It uses one grouped responsive artifact and no new workflow/job/runner/browser project.
-- The previous #498 code head passed 373/373 on the older `411aa720` base; those checks are historical only. Fresh exact-head CI, Verify, artifact validation and aggregate gate are required for this rebase.
+- PR [#500](https://github.com/yqh-core/dev-tools/pull/500), branch `test/seo-p1-html-entities-base-wysiwyg-current-main-2026-12-10`, based on Main `09b7df0`. Existing canonical routes only; no pages, URLs, guides, or keyword-map rows added.
+- Exact-head CI #48539291587 succeeded. Initial Verify #48539291575 ran **396 Chromium tests successfully and failed 2 assertions**: the WYSIWYG toolbar genuinely overflowed at 320px without a scrollport; the Base Converter test incorrectly expected a readonly input whose component intentionally renders `type=hidden` to be visible.
+- The WYSIWYG issue is a user-facing mobile usability defect, so the toolbar is being constrained to its available width with horizontal scrolling. Base Converter assertions retain the functional output-value checks and now target the visible field label/wrapper. Screenshots are captured before layout assertions so failed layout checks still leave useful evidence.
+- HTML Entities acceptance already passed, and its 320px screenshot was clean. The grouped artifact from the first run contained only that one PNG because the other two tests failed before capture; it is not accepted as final evidence.
+- Fresh exact-head CI, independent Verify, all Chromium tests, artifact integrity and review of all three screenshots are required. Previous-head checks and the partial artifact are historical only.
 
-### Next existing-route queue
+### Source-verified behavior boundaries
 
-After the Favicon/QR browser cohort closes, proceed in this order: `/html-entities/`, `/base-converter/`, then `/html-wysiwyg-editor/`. Preserve the behavior boundaries: HTML escaping is output encoding, not sanitization; Number Base Converter handles integer values in bases 2–64, not text Base64; the WYSIWYG editor uses Tiptap StarterKit and Prettier-formatted HTML output. Reuse existing canonical URLs and locked titles; do not expand keyword mapping. An older prepared HTML Entities / Bcrypt / JSON Query Params / Git Memo branch is stale and not wired into Verify; selectively reuse only the corrected HTML Entities assertions after a current-Main rebase and source recheck.
-
-### Current-Main screenshot refinement — 2026-12-10
-
-The first current-Main head `c34294bc` passed CI #48529850495 and Verify #48529848603, including Chromium, artifact validation and the aggregate gate. Manual review of artifact #16399312772 (ZIP SHA-256 `6bee7f2138d604840f59a7b7c8d37a750ff299f300546b24123c9d98f2f50a83`) found optional analytics-choice overlays and inner-scroll screenshots that obscured the intended first-screen view. The specs now set the isolated browser's analytics preference to rejected and reset scroll containers before capture. This is test-context setup only, not a Production consent change. Fresh exact-head CI/Verify and screenshot inspection are required.
-
-WYG editor uses Tiptap StarterKit and Prettier-formatted HTML output. Reuse existing canonical URLs and locked titles; do not expand keyword mapping. An older prepared HTML Entities / Bcrypt / JSON Query Params / Git Memo branch is stale and not wired into Verify; selectively reuse only the corrected HTML Entities assertions after a current-Main rebase and source recheck.
+- HTML escaping is output encoding, not sanitization. Lodash escape also encodes the ampersand in a literal `&copy;`; the protected guide wording is inaccurate, but remains unchanged under S1′ freeze.
+- Base Converter performs BigInt integer radix conversion for bases 2–64; it is not general text Base64 and does not imply fractional/negative input support.
+- WYSIWYG uses Tiptap StarterKit, browser-local draft storage, and a read-only formatted HTML output. Icon-only toolbar controls receive accessible names from their existing titles.
 
 ### Guardrails
 
-No traffic/analytics/search-performance data. No GSC, GA4, ranking or search-volume lookup. S1′ editorial freeze, existing-route-only policy, English-first single URL and no-cost work remain active. Do not change title/H1/meta, public copy, keyword map, canonical, robots, Sitemap, locale, privacy/consent, DNS/Cloudflare, AdSense or Production release as part of this batch.
+No traffic, GSC, GA4, rankings, search-performance, keyword volume or analytics data. No protected title/H1/description/body/FAQ/example edits, new URL, guide or keyword-map entry, canonical/robots/Sitemap/locale change, consent/analytics config, DNS/Cloudflare, AdSense, paid spend or Production deployment. S1′ freeze remains active.
 
 ---
 

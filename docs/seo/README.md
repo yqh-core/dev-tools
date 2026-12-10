@@ -15,16 +15,12 @@ Current Main: `09b7df0a5c4ec1b6490fa945ad1b27e37f7f70e6`.
 - Screenshot artifact #16402690101 (`favicon-qr-wifi-generators-responsive`) ZIP SHA-256: `826d68a2e19ed622d4957f82cc3453cf9685228ac68e1bdbd500185d9fe80484`. It contains three 320×844 PNGs; ZIP integrity and all three screenshots were checked. Mobile navigation was fully collapsed, the consent-choice layer was absent and first-screen tool content was visible.
 - Post-merge Main CI [#48537556860](https://github.com/yqh-core/dev-tools/actions/runs/48537556860) and Verify [#48537556854](https://github.com/yqh-core/dev-tools/actions/runs/48537556854) both succeeded. The docs/test/control-plane classifier skipped application-specific lanes and the Verify aggregate build passed. This is not a Production deployment or indexing claim.
 
-### Active — next existing-route cohort
+### Active — PR #500: HTML Entities, Base Converter and WYSIWYG
 
-The next current-Main batch is limited to the existing canonical pages:
-- `/html-entities/`: escape/unescape behaviour, reference-table search and internal table scrolling. HTML escaping is output encoding, not sanitization.
-- `/base-converter/`: exact BigInt integer conversion for bases 2–64; it is not general text Base64.
-- `/html-wysiwyg-editor/`: Tiptap StarterKit editing, formatted read-only HTML output, browser-local draft persistence and mobile toolbar accessibility/usability.
-
-Branch: `test/seo-p1-html-entities-base-wysiwyg-current-main-2026-12-10`, based on Main `09b7df0`. It adds three Playwright specs, one grouped responsive artifact, exact Main Verify/ownership wiring and the single missing accessible name for the WYSIWYG icon-only controls. Toolbar overflow is measured in Chromium; no mobile layout change is assumed before the geometry test.
-
-The HTML Entities guide contains a protected copy discrepancy: it currently implies named/numeric references pass unchanged, while Lodash escaping turns literal `&copy;` into `&amp;copy;`. The current test asserts implementation behaviour; the guide remains unchanged under S1′ freeze pending editorial clearance.
+- [PR #500](https://github.com/yqh-core/dev-tools/pull/500) adds browser acceptance for three existing canonical routes, one grouped mobile screenshot artifact, Verify/ownership wiring, and WYSIWYG icon-button accessible names. No new URLs or protected public copy are changed.
+- Exact-head CI #48539291587 succeeded. Initial exact-head Verify #48539291575 reported **396 passed / 2 failed**: a real 320px WYSIWYG toolbar overflow and an incorrect Base Converter visibility assertion against an intentionally hidden readonly input. HTML Entities tests passed and its screenshot was visually clean.
+- Follow-up fixes: add a bounded horizontally scrollable WYSIWYG toolbar; target the visible Base Converter label rather than the hidden input; capture screenshots before layout assertions. Re-run both exact-head workflows and inspect all three images before merge.
+- The HTML Entities guide's named/numeric-reference pass-through description conflicts with Lodash behavior (`&copy;` becomes `&amp;copy;`). This discrepancy remains recorded and public guide text remains frozen under S1′.
 
 ### Boundaries
 

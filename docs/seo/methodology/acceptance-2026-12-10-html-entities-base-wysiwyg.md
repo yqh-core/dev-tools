@@ -32,7 +32,14 @@ The editor uses Tiptap StarterKit and persists the HTML draft in browser localSt
 
 Acceptance covers real editor input, Bold formatting in the output, read-only output, persistence through reload, accessible names on icon-only toolbar controls and mobile document/toolbar geometry.
 
-A small accessibility improvement adds `aria-label` to toolbar buttons from their existing title. No visible copy is changed. Mobile toolbar layout/CSS remains unchanged until the browser geometry assertion establishes an actual problem.
+A small accessibility improvement adds `aria-label` to toolbar buttons from their existing title. No visible copy is changed. The first 320px geometry run confirmed the toolbar genuinely overflows and has no scrollport; the correction constrains its width and enables horizontal scrolling so the complete toolbar remains reachable. The follow-up browser run must verify the actual scroll container and overall page width.
+
+## First exact-head browser run — correction record
+
+- PR #500 first exact head `92d638e07bb8a8d557a8a5c814bf925c1c22b304`: CI #48539291587 SUCCESS; Verify #48539291575 reported **396 passed / 2 failed** (Chromium).
+- WYSIWYG failure was a reproduced 320px toolbar overflow; a horizontally scrollable toolbar is being added. Base Converter failure was only a test assertion: the read-only text input is intentionally hidden by the component; the test now checks the visible field label while retaining separate exact output-value checks.
+- The first grouped artifact #16404230012 contained one valid 320×844 HTML Entities screenshot only. It is incomplete and is not final acceptance evidence.
+- The follow-up run must pass the entire Main Chromium suite, artifact integrity gate, and produce three reviewed 320×844 screenshots before merge.
 
 ## Planned test coverage and evidence
 

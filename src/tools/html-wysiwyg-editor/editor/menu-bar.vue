@@ -158,10 +158,20 @@ const items: MenuItem[] = [
 </script>
 
 <template>
-  <div flex items-center>
+  <div class="menu-bar" flex items-center>
     <template v-for="(item, index) in items">
       <n-divider v-if="item.type === 'divider'" :key="`divider${index}`" vertical />
       <MenuBarItem v-else-if="item.type === 'button'" :key="index" v-bind="item" />
     </template>
   </div>
 </template>
+
+<style scoped lang="less">
+.menu-bar {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+</style>

@@ -67,17 +67,20 @@ test.describe('P1 browser acceptance - Integer Base Converter', () => {
     await page.setViewportSize({ width: 320, height: 844 });
     await expectMobileShell(page);
 
+    await page.screenshot({
+      path: testInfo.outputPath('integer-base-converter-320.png'),
+      fullPage: true,
+    });
+
     const mobileDimensions = await page.evaluate(() => ({
       documentWidth: document.documentElement.scrollWidth,
       viewportWidth: document.documentElement.clientWidth,
     }));
     expect(mobileDimensions.documentWidth).toBeLessThanOrEqual(mobileDimensions.viewportWidth);
 
-    await expect(page.getByLabel('Hexadecimal (16)')).toBeVisible();
-    await page.screenshot({
-      path: testInfo.outputPath('integer-base-converter-320.png'),
-      fullPage: true,
-    });
+    await expect(
+      page.locator('.c-input-text label').filter({ hasText: 'Hexadecimal (16)' }),
+    ).toBeVisible();
 
     await page.setViewportSize({ width: 390, height: 844 });
     const narrowDimensions = await page.evaluate(() => ({

@@ -72,6 +72,11 @@ test.describe('P1 browser acceptance - HTML WYSIWYG Editor', () => {
     await resetScroll(page);
 
     const toolbar = page.locator('.editor-header');
+    await page.screenshot({
+      path: testInfo.outputPath('html-wysiwyg-editor-320.png'),
+      fullPage: true,
+    });
+
     const toolbarGeometry = await toolbar.evaluate((element) => {
       const style = getComputedStyle(element);
       return {
@@ -92,11 +97,6 @@ test.describe('P1 browser acceptance - HTML WYSIWYG Editor', () => {
     }));
     expect(mobileDimensions.documentWidth).toBeLessThanOrEqual(mobileDimensions.viewportWidth);
     await expect(page.getByRole('button', { name: 'Redo' })).toBeVisible();
-
-    await page.screenshot({
-      path: testInfo.outputPath('html-wysiwyg-editor-320.png'),
-      fullPage: true,
-    });
 
     await page.setViewportSize({ width: 390, height: 844 });
     const narrowDimensions = await page.evaluate(() => ({
