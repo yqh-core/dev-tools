@@ -33,3 +33,15 @@ PDF processing is performed in the browser by the existing product implementatio
 This is a P1 product-acceptance batch, not an editorial expansion. No new route/guide, title, H1, description, page copy, keyword-map priority, canonical, robots, Sitemap, locale or indexation change is included. Existing tool explanations and SEO freeze remain unchanged.
 
 No site traffic, analytics, Search Console, GA4, ranking or search-performance data was accessed. No DNS, Cloudflare account setting, secret, consent/analytics behavior, AdSense action, paid spend or Production deployment was changed. CI/Preview success is not evidence of indexing, rankings or traffic.
+
+
+## Exact-head validation and Main integration closeout — 2026-12-10
+
+- Final exact PR head: `821fee89df1be98ef89502bbbde0f00c2367179d`; reconciled against current Main before validation (0 commits behind).
+- CI [#48497144038](https://github.com/yqh-core/dev-tools/actions/runs/48497144038): SUCCESS.
+- Independent Verify [#48497143928](https://github.com/yqh-core/dev-tools/actions/runs/48497143928): SUCCESS; **368 Chromium tests passed / 0 failed** in 7.4 minutes. Typecheck/build, all screenshot uploads, artifact validation and aggregate build succeeded.
+- `pdf-tools-responsive` artifact ID `16380430105` contains four actual 320px Chromium screenshots (Merge, Split, Compress, Watermark); downloaded ZIP was inspected.
+- PR [#494](https://github.com/yqh-core/dev-tools/pull/494) squash-merged as Main `60556407b23bf92cd81319fb3c81e4ab96f42221`.
+- Post-merge Main CI #48499132139 and Verify #48499132300 succeeded. Application validation lanes were skipped by the exact test/docs/control-plane classifier; the aggregate Build gate succeeded.
+- Post-merge read-only Main smoke #48499202860 succeeded with `waitForDeploy=false`; no new site deployment was awaited. Main SEO crawl wait/crawl/quality gates and API Studio production smoke were skipped. The separate Main `Cloudflare Pages: apistudio` check was still in progress when this checkpoint was written and is not claimed as successful or as a Production release.
+- No runtime product source, public page copy, title/H1/description, route, canonical, robots, Sitemap, locale, consent/analytics or production configuration changed. No traffic, Search Console, GA4, rankings or search-performance data was accessed.
