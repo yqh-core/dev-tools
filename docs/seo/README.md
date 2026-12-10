@@ -11,7 +11,7 @@ PR [#487](https://github.com/yqh-core/dev-tools/pull/487) was squash-merged as `
 
 ### Active — Image Resize, Crop and Color Picker acceptance
 
-The prior PR [#484](https://github.com/yqh-core/dev-tools/pull/484) is superseded for integration. Its branch was 24 commits ahead / 2 behind current Main and diverged; GitHub reported it non-mergeable. Its historical CI/Verify evidence is not reused.
+The prior PR [#484](https://github.com/yqh-core/dev-tools/pull/484) is superseded for integration. Its branch was 24 commits ahead / 3 behind current Main and diverged; GitHub reported it non-mergeable. Its historical CI/Verify evidence is not reused.
 
 The replacement branch is `seo/image-tools-acceptance-main-2026-12-10b`, created from the current Main above. It carries tests for three existing canonical routes and two bounded mobile corrections:
 - Image Resize: visible, full-width dimensions controls at narrow viewports.

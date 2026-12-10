@@ -429,7 +429,7 @@ Never convert keyword-map priority, third-party volume/KD, average position, a s
 ## Execution update — 2026-12-10 (Image workflow acceptance re-based)
 
 - Documentation-only QA PR #487 was squash-merged as `2dcc633623cd6874a6b25881a327aea4ffc5dd12` after exact-head CI and Verify succeeded. Its 320px Image Crop note distinguishes Production source inspection from Preview E2E; it does not claim Production interaction.
-- Former image-workflow PR #484 is superseded for integration: its branch was 24 commits ahead / 2 behind Main and diverged. Its historical CI/Verify apply only to that exact head.
+- Former image-workflow PR #484 is superseded for integration: its branch was 24 commits ahead / 3 behind current Main and diverged. Its historical CI/Verify apply only to that exact head.
 - Exact-head Verify `48355735091` completed with 362/363 Chromium tests passing. The sole failure was Color Picker touch sampling. The browser-confirmed canvas pixel was correct, but the result stayed empty after raw absolute-coordinate touch.
 - The current-Main replacement branch `seo/image-tools-acceptance-main-2026-12-10b` carries the existing tool acceptance, source-backed Crop and Resize mobile corrections, and a bounded touch-test targeting change: scroll the canvas into view, then use locator-relative `canvas.tap({ position: { x: 25, y: 5 } })` with touch enabled. This remains TO_VERIFY until exact-head CI/Verify and artifact checks pass.
 - The branch reuses the existing Main Chromium lane, ownership self-check and grouped screenshot artifact. No new workflow/job/runner/Playwright lane, URL or guide is added.
