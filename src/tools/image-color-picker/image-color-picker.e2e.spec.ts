@@ -64,9 +64,9 @@ test.describe('P1 browser acceptance - Image Color Picker', () => {
       const canvasBounds = await canvas.boundingBox();
       expect(canvasBounds).not.toBeNull();
       expect(canvasBounds!.width).toBeGreaterThanOrEqual(40);
-      // Locator.tap positions are measured from the element padding box.
-      // The component maps pointer coordinates past the border to source-image pixels.
-      await canvas.tap({ position: { x: 25, y: 5 } });
+      // Tap the centre of source pixel (25, 5), not its upper-left boundary.
+      // Fractional centres avoid touch-coordinate rounding onto the preceding row.
+      await canvas.tap({ position: { x: 25.5, y: 5.5 } });
 
       await expect(page.getByTestId('picker-result')).toContainText('#00FF00');
       await expect(page.getByTestId('value-rgb')).toHaveText('rgb(0, 255, 0)');

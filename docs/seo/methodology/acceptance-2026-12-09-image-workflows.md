@@ -120,3 +120,14 @@ Previous current-main head: `1421af05e7c3d39ac657daf9863d697b198fa412`.
 - The canvas had both `pointerdown` and `click` mapped to the same sampling handler. The current correction leaves the unified Pointer Events path as the single sampling entry point; pointerdown supports mouse, touch and pen, avoiding duplicate sampling from the synthesized click following a pointer gesture. The source still maps the event past the canvas border and into the drawable client box.
 - The Image Crop 1200×600 responsive/export checks and Image Resize narrow-width controls passed on the prior head. The existing Main Chromium lane and grouped screenshot artifact remain unchanged.
 - This is a corrective hypothesis until fresh exact-head CI, full Chromium Verify, artifact validation and aggregate gate pass. Prior green CI/failed Verify are not reused. No page copy, titles, H1/meta, route/keyword maps, canonical, robots, Sitemap, locale, analytics, consent or Production configuration changed.
+
+
+
+## 2026-12-10 seventh exact-head result — mobile touch pixel-centre targeting
+
+Replacement current-Main PR #491 head: f1908ccc7b09989ac231c97b2c08926558c96114.
+- Exact-head CI #48476818882: SUCCESS.
+- Exact-head Verify #48476818638: 362/363 Chromium cases passed; only Color Picker's 320px touch-coordinate assertion failed. The expected green pixel was sampled, but the displayed position was x=25, y=4 instead of x=25, y=5. Crop, Resize, grouped screenshot uploads, build and the rest of the selected browser suite passed.
+- The prior test tapped at integer coordinate (25,5), the upper-left boundary of the target pixel. On the touch-enabled browser path that boundary can be quantized into the preceding row even while the sampled colour is green. The next regression tap targets the centre (25.5,5.5) of source pixel (25,5); the assertion remains exactly x=25, y=5, with the same expected #00FF00, rgb(0,255,0) and hsl(120,100%,50%). This is a test-input precision correction, not a relaxed expected result.
+- The product handler remains on one Pointer Events path and maps from the canvas border to the drawable client box. No output-coordinate rounding or one-pixel tolerance is added.
+- Fresh exact-head CI, independent full Chromium Verify, screenshot/artifact validation, aggregate gate and clean mergeability are required again.

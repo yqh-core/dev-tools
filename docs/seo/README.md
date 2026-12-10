@@ -1,24 +1,22 @@
-## Latest execution checkpoint — 2026-12-10 (URL Parser integrated; image-tools corrective current-Main branch)
+## Latest execution checkpoint — 2026-12-10 (Image Tools touch precision follow-up; IPv4/MAC exact checks passed)
 
-Current Main: `41612f5b95a7bde797c317a689590aec9afc32d3`.
+Current Main: 41612f5b95a7bde797c317a689590aec9afc32d3.
 
-### Integrated — PR #489 URL Parser repeated-query preservation
-- PR [#489](https://github.com/yqh-core/dev-tools/pull/489) was squash-merged as `41612f5b95a7bde797c317a689590aec9afc32d3`.
-- Exact-head CI [#48470744491](https://github.com/yqh-core/dev-tools/actions/runs/48470744491) and Verify [#48470744283](https://github.com/yqh-core/dev-tools/actions/runs/48470744283) passed, including Main Chromium validation and the aggregate gate.
-- Post-merge Main CI [#48476307666](https://github.com/yqh-core/dev-tools/actions/runs/48476307666) and Verify [#48476307691](https://github.com/yqh-core/dev-tools/actions/runs/48476307691) completed successfully; tree-identical validation reuse was applied where appropriate. This is repository integration evidence, not Production deployment or search-index evidence.
+### Integrated — PR #489 URL Parser
+- PR #489 was squash-merged as 41612f5. Exact-head CI #48470744491 and Verify #48470744283 passed; post-merge Main CI #48476307666 and Verify #48476307691 passed.
+- The automatic Main-triggered Cloudflare Git deploy completed. Post-deploy SEO smoke #48476368770 passed, including production homepage visual checks. The separate Main-only technical crawl and quality gate #48476368818 passed. These are deployment/crawler QA results only; no traffic, GSC, GA4 or search-performance data was reviewed.
 
-### Active — Image Resize, Image Crop and Color Picker acceptance
-- The old PR [#488](https://github.com/yqh-core/dev-tools/pull/488), head `1421af05e7c3d39ac657daf9863d697b198fa412`, passed CI [#48471570192](https://github.com/yqh-core/dev-tools/actions/runs/48471570192) but Verify [#48471569927](https://github.com/yqh-core/dev-tools/actions/runs/48471569927) failed one of 363 Chromium assertions: Color Picker reported y=4 for the requested source pixel y=5. Resize and Crop acceptance passed.
-- Fresh branch `seo/image-tools-acceptance-main-2026-12-10c` is based directly on the merged Main above. The current correction uses one Pointer Events sampling path and aligns the Playwright touch target with the documented padding-box coordinate origin. It retains the exact `(25,5)` source-pixel assertion; no expected output is relaxed.
-- Fresh exact-head CI, full Chromium Verify, screenshot artifact validation, aggregate gate and clean mergeability are required. Previous checks are diagnostic only.
+### Image Tools — PR #491
+- PR #491 head f1908ccc7b09989ac231c97b2c08926558c96114: CI #48476818882 SUCCESS; Verify #48476818638 FAILED 362/363. Only Color Picker reported y=4 for an integer touch exactly on the target pixel's upper-left boundary. Image Resize and Crop, all other selected Chromium tests and screenshot upload steps passed.
+- The next exact-head correction targets the centre (25.5,5.5) of source pixel (25,5) to avoid touch-coordinate rounding at a pixel boundary. The test continues to require exact position (25,5) and exact green HEX/RGB/HSL output. No source output tolerance or page metadata change.
+- Require fresh exact-head CI + full Verify and a clean aggregate gate before integration.
 
-### Next cohort — IPv4 Converter + MAC Generator
-- PR #490's source/test correction is committed at `c313b8a937fa4be358259eebd4d32da7398a000d`; CI [#48476126348](https://github.com/yqh-core/dev-tools/actions/runs/48476126348) passed. Its independent Verify [#48476126196](https://github.com/yqh-core/dev-tools/actions/runs/48476126196) was still running at this checkpoint.
-- PR #490 is stacked on the now-merged PR #489 branch; it must be recreated/re-based onto then-current Main without force-pushing before merge consideration. Do not merge the stale stacked branch.
-- Existing routes only. Preserve the eight-character IPv4 hex representation, MAC default uppercase/colon behavior, exact tests and responsive screenshots. Keep both P2 records candidate-only with `landed: false`.
+### IPv4 + MAC — PR #490
+- PR #490 exact-head CI #48476126348 SUCCESS; Verify #48476126196 SUCCESS, including all selected browser cases and screenshot-artifact validation. The fixes cover eight-digit IPv4 hex output and MAC default uppercase/colon recovery behavior.
+- Its branch is still stacked on the squashed URL Parser feature branch. Do not merge it as-is. Re-create the tested source/test/workflow/docs delta on current Main in a fresh non-force-pushed branch and require fresh exact-head CI/Verify. Keep both P2 keyword-map rows candidate-only with landed: false.
 
-### Operating boundaries
-No traffic, analytics, GSC or GA4 data was queried. S1′ editorial freeze, no-new-URL, no-cost and single-source route/canonical/Sitemap/robots controls remain active. No title/H1/meta/page-copy change, Production deployment, DNS/Cloudflare setting, consent/analytics change, AdSense action or paid spend is included.
+### Boundaries
+S1′ editorial freeze, no-new-URL, English-first single-URL SEO model and no-cost policy remain active. No traffic, Search Console, GA4, ranking or keyword-performance data was queried. No public copy/title/H1/meta, route/keyword map, canonical, robots, Sitemap, locale, analytics/consent, Cloudflare/DNS, AdSense or paid-spend change.
 
 ---
 

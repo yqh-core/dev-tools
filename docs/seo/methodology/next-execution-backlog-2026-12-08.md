@@ -1,18 +1,22 @@
-## Latest execution checkpoint — 2026-12-10 (PR #489 integrated; Image Tools revalidation on fresh Main)
+## Latest execution checkpoint — 2026-12-10 (Image Tools touch precision follow-up; IPv4/MAC exact checks passed)
 
-Base Main: `41612f5b95a7bde797c317a689590aec9afc32d3`.
+Current Main: 41612f5b95a7bde797c317a689590aec9afc32d3.
 
-- PR #489 URL Parser repeated-query preservation was squash-merged as `41612f5b95a7bde797c317a689590aec9afc32d3`. Exact-head CI #48470744491 and Verify #48470744283 passed; post-merge Main CI #48476307666 and Verify #48476307691 completed successfully. This does not represent Production publication.
-- Image tools old PR #488 head `1421af05e7c3d39ac657daf9863d697b198fa412`: CI #48471570192 SUCCESS; Verify #48471569927 FAILED 362/363. Only the 320px Color Picker target assertion failed (reported y=4 vs target y=5); Crop's large-source layout/export and Resize's mobile controls passed.
-- Fresh branch `seo/image-tools-acceptance-main-2026-12-10c` is based on Main `41612f5`. It removes the incorrect border-box offset from Playwright Locator.tap (official documentation defines tap positions from the element padding box), and removes the redundant click callback so Pointer Events are the single sampling path for mouse/touch/pen. Keep the exact source-coordinate assertion; fresh exact-head CI/Verify must prove the correction.
-- PR #490 IPv4/MAC source/test fix at `c313b8a937fa4be358259eebd4d32da7398a000d`: CI #48476126348 SUCCESS. The independent Verify #48476126196 had not yet completed at checkpoint. Its base is the now-merged PR #489 branch, so create a non-force-pushed current-Main branch and fresh PR after image acceptance. Do not merge the old stacked PR.
-- The P2 keyword-map records remain candidate-only / `landed: false`; do not claim search-demand validation or edit frozen page metadata. Existing routes only.
+### Integrated — PR #489 URL Parser
+- PR #489 was squash-merged as 41612f5. Exact-head CI #48470744491 and Verify #48470744283 passed; post-merge Main CI #48476307666 and Verify #48476307691 passed.
+- The automatic Main-triggered Cloudflare Git deploy completed. Post-deploy SEO smoke #48476368770 passed, including production homepage visual checks. The separate Main-only technical crawl and quality gate #48476368818 passed. These are deployment/crawler QA results only; no traffic, GSC, GA4 or search-performance data was reviewed.
 
-### Acceptance policy
-All exact-head CI/Verify checks must complete successfully, artifacts and aggregate gate must pass, and GitHub must report clean mergeability before squash integration. Post-merge Main checks are required. CI, previews and browser tests do not prove indexation, rankings, traffic or revenue.
+### Image Tools — PR #491
+- PR #491 head f1908ccc7b09989ac231c97b2c08926558c96114: CI #48476818882 SUCCESS; Verify #48476818638 FAILED 362/363. Only Color Picker reported y=4 for an integer touch exactly on the target pixel's upper-left boundary. Image Resize and Crop, all other selected Chromium tests and screenshot upload steps passed.
+- The next exact-head correction targets the centre (25.5,5.5) of source pixel (25,5) to avoid touch-coordinate rounding at a pixel boundary. The test continues to require exact position (25,5) and exact green HEX/RGB/HSL output. No source output tolerance or page metadata change.
+- Require fresh exact-head CI + full Verify and a clean aggregate gate before integration.
 
-### Protected boundaries
-No traffic, Search Console, GA4 or analytics data was queried. No new URLs, guides, doorway pages, page-copy/title/H1/meta changes, paid SEO services/spend, Production deploy/publish, DNS/Cloudflare, analytics/consent or AdSense actions.
+### IPv4 + MAC — PR #490
+- PR #490 exact-head CI #48476126348 SUCCESS; Verify #48476126196 SUCCESS, including all selected browser cases and screenshot-artifact validation. The fixes cover eight-digit IPv4 hex output and MAC default uppercase/colon recovery behavior.
+- Its branch is still stacked on the squashed URL Parser feature branch. Do not merge it as-is. Re-create the tested source/test/workflow/docs delta on current Main in a fresh non-force-pushed branch and require fresh exact-head CI/Verify. Keep both P2 keyword-map rows candidate-only with landed: false.
+
+### Boundaries
+S1′ editorial freeze, no-new-URL, English-first single-URL SEO model and no-cost policy remain active. No traffic, Search Console, GA4, ranking or keyword-performance data was queried. No public copy/title/H1/meta, route/keyword map, canonical, robots, Sitemap, locale, analytics/consent, Cloudflare/DNS, AdSense or paid-spend change.
 
 ---
 
