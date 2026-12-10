@@ -78,6 +78,17 @@ test.describe('P1 browser acceptance - JSON to Query String Converter', () => {
     await expect(page.getByText('The query string could not be parsed; check for invalid escapes')).toBeVisible();
   });
 
+  test('rejects prototype-mutating parameter paths', async ({ page }) => {
+    await page.getByTestId('to-json').click();
+    await page.getByPlaceholder(/Paste JSON or a query string/).fill('__proto__[digdevboxPolluted]=yes');
+
+    await expect(page.getByText('The query string could not be parsed; check for invalid escapes')).toBeVisible();
+    const polluted = await page.evaluate(() =>
+      Object.prototype.hasOwnProperty.call({}, 'digdevboxPolluted'),
+    );
+    expect(polluted).toBe(false);
+  });
+
   test('keeps bidirectional conversion usable at 320px', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 320, height: 844 });
     await expectMobileShell(page);
