@@ -1,15 +1,20 @@
-## Prepared next P1 browser cohort — 2026-12-10 (Favicon and QR generators)
+## Completed P1 browser cohort — 2026-12-10 (Favicon and QR generators)
 
-The next source-backed existing-route batch is prepared from current Main `411aa720be786f3abc7250c31c969f2c3027a9d1`:
+The existing-route-only acceptance batch is complete on tested code head `d91f5d126131c491987124227c407c08783c4c47`, based on Main `411aa720be786f3abc7250c31c969f2c3027a9d1`.
 
-- `/favicon-generator/`: validate ICO structure/entries, 180px and 512px PNG downloads, transparent/white pixel behavior and HTML snippet.
-- `/qrcode-generator/`: dynamic text/URL updates, local generation, valid 1024px PNG download and mobile fit.
-- `/wifi-qrcode-generator/`: WPA/open/WPA2-EAP settings, hidden SSID, stale-output clearing, local generation, valid PNG download and mobile fit.
-- Existing Main Chromium Verify lane, validation ownership guard and one grouped screenshot artifact only. No new workflow/job/runner/Playwright project.
-- Existing P1 map state is a sequencing input only; no search-volume, ranking, indexation or revenue inference is made.
-- No page copy/title/H1/description, URL, guide, keyword map, canonical, robots, Sitemap, locale, consent, DNS/Cloudflare, AdSense or Production behavior changes.
+- PR #498: [https://github.com/yqh-core/dev-tools/pull/498](https://github.com/yqh-core/dev-tools/pull/498).
+- Exact-head CI #48517315805: SUCCESS.
+- Exact-head independent Verify #48517315873: SUCCESS; **373 passed / 0 failed** across the full Main Chromium regression. Main build, SEO/example checks, screenshot uploads, artifact validation and aggregate gate passed.
+- Grouped artifact #16388404739: three genuine 320×844 browser screenshots for Favicon, QR and WiFi QR. ZIP SHA-256 `b4400621becae2240dd28beb0bd56f4ab3697c534c7e2fbc6dd98625765e518a`; archive integrity and images inspected.
+- Functional coverage: ICO entries / PNG sizes / alpha-vs-white output / snippet; QR live refresh and 1024px PNG; WPA/open/WPA2-EAP WiFi state, hidden SSID, stale-output clearing and PNG; no relay for QR generation. 320px and 390px layouts passed no-horizontal-overflow checks.
+- No product runtime/UI, editorial copy, metadata, route, guide, keyword map or production configuration changed. No Production deployment was requested or performed. No search/traffic data was accessed.
+- Visual follow-up from the inspected 320px artifact: WiFi EAP/SSID field labels wrap tightly, and the privacy-choice panel is visible on first load in an unconsented browser context. Track small-screen readability / first-screen unobscured content separately from the no-overflow gate.
 
-Detailed source contracts: `docs/seo/methodology/acceptance-2026-12-10-favicon-qr-generators.md`. A draft PR is opened from this branch; exact-head gates remain pending.
+Detailed evidence: `docs/seo/methodology/acceptance-2026-12-10-favicon-qr-generators.md`.
+
+### Next existing-route cohort — P1 source review
+
+Proceed to `/html-entities/`, `/base-converter/` and `/html-wysiwyg-editor/`, already present in the landed keyword map. Build test coverage from actual implementation contracts; do not change protected public copy or create another URL. Validate the five escaped HTML-sensitive characters separately from the common-entity reference, integer conversion across bases 2–64 (including invalid digits/zero), and the current Tiptap editing features plus formatted read-only HTML output. Document unsupported features rather than implying a full HTML authoring editor.
 
 ---
 

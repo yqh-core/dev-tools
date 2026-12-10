@@ -1,13 +1,18 @@
-## Prepared next P1 cohort — 2026-12-10 (Favicon and QR generators)
+## Completed P1 browser acceptance — 2026-12-10 (Favicon and QR generators)
 
-The next source-backed, existing-route-only browser acceptance cohort is opened as a draft PR from a separate branch based on Main `411aa720be786f3abc7250c31c969f2c3027a9d1`:
+PR [#498](https://github.com/yqh-core/dev-tools/pull/498) completed source-backed browser acceptance on existing canonical routes only. Exact tested code head: `d91f5d126131c491987124227c407c08783c4c47`; base Main: `411aa720be786f3abc7250c31c969f2c3027a9d1`.
 
-- `/favicon-generator/`: validate ICO directory/entries, 180px and 512px PNG exports, transparent/white background behavior and HTML snippet.
-- `/qrcode-generator/`: validate live QR refresh after text/URL changes, valid 1024px PNG download and no API relay request.
-- `/wifi-qrcode-generator/`: validate WPA/open/WPA2-EAP QR refresh, hidden SSID, stale-output clearing, valid PNG download and no API relay request.
-- Reuse the Main Chromium lane and ownership guard; one grouped responsive screenshot artifact for 320px/390px checks. No new job, runner or Playwright project.
+- Exact-head CI [#48517315805](https://github.com/yqh-core/dev-tools/actions/runs/48517315805): **SUCCESS** — lint, API Relay/Worker lint and bundle checks, unit tests and typecheck.
+- Exact-head independent Verify [#48517315873](https://github.com/yqh-core/dev-tools/actions/runs/48517315873): **SUCCESS** — Main build/typecheck, SEO/example gates, CJK screenshot environment, Chromium regression and aggregate artifact gate all passed. The full Main Chromium suite recorded **373 passed / 0 failed** (8.6 minutes).
+- The grouped screenshot artifact [`favicon-qr-wifi-generators-responsive`](https://github.com/yqh-core/dev-tools/actions/runs/48517315873) (artifact ID `16388404739`, 149,675 bytes) contains exactly three real 320×844 PNG browser screenshots. ZIP SHA-256: `b4400621becae2240dd28beb0bd56f4ab3697c534c7e2fbc6dd98625765e518a`. All three images were opened and visually inspected.
+- Browser assertions passed at 320px and 390px without horizontal overflow. Visual review also records a small-screen polish follow-up: WiFi EAP/SSID labels wrap tightly at 320px, and the default unconsented state displays the privacy-choice panel over the page. These do not invalidate task generation/download tests, but future mobile visual checks should assess readability and unobstructed first-screen content, not only overflow.
+- No product runtime file, page copy, title, H1, description, URL, guide, keyword map, canonical, robots, Sitemap, locale or consent behavior was changed. The P1 keyword-map priority is sequencing metadata, not demand or ranking evidence. No traffic, GSC, GA4, Bing or ranking data was accessed.
 
-The three routes already exist in the P1 landed keyword map. This is implementation sequencing only, not evidence of search volume or rankings. No public copy/metadata or Production configuration is changed. Detailed contracts and test boundaries: [Favicon and QR generator acceptance](methodology/acceptance-2026-12-10-favicon-qr-generators.md).
+Detailed contracts, correction history and evidence: [Favicon and QR generator acceptance](methodology/acceptance-2026-12-10-favicon-qr-generators.md).
+
+### Next source-backed existing-route cohort
+
+Continue with the already mapped P1 pages `/html-entities/`, `/base-converter/` and `/html-wysiwyg-editor/`. Keep the editorial freeze intact; validate actual encoder/decoder boundaries, bases 2–64 and WYSIWYG output/limitations before deciding whether any runtime change is justified. No new URL is proposed.
 
 ---
 

@@ -25,12 +25,14 @@ The tests reuse the existing Main Chromium Verify lane, existing path-ownership 
 
 No new URL, guide, keyword-map record, page title, H1, description, page copy, canonical, robots, Sitemap, locale or consent behavior is changed. Existing S1′ editorial freeze remains intact. Browser tests do not claim indexing, rankings, traffic or revenue. No Search Console, GA4, analytics, traffic or search-performance data is accessed. No Production deployment, DNS/Cloudflare configuration change, AdSense action or paid spend is included.
 
-## Status
+## Completion evidence — 2026-12-10
 
-- Source-backed test specs and workflow ownership/artifact wiring are prepared on a branch from Main `411aa720be786f3abc7250c31c969f2c3027a9d1`.
-- A draft PR is opened from this branch; exact-head CI/Verify and browser artifacts are pending.
-- Production remains unchanged.
-
+- PR [#498](https://github.com/yqh-core/dev-tools/pull/498); tested code head `d91f5d126131c491987124227c407c08783c4c47`; base Main `411aa720be786f3abc7250c31c969f2c3027a9d1`.
+- Exact-head CI [#48517315805](https://github.com/yqh-core/dev-tools/actions/runs/48517315805): **SUCCESS**.
+- Exact-head independent Verify [#48517315873](https://github.com/yqh-core/dev-tools/actions/runs/48517315873): **SUCCESS**; full Main Chromium regression **373 passed / 0 failed**. Main build, SEO/example self-checks, CJK/Chromium setup, screenshot upload, artifact integrity checks and aggregate gate all passed.
+- Screenshot artifact `favicon-qr-wifi-generators-responsive`, artifact ID `16388404739`, size 149,675 bytes. Exactly three PNGs were inspected: Favicon, QR and WiFi QR, each 320×844. Archive SHA-256: `b4400621becae2240dd28beb0bd56f4ab3697c534c7e2fbc6dd98625765e518a`.
+- Tests also checked 390px viewport fit and found no horizontal overflow. Visual review noted a 320px readability follow-up: WiFi EAP/SSID labels wrap tightly; the privacy-choice panel is visible on first load while consent is undecided. These are not generation/download failures and do not invalidate the no-overflow gate; they should be addressed in a separate responsive polish batch.
+- No runtime product/UI source, public copy, metadata, URL, guide, keyword map, canonical, robots, Sitemap, locale or consent implementation changed. No deployment, paid spend, analytics change or search/traffic data access occurred.
 
 ## Exact-head test correction — 2026-12-10
 
@@ -38,4 +40,4 @@ No new URL, guide, keyword-map record, page title, H1, description, page copy, c
 - The sole failure was the searchable EAP method selector assertion. Searching for `PEAP` returned the related valid options `LEAP`, `TEAP` and `PEAP`; the test incorrectly required the complete result list to contain only `PEAP`.
 - Source review of `src/tools/wifi-qr-code-generator/useQRCode.ts` confirms those are legitimate entries in the existing EAP method list and `PEAP` is a supported method. No product defect was established.
 - Corrected the browser helper to assert one exact `PEAP` option and click that option, while retaining subsequent selected-value, generated QR, PNG download, no-relay and responsive assertions.
-- Product source and public copy remain unchanged. Fresh exact-head CI/Verify, all three screenshots, artifact integrity and aggregate-gate success are still required before acceptance.
+- Product source and public copy remain unchanged. The corrected exact-head checks are now complete: CI/Verify succeeded, all three screenshots were uploaded and inspected, artifact integrity passed, and the aggregate gate succeeded.
