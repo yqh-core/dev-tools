@@ -5,7 +5,7 @@ import { getErrorMessageIfThrows } from '@/utils/error';
 
 const inputProps = {
   'labelPosition': 'left',
-  'labelWidth': '170px',
+  'labelWidth': '124px',
   'labelAlign': 'right',
   'readonly': true,
   'mb-2': '',
@@ -80,14 +80,14 @@ const error = computed(() =>
         placeholder="Base64 version will be here..."
       />
 
-      <div flex items-baseline>
-        <n-input-group style="width: 160px; margin-right: 10px">
+      <div class="custom-base-row">
+        <n-input-group class="custom-base-control">
           <n-input-group-label> Custom: </n-input-group-label>
           <n-input-number v-model:value="outputBase" max="64" min="2" />
         </n-input-group>
 
         <InputCopyable
-          flex-1
+          class="custom-base-output"
           v-bind="inputProps"
           :value="errorlessConvert({ value: input, fromBase: inputBase, toBase: outputBase })"
           :placeholder="`Base ${outputBase} will be here...`"
@@ -98,7 +98,37 @@ const error = computed(() =>
 </template>
 
 <style lang="less" scoped>
-.n-input-group:not(:first-child) {
-  margin-top: 5px;
+.custom-base-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.custom-base-control {
+  width: 160px;
+  flex: 0 0 160px;
+}
+
+.custom-base-output {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+@media (max-width: 480px) {
+  .custom-base-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .custom-base-control {
+    width: min(100%, 160px);
+    flex: 0 0 auto;
+  }
+
+  .custom-base-output {
+    width: 100%;
+  }
 }
 </style>

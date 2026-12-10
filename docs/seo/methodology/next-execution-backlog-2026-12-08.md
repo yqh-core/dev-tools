@@ -1,33 +1,37 @@
-## Current Main execution checkpoint — 2026-12-10 (P1 OTP/Password/IBAN merged; Favicon and QR rebase)
+## Current Main execution checkpoint — 2026-12-10 (PR #499 integrated; PR #500 verified; next P1 batch staged)
 
-Current Main: `82c4a10be19cb5e7d016754eaaaeb5fb1723b61c`.
+Current Main: `09b7df0a5c4ec1b6490fa945ad1b27e37f7f70e6`.
 
-### Integrated — PR #496
+### Integrated — PR #499: Favicon / QR / WiFi QR
 
-- PR #496 merged by squash as `82c4a10`.
-- Tested source head `e2c6b86b5d5ca5749ad631e3da1cc5b44b898e98`: CI #48503002208 SUCCESS; Verify #48503001979 SUCCESS, **382/382 Chromium tests passed**; three genuine 320px screenshots inspected; Pages PR Previews succeeded.
-- This adds test coverage for three existing canonical tools only; no runtime source, public content or URL changes.
+- PR [#499](https://github.com/yqh-core/dev-tools/pull/499) merged by squash as `09b7df0`; exact-head CI #48535648615 and Verify #48535648610 succeeded, **387/387 Chromium tests passed**.
+- Artifact #16402690101 contains three reviewed 320×844 PNGs; ZIP SHA-256 `826d68a2e19ed622d4957f82cc3453cf9685228ac68e1bdbd500185d9fe80484`.
+- Post-merge Main CI #48537556860 and Verify #48537556854 succeeded. No Production deployment/indexing claim.
 
-### Current-Main rebase — Favicon / QR / WiFi QR
+### Verified — PR #500: HTML Entities / Base Converter / HTML WYSIWYG
 
-- New branch: `test/seo-p1-favicon-qr-wifi-generators-current-main-2026-12-10b`, based on `82c4a10`.
-- Reapplies the three existing-route Playwright specs, adds them to the existing Main Chromium list and extends the current ownership/artifact guard. It uses one grouped responsive artifact and no new workflow/job/runner/browser project.
-- The previous #498 code head passed 373/373 on the older `411aa720` base; those checks are historical only. Fresh exact-head CI, Verify, artifact validation and aggregate gate are required for this rebase.
+- [PR #500](https://github.com/yqh-core/dev-tools/pull/500), branch `test/seo-p1-html-entities-base-wysiwyg-current-main-2026-12-10`, based on Main `09b7df0`; final code head `29730d11ab5362251c47e01b4d3dcd4ca4aca089`.
+- Exact-head CI #48545151015: SUCCESS. Independent Verify #48545151022: SUCCESS, **398 Chromium tests passed / 0 failed**; Main build/typecheck, responsive uploads, artifact integrity and aggregate gate all passed.
+- Cloudflare Pages PR Preview checks for `coderkit` and `apistudio`: SUCCESS.
+- Final artifact #16407525394 contains exactly three 320×844 PNGs (HTML Entities, Base Converter and WYSIWYG); ZIP SHA-256 `e5b3bf5db20f6d30480cf4553c4e914e8a9e3b5e042116d7c9113ecb2adcdc35`. ZIP integrity and all three images were inspected. All captures start at the top; no mobile drawer/consent overlay or document-wide overflow remains.
+- The Base Converter responsive result area now uses a compact 124px label and a stacked custom-base row below 480px. The WYSIWYG menu is horizontally scrollable at narrow widths. The source changes remain scoped to those existing tools.
+- Public HTML Entities guide discrepancy remains protected/frozen: literal `&copy;` is ampersand-encoded by the current Lodash escape implementation, contrary to the existing guide's pass-through wording. Do not edit without S1′ clearance.
+- PR is ready for review but not merged/published. Its limited rendered UI changes remain subject to the separate Production-release boundary.
 
-### Next existing-route queue
+### Next staged current-Main P1 cohort — Bcrypt / JSON Query / Git Memo
 
-After the Favicon/QR browser cohort closes, proceed in this order: `/html-entities/`, `/base-converter/`, then `/html-wysiwyg-editor/`. Preserve the behavior boundaries: HTML escaping is output encoding, not sanitization; Number Base Converter handles integer values in bases 2–64, not text Base64; the WYSIWYG editor uses Tiptap StarterKit and Prettier-formatted HTML output. Reuse existing canonical URLs and locked titles; do not expand keyword mapping. An older prepared HTML Entities / Bcrypt / JSON Query Params / Git Memo branch is stale and not wired into Verify; selectively reuse only the corrected HTML Entities assertions after a current-Main rebase and source recheck.
+Branch: `test/seo-p1-bcrypt-json-query-git-memo-current-main-2026-12-10c`, based on Main `09b7df0`.
 
-### Current-Main screenshot refinement — 2026-12-10
-
-The first current-Main head `c34294bc` passed CI #48529850495 and Verify #48529848603, including Chromium, artifact validation and the aggregate gate. Manual review of artifact #16399312772 (ZIP SHA-256 `6bee7f2138d604840f59a7b7c8d37a750ff299f300546b24123c9d98f2f50a83`) found optional analytics-choice overlays and inner-scroll screenshots that obscured the intended first-screen view. The specs now set the isolated browser's analytics preference to rejected and reset scroll containers before capture. This is test-context setup only, not a Production consent change. Fresh exact-head CI/Verify and screenshot inspection are required.
-
-WYG editor uses Tiptap StarterKit and Prettier-formatted HTML output. Reuse existing canonical URLs and locked titles; do not expand keyword mapping. An older prepared HTML Entities / Bcrypt / JSON Query Params / Git Memo branch is stale and not wired into Verify; selectively reuse only the corrected HTML Entities assertions after a current-Main rebase and source recheck.
+- Adds browser acceptance for `/bcrypt/`, `/json-to-get-params/`, `/git-memo/`; all are existing canonical routes with P1 / landed keyword-map entries. No new URL, Guide or keyword promotion.
+- Specs cover bcrypt hash format, compare match/mismatch, changed-input salt and the inexpensive 0→4 rounds boundary; nested JSON/query encoding and reverse parsing with invalid-input feedback; Git reference sections and the destructive `reset --hard` warning.
+- One grouped 320×844 artifact is added to the existing Main Chromium lane. Existing ownership guard and pinned action-count inventory are updated. No new workflow/job/runner/Playwright project.
+- The UI Salt count advertises 0–100 while locked bcryptjs 2.4.3 normalizes supported hash rounds to 4–31. This discrepancy is recorded; E2E does not benchmark high rounds and no UI fix is included.
+- This branch is prepared only. It has no PR or CI/Verify result yet; rebase and exact-head validation are required if Main changes before opening the PR.
 
 ### Guardrails
 
-No traffic/analytics/search-performance data. No GSC, GA4, ranking or search-volume lookup. S1′ editorial freeze, existing-route-only policy, English-first single URL and no-cost work remain active. Do not change title/H1/meta, public copy, keyword map, canonical, robots, Sitemap, locale, privacy/consent, DNS/Cloudflare, AdSense or Production release as part of this batch.
-
+No traffic, GSC, GA4, ranking, search-performance, search-volume or analytics data. S1′ editorial freeze, existing-route-only policy, English-first single URL and no-cost work remain active. No protected public copy, title/H1/meta, guide, keyword-map, canonical, robots, Sitemap, locale, consent/analytics, DNS/Cloudflare, AdSense, paid spend or Production deployment changed.
+ 
 ---
 
 ## Previous checkpoint — 2026-12-10 (before PR #496 merge): OTP, Password Strength and IBAN

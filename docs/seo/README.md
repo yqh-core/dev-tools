@@ -1,34 +1,40 @@
-## Latest execution checkpoint — 2026-12-10 (P1 OTP/Password/IBAN merged; Favicon and QR current-Main rebase)
+## Latest execution checkpoint — 2026-12-10 (PR #499 integrated; PR #500 exact-head acceptance verified)
 
-Current Main: `82c4a10be19cb5e7d016754eaaaeb5fb1723b61c`.
+Current Main: `09b7df0a5c4ec1b6490fa945ad1b27e37f7f70e6`.
 
 ### Integrated — PR #496: OTP Generator, Password Strength Analyser and IBAN Validator
 
 - PR [#496](https://github.com/yqh-core/dev-tools/pull/496) was squash-merged as `82c4a10`.
-- Tested head `e2c6b86b5d5ca5749ad631e3da1cc5b44b898e98), based on prior Main `411aa720`: exact CI [#48503002208](https://github.com/yqh-core/dev-tools/actions/runs/48503002208) SUCCESS; independent Verify [#48503001979](https://github.com/yqh-core/dev-tools/actions/runs/48503001979) SUCCESS, **382/382 Chromium tests passed**, with three real 320px screenshots inspected. Both Pages PR previews passed.
-- The merge adds browser acceptance for existing OTP, Password Strength and IBAN routes and extends the existing Main Verify lane/ownership guard. It does not change product runtime or protected public copy. Preview/test evidence is not a claim of a Production release, indexing or search performance.
+- Exact-head CI #48503002208 and independent Verify #48503001979 succeeded; **382 Chromium tests passed**, with three 320px screenshots inspected.
+- Existing-route browser acceptance only; no product runtime or protected public copy changed.
 
-### Rebased for fresh validation — Favicon and QR generator family
+### Integrated — PR #499: Favicon, QR Code and WiFi QR Code
 
-- The previous PR [#498](https://github.com/yqh-core/dev-tools/pull/498) tested the three existing routes `/favicon-generator/`, `/qrcode-generator/` and `/wifi-qrcode-generator/` on base Main `411aa720`: code-head CI #48517315805 and Verify #48517315873 succeeded (373/373); a docs-only exact-head child also passed CI #48527234620 and Verify #48527234628.
-- After #496 merged, GitHub reported the old #498 branch one commit behind and not mergeable. Its test source has therefore been reapplied to current Main `82c4a10` on branch `test/seo-p1-favicon-qr-wifi-generators-current-main-2026-12-10b`; this is a fresh revalidation candidate, not a merged release. New exact-head CI/Verify and aggregate gate are required; old-base checks are not reused.
-- Coverage includes real ICO/PNG bytes and dimensions, transparent/white output, QR refresh/download, WiFi WPA/open/EAP transitions and stale-output clearing, no-relay assertions, and 320px/390px overflow checks. One grouped responsive artifact is defined in the existing workflow.
-- Initial current-Main head `c34294bc`: CI #48529850495 SUCCESS; Verify #48529848603 SUCCESS, including Main Chromium regression, artifact integrity and aggregate gate. Artifact #16399312772 ZIP SHA-256: `6bee7f2138d604840f59a7b7c8d37a750ff299f300546b24123c9d98f2f50a83`. Manual screenshot review found avoidable capture defects: Favicon/WiFi images included the optional analytics-choice overlay and the QR image was captured from the inner scroller's mid-page position. The test files are being refined to explicitly reject optional analytics only in the isolated browser context and reset scroll containers before screenshot capture. This does not change Production consent defaults or runtime behavior.
-- Because the specs changed after artifact review, `c34294bc` is historical validation only. Require fresh exact-head CI, Verify, all three screenshot reviews and aggregate gate on the new head before acceptance.
+- PR [#499](https://github.com/yqh-core/dev-tools/pull/499) was squash-merged to Main as `09b7df0a5c4ec1b6490fa945ad1b27e37f7f70e6`; final tested PR head was `4ab64b49c50414fbe6861e198370c0e6a8800b29`, based on Main `82c4a10`.
+- Exact-head CI #48535648615 and Verify #48535648610 succeeded; **387 Chromium tests passed / 0 failed**. Artifact #16402690101 contained three inspected 320×844 screenshots; ZIP SHA-256 `826d68a2e19ed622d4957f82cc3453cf9685228ac68e1bdbd500185d9fe80484`.
+- Post-merge Main CI #48537556860 and Verify #48537556854 succeeded. No Production deployment or indexing claim.
 
+### PR #500 — HTML Entities, Base Converter and WYSIWYG
 
-- The previous PR [#498](https://github.com/yqh-core/dev-tools/pull/498) tested the three existing routes `/favicon-generator/`, `/qrcode-generator/` and `/wifi-qrcode-generator/` on base Main `411aa720`: code-head CI #48517315805 and Verify #48517315873 succeeded (373/373); a docs-only exact-head child also passed CI #48527234620 and Verify #48527234628.
-- After #496 merged, GitHub reported the old #498 branch one commit behind and not mergeable. Its test source has therefore been reapplied to current Main `82c4a10` on branch `test/seo-p1-favicon-qr-wifi-generators-current-main-2026-12-10b`; this is a fresh revalidation candidate, not a merged release. New exact-head CI/Verify and aggregate gate are required; old-base checks are not reused.
-- Coverage includes real ICO/PNG bytes and dimensions, transparent/white output, QR refresh/download, WiFi WPA/open/EAP transitions and stale-output clearing, no-relay assertions, and 320px/390px overflow checks. One grouped responsive artifact is defined in the existing workflow.
+- [PR #500](https://github.com/yqh-core/dev-tools/pull/500), branch `test/seo-p1-html-entities-base-wysiwyg-current-main-2026-12-10`, based on Main `09b7df0`. Scope remains the three existing canonical routes; no URL, Guide or keyword-map expansion.
+- Final code head: `29730d11ab5362251c47e01b4d3dcd4ca4aca089`.
+- Exact-head CI [#48545151015](https://github.com/yqh-core/dev-tools/actions/runs/48545151015): SUCCESS. Independent Verify [#48545151022](https://github.com/yqh-core/dev-tools/actions/runs/48545151022): SUCCESS; **398/398 Chromium tests passed**, Main build/typecheck and all screenshot uploads, artifact validation and aggregate gate succeeded.
+- Cloudflare Pages PR Preview checks `coderkit` and `apistudio`: SUCCESS. These are PR Previews, not Production publication.
+- Final screenshot artifact #16407525394 (`html-entities-base-wysiwyg-responsive-ac5b994a2fde86d0c23e8c638e83a6d9c7ea040d`) contains exactly three 320×844 PNGs. ZIP SHA-256: `e5b3bf5db20f6d30480cf4553c4e914e8a9e3b5e042116d7c9113ecb2adcdc35`; archive integrity passed.
+- Manual review: all three captures start at the page top; navigation drawer and consent-choice overlay are absent; first-screen controls are readable; no page-wide horizontal overflow. The Base Converter capture now includes its title, intro and input area (the earlier scrolled capture was rejected).
+- A source/guide discrepancy remains documented: the HTML Entities guide implies named/numeric references pass through unchanged, while Lodash encoding turns literal `&copy;` into `&amp;copy;`. Public copy stays frozen under S1′ pending editorial clearance.
+- PR #500 is ready for review, not merged or published. It contains scoped Base Converter and WYSIWYG runtime UI changes; Production publication remains a separate release decision.
 
-### Next prepared existing-route batch
+### Next prepared current-Main batch
 
-A separate earlier branch contains test-only specifications for `/html-entities/`, `/bcrypt/`, `/json-to-get-params/` and `/git-memo/`. It is not yet wired into the Main Verify lane and its base predates the latest Main. Reconcile it only after the current Favicon/QR shared-workflow cohort has passed, then run fresh exact-head CI/Verify; do not reuse its old branch checks.
+- Branch `test/seo-p1-bcrypt-json-query-git-memo-current-main-2026-12-10c`, based on Main `09b7df0`, adds browser acceptance and a grouped screenshot artifact for the existing `/bcrypt/`, `/json-to-get-params/` and `/git-memo/` routes.
+- The new specs are wired to the existing Main Chromium Verify lane and workflow ownership guard only. No PR or validation run has been opened yet.
+- The acceptance note documents the bcryptjs 2.4.3 rounds boundary, JSON duplicate-simple-key behavior and the Git `reset --hard` warning. This is staged work, not a test-pass claim.
 
 ### Boundaries
 
-S1′ editorial freeze, existing-route-only policy, English-first single-URL indexation and no-cost implementation remain active. No traffic, GSC, GA4, ranking, search-performance or analytics-landing data was accessed. No page copy/title/H1/description, route, guide, keyword map, canonical, robots, Sitemap, locale, consent/analytics, DNS/Cloudflare setting, AdSense action or paid spend changed. No Production publication is included.
-
+S1′ editorial freeze, existing-route-only policy, English-first single-URL indexation and no-cost implementation remain active. No traffic, GSC, GA4, ranking, search-volume or search-performance data was accessed. No protected title/H1/description/body/FAQ/example edit, canonical/robots/Sitemap/locale change, analytics/consent weakening, DNS/Cloudflare account change, AdSense action, paid spend or Production deployment was performed.
+ 
 ---
 
 ## Previous checkpoint — 2026-12-10 (before PR #496 merge): OTP, Password Strength and IBAN
