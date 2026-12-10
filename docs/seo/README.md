@@ -18,12 +18,14 @@ Current Main: `974c97a94450c6238d4ca02843e262a1fefa8ac6` (documentation-only che
 - Exact-head CI [#48573239059](https://github.com/yqh-core/dev-tools/actions/runs/48573239059) and independent Verify [#48573239044](https://github.com/yqh-core/dev-tools/actions/runs/48573239044) were running at this checkpoint. Recheck those exact runs and responsive screenshot artifact before merge; do not reuse earlier superseded-head results.
 - No new URL, Guide, title/H1/meta/body copy, keyword-map promotion, canonical, robots, Sitemap, tracking/consent or Production setting is included. No traffic, GSC, GA4, Bing, rankings, demand or analytics data was queried.
 
-### Next selected P2 cohort — three existing routes
+### Consolidated P2 cohort — PR #504
 
-- `/text-replacer/`: add browser acceptance for escaped literal matching, regex mode, optional case-insensitive matching, literal replacement text, empty replacement (deletion), invalid-regex feedback/recovery and narrow-screen fit. Do not alter locked public copy.
-- `/mime-types/`: extend the existing E2E for both lookup directions, curated-dataset search/no-results, accurate Nginx/Apache/static `_headers` snippets and responsive behavior. The data is curated, not a complete IANA registry.
-- `/phone-parser-and-formatter/`: extend current single/batch/CSV and 200-line-limit coverage with detail assertions and 320px fit. Correct the duplicate `Country` row label/key so ISO country code and full country name are distinguishable, eliminating the duplicate Vue key.
-- These are source-backed existing-route quality tasks, not traffic or demand claims. No new URL, Guide, keyword-map promotion or title/meta/body copy edit is part of this batch.
+- [PR #504](https://github.com/yqh-core/dev-tools/pull/504) consolidates nine existing routes into one Main Chromium acceptance cohort: Text Replacer, MIME Types, Phone Parser, Image Resize, Image Crop, Image Color Picker, IPv4 Address Converter, MAC Address Generator and SVG Placeholder Generator.
+- Source-backed corrections include unique ISO country code/Country name rows; responsive image controls and pixel-accurate image sampling; fixed-width IPv4 hexadecimal and visible validation feedback; and XML text escaping for custom SVG labels.
+- Existing canonical routes remain unchanged. P2 keyword candidates are not promoted. No new guides or metadata edits.
+- One existing Verify Chromium job, ownership guard and screenshot pipeline is reused. Exact-head CI, independent Verify, screenshots and artifact checks remain required.
+- Runtime changes remain RELEASE-HELD because merging to Main triggers Cloudflare Pages Production. Do not publish without separate Production-release authorization.
+- No traffic, GSC, GA4, Bing, ranking, search-performance or analytics data was queried. No DNS/Cloudflare setting, consent, AdSense or paid spend changed.
 
 ### Guardrails
 
