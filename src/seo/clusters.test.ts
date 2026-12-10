@@ -133,6 +133,7 @@ describe('resolveRelated — cross-task cluster membership', () => {
   it('does not manufacture same-category links for explicitly standalone tools', () => {
     const standaloneTools: Tool[] = [
       { path: '/keycode-info', category: 'Web' },
+      { path: '/og-meta-generator', category: 'Web' },
       { path: '/url-encoder', category: 'Web' },
       { path: '/html-entities', category: 'Web' },
       { path: '/today-in-history', category: 'Network' },
@@ -144,6 +145,7 @@ describe('resolveRelated — cross-task cluster membership', () => {
 
     expect([...STANDALONE_ALLOWLIST]).toEqual([
       '/keycode-info',
+      '/og-meta-generator',
       '/today-in-history',
       '/random-port-generator',
     ]);
