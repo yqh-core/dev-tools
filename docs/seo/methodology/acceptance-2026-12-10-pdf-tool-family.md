@@ -24,7 +24,7 @@ One grouped Main Chromium spec, `src/tools/pdf-merge/pdf-tools.e2e.spec.ts`, cov
 5. blank watermark validation followed by a valid watermarked PDF download;
 6. all four existing tool layouts at 320px and 390px, with four 320px screenshot captures.
 
-The same spec is added once to the existing Main Chromium Verify command and validation-ownership self-check. One grouped screenshot artifact, `pdf-tools-responsive`, is added to the existing Main artifact collection. No new workflow, job, runner, Playwright project, parallel browser lane or production deployment was created. The PDF fixture adapter and its declaration are explicitly test-only; the source adapter uses the repository's test-only filename convention, and the declaration path is asserted non-deployable by the shared deployment classifier so this batch does not accidentally trigger a Production release wait.
+The same spec is added once to the existing Main Chromium Verify command and validation-ownership self-check. One grouped screenshot artifact, `pdf-tools-responsive`, is added to the existing Main artifact collection. No new workflow, job, runner, Playwright project, parallel browser lane or production deployment was created. The PDF fixture adapter uses a `.fixture.mjs` filename so Vitest does not mistake it for a unit-test suite. Both the fixture and type declaration are explicitly marked non-deployable by the shared classifier and regression-tested, so this batch does not accidentally trigger a Production release wait.
 
 ## Privacy, content and release boundary
 
