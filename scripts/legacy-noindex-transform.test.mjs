@@ -25,6 +25,7 @@ describe('applyLegacyNoindexMeta', () => {
       + '<style>.sample::after { content: \'<meta name="robots" content="index,follow">\'; }</style>'
       + '<textarea><meta name="robots" content="index,follow"></textarea>'
       + '<title>Example: <meta name="robots" content="index,follow"></title>'
+      + '<noscript><meta name="robots" content="index,follow"></noscript>'
       + '<template><meta name="robots" content="index,follow"></template>'
       + '<meta data-name="robots" name="description" content="index,follow">';
     const html = '<html><head><title>Legacy</title>' + examples + '</head><body></body></html>';
