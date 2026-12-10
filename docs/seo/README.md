@@ -1,6 +1,6 @@
 ## Latest execution checkpoint — 2026-12-10 (PR #502 integrated; P1 existing-tool acceptance complete)
 
-Current Main: `fecb3f491c1dd5e50481b731df0bd1822322c769`.
+Current Main: `974c97a94450c6238d4ca02843e262a1fefa8ac6` (documentation-only checkpoint commit; no application or Production change).
 
 ### Integrated — PR #502: Bcrypt / JSON Query / Git Memo
 
@@ -10,6 +10,13 @@ Current Main: `fecb3f491c1dd5e50481b731df0bd1822322c769`.
 - JSON Query reverse parsing rejects `__proto__`, `prototype` and `constructor` path segments before assigning decoded values into objects. The E2E uses the rendered accessible direction button and verifies the prototype-pollution regression.
 - Artifact [#16409039795](https://github.com/yqh-core/dev-tools/actions/runs/48555591884/artifacts/16409039795) contains exactly three inspected 320×844 screenshots (Bcrypt, Git Memo and JSON Query). ZIP SHA-256: `925fdafad763c9bca51dcc6897cc35554247c2a0b4c0f345093fff3c6ebfbc55`. No page-wide horizontal overflow was observed.
 - Post-merge Main CI [#48557894767](https://github.com/yqh-core/dev-tools/actions/runs/48557894767) and Verify [#48557894652](https://github.com/yqh-core/dev-tools/actions/runs/48557894652): workflow SUCCESS. The exact-tree reuse detector confirmed successful exact-head CI/Verify and reused Main checks; the required aggregate build gate passed. API Studio validation was not required for this Main-only change.
+
+### Active P2 execution — PR #504
+
+- [PR #504](https://github.com/yqh-core/dev-tools/pull/504) is based on the current Main above and groups three existing routes: Text Replacer, MIME Types and Phone Parser.
+- Source-backed corrections: Text Replacer behavior is covered without copy changes; MIME lookup/config examples are checked against the curated dataset (not claimed to be the full IANA registry); Phone Parser now labels the ISO country code and full country name separately.
+- Exact-head CI [#48573239059](https://github.com/yqh-core/dev-tools/actions/runs/48573239059) and independent Verify [#48573239044](https://github.com/yqh-core/dev-tools/actions/runs/48573239044) were running at this checkpoint. Recheck those exact runs and responsive screenshot artifact before merge; do not reuse earlier superseded-head results.
+- No new URL, Guide, title/H1/meta/body copy, keyword-map promotion, canonical, robots, Sitemap, tracking/consent or Production setting is included. No traffic, GSC, GA4, Bing, rankings, demand or analytics data was queried.
 
 ### Next selected P2 cohort — three existing routes
 
