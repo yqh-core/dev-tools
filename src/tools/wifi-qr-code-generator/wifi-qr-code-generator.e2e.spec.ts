@@ -42,7 +42,57 @@ async function selectOption(
     const searchInput = select.locator('input.search-input');
     await expect(searchInput).toBeVisible();
     await searchInput.fill(searchTerm);
-    await expect(dropdown.locator('.c-select-dropdown-option')).toHaveText([option]);
+    // The searchable select can retain related EAP matches; choose the exact requested method.
+    const matchingOption = dropdown
+      .locator('.c-select-dropdown-option')
+      .filter({ hasText: new RegExp(`^${option}import { Buffer } from 'node:buffer';
+import { readFile } from 'node:fs/promises';
+import { type Page, expect, test } from '@playwright/test';
+
+const pngSignature = Buffer.from([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]);
+
+async function downloadPng(page: Page) {
+  const downloadPromise = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download qr-code' }).click();
+  const download = await downloadPromise;
+  const path = await download.path();
+  expect(path).toBeTruthy();
+  return { filename: download.suggestedFilename(), bytes: await readFile(path!) };
+}
+
+async function expectNoHorizontalOverflow(page: Page) {
+  const dimensions = await page.evaluate(() => ({
+    documentWidth: document.documentElement.scrollWidth,
+    viewportWidth: document.documentElement.clientWidth,
+  }));
+  expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+}
+
+async function selectOption(
+  page: Page,
+  selectLabel: string,
+  option: string,
+  optionIndex: number,
+  searchTerm?: string,
+) {
+  const label = page.locator('label').filter({ hasText: selectLabel });
+  await expect(label).toHaveCount(1);
+  const select = label.locator('xpath=..').locator('.c-select-input');
+  await expect(select).toHaveCount(1);
+  await select.focus();
+  await select.press('Enter');
+
+  const dropdown = select.locator('xpath=..').locator('.c-select-dropdown');
+  await expect(dropdown).toBeVisible();
+
+  if (searchTerm) {
+    const searchInput = select.locator('input.search-input');
+    await expect(searchInput).toBeVisible();
+) });
+    await expect(matchingOption).toHaveCount(1);
+    await matchingOption.click();
+    await expect(select).toContainText(option);
+    return;
   }
   else {
     for (let index = 0; index < optionIndex; index++) {

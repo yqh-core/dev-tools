@@ -30,3 +30,12 @@ No new URL, guide, keyword-map record, page title, H1, description, page copy, c
 - Source-backed test specs and workflow ownership/artifact wiring are prepared on a branch from Main `411aa720be786f3abc7250c31c969f2c3027a9d1`.
 - A draft PR is opened from this branch; exact-head CI/Verify and browser artifacts are pending.
 - Production remains unchanged.
+
+
+## Exact-head test correction — 2026-12-10
+
+- First exact-head run on `29062031f00fb977e3a5d69f7c7227e7329b69a5`: CI succeeded; independent Verify completed **372 passed / 1 failed**.
+- The sole failure was the searchable EAP method selector assertion. Searching for `PEAP` returned the related valid options `LEAP`, `TEAP` and `PEAP`; the test incorrectly required the complete result list to contain only `PEAP`.
+- Source review of `src/tools/wifi-qr-code-generator/useQRCode.ts` confirms those are legitimate entries in the existing EAP method list and `PEAP` is a supported method. No product defect was established.
+- Corrected the browser helper to assert one exact `PEAP` option and click that option, while retaining subsequent selected-value, generated QR, PNG download, no-relay and responsive assertions.
+- Product source and public copy remain unchanged. Fresh exact-head CI/Verify, all three screenshots, artifact integrity and aggregate-gate success are still required before acceptance.
