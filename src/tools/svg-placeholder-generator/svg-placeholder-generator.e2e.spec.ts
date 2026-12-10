@@ -1,16 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import { type Page, expect, test } from '@playwright/test';
-
-async function resetPageScroll(page: Page) {
-  await page.evaluate(() => {
-    window.scrollTo(0, 0);
-    for (const element of document.querySelectorAll<HTMLElement>('*')) {
-      if (element.scrollTop > 0) {
-        element.scrollTop = 0;
-      }
-    }
-  });
-}
+import { expect, test } from '@playwright/test';
 
 test.describe('P2 browser acceptance - SVG Placeholder Generator', () => {
   test.beforeEach(async ({ page }) => {
@@ -78,10 +67,11 @@ test.describe('P2 browser acceptance - SVG Placeholder Generator', () => {
       viewportWidth: document.documentElement.clientWidth,
     }));
     expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
-    await resetPageScroll(page);
+    const preview = page.locator('img[alt="Image"]');
+    await preview.scrollIntoViewIfNeeded();
     await page.screenshot({
       path: testInfo.outputPath('seo-p2-svg-placeholder-generator-320.png'),
-      fullPage: true,
+      fullPage: false,
     });
   });
 });

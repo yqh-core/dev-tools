@@ -61,11 +61,11 @@ test.describe('P2 browser acceptance - MAC Address Generator', () => {
       viewportWidth: document.documentElement.clientWidth,
     }));
     expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
-    await page.evaluate(() => window.scrollTo(0, 0));
+    await result.scrollIntoViewIfNeeded();
 
     await page.screenshot({
       path: testInfo.outputPath('seo-p2-mac-address-generator-320.png'),
-      fullPage: true,
+      fullPage: false,
     });
 
     await page.getByRole('button', { name: 'Copy', exact: true }).click();

@@ -31,18 +31,6 @@ async function makeImageFixture(page: Page, width = 40, height = 20) {
 async function prepareBrowser(page: Page) {
   await page.addInitScript(() => {
     localStorage.setItem('digdevbox.analytics-consent.v1', 'rejected');
-    localStorage.setItem('isMenuCollapsed', 'true');
-  });
-}
-
-async function resetPageScroll(page: Page) {
-  await page.evaluate(() => {
-    window.scrollTo(0, 0);
-    for (const element of document.querySelectorAll<HTMLElement>('*')) {
-      if (element.scrollTop > 0) {
-        element.scrollTop = 0;
-      }
-    }
   });
 }
 
@@ -73,13 +61,17 @@ test.describe('P1 browser acceptance - Image Crop', () => {
     await expect(ratioSelect).toContainText('1:1');
     await expect(page.getByTestId('crop-size')).toContainText('20×20');
 
+    const cropStage = page.getByTestId('crop-stage');
     const cropBox = page.getByTestId('crop-box');
+    await cropStage.scrollIntoViewIfNeeded();
     const initialLeft = await cropBox.evaluate(element => Number.parseFloat((element as HTMLElement).style.left));
     const bounds = await cropBox.boundingBox();
     expect(bounds).not.toBeNull();
-    await page.mouse.move(bounds!.x + bounds!.width / 2, bounds!.y + bounds!.height / 2);
+    const startX = bounds!.x + bounds!.width / 2;
+    const startY = bounds!.y + bounds!.height / 2;
+    await page.mouse.move(startX, startY);
     await page.mouse.down();
-    await page.mouse.move(bounds!.x + bounds!.width / 2 + 32, bounds!.y + bounds!.height / 2 + 16);
+    await page.mouse.move(startX + 32, startY + 8, { steps: 5 });
     await page.mouse.up();
     await expect.poll(() => cropBox.evaluate(element => Number.parseFloat((element as HTMLElement).style.left)))
       .toBeGreaterThan(initialLeft);
@@ -114,10 +106,10 @@ test.describe('P1 browser acceptance - Image Crop', () => {
     await expect.poll(() => output.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBe(1200);
     await expect.poll(() => output.evaluate(image => (image as HTMLImageElement).naturalHeight)).toBe(600);
     await expectNoHorizontalOverflow(page);
-    await resetPageScroll(page);
+    await output.scrollIntoViewIfNeeded();
     await page.screenshot({
       path: testInfo.outputPath('seo-p1-image-crop-320.png'),
-      fullPage: true,
+      fullPage: false,
     });
   });
 });

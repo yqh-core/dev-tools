@@ -34,17 +34,6 @@ async function prepareBrowser(page: Page) {
   });
 }
 
-async function resetPageScroll(page: Page) {
-  await page.evaluate(() => {
-    window.scrollTo(0, 0);
-    for (const element of document.querySelectorAll<HTMLElement>('*')) {
-      if (element.scrollTop > 0) {
-        element.scrollTop = 0;
-      }
-    }
-  });
-}
-
 async function expectNoHorizontalOverflow(page: Page) {
   const dimensions = await page.evaluate(() => ({
     documentWidth: document.documentElement.scrollWidth,
@@ -96,10 +85,10 @@ test.describe('P1 browser acceptance - Image Color Picker', () => {
       await expect(page.getByTestId('picked-pos')).toHaveText('x=25 · y=5');
 
       await expectNoHorizontalOverflow(page);
-      await resetPageScroll(page);
+      await page.getByTestId('picker-result').scrollIntoViewIfNeeded();
       await page.screenshot({
         path: testInfo.outputPath('seo-p1-image-color-picker-320.png'),
-        fullPage: true,
+        fullPage: false,
       });
 
       await page.getByTestId('copy-hex').click();

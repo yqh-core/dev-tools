@@ -35,17 +35,6 @@ async function prepareBrowser(page: Page) {
   });
 }
 
-async function resetPageScroll(page: Page) {
-  await page.evaluate(() => {
-    window.scrollTo(0, 0);
-    for (const element of document.querySelectorAll<HTMLElement>('*')) {
-      if (element.scrollTop > 0) {
-        element.scrollTop = 0;
-      }
-    }
-  });
-}
-
 async function expectNoHorizontalOverflow(page: Page) {
   const dimensions = await page.evaluate(() => ({
     documentWidth: document.documentElement.scrollWidth,
@@ -80,10 +69,10 @@ test.describe('P1 browser acceptance - Image Resize', () => {
     await expect.poll(() => output.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBe(80);
     await expect.poll(() => output.evaluate(image => (image as HTMLImageElement).naturalHeight)).toBe(40);
     await expectNoHorizontalOverflow(page);
-    await resetPageScroll(page);
+    await output.scrollIntoViewIfNeeded();
     await page.screenshot({
       path: testInfo.outputPath('seo-p1-image-resize-320.png'),
-      fullPage: true,
+      fullPage: false,
     });
 
     const downloadPromise = page.waitForEvent('download');
