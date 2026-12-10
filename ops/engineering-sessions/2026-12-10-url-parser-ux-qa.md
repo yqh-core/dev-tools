@@ -7,7 +7,9 @@ Date: 2026-12-10 (America/Chicago)
 - Product: DigDevBox Main / URL Parser
 - Environment: Production page content inspected; Main source inspected; local Node contract smoke executed. No interactive browser session was available.
 - Task: Parse a URL containing repeated query keys and an empty value; confirm every pair remains visible in original order.
-- Main SHA: `8f35f01861355c65fac28dd29799627dba6d07b5` (current base SHA recorded by active PR #510; Main push CI and Verify both terminal-success).
+- Main SHA: `8f35f01861355c65fac28dd29799627dba6d07b5` (active PR #510 base SHA).
+- Main push CI: [#48598331303](https://github.com/yqh-core/dev-tools/actions/runs/48598331303) SUCCESS; Verify: [#48598329333](https://github.com/yqh-core/dev-tools/actions/runs/48598329333) SUCCESS.
+- Rotation check: DigImg consent/history issue [#62](https://github.com/yqh-core/digimg/issues/62) is CLOSED; fix [PR #66](https://github.com/yqh-core/digimg/pull/66) is MERGED. The current control-board snapshot still says #62 is open, so live issue state supersedes that stale line. DigImg's separate Runner identity gate was not touched.
 - Production route: https://www.digdevbox.com/url-parser/
 - Active code PR context: #510 is the current Main-based code WIP (SEO related-link behavior), head `11fef8f0b10eee8833bb4cc117c56d5c935b9830`; this QA made no product-code changes.
 - Older URL Parser PR #463 is still open/draft on an older base and is not treated as current-head acceptance evidence.
@@ -35,7 +37,7 @@ Current Main `src/tools/url-parser/url-parser.vue` (blob `6e4fcf07482ec3b70de8c7
 const queryParameterEntries = computed(() => [...(urlParsed.value?.searchParams.entries() ?? [])]);
 ```
 
-The template renders one row per entry and uses `\u0060${parameterName}-${index}\u0060` as the row key, so repeated names do not collide at the Vue key level. This is the correct ordered-pair model; a single-value object projection such as `Object.fromEntries()` would lose repeated values.
+The template renders one row per entry and uses `` `${parameterName}-${index}` `` as the row key, so repeated names do not collide at the Vue key level. This is the correct ordered-pair model; a single-value object projection such as `Object.fromEntries()` would lose repeated values.
 
 The current page source uses the browser's native URL parser. It displays URL components and one row per query pair. The visible static page copy explains URL parts, default-port behavior, credentials in URLs and fragments. The inspected public HTML does not prove the deployed interactive bundle or actual runtime behavior.
 
