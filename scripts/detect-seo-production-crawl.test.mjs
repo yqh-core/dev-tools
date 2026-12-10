@@ -125,6 +125,25 @@ describe('SEO production crawl change classification', () => {
     expect(decision.waitForDeploy).toBe(true);
   });
 
+  it('skips a successful but superseded Main Verify event without waiting for an old deployment', () => {
+    const decision = classifyProductionCrawl({
+      eventName: 'workflow_run',
+      source: {
+        conclusion: 'success',
+        head_branch: 'main',
+        head_sha: 'a'.repeat(40),
+      },
+      currentMainSha: 'b'.repeat(40),
+      changedFiles: ['src/tools/example/example.vue'],
+    });
+
+    expect(decision.shouldRun).toBe(false);
+    expect(decision.waitForDeploy).toBe(false);
+    expect(decision.siteScope).toBe('none');
+    expect(decision.siteMatrix.include).toEqual([]);
+    expect(decision.reason).toMatch(/superseded event/);
+  });
+
   it('skips failed Verify runs and successful runs from non-main branches', () => {
     const failed = classifyProductionCrawl({
       eventName: 'workflow_run',
