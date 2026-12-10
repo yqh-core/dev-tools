@@ -25,9 +25,10 @@ No new workflow, runner or Playwright lane is added. The current Main Chromium l
 ### Next execution sequence
 
 1. Complete fresh exact-head CI and Verify for the replacement image workflow; require all selected Chromium tests, screenshot artifact validation, aggregate gate and clean mergeability.
-2. After this batch is accepted, continue with the next recorded existing-tool cohort: IPv4 Address Converter and MAC Address Generator.
-3. Keep S1′ page-content freeze active. Do not create URLs or rewrite page metadata from provider heuristics or low-volume GSC rows.
-4. Keep indexation, ranking, traffic and revenue as separately measured outcomes; no Production deployment is part of this branch.
+2. After image acceptance, rebase the URL Parser repeated-query preservation fix from stale PR #463 onto then-current Main. Preserve the existing route and page copy; require exact-head CI/Verify and do not reuse checks from the diverged branch.
+3. Follow with the prepared IPv4 Address Converter + MAC Address Generator browser-acceptance cohort. Their P2 mappings are candidates, not search-demand evidence; keep the MAC guide/source discrepancies in the post-freeze review queue.
+4. Keep S1′ page-content freeze active. Do not create URLs or rewrite page metadata from provider heuristics or low-volume GSC rows.
+5. Keep indexation, ranking, traffic and revenue as separately measured outcomes; no Production deployment is part of this branch.
 
 ---
 
@@ -457,3 +458,6 @@ Never convert keyword-map priority, third-party volume/KD, average position, a s
 - Record evidence window, source URL, affected routes, decisions and reviewer.
 - Do not create a competing backlog; update/reconcile existing Issues #57/#58/#59/#64 where appropriate.
 - No production deployment, DNS, analytics-consent change, AdSense review or sitewide page expansion is authorized by this archive.
+
+
+Sequence evidence: the later Issue #64 current-Main triage comment dated 2026-12-09T17:03:29Z identifies URL Parser repeated-query preservation as the next candidate after the active image-workflow and Sitemap-policy work. This supersedes the earlier 2026-12-09T16:23:54Z preparation note that listed IPv4/MAC first.

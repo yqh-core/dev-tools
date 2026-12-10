@@ -436,3 +436,14 @@ Never convert keyword-map priority, third-party volume/KD, average position, a s
 - Protected page content, title/H1/meta, keyword map, canonical, robots, Sitemap, locale, analytics/consent, DNS, Cloudflare settings, Production publishing/deployment, AdSense actions, paid services and spend remain unchanged.
 
 Do not infer Production deployment, Google indexation, ranking, traffic or revenue from CI/Preview evidence.
+
+
+## Priority sequence reconciliation — 2026-12-10
+
+The later current-Main source triage in Issue #64 (comment `7559246163`, 2026-12-09T17:03:29Z) explicitly places URL Parser repeated-query preservation after the active image-workflow and Sitemap-policy work. This supersedes the earlier prepared-but-not-started IPv4/MAC note (comment `7558037953`, 2026-12-09T16:23:54Z).
+
+After image acceptance:
+1. Rebase the URL Parser duplicate-query preservation fix from stale/diverged PR #463 onto current Main. Preserve existing route and protected page copy; add an E2E case for repeated keys plus malformed-input recovery and responsive fit. Require exact-head CI/Verify.
+2. Then proceed with the prepared IPv4 Address Converter + MAC Address Generator browser-acceptance cohort. Verify their source-backed outputs and controls; keep P2 candidate mappings as candidates, not measured demand. Reconcile the noted MAC guide/UI mismatches only after S1′ clearance.
+
+This is an execution-order correction only. No route, keyword map, page copy, title/H1/meta, canonical, robots, Sitemap, analytics/consent or Production setting changes.
