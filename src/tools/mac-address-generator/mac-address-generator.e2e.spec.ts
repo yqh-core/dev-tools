@@ -40,7 +40,7 @@ test.describe('P2 browser acceptance - MAC Address Generator', () => {
 
     await prefix(page).fill('aa-bb');
     await expect(page.getByText('Invalid partial MAC address', { exact: true })).toHaveCount(0);
-    await expect(output(page)).toHaveText(/^aa:bb:[0-9A-F]{2}:[0-9A-F]{2}:[0-9A-F]{2}:[0-9A-F]{2}$/);
+    await expect(output(page)).toHaveText(/^AA:BB:[0-9A-F]{2}:[0-9A-F]{2}:[0-9A-F]{2}:[0-9A-F]{2}$/);
   });
 
   test('copies the exact generated batch and fits a 320px viewport', async ({ page }, testInfo) => {

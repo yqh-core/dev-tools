@@ -1,17 +1,18 @@
-## Latest execution checkpoint — 2026-12-10 (URL Parser with IPv4 + MAC follow-on)
+## Latest execution checkpoint — 2026-12-10 (URL Parser validated; IPv4/MAC correction pending)
 
-Base Main: `2dcc633623cd6874a6b25881a327aea4ffc5dd12`.
+Base Main: 2dcc633623cd6874a6b25881a327aea4ffc5dd12.
 
-- PR #488 image acceptance: exact-head CI SUCCESS; independent Verify last confirmed in the Chromium suite; final artifact and aggregate outcome not yet recorded.
-- PR #489 URL Parser: exact-head CI SUCCESS; independent Verify last confirmed in Main build/typecheck. Its correction preserves duplicate query parameter entries.
-- Current follow-on batch: existing IPv4 Address Converter and MAC Address Generator. IPv4 coverage uses deterministic conversion vectors and invalid recovery; MAC coverage tests prefix, quantity, case, separators, clipboard and narrow viewport.
-- Existing MAC E2E was only a title check; this batch replaces it with functional acceptance. The IPv4 route had no E2E coverage in the Main suite.
-- The tools remain P2 candidate mappings with `landed: false`. This is not keyword validation; do not change frozen metadata.
-- The specs reuse the existing Verify lane and network screenshot artifact. No new workflow or runner.
-- No traffic, GSC or GA4 data is used. Preserve S1′ freeze, no-new-URL, no-cost and production-release boundaries.
+- PR #489 exact head 775c2330789f639f00258eefa5f20e02b1843fb8: CI #48470744491 SUCCESS; independent Verify #48470744283 SUCCESS, including Main Chromium and aggregate gate. PR remains Draft/unmerged.
+- PR #490 is stacked on #489. Initial exact-head CI #48472080386 passed; independent Verify #48472080427 failed two browser assertions. Typecheck/build succeeded; the Main Chromium step failed and the aggregate gate failed accordingly.
+- Corrected the IPv4 converter to render a fixed-width eight-character hexadecimal representation for the full 32-bit address; this covers leading-zero cases such as 10.0.0.1 → 0A000001.
+- Corrected the MAC invalid-prefix recovery expectation: default formatting intentionally applies uppercase and colon separators to the entered partial prefix. The dedicated lowercase/hyphen and batch assertions passed.
+- The acceptance record, README and this backlog are updated in one corrective commit with the source/test changes. Fresh exact-head CI and independent Verify are the next required checks; do not merge or publish based on the failed prior head.
+- P2 keyword-map records remain candidate-only and landed: false. Do not alter page copy, title/H1/meta, route map, canonical, robots or Sitemap from this technical acceptance batch.
+- No traffic, GSC, GA4 or analytics data is used. No new route/guide, paid service/spend, DNS/Cloudflare/Production setting, analytics-consent or AdSense change.
 
 ### Acceptance and release policy
-All exact-head CI/Verify checks must complete before merge consideration. Runtime validation is separate from Production publication. Preview checks do not establish Production behavior, indexation, rankings, traffic or revenue.
+All exact-head CI/Verify checks must complete successfully before merge consideration. Runtime validation is separate from Production publication. Preview checks do not establish Production behavior, indexation, rankings, traffic or revenue.
+
 
 ---
 

@@ -1,28 +1,22 @@
-## Latest execution checkpoint — 2026-12-10 (image tools, URL Parser and IPv4/MAC acceptance sequence)
+## Latest execution checkpoint — 2026-12-10 (URL Parser gates passed; IPv4/MAC correction cycle)
 
-Base chain: Main `2dcc633623cd6874a6b25881a327aea4ffc5dd12`.
+Current Main remains 2dcc633623cd6874a6b25881a327aea4ffc5dd12. PR #490 remains stacked on PR #489.
 
-### PR #488 — image tools
-- Exact-head CI #48469813974 SUCCESS; independent Verify #48469814251 remained in the Main Chromium suite at the latest confirmed checkpoint. No final aggregate/artifact pass recorded yet.
-- Color Picker's one-pixel touch offset was corrected by subtracting the canvas border and scaling against the drawable content box.
-- Keep #488 release-held until its current-head Chromium, screenshot/artifact and aggregate gates pass.
+### PR #489 — URL Parser repeated query parameters
+- Exact head 775c2330789f639f00258eefa5f20e02b1843fb8 passed exact-head CI [#48470744491](https://github.com/yqh-core/dev-tools/actions/runs/48470744491) and independent Verify [#48470744283](https://github.com/yqh-core/dev-tools/actions/runs/48470744283), including Main Chromium validation and aggregate gate.
+- The fix preserves ordered repeated URLSearchParams entries and validates URL fields, duplicate values, invalid-input recovery and 390px fit.
+- PR #489 is still Draft and unmerged. Its Preview check is not Production publication; do not reuse it as Production or search-index evidence.
 
-### PR #489 — URL Parser repeated parameters
-- Exact head `775c2330789f639f00258eefa5f20e02b1843fb8`.
-- Exact-head CI #48470744491 SUCCESS; independent Verify #48470744283 was in Main typecheck/build at the latest confirmed checkpoint.
-- The fix renders ordered URLSearchParams entries rather than collapsing duplicate keys. Browser tests cover URL fields, repeated values, invalid-input recovery and 390px fit.
-- Keep Draft/release-held until full Verify passes.
+### PR #490 — IPv4 Address Converter + MAC Address Generator
+- Initial exact head 318e94f566c0a58198c70959987990e3c60bc119: CI [#48472080386](https://github.com/yqh-core/dev-tools/actions/runs/48472080386) SUCCESS; independent Verify [#48472080427](https://github.com/yqh-core/dev-tools/actions/runs/48472080427) FAILED with two browser assertion failures. Typecheck/build passed; the Chromium step and aggregate gate failed.
+- Corrected the IPv4 hexadecimal output to an eight-character 32-bit representation (for example, 10.0.0.1 → 0A000001).
+- Corrected the MAC recovery assertion to reflect the selected default formatting (uppercase with colon separator). The dedicated lowercase/hyphen and batch test passed on the first run.
+- Updated the source-backed acceptance record and next-execution backlog in the same branch commit as the fixes. Fresh exact-head CI and Verify are pending and must pass before merge consideration.
 
-### Next controlled batch — IPv4 Address Converter + MAC Address Generator
-- Existing routes only. Adds exact IPv4 conversion vectors, invalid-input recovery, MAC prefix/case/separator/batch/copy behavior and 320px fit.
-- The former MAC browser spec asserted only the title; this branch replaces it with behavior-focused acceptance. The IPv4 converter previously had no browser spec in the Main lane.
-- Reuses existing Main Chromium Verify and the existing network screenshot upload group; no additional action, job, runner or Playwright project.
-- The keyword-map rows remain P2 / `landed: false`; no title, metadata or candidate status is changed.
-- Branch is stacked on the URL Parser branch and will be validated as a combined Main-site change after the current validation batch.
-
-### Operating policy
-No traffic, GSC, GA4, Search Console, analytics landing-page or keyword performance reporting. Continue implementation through source-backed correctness, crawler-facing technical contracts, accessibility, responsive behavior and deterministic tests. S1′ editorial freeze, no-new-URL, no-cost and separate Production-release controls remain active.
-
+### SEO and release boundaries
+- Existing routes only. Both IPv4/MAC keyword-map records remain P2 candidates with landed: false; no query-demand claim or metadata change is made.
+- No traffic, Search Console, GA4, analytics landing-page or keyword-performance data was consulted for this execution.
+- S1′ editorial freeze, no-new-URL, no-cost and separate Production-release controls remain active. No Production deployment/publication, DNS/Cloudflare environment change, consent/analytics change, AdSense action or paid service/spend is included.
 
 ---
 

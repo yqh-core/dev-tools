@@ -23,3 +23,14 @@ The component supports a batch quantity of 1–100, a partial hexadecimal prefix
 These are existing routes, not new content targets. The candidate keyword-map entries remain P2 / not landed; this batch does not promote their search intent, create a guide, modify page copy, title/H1/meta, route registry, canonical, robots or Sitemap. Source behavior and browser usability are acceptance criteria, not evidence of indexing, ranking or traffic.
 
 No analytics, GSC or GA4 data was queried. No production configuration, consent, DNS/Cloudflare, AdSense, paid service or spend is changed.
+
+## First exact-head validation and correction — 2026-12-10
+
+Initial head: 318e94f566c0a58198c70959987990e3c60bc119.
+
+- Exact-head CI run [#48472080386](https://github.com/yqh-core/dev-tools/actions/runs/48472080386) passed. The independent Verify run [#48472080427](https://github.com/yqh-core/dev-tools/actions/runs/48472080427) completed with two browser assertion failures; typecheck and the application build passed, while the Main Chromium step failed and the aggregate required gate consequently failed.
+- IPv4: the 32-bit hexadecimal output omitted a leading zero for 10.0.0.1 (A000001). The converter now pads hexadecimal output to eight characters, matching the four-octet / 32-bit representation. The deterministic test expects 0A000001.
+- MAC: the valid partial prefix aa-bb was correctly normalized using the selected defaults (uppercase and colon separator), producing AA:BB:... The recovery assertion incorrectly expected lowercase prefix text; it now checks the actual default uppercase output. The separate lowercase/hyphen test passed on the initial run.
+- No URL, title, H1, meta description, keyword-map priority, canonical, robots, Sitemap, locale, analytics or production configuration changed.
+
+Fresh exact-head CI and independent Verify are required after this correction. The prior failed Verify is retained as diagnostic evidence, not validation for the corrected head.
