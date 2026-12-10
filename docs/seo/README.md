@@ -1,4 +1,22 @@
-## Latest execution checkpoint — 2026-12-10 (P1 PDF tool family integrated; next existing-tool acceptance cohort)
+## Latest execution checkpoint — 2026-12-10 (P1 existing-tool browser acceptance: OTP, Password Strength and IBAN)
+
+Current Main: `411aa720be786f3abc7250c31c969f2c3027a9d1`. PR #496 is being reconciled from the prior Main `60556407` with the subsequent docs-only PR #497 commit.
+
+### Active — PR #496, three existing P1 routes
+- [PR #496](https://github.com/yqh-core/dev-tools/pull/496), branch `test/seo-p1-otp-password-iban-acceptance-current-main-2026-12-10`. Existing-route browser regression only; no product capability or URL is added.
+- **OTP Generator** `/otp-generator/`: existing Base32/hex and TOTP reference vectors, generated secret shape, six-digit current code, setup URI containing the selected secret, rendered QR data URL and 320px fit.
+- **Password Strength Checker** `/password-strength-analyser/`: estimate updates, visible dictionary-attack limitation, no `/api/apiproxy` relay request during synthetic input, and 320px fit. The displayed estimate is neither a guarantee nor a dictionary-attack model.
+- **IBAN Validator & Parser** `/iban-validator-and-parser/`: valid/invalid examples, lowercase/space/hyphen normalization, country/BBAN extraction, friendly format, empty-state cleanup and 320px fit. A valid checksum does not prove account ownership or payment availability.
+- The three existing specs are wired into the existing Main Chromium Verify lane and workflow-ownership guard. One combined `otp-password-iban-responsive` artifact is uploaded. The audited `actions/upload-artifact@v7.0.0` count is 31 → 32.
+- No new workflow, job, runner, Playwright project, URL, guide or keyword-map entry; no Vue/service source or protected public copy changes.
+- Exact-head CI/Verify, responsive artifact validation and aggregate build remain pending on the reconciled head.
+
+### Boundaries
+S1′ editorial freeze, existing-route-only policy, English-first single-URL indexation and no-cost implementation remain active. No traffic, GSC, GA4, ranking, search-performance or analytics-landing data was accessed. No protected copy/title/H1/description, route, keyword map, canonical, robots, Sitemap, locale, consent/analytics, DNS/Cloudflare setting, AdSense action or paid spend changed. No Production release is included.
+
+---
+
+## Previous checkpoint — 2026-12-10 (P1 PDF tool family integrated; next existing-tool acceptance cohort)
 
 Current Main: `60556407b23bf92cd81319fb3c81e4ab96f42221`.
 
