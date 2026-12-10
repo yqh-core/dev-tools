@@ -77,6 +77,9 @@ const mainSpecs = [
   'src/tools/bcrypt/bcrypt.e2e.spec.ts',
   'src/tools/json-to-get-params/json-to-get-params.e2e.spec.ts',
   'src/tools/git-memo/git-memo.e2e.spec.ts',
+  'src/tools/text-replacer/text-replacer.e2e.spec.ts',
+  'src/tools/mime-types/mime-types.e2e.spec.ts',
+  'src/tools/phone-parser-and-formatter/phone-parser-and-formatter.e2e.spec.ts',
   'src/tools/temperature-converter/temperature-converter.e2e.spec.ts',
   'src/tools/px-rem-converter/px-rem-converter.e2e.spec.ts',
   'src/pages/home-task-discovery.e2e.spec.ts',
@@ -113,6 +116,7 @@ const mainArtifacts = [
   'xml-formatter-yaml-prettify-responsive',
   'json-toml-yaml-converters-responsive',
   'temperature-px-rem-responsive',
+  'text-replacer-mime-types-phone-parser-responsive',
 ];
 
 function jobSection(name, nextName) {

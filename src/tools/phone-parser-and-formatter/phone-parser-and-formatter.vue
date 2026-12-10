@@ -91,11 +91,11 @@ const parsedDetails = computed(() => {
 
   return [
     {
-      label: 'Country',
+      label: 'ISO country code',
       value: parsed.country,
     },
     {
-      label: 'Country',
+      label: 'Country name',
       value: getFullCountryName(parsed.country),
     },
     {

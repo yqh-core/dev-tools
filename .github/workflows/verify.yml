@@ -168,6 +168,9 @@ jobs:
           src/tools/bcrypt/bcrypt.e2e.spec.ts
           src/tools/json-to-get-params/json-to-get-params.e2e.spec.ts
           src/tools/git-memo/git-memo.e2e.spec.ts
+          src/tools/text-replacer/text-replacer.e2e.spec.ts
+          src/tools/mime-types/mime-types.e2e.spec.ts
+          src/tools/phone-parser-and-formatter/phone-parser-and-formatter.e2e.spec.ts
           src/tools/temperature-converter/temperature-converter.e2e.spec.ts
           src/tools/px-rem-converter/px-rem-converter.e2e.spec.ts
           src/pages/home-task-discovery.e2e.spec.ts
@@ -323,6 +326,18 @@ jobs:
           if-no-files-found: warn
           retention-days: 3
 
+
+      - name: Upload Text Replacer, MIME Types and Phone Parser responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: text-replacer-mime-types-phone-parser-responsive-${{ github.sha }}
+          path: |
+            test-results/**/text-replacer-320.png
+            test-results/**/mime-types-320.png
+            test-results/**/phone-parser-320.png
+          if-no-files-found: warn
+          retention-days: 3
 
       - name: Upload consent and privacy settings responsive screenshots
         if: always()
