@@ -55,7 +55,7 @@ test.describe('P2 browser acceptance - SVG Placeholder Generator', () => {
     await expect(page.getByTestId('area-content').first()).toContainText('320 x 180');
 
     const firstFormRow = page.locator('.svg-placeholder-form-row').first();
-    const formColumns = await firstFormRow.locator(':scope > *').evaluateAll((elements) => elements.map((element) => {
+    const formColumns = await firstFormRow.locator(':scope > *').evaluateAll(elements => elements.map((element) => {
       const rect = element.getBoundingClientRect();
       return { top: rect.top, bottom: rect.bottom, width: rect.width };
     }));
