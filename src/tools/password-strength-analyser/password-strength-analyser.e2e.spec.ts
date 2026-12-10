@@ -36,11 +36,19 @@ test.describe('Tool - Password strength analyser', () => {
     await expect(page.getByText(/does not take into account the possibility of a dictionary attack/)).toBeVisible();
   });
 
-  test('keeps the password input and estimate readable at 320px', async ({ page }, testInfo) => {
+  test('keeps password estimation local and readable at 320px', async ({ page }, testInfo) => {
+    const relayCalls: string[] = [];
+    page.on('request', (request) => {
+      if (new URL(request.url()).pathname === '/api/apiproxy') {
+        relayCalls.push(request.url());
+      }
+    });
+
     await page.setViewportSize({ width: 320, height: 844 });
     await page.getByTestId('password-input').fill('ABCabc123!@#');
     await expect(page.getByTestId('crack-duration')).toHaveText('15,091 millennia, 3 centuries');
     await expectNoHorizontalOverflow(page);
+    expect(relayCalls).toEqual([]);
     await page.screenshot({
       path: testInfo.outputPath('seo-p1-password-strength-320.png'),
       fullPage: true,
