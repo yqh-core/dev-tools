@@ -50,7 +50,7 @@ test.describe('P1 browser acceptance - HTML Entities', () => {
 
   test('searches the entity reference by meaning and reports empty results', async ({ page }) => {
     const search = page.getByPlaceholder('Search by character, entity name or meaning, e.g. &amp; · em dash · copyright…');
-    const rows = page.locator('.entities-row').filter({ hasNot: page.locator('.entities-head') });
+    const rows = page.locator('.entities-row:not(.entities-head)');
 
     await search.fill('em dash');
     await expect(rows).toHaveCount(1);

@@ -6,7 +6,6 @@ async function prepareBrowser(page: Page) {
   await page.addInitScript(() => {
     localStorage.setItem('digdevbox.analytics-consent.v1', 'rejected');
     localStorage.setItem('isMenuCollapsed', 'true');
-    localStorage.removeItem('html-wysiwyg-editor--html');
   });
 }
 
