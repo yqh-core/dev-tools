@@ -46,7 +46,8 @@ test.describe('P1 browser acceptance - Bcrypt Hash Generator & Checker', () => {
     await page.goto('/bcrypt/');
   });
 
-  test('generates a bcrypt hash and verifies matching and non-matching plaintext', async ({ page }) => {
+  test('generates, copies and verifies matching and non-matching plaintext', async ({ page }) => {
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
     await expect(page).toHaveTitle('Bcrypt Hash Generator & Checker - DigDevBox');
     const plaintext = 'digdevbox-acceptance-secret';
     await page.getByPlaceholder('Your string to bcrypt...').fill(plaintext);
@@ -55,6 +56,9 @@ test.describe('P1 browser acceptance - Bcrypt Hash Generator & Checker', () => {
     await expect(hashField).toHaveValue(/^\$2[aby]\$10\$/);
     const hash = await hashField.inputValue();
     expect(hash).toHaveLength(60);
+
+    await page.getByRole('button', { name: 'Copy hash' }).click();
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(hash);
 
     await page.getByPlaceholder('Your string to compare...').fill(plaintext);
     await page.getByPlaceholder('Your hash to compare...').fill(hash);

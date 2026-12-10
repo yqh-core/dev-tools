@@ -47,14 +47,14 @@ test.describe('P1 browser acceptance - Git Commands Cheat Sheet', () => {
     await expect(page.getByRole('heading', { name: 'Get started', level: 2 })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Commit', level: 2 })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'I’ve made a mistake', level: 2 })).toBeVisible();
-    await expect(page.getByText('git config --global user.name "[name]"', { exact: true })).toBeVisible();
+    await expect(page.locator('pre').filter({ hasText: /git config --global user\.name "\[name\]"/ })).toBeVisible();
     await expect(page.getByText('git commit --amend --no-edit', { exact: true })).toBeVisible();
   });
 
   test('clearly warns that hard reset discards uncommitted work', async ({ page }) => {
     await expect(page.getByText(/--hard discards uncommitted changes in the working tree and index/)).toBeVisible();
     await expect(page.getByText('git reset HEAD~1 --hard', { exact: true })).toBeVisible();
-    await expect(page.getByText('git reset --hard origin/[branch-name]', { exact: true })).toBeVisible();
+    await expect(page.locator('pre').filter({ hasText: /git reset --hard origin\/\[branch-name\]/ })).toBeVisible();
   });
 
   test('keeps command examples usable without document overflow at 320px', async ({ page }, testInfo) => {
