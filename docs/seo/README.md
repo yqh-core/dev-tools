@@ -1,3 +1,39 @@
+## Latest execution checkpoint — 2026-12-10 (Main 09b7df0; PR #500 verified; next current-Main P1 cohort staged)
+
+Current Main: \`09b7df0a5c4ec1b6490fa945ad1b27e37f7f70e6\`.
+
+### Integrated — PR #499: Favicon, QR Code and WiFi QR Code
+
+- PR [#499](https://github.com/yqh-core/dev-tools/pull/499) merged as \`09b7df0\`.
+- Exact-head CI #48535648615 and Verify #48535648610 succeeded; **387 Chromium tests passed / 0 failed**.
+- Artifact #16402690101 contains three reviewed 320×844 screenshots; ZIP SHA-256: \`826d68a2e19ed622d4957f82cc3453cf9685228ac68e1bdbd500185d9fe80484\`.
+- Post-merge Main CI #48537556860 and Verify #48537556854 succeeded. No Production deployment or indexation claim.
+
+### Verified code — PR #500: HTML Entities, Base Converter and WYSIWYG
+
+- [PR #500](https://github.com/yqh-core/dev-tools/pull/500), code branch \`test/seo-p1-html-entities-base-wysiwyg-current-main-2026-12-10\`, based on Main \`09b7df0\`.
+- Final browser-code head: \`29730d11ab5362251c47e01b4d3dcd4ca4aca089\`.
+- Exact-head CI [#48545151015](https://github.com/yqh-core/dev-tools/actions/runs/48545151015): SUCCESS. Independent Verify [#48545151022](https://github.com/yqh-core/dev-tools/actions/runs/48545151022): SUCCESS; **398 Chromium tests passed / 0 failed**, including Main build/typecheck, all selected Chromium E2E, responsive screenshots, artifact integrity and aggregate gate.
+- Latest screenshot artifact #16407525394 contains exactly three genuine 320×844 PNGs. ZIP SHA-256: \`e5b3bf5db20f6d30480cf4553c4e914e8a9e3b5e042116d7c9113ecb2adcdc35\`; archive integrity and all three screenshots passed manual review. The Base Converter image now starts at the page top; the editor toolbar is horizontally accessible; no document-wide mobile overflow was observed.
+- Cloudflare Pages PR Preview checks \`coderkit\` / \`apistudio\` passed on the verified code head. Preview is not Production publication.
+- A docs-only child commit \`d15d67638a34912eaf350f6559d423e3d7ec6ec0\` updated these final evidence records. Its CI #48547542596 and Verify #48547542630 were started; those documentation-run checks are distinct from the completed 398-test code-head validation.
+- PR #500 remains Draft / unmerged because it includes scoped rendered UI changes and Production publication is a separate release decision. No site deployment is claimed.
+
+### Next staged current-Main P1 cohort — Bcrypt / JSON Query Params / Git Memo
+
+- Branch \`test/seo-p1-bcrypt-json-get-git-current-main-2026-12-10\`, based on Main \`09b7df0\`.
+- Three existing routes only: \`/bcrypt/\`, \`/json-to-get-params/\`, \`/git-memo/\`. Three Playwright specs, one grouped screenshot artifact, existing Main Verify lane and ownership guard are prepared; no workflow/job/runner is added.
+- JSON reverse parsing now rejects \`__proto__\`, \`prototype\` and \`constructor\` path segments before assignment; a browser regression checks that Object.prototype remains unchanged.
+- The bcrypt component's visible 0–100 salt count control conflicts with pinned \`bcryptjs@2.4.3\` behavior (effective work factor 4–31, with zero defaulting to 10). The browser tests use cost 4 only; this mismatch is documented, not silently represented as supported.
+- Repeated identical query keys overwrite earlier values in the current converter. The acceptance record does not claim repeated-value preservation.
+- The branch has not yet been opened as a PR; exact-head CI/Verify have not been run.
+
+### Boundaries
+
+S1′ editorial freeze, existing-route-only and no-cost policies remain active. No traffic, GSC, GA4, rankings, search volume or search-performance data was accessed. No new URL/Guide/keyword row, protected page copy or Production deployment, DNS/Cloudflare account, consent/analytics or AdSense change is included.
+
+---
+
 ## Latest execution checkpoint — 2026-12-10 (P1 OTP/Password/IBAN merged; Favicon and QR current-Main rebase)
 
 Current Main: `82c4a10be19cb5e7d016754eaaaeb5fb1723b61c`.
