@@ -59,6 +59,7 @@ describe('rewriteLegacyAbsoluteHrefs', () => {
   it('rewrites only real href attributes and preserves script/comment examples and lookalikes', () => {
     const html = '<!-- <a href="https://digdevbox.com/fake/"> -->'
       + '<script>const sample = \'https://digdevbox.com/in-code/\';</script>'
+      + '<noscript><a href="https://digdevbox.com/noscript/">Not active with scripting enabled</a></noscript>'
       + '<a data-href="https://digdevbox.com/data/" href="https://digdevbox.com/real/">Real</a>'
       + '<a href="https://digdevbox.com:443/secure/">Secure</a>';
     const result = rewriteLegacyAbsoluteHrefs(html);
@@ -68,6 +69,7 @@ describe('rewriteLegacyAbsoluteHrefs', () => {
     expect(result.html).toContain('data-href="https://digdevbox.com/data/"');
     expect(result.html).toContain('https://digdevbox.com/in-code/');
     expect(result.html).toContain('<!-- <a href="https://digdevbox.com/fake/"> -->');
+    expect(result.html).toContain('<noscript><a href="https://digdevbox.com/noscript/">Not active with scripting enabled</a></noscript>');
   });
 });
 
