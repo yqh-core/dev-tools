@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createToken } from './token-generator.service';
 
 describe('token-generator', () => {
@@ -94,5 +94,26 @@ describe('token-generator', () => {
       expect(token).toHaveLength(256);
       expect(token).toMatch(/^[a-zA-Z]+$/);
     });
+    it('uses Web Crypto instead of Math.random for generated tokens', () => {
+      const randomSpy = vi.spyOn(Math, 'random').mockImplementation(() => {
+        throw new Error('Math.random must not be used for token generation');
+      });
+
+      try {
+        expect(createToken({ length: 64 })).toHaveLength(64);
+        expect(randomSpy).not.toHaveBeenCalled();
+      }
+      finally {
+        randomSpy.mockRestore();
+      }
+    });
+
+    it('supports a deterministic custom alphabet and validates token length', () => {
+      expect(createToken({ alphabet: 'N', length: 8 })).toBe('NNNNNNNN');
+      expect(createToken({ length: 0 })).toBe('');
+      expect(() => createToken({ length: -1 })).toThrow(/non-negative integer/);
+      expect(() => createToken({ length: 1.5 })).toThrow(/non-negative integer/);
+    });
+
   });
 });
