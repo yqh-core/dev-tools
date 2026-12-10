@@ -1,20 +1,21 @@
-## Completed P1 browser cohort — 2026-12-10 (Favicon and QR generators)
+## Current Main execution checkpoint — 2026-12-10 (PR #496 integrated; PR #498 reconciled)
 
-The existing-route-only acceptance batch is complete on tested code head `d91f5d126131c491987124227c407c08783c4c47`, based on Main `411aa720be786f3abc7250c31c969f2c3027a9d1`.
+Main reconciliation base: `82c4a10be19cb5e7d016754eaaaeb5fb1723b61c`.
 
-- PR #498: [https://github.com/yqh-core/dev-tools/pull/498](https://github.com/yqh-core/dev-tools/pull/498).
-- Exact-head CI #48517315805: SUCCESS.
-- Exact-head independent Verify #48517315873: SUCCESS; **373 passed / 0 failed** across the full Main Chromium regression. Main build, SEO/example checks, screenshot uploads, artifact validation and aggregate gate passed.
-- Grouped artifact #16388404739: three genuine 320×844 browser screenshots for Favicon, QR and WiFi QR. ZIP SHA-256 `b4400621becae2240dd28beb0bd56f4ab3697c534c7e2fbc6dd98625765e518a`; archive integrity and images inspected.
-- Functional coverage: ICO entries / PNG sizes / alpha-vs-white output / snippet; QR live refresh and 1024px PNG; WPA/open/WPA2-EAP WiFi state, hidden SSID, stale-output clearing and PNG; no relay for QR generation. 320px and 390px layouts passed no-horizontal-overflow checks.
-- No product runtime/UI, editorial copy, metadata, route, guide, keyword map or production configuration changed. No Production deployment was requested or performed. No search/traffic data was accessed.
-- Visual follow-up from the inspected 320px artifact: WiFi EAP/SSID field labels wrap tightly, and the privacy-choice panel is visible on first load in an unconsented browser context. Track small-screen readability / first-screen unobscured content separately from the no-overflow gate.
+### Integrated — PR #496: OTP / Password Strength / IBAN
+- PR #496 merged as `82c4a10`; exact-head CI #48503002208 and Verify #48503001979 both SUCCESS. Independent Verify: 382/382 Chromium tests passed; grouped responsive screenshot artifact, integrity validation and aggregate gate passed.
+- Existing routes only: `/otp-generator/`, `/password-strength-analyser/`, `/iban-validator-and-parser/`.
 
-Detailed evidence: `docs/seo/methodology/acceptance-2026-12-10-favicon-qr-generators.md`.
+### Reconciled — PR #498: Favicon / QR / WiFi QR
+- The #498 branch is forward-reconciled with current Main `82c4a10`, retaining OTP/Password/IBAN workflow entries, ownership records, artifact inventory and tests while adding Favicon/QR/WiFi.
+- Pre-rebase code head `d91f5d126131c491987124227c407c08783c4c47`: CI #48517315805 and Verify #48517315873 SUCCESS; 373/373 Chromium tests passed.
+- Pre-rebase documentation head `ecc6260af589caa1e327fcdcaaf50eadfcfef6a6`: CI #48527234620 and Verify #48527234628 SUCCESS, including full build, Chromium, screenshot uploads, artifact validation and aggregate gate. This is historical evidence on the previous base; fresh exact-head checks are required for the reconciled union.
+- Final pre-rebase Favicon/QR artifact #16398092896: three genuine 320×844 screenshots, ZIP SHA-256 `09120dfc49d862e1dc8d645d0c2d114154f89229b8e2cdeec6f9ef72f76a2ff8`; archive integrity and images were inspected.
+- 320px visual review found left navigation overlapping/cropping content, the initial undecided consent panel covering first-screen content, and tight WiFi EAP/SSID wrapping. Treat this as a shared responsive polish batch; keep consent user-controlled. Do not rely on no-horizontal-overflow alone as a mobile acceptance criterion.
+- The existing Verify lane will cover all six routes in one Main Chromium cohort; no new workflow/job/runner/Playwright project. The upload-artifact action audit count becomes 33 after union.
 
-### Next existing-route cohort — P1 source review
-
-Proceed to `/html-entities/`, `/base-converter/` and `/html-wysiwyg-editor/`, already present in the landed keyword map. Build test coverage from actual implementation contracts; do not change protected public copy or create another URL. Validate the five escaped HTML-sensitive characters separately from the common-entity reference, integer conversion across bases 2–64 (including invalid digits/zero), and the current Tiptap editing features plus formatted read-only HTML output. Document unsupported features rather than implying a full HTML authoring editor.
+### Next existing-route cohort
+After #498 exact-head CI/Verify and integration, continue with `/html-entities/`, `/base-converter/` and `/html-wysiwyg-editor/`. Tests must distinguish the five-character HTML-sensitive escape/unescape scope from the common entity reference, integer bases 2–64 from text Base64, and the actual Tiptap toolbar/limitations from read-only Prettier HTML output. No new URL and no protected S1′ copy edits.
 
 ---
 

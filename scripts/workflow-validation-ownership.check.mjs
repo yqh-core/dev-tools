@@ -68,6 +68,9 @@ const mainSpecs = [
   'src/tools/favicon-generator/favicon-generator.e2e.spec.ts',
   'src/tools/qr-code-generator/qr-code-generator.e2e.spec.ts',
   'src/tools/wifi-qr-code-generator/wifi-qr-code-generator.e2e.spec.ts',
+  'src/tools/otp-code-generator-and-validator/otp-code-generator.e2e.spec.ts',
+  'src/tools/password-strength-analyser/password-strength-analyser.e2e.spec.ts',
+  'src/tools/iban-validator-and-parser/iban-validator-and-parser.e2e.spec.ts',
   'src/tools/temperature-converter/temperature-converter.e2e.spec.ts',
   'src/tools/px-rem-converter/px-rem-converter.e2e.spec.ts',
   'src/pages/home-task-discovery.e2e.spec.ts',
@@ -92,6 +95,8 @@ const mainArtifacts = [
   'unit-converter-responsive',
   'crontab-generator-responsive',
   'config-converter-responsive',
+  'otp-password-iban-responsive',
+  'favicon-qr-wifi-generators-responsive',
   'csv-to-json-sql-prettify-responsive',
   'base64-file-ipv4-range-subnet-responsive',
   'pdf-tools-responsive',
@@ -99,7 +104,6 @@ const mainArtifacts = [
   'case-converter-user-agent-parser-responsive',
   'xml-formatter-yaml-prettify-responsive',
   'json-toml-yaml-converters-responsive',
-  'favicon-qr-wifi-generators-responsive',
   'temperature-px-rem-responsive',
 ];
 

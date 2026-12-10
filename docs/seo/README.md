@@ -1,22 +1,28 @@
-## Completed P1 browser acceptance — 2026-12-10 (Favicon and QR generators)
+## Current execution checkpoint — 2026-12-10 (P1 existing-route acceptance: OTP/Password/IBAN and Favicon/QR/WiFi)
 
-PR [#498](https://github.com/yqh-core/dev-tools/pull/498) completed source-backed browser acceptance on existing canonical routes only. Exact tested code head: `d91f5d126131c491987124227c407c08783c4c47`; base Main: `411aa720be786f3abc7250c31c969f2c3027a9d1`.
+Main reconciliation base: `82c4a10be19cb5e7d016754eaaaeb5fb1723b61c`.
 
-- Exact-head CI [#48517315805](https://github.com/yqh-core/dev-tools/actions/runs/48517315805): **SUCCESS** — lint, API Relay/Worker lint and bundle checks, unit tests and typecheck.
-- Exact-head independent Verify [#48517315873](https://github.com/yqh-core/dev-tools/actions/runs/48517315873): **SUCCESS** — Main build/typecheck, SEO/example gates, CJK screenshot environment, Chromium regression and aggregate artifact gate all passed. The full Main Chromium suite recorded **373 passed / 0 failed** (8.6 minutes).
-- The grouped screenshot artifact [`favicon-qr-wifi-generators-responsive`](https://github.com/yqh-core/dev-tools/actions/runs/48517315873) (artifact ID `16388404739`, 149,675 bytes) contains exactly three real 320×844 PNG browser screenshots. ZIP SHA-256: `b4400621becae2240dd28beb0bd56f4ab3697c534c7e2fbc6dd98625765e518a`. All three images were opened and visually inspected.
-- Browser assertions passed at 320px and 390px without horizontal overflow. Visual review also records a small-screen polish follow-up: WiFi EAP/SSID labels wrap tightly at 320px, and the default unconsented state displays the privacy-choice panel over the page. These do not invalidate task generation/download tests, but future mobile visual checks should assess readability and unobstructed first-screen content, not only overflow.
-- No product runtime file, page copy, title, H1, description, URL, guide, keyword map, canonical, robots, Sitemap, locale or consent behavior was changed. The P1 keyword-map priority is sequencing metadata, not demand or ranking evidence. No traffic, GSC, GA4, Bing or ranking data was accessed.
+### Integrated — PR #496: OTP, Password Strength and IBAN
+- PR [#496](https://github.com/yqh-core/dev-tools/pull/496) was merged as `82c4a10`.
+- Exact-head CI [#48503002208](https://github.com/yqh-core/dev-tools/actions/runs/48503002208): **SUCCESS**.
+- Exact-head independent Verify [#48503001979](https://github.com/yqh-core/dev-tools/actions/runs/48503001979): **SUCCESS**, 382/382 Chromium tests passed; Main build, responsive screenshots, artifact validation and aggregate gate passed.
+- Three existing canonical routes only: `/otp-generator/`, `/password-strength-analyser/`, `/iban-validator-and-parser/`. Cloudflare PR Preview checks succeeded; these were Preview checks, not evidence of a Production deployment.
 
-Detailed contracts, correction history and evidence: [Favicon and QR generator acceptance](methodology/acceptance-2026-12-10-favicon-qr-generators.md).
+### Reconciled — PR #498: Favicon and QR generators
+- Branch `test/seo-p1-favicon-qr-wifi-generators-acceptance-2026-12-10` is forward-reconciled with the current Main base above. It adds browser coverage for existing routes `/favicon-generator/`, `/qrcode-generator/`, `/wifi-qrcode-generator/`, preserving the merged OTP/Password/IBAN acceptance.
+- Before reconciliation, tested code head `d91f5d126131c491987124227c407c08783c4c47` passed exact CI [#48517315805](https://github.com/yqh-core/dev-tools/actions/runs/48517315805) and Verify [#48517315873](https://github.com/yqh-core/dev-tools/actions/runs/48517315873), including 373/373 Chromium tests.
+- Documentation head `ecc6260af589caa1e327fcdcaaf50eadfcfef6a6` also passed exact CI [#48527234620](https://github.com/yqh-core/dev-tools/actions/runs/48527234620) and Verify [#48527234628](https://github.com/yqh-core/dev-tools/actions/runs/48527234628), including build, full Chromium, screenshot uploads, artifact checks and aggregate gate. Those runs were on the previous base; the new combined head must pass fresh exact-head CI/Verify before merge.
+- The final pre-rebase screenshot artifact [#16398092896](https://github.com/yqh-core/dev-tools/actions/runs/48527234628) contained exactly three 320×844 PNGs, passed ZIP integrity and visual review. SHA-256: `09120dfc49d862e1dc8d645d0c2d114154f89229b8e2cdeec6f9ef72f76a2ff8`.
+- Visual follow-up: at 320px the left tool navigation overlays/crops the beginning of tool content; the undecided privacy-choice panel covers part of the first viewport; WiFi EAP/SSID labels wrap tightly. These are shared mobile-navigation/privacy-panel/readability improvements to handle separately. Do not auto-accept or weaken consent. Horizontal-overflow checks alone do not prove unobstructed mobile readability.
+- The combined Main Chromium lane now includes both cohorts. The shared action-runtime inventory expects 33 `actions/upload-artifact@v7.0.0` references.
 
-### Next source-backed existing-route cohort
-
-Continue with the already mapped P1 pages `/html-entities/`, `/base-converter/` and `/html-wysiwyg-editor/`. Keep the editorial freeze intact; validate actual encoder/decoder boundaries, bases 2–64 and WYSIWYG output/limitations before deciding whether any runtime change is justified. No new URL is proposed.
+### Protected boundaries and next cohort
+No new URLs, guides, keyword-map entries, protected S1′ copy edits, canonical/robots/Sitemap changes, locale changes, consent behavior changes, analytics changes, DNS/Cloudflare settings, AdSense actions or paid spend. No traffic, GSC, GA4, Bing, ranking or search-performance data was accessed. No Production publication is included.
+Next source-backed existing-route cohort: `/html-entities/`, `/base-converter/` and `/html-wysiwyg-editor/`. Validate the five-character HTML escape/unescape boundary, integer bases 2–64 and Tiptap’s supported features versus read-only formatted HTML output; do not edit protected public copy or create URLs.
 
 ---
 
-## Latest execution checkpoint — 2026-12-10 (P1 PDF tool family integrated; next existing-tool acceptance cohort)
+## Previous checkpoint — 2026-12-10 (P1 PDF tool family integrated; next existing-tool acceptance cohort)
 
 Current Main: `60556407b23bf92cd81319fb3c81e4ab96f42221`.
 

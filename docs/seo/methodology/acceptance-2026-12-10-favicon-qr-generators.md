@@ -41,3 +41,10 @@ No new URL, guide, keyword-map record, page title, H1, description, page copy, c
 - Source review of `src/tools/wifi-qr-code-generator/useQRCode.ts` confirms those are legitimate entries in the existing EAP method list and `PEAP` is a supported method. No product defect was established.
 - Corrected the browser helper to assert one exact `PEAP` option and click that option, while retaining subsequent selected-value, generated QR, PNG download, no-relay and responsive assertions.
 - Product source and public copy remain unchanged. The corrected exact-head checks are now complete: CI/Verify succeeded, all three screenshots were uploaded and inspected, artifact integrity passed, and the aggregate gate succeeded.
+
+
+## Reconciliation to current Main — 2026-12-10
+
+PR #496 has since been integrated as Main commit `82c4a10be19cb5e7d016754eaaaeb5fb1723b61c`, with its OTP, Password Strength and IBAN specs, artifact inventory and ownership checks. PR #498 is being forward-reconciled to that Main so both existing-route cohorts coexist in the same Verify suite. The earlier #498 exact-head checks recorded above were successful on the previous base; the reconciled union requires fresh exact-head CI and independent Verify before merge. The combined action artifact inventory is expected to contain 33 `actions/upload-artifact@v7.0.0` references.
+
+The final pre-rebase screenshot artifact is ID `16398092896`, three 320×844 PNGs, ZIP SHA-256 `09120dfc49d862e1dc8d645d0c2d114154f89229b8e2cdeec6f9ef72f76a2ff8`. Visual review found a shared 320px navigation/content overlap, an undecided consent panel covering some first-screen content, and tightly wrapped WiFi labels. These are follow-up layout concerns, not failed QR generation checks. Consent remains user-controlled; no analytics behavior is weakened.
