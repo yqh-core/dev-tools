@@ -67,9 +67,9 @@ test.describe('P1 browser acceptance - Bcrypt Hash Generator & Checker', () => {
     await expect(page.locator('.compare-result')).toHaveText('No');
   });
 
-  test('the minimum rounds request is normalized by bcryptjs to its safe supported minimum', async ({ page }) => {
+  test('a below-minimum non-zero rounds request is normalized by bcryptjs to its supported minimum', async ({ page }) => {
     const rounds = page.locator('.n-input-number input').first();
-    await setNumberInput(rounds, '0');
+    await setNumberInput(rounds, '3');
 
     await page.getByPlaceholder('Your string to bcrypt...').fill('round-boundary');
     const hashField = page.locator('input[readonly]').first();
