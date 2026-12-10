@@ -31,8 +31,8 @@ test.describe('P1 browser acceptance - WiFi QR Code Generator', () => {
     const relayCalls: string[] = [];
     page.on('request', (request) => {
       if (new URL(request.url()).pathname === '/api/apiproxy') {
-          relayCalls.push(request.url());
-        }
+        relayCalls.push(request.url());
+      }
     });
 
     await page.goto('/wifi-qrcode-generator/');
