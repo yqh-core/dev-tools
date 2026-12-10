@@ -62,4 +62,14 @@ The first exact-head Verify run on code head `27574ead1a48b27dfbb69f386e03955ccf
 - The Bcrypt test expected native HTML `min`/`max` attributes on Naive UI's text-backed number input. Those props are configured on the `n-input-number` component and are not forwarded as native input attributes. The test now checks the actual lower-bound interaction: entering `3`, leaving the field, and verifying that it normalizes to `4` before producing a 4-round hash. The source itself fixes both boundaries at 4 and 31.
 - The JSON Query tests targeted `data-testid="to-json"`, but the shared `c-buttons-select` component renders its option as a normal accessible button and passes a non-ARIA `test-id` attribute. The tests now select the rendered button by its accessible name, `GET params → JSON`, without changing product markup or weakening the expected results.
 
-These test-only corrections were committed as `3f44a0ef4d0a3294972ed333df68107b7806edfe`. A fresh exact-head CI/Verify result is still required; this note does not claim that the corrected run passed.
+These test-only corrections were committed as `3f44a0ef4d0a3294972ed333df68107b7806edfe`. The fresh exact-head CI/Verify result passed; final run IDs, Chromium count, responsive artifact and post-merge evidence are recorded in the closeout section below.
+
+
+## Final verification and integration — 2026-12-10
+
+- Final exact PR head: `e5157f2d6c84d0ad51a147b9173ff3857d2df8a7`.
+- Exact-head CI [#48555591888](https://github.com/yqh-core/dev-tools/actions/runs/48555591888): SUCCESS. Independent exact-head Verify [#48555591884](https://github.com/yqh-core/dev-tools/actions/runs/48555591884): SUCCESS; **410 Chromium tests passed / 0 failed**. Main typecheck/build, SEO/example gates, responsive uploads, artifact validation and aggregate build gate all passed.
+- Responsive artifact [#16409039795](https://github.com/yqh-core/dev-tools/actions/runs/48555591884/artifacts/16409039795): exactly three 320×844 PNGs; ZIP SHA-256 `925fdafad763c9bca51dcc6897cc35554247c2a0b4c0f345093fff3c6ebfbc55`. The screenshots were visually inspected; no document-wide horizontal overflow was observed.
+- PR [#502](https://github.com/yqh-core/dev-tools/pull/502) was squash-merged as `fecb3f491c1dd5e50481b731df0bd1822322c769`.
+- Post-merge Main CI [#48557894767](https://github.com/yqh-core/dev-tools/actions/runs/48557894767) and Verify [#48557894652](https://github.com/yqh-core/dev-tools/actions/runs/48557894652): workflow SUCCESS. The merge tree was identical to the tested PR tree; the reuse detector validated successful exact-head CI/Verify and the required aggregate build gate passed. Main product E2E was reused, not rerun unnecessarily.
+- No manual Production deployment, DNS/Cloudflare/Pages/Worker change, consent/analytics change, paid spend or AdSense action was performed. No traffic, GSC, GA4, Bing, ranking or search-performance data was accessed.
