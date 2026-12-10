@@ -17,7 +17,7 @@ This is source-backed browser validation of existing routes, not new URL/guide/k
 ### Bcrypt Hash Generator & Checker
 
 - The existing page runs `bcryptjs` directly in the browser: `hashSync` creates the bcrypt result and `compareSync` compares entered plaintext with an entered hash.
-- A successful output is a 60-character bcrypt hash; acceptance verifies its version/rounds prefix, matching and non-matching comparisons, and a newly salted result after input changes.
+- A successful output is a 60-character bcrypt hash; acceptance verifies its version/rounds prefix, copy-to-clipboard output, matching and non-matching comparisons (including malformed hashes), and a newly salted result after input changes.
 - The current UI declares Salt count min 0 / max 100. The repository lock pins `bcryptjs@2.4.3`; its tagged source defaults a zero/falsy rounds request to 10, clamps non-zero values below 4 to 4, and clamps values above 31 to 31 ([upstream source](https://github.com/dcodeIO/bcrypt.js/blob/2.4.3/src/bcrypt.js#L74-L83)). The E2E checks the inexpensive lower-bound normalization (3 → 04); it does not exercise high rounds. The upper clamp is documented from source rather than timed in a browser.
 - This is hash generation and comparison, not hash decryption, an account store or a server login integration. No plaintext/password is sent to an external API by this component.
 
@@ -31,7 +31,7 @@ This is source-backed browser validation of existing routes, not new URL/guide/k
 
 ### Git Commands Cheat Sheet
 
-- This is a static reference, not an interactive Git client. Tests cover the existing configuration, setup, commit/amend and undo sections and representative commands.
+- This is a static reference, not an interactive Git client. Tests cover the existing configuration, setup, commit/amend and undo sections and representative commands; multi-line command examples are asserted against their containing `pre` blocks rather than requiring the whole block to equal one command.
 - The visible warning that `git reset --hard` discards uncommitted working-tree and index changes is a required safety contract.
 - Responsive coverage confirms code samples remain internally scrollable without document-wide horizontal overflow at 320px.
 
