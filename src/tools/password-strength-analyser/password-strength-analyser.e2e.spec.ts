@@ -14,7 +14,7 @@ test.describe('Tool - Password strength analyser', () => {
   });
 
   test('Has correct title', async ({ page }) => {
-    await expect(page).toHaveTitle('Password strength analyser - DigDevBox');
+    await expect(page).toHaveTitle('Password Strength Checker — Entropy & Crack-Time Estimate - DigDevBox');
   });
 
   test('Computes the brute force attack time of a password', async ({ page }) => {

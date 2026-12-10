@@ -26,7 +26,7 @@ test.describe('Tool - Iban validator and parser', () => {
   });
 
   test('Has correct title', async ({ page }) => {
-    await expect(page).toHaveTitle('IBAN validator and parser - DigDevBox');
+    await expect(page).toHaveTitle('IBAN Validator & Parser — Check Format, Country & BBAN - DigDevBox');
   });
 
   test('iban info are extracted from a valid iban', async ({ page }) => {
