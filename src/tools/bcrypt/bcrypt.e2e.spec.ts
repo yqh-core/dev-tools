@@ -80,7 +80,7 @@ test.describe('P1 browser acceptance - Bcrypt Hash Generator & Checker', () => {
 
     await page.getByPlaceholder('Your string to bcrypt...').fill('round-boundary');
     const hashField = page.locator('input[readonly]').first();
-    await expect(hashField).toHaveValue(/^\\$2[aby]\\$04\\$/);
+    await expect(hashField).toHaveValue(/^\$2[aby]\$04\$/);
     expect(await hashField.inputValue()).toHaveLength(60);
   });
 
