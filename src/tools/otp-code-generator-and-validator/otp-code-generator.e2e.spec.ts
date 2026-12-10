@@ -53,7 +53,7 @@ test.describe('Tool - OTP code generator', () => {
     expect(newSecret).not.toEqual(initialSecret);
     expect(newSecret).toMatch(/^[A-Z2-7]{16}$/);
   });
-  
+
   test('keeps TOTP codes, QR setup and the key URI usable at 320px', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 320, height: 844 });
     await page.getByPlaceholder('Paste your TOTP secret...').fill('JBSWY3DPEHPK3PXP');
