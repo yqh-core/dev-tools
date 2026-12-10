@@ -16,7 +16,13 @@ Current Main: `82c4a10be19cb5e7d016754eaaaeb5fb1723b61c`.
 
 ### Next existing-route queue
 
-The prepared HTML Entities / Bcrypt / JSON Query Params / Git Memo test-only branch is still not wired into Verify and is based on an older commit. Rebase and activate it after the current shared workflow cohort closes. Confirm actual implementation behavior and test selectors before claiming acceptance.
+After the Favicon/QR browser cohort closes, proceed in this order: `/html-entities/`, `/base-converter/`, then `/html-wysiwyg-editor/`. Preserve the behavior boundaries: HTML escaping is output encoding, not sanitization; Number Base Converter handles integer values in bases 2–64, not text Base64; the WYSIWYG editor uses Tiptap StarterKit and Prettier-formatted HTML output. Reuse existing canonical URLs and locked titles; do not expand keyword mapping. An older prepared HTML Entities / Bcrypt / JSON Query Params / Git Memo branch is stale and not wired into Verify; selectively reuse only the corrected HTML Entities assertions after a current-Main rebase and source recheck.
+
+### Current-Main screenshot refinement — 2026-12-10
+
+The first current-Main head `c34294bc` passed CI #48529850495 and Verify #48529848603, including Chromium, artifact validation and the aggregate gate. Manual review of artifact #16399312772 (ZIP SHA-256 `6bee7f2138d604840f59a7b7c8d37a750ff299f300546b24123c9d98f2f50a83`) found optional analytics-choice overlays and inner-scroll screenshots that obscured the intended first-screen view. The specs now set the isolated browser's analytics preference to rejected and reset scroll containers before capture. This is test-context setup only, not a Production consent change. Fresh exact-head CI/Verify and screenshot inspection are required.
+
+WYG editor uses Tiptap StarterKit and Prettier-formatted HTML output. Reuse existing canonical URLs and locked titles; do not expand keyword mapping. An older prepared HTML Entities / Bcrypt / JSON Query Params / Git Memo branch is stale and not wired into Verify; selectively reuse only the corrected HTML Entities assertions after a current-Main rebase and source recheck.
 
 ### Guardrails
 
