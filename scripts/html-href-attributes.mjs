@@ -30,26 +30,29 @@ export function findHtmlAttributeValueSpan(tag, name) {
   const target = String(name ?? '').toLowerCase();
   if (!target) return null;
 
-  const tagName = /^<\\s*[^\\s/>]+/.exec(source);
+  const tagName = /^<\s*[^\s/>]+/.exec(source);
   if (!tagName) return null;
 
   let index = tagName[0].length;
   while (index < source.length) {
-    while (/\\s/.test(source[index] ?? '')) index += 1;
+    while (/\s/.test(source[index] ?? '')) index += 1;
     if (index >= source.length || source[index] === '>' || source[index] === '/') break;
 
     const nameStart = index;
-    while (index < source.length && !/[\\s=/>]/.test(source[index])) index += 1;
+    while (index < source.length && !/[\s=/>]/.test(source[index])) index += 1;
     if (index === nameStart) {
       index += 1;
       continue;
     }
 
     const attributeName = source.slice(nameStart, index).toLowerCase();
-    while (/\\s/.test(source[index] ?? '')) index += 1;
-    if (source[index] !== '=') continue;
+    while (/\s/.test(source[index] ?? '')) index += 1;
+    if (source[index] !== '=') {
+      if (attributeName === target) return null;
+      continue;
+    }
     index += 1;
-    while (/\\s/.test(source[index] ?? '')) index += 1;
+    while (/\s/.test(source[index] ?? '')) index += 1;
 
     const quote = source[index];
     let valueStart;
@@ -63,7 +66,7 @@ export function findHtmlAttributeValueSpan(tag, name) {
     }
     else {
       valueStart = index;
-      while (index < source.length && !/[\\s>]/.test(source[index])) index += 1;
+      while (index < source.length && !/[\s>]/.test(source[index])) index += 1;
       valueEnd = index;
     }
 
