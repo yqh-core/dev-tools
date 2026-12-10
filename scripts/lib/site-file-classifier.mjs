@@ -24,6 +24,8 @@ const NON_DEPLOYABLE_FILES = new Set([
   'src/pages/homepage-visual-baseline.e2e.spec.ts',
   'src/tools/crontab-generator/cron-schedule.test.ts',
   'src/tools/crontab-generator/crontab-generator.e2e.spec.ts',
+  // Type declaration used only by the PDF Playwright fixture adapter.
+  'src/tools/pdf-merge/pdf-lib-test-adapter.test.d.mts',
   'scripts/detect-seo-production-crawl.mjs',
   'scripts/detect-seo-production-crawl.test.mjs',
   'scripts/detect-post-deploy-release.mjs',
