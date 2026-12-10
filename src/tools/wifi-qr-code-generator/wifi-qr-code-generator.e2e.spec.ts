@@ -23,12 +23,15 @@ async function expectNoHorizontalOverflow(page: Page) {
 
 async function selectOption(
   page: Page,
-  selectIndex: number,
+  selectLabel: string,
   option: string,
   optionIndex: number,
   searchTerm?: string,
 ) {
-  const select = page.locator('.c-select-input').nth(selectIndex);
+  const label = page.locator('label').filter({ hasText: selectLabel });
+  await expect(label).toHaveCount(1);
+  const select = label.locator('xpath=..').locator('.c-select-input');
+  await expect(select).toHaveCount(1);
   await select.focus();
   await select.press('Enter');
 
@@ -75,17 +78,17 @@ test.describe('P1 browser acceptance - WiFi QR Code Generator', () => {
     await expect.poll(() => qrImage.getAttribute('src')).not.toBe(wpaQr);
 
     const hiddenQr = await qrImage.getAttribute('src');
-    await selectOption(page, 0, 'No password', 0);
+    await selectOption(page, 'Encryption method', 'No password', 0);
     await expect(passwordInput).toHaveCount(0);
     await expect.poll(() => qrImage.getAttribute('src')).not.toBe(hiddenQr);
     const openNetworkQr = await qrImage.getAttribute('src');
     expect(openNetworkQr).toMatch(/^data:image\/png;base64,/);
 
-    await selectOption(page, 0, 'WPA2-EAP', 3);
+    await selectOption(page, 'Encryption method', 'WPA2-EAP', 3);
     await page.getByPlaceholder('Your WiFi Password...').fill('sample-enterprise-password');
     await page.getByPlaceholder('Your EAP Identity...').fill('developer@example.test');
-    await selectOption(page, 1, 'PEAP', 0, 'PEAP');
-    await selectOption(page, 2, 'MSCHAPV2', 1);
+    await selectOption(page, 'EAP method', 'PEAP', 0, 'PEAP');
+    await selectOption(page, 'EAP Phase 2 method', 'MSCHAPV2', 1);
     await expect(qrImage).toBeVisible();
     await expect(qrImage).toHaveAttribute('src', /^data:image\/png;base64,/);
     await expect.poll(() => qrImage.getAttribute('src')).not.toBe(openNetworkQr);
