@@ -26,10 +26,10 @@ async function selectOption(page: Page, selectIndex: number, option: string) {
   await select.focus();
   await select.press('Enter');
 
-  const dropdown = page.locator('.c-select-dropdown');
+  const dropdown = select.locator('xpath=..').locator('.c-select-dropdown');
   await expect(dropdown).toBeVisible();
   const options = await dropdown.locator('.c-select-dropdown-option').allTextContents();
-  const optionIndex = options.findIndex((label) => label.trim() === option);
+  const optionIndex = options.findIndex(label => label.trim() === option);
   expect(optionIndex).toBeGreaterThanOrEqual(0);
 
   for (let index = 0; index < optionIndex; index++) {
