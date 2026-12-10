@@ -1,27 +1,32 @@
-## Latest execution checkpoint — 2026-12-10 (PR #488 image acceptance; URL Parser correctness follow-up)
+## Latest execution checkpoint — 2026-12-10 (URL Parser integrated; image + network-tool validation on current Main)
 
-Current Main: `2dcc633623cd6874a6b25881a327aea4ffc5dd12`.
+Current Main: `41612f5b95a7bde797c317a689590aec9afc32d3`.
 
-### Active image-workflow acceptance
-- PR [#488](https://github.com/yqh-core/dev-tools/pull/488) is based directly on this Main. Its exact head at checkpoint is `75dead0acc3029c619dde39e2a93b34940560d13`.
-- Exact-head CI [#48469813974](https://github.com/yqh-core/dev-tools/actions/runs/48469813974) completed SUCCESS.
-- Independent Verify [#48469814251](https://github.com/yqh-core/dev-tools/actions/runs/48469814251) is still running the Main Chromium suite at this checkpoint; the final browser result, screenshot artifact and aggregate gate are not yet available.
-- PR #488 remains open and release-held. Do not substitute earlier 362/363 runs for current-head verification.
+### Integrated — PR #489 URL Parser repeated-query preservation
+- PR [#489](https://github.com/yqh-core/dev-tools/pull/489) was squash-merged as `41612f5`; exact-head CI #48470744491 and Verify #48470744283 passed.
+- Post-merge Main CI #48476307666 and Verify #48476307691 passed.
+- Existing Cloudflare Pages Git integration automatically deployed the Main commit. Post-deploy smoke #48476368770 passed, including production homepage visual validation; Main-only technical crawl and quality gate #48476368818 passed. These are release/crawler QA outputs only; no traffic, GSC, GA4, rankings or search-performance data was accessed or reviewed.
 
-### URL Parser repeated-query correctness follow-up
-- Main source converted `URLSearchParams.entries()` to an object with `Object.fromEntries()`, which dropped repeated keys such as `?tag=alpha&tag=beta`.
-- The current follow-up branch fixes the projection by preserving ordered key/value entries and adds browser checks for repeated values, parsed components, invalid-input recovery and 390px overflow.
-- It uses the existing Main Chromium Verify job and workflow ownership guard; no additional lane or route.
-- The runtime PR is release-held pending fresh exact-head CI/Verify. No public page copy, title/H1/meta, keyword map or production setting is changed.
+### Active — PR #491 Image Resize / Crop / Color Picker
+- Branch `seo/image-tools-acceptance-main-2026-12-10c`, current head `1d63aa3db70bb640aa3f83cb283db357dbf5ae66`, based directly on Main.
+- Prior head `f1908ccc7b09989ac231c97b2c08926558c96114`: CI #48476818882 SUCCESS; Verify #48476818638 FAILED 362/363. The only failing assertion was Color Picker touch y=4 vs expected y=5; Crop, Resize, remaining browser checks and screenshot uploads passed.
+- The latest test-only correction taps the centre `(25.5,5.5)` of source pixel `(25,5)`, while retaining the exact reported coordinate and colour assertions.
+- Fresh exact-head CI #48479490476 and Verify #48479490559 are PENDING. Do not merge until both pass, all selected Chromium cases and screenshot/artifact validation pass, the aggregate gate is green, and GitHub reports clean mergeability.
 
-### Next sequence
-1. Close exact-head image acceptance based only on PR #488's current-head CI, complete Chromium suite, screenshot/artifact checks and aggregate gate.
-2. Complete URL Parser exact-head CI/Verify; keep both runtime PRs separate from Production publication.
-3. Continue the already-triaged IPv4 Address Converter and MAC Address Generator browser acceptance cohort after URL Parser.
-4. Preserve the S1′ editorial freeze and no-new-URL policy. Use source-backed behavior, browser evidence, crawlability, accessibility and automatic validation as direct implementation criteria; no traffic snapshots in the work queue.
+### Active — PR #492 IPv4 Address Converter / MAC Address Generator
+- Fresh branch `seo/ipv4-mac-acceptance-current-main-2026-12-10`, current head `cd4906117601dea620a12887633244343708292a`, based directly on Main.
+- Re-applies the IPv4 fixed-width eight-character hexadecimal correction (including `10.0.0.1 → 0A000001`), invalid-input recovery and 320px acceptance; MAC tests cover six-byte output, 1–100 batch quantity, case/separator formatting, invalid-prefix recovery, clipboard fidelity and mobile fit.
+- Previous stacked PR #490 head `c313b8a937fa4be358259eebd4d32da7398a000d` passed CI #48476126348 and Verify #48476126196, including network-tool browser checks and screenshot artifacts. It was closed as superseded because it was based on the squash-merged URL Parser feature branch; its checks are historical only and are not reused.
+- Fresh current-Main CI #48479699299 and Verify #48479699243 are PENDING. Require both new exact-head workflows, selected Chromium cases, artifact validation, aggregate gate and clean mergeability.
 
-### Boundaries
-No traffic/analytics reporting was performed for this checkpoint. No GSC/GA4 requests, consent/analytics setting changes, paid services/spend, new URLs, public copy/metadata changes, DNS/Cloudflare settings, AdSense action or Production deployment/publication are part of this work.
+### Sequence and boundaries
+- Both PRs use the existing Main Chromium lane and grouped screenshot artifact strategy; no new workflow job, runner or Playwright project was added.
+- IPv4/MAC keyword-map records remain P2 candidates with `landed: false`; no demand claim or metadata change is made.
+- Existing canonical routes only. S1′ editorial freeze, no-new-URL, English-first single-URL indexation and no-cost implementation remain active.
+- No traffic, Search Console, GA4, ranking, search-performance or analytics-landing data was queried. No public page copy, title/H1/meta, route registry, keyword map, canonical, robots, Sitemap, locale, consent/analytics, DNS/Cloudflare setting, AdSense action or paid spend changed.
+- Production publishing/deployment remains separately gated. The Main deployment above was an automatic side effect of the already-completed PR #489 Main merge, not a manual deploy action.
+
+---
 
 ---
 
