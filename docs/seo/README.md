@@ -1,27 +1,28 @@
-## Latest execution checkpoint — 2026-12-10 (PR #488 image acceptance; URL Parser correctness follow-up)
+## Latest execution checkpoint — 2026-12-10 (image tools, URL Parser and IPv4/MAC acceptance sequence)
 
-Current Main: `2dcc633623cd6874a6b25881a327aea4ffc5dd12`.
+Base chain: Main `2dcc633623cd6874a6b25881a327aea4ffc5dd12`.
 
-### Active image-workflow acceptance
-- PR [#488](https://github.com/yqh-core/dev-tools/pull/488) is based directly on this Main. Its exact head at checkpoint is `75dead0acc3029c619dde39e2a93b34940560d13`.
-- Exact-head CI [#48469813974](https://github.com/yqh-core/dev-tools/actions/runs/48469813974) completed SUCCESS.
-- Independent Verify [#48469814251](https://github.com/yqh-core/dev-tools/actions/runs/48469814251) is still running the Main Chromium suite at this checkpoint; the final browser result, screenshot artifact and aggregate gate are not yet available.
-- PR #488 remains open and release-held. Do not substitute earlier 362/363 runs for current-head verification.
+### PR #488 — image tools
+- Exact-head CI #48469813974 SUCCESS; independent Verify #48469814251 remained in the Main Chromium suite at the latest confirmed checkpoint. No final aggregate/artifact pass recorded yet.
+- Color Picker's one-pixel touch offset was corrected by subtracting the canvas border and scaling against the drawable content box.
+- Keep #488 release-held until its current-head Chromium, screenshot/artifact and aggregate gates pass.
 
-### URL Parser repeated-query correctness follow-up
-- Main source converted `URLSearchParams.entries()` to an object with `Object.fromEntries()`, which dropped repeated keys such as `?tag=alpha&tag=beta`.
-- The current follow-up branch fixes the projection by preserving ordered key/value entries and adds browser checks for repeated values, parsed components, invalid-input recovery and 390px overflow.
-- It uses the existing Main Chromium Verify job and workflow ownership guard; no additional lane or route.
-- The runtime PR is release-held pending fresh exact-head CI/Verify. No public page copy, title/H1/meta, keyword map or production setting is changed.
+### PR #489 — URL Parser repeated parameters
+- Exact head `775c2330789f639f00258eefa5f20e02b1843fb8`.
+- Exact-head CI #48470744491 SUCCESS; independent Verify #48470744283 was in Main typecheck/build at the latest confirmed checkpoint.
+- The fix renders ordered URLSearchParams entries rather than collapsing duplicate keys. Browser tests cover URL fields, repeated values, invalid-input recovery and 390px fit.
+- Keep Draft/release-held until full Verify passes.
 
-### Next sequence
-1. Close exact-head image acceptance based only on PR #488's current-head CI, complete Chromium suite, screenshot/artifact checks and aggregate gate.
-2. Complete URL Parser exact-head CI/Verify; keep both runtime PRs separate from Production publication.
-3. Continue the already-triaged IPv4 Address Converter and MAC Address Generator browser acceptance cohort after URL Parser.
-4. Preserve the S1′ editorial freeze and no-new-URL policy. Use source-backed behavior, browser evidence, crawlability, accessibility and automatic validation as direct implementation criteria; no traffic snapshots in the work queue.
+### Next controlled batch — IPv4 Address Converter + MAC Address Generator
+- Existing routes only. Adds exact IPv4 conversion vectors, invalid-input recovery, MAC prefix/case/separator/batch/copy behavior and 320px fit.
+- The former MAC browser spec asserted only the title; this branch replaces it with behavior-focused acceptance. The IPv4 converter previously had no browser spec in the Main lane.
+- Reuses existing Main Chromium Verify and the existing network screenshot upload group; no additional action, job, runner or Playwright project.
+- The keyword-map rows remain P2 / `landed: false`; no title, metadata or candidate status is changed.
+- Branch is stacked on the URL Parser branch and will be validated as a combined Main-site change after the current validation batch.
 
-### Boundaries
-No traffic/analytics reporting was performed for this checkpoint. No GSC/GA4 requests, consent/analytics setting changes, paid services/spend, new URLs, public copy/metadata changes, DNS/Cloudflare settings, AdSense action or Production deployment/publication are part of this work.
+### Operating policy
+No traffic, GSC, GA4, Search Console, analytics landing-page or keyword performance reporting. Continue implementation through source-backed correctness, crawler-facing technical contracts, accessibility, responsive behavior and deterministic tests. S1′ editorial freeze, no-new-URL, no-cost and separate Production-release controls remain active.
+
 
 ---
 
