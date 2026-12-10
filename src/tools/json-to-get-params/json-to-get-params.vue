@@ -41,7 +41,7 @@ const unsafePathSegments = new Set(['__proto__', 'prototype', 'constructor']);
 
 /** 把 a[b][0]=c 这类路径写回嵌套结构 */
 function assign(root: Record<string, unknown>, path: string, value: string): void {
-  const keys = path.replace(/\\]/g, '').split('[').filter((s, i) => i === 0 || s !== '');
+  const keys = path.replace(/\]/g, '').split('[').filter((s, i) => i === 0 || s !== '');
   if (keys.some(key => unsafePathSegments.has(key))) {
     throw new Error('Unsafe query parameter path');
   }
@@ -49,7 +49,7 @@ function assign(root: Record<string, unknown>, path: string, value: string): voi
   let cursor: Record<string, unknown> = root;
   for (let i = 0; i < keys.length - 1; i++) {
     const k = keys[i];
-    const nextIsIndex = /^\\d+$/.test(keys[i + 1]);
+    const nextIsIndex = /^\d+$/.test(keys[i + 1]);
     if (cursor[k] === undefined || cursor[k] === null || typeof cursor[k] !== 'object') {
       cursor[k] = nextIsIndex ? [] : {};
     }
