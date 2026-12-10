@@ -2,7 +2,7 @@ import { Buffer } from 'node:buffer';
 import { readFile } from 'node:fs/promises';
 import { type Page, expect, test } from '@playwright/test';
 
-const pngSignature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+const pngSignature = Buffer.from([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]);
 
 async function downloadPng(page: Page) {
   const downloadPromise = page.waitForEvent('download');
@@ -25,7 +25,9 @@ test.describe('P1 browser acceptance - QR Code Generator', () => {
   test('updates a text or URL QR code and downloads a valid PNG without using a relay', async ({ page }, testInfo) => {
     const relayCalls: string[] = [];
     page.on('request', (request) => {
-      if (new URL(request.url()).pathname === '/api/apiproxy') relayCalls.push(request.url());
+      if (new URL(request.url()).pathname === '/api/apiproxy') {
+          relayCalls.push(request.url());
+        }
     });
 
     await page.goto('/qrcode-generator/');

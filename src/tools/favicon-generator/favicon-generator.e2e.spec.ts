@@ -2,7 +2,7 @@ import { Buffer } from 'node:buffer';
 import { readFile } from 'node:fs/promises';
 import { type Page, expect, test } from '@playwright/test';
 
-const pngSignature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+const pngSignature = Buffer.from([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]);
 
 async function downloadBytes(page: Page, selector: string) {
   const downloadPromise = page.waitForEvent('download');
@@ -30,13 +30,17 @@ async function expectPngDimensions(bytes: Buffer, size: number) {
 async function readCornerPixel(page: Page, imageUrl: string) {
   return page.evaluate(async (url) => {
     const response = await fetch(url);
-    if (!response.ok) throw new Error(`Could not read generated image: ${response.status}`);
+    if (!response.ok) {
+      throw new Error(`Could not read generated image: ${response.status}`);
+    }
     const bitmap = await createImageBitmap(await response.blob());
     const canvas = document.createElement('canvas');
     canvas.width = bitmap.width;
     canvas.height = bitmap.height;
     const context = canvas.getContext('2d');
-    if (!context) throw new Error('Canvas 2D context is unavailable');
+    if (!context) {
+      throw new Error('Canvas 2D context is unavailable');
+    }
     context.drawImage(bitmap, 0, 0);
     const pixel = Array.from(context.getImageData(0, 0, 1, 1).data);
     bitmap.close();
@@ -71,7 +75,9 @@ test.describe('P1 browser acceptance - Favicon Generator', () => {
     await expect(page.locator('[data-test-id="png-row"]')).toHaveCount(2);
 
     const appleTouchUrl = await page.locator('a[download="apple-touch-icon.png"]').getAttribute('href');
-    if (!appleTouchUrl) throw new Error('Apple touch icon download URL is missing');
+    if (!appleTouchUrl) {
+      throw new Error('Apple touch icon download URL is missing');
+    }
     expect(await readCornerPixel(page, appleTouchUrl)).toEqual([0, 0, 0, 0]);
 
     const ico = await downloadBytes(page, 'a[download="favicon.ico"]');
