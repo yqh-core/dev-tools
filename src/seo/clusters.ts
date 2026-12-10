@@ -348,6 +348,9 @@ export const STANDALONE_ALLOWLIST: ReadonlySet<string> = new Set([
   // JS 键盘事件码实时查询器：全站唯一一件「按下一个键读 keyCode/code/修饰键」的工具，
   // 没有别的键码 / 事件调试器与之同任务。
   '/keycode-info',
+  // Open Graph / Twitter Card 元标签生成：当前没有同任务的社交分享卡片标记生成器或预览/校验工具。
+  // HTML 编辑器与普通网络工具不能替代这项特定的 head 元数据生成任务。
+  '/og-meta-generator',
   // 「历史上的今天」：联网资讯型工具，与任何开发者换算 / 转换 / 编码任务都不同源。
   '/today-in-history',
   // 随机端口号生成：当前工具集中没有端口分配、端口占用探测或端口服务发现工具；
