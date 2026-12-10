@@ -14,7 +14,13 @@ const customText = ref('');
 const svgString = computed(() => {
   const w = width.value;
   const h = height.value;
-  const text = customText.value.length > 0 ? customText.value : `${w}x${h}`;
+  const rawText = customText.value.length > 0 ? customText.value : `${w}x${h}`;
+  // SVG text nodes are XML, not HTML. Escape user content so it remains literal
+  // and cannot close the text node or introduce additional SVG elements.
+  const text = rawText
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
   const size = useExactSize.value ? ` width="${w}" height="${h}"` : '';
 
   return `
