@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { type Page, expect, test } from '@playwright/test';
 
 test.describe('P2 browser acceptance - IPv4 Address Converter', () => {
   test.beforeEach(async ({ page }) => {
