@@ -103,7 +103,7 @@ jobs:
       - name: Install Chromium for targeted E2E
         run: pnpm exec playwright install chromium
 
-      - name: E2E — JSON Workspace privacy, P0 tools, Base64/IPv4, URL parsing and key workflows
+      - name: E2E — JSON Workspace privacy, P0 tools, IPv4 address and MAC generators, URL parsing and key workflows
         run: >-
           pnpm exec playwright test
           src/tools/json-workspace/json-workspace.e2e.spec.ts
@@ -116,6 +116,8 @@ jobs:
           src/tools/base64-string-converter/base64-string-converter.e2e.spec.ts
           src/tools/url-encoder/url-encoder.e2e.spec.ts
           src/tools/url-parser/url-parser.e2e.spec.ts
+          src/tools/ipv4-address-converter/ipv4-address-converter.e2e.spec.ts
+          src/tools/mac-address-generator/mac-address-generator.e2e.spec.ts
           src/tools/chmod-calculator/chmod-calculator.e2e.spec.ts
           src/tools/nanoid-generator/nanoid-generator.e2e.spec.ts
           src/tools/hmac-generator/hmac-generator.e2e.spec.ts
@@ -186,15 +188,17 @@ jobs:
           if-no-files-found: warn
           retention-days: 3
 
-      - name: Upload Base64 File Converter and IPv4 range/subnet responsive screenshots
+      - name: Upload Base64, IPv4 and MAC network-tool responsive screenshots
         if: always()
         uses: actions/upload-artifact@v7.0.0
         with:
-          name: base64-file-ipv4-range-subnet-responsive-${{ github.sha }}
+          name: ipv4-network-tools-responsive-${{ github.sha }}
           path: |
             test-results/**/seo-p1-base64-file-converter-320.png
             test-results/**/seo-p1-ipv4-subnet-calculator-320.png
             test-results/**/seo-p1-ipv4-range-expander-320.png
+            test-results/**/seo-p2-ipv4-address-converter-320.png
+            test-results/**/seo-p2-mac-address-generator-320.png
           if-no-files-found: warn
           retention-days: 3
 

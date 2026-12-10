@@ -25,6 +25,8 @@ const mainSpecs = [
   'src/tools/base64-string-converter/base64-string-converter.e2e.spec.ts',
   'src/tools/url-encoder/url-encoder.e2e.spec.ts',
   'src/tools/url-parser/url-parser.e2e.spec.ts',
+  'src/tools/ipv4-address-converter/ipv4-address-converter.e2e.spec.ts',
+  'src/tools/mac-address-generator/mac-address-generator.e2e.spec.ts',
   'src/tools/chmod-calculator/chmod-calculator.e2e.spec.ts',
   'src/tools/nanoid-generator/nanoid-generator.e2e.spec.ts',
   'src/tools/hmac-generator/hmac-generator.e2e.spec.ts',
@@ -89,7 +91,7 @@ const mainArtifacts = [
   'crontab-generator-responsive',
   'config-converter-responsive',
   'csv-to-json-sql-prettify-responsive',
-  'base64-file-ipv4-range-subnet-responsive',
+  'ipv4-network-tools-responsive',
   'xml-to-json-markdown-to-html-responsive',
   'case-converter-user-agent-parser-responsive',
   'xml-formatter-yaml-prettify-responsive',
@@ -183,6 +185,7 @@ test('All original Main screenshot and trace artifacts remain in the Main lane',
   }
   assert.ok(mainValidation.includes('name: Upload Unit Converter responsive screenshots'));
   assert.ok(mainValidation.includes('name: Upload Crontab Generator responsive screenshots'));
+  assert.ok(mainValidation.includes('name: Upload Base64, IPv4 and MAC network-tool responsive screenshots'));
   assert.ok(mainValidation.includes('name: 上传产物（便于人工核对）'));
 });
 

@@ -15,7 +15,7 @@ const convertedSections = computed(() => {
     },
     {
       label: 'Hexadecimal: ',
-      value: convertBase({ fromBase: 10, toBase: 16, value: String(ipInDecimal) }).toUpperCase(),
+      value: convertBase({ fromBase: 10, toBase: 16, value: String(ipInDecimal) }).toUpperCase().padStart(8, '0'),
     },
     {
       label: 'Binary: ',
