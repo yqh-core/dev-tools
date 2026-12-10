@@ -19,7 +19,9 @@ async function resetPageScroll(page: Page) {
   await page.evaluate(() => {
     window.scrollTo(0, 0);
     for (const element of document.querySelectorAll<HTMLElement>('*')) {
-      if (element.scrollTop > 0) element.scrollTop = 0;
+      if (element.scrollTop > 0) {
+        element.scrollTop = 0;
+      }
     }
   });
 }
