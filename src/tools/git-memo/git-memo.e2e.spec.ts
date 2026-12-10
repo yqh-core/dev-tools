@@ -1,12 +1,12 @@
-import { expect, test } from '@playwright/test';
+import { type Page, expect, test } from '@playwright/test';
 
-async function prepare(page) {
+async function prepare(page: Page) {
   await page.addInitScript(() => {
     localStorage.setItem('digdevbox.analytics-consent.v1', 'rejected');
     localStorage.setItem('isMenuCollapsed', 'true');
   });
 }
-async function mobileShell(page) {
+async function mobileShell(page: Page) {
   const sider = page.locator('.n-layout-sider').first();
   await expect.poll(() => sider.evaluate(el => el.getBoundingClientRect().width)).toBeLessThanOrEqual(1);
   await expect(page.locator('.overlay')).toBeHidden();
