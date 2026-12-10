@@ -27,6 +27,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The detector only schedules crawl work for a successful Verify whose SHA is still current Main.
+  # A stale workflow_run event is skipped; the current Main Verify event owns the next crawl.
   detect-site-changes:
     runs-on: ubuntu-latest
     outputs:
