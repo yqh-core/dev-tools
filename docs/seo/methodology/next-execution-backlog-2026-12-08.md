@@ -1,37 +1,32 @@
-## Current Main execution checkpoint — 2026-12-10 (PR #499 integrated; PR #500 verified; next P1 batch staged)
+## Current Main execution checkpoint — 2026-12-10 (PR #502 integrated; exact checks and screenshot evidence complete)
 
-Current Main: `09b7df0a5c4ec1b6490fa945ad1b27e37f7f70e6`.
+Current Main: `fecb3f491c1dd5e50481b731df0bd1822322c769`.
 
-### Integrated — PR #499: Favicon / QR / WiFi QR
+### Completed — PR #502: Bcrypt / JSON Query / Git Memo
 
-- PR [#499](https://github.com/yqh-core/dev-tools/pull/499) merged by squash as `09b7df0`; exact-head CI #48535648615 and Verify #48535648610 succeeded, **387/387 Chromium tests passed**.
-- Artifact #16402690101 contains three reviewed 320×844 PNGs; ZIP SHA-256 `826d68a2e19ed622d4957f82cc3453cf9685228ac68e1bdbd500185d9fe80484`.
-- Post-merge Main CI #48537556860 and Verify #48537556854 succeeded. No Production deployment/indexing claim.
+PR [#502](https://github.com/yqh-core/dev-tools/pull/502) was squash-merged as `fecb3f491c1dd5e50481b731df0bd1822322c769` from exact tested head `e5157f2d6c84d0ad51a147b9173ff3857d2df8a7`.
 
-### Verified — PR #500: HTML Entities / Base Converter / HTML WYSIWYG
+- Exact PR-head CI [#48555591888](https://github.com/yqh-core/dev-tools/actions/runs/48555591888): SUCCESS.
+- Exact independent Verify [#48555591884](https://github.com/yqh-core/dev-tools/actions/runs/48555591884): SUCCESS; **410 passed / 0 failed** in Main Chromium E2E. Typecheck/build, source example gate, SEO production-crawl gate self-check, responsive uploads, artifact validation and aggregate required build all passed.
+- The first Verify failure was caused by invalid test assumptions (native min/max attributes on Naive UI and a non-existent data-testid), not a demonstrated product regression. Corrected tests exercise real 3 → 4 minimum normalization and the accessible JSON direction control.
+- Product corrections: Bcrypt uses supported rounds range 4–31; JSON Query reverse parsing blocks `__proto__`, `prototype` and `constructor` path segments. Git Memo reference content remains static; browser acceptance covers its destructive `reset --hard` warning.
+- Reviewed artifact #16409039795 contains exactly three 320×844 PNGs. SHA-256: `925fdafad763c9bca51dcc6897cc35554247c2a0b4c0f345093fff3c6ebfbc55`. No document-wide horizontal overflow observed.
+- Post-merge Main CI #48557894767 and Verify #48557894652 both completed successfully. Exact-tree merge reuse matched the tested PR tree; the Main aggregate build gate passed with no redundant Main or API Studio E2E run. No manual Production deployment was triggered.
 
-- [PR #500](https://github.com/yqh-core/dev-tools/pull/500), branch `test/seo-p1-html-entities-base-wysiwyg-current-main-2026-12-10`, based on Main `09b7df0`; final code head `29730d11ab5362251c47e01b4d3dcd4ca4aca089`.
-- Exact-head CI #48545151015: SUCCESS. Independent Verify #48545151022: SUCCESS, **398 Chromium tests passed / 0 failed**; Main build/typecheck, responsive uploads, artifact integrity and aggregate gate all passed.
-- Cloudflare Pages PR Preview checks for `coderkit` and `apistudio`: SUCCESS.
-- Final artifact #16407525394 contains exactly three 320×844 PNGs (HTML Entities, Base Converter and WYSIWYG); ZIP SHA-256 `e5b3bf5db20f6d30480cf4553c4e914e8a9e3b5e042116d7c9113ecb2adcdc35`. ZIP integrity and all three images were inspected. All captures start at the top; no mobile drawer/consent overlay or document-wide overflow remains.
-- The Base Converter responsive result area now uses a compact 124px label and a stacked custom-base row below 480px. The WYSIWYG menu is horizontally scrollable at narrow widths. The source changes remain scoped to those existing tools.
-- Public HTML Entities guide discrepancy remains protected/frozen: literal `&copy;` is ampersand-encoded by the current Lodash escape implementation, contrary to the existing guide's pass-through wording. Do not edit without S1′ clearance.
-- PR is ready for review but not merged/published. Its limited rendered UI changes remain subject to the separate Production-release boundary.
+### Next execution — P2 existing-route acceptance and one UI correction
 
-### Next staged current-Main P1 cohort — Bcrypt / JSON Query / Git Memo
+Work as one cohort after this documentation synchronization:
+1. `/text-replacer/`: add exact behavioral E2E for literal/regex find and replace, case sensitivity, literal replacement-string semantics, deletion via empty replacement and invalid-regex recovery.
+2. `/mime-types/`: extend existing tests for both lookup directions, fuzzy search/empty states, generated Nginx/Apache/static `_headers` snippets and narrow viewport. Keep the dataset boundary explicit: curated mappings, not the complete IANA registry.
+3. `/phone-parser-and-formatter/`: extend existing single/batch tests and 320px evidence; distinguish ISO country code from full country name in result rows to fix their duplicate `Country` key/label.
+4. Use only the existing Main Chromium Verify lane, exact path-ownership guard and one grouped responsive artifact. Do not create a second runner, workflow, job or Playwright project.
 
-Branch: `test/seo-p1-bcrypt-json-query-git-memo-current-main-2026-12-10c`, based on Main `09b7df0`.
+No new URL, Guide, keyword-map record, title, H1, description, protected body copy, canonical, robots, sitemap, locale or consent change is included. No traffic/search-performance data is needed for this build-first work.
 
-- Adds browser acceptance for `/bcrypt/`, `/json-to-get-params/`, `/git-memo/`; all are existing canonical routes with P1 / landed keyword-map entries. No new URL, Guide or keyword promotion.
-- Specs cover bcrypt hash format, compare match/mismatch, changed-input salt and the inexpensive 0→4 rounds boundary; nested JSON/query encoding and reverse parsing with invalid-input feedback; Git reference sections and the destructive `reset --hard` warning.
-- One grouped 320×844 artifact is added to the existing Main Chromium lane. Existing ownership guard and pinned action-count inventory are updated. No new workflow/job/runner/Playwright project.
-- The UI Salt count advertises 0–100 while locked bcryptjs 2.4.3 normalizes supported hash rounds to 4–31. This discrepancy is recorded; E2E does not benchmark high rounds and no UI fix is included.
-- This branch is prepared only. It has no PR or CI/Verify result yet; rebase and exact-head validation are required if Main changes before opening the PR.
+### Boundaries
 
-### Guardrails
+S1′ freeze, existing-route-only policy, English-first single URL and no-cost implementation remain active. CI/Verify and Preview are not evidence of Google indexing, rankings, traffic, revenue or Production publication. DNS/Cloudflare/Worker/Pages settings, analytics consent, AdSense and manual Production release remain separately gated.
 
-No traffic, GSC, GA4, ranking, search-performance, search-volume or analytics data. S1′ editorial freeze, existing-route-only policy, English-first single URL and no-cost work remain active. No protected public copy, title/H1/meta, guide, keyword-map, canonical, robots, Sitemap, locale, consent/analytics, DNS/Cloudflare, AdSense, paid spend or Production deployment changed.
- 
 ---
 
 ## Previous checkpoint — 2026-12-10 (before PR #496 merge): OTP, Password Strength and IBAN
