@@ -177,6 +177,7 @@ jobs:
           src/tools/ipv4-address-converter/ipv4-address-converter.e2e.spec.ts
           src/tools/mac-address-generator/mac-address-generator.e2e.spec.ts
           src/tools/svg-placeholder-generator/svg-placeholder-generator.e2e.spec.ts
+          src/tools/rmb-uppercase/rmb-uppercase.e2e.spec.ts
           src/tools/temperature-converter/temperature-converter.e2e.spec.ts
           src/tools/px-rem-converter/px-rem-converter.e2e.spec.ts
           src/pages/home-task-discovery.e2e.spec.ts
