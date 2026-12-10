@@ -1,8 +1,8 @@
 ---
 name: seo-growth-engineering
-version: 1.0.2
+version: 1.0.3
 ---
-# SEO Growth Engineering Skill v1.0.2
+# SEO Growth Engineering Skill v1.0.3
 
 Mission: turn real user demand into discoverable, useful, trustworthy pages/tools, then improve them through measured evidence. SEO is not a keyword-density checklist or a promise of rankings, traffic or revenue.
 
@@ -17,11 +17,12 @@ Mission: turn real user demand into discoverable, useful, trustworthy pages/tool
 8. No fixed keyword density, word count, H1 count, internal-link count or schema ranking guarantee. E-E-A-T is not a single score.
 9. Technical SEO is a gate, not a guarantee of crawling, indexing, ranking or display.
 10. Generated-HTML gates must inspect actual elements and exact attribute names. Do not let comments, raw-text, inert templates, or attribute lookalikes satisfy canonical, robots, link or structured-data checks; include negative fixtures for these cases.
-11. Separate search metrics from task completion and commercial outcomes.
-12. No scaled low-value pages, doorway pages, fake reviews, link schemes, hidden text or fake mentions.
-13. Default read-only. Repository changes, commits, PRs, merges, publishing, deployment, DNS, AdSense review and frozen-page changes require explicit action-specific authorization; authorization for one action does not imply authorization for another.
-14. Reuse verified baselines; avoid repetitive full-site audits. Inspect changed scope unless evidence warrants wider work.
-15. Finish with verified facts, work done, unchanged scope, blockers, next action and authorization status.
+11. Source-HTML transformations must use actual element records and source offsets, not whole-document regex replacements. Preserve comments, raw-text examples and inert templates; test idempotency and fail closed on ambiguous document structure.
+12. Separate search metrics from task completion and commercial outcomes.
+13. No scaled low-value pages, doorway pages, fake reviews, link schemes, hidden text or fake mentions.
+14. Default read-only. Repository changes, commits, PRs, merges, publishing, deployment, DNS, AdSense review and frozen-page changes require explicit action-specific authorization; authorization for one action does not imply authorization for another.
+15. Reuse verified baselines; avoid repetitive full-site audits. Inspect changed scope unless evidence warrants wider work.
+16. Finish with verified facts, work done, unchanged scope, blockers, next action and authorization status.
 
 ## Modules
 - Demand/keywords/SERP: modules/01-demand-keywords.md
@@ -40,4 +41,4 @@ Decision summary; scope/constraints; evidence ledger; work performed; artifacts;
 ## Site isolation and cadence
 Each site owns its profile, keyword map, URL map, evidence, release history and decisions. Weekly review new evidence/incidents; monthly review search/task/conversion; quarterly review markets, portfolio, content decay and architecture; event-driven review after major anomalies/releases.
 
-Version v1.0.2: add actual-element parsing and adversarial generated-HTML gate coverage; record changes, reasons, test cases and compatibility impacts in evaluation/CHANGELOG.md.
+Version v1.0.3: require offset-based actual-element source transforms, preservation of inert HTML examples, idempotency and fail-closed structural checks; record changes, reasons, test cases and compatibility impacts in evaluation/CHANGELOG.md.

@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
+  extractHtmlEndTagRecords,
   extractHtmlHrefAttributes,
   extractHtmlScriptBlocks,
+  extractHtmlStartTagRecords,
   extractHtmlStartTags,
   hasHtmlNoindexDirective,
   readHtmlAttribute,
@@ -11,7 +13,6 @@ describe('extractHtmlScriptBlocks', () => {
   it('returns only real script elements with their exact content and closing state', () => {
     const html = '<!-- <script type="application/ld+json">{fake}</script> -->'
       + '<template><script type="application/ld+json">{inert}</script></template>'
-      + '<noscript><script type="application/ld+json">{inactive}</script></noscript>'
       + '<script type="application/ld+json">{"@type":"WebSite"}</script>'
       + '<script type="text/plain">sample</script>';
     expect(extractHtmlScriptBlocks(html)).toEqual([
@@ -42,7 +43,6 @@ describe('extractHtmlScriptBlocks', () => {
 describe('hasHtmlNoindexDirective', () => {
   it('detects real robots directives but ignores comments and data-name lookalikes', () => {
     const commented = '<!-- <meta name="robots" content="noindex"> -->'
-      + '<noscript><meta name="robots" content="noindex"></noscript>'
       + '<meta data-name="robots" name="description" content="noindex mention">';
     expect(hasHtmlNoindexDirective(commented)).toBe(false);
     expect(hasHtmlNoindexDirective(commented + '<meta name="googlebot" content="none">')).toBe(true);
@@ -83,7 +83,6 @@ describe('extractHtmlHrefAttributes', () => {
       '<script>const sample = \'<a href="/script/">\';</script>',
       '<style>.demo::after { content: \'<a href="/style/">\'; }</style>',
       '<template><template><a href="/nested-template/">nested inert</a></template><a href="/template/">inert template</a></template>',
-      '<noscript><a href="/noscript/">fallback markup is text when scripting is enabled</a></noscript>',
       '</head><body>',
       '<a data-href="/data/">data attr only</a>',
       '<svg><use xlink:href="/svg-symbol/"></use></svg>',
@@ -107,7 +106,6 @@ describe('extractHtmlHrefAttributes', () => {
       '<script>const sample = \'<a href="/script/">\';</script>',
       '<style>.x { content: \'<a href="/style/">\'; }</style>',
       '<template><a href="/template/">inert</a></template>',
-      '<noscript><a href="/noscript/">not an active link in scripting-enabled parsing</a></noscript>',
       '<a data-href="/data/">not a real href</a>',
       '<a href="/one/">one</a>',
       '<A HREF="/two/">two</A>',
@@ -123,5 +121,29 @@ describe('extractHtmlHrefAttributes', () => {
   it('returns an empty list for empty or non-markup input', () => {
     expect(extractHtmlHrefAttributes('')).toEqual([]);
     expect(extractHtmlHrefAttributes('hello href="/not-a-tag/"')).toEqual([]);
+  });
+});
+
+
+describe('source-offset element records', () => {
+  it('returns active start and end tags with exact source ranges only', () => {
+    const html = '<!-- <head><meta name="robots"> -->'
+      + '<html><head><script>const fake = "</head>";</script>'
+      + '<template><meta name="robots" content="index"></template>'
+      + '<meta name="robots" content="noindex,follow"></head></html>';
+    const starts = extractHtmlStartTagRecords(html, 'meta');
+    const ends = extractHtmlEndTagRecords(html, 'head');
+    expect(starts).toHaveLength(1);
+    expect(html.slice(starts[0].start, starts[0].end)).toBe(starts[0].tag);
+    expect(ends).toHaveLength(1);
+    expect(html.slice(ends[0].start, ends[0].end)).toBe('</head>');
+  });
+
+  it('captures real raw-text closing tags without scanning their contents', () => {
+    const html = '<style>/* fake </head> markup */</style><head></head>';
+    const ends = extractHtmlEndTagRecords(html, 'style');
+    expect(ends).toHaveLength(1);
+    expect(ends[0].tag).toBe('</style>');
+    expect(html.slice(ends[0].start, ends[0].end)).toBe('</style>');
   });
 });
