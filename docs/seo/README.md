@@ -1,40 +1,34 @@
-## Latest execution checkpoint — 2026-12-10 (URL Parser integrated; image cohort verified; IPv4/MAC correction in revalidation)
+## Latest execution checkpoint — 2026-12-10 (P1 PDF family integrated; OTP/password/IBAN browser coverage underway)
 
-Current Main: `41612f5b95a7bde797c317a689590aec9afc32d3`.
+Main at the start of this follow-on cohort: `60556407b23bf92cd81319fb3c81e4ab96f42221`.
 
-### Integrated — PR #489 URL Parser repeated-query preservation
-- PR [#489](https://github.com/yqh-core/dev-tools/pull/489) squash-merged as `41612f5`; exact-head CI #48470744491 and Verify #48470744283 passed.
-- Post-merge Main CI #48476307666 and Verify #48476307691 passed.
-- Cloudflare Pages Git integration automatically deployed the Main commit. Post-deploy smoke #48476368770 and Main-only technical crawl/quality gate #48476368818 passed. This is deployment/crawler QA only; no traffic, Search Console, GA4, ranking or search-performance data was accessed.
+### Integrated — PR #494 PDF Merge / Split / Compress / Watermark acceptance
+- PR [#494](https://github.com/yqh-core/dev-tools/pull/494) was squash-merged as `6055640` after exact-head checks passed on `821fee89df1be98ef89502bbbde0f00c2367179d`.
+- Exact CI [#48497144038](https://github.com/yqh-core/dev-tools/actions/runs/48497144038): SUCCESS. Exact independent Verify [#48497143928](https://github.com/yqh-core/dev-tools/actions/runs/48497143928): SUCCESS.
+- Main Chromium acceptance completed; all responsive screenshot upload steps succeeded, including `pdf-tools-responsive` (artifact present, 230,253 bytes). Generated build artifacts passed validation and the final aggregate build gate succeeded.
+- A PDF Split number-input selector mismatch was fixed using the real rendered `.n-input-number input` controls. A subsequent Vitest test-discovery collision was fixed by naming the fixture adapter `.fixture.mjs`, not `.test.mjs`; classifier regression tests mark the fixture and declaration as non-deployable. No product assertion was relaxed.
+- The merged scope was E2E tests, test-only PDF fixture support, workflow/ownership/classifier checks and SEO documentation; no tool runtime component or protected page content was changed.
 
-### Verified — PR #491 Image Resize / Crop / Color Picker
-- Branch `seo/image-tools-acceptance-main-2026-12-10c`, exact head `1d63aa3db70bb640aa3f83cb283db357dbf5ae66`, based on Main.
-- Exact-head CI #48479490476 and independent Verify #48479490559: SUCCESS. Main Chromium validation, responsive screenshot uploads (including `image-tools-responsive`), artifact validation/upload and aggregate gate all completed successfully.
-- Both Cloudflare Pages PR Preview checks (`coderkit`, `apistudio`) completed SUCCESS. These are Preview checks, not Production publication evidence.
-- The prior 362/363 attempt failed only at a Color Picker touch-coordinate boundary. The corrected test taps pixel centre `(25.5, 5.5)` while preserving exact sampled-pixel and colour assertions; the corrected head passed.
-- PR [#491](https://github.com/yqh-core/dev-tools/pull/491) is Ready for review and reports clean mergeability. It changes runtime UI/test files; keep Production publication as a separate release decision.
+### Post-merge Main checks
+- Main CI on `6055640` completed SUCCESS; the CI application lane was correctly skipped for the docs/test/workflow-only change set.
+- Main Verify completed SUCCESS; Main app validation and API Studio validation were skipped by the classifier, while the aggregate build gate passed.
+- The commit's `Cloudflare Pages: apistudio` check showed BUILDING at the last observation. This is not recorded as a Production release or deployment result. No manual deploy command, DNS/Cloudflare setting, Pages setting or Worker setting was changed.
 
-### Verified — PR #492 IPv4 Address Converter / MAC Address Generator
-- Branch `seo/ipv4-mac-acceptance-current-main-2026-12-10`; final exact head `d64c91cfe8f531733e662fe489f762ebee2446fd`, based directly on Main `41612f5`.
-- The first current-Main candidate `cd490611...` had CI SUCCESS and Verify 367/368. The sole failure exposed a real UI issue: invalid IPv4 output cleared, but the inline validation message was not rendered because the existing validation object was not passed to the input component.
-- The final source passes the same validation object to `c-input-text`; validator and stale-output clearing are preserved. No test assertion or tolerance was weakened.
-- Exact-head CI [#48481458574](https://github.com/yqh-core/dev-tools/actions/runs/48481458574): SUCCESS. Exact-head Verify [#48481458660](https://github.com/yqh-core/dev-tools/actions/runs/48481458660): SUCCESS; **368/368 Chromium tests passed**, 0 failed.
-- All 38 Main-validation steps passed, including typecheck/build, responsive IPv4/MAC evidence, all selected screenshot uploads, artifact validation and aggregate gate. Both Cloudflare Pages PR Previews (`coderkit`, `apistudio`) passed.
-- PR [#492](https://github.com/yqh-core/dev-tools/pull/492) is Ready for review and cleanly mergeable. It is not merged/published. The detailed acceptance record is [acceptance-2026-12-10-ipv4-mac-tools.md](methodology/acceptance-2026-12-10-ipv4-mac-tools.md).
-- Earlier stacked PR #490 was closed as superseded; its historical checks are not reused.
+### Active — three existing P1 tools, browser acceptance only
+Branch: `test/seo-p1-otp-password-iban-acceptance-current-main-2026-12-10`, based on Main `6055640`.
+- TOTP Generator: source-secret format, Base32/hex reference, six-digit current code, setup URI and 320px layout.
+- Password Strength Checker: live estimate updates, visible dictionary-attack limitation and 320px layout.
+- IBAN Validator: lowercase/space/hyphen normalization, extracted country/BBAN, friendly formatting, empty-input cleanup and 320px layout.
+- The three existing browser specs are wired into the existing Main Chromium Verify lane with one grouped responsive screenshot artifact. No new workflow/job/runner/Playwright project, URL, guide or keyword-map entry is added.
+- Exact-head CI/Verify and the final artifact/aggregate gates remain pending until the new PR is opened and validated. The detailed source-contract note is [acceptance-2026-12-10-otp-password-iban.md](methodology/acceptance-2026-12-10-otp-password-iban.md).
 
-### Release-gate engineering evidence — Issue #400
-- Main SHA `41612f5` post-deploy smoke #48476368770 logged 36 unsuccessful exact-SHA Cloudflare check observations before the exact `Cloudflare Pages: coderkit` check (App ID 85455) completed successfully at 05:08:37Z; the live build marker and crawler-facing smoke passed shortly afterwards. One sample only; no polling-tuning claim.
-- Direct GitHub Actions `check_run.completed` on an Actions-associated SHA remains NO-GO. Cloudflare's official docs confirm Pages Project updates notifications (project/environment filters; started/failed/success events) and a generic webhook destination using `cf-webhook-auth`. Pages deployment read APIs expose production/preview environment, branch, full commit hash and deployment stage for independent correlation.
-- The generic webhook's documented `data` shape is alert-specific and does not provide a Pages example or guarantee a commit SHA. The older setup guide and newer 2026-10-02 changelog also differ on plan availability wording; confirm in the actual account dashboard. Do not infer identity from notification text or dispatch on receipt.
-- Design and remaining prerequisites are documented in [the event-driven smoke gate note](methodology/cloudflare-pages-event-driven-smoke-gate-2026-12-10.md) and Issue #400. The current bounded fail-closed poller remains unchanged; account-side destination/policy creation, real success/failure payload capture, a shadow receiver, exact-SHA workflow input, duplicate-run control, and three comparable shadow correlations are still required before any cutover. No Cloudflare setting, secret, Worker, release workflow or DNS change was made.
+### Separate release-held technical work — legacy HTML transform integrity
+- A current-Main branch is being prepared to replace whole-document regex rewrites in the legacy archive canonical/OG URL and robots build scripts with actual-element, source-offset edits.
+- The current scanner's scripting-enabled `noscript` handling is preserved. The new tests cover comments, raw text, templates, `noscript`, exact attributes, attribute-value lookalikes, duplicates, idempotency and fail-closed head validation.
+- This changes legacy build-time HTML output and remains release-held. It must not be merged/published to Production without the separate authorization recorded in `docs/seo/CONSTRAINTS.md`.
 
-### Sequence and boundaries
-- Keep the existing Main Chromium Verify lane, path-ownership guard and grouped screenshot artifact approach; no new workflow/job/runner/Playwright project was added for the above cohorts.
-- IPv4/MAC keyword-map records remain P2 sequencing metadata only (`landed: false`); no demand or ranking claim is made.
-- Preserve current canonical routes, S1′ editorial freeze, no-new-URL policy, English-first single-URL indexation and no-cost implementation.
-- No traffic, Search Console, GA4, ranking, search-performance or analytics-landing data was queried. No protected page copy/title/H1/meta, route/keyword map, canonical, robots, Sitemap, locale, consent/analytics, DNS/Cloudflare setting, AdSense action or paid spend changed.
-- PR #491 and #492 contain runtime changes and remain distinct from Production publication. Do not describe Preview/CI as a Production release.
+### Boundaries
+S1′ editorial freeze, no-new-URL policy, English-first single-URL indexation and no-cost implementation remain active. No traffic, Search Console, GA4, ranking, search-performance or analytics-landing data was queried. No protected copy/title/H1/description, route/keyword map, canonical destination, robots policy, Sitemap membership, locale, consent/analytics, DNS/Cloudflare setting, AdSense action or paid spend was changed. Preview and technical checks are not evidence of indexing, ranking, traffic or revenue.
 
 ---
 
