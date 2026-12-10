@@ -1,4 +1,30 @@
-## Latest execution checkpoint — 2026-12-10 (P1 existing-tool browser acceptance: OTP, Password Strength and IBAN)
+## Latest execution checkpoint — 2026-12-10 (P1 OTP/Password/IBAN merged; Favicon and QR current-Main rebase)
+
+Current Main: `82c4a10be19cb5e7d016754eaaaeb5fb1723b61c`.
+
+### Integrated — PR #496: OTP Generator, Password Strength Analyser and IBAN Validator
+
+- PR [#496](https://github.com/yqh-core/dev-tools/pull/496) was squash-merged as `82c4a10`.
+- Tested head `e2c6b86b5d5ca5749ad631e3da1cc5b44b898e98), based on prior Main `411aa720`: exact CI [#48503002208](https://github.com/yqh-core/dev-tools/actions/runs/48503002208) SUCCESS; independent Verify [#48503001979](https://github.com/yqh-core/dev-tools/actions/runs/48503001979) SUCCESS, **382/382 Chromium tests passed**, with three real 320px screenshots inspected. Both Pages PR previews passed.
+- The merge adds browser acceptance for existing OTP, Password Strength and IBAN routes and extends the existing Main Verify lane/ownership guard. It does not change product runtime or protected public copy. Preview/test evidence is not a claim of a Production release, indexing or search performance.
+
+### Rebased for fresh validation — Favicon and QR generator family
+
+- The previous PR [#498](https://github.com/yqh-core/dev-tools/pull/498) tested the three existing routes `/favicon-generator/`, `/qrcode-generator/` and `/wifi-qrcode-generator/` on base Main `411aa720`: code-head CI #48517315805 and Verify #48517315873 succeeded (373/373); a docs-only exact-head child also passed CI #48527234620 and Verify #48527234628.
+- After #496 merged, GitHub reported the old #498 branch one commit behind and not mergeable. Its test source has therefore been reapplied to current Main `82c4a10` on branch `test/seo-p1-favicon-qr-wifi-generators-current-main-2026-12-10b`; this is a fresh revalidation candidate, not a merged release. New exact-head CI/Verify and aggregate gate are required; old-base checks are not reused.
+- Coverage includes real ICO/PNG bytes and dimensions, transparent/white output, QR refresh/download, WiFi WPA/open/EAP transitions and stale-output clearing, no-relay assertions, and 320px/390px overflow checks. One grouped responsive artifact is defined in the existing workflow.
+
+### Next prepared existing-route batch
+
+A separate earlier branch contains test-only specifications for `/html-entities/`, `/bcrypt/`, `/json-to-get-params/` and `/git-memo/`. It is not yet wired into the Main Verify lane and its base predates the latest Main. Reconcile it only after the current Favicon/QR shared-workflow cohort has passed, then run fresh exact-head CI/Verify; do not reuse its old branch checks.
+
+### Boundaries
+
+S1′ editorial freeze, existing-route-only policy, English-first single-URL indexation and no-cost implementation remain active. No traffic, GSC, GA4, ranking, search-performance or analytics-landing data was accessed. No page copy/title/H1/description, route, guide, keyword map, canonical, robots, Sitemap, locale, consent/analytics, DNS/Cloudflare setting, AdSense action or paid spend changed. No Production publication is included.
+
+---
+
+## Previous checkpoint — 2026-12-10 (before PR #496 merge): OTP, Password Strength and IBAN
 
 Current Main: `411aa720be786f3abc7250c31c969f2c3027a9d1`. PR #496 is being reconciled from the prior Main `60556407` with the subsequent docs-only PR #497 commit.
 
