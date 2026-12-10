@@ -72,7 +72,7 @@ test.describe('P1 browser acceptance - HTML WYSIWYG Editor', () => {
     await resetScroll(page);
 
     const toolbar = page.locator('.editor-header');
-    const toolbarGeometry = await toolbar.evaluate(element => {
+    const toolbarGeometry = await toolbar.evaluate((element) => {
       const style = getComputedStyle(element);
       return {
         scrollWidth: element.scrollWidth,
