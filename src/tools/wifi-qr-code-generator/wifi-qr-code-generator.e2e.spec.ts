@@ -22,8 +22,21 @@ async function expectNoHorizontalOverflow(page: Page) {
 }
 
 async function selectOption(page: Page, selectIndex: number, option: string) {
-  await page.locator('.c-select-input').nth(selectIndex).click();
-  await page.locator('.c-select-dropdown-option').filter({ hasText: new RegExp(`^${option}$`) }).click();
+  const select = page.locator('.c-select-input').nth(selectIndex);
+  await select.focus();
+  await select.press('Enter');
+
+  const dropdown = page.locator('.c-select-dropdown');
+  await expect(dropdown).toBeVisible();
+  const options = await dropdown.locator('.c-select-dropdown-option').allTextContents();
+  const optionIndex = options.findIndex((label) => label.trim() === option);
+  expect(optionIndex).toBeGreaterThanOrEqual(0);
+
+  for (let index = 0; index < optionIndex; index++) {
+    await page.keyboard.press('ArrowDown');
+  }
+  await page.keyboard.press('Enter');
+  await expect(select).toContainText(option);
 }
 
 test.describe('P1 browser acceptance - WiFi QR Code Generator', () => {
