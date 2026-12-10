@@ -8,11 +8,12 @@ Current Main: `41612f5b95a7bde797c317a689590aec9afc32d3`.
 - The earlier 362/363 failure was an integer-boundary touch coordinate in the test. The corrected test targets the center of the intended source pixel while retaining exact pixel/colour assertions.
 - PR #491 is Ready for review and cleanly mergeable. Production release remains separately gated because its scope includes runtime UI changes.
 
-### Active revalidation — PR #492 IPv4 Address Converter / MAC Address Generator
-- Current revalidation head `d64c91cfe8f531733e662fe489f762ebee2446fd`, based on Main `41612f5`; fresh CI #48481458574 and Verify #48481458660 are running.
-- Previous current-Main candidate `cd4906117601dea620a12887633244343708292a`: CI passed; Verify ran 368 tests with 367 passed and one failure. The failing invalid-IPv4 feedback assertion identified a real UI wiring omission: the existing validation object was not passed into the input component, even though invalid outputs were already cleared.
-- The source correction now binds `:validation="validation"` to the IPv4 input, preserving the same rule/output guard while rendering the error message. Only the new exact-head runs can close the issue.
-- Coverage still includes eight-digit uppercase hex, invalid-input recovery, mobile fit, MAC batch/format/prefix handling and clipboard behavior.
+### Completed verification — PR #492 IPv4 Address Converter / MAC Address Generator
+- Final exact head `d64c91cfe8f531733e662fe489f762ebee2446fd`, based on Main `41612f5`; exact CI #48481458574 and Verify #48481458660 both SUCCESS.
+- The final independent Main Chromium suite completed **368 passed / 0 failed**. All 38 Main-validation steps succeeded, including typecheck/build, all screenshot groups, IPv4/MAC responsive evidence, artifact validation and the required aggregate gate.
+- The prior candidate `cd490611...` had 367/368. The one failure exposed a real validation-feedback wiring gap; the final head passes the existing `useValidation()` object into `c-input-text`, preserving the validator and invalid-output clearing behavior.
+- Both Cloudflare Pages PR Previews (`coderkit`, `apistudio`) succeeded. PR [#492](https://github.com/yqh-core/dev-tools/pull/492) is Ready and cleanly mergeable, but remains unmerged/unpublished.
+- Coverage includes eight-digit uppercase hex, invalid-input recovery, mobile fit, MAC batch/format/prefix handling and clipboard behavior. Detailed record: [acceptance-2026-12-10-ipv4-mac-tools.md](acceptance-2026-12-10-ipv4-mac-tools.md).
 
 ### Integrated baseline — PR #489
 - URL Parser repeated query values are preserved at Main `41612f5`; exact-head and post-merge CI/Verify passed. Automatic Cloudflare Main deployment and technical post-deploy smoke/crawl gates succeeded. These are technical checks, not traffic/indexation/ranking claims.
