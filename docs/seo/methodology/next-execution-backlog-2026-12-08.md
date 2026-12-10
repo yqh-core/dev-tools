@@ -1,31 +1,26 @@
-## Latest execution checkpoint — 2026-12-10 (image acceptance passed; IPv4/MAC feedback correction in revalidation)
+## Latest execution checkpoint — 2026-12-10 (P1 PDF browser acceptance integrated; next P1 cohort in preparation)
 
-Current Main: `41612f5b95a7bde797c317a689590aec9afc32d3`.
+Main parent for the follow-on browser cohort: `60556407b23bf92cd81319fb3c81e4ab96f42221`.
 
-### Completed verification — PR #491 Image Resize / Crop / Color Picker
-- Exact head `1d63aa3db70bb640aa3f83cb283db357dbf5ae66`; CI #48479490476 SUCCESS and Verify #48479490559 SUCCESS.
-- Main Chromium validation, all selected responsive screenshot uploads, artifact integrity validation/upload and aggregate Verify gate passed. Both Cloudflare Pages PR Previews passed; no Production publication is implied.
-- The earlier 362/363 failure was an integer-boundary touch coordinate in the test. The corrected test targets the center of the intended source pixel while retaining exact pixel/colour assertions.
-- PR #491 is Ready for review and cleanly mergeable. Production release remains separately gated because its scope includes runtime UI changes.
+### Completed — PR #494 PDF tool-family acceptance
+- PR [#494](https://github.com/yqh-core/dev-tools/pull/494) merged as `6055640` from exact head `821fee89df1be98ef89502bbbde0f00c2367179d`.
+- Exact-head CI #48497144038 and Verify #48497143928: SUCCESS.
+- The existing Main Chromium suite passed, including the seven grouped PDF browser cases covering merge ordering/valid output, merge guard, per-page split, inclusive page-range extraction, compression output/size contract, watermark validation/output and 320px/390px layout.
+- All screenshot upload steps succeeded; artifact `pdf-tools-responsive` is present (230,253 bytes). The distribution artifact passed validation/upload and the aggregate Verify build gate succeeded.
+- The initial PDF page-range test was corrected to target the actual Naive UI number inputs; the test fixture helper was renamed to `.fixture.mjs` to avoid Vitest's automatic test-file discovery. Both the helper and declaration are covered by the deployability-classifier test. No product assertion or tolerance was weakened.
+- Main push CI #48499132139: SUCCESS (application CI skipped for the docs/test/workflow-only scope). Main Verify #48499132300: SUCCESS; application validation lanes skipped and aggregate build passed. Cloudflare Pages `apistudio` was still building at last observation; this is not claimed as a Production release.
 
-### Completed verification — PR #492 IPv4 Address Converter / MAC Address Generator
-- Final exact head `d64c91cfe8f531733e662fe489f762ebee2446fd`, based on Main `41612f5`; exact CI #48481458574 and Verify #48481458660 both SUCCESS.
-- The final independent Main Chromium suite completed **368 passed / 0 failed**. All 38 Main-validation steps succeeded, including typecheck/build, all screenshot groups, IPv4/MAC responsive evidence, artifact validation and the required aggregate gate.
-- The prior candidate `cd490611...` had 367/368. The one failure exposed a real validation-feedback wiring gap; the final head passes the existing `useValidation()` object into `c-input-text`, preserving the validator and invalid-output clearing behavior.
-- Both Cloudflare Pages PR Previews (`coderkit`, `apistudio`) succeeded. PR [#492](https://github.com/yqh-core/dev-tools/pull/492) is Ready and cleanly mergeable, but remains unmerged/unpublished.
-- Coverage includes eight-digit uppercase hex, invalid-input recovery, mobile fit, MAC batch/format/prefix handling and clipboard behavior. Detailed record: [acceptance-2026-12-10-ipv4-mac-tools.md](acceptance-2026-12-10-ipv4-mac-tools.md).
+### Active — TOTP / Password Strength / IBAN acceptance
+- Branch `test/seo-p1-otp-password-iban-acceptance-current-main-2026-12-10`, based on Main `6055640`.
+- Adds browser assertions for TOTP secret and six-digit code/setup URI, password estimate changes and its documented dictionary-attack limitation, IBAN normalization and extracted fields, empty-state recovery, and 320px horizontal fit.
+- Adds all three existing E2E specs to the existing Main Chromium Verify lane, a single responsive screenshot artifact, workflow ownership assertions, and the audited artifact action-count update (31 → 32). No new validation lane or route.
+- This cohort is not yet accepted. Exact-head CI/Verify, screenshots, artifact validation and aggregate build are required after its PR is opened.
 
-### Integrated baseline — PR #489
-- URL Parser repeated query values are preserved at Main `41612f5`; exact-head and post-merge CI/Verify passed. Automatic Cloudflare Main deployment and technical post-deploy smoke/crawl gates succeeded. These are technical checks, not traffic/indexation/ranking claims.
-
-### Issue #400 — Cloudflare Pages event-driven smoke gate design
-- A current Main post-deploy smoke recorded 36 unsuccessful exact-SHA Cloudflare-check observations before the provider check completed successfully; one sample only, no poll-interval tuning.
-- Cloudflare documents Pages Project updates notifications (project, environment, started/failed/success filters), generic webhook callbacks with `cf-webhook-auth`, and Pages read APIs exposing environment, branch, commit hash and deployment stage. The generic webhook docs do not guarantee Pages-specific SHA fields; actual Pages success/failure payloads must be captured before implementation. The older setup guide's plan notice conflicts with the 2026-10-02 all-plan webhook changelog; validate dashboard eligibility.
-- The documented design, exact-SHA correlation rules, manual-dispatch caveat, idempotency requirements and staged rollout are in [cloudflare-pages-event-driven-smoke-gate-2026-12-10.md](cloudflare-pages-event-driven-smoke-gate-2026-12-10.md). Direct GitHub Actions `check_run.completed` remains NO-GO for an Actions-associated SHA.
-- Keep the current fail-closed poller unchanged. Cloudflare destination/policy, real payload capture, read-only correlation, exact-SHA dispatch input, duplicate suppression and at least three comparable shadow deployment correlations are prerequisites to a cutover. No Worker, secret, Cloudflare setting or Production workflow was changed.
+### Prepared next technical SEO issue — legacy HTML source transforms
+Main `scripts/legacy-canonical.mjs` and `scripts/legacy-noindex.mjs` still use whole-document regular expressions for source HTML rewrites. A separate current-Main branch now applies source-offset parsing to real elements only, retaining current `noscript` behavior and preserving comments, scripts, styles, templates and examples. It includes adversarial tests for attribute lookalikes, metadata duplicates, idempotency and malformed head structures. This changes existing legacy build output and is explicitly release-held; no Main merge or Production publication is authorized by the test work.
 
 ### Protected boundaries
-S1′ editorial freeze, existing-route-only policy, English-first single-URL indexation and no-cost implementation remain active. No traffic/analytics data, Search Console, GA4, rankings or search-performance data was consulted. No page copy/metadata, route/keyword map, canonical, robots, Sitemap, locale, privacy/consent, DNS/Cloudflare, AdSense or Production deployment action is included in these PRs.
+S1′ copy freeze, existing-route-only policy, English-first single-URL indexation and no-cost implementation remain active. No traffic, Search Console, GA4, rankings, search-performance or analytics-landing data was accessed. No new URL, guide, page copy, title, H1, description, keyword-map state, canonical destination, robots/Sitemap/locale policy, consent setting, DNS/Cloudflare setting, AdSense action or paid spend is included. A green build/Preview is not evidence of Google indexing, ranking, traffic, revenue or a Production release.
 
 ---
 
