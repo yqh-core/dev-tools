@@ -19,6 +19,9 @@ const mainSpecs = [
   'src/tools/json-diff/json-diff.e2e.spec.ts',
   'src/tools/json-viewer/json-viewer.e2e.spec.ts',
   'src/tools/password-generator/password-generator.e2e.spec.ts',
+  'src/tools/bcrypt/bcrypt.e2e.spec.ts',
+  'src/tools/json-to-get-params/json-to-get-params.e2e.spec.ts',
+  'src/tools/git-memo/git-memo.e2e.spec.ts',
   'src/tools/uuid-generator/uuid-generator.e2e.spec.ts',
   'src/tools/ulid-generator/ulid-generator.e2e.spec.ts',
   'src/tools/math-evaluator/math-evaluator.e2e.spec.ts',
@@ -105,6 +108,7 @@ const mainArtifacts = [
   'xml-formatter-yaml-prettify-responsive',
   'json-toml-yaml-converters-responsive',
   'temperature-px-rem-responsive',
+  'bcrypt-json-query-git-memo-responsive',
 ];
 
 function jobSection(name, nextName) {
