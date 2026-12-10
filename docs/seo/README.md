@@ -1,4 +1,34 @@
-## Latest execution checkpoint — 2026-12-10 (PR #502 integrated; P1 existing-tool acceptance complete)
+## Latest execution checkpoint — 2026-12-10 (P2 nine-route verification and legacy-transform safety complete; release-held)
+
+Current Main: `74cdc2f418e616db3783e18cdb57e247d3108cb3` (PR #507 documentation-only checkpoint; this checkpoint does not publish runtime changes).
+
+### Verified candidate — PR #504: consolidated P2 existing-route acceptance
+
+- [PR #504](https://github.com/yqh-core/dev-tools/pull/504), final exact head `da951850cec2175a1ec6bbde5f97095034738123`, based on Main `74cdc2f418e616db3783e18cdb57e247d3108cb3`; 26 commits ahead / 0 behind; GitHub reports mergeable.
+- Scope is nine existing canonical routes only: Text Replacer, MIME Types, Phone Parser, Image Resize, Image Crop, Image Color Picker, IPv4 Address Converter, MAC Address Generator and SVG Placeholder Generator.
+- Source-backed changes: Phone Parser distinguishes ISO country code from country name; image tools use measured responsive canvas/form geometry; IPv4 output/validation is corrected; SVG custom text is escaped for XML; SVG form labels are moved above full-width inputs at narrow widths.
+- Exact-head CI [#48586140711](https://github.com/yqh-core/dev-tools/actions/runs/48586140711): SUCCESS.
+- Independent exact-head Verify [#48586140895](https://github.com/yqh-core/dev-tools/actions/runs/48586140895): SUCCESS. Main Chromium suite: **439 passed / 0 failed** in 7.8 minutes. Example coverage, SEO crawl-gate self-check, typecheck/build, responsive screenshot uploads, artifact integrity and aggregate required build all passed. API Studio validation was skipped for the Main-only scope.
+- Inspected current-head Image/SVG artifact [#16424267747](https://github.com/yqh-core/dev-tools/actions/runs/48586140895/artifacts/16424267747): four 320px PNGs (Resize, Crop, Color Picker, SVG Placeholder), ZIP SHA-256 `67be9a5cbcaff79955c9eec1ca8f255ff05d92ad9321718578e161d032ca4f98`. The SVG form labels and input controls are visibly separated and fill the available mobile width.
+- Inspected current-head Text/MIME/Phone artifact [#16424901872](https://github.com/yqh-core/dev-tools/actions/runs/48586140895/artifacts/16424901872): three 320px PNGs, ZIP SHA-256 `4c1dcd2f0c2e1fc87a8d12f8c10bf53f15917d852f0127a2ed7ff68658bfb1b1`. The MIME server snippets retain their code-sample layout; the browser checks cover 320px and 390px without document-wide horizontal overflow.
+- Earlier failed/superseded heads listed in the PR history are not used as evidence for this final exact head.
+
+### Verified candidate — PR #508: source-safe legacy HTML transforms
+
+- [PR #508](https://github.com/yqh-core/dev-tools/pull/508), exact head `9dfcc6d023cdded05925b0f55bc2f61cddd6721f`, based on the same current Main (2 commits ahead / 0 behind; GitHub reports mergeable).
+- Exact-head CI [#48580663075](https://github.com/yqh-core/dev-tools/actions/runs/48580663075): SUCCESS. Independent exact-head Verify [#48580662959](https://github.com/yqh-core/dev-tools/actions/runs/48580662959): SUCCESS.
+- Verify `dist` artifact #16423706552, SHA-256 `e77f91f0b6963cf647c22a8c91e244a174c99d42f62703a00c50d653d1f09bf6`, was inspected: all 164 legacy HTML files have exactly one `noindex, follow` meta; the archive root keeps its existing canonical exception; the other 163 have matching canonical/`og:url` and existing emitted destinations.
+- The transform layer uses real HTML elements/source offsets, preserves comments/raw-text/inert templates and scripting-enabled `noscript`, matches exact attributes, is idempotent and fails closed on malformed/ambiguous head structure. The branch updates SEO Growth Engineering Skill to v1.0.3; Main remains on v1.0.2 until integration.
+
+### Release disposition and unchanged boundaries
+
+**Both PRs are VERIFIED / RELEASE-HELD.** Both include runtime/build-output changes. Merging to Main invokes Cloudflare Pages Git integration; therefore neither PR is merged or published in this checkpoint. A separate Production-release decision is still required.
+
+S1′ editorial freeze, existing-route-only policy, English-first single-URL indexation, no-cost implementation and privacy/consent boundaries remain unchanged. No title/H1/description/body/FAQ/example, route, keyword-map promotion, canonical decision, robots, Sitemap, locale, analytics/consent, DNS/Cloudflare, AdSense or paid-spend setting changed. No traffic, GSC, GA4, Bing, ranking, search-performance or analytics data was queried.
+
+---
+
+## Previous execution checkpoint — 2026-12-10 (PR #502 integrated; P1 existing-tool acceptance complete)
 
 Current Main: `974c97a94450c6238d4ca02843e262a1fefa8ac6` (documentation-only checkpoint commit; no application or Production change).
 
