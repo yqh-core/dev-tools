@@ -1,3 +1,35 @@
+## Current Main execution checkpoint — 2026-12-10 (Main 09b7df0; PR #500 verified; next P1 cohort staged)
+
+Current Main: \`09b7df0a5c4ec1b6490fa945ad1b27e37f7f70e6\`.
+
+### Integrated — PR #499
+
+PR #499 merged as \`09b7df0\` after exact-head CI/Verify passed; **387/387 Chromium tests** and three reviewed 320px screenshots. Artifact #16402690101 ZIP SHA-256: \`826d68a2e19ed622d4957f82cc3453cf9685228ac68e1bdbd500185d9fe80484\`.
+
+### Verified code — PR #500
+
+- [PR #500](https://github.com/yqh-core/dev-tools/pull/500) browser-code head \`29730d11ab5362251c47e01b4d3dcd4ca4aca089\`, base Main \`09b7df0\`.
+- CI #48545151015 SUCCESS; independent Verify #48545151022 SUCCESS; **398/398 Chromium tests passed**. Build/typecheck, screenshot upload, artifact validation and aggregate build passed.
+- Final artifact #16407525394 contains three 320×844 screenshots. SHA-256: \`e5b3bf5db20f6d30480cf4553c4e914e8a9e3b5e042116d7c9113ecb2adcdc35\`; ZIP and all images reviewed. The converter screenshot was reset to page top before capture.
+- PR includes limited UI runtime changes and stays Draft / unmerged; Production publication is separately gated. A documentation-only child commit \`d15d676\` is undergoing its own docs-path CI/Verify.
+
+### Next current-Main P1 cohort — Bcrypt / JSON Query Params / Git Memo
+
+Branch \`test/seo-p1-bcrypt-json-get-git-current-main-2026-12-10\`, based on Main \`09b7df0\`.
+
+- Add E2E for existing routes \`/bcrypt/\`, \`/json-to-get-params/\` and \`/git-memo/\`, with one grouped 320×844 screenshot artifact.
+- Bcrypt: synthetic cost-4 hash, match/mismatch, malformed hash, clipboard and mobile fit. The UI's 0–100 salt control conflicts with the pinned bcryptjs 2.4.3 implementation (effective costs 4–31; 0 uses default 10); avoid expensive browser costs.
+- JSON Query Params: nested encode/decode, reserved characters, full URL, plus-space decoding and error recovery. Repeated identical keys overwrite earlier values. Reject unsafe __proto__/prototype/constructor query paths and verify Object.prototype remains unmodified.
+- Git Memo: source headings/commands, visible reset --hard warning, internal code scrolling and mobile fit.
+- Reuse the existing Main Chromium lane and workflow ownership guard; no new workflow/job/runner. No new URL, Guide, keyword-map entry or protected copy change.
+- Branch specs, source guard and acceptance note are committed; PR creation and exact-head validation are pending.
+
+### Guardrails
+
+No GSC, GA4, traffic, ranking, search-volume or search-performance lookup. Keep S1′ freeze, existing-route-only, no-spend and Production-release boundaries intact. No DNS/Cloudflare, consent/analytics or AdSense action.
+
+---
+
 ## Current Main execution checkpoint — 2026-12-10 (P1 OTP/Password/IBAN merged; Favicon and QR rebase)
 
 Current Main: `82c4a10be19cb5e7d016754eaaaeb5fb1723b61c`.
