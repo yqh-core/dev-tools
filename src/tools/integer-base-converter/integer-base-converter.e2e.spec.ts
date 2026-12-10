@@ -63,14 +63,16 @@ test.describe('P1 browser acceptance - Integer Base Converter', () => {
     await expect(page.getByLabel('Decimal (10)')).toHaveValue('5');
   });
 
-  test('remains within a 320px and 390px viewport', async ({ page }, testInfo) => {
+  test('keeps conversion outputs readable and within 320px and 390px viewports', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 320, height: 844 });
+    await page.reload();
     await expectMobileShell(page);
 
-    await page.screenshot({
-      path: testInfo.outputPath('integer-base-converter-320.png'),
-      fullPage: true,
-    });
+    await page.getByPlaceholder('Put your number here (ex: 42)').fill('255');
+    const hexOutput = page.getByPlaceholder('Hexadecimal version will be here...');
+    await hexOutput.scrollIntoViewIfNeeded();
+    await expect(hexOutput).toBeVisible();
+    await expect(hexOutput).toHaveValue('ff');
 
     const mobileDimensions = await page.evaluate(() => ({
       documentWidth: document.documentElement.scrollWidth,
@@ -78,9 +80,10 @@ test.describe('P1 browser acceptance - Integer Base Converter', () => {
     }));
     expect(mobileDimensions.documentWidth).toBeLessThanOrEqual(mobileDimensions.viewportWidth);
 
-    await expect(
-      page.locator('.c-input-text label').filter({ hasText: 'Hexadecimal (16)' }),
-    ).toBeVisible();
+    await page.screenshot({
+      path: testInfo.outputPath('integer-base-converter-320.png'),
+      fullPage: true,
+    });
 
     await page.setViewportSize({ width: 390, height: 844 });
     const narrowDimensions = await page.evaluate(() => ({

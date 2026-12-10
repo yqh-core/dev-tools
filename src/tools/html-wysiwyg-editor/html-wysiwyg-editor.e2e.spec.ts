@@ -71,12 +71,7 @@ test.describe('P1 browser acceptance - HTML WYSIWYG Editor', () => {
     await expectMobileShell(page);
     await resetScroll(page);
 
-    const toolbar = page.locator('.editor-header');
-    await page.screenshot({
-      path: testInfo.outputPath('html-wysiwyg-editor-320.png'),
-      fullPage: true,
-    });
-
+    const toolbar = page.locator('.menu-bar');
     const toolbarGeometry = await toolbar.evaluate((element) => {
       const style = getComputedStyle(element);
       return {
@@ -85,11 +80,25 @@ test.describe('P1 browser acceptance - HTML WYSIWYG Editor', () => {
         overflowX: style.overflowX,
       };
     });
-    expect(
-      toolbarGeometry.scrollWidth <= toolbarGeometry.clientWidth
-      || toolbarGeometry.overflowX === 'auto'
-      || toolbarGeometry.overflowX === 'scroll',
-    ).toBeTruthy();
+    expect(toolbarGeometry.overflowX).toBe('auto');
+    expect(toolbarGeometry.scrollWidth).toBeGreaterThan(toolbarGeometry.clientWidth);
+
+    const redoButton = page.getByRole('button', { name: 'Redo' });
+    const initialScrollLeft = await toolbar.evaluate(element => element.scrollLeft);
+    await toolbar.evaluate((element) => {
+      element.scrollLeft = element.scrollWidth;
+    });
+    const scrolledLeft = await toolbar.evaluate(element => element.scrollLeft);
+    expect(scrolledLeft).toBeGreaterThan(initialScrollLeft);
+    await expect(redoButton).toBeVisible();
+    await toolbar.evaluate((element) => {
+      element.scrollLeft = 0;
+    });
+
+    await page.screenshot({
+      path: testInfo.outputPath('html-wysiwyg-editor-320.png'),
+      fullPage: true,
+    });
 
     const mobileDimensions = await page.evaluate(() => ({
       documentWidth: document.documentElement.scrollWidth,

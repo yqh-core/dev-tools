@@ -18,8 +18,8 @@ Current Main: `09b7df0a5c4ec1b6490fa945ad1b27e37f7f70e6`.
 ### Active — PR #500: HTML Entities, Base Converter and WYSIWYG
 
 - [PR #500](https://github.com/yqh-core/dev-tools/pull/500) adds browser acceptance for three existing canonical routes, one grouped mobile screenshot artifact, Verify/ownership wiring, and WYSIWYG icon-button accessible names. No new URLs or protected public copy are changed.
-- Exact-head CI #48539291587 succeeded. Initial exact-head Verify #48539291575 reported **396 passed / 2 failed**: a real 320px WYSIWYG toolbar overflow and an incorrect Base Converter visibility assertion against an intentionally hidden readonly input. HTML Entities tests passed and its screenshot was visually clean.
-- Follow-up fixes: add a bounded horizontally scrollable WYSIWYG toolbar; target the visible Base Converter label rather than the hidden input; capture screenshots before layout assertions. Re-run both exact-head workflows and inspect all three images before merge.
+- Exact-head CI #48539291587 succeeded. Initial exact-head Verify #48539291575 reported **396 passed / 2 failed**. The WYSIWYG assertion measured the `.editor-header` wrapper rather than the inner `.menu-bar` scroll owner; the Base Converter mobile output field had insufficient width with its fixed 170px label.
+- Follow-up corrections: test the real `.menu-bar` scrollport and horizontal reachability of the final toolbar action; reduce Base Converter result labels to 124px and stack the custom-base row below 480px; assert the actual Hexadecimal result value on mobile. Fresh exact-head CI/Verify and review of all three screenshots are required before merge.
 - The HTML Entities guide's named/numeric-reference pass-through description conflicts with Lodash behavior (`&copy;` becomes `&amp;copy;`). This discrepancy remains recorded and public guide text remains frozen under S1′.
 
 ### Boundaries
