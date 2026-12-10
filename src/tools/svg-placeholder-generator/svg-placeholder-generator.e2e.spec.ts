@@ -54,24 +54,45 @@ test.describe('P2 browser acceptance - SVG Placeholder Generator', () => {
     await page.getByPlaceholder('Default is 600x350').fill('320 x 180');
     await expect(page.getByTestId('area-content').first()).toContainText('320 x 180');
 
-    const firstFormRow = page.locator('.svg-placeholder-form-row').first();
-    const formColumns = await firstFormRow.locator(':scope > *').evaluateAll(elements => elements.map((element) => {
-      const rect = element.getBoundingClientRect();
-      return { top: rect.top, bottom: rect.bottom, width: rect.width };
-    }));
-    expect(formColumns).toHaveLength(2);
-    expect(formColumns[1].top).toBeGreaterThanOrEqual(formColumns[0].bottom);
+    const formGeometry = await page.locator('.svg-placeholder-form-row').evaluateAll(rows => rows.flatMap(row =>
+      Array.from(row.children).map((item) => {
+        const label = item.querySelector('.n-form-item-label');
+        const blank = item.querySelector('.n-form-item-blank');
+        const control = blank?.querySelector('.n-input-number, .n-color-picker, .n-input');
+        if (!label || !blank || !control) return null;
+
+        const labelRect = label.getBoundingClientRect();
+        const blankRect = blank.getBoundingClientRect();
+        const controlRect = control.getBoundingClientRect();
+        return {
+          labelBottom: labelRect.bottom,
+          controlTop: controlRect.top,
+          controlWidth: controlRect.width,
+          controlLeft: controlRect.left,
+          controlRight: controlRect.right,
+          blankLeft: blankRect.left,
+          blankRight: blankRect.right,
+        };
+      }),
+    ));
+    const visibleControls = formGeometry.filter((entry): entry is NonNullable<typeof entry> => entry !== null);
+    expect(visibleControls).toHaveLength(6);
+    for (const geometry of visibleControls) {
+      expect(geometry.labelBottom).toBeLessThanOrEqual(geometry.controlTop);
+      expect(geometry.controlWidth).toBeGreaterThanOrEqual(180);
+      expect(geometry.controlLeft).toBeGreaterThanOrEqual(geometry.blankLeft - 1);
+      expect(geometry.controlRight).toBeLessThanOrEqual(geometry.blankRight + 1);
+    }
 
     const dimensions = await page.evaluate(() => ({
       documentWidth: document.documentElement.scrollWidth,
       viewportWidth: document.documentElement.clientWidth,
     }));
     expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
-    const preview = page.locator('img[alt="Image"]');
-    await preview.scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({
       path: testInfo.outputPath('seo-p2-svg-placeholder-generator-320.png'),
-      fullPage: false,
+      fullPage: true,
     });
   });
 });
