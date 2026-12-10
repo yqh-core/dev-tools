@@ -1,30 +1,28 @@
-## Latest execution checkpoint — 2026-12-10 (URL Parser integrated; image + network-tool validation on current Main)
+## Latest execution checkpoint — 2026-12-10 (image acceptance passed; IPv4/MAC feedback correction in revalidation)
 
 Current Main: `41612f5b95a7bde797c317a689590aec9afc32d3`.
 
-### Integrated — PR #489 URL Parser repeated-query preservation
-- PR [#489](https://github.com/yqh-core/dev-tools/pull/489) was squash-merged as `41612f5`; exact-head CI #48470744491 and Verify #48470744283 passed.
-- Post-merge Main CI #48476307666 and Verify #48476307691 passed.
-- Existing Cloudflare Pages Git integration automatically deployed the Main commit. Post-deploy smoke #48476368770 passed, including production homepage visual validation; Main-only technical crawl and quality gate #48476368818 passed. These are release/crawler QA outputs only; no traffic, GSC, GA4, rankings or search-performance data was accessed or reviewed.
+### Completed verification — PR #491 Image Resize / Crop / Color Picker
+- Exact head `1d63aa3db70bb640aa3f83cb283db357dbf5ae66); CI #48479490476 SUCCESS and Verify #48479490559 SUCCESS.
+- Main Chromium validation, all selected responsive screenshot uploads, artifact integrity validation/upload and aggregate Verify gate passed. Both Cloudflare Pages PR Previews passed; no Production publication is implied.
+- The earlier 362/363 failure was an integer-boundary touch coordinate in the test. The corrected test targets the center of the intended source pixel while retaining exact pixel/colour assertions.
+- PR #491 is Ready for review and cleanly mergeable. Production release remains separately gated because its scope includes runtime UI changes.
 
-### Active — PR #491 Image Resize / Crop / Color Picker
-- Branch `seo/image-tools-acceptance-main-2026-12-10c`, current head `1d63aa3db70bb640aa3f83cb283db357dbf5ae66`, based directly on Main.
-- Prior head `f1908ccc7b09989ac231c97b2c08926558c96114`: CI #48476818882 SUCCESS; Verify #48476818638 FAILED 362/363. The only failing assertion was Color Picker touch y=4 vs expected y=5; Crop, Resize, remaining browser checks and screenshot uploads passed.
-- The latest test-only correction taps the centre `(25.5,5.5)` of source pixel `(25,5)`, while retaining the exact reported coordinate and colour assertions.
-- Fresh exact-head CI #48479490476 and Verify #48479490559 are PENDING. Do not merge until both pass, all selected Chromium cases and screenshot/artifact validation pass, the aggregate gate is green, and GitHub reports clean mergeability.
+### Active revalidation — PR #492 IPv4 Address Converter / MAC Address Generator
+- Current revalidation head `d64c91cfe8f531733e662fe489f762ebee2446fd`, based on Main `41612f5`; fresh CI #48481458574 and Verify #48481458660 are running.
+- Previous current-Main candidate `cd4906117601dea620a12887633244343708292a`: CI passed; Verify ran 368 tests with 367 passed and one failure. The failing invalid-IPv4 feedback assertion identified a real UI wiring omission: the existing validation object was not passed into the input component, even though invalid outputs were already cleared.
+- The source correction now binds `:validation="validation"` to the IPv4 input, preserving the same rule/output guard while rendering the error message. Only the new exact-head runs can close the issue.
+- Coverage still includes eight-digit uppercase hex, invalid-input recovery, mobile fit, MAC batch/format/prefix handling and clipboard behavior.
 
-### Active — PR #492 IPv4 Address Converter / MAC Address Generator
-- Fresh branch `seo/ipv4-mac-acceptance-current-main-2026-12-10`, current head `cd4906117601dea620a12887633244343708292a`, based directly on Main.
-- Re-applies the IPv4 fixed-width eight-character hexadecimal correction (including `10.0.0.1 → 0A000001`), invalid-input recovery and 320px acceptance; MAC tests cover six-byte output, 1–100 batch quantity, case/separator formatting, invalid-prefix recovery, clipboard fidelity and mobile fit.
-- Previous stacked PR #490 head `c313b8a937fa4be358259eebd4d32da7398a000d` passed CI #48476126348 and Verify #48476126196, including network-tool browser checks and screenshot artifacts. It was closed as superseded because it was based on the squash-merged URL Parser feature branch; its checks are historical only and are not reused.
-- Fresh current-Main CI #48479699299 and Verify #48479699243 are PENDING. Require both new exact-head workflows, selected Chromium cases, artifact validation, aggregate gate and clean mergeability.
+### Integrated baseline — PR #489
+- URL Parser repeated query values are preserved at Main `41612f5`; exact-head and post-merge CI/Verify passed. Automatic Cloudflare Main deployment and technical post-deploy smoke/crawl gates succeeded. These are technical checks, not traffic/indexation/ranking claims.
 
-### Sequence and boundaries
-- Both PRs use the existing Main Chromium lane and grouped screenshot artifact strategy; no new workflow job, runner or Playwright project was added.
-- IPv4/MAC keyword-map records remain P2 candidates with `landed: false`; no demand claim or metadata change is made.
-- Existing canonical routes only. S1′ editorial freeze, no-new-URL, English-first single-URL indexation and no-cost implementation remain active.
-- No traffic, Search Console, GA4, ranking, search-performance or analytics-landing data was queried. No public page copy, title/H1/meta, route registry, keyword map, canonical, robots, Sitemap, locale, consent/analytics, DNS/Cloudflare setting, AdSense action or paid spend changed.
-- Production publishing/deployment remains separately gated. The Main deployment above was an automatic side effect of the already-completed PR #489 Main merge, not a manual deploy action.
+### Issue #400 — event-driven deployment gate research
+- A current Main post-deploy smoke recorded 36 unsuccessful exact-SHA Cloudflare-check observations before the provider check completed successfully. This is one runner-wait sample, not enough to change polling parameters.
+- Direct GitHub Actions `check_run.completed` is not assumed to work for an Actions-associated SHA; retain the current bounded fail-closed poller unless a genuine supported signal is proven. Pages Project updates webhook remains a research candidate pending real payload and authorized Cloudflare setup. No production release workflow or Cloudflare setting changed.
+
+### Protected boundaries
+S1′ editorial freeze, existing-route-only policy, English-first single-URL indexation and no-cost implementation remain active. No traffic/analytics data, Search Console, GA4, rankings or search-performance data was consulted. No page copy/metadata, route/keyword map, canonical, robots, Sitemap, locale, privacy/consent, DNS/Cloudflare, AdSense or Production deployment action is included in these PRs.
 
 ---
 
