@@ -19,7 +19,7 @@ test.describe('P1 browser acceptance - HTML Entity Encoder & Decoder', () => {
     const output = page.getByPlaceholder('Your string escaped');
 
     await input.fill(`<a title="A & B">it's ready</a>`);
-    await expect(output).toHaveValue('&lt;a title=&quot;A &amp; B&quot;&gt;it&#x27;s ready&lt;/a&gt;');
+    await expect(output).toHaveValue('&lt;a title=&quot;A &amp; B&quot;&gt;it&#39;s ready&lt;/a&gt;');
   });
 
   test('decodes named and numeric references without changing unrelated text', async ({ page }) => {
