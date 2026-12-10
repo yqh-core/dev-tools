@@ -1,7 +1,7 @@
 import { Buffer } from 'node:buffer';
 import { readFile } from 'node:fs/promises';
 import { type Page, expect, test } from '@playwright/test';
-import { PDFDocument } from './pdf-lib-test-adapter.test.mjs';
+import { PDFDocument } from './pdf-lib-test-adapter.fixture.mjs';
 
 async function makePdf(label: string, pageWidths: number[]): Promise<Buffer> {
   const doc = await PDFDocument.create();
