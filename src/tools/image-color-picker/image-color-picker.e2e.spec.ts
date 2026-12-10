@@ -64,7 +64,18 @@ test.describe('P1 browser acceptance - Image Color Picker', () => {
       const canvasBounds = await canvas.boundingBox();
       expect(canvasBounds).not.toBeNull();
       expect(canvasBounds!.width).toBeGreaterThanOrEqual(40);
-      await canvas.tap({ position: { x: 25, y: 5 } });
+      // Playwright locator positions are measured from the canvas border box.
+      // Shift the tap into the drawable content box so the source pixel target remains (25, 5).
+      const canvasBorder7 = await canvas.evaluate(element => ({
+        left: element.clientLeft,
+        top: element.clientTop,
+      }));
+      await canvas.tap({
+        position: {
+          x: 25 + canvasBorder7.left,
+          y: 5 + canvasBorder7.top,
+        },
+      });
 
       await expect(page.getByTestId('picker-result')).toContainText('#00FF00');
       await expect(page.getByTestId('value-rgb')).toHaveText('rgb(0, 255, 0)');
