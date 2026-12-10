@@ -83,6 +83,8 @@ describe('shared production deployment boundary', () => {
       'src/pages/homepage-visual-baseline.e2e.spec.ts',
       'src/tools/crontab-generator/cron-schedule.test.ts',
       'src/tools/crontab-generator/crontab-generator.e2e.spec.ts',
+      'src/tools/pdf-merge/pdf-lib-test-adapter.test.mjs',
+      'src/tools/pdf-merge/pdf-lib-test-adapter.test.d.mts',
     ]) {
       expect(isDeployableSiteFile(file), file).toBe(false);
     }
