@@ -18,7 +18,7 @@ This is source-backed browser validation of existing routes, not new URL/guide/k
 
 - The existing page runs `bcryptjs` directly in the browser: `hashSync` creates the bcrypt result and `compareSync` compares entered plaintext with an entered hash.
 - A successful output is a 60-character bcrypt hash; acceptance verifies its version/rounds prefix, copy-to-clipboard output, matching and non-matching comparisons (including malformed hashes), and a newly salted result after input changes.
-- The repository lock pins `bcryptjs@2.4.3`; its tagged source supports effective rounds 4–31 and defaults a zero/falsy rounds request to 10 ([upstream source](https://github.com/dcodeIO/bcrypt.js/blob/2.4.3/src/bcrypt.js#L74-L83)). The UI now exposes the supported 4–31 range instead of the misleading 0–100 range. Browser acceptance verifies the rendered min/max bounds and the lowest supported 4-round output; it deliberately does not benchmark the expensive upper bound.
+- The repository lock pins `bcryptjs@2.4.3`; its tagged source supports effective rounds 4–31 and defaults a zero/falsy rounds request to 10 ([upstream source](https://github.com/dcodeIO/bcrypt.js/blob/2.4.3/src/bcrypt.js#L74-L83)). The UI now configures `min=4` and `max=31` instead of the misleading 0–100 range. Browser acceptance verifies that a below-minimum request of 3 is normalized to 4 and that the produced hash uses the 4-round prefix; it deliberately does not benchmark the expensive upper bound.
 - This is hash generation and comparison, not hash decryption, an account store or a server login integration. No plaintext/password is sent to an external API by this component.
 
 ### JSON to Query String Converter
@@ -53,3 +53,13 @@ The previous Salt count UI range (0–100) exceeded the pinned bcryptjs 2.4.3 ef
 ## Guardrails
 
 No protected Title/H1/description/body/FAQ/example edits, new URL/guide/keyword-map entry, canonical/robots/Sitemap/locale change, analytics/consent weakening, DNS/Cloudflare setting, AdSense action, paid spend or Production deployment. No traffic, GSC, GA4, ranking, search-volume or search-performance data accessed. S1′ freeze remains active.
+
+
+## Exact-head verification correction — 2026-12-10
+
+The first exact-head Verify run on code head `27574ead1a48b27dfbb69f386e03955ccf5812c1` failed in five new browser cases for two test-selector assumptions, not a demonstrated product regression:
+
+- The Bcrypt test expected native HTML `min`/`max` attributes on Naive UI's text-backed number input. Those props are configured on the `n-input-number` component and are not forwarded as native input attributes. The test now checks the actual lower-bound interaction: entering `3`, leaving the field, and verifying that it normalizes to `4` before producing a 4-round hash. The source itself fixes both boundaries at 4 and 31.
+- The JSON Query tests targeted `data-testid="to-json"`, but the shared `c-buttons-select` component renders its option as a normal accessible button and passes a non-ARIA `test-id` attribute. The tests now select the rendered button by its accessible name, `GET params → JSON`, without changing product markup or weakening the expected results.
+
+These test-only corrections were committed as `3f44a0ef4d0a3294972ed333df68107b7806edfe`. A fresh exact-head CI/Verify result is still required; this note does not claim that the corrected run passed.
