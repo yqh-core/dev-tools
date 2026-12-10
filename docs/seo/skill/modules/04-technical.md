@@ -28,3 +28,8 @@ When a build script rewrites existing HTML files (for example, normalizing robot
 - Make transformations idempotent: a second run over the normalized HTML must produce no changes.
 - Add adversarial fixtures with fake tags in comments/raw-text/templates and real tags using attribute-order variations. Test duplicate metadata, absent metadata, invalid head structure and exact href host rewrites.
 - For existing archive pages, keep the established canonical target, noindex/follow policy and sitemap exclusions unchanged unless a separately authorized route/indexation decision exists.
+
+
+## Scripting-enabled `noscript` parsing
+
+Keep `noscript` in the raw-text element set when scanning a normal scripting-enabled `text/html` document. Markup-looking fallback examples inside `noscript` must not satisfy or trigger link, robots, canonical or structured-data checks. Preserve negative fixtures for this behavior whenever the shared scanner changes.

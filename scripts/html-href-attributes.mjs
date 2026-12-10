@@ -88,9 +88,11 @@ function scanHtmlStartTagRecords(html, tagNameFilter = null, captureScriptConten
   const source = String(html ?? '');
   const records = [];
   const requestedTagName = tagNameFilter == null ? null : String(tagNameFilter).toLowerCase();
+  // Match the scripting-enabled text/html parsing mode used by the other SEO gates.
+  // In this mode, noscript fallback markup is raw text and must not be treated as live links or metadata.
   const rawTextElements = new Set([
     'script', 'style', 'textarea', 'title', 'xmp',
-    'iframe', 'noembed', 'noframes', 'plaintext',
+    'iframe', 'noembed', 'noframes', 'noscript', 'plaintext',
   ]);
   let templateDepth = 0;
   let index = 0;
