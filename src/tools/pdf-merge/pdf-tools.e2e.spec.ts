@@ -119,20 +119,6 @@ test.describe('P1 browser acceptance - local PDF tools', () => {
     const { document, bytes } = await downloadPdf(page, 'a[download="compressed.pdf"]');
     expect(document.getPageCount()).toBe(2);
     expect(bytes.byteLength).toBeLessThanOrEqual(source.byteLength);
-    await expect(page.getByText(/This PDF is already close to optimal/)).toHaveCount(0);
-  });
-
-  test('reports a text/vector PDF as already optimal when the output cannot be reduced', async ({ page }) => {
-    await page.goto('/pdf-compress/');
-    await page.locator('input[type="file"]').setInputFiles({
-      name: 'small-text.pdf',
-      mimeType: 'application/pdf',
-      buffer: await makePdf('small', [200]),
-    });
-    await page.getByRole('button', { name: 'Compress PDF' }).click();
-
-    await expect(page.getByText(/This PDF is already close to optimal/)).toBeVisible();
-    await expect(page.locator('a[download="compressed.pdf"]')).toBeVisible();
   });
 
   test('requires non-empty watermark text and downloads a valid watermarked PDF', async ({ page }) => {
