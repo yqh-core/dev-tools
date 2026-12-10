@@ -1,4 +1,36 @@
-## Current Main execution checkpoint — 2026-12-10 (P1 existing-tool browser acceptance: OTP, Password Strength and IBAN)
+## Current Main execution checkpoint — 2026-12-10 (P1 OTP/Password/IBAN merged; Favicon and QR rebase)
+
+Current Main: `82c4a10be19cb5e7d016754eaaaeb5fb1723b61c`.
+
+### Integrated — PR #496
+
+- PR #496 merged by squash as `82c4a10`.
+- Tested source head `e2c6b86b5d5ca5749ad631e3da1cc5b44b898e98`: CI #48503002208 SUCCESS; Verify #48503001979 SUCCESS, **382/382 Chromium tests passed**; three genuine 320px screenshots inspected; Pages PR Previews succeeded.
+- This adds test coverage for three existing canonical tools only; no runtime source, public content or URL changes.
+
+### Current-Main rebase — Favicon / QR / WiFi QR
+
+- New branch: `test/seo-p1-favicon-qr-wifi-generators-current-main-2026-12-10b`, based on `82c4a10`.
+- Reapplies the three existing-route Playwright specs, adds them to the existing Main Chromium list and extends the current ownership/artifact guard. It uses one grouped responsive artifact and no new workflow/job/runner/browser project.
+- The previous #498 code head passed 373/373 on the older `411aa720` base; those checks are historical only. Fresh exact-head CI, Verify, artifact validation and aggregate gate are required for this rebase.
+
+### Next existing-route queue
+
+After the Favicon/QR browser cohort closes, proceed in this order: `/html-entities/`, `/base-converter/`, then `/html-wysiwyg-editor/`. Preserve the behavior boundaries: HTML escaping is output encoding, not sanitization; Number Base Converter handles integer values in bases 2–64, not text Base64; the WYSIWYG editor uses Tiptap StarterKit and Prettier-formatted HTML output. Reuse existing canonical URLs and locked titles; do not expand keyword mapping. An older prepared HTML Entities / Bcrypt / JSON Query Params / Git Memo branch is stale and not wired into Verify; selectively reuse only the corrected HTML Entities assertions after a current-Main rebase and source recheck.
+
+### Current-Main screenshot refinement — 2026-12-10
+
+The first current-Main head `c34294bc` passed CI #48529850495 and Verify #48529848603, including Chromium, artifact validation and the aggregate gate. Manual review of artifact #16399312772 (ZIP SHA-256 `6bee7f2138d604840f59a7b7c8d37a750ff299f300546b24123c9d98f2f50a83`) found optional analytics-choice overlays and inner-scroll screenshots that obscured the intended first-screen view. The specs now set the isolated browser's analytics preference to rejected and reset scroll containers before capture. This is test-context setup only, not a Production consent change. Fresh exact-head CI/Verify and screenshot inspection are required.
+
+WYG editor uses Tiptap StarterKit and Prettier-formatted HTML output. Reuse existing canonical URLs and locked titles; do not expand keyword mapping. An older prepared HTML Entities / Bcrypt / JSON Query Params / Git Memo branch is stale and not wired into Verify; selectively reuse only the corrected HTML Entities assertions after a current-Main rebase and source recheck.
+
+### Guardrails
+
+No traffic/analytics/search-performance data. No GSC, GA4, ranking or search-volume lookup. S1′ editorial freeze, existing-route-only policy, English-first single URL and no-cost work remain active. Do not change title/H1/meta, public copy, keyword map, canonical, robots, Sitemap, locale, privacy/consent, DNS/Cloudflare, AdSense or Production release as part of this batch.
+
+---
+
+## Previous checkpoint — 2026-12-10 (before PR #496 merge): OTP, Password Strength and IBAN
 
 Current Main: `411aa720be786f3abc7250c31c969f2c3027a9d1`. PR #496 is being reconciled from the prior Main `60556407` with the subsequent docs-only PR #497 commit.
 
