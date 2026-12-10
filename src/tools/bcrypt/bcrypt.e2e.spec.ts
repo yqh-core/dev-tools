@@ -1,4 +1,4 @@
-import { type Page, expect, test } from '@playwright/test';
+import { type Locator, type Page, expect, test } from '@playwright/test';
 
 async function prepareBrowser(page: Page) {
   await page.addInitScript(() => {
@@ -35,7 +35,7 @@ async function expectNoHorizontalOverflow(page: Page) {
   expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
 }
 
-async function setNumberInput(locator: ReturnType<Page['locator']>, value: string) {
+async function setNumberInput(locator: Locator, value: string) {
   await locator.fill(value);
   await locator.press('Tab');
 }
