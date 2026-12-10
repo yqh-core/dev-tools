@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { clusterOf, resolveRelated, resolveWorkflow } from './clusters';
+import { STANDALONE_ALLOWLIST, clusterOf, resolveRelated, resolveWorkflow } from './clusters';
 
 interface Tool { path: string; category: string }
 
@@ -128,6 +128,37 @@ describe('resolveRelated — cross-task cluster membership', () => {
       '/ascii-text-drawer',
       '/emoji-picker',
     ]);
+  });
+
+  it('does not manufacture same-category links for explicitly standalone tools', () => {
+    const standaloneTools: Tool[] = [
+      { path: '/keycode-info', category: 'Web' },
+      { path: '/og-meta-generator', category: 'Web' },
+      { path: '/url-encoder', category: 'Web' },
+      { path: '/html-entities', category: 'Web' },
+      { path: '/today-in-history', category: 'Network' },
+      { path: '/ipv4-subnet-calculator', category: 'Network' },
+      { path: '/random-port-generator', category: 'Development' },
+      { path: '/git-memo', category: 'Development' },
+      { path: '/crontab-generator', category: 'Development' },
+    ];
+
+    expect([...STANDALONE_ALLOWLIST]).toEqual([
+      '/keycode-info',
+      '/og-meta-generator',
+      '/today-in-history',
+      '/random-port-generator',
+    ]);
+
+    for (const path of STANDALONE_ALLOWLIST) {
+      const category = standaloneTools.find(tool => tool.path === path)?.category;
+      expect(category, `test fixture must contain the standalone route: ${path}`).toBeTruthy();
+      expect(resolveRelated({
+        path,
+        category: category!,
+        tools: standaloneTools,
+      })).toEqual([]);
+    }
   });
 
   it('keeps category fallback when a tool does not belong to any cluster', () => {
