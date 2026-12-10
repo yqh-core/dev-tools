@@ -48,6 +48,14 @@ All checks are intended for the repository's existing Main Chromium Verify lane.
 
 No new routes/guides, Vue component/service behavior, protected copy/title/H1/description, keyword-map edits, canonical/robots/Sitemap/locale changes, consent/analytics changes, DNS/Cloudflare settings, AdSense action, paid spend or Production publication. No traffic, Search Console, GA4, ranking or search-performance data is used.
 
+## Source review on current Main — 2026-12-10
+
+- HTML Entity Encoder & Decoder imports Lodash `escape` / `unescape`. Lodash emits the apostrophe as decimal `&#39;`, not hexadecimal `&#x27;`; the prepared test assertion was corrected before activation. The entity-reference table exposes the named, decimal and hexadecimal values independently.
+- The JSON-to-GET-params component renders conversion output through `TextareaCopyable`, whose stable `data-test-id="area-content"` is recognized by the repository Playwright config (`testIdAttribute: 'data-test-id'`). The expected bracket-path encoding and invalid-percent-escape feedback match the current component source.
+- Bcrypt uses `bcryptjs.hashSync` and `compareSync`, default salt rounds 10; tests assert format and verify behavior rather than expecting a deterministic salt/hash. Comparison is one-way; no decryption is claimed.
+- Git Memo is a static Markdown command reference, not an interactive Git client. Its current content explicitly warns that `reset --hard` discards uncommitted working-tree/index changes, matching the safety assertion.
+- Route titles and canonical paths were checked against the current English locale and tool registry. No protected page copy or metadata was changed.
+
 ## Status
 
 - E2E specs: prepared on `test/seo-p1-html-entities-bcrypt-query-git-reference-2026-12-10`.
