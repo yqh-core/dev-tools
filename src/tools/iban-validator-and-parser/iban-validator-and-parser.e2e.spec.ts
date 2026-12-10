@@ -57,7 +57,7 @@ test.describe('Tool - Iban validator and parser', () => {
       ['IBAN friendly format', 'FR76 3000 6060 0112 3456 7890 189'],
     ]);
   });
-  
+
   test('normalizes lowercase, spaces and hyphens before validating an IBAN', async ({ page }) => {
     await page.getByTestId('iban-input').fill('de89 3704-0044 0532 0130 00');
 
