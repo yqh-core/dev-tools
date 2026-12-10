@@ -27,7 +27,7 @@ test.describe('P1 browser acceptance - HTML Entity Encoder & Decoder', () => {
     const output = page.getByPlaceholder('Your string unescaped');
 
     await input.fill('&lt;tag&gt; &amp; &#39;');
-    await expect(output).toHaveValue(`<tag> & '
+    await expect(output).toHaveValue("<tag> & '");
   });
 
   test('filters the real entity reference by name and meaning', async ({ page }) => {
