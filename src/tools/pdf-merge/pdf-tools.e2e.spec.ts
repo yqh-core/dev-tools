@@ -80,7 +80,7 @@ test.describe('P1 browser acceptance - local PDF tools', () => {
 
     const { document, bytes } = await downloadPdf(page, 'a[download="page-2.pdf"]');
     expect(document.getPageCount()).toBe(1);
-    expect(document.getPage(0).getWidth()).toBe(210);
+    expect(document.getPage(0).getSize().width).toBe(210);
     expect(bytes.subarray(0, 5).toString('ascii')).toBe('%PDF-');
     await expect(page.locator('a[download="page-1.pdf"]')).toBeVisible();
     await expect(page.locator('a[download="page-3.pdf"]')).toBeVisible();
@@ -103,7 +103,7 @@ test.describe('P1 browser acceptance - local PDF tools', () => {
 
     const { document } = await downloadPdf(page, 'a[download="pages-2-3.pdf"]');
     expect(document.getPageCount()).toBe(2);
-    expect(document.getPages().map(p => p.getWidth())).toEqual([210, 220]);
+    expect(document.getPages().map(p => p.getSize().width)).toEqual([210, 220]);
   });
 
   test('compresses a text PDF without increasing its byte size and keeps the output readable', async ({ page }) => {
