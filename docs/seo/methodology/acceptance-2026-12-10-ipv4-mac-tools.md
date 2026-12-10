@@ -34,7 +34,7 @@ Final head: `d64c91cfe8f531733e662fe489f762ebee2446fd`.
 - Exact-head CI [#48481458574](https://github.com/yqh-core/dev-tools/actions/runs/48481458574): SUCCESS.
 - Exact-head Verify [#48481458660](https://github.com/yqh-core/dev-tools/actions/runs/48481458660): SUCCESS, **368 passed / 0 failed**.
 - The Main validation job completed all 38 steps successfully, including typecheck/build, the full Chromium suite, grouped responsive screenshot uploads, artifact integrity validation and aggregate gate.
-- Responsive network-tool evidence: [IPv4 / MAC screenshot artifact](https://github.com/yqh-core/dev-tools/actions/runs/48481458660/artifacts/16371103662) (verify artifact inventory also records the final group name and size).
+- Responsive network-tool evidence: [IPv4 / MAC screenshot artifact](https://github.com/yqh-core/dev-tools/actions/runs/48481458660/artifacts/16370068529) (verify artifact inventory also records the final group name and size).
 - Cloudflare Pages PR Preview checks `coderkit` and `apistudio`: SUCCESS. They are Preview checks only, not Production publication.
 - PR [#492](https://github.com/yqh-core/dev-tools/pull/492) is Ready for review and GitHub reports clean mergeability. It has not been merged or published.
 
