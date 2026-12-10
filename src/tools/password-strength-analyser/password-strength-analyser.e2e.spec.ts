@@ -24,7 +24,7 @@ test.describe('Tool - Password strength analyser', () => {
 
     expect(crackDuration).toEqual('15,091 millennia, 3 centuries');
   });
-  
+
   test('recomputes estimates as the password changes and states the model limitation', async ({ page }) => {
     const passwordInput = page.getByTestId('password-input');
     const duration = page.getByTestId('crack-duration');
