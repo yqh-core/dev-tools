@@ -1,6 +1,6 @@
 import { Buffer } from 'node:buffer';
 import { readFile } from 'node:fs/promises';
-import { expect, test, type Page } from '@playwright/test';
+import { type Page, expect, test } from '@playwright/test';
 import { PDFDocument } from '../../lib/pdf-lib.esm.min.js';
 
 async function makePdf(label: string, pageWidths: number[]): Promise<Buffer> {
