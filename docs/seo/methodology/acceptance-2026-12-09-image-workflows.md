@@ -103,3 +103,10 @@ The current-head Verify ran all 363 Chromium tests: **362 passed / 1 failed**. T
 Root cause: `getBoundingClientRect()` includes the canvas border, while the bitmap's drawable content starts inside that border. The previous coordinate transform treated the border as image pixels. The production fix now subtracts `clientLeft/clientTop` and scales against `clientWidth/clientHeight`, mapping pointer coordinates to the actual canvas content box. This is a correctness fix, not a relaxed assertion.
 
 The same exact-head CI and full 363-case Verify must pass again, including screenshot artifact validation and aggregate gate. The previous 362/363 run is diagnostic evidence only.
+
+
+## 2026-12-10 fifth exact-head result — locator border-box offset
+
+Current head `75dead0acc3029c619dde39e2a93b34940560d13` completed all upload steps but independent Verify failed one Chromium assertion. The 320px Color Picker tap expected source coordinate `(25, 5)`; the component reported `(25, 4)`. Its current transform already subtracts `canvas.clientLeft/clientTop` and scales against the drawable client box. Playwright's `locator.tap({ position })`, however, interprets its position from the canvas border box. A test tap at `y=5` therefore landed at the first content coordinate below that point when the element has a top border.
+
+The next spec revision derives `clientLeft/clientTop` from the real canvas element and offsets the tap position by those border insets. The assertion remains exact at the original source pixel `(25,5)`; no expected output is weakened and no product behavior is changed. This correction must be validated by fresh exact-head CI and full Verify before the image batch can close.
