@@ -94,6 +94,7 @@ describe('token-generator', () => {
       expect(token).toHaveLength(256);
       expect(token).toMatch(/^[a-zA-Z]+$/);
     });
+
     it('uses Web Crypto instead of Math.random for generated tokens', () => {
       const randomSpy = vi.spyOn(Math, 'random').mockImplementation(() => {
         throw new Error('Math.random must not be used for token generation');
@@ -114,6 +115,5 @@ describe('token-generator', () => {
       expect(() => createToken({ length: -1 })).toThrow(/non-negative integer/);
       expect(() => createToken({ length: 1.5 })).toThrow(/non-negative integer/);
     });
-
   });
 });
