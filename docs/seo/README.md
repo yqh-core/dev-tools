@@ -1,27 +1,42 @@
-## Latest execution checkpoint — 2026-12-10 (PR #488 image acceptance; URL Parser correctness follow-up)
+## Latest execution checkpoint — 2026-12-10 (URL Parser integrated; image cohort verified; IPv4/MAC correction in revalidation)
 
-Current Main: `2dcc633623cd6874a6b25881a327aea4ffc5dd12`.
+Current Main: `41612f5b95a7bde797c317a689590aec9afc32d3`.
 
-### Active image-workflow acceptance
-- PR [#488](https://github.com/yqh-core/dev-tools/pull/488) is based directly on this Main. Its exact head at checkpoint is `75dead0acc3029c619dde39e2a93b34940560d13`.
-- Exact-head CI [#48469813974](https://github.com/yqh-core/dev-tools/actions/runs/48469813974) completed SUCCESS.
-- Independent Verify [#48469814251](https://github.com/yqh-core/dev-tools/actions/runs/48469814251) is still running the Main Chromium suite at this checkpoint; the final browser result, screenshot artifact and aggregate gate are not yet available.
-- PR #488 remains open and release-held. Do not substitute earlier 362/363 runs for current-head verification.
+### Integrated — PR #489 URL Parser repeated-query preservation
+- PR [#489](https://github.com/yqh-core/dev-tools/pull/489) squash-merged as `41612f5`; exact-head CI #48470744491 and Verify #48470744283 passed.
+- Post-merge Main CI #48476307666 and Verify #48476307691 passed.
+- Cloudflare Pages Git integration automatically deployed the Main commit. Post-deploy smoke #48476368770 and Main-only technical crawl/quality gate #48476368818 passed. This is deployment/crawler QA only; no traffic, Search Console, GA4, ranking or search-performance data was accessed.
 
-### URL Parser repeated-query correctness follow-up
-- Main source converted `URLSearchParams.entries()` to an object with `Object.fromEntries()`, which dropped repeated keys such as `?tag=alpha&tag=beta`.
-- The current follow-up branch fixes the projection by preserving ordered key/value entries and adds browser checks for repeated values, parsed components, invalid-input recovery and 390px overflow.
-- It uses the existing Main Chromium Verify job and workflow ownership guard; no additional lane or route.
-- The runtime PR is release-held pending fresh exact-head CI/Verify. No public page copy, title/H1/meta, keyword map or production setting is changed.
+### Verified — PR #491 Image Resize / Crop / Color Picker
+- Branch `seo/image-tools-acceptance-main-2026-12-10c`, exact head `1d63aa3db70bb640aa3f83cb283db357dbf5ae66`, based on Main.
+- Exact-head CI #48479490476 and independent Verify #48479490559: SUCCESS. Main Chromium validation, responsive screenshot uploads (including `image-tools-responsive`), artifact validation/upload and aggregate gate all completed successfully.
+- Both Cloudflare Pages PR Preview checks (`coderkit`, `apistudio`) completed SUCCESS. These are Preview checks, not Production publication evidence.
+- The prior 362/363 attempt failed only at a Color Picker touch-coordinate boundary. The corrected test taps pixel centre `(25.5, 5.5)` while preserving exact sampled-pixel and colour assertions; the corrected head passed.
+- PR [#491](https://github.com/yqh-core/dev-tools/pull/491) is Ready for review and reports clean mergeability. It changes runtime UI/test files; keep Production publication as a separate release decision.
 
-### Next sequence
-1. Close exact-head image acceptance based only on PR #488's current-head CI, complete Chromium suite, screenshot/artifact checks and aggregate gate.
-2. Complete URL Parser exact-head CI/Verify; keep both runtime PRs separate from Production publication.
-3. Continue the already-triaged IPv4 Address Converter and MAC Address Generator browser acceptance cohort after URL Parser.
-4. Preserve the S1′ editorial freeze and no-new-URL policy. Use source-backed behavior, browser evidence, crawlability, accessibility and automatic validation as direct implementation criteria; no traffic snapshots in the work queue.
+### Verified — PR #492 IPv4 Address Converter / MAC Address Generator
+- Branch `seo/ipv4-mac-acceptance-current-main-2026-12-10`; final exact head `d64c91cfe8f531733e662fe489f762ebee2446fd`, based directly on Main `41612f5`.
+- The first current-Main candidate `cd490611...` had CI SUCCESS and Verify 367/368. The sole failure exposed a real UI issue: invalid IPv4 output cleared, but the inline validation message was not rendered because the existing validation object was not passed to the input component.
+- The final source passes the same validation object to `c-input-text`; validator and stale-output clearing are preserved. No test assertion or tolerance was weakened.
+- Exact-head CI [#48481458574](https://github.com/yqh-core/dev-tools/actions/runs/48481458574): SUCCESS. Exact-head Verify [#48481458660](https://github.com/yqh-core/dev-tools/actions/runs/48481458660): SUCCESS; **368/368 Chromium tests passed**, 0 failed.
+- All 38 Main-validation steps passed, including typecheck/build, responsive IPv4/MAC evidence, all selected screenshot uploads, artifact validation and aggregate gate. Both Cloudflare Pages PR Previews (`coderkit`, `apistudio`) passed.
+- PR [#492](https://github.com/yqh-core/dev-tools/pull/492) is Ready for review and cleanly mergeable. It is not merged/published. The detailed acceptance record is [acceptance-2026-12-10-ipv4-mac-tools.md](methodology/acceptance-2026-12-10-ipv4-mac-tools.md).
+- Earlier stacked PR #490 was closed as superseded; its historical checks are not reused.
 
-### Boundaries
-No traffic/analytics reporting was performed for this checkpoint. No GSC/GA4 requests, consent/analytics setting changes, paid services/spend, new URLs, public copy/metadata changes, DNS/Cloudflare settings, AdSense action or Production deployment/publication are part of this work.
+### Release-gate engineering evidence — Issue #400
+- Main SHA `41612f5` post-deploy smoke #48476368770 logged 36 unsuccessful exact-SHA Cloudflare check observations before the exact `Cloudflare Pages: coderkit` check (App ID 85455) completed successfully at 05:08:37Z; the live build marker and crawler-facing smoke passed shortly afterwards. One sample only; no polling-tuning claim.
+- Direct GitHub Actions `check_run.completed` on an Actions-associated SHA remains NO-GO. Cloudflare's official docs confirm Pages Project updates notifications (project/environment filters; started/failed/success events) and a generic webhook destination using `cf-webhook-auth`. Pages deployment read APIs expose production/preview environment, branch, full commit hash and deployment stage for independent correlation.
+- The generic webhook's documented `data` shape is alert-specific and does not provide a Pages example or guarantee a commit SHA. The older setup guide and newer 2026-10-02 changelog also differ on plan availability wording; confirm in the actual account dashboard. Do not infer identity from notification text or dispatch on receipt.
+- Design and remaining prerequisites are documented in [the event-driven smoke gate note](methodology/cloudflare-pages-event-driven-smoke-gate-2026-12-10.md) and Issue #400. The current bounded fail-closed poller remains unchanged; account-side destination/policy creation, real success/failure payload capture, a shadow receiver, exact-SHA workflow input, duplicate-run control, and three comparable shadow correlations are still required before any cutover. No Cloudflare setting, secret, Worker, release workflow or DNS change was made.
+
+### Sequence and boundaries
+- Keep the existing Main Chromium Verify lane, path-ownership guard and grouped screenshot artifact approach; no new workflow/job/runner/Playwright project was added for the above cohorts.
+- IPv4/MAC keyword-map records remain P2 sequencing metadata only (`landed: false`); no demand or ranking claim is made.
+- Preserve current canonical routes, S1′ editorial freeze, no-new-URL policy, English-first single-URL indexation and no-cost implementation.
+- No traffic, Search Console, GA4, ranking, search-performance or analytics-landing data was queried. No protected page copy/title/H1/meta, route/keyword map, canonical, robots, Sitemap, locale, consent/analytics, DNS/Cloudflare setting, AdSense action or paid spend changed.
+- PR #491 and #492 contain runtime changes and remain distinct from Production publication. Do not describe Preview/CI as a Production release.
+
+---
 
 ---
 
