@@ -1,16 +1,18 @@
-## Latest execution checkpoint — 2026-12-10 (image workflow acceptance; URL Parser next)
+## Latest execution checkpoint — 2026-12-10 (URL Parser with IPv4 + MAC follow-on)
 
-Current Main: `2dcc633623cd6874a6b25881a327aea4ffc5dd12`.
+Base Main: `2dcc633623cd6874a6b25881a327aea4ffc5dd12`.
 
-- PR [#488](https://github.com/yqh-core/dev-tools/pull/488), current head `75dead0acc3029c619dde39e2a93b34940560d13`: CI #48469813974 SUCCESS; Verify #48469814251 still running at checkpoint. Do not close without exact-head Chromium, artifact and aggregate validation.
-- The Color Picker 320px touch coordinate defect was source-fixed by accounting for the canvas border and drawable content box. The earlier 362/363 result is diagnostic only.
-- Next source-backed defect: URL Parser dropped repeated query values by passing URLSearchParams through Object.fromEntries. Current follow-up preserves ordered pairs and adds repeated-key, invalid-input recovery and 390px overflow browser checks.
-- The URL Parser PR remains release-held pending fresh exact-head CI/Verify. No new route, title/H1/meta, protected copy, keyword map or production setting changes.
-- After URL Parser, continue the planned IPv4 Address Converter + MAC Address Generator browser acceptance cohort.
-- Operating correction: no traffic/analytics review or GSC/GA4 pull is part of the active SEO work queue. Continue with implementation evidence: source behavior, crawler surface correctness, rendered content contracts, mobile behavior, accessibility and test reliability.
+- PR #488 image acceptance: exact-head CI SUCCESS; independent Verify last confirmed in the Chromium suite; final artifact and aggregate outcome not yet recorded.
+- PR #489 URL Parser: exact-head CI SUCCESS; independent Verify last confirmed in Main build/typecheck. Its correction preserves duplicate query parameter entries.
+- Current follow-on batch: existing IPv4 Address Converter and MAC Address Generator. IPv4 coverage uses deterministic conversion vectors and invalid recovery; MAC coverage tests prefix, quantity, case, separators, clipboard and narrow viewport.
+- Existing MAC E2E was only a title check; this batch replaces it with functional acceptance. The IPv4 route had no E2E coverage in the Main suite.
+- The tools remain P2 candidate mappings with `landed: false`. This is not keyword validation; do not change frozen metadata.
+- The specs reuse the existing Verify lane and network screenshot artifact. No new workflow or runner.
+- No traffic, GSC or GA4 data is used. Preserve S1′ freeze, no-new-URL, no-cost and production-release boundaries.
 
-### Protected boundaries
-S1′ page-content freeze, current route/indexability policy and no-cost execution remain active. No paid service/spend, no new URLs/doorway pages, no analytics-consent changes, no DNS/Cloudflare/Production settings, no AdSense action and no production publication.
+### Acceptance and release policy
+All exact-head CI/Verify checks must complete before merge consideration. Runtime validation is separate from Production publication. Preview checks do not establish Production behavior, indexation, rankings, traffic or revenue.
+
 ---
 
 ## Historical checkpoint — 2026-12-09 (PR #480 integrated; Temperature + PX/REM re-based)
