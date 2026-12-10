@@ -64,11 +64,15 @@ function toImageCoords(e: MouseEvent) {
     return null;
   }
   const rect = canvas.getBoundingClientRect();
-  if (rect.width === 0 || rect.height === 0) {
+  // getBoundingClientRect includes the canvas border; image pixels start at the
+  // content box. Use the client box so a 1px border cannot shift sampled pixels.
+  const contentWidth = canvas.clientWidth;
+  const contentHeight = canvas.clientHeight;
+  if (contentWidth === 0 || contentHeight === 0) {
     return null;
   }
-  const x = Math.floor(((e.clientX - rect.left) / rect.width) * img.width);
-  const y = Math.floor(((e.clientY - rect.top) / rect.height) * img.height);
+  const x = Math.floor(((e.clientX - rect.left - canvas.clientLeft) / contentWidth) * img.width);
+  const y = Math.floor(((e.clientY - rect.top - canvas.clientTop) / contentHeight) * img.height);
   if (x < 0 || y < 0 || x >= img.width || y >= img.height) {
     return null;
   }

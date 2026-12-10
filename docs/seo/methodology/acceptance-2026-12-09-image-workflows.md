@@ -94,3 +94,12 @@ This is an explicit touch-path regression check, not an assertion relaxation. Fr
 - The replacement branch is `seo/image-tools-acceptance-main-2026-12-10b`, created directly from current Main. Fresh exact-head CI and Verify are required; no prior checks are reused.
 
 Boundary unchanged: no URL, title/H1/meta, page copy, keyword map, canonical, robots, Sitemap, locale, analytics/consent, Production publish/deploy, DNS, Cloudflare setting, AdSense action, paid service or spend.
+
+
+## 2026-12-10 fourth exact-head result — border-aware touch coordinates
+
+The current-head Verify ran all 363 Chromium tests: **362 passed / 1 failed**. The only failure was the 320px Color Picker touch case: a touch at the intended canvas-local pixel (25, 5) was reported as (25, 4). The result panel and color values were correct; only the y coordinate was shifted by one pixel.
+
+Root cause: `getBoundingClientRect()` includes the canvas border, while the bitmap's drawable content starts inside that border. The previous coordinate transform treated the border as image pixels. The production fix now subtracts `clientLeft/clientTop` and scales against `clientWidth/clientHeight`, mapping pointer coordinates to the actual canvas content box. This is a correctness fix, not a relaxed assertion.
+
+The same exact-head CI and full 363-case Verify must pass again, including screenshot artifact validation and aggregate gate. The previous 362/363 run is diagnostic evidence only.
