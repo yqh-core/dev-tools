@@ -1,16 +1,21 @@
-## Latest execution checkpoint — 2026-12-10 (image workflow acceptance; URL Parser next)
+## Latest execution checkpoint — 2026-12-10 (PR #489 integrated; Image Tools revalidation on fresh Main)
 
-Current Main: `2dcc633623cd6874a6b25881a327aea4ffc5dd12`.
+Base Main: `41612f5b95a7bde797c317a689590aec9afc32d3`.
 
-- PR [#488](https://github.com/yqh-core/dev-tools/pull/488), current head `75dead0acc3029c619dde39e2a93b34940560d13`: CI #48469813974 SUCCESS; Verify #48469814251 still running at checkpoint. Do not close without exact-head Chromium, artifact and aggregate validation.
-- The Color Picker 320px touch coordinate defect was source-fixed by accounting for the canvas border and drawable content box. The earlier 362/363 result is diagnostic only.
-- Next source-backed defect: URL Parser dropped repeated query values by passing URLSearchParams through Object.fromEntries. Current follow-up preserves ordered pairs and adds repeated-key, invalid-input recovery and 390px overflow browser checks.
-- The URL Parser PR remains release-held pending fresh exact-head CI/Verify. No new route, title/H1/meta, protected copy, keyword map or production setting changes.
-- After URL Parser, continue the planned IPv4 Address Converter + MAC Address Generator browser acceptance cohort.
-- Operating correction: no traffic/analytics review or GSC/GA4 pull is part of the active SEO work queue. Continue with implementation evidence: source behavior, crawler surface correctness, rendered content contracts, mobile behavior, accessibility and test reliability.
+- PR #489 URL Parser repeated-query preservation was squash-merged as `41612f5b95a7bde797c317a689590aec9afc32d3`. Exact-head CI #48470744491 and Verify #48470744283 passed; post-merge Main CI #48476307666 and Verify #48476307691 completed successfully. This does not represent Production publication.
+- Image tools old PR #488 head `1421af05e7c3d39ac657daf9863d697b198fa412`: CI #48471570192 SUCCESS; Verify #48471569927 FAILED 362/363. Only the 320px Color Picker target assertion failed (reported y=4 vs target y=5); Crop's large-source layout/export and Resize's mobile controls passed.
+- Fresh branch `seo/image-tools-acceptance-main-2026-12-10c` is based on Main `41612f5`. It removes the incorrect border-box offset from Playwright Locator.tap (official documentation defines tap positions from the element padding box), and removes the redundant click callback so Pointer Events are the single sampling path for mouse/touch/pen. Keep the exact source-coordinate assertion; fresh exact-head CI/Verify must prove the correction.
+- PR #490 IPv4/MAC source/test fix at `c313b8a937fa4be358259eebd4d32da7398a000d`: CI #48476126348 SUCCESS. The independent Verify #48476126196 had not yet completed at checkpoint. Its base is the now-merged PR #489 branch, so create a non-force-pushed current-Main branch and fresh PR after image acceptance. Do not merge the old stacked PR.
+- The P2 keyword-map records remain candidate-only / `landed: false`; do not claim search-demand validation or edit frozen page metadata. Existing routes only.
+
+### Acceptance policy
+All exact-head CI/Verify checks must complete successfully, artifacts and aggregate gate must pass, and GitHub must report clean mergeability before squash integration. Post-merge Main checks are required. CI, previews and browser tests do not prove indexation, rankings, traffic or revenue.
 
 ### Protected boundaries
-S1′ page-content freeze, current route/indexability policy and no-cost execution remain active. No paid service/spend, no new URLs/doorway pages, no analytics-consent changes, no DNS/Cloudflare/Production settings, no AdSense action and no production publication.
+No traffic, Search Console, GA4 or analytics data was queried. No new URLs, guides, doorway pages, page-copy/title/H1/meta changes, paid SEO services/spend, Production deploy/publish, DNS/Cloudflare, analytics/consent or AdSense actions.
+
+---
+
 ---
 
 ## Historical checkpoint — 2026-12-09 (PR #480 integrated; Temperature + PX/REM re-based)

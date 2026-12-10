@@ -1,27 +1,26 @@
-## Latest execution checkpoint — 2026-12-10 (PR #488 image acceptance; URL Parser correctness follow-up)
+## Latest execution checkpoint — 2026-12-10 (URL Parser integrated; image-tools corrective current-Main branch)
 
-Current Main: `2dcc633623cd6874a6b25881a327aea4ffc5dd12`.
+Current Main: `41612f5b95a7bde797c317a689590aec9afc32d3`.
 
-### Active image-workflow acceptance
-- PR [#488](https://github.com/yqh-core/dev-tools/pull/488) is based directly on this Main. Its exact head at checkpoint is `75dead0acc3029c619dde39e2a93b34940560d13`.
-- Exact-head CI [#48469813974](https://github.com/yqh-core/dev-tools/actions/runs/48469813974) completed SUCCESS.
-- Independent Verify [#48469814251](https://github.com/yqh-core/dev-tools/actions/runs/48469814251) is still running the Main Chromium suite at this checkpoint; the final browser result, screenshot artifact and aggregate gate are not yet available.
-- PR #488 remains open and release-held. Do not substitute earlier 362/363 runs for current-head verification.
+### Integrated — PR #489 URL Parser repeated-query preservation
+- PR [#489](https://github.com/yqh-core/dev-tools/pull/489) was squash-merged as `41612f5b95a7bde797c317a689590aec9afc32d3`.
+- Exact-head CI [#48470744491](https://github.com/yqh-core/dev-tools/actions/runs/48470744491) and Verify [#48470744283](https://github.com/yqh-core/dev-tools/actions/runs/48470744283) passed, including Main Chromium validation and the aggregate gate.
+- Post-merge Main CI [#48476307666](https://github.com/yqh-core/dev-tools/actions/runs/48476307666) and Verify [#48476307691](https://github.com/yqh-core/dev-tools/actions/runs/48476307691) completed successfully; tree-identical validation reuse was applied where appropriate. This is repository integration evidence, not Production deployment or search-index evidence.
 
-### URL Parser repeated-query correctness follow-up
-- Main source converted `URLSearchParams.entries()` to an object with `Object.fromEntries()`, which dropped repeated keys such as `?tag=alpha&tag=beta`.
-- The current follow-up branch fixes the projection by preserving ordered key/value entries and adds browser checks for repeated values, parsed components, invalid-input recovery and 390px overflow.
-- It uses the existing Main Chromium Verify job and workflow ownership guard; no additional lane or route.
-- The runtime PR is release-held pending fresh exact-head CI/Verify. No public page copy, title/H1/meta, keyword map or production setting is changed.
+### Active — Image Resize, Image Crop and Color Picker acceptance
+- The old PR [#488](https://github.com/yqh-core/dev-tools/pull/488), head `1421af05e7c3d39ac657daf9863d697b198fa412`, passed CI [#48471570192](https://github.com/yqh-core/dev-tools/actions/runs/48471570192) but Verify [#48471569927](https://github.com/yqh-core/dev-tools/actions/runs/48471569927) failed one of 363 Chromium assertions: Color Picker reported y=4 for the requested source pixel y=5. Resize and Crop acceptance passed.
+- Fresh branch `seo/image-tools-acceptance-main-2026-12-10c` is based directly on the merged Main above. The current correction uses one Pointer Events sampling path and aligns the Playwright touch target with the documented padding-box coordinate origin. It retains the exact `(25,5)` source-pixel assertion; no expected output is relaxed.
+- Fresh exact-head CI, full Chromium Verify, screenshot artifact validation, aggregate gate and clean mergeability are required. Previous checks are diagnostic only.
 
-### Next sequence
-1. Close exact-head image acceptance based only on PR #488's current-head CI, complete Chromium suite, screenshot/artifact checks and aggregate gate.
-2. Complete URL Parser exact-head CI/Verify; keep both runtime PRs separate from Production publication.
-3. Continue the already-triaged IPv4 Address Converter and MAC Address Generator browser acceptance cohort after URL Parser.
-4. Preserve the S1′ editorial freeze and no-new-URL policy. Use source-backed behavior, browser evidence, crawlability, accessibility and automatic validation as direct implementation criteria; no traffic snapshots in the work queue.
+### Next cohort — IPv4 Converter + MAC Generator
+- PR #490's source/test correction is committed at `c313b8a937fa4be358259eebd4d32da7398a000d`; CI [#48476126348](https://github.com/yqh-core/dev-tools/actions/runs/48476126348) passed. Its independent Verify [#48476126196](https://github.com/yqh-core/dev-tools/actions/runs/48476126196) was still running at this checkpoint.
+- PR #490 is stacked on the now-merged PR #489 branch; it must be recreated/re-based onto then-current Main without force-pushing before merge consideration. Do not merge the stale stacked branch.
+- Existing routes only. Preserve the eight-character IPv4 hex representation, MAC default uppercase/colon behavior, exact tests and responsive screenshots. Keep both P2 records candidate-only with `landed: false`.
 
-### Boundaries
-No traffic/analytics reporting was performed for this checkpoint. No GSC/GA4 requests, consent/analytics setting changes, paid services/spend, new URLs, public copy/metadata changes, DNS/Cloudflare settings, AdSense action or Production deployment/publication are part of this work.
+### Operating boundaries
+No traffic, analytics, GSC or GA4 data was queried. S1′ editorial freeze, no-new-URL, no-cost and single-source route/canonical/Sitemap/robots controls remain active. No title/H1/meta/page-copy change, Production deployment, DNS/Cloudflare setting, consent/analytics change, AdSense action or paid spend is included.
+
+---
 
 ---
 
