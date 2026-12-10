@@ -73,6 +73,8 @@ describe('readHtmlAttribute', () => {
     expect(readHtmlAttribute("<a href='/single/'>", 'href')).toBe('/single/');
     expect(readHtmlAttribute('<a href=/unquoted/>', 'href')).toBe('/unquoted/');
     expect(readHtmlAttribute('<a title="a > b" href="/after-title/">', 'href')).toBe('/after-title/');
+    expect(readHtmlAttribute('<a title="href=/fake/" href="/real/">', 'href')).toBe('/real/');
+    expect(readHtmlAttribute('<a href x="1" href="/duplicate/">', 'href')).toBe(null);
   });
 });
 
