@@ -21,53 +21,68 @@ function findTagEnd(source, start) {
   return -1;
 }
 
-/** Return the authored string for one exact attribute name. */
-export function readHtmlAttribute(tag, name) {
+/**
+ * Find the exact value range for an attribute in a start tag.
+ * The returned offsets are relative to the supplied tag string.
+ */
+export function findHtmlAttributeValueSpan(tag, name) {
   const source = String(tag ?? '');
   const target = String(name ?? '').toLowerCase();
   if (!target) return null;
 
-  const tagName = /^<\s*[^\s/>]+/.exec(source);
+  const tagName = /^<\\s*[^\\s/>]+/.exec(source);
   if (!tagName) return null;
 
   let index = tagName[0].length;
   while (index < source.length) {
-    while (/\s/.test(source[index] ?? '')) index += 1;
+    while (/\\s/.test(source[index] ?? '')) index += 1;
     if (index >= source.length || source[index] === '>' || source[index] === '/') break;
 
     const nameStart = index;
-    while (index < source.length && !/[\s=/>]/.test(source[index])) index += 1;
+    while (index < source.length && !/[\\s=/>]/.test(source[index])) index += 1;
     if (index === nameStart) {
       index += 1;
       continue;
     }
 
     const attributeName = source.slice(nameStart, index).toLowerCase();
-    while (/\s/.test(source[index] ?? '')) index += 1;
+    while (/\\s/.test(source[index] ?? '')) index += 1;
+    if (source[index] !== '=') continue;
+    index += 1;
+    while (/\\s/.test(source[index] ?? '')) index += 1;
 
-    let value = null;
-    if (source[index] === '=') {
+    const quote = source[index];
+    let valueStart;
+    let valueEnd;
+    if (quote === '"' || quote === "'") {
       index += 1;
-      while (/\s/.test(source[index] ?? '')) index += 1;
-
-      const quote = source[index];
-      if (quote === '"' || quote === "'") {
-        index += 1;
-        const valueStart = index;
-        while (index < source.length && source[index] !== quote) index += 1;
-        value = source.slice(valueStart, index);
-        if (source[index] === quote) index += 1;
-      } else {
-        const valueStart = index;
-        while (index < source.length && !/[\s>]/.test(source[index])) index += 1;
-        value = source.slice(valueStart, index);
-      }
+      valueStart = index;
+      while (index < source.length && source[index] !== quote) index += 1;
+      valueEnd = index;
+      if (source[index] === quote) index += 1;
+    }
+    else {
+      valueStart = index;
+      while (index < source.length && !/[\\s>]/.test(source[index])) index += 1;
+      valueEnd = index;
     }
 
-    if (attributeName === target) return value;
+    if (attributeName === target) {
+      return {
+        name: attributeName,
+        value: source.slice(valueStart, valueEnd),
+        start: valueStart,
+        end: valueEnd,
+      };
+    }
   }
 
   return null;
+}
+
+/** Return the authored string for one exact attribute name. */
+export function readHtmlAttribute(tag, name) {
+  return findHtmlAttributeValueSpan(tag, name)?.value ?? null;
 }
 
 function findRawTextElementEnd(source, contentStart, tagName) {
