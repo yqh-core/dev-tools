@@ -159,6 +159,9 @@ jobs:
           src/tools/otp-code-generator-and-validator/otp-code-generator.e2e.spec.ts
           src/tools/password-strength-analyser/password-strength-analyser.e2e.spec.ts
           src/tools/iban-validator-and-parser/iban-validator-and-parser.e2e.spec.ts
+          src/tools/favicon-generator/favicon-generator.e2e.spec.ts
+          src/tools/qr-code-generator/qr-code-generator.e2e.spec.ts
+          src/tools/wifi-qr-code-generator/wifi-qr-code-generator.e2e.spec.ts
           src/tools/temperature-converter/temperature-converter.e2e.spec.ts
           src/tools/px-rem-converter/px-rem-converter.e2e.spec.ts
           src/pages/home-task-discovery.e2e.spec.ts
@@ -276,6 +279,18 @@ jobs:
             test-results/**/seo-p1-otp-generator-320.png
             test-results/**/seo-p1-password-strength-320.png
             test-results/**/seo-p1-iban-validator-320.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload Favicon and QR generators responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: favicon-qr-wifi-generators-responsive-${{ github.sha }}
+          path: |
+            test-results/**/seo-p1-favicon-generator-320.png
+            test-results/**/seo-p1-qr-code-generator-320.png
+            test-results/**/seo-p1-wifi-qr-code-generator-320.png
           if-no-files-found: warn
           retention-days: 3
 
