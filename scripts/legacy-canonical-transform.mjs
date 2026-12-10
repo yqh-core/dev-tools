@@ -108,7 +108,6 @@ function rewriteHrefStartTag(tag) {
 
   return tag.slice(0, attribute.start) + next + tag.slice(attribute.end);
 }
-}
 
 /** Normalize only real href attribute values, never URL examples in page text. */
 export function rewriteLegacyAbsoluteHrefs(html) {
