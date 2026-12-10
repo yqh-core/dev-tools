@@ -147,6 +147,7 @@ jobs:
           src/tools/csv-to-json/csv-to-json.e2e.spec.ts
           src/tools/sql-prettify/sql-prettify.e2e.spec.ts
           src/tools/base64-file-converter/base64-file-converter.e2e.spec.ts
+          src/tools/pdf-merge/pdf-tools.e2e.spec.ts
           src/tools/ipv4-subnet-calculator/ipv4-subnet-calculator.e2e.spec.ts
           src/tools/ipv4-range-expander/ipv4-range-expander.e2e.spec.ts
           src/tools/xml-to-json/xml-to-json.e2e.spec.ts
@@ -195,6 +196,15 @@ jobs:
             test-results/**/seo-p1-base64-file-converter-320.png
             test-results/**/seo-p1-ipv4-subnet-calculator-320.png
             test-results/**/seo-p1-ipv4-range-expander-320.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload PDF Merge, Split, Compress and Watermark responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: pdf-tools-responsive-${{ github.sha }}
+          path: test-results/**/seo-pdf-*-320.png
           if-no-files-found: warn
           retention-days: 3
 
