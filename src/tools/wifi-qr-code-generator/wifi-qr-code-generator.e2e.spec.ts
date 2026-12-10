@@ -21,20 +21,32 @@ async function expectNoHorizontalOverflow(page: Page) {
   expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
 }
 
-async function selectOption(page: Page, selectIndex: number, option: string) {
+async function selectOption(
+  page: Page,
+  selectIndex: number,
+  option: string,
+  optionIndex: number,
+  searchTerm?: string,
+) {
   const select = page.locator('.c-select-input').nth(selectIndex);
   await select.focus();
   await select.press('Enter');
 
   const dropdown = select.locator('xpath=..').locator('.c-select-dropdown');
   await expect(dropdown).toBeVisible();
-  const options = await dropdown.locator('.c-select-dropdown-option').allTextContents();
-  const optionIndex = options.findIndex(label => label.trim() === option);
-  expect(optionIndex).toBeGreaterThanOrEqual(0);
 
-  for (let index = 0; index < optionIndex; index++) {
-    await page.keyboard.press('ArrowDown');
+  if (searchTerm) {
+    const searchInput = select.locator('input.search-input');
+    await expect(searchInput).toBeVisible();
+    await searchInput.fill(searchTerm);
+    await expect(dropdown.locator('.c-select-dropdown-option')).toHaveText([option]);
   }
+  else {
+    for (let index = 0; index < optionIndex; index++) {
+      await page.keyboard.press('ArrowDown');
+    }
+  }
+
   await page.keyboard.press('Enter');
   await expect(select).toContainText(option);
 }
@@ -63,17 +75,17 @@ test.describe('P1 browser acceptance - WiFi QR Code Generator', () => {
     await expect.poll(() => qrImage.getAttribute('src')).not.toBe(wpaQr);
 
     const hiddenQr = await qrImage.getAttribute('src');
-    await selectOption(page, 0, 'No password');
+    await selectOption(page, 0, 'No password', 0);
     await expect(passwordInput).toHaveCount(0);
     await expect.poll(() => qrImage.getAttribute('src')).not.toBe(hiddenQr);
     const openNetworkQr = await qrImage.getAttribute('src');
     expect(openNetworkQr).toMatch(/^data:image\/png;base64,/);
 
-    await selectOption(page, 0, 'WPA2-EAP');
+    await selectOption(page, 0, 'WPA2-EAP', 3);
     await page.getByPlaceholder('Your WiFi Password...').fill('sample-enterprise-password');
     await page.getByPlaceholder('Your EAP Identity...').fill('developer@example.test');
-    await selectOption(page, 1, 'PEAP');
-    await selectOption(page, 2, 'MSCHAPV2');
+    await selectOption(page, 1, 'PEAP', 0, 'PEAP');
+    await selectOption(page, 2, 'MSCHAPV2', 1);
     await expect(qrImage).toBeVisible();
     await expect(qrImage).toHaveAttribute('src', /^data:image\/png;base64,/);
     await expect.poll(() => qrImage.getAttribute('src')).not.toBe(openNetworkQr);
