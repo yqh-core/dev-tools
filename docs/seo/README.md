@@ -1,4 +1,39 @@
-## Latest execution checkpoint — 2026-12-10 (URL Parser integrated; image cohort verified; IPv4/MAC correction in revalidation)
+## Latest execution checkpoint — 2026-12-10 (P1 PDF tool family integrated; next existing-tool acceptance cohort)
+
+Current Main: `60556407b23bf92cd81319fb3c81e4ab96f42221`.
+
+### Integrated — PR #494 P1 PDF Merge / Split / Compress / Watermark acceptance
+
+- PR [#494](https://github.com/yqh-core/dev-tools/pull/494) squash-merged as `6055640`. Final exact PR head: `821fee89df1be98ef89502bbbde0f00c2367179d`; the branch was reconciled to current Main before final validation (0 commits behind).
+- Exact-head CI [#48497144038](https://github.com/yqh-core/dev-tools/actions/runs/48497144038): SUCCESS.
+- Exact-head independent Verify [#48497143928](https://github.com/yqh-core/dev-tools/actions/runs/48497143928): SUCCESS; **368 Chromium tests passed / 0 failed**. The Main E2E step completed in 7.4 minutes; typecheck/build, all responsive screenshot uploads, artifact validation and the aggregate build gate passed.
+- PDF screenshot artifact `pdf-tools-responsive` (artifact ID `16380430105`, 230,253 bytes) was downloaded and inspected: it contains exactly four real 320px browser screenshots for PDF Merge, Split, Compress and Watermark.
+- The first candidate's helper filename `*.test.mjs` was correctly auto-collected by Vitest as a test file and failed because it contained no suite. The final helper uses `*.fixture.mjs` / `*.fixture.d.mts`; both exact paths are excluded by the shared production deployability classifier and covered by regression tests. No test was weakened.
+- Post-merge Main CI [#48499132139](https://github.com/yqh-core/dev-tools/actions/runs/48499132139) and Verify [#48499132300](https://github.com/yqh-core/dev-tools/actions/runs/48499132300): workflows SUCCESS. The exact-path classifier skipped app validation for this test/docs/control-plane-only tree, and the required aggregate build gate succeeded.
+- Post-merge Main post-deploy smoke [#48499202860](https://github.com/yqh-core/dev-tools/actions/runs/48499202860): SUCCESS. It ran the existing read-only Production smoke with `waitForDeploy=false`; no new site deployment was awaited. The SEO crawl workflow's deploy wait, crawl and quality gates were skipped for this non-deployable change; the API Studio production smoke was also skipped. The separate Cloudflare Pages `apistudio` check for Main SHA `6055640` was still IN PROGRESS at this checkpoint; do not treat it as a completed Production release.
+- Detailed scope and proof: [PDF tool family acceptance](methodology/acceptance-2026-12-10-pdf-tool-family.md).
+
+### Existing runtime PRs remain separate
+
+- PR [#491](https://github.com/yqh-core/dev-tools/pull/491) (Image Resize / Crop / Color Picker) and PR [#492](https://github.com/yqh-core/dev-tools/pull/492) (IPv4 Address Converter / MAC Address Generator) retain green exact-head checks on their earlier base Main `41612f5`, but are now each **2 commits ahead / 2 commits behind** current Main and diverged. Their historical checks are not current-Main merge evidence. Both alter runtime UI and remain separate from Production publication; reconcile and revalidate only when their release decision is authorized.
+- PR [#495](https://github.com/yqh-core/dev-tools/pull/495) was closed unmerged. The proposed Token Generator Web Crypto change conflicted with the protected existing English product description that explicitly promises non-cryptographic randomness and warns against security-token use. S1′ content remains frozen; the proposal was not shipped.
+
+### Next P1 cohort — three existing routes
+
+Prepare one cohesive, test-only browser acceptance batch for:
+- `/otp-generator/`: existing TOTP reference-vector, secret refresh, QR/key-URI and 320px layout behaviour.
+- `/password-strength-analyser/`: existing local estimate, stated dictionary-attack limitation, no remote relay, and narrow-screen usability using synthetic test input only.
+- `/iban-validator-and-parser/`: valid/invalid IBAN result, whitespace/case normalization, country/BBAN extraction, QR-IBAN status and narrow-screen layout. A valid checksum must not be described as account ownership or payment availability.
+
+Reuse the existing Main Chromium Verify lane, path-ownership guard and one grouped responsive artifact. No new workflow/job/runner/Playwright project; no new URL, guide, keyword-map promotion or public copy change.
+
+### Boundaries
+
+S1′ editorial freeze, existing-route-only policy, English-first single-URL indexation and no-cost implementation remain active. No traffic, GSC, GA4, ranking, search-performance or analytics-landing data was accessed. No page copy/title/H1/description, canonical, robots, Sitemap, locale, consent/analytics, DNS/Cloudflare setting, AdSense action or paid spend changed. CI/Preview and the read-only Production smoke are not claims of indexing, rankings, traffic or revenue.
+
+---
+
+## Previous checkpoint — 2026-12-10 (URL Parser integrated; image cohort verified; IPv4/MAC correction in revalidation)
 
 Current Main: `41612f5b95a7bde797c317a689590aec9afc32d3`.
 
