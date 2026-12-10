@@ -17,9 +17,11 @@ Current Main: `41612f5b95a7bde797c317a689590aec9afc32d3`.
 ### Integrated baseline — PR #489
 - URL Parser repeated query values are preserved at Main `41612f5`; exact-head and post-merge CI/Verify passed. Automatic Cloudflare Main deployment and technical post-deploy smoke/crawl gates succeeded. These are technical checks, not traffic/indexation/ranking claims.
 
-### Issue #400 — event-driven deployment gate research
-- A current Main post-deploy smoke recorded 36 unsuccessful exact-SHA Cloudflare-check observations before the provider check completed successfully. This is one runner-wait sample, not enough to change polling parameters.
-- Direct GitHub Actions `check_run.completed` is not assumed to work for an Actions-associated SHA; retain the current bounded fail-closed poller unless a genuine supported signal is proven. Pages Project updates webhook remains a research candidate pending real payload and authorized Cloudflare setup. No production release workflow or Cloudflare setting changed.
+### Issue #400 — Cloudflare Pages event-driven smoke gate design
+- A current Main post-deploy smoke recorded 36 unsuccessful exact-SHA Cloudflare-check observations before the provider check completed successfully; one sample only, no poll-interval tuning.
+- Cloudflare documents Pages Project updates notifications (project, environment, started/failed/success filters), generic webhook callbacks with `cf-webhook-auth`, and Pages read APIs exposing environment, branch, commit hash and deployment stage. The generic webhook docs do not guarantee Pages-specific SHA fields; actual Pages success/failure payloads must be captured before implementation. The older setup guide's plan notice conflicts with the 2026-10-02 all-plan webhook changelog; validate dashboard eligibility.
+- The documented design, exact-SHA correlation rules, manual-dispatch caveat, idempotency requirements and staged rollout are in [cloudflare-pages-event-driven-smoke-gate-2026-12-10.md](cloudflare-pages-event-driven-smoke-gate-2026-12-10.md). Direct GitHub Actions `check_run.completed` remains NO-GO for an Actions-associated SHA.
+- Keep the current fail-closed poller unchanged. Cloudflare destination/policy, real payload capture, read-only correlation, exact-SHA dispatch input, duplicate suppression and at least three comparable shadow deployment correlations are prerequisites to a cutover. No Worker, secret, Cloudflare setting or Production workflow was changed.
 
 ### Protected boundaries
 S1′ editorial freeze, existing-route-only policy, English-first single-URL indexation and no-cost implementation remain active. No traffic/analytics data, Search Console, GA4, rankings or search-performance data was consulted. No page copy/metadata, route/keyword map, canonical, robots, Sitemap, locale, privacy/consent, DNS/Cloudflare, AdSense or Production deployment action is included in these PRs.
