@@ -77,6 +77,15 @@ const mainSpecs = [
   'src/tools/bcrypt/bcrypt.e2e.spec.ts',
   'src/tools/json-to-get-params/json-to-get-params.e2e.spec.ts',
   'src/tools/git-memo/git-memo.e2e.spec.ts',
+  'src/tools/text-replacer/text-replacer.e2e.spec.ts',
+  'src/tools/mime-types/mime-types.e2e.spec.ts',
+  'src/tools/phone-parser-and-formatter/phone-parser-and-formatter.e2e.spec.ts',
+  'src/tools/image-resize/image-resize.e2e.spec.ts',
+  'src/tools/image-crop/image-crop.e2e.spec.ts',
+  'src/tools/image-color-picker/image-color-picker.e2e.spec.ts',
+  'src/tools/ipv4-address-converter/ipv4-address-converter.e2e.spec.ts',
+  'src/tools/mac-address-generator/mac-address-generator.e2e.spec.ts',
+  'src/tools/svg-placeholder-generator/svg-placeholder-generator.e2e.spec.ts',
   'src/tools/temperature-converter/temperature-converter.e2e.spec.ts',
   'src/tools/px-rem-converter/px-rem-converter.e2e.spec.ts',
   'src/pages/home-task-discovery.e2e.spec.ts',
@@ -105,8 +114,10 @@ const mainArtifacts = [
   'favicon-qr-wifi-generators-responsive',
   'html-entities-base-wysiwyg-responsive',
   'bcrypt-json-query-git-memo-responsive',
+  'text-mime-phone-responsive',
+  'image-tools-svg-placeholder-responsive',
   'csv-to-json-sql-prettify-responsive',
-  'base64-file-ipv4-range-subnet-responsive',
+  'ipv4-network-tools-responsive',
   'pdf-tools-responsive',
   'xml-to-json-markdown-to-html-responsive',
   'case-converter-user-agent-parser-responsive',
@@ -201,6 +212,7 @@ test('All original Main screenshot and trace artifacts remain in the Main lane',
   }
   assert.ok(mainValidation.includes('name: Upload Unit Converter responsive screenshots'));
   assert.ok(mainValidation.includes('name: Upload Crontab Generator responsive screenshots'));
+  assert.ok(mainValidation.includes('name: Upload Image tools and SVG Placeholder responsive screenshots'));
   assert.ok(mainValidation.includes('name: 上传产物（便于人工核对）'));
 });
 
