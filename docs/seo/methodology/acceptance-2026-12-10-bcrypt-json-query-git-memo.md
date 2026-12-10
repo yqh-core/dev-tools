@@ -1,8 +1,8 @@
 # P1 browser acceptance — Bcrypt, JSON Query String and Git Commands
 
 Date: 2026-12-10
-Base Main: `09b7df0a5c4ec1b6490fa945ad1b27e37f7f70e6`
-Branch: `test/seo-p1-bcrypt-json-query-git-memo-current-main-2026-12-10c`
+Base Main: `9b8c9d42af80aa2237a6e560a7eb3eccd289cdd2`
+Branch: `test/seo-p1-bcrypt-json-query-git-memo-main-9b8c9d4`
 
 ## Existing canonical scope
 
