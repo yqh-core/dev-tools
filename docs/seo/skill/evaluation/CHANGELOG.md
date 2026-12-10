@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3 — 2026-12-09
+- Require offset-based actual-element parsing for source-HTML transformations, not only read-only generated-HTML validation.
+- Require preservation of comments, raw-text examples and inert templates; exact-attribute matching; idempotency; and fail-closed handling of ambiguous head structure.
+- Add DigDevBox implementation guidance for normalizing legacy robots, canonical and Open Graph metadata without rewriting code/documentation examples.
+- Validation: exact-head CI/Verify and generated-HTML legacy noindex/canonical build gates required; no page copy, canonical target, robots policy, Sitemap membership or production deployment change is implied by this Skill revision.
+
 ## 1.0.2 — 2026-12-09
 - Add generated-HTML assertion integrity requirements: actual start elements, exact attribute names, and exclusion of comments, raw-text and inert template content.
 - Add adversarial cases for fake metadata/links and attribute lookalikes so false-positive fixtures cannot satisfy or trigger crawl/indexability gates.
