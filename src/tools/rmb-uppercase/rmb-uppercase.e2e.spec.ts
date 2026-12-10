@@ -11,12 +11,11 @@ test.describe('RMB uppercase formatter range and precision', () => {
 
   test('shows the 16-digit supported boundary and rejects the first larger value', async ({ page }) => {
     const amount = page.getByPlaceholder('输入金额数字，如 1234.56、107000、0.07');
-    const inputs = page.locator('.n-input input');
-    const result = inputs.nth(1);
+    const result = page.getByLabel('中文大写：');
 
     await amount.fill('10000000000000000');
     await expect(page.getByText('整数部分最多支持 16 位数字（万亿级）')).toBeVisible();
-    await expect(inputs).toHaveCount(1);
+    await expect(result).toHaveCount(0);
 
     await amount.fill('9999999999999999');
     await expect(page.getByText('整数部分最多支持 16 位数字（万亿级）')).toHaveCount(0);
@@ -25,15 +24,15 @@ test.describe('RMB uppercase formatter range and precision', () => {
 
   test('rejects sub-fen precision instead of silently truncating and recovers', async ({ page }) => {
     const amount = page.getByPlaceholder('输入金额数字，如 1234.56、107000、0.07');
-    const inputs = page.locator('.n-input input');
+    const result = page.getByLabel('中文大写：');
 
     await amount.fill('12.345');
     await expect(page.getByText('小数部分最多支持两位（角、分）')).toBeVisible();
-    await expect(inputs).toHaveCount(1);
+    await expect(result).toHaveCount(0);
 
     await amount.fill('12.34');
     await expect(page.getByText('小数部分最多支持两位（角、分）')).toHaveCount(0);
-    await expect(inputs.nth(1)).toHaveValue('壹拾贰元叁角肆分');
+    await expect(result).toHaveValue('壹拾贰元叁角肆分');
   });
 
   test('applies prefix and yuan/circle options to the formatted amount', async ({ page }) => {
@@ -41,7 +40,7 @@ test.describe('RMB uppercase formatter range and precision', () => {
     await amount.fill('1234.56');
     await page.getByRole('checkbox', { name: '加「人民币」前缀' }).check();
     await page.getByRole('checkbox', { name: '用「元」（不勾选则用「圆」）' }).uncheck();
-    await expect(page.locator('.n-input input').nth(1)).toHaveValue('人民币壹仟贰佰叁拾肆圆伍角陆分');
+    await expect(page.getByLabel('中文大写：')).toHaveValue('人民币壹仟贰佰叁拾肆圆伍角陆分');
   });
 
   test('keeps error and result states within a 320px viewport', async ({ page }) => {
@@ -56,7 +55,7 @@ test.describe('RMB uppercase formatter range and precision', () => {
     expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
 
     await amount.fill('1234.56');
-    await expect(page.locator('.n-input input').nth(1)).toHaveValue('壹仟贰佰叁拾肆元伍角陆分');
+    await expect(page.getByLabel('中文大写：')).toHaveValue('壹仟贰佰叁拾肆元伍角陆分');
     const resultDimensions = await page.evaluate(() => ({
       documentWidth: document.documentElement.scrollWidth,
       viewportWidth: document.documentElement.clientWidth,
