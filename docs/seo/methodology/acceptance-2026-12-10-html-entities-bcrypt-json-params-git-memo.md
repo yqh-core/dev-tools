@@ -59,6 +59,7 @@ No new routes/guides, Vue component/service behavior, protected copy/title/H1/de
 ## Status
 
 - E2E specs: prepared on `test/seo-p1-html-entities-bcrypt-query-git-reference-2026-12-10`.
-- Verify lane and ownership wiring: to be connected after the active PR #496 cohort completes, avoiding concurrent edits to shared workflow files.
+- Verify lane and ownership wiring: still pending. PR #496 is merged; rebase and wire this cohort only after current-Main PR #499 (Favicon / QR / WiFi QR) finishes, avoiding concurrent changes to the shared Verify workflow and ownership guard.
+- This branch is not based on current Main `82c4a10`; do not treat its present head as merge-ready or reuse earlier test results. Reconcile the four specs and this evidence note onto the then-current Main, rerun exact-head CI/Verify and inspect responsive screenshots.
 - Exact-head CI/Verify: pending.
 - Production: not published.
