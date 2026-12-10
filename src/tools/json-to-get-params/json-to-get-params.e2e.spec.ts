@@ -57,7 +57,7 @@ test.describe('P1 browser acceptance - JSON to Query String Converter', () => {
   });
 
   test('rebuilds nested JSON from an encoded query string and a full URL', async ({ page }) => {
-    await page.getByTestId('to-json').click();
+    await page.getByRole('button', { name: 'GET params → JSON' }).click();
     await page.getByPlaceholder(/Paste JSON or a query string/).fill(
       'https://example.test/search?name=Ada+Lovelace&tags%5B0%5D=json&tags%5B1%5D=tools',
     );
@@ -73,13 +73,13 @@ test.describe('P1 browser acceptance - JSON to Query String Converter', () => {
     await page.getByPlaceholder(/Paste JSON or a query string/).fill('{broken');
     await expect(page.getByText(/JSON parse failed:/)).toBeVisible();
 
-    await page.getByTestId('to-json').click();
+    await page.getByRole('button', { name: 'GET params → JSON' }).click();
     await page.getByPlaceholder(/Paste JSON or a query string/).fill('q=%ZZ');
     await expect(page.getByText('The query string could not be parsed; check for invalid escapes')).toBeVisible();
   });
 
   test('rejects prototype-mutating parameter paths', async ({ page }) => {
-    await page.getByTestId('to-json').click();
+    await page.getByRole('button', { name: 'GET params → JSON' }).click();
     await page.getByPlaceholder(/Paste JSON or a query string/).fill('__proto__[digdevboxPolluted]=yes');
 
     await expect(page.getByText('The query string could not be parsed; check for invalid escapes')).toBeVisible();
@@ -101,7 +101,7 @@ test.describe('P1 browser acceptance - JSON to Query String Converter', () => {
       fullPage: true,
     });
 
-    await page.getByTestId('to-json').click();
+    await page.getByRole('button', { name: 'GET params → JSON' }).click();
     await page.getByPlaceholder(/Paste JSON or a query string/).fill('name=mobile');
     await expect(page.getByTestId('area-content')).toContainText('"name": "mobile"');
     await expectNoHorizontalOverflow(page);
