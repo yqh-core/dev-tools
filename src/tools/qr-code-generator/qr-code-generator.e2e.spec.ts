@@ -29,7 +29,7 @@ test.describe('P1 browser acceptance - QR Code Generator', () => {
     });
 
     await page.goto('/qrcode-generator/');
-    await expect(page).toHaveTitle('QR Code Generator — Create & Download Custom QR Codes');
+    await expect(page).toHaveTitle('QR Code Generator — Create & Download Custom QR Codes - DigDevBox');
     const qrImage = page.locator('.n-image img').last();
     await expect(qrImage).toHaveAttribute('src', /^data:image\/png;base64,/);
     const initialQr = await qrImage.getAttribute('src');
