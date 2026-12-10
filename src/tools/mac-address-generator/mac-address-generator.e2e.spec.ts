@@ -2,6 +2,10 @@ import { type Page, expect, test } from '@playwright/test';
 
 test.describe('P2 browser acceptance - MAC Address Generator', () => {
   test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem('digdevbox.analytics-consent.v1', 'rejected');
+      localStorage.setItem('isMenuCollapsed', 'true');
+    });
     await page.goto('/mac-address-generator/');
   });
 
@@ -51,19 +55,20 @@ test.describe('P2 browser acceptance - MAC Address Generator', () => {
 
     const result = output(page);
     await expect.poll(async () => (await result.innerText()).trim().split(/\r?\n/).filter(Boolean).length).toBe(2);
-    await page.getByRole('button', { name: 'Copy', exact: true }).click();
-    await expect.poll(async () => page.evaluate(async () => navigator.clipboard.readText())).toBe(await result.innerText());
-
     await page.setViewportSize({ width: 320, height: 844 });
     const dimensions = await page.evaluate(() => ({
       documentWidth: document.documentElement.scrollWidth,
       viewportWidth: document.documentElement.clientWidth,
     }));
     expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+    await page.evaluate(() => window.scrollTo(0, 0));
 
     await page.screenshot({
       path: testInfo.outputPath('seo-p2-mac-address-generator-320.png'),
       fullPage: true,
     });
+
+    await page.getByRole('button', { name: 'Copy', exact: true }).click();
+    await expect.poll(async () => page.evaluate(async () => navigator.clipboard.readText())).toBe(await result.innerText());
   });
 });

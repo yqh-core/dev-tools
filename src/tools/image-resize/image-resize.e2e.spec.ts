@@ -28,6 +28,24 @@ async function makeImageFixture(page: Page, width = 40, height = 20) {
   };
 }
 
+async function prepareBrowser(page: Page) {
+  await page.addInitScript(() => {
+    localStorage.setItem('digdevbox.analytics-consent.v1', 'rejected');
+    localStorage.setItem('isMenuCollapsed', 'true');
+  });
+}
+
+async function resetPageScroll(page: Page) {
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    for (const element of document.querySelectorAll<HTMLElement>('*')) {
+      if (element.scrollTop > 0) {
+        element.scrollTop = 0;
+      }
+    }
+  });
+}
+
 async function expectNoHorizontalOverflow(page: Page) {
   const dimensions = await page.evaluate(() => ({
     documentWidth: document.documentElement.scrollWidth,
@@ -38,6 +56,7 @@ async function expectNoHorizontalOverflow(page: Page) {
 
 test.describe('P1 browser acceptance - Image Resize', () => {
   test.beforeEach(async ({ page }) => {
+    await prepareBrowser(page);
     await page.goto('/image-resize/');
   });
 
@@ -61,6 +80,7 @@ test.describe('P1 browser acceptance - Image Resize', () => {
     await expect.poll(() => output.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBe(80);
     await expect.poll(() => output.evaluate(image => (image as HTMLImageElement).naturalHeight)).toBe(40);
     await expectNoHorizontalOverflow(page);
+    await resetPageScroll(page);
     await page.screenshot({
       path: testInfo.outputPath('seo-p1-image-resize-320.png'),
       fullPage: true,

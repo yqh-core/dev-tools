@@ -27,6 +27,24 @@ async function makeImageFixture(page: Page) {
   };
 }
 
+async function prepareBrowser(page: Page) {
+  await page.addInitScript(() => {
+    localStorage.setItem('digdevbox.analytics-consent.v1', 'rejected');
+    localStorage.setItem('isMenuCollapsed', 'true');
+  });
+}
+
+async function resetPageScroll(page: Page) {
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    for (const element of document.querySelectorAll<HTMLElement>('*')) {
+      if (element.scrollTop > 0) {
+        element.scrollTop = 0;
+      }
+    }
+  });
+}
+
 async function expectNoHorizontalOverflow(page: Page) {
   const dimensions = await page.evaluate(() => ({
     documentWidth: document.documentElement.scrollWidth,
@@ -48,6 +66,10 @@ test.describe('P1 browser acceptance - Image Color Picker', () => {
     const page = await context.newPage();
 
     try {
+      await page.addInitScript(() => {
+        localStorage.setItem('digdevbox.analytics-consent.v1', 'rejected');
+        localStorage.setItem('isMenuCollapsed', 'true');
+      });
       await page.goto('/image-color-picker/');
       await page.locator('input[type="file"]').setInputFiles(await makeImageFixture(page));
 
@@ -73,13 +95,15 @@ test.describe('P1 browser acceptance - Image Color Picker', () => {
       await expect(page.getByTestId('value-hsl')).toHaveText('hsl(120, 100%, 50%)');
       await expect(page.getByTestId('picked-pos')).toHaveText('x=25 · y=5');
 
-      await page.getByTestId('copy-hex').click();
-      await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe('#00FF00');
       await expectNoHorizontalOverflow(page);
+      await resetPageScroll(page);
       await page.screenshot({
         path: testInfo.outputPath('seo-p1-image-color-picker-320.png'),
         fullPage: true,
       });
+
+      await page.getByTestId('copy-hex').click();
+      await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe('#00FF00');
     }
     finally {
       await context.close();

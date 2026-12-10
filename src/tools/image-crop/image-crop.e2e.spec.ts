@@ -28,6 +28,24 @@ async function makeImageFixture(page: Page, width = 40, height = 20) {
   };
 }
 
+async function prepareBrowser(page: Page) {
+  await page.addInitScript(() => {
+    localStorage.setItem('digdevbox.analytics-consent.v1', 'rejected');
+    localStorage.setItem('isMenuCollapsed', 'true');
+  });
+}
+
+async function resetPageScroll(page: Page) {
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    for (const element of document.querySelectorAll<HTMLElement>('*')) {
+      if (element.scrollTop > 0) {
+        element.scrollTop = 0;
+      }
+    }
+  });
+}
+
 async function expectNoHorizontalOverflow(page: Page) {
   const dimensions = await page.evaluate(() => ({
     documentWidth: document.documentElement.scrollWidth,
@@ -38,6 +56,7 @@ async function expectNoHorizontalOverflow(page: Page) {
 
 test.describe('P1 browser acceptance - Image Crop', () => {
   test.beforeEach(async ({ page }) => {
+    await prepareBrowser(page);
     await page.goto('/image-crop/');
   });
 
@@ -95,6 +114,7 @@ test.describe('P1 browser acceptance - Image Crop', () => {
     await expect.poll(() => output.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBe(1200);
     await expect.poll(() => output.evaluate(image => (image as HTMLImageElement).naturalHeight)).toBe(600);
     await expectNoHorizontalOverflow(page);
+    await resetPageScroll(page);
     await page.screenshot({
       path: testInfo.outputPath('seo-p1-image-crop-320.png'),
       fullPage: true,

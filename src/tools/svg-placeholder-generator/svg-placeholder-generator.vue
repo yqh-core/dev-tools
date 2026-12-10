@@ -40,7 +40,7 @@ const { download } = useDownloadFileFromBase64({ source: base64 });
 <template>
   <div>
     <n-form label-placement="left" label-width="100">
-      <div flex gap-3>
+      <div class="svg-placeholder-form-row">
         <n-form-item label="Width (in px)" flex-1>
           <n-input-number v-model:value="width" placeholder="SVG width..." min="1" />
         </n-form-item>
@@ -48,7 +48,7 @@ const { download } = useDownloadFileFromBase64({ source: base64 });
           <n-color-picker v-model:value="bgColor" :modes="['hex']" />
         </n-form-item>
       </div>
-      <div flex gap-3>
+      <div class="svg-placeholder-form-row">
         <n-form-item label="Height (in px)" flex-1>
           <n-input-number v-model:value="height" placeholder="SVG height..." min="1" />
         </n-form-item>
@@ -56,7 +56,7 @@ const { download } = useDownloadFileFromBase64({ source: base64 });
           <n-color-picker v-model:value="fgColor" :modes="['hex']" />
         </n-form-item>
       </div>
-      <div flex gap-3>
+      <div class="svg-placeholder-form-row">
         <n-form-item label="Font size" flex-1>
           <n-input-number v-model:value="fontSize" placeholder="Font size..." min="1" />
         </n-form-item>
@@ -100,7 +100,24 @@ const { download } = useDownloadFileFromBase64({ source: base64 });
 </template>
 
 <style lang="less" scoped>
+.svg-placeholder-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+
+  > * {
+    min-width: 0;
+  }
+}
+
 .n-input-number {
   width: 100%;
+}
+
+@media (max-width: 420px) {
+  .svg-placeholder-form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 </style>

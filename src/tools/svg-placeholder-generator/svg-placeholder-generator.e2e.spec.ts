@@ -3,6 +3,10 @@ import { expect, test } from '@playwright/test';
 
 test.describe('P2 browser acceptance - SVG Placeholder Generator', () => {
   test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem('digdevbox.analytics-consent.v1', 'rejected');
+      localStorage.setItem('isMenuCollapsed', 'true');
+    });
     await page.goto('/svg-placeholder-generator/');
   });
 
@@ -50,11 +54,20 @@ test.describe('P2 browser acceptance - SVG Placeholder Generator', () => {
     await page.getByPlaceholder('Default is 600x350').fill('320 x 180');
     await expect(page.getByTestId('area-content').first()).toContainText('320 x 180');
 
+    const firstFormRow = page.locator('.svg-placeholder-form-row').first();
+    const formColumns = await firstFormRow.locator(':scope > *').evaluateAll((elements) => elements.map((element) => {
+      const rect = element.getBoundingClientRect();
+      return { top: rect.top, bottom: rect.bottom, width: rect.width };
+    }));
+    expect(formColumns).toHaveLength(2);
+    expect(formColumns[1].top).toBeGreaterThanOrEqual(formColumns[0].bottom);
+
     const dimensions = await page.evaluate(() => ({
       documentWidth: document.documentElement.scrollWidth,
       viewportWidth: document.documentElement.clientWidth,
     }));
     expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+    await resetPageScroll(page);
     await page.screenshot({
       path: testInfo.outputPath('seo-p2-svg-placeholder-generator-320.png'),
       fullPage: true,

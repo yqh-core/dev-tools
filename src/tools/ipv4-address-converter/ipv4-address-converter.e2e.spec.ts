@@ -2,6 +2,10 @@ import { type Page, expect, test } from '@playwright/test';
 
 test.describe('P2 browser acceptance - IPv4 Address Converter', () => {
   test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem('digdevbox.analytics-consent.v1', 'rejected');
+      localStorage.setItem('isMenuCollapsed', 'true');
+    });
     await page.goto('/ipv4-address-converter/');
   });
 
@@ -45,6 +49,7 @@ test.describe('P2 browser acceptance - IPv4 Address Converter', () => {
     }));
     expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
 
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({
       path: testInfo.outputPath('seo-p2-ipv4-address-converter-320.png'),
       fullPage: true,
