@@ -16,6 +16,7 @@ async function downloadPng(page: Page) {
 async function rejectOptionalAnalytics(page: Page) {
   await page.addInitScript(() => {
     localStorage.setItem('digdevbox.analytics-consent.v1', 'rejected');
+    localStorage.setItem('isMenuCollapsed', 'true');
   });
 }
 
@@ -28,6 +29,15 @@ async function resetScrollContainers(page: Page) {
       }
     }
   });
+}
+
+async function expectMobileMenuCollapsed(page: Page) {
+  const sider = page.locator('.n-layout-sider').first();
+  await expect.poll(
+    () => sider.evaluate(element => element.getBoundingClientRect().width),
+    { message: 'mobile navigation drawer should be fully collapsed before screenshot' },
+  ).toBeLessThanOrEqual(1);
+  await expect(page.locator('.overlay')).toBeHidden();
 }
 
 async function expectNoHorizontalOverflow(page: Page) {
@@ -65,6 +75,7 @@ test.describe('P1 browser acceptance - QR Code Generator', () => {
     expect(relayCalls).toEqual([]);
 
     await page.setViewportSize({ width: 320, height: 844 });
+    await expectMobileMenuCollapsed(page);
     await expectNoHorizontalOverflow(page);
     await resetScrollContainers(page);
     await page.screenshot({ path: testInfo.outputPath('seo-p1-qr-code-generator-320.png'), fullPage: true });
