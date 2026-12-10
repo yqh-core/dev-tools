@@ -1,7 +1,7 @@
 import { Buffer } from 'node:buffer';
 import { readFile } from 'node:fs/promises';
 import { type Page, expect, test } from '@playwright/test';
-import { PDFDocument } from '../../lib/pdf-lib.esm.min.js';
+import { PDFDocument } from '@/lib/pdf-lib.esm.min.js';
 
 async function makePdf(label: string, pageWidths: number[]): Promise<Buffer> {
   const doc = await PDFDocument.create();
@@ -52,7 +52,7 @@ test.describe('P1 browser acceptance - local PDF tools', () => {
 
     const { document } = await downloadPdf(page, 'a[download="merged.pdf"]');
     expect(document.getPageCount()).toBe(3);
-    expect(document.getPages().map(p => p.getWidth())).toEqual([200, 210, 300]);
+    expect(document.getPages().map(p => p.getSize().width)).toEqual([200, 210, 300]);
   });
 
   test('does not enable merge until at least two PDF files are selected', async ({ page }) => {
