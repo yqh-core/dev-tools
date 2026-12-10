@@ -1,5 +1,16 @@
 import { readFile } from 'node:fs/promises';
-import { expect, test } from '@playwright/test';
+import { type Page, expect, test } from '@playwright/test';
+
+async function resetPageScroll(page: Page) {
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    for (const element of document.querySelectorAll<HTMLElement>('*')) {
+      if (element.scrollTop > 0) {
+        element.scrollTop = 0;
+      }
+    }
+  });
+}
 
 test.describe('P2 browser acceptance - SVG Placeholder Generator', () => {
   test.beforeEach(async ({ page }) => {
