@@ -36,7 +36,6 @@ function flatten(value: unknown, prefix: string, out: [string, string][]): [stri
   return out;
 }
 
-/** 把 a[b][0]=c 这类路径写回嵌套结构 */
 const unsafePathSegments = new Set(['__proto__', 'prototype', 'constructor']);
 
 /** 把 a[b][0]=c 这类路径写回嵌套结构 */
