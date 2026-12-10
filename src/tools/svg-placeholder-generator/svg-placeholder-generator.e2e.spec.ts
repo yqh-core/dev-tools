@@ -59,7 +59,9 @@ test.describe('P2 browser acceptance - SVG Placeholder Generator', () => {
         const label = item.querySelector('.n-form-item-label');
         const blank = item.querySelector('.n-form-item-blank');
         const control = blank?.querySelector('.n-input-number, .n-color-picker, .n-input');
-        if (!label || !blank || !control) return null;
+        if (!label || !blank || !control) {
+          return null;
+        }
 
         const labelRect = label.getBoundingClientRect();
         const blankRect = blank.getBoundingClientRect();
