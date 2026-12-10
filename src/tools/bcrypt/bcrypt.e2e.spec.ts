@@ -52,7 +52,7 @@ test.describe('P1 browser acceptance - Bcrypt Hash Generator & Checker', () => {
     await page.getByPlaceholder('Your string to bcrypt...').fill(plaintext);
 
     const hashField = page.locator('input[readonly]').first();
-    await expect(hashField).toHaveValue(/^\\$2[aby]\\$10\\$/);
+    await expect(hashField).toHaveValue(/^\$2[aby]\$10\$/);
     const hash = await hashField.inputValue();
     expect(hash).toHaveLength(60);
 
@@ -70,7 +70,7 @@ test.describe('P1 browser acceptance - Bcrypt Hash Generator & Checker', () => {
 
     await page.getByPlaceholder('Your string to bcrypt...').fill('round-boundary');
     const hashField = page.locator('input[readonly]').first();
-    await expect(hashField).toHaveValue(/^\\$2[aby]\\$04\\$/);
+    await expect(hashField).toHaveValue(/^\$2[aby]\$04\$/);
     expect(await hashField.inputValue()).toHaveLength(60);
   });
 
@@ -79,11 +79,11 @@ test.describe('P1 browser acceptance - Bcrypt Hash Generator & Checker', () => {
     const hashField = page.locator('input[readonly]').first();
 
     await source.fill('first input');
-    await expect(hashField).toHaveValue(/^\\$2[aby]\\$10\\$/);
+    await expect(hashField).toHaveValue(/^\$2[aby]\$10\$/);
     const firstHash = await hashField.inputValue();
 
     await source.fill('second input');
-    await expect(hashField).toHaveValue(/^\\$2[aby]\\$10\\$/);
+    await expect(hashField).toHaveValue(/^\$2[aby]\$10\$/);
     const secondHash = await hashField.inputValue();
     expect(secondHash).not.toEqual(firstHash);
     expect(secondHash).toHaveLength(60);
@@ -93,7 +93,7 @@ test.describe('P1 browser acceptance - Bcrypt Hash Generator & Checker', () => {
     await page.setViewportSize({ width: 320, height: 844 });
     await expectMobileShell(page);
     await page.getByPlaceholder('Your string to bcrypt...').fill('responsive check');
-    await expect(page.locator('input[readonly]').first()).toHaveValue(/^\\$2[aby]\\$10\\$/);
+    await expect(page.locator('input[readonly]').first()).toHaveValue(/^\$2[aby]\$10\$/);
     await expect(page.getByPlaceholder('Your string to compare...')).toBeVisible();
     await expect(page.getByPlaceholder('Your hash to compare...')).toBeVisible();
     await expectNoHorizontalOverflow(page);
