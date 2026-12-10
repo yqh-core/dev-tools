@@ -9,7 +9,7 @@ The next source-backed existing-route batch is prepared from current Main `411aa
 - Existing P1 map state is a sequencing input only; no search-volume, ranking, indexation or revenue inference is made.
 - No page copy/title/H1/description, URL, guide, keyword map, canonical, robots, Sitemap, locale, consent, DNS/Cloudflare, AdSense or Production behavior changes.
 
-Detailed source contracts: `docs/seo/methodology/acceptance-2026-12-10-favicon-qr-generators.md`. Exact-head gates remain pending until a PR exists.
+Detailed source contracts: `docs/seo/methodology/acceptance-2026-12-10-favicon-qr-generators.md`. A draft PR is opened from this branch; exact-head gates remain pending.
 
 ---
 

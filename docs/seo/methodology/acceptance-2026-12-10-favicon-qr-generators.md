@@ -28,5 +28,5 @@ No new URL, guide, keyword-map record, page title, H1, description, page copy, c
 ## Status
 
 - Source-backed test specs and workflow ownership/artifact wiring are prepared on a branch from Main `411aa720be786f3abc7250c31c969f2c3027a9d1`.
-- Exact-head CI/Verify and browser artifacts remain pending until the PR is opened.
+- A draft PR is opened from this branch; exact-head CI/Verify and browser artifacts are pending.
 - Production remains unchanged.

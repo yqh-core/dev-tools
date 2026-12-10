@@ -47,8 +47,10 @@ test.describe('P1 browser acceptance - WiFi QR Code Generator', () => {
     await page.getByRole('checkbox', { name: 'Hidden SSID' }).check();
     await expect.poll(() => qrImage.getAttribute('src')).not.toBe(wpaQr);
 
+    const hiddenQr = await qrImage.getAttribute('src');
     await selectOption(page, 0, 'No password');
     await expect(passwordInput).toHaveCount(0);
+    await expect.poll(() => qrImage.getAttribute('src')).not.toBe(hiddenQr);
     const openNetworkQr = await qrImage.getAttribute('src');
     expect(openNetworkQr).toMatch(/^data:image\/png;base64,/);
 

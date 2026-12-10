@@ -1,6 +1,6 @@
 ## Prepared next P1 cohort — 2026-12-10 (Favicon and QR generators)
 
-The next source-backed, existing-route-only browser acceptance cohort is prepared on a separate branch from Main `411aa720be786f3abc7250c31c969f2c3027a9d1`:
+The next source-backed, existing-route-only browser acceptance cohort is opened as a draft PR from a separate branch based on Main `411aa720be786f3abc7250c31c969f2c3027a9d1`:
 
 - `/favicon-generator/`: validate ICO directory/entries, 180px and 512px PNG exports, transparent/white background behavior and HTML snippet.
 - `/qrcode-generator/`: validate live QR refresh after text/URL changes, valid 1024px PNG download and no API relay request.
