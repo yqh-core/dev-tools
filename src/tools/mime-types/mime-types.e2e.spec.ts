@@ -1,7 +1,23 @@
-import { expect, test } from '@playwright/test';
+import { type Page, expect, test } from '@playwright/test';
+
+async function prepareBrowser(page: Page) {
+  await page.addInitScript(() => {
+    localStorage.setItem('digdevbox.analytics-consent.v1', 'rejected');
+    localStorage.setItem('isMenuCollapsed', 'true');
+  });
+}
+
+async function expectMobileShell(page: Page) {
+  const sider = page.locator('.n-layout-sider').first();
+  await expect.poll(
+    () => sider.evaluate(element => element.getBoundingClientRect().width),
+  ).toBeLessThanOrEqual(1);
+  await expect(page.locator('.overlay')).toBeHidden();
+}
 
 test.describe('Tool - MIME type lookup and server config', () => {
   test.beforeEach(async ({ page }) => {
+    await prepareBrowser(page);
     await page.goto('/mime-types');
   });
 
@@ -25,47 +41,47 @@ test.describe('Tool - MIME type lookup and server config', () => {
     await expect(page.getByTestId('apache-snippet')).toContainText('AddType image/svg+xml .svg');
     await expect(page.getByTestId('headers-snippet')).toContainText('/*.svg');
   });
-});
 
+  test('searches curated mappings by MIME type and extension and reports empty results', async ({ page }) => {
+    const search = page.getByPlaceholder('Search the full list, e.g. json / audio / 3gp…');
 
-test('searches the curated MIME mappings by type or extension and explains no matches', async ({ page }) => {
-  const search = page.getByPlaceholder('Search the full list, e.g. json / audio / 3gp…');
+    await search.fill('json');
+    await expect(page.getByText('application/json', { exact: true })).toBeVisible();
+    await expect(page.locator('body')).toContainText('.json');
 
-  await search.fill('json');
-  await expect(page.getByText('application/json', { exact: true })).toBeVisible();
-  await expect(page.locator('body')).toContainText('.json');
+    await search.fill('svg');
+    await expect(page.getByText('image/svg+xml', { exact: true })).toBeVisible();
+    await expect(page.locator('body')).toContainText('.svg');
 
-  await search.fill('zzzznotamimetype');
-  await expect(page.getByText('No matching mime type. Try a fragment like json, audio or svg.')).toBeVisible();
-});
-
-test('keeps MIME lookup results usable on narrow screens', async ({ page }, testInfo) => {
-  await page.setViewportSize({ width: 320, height: 844 });
-  await page.reload();
-
-  const sider = page.locator('.n-layout-sider').first();
-  await expect.poll(() => sider.evaluate(element => element.getBoundingClientRect().width)).toBeLessThanOrEqual(1);
-  await expect(page.locator('.overlay')).toBeHidden();
-
-  const search = page.getByPlaceholder('Search the full list, e.g. json / audio / 3gp…');
-  await search.fill('json');
-  await expect(page.getByText('application/json', { exact: true })).toBeVisible();
-
-  const mobileDimensions = await page.evaluate(() => ({
-    documentWidth: document.documentElement.scrollWidth,
-    viewportWidth: document.documentElement.clientWidth,
-  }));
-  expect(mobileDimensions.documentWidth).toBeLessThanOrEqual(mobileDimensions.viewportWidth);
-
-  await page.screenshot({
-    path: testInfo.outputPath('mime-types-320.png'),
-    fullPage: true,
+    await search.fill('zzzznotamimetype');
+    await expect(page.getByText('No matching mime type. Try a fragment like json, audio or svg.')).toBeVisible();
   });
 
-  await page.setViewportSize({ width: 390, height: 844 });
-  const narrowDimensions = await page.evaluate(() => ({
-    documentWidth: document.documentElement.scrollWidth,
-    viewportWidth: document.documentElement.clientWidth,
-  }));
-  expect(narrowDimensions.documentWidth).toBeLessThanOrEqual(narrowDimensions.viewportWidth);
+  test('keeps MIME lookup results usable on narrow screens', async ({ page }, testInfo) => {
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.reload();
+    await expectMobileShell(page);
+
+    const search = page.getByPlaceholder('Search the full list, e.g. json / audio / 3gp…');
+    await search.fill('json');
+    await expect(page.getByText('application/json', { exact: true })).toBeVisible();
+
+    const mobileDimensions = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: document.documentElement.clientWidth,
+    }));
+    expect(mobileDimensions.documentWidth).toBeLessThanOrEqual(mobileDimensions.viewportWidth);
+
+    await page.screenshot({
+      path: testInfo.outputPath('mime-types-320.png'),
+      fullPage: true,
+    });
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    const narrowDimensions = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: document.documentElement.clientWidth,
+    }));
+    expect(narrowDimensions.documentWidth).toBeLessThanOrEqual(narrowDimensions.viewportWidth);
+  });
 });
