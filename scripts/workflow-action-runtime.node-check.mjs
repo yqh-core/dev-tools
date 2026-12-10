@@ -19,7 +19,7 @@ const expectedActions = {
   'actions/checkout': { version: 'v7.0.1', count: 16 },
   'pnpm/action-setup': { version: 'v6.1.0', count: 7 },
   'actions/setup-node': { version: 'v7.1.0', count: 14 },
-  'actions/upload-artifact': { version: 'v7.0.0', count: 32 },
+  'actions/upload-artifact': { version: 'v7.0.0', count: 33 },
   'actions/cache': { version: 'v5', count: 1 },
   'actions/download-artifact': { version: 'v7.0.0', count: 1 },
 };
