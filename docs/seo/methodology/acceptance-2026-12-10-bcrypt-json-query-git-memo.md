@@ -27,6 +27,7 @@ This is source-backed browser validation of existing routes, not new URL/guide/k
 - Query string → JSON accepts a leading query string or a full URL, decodes plus as space, and reconstructs indexed bracket paths.
 - Invalid JSON and invalid percent-escapes expose distinct feedback states.
 - Repeated simple keys are not promised to become arrays: the current assignment logic writes each pair to the same object property. Arrays are represented with explicit indexed bracket paths such as `tags[0]` / `tags[1]`.
+- Reverse parsing now rejects `__proto__`, `prototype` and `constructor` path segments before assigning decoded values into objects. The E2E includes a prototype-pollution regression and verifies `Object.prototype` remains unchanged.
 
 ### Git Commands Cheat Sheet
 
