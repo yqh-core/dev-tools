@@ -64,6 +64,7 @@ test.describe('Tool - OTP code generator', () => {
     await expect(page.locator('a[href^="otpauth://totp/"]'))
       .toHaveAttribute('href', /secret=JBSWY3DPEHPK3PXP/);
     await expect(page.getByRole('link', { name: 'Open Key URI in new tab' })).toBeVisible();
+    await expect(page.locator('.n-image img')).toHaveAttribute('src', /^data:image\//);
     await expectNoHorizontalOverflow(page);
 
     await page.screenshot({
