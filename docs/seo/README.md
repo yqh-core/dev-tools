@@ -14,13 +14,14 @@ Current Main: `41612f5b95a7bde797c317a689590aec9afc32d3`.
 - The prior 362/363 attempt failed only at a Color Picker touch-coordinate boundary. The corrected test taps pixel centre `(25.5, 5.5)` while preserving exact sampled-pixel and colour assertions; the corrected head passed.
 - PR [#491](https://github.com/yqh-core/dev-tools/pull/491) is Ready for review and reports clean mergeability. It changes runtime UI/test files; keep Production publication as a separate release decision.
 
-### Active — PR #492 IPv4 Address Converter / MAC Address Generator
-- Branch `seo/ipv4-mac-acceptance-current-main-2026-12-10`; original exact head `cd4906117601dea620a12887633244343708292a`, based on Main.
-- Coverage includes fixed-width uppercase IPv4 hexadecimal (`10.0.0.1 → 0A000001`), invalid-input recovery, 320px fit, MAC generation, quantity 1–100, case/separator formatting, invalid-prefix feedback and clipboard fidelity.
-- First exact-head CI #48479699299 passed. Verify #48479699243 ran 368 Chromium tests: 367 passed / 1 failed. The sole failure exposed a real UI feedback wiring gap: the IPv4 screen used the validation state to blank stale outputs but did not pass that validation object to the existing input component, so the promised invalid-address message was not rendered.
-- Fixed the source on new head `d64c91cfe8f531733e662fe489f762ebee2446fd` by passing the same validation object to `c-input-text`. The rule and stale-output clearing remain unchanged; no page copy or route changed.
-- Fresh exact-head CI #48481458574 and Verify #48481458660 are running. Do not reuse the failed run as acceptance evidence; require the new head's CI, full Chromium suite, screenshots/artifact validation, aggregate gate and clean mergeability.
-- Earlier stacked PR #490 was closed as superseded after its branch base became stale; its checks are historical only.
+### Verified — PR #492 IPv4 Address Converter / MAC Address Generator
+- Branch `seo/ipv4-mac-acceptance-current-main-2026-12-10`; final exact head `d64c91cfe8f531733e662fe489f762ebee2446fd`, based directly on Main `41612f5`.
+- The first current-Main candidate `cd490611...` had CI SUCCESS and Verify 367/368. The sole failure exposed a real UI issue: invalid IPv4 output cleared, but the inline validation message was not rendered because the existing validation object was not passed to the input component.
+- The final source passes the same validation object to `c-input-text`; validator and stale-output clearing are preserved. No test assertion or tolerance was weakened.
+- Exact-head CI [#48481458574](https://github.com/yqh-core/dev-tools/actions/runs/48481458574): SUCCESS. Exact-head Verify [#48481458660](https://github.com/yqh-core/dev-tools/actions/runs/48481458660): SUCCESS; **368/368 Chromium tests passed**, 0 failed.
+- All 38 Main-validation steps passed, including typecheck/build, responsive IPv4/MAC evidence, all selected screenshot uploads, artifact validation and aggregate gate. Both Cloudflare Pages PR Previews (`coderkit`, `apistudio`) passed.
+- PR [#492](https://github.com/yqh-core/dev-tools/pull/492) is Ready for review and cleanly mergeable. It is not merged/published. The detailed acceptance record is [acceptance-2026-12-10-ipv4-mac-tools.md](methodology/acceptance-2026-12-10-ipv4-mac-tools.md).
+- Earlier stacked PR #490 was closed as superseded; its historical checks are not reused.
 
 ### Release-gate engineering evidence — Issue #400
 - Main SHA `41612f5` post-deploy smoke #48476368770 logged 36 unsuccessful exact-SHA Cloudflare check observations before the exact `Cloudflare Pages: coderkit` check (App ID 85455) completed successfully at 05:08:37Z; the live build marker and crawler-facing smoke passed shortly afterwards. One sample only; no polling-tuning claim.
