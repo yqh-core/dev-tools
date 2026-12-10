@@ -18,7 +18,7 @@ This is source-backed browser validation of existing routes, not new URL/guide/k
 
 - The existing page runs `bcryptjs` directly in the browser: `hashSync` creates the bcrypt result and `compareSync` compares entered plaintext with an entered hash.
 - A successful output is a 60-character bcrypt hash; acceptance verifies its version/rounds prefix, matching and non-matching comparisons, and a newly salted result after input changes.
-- The current UI declares Salt count min 0 / max 100. The repository lock pins `bcryptjs@2.4.3`; its tagged source normalizes hash-generation rounds below 4 to 4 and above 31 to 31 ([upstream source](https://github.com/dcodeIO/bcrypt.js/blob/2.4.3/src/bcrypt.js#L74-L83)). The E2E checks only the low-cost minimum normalization (0 → 04). It deliberately does not exercise high rounds; the upper clamp is documented from source rather than timed in a browser.
+- The current UI declares Salt count min 0 / max 100. The repository lock pins `bcryptjs@2.4.3`; its tagged source normalizes hash-generation rounds below 4 to 4 and above 31 to 31 ([upstream source](https://github.com/dcodeIO/bcrypt.js/blob/2.4.3/src/bcrypt.js#L74-L83)). The E2E checks only the inexpensive lower-bound normalization (3 → 04); a zero request is documented to fall back to the library default of 10. The upper clamp is documented from source rather than timed in a browser. It deliberately does not exercise high rounds; the upper clamp is documented from source rather than timed in a browser.
 - This is hash generation and comparison, not hash decryption, an account store or a server login integration. No plaintext/password is sent to an external API by this component.
 
 ### JSON to Query String Converter
