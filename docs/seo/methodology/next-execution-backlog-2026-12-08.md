@@ -3,7 +3,7 @@
 Current Main: `41612f5b95a7bde797c317a689590aec9afc32d3`.
 
 ### Completed verification — PR #491 Image Resize / Crop / Color Picker
-- Exact head `1d63aa3db70bb640aa3f83cb283db357dbf5ae66); CI #48479490476 SUCCESS and Verify #48479490559 SUCCESS.
+- Exact head `1d63aa3db70bb640aa3f83cb283db357dbf5ae66`; CI #48479490476 SUCCESS and Verify #48479490559 SUCCESS.
 - Main Chromium validation, all selected responsive screenshot uploads, artifact integrity validation/upload and aggregate Verify gate passed. Both Cloudflare Pages PR Previews passed; no Production publication is implied.
 - The earlier 362/363 failure was an integer-boundary touch coordinate in the test. The corrected test targets the center of the intended source pixel while retaining exact pixel/colour assertions.
 - PR #491 is Ready for review and cleanly mergeable. Production release remains separately gated because its scope includes runtime UI changes.
