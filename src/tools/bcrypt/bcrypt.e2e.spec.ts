@@ -62,6 +62,9 @@ test.describe('P1 browser acceptance - Bcrypt Hash Generator & Checker', () => {
 
     await page.getByPlaceholder('Your string to compare...').fill('different plaintext');
     await expect(page.locator('.compare-result')).toHaveText('No');
+
+    await page.getByPlaceholder('Your hash to compare...').fill('not-a-bcrypt-hash');
+    await expect(page.locator('.compare-result')).toHaveText('No');
   });
 
   test('the minimum rounds request is normalized by bcryptjs to its safe supported minimum', async ({ page }) => {
