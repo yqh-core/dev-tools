@@ -53,6 +53,7 @@ test.describe('RMB uppercase formatter range and precision', () => {
       viewportWidth: document.documentElement.clientWidth,
     }));
     expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+    await page.screenshot({ path: testInfo.outputPath('rmb-uppercase-error-320.png'), fullPage: true });
 
     await amount.fill('1234.56');
     await expect(page.getByLabel('中文大写：')).toHaveValue('壹仟贰佰叁拾肆元伍角陆分');
