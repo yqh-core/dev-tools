@@ -59,6 +59,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_branch == 'main' && 'main' || github.sha }}
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: '22'
@@ -72,6 +75,7 @@ jobs:
         run: |
           node --input-type=module <<'NODE'
           import { appendFileSync } from 'node:fs';
+          import { isTargetCurrentMain } from './scripts/detect-seo-production-crawl.mjs';
           const token = process.env.GITHUB_TOKEN;
           const targetSha = process.env.TARGET_SHA;
           const headers = {
@@ -95,7 +99,7 @@ jobs:
             const currentMainSha = payload.sha ?? '';
             if (!currentMainSha) throw new Error('GitHub did not return the current Main SHA.');
             console.log('Current Main SHA ' + stage + ': ' + currentMainSha);
-            if (currentMainSha !== targetSha) {
+            if (!isTargetCurrentMain(targetSha, currentMainSha)) {
               writeTargetStatus('false');
               console.log('::notice::Skipping superseded crawl target ' + targetSha +
                 '; current Main is ' + currentMainSha + '.');
