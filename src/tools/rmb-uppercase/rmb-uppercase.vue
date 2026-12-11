@@ -1,11 +1,27 @@
 <script setup lang="ts">
-import { formatRmbUppercase } from './rmb-uppercase.model';
+import { formatRmbUppercase, type RmbUppercaseLexicon } from './rmb-uppercase.model';
+
+const DIGITS = ['零', '壹', '贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖'];
+const UNITS = ['', '拾', '佰', '仟'];
+const GROUPS = ['', '万', '亿', '万亿'];
+const LEXICON: RmbUppercaseLexicon = {
+  digits: DIGITS,
+  units: UNITS,
+  groups: GROUPS,
+  yuan: '元',
+  round: '圆',
+  negative: '负',
+  prefix: '人民币',
+  invalidInput: '请输入合法的数字金额，如 1234.56、107000、0.07',
+  integerRange: '整数部分最多支持 16 位数字（万亿级）',
+  decimalPrecision: '小数部分最多支持两位（角、分）',
+};
 
 const input = useStorage('rmb-uppercase:input', '');
 const withPrefix = ref(false);
 const useYuan = ref(true);
 
-const result = computed(() => formatRmbUppercase(input.value, {
+const result = computed(() => formatRmbUppercase(input.value, LEXICON, {
   withPrefix: withPrefix.value,
   useYuan: useYuan.value,
 }));
