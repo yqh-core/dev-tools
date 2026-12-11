@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { classifyProductionCrawl, isDeployableSiteFile } from './detect-seo-production-crawl.mjs';
 
@@ -142,6 +143,16 @@ describe('SEO production crawl change classification', () => {
     expect(decision.siteScope).toBe('none');
     expect(decision.siteMatrix.include).toEqual([]);
     expect(decision.reason).toMatch(/superseded event/);
+  });
+
+  it('loads the current Main detector for workflow_run events so stale commits can self-skip', () => {
+    const workflow = readFileSync(
+      new URL('../.github/workflows/seo-production-crawl.yml', import.meta.url),
+      'utf8',
+    );
+
+    expect(workflow).toContain("ref: ${{ github.event.workflow_run.head_branch == 'main' && 'main' || github.sha }}");
+    expect(workflow).not.toContain("ref: ${{ github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_sha || github.sha }}");
   });
 
   it('skips failed Verify runs and successful runs from non-main branches', () => {
