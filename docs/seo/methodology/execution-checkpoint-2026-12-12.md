@@ -1,7 +1,8 @@
 # DigDevBox SEO execution checkpoint — 2026-12-12
 
 **Repository:** yqh-core/dev-tools  
-**Current integrated Main baseline:** 8f35f01861355c65fac28dd29799627dba6d07b5  
+**Main baseline before this integration batch:** 8f35f01861355c65fac28dd29799627dba6d07b5  
+**Current integrated Main:** b06ca5af44a727d961cfb5579549915eaae51211  
 **Scope:** main-site product quality, crawl/discovery safeguards and commercialization decisions only.
 
 ## Owner constraints retained
@@ -16,8 +17,8 @@
 
 | PR | Current head / state | Current decision |
 |---|---|---|
-| [#510](https://github.com/yqh-core/dev-tools/pull/510) | 11fef8f0b10eee8833bb4cc117c56d5c935b9830; exact-head CI and Verify succeeded; Pages Preview checks succeeded. | Validated candidate that removes fabricated related-tool links from four standalone tools. Runtime output change remains open/unmerged and release-held. |
-| [#512](https://github.com/yqh-core/dev-tools/pull/512) | 7623f5fafbda332c37c77121d33bab3c6a3d7c38; exact-head CI, Verify (439 Chromium tests) and Preview checks succeeded. | Validated candidate that prevents obsolete Verify events from triggering Main production crawls. Open/unmerged pending integration/release decision. |
+| [#510](https://github.com/yqh-core/dev-tools/pull/510) | Merged as be619a5bc04915e5ed2778bab3eea04588001608 on 2026-12-12; pre-merge exact-head CI, Verify and Pages Preview checks succeeded. | Integrated: four standalone tools no longer receive fabricated related-tool links. The combined Main deployment is being checked by the post-deploy smoke workflow. |
+| [#512](https://github.com/yqh-core/dev-tools/pull/512) | Merged as b06ca5af44a727d961cfb5579549915eaae51211 on 2026-12-12; pre-merge exact-head CI, Verify (439 Chromium tests) and Pages Preview checks succeeded. | Integrated: obsolete Verify events are skipped, with current-Main confirmation after the deployment wait. Post-merge Main CI, Verify and deployment smoke are in progress. |
 | [#514](https://github.com/yqh-core/dev-tools/pull/514) | 1ec87bbe75ef1a937e75b2ca20de322eaf3233da; latest tip uses [skip ci], with no checks on that exact head. | Existing Unix Timestamp and PDF Signature Checker acceptance changes; NOT REVALIDATED on latest tip. Parent-head results are not substituted. |
 | [#515](https://github.com/yqh-core/dev-tools/pull/515) | 36c6aafe095eed4c035803973bb3779a543ab64a; latest tip uses [skip ci], with no checks on that exact head. | Seven existing-route acceptance and homepage static-discovery guard; NOT REVALIDATED on latest tip. Parent-head results are not substituted. |
 | [#517](https://github.com/yqh-core/dev-tools/pull/517) | 5e18f7a4d0f295a04bbc1ac81a47cb1ff499fc35 before this checkpoint's documentation update. | Draft documentation/README checkpoint. The canonical README generator change is deliberately not executed or validated; keep Draft until a separate validation is completed. |
@@ -66,3 +67,14 @@ No traffic, Search Console, Analytics, ranking or search-performance data was re
 A static inspection of the generated-tools block in the branch README found 121 tool links. All 121 use the canonical https://www.digdevbox.com host and a trailing-slash route; no host/path normalization mismatch was found in the current README output.
 
 This is a static-output check only. The README generator itself was not executed: an isolated repository clone could not be obtained because the execution environment could not resolve github.com. Therefore the build-time scripts/sync-readme.mjs --check remains the required pending validation for PR #517. Do not mark the generator change validated from this static check.
+
+
+## Main integration update — 2026-12-12
+
+- PR #510 merged to Main as be619a5bc04915e5ed2778bab3eea04588001608.
+- PR #512 merged to Main as b06ca5af44a727d961cfb5579549915eaae51211. Main now contains both changes.
+- Current Main CI run #48831259099 and independent Verify run #48831259173 are in progress. Post-deploy SEO smoke #48831261713 is waiting for the exact Cloudflare deployment identity and will check crawler-facing pages. No Production success is claimed until those runs complete.
+- The SEO production crawl workflow run #48831261999 correctly classified the earlier be619a Verify event as superseded after Main advanced to b06ca5, then skipped that stale event. The current Main Verify result is the only event allowed to classify the new crawl; this avoids crawling an outdated intermediate Main commit.
+- The current integration has not queried traffic, GSC, GA4, Bing, rankings or analytics. The SEO production crawl is a technical URL/content/metadata check only.
+
+PR #518 has a corrected exact head 485b72e54e438b53764a00d5fa3ba899debad04e. Its import-order lint failure is fixed and the new exact-head CI/Verify runs remain in progress. The branch was authored against the pre-integration Main baseline above; do not merge until checks finish and GitHub confirms the current merge state.
