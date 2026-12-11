@@ -27,8 +27,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # The detector only schedules crawl work for a successful Verify whose SHA is still current Main.
-  # A stale workflow_run event is skipped; the current Main Verify event owns the next crawl.
+  # Always run the detector from current Main for workflow_run events.
+  # Checking out a stale Verify SHA would load the old detector and defeat the superseded-event guard.
   detect-site-changes:
     runs-on: ubuntu-latest
     outputs:
@@ -39,7 +39,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          ref: ${{ github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.event.workflow_run.head_branch == 'main' && 'main' || github.sha }}
 
       - uses: actions/setup-node@v7.1.0
         with:
