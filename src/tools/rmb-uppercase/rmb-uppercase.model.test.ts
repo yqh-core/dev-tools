@@ -17,7 +17,7 @@ const lexicon = {
   fenUnit: '分',
 };
 
-function format(value: string, options: { withPrefix?: boolean, useYuan?: boolean } = {}) {
+function format(value: string, options: { withPrefix?: boolean; useYuan?: boolean } = {}) {
   return formatRmbUppercase(value, lexicon, options);
 }
 
