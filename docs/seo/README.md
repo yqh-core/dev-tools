@@ -9,6 +9,14 @@
 - Updated the 121 existing generated README links to `https://www.digdevbox.com/<route>/`; no tool entry, count, search keyword, URL registry, page copy, site runtime or sitemap was changed.
 - This is a repository README/link-generation consistency correction, not an SEO crawl/indexing or ranking result. It was committed with `[skip ci]`; no build/check/test was run, so the new generator change is **NOT VALIDATED** by execution yet.
 
+### JSON Workspace commercial position — 2026-12-12
+
+- Added [JSON Workspace competitive position and commercialization boundary](market-research/json-workspace-commercial-position-2026-12-12.md).
+- Current Main source was mapped for the actual nine pipeline operations, parser/transform targets, type output languages, JSONPath subset, sample-based schema inference, localStorage persistence, state-file export/import and URL-fragment sharing boundary.
+- Official public competitor docs were compared: JSON Hero (free local editor + paid persistence/share pattern; Pro page currently says not on sale), JSONPath Playground (RFC 9535-oriented editor), JSONata Studio (expression debugging and paid remote/team continuity) and FormatJSON (format/diff/schema/export features).
+- Decision: keep the existing workspace free and local-first; defend the linked multi-step pipeline; do not claim full JSONPath/schema validation or introduce paid/cloud features not implemented. Reconsider optional continuity only after a concrete repeat-workflow problem is evidenced.
+- Existing route and S1′ copy remain unchanged. This is a dated source/competitor review, not a traffic or willingness-to-pay result. Documentation only; no tests/build executed.
+
 ### Integrated on Main
 
 - PR #504: nine existing-route product/UX corrections; post-merge Main CI #48598314835 and Verify #48598314698 succeeded.
