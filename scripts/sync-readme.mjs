@@ -22,7 +22,8 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '..');
 const README = path.join(REPO, 'README.md');
 const CHECK = process.argv.includes('--check');
-const SITE = 'https://digdevbox.com';
+let canonicalUrl;
+
 
 const vite = await createServer({
   root: REPO,
@@ -33,6 +34,7 @@ const vite = await createServer({
 let toolsByCategory;
 try {
   ({ toolsByCategory } = await vite.ssrLoadModule('/src/tools/index.ts'));
+  ({ canonicalUrl } = await vite.ssrLoadModule('/src/seo/site.ts'));
 } finally {
   await vite.close();
 }
@@ -46,7 +48,7 @@ for (const cat of categories) {
   lines.push(`### ${cat.name}`, '');
   for (const tool of cat.components) {
     const desc = String(tool.description ?? '').replace(/\s+/g, ' ').trim();
-    lines.push(`- [${tool.name}](${SITE}${tool.path}) - ${desc}`);
+    lines.push(`- [${tool.name}](${canonicalUrl(tool.path)}) - ${desc}`);
   }
   lines.push('');
 }
