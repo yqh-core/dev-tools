@@ -14,6 +14,9 @@ export interface RmbUppercaseLexicon {
   invalidInput: string
   integerRange: string
   decimalPrecision: string
+  wholeUnit: string
+  jiaoUnit: string
+  fenUnit: string
 }
 
 export interface RmbUppercaseResult {
@@ -103,16 +106,16 @@ export function formatRmbUppercase(
 
   let tail = '';
   if (jiao === 0 && fen === 0) {
-    tail = `${currencyUnit}整`;
+    tail = `${currencyUnit}${lexicon.wholeUnit}`;
   }
   else if (jiao > 0 && fen === 0) {
-    tail = `${currencyUnit}${lexicon.digits[jiao]}角`;
+    tail = `${currencyUnit}${lexicon.digits[jiao]}${lexicon.jiaoUnit}`;
   }
   else if (jiao === 0 && fen > 0) {
-    tail = `${currencyUnit}${zero}${lexicon.digits[fen]}分`;
+    tail = `${currencyUnit}${zero}${lexicon.digits[fen]}${lexicon.fenUnit}`;
   }
   else {
-    tail = `${currencyUnit}${lexicon.digits[jiao]}角${lexicon.digits[fen]}分`;
+    tail = `${currencyUnit}${lexicon.digits[jiao]}${lexicon.jiaoUnit}${lexicon.digits[fen]}${lexicon.fenUnit}`;
   }
 
   const head = `${intToCn(integerPart, lexicon)}${tail}`;
