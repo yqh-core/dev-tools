@@ -162,3 +162,16 @@ Two clean one-commit branches were prepared from current Main `b06ca5af44a727d96
 | RMB Uppercase range/precision correctness | `fix/rmb-uppercase-range-precision-main-20261212` / `7c4f848f6d2bb165cb6bcf5d8f2129647269a6e8` | Seven files: existing model/UI, 16-digit integer / 2-decimal precision validation, unit/browser tests and Verify registration. No new route or protected SEO copy. Compare: 1 commit ahead, 0 behind current Main. | Prior branch `f75f5506` had passing exact-head CI/Verify and Pages previews, but its checks are NOT reused for this current-Main head. Open PR and rerun exact-head checks in the next validation cohort. |
 
 Current Main Verify `#48831259173` remains in its single broad Chromium E2E step. Do not open either PR until that run reaches a terminal state; this prevents competing full browser-validation cohorts. The old PR #518/#513 branches remain untouched until the current-Main replacement PRs pass and are integrated.
+
+
+## Bounded deployment-wait correction prepared — 2026-12-12
+
+A focused Main-based branch is prepared for the evidenced superseded-trigger timeout:
+
+- Branch: `fix/post-deploy-seo-smoke-bounded-wait-main-20261212`
+- Commit: `640754ed6bab475c20cf46bd1bb4f4131769fc7f`
+- Compare against current Main b06ca5af: 1 commit ahead / 0 behind; exactly two files.
+- `.github/workflows/post-deploy-seo-smoke.yml`: superseded-trigger live-marker poll increases from 6 to 90 attempts at the unchanged 10-second interval, matching the existing standard release-wait ceiling.
+- `scripts/post-deploy-workflow.test.mjs`: assertion/name updated to require the 90-probe bound and retained 10-second interval.
+- All fail-closed SHA, current Main, ancestry, live marker and no-cache checks remain unchanged. No check_run.completed shortcut is added.
+- No PR or tests have been opened for this commit yet. Wait for current Main Verify #48831259173 to finish before opening any new full browser-validation PR.
