@@ -116,8 +116,8 @@ jobs:
 
 
   confirm-current-main:
-    needs: [detect-site-changes, wait-for-deploy, confirm-current-main]
-    if: ${{ needs.detect-site-changes.outputs.should_run == 'true' && needs.confirm-current-main.outputs.target_is_current == 'true' && ((github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') || (github.event_name != 'workflow_run' && github.ref == 'refs/heads/main')) }}
+    needs: [detect-site-changes, wait-for-deploy]
+    if: ${{ needs.detect-site-changes.outputs.should_run == 'true' && ((github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') || (github.event_name != 'workflow_run' && github.ref == 'refs/heads/main')) }}
     runs-on: ubuntu-latest
     outputs:
       target_is_current: ${{ steps.verify.outputs.target_is_current }}
@@ -152,8 +152,8 @@ jobs:
           fi
 
   crawl:
-    needs: [detect-site-changes, wait-for-deploy]
-    if: ${{ needs.detect-site-changes.outputs.should_run == 'true' && ((github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') || (github.event_name != 'workflow_run' && github.ref == 'refs/heads/main')) }}
+    needs: [detect-site-changes, wait-for-deploy, confirm-current-main]
+    if: ${{ needs.detect-site-changes.outputs.should_run == 'true' && needs.confirm-current-main.outputs.target_is_current == 'true' && ((github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') || (github.event_name != 'workflow_run' && github.ref == 'refs/heads/main')) }}
     name: "Crawl ${{ matrix.label }}"
     runs-on: ubuntu-latest
     timeout-minutes: 25
