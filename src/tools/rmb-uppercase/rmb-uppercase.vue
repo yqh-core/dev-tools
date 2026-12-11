@@ -44,7 +44,7 @@ const result = computed(() => formatRmbUppercase(input.value, LEXICON, {
       clearable
     />
 
-    <div flex items-center gap-4 pl-90px>
+    <div class="rmb-uppercase-options">
       <n-checkbox v-model:checked="withPrefix">
         加「人民币」前缀
       </n-checkbox>
@@ -60,3 +60,21 @@ const result = computed(() => formatRmbUppercase(input.value, LEXICON, {
     <InputCopyable v-else-if="result.text" :value="result.text" label="中文大写：" label-position="left" label-width="90px" label-align="right" />
   </div>
 </template>
+
+<style scoped>
+.rmb-uppercase-options {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-left: 90px;
+}
+
+@media (max-width: 480px) {
+  .rmb-uppercase-options {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-left: 0;
+  }
+}
+</style>
