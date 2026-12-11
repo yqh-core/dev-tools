@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { makeNode } from './pipeline';
-import { LINK_LIMIT, MAX_PIPELINE_NODES, LinkTooLargeError, WorkspaceLinkError, decodeLink, encodeBase64Url, encodeLink, validateState } from './workspace-link';
+import { LINK_LIMIT, LinkTooLargeError, MAX_PIPELINE_NODES, WorkspaceLinkError, decodeLink, encodeBase64Url, encodeLink, validateState } from './workspace-link';
 
 describe('workspace deep-link', () => {
   it('round-trips unicode state through a URL hash', () => {
