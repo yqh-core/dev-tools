@@ -1,3 +1,38 @@
+## Current execution checkpoint — 2026-12-11 (PR #512 verified; PR #515 seven-route + homepage gate)
+
+Current Main: `8f35f01861355c65fac28dd29799627dba6d07b5`.
+
+### Completed verification — crawler Main-SHA race protection
+
+- PR #512 exact head `7623f5fafbda332c37c77121d33bab3c6a3d7c38`: CI #48759846551 and independent Verify #48759846508 SUCCESS; both Pages Preview checks SUCCESS.
+- Regression tests cover a Verify event already superseded, Main advancing during deployment wait, Main advancing immediately after exact Pages success, exact success, failed deployment/timeout, crawler-only events and scheduled/manual behavior.
+- The helper is wired into the existing workflow and CI test lane. The crawl and crawl-quality-gate both require `target_is_current == true`.
+- PR #512 remains open/unmerged. No live Production crawl, deployment or merge was performed.
+
+### Active — PR #515: seven existing routes and homepage discovery
+
+[PR #515](https://github.com/yqh-core/dev-tools/pull/515) adds no routes. It updates acceptance and selected implementation behavior for Color Converter, JSON to CSV, JSON to YAML, List Converter, Text to Binary, Text to Unicode and Token Generator.
+
+- All seven existing E2E specs are registered once in the current Main Verify Chromium command and workflow ownership inventory.
+- One grouped `seven-existing-routes-responsive` artifact covers 320px screenshots for the seven routes. Upload-artifact v7 action inventory is 38; no new workflow/job/runner/Playwright project/action.
+- List Converter exposes its already-documented reverse option and keeps reverse and sorting mutually exclusive.
+- Text to Binary enforces the documented 7-bit ASCII value range in 8-bit groups, while preserving the existing separator/noise normalization behavior.
+- Text to Unicode keeps legacy UTF-16 HTML numeric references distinct from scalar-code-point conversion.
+- Token Generator tests validate allowed output without assuming random refreshes must differ.
+- The homepage SSR already exposes five task cards, category links and /tools navigation. A new build-time checker protects these existing links in the actual prerendered HTML and rejects false positives from comments/raw text/templates/attribute lookalikes.
+
+The current PR exact-head CI and independent Verify remain the release-quality gates. Check the latest head and run conclusions before treating the batch as verified; never substitute checks from an earlier head.
+
+### Protected-copy integrity blockers
+
+The current source review records three unresolved S1′ discrepancies without editing protected copy: Text to Binary Chinese copy risks implying extended ASCII; Text to Unicode Chinese copy claims U+ / `\\u` support absent from implementation; Token Generator guide FAQ claims CSPRNG while the implementation uses `Math.random`. Keep the page's non-cryptographic warning and do not position the tool for secrets until an authoritative editorial clearance exists.
+
+### Execution boundaries
+
+No traffic, GSC, GA4, Bing, ranking, search-performance or analytics data. No new URL/Guide or keyword-map promotion. No copy/title/H1/description/FAQ/example changes, canonical/robots/Sitemap/locale expansion, paid spend, Production release/deployment, DNS/Cloudflare, AdSense or consent change. CI and Preview are not Production or indexing evidence.
+
+---
+
 ## Current Main execution checkpoint — 2026-12-10 (PR #502 integrated; exact checks and screenshot evidence complete)
 
 Current Main: `fecb3f491c1dd5e50481b731df0bd1822322c769`.

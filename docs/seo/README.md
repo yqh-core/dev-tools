@@ -1,3 +1,32 @@
+## Latest execution checkpoint — 2026-12-11 (crawler SHA race guard verified; seven-route quality batch in review)
+
+Current Main: `8f35f01861355c65fac28dd29799627dba6d07b5`.
+
+### Verified crawler control-plane correction — PR #512
+
+- Exact PR head `7623f5fafbda332c37c77121d33bab3c6a3d7c38` passed CI [#48759846551](https://github.com/yqh-core/dev-tools/actions/runs/48759846551), independent Main Verify [#48759846508](https://github.com/yqh-core/dev-tools/actions/runs/48759846508), and both Cloudflare Pages Preview checks.
+- The deployment wait helper re-checks current Main before waiting, before each Pages poll and immediately after exact Main deployment success. Both the production crawl and quality-gate jobs require a positive current-SHA output. It only accepts the `Cloudflare Pages: coderkit` Main deployment; API Studio is not a substitute.
+- Schedule/manual behavior is preserved. API failures, unsuccessful deployments and timeouts fail closed. The change adds Node regression coverage in the existing CI lane, not a new workflow/job/runner.
+- PR #512 remains open/unmerged. These checks do not represent a Production crawl or release.
+
+### Current quality batch — PR #515
+
+- [PR #515](https://github.com/yqh-core/dev-tools/pull/515) covers seven existing routes only: Color Converter, JSON to CSV, JSON to YAML, List Converter, Text to Binary, Text to Unicode and Token Generator.
+- Source-backed work includes bidirectional color updates and invalid-state recovery; JSON5 / CSV and YAML error/round-trip/download cases; actual list sorting and its already-promised reverse option; strict basic-ASCII 8-bit boundaries; preserved legacy UTF-16 HTML-reference and separate scalar-code-point behavior; and non-flaky token-generator output assertions.
+- The homepage already server-renders five task cards, category links and the `/tools/` entry. A new build assertion protects that existing initial-HTML surface against regressions; it adds no navigation content.
+- All seven specs use the existing Main Chromium Verify lane and ownership guard. One combined `seven-existing-routes-responsive` artifact is uploaded. The existing upload-artifact v7 inventory is 38; no new workflow, job, runner, Playwright project or action dependency.
+- Exact-head CI/Verify must pass after the latest branch commit. Parent-head or superseded-head results are not substituted. Inspect the seven real 320px screenshots and retain the aggregate build gate.
+
+### Protected content issues recorded, not rewritten
+
+The seven-route source review found factual copy inconsistencies in protected S1′ areas: the Text to Binary Chinese FAQ can imply extended ASCII 0–255 despite the basic-ASCII implementation; the Text to Unicode Chinese FAQ claims U+ / `\\u` conversion that the implementation does not provide; and the Token Generator EN/ZH guide FAQ claims CSPRNG behavior while its service uses `Math.random`. These are documented editorial blockers. Protected titles, H1s, descriptions, body, FAQs, examples and locale copy remain untouched.
+
+### Operating boundaries
+
+Main-site repository only. Existing URL set, keyword-map promotions, canonical, robots, Sitemap, English-first single-URL indexation, privacy/consent and S1′ editorial freeze remain unchanged. No traffic, GSC, GA4, Bing, rankings, search-performance or analytics data was accessed. No new URLs/Guides, paid spend, merge, Production deployment/crawl, DNS/Cloudflare setting, AdSense or consent action is implied.
+
+---
+
 ## Latest execution checkpoint — 2026-12-10 (P2 nine-route verification and legacy-transform safety complete; release-held)
 
 Current Main: `74cdc2f418e616db3783e18cdb57e247d3108cb3` (PR #507 documentation-only checkpoint; this checkpoint does not publish runtime changes).
