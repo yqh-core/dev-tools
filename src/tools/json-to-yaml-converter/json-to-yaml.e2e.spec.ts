@@ -44,7 +44,7 @@ test.describe('SEO existing-route acceptance - JSON to YAML', () => {
     await input(page).fill('{"ok":true}');
     await expect(output(page)).toContainText('ok: true');
     await input(page).fill('');
-    await expect(output(page)).toBeEmpty();
+    await expect(output(page)).toHaveText('');
   });
 
   test('keeps nested YAML output inside a 320px viewport', async ({ page }, testInfo) => {
