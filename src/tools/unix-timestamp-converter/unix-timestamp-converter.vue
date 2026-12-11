@@ -131,7 +131,7 @@ function formatDateUsingFormatter(formatter: (date: Date) => string, date?: Date
 
 <template>
   <div>
-    <div flex gap-2>
+    <div class="flex flex-col gap-2 sm:flex-row">
       <c-input-text
         v-model:value="inputDate"
         autofocus
