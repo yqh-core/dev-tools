@@ -194,8 +194,19 @@ A focused Main-based branch is prepared for the evidenced superseded-trigger tim
 - PR: https://github.com/yqh-core/dev-tools/pull/519
 - Current exact head: `68d43af3b7ce8c812efb91c4a52e2524e3cd406d`; base Main: `b06ca5af44a727d961cfb5579549915eaae51211`.
 - Exact-head CI run #48834502531: **SUCCESS** (Lint, worker lint/bundle, unit tests, type checks and build completed).
-- Exact-head Verify run #48834502267: **IN PROGRESS**. Main validation has reached the broad Chromium E2E step; no failed steps observed at this poll. API Studio lane skipped by the main-site-only scope classifier.
+- Exact-head Verify run #48834502267: **SUCCESS**. Main validation completed the broad Chromium E2E cohort and uploaded responsive screenshots/artifacts. API Studio lane skipped by the main-site-only scope classifier.
 - Exact classifier checks on both CI and Verify: SUCCESS.
-- Cloudflare Pages `apistudio` check: IN PROGRESS. The current CoderKit Preview result has not yet been returned; therefore the two-Preview requirement is not complete.
+- Cloudflare Pages `apistudio` check: still **Build in progress**. No `coderkit` check-run has appeared for this exact SHA; therefore main-site Preview evidence remains incomplete.
 - GitHub currently reports mergeable=true / mergeable_state=unstable while the required checks are active. **Do not merge** until the exact new head has CI, Verify, CoderKit + API Studio Preview success and mergeability is clean.
 - The first head `725d9f7f` failed only because the shared workflow inventory still expected 16 checkout action references; the source-confirmed Main count is 17. The assertion was kept and corrected to 17 in current head `68d43af3`. No validation from the failed first head is reused.
+
+
+### PR #519 final exact-head validation update — 2026-12-12
+
+- CI #48834502531: SUCCESS.
+- Independent Verify #48834502267: SUCCESS (Chromium E2E, including JSON Workspace/privacy, P0 tools, network/image/SVG and key workflows).
+- Build aggregate #48834502267 job #150164992791: SUCCESS.
+- Responsive artifacts uploaded, including JSON Workspace artifact #16552047264 and RMB Uppercase artifact #16551237492.
+- API Studio validator skipped by the main-site path classifier, as expected.
+- Cloudflare Pages check-run #150157399968 remains `apistudio / Build in progress`; no `coderkit` check-run exists on current head `68d43af3`. GitHub merge state remains `unstable`. Keep #519 open; no Production deployment or merge is claimed.
+- Issue #64 received the exact validation result and pending-preview boundary.
