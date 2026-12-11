@@ -15,6 +15,13 @@ describe('RMB uppercase formatter', () => {
     expect(result.text).not.toContain('undefined');
   });
 
+  it('keeps zero separators across empty four-digit groups', () => {
+    expect(formatRmbUppercase('1000000000000001').text)
+      .toBe('壹仟万亿零壹元整');
+    expect(formatRmbUppercase('100010001').text)
+      .toBe('壹亿零壹万零壹元整');
+  });
+
   it('rejects the first unsupported integer length and recovers on a valid value', () => {
     const overflow = formatRmbUppercase('10000000000000000');
     expect(overflow.text).toBe('');
