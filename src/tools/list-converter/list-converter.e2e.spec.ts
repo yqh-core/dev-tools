@@ -51,9 +51,9 @@ test.describe('SEO existing-route acceptance - List Converter', () => {
   test('trims items, removes duplicates and applies item wrappers without sorting', async ({ page }) => {
     await input(page).fill(' 1\n 2\n 2\n 4\n 4\n 3\n 5');
     await page.getByTestId('removeDuplicates').check();
-    await page.getByTestId('itemPrefix').fill("'");
-    await page.getByTestId('itemSuffix').fill("'");
-    await expect(output(page)).toContainText("'1', '2', '4', '3', '5'");
+    await page.getByTestId('itemPrefix').fill('\'');
+    await page.getByTestId('itemSuffix').fill('\'');
+    await expect(output(page)).toContainText(`'1', '2', '4', '3', '5'`);
   });
 
   test('wraps the list and preserves configured line breaks', async ({ page }) => {
