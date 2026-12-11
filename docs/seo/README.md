@@ -7,6 +7,15 @@
 - PR #504: nine existing-route product/UX corrections; post-merge Main CI #48598314835 and Verify #48598314698 succeeded.
 - PR #508: source-offset-aware safe legacy HTML metadata normalization plus SEO Growth Engineering Skill v1.0.3; post-merge Main CI #48598331303 and Verify #48598329333 succeeded.
 
+### Coordinated CSP/CORS and legacy-source hardening — Issue #195
+
+- New source inventory: [CSP/CORS source inventory — 2026-12-11](methodology/csp-cors-source-inventory-2026-12-11.md), grounded in Main `8f35f01861355c65fac28dd29799627dba6d07b5`.
+- Legacy HTTP polyfill source removal across the five named legacy pages is complete; the existing archive `noindex, follow` boundary remains.
+- Cloudflare Pages official docs explain wildcard ACAO on static assets as the platform default. The older crawl artifact covers static resources, not dynamic `/api/apiproxy`; no blanket ACAO removal is recommended.
+- Dynamic Pages Function/effective Production headers remain UNKNOWN; the read-only request in this execution could not resolve the host from the execution environment (not a site-outage finding).
+- CSP in `public/_headers` remains unchanged; the previous Report-Only evidence is Preview-only history, not Production enforcement authorization. Do not alter headers until the actual consumer matrix and a complete compatibility gate exist.
+- Current disposition: close resolved source cleanup/static ACAO interpretation; keep Issue #195 open only for the unknown effective header boundary and a future CSP compatibility/release decision. No test, build, crawl, deployment or config change was made.
+
 ### Open candidates — live exact heads and evidence
 
 | PR | Exact current head | Current source / validation state | Release state |
