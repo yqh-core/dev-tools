@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { type RmbUppercaseLexicon, formatRmbUppercase } from './rmb-uppercase.model';
+import { formatRmbUppercase } from './rmb-uppercase.model';
 
 const DIGITS = ['零', '壹', '贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖'];
 const UNITS = ['', '拾', '佰', '仟'];
 const GROUPS = ['', '万', '亿', '万亿'];
-const LEXICON: RmbUppercaseLexicon = {
+const LEXICON = {
   digits: DIGITS,
   units: UNITS,
   groups: GROUPS,
