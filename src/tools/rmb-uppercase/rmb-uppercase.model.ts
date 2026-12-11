@@ -50,13 +50,13 @@ function intToCn(raw: string): string {
 }
 
 export interface RmbUppercaseOptions {
-  withPrefix?: boolean,
-  useYuan?: boolean,
+  withPrefix?: boolean
+  useYuan?: boolean
 }
 
 export interface RmbUppercaseResult {
-  text: string,
-  error: string,
+  text: string
+  error: string
 }
 
 /** Format RMB amounts without overflowing the supported large-unit table or truncating sub-fen precision. */
