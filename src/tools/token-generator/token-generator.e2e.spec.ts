@@ -27,7 +27,7 @@ test.describe('SEO existing-route acceptance - Random Token Generator', () => {
   test('supports the existing symbol-only character set', async ({ page }) => {
     await page.goto('/token-generator/?length=32&uppercase=false&lowercase=false&numbers=false&symbols=true');
     const value = await token(page).inputValue();
-    const allowed = new Set(['.', ',', ';', ':', '!', '?', '/', '-', '"', "'", '#', '{', '(', '[', '|', '\\', '@', ')', ']', '=', '}', '*', '+']);
+    const allowed = new Set(['.', ',', ';', ':', '!', '?', '/', '-', '"', '\'', '#', '{', '(', '[', '|', '\\', '@', ')', ']', '=', '}', '*', '+']);
     expect(value).toHaveLength(32);
     expect([...value].every(character => allowed.has(character))).toBe(true);
   });
