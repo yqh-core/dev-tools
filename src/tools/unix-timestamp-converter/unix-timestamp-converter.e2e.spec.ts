@@ -42,12 +42,19 @@ test.describe('Unix timestamp converter', () => {
 
     await expect(page.getByTestId('unix-timestamp-converter-format-select')).toContainText('Timestamp');
     await expect(page.getByTestId('Timestamp')).toHaveValue('1681333824000');
-    await expect(page.getByTestId('UTC format')).toHaveValue('Wed, 12 Apr 2023 21:10:24 GMT');
+    const secondsOutput = page.getByTestId('Unix timestamp');
+    const millisecondsOutput = page.getByTestId('Timestamp');
+    const utcOutput = page.getByTestId('UTC format');
+    await expect(secondsOutput).toHaveValue('1681333824');
+    await expect(millisecondsOutput).toHaveValue('1681333824000');
+    await expect(utcOutput).toHaveValue('Wed, 12 Apr 2023 21:10:24 GMT');
+    await expect(utcOutput).toBeVisible();
     await expectNoHorizontalOverflow(page);
 
+    // Capture the actual converted values, not only the page's introductory fold.
+    await utcOutput.scrollIntoViewIfNeeded();
     await page.screenshot({
       path: testInfo.outputPath('p0-seo-unix-timestamp-converter-320.png'),
-      fullPage: true,
     });
   });
 });

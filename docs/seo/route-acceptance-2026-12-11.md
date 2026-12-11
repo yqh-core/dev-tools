@@ -14,7 +14,7 @@ The existing-route inventory identified ten tool E2E specs that were present in 
 - Existing canonical route: `/unix-timestamp-converter/`.
 - Existing source detects Unix seconds, Unix milliseconds, ISO 8601, RFC 3339 and UTC inputs.
 - Existing browser acceptance proved the seconds path, but did not explicitly assert the milliseconds path or narrow-screen controls.
-- This batch adds a milliseconds-to-seconds conversion assertion and a 320px responsive check/screenshot.
+- This batch adds a milliseconds-to-seconds conversion assertion and a 320px responsive check/screenshot. The viewport screenshot scrolls the actual converted epoch and UTC outputs into view rather than relying on a full-page capture of the introductory fold.
 - The three input controls change from one inflexible row to a narrow-first stacked layout. Desktop keeps the horizontal row from the `sm` breakpoint upward.
 - No title, H1, description, body copy, URL, keyword map, canonical or indexation rule is changed.
 
