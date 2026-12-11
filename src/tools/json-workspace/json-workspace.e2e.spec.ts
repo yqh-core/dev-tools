@@ -355,6 +355,22 @@ test.describe('JSON Workspace import, state portability and recovery', () => {
     await expect(page.getByTestId('format-output').getByTestId('area-content')).toContainText('"keep": "current"');
   });
 
+  test('rejects state files above 5 MiB without overwriting the current workflow', async ({ page }) => {
+    const input = page.getByTestId('json-input');
+    await input.fill('{"keep":"current"}');
+
+    await page.getByTestId('state-file-input').setInputFiles({
+      name: 'oversized-workspace-state.json',
+      mimeType: 'application/json',
+      buffer: Buffer.alloc(5 * 1024 * 1024 + 1, 0x20),
+    });
+
+    await expect(page.getByTestId('banner')).toContainText('State file too large');
+    await expect(page.getByTestId('banner')).toContainText('5242880 bytes');
+    await expect(input).toHaveValue('{"keep":"current"}');
+    await expect(page.getByTestId('format-output').getByTestId('area-content')).toContainText('"keep": "current"');
+  });
+
   test('exports and re-imports a pinned multi-step state without losing the pinned input', async ({ page }) => {
     await page.getByTestId('json-input').fill('{"user":"Ada","active":true}');
     await page.getByTestId('step-0-next').click();
