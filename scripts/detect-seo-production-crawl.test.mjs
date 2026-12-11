@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { classifyProductionCrawl, isDeployableSiteFile } from './detect-seo-production-crawl.mjs';
+import { classifyProductionCrawl, isDeployableSiteFile, isTargetCurrentMain } from './detect-seo-production-crawl.mjs';
 
 describe('SEO production crawl change classification', () => {
   it('skips project-control documentation without waiting for a deployment', () => {
@@ -153,13 +153,29 @@ describe('SEO production crawl change classification', () => {
 
     expect(workflow).toContain("ref: ${{ github.event.workflow_run.head_branch == 'main' && 'main' || github.sha }}");
     expect(workflow).not.toContain("ref: ${{ github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_sha || github.sha }}");
-    const confirmJob = workflow.split('  confirm-current-main:\n')[1]?.split('\n  crawl:\n')[0] ?? '';
-    const crawlJob = workflow.split('\\n  crawl:\\n')[1] ?? '';
-    expect(confirmJob).toContain('needs: [detect-site-changes, wait-for-deploy]');
-    expect(confirmJob).not.toContain('needs.confirm-current-main');
-    expect(crawlJob).toContain('needs: [detect-site-changes, wait-for-deploy, confirm-current-main]');
-    expect(crawlJob).toContain("needs.confirm-current-main.outputs.target_is_current == 'true'");
-    expect(workflow).toContain('Confirm the target SHA is still current Main after deployment wait');
+    const newline = String.fromCharCode(10);
+    const waitJob = workflow.split('  wait-for-deploy:' + newline)[1]?.split(newline + '  crawl:')[0] ?? '';
+    const crawlJob = workflow.split(newline + '  crawl:')[1] ?? '';
+    expect(waitJob).toContain('target_is_current: ${{ steps.wait.outputs.target_is_current }}');
+    expect(waitJob).toContain('id: wait');
+    expect(waitJob).toContain("requireCurrentMain('before deployment poll ' + attempt)");
+    expect(waitJob).toContain("requireCurrentMain('after deployment wait')");
+    expect(waitJob).toContain("isTargetCurrentMain(targetSha, currentMainSha)");
+    expect(waitJob).toContain("ref: ${{ github.event.workflow_run.head_branch == 'main' && 'main' || github.sha }}");
+    expect(crawlJob).toContain('needs: [detect-site-changes, wait-for-deploy]');
+    expect(crawlJob).toContain("needs.wait-for-deploy.outputs.target_is_current == 'true'");
+    expect(crawlJob).not.toContain('confirm-current-main');
+  });
+
+  it('rejects a crawl target when Main advances during the deployment wait', () => {
+    const targetSha = 'a'.repeat(40);
+    const currentMainBeforeWait = targetSha;
+    const currentMainAfterWait = 'b'.repeat(40);
+
+    expect(isTargetCurrentMain(targetSha, currentMainBeforeWait)).toBe(true);
+    // Simulate Main advancing after the initial check but before deployment completes.
+    expect(isTargetCurrentMain(targetSha, currentMainAfterWait)).toBe(false);
+    expect(isTargetCurrentMain(targetSha, '')).toBe(false);
   });
 
   it('skips failed Verify runs and successful runs from non-main branches', () => {
