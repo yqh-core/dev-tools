@@ -87,6 +87,12 @@ const mainSpecs = [
   'src/tools/mac-address-generator/mac-address-generator.e2e.spec.ts',
   'src/tools/svg-placeholder-generator/svg-placeholder-generator.e2e.spec.ts',
   'src/tools/temperature-converter/temperature-converter.e2e.spec.ts',
+  'src/tools/color-converter/color-converter.e2e.spec.ts',
+  'src/tools/json-to-csv/json-to-csv.e2e.spec.ts',
+  'src/tools/json-to-yaml-converter/json-to-yaml.e2e.spec.ts',
+  'src/tools/list-converter/list-converter.e2e.spec.ts',
+  'src/tools/text-to-binary/text-to-binary.e2e.spec.ts',
+  'src/tools/text-to-unicode/text-to-unicode.e2e.spec.ts',
   'src/tools/px-rem-converter/px-rem-converter.e2e.spec.ts',
   'src/pages/home-task-discovery.e2e.spec.ts',
   'src/pages/homepage-visual-baseline.e2e.spec.ts',
@@ -124,6 +130,7 @@ const mainArtifacts = [
   'xml-formatter-yaml-prettify-responsive',
   'json-toml-yaml-converters-responsive',
   'temperature-px-rem-responsive',
+  'six-existing-converters-responsive',
 ];
 
 function jobSection(name, nextName) {
