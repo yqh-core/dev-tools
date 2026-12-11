@@ -106,7 +106,7 @@ Issue [#400](https://github.com/yqh-core/dev-tools/issues/400) already records a
 
 ## Current validation and release holds
 
-- PR #518 corrected head `485b72e54e438b53764a00d5fa3ba899debad04e`: CI SUCCESS; independent Verify still IN PROGRESS at the latest query. Its branch base is pre-integration Main 8f35f018; merge only after exact-head Verify and current GitHub mergeability/rebase state are confirmed.
+- PR #518 corrected head `485b72e54e438b53764a00d5fa3ba899debad04e`: CI SUCCESS, independent Verify SUCCESS, and Cloudflare Pages coderkit + apistudio Preview checks SUCCESS. GitHub now reports `mergeable=true`, `mergeable_state=clean`. The branch is based on pre-integration Main 8f35f018 and is two commits behind current Main; changed files are limited to the JSON Workspace state-link implementation/tests and its reliability note. Hold merge until the current Main Verify run #48831259173 and production smoke run #48831261713 finish, to avoid advancing Main during the active browser validation.
 - PR #517 remains Draft. The README script still requires a real `pnpm build:main` / `scripts/sync-readme.mjs --check` execution; static inspection of 121 generated README links is not a substitute.
 - Do not treat the two code merges as Production release confirmation. Do not request a Search Console inspection, AdSense review, or payment setup on the basis of these checks.
 
@@ -133,3 +133,10 @@ The first superseded-trigger smoke attempt failed before Cloudflare finished its
 The current superseded-Verify branch uses 6 × 10-second live-marker probes while the standard exact Cloudflare check path uses up to 90 × 10-second attempts. The exact Coderkit deployment was completed 4m27s after the first post-deploy run started, so the 60-second superseded branch could not cover the observed provider build interval. Align that branch with the existing 90-attempt bounded wait, preserving exact SHA, Main ancestry, no-cache live-marker and fail-closed checks. Keep this as one focused workflow/test PR after the currently running Main and JSON Workspace Verify lanes finish; do not change the polling interval or claim provider-build savings from this sample.
 
 The latest Main Verify `#48831259173` and PR #518 independent Verify `#48830565504` were still running when this section was recorded. No additional browser-validation cohort was started.
+
+
+### Latest run-state poll — 2026-12-12
+
+- Cloudflare Pages `coderkit` exact Main check on b06ca5af: SUCCESS at 17:05:27 UTC.
+- Post-deploy smoke Production job `150150579094` on retry attempt 2: **SUCCESS**. It accepted the exact live build SHA b06ca5af and passed crawler-facing route/metadata checks, six social-card responses, Unit Converter, Crontab Generator, legacy noindex and enforcing CSP. The parent workflow still has its separate `production-homepage-visual` job in progress, so the full workflow is not yet reported terminal SUCCESS.
+- PR #518 exact CI + Verify + both Pages Preview checks: SUCCESS; GitHub reports clean mergeability. Do not merge during current Main Verify.
