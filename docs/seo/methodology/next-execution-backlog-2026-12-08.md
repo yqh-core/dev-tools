@@ -869,3 +869,21 @@ Current Main inspection reconfirmed that `.build/guides-index-policy.json` still
 - Keep the artifact outside `dist`; rendered HTML, sitemap.xml, route registry, canonical, robots and page content are unchanged.
 
 This is a build-output evidence correction, not a live indexation fix. Fresh exact-head CI/Verify and generated-output checks are required. No production deploy or Google indexing request is part of this change.
+
+## Main-site commercialization decision — 2026-12-12
+
+Added [the main-site commercialization execution record](../commercialization/main-site-commercialization-execution-2026-12-12.md).
+
+- Keep the existing JSON Workspace free and local-first. Its current linked pipeline is a real product distinction; optional saved-workspace continuity is a candidate only, not a validated paid feature.
+- Do not build a paid wall around the existing local editor or introduce remote JSON storage/account systems without a repeated, concrete continuity problem and a security/privacy/support design.
+- AdSense is blocked on current owner-side Sites and Policy Center evidence tracked by Issue #196. Historical policy screenshots, ads.txt presence and empty reporting rows are not current approval evidence.
+- No DigDevBox price, checkout, provider, entitlement, revenue or willingness-to-pay result is established. No payment setup, ad review, extra ad placement, paid spend, new URL, protected copy change, runtime code or Production change was made.
+- Evidence boundary: product/source and repository policy only. No traffic, GSC, GA4, Bing, rank, search-performance or analytics data was accessed; no tests/build/workflow/live crawl was run for this documentation-only update.
+
+### Commercialization sequence
+1. Preserve and finish the existing product/technical quality work already tracked in the current PR queue.
+2. Wait for concrete repeated workflow evidence before specifying the minimum paid continuity capability.
+3. Define privacy, access, retention, deletion, export, recovery and support responsibilities before any remote data storage.
+4. Decide pricing only after recurring operating cost and a proven value cadence are known.
+5. Start payment-provider and checkout work only after a separate explicit owner decision.
+6. Resolve AdSense Issue #196 only from current owner-side Sites/Policy Center evidence; do not request review from stale screenshots or empty reports.
