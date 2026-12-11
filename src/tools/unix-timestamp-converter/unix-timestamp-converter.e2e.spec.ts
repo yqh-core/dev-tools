@@ -49,9 +49,24 @@ test.describe('Unix timestamp converter', () => {
     await expect(utcOutput).toHaveValue('Wed, 12 Apr 2023 21:10:24 GMT');
     await expect(utcOutput).toBeVisible();
 
-    // The 13-digit millisecond value must fit in the visible field, not only in its DOM value.
-    const millisecondsFieldWidth = await millisecondsOutput.evaluate(element => element.getBoundingClientRect().width);
-    expect(millisecondsFieldWidth).toBeGreaterThanOrEqual(150);
+    // Verify the rendered 13-digit value fits the actual input text area.
+    // This measures the browser's current font and available content width rather than
+    // assuming a fixed input width that varies with the responsive label.
+    const millisecondsTextFits = await millisecondsOutput.evaluate((element) => {
+      const input = element as HTMLInputElement;
+      const canvas = document.createElement('canvas');
+      const context = canvas.getContext('2d');
+      if (!context) return false;
+
+      const style = getComputedStyle(input);
+      context.font = style.font;
+      const renderedTextWidth = context.measureText(input.value).width;
+      const availableTextWidth = input.clientWidth
+        - Number.parseFloat(style.paddingLeft)
+        - Number.parseFloat(style.paddingRight);
+      return renderedTextWidth <= availableTextWidth;
+    });
+    expect(millisecondsTextFits).toBe(true);
     await expectNoHorizontalOverflow(page);
 
     // Capture the actual converted values, not only the page's introductory fold.
