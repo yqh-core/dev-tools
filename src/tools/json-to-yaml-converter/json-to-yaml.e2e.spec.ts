@@ -25,7 +25,7 @@ test.describe('SEO existing-route acceptance - JSON to YAML', () => {
   });
 
   test('accepts the JSON5 syntax supported by the converter', async ({ page }) => {
-    await input(page).fill("{title:'Release',flags:{stable:true,channels:['beta','stable']},}");
+    await input(page).fill(`{title:'Release',flags:{stable:true,channels:['beta','stable']},}`);
     await expect(output(page)).toContainText('title: Release');
     await expect(output(page)).toContainText('stable: true');
     await expect(output(page)).toContainText('- beta');
