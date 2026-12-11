@@ -199,6 +199,10 @@ function downloadStep(i: number): void {
   });
 }
 function exportState(): void {
+  if (nodes.value.length > MAX_PIPELINE_NODES) {
+    banner.value = { type: 'error', text: `Workspace has too many steps (${nodes.value.length}). Limit is ${MAX_PIPELINE_NODES}.` };
+    return;
+  }
   const state = {
     v: 1,
     nodes: nodes.value.map(n => ({ op: n.op, ...(n.inputOverride !== undefined ? { input: n.inputOverride } : {}), params: n.params })),
