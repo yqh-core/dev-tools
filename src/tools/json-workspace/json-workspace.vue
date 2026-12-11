@@ -3,7 +3,7 @@ import JSON5 from 'json5';
 import { useStorage } from '@vueuse/core';
 import { HANDOFF_KEY } from '../api-debugger/engine';
 import { type NodeParams, type NodeResult, OP_IDS, OP_LABELS, type OpId, PARSE_SOURCES, type PipelineNode, TRANSFORM_TARGETS, TYPE_LANGS, defaultPipeline, makeNode, outputExtension, outputLanguage, runOp } from './pipeline';
-import { LINK_LIMIT, decodeLink, encodeLink, validateState } from './workspace-link';
+import { LINK_LIMIT, MAX_PIPELINE_NODES, STATE_FILE_LIMIT, decodeLink, encodeLink, validateState } from './workspace-link';
 import { detectInput } from './smart-detect';
 import JsonTree from './JsonTree.vue';
 import { buildDownloadFilename, downloadTextFile, mimeForLanguage } from '@/composable/downloadText';
@@ -98,6 +98,10 @@ function queryCount(i: number): number {
 
 // ── 管线操作 ────────────────────────────────────────────────────
 function addStep(after: number, op: OpId): void {
+  if (nodes.value.length >= MAX_PIPELINE_NODES) {
+    banner.value = { type: 'error', text: `A workspace can contain at most ${MAX_PIPELINE_NODES} steps.` };
+    return;
+  }
   nodes.value.splice(after + 1, 0, makeNode(op));
 }
 function removeStep(i: number): void {
@@ -195,17 +199,31 @@ function downloadStep(i: number): void {
   });
 }
 function exportState(): void {
+  if (nodes.value.length > MAX_PIPELINE_NODES) {
+    banner.value = { type: 'error', text: `Workspace has too many steps (${nodes.value.length}). Limit is ${MAX_PIPELINE_NODES}.` };
+    return;
+  }
   const state = {
     v: 1,
     nodes: nodes.value.map(n => ({ op: n.op, ...(n.inputOverride !== undefined ? { input: n.inputOverride } : {}), params: n.params })),
   };
-  downloadTextFile({ content: JSON.stringify(state, null, 2), filename: 'workspace-state.json', mimeType: 'application/json' });
+  const serialized = JSON.stringify(state, null, 2);
+  const size = new TextEncoder().encode(serialized).byteLength;
+  if (size > STATE_FILE_LIMIT) {
+    banner.value = { type: 'error', text: `Workspace state is too large (${size} bytes). Limit is ${STATE_FILE_LIMIT} bytes. Remove pinned inputs or export step outputs separately.` };
+    return;
+  }
+  downloadTextFile({ content: serialized, filename: 'workspace-state.json', mimeType: 'application/json' });
 }
 async function onStateFilePick(e: Event): Promise<void> {
   const input = e.target as HTMLInputElement;
   const f = input.files?.[0];
   input.value = '';
   if (!f) {
+    return;
+  }
+  if (f.size > STATE_FILE_LIMIT) {
+    banner.value = { type: 'error', text: `State file too large (${f.size} bytes). Limit is ${STATE_FILE_LIMIT} bytes.` };
     return;
   }
   try {

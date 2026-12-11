@@ -11,6 +11,10 @@
 import { type NodeParams, OP_IDS, type OpId, PARSE_SOURCES, type PipelineNode, TRANSFORM_TARGETS, TYPE_LANGS } from './pipeline-defs';
 
 export const LINK_LIMIT = 8192;
+/** Maximum imported/exported workspace-state size (UTF-8 bytes). */
+export const STATE_FILE_LIMIT = 5 * 1024 * 1024;
+/** Keep imported pipelines bounded for predictable browser execution. */
+export const MAX_PIPELINE_NODES = 64;
 
 export class WorkspaceLinkError extends Error {}
 export class LinkTooLargeError extends WorkspaceLinkError {
@@ -84,6 +88,9 @@ export function validateState(obj: unknown): LinkState {
   if (!Array.isArray(o.nodes) || o.nodes.length === 0) {
     throw new WorkspaceLinkError('Invalid workspace state: nodes must be a non-empty array.');
   }
+  if (o.nodes.length > MAX_PIPELINE_NODES) {
+    throw new WorkspaceLinkError(`Workspace state has too many steps (${o.nodes.length}). Limit is ${MAX_PIPELINE_NODES}.`);
+  }
   const nodes: LinkNode[] = o.nodes.map((n, i) => {
     if (n === null || typeof n !== 'object') {
       throw new WorkspaceLinkError(`Invalid workspace state: node ${i} is not an object.`);
@@ -106,6 +113,9 @@ export function validateState(obj: unknown): LinkState {
 
 /** 编码整条分享 URL。超限抛 LinkTooLargeError（不截断）。 */
 export function encodeLink(nodes: PipelineNode[], base: string): string {
+  if (nodes.length > MAX_PIPELINE_NODES) {
+    throw new WorkspaceLinkError(`Workspace state has too many steps (${nodes.length}). Limit is ${MAX_PIPELINE_NODES}.`);
+  }
   const state: LinkState = {
     v: 1,
     nodes: nodes.map(n => ({
