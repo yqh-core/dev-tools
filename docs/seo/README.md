@@ -1,3 +1,42 @@
+## Authoritative source-only checkpoint — 2026-12-11
+
+**Current Main:** `8f35f01861355c65fac28dd29799627dba6d07b5`. This section supersedes stale branch/head statements in the older dated entries below. No traffic, Google Search Console, GA4, Bing, ranking, search-performance or analytics data was accessed for this checkpoint. No workflow, test, live crawl, Production deployment, merge, Cloudflare setting, DNS or AdSense action was triggered.
+
+### Integrated on Main
+
+- PR #504: nine existing-route product/UX corrections are integrated. Main CI #48598314835 and Verify #48598314698 passed.
+- PR #508: source-offset-aware legacy HTML metadata normalization and the SEO engineering updates are integrated. Main CI #48598331303 and Verify #48598329333 passed.
+- Keep the existing editorial, URL, keyword-map, canonical, robots, sitemap and locale safeguards below.
+
+### Open PRs and exact current tips
+
+| PR | Exact current head | Source / validation state | Release state |
+|---|---|---|---|
+| [#510](https://github.com/yqh-core/dev-tools/pull/510) | `11fef8f0b10eee8833bb4cc117c56d5c935b9830` | Related-link relevance correction on four existing standalone routes. Exact-head CI #48599691187 and Verify #48599690971 are recorded SUCCESS. | Open, mergeable, not merged. Runtime change; Production remains separately gated. |
+| [#512](https://github.com/yqh-core/dev-tools/pull/512) | `7623f5fafbda332c37c77121d33bab3c6a3d7c38` | Source-only review confirms the extracted deployment-wait helper re-reads Main before each wait cycle, after the exact Cloudflare deployment completes, and exposes a boolean required by both crawl and crawl-quality-gate. The current head is newer than the previously verified `6652c61`; the earlier green CI/Verify results do **not** validate this head. Current head: **NOT TESTED**. | Open, mergeable, not merged. Do not trigger another run under the present no-rerun instruction. |
+| [#513](https://github.com/yqh-core/dev-tools/pull/513) | `f75f5506fa4c662032d916e7ee35c125e3473a15` | Existing RMB Uppercase range/precision correction. Exact-head CI #48714140298 and Verify #48714140278 are recorded SUCCESS; 443 Chromium tests passed, 0 failed, and Preview checks passed. | Open, mergeable, not merged. Runtime change; Production remains separately gated. |
+| [#514](https://github.com/yqh-core/dev-tools/pull/514) | `fc8f51a783556a0ee43d15d7d20c8061ea0d8f42` | Existing Unix Timestamp/PDF Signature Checker acceptance. The latest tip adjusts the narrow-screen timestamp E2E assertion; its Cloudflare Pages Preview is successful. CI/Verify evidence previously recorded for `12efaee` does **not** validate this newer head. Current head: **NOT TESTED**. | Open, mergeable, not merged. No new test was dispatched. |
+
+### Operating order and no-rerun boundary
+
+1. Preserve the current PR tips. Do not trigger or repeat workflows, browser tests, builds, or live crawls merely to refresh a status.
+2. PR #514's current tip is not validated; do not describe it as complete or reuse the parent head's checks/screenshots.
+3. PR #512 has a source-level fix for the deployment-wait race. Its current exact head is also not validated; do not reuse the older green checks or trigger a new run. The current Main crawl must remain protected from stale Verify events.
+4. After the outstanding existing review states are resolved under an explicitly authorized verification window, continue the existing-route queue already recorded in Issue #64: Color Converter, JSON-to-CSV/JSON-to-YAML, List Converter, and Text-to-Binary/Unicode. Keep Date-time Converter excluded until timezone expectations are environment-stable.
+5. Keep one shared Chromium cohort at a time. Do not open overlapping browser-validation batches.
+
+### Commercial readiness boundary
+
+- AdSense readiness remains owner-evidence gated under [Issue #196](https://github.com/yqh-core/dev-tools/issues/196). The current publisher Sites and Policy Center status is not available from repository evidence. The old “Low value content” screenshot is historical, not a current decision.
+- No AdSense review was submitted, no ad/account or consent setting was changed, and no paid promotion was started.
+- Technical SEO acceptance, Preview status, indexing, visits, revenue and ad approval are separate evidence classes.
+
+### Unchanged protections
+
+S1′ protected page copy, existing URL inventory, keyword map, canonical decisions, robots/noindex, sitemap, English-first single-URL indexation, analytics consent and no-cost implementation remain unchanged. No thin pages, arbitrary related links, volume claims or new directory entries are authorized by this checkpoint.
+
+---
+
 ## Latest execution checkpoint — 2026-12-10 (P2 nine-route verification and legacy-transform safety complete; release-held)
 
 Current Main: `74cdc2f418e616db3783e18cdb57e247d3108cb3` (PR #507 documentation-only checkpoint; this checkpoint does not publish runtime changes).
