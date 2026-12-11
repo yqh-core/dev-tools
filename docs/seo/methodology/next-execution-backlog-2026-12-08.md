@@ -1,32 +1,38 @@
-## Current Main execution checkpoint — 2026-12-10 (PR #502 integrated; exact checks and screenshot evidence complete)
+## Current execution checkpoint — 2026-12-11 (Main P2 integration verified; crawler race fix under validation)
 
-Current Main: `fecb3f491c1dd5e50481b731df0bd1822322c769`.
+Current Main: `8f35f01861355c65fac28dd29799627dba6d07b5`.
 
-### Completed — PR #502: Bcrypt / JSON Query / Git Memo
+### Completed and integrated
 
-PR [#502](https://github.com/yqh-core/dev-tools/pull/502) was squash-merged as `fecb3f491c1dd5e50481b731df0bd1822322c769` from exact tested head `e5157f2d6c84d0ad51a147b9173ff3857d2df8a7`.
+- PR #504: nine existing tool routes received source-backed behavioral and responsive acceptance. Main post-merge CI #48598314835 and Verify #48598314698 passed.
+- PR #508: source-offset-aware legacy metadata normalization is integrated. Its safeguards preserve non-markup examples, raw-text, inert templates and `noscript`; require one real head element; are idempotent; and fail closed on malformed/ambiguous structure. SEO Growth Engineering Skill v1.0.3 is now in Main.
+- Current-Main push CI #48598331303 and Verify #48598329333 both passed.
 
-- Exact PR-head CI [#48555591888](https://github.com/yqh-core/dev-tools/actions/runs/48555591888): SUCCESS.
-- Exact independent Verify [#48555591884](https://github.com/yqh-core/dev-tools/actions/runs/48555591884): SUCCESS; **410 passed / 0 failed** in Main Chromium E2E. Typecheck/build, source example gate, SEO production-crawl gate self-check, responsive uploads, artifact validation and aggregate required build all passed.
-- The first Verify failure was caused by invalid test assumptions (native min/max attributes on Naive UI and a non-existent data-testid), not a demonstrated product regression. Corrected tests exercise real 3 → 4 minimum normalization and the accessible JSON direction control.
-- Product corrections: Bcrypt uses supported rounds range 4–31; JSON Query reverse parsing blocks `__proto__`, `prototype` and `constructor` path segments. Git Memo reference content remains static; browser acceptance covers its destructive `reset --hard` warning.
-- Reviewed artifact #16409039795 contains exactly three 320×844 PNGs. SHA-256: `925fdafad763c9bca51dcc6897cc35554247c2a0b4c0f345093fff3c6ebfbc55`. No document-wide horizontal overflow observed.
-- Post-merge Main CI #48557894767 and Verify #48557894652 both completed successfully. Exact-tree merge reuse matched the tested PR tree; the Main aggregate build gate passed with no redundant Main or API Studio E2E run. No manual Production deployment was triggered.
+### Candidate PR #510 — related-link relevance
 
-### Next execution — P2 existing-route acceptance and one UI correction
+- Exact head `11fef8f0b10eee8833bb4cc117c56d5c935b9830`, 8 ahead / 0 behind Main.
+- Exact-head CI #48599691187 and independent Verify #48599690971 both passed. It suppresses same-category fallback only for four explicit standalone tools with no semantically relevant neighbour. Ordinary category fallback remains covered. Catalogue, canonical and Sitemap discovery remain unchanged.
+- The change alters runtime page output. Do not conflate exact-head validation with Production publication; retain a separate release decision.
 
-Work as one cohort after this documentation synchronization:
-1. `/text-replacer/`: add exact behavioral E2E for literal/regex find and replace, case sensitivity, literal replacement-string semantics, deletion via empty replacement and invalid-regex recovery.
-2. `/mime-types/`: extend existing tests for both lookup directions, fuzzy search/empty states, generated Nginx/Apache/static `_headers` snippets and narrow viewport. Keep the dataset boundary explicit: curated mappings, not the complete IANA registry.
-3. `/phone-parser-and-formatter/`: extend existing single/batch tests and 320px evidence; distinguish ISO country code from full country name in result rows to fix their duplicate `Country` key/label.
-4. Use only the existing Main Chromium Verify lane, exact path-ownership guard and one grouped responsive artifact. Do not create a second runner, workflow, job or Playwright project.
+### Current execution — SEO crawler stale-event guard
 
-No new URL, Guide, keyword-map record, title, H1, description, protected body copy, canonical, robots, sitemap, locale or consent change is included. No traffic/search-performance data is needed for this build-first work.
+- Branch: `fix/seo-crawl-skip-superseded-main-2026-12-11`.
+- Current branch delta: 4 commits ahead / 0 behind Main; three changed files only: `.github/workflows/seo-production-crawl.yml`, `scripts/detect-seo-production-crawl.mjs`, `scripts/detect-seo-production-crawl.test.mjs`.
+- Defect: the workflow could consume a successful Verify event after Main had advanced, then wait for a Cloudflare Pages check on the old SHA. This is an orchestration race, not a site indexing diagnosis.
+- Fix: read the latest Main commit SHA and skip the old event before classifying changed files. The workflow must also checkout current Main to run the new detector; checking out the old event SHA would otherwise load the pre-fix detector. A regression test asserts the workflow checkout ref.
+- Status: prepared branch only. Create one PR and run required exact-head CI plus independent Verify. Do not reuse PR #510 or pre-fix candidate checks as evidence for this branch.
+- Post-merge behavior, if integrated after both exact-head checks pass: current-Main Verify owns the next Main-only technical crawl. The workflow change is a control-plane change and should not wait for a site deployment; the crawl itself is read-only.
 
-### Boundaries
+### Next sequence
 
-S1′ freeze, existing-route-only policy, English-first single URL and no-cost implementation remain active. CI/Verify and Preview are not evidence of Google indexing, rankings, traffic, revenue or Production publication. DNS/Cloudflare/Worker/Pages settings, analytics consent, AdSense and manual Production release remain separately gated.
+1. Open the crawler-control PR, wait for exact-head CI and Verify, inspect all relevant job conclusions, and merge only if both are green and GitHub reports mergeable.
+2. Verify the resulting Main SHA and its push CI/Verify. Confirm the expected read-only Main technical crawl completes; do not read traffic, GSC, GA4, ranking or analytics metrics.
+3. Use only crawl evidence relevant to technical SEO (HTTP/redirects, canonical/robots, sitemap-to-output consistency, structured data, internal-link relevance, mobile/accessibility and edge headers). Convert source-confirmed defects into bounded existing-route fixes.
+4. Keep PR #510 runtime output separate from Production release. Do not create new URLs, rewrite S1′ frozen copy, expand locale indexing or promote keyword-map candidates without the existing evidence and authorization gates.
 
+### Guardrails
+
+S1′ freeze, existing-route-only policy, English-first single URL, no-cost work and privacy/consent boundaries remain active. CI, Preview and read-only crawls do not prove Google indexing, rankings, visits or revenue. No Production deployment, DNS/Cloudflare/Pages/Worker setting, AdSense action or paid spend is authorized by this checkpoint.
 ---
 
 ## Previous checkpoint — 2026-12-10 (before PR #496 merge): OTP, Password Strength and IBAN
