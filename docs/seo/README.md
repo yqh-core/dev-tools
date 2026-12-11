@@ -1,30 +1,37 @@
-## Latest execution checkpoint — 2026-12-11 (P2 route quality integrated; crawler reliability repair in progress)
+## Latest execution checkpoint — 2026-12-11 (crawler SHA guard expanded with race-level tests)
 
 Current Main: `8f35f01861355c65fac28dd29799627dba6d07b5`.
 
-### Integrated into Main
+### Integrated SEO foundation
 
-- PR [#504](https://github.com/yqh-core/dev-tools/pull/504) integrated as `74916644d0273bbf7d86be7bd95383be92b92008`. Its nine-route existing-tool acceptance cohort covers Text Replacer, MIME Types, Phone Parser, Image Resize, Image Crop, Image Color Picker, IPv4 Address Converter, MAC Address Generator and SVG Placeholder Generator. Post-merge CI [#48598314835](https://github.com/yqh-core/dev-tools/actions/runs/48598314835) and Verify [#48598314698](https://github.com/yqh-core/dev-tools/actions/runs/48598314698) passed.
-- PR [#508](https://github.com/yqh-core/dev-tools/pull/508) integrated as current Main `8f35f01861355c65fac28dd29799627dba6d07b5`. It adds source-offset-aware legacy metadata transforms, preserves comments/raw-text/templates/`noscript`, verifies idempotency and fails closed on ambiguous `<head>` structure. SEO Growth Engineering Skill v1.0.3 is integrated.
-- Current-Main push CI [#48598331303](https://github.com/yqh-core/dev-tools/actions/runs/48598331303) and independent Verify [#48598329333](https://github.com/yqh-core/dev-tools/actions/runs/48598329333) both completed SUCCESS. This confirms repository checks, not indexing, traffic or revenue.
+- PR [#504](https://github.com/yqh-core/dev-tools/pull/504) integrated as `74916644d0273bbf7d86be7bd95383be92b92008`. Its nine-route existing-tool acceptance cohort covers Text Replacer, MIME Types, Phone Parser, Image Resize, Image Crop, Image Color Picker, IPv4 Address Converter, MAC Address Generator and SVG Placeholder Generator. Post-merge Main CI [#48598314835](https://github.com/yqh-core/dev-tools/actions/runs/48598314835) and Verify [#48598314698](https://github.com/yqh-core/dev-tools/actions/runs/48598314698) passed.
+- PR [#508](https://github.com/yqh-core/dev-tools/pull/508) integrated as current Main. Source-offset-aware legacy metadata transforms preserve comments, raw-text, inert templates and scripting-enabled `noscript`; they are idempotent and fail closed on ambiguous document structure. SEO Growth Engineering Skill v1.0.3 is integrated.
+- Current-Main push CI [#48598331303](https://github.com/yqh-core/dev-tools/actions/runs/48598331303) and independent Verify [#48598329333](https://github.com/yqh-core/dev-tools/actions/runs/48598329333) passed.
 
-### Active candidate — PR #510: related-link relevance
+### Open candidate — PR #512: production crawler SHA safety
 
-- [PR #510](https://github.com/yqh-core/dev-tools/pull/510), exact head `11fef8f0b10eee8833bb4cc117c56d5c935b9830`, is 8 commits ahead / 0 behind current Main and mergeable.
-- Exact-head CI [#48599691187](https://github.com/yqh-core/dev-tools/actions/runs/48599691187) and independent Verify [#48599690971](https://github.com/yqh-core/dev-tools/actions/runs/48599690971) both completed SUCCESS. Main validation and aggregate build passed; API Studio validation was correctly skipped for this Main-only change.
-- It removes fabricated same-category related-tool suggestions from four genuinely standalone routes (`/keycode-info/`, `/og-meta-generator/`, `/today-in-history/`, `/random-port-generator/`). Genuine task-cluster links and category fallback for ordinary routes remain; catalogue discovery, canonical paths and Sitemap membership are unchanged.
-- This PR changes generated runtime page output. Keep it separate from Production publication; green CI/Verify and a Pages Preview are not a Production-release decision.
+- The prior exact head `3d3ed2f0de787b55b9e7c0074548b454962cfa84` passed CI [#48753950349](https://github.com/yqh-core/dev-tools/actions/runs/48753950349), independent Verify [#48753950346](https://github.com/yqh-core/dev-tools/actions/runs/48753950346), and both Cloudflare Pages Preview checks.
+- Source review found that the existing inline wait guard had the correct high-level comparisons but did not isolate the timing sequence into a directly executable race test. The follow-up now moves it to `scripts/wait-for-seo-production-deploy.mjs` with Node built-in tests for: already-stale events; Main advancing during the wait; Main advancing after the exact Pages deployment succeeds; successful exact-SHA deployment; fail-closed deployment errors/timeouts; crawler-only events; and schedule/manual behavior.
+- The workflow's crawl job and crawl-quality-gate both require `target_is_current == 'true'`. The wait helper checks current Main before waiting, before every deployment poll and after deployment success. It only accepts the exact `Cloudflare Pages: coderkit` Main check; API Studio Preview is not deployment evidence for this site.
+- The new helper/test/CI wiring is being added to PR #512 as one commit. Exact-head CI and independent Verify for that updated head are pending; the earlier head's green checks are not reused as final-head evidence. No live crawl is triggered by this PR branch.
 
-### Active control-plane repair — SEO production crawler
+### Next existing-route cohort — six tools
 
-- Branch `fix/seo-crawl-skip-superseded-main-2026-12-11` is 4 commits ahead / 0 behind current Main. It changes only `.github/workflows/seo-production-crawl.yml`, `scripts/detect-seo-production-crawl.mjs` and its test.
-- The detector reads the current `main` ref and skips a successful Verify event when its `head_sha` is no longer current Main, preventing an old event from waiting on a superseded deployment.
-- Review also found that checking out `workflow_run.head_sha` would load the stale detector itself. The branch now checks out current `main` for `workflow_run` events and includes a regression assertion for that workflow ref. Exact-head CI/Verify are still required; no green result is claimed yet.
-- The change is crawler orchestration only. It does not change page source, SEO metadata, routes, canonical targets or production configuration. The resulting crawler action is intended to be a read-only Main-site technical crawl, not a deployment.
+The source review is recorded in [Issue #64 comment #7616206778](https://github.com/yqh-core/dev-tools/issues/64#issuecomment-7616206778). After PR #512's updated exact-head gates finish, prepare one grouped Main Verify cohort for these existing routes only:
+
+- Color Converter: correct the stale test title to its already protected title; cover reverse propagation, invalid input/recovery and responsive fit.
+- JSON to CSV: cover malformed/wrong-shape inputs, RFC 4180 quoting/newline cases and the existing download path.
+- JSON to YAML: cover nested data, JSON5 input, invalid feedback/recovery and empty state.
+- List Converter: make sort controls explicit in tests; separate order preservation from ascending/descending behavior and verify reverse/sort interaction.
+- Text to Binary: define and test byte-width/invalid-input handling without silently dropping arbitrary characters.
+- Text to Unicode: cover CJK/emoji scalar code points, mixed separators, out-of-range values and legacy HTML-reference compatibility.
+
+These are source-backed acceptance gaps, not claims of live search demand or Production defects. Use the existing Chromium Verify lane, existing workflow ownership guard and one combined responsive artifact. Do not add routes, Guides, keyword-map candidates, workflows, jobs, runners or Playwright projects.
 
 ### Protected boundaries
 
-S1′ editorial freeze; existing-route-only policy; English-first single-URL indexation; no-cost implementation; task-relevant internal links; and privacy/consent boundaries remain in force. No title, H1, description, FAQ, example or frozen body copy changed. No new URL, Guide or keyword-map promotion was added. No traffic, GSC, GA4, Bing, rank, search-performance or analytics data was queried. No DNS, Cloudflare/Pages/Worker, AdSense, paid-spend or Production-release action was performed.
+S1′ editorial freeze; existing-route-only policy; English-first single-URL indexation; no-cost implementation; task-relevant internal links; and privacy/consent boundaries remain active. Update stale tests to match protected titles; do not rewrite protected page copy. No new URL, Guide or keyword-map promotion is authorized. No traffic, GSC, GA4, Bing, rankings, search-performance or analytics data was accessed. No Production release, merge, DNS/Cloudflare/Pages/Worker setting, AdSense action, consent change or paid spend is implied by this checkpoint.
+
 ---
 
 ## Previous execution checkpoint — 2026-12-10 (PR #502 integrated; P1 existing-tool acceptance complete)

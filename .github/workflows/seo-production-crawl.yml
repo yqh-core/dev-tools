@@ -53,99 +53,27 @@ jobs:
 
   wait-for-deploy:
     needs: detect-site-changes
+    if: ${{ needs.detect-site-changes.outputs.should_run == 'true' && ((github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') || (github.event_name != 'workflow_run' && github.ref == 'refs/heads/main')) }}
     outputs:
       target_is_current: ${{ steps.wait.outputs.target_is_current }}
-    if: ${{ needs.detect-site-changes.outputs.should_run == 'true' && ((github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') || (github.event_name != 'workflow_run' && github.ref == 'refs/heads/main')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          ref: ${{ github.event.workflow_run.head_branch == 'main' && 'main' || github.sha }}
+          ref: main
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: '22'
-      - name: Wait for the exact Cloudflare production deployment and guard the current Main SHA
+      - name: Re-check current Main and wait for the exact Cloudflare deployment
         id: wait
         env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
           TARGET_SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_TOKEN: ${{ github.token }}
           WAIT_FOR_DEPLOY: ${{ needs.detect-site-changes.outputs.wait_for_deploy }}
-        run: |
-          node --input-type=module <<'NODE'
-          import { appendFileSync } from 'node:fs';
-          import { isTargetCurrentMain } from './scripts/detect-seo-production-crawl.mjs';
-          const token = process.env.GITHUB_TOKEN;
-          const targetSha = process.env.TARGET_SHA;
-          const headers = {
-            authorization: 'Bearer ' + token,
-            accept: 'application/vnd.github+json',
-            'x-github-api-version': '2022-11-28',
-          };
-          const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-          const repository = process.env.GITHUB_REPOSITORY;
-          const checksUrl = 'https://api.github.com/repos/' + repository +
-            '/commits/' + targetSha + '/check-runs';
-          const mainUrl = 'https://api.github.com/repos/' + repository + '/commits/main';
-          const writeTargetStatus = (value) => appendFileSync(
-            process.env.GITHUB_OUTPUT,
-            'target_is_current=' + value + String.fromCharCode(10),
-          );
-          async function requireCurrentMain(stage) {
-            const response = await fetch(mainUrl, { headers, signal: AbortSignal.timeout(10000) });
-            if (!response.ok) throw new Error('GitHub current Main API HTTP ' + response.status);
-            const payload = await response.json();
-            const currentMainSha = payload.sha ?? '';
-            if (!currentMainSha) throw new Error('GitHub did not return the current Main SHA.');
-            console.log('Current Main SHA ' + stage + ': ' + currentMainSha);
-            if (!isTargetCurrentMain(targetSha, currentMainSha)) {
-              writeTargetStatus('false');
-              console.log('::notice::Skipping superseded crawl target ' + targetSha +
-                '; current Main is ' + currentMainSha + '.');
-              return false;
-            }
-            return true;
-          }
-          let deployed = process.env.WAIT_FOR_DEPLOY !== 'true';
-          if (deployed) {
-            console.log('No exact deployment wait required; checking current production before the scheduled/manual crawl');
-          }
-          for (let attempt = 1; !deployed && attempt <= 90; attempt++) {
-            if (!(await requireCurrentMain('before deployment poll ' + attempt))) process.exit(0);
-            const response = await fetch(checksUrl, { headers, signal: AbortSignal.timeout(10000) });
-            if (!response.ok) throw new Error('GitHub check-run API HTTP ' + response.status);
-            const payload = await response.json();
-            // Cloudflare Pages now reports one check per Pages project.
-            // This crawler is for Main only: never accept API Studio's deployment.
-            // Require the Main Pages project; never accept an ambiguous or API Studio check.
-            const check = (payload.check_runs || []).find((item) =>
-              item.head_sha === targetSha &&
-              item.name === 'Cloudflare Pages: coderkit'
-            );
-            if (check?.status === 'completed') {
-              if (check.conclusion !== 'success') {
-                throw new Error('Cloudflare Pages deployment concluded ' + check.conclusion +
-                  ': ' + (check.details_url || 'no details URL'));
-              }
-              console.log('PASS: dev-tools production deployment succeeded for ' + targetSha);
-              deployed = true;
-              break;
-            }
-            console.log('Waiting for dev-tools Cloudflare deployment (' + attempt + '/90): ' +
-              (check ? check.name + ' ' + check.status : 'check not created for ' + targetSha +
-                ' (expected Cloudflare Pages: coderkit)'));
-            await sleep(10000);
-          }
-          if (!deployed) throw new Error('dev-tools Cloudflare deployment did not complete within 15 minutes');
-          if (!(await requireCurrentMain('after deployment wait'))) process.exit(0);
-          writeTargetStatus('true');
-
-          // Forge Notes is independently deployed from another repository.
-          // Main Verify cannot trigger or prove that deployment, so crawl its current Production state when the portfolio scope includes it.
-
-          NODE
-
+        run: node scripts/wait-for-seo-production-deploy.mjs
 
   crawl:
     needs: [detect-site-changes, wait-for-deploy]
@@ -326,7 +254,7 @@ jobs:
 
   crawl-quality-gate:
     needs: [detect-site-changes, wait-for-deploy, crawl]
-    if: ${{ needs.detect-site-changes.outputs.should_run == 'true' && needs.crawl.result == 'success' && ((github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') || (github.event_name != 'workflow_run' && github.ref == 'refs/heads/main')) }}
+    if: ${{ needs.detect-site-changes.outputs.should_run == 'true' && needs.wait-for-deploy.outputs.target_is_current == 'true' && needs.crawl.result == 'success' && ((github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') || (github.event_name != 'workflow_run' && github.ref == 'refs/heads/main')) }}
     name: Enforce production SEO crawl quality gates
     runs-on: ubuntu-latest
     timeout-minutes: 10
