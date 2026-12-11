@@ -73,8 +73,39 @@ This is a static-output check only. The README generator itself was not executed
 
 - PR #510 merged to Main as be619a5bc04915e5ed2778bab3eea04588001608.
 - PR #512 merged to Main as b06ca5af44a727d961cfb5579549915eaae51211. Main now contains both changes.
-- Current Main CI run #48831259099 and independent Verify run #48831259173 are in progress. Post-deploy SEO smoke #48831261713 is waiting for the exact Cloudflare deployment identity and will check crawler-facing pages. No Production success is claimed until those runs complete.
+- Main CI #48831259099 completed SUCCESS. Main Verify #48831259173 remains in progress. Post-deploy SEO smoke #48831261713 FAILED its exact Production identity gate: after 6 live-marker probes / about 60 seconds, the homepage still exposed build SHA 8f35f01861355c65fac28dd29799627dba6d07b5, while latest deployable Main was b06ca5af44a727d961cfb5579549915eaae51211. H1 `Tools for real developer tasks.` and final URL `https://www.digdevbox.com/` matched, but no new Production build was proven. This is not a confirmed page-content regression.
 - The SEO production crawl workflow run #48831261999 correctly classified the earlier be619a Verify event as superseded after Main advanced to b06ca5, then skipped that stale event. The current Main Verify result is the only event allowed to classify the new crawl; this avoids crawling an outdated intermediate Main commit.
 - The current integration has not queried traffic, GSC, GA4, Bing, rankings or analytics. The SEO production crawl is a technical URL/content/metadata check only.
 
 PR #518 has a corrected exact head 485b72e54e438b53764a00d5fa3ba899debad04e. Its import-order lint failure is fixed and the new exact-head CI/Verify runs remain in progress. The branch was authored against the pre-integration Main baseline above; do not merge until checks finish and GitHub confirms the current merge state.
+
+
+## Production identity diagnosis — 2026-12-12
+
+### Exact observations
+
+- PR #510 merge SHA: be619a5bc04915e5ed2778bab3eea04588001608. Its check-run list contained an in-progress `Cloudflare Pages: apistudio` check but no `Cloudflare Pages: coderkit` check.
+- PR #512 merge SHA / current Main: b06ca5af44a727d961cfb5579549915eaae51211. At the latest check-run query, no Cloudflare Pages check was attached to this SHA.
+- Historical known-good Main SHA 41612f5b95a7bde797c317a689590aec9afc32d3 had both exact-SHA `Cloudflare Pages: coderkit` and `Cloudflare Pages: apistudio` completed successfully (App ID 85455).
+- Main CI on b06ca5af: SUCCESS. Main Verify: still IN PROGRESS at the latest check.
+- Post-deploy SEO smoke #48831261713: FAILED in the superseded-trigger path after six live Homepage marker probes (about 60 seconds). The live marker was still 8f35f01861355c65fac28dd29799627dba6d07b5 while latest deployable Main was b06ca5af44a727d961cfb5579549915eaae51211. The homepage H1 and final canonical host URL matched expected values; only release identity/ancestry was unproven.
+- SEO crawl run #48831261999: the old be619 event was correctly skipped as superseded. It did not run the current Main crawl.
+
+### Release-gate interpretation
+
+This does **not** prove a content regression or that Production has deployed either merge. A crawler-facing success cannot be claimed without the exact live build identity. The missing exact CoderKit check on the two merge SHAs and the still-old live marker require the Cloudflare `coderkit` Pages Production project to be checked for:
+- Production branch = `main`;
+- Build watch paths include the relevant `src/seo/**` build inputs and any required SEO asset/template generators;
+- the Main commit actually produced a Production deployment with its immutable commit hash and successful deploy stage.
+
+No Cloudflare Pages account credential/management connector was available in this session, so project settings, build-watch paths, notification policies, tokens, DNS and Pages deployment configuration were not changed. Do not infer the cause from the missing check-run alone.
+
+### Bounded wait observation
+
+Issue [#400](https://github.com/yqh-core/dev-tools/issues/400) already records a real Main release where the exact `Cloudflare Pages: coderkit` check needed 36 unsuccessful observations before completing, with roughly 6m28s from first to final observation. The current superseded-trigger branch polls the homepage marker only six times at 10-second intervals, then fails. The non-superseded branch already has a 90-attempt exact-check wait. This mismatch is now recorded for a narrowly scoped gate correction: preserve all exact SHA/ancestry/current-Main fail-closed assertions, and do not replace the poller with an unproven check_run event path. The existing Issue #400 requires three comparable releases before making statistical polling-efficiency claims; none are made here.
+
+## Current validation and release holds
+
+- PR #518 corrected head `485b72e54e438b53764a00d5fa3ba899debad04e`: CI SUCCESS; independent Verify still IN PROGRESS at the latest query. Its branch base is pre-integration Main 8f35f018; merge only after exact-head Verify and current GitHub mergeability/rebase state are confirmed.
+- PR #517 remains Draft. The README script still requires a real `pnpm build:main` / `scripts/sync-readme.mjs --check` execution; static inspection of 121 generated README links is not a substitute.
+- Do not treat the two code merges as Production release confirmation. Do not request a Search Console inspection, AdSense review, or payment setup on the basis of these checks.
