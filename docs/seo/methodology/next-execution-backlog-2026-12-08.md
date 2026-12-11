@@ -16,6 +16,15 @@
 | [#515](https://github.com/yqh-core/dev-tools/pull/515) | `36c6aafe095eed4c035803973bb3779a543ab64a` | Parent `d2e82fa` Verify had 476 passes / 1 failure because the test asked for nonexistent id `UTC`; current spec selects the real `UTC format` field. Latest head was committed with `[skip ci]`; check-runs are empty and it is **NOT REVALIDATED**. | Open / unmerged; correction is test-only; no workflow rerun. |
 | [#517](https://github.com/yqh-core/dev-tools/pull/517) | See live PR metadata | Documentation only: README positioning/canonical entry, SEO profile source recheck and this current execution overlay. `[skip ci]`; no runtime tests or release claim. | Open / Draft; keep reviewable and unmerged. |
 
+### Coordinated CSP/CORS and legacy-source hardening — Issue #195
+
+- New source inventory: [CSP/CORS source inventory — 2026-12-11](methodology/csp-cors-source-inventory-2026-12-11.md), grounded in Main `8f35f01861355c65fac28dd29799627dba6d07b5`.
+- Legacy HTTP polyfill source removal across the five named legacy pages is complete; the existing archive `noindex, follow` boundary remains.
+- Cloudflare Pages official docs explain wildcard ACAO on static assets as the platform default. The older crawl artifact covers static resources, not dynamic `/api/apiproxy`; no blanket ACAO removal is recommended.
+- Dynamic Pages Function/effective Production headers remain UNKNOWN; the read-only request in this execution could not resolve the host from the execution environment (not a site-outage finding).
+- CSP in `public/_headers` remains unchanged; the previous Report-Only evidence is Preview-only history, not Production enforcement authorization. Do not alter headers until the actual consumer matrix and a complete compatibility gate exist.
+- Current disposition: close resolved source cleanup/static ACAO interpretation; keep Issue #195 open only for the unknown effective header boundary and a future CSP compatibility/release decision. No test, build, crawl, deployment or config change was made.
+
 ### Active sequence and no-repeat policy
 1. PR #512 is exact-head validated but remains unmerged. PRs #510 and #513 are also validated runtime candidates and remain separately release-held.
 2. The latest tips of #514 and #515 are **not tested**. Do not reuse parent-head CI/Verify/Preview as proof for the new tips. Do not trigger duplicate workflows merely to refresh status; the current commits intentionally use `[skip ci]`.
