@@ -65,3 +65,8 @@ Issue #64 records a **2026-12-08 source checkpoint** of 121 tool routes, mapped 
 ## Scope isolation
 
 This profile covers only the DigDevBox main-site implementation in `yqh-core/dev-tools`. Do not mix changes from other repositories, sub-sites or products into this work. A cross-site reference may be documented when relevant, but it does not authorize changing another system.
+
+
+## Existing-route acceptance expansion — 2026-12-12
+
+Current Main review selected ten additional existing routes for real browser acceptance: Color Converter, Date & Time Converter, JSON to CSV, JSON to YAML, List Converter, Text to Binary, Text to Unicode, Token Generator, Unix Timestamp Converter and PDF Signature Checker. The batch also adds a fail-closed initial-HTML homepage discovery assertion. No new route, search landing page or protected page-copy edit is involved.

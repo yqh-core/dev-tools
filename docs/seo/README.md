@@ -597,3 +597,11 @@ Never convert keyword-map priority, third-party volume/KD, average position, a s
 - [JSON Workspace competitor and product-position research](market-research/json-workspace-commercial-position-2026-12-12.md): official competitor capability and pricing statements, including conflicts/availability caveats.
 
 These are source/evidence records, not claims of rankings, traffic, sales, revenue or paid demand. No traffic, Search Console, GA4, Bing performance, ranking or analytics data is included.
+
+
+## Existing-route acceptance records — 2026-12-12
+
+- [Eight converter-route browser acceptance records](route-acceptance-2026-12-11-converters.md)
+- [Unix Timestamp and PDF Signature Checker browser acceptance records](route-acceptance-2026-12-11.md)
+
+These records cover existing canonical routes and homepage initial-HTML discovery; they do not add URLs or change protected S1′ page copy.
