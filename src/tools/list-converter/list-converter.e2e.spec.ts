@@ -53,7 +53,7 @@ test.describe('SEO existing-route acceptance - List Converter', () => {
     await page.getByTestId('removeDuplicates').check();
     await page.getByTestId('itemPrefix').fill('\'');
     await page.getByTestId('itemSuffix').fill('\'');
-    await expect(output(page)).toContainText(`'1', '2', '4', '3', '5'`);
+    await expect(output(page)).toContainText('\'1\', \'2\', \'4\', \'3\', \'5\'');
   });
 
   test('wraps the list and preserves configured line breaks', async ({ page }) => {

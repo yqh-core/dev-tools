@@ -17,7 +17,7 @@ test.describe('SEO existing-route acceptance - JSON to CSV', () => {
   const output = (page: Page) => page.getByTestId('area-content');
 
   test('converts JSON5 object-array input into CSV', async ({ page }) => {
-    await input(page).fill(`[{Age:18,Salary:20000,Gender:'Male',Country:'Germany',Purchased:'N'},{Age:19,Salary:22000,Gender:'Female',Country:'France',Purchased:'N'},]`);
+    await input(page).fill('[{Age:18,Salary:20000,Gender:"Male",Country:"Germany",Purchased:"N"},{Age:19,Salary:22000,Gender:"Female",Country:"France",Purchased:"N"},]');
     await expect(output(page)).toContainText('Age,Salary,Gender,Country,Purchased');
     await expect(output(page)).toContainText('18,20000,Male,Germany,N');
     await expect(output(page)).toContainText('19,22000,Female,France,N');
