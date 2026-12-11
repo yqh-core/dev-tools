@@ -2,6 +2,13 @@
 
 **Current Main:** `8f35f01861355c65fac28dd29799627dba6d07b5`. Older dated entries below are historical. This checkpoint contains no new traffic, GSC, GA4, Bing, ranking, search-performance or analytics data. No workflow, browser test, build, live crawl or Production deployment was triggered by this documentation update.
 
+### Repository README canonical-link normalization — 2026-12-11
+
+- Source review found `scripts/sync-readme.mjs` emitted all generated tool links on the non-canonical apex host and used raw registry paths without canonical trailing-slash normalization.
+- Updated the generator to load `canonicalUrl()` from `src/seo/site.ts`, so generated links now share the website's single canonical origin and path normalization instead of maintaining a second URL rule.
+- Updated the 121 existing generated README links to `https://www.digdevbox.com/<route>/`; no tool entry, count, search keyword, URL registry, page copy, site runtime or sitemap was changed.
+- This is a repository README/link-generation consistency correction, not an SEO crawl/indexing or ranking result. It was committed with `[skip ci]`; no build/check/test was run, so the new generator change is **NOT VALIDATED** by execution yet.
+
 ### Integrated on Main
 
 - PR #504: nine existing-route product/UX corrections; post-merge Main CI #48598314835 and Verify #48598314698 succeeded.
