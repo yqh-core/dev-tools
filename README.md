@@ -1,15 +1,15 @@
 # DigDevBox — Developer Tools
 
-**DigDevBox** is a collection of 121 free online tools for developers and DevOps — JSON, JWT, regex, UUID, network and more. Tools run locally in your browser by default; a few require a network query.
+**DigDevBox** provides fast, privacy-friendly developer tools for everyday workflows — from JSON and text processing to network, file and DevOps tasks. Most tools process data locally in your browser; tools that require a network query identify that dependency on the tool page.
 
 | | |
 | --- | --- |
-| **Website** | <https://digdevbox.com> |
+| **Website** | <https://www.digdevbox.com> |
 | **Blog** | <https://notes.digdevbox.com> |
 | **Source code** | <https://github.com/yqh-core/dev-tools> |
 
 <p>
-  <img src=".github/assets/home.png" alt="DigDevBox — free online developer tools homepage" width="820" />
+  <img src=".github/assets/home.png" alt="DigDevBox — developer tools homepage" width="820" />
 </p>
 
 ## Screenshots
@@ -21,12 +21,12 @@
 
 ## Why DigDevBox
 
-- **121 utilities across 10 categories** — see the full list below
+- **Task-focused utilities** for practical developer and DevOps workflows
 - **No signup, no installation** — open a page and use the tool
 - **Local-first** — most tools process data entirely in your browser; nothing is uploaded (a few tools, e.g. WHOIS lookup and HTTP status checker, query a backend API and are labeled as such)
 - **Open source** — GPLv3, self-hostable as a static site
 
-## All tools (121)
+## Tools by category
 
 <!-- generated-tools-list:start -->
 ### Crypto
