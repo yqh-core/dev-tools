@@ -64,7 +64,9 @@ describe('workspace deep-link', () => {
   });
 
   it('rejects workspace states with more than the bounded number of steps', () => {
-    const nodes = Array.from({ length: MAX_PIPELINE_NODES + 1 }, () => ({ op: 'format', params: {} }));
+    const atLimit = Array.from({ length: MAX_PIPELINE_NODES }, () => ({ op: 'format', params: {} }));
+    expect(validateState({ v: 1, nodes: atLimit }).nodes).toHaveLength(MAX_PIPELINE_NODES);
+    const nodes = [...atLimit, { op: 'format', params: {} }];
     expect(() => validateState({ v: 1, nodes })).toThrow(`Limit is ${MAX_PIPELINE_NODES}`);
     expect(() => encodeLink(Array.from({ length: MAX_PIPELINE_NODES + 1 }, () => makeNode('format')), 'https://x.test/json-workspace')).toThrow(`Limit is ${MAX_PIPELINE_NODES}`);
   });
