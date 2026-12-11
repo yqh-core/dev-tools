@@ -24,12 +24,16 @@ const conversionConfig = useStorage<ConvertOptions>('list-converter:conversionCo
 
 function setReverseList(value: boolean) {
   conversionConfig.value.reverseList = value;
-  if (value) conversionConfig.value.sortList = null;
+  if (value) {
+    conversionConfig.value.sortList = null;
+  }
 }
 
 function setSortList(value: SortOrder) {
   conversionConfig.value.sortList = value;
-  if (value !== null) conversionConfig.value.reverseList = false;
+  if (value !== null) {
+    conversionConfig.value.reverseList = false;
+  }
 }
 
 function transformer(value: string) {
