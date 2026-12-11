@@ -26,6 +26,14 @@
 4. Continue source-backed fixes only on the already-open PR branches; no unrelated candidate branch, product-code scope or duplicate acceptance work.
 5. Do not merge runtime PRs or deploy Production without the appropriate exact-head checks and separate release decision.
 
+
+### Cross-repository Runner constraint — DigImg only
+
+- The separate private repository `yqh-core/digimg` records a confirmed GitHub-hosted Actions billing-window hard stop in [Issue #79](https://github.com/yqh-core/digimg/issues/79) and [Report #48](https://github.com/yqh-core/digimg/blob/review/digimg-pro-clean-snapshot-20261210/owner-deliveries/pro-commercialization/48-runner-billing-hard-stop-and-no-repeat-policy-2026-12-11.md): included compute $12/$12 exhausted; five budgets are each $0/$0 with 100% Usage blocked; alerts On; `billing_soft_limit_user_budgets=false`; approximate reset 2027-01-01. Do not dispatch/rerun DigImg Actions, repeat zero-step probes, use `ubuntu-slim` as a bypass, change billing protections or touch quarantined Win11 Runner #65.
+- This is a **DigImg private-repository allocation diagnosis**, not evidence that the public `yqh-core/dev-tools` repository has the same runner configuration or billing failure. Keep the scopes separate; do not infer one repository's runner status from the other.
+- DigDevBox PRs #514 and #515 remain latest-head **NOT REVALIDATED** after their `[skip ci]` test-only corrections; there are no check-runs on those tips. Their parent-head results are not reused. This status is not being attributed to the DigImg runner diagnosis.
+- The current SEO documentation change itself uses `[skip ci]`; no new workflow, test, build, browser run or live crawl is requested.
+
 ### Commercial and content safeguards
 
 - AdSense Site / Policy Center approval evidence remains owner-side and unavailable in repo; historical “Low value content” evidence is not current state. No review was requested.
