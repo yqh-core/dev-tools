@@ -199,7 +199,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7.0.0
         with:
-          name: six-existing-converters-responsive-${{ github.sha }}
+          name: seven-existing-routes-responsive-${{ github.sha }}
           path: |
             test-results/**/seo-p2-color-converter-320.png
             test-results/**/seo-p2-json-to-csv-320.png
