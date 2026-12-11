@@ -3,7 +3,7 @@ import { useStorage } from '@vueuse/core';
 import { convert } from './list-converter.models';
 import type { ConvertOptions, SortOrder } from './list-converter.types';
 
-const sortOrderOptions = [
+const sortOrderOptions: { label: string; value: SortOrder; disabled: boolean }[] = [
   { label: 'Sort ascending', value: 'asc', disabled: false },
   { label: 'Sort descending', value: 'desc', disabled: false },
 ];
@@ -53,7 +53,7 @@ function transformer(value: string) {
               <n-switch v-model:value="conversionConfig.lowerCase" />
             </n-form-item>
             <n-form-item label="Keep line breaks" label-placement="left" label-width="150" :show-feedback="false" mb-2>
-              <n-switch v-model:value="conversionConfig.keepLineBreaks" />
+              <n-switch v-model:value="conversionConfig.keepLineBreaks" data-test-id="keepLineBreaks" />
             </n-form-item>
             <n-form-item label="Reverse list" label-placement="left" label-width="150" :show-feedback="false" mb-2>
               <n-switch :value="conversionConfig.reverseList" data-test-id="reverseList" @update:value="setReverseList" />
