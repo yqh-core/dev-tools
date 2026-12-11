@@ -658,3 +658,8 @@ Never convert keyword-map priority, third-party volume/KD, average position, a s
 - The current free/local-first JSON Workspace remains the product core. Optional workflow continuity (named saved pipelines, sync, version history and access-controlled sharing) is only a future candidate; no demand, price or willingness-to-pay is established.
 - AdSense remains blocked on current owner-side Sites and Policy Center evidence in [Issue #196](https://github.com/yqh-core/dev-tools/issues/196). ads.txt presence and empty reporting rows do not establish approval or revenue.
 - No checkout, payment provider, account system, remote storage, price, paid entitlement, extra ad placement, outreach campaign or Production change is authorized by this decision record.
+
+
+## Execution checkpoint — 2026-12-12
+
+See [the December 12 execution checkpoint](methodology/execution-checkpoint-2026-12-12.md) for the current exact PR heads, post-lint-fix validation state, open runtime release gates and commercialization decisions. This checkpoint records no traffic, Search Console, Analytics, ranking or search-performance data. It does not authorize Production deployment, payment setup, AdSense review or protected S1′ copy changes.
