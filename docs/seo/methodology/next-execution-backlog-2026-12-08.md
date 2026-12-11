@@ -1,31 +1,36 @@
-## Current Main execution checkpoint — 2026-12-10 (PR #502 integrated; exact checks and screenshot evidence complete)
+## Current execution checkpoint — 2026-12-11 (crawler SHA guard race tests; next existing-route cohort)
 
-Current Main: `fecb3f491c1dd5e50481b731df0bd1822322c769`.
+Current Main: `8f35f01861355c65fac28dd29799627dba6d07b5`.
 
-### Completed — PR #502: Bcrypt / JSON Query / Git Memo
+### Completed on Main
 
-PR [#502](https://github.com/yqh-core/dev-tools/pull/502) was squash-merged as `fecb3f491c1dd5e50481b731df0bd1822322c769` from exact tested head `e5157f2d6c84d0ad51a147b9173ff3857d2df8a7`.
+- PR #504 integrated nine existing-tool quality/acceptance fixes. Main CI #48598314835 and independent Verify #48598314698 passed.
+- PR #508 integrated source-offset-aware HTML metadata transforms and SEO Growth Engineering Skill v1.0.3. Main CI #48598331303 and Verify #48598329333 passed.
+- No S1′ protected page copy, URL set, canonical, robots, Sitemap or locale-indexation policy was changed.
 
-- Exact PR-head CI [#48555591888](https://github.com/yqh-core/dev-tools/actions/runs/48555591888): SUCCESS.
-- Exact independent Verify [#48555591884](https://github.com/yqh-core/dev-tools/actions/runs/48555591884): SUCCESS; **410 passed / 0 failed** in Main Chromium E2E. Typecheck/build, source example gate, SEO production-crawl gate self-check, responsive uploads, artifact validation and aggregate required build all passed.
-- The first Verify failure was caused by invalid test assumptions (native min/max attributes on Naive UI and a non-existent data-testid), not a demonstrated product regression. Corrected tests exercise real 3 → 4 minimum normalization and the accessible JSON direction control.
-- Product corrections: Bcrypt uses supported rounds range 4–31; JSON Query reverse parsing blocks `__proto__`, `prototype` and `constructor` path segments. Git Memo reference content remains static; browser acceptance covers its destructive `reset --hard` warning.
-- Reviewed artifact #16409039795 contains exactly three 320×844 PNGs. SHA-256: `925fdafad763c9bca51dcc6897cc35554247c2a0b4c0f345093fff3c6ebfbc55`. No document-wide horizontal overflow observed.
-- Post-merge Main CI #48557894767 and Verify #48557894652 both completed successfully. Exact-tree merge reuse matched the tested PR tree; the Main aggregate build gate passed with no redundant Main or API Studio E2E run. No manual Production deployment was triggered.
+### PR #512 — exact-head checkpoint and remaining integration gate
 
-### Next execution — P2 existing-route acceptance and one UI correction
+- Prior head `3d3ed2f0de787b55b9e7c0074548b454962cfa84` passed exact-head CI #48753950349, independent Verify #48753950346 and both Cloudflare Pages Preview checks.
+- The staged follow-up extracts deployment waiting/current-Main checks into `scripts/wait-for-seo-production-deploy.mjs`. Regression tests explicitly simulate Main advancing before the poll, during the wait and immediately after deployment success; test exact Pages success, fail-closed error/timeout, no-deploy workflow_run checks and unchanged schedule/manual behavior.
+- Both the crawl and crawl-quality-gate jobs must require the helper's positive `target_is_current` output. Existing Main Pages deployment evidence is restricted to `Cloudflare Pages: coderkit`.
+- This follow-up is added to PR #512 on top of its current head as one logical commit. Its updated-head CI and independent Verify must run; do not treat the former head's green checks as proof for the new tree. No Production crawl is launched by a PR preview.
 
-Work as one cohort after this documentation synchronization:
-1. `/text-replacer/`: add exact behavioral E2E for literal/regex find and replace, case sensitivity, literal replacement-string semantics, deletion via empty replacement and invalid-regex recovery.
-2. `/mime-types/`: extend existing tests for both lookup directions, fuzzy search/empty states, generated Nginx/Apache/static `_headers` snippets and narrow viewport. Keep the dataset boundary explicit: curated mappings, not the complete IANA registry.
-3. `/phone-parser-and-formatter/`: extend existing single/batch tests and 320px evidence; distinguish ISO country code from full country name in result rows to fix their duplicate `Country` key/label.
-4. Use only the existing Main Chromium Verify lane, exact path-ownership guard and one grouped responsive artifact. Do not create a second runner, workflow, job or Playwright project.
+### Next — source-backed acceptance of six existing routes
 
-No new URL, Guide, keyword-map record, title, H1, description, protected body copy, canonical, robots, sitemap, locale or consent change is included. No traffic/search-performance data is needed for this build-first work.
+A six-route source review is recorded in Issue #64 comment #7616206778. After PR #512's updated exact-head checks pass, group these existing E2E specs into one Main Chromium Verify cohort:
 
-### Boundaries
+1. Color Converter — refresh stale title assertion from the protected keyword-map title; add reverse-format propagation, invalid-input/recovery and narrow-screen assertions.
+2. JSON to CSV — malformed JSON, invalid root/item shape, RFC 4180 quoting/newline fixtures and download behavior.
+3. JSON to YAML — nested structures, supported JSON5 input, invalid feedback/recovery and empty-state behavior.
+4. List Converter — actual ascending/descending control behavior, order-preserving mode, trim/dedupe/wrapping and reverse/sort interaction.
+5. Text to Binary — explicit ASCII/byte-width contract, rejected invalid input and incomplete groups; never allow arbitrary non-binary text to be silently stripped.
+6. Text to Unicode — CJK/emoji scalar-code-point round trips, custom and mixed separators, out-of-range handling and HTML numeric-reference compatibility.
 
-S1′ freeze, existing-route-only policy, English-first single URL and no-cost implementation remain active. CI/Verify and Preview are not evidence of Google indexing, rankings, traffic, revenue or Production publication. DNS/Cloudflare/Worker/Pages settings, analytics consent, AdSense and manual Production release remain separately gated.
+The existing E2E tests contain stale page-title expectations for Color, List, Text to Binary and Text to Unicode. Update tests to the already protected titles; never change S1′ editorial copy to make a stale assertion pass. Source review does not establish that the live pages fail, nor does it establish keyword demand.
+
+### Operating controls
+
+One shared Chromium cohort at a time. Reuse the existing Verify lane, test ownership rules and grouped responsive screenshot upload. No new workflow/job/runner/Playwright project. No URL or guide growth, no keyword-map promotion, and no traffic, GSC, GA4, Bing, ranking, search-performance or analytics queries. CI and Pages Preview are not Production deployment or search-indexing evidence. Keep runtime-release, merge, Production deployment, DNS/Cloudflare, AdSense, consent and paid-spend decisions separate.
 
 ---
 
