@@ -28,7 +28,7 @@ The application supports English and Chinese runtime localization, but the curre
 This boundary is intentional and protected against false alternates. A future multilingual SEO project must meet the separate-URL requirements in `CONSTRAINTS.md` before changing `URL_LOCALIZED` or expanding the sitemap.
  
 
-Source review checkpoint 2026-12-11: six existing converter routes were source-reviewed for current behavior, compatibility constraints and acceptance coverage. Details: `docs/seo/route-acceptance-2026-12-11-converters.md`. This is not a claim that every page's editorial content was re-audited.
+Source review checkpoint 2026-12-11: seven existing converter routes were source-reviewed for current behavior, compatibility constraints and acceptance coverage. Details: `docs/seo/route-acceptance-2026-12-11-converters.md`. This is not a claim that every page's editorial content was re-audited.
 ## Product and page model
 
 The main site is a product-led utility site, not a generic article directory. A successful tool task is the primary user outcome; reuse and commercial outcomes are downstream measures, not assumptions to insert into copy.
