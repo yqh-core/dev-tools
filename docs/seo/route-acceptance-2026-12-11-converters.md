@@ -6,7 +6,7 @@ Work branch: \`test/seo-existing-converter-route-acceptance-2026-12-11\`
 
 ## Purpose
 
-Close source-confirmed acceptance gaps in six existing tool routes. The scope is current product behavior, test fidelity, and 320px responsive verification. It does not add search landing pages or claim search demand.
+Close source-confirmed acceptance gaps in seven existing tool routes. The scope is current product behavior, test fidelity, and 320px responsive verification. It does not add search landing pages or claim search demand.
 
 ## Route decisions
 
@@ -18,6 +18,7 @@ Close source-confirmed acceptance gaps in six existing tool routes. The scope is
 | \`/list-converter/\` | Actual sort selection, preserve input order by default, expose the already-described reverse control, exclusive reverse/sort state, responsive option wrapping | Correct stale title assertion; no title/body changes |
 | \`/text-to-binary/\` | Strict basic-ASCII 8-bit encoding/decoding, non-ASCII feedback, recovery, 320px fit | Enforce the locale's existing ASCII-only promise; preserve decoder separator/noise cleanup |
 | \`/text-to-unicode/\` | Preserve UTF-16 HTML numeric references; exercise CJK/emoji scalar code points, custom/mixed separators, range handling, 320px fit | Preserve the two documented output contracts |
+| \`/token-generator/\` | Verify protected title, configured length/character set, refresh output validity and 320px fit without asserting two random results must differ | Preserve the non-cryptographic warning; do not position it for secrets |
 
 ## Source-backed implementation notes
 
@@ -33,6 +34,10 @@ The English locale states that this tool converts basic ASCII to 8-bit groups an
 
 The locale distinguishes two workflows. HTML-reference mode is a legacy UTF-16 code-unit format; the scalar code-point workflow separately supports values such as emoji. Tests preserve that distinction. Do not replace the former with UTF-8 or scalar references.
 
+### Token Generator content-integrity note
+
+The service uses the shared `Math.random`-based shuffle utility, and both its locale description and guide notes explicitly warn that output is non-cryptographic. However, the same guide's FAQ currently claims it uses a browser cryptographic RNG and discusses security-strength recommendations. That conflicts with the implementation and the warning. This is a source-confirmed trust issue, not a claim about traffic or search performance. The guide is within the protected S1′ content freeze, so this batch does not rewrite it. Keep the route out of password/API-secret/session-token positioning and record the copy correction as blocked until an authoritative editorial clearance is added.
+
 ## Protected titles used by tests
 
 Browser titles are generated from each protected tool title plus \` - DigDevBox\`:
@@ -46,7 +51,7 @@ The test assertions are corrected to match the source-of-truth registry. Protect
 
 ## Validation design
 
-- Add all six existing specs to the one existing Main Chromium Verify invocation.
+- Add all seven existing specs to the one existing Main Chromium Verify invocation.
 - Reuse the existing responsive artifact upload approach and add exactly one grouped screenshot artifact.
 - Extend the existing workflow-ownership spec list and artifact inventory.
 - Update the audited \`actions/upload-artifact@v7.0.0\` count by one. No new workflow, job, runner, action dependency, or Playwright project.
