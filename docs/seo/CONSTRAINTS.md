@@ -13,7 +13,7 @@ These constraints are release and content safeguards. Where a fact is unknown, k
 3. Do not add URLs, clone near-duplicate tool pages, create doorway pages or expand the guide directory to satisfy a numeric target. A new URL requires a distinct user task, SERP evidence, a real implemented capability, unique page value, a canonical/cluster decision and an explicit record.
 4. Prefer shared technical quality, route integrity, discoverability, accessibility and product improvements that do not alter protected page copy.
 5. Keep route, canonical, sitemap, robots/noindex, locale and task-cluster registries as single sources of truth. Never weaken a gate merely to make a build pass.
-6. No arbitrary related links. A link must represent a genuine next step in the visitor's task.
+6. No arbitrary related links. A link must represent a genuine next step in the visitor's task. Explicit standalone tools in `src/seo/clusters.ts` have no genuine related-tool neighbours: keep their related-tools block absent rather than filling it with same-category suggestions; they remain discoverable through the tool catalogue and Sitemap.
 
 ## Locale and independent indexation
 

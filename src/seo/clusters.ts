@@ -337,8 +337,8 @@ export const TOOL_CLUSTERS: ToolCluster[] = [
  * 显式「独立工具」白名单：这些页**故意不归入任何簇**，因为没有语义合适的近邻，
  * 硬塞进某个簇反而违反「关联入口要符合用户真实任务」的簇设计原则（见文件头）。
  *
- * 这些工具仍可向用户提供同分类的下一步入口，但当前没有其它工具页会自然地反向链接到它们；
- * 因而必须显式记录为独立页，避免孤立页门禁把「无合适近邻」误当成缺陷。
+ * 这些工具没有语义合适的相关工具近邻，不能制造同分类推荐；它们的「相关工具」区块应保持隐藏。
+ * 它们仍可通过工具目录、自己的规范路由和 Sitemap 被发现，孤立页门禁只豁免其确实不存在的任务边。
  * 列在此处的每一个 path 都要写清「为什么没有近邻」，由 `tool-page.ts` 的 F5 防回归门禁校验：
  * **白名单之外的孤立页会让 `npm run build` 直接失败。**
  *
@@ -348,6 +348,9 @@ export const STANDALONE_ALLOWLIST: ReadonlySet<string> = new Set([
   // JS 键盘事件码实时查询器：全站唯一一件「按下一个键读 keyCode/code/修饰键」的工具，
   // 没有别的键码 / 事件调试器与之同任务。
   '/keycode-info',
+  // Open Graph / Twitter Card 元标签生成：当前没有同任务的社交分享卡片标记生成器或预览/校验工具。
+  // HTML 编辑器与普通网络工具不能替代这项特定的 head 元数据生成任务。
+  '/og-meta-generator',
   // 「历史上的今天」：联网资讯型工具，与任何开发者换算 / 转换 / 编码任务都不同源。
   '/today-in-history',
   // 随机端口号生成：当前工具集中没有端口分配、端口占用探测或端口服务发现工具；
@@ -365,7 +368,7 @@ for (const cluster of TOOL_CLUSTERS) {
   }
 }
 
-/** 取某工具的主簇；不属于任何簇时返回 undefined（调用方需按兜底处理）。 */
+/** 取某工具的主簇；不属于任何簇时返回 undefined（调用方需遵守受控兜底策略）。 */
 export function clusterOf(path: string): ToolCluster | undefined {
   return PRIMARY.get(path);
 }
@@ -376,7 +379,7 @@ export const CLUSTER_IDS: string[] = TOOL_CLUSTERS.map(cluster => cluster.id);
 export interface RelatedOptions<T extends { path: string; category?: string }> {
   /** 当前工具路由（不带尾斜杠）。 */
   path: string
-  /** 当前工具所属分类；仅当工具没有任何任务簇时用于兜底。 */
+  /** 当前工具所属分类；仅非独立白名单的无簇工具可用于受控兜底。 */
   category: string
   /** 候选集：客户端是 store 里的 tools（当前语言），构建期是 toolsWithCategory（en）。 */
   tools: T[]
@@ -385,11 +388,12 @@ export interface RelatedOptions<T extends { path: string; category?: string }> {
 }
 
 /**
- * 相关工具：按定义顺序聚合同一工具所属的全部簇；仅无任务簇的工具才使用同分类兜底。
+ * 相关工具：按定义顺序聚合同一工具所属的全部簇；仅非独立白名单的无簇工具才使用同分类兜底。
  *
  * 一个工具可以有多个任务关系（例如 Text Replacer 既是文本转换工具，也能实际应用正则表达式）。
  * related 聚合这些关系，让跨任务的下一步可发现；每个簇按自己的成员顺序输出并去重。
- * 有任务簇时不以宽泛分类补齐；无任务簇时才按同分类提供兜底入口。
+ * 有任务簇时不以宽泛分类补齐；无任务簇且不在 STANDALONE_ALLOWLIST 时才按同分类兜底。
+ * 独立工具的相关区块应保持隐藏，避免用数据库分类制造误导性下一步。
  * resolveWorkflow 仍只使用第一个主簇，因此多簇关系不会改变工具的主要工作流。
  */
 export function resolveRelated<T extends { path: string; category?: string }>(
@@ -416,7 +420,7 @@ export function resolveRelated<T extends { path: string; category?: string }>(
   // A task cluster is an explicit relevance contract. Do not dilute it with broad
   // category neighbours merely to fill the UI; sparse clusters are intentional.
   // Category fallback remains useful for tools that have no task-cluster membership.
-  if (clusters.length === 0 && picked.length < max && category) {
+  if (clusters.length === 0 && !STANDALONE_ALLOWLIST.has(path) && picked.length < max && category) {
     for (const tool of tools) {
       if (tool.category === category) {
         push(tool);
