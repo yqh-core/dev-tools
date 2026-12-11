@@ -199,3 +199,13 @@ A focused Main-based branch is prepared for the evidenced superseded-trigger tim
 - Cloudflare Pages `apistudio` check: IN PROGRESS. The current CoderKit Preview result has not yet been returned; therefore the two-Preview requirement is not complete.
 - GitHub currently reports mergeable=true / mergeable_state=unstable while the required checks are active. **Do not merge** until the exact new head has CI, Verify, CoderKit + API Studio Preview success and mergeability is clean.
 - The first head `725d9f7f` failed only because the shared workflow inventory still expected 16 checkout action references; the source-confirmed Main count is 17. The assertion was kept and corrected to 17 in current head `68d43af3`. No validation from the failed first head is reused.
+
+
+## Post-merge documentation refresh — 2026-12-12
+
+- Documentation PR #520 was merged to Main as `72cb60d46e2f9291b10df431a6b55fd955a4b855`. The execution checkpoint, commercialization decision and official competitor research are now on Main; `docs/seo/README.md` was extended additively and no previous README content was replaced.
+- PR #519 exact head `68d43af3b7ce8c812efb91c4a52e2524e3cd406d`: CI #48834502531 SUCCESS; independent Verify #48834502267 SUCCESS; build aggregate SUCCESS; responsive artifacts uploaded for JSON Workspace and RMB Uppercase.
+- PR #519 remains unmerged because its only reported Cloudflare check `Cloudflare Pages: apistudio` (check run #150157399968) still reports Build in progress. No `Cloudflare Pages: coderkit` check-run has been returned for this SHA. GitHub merge state remains `unstable`. Do not treat API Studio Preview as proof of the DigDevBox main-site Preview.
+- The earlier Main production baseline `b06ca5af` remains verified: Cloudflare `coderkit` deployment and post-deploy SEO Smoke attempt 2 both succeeded. PR #519 has not yet been deployed to Production.
+- The stale-source docs PR #521 was created from the post-merge branch rather than directly from Main and is closed as duplicate; no source content was lost. This refresh is based on current Main `72cb60d`.
+- No traffic, GSC, GA4, Bing, ranking or analytics data was accessed. No protected S1′ copy, new URL, Ads settings, account, cloud storage or checkout change was made.
