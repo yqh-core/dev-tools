@@ -153,9 +153,12 @@ describe('SEO production crawl change classification', () => {
 
     expect(workflow).toContain("ref: ${{ github.event.workflow_run.head_branch == 'main' && 'main' || github.sha }}");
     expect(workflow).not.toContain("ref: ${{ github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_sha || github.sha }}");
-    expect(workflow).toContain('confirm-current-main:');
-    expect(workflow).toContain('needs: [detect-site-changes, wait-for-deploy, confirm-current-main]');
-    expect(workflow).toContain("needs.confirm-current-main.outputs.target_is_current == 'true'");
+    const confirmJob = workflow.split('  confirm-current-main:\\n')[1]?.split('\\n  crawl:\\n')[0] ?? '';
+    const crawlJob = workflow.split('\\n  crawl:\\n')[1] ?? '';
+    expect(confirmJob).toContain('needs: [detect-site-changes, wait-for-deploy]');
+    expect(confirmJob).not.toContain('needs.confirm-current-main');
+    expect(crawlJob).toContain('needs: [detect-site-changes, wait-for-deploy, confirm-current-main]');
+    expect(crawlJob).toContain("needs.confirm-current-main.outputs.target_is_current == 'true'");
     expect(workflow).toContain('Confirm the target SHA is still current Main after deployment wait');
   });
 
