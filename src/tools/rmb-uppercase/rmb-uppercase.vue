@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { formatRmbUppercase, type RmbUppercaseLexicon } from './rmb-uppercase.model';
+import { type RmbUppercaseLexicon, formatRmbUppercase } from './rmb-uppercase.model';
 
 const DIGITS = ['零', '壹', '贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖'];
 const UNITS = ['', '拾', '佰', '仟'];
