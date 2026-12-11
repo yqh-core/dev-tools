@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { formatRmbUppercase } from './rmb-uppercase.model';
 
+// Keep UI copy here so the source-locale ratchet can audit the visible language independently of the formatter.
+
 const DIGITS = ['零', '壹', '贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖'];
 const UNITS = ['', '拾', '佰', '仟'];
 const GROUPS = ['', '万', '亿', '万亿'];
