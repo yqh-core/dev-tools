@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { formatRmbUppercase, type RmbUppercaseLexicon, type RmbUppercaseOptions } from './rmb-uppercase.model';
+import { formatRmbUppercase } from './rmb-uppercase.model';
 
-const lexicon: RmbUppercaseLexicon = {
+const lexicon = {
   digits: ['零', '壹', '贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖'],
   units: ['', '拾', '佰', '仟'],
   groups: ['', '万', '亿', '万亿'],
@@ -17,7 +17,7 @@ const lexicon: RmbUppercaseLexicon = {
   fenUnit: '分',
 };
 
-function format(value: string, options: RmbUppercaseOptions = {}) {
+function format(value: string, options: { withPrefix?: boolean, useYuan?: boolean } = {}) {
   return formatRmbUppercase(value, lexicon, options);
 }
 
