@@ -44,7 +44,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/classify-docs-only.mjs
       - name: Test safe Main merge-check reuse and crawl scoping
-        run: node --test scripts/detect-main-merge-reuse.node-check.mjs scripts/seo-crawl-gate-selection.node-check.mjs
+        run: node --test scripts/detect-main-merge-reuse.node-check.mjs scripts/seo-crawl-gate-selection.node-check.mjs scripts/seo-production-deploy-guard.node-check.mjs
       - name: Test CI and Verify validation ownership
         run: node --test scripts/workflow-validation-ownership.check.mjs scripts/verify-gate-aggregation.node-check.mjs scripts/unit-converter-production-smoke.node-check.mjs scripts/workflow-action-runtime.node-check.mjs
       - name: Reuse only successful checks for a tree-identical merged PR
