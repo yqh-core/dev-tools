@@ -222,6 +222,12 @@ test('the workflow requires the current-SHA output before crawl and crawl-qualit
   );
 
   assert.match(workflow, /target_is_current: \$\{\{ steps\.wait\.outputs\.target_is_current \}\}/);
-  assert.match(workflow, /needs\.wait-for-deploy\.outputs\.target_is_current == 'true'/);
+  const waitJob = workflow.split('  wait-for-deploy:\\n')[1].split('\\n  crawl:\\n')[0];
+  const crawlJob = workflow.split('  crawl:\\n')[1].split('\\n  crawl-quality-gate:\\n')[0];
+  const qualityGateJob = workflow.split('  crawl-quality-gate:\\n')[1];
+
+  assert.doesNotMatch(waitJob, /needs\\.wait-for-deploy\\.outputs\\.target_is_current/);
+  assert.match(crawlJob, /needs\\.wait-for-deploy\\.outputs\\.target_is_current == 'true'/);
+  assert.match(qualityGateJob, /needs\\.wait-for-deploy\\.outputs\\.target_is_current == 'true'/);
   assert.match(workflow, /node scripts\/wait-for-seo-production-deploy\.mjs/);
 });
