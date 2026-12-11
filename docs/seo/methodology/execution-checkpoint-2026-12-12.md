@@ -59,3 +59,10 @@ The latest saved crawl is a representative 50-page sample from 2026-12-10, not a
 - **NOT ESTABLISHED:** SEO lift, paid conversion, DigDevBox price, revenue or market demand.
 
 No traffic, Search Console, Analytics, ranking or search-performance data was requested or used for this checkpoint. No paid tool, external spend, ad review, payment setup, production deployment, DNS/Cloudflare change, protected page-copy edit or new URL was made.
+
+
+## README link output check — 2026-12-12
+
+A static inspection of the generated-tools block in the branch README found 121 tool links. All 121 use the canonical https://www.digdevbox.com host and a trailing-slash route; no host/path normalization mismatch was found in the current README output.
+
+This is a static-output check only. The README generator itself was not executed: an isolated repository clone could not be obtained because the execution environment could not resolve github.com. Therefore the build-time scripts/sync-readme.mjs --check remains the required pending validation for PR #517. Do not mark the generator change validated from this static check.
