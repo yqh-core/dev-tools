@@ -95,14 +95,6 @@ const mainSpecs = [
   'src/tools/text-to-unicode/text-to-unicode.e2e.spec.ts',
   'src/tools/token-generator/token-generator.e2e.spec.ts',
   'src/tools/date-time-converter/date-time-converter.e2e.spec.ts',
-  'src/tools/color-converter/color-converter.e2e.spec.ts',
-  'src/tools/date-time-converter/date-time-converter.e2e.spec.ts',
-  'src/tools/json-to-csv/json-to-csv.e2e.spec.ts',
-  'src/tools/json-to-yaml-converter/json-to-yaml.e2e.spec.ts',
-  'src/tools/list-converter/list-converter.e2e.spec.ts',
-  'src/tools/text-to-binary/text-to-binary.e2e.spec.ts',
-  'src/tools/text-to-unicode/text-to-unicode.e2e.spec.ts',
-  'src/tools/token-generator/token-generator.e2e.spec.ts',
   'src/tools/pdf-signature-checker/pdf-signature-checker.e2e.spec.ts',
   'src/tools/unix-timestamp-converter/unix-timestamp-converter.e2e.spec.ts',
   'src/tools/rmb-uppercase/rmb-uppercase.e2e.spec.ts',
@@ -144,6 +136,7 @@ const mainArtifacts = [
   'json-toml-yaml-converters-responsive',
   'temperature-px-rem-responsive',
   'eight-existing-routes-responsive',
+  'rmb-uppercase-responsive',
 ];
 
 function jobSection(name, nextName) {
