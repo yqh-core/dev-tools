@@ -109,3 +109,27 @@ Issue [#400](https://github.com/yqh-core/dev-tools/issues/400) already records a
 - PR #518 corrected head `485b72e54e438b53764a00d5fa3ba899debad04e`: CI SUCCESS; independent Verify still IN PROGRESS at the latest query. Its branch base is pre-integration Main 8f35f018; merge only after exact-head Verify and current GitHub mergeability/rebase state are confirmed.
 - PR #517 remains Draft. The README script still requires a real `pnpm build:main` / `scripts/sync-readme.mjs --check` execution; static inspection of 121 generated README links is not a substitute.
 - Do not treat the two code merges as Production release confirmation. Do not request a Search Console inspection, AdSense review, or payment setup on the basis of these checks.
+
+
+## Production smoke recovery — 2026-12-12
+
+The first superseded-trigger smoke attempt failed before Cloudflare finished its Pages build. A retry was performed only after the exact Main deployment check completed successfully.
+
+- Cloudflare `Cloudflare Pages: coderkit` check for Main SHA `b06ca5af44a727d961cfb5579549915eaae51211`: **SUCCESS**, completed at 2026-12-11 17:05:27 UTC (Cloudflare App ID 85455; latest commit displayed as b06ca5a).
+- First post-deploy smoke attempt #48831261713 (attempt 1): failed after six 10-second homepage marker probes; the live marker was still the previous `8f35f018` build.
+- The same workflow's failed Production smoke job was rerun as attempt 2 after the exact Cloudflare check succeeded. Job `150150579094` completed all steps successfully:
+  - Exact live marker and ancestry accepted for `b06ca5af44a727d961cfb5579549915eaae51211`.
+  - Production homepage H1, canonical host, robots.txt and sitemap.xml passed.
+  - Legacy archive noindex checks and selected crawler-facing landing routes passed.
+  - Six route-specific 1200×630 social cards returned HTTP 200 with correct metadata and unique URLs.
+  - Unit Converter production route/content passed.
+  - Crontab Generator production route and five-field Unix contract passed.
+  - Both apex and www production hosts served the enforcing CSP and no Preview-only Report-Only header.
+- The retry's smoke job steps all completed successfully. The workflow run was still finalizing at the latest poll; do not label the whole workflow terminal SUCCESS until GitHub reports that terminal state.
+- The original stale Verify event was therefore recovered against the current Main release; this was not a second deployment, a code change or a traffic/analytics review.
+
+### Superseded-branch retry correction
+
+The current superseded-Verify branch uses 6 × 10-second live-marker probes while the standard exact Cloudflare check path uses up to 90 × 10-second attempts. The exact Coderkit deployment was completed 4m27s after the first post-deploy run started, so the 60-second superseded branch could not cover the observed provider build interval. Align that branch with the existing 90-attempt bounded wait, preserving exact SHA, Main ancestry, no-cache live-marker and fail-closed checks. Keep this as one focused workflow/test PR after the currently running Main and JSON Workspace Verify lanes finish; do not change the polling interval or claim provider-build savings from this sample.
+
+The latest Main Verify `#48831259173` and PR #518 independent Verify `#48830565504` were still running when this section was recorded. No additional browser-validation cohort was started.
