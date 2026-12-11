@@ -66,8 +66,8 @@ function intToCn(raw: string, lexicon: RmbUppercaseLexicon): string {
     output += converted + unit;
   }
   return output
-    .replace(new RegExp(`\${lexicon.digits[0]}{2,}`, 'g'), lexicon.digits[0])
-    .replace(new RegExp(`\${lexicon.digits[0]}+$`), '');
+    .replace(new RegExp(`${lexicon.digits[0]}{2,}`, 'g'), lexicon.digits[0])
+    .replace(new RegExp(`${lexicon.digits[0]}+$`), '');
 }
 
 /** Format RMB amounts without overflowing the supported large-unit table or truncating sub-fen precision. */
