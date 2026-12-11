@@ -131,7 +131,7 @@ const mainArtifacts = [
   'xml-formatter-yaml-prettify-responsive',
   'json-toml-yaml-converters-responsive',
   'temperature-px-rem-responsive',
-  'six-existing-converters-responsive',
+  'seven-existing-routes-responsive',
 ];
 
 function jobSection(name, nextName) {
