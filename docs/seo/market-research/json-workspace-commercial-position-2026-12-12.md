@@ -81,3 +81,30 @@ Exact source files:
 - No traffic, GSC, GA4, Bing, rank, search-performance or analytics data was accessed.
 - No product runtime, page copy, route, account system, storage, payment or production setting changed.
 - No CI, build or tests were run for this research note.
+
+
+## Pricing and offer-state verification — 2026-12-12
+
+The public pricing evidence is useful for identifying product packaging patterns, but it is not evidence of sales, conversion or willingness to pay for DigDevBox.
+
+### JSON Hero
+
+- Its official pricing page displays a free local editor and a proposed Pro tier with a 100 KB → 1 MB document/share limit, selectable share expiry, saved collections, and higher share quotas. It displays ₹99/month for India but explicitly says “Pro is not on sale yet”; classify this as an announced offer, not a confirmed purchasable plan. Source: https://jsonhero.dev/pricing.html
+- The official FAQ currently indexed separately describes Pro as an optional subscription and states ₹99/month or ₹999/year in India, and $4.99/month or $49/year elsewhere; the Terms describe optional monthly/annual paid plans and Paddle as reseller/Merchant of Record. These statements conflict with the pricing page's not-on-sale notice. Do not infer that checkout is presently available or use the FAQ price as an executable benchmark until the product's current checkout/availability is independently confirmed. Sources: https://jsonhero.dev/faq.html and https://jsonhero.dev/terms.html
+- Commercial lesson: the proposed paid boundary is larger/longer-lived sharing and saved collections, while the formatter remains free. The public offer is not proof that DigDevBox users want those features.
+
+### JSONata Studio
+
+- Its current public Pricing page lists Community Free with local storage, public sharing and 1 MB database storage; Professional at $5/month with database storage, teams, projects, expression debugger and 1 GB database storage; and Business at $5/user/month with central billing, administration and role-based access control. Source: https://www.jsonatastudio.com/pricing
+- The product documentation describes saved playgrounds, Git-like history, team sharing/collaboration, AI assistance and stepwise expression debugging as paid-user capabilities. Source: https://jsonatastudio.com/docs
+- Commercial lesson: its pricing differentiates the free local workflow from persistent database-backed projects, debugging and collaboration. It is a specialist JSONata product; these prices are not directly comparable to DigDevBox's general-purpose JSON workbench.
+
+### JSONPath Playground and FormatJSON
+
+- JSONPath Playground documents an RFC 9535-oriented query editor with diagnostics, autocomplete, signature help, hover documentation, schema annotations and custom functions. Source: https://jsonpath.dev/
+- FormatJSON's public documentation describes local JSON formatting, comparison, supplied-schema validation and import/export to JSON/CSV/TSV/YAML/XML. Its current privacy page says sharing encodes the JSON in the link itself rather than uploading it. Sources: https://www.formatjson.com/docs/json-formatter and https://www.formatjson.com/privacy
+- No paid-plan claim is made here for either product; only their publicly documented feature positioning is used.
+
+### Decision unchanged
+
+Keep the existing DigDevBox JSON Workspace free and local-first. The strongest present differentiation remains the linked multi-step pipeline and its supported cross-format operations. Optional continuity remains a product hypothesis only. No new feature, price, paid tier, account, cloud storage, checkout, provider or production configuration is authorized by this research. Do not infer demand, revenue or sales from competitor prices.
