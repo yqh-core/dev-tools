@@ -23,7 +23,7 @@ The existing-route inventory identified ten tool E2E specs that were present in 
 - Existing canonical route: `/pdf-signature-checker/`.
 - Existing implementation and fixture/unit tests distinguish non-PDF, unsigned, unsupported signature format, truncated PDF, signed-but-untrusted certificate and tampered signature states.
 - The previous browser spec checked the title only. This batch adds browser-level file upload acceptance using the repository's existing real PDF fixtures.
-- Mobile screenshots cover the actual unsigned and signed-but-untrusted result states at 320px, with a no-horizontal-overflow assertion.
+- Mobile screenshots scroll the actual unsigned alert and the three-axis signed-but-untrusted status card into the 320px viewport; each target is asserted visible and the page is checked for horizontal overflow. These are viewport captures, not just the page's introductory fold.
 - Tests explicitly preserve the product's trust boundary: cryptographic integrity, certificate trust and certificate validity are separate signals; technical output is not a legal-validity determination.
 
 ## Test and release controls
