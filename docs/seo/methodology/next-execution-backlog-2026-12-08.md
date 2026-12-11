@@ -22,6 +22,14 @@
 3. Do not open another shared Chromium cohort or unrelated product branch while the existing route-acceptance candidates remain unresolved. Continue only source-backed, non-duplicative work on the existing plan.
 4. No PR merge, Production deploy, Cloudflare/DNS configuration change, live crawl dispatch, AdSense action or paid spend is part of this checkpoint.
 
+
+### Cross-repository Runner constraint — DigImg only
+
+- The separate private repository `yqh-core/digimg` records a confirmed GitHub-hosted Actions billing-window hard stop in [Issue #79](https://github.com/yqh-core/digimg/issues/79) and [Report #48](https://github.com/yqh-core/digimg/blob/review/digimg-pro-clean-snapshot-20261210/owner-deliveries/pro-commercialization/48-runner-billing-hard-stop-and-no-repeat-policy-2026-12-11.md): included compute $12/$12 exhausted; five budgets are each $0/$0 with 100% Usage blocked; alerts On; `billing_soft_limit_user_budgets=false`; approximate reset 2027-01-01. Do not dispatch/rerun DigImg Actions, repeat zero-step probes, use `ubuntu-slim` as a bypass, change billing protections or touch quarantined Win11 Runner #65.
+- This is a **DigImg private-repository allocation diagnosis**, not evidence that the public `yqh-core/dev-tools` repository has the same runner configuration or billing failure. Keep the scopes separate; do not infer one repository's runner status from the other.
+- DigDevBox PRs #514 and #515 remain latest-head **NOT REVALIDATED** after their `[skip ci]` test-only corrections; there are no check-runs on those tips. Their parent-head results are not reused. This status is not being attributed to the DigImg runner diagnosis.
+- The current SEO documentation change itself uses `[skip ci]`; no new workflow, test, build, browser run or live crawl is requested.
+
 ### Commercialization and content boundaries
 - DigDevBox's primary product conversion remains successful completion of a real tool task; reuse and revenue are downstream outcomes, not assumed from page views or URL counts.
 - AdSense readiness remains **BLOCKED on owner-side evidence** in Issue #196: current Sites approval/ads.txt status and Policy Center details are not available in repository evidence. The old “Low value content” screenshot is historical, not current account state. Do not request review without current owner evidence and the applicable approval.
