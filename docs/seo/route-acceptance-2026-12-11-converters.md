@@ -46,6 +46,7 @@ Browser titles are generated from each protected tool title plus \` - DigDevBox\
 - List Converter — Sort & Deduplicate - DigDevBox
 - Text to Binary Converter — ASCII 8-Bit Encoder & Decoder - DigDevBox
 - Text to Unicode Converter — Decimal HTML References & Code Points - DigDevBox
+- Random Token Generator — Custom Length & Character Sets - DigDevBox
 
 The test assertions are corrected to match the source-of-truth registry. Protected page titles are not rewritten.
 
