@@ -136,7 +136,7 @@ export async function waitForExactProductionDeployment({
     }
   }
 
-  throw new Error('dev-tools Cloudflare deployment did not complete within 15 minutes.');
+  throw new Error('dev-tools Cloudflare deployment did not complete within the configured polling window.');
 }
 
 async function main() {
@@ -160,6 +160,9 @@ async function main() {
     repository: process.env.GITHUB_REPOSITORY,
     token: process.env.GITHUB_TOKEN,
     waitForDeploy: process.env.WAIT_FOR_DEPLOY === 'true',
+    onProgress: ({ attempt, maxAttempts, status }) => {
+      console.log('Waiting for the exact Main Pages deployment (' + attempt + '/' + maxAttempts + '): ' + status);
+    },
   });
 
   appendFileSync(outputPath, 'target_is_current=' + String(result.targetIsCurrent) + '\n');

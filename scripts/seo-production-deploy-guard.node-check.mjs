@@ -175,7 +175,7 @@ test('fails closed when the exact deployment does not appear before the poll lim
       sleepImpl: async () => {},
       maxAttempts: 2,
     }),
-    /did not complete within 15 minutes/,
+    /did not complete within the configured polling window/,
   );
 });
 
