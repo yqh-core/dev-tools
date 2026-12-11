@@ -175,3 +175,15 @@ A focused Main-based branch is prepared for the evidenced superseded-trigger tim
 - `scripts/post-deploy-workflow.test.mjs`: assertion/name updated to require the 90-probe bound and retained 10-second interval.
 - All fail-closed SHA, current Main, ancestry, live marker and no-cache checks remain unchanged. No check_run.completed shortcut is added.
 - No PR or tests have been opened for this commit yet. Wait for current Main Verify #48831259173 to finish before opening any new full browser-validation PR.
+
+
+## Main verification and replacement PR state — 2026-12-12
+
+- Main CI run #48831259099: SUCCESS.
+- Main independent Verify #48831259173: terminal SUCCESS; Main browser suite, all responsive evidence uploads, validation aggregate all passed. API Studio lane skipped by the main-site-only path classifier.
+- Post-deploy SEO smoke #48831261713 attempt 2: terminal SUCCESS (the production-smoke job and separate homepage visual job both passed).
+- Current-Main input-boundary validation is consolidated in [PR #519](https://github.com/yqh-core/dev-tools/pull/519):
+  - Initial head `725d9f7f7942f0cb2ac73d5028d3c9e2e1f2a99e` failed the workflow ownership count because inherited action inventory still expected 16 checkout references; current Main actually has 17. The exact assertion was retained.
+  - Updated head `68d43af3b7ce8c812efb91c4a52e2524e3cd406d` fixes the inventory to the observed 17. The classifier's 34 focused checks now pass (33 general ownership/SEO checks and the previously failing action inventory is being rechecked on the new head); the new exact CI run #48834502531 is active and Verify #48834502267 is queued/starting. Both Pages Preview outcomes remain pending at this poll.
+  - Do not merge #519 until exact-head CI, independent Verify and both Pages Preview checks all pass and GitHub reports mergeable.
+- Old PR #518 and #513 remain open as fallbacks only; their stale-base checks are not used for #519. Close them only after #519 has fully passed or been integrated.
