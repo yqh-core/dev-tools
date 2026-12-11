@@ -12,6 +12,9 @@ const lexicon: RmbUppercaseLexicon = {
   invalidInput: '请输入合法的数字金额，如 1234.56、107000、0.07',
   integerRange: '整数部分最多支持 16 位数字（万亿级）',
   decimalPrecision: '小数部分最多支持两位（角、分）',
+  wholeUnit: '整',
+  jiaoUnit: '角',
+  fenUnit: '分',
 };
 
 function format(value: string, options: RmbUppercaseOptions = {}) {
