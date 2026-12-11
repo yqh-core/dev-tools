@@ -41,7 +41,6 @@ test.describe('Unix timestamp converter', () => {
     await page.getByTestId('unix-timestamp-converter-input').fill('1681333824000');
 
     await expect(page.getByTestId('unix-timestamp-converter-format-select')).toContainText('Timestamp');
-    await expect(page.getByTestId('Timestamp')).toHaveValue('1681333824000');
     const secondsOutput = page.getByTestId('Unix timestamp');
     const millisecondsOutput = page.getByTestId('Timestamp');
     const utcOutput = page.getByTestId('UTC format');
@@ -49,6 +48,10 @@ test.describe('Unix timestamp converter', () => {
     await expect(millisecondsOutput).toHaveValue('1681333824000');
     await expect(utcOutput).toHaveValue('Wed, 12 Apr 2023 21:10:24 GMT');
     await expect(utcOutput).toBeVisible();
+
+    // The 13-digit millisecond value must fit in the visible field, not only in its DOM value.
+    const millisecondsFieldWidth = await millisecondsOutput.evaluate(element => element.getBoundingClientRect().width);
+    expect(millisecondsFieldWidth).toBeGreaterThanOrEqual(150);
     await expectNoHorizontalOverflow(page);
 
     // Capture the actual converted values, not only the page's introductory fold.
