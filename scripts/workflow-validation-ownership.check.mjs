@@ -98,6 +98,7 @@ const mainSpecs = [
   'src/tools/pdf-signature-checker/pdf-signature-checker.e2e.spec.ts',
   'src/tools/unix-timestamp-converter/unix-timestamp-converter.e2e.spec.ts',
   'src/tools/rmb-uppercase/rmb-uppercase.e2e.spec.ts',
+  'src/pages/static-html-discovery.e2e.spec.ts',
   'src/tools/px-rem-converter/px-rem-converter.e2e.spec.ts',
   'src/pages/home-task-discovery.e2e.spec.ts',
   'src/pages/homepage-visual-baseline.e2e.spec.ts',
