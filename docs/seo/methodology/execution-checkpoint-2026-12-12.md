@@ -140,3 +140,13 @@ The latest Main Verify `#48831259173` and PR #518 independent Verify `#488305655
 - Cloudflare Pages `coderkit` exact Main check on b06ca5af: SUCCESS at 17:05:27 UTC.
 - Post-deploy smoke Production job `150150579094` on retry attempt 2: **SUCCESS**. It accepted the exact live build SHA b06ca5af and passed crawler-facing route/metadata checks, six social-card responses, Unit Converter, Crontab Generator, legacy noindex and enforcing CSP. The parent workflow still has its separate `production-homepage-visual` job in progress, so the full workflow is not yet reported terminal SUCCESS.
 - PR #518 exact CI + Verify + both Pages Preview checks: SUCCESS; GitHub reports clean mergeability. Do not merge during current Main Verify.
+
+
+## JSON Workspace branch alignment — 2026-12-12
+
+PR #518's exact-head CI, independent Verify and both Pages Preview checks passed, and GitHub reported the old PR mergeable. However, its branch was based on the prior Main `8f35f018`, not current Main `b06ca5af`. In accordance with the repository's no-stale-branch integration rule, the same five changed files were transplanted into one commit on a clean branch from current Main:
+
+- New branch: `fix/json-workspace-state-import-bounds-main-20261212`
+- New current-Main-based commit: `de2413f9c1e3fa732aa1afe1937510dccf9f5a79`
+- Compare against current Main: exactly 1 commit ahead, 0 behind; exactly the five intended JSON Workspace source/test/evidence files differ.
+- No tests have yet been run on the new Main-based head. Do not reuse old PR checks as evidence for the new SHA. Open the replacement PR and run exact-head CI/Verify only after current Main Verify #48831259173 reaches a terminal result, so there is no competing full browser-validation cohort.
