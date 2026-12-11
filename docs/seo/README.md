@@ -588,3 +588,12 @@ Never convert keyword-map priority, third-party volume/KD, average position, a s
 - Record evidence window, source URL, affected routes, decisions and reviewer.
 - Do not create a competing backlog; update/reconcile existing Issues #57/#58/#59/#64 where appropriate.
 - No production deployment, DNS, analytics-consent change, AdSense review or sitewide page expansion is authorized by this archive.
+
+
+## Current Main-based execution and commercialization records — 2026-12-12
+
+- [Execution checkpoint](methodology/execution-checkpoint-2026-12-12.md): exact GitHub revisions, release verification, open PR gates and next execution order.
+- [Main-site commercialization decision](commercialization/main-site-commercialization-execution-2026-12-12.md): preserve the free local-first core; defer subscriptions, accounts and cloud persistence until recurring value is evidenced.
+- [JSON Workspace competitor and product-position research](market-research/json-workspace-commercial-position-2026-12-12.md): official competitor capability and pricing statements, including conflicts/availability caveats.
+
+These are source/evidence records, not claims of rankings, traffic, sales, revenue or paid demand. No traffic, Search Console, GA4, Bing performance, ranking or analytics data is included.
