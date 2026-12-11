@@ -10,6 +10,7 @@ The first superseded-event detector correctly compared the completed Verify SHA 
 ## Implementation
 
 - Extract the wait logic into `scripts/wait-for-seo-production-deploy.mjs`.
+- The wait job checks out current `main` before executing the helper, so no pre-merge branch checkout or missing-script dependency is introduced.
 - Re-fetch current Main before waiting, before each poll and immediately after the exact `Cloudflare Pages: coderkit` check succeeds.
 - For crawler-control-only `workflow_run` events that do not wait for a deployment, re-check Main again before producing a positive output.
 - Write `target_is_current=true|false` to the wait job output.

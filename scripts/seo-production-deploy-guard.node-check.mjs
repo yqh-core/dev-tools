@@ -230,6 +230,8 @@ test('the workflow requires the current-SHA output before crawl and crawl-qualit
   const qualityGateJob = workflow.slice(qualityGateStart);
 
   assert.equal(waitJob.includes('needs.wait-for-deploy.outputs.target_is_current'), false);
+  assert.ok(waitJob.includes('uses: actions/checkout@v7.0.1'));
+  assert.ok(waitJob.includes('ref: main'));
   assert.ok(crawlJob.includes("needs.wait-for-deploy.outputs.target_is_current == 'true'"));
   assert.ok(qualityGateJob.includes("needs.wait-for-deploy.outputs.target_is_current == 'true'"));
   assert.match(workflow, /node scripts\/wait-for-seo-production-deploy\.mjs/);
