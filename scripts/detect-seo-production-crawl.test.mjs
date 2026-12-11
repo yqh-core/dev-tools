@@ -158,10 +158,9 @@ describe('SEO production crawl change classification', () => {
     const crawlJob = workflow.split(newline + '  crawl:')[1] ?? '';
     expect(waitJob).toContain('target_is_current: ${{ steps.wait.outputs.target_is_current }}');
     expect(waitJob).toContain('id: wait');
-    expect(waitJob).toContain("requireCurrentMain('before deployment poll ' + attempt)");
-    expect(waitJob).toContain("requireCurrentMain('after deployment wait')");
-    expect(waitJob).toContain("isTargetCurrentMain(targetSha, currentMainSha)");
-    expect(waitJob).toContain("ref: ${{ github.event.workflow_run.head_branch == 'main' && 'main' || github.sha }}");
+    // The wait logic is isolated in a Node helper and always runs from current Main.
+    expect(waitJob).toContain('ref: main');
+    expect(waitJob).toContain('run: node scripts/wait-for-seo-production-deploy.mjs');
     expect(crawlJob).toContain('needs: [detect-site-changes, wait-for-deploy]');
     expect(crawlJob).toContain("needs.wait-for-deploy.outputs.target_is_current == 'true'");
     expect(crawlJob).not.toContain('confirm-current-main');
