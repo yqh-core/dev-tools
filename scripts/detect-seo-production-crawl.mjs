@@ -24,6 +24,10 @@ const matrixFor = scope => ({
       : [],
 });
 
+export function isTargetCurrentMain(targetSha, currentMainSha) {
+  return Boolean(targetSha && currentMainSha && targetSha === currentMainSha);
+}
+
 export function classifyProductionCrawl({
   eventName,
   source,
