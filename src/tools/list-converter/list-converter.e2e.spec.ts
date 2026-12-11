@@ -56,6 +56,20 @@ test.describe('SEO existing-route acceptance - List Converter', () => {
     await expect(output(page)).toContainText("'1', '2', '4', '3', '5'");
   });
 
+  test('wraps the list and preserves configured line breaks', async ({ page }) => {
+    await page.getByTestId('keepLineBreaks').check();
+    await input(page).fill('a\nb');
+    await page.getByTestId('listPrefix').fill('<ul>');
+    await page.getByTestId('listSuffix').fill('</ul>');
+    await page.getByTestId('itemPrefix').fill('<li>');
+    await page.getByTestId('itemSuffix').fill('</li>');
+
+    await expect(output(page)).toContainText('<ul>');
+    await expect(output(page)).toContainText('<li>a</li>');
+    await expect(output(page)).toContainText('<li>b</li>');
+    await expect(output(page)).toContainText('</ul>');
+  });
+
   test('keeps the controls and converted list inside a 320px viewport', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 320, height: 844 });
     await input(page).fill('delta\ncharlie\nbravo\nalpha');
