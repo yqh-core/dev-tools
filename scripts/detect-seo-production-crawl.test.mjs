@@ -153,7 +153,7 @@ describe('SEO production crawl change classification', () => {
 
     expect(workflow).toContain("ref: ${{ github.event.workflow_run.head_branch == 'main' && 'main' || github.sha }}");
     expect(workflow).not.toContain("ref: ${{ github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_sha || github.sha }}");
-    const confirmJob = workflow.split('  confirm-current-main:\\n')[1]?.split('\\n  crawl:\\n')[0] ?? '';
+    const confirmJob = workflow.split('  confirm-current-main:\n')[1]?.split('\n  crawl:\n')[0] ?? '';
     const crawlJob = workflow.split('\\n  crawl:\\n')[1] ?? '';
     expect(confirmJob).toContain('needs: [detect-site-changes, wait-for-deploy]');
     expect(confirmJob).not.toContain('needs.confirm-current-main');
