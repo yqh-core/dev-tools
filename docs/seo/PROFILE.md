@@ -1,7 +1,7 @@
 # DigDevBox main-site SEO profile
 
 Profile owner: DigDevBox project owner  
-Last verified against repository source: 2026-12-09  
+Last verified against repository source: 2026-12-11 (rechecked site identity, canonical origin/path normalization and locale/indexation flags at Main `8f35f01861355c65fac28dd29799627dba6d07b5`)  
 Repository: `yqh-core/dev-tools`
 
 ## Site identity
