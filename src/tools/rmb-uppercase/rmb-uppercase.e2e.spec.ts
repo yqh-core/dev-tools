@@ -58,6 +58,9 @@ test.describe('RMB uppercase formatter range and precision', () => {
     expect(secondOption!.y).toBeGreaterThan(firstOption!.y);
 
     await amount.fill('10000000000000000');
+    const errorMessage = page.getByText('整数部分最多支持 16 位数字（万亿级）');
+    await expect(errorMessage).toBeVisible();
+    await errorMessage.scrollIntoViewIfNeeded();
     const dimensions = await page.evaluate(() => ({
       documentWidth: document.documentElement.scrollWidth,
       viewportWidth: document.documentElement.clientWidth,
@@ -66,7 +69,10 @@ test.describe('RMB uppercase formatter range and precision', () => {
     await page.screenshot({ path: testInfo.outputPath('rmb-uppercase-error-320.png'), fullPage: true });
 
     await amount.fill('1234.56');
-    await expect(page.getByLabel('中文大写：')).toHaveValue('壹仟贰佰叁拾肆元伍角陆分');
+    const result = page.getByLabel('中文大写：');
+    await expect(result).toHaveValue('壹仟贰佰叁拾肆元伍角陆分');
+    await expect(result).toBeVisible();
+    await result.scrollIntoViewIfNeeded();
     const resultDimensions = await page.evaluate(() => ({
       documentWidth: document.documentElement.scrollWidth,
       viewportWidth: document.documentElement.clientWidth,
