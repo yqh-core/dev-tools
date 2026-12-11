@@ -222,12 +222,15 @@ test('the workflow requires the current-SHA output before crawl and crawl-qualit
   );
 
   assert.match(workflow, /target_is_current: \$\{\{ steps\.wait\.outputs\.target_is_current \}\}/);
-  const waitJob = workflow.split('  wait-for-deploy:\\n')[1].split('\\n  crawl:\\n')[0];
-  const crawlJob = workflow.split('  crawl:\\n')[1].split('\\n  crawl-quality-gate:\\n')[0];
-  const qualityGateJob = workflow.split('  crawl-quality-gate:\\n')[1];
+  const waitStart = workflow.indexOf('  wait-for-deploy:');
+  const crawlStart = workflow.indexOf('  crawl:', waitStart);
+  const qualityGateStart = workflow.indexOf('  crawl-quality-gate:', crawlStart);
+  const waitJob = workflow.slice(waitStart, crawlStart);
+  const crawlJob = workflow.slice(crawlStart, qualityGateStart);
+  const qualityGateJob = workflow.slice(qualityGateStart);
 
-  assert.doesNotMatch(waitJob, /needs\\.wait-for-deploy\\.outputs\\.target_is_current/);
-  assert.match(crawlJob, /needs\\.wait-for-deploy\\.outputs\\.target_is_current == 'true'/);
-  assert.match(qualityGateJob, /needs\\.wait-for-deploy\\.outputs\\.target_is_current == 'true'/);
+  assert.equal(waitJob.includes('needs.wait-for-deploy.outputs.target_is_current'), false);
+  assert.ok(crawlJob.includes("needs.wait-for-deploy.outputs.target_is_current == 'true'"));
+  assert.ok(qualityGateJob.includes("needs.wait-for-deploy.outputs.target_is_current == 'true'"));
   assert.match(workflow, /node scripts\/wait-for-seo-production-deploy\.mjs/);
 });
