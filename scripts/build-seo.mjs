@@ -31,6 +31,7 @@ import { parseRegistry } from './lib/locale-registry.mjs';
 import { createSocialCardPng } from './social-cards.mjs';
 import { createSeoBuildInventory } from './seo-build-inventory.mjs';
 import { createGuideSitemapPolicy } from './guide-sitemap-policy.mjs';
+import { assertHomepageDiscovery } from './homepage-discovery.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DRY_RUN = process.argv.includes('--dry-run');
@@ -569,6 +570,13 @@ try {
     results.push({ ...job, html, headTags });
   }
 
+  // Keep the home task links and /tools directory crawlable before client hydration.
+  const homepage = results.find(page => page.kind === 'static' && page.path === '/');
+  if (!homepage) throw new Error('[build-seo] missing the prerendered homepage result');
+  const homepageDiscovery = assertHomepageDiscovery(homepage.html);
+  console.log('[home-discovery] task cards ' + homepageDiscovery.featuredTaskCards
+    + '; category links ' + homepageDiscovery.categoryToolLinks
+    + '; required entry links ' + homepageDiscovery.requiredLinks.join(', '));
   // —— 文章页信息增量实测：拿同一份渲染结果里的工具页与文章页比句子 ——
   const repeatedGuideDescriptions = [];
   for (const page of GUIDE_ARTICLE_PAGES) {
