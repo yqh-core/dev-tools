@@ -11,7 +11,9 @@ function groupToCn(group: string): string {
       pendingZero = true;
       continue;
     }
-    if (pendingZero && output !== '') output += '零';
+    if (pendingZero && output !== '') {
+      output += '零';
+    }
     pendingZero = false;
     output += DIGITS[digit] + UNITS[group.length - 1 - index];
   }
@@ -19,7 +21,9 @@ function groupToCn(group: string): string {
 }
 
 function intToCn(raw: string): string {
-  if (/^0*$/.test(raw)) return '零';
+  if (/^0*$/.test(raw)) {
+    return '零';
+  }
   const normalized = raw.replace(/^0+/, '');
   const groups: string[] = [];
   let rest = normalized;
@@ -37,20 +41,22 @@ function intToCn(raw: string): string {
       output += '零';
       continue;
     }
-    if (index > 0 && group[0] === '0' && !output.endsWith('零')) output += '零';
+    if (index > 0 && group[0] === '0' && !output.endsWith('零')) {
+      output += '零';
+    }
     output += converted + unit;
   }
   return output.replace(/零{2,}/g, '零').replace(/零+$/, '');
 }
 
 export interface RmbUppercaseOptions {
-  withPrefix?: boolean;
-  useYuan?: boolean;
+  withPrefix?: boolean,
+  useYuan?: boolean,
 }
 
 export interface RmbUppercaseResult {
-  text: string;
-  error: string;
+  text: string,
+  error: string,
 }
 
 /** Format RMB amounts without overflowing the supported large-unit table or truncating sub-fen precision. */
@@ -59,7 +65,9 @@ export function formatRmbUppercase(
   options: RmbUppercaseOptions = {},
 ): RmbUppercaseResult {
   const raw = value.trim().replace(/[,，\s￥¥]/g, '');
-  if (!raw) return { text: '', error: '' };
+  if (!raw) {
+    return { text: '', error: '' };
+  }
   if (!/^-?\d+(\.\d+)?$/.test(raw)) {
     return { text: '', error: '请输入合法的数字金额，如 1234.56、107000、0.07' };
   }
@@ -75,20 +83,28 @@ export function formatRmbUppercase(
     return { text: '', error: '小数部分最多支持两位（角、分）' };
   }
 
-  const decimal = (decimalRaw + '00').slice(0, 2);
+  const decimal = `${decimalRaw}00`.slice(0, 2);
   const jiao = Number(decimal[0]);
   const fen = Number(decimal[1]);
   const currencyUnit = options.useYuan === false ? '圆' : '元';
 
   let tail = '';
-  if (jiao === 0 && fen === 0) tail = currencyUnit + '整';
-  else if (jiao > 0 && fen === 0) tail = currencyUnit + DIGITS[jiao] + '角';
-  else if (jiao === 0 && fen > 0) tail = currencyUnit + '零' + DIGITS[fen] + '分';
-  else tail = currencyUnit + DIGITS[jiao] + '角' + DIGITS[fen] + '分';
+  if (jiao === 0 && fen === 0) {
+    tail = `${currencyUnit}整`;
+  }
+  else if (jiao > 0 && fen === 0) {
+    tail = `${currencyUnit}${DIGITS[jiao]}角`;
+  }
+  else if (jiao === 0 && fen > 0) {
+    tail = `${currencyUnit}零${DIGITS[fen]}分`;
+  }
+  else {
+    tail = `${currencyUnit}${DIGITS[jiao]}角${DIGITS[fen]}分`;
+  }
 
-  const head = intToCn(integerPart) + tail;
+  const head = `${intToCn(integerPart)}${tail}`;
   return {
-    text: (negative ? '负' : '') + (options.withPrefix ? '人民币' : '') + head,
+    text: `${negative ? '负' : ''}${options.withPrefix ? '人民币' : ''}${head}`,
     error: '',
   };
 }
