@@ -24,12 +24,12 @@ test('ignores comments, raw-text and inert template descendants', () => {
       + '<script>"<a href=\\"/tools/\\">fake</a>"</script>'
       + '<style>.x::after{content:"<a href=/tools/>"}</style>'
       + '<template><a href="/tools/">fake</a></template></main>');
-  assert.throws(() => assertHomepageDiscovery(html), /missing initial-HTML entry links: \\/tools\\//);
+  assert.throws(() => assertHomepageDiscovery(html), error => error instanceof Error && error.message.includes('missing initial-HTML entry links: /tools/'));
 });
 
 test('requires exact href, not data-href or xlink:href', () => {
   const html = fixture().replaceAll('href="/tools/"', 'data-href="/tools/" xlink:href="/tools/"');
-  assert.throws(() => assertHomepageDiscovery(html), /missing initial-HTML entry links: \\/tools\\//);
+  assert.throws(() => assertHomepageDiscovery(html), error => error instanceof Error && error.message.includes('missing initial-HTML entry links: /tools/'));
 });
 
 test('fails closed when a discovery section or enough task cards disappear', () => {
