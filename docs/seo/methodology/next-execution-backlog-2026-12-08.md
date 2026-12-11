@@ -1,4 +1,4 @@
-## Current execution checkpoint — 2026-12-11 (PR #512 verified; PR #515 seven-route + homepage gate)
+## Current execution checkpoint — 2026-12-11 (PR #512 verified; PR #515 eight-route + homepage gate)
 
 Current Main: `8f35f01861355c65fac28dd29799627dba6d07b5`.
 
@@ -9,9 +9,9 @@ Current Main: `8f35f01861355c65fac28dd29799627dba6d07b5`.
 - The helper is wired into the existing workflow and CI test lane. The crawl and crawl-quality-gate both require `target_is_current == true`.
 - PR #512 remains open/unmerged. No live Production crawl, deployment or merge was performed.
 
-### Active — PR #515: seven existing routes and homepage discovery
+### Active — PR #515: eight existing routes and homepage discovery
 
-[PR #515](https://github.com/yqh-core/dev-tools/pull/515) adds no routes. It updates acceptance and selected implementation behavior for Color Converter, JSON to CSV, JSON to YAML, List Converter, Text to Binary, Text to Unicode and Token Generator.
+[PR #515](https://github.com/yqh-core/dev-tools/pull/515) adds no routes. It updates acceptance and selected implementation behavior for Color Converter, JSON to CSV, JSON to YAML, List Converter, Text to Binary, Text to Unicode, Token Generator and Date Converter.
 
 - All seven existing E2E specs are registered once in the current Main Verify Chromium command and workflow ownership inventory.
 - One grouped `seven-existing-routes-responsive` artifact covers 320px screenshots for the seven routes. Upload-artifact v7 action inventory is 38; no new workflow/job/runner/Playwright project/action.
@@ -19,6 +19,7 @@ Current Main: `8f35f01861355c65fac28dd29799627dba6d07b5`.
 - Text to Binary enforces the documented 7-bit ASCII value range in 8-bit groups, while preserving the existing separator/noise normalization behavior.
 - Text to Unicode keeps legacy UTF-16 HTML numeric references distinct from scalar-code-point conversion.
 - Token Generator tests validate allowed output without assuming random refreshes must differ.
+- Date Converter: explicitly scope the test to `Europe/Paris` / `en-GB` and assert deterministic ISO/RFC/Unix/Excel/Mongo outputs plus a stable GMT offset prefix, not the ICU-dependent long timezone-name suffix.
 - The homepage SSR already exposes five task cards, category links and /tools navigation. A new build-time checker protects these existing links in the actual prerendered HTML and rejects false positives from comments/raw text/templates/attribute lookalikes.
 
 The current PR exact-head CI and independent Verify remain the release-quality gates. Check the latest head and run conclusions before treating the batch as verified; never substitute checks from an earlier head.

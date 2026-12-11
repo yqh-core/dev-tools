@@ -11,10 +11,10 @@ Current Main: `8f35f01861355c65fac28dd29799627dba6d07b5`.
 
 ### Current quality batch — PR #515
 
-- [PR #515](https://github.com/yqh-core/dev-tools/pull/515) covers seven existing routes only: Color Converter, JSON to CSV, JSON to YAML, List Converter, Text to Binary, Text to Unicode and Token Generator.
+- [PR #515](https://github.com/yqh-core/dev-tools/pull/515) covers eight existing routes only: Color Converter, JSON to CSV, JSON to YAML, List Converter, Text to Binary, Text to Unicode, Token Generator and Date Converter.
 - Source-backed work includes bidirectional color updates and invalid-state recovery; JSON5 / CSV and YAML error/round-trip/download cases; actual list sorting and its already-promised reverse option; strict basic-ASCII 8-bit boundaries; preserved legacy UTF-16 HTML-reference and separate scalar-code-point behavior; and non-flaky token-generator output assertions.
 - The homepage already server-renders five task cards, category links and the `/tools/` entry. A new build assertion protects that existing initial-HTML surface against regressions; it adds no navigation content.
-- All seven specs use the existing Main Chromium Verify lane and ownership guard. One combined `seven-existing-routes-responsive` artifact is uploaded. The existing upload-artifact v7 inventory is 38; no new workflow, job, runner, Playwright project or action dependency.
+- All eight specs use the existing Main Chromium Verify lane and ownership guard. One combined `seven-existing-routes-responsive` artifact is uploaded. The existing upload-artifact v7 inventory is 38; no new workflow, job, runner, Playwright project or action dependency.
 - Exact-head CI/Verify must pass after the latest branch commit. Parent-head or superseded-head results are not substituted. Inspect the seven real 320px screenshots and retain the aggregate build gate.
 
 ### Protected content issues recorded, not rewritten

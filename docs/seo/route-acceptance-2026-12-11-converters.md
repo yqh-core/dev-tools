@@ -6,7 +6,7 @@ Work branch: \`test/seo-existing-converter-route-acceptance-2026-12-11\`
 
 ## Purpose
 
-Close source-confirmed acceptance gaps in seven existing tool routes. The scope is current product behavior, test fidelity, and 320px responsive verification. It does not add search landing pages or claim search demand.
+Close source-confirmed acceptance gaps in eight existing tool routes. The scope is current product behavior, test fidelity, and 320px responsive verification. It does not add search landing pages or claim search demand.
 
 ## Route decisions
 
@@ -54,6 +54,10 @@ The following issues are source-confirmed but are **not changed** in this branch
 
 These are documented editorial inconsistencies, not permission to modify protected page copy. No copy, H1, title, description, FAQ, canonical, sitemap or locale-indexation content is changed by this batch.
 
+### Date Converter timezone stability
+
+The old single test contained an exact JavaScript Date timezone-name assertion. The Playwright project already configures `Europe/Paris`; this route's acceptance test now scopes `locale: en-GB` and `timezoneId: Europe/Paris` explicitly and asserts the stable local clock/offset prefix (`GMT+0200`) rather than depending on ICU's long timezone-name suffix. All format expectations use a fixed ISO 8601 instant with an explicit offset. No runtime date conversion behavior or protected page copy is changed.
+
 ## Protected titles used by tests
 
 Browser titles are generated from each protected tool title plus \` - DigDevBox\`:
@@ -63,12 +67,13 @@ Browser titles are generated from each protected tool title plus \` - DigDevBox\
 - Text to Binary Converter — ASCII 8-Bit Encoder & Decoder - DigDevBox
 - Text to Unicode Converter — Decimal HTML References & Code Points - DigDevBox
 - Random Token Generator — Custom Length & Character Sets - DigDevBox
+- Date Converter — Formats, Time Zones and ISO 8601 - DigDevBox
 
 The test assertions are corrected to match the source-of-truth registry. Protected page titles are not rewritten.
 
 ## Validation design
 
-- Add all seven existing specs to the one existing Main Chromium Verify invocation.
+- Add all eight existing specs to the one existing Main Chromium Verify invocation.
 - Reuse the existing responsive artifact upload approach and add exactly one grouped screenshot artifact.
 - Extend the existing workflow-ownership spec list and artifact inventory.
 - Update the audited \`actions/upload-artifact@v7.0.0\` count by one. No new workflow, job, runner, action dependency, or Playwright project.

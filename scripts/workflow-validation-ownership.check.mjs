@@ -94,6 +94,7 @@ const mainSpecs = [
   'src/tools/text-to-binary/text-to-binary.e2e.spec.ts',
   'src/tools/text-to-unicode/text-to-unicode.e2e.spec.ts',
   'src/tools/token-generator/token-generator.e2e.spec.ts',
+  'src/tools/date-time-converter/date-time-converter.e2e.spec.ts',
   'src/tools/px-rem-converter/px-rem-converter.e2e.spec.ts',
   'src/pages/home-task-discovery.e2e.spec.ts',
   'src/pages/homepage-visual-baseline.e2e.spec.ts',
@@ -131,7 +132,7 @@ const mainArtifacts = [
   'xml-formatter-yaml-prettify-responsive',
   'json-toml-yaml-converters-responsive',
   'temperature-px-rem-responsive',
-  'seven-existing-routes-responsive',
+  'eight-existing-routes-responsive',
 ];
 
 function jobSection(name, nextName) {

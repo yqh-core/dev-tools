@@ -185,6 +185,7 @@ jobs:
           src/tools/text-to-binary/text-to-binary.e2e.spec.ts
           src/tools/text-to-unicode/text-to-unicode.e2e.spec.ts
           src/tools/token-generator/token-generator.e2e.spec.ts
+          src/tools/date-time-converter/date-time-converter.e2e.spec.ts
           src/tools/px-rem-converter/px-rem-converter.e2e.spec.ts
           src/pages/home-task-discovery.e2e.spec.ts
           src/pages/static-html-discovery.e2e.spec.ts
@@ -195,11 +196,11 @@ jobs:
           src/analytics-consent.e2e.spec.ts
           --project=chromium
 
-      - name: Upload seven existing routes responsive screenshots
+      - name: Upload eight existing routes responsive screenshots
         if: always()
         uses: actions/upload-artifact@v7.0.0
         with:
-          name: seven-existing-routes-responsive-${{ github.sha }}
+          name: eight-existing-routes-responsive-${{ github.sha }}
           path: |
             test-results/**/seo-p2-color-converter-320.png
             test-results/**/seo-p2-json-to-csv-320.png
@@ -208,6 +209,7 @@ jobs:
             test-results/**/seo-p2-text-to-binary-320.png
             test-results/**/seo-p2-text-to-unicode-320.png
             test-results/**/seo-p2-token-generator-320.png
+            test-results/**/seo-p2-date-converter-320.png
           if-no-files-found: warn
           retention-days: 3
       - name: Upload P0 SEO tool responsive screenshots
