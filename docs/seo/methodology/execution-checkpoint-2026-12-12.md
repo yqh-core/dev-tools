@@ -150,3 +150,15 @@ PR #518's exact-head CI, independent Verify and both Pages Preview checks passed
 - New current-Main-based commit: `de2413f9c1e3fa732aa1afe1937510dccf9f5a79`
 - Compare against current Main: exactly 1 commit ahead, 0 behind; exactly the five intended JSON Workspace source/test/evidence files differ.
 - No tests have yet been run on the new Main-based head. Do not reuse old PR checks as evidence for the new SHA. Open the replacement PR and run exact-head CI/Verify only after current Main Verify #48831259173 reaches a terminal result, so there is no competing full browser-validation cohort.
+
+
+## Next current-Main product-quality candidates — 2026-12-12
+
+Two clean one-commit branches were prepared from current Main `b06ca5af44a727d961cfb5579549915eaae51211`; neither branch has been opened as a PR or validated yet, and no prior-branch check is being reused:
+
+| Candidate | Branch / head | Scope | Integration gate |
+|---|---|---|---|
+| JSON Workspace state import/pipeline bound | `fix/json-workspace-state-import-bounds-main-20261212` / `de2413f9c1e3fa732aa1afe1937510dccf9f5a79` | Five files: existing workspace state import/export/link size bounds, 64-step cap, tests and evidence. Compare: 1 commit ahead, 0 behind current Main. | Open replacement PR and run exact-head CI/Verify after current Main Verify completes. |
+| RMB Uppercase range/precision correctness | `fix/rmb-uppercase-range-precision-main-20261212` / `7c4f848f6d2bb165cb6bcf5d8f2129647269a6e8` | Seven files: existing model/UI, 16-digit integer / 2-decimal precision validation, unit/browser tests and Verify registration. No new route or protected SEO copy. Compare: 1 commit ahead, 0 behind current Main. | Prior branch `f75f5506` had passing exact-head CI/Verify and Pages previews, but its checks are NOT reused for this current-Main head. Open PR and rerun exact-head checks in the next validation cohort. |
+
+Current Main Verify `#48831259173` remains in its single broad Chromium E2E step. Do not open either PR until that run reaches a terminal state; this prevents competing full browser-validation cohorts. The old PR #518/#513 branches remain untouched until the current-Main replacement PRs pass and are integrated.
