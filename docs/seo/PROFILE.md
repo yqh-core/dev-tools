@@ -29,6 +29,8 @@ This boundary is intentional and protected against false alternates. A future mu
  
 
 Source review checkpoint 2026-12-11: seven existing converter routes were source-reviewed for current behavior, compatibility constraints and acceptance coverage. Details: `docs/seo/route-acceptance-2026-12-11-converters.md`. This is not a claim that every page's editorial content was re-audited.
+
+Homepage crawlability is guarded against prerendered HTML output: task cards, representative destinations, category anchors and the `/tools/` directory link are checked before the build writes route documents.
 ## Product and page model
 
 The main site is a product-led utility site, not a generic article directory. A successful tool task is the primary user outcome; reuse and commercial outcomes are downstream measures, not assumptions to insert into copy.

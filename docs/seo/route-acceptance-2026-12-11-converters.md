@@ -39,6 +39,11 @@ The locale distinguishes two workflows. HTML-reference mode is a legacy UTF-16 c
 The service uses the shared `Math.random`-based shuffle utility, and both its locale description and guide notes explicitly warn that output is non-cryptographic. However, the same guide's FAQ currently claims it uses a browser cryptographic RNG and discusses security-strength recommendations. That conflicts with the implementation and the warning. This is a source-confirmed trust issue, not a claim about traffic or search performance. The guide is within the protected S1′ content freeze, so this batch does not rewrite it. Keep the route out of password/API-secret/session-token positioning and record the copy correction as blocked until an authoritative editorial clearance is added.
 
 
+## Homepage initial-HTML discovery gate
+
+The homepage already server-renders five task-oriented entry cards, category sample links, and a full `/tools/` directory link. The build injects this rendered component HTML into the initial document. The earlier architecture concern that only a six-link static footer existed is therefore not a confirmed missing-link defect.
+
+A narrower regression gap remained: no dedicated build assertion guaranteed that these initial-HTML entry points survive a future component or SSR refactor. This branch adds `scripts/homepage-discovery.mjs`, runs it against the actual rendered `/` HTML in `scripts/build-seo.mjs`, and tests adversarial comments, raw-text, template descendants and attribute lookalikes in the existing CI Node test lane. The gate requires the home-featured and home-tasks sections, five task cards, representative task destinations, category tool anchors and the `/tools/` directory entry. It does not add navigation content or change any page copy or URL.
 ## Additional cross-locale content-integrity findings
 
 The following issues are source-confirmed but are **not changed** in this branch because the protected S1′ content freeze covers editorial copy:
