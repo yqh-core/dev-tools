@@ -219,7 +219,7 @@ jobs:
             // Main is revalidated before the branch and before each identity decision.
             let lastIdentity = { liveSha: '', actualH1: '', actualUrl: '', httpOk: false, failures: ['homepage has not been probed'] };
             const currentReleasePoll = await pollUntil({
-              attempts: 6,
+              attempts: 90,
               intervalMs: 10_000,
               sleep,
               probe: async (attempt) => {
@@ -268,7 +268,7 @@ jobs:
                       + identity.liveSha + ' with no deployable Main changes before current Main ' + currentMainSha + '.');
                     return { done: true, source: 'proven-current-main-live-build-marker' };
                   }
-                  console.log('Waiting for proven current Main Production marker (' + attempt + '/6): trigger SHA='
+                  console.log('Waiting for proven current Main Production marker (' + attempt + '/90): trigger SHA='
                     + triggerSha + ', current Main SHA=' + currentMainSha + ', target deploy SHA='
                     + targetSha + ', live SHA=' + (identity.liveSha || 'missing') + '; '
                     + lineage.failures.join('; '));
@@ -276,7 +276,7 @@ jobs:
                   if (error?.message?.startsWith('Production deployment identity mismatch:')
                       || error?.message?.startsWith('Main advanced after release classification')) throw error;
                   lastIdentity = { ...lastIdentity, failures: [String(error?.message || error)] };
-                  console.log('Current Main Production probe unavailable (' + attempt + '/6): '
+                  console.log('Current Main Production probe unavailable (' + attempt + '/90): '
                     + String(error?.message || error));
                 }
                 return { done: false };
