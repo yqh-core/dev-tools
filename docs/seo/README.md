@@ -651,3 +651,10 @@ Never convert keyword-map priority, third-party volume/KD, average position, a s
 - Record evidence window, source URL, affected routes, decisions and reviewer.
 - Do not create a competing backlog; update/reconcile existing Issues #57/#58/#59/#64 where appropriate.
 - No production deployment, DNS, analytics-consent change, AdSense review or sitewide page expansion is authorized by this archive.
+
+## Main-site commercialization decision — 2026-12-12
+
+- Added [main-site commercialization execution and revenue gates](commercialization/main-site-commercialization-execution-2026-12-12.md).
+- The current free/local-first JSON Workspace remains the product core. Optional workflow continuity (named saved pipelines, sync, version history and access-controlled sharing) is only a future candidate; no demand, price or willingness-to-pay is established.
+- AdSense remains blocked on current owner-side Sites and Policy Center evidence in [Issue #196](https://github.com/yqh-core/dev-tools/issues/196). ads.txt presence and empty reporting rows do not establish approval or revenue.
+- No checkout, payment provider, account system, remote storage, price, paid entitlement, extra ad placement, outreach campaign or Production change is authorized by this decision record.
