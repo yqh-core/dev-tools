@@ -1,3 +1,36 @@
+## Current execution overlay — 2026-12-11 (supersedes active-work statements in the historical log below)
+
+**Current Main:** `8f35f01861355c65fac28dd29799627dba6d07b5`. Older checkpoints below are retained as history; this overlay is the current operating record. This documentation update does not run CI, Verify, build, browser tests, production crawl or deployment.
+
+### Integrated on Main
+- PR #504: nine existing-route product/UX corrections; post-merge Main CI #48598314835 and Verify #48598314698 succeeded.
+- PR #508: source-offset-aware legacy HTML metadata normalization and SEO Growth Engineering Skill v1.0.3; post-merge Main CI #48598331303 and Verify #48598329333 succeeded.
+
+### Open candidate PRs — exact current evidence
+| PR | Exact head | Evidence boundary | Integration/release |
+|---|---|---|---|
+| [#510](https://github.com/yqh-core/dev-tools/pull/510) | `11fef8f0b10eee8833bb4cc117c56d5c935b9830` | Removes fabricated category-fallback links on four standalone existing routes. Exact-head CI #48599691187 and Verify #48599690971 succeeded. | Open / unmerged; runtime-output change; Production separately gated. |
+| [#512](https://github.com/yqh-core/dev-tools/pull/512) | `7623f5fafbda332c37c77121d33bab3c6a3d7c38` | Exact-head CI #48759846551 and Verify #48759846508 succeeded; Main Chromium 439 passed / 0 failed; Pages Preview checks succeeded. Wait helper rechecks Main during and after deployment wait and gates crawl on `target_is_current`. | Open / unmerged / validated candidate; no live crawl dispatched from this review. |
+| [#513](https://github.com/yqh-core/dev-tools/pull/513) | `f75f5506fa4c662032d916e7ee35c125e3473a15` | RMB uppercase range/precision correction; exact-head CI #48714140298 and Verify #48714140278 succeeded; 443 Chromium passed / 0 failed; Preview passed. | Open / unmerged; runtime change; Production separately gated. |
+| [#514](https://github.com/yqh-core/dev-tools/pull/514) | `1ec87bbe75ef1a937e75b2ca20de322eaf3233da` | Parent `fc8f51a` Verify exposed a false fixed-width assertion (actual 115.84375px vs test's 150px threshold). Current test now compares the rendered value's computed text width with available input content width. Latest head was committed with `[skip ci]`; check-runs are empty and it is **NOT REVALIDATED**. | Open / unmerged; correction is test-only; no workflow rerun. |
+| [#515](https://github.com/yqh-core/dev-tools/pull/515) | `36c6aafe095eed4c035803973bb3779a543ab64a` | Parent `d2e82fa` Verify had 476 passes / 1 failure because the test asked for nonexistent id `UTC`; current spec selects the real `UTC format` field. Latest head was committed with `[skip ci]`; check-runs are empty and it is **NOT REVALIDATED**. | Open / unmerged; correction is test-only; no workflow rerun. |
+| [#517](https://github.com/yqh-core/dev-tools/pull/517) | See live PR metadata | Documentation only: README positioning/canonical entry, SEO profile source recheck and this current execution overlay. `[skip ci]`; no runtime tests or release claim. | Open / Draft; keep reviewable and unmerged. |
+
+### Active sequence and no-repeat policy
+1. PR #512 is exact-head validated but remains unmerged. PRs #510 and #513 are also validated runtime candidates and remain separately release-held.
+2. The latest tips of #514 and #515 are **not tested**. Do not reuse parent-head CI/Verify/Preview as proof for the new tips. Do not trigger duplicate workflows merely to refresh status; the current commits intentionally use `[skip ci]`.
+3. Do not open another shared Chromium cohort or unrelated product branch while the existing route-acceptance candidates remain unresolved. Continue only source-backed, non-duplicative work on the existing plan.
+4. No PR merge, Production deploy, Cloudflare/DNS configuration change, live crawl dispatch, AdSense action or paid spend is part of this checkpoint.
+
+### Commercialization and content boundaries
+- DigDevBox's primary product conversion remains successful completion of a real tool task; reuse and revenue are downstream outcomes, not assumed from page views or URL counts.
+- AdSense readiness remains **BLOCKED on owner-side evidence** in Issue #196: current Sites approval/ads.txt status and Policy Center details are not available in repository evidence. The old “Low value content” screenshot is historical, not current account state. Do not request review without current owner evidence and the applicable approval.
+- No payment/checkout work, paid SEO tooling, promotion, purchased links, or spend.
+- S1′ protected copy, existing URL set, keyword map, canonical, robots, Sitemap, English-first single-URL indexation and analytics-consent boundaries remain frozen.
+- No traffic, GSC, GA4, Bing, rank, search-performance or analytics data was accessed or refreshed. CI/Verify/Preview are not proof of indexing, ranking, traffic, revenue or Production publication.
+
+---
+
 ## Current Main execution checkpoint — 2026-12-10 (PR #502 integrated; exact checks and screenshot evidence complete)
 
 Current Main: `fecb3f491c1dd5e50481b731df0bd1822322c769`.
