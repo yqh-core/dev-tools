@@ -38,6 +38,17 @@ The locale distinguishes two workflows. HTML-reference mode is a legacy UTF-16 c
 
 The service uses the shared `Math.random`-based shuffle utility, and both its locale description and guide notes explicitly warn that output is non-cryptographic. However, the same guide's FAQ currently claims it uses a browser cryptographic RNG and discusses security-strength recommendations. That conflicts with the implementation and the warning. This is a source-confirmed trust issue, not a claim about traffic or search performance. The guide is within the protected S1′ content freeze, so this batch does not rewrite it. Keep the route out of password/API-secret/session-token positioning and record the copy correction as blocked until an authoritative editorial clearance is added.
 
+
+## Additional cross-locale content-integrity findings
+
+The following issues are source-confirmed but are **not changed** in this branch because the protected S1′ content freeze covers editorial copy:
+
+- **Text to Binary, Chinese FAQ:** it describes extended ASCII alongside UTF-8 and can be read as implying support for the full 0–255 byte range. The implementation now enforces the route's basic-ASCII promise (0–127) and the English guide states that non-ASCII UTF-8 is not produced. Keep the Chinese wording locked until editorial clearance, but avoid any new claim of extended-ASCII support.
+- **Text to Unicode, Chinese FAQ:** it says the tool converts between U+ notation and `\\u` escapes. The service does not parse or emit either syntax; it handles decimal HTML numeric references in the legacy mode and decimal scalar code-point lists in the separate mode. The English guide correctly documents that boundary. Do not extend feature claims or add examples that imply hexadecimal notation is supported.
+- **Token Generator, English and Chinese guide bodies:** the English and Chinese `about` text and FAQ claim cryptographic randomness / CSPRNG behavior, while the service uses `Math.random`. The locale descriptions and guide notes correctly label it non-cryptographic. Treat the contradictory paragraphs as a trust and safety copy blocker; the UI and page positioning must continue to exclude passwords, API credentials, session IDs and recovery codes.
+
+These are documented editorial inconsistencies, not permission to modify protected page copy. No copy, H1, title, description, FAQ, canonical, sitemap or locale-indexation content is changed by this batch.
+
 ## Protected titles used by tests
 
 Browser titles are generated from each protected tool title plus \` - DigDevBox\`:
