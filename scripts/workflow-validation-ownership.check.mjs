@@ -93,6 +93,7 @@ const mainSpecs = [
   'src/tools/list-converter/list-converter.e2e.spec.ts',
   'src/tools/text-to-binary/text-to-binary.e2e.spec.ts',
   'src/tools/text-to-unicode/text-to-unicode.e2e.spec.ts',
+  'src/tools/token-generator/token-generator.e2e.spec.ts',
   'src/tools/px-rem-converter/px-rem-converter.e2e.spec.ts',
   'src/pages/home-task-discovery.e2e.spec.ts',
   'src/pages/homepage-visual-baseline.e2e.spec.ts',
