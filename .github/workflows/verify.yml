@@ -106,7 +106,7 @@ jobs:
       - name: E2E — JSON Workspace privacy, P0 tools, image/network tools, SVG and key workflows
         run: >-
           pnpm exec playwright test
-          src/tools/json-workspace/json-workspace.e2e.spec.ts \
+          src/tools/json-workspace/json-workspace.e2e.spec.ts
           src/tools/color-converter/color-converter.e2e.spec.ts
           src/tools/date-time-converter/date-time-converter.e2e.spec.ts
           src/tools/json-to-csv/json-to-csv.e2e.spec.ts
