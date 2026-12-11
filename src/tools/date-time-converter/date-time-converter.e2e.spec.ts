@@ -34,7 +34,7 @@ test.describe('SEO existing-route acceptance - Date Converter', () => {
     await expect(page.getByTestId('RFC 7231')).toHaveValue('Wed, 12 Apr 2023 21:10:24 GMT');
     await expect(page.getByTestId('RFC 3339')).toHaveValue('2023-04-12T23:10:24+02:00');
     await expect(page.getByTestId('Timestamp')).toHaveValue('1681333824000');
-    await expect(page.getByTestId('UTC')).toHaveValue('Wed, 12 Apr 2023 21:10:24 GMT');
+    await expect(page.getByTestId('UTC format')).toHaveValue('Wed, 12 Apr 2023 21:10:24 GMT');
     await expect(page.getByTestId('Mongo ObjectID')).toHaveValue('64371e400000000000000000');
     await expect(page.getByTestId('Excel date/time')).toHaveValue('45028.88222222222');
   });
