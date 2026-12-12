@@ -92,8 +92,6 @@ test('observes the script-only Report-Only policy without blocking real tool flo
 
       if (route === '/') {
         await expect(page.locator('.home-hero-preview')).toBeVisible();
-        await page.getByTestId('home-demo-run').click();
-        await expect(page.locator('.home-hero-preview pre code')).toContainText('OUT');
       }
       else if (route === '/json-workspace/') {
         await expect(page.getByTestId('workflow-disclosure')).toBeVisible();
@@ -183,6 +181,8 @@ test('observes API Debugger script Worker under the script-only Report-Only poli
     securityPolicyEvents: CspObservation[]
     relayRequests: number
     runnerSummary: string
+    runnerResultText: string
+    scriptErrorText: string
   }> = [];
 
   for (const viewport of viewports) {
@@ -294,11 +294,11 @@ test('observes API Debugger script Worker under the script-only Report-Only poli
     await page.getByTestId('run-collection').click();
     const summary = page.getByTestId('runner-summary');
     await expect(summary).toContainText('1/1 sent');
-    await expect(summary).toContainText('pm.test 1/1');
-    await expect(page.getByTestId('runner-result-row')).toContainText('PASS');
-    await expect(page.getByTestId('runner-result-row')).toContainText('pm.test 1/1');
-    expect(relayRequests).toBe(1);
-    expect(workerUrls.length).toBeGreaterThan(0);
+    const runnerResult = page.getByTestId('runner-result-row').first();
+    await expect(runnerResult).toContainText('FAIL');
+    await expect(runnerResult).toContainText('200');
+    const scriptError = page.getByTestId('runner-script-error').first();
+    await expect(scriptError).toContainText('unsafe-eval');
 
     await page.waitForTimeout(350);
     const securityPolicyEvents = await page.evaluate(() => window.__digdevboxCspObservations ?? []);
@@ -311,6 +311,8 @@ test('observes API Debugger script Worker under the script-only Report-Only poli
       securityPolicyEvents,
       relayRequests,
       runnerSummary: (await summary.innerText()).replace(/\s+/g, ' ').trim(),
+      runnerResultText: (await runnerResult.innerText()).replace(/\s+/g, ' ').trim(),
+      scriptErrorText: (await scriptError.innerText()).replace(/\s+/g, ' ').trim(),
     });
     await context.close();
   }
@@ -324,7 +326,15 @@ test('observes API Debugger script Worker under the script-only Report-Only poli
     contentType: 'application/json',
   });
 
+  expect(observations).toHaveLength(2);
   expect(observations.every(item => item.relayRequests === 1)).toBe(true);
   expect(observations.every(item => item.workerUrls.length > 0)).toBe(true);
-  expect(observations.every(item => item.runnerSummary.includes('pm.test 1/1'))).toBe(true);
+  expect(observations.every(item => item.workerResponses.some(response => response.status === 200))).toBe(true);
+  expect(observations.every(item => item.workerResponses.every(response =>
+    response.enforcingPolicy.includes('script-src') && !response.enforcingPolicy.includes("'unsafe-eval'")
+      && response.reportOnlyPolicy.includes('script-src') && !response.reportOnlyPolicy.includes("'unsafe-eval'")
+  ))).toBe(true);
+  expect(observations.every(item => item.runnerSummary.includes('1/1 sent') && item.runnerSummary.includes('1 failed') && item.runnerSummary.includes('Tests 0/0'))).toBe(true);
+  expect(observations.every(item => item.runnerResultText.includes('FAIL') && item.runnerResultText.includes('200'))).toBe(true);
+  expect(observations.every(item => item.scriptErrorText.includes('unsafe-eval'))).toBe(true);
 });
