@@ -1,6 +1,17 @@
-## Latest execution checkpoint — 2026-12-11 (crawler SHA guard expanded with race-level tests)
+## Latest execution checkpoint — 2026-12-12 (Main Production verified; commercial benchmark refreshed)
 
-Current Main: `8f35f01861355c65fac28dd29799627dba6d07b5`.
+Current Main: `d2da3244b58313d0c434fad83c9086c567de767a`.
+
+- PR [#524](https://github.com/yqh-core/dev-tools/pull/524) integrated the 320px RMB uppercase long-result fix. Exact-head CI/Verify and both Pages Previews passed; Main CI/Verify, CoderKit + API Studio Main Pages, Production smoke, homepage visual and technical crawl all passed. See [execution checkpoint](methodology/execution-checkpoint-2026-12-12.md).
+- PR [#525](https://github.com/yqh-core/dev-tools/pull/525) is the active existing-route acceptance / homepage-discovery candidate. Its earlier exact head found one real 320px timestamp-result-fit issue; the current candidate applies a compact result style and complete 89-spec ownership manifest. Exact-head validation is still pending; do not merge using superseded-head results.
+- Commercial benchmark research distinguishes the free individual/local workflow from paid saved collections, long-lived sharing, capacity, team collaboration and commercial desktop/CLI licensing. Competitor list prices are packaging signals only, not DigDevBox WTP or revenue. See [commercial benchmark](market-research/json-workspace-commercial-benchmark-2026-12-12.md).
+- No new URL, guide, sitemap row or S1′ copy edit. No traffic, GSC, GA4, Bing performance, rank, search-performance or analytics data was accessed.
+
+---
+
+## Historical checkpoint — 2026-12-11 (crawler SHA guard expanded with race-level tests)
+
+Current Main at that checkpoint: `8f35f01861355c65fac28dd29799627dba6d07b5`.
 
 ### Integrated SEO foundation
 
@@ -595,5 +606,6 @@ Never convert keyword-map priority, third-party volume/KD, average position, a s
 - [Execution checkpoint](methodology/execution-checkpoint-2026-12-12.md): exact GitHub revisions, release verification, open PR gates and next execution order.
 - [Main-site commercialization decision](commercialization/main-site-commercialization-execution-2026-12-12.md): preserve the free local-first core; defer subscriptions, accounts and cloud persistence until recurring value is evidenced.
 - [JSON Workspace competitor and product-position research](market-research/json-workspace-commercial-position-2026-12-12.md): official competitor capability and pricing statements, including conflicts/availability caveats.
+- [JSON Workspace commercial benchmark](market-research/json-workspace-commercial-benchmark-2026-12-12.md): current public plan boundaries and the no-price/no-paywall commercialization decision.
 
 These are source/evidence records, not claims of rankings, traffic, sales, revenue or paid demand. No traffic, Search Console, GA4, Bing performance, ranking or analytics data is included.
