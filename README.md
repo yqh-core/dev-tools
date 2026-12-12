@@ -8,6 +8,10 @@
 | **Blog** | <https://notes.digdevbox.com> |
 | **Source code** | <https://github.com/yqh-core/dev-tools> |
 
+## Featured workflow
+
+[**JSON Workspace**](https://www.digdevbox.com/json-workspace/) — format, validate, query, transform, compare and generate types in one linked browser-based workflow.
+
 <p>
   <img src=".github/assets/home.png" alt="DigDevBox — developer tools homepage" width="820" />
 </p>
@@ -23,7 +27,7 @@
 
 - **Task-focused utilities** for practical developer and DevOps workflows
 - **No signup, no installation** — open a page and use the tool
-- **Local-first** — most tools process data entirely in your browser; nothing is uploaded (a few tools, e.g. WHOIS lookup and HTTP status checker, query a backend API and are labeled as such)
+- **Local-first by default** — most tools process inputs in your browser. Network-dependent tools may contact an external service or relay; check the individual tool page for its data-flow details before submitting sensitive input.
 - **Open source** — GPLv3, self-hostable as a static site
 
 ## Tools by category
