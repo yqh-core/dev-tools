@@ -18,7 +18,7 @@ test.describe('P1 browser acceptance - WHOIS / RDAP lookup', () => {
         status: 200,
         contentType: 'application/json',
         body: JSON.stringify({
-          raw: 'Domain Name: EXAMPLE.COM\\nRegistrar: Example Registrar\\nDomain Status: active',
+          raw: 'Domain Name: EXAMPLE.COM\nRegistrar: Example Registrar\nDomain Status: active',
         }),
       });
     });
