@@ -6,6 +6,9 @@ import { inspectCrontabGeneratorProductionPage } from './lib/crontab-generator-p
 const ci = await readFile(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8');
 const verify = await readFile(new URL('../.github/workflows/verify.yml', import.meta.url), 'utf8');
 const localesEn = await readFile(new URL('../locales/en.yml', import.meta.url), 'utf8');
+const buildSeoSource = await readFile(new URL('./build-seo.mjs', import.meta.url), 'utf8');
+const homepageDiscoverySource = await readFile(new URL('./homepage-discovery.mjs', import.meta.url), 'utf8');
+const homepageDiscoveryNodeCheck = await readFile(new URL('./homepage-discovery.node-check.mjs', import.meta.url), 'utf8');
 const postDeploySmoke = await readFile(new URL('../.github/workflows/post-deploy-seo-smoke.yml', import.meta.url), 'utf8');
 const releaseDetector = await readFile(new URL('./detect-post-deploy-release.mjs', import.meta.url), 'utf8');
 const unitConverterSmoke = await readFile(new URL('./lib/unit-converter-production-smoke.mjs', import.meta.url), 'utf8');
@@ -47,6 +50,17 @@ const mainSpecs = [
   'src/tools/regex-tester/regex-tester.e2e.spec.ts',
   'src/tools/safelink-decoder/safelink-decoder.e2e.spec.ts',
   'src/tools/unit-converter/unit-converter.e2e.spec.ts',
+  'src/tools/unix-timestamp-converter/unix-timestamp-converter.e2e.spec.ts',
+  'src/tools/pdf-signature-checker/pdf-signature-checker.e2e.spec.ts',
+  'src/tools/color-converter/color-converter.e2e.spec.ts',
+  'src/tools/date-time-converter/date-time-converter.e2e.spec.ts',
+  'src/tools/json-to-csv/json-to-csv.e2e.spec.ts',
+  'src/tools/json-to-yaml-converter/json-to-yaml.e2e.spec.ts',
+  'src/tools/list-converter/list-converter.e2e.spec.ts',
+  'src/tools/text-to-binary/text-to-binary.e2e.spec.ts',
+  'src/tools/text-to-unicode/text-to-unicode.e2e.spec.ts',
+  'src/tools/token-generator/token-generator.e2e.spec.ts',
+  'src/tools/rmb-uppercase/rmb-uppercase.e2e.spec.ts',
   'src/tools/crontab-generator/crontab-generator.e2e.spec.ts',
   'src/tools/yaml-to-toml/yaml-to-toml.e2e.spec.ts',
   'src/tools/toml-to-yaml/toml-to-yaml.e2e.spec.ts',
@@ -83,12 +97,19 @@ const mainSpecs = [
   'src/tools/image-resize/image-resize.e2e.spec.ts',
   'src/tools/image-crop/image-crop.e2e.spec.ts',
   'src/tools/image-color-picker/image-color-picker.e2e.spec.ts',
+  'src/tools/image-compress/image-compress.e2e.spec.ts',
+  'src/tools/image-to-pdf/image-to-pdf.e2e.spec.ts',
+  'src/tools/text-diff/text-diff.e2e.spec.ts',
+  'src/tools/rsa-key-pair-generator/rsa-key-pair-generator.e2e.spec.ts',
+  'src/tools/whois-lookup/whois-lookup.e2e.spec.ts',
+  'src/tools/meta-tag-generator/meta-tag-generator.e2e.spec.ts',
   'src/tools/ipv4-address-converter/ipv4-address-converter.e2e.spec.ts',
   'src/tools/mac-address-generator/mac-address-generator.e2e.spec.ts',
   'src/tools/svg-placeholder-generator/svg-placeholder-generator.e2e.spec.ts',
   'src/tools/temperature-converter/temperature-converter.e2e.spec.ts',
   'src/tools/px-rem-converter/px-rem-converter.e2e.spec.ts',
   'src/pages/home-task-discovery.e2e.spec.ts',
+  'src/pages/static-html-discovery.e2e.spec.ts',
   'src/pages/homepage-visual-baseline.e2e.spec.ts',
   'src/components/CollapsibleToolMenu.e2e.spec.ts',
   'src/tools/api-debugger/api-studio.e2e.ts',
@@ -116,6 +137,7 @@ const mainArtifacts = [
   'bcrypt-json-query-git-memo-responsive',
   'text-mime-phone-responsive',
   'image-tools-svg-placeholder-responsive',
+  'p1-existing-route-workflows-responsive',
   'csv-to-json-sql-prettify-responsive',
   'ipv4-network-tools-responsive',
   'pdf-tools-responsive',
@@ -124,6 +146,7 @@ const mainArtifacts = [
   'xml-formatter-yaml-prettify-responsive',
   'json-toml-yaml-converters-responsive',
   'temperature-px-rem-responsive',
+  'eight-existing-routes-responsive',
 ];
 
 function jobSection(name, nextName) {
@@ -136,6 +159,16 @@ function jobSection(name, nextName) {
 const mainValidation = jobSection('main-validation', 'api-studio-validation');
 const apiStudioValidation = jobSection('api-studio-validation', 'build');
 const buildGate = jobSection('build');
+
+test('homepage discovery is asserted against the actual prerendered HTML in both validation classifiers', () => {
+  assert.ok(buildSeoSource.includes("import { assertHomepageDiscovery } from './homepage-discovery.mjs';"));
+  assert.ok(buildSeoSource.includes("const homepageDiscovery = assertHomepageDiscovery(homepage.html);"));
+  assert.ok(homepageDiscoveryNodeCheck.includes("assertHomepageDiscovery"));
+  assert.ok(homepageDiscoverySource.includes('const MIN_FEATURED_TASK_CARDS = 5;'));
+  assert.ok(homepageDiscoverySource.includes('const MIN_CATEGORY_TOOL_LINKS = 20;'));
+  assert.ok(ci.includes('scripts/homepage-discovery.node-check.mjs'));
+  assert.ok(verify.includes('scripts/homepage-discovery.node-check.mjs'));
+});
 
 test('CI keeps the quality gates and does not launch browser suites on PR/push', () => {
   for (const step of [

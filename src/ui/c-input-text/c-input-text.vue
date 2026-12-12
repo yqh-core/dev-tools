@@ -31,6 +31,7 @@ const props = withDefaults(
     autosize?: boolean
     autofocus?: boolean
     monospace?: boolean
+    inputFontSize?: string
   }>(),
   {
     value: '',
@@ -64,7 +65,7 @@ const emit = defineEmits(['update:value']);
 const value = useVModel(props, 'value', emit);
 const showPassword = ref(false);
 
-const { id, placeholder, label, validationRules, labelPosition, labelWidth, labelAlign, autosize, readonly, disabled, clearable, type, multiline, rows, rawText, autofocus, monospace } = toRefs(props);
+const { id, placeholder, label, validationRules, labelPosition, labelWidth, labelAlign, autosize, readonly, disabled, clearable, type, multiline, rows, rawText, autofocus, monospace, inputFontSize } = toRefs(props);
 
 const validation
   = props.validation
@@ -159,9 +160,8 @@ defineExpose({
           ref="textareaRef"
           v-model="value"
           class="input"
-          :class="{
-            'leading-5 !font-mono': monospace,
-          }"
+          :class="{ 'leading-5 !font-mono': monospace, 'compact-font-size': inputFontSize && readonly }"
+          :style="inputFontSize ? { '--c-input-font-size': inputFontSize } : undefined"
           :placeholder="placeholder"
           :readonly="readonly"
           :disabled="disabled"
@@ -180,9 +180,8 @@ defineExpose({
           v-model="value"
           :type="htmlInputType"
           class="input"
-          :class="{
-            'leading-5 !font-mono': monospace,
-          }"
+          :class="{ 'leading-5 !font-mono': monospace, 'compact-font-size': inputFontSize && readonly }"
+          :style="inputFontSize ? { '--c-input-font-size': inputFontSize } : undefined"
           size="1"
           :placeholder="placeholder"
           :readonly="readonly"
@@ -285,6 +284,10 @@ defineExpose({
     & > .input {
       flex: 1 1 0;
       min-width: 0;
+
+      &.compact-font-size {
+        font-size: var(--c-input-font-size) !important;
+      }
 
       padding: 8px 0;
       outline: none;

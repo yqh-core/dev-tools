@@ -5,7 +5,13 @@ import { useCopy } from '@/composable/copy';
 import { isNotThrowing } from '@/utils/boolean';
 
 const inputText = ref('');
-const binaryFromText = computed(() => convertTextToAsciiBinary(inputText.value));
+const binaryFromText = computed(() => withDefaultOnError(() => convertTextToAsciiBinary(inputText.value), ''));
+const textInputValidationRules = [
+  {
+    validator: (value: string) => isNotThrowing(() => convertTextToAsciiBinary(value)),
+    message: 'Only basic ASCII characters (0–127) are supported.',
+  },
+];
 const { copy: copyBinary } = useCopy({ source: binaryFromText });
 
 const inputBinary = ref('');
@@ -13,7 +19,7 @@ const textFromBinary = computed(() => withDefaultOnError(() => convertAsciiBinar
 const inputBinaryValidationRules = [
   {
     validator: (value: string) => isNotThrowing(() => convertAsciiBinaryToText(value)),
-    message: 'Binary should be a valid ASCII binary string with multiples of 8 bits',
+    message: 'Binary should contain complete 8-bit ASCII groups (0–127).',
   },
 ];
 const { copy: copyText } = useCopy({ source: textFromBinary });
@@ -21,7 +27,17 @@ const { copy: copyText } = useCopy({ source: textFromBinary });
 
 <template>
   <c-card title="Text to ASCII binary">
-    <c-input-text v-model:value="inputText" multiline placeholder="e.g. 'Hello world'" label="Enter text to convert to binary" autosize autofocus raw-text test-id="text-to-binary-input" />
+    <c-input-text
+      v-model:value="inputText"
+      multiline
+      placeholder="e.g. 'Hello world'"
+      label="Enter text to convert to binary"
+      autosize
+      autofocus
+      raw-text
+      :validation-rules="textInputValidationRules"
+      test-id="text-to-binary-input"
+    />
     <c-input-text v-model:value="binaryFromText" label="Binary from your text" multiline raw-text readonly mt-2 placeholder="The binary representation of your text will be here" test-id="text-to-binary-output" />
     <div mt-2 flex justify-center>
       <c-button :disabled="!binaryFromText" @click="copyBinary()">

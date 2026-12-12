@@ -131,7 +131,7 @@ function formatDateUsingFormatter(formatter: (date: Date) => string, date?: Date
 
 <template>
   <div>
-    <div flex gap-2>
+    <div class="flex flex-col gap-2 sm:flex-row">
       <c-input-text
         v-model:value="inputDate"
         autofocus
@@ -160,10 +160,11 @@ function formatDateUsingFormatter(formatter: (date: Date) => string, date?: Date
       v-for="{ name, fromDate } in formats"
       :key="name"
       :label="name"
-      label-width="150px"
+      label-width="min(25vw, 150px)"
       label-position="left"
       label-align="right"
       :value="formatDateUsingFormatter(fromDate, normalizedDate)"
+      compact
       placeholder="Invalid date..."
       :test-id="name"
       readonly

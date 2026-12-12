@@ -1,5 +1,13 @@
 import { expect, test } from '@playwright/test';
 
+async function expectNoHorizontalOverflow(page: import('@playwright/test').Page) {
+  const dimensions = await page.evaluate(() => ({
+    documentWidth: document.documentElement.scrollWidth,
+    viewportWidth: document.documentElement.clientWidth,
+  }));
+  expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+}
+
 test.describe('Unix timestamp converter', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/unix-timestamp-converter');
@@ -17,5 +25,66 @@ test.describe('Unix timestamp converter', () => {
     expect((await page.getByTestId('Unix timestamp').inputValue()).trim()).toEqual('1681333824');
     expect((await page.getByTestId('Timestamp').inputValue()).trim()).toEqual('1681333824000');
     expect((await page.getByTestId('UTC format').inputValue()).trim()).toEqual('Wed, 12 Apr 2023 21:10:24 GMT');
+  });
+
+  test('recognizes millisecond timestamps and converts them back to epoch seconds', async ({ page }) => {
+    await page.getByTestId('unix-timestamp-converter-input').fill('1681333824000');
+
+    await expect(page.getByTestId('unix-timestamp-converter-format-select')).toContainText('Timestamp');
+    await expect(page.getByTestId('Timestamp')).toHaveValue('1681333824000');
+    await expect(page.getByTestId('Unix timestamp')).toHaveValue('1681333824');
+    await expect(page.getByTestId('UTC format')).toHaveValue('Wed, 12 Apr 2023 21:10:24 GMT');
+  });
+
+  test('keeps timestamp controls and converted values usable at 320px', async ({ page }, testInfo) => {
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.getByTestId('unix-timestamp-converter-input').fill('1681333824000');
+
+    await expect(page.getByTestId('unix-timestamp-converter-format-select')).toContainText('Timestamp');
+    const secondsOutput = page.getByTestId('Unix timestamp');
+    const millisecondsOutput = page.getByTestId('Timestamp');
+    const utcOutput = page.getByTestId('UTC format');
+    await expect(secondsOutput).toHaveValue('1681333824');
+    await expect(millisecondsOutput).toHaveValue('1681333824000');
+    await expect(utcOutput).toHaveValue('Wed, 12 Apr 2023 21:10:24 GMT');
+    await expect(utcOutput).toBeVisible();
+
+    // Verify the rendered 13-digit value fits the actual input text area.
+    // This measures the browser's current font and available content width rather than
+    // assuming a fixed input width that varies with the responsive label.
+    const measurements = await millisecondsOutput.evaluate((element) => {
+      const input = element as HTMLInputElement;
+      const canvas = document.createElement('canvas');
+      const context = canvas.getContext('2d');
+      const style = getComputedStyle(input);
+      if (!context) {
+        return { fits: false, renderedTextWidth: 0, availableTextWidth: 0, fontSize: style.fontSize };
+      }
+
+      context.font = style.font;
+      const renderedTextWidth = context.measureText(input.value).width;
+      const availableTextWidth = input.clientWidth
+        - Number.parseFloat(style.paddingLeft)
+        - Number.parseFloat(style.paddingRight);
+      return {
+        fits: renderedTextWidth <= availableTextWidth,
+        renderedTextWidth,
+        availableTextWidth,
+        fontSize: style.fontSize,
+      };
+    });
+
+    // Capture the actual 13-digit result before strict assertions so failures retain visual evidence.
+    await millisecondsOutput.scrollIntoViewIfNeeded();
+    await page.screenshot({
+      path: testInfo.outputPath('p0-seo-unix-timestamp-converter-320.png'),
+    });
+
+    expect(measurements.fontSize).toBe('12px');
+    expect(
+      measurements.fits,
+      `13-digit value width ${measurements.renderedTextWidth.toFixed(1)}px exceeds input text area ${measurements.availableTextWidth.toFixed(1)}px at ${measurements.fontSize}`,
+    ).toBe(true);
+    await expectNoHorizontalOverflow(page);
   });
 });

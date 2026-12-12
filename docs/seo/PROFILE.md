@@ -1,7 +1,7 @@
 # DigDevBox main-site SEO profile
 
 Profile owner: DigDevBox project owner  
-Last verified against repository source: 2026-12-09  
+Last verified against repository source: 2026-12-12  
 Repository: `yqh-core/dev-tools`
 
 ## Site identity

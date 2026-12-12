@@ -1,9 +1,29 @@
 # DigDevBox SEO execution checkpoint — 2026-12-12
 
-**Repository:** yqh-core/dev-tools  
-**Main baseline before this integration batch:** 8f35f01861355c65fac28dd29799627dba6d07b5  
-**Current integrated Main:** b06ca5af44a727d961cfb5579549915eaae51211  
-**Scope:** main-site product quality, crawl/discovery safeguards and commercialization decisions only.
+**Current Main:** `c414078aa5e4f316f2aa5a8ce658360712c7c657` (docs-only API Studio handoff commit).  
+**Prepared combined candidate tree:** `62d2e010ec1f4518a35cffa07a27aa5fed47092a` — preserves #527, #528 and current Main as parents; adds no branch ref or workflow yet.  
+**Scope:** existing DigDevBox main-site routes, SEO discovery checks and commercialization records only.
+
+## Latest continuation — 2026-12-12
+
+- #517 is current-head CI-successful at `59c53409aad988d2350ae0f2ce0d836e5bcc55bd`; CI #48985160012 SUCCESS. Verify #48985159986 remains in progress on Main Chromium E2E; no predecessor result is substituted.
+- #527 (`d5160819...`) and #528 (`838501f5...`) have successful exact-head CI/Verify, with respectively 490 and 445 Main Chromium tests. Their 28 + 2 changed paths do not overlap. A combined tree based on latest Main `c414078...` has been prepared as commit `62d2e010ec1f4518a35cffa07a27aa5fed47092a`, with parent history retaining both PR heads and current Main. It is not yet attached to a branch, so no CI/Verify has started on it.
+- This prepared tree now contains six additional, source-audited P1 existing-route acceptance specs: Image Compressor, Images to PDF, Text Diff, RSA Key Pair Generator, WHOIS/RDAP Lookup and Open Graph Meta Generator. They are wired into the existing Main Verify selection and ownership manifest; one non-secret responsive screenshot artifact group is added. RSA's generated private key is expressly excluded from screenshots.
+- The combined candidate does not add routes or guides, edit S1′ page copy, change canonical/robots/Sitemap/locale policy, change production or analytics configuration, or request AdSense review.
+- AdSense remains blocked on current owner-side Sites, Policy center and Privacy & messaging / TCF CMP evidence in Issue #196. The repository's GA4 analytics prompt is not evidence of AdSense CMP state.
+- JSON Workspace remains full free/local-first/no-account; API Studio's paid team route remains a future hypothesis pending demonstrated demand and the required server-side security/retention/support/cost model.
+- No traffic, GSC, GA4, Bing performance, ranking, search-performance or analytics data was accessed. No merge or Production deployment is claimed.
+
+## Scope and release boundaries
+
+- Do not start the combined branch or its exact-head validation until PR #517's current Main Chromium cohort reaches terminal status. Keep one shared browser cohort at a time.
+- After #517 terminates, attach the prepared commit to #527's branch only with a non-force expected-head lease, then run CI and independent Verify on the exact new head. Close #528 as superseded only after verifying the combined tree contains its two files and PR #527 points to the combined commit.
+- Do not merge or deploy without all exact-head/release checks and the repository's separate production gate.
+- Preserve S1′ editorial freeze and the current canonical URL inventory. No thin/doorway pages or keyword volume claims.
+- Continue to avoid traffic, GSC, GA4, Bing, rank, search-performance and analytics queries.
+
+---
+
 
 ## Owner constraints retained
 
