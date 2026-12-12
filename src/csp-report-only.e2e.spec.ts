@@ -159,3 +159,167 @@ test('observes the script-only Report-Only policy without blocking real tool flo
   expect(reportOnlyInlineProbes.length).toBeGreaterThan(0);
   expect(candidateViolations.every(item => item.disposition === 'report')).toBe(true);
 });
+
+test('observes API Debugger script Worker under the script-only Report-Only policy', async ({ browser }, testInfo) => {
+  const baseUrl = String(testInfo.project.use.baseURL ?? process.env.BASE_URL ?? 'http://127.0.0.1:5050');
+  const viewports = [
+    { width: 390, height: 844 },
+    { width: 1440, height: 900 },
+  ] as const;
+  const observations: Array<{
+    route: string
+    viewport: number
+    workerUrls: string[]
+    workerResponses: Array<{
+      path: string
+      status: number
+      enforcingPolicy: string
+      reportOnlyPolicy: string
+    }>
+    cspConsole: string[]
+    securityPolicyEvents: CspObservation[]
+    relayRequests: number
+    runnerSummary: string
+  }> = [];
+
+  for (const viewport of viewports) {
+    const context = await browser.newContext({ viewport });
+    const page = await context.newPage();
+    const workerUrls: string[] = [];
+    const workerResponses: Array<{
+      path: string
+      status: number
+      enforcingPolicy: string
+      reportOnlyPolicy: string
+    }> = [];
+    const cspConsole: string[] = [];
+    let relayRequests = 0;
+
+    await page.addInitScript(() => {
+      const safeLocation = (value: string): string => {
+        if (!value || ['inline', 'eval', 'wasm-eval', 'self', 'data', 'blob'].includes(value)) {
+          return value;
+        }
+        try {
+          const url = new URL(value, window.location.href);
+          return url.origin + url.pathname;
+        }
+        catch {
+          return value.slice(0, 160);
+        }
+      };
+      window.__digdevboxCspObservations = [];
+      window.addEventListener('securitypolicyviolation', (rawEvent) => {
+        const event = rawEvent as SecurityPolicyViolationEvent;
+        const policy = event.originalPolicy ?? '';
+        window.__digdevboxCspObservations?.push({
+          disposition: event.disposition,
+          effectiveDirective: event.effectiveDirective,
+          blockedURI: safeLocation(event.blockedURI),
+          sourceFile: safeLocation(event.sourceFile),
+          lineNumber: event.lineNumber,
+          candidateReportOnly: policy.includes('script-src') && !policy.includes("'unsafe-inline'"),
+        });
+      });
+    });
+
+    page.on('worker', (worker) => {
+      const url = new URL(worker.url());
+      workerUrls.push(url.pathname);
+    });
+    page.on('response', (response) => {
+      const request = response.request();
+      const url = new URL(response.url());
+      // Do not persist request payloads, query strings, cookies or credentials.
+      if (request.resourceType() === 'worker' || /script-worker/i.test(url.pathname)) {
+        const headers = response.headers();
+        workerResponses.push({
+          path: url.pathname,
+          status: response.status(),
+          enforcingPolicy: headers['content-security-policy'] ?? '',
+          reportOnlyPolicy: headers['content-security-policy-report-only'] ?? '',
+        });
+      }
+    });
+    page.on('console', (message) => {
+      const value = message.text();
+      if (/content security policy|unsafe-eval|refused to evaluate|securitypolicyviolation/i.test(value)) {
+        cspConsole.push(value.slice(0, 500));
+      }
+    });
+    page.on('request', (request) => {
+      if (new URL(request.url()).pathname === '/api/apiproxy') {
+        relayRequests += 1;
+      }
+    });
+    await page.route('**/api/apiproxy', route => route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        url: 'https://api.example.test/csp-worker-probe',
+        status: 200,
+        statusText: 'OK',
+        headers: { 'content-type': 'application/json' },
+        body: '{"ok":true}',
+        elapsedMs: 2,
+      }),
+    }));
+
+    const response = await page.goto(new URL('/api-debugger/', baseUrl).toString());
+    expect(response, 'Expected a document response for API Debugger').not.toBeNull();
+    expect(response!.status()).toBe(200);
+    const documentHeaders = response!.headers();
+    expect(documentHeaders['content-security-policy-report-only']).toContain("script-src 'self'");
+    expect(documentHeaders['content-security-policy-report-only']).not.toContain("'unsafe-eval'");
+    expect(documentHeaders['content-security-policy']).toContain("default-src 'self'");
+
+    const consent = page.locator('#digdevbox-analytics-consent');
+    if (await consent.isVisible()) {
+      await consent.getByRole('button', { name: 'Reject analytics' }).click();
+    }
+
+    await page.getByTestId('url-input').fill('https://api.example.test/csp-worker-probe');
+    await page.getByTestId('script-test').fill(
+      'pm.test("CSP Worker script executes", () => pm.expect(pm.response.code).to.equal(200));',
+    );
+    await page.getByTestId('save-name').fill('CSP Worker probe');
+    await page.getByTestId('save-request').click();
+    await expect(page.getByTestId('saved-item')).toHaveCount(1);
+
+    await page.getByTestId('run-collection').click();
+    const summary = page.getByTestId('runner-summary');
+    await expect(summary).toContainText('1/1 sent');
+    await expect(summary).toContainText('pm.test 1/1');
+    await expect(page.getByTestId('runner-result-row')).toContainText('PASS');
+    await expect(page.getByTestId('runner-result-row')).toContainText('pm.test 1/1');
+    expect(relayRequests).toBe(1);
+    expect(workerUrls.length).toBeGreaterThan(0);
+
+    await page.waitForTimeout(350);
+    const securityPolicyEvents = await page.evaluate(() => window.__digdevboxCspObservations ?? []);
+    observations.push({
+      route: '/api-debugger/',
+      viewport: viewport.width,
+      workerUrls,
+      workerResponses,
+      cspConsole,
+      securityPolicyEvents,
+      relayRequests,
+      runnerSummary: (await summary.innerText()).replace(/\s+/g, ' ').trim(),
+    });
+    await context.close();
+  }
+
+  const observationJson = JSON.stringify(observations, null, 2);
+  const observationPath = testInfo.outputPath('csp-api-debugger-worker-observations.json');
+  await mkdir(dirname(observationPath), { recursive: true });
+  await writeFile(observationPath, observationJson, 'utf8');
+  await testInfo.attach('csp-api-debugger-worker-observations.json', {
+    body: Buffer.from(observationJson),
+    contentType: 'application/json',
+  });
+
+  expect(observations.every(item => item.relayRequests === 1)).toBe(true);
+  expect(observations.every(item => item.workerUrls.length > 0)).toBe(true);
+  expect(observations.every(item => item.runnerSummary.includes('pm.test 1/1'))).toBe(true);
+});
