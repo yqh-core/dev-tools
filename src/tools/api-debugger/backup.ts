@@ -9,10 +9,10 @@ import {
   parseOpenApiSyncMetadata,
 } from './collection-tree';
 import { type ApiRequestState, type RequestAuthConfig, isRequestAuthConfig, sanitizeForShare } from './engine';
-import { type EnvStore, collectSecretValues } from './environments';
+import { type EnvStore, collectSecretValues, getVariableMetadata, isVariableSecret, setVariableMetadata } from './environments';
 
 export const API_STUDIO_BACKUP_FORMAT = 'digdevbox-api-studio-backup';
-export const API_STUDIO_BACKUP_VERSION = 3;
+export const API_STUDIO_BACKUP_VERSION = 5;
 export const API_STUDIO_BACKUP_MAX_BYTES = 10 * 1024 * 1024;
 export const API_STUDIO_BACKUP_REDACTED = '[REDACTED]';
 
@@ -45,8 +45,17 @@ export interface ApiStudioBackupV3 extends ApiStudioBackupBase {
   version: 3
 }
 
-/** New exports use v3 auth profiles; restores continue to accept v1/v2 archives. */
-export type ApiStudioBackupArchive = ApiStudioBackupV1 | ApiStudioBackupV2 | ApiStudioBackupV3;
+export interface ApiStudioBackupV4 extends ApiStudioBackupBase {
+  version: 4
+}
+
+export interface ApiStudioBackupV5 extends ApiStudioBackupBase {
+  version: 5
+}
+
+/** v5 adds per-variable enabled/type metadata; v1-v4 remain restorable. */
+export type ApiStudioBackupArchive = ApiStudioBackupV1 | ApiStudioBackupV2 | ApiStudioBackupV3 | ApiStudioBackupV4 | ApiStudioBackupV5;
+type BackupVersion = 1 | 2 | 3 | 4 | 5;
 
 export type BackupRestoreStrategy = 'replace' | 'merge';
 
@@ -154,7 +163,7 @@ function validateAssertion(value: unknown, where: string): void {
   }
 }
 
-function validateRequest(value: unknown, where: string, backupVersion: 1 | 2 | 3): void {
+function validateRequest(value: unknown, where: string, backupVersion: BackupVersion): void {
   if (!isRecord(value)) {
     throw new TypeError(`${where} must be an object.`);
   }
@@ -181,7 +190,7 @@ function validateRequest(value: unknown, where: string, backupVersion: 1 | 2 | 3
   });
 }
 
-function validateTreeNode(value: unknown, ids: Set<string>, where: string, allowOpenApiSync = false, backupVersion: 1 | 2 | 3 = 2): void {
+function validateTreeNode(value: unknown, ids: Set<string>, where: string, allowOpenApiSync = false, backupVersion: BackupVersion = 2): void {
   if (!isRecord(value) || typeof value.id !== 'string' || !value.id.trim() || typeof value.name !== 'string') {
     throw new TypeError(`${where} has an invalid node identity.`);
   }
@@ -192,9 +201,25 @@ function validateTreeNode(value: unknown, ids: Set<string>, where: string, allow
   validateScripts(value.scripts, `${where}.scripts`);
 
   if ('items' in value) {
-    assertOnlyKeys(value, allowOpenApiSync
-      ? ['id', 'name', 'items', 'scripts', 'openApiSync']
-      : ['id', 'name', 'items', 'scripts'], where);
+    const allowedFolderKeys = ['id', 'name', 'items', 'scripts'];
+    if (allowOpenApiSync) {
+      allowedFolderKeys.push('openApiSync');
+    }
+    if (backupVersion >= 4) {
+      allowedFolderKeys.push('auth', 'authBlocked');
+    }
+    assertOnlyKeys(value, allowedFolderKeys, where);
+    if (backupVersion >= 4) {
+      if (value.auth !== undefined && !isRequestAuthConfig(value.auth)) {
+        throw new TypeError(`${where}.auth has an invalid parent auth profile.`);
+      }
+      if (value.authBlocked !== undefined && (typeof value.authBlocked !== 'string' || !value.authBlocked.trim() || value.authBlocked.length > 512)) {
+        throw new TypeError(`${where}.authBlocked has an invalid shape.`);
+      }
+      if (value.auth !== undefined && value.authBlocked !== undefined) {
+        throw new TypeError(`${where} cannot include both auth and authBlocked.`);
+      }
+    }
     if (allowOpenApiSync && value.openApiSync !== undefined && !parseOpenApiSyncMetadata(value.openApiSync)) {
       throw new TypeError(`${where}.openApiSync has an invalid shape.`);
     }
@@ -205,7 +230,22 @@ function validateTreeNode(value: unknown, ids: Set<string>, where: string, allow
     return;
   }
 
-  assertOnlyKeys(value, ['id', 'name', 'request', 'assertions', 'scripts'], where);
+  const allowedRequestKeys = ['id', 'name', 'request', 'assertions', 'scripts'];
+  if (backupVersion >= 4) {
+    allowedRequestKeys.push('authMode', 'authBlocked');
+  }
+  assertOnlyKeys(value, allowedRequestKeys, where);
+  if (backupVersion >= 4) {
+    if (value.authMode !== undefined && value.authMode !== 'inherit' && value.authMode !== 'override') {
+      throw new TypeError(`${where}.authMode is invalid.`);
+    }
+    if (value.authBlocked !== undefined && (typeof value.authBlocked !== 'string' || !value.authBlocked.trim() || value.authBlocked.length > 512)) {
+      throw new TypeError(`${where}.authBlocked has an invalid shape.`);
+    }
+    if ((value.authBlocked !== undefined || value.authMode === 'inherit') && isRecord(value.request) && value.request.auth !== undefined) {
+      throw new TypeError(`${where} cannot store a request auth profile while inheriting or blocking authentication.`);
+    }
+  }
   validateRequest(value.request, `${where}.request`, backupVersion);
   if (value.assertions !== undefined) {
     if (!Array.isArray(value.assertions)) {
@@ -215,7 +255,7 @@ function validateTreeNode(value: unknown, ids: Set<string>, where: string, allow
   }
 }
 
-function validateCollection(value: unknown, backupVersion: 1 | 2 | 3): CollectionNode {
+function validateCollection(value: unknown, backupVersion: BackupVersion): CollectionNode {
   if (!isRecord(value) || !Array.isArray(value.items) || typeof value.id !== 'string' || typeof value.name !== 'string') {
     throw new TypeError('The backup does not contain a valid collection tree.');
   }
@@ -228,11 +268,16 @@ function validateCollection(value: unknown, backupVersion: 1 | 2 | 3): Collectio
   return parsed;
 }
 
-function validateEnvironments(value: unknown): EnvStore {
+function validateEnvironments(value: unknown, backupVersion: BackupVersion): EnvStore {
   if (!isRecord(value)) {
     throw new TypeError('The backup environments field must be an object.');
   }
-  assertOnlyKeys(value, ['active', 'envs', 'global', 'collection', 'secrets'], 'environments');
+  if (backupVersion < 5 && 'variableMetadata' in value) {
+    throw new TypeError('Environment variable metadata requires backup version 5.');
+  }
+  assertOnlyKeys(value, backupVersion >= 5
+    ? ['active', 'envs', 'global', 'collection', 'secrets', 'variableMetadata']
+    : ['active', 'envs', 'global', 'collection', 'secrets'], 'environments');
   if (typeof value.active !== 'string' || !isRecord(value.envs)) {
     throw new TypeError('The backup environments field has an invalid shape.');
   }
@@ -254,6 +299,44 @@ function validateEnvironments(value: unknown): EnvStore {
     || new Set(value.secrets).size !== value.secrets.length
   )) {
     throw new TypeError('environments.secrets must be a unique array of variable names.');
+  }
+  if (value.variableMetadata !== undefined) {
+    if (backupVersion < 5 || !isRecord(value.variableMetadata)) {
+      throw new TypeError('Environment variable metadata requires backup version 5.');
+    }
+    assertOnlyKeys(value.variableMetadata, ['envs', 'global', 'collection'], 'environments.variableMetadata');
+    const validateMetadataMap = (raw: unknown, where: string, values: Record<string, string>) => {
+      if (!isRecord(raw)) {
+        throw new TypeError(`${where} must be an object.`);
+      }
+      for (const [name, metadata] of Object.entries(raw)) {
+        if (!Object.prototype.hasOwnProperty.call(values, name) || !isRecord(metadata)) {
+          throw new TypeError(`${where}["${name}"] does not match a stored variable.`);
+        }
+        assertOnlyKeys(metadata, ['enabled', 'type'], `${where}["${name}"]`);
+        if (typeof metadata.enabled !== 'boolean' || !['default', 'secret', 'any'].includes(String(metadata.type))) {
+          throw new TypeError(`${where}["${name}"] has an invalid enabled/type value.`);
+        }
+      }
+    };
+    const metadata = value.variableMetadata;
+    if (metadata.envs !== undefined) {
+      if (!isRecord(metadata.envs)) {
+        throw new TypeError('environments.variableMetadata.envs must be an object.');
+      }
+      for (const [environment, map] of Object.entries(metadata.envs)) {
+        if (!Object.prototype.hasOwnProperty.call(value.envs, environment)) {
+          throw new TypeError(`Metadata refers to missing environment "${environment}".`);
+        }
+        validateMetadataMap(map, `environments.variableMetadata.envs["${environment}"]`, value.envs[environment] as Record<string, string>);
+      }
+    }
+    if (metadata.global !== undefined) {
+      validateMetadataMap(metadata.global, 'environments.variableMetadata.global', (value.global as Record<string, string> | undefined) ?? {});
+    }
+    if (metadata.collection !== undefined) {
+      validateMetadataMap(metadata.collection, 'environments.variableMetadata.collection', (value.collection as Record<string, string> | undefined) ?? {});
+    }
   }
   return JSON.parse(JSON.stringify(value)) as EnvStore;
 }
@@ -352,9 +435,14 @@ export function createApiStudioBackup(
   collection: CollectionNode,
   environments: EnvStore,
   options: { includeSecrets?: boolean; exportedAt?: string } = {},
-): ApiStudioBackupV3 {
+): ApiStudioBackupV5 {
   const includeSecrets = options.includeSecrets === true;
-  const secretNames = [...new Set(environments.secrets ?? [])];
+  const metadataSecretNames = [
+    ...Object.entries(environments.variableMetadata?.global ?? {}).filter(([, item]) => item.type === 'secret').map(([name]) => name),
+    ...Object.entries(environments.variableMetadata?.collection ?? {}).filter(([, item]) => item.type === 'secret').map(([name]) => name),
+    ...Object.values(environments.variableMetadata?.envs ?? {}).flatMap(map => Object.entries(map).filter(([, item]) => item.type === 'secret').map(([name]) => name)),
+  ];
+  const secretNames = [...new Set([...(environments.secrets ?? []), ...metadataSecretNames])];
   const secretValues = includeSecrets
     ? []
     : collectSecretValues(environments).sort((a, b) => b.length - a.length);
@@ -368,9 +456,14 @@ export function createApiStudioBackup(
       if (isFolderNode(node)) {
         const scrubbed = redactArbitraryStrings(node.scripts ?? {}, secretValues);
         redactedValues += scrubbed.redacted;
+        const safeAuth = node.auth ? redactAuthProfileForBackup(node.auth) : undefined;
+        if (safeAuth && node.auth) {
+          redactedValues += authCredentialValues(node.auth).filter(value => value.length > 0 && !isVariableReference(value)).length;
+        }
         return {
           ...node,
           ...(node.scripts ? { scripts: scrubbed.value as typeof node.scripts } : {}),
+          ...(safeAuth ? { auth: safeAuth } : {}),
           items: node.items.map(scrubNode),
         };
       }
@@ -403,9 +496,14 @@ export function createApiStudioBackup(
         ...(safe.assertions ? { assertions: safe.assertions } : {}),
       };
     };
+    const safeRootAuth = collection.auth ? redactAuthProfileForBackup(collection.auth) : undefined;
+    if (safeRootAuth && collection.auth) {
+      redactedValues += authCredentialValues(collection.auth).filter(value => value.length > 0 && !isVariableReference(value)).length;
+    }
     safeCollection = {
       ...collection,
       ...(collection.scripts ? { scripts: redactArbitraryStrings(collection.scripts, secretValues).value } : {}),
+      ...(safeRootAuth ? { auth: safeRootAuth } : {}),
       items: collection.items.map(scrubNode),
     };
     if (collection.scripts) {
@@ -419,10 +517,10 @@ export function createApiStudioBackup(
         ...environments,
         envs: Object.fromEntries(Object.entries(environments.envs).map(([name, vars]) => [
           name,
-          Object.fromEntries(Object.entries(vars).map(([key, value]) => [key, secretNames.includes(key) ? '' : value])),
+          Object.fromEntries(Object.entries(vars).map(([key, value]) => [key, isVariableSecret(environments, 'environment', key, name) ? '' : value])),
         ])),
-        ...(environments.global ? { global: Object.fromEntries(Object.entries(environments.global).map(([key, value]) => [key, secretNames.includes(key) ? '' : value])) } : {}),
-        ...(environments.collection ? { collection: Object.fromEntries(Object.entries(environments.collection).map(([key, value]) => [key, secretNames.includes(key) ? '' : value])) } : {}),
+        ...(environments.global ? { global: Object.fromEntries(Object.entries(environments.global).map(([key, value]) => [key, isVariableSecret(environments, 'global', key) ? '' : value])) } : {}),
+        ...(environments.collection ? { collection: Object.fromEntries(Object.entries(environments.collection).map(([key, value]) => [key, isVariableSecret(environments, 'collection', key) ? '' : value])) } : {}),
       };
   const omittedSecretVariables = includeSecrets ? [] : secretNames;
   const shortSecretNames = includeSecrets
@@ -480,7 +578,7 @@ export function parseApiStudioBackup(text: string): ApiStudioBackupArchive {
     throw new TypeError('The selected file is not an API Studio backup.');
   }
   assertOnlyKeys(raw, ['format', 'version', 'exportedAt', 'collection', 'environments', 'security'], 'backup');
-  if (raw.format !== API_STUDIO_BACKUP_FORMAT || (raw.version !== 1 && raw.version !== 2 && raw.version !== 3)) {
+  if (raw.format !== API_STUDIO_BACKUP_FORMAT || (raw.version !== 1 && raw.version !== 2 && raw.version !== 3 && raw.version !== 4 && raw.version !== 5)) {
     throw new TypeError('Unsupported API Studio backup format or version.');
   }
   if (typeof raw.exportedAt !== 'string' || Number.isNaN(Date.parse(raw.exportedAt))) {
@@ -514,7 +612,7 @@ export function parseApiStudioBackup(text: string): ApiStudioBackupArchive {
     version: raw.version,
     exportedAt: raw.exportedAt,
     collection: validateCollection(raw.collection, raw.version),
-    environments: validateEnvironments(raw.environments),
+    environments: validateEnvironments(raw.environments, raw.version),
     security: JSON.parse(JSON.stringify(raw.security)) as ApiStudioBackupSecurity,
   } as ApiStudioBackupArchive;
 }
@@ -550,15 +648,45 @@ export function previewApiStudioBackup(
   };
 }
 
+function materializeLegacySecretMarkers(store: EnvStore): EnvStore {
+  let next = store;
+  for (const name of store.secrets ?? []) {
+    const environmentName = Object.keys(next.envs).find(environment => Object.prototype.hasOwnProperty.call(next.envs[environment], name));
+    if (environmentName) {
+      const metadata = getVariableMetadata(next, 'environment', name, environmentName);
+      next = setVariableMetadata(next, 'environment', name, { ...metadata, type: 'secret' }, environmentName);
+      continue;
+    }
+    if (Object.prototype.hasOwnProperty.call(next.collection ?? {}, name)) {
+      const metadata = getVariableMetadata(next, 'collection', name);
+      next = setVariableMetadata(next, 'collection', name, { ...metadata, type: 'secret' });
+      continue;
+    }
+    if (Object.prototype.hasOwnProperty.call(next.global ?? {}, name)) {
+      const metadata = getVariableMetadata(next, 'global', name);
+      next = setVariableMetadata(next, 'global', name, { ...metadata, type: 'secret' });
+    }
+  }
+  if (next.secrets?.length) {
+    next = { ...next };
+    delete next.secrets;
+  }
+  return next;
+}
+
 function mergeEnvironmentStores(current: EnvStore, incoming: EnvStore): { environments: EnvStore; addedEnvironments: number; preservedEnvironmentValues: number } {
-  const envs: EnvStore['envs'] = { ...incoming.envs };
+  // Convert legacy name-wide markers before merging so their secret meaning is
+  // preserved at every scope and cannot override newer per-scope metadata.
+  const currentStore = materializeLegacySecretMarkers(current);
+  const incomingStore = materializeLegacySecretMarkers(incoming);
+  const envs: EnvStore['envs'] = { ...incomingStore.envs };
   let preservedEnvironmentValues = 0;
-  for (const [name, vars] of Object.entries(current.envs)) {
+  for (const [name, vars] of Object.entries(currentStore.envs)) {
     if (!envs[name]) {
       envs[name] = { ...vars };
       continue;
     }
-    const merged = { ...incoming.envs[name] };
+    const merged = { ...incomingStore.envs[name] };
     for (const [key, value] of Object.entries(vars)) {
       if (Object.prototype.hasOwnProperty.call(merged, key)) {
         preservedEnvironmentValues++;
@@ -567,6 +695,7 @@ function mergeEnvironmentStores(current: EnvStore, incoming: EnvStore): { enviro
     }
     envs[name] = merged;
   }
+
   const mergeScope = (incomingScope?: Record<string, string>, currentScope?: Record<string, string>) => {
     const merged = { ...(incomingScope ?? {}) };
     for (const [key, value] of Object.entries(currentScope ?? {})) {
@@ -577,18 +706,60 @@ function mergeEnvironmentStores(current: EnvStore, incoming: EnvStore): { enviro
     }
     return Object.keys(merged).length ? merged : undefined;
   };
-  const global = mergeScope(incoming.global, current.global);
-  const collection = mergeScope(incoming.collection, current.collection);
-  const secrets = [...new Set([...(incoming.secrets ?? []), ...(current.secrets ?? [])])];
+  const global = mergeScope(incomingStore.global, currentStore.global);
+  const collection = mergeScope(incomingStore.collection, currentStore.collection);
+
+  const mergeMetadata = (
+    scope: 'environment' | 'collection' | 'global',
+    environmentName: string | undefined,
+    mergedValues: Record<string, string>,
+    currentValues: Record<string, string> | undefined,
+  ) => {
+    const metadata: Record<string, { enabled: boolean; type: 'default' | 'secret' | 'any' }> = {};
+    for (const name of Object.keys(mergedValues)) {
+      const currentOwnsValue = Object.prototype.hasOwnProperty.call(currentValues ?? {}, name);
+      const source = currentOwnsValue ? currentStore : incomingStore;
+      const valueMetadata = getVariableMetadata(source, scope, name, environmentName);
+      if (!valueMetadata.enabled || valueMetadata.type !== 'default') {
+        metadata[name] = valueMetadata;
+      }
+    }
+    return Object.keys(metadata).length ? metadata : undefined;
+  };
+
+  const metadataEnvs: Record<string, Record<string, { enabled: boolean; type: 'default' | 'secret' | 'any' }>> = {};
+  for (const [name, vars] of Object.entries(envs)) {
+    const metadata = mergeMetadata(
+      'environment',
+      name,
+      vars,
+      currentStore.envs[name],
+    );
+    if (metadata) {
+      metadataEnvs[name] = metadata;
+    }
+  }
+  const globalMetadata = global
+    ? mergeMetadata('global', undefined, global, currentStore.global)
+    : undefined;
+  const collectionMetadata = collection
+    ? mergeMetadata('collection', undefined, collection, currentStore.collection)
+    : undefined;
+  const variableMetadata = {
+    ...(Object.keys(metadataEnvs).length ? { envs: metadataEnvs } : {}),
+    ...(globalMetadata ? { global: globalMetadata } : {}),
+    ...(collectionMetadata ? { collection: collectionMetadata } : {}),
+  };
+
   return {
     environments: {
-      active: Object.prototype.hasOwnProperty.call(envs, current.active) ? current.active : incoming.active,
+      active: Object.prototype.hasOwnProperty.call(envs, currentStore.active) ? currentStore.active : incomingStore.active,
       envs,
       ...(global ? { global } : {}),
       ...(collection ? { collection } : {}),
-      ...(secrets.length ? { secrets } : {}),
+      ...(Object.keys(variableMetadata).length ? { variableMetadata } : {}),
     },
-    addedEnvironments: Object.keys(incoming.envs).filter(name => !Object.prototype.hasOwnProperty.call(current.envs, name)).length,
+    addedEnvironments: Object.keys(incomingStore.envs).filter(name => !Object.prototype.hasOwnProperty.call(currentStore.envs, name)).length,
     preservedEnvironmentValues,
   };
 }

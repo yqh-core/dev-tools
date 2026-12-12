@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { classifyApiStudioSmoke, isApiStudioFile } from './detect-api-studio-smoke.mjs';
+import { classifyApiStudioSmoke, isApiStudioDeployableFile, isApiStudioFile } from './detect-api-studio-smoke.mjs';
 
 describe('API Studio production smoke change detection', () => {
   it('skips docs-only commits instead of falling back to an ancestor product SHA', () => {
@@ -32,6 +32,36 @@ describe('API Studio production smoke change detection', () => {
     expect(decision.waitForDeploy).toBe(true);
   });
 
+  it('runs smoke for API Studio test-only changes without waiting for a redundant deployment', () => {
+    for (const path of [
+      'src/api-studio-product/production.e2e.spec.ts',
+      'src/api-studio-product/site.e2e.spec.ts',
+      'src/tools/api-debugger/collection-tree.test.ts',
+    ]) {
+      const decision = classifyApiStudioSmoke({
+        eventName: 'workflow_run',
+        source: { conclusion: 'success', head_sha: 'test-only-sha' },
+        changedFiles: [path],
+      });
+      expect(decision.shouldSmoke).toBe(true);
+      expect(decision.waitForDeploy).toBe(false);
+      expect(isApiStudioDeployableFile(path)).toBe(false);
+    }
+  });
+
+  it('waits for a deployable product change even when tests are also changed', () => {
+    const decision = classifyApiStudioSmoke({
+      eventName: 'workflow_run',
+      source: { conclusion: 'success', head_sha: 'mixed-sha' },
+      changedFiles: [
+        'src/api-studio-product/site.e2e.spec.ts',
+        'src/pages/ApiStudio.page.vue',
+      ],
+    });
+    expect(decision.shouldSmoke).toBe(true);
+    expect(decision.waitForDeploy).toBe(true);
+  });
+
   it('keeps the exact path allowlist for product code, relay and build assets', () => {
     expect(isApiStudioFile('product-api-studio/docs/first-request/index.html')).toBe(true);
     expect(isApiStudioFile('src/tools/api-debugger/response.ts')).toBe(true);
@@ -41,6 +71,8 @@ describe('API Studio production smoke change detection', () => {
     expect(isApiStudioFile('functions/api/apiproxy.js')).toBe(true);
     expect(isApiStudioFile('src/themes/api-studio.ts')).toBe(true);
     expect(isApiStudioFile('functions/api/relay-limiter/index.js')).toBe(true);
+    expect(isApiStudioDeployableFile('src/pages/ApiStudio.page.vue')).toBe(true);
+    expect(isApiStudioDeployableFile('functions/api/apiproxy.js')).toBe(true);
     expect(isApiStudioFile('src/pages/Home.page.vue')).toBe(false);
     expect(isApiStudioFile('strategy/DIGDEVBOX_PRODUCT_UX_CONTENT_METHOD.md')).toBe(false);
   });

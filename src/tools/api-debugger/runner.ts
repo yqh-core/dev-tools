@@ -84,6 +84,8 @@ export interface RunnerOptions {
   sleep?: (ms: number) => Promise<void>
 }
 
+export type RunnerErrorOrigin = 'local-preflight' | 'browser-network' | 'relay-http' | 'relay-unreadable' | 'execution' | 'script' | 'assertion';
+
 export interface RequestRunResult {
   id: string
   name: string
@@ -93,12 +95,42 @@ export interface RequestRunResult {
   status: number | null
   elapsedMs: number | null
   error?: string
+  /** Safe, allow-listed diagnostic category; never contains raw request/response data. */
+  errorOrigin?: RunnerErrorOrigin
+  /** HTTP status from the API relay response itself, never the upstream response status. */
+  errorStatus?: number
+  /** Advisory only. Collection Runner never retries automatically. */
+  retryable?: boolean
   report: AssertionReport | null
   /** API-011：pm.test 结果（无脚本事件则缺省）。 */
   scriptTests?: ScriptTestResult[]
   scriptError?: string
   /** sent 且（有断言则全过；无断言视为通过——与 Postman「无测试则发送成功即过」一致）且脚本测试全过。 */
   passed: boolean
+}
+
+function classifyRunnerSendError(error: unknown): Pick<RequestRunResult, 'errorOrigin' | 'errorStatus' | 'retryable'> {
+  if (error instanceof Error) {
+    const candidate = error as Error & {
+      retryable?: boolean
+      relayFailure?: { kind?: string; status?: number }
+    };
+    const failure = candidate.relayFailure;
+    if (failure?.kind === 'network') {
+      return { errorOrigin: 'browser-network', retryable: candidate.retryable === true };
+    }
+    if (failure?.kind === 'http') {
+      return {
+        errorOrigin: 'relay-http',
+        ...(typeof failure.status === 'number' && failure.status >= 100 && failure.status <= 599 ? { errorStatus: failure.status } : {}),
+        retryable: candidate.retryable === true,
+      };
+    }
+    if (failure?.kind === 'unreadable') {
+      return { errorOrigin: 'relay-unreadable', retryable: false };
+    }
+  }
+  return { errorOrigin: 'execution', retryable: false };
 }
 
 /** API-012：一轮迭代的摘要。脱敏：只含轮次、列名、行序号——绝无数据行值。 */
@@ -249,16 +281,22 @@ async function executeSequence(
         takeMutations(r.outcome);
       }
 
-      const built = buildProxyPayload(workingReq, mergedForSubstitution());
+      const built = e.authError
+        ? {
+            payload: { url: workingReq.url, method: workingReq.method, headers: workingReq.headers, body: workingReq.body },
+            missing: [] as string[],
+            error: e.authError,
+          }
+        : buildProxyPayload(workingReq, mergedForSubstitution());
       const { payload, missing } = built;
       opts.onRequestStart?.({ id: e.id, name: e.name, method: payload.method, url: redactAuthQueryUrl(payload.url, workingReq.auth, mergedForSubstitution()) }, globalIdx, totalRequests);
       let result: RequestRunResult;
       if (built.error || built.collision) {
         const message = built.error ?? `Authentication ${built.collision?.target} "${built.collision?.name}" conflicts with a manually configured field. Resolve the conflict in the request editor before running the collection.`;
-        result = { ...base, sent: false, status: null, elapsedMs: null, error: message, report: null, passed: false };
+        result = { ...base, sent: false, status: null, elapsedMs: null, error: message, errorOrigin: 'local-preflight', retryable: false, report: null, passed: false };
       }
       else if (missing.length) {
-        result = { ...base, sent: false, status: null, elapsedMs: null, error: `Missing variables: ${missing.join(', ')}. Define them in the Variables panel.`, report: null, passed: false };
+        result = { ...base, sent: false, status: null, elapsedMs: null, error: `Missing variables: ${missing.join(', ')}. Define them in the Variables panel.`, errorOrigin: 'local-preflight', retryable: false, report: null, passed: false };
       }
       else {
         try {
@@ -304,11 +342,21 @@ async function executeSequence(
             }
             catch { /* 沙箱层错误已由 r2 承载 */ }
           }
-          result = { ...base, sent: false, status: null, elapsedMs: null, error: e instanceof Error ? e.message : String(e), report: null, ...(scriptTests ? { scriptTests } : {}), passed: false };
+          result = { ...base, ...classifyRunnerSendError(e), sent: false, status: null, elapsedMs: null, error: e instanceof Error ? e.message : String(e), report: null, ...(scriptTests ? { scriptTests } : {}), passed: false };
         }
       }
       if (!result.sent && scriptError && !result.error) {
         result.error = scriptError;
+        result.errorOrigin = 'script';
+        result.retryable = false;
+      }
+      if (result.scriptError || (result.scriptTests ?? []).some(test => !test.passed)) {
+        result.errorOrigin = 'script';
+        result.retryable = false;
+      }
+      else if (result.sent && result.report && !result.report.allPassed) {
+        result.errorOrigin = 'assertion';
+        result.retryable = false;
       }
       if (workingReq.auth) {
         result.url = redactAuthQueryUrl(result.url, workingReq.auth, mergedForSubstitution());
@@ -341,7 +389,8 @@ async function executeSequence(
       globalIdx++;
 
       if (stopOnError && !result.sent) {
-        stoppedEarly = true;
+        // Only report an early stop when requests remain in this run (including later data iterations).
+        stoppedEarly = globalIdx < totalRequests;
 
         break;
       }
@@ -349,7 +398,8 @@ async function executeSequence(
       // scriptOk 语义（report.allPassed && scriptOk）。原检查只覆盖结构化断言
       // （result.report.allPassed），pm.test 失败时 report.allPassed=true 不触发即停。
       if (stopOnFailure && result.sent && !result.passed) {
-        stoppedEarly = true;
+        // A failure on the final planned request is a failed result, not an early stop.
+        stoppedEarly = globalIdx < totalRequests;
 
         break;
       }
@@ -489,6 +539,20 @@ export function formatCollectionReportText(summary: CollectionRunSummary, opts: 
       lines.push(head + meta);
       if (r.error) {
         lines.push(`       ${redactText(r.error, sv)}`);
+      }
+      if (r.errorOrigin) {
+        const labels: Record<RunnerErrorOrigin, string> = {
+          'local-preflight': 'Local validation',
+          'browser-network': 'Browser/network to API relay',
+          'relay-http': 'API relay HTTP response',
+          'relay-unreadable': 'Unreadable API relay response',
+          'execution': 'Request execution',
+          'script': 'Script execution or test',
+          'assertion': 'Response assertion',
+        };
+        const relayStatus = r.errorStatus ? ` · Relay HTTP ${r.errorStatus}` : '';
+        const manualRetry = r.retryable ? ' · Manual retry available; no automatic retry' : '';
+        lines.push(`       Origin: ${labels[r.errorOrigin]}${relayStatus}${manualRetry}`);
       }
       if (r.report) {
         for (const a of r.report.results) {

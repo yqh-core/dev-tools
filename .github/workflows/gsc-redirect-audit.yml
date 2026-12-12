@@ -7,14 +7,12 @@ on:
     paths:
       - scripts/audit-gsc-redirects.mjs
       - scripts/fixtures/gsc-redirect-urls-2026-11-21.json
-      - .github/workflows/gsc-redirect-audit.yml
   push:
     branches:
       - audit/gsc-redirect-chains-20261122
     paths:
       - scripts/audit-gsc-redirects.mjs
       - scripts/fixtures/gsc-redirect-urls-2026-11-21.json
-      - .github/workflows/gsc-redirect-audit.yml
 
 permissions:
   contents: read
@@ -29,10 +27,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout pinned branch commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
 
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: '22'
 
@@ -50,7 +48,7 @@ jobs:
 
       - name: Upload raw hop evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.0
         with:
           name: gsc-redirect-audit-${{ github.sha }}
           path: |

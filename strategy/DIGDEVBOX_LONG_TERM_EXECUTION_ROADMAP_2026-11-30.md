@@ -1,3 +1,351 @@
+## 2026-12-11 live continuation — API Studio owner-reopened; Main 8f35f0186135
+
+- Explicit owner instruction in the current execution request supersedes the 2026-12-03 API Studio FROZEN policy. API Studio is again the highest product priority; this does not reopen Relay/account/security gates or authorize hosted Vault, team sync, billing, Cloudflare, DNS, secrets, load testing or Production configuration changes.
+- Main HEAD at inspection: 8f35f01861355c65fac28dd29799627dba6d07b5; exact Main CI #48598331303 and Verify #48598329333 are SUCCESS.
+- The previous blocking code WIP, PR #504, is merged at 74916644d0273bbf7d86be7bd95383be92b92008. Its runtime scope was Main P2 tools, not API Studio. No API Studio code PR was opened in this run.
+- API Studio's Postman Environment v2 import/export, backup v5, auth inheritance, response inspector, assertion re-evaluation and Collection Run History are already shipped. Do not duplicate them.
+- Current source audit confirms a specific portability boundary: EnvStore.collection and its metadata are workspace-wide name/value maps; the workspace persists one root CollectionNode; importing a second Postman collection into a non-empty tree merges its items into that root. The Postman v2.1 matrix explicitly leaves Collection variable[] unsupported. This is not safely fixed by silently copying variables into the shared map: two imported collections can contain same-name, different-value variables, and merged requests would lose their original scope.
+- Next candidate is a collection-aware import/variable-scope vertical slice, beginning with a data-model decision for preserving collection identity through import/merge, request execution, Runner, backup/restore and export. Acceptance must include two collections with colliding variable names and different values, nested folders, stable IDs, disabled/secret metadata, merge/replace conflict preview, safe export, legacy migration and no Relay calls during preview. Keep pm.collectionVariables bound to the current collection context; do not extend unsupported pm.* APIs.
+- Competitor research checked 2026-12-11: Postman v12 documents separate collection/environment/global portability and explicit variable scopes; Bruno v4.4.0 highlights value-preserving OpenAPI sync, sensitive-field cues and context actions; JetBrains HTTP Client remains a strong editor/environment/run-configuration benchmark. These are workflow references, not parity requirements.
+- Production and local test boundary: this run used GitHub source/API evidence only. No local checkout/runtime was available, no local tests were run, and no live Production browser journey or fresh API Studio smoke was executed. Existing production acceptance evidence remains historical; no new Production acceptance is claimed.
+- One other docs-only PR #506 recorded the previous checkpoint against Main 974c97a; its content is stale because it still says PR #504 is active. It will be superseded by this current-Main handoff rather than merged as-is.
+- Next action: after the current repository code WIP slot is clear, implement the collection identity/scope contract as one complete code + unit + browser + guide + backup/export batch; validate on one exact head and verify the independent API Studio Production journey after merge.
+
+---
+
+# CURRENT LONG-TERM EXECUTION ORDER — 2026-12-02 (Main 0b348f8; API Studio #409)
+
+1. **Finish API Studio PR #409.** Exact final-head CI / Verify / API Studio Pages Preview and independent-host Production journey must pass. The feature must preserve legacy request-local semantics, fail closed on unsupported auth, keep inherited credentials ephemeral and pass desktop/mobile E2E.
+2. **Close HTTP Status Checker #393 acceptance.** Verify the already-merged redirect-trace runtime in current Main Production: real route/content, EN/ZH UI, one-hop/multi-hop/loop/cap display with controlled responses, final URL copy and 320/360/390/1440 layout. Keep the established SSRF/no-cookie/3-hop/60-header contract.
+3. **Main homepage refinement.** Preserve API, JSON, JWT, Conversion, Network and actual JSON/JWT/Regex demos. Improve first-fold hierarchy and the quality of existing task destinations; API Studio remains API flagship and API Debugger remains one-request path. No duplicate Popular/Featured grid or fabricated social proof.
+4. **Flagship tools and tutorials.** Audit each current homepage representative. Only promote a tool once output trustworthiness, capability completeness, concise domain-specific copy, worked example, empty/error/success recovery, guide and mobile interaction are accepted.
+5. **Forge Notes editorial / editor experience.** Continue original expert-reviewed content and writing workflow; no generic SEO filler or thin-volume expansion.
+6. **Selective satellite improvements.** StreamPlay/IP Locator only against reproduced playback/network task friction. DigImg remains gated by Windows Runner security A–D. Keep Fangdai MAINTAIN ONLY; ImageForge/Draw and DigTTSReader HOLD; Geek Typing FROZEN.
+
+Each of the ten experiences keeps its own visual language. The reusable method shares research, terminology review, accessibility, task acceptance and release evidence—not a universal design skin. Low-sample GSC/GA4/AdSense remains monitor-only.
+
+CI operating model: one complete candidate, one final SHA, one CI/Verify/Preview set, one terminal review, then merge and affected Production evidence. Do not create additional candidates during active validation or increase concurrency without measured benefit. Keep #400's safe bounded poller until a real Cloudflare Pages event sample and immutable deployment/SHA join are proven with authorized account setup.
+
+---
+
+---
+
+## HISTORICAL CHECKPOINT — 2026-12-02 full portfolio and CI reconciliation (superseded)
+
+### Completed, exact-head verified
+- API Studio Run History: PR #403 merged at 2902372d4b9218a649e3f1dbc4378850e1d5c393; exact-head CI #46876847543 and Verify #46876847236 succeeded. Host-specific Production smoke PR #405 merged at c5f98b149433c27820e3f8521e044a74a39ea86c; exact-head CI #46880169217 and Verify #46880169237 succeeded. Production History journey #46881675429 passed 8/8 desktop/mobile.
+- Node 24 Actions migration: PR #406 merged at abd8a098c0f7dba67c96359a81ca33f129a68477; exact-head CI #46886523324 and Verify #46886523296 succeeded. All 59 references across nine workflow files migrated. The observed GitHub runner was 2.338.2 (minimum compatible 2.327.1); setup-node cache restored about 136 MB / 1,308 packages. Application Node remains .nvmrc = 22.16.0, pnpm remains 9.11.0. Issue #404 is closed.
+- Crontab Generator: PR #407 merged to Main 991d66696ea635da7dea0f303ff4e9be4b7a35e2; production check #46907181566 passed exact build-SHA, route and visual smoke.
+- SEO crawl: artifact #15616544775 records 260/260 HTTP 200, zero 404/redirect/HTTP/transport errors. The quality-gate failure is only the single-artifact output-directory assumption. PR #408 updates the output path and current documentation; the fix itself has not yet reached an observed terminal CI/Verify result.
+
+### Work queue after these releases
+1. PR #408: validate exact current head 54830087b9ccff03f1016a18865bef99750e206f; merge only on full CI/Verify acceptance. No Production deploy required for this report-reader correction.
+2. API Studio #303: next P1 is Collection / Folder / Request auth inheritance. The source audit and exact file map are in #303 comments. This is not implemented yet. Deliver schema + legacy migration + one pure resolver + Postman v2.1 import/export + backup v4 + safe redaction + passive no-Relay validation + explicit Send/Runner + responsive E2E as one complete candidate. Preserve already accepted History and response inspector.
+3. #400: preferred event candidate is Cloudflare Pages Project updates → authenticated generic webhook → read-only Pages deployment lookup → match Production project, Main branch, successful deploy stage and exact immutable commit hash → join with exact successful Main Verify SHA → deduplicate → wake the release gate. Capture a real success/failure payload first and verify schema. Account-side notification, webhook secret, least-privilege API token and/or receiver secrets require an authorized Cloudflare owner; none were created in this session. Retain the safe bounded poller until a real end-to-end proof passes. GitHub check_run/check_suite alone is not a safe assumed fallback because same-SHA recursion suppression is documented.
+4. Resume each of the ten product experiences using its own brand/competitor/method and existing investment tier. Do not represent nine core sites + API Studio as ten completed redesigns.
+
+### CI efficiency decision
+The nine-workflow migration and prior Main/API Studio validation-lane experiment are complete. Current evidence does not justify raising concurrency limits or increasing parallel work: measured queue wait was 0 seconds in the recorded comparison, while a single directional benchmark showed a runner-cost / critical-path trade-off. Preserve the independent Main/API Studio validation lanes, required fail-closed aggregation, PR-only cancellation, docs-only classification, exact-tree merge reuse and production ancestry gates. The largest avoidable cost identified remains repeated candidate SHAs and full validation starts before a change batch is ready. Batch cohesive changes, trigger one exact-head CI/Verify pair, inspect terminal outcome once, then merge and inspect only affected production evidence. Do not create documentation-only PRs per task.
+
+---
+
+---
+
+# CURRENT LONG-TERM EXECUTION ORDER — 2026-12-02 (Main 991d666; Crontab shipped)
+
+## Outcome-first order
+1. **Accept CI correction #408.** Normalize SiteOne artifact layout for one-site and multi-site matrices; keep the strict crawl checks. Crontab Generator #407 has shipped and its Production route is accepted.
+2. **API Studio P0 product focus: implement #303 auth inheritance.** One vertical slice: schema/legacy migration, pure resolver, visible inherited source and override controls, no-network readiness, explicit Send and Runner, Postman import/export, backup v4, safe redaction, fail-closed unsupported auth, responsive E2E and concise help.
+3. **Keep #400 deferred at the Cloudflare account boundary.** Retain the bounded poller until an authorized owner configures Pages Project updates, an actual event payload is captured, and immutable deployment ID/Main SHA are proven together. No assumed webhook/check_run contract.
+4. **Resume the ten-product programme by existing investment tiers.** Each product retains its own art direction and competitors. Prioritize homepage first-fold task clarity, core tool completion, precise professional copy, helpful guides, mobile flows, recovery states and production evidence. Preserve HOLD/FROZEN/MAINTAIN-ONLY and runner/account owner gates.
+5. **Keep low-sample GSC/GA4/AdSense monitor-only.** Maintain technical crawl as a release regression gate; do not turn sparse analytics into a recurring project.
+
+## Verified release and crawl evidence
+Main `991d66696ea635da7dea0f303ff4e9be4b7a35e2` contains merged PR #407. Exact PR CI/Verify/Preview, Main merge-SHA CI/Verify and Cloudflare Pages checks passed. Postdeploy #46907181566 accepted the Crontab production route. Main crawl artifact #15616544775 contains 260/260 HTTP 200 URLs with no 404, redirect, HTTP or crawler transport errors. The quality aggregator's only failure was a one-artifact path assumption, now corrected in PR #408 without relaxing checks.
+
+---
+
+---
+
+# HISTORICAL LONG-TERM EXECUTION ORDER — 2026-12-02 (Main abd8a098; Crontab PR #407 active)
+
+## North-star
+
+Ship real user-task outcomes, not workflow volume or visible activity. Preserve quality, security and distinct art direction across nine core sites plus independent API Studio. Prioritize useful functions, readable professional guidance, reliable interactions and commercial-grade product presentation. Low-sample growth analytics remains monitor-only.
+
+## Ordered work
+
+1. **Finish Main Crontab Generator #398 / PR #407.** The complete candidate is assembled; its exact-head CI/Verify and relevant Preview must reach terminal success. Then verify the merge SHA, live deployment and Production route contract. Do not claim success from old candidate checks.
+2. **API Studio next P1 — collection/folder authentication inheritance (#303).** Source review found that the existing supported auth union (No Auth, Bearer, Basic, API-key header/query) is attached only to request nodes. Postman and Bruno support collection/folder auth inheritance and child overrides. Add one resolver for nearest parent, request override and explicit No Auth; surface the effective source; use it consistently for readiness, single Send, Collection Runner and redaction. Preserve legacy no-parent-auth behavior, local-first storage and explicit Send/Run. The detailed design and acceptance fixtures are recorded in the latest #303 comment. This code WIP begins only after #407 Production acceptance.
+3. **CI release gate #400.** Phase 0 only: capture a real Cloudflare Pages Production success/failure event and prove an immutable deployment identity/Main SHA join. Retain the safe poller until the payload contract is proven; no assumed GitHub check_run delivery and no Cloudflare account/secret/Worker changes without authorized access.
+4. **Forge Notes.** Reconcile #36/#37 together on fresh Main; #31 remains draft/noindex until reviewed and explicitly approved for publication.
+5. **Selective portfolio maintenance.** StreamPlay/IP Locator only for reproduced friction; DigImg only after Windows Runner security A–D owner gate; Fangdai critical maintenance only; ImageForge/Draw and DigTTSReader remain HOLD; Geek Typing remains FROZEN.
+
+## Current verified facts
+
+- Main: `abd8a098c0f7dba67c96359a81ca33f129a68477`.
+- PR #406 Node 24 migration is merged; exact-head CI/Verify passed. Project Node 22.16.0 and pnpm 9.11.0 are preserved.
+- API Studio History product PR #403 and Production acceptance PR #405 are merged; custom-host smoke #46881675429 passed 8/8 at desktop 1440px and mobile 390px. It is not an active WIP.
+- PR #407 contains the complete five-field Cron workbench and bilingual/automated acceptance. A stale title lock and then a contradictory CI ownership assertion were found and corrected in successive candidates. The live head must receive its own terminal exact-head CI/Verify/Preview evidence before merge.
+- Main homepage already promotes API Studio as the full workspace flagship and API Debugger as the quick one-request path across five task groups, with three local interactive demos and the full `/tools` catalog. Do not rebuild the homepage or add duplicate Popular grids without a reproduced discovery issue.
+
+## Durable execution rules
+
+- One complete product candidate (code + deterministic tests + task-level browser journey + concise copy/guide + method notes), one frozen PR head, one required validation set.
+- Use the actual failing job log once, fix the demonstrated root cause, and batch the correction. Never poll repeatedly or reuse checks from superseded SHAs.
+- Preserve required Main/API Studio lanes, fail-closed classifier, security/privacy/accessibility coverage, Production checks and stable check identities.
+- Keep each product's visual identity. Competitor review must lead to implement/defer/no-go decisions, not feature-count parity.
+- Do not invent user counts, metrics, revenue or usability research. Do not change Cloudflare settings or owner-gated infrastructure from assumptions.
+
+# PREVIOUS LONG-TERM EXECUTION ORDER — 2026-12-02 (Main 9e323f5; PR #392 measured and merged)
+
+1. **API Studio P2 (#303):** integrate environment/base URL creation, ordered nested requests, Collection Runner, FAIL / NOT SENT comprehension and manual recovery into one automated UI journey. Subflows already exist; add product code only if the joined fixture reproduces friction.
+2. **HTTP Status Checker (#393):** show a one-URL redirect trace and truthful Edge check time. Preserve max three followed redirects, per-hop SSRF checks, HEAD-first / GET-only-on-transport-failure, no cookies, Set-Cookie omission, 60-header cap and upstream 4xx/5xx distinction.
+3. **Homepage discovery:** retain API / JSON / JWT / Conversion / Network, API Studio full workspace, API Debugger quick one-request and /tools. Review existing featured destinations; no duplicate grids or invented counters.
+4. **Main tool vertical slice:** hierarchy, labels, accepted input, action/result, useful empty/error/loading/success, precise terms, worked example, concise guide, keyboard and 320/360/390/1440 acceptance.
+5. **Forge Notes:** reconcile PR #36/#37 (both four commits behind current Main `69a4b7f`) on one fresh branch; verify VitePress standalone and embedded package.
+6. **Ten-product portfolio:** nine core sites plus API Studio, with distinct identities and existing HOLD / MAINTAIN ONLY / FROZEN / owner boundaries.
+7. **Analytics:** low-sample GSC / GA4 / AdSense monitor-only; technical Production crawl remains a release gate.
+
+## Current facts
+
+- Main: `9e323f58036c6d139a433bee4097262533f15ef3`.
+- Unit Converter route + EN/ZH Production journey passed on #46780828643.
+- API Studio PR #385 Production accepted; response inspector shipped.
+- PR #392 merged: parallel sample 686 runner-seconds / 396s CI-Verify path vs serial 847 runner-seconds / ~725s. 0s queue wait in both single samples. Directional only.
+- Merge-SHA CI/Verify used exact-tree reuse; Production wait/smoke and API Studio Pages merge check remained pending at last checkpoint. No new app Production deployment is claimed.
+
+## Durable rules
+
+- One active product-code WIP at a time.
+- Finish source, tests, copy, guide and reusable method together; local fast checks; one final PR head; one exact CI/Verify/Preview set.
+- Preserve all quality, privacy, accessibility, security and artifact gates.
+- Keep PR cancellation; Main checks are not cancelled; no `queue: max` for cancellable validation.
+- Separate queue wait, runner compute, artifact transfer and deployment readiness.
+- Verify automation run IDs; a narrow QA task is never a ten-site audit.
+- Update START_HERE, execution board, matrix, methodology, handoff and dated session log together at meaningful milestones.
+
+
+---
+# CURRENT LONG-TERM EXECUTION ORDER — 2026-12-02 (Main d53ad19; #390 route guard merged)
+
+1. **Complete Unit Converter Production route acceptance.** PR #388 shipped the corrected 14-category converter and SI decimal / IEC binary factors; PR #390 added an exact Production HTML contract and live EN/ZH browser path. Main's homepage smoke alone is not sufficient. Require the post-merge route content assertion and actual browser journey to pass; if they fail, diagnose the live route/build/cache path and correct the root cause.
+2. **Run the Issue #386 CI topology benchmark only after the route gate passes.** Rebase its staged branch from `df06658` to current Main `d53ad195cf53f3644a70968069004514e8e9ee74`, preserve the new #390 workflow-ownership tests, then compare critical path, runner-seconds, queue wait, setup, artifact transfer and reliability. Keep parallel product lanes only if the benefit is measurable and justifies duplicated runner setup.
+3. **Advance API Studio's next P2 user journey.** The flagship's response inspector and current core workflow are shipped. Validate first request → save/organize → environment reuse → ordered Collection Runner → understand failed assertion / NOT SENT → manual recovery. Reuse shipped functionality first; implement one narrow friction fix only when reproducible and covered by an automated task-level test.
+4. **Audit homepage discovery and Featured-tool placement.** Preserve API, JSON, JWT, Conversion and Network groups, API Studio as full workspace, API Debugger as the quick one-request path and the full `/tools` catalogue. Choose promoted tools on task value, correctness, reliability, privacy, mobile usability and guide quality. No duplicated grids or invented counters.
+5. **Improve one high-value Main tool page as a full vertical slice.** First impression, layout, input/output hierarchy, visible labels, helpful empty/error/success states, precise professional terms, concise how-to copy, worked example, accessibility and 320 / 360 / 390 / 1440 acceptance.
+6. **Continue the ten-product plan by investment tier.** Nine core sites plus API Studio; each site retains its own art direction. Keep existing HOLD / MAINTAIN ONLY / FROZEN and owner-approval boundaries.
+7. **Keep analytics proportional.** Low-sample GSC / GA4 / AdSense remains monitor-only; technical Production crawl remains a release regression gate.
+
+## Current delivery facts
+
+- Main: `d53ad195cf53f3644a70968069004514e8e9ee74`.
+- PR #388 merge SHA: `df06658a214710633160153df09a42695bddf4ab`; Main CI/Verify, API Studio Production smoke, homepage post-deploy smoke and nine-site crawl all succeeded. The earlier smoke did not validate Unit Converter route content.
+- PR #390 merge SHA: `d53ad195cf53f3644a70968069004514e8e9ee74`, exact-head PR CI #46776909423 and Verify #46776909313 succeeded. It adds the Unit Converter route-specific no-cache content contract and live browser test. Main route/browser acceptance remains pending until observed terminal success.
+- PR #388 latest measured candidate pair: CI 168s + Verify 679s = 847 runner-seconds; approximately 725s all-green critical path. Queue wait near zero in that sample. Do not generalize beyond the observed run.
+- Issue #386 staged branch predates #390 and must be rebased before PR. The experiment has not yet been accepted; compare real compute cost to elapsed-time improvement.
+
+## Method
+
+- One product-code WIP and one coherent final candidate at a time.
+- Local focused validation while editing; one PR-head CI / Verify / applicable Preview pair after source, tests and docs are complete.
+- Preserve all required checks and automated coverage; no broad skip rules or quality-gate reductions.
+- Distinguish queue wait, runner execution and deployment readiness. Do not busy-poll.
+- Keep GitHub long-term memory synchronized before handing the project to a new conversation.
+
+---
+
+# CURRENT LONG-TERM EXECUTION ORDER — 2026-12-01 (Unit Converter exact-head checks green; Production acceptance pending)
+
+1. **Finish Unit Converter PR #388 release.** Exact tested head `536e706b64cee2e152ca49a0cbe386fc6b744537`; CI #46701759139 SUCCESS (1,598 unit tests / 141 files); Verify #46701759067 SUCCESS (195 Main Chromium E2E, 40 API Studio E2E, 58 output-contract checks); CoderKit and API Studio Pages Previews succeeded. The public Production page still has stale 11-category copy and contradictory KB/kB guidance. Merge only the tested head (or a newly validated synchronized head), then verify Main merge-SHA checks and the real Production MB / MiB / GB / GiB task. See [the dated QA log](`ops/engineering-sessions/2026-12-01-unit-converter-si-iec-production-qa.md`).
+2. **Run CI architecture review #386 separately after #388 is Production-accepted.** Measure queue delay, job/step duration, all-green path, runner-seconds, cache hit/install and artifact transfer. Keep Cloudflare-compatible Main build, stable required checks, full browser coverage and screenshots.
+3. **Audit Main homepage discovery, do not rebuild blindly.** Keep API, JSON, JWT, Conversion and Network groups and full /tools catalogue. API Studio remains the full workspace flagship; API Debugger remains the quick one-request path. No duplicate Popular cards or fabricated metrics.
+4. **Improve one selected Main tool page as a full vertical slice.** Task completion, input/output hierarchy, labels, empty/invalid/success states, accurate limitations, concise guide, keyboard and 320 / 360 / 390 / 1440 acceptance.
+5. **Continue ten-product maintenance by investment tier.** Preserve independent art directions. DigImg owner gate; StreamPlay/IP Locator selective; Forge Notes editorial; Fangdai MAINTAIN ONLY; ImageForge/Draw and DigTTSReader HOLD; Geek Typing FROZEN.
+6. **Keep analytics proportional.** Low-sample GSC / GA4 / AdSense monitor-only; technical Production crawl remains a release regression gate.
+
+## Delivery method
+
+- One active product-code WIP at a time; finish implementation, tests, guide and method as one batch.
+- Read current source and project memory once; reuse exact current evidence.
+- Do not claim local tests when only hosted checks ran.
+- Push one coherent final head and allow one CI / Verify / Preview pair to complete; no speculative micro-commits or busy polling.
+- Preserve stable required checks, per-PR cancellation, fail-closed docs-only classification, exact-tree merge reuse, Main validation and separate Production smoke.
+- Treat queue wait, runner work and deployment readiness as separate metrics.
+- Preserve privacy, SSRF, rate-limit and owner gates.
+
+---
+
+# CURRENT LONG-TERM EXECUTION ORDER — 2026-12-01 (API Studio shipped; Unit Converter active)
+
+This is the authoritative continuation order. Older blocks below remain historical evidence only.
+
+1. **Finish Unit Converter PR #388.** Exact observed head 6637416924af2f61c8fdd20f87cd6605a88e0022; CI #46681835241 succeeded, Verify #46681835943 was in progress at last inspection, and CoderKit Preview reported success. Require terminal exact-head CI/Verify/Preview before merge; then verify Main merge SHA and Production.
+2. **Run CI architecture review #386 separately after #388.** Current measurements: PR #383 642 runner-seconds with 465s critical path; PR #384 initial layout 727 runner-seconds with 608s critical path; PR #385 692 runner-seconds with 578s critical path. These are individual runs, not statistical results. Measure queue delay, job/step duration, all-green path, runner-seconds, cache hit/install and artifact transfer. Evaluate parallel Main/API Studio Verify lanes while retaining Cloudflare-compatible Main build and stable required checks.
+3. **Audit Main homepage discovery, do not rebuild blindly.** Keep API, JSON, JWT, Conversion and Network groups and full /tools catalogue. Review current category destinations; select Featured tools by task value, correctness, reliability, privacy/performance, mobile usability and guide quality. No duplicate Popular cards or fabricated metrics. API Studio remains the full workspace flagship; API Debugger remains the quick single-request path.
+4. **Improve one selected Main tool page as a full vertical slice.** User journey, input/output hierarchy, visible labels, options, empty/invalid/loading/success states, realistic examples, accurate limitations and concise step-by-step guide; test keyboard and 320/360/390/1440 viewports.
+5. **Continue ten-product maintenance by investment tier.** Preserve independent art directions. DigImg owner gate; StreamPlay/IP Locator selective; Forge Notes editorial; Fangdai MAINTAIN ONLY; ImageForge/Draw and DigTTSReader HOLD; Geek Typing FROZEN.
+6. **Keep analytics proportional.** Low-sample GSC/GA4/AdSense monitor-only; technical production crawl remains a release regression gate.
+
+## Delivery method
+
+- One active product-code WIP at a time; finish implementation, tests, guide and method as one batch.
+- Read current source and evidence once; reuse authoritative issues and handoff.
+- Run fast local checks only when the runtime is actually available; do not claim local tests when only hosted checks ran.
+- Push one coherent final head and allow one CI/Verify/Preview pair to finish. Do not push speculative fixes or poll continuously.
+- Preserve stable required checks, per-PR cancellation, fail-closed classification, exact-tree merge reuse, Main validation and separate Production smoke.
+- Make workflow changes as a separate measured experiment. Keep queue wait, runner work and deployment readiness wait as separate metrics.
+- Preserve privacy, SSRF, rate-limit and owner gates.
+
+## API Studio after PR #385
+
+Response inspection is shipped and Production-accepted. Select subsequent work from reproducible first-use, response-comprehension, collection/environment or Runner recovery friction in Issue #303. Do not duplicate shipped functionality or chase feature-count parity. See the competitor review.
+
+---
+
+# CURRENT LONG-TERM EXECUTION ORDER — 2026-12-01
+
+1. Complete API Studio PR #385 response inspection: semantic keyboard tabs, strict MIME formatting, mixed assertions, no-match search and both E2E entry paths. Merge only after exact-head CI/Verify/Pages success and verify Production separately.
+2. Keep PR #385 product-only. PR #384 workflow is current Main architecture; review parallel-lane alternatives after product release using queue wait, runner-seconds, artifact transfer and all-green critical path.
+3. Main next: Unit Converter professional terminology, 14 categories, correct decimal/IEC data units, EN/ZH controls, worked guide and browser E2E.
+4. Audit existing homepage task destinations and improve the weakest promoted tool pages; do not duplicate Featured/Popular blocks.
+5. Continue ten product tiers; preserve all holds/frozen products and owner gates.
+6. Keep low-sample GSC/GA4/AdSense monitor-only; technical crawl remains a release regression check.
+
+---
+# CURRENT LONG-TERM EXECUTION ROADMAP — 2026-12-01 (after CI PR #384 merge; API response inspector active)
+
+**Current Main:** `eb673909814e08dda0014459082ce3190189b334`. The following is the live queue for future sessions; historical blocks below remain evidence, not competing priorities.
+
+## Phase 1 — Complete the current coherent API Studio / CI batch
+
+- API Studio is the tenth independent product experience and flagship, not merely another quick tool. Its mature foundation includes collections/folders, environments/variables, auth, scripts/assertions, ordered Runner, history/backup, Postman/OpenAPI import/refresh and task guides.
+- Finish the response-inspector hierarchy: Body / Headers / Tests; MIME-aware conservative JSON formatting; readable/searchable response-header pairs; accurate displayed UTF-8 label; text-only rendering; responsive/keyboard acceptance. Do not add binary previews, script execution, response persistence or a new Relay policy.
+- Correct CI ownership from measured evidence: CI builds Main once and runs all 22 Main spec files / 193 tests + ten diagnostic artifact groups; Verify independently builds API Studio and runs its product E2E. The two lanes should execute in parallel and keep stable `ci` and `build` statuses.
+- One unified PR on branch `feat/api-studio-response-inspector-v2` contains the product slice, workflow changes, static workflow ownership tests, guide, competitor evidence, dated session log and durable handoff updates. No check has run on this final branch yet.
+- Merge only exact-head CI/Verify + both Pages Preview success. Then use merge-SHA check reuse where tree identity is proven, and require independent Production smoke on actual product hosts.
+
+## Phase 2 — Main homepage recommendation and flagship tool discovery
+
+Do not leave the earlier recommendation plan unfinished:
+1. Inspect the shipped homepage and the current tool catalogue across API, JSON, JWT, Conversion and Network.
+2. Score candidates by user task value, completeness/reliability, privacy/performance, responsive usability, output trustworthiness and quality of instructions. Do not use the sparse GSC/GA4/AdSense data as a decision substitute.
+3. Choose a curated set of stable tools, with API Studio as the full API workspace and API Debugger as the fast single-request path. Add a clear recommended workflow / Featured tools surface that fits Main's existing visual identity.
+4. Preserve task groups and the complete `/tools` catalogue. Avoid duplicate Popular grids, generic repeated cards, fake counters or unverified adoption claims.
+5. Improve the most valuable promoted tool page end-to-end: hierarchy, input/output, controls, error recovery, realistic example, options/limits and concise step-by-step user guide. Run automated desktop/mobile/keyboard tests and use screenshots as regression evidence.
+
+## Phase 3 — Ten-site continuous improvement by investment tier
+
+- **Main CoderKit:** homepage discovery and selected utility-page quality.
+- **API Studio:** response diagnosis first; then actual-user friction in first-use, Collection/Environment context and recovery. No feature-count parity chase.
+- **DigImg:** only after owner-side Windows Runner security audit A–D.
+- **StreamPlay / IP Locator:** selective, concrete usability/player/lookup fixes.
+- **Forge Notes:** content and build recovery; original expert material with tested output and relevant tool links.
+- **Fangdai:** MAINTAIN ONLY.
+- **ImageForge / Draw and DigTTSReader:** HOLD until documented reliability/privacy gates.
+- **Geek Typing:** FROZEN.
+Each site keeps its own art direction. Share methodology, not visual skins.
+
+## Sustainable high-efficiency delivery loop
+
+1. Read current source and project memory once; start from `START_HERE.md`, the control board and the matrix.
+2. Define one complete user outcome, actual defect, competitor pattern, non-goals and acceptance criteria.
+3. Bundle code, regression coverage, user guide and methodology together.
+4. Do fast local/deterministic checks during implementation; update the final PR head only when the batch is internally coherent.
+5. Use parallel CI lanes only for genuinely independent product surfaces. Build each artifact once; have its E2E suite consume that same output.
+6. Let obsolete PR runs cancel before heavy downstream work; keep fail-closed classification. Do not repeatedly poll or push while a final head is running.
+7. Record queue, job and step durations separately. Measure the all-green critical path and total runner-seconds; a fast single workflow is not overall success.
+8. Merge exact green SHA; verify merge-SHA checks, Preview and actual Production smoke separately.
+9. Keep broad portfolio audits at planned/manual/material milestones, not after every micro-commit.
+10. Preserve tests, artifacts, privacy, SSRF and owner gates. Do not trade release quality for a smaller workflow badge.
+
+## Analytics and scheduled tasks
+
+- GSC/GA4/AdSense remains monitor-only while sample sizes are insufficient. Revisit when a useful observation window accrues or there is a material indexing/revenue/serving incident.
+- Technical production crawl remains a release regression gate.
+- Weekday Product UX QA last completed a focused API Studio Collection request-readiness review; the full Production explicit-send journey remained UNKNOWN.
+- API Studio Product Execution last completed with only a generic scheduler error/no deliverable. Do not treat a scheduled task as work completed unless its result contains a deliverable.
+- Do not recreate absent Weekly SEO Growth Review schedule.
+
+# CURRENT LONG-TERM ROADMAP — 2026-12-01 (after API Studio Runner PR #380)
+
+**Current Main:** e89d5613f6d6c522f947f0c177d6ce223225b366. This dated block supersedes earlier roadmap snapshots.
+
+## Product execution order
+
+1. **API Studio — independent flagship.** PR #380 has shipped result-to-request recovery. Production smoke #46613720311 passed. Next implement redacted Runner error-origin diagnostics, manual retry semantics and filters. Continue competitor-led workflow improvements against Abacus.AI, JetBrains, GitHub Primer, Postman and Bruno without copying skins or claiming unsupported parity.
+2. **Main CoderKit / DigDevBox.** Keep the task-led homepage and five task groups already shipped. Next JSON Workspace tree navigation/search, match counts, JSONPath/value copy, expand/collapse, and accessible keyboard behavior. Preserve local-only processing. Then improve a selected high-utility homepage tool rather than rebuilding the homepage.
+3. **Forge Notes.** Editorial support; resolve actual content/build gate failures on #36/#37/#31 before merge. Keep text concrete, human and technically accurate.
+4. **StreamPlay / IP Locator.** Selective fixes, after reconciling old PRs against current Main.
+5. **DigImg.** Tier A; resume ZIP/batch work only after owner-side persistent Windows Runner security audit A-D.
+6. **Fangdai.** MAINTAIN ONLY; preserve calculator assumptions and narrow maintenance scope.
+7. **ImageForge / Draw / DigTTSReader.** HOLD; no broad feature expansion until production reliability/security evidence and gates are resolved.
+8. **Geek Typing.** FROZEN.
+
+## Sustainable delivery model
+
+- Define a complete user-facing outcome and explicit non-goals before implementation.
+- Read the current source and acceptance evidence once; reuse the issue, control board and handoff rather than repeatedly rediscovering.
+- Implement code, regression tests, concise user guide and methodology together.
+- Use local fast checks during development; push one internally consistent final PR head.
+- Run PR CI + Verify + relevant previews once; only fix evidence-backed failures and avoid speculative commits during a run.
+- Merge only the exact tested head; verify exact merge SHA, actual Pages deployment and product-specific Production smoke.
+- Keep broad nine-site QA on schedule/manual/material portfolio changes rather than every PR.
+- Track run starts, stale cancellations, real queue wait, step p50/p95, cache/install, Playwright time, memory and billed minutes separately.
+- Preserve all quality gates, privacy boundaries, fail-closed behavior and owner approvals.
+
+## Shared product-quality bar
+
+Each of ten products keeps its own brand. Homepage first fold must clearly communicate task and primary action. Tool pages expose input/output/options/limitations/error recovery and a worked example. Tutorials use exact professional terminology and reproducible steps in concise human language. Mobile, keyboard, contrast, focus and accessible labels are part of acceptance.
+
+---
+# CURRENT LONG-TERM ROADMAP — 2026-12-01 (after API Studio PR #376)
+
+This is the authoritative roadmap checkpoint; older entries below are historical.
+
+- **Main:** 49c81532e585d786539a0a5c37c9cff13566f471.
+- **API Studio:** #373 delivered readiness scanability and truthful build identity; #376 fixed the production assertion and merged. Next visible product slice is homepage task shortcuts / copy and Settings chrome, then response comprehension / recovery and Collection / Environment contextual actions.
+- **Competitor plan:** official Abacus.AI Bot, JetBrains, GitHub Primer, Postman and Bruno findings are in API_STUDIO_COMPETITOR_UX_REVIEW_2026-12-01.md. Keep the independent API Studio identity: navy, violet primary, blue info, mint success. Do not copy artwork or claim missing capabilities.
+- **Engineering efficiency:** PR #375 is rebased on current Main with Main-only production crawl, per-PR cancellation, conservative docs-only job-level skip and refreshed method. Exact-head checks pending. The next docs-only PR must prove required contexts are green / not Pending.
+- **Main / portfolio:** improve homepage first-fold clarity, featured-tool discovery and the task explanation on each tool page. Ten distinct products, not one universal template.
+- **Investment:** preserve DigImg owner gates; StreamPlay / IP Locator selective; Forge Notes editorial support; Fangdai maintain-only; ImageForge / Draw / DigTTSReader HOLD; Geek Typing FROZEN. Low-sample GSC / GA4 / AdSense monitor-only.
+
+## Execution order
+
+1. Complete and merge the efficiency controls after exact-head CI / Verify.
+2. Deliver API Studio P1 homepage task entry and Settings chrome.
+3. Improve API Studio response diagnosis and recovery from reproducible friction.
+4. Select the next high-impact Main featured tool for homepage promotion; improve its layout, explanation and tutorial.
+5. Continue the ten-site matrix by investment tier, preserving each brand's own art direction.
+6. Revisit analytics only after a meaningful observation window or material incident.
+
+Detailed run and automation evidence: ../ops/engineering-sessions/2026-12-01-execution-results-and-automation-reconciliation.md.
+
+# CURRENT LONG-TERM ROADMAP — 2026-12-01 (Asia/Tokyo)
+
+This is the authoritative handoff for the current Main checkout. Older status blocks below remain historical evidence and must not override this snapshot.
+
+- **Current Main:** `a4894055aba5b280f04239c08dfb9b477742864b`.
+- **Long-term UX/content handoff:** PR [#368](https://github.com/yqh-core/dev-tools/pull/368) merged as `adfac2c170658ff9c15fcd2f17f4fb2731842112`. It carries the eight-file portfolio method/matrix/execution handoff. Methodology is now v1.8 in this follow-up.
+- **CSP Preview isolation:** PR [#369](https://github.com/yqh-core/dev-tools/pull/369) merged as `a4894055aba5b280f04239c08dfb9b477742864b`. The earlier draft #367 was closed as superseded because its direct `public/_headers` Report-Only directive would also have been served by Production after merge.
+- **Production safety design:** candidate Report-Only is injected only into generated `dist/_headers` when `CF_PAGES=1` and `CF_PAGES_BRANCH=csp-observe`. Main's `public/_headers` contains only a comment-only Preview trigger; the actual response directives are unchanged. The helper is a strict no-op for `main`, other Preview branches, local builds and API Studio's separate build.
+- **Exact PR #369 feature checks:** CI [#46560424577](https://github.com/yqh-core/dev-tools/actions/runs/46560424577) SUCCESS; Verify [#46560424723](https://github.com/yqh-core/dev-tools/actions/runs/46560424723) SUCCESS; CoderKit Preview for PR head `8cd3fd9` SUCCESS; API Studio Preview SUCCESS; dedicated Report-Only browser workflow [#46560424685](https://github.com/yqh-core/dev-tools/actions/runs/46560424685) SUCCESS. The specialized workflow independently matched the latest CoderKit build-input SHA `8b6746736d272cf1536a2ad6e4141917f5640836`, not a stale branch alias.
+- **Browser observation artifact:** [#15444329193](https://github.com/yqh-core/dev-tools/actions/runs/46560424685/artifacts/15444329193), four routes (homepage, JSON Workspace, JWT Parser, real TOML → JSON) at 390×844 and 1440×900; 1/1 test passed. Sanitized event counts: 32 total, 12 existing `enforce`, 20 candidate `report`, including 8 probe events, 8 AdSense/SODAR and 4 TOML ESM eval reports. The actual TOML conversion returned the expected JSON at both sizes; no `unsafe-eval` was added.
+- **Post-merge Main checks:** at the time of this snapshot, merge-SHA CI run [#46561706843](https://github.com/yqh-core/dev-tools/actions/runs/46561706843), Verify [#46561706911](https://github.com/yqh-core/dev-tools/actions/runs/46561706911), and the independent API Studio Pages check are still IN_PROGRESS. Recheck exact terminal states before claiming the Main release is fully accepted.
+- **Permanent Production guard:** this follow-up adds a post-deploy smoke assertion for both `https://digdevbox.com` and `https://www.digdevbox.com`: final HTTP response must retain the existing enforcing CSP and must not carry `Content-Security-Policy-Report-Only`. This is a runtime production check, not only a unit-test inference.
+- **API Studio first real request is still outstanding:** the current production smoke proves the empty workspace does not auto-send; the full first-request Playwright journey in `site.e2e.spec.ts` uses a mocked Relay. Issue #303 now records the distinct live acceptance: one explicit unauthenticated idempotent GET to `https://example.com/`, exactly one `/api/apiproxy` call, inspect status/timing/body, and preserve the current SSRF policy if rejected. This is not a load test. Do not touch the owner-gated Relay/account/cost controls in #221.
+- **Portfolio rule:** nine core sites plus independent API Studio = ten product experiences. Share research, copy, accessibility and release method, not a universal visual skin. Keep Main task-first and violet; API Studio keeps its own workbench identity; preserve all HOLD / MAINTAIN ONLY / FROZEN and owner-gated tiers. Low-sample GSC/GA4/AdSense remains monitor-only.
+- **Automation truth:** exactly two enabled tasks remain. API Studio Product Execution's latest result is generic scheduler failure/no deliverable; Weekday UX QA's last successful result only covered Main ETA Calculator #250. Weekly SEO Growth Review is absent from the live inventory; do not recreate or claim it ran.
+
+## Immediate continuation order
+
+1. Finish this bounded documentation + post-deploy CSP Production guard update; merge only after exact-head CI/Verify and the Main Pages Preview checks are terminal-success.
+2. Confirm the Main Production response on both host aliases has enforcing CSP and no Report-Only header.
+3. Run the one-shot API Studio live first-request acceptance from Issue #303. Do not weaken SSRF or run a load/capacity test.
+4. Continue the ten-product improvement matrix by tier, closing real UX/content gaps rather than reopening already accepted homepage or consent work.
+
+---
+
 ## MAIN MERGE UPDATE — 2026-12-01 (Asia/Tokyo)
 
 - **Current Main:** `d4d5a7c4742a6091e275affcee0f9d2a81f49`. API Studio readiness PR [#366](https://github.com/yqh-core/dev-tools/pull/366) merged; Issue [#363](https://github.com/yqh-core/dev-tools/issues/363) CLOSED after exact merge-SHA Production smoke [#46469660419](https://github.com/yqh-core/dev-tools/actions/runs/46469660419): custom host `https://apistudio.digdevbox.com`, homepage/release marker, privacy boundary, workspace noindex and 5/5 Production Chromium tests (artifact `15402991339`). This does not certify owner-gated live Relay capacity/cost under #221.
@@ -537,3 +885,11 @@ Live inventory at the last check still held exactly two enabled schedules. No ma
 1. Finish [PR #368](https://github.com/yqh-core/dev-tools/pull/368), the current docs-only sync, only after its own exact-head CI/Verify and required Preview checks are terminal-success. PR #365 is closed as superseded and is not a merge target.
 2. Continue the next bounded Main task: source-map CSP/CORS and accessibility findings under #195/#259 before any header or policy change. The wildcard ACAO source remains unresolved; no Cloudflare/header mutation by assumption.
 3. Keep one active product-code WIP at a time. Do not reopen accepted work without reproduced regression evidence.
+
+
+## Latest CSP/CORS and accessibility source-map update — 2026-12-01
+
+The wildcard ACAO finding is now narrowed to Cloudflare Pages' documented static-asset default (strong likely explanation for public HTML assets); the repository's `public/_headers`, `functions/_middleware.ts`, `wrangler.toml` and inspected API relay contain no explicit ACAO setting. Cloudflare Pages `_headers` does not apply to Pages Function responses, so static HTML/assets and `/api/apiproxy` must be tested separately. Production response headers remain UNKNOWN because direct DNS/header capture was unavailable in this execution. Do not change headers or account rules by inference.
+
+The exact 9-site crawl accessibility deductions are classified to noindex legacy URLs/controls; current indexable Main routes did not show a supported broad accessibility retrofit. Preserve the noindex archive. See #195/#259 comments and the Dec 1 session log for evidence and official Cloudflare documentation links.
+

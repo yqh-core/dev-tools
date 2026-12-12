@@ -13,8 +13,12 @@ permissions:
 
 jobs:
   detect-site-changes:
+    # Avoid allocating a runner for PR Verify completions or failed Main Verify runs.
+    # Manual dispatch remains available for an explicit full smoke.
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success') }}
     runs-on: ubuntu-latest
     outputs:
+      should_smoke: ${{ steps.detect.outputs.should_smoke }}
       wait_for_deploy: ${{ steps.detect.outputs.wait_for_deploy }}
       deploy_sha: ${{ steps.detect.outputs.deploy_sha }}
       check_eta_release: ${{ steps.detect.outputs.check_eta_release }}
@@ -23,11 +27,11 @@ jobs:
       current_main_sha: ${{ steps.detect.outputs.current_main_sha }}
       superseded_trigger: ${{ steps.detect.outputs.superseded_trigger }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           ref: main
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.1.0
         with:
           node-version: '22'
 
@@ -42,17 +46,18 @@ jobs:
 
   production-smoke:
     needs: detect-site-changes
+    if: ${{ needs.detect-site-changes.outputs.should_smoke == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           # Check out the current Main source for the smoke harness and its helper modules.
           # The deployable production marker is a separate TARGET_SHA input below; do not
           # load workflow helper code from an older site build that predates this workflow.
           ref: ${{ needs.detect-site-changes.outputs.current_main_sha }}
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.1.0
         with:
           node-version: '22'
 
@@ -214,7 +219,7 @@ jobs:
             // Main is revalidated before the branch and before each identity decision.
             let lastIdentity = { liveSha: '', actualH1: '', actualUrl: '', httpOk: false, failures: ['homepage has not been probed'] };
             const currentReleasePoll = await pollUntil({
-              attempts: 6,
+              attempts: 90,
               intervalMs: 10_000,
               sleep,
               probe: async (attempt) => {
@@ -263,7 +268,7 @@ jobs:
                       + identity.liveSha + ' with no deployable Main changes before current Main ' + currentMainSha + '.');
                     return { done: true, source: 'proven-current-main-live-build-marker' };
                   }
-                  console.log('Waiting for proven current Main Production marker (' + attempt + '/6): trigger SHA='
+                  console.log('Waiting for proven current Main Production marker (' + attempt + '/90): trigger SHA='
                     + triggerSha + ', current Main SHA=' + currentMainSha + ', target deploy SHA='
                     + targetSha + ', live SHA=' + (identity.liveSha || 'missing') + '; '
                     + lineage.failures.join('; '));
@@ -271,7 +276,7 @@ jobs:
                   if (error?.message?.startsWith('Production deployment identity mismatch:')
                       || error?.message?.startsWith('Main advanced after release classification')) throw error;
                   lastIdentity = { ...lastIdentity, failures: [String(error?.message || error)] };
-                  console.log('Current Main Production probe unavailable (' + attempt + '/6): '
+                  console.log('Current Main Production probe unavailable (' + attempt + '/90): '
                     + String(error?.message || error));
                 }
                 return { done: false };
@@ -608,7 +613,7 @@ jobs:
               '/api-debugger/': { title: 'REST API Tester — cURL, Tests & Collections - DigDevBox', description: 'Send REST API requests, import cURL, inspect status, headers and JSON, add assertions, and run saved collections. Requests pass through a temporary relay.', h1: 'REST API Tester' },
               '/regex-tester/': { title: 'Regular Expression Tester — JavaScript Regex - DigDevBox', description: 'Test JavaScript regular expressions online with live matches, capture groups, replacement preview and named positive/negative test cases with pass/fail results. A 300ms worker timeout stops runaway patterns.', h1: 'Regular Expression Tester' },
               '/json-prettify/': { title: 'JSON Formatter — Format, Validate & Diff - DigDevBox', description: 'Format and validate JSON online — pretty-print at your indent size, sort keys and spot syntax errors instantly, right in your browser.', h1: 'JSON Formatter' },
-              '/json-workspace/': { title: 'JSON Workspace — JSONPath, Tree & Schema - DigDevBox', description: 'Format and validate JSON, inspect an interactive tree, query with JSONPath, infer JSON Schema, and convert to YAML or CSV. Free in your browser.', h1: 'JSON Workspace' },
+              '/json-workspace/': { title: 'JSON Workspace — JSONPath, Tree & Schema - DigDevBox', description: 'Format and validate JSON, search an interactive tree, copy JSONPath and node values, query with JSONPath, infer JSON Schema, and convert to YAML or CSV in your browser.', h1: 'JSON Workspace' },
               '/base-converter/': { title: 'Number Base Converter — Bases 2–64 - DigDevBox', description: 'Convert non-negative integers between bases 2–64, including binary, octal, decimal, hexadecimal and custom alphabets. This converts numbers, not text.', h1: 'Number Base Converter' },
               '/html-entities/': { title: 'HTML Entity Encoder & Decoder - DigDevBox', description: 'Encode and decode HTML entities for ampersands, angle brackets, quotes and apostrophes. Search named and numeric references; encoding does not sanitize HTML.', h1: 'HTML Entity Encoder & Decoder' },
               '/json-to-get-params/': { title: 'JSON to Query String Converter - DigDevBox', description: 'Percent-encode nested JSON as URL query parameters, or rebuild JSON from a query string or full URL. Supports bracketed object keys and indexed arrays.', h1: 'JSON to Query String Converter' },
@@ -926,6 +931,56 @@ jobs:
           NODE
 
 
+      - name: Verify Unit Converter production content and SI / IEC storage notation
+        env:
+          SITE_ORIGIN: https://www.digdevbox.com
+        run: node scripts/smoke-unit-converter-production.mjs
+
+      - name: Verify Crontab Generator production route and five-field Unix contract
+        env:
+          SITE_ORIGIN: https://www.digdevbox.com
+        run: node scripts/smoke-crontab-generator-production.mjs
+
+      - name: Assert Production is enforcing-only (no Preview Report-Only CSP header)
+        shell: bash
+        run: |
+          set -euo pipefail
+          for origin in https://digdevbox.com https://www.digdevbox.com; do
+            headers="$(mktemp)"
+            final_headers="$(mktemp)"
+            status="$(curl --silent --show-error --location --max-redirs 5 --max-time 30 \
+              --dump-header "$headers" --output /dev/null --write-out '%{http_code}' "$origin/")"
+
+            if [[ "$status" != "200" ]]; then
+              echo "Production root for $origin returned HTTP $status; expected 200 after canonical redirects." >&2
+              cat "$headers" >&2
+              exit 1
+            fi
+
+            # curl -D includes every redirect response. Retain only the last
+            # response block so this assertion describes the page actually served.
+            awk '
+              /^HTTP\// { block = "" }
+              { block = block $0 "\n" }
+              END { printf "%s", block }
+            ' "$headers" > "$final_headers"
+
+            if grep -Eiq '^content-security-policy-report-only[[:space:]]*:' "$final_headers"; then
+              echo "Preview-only Content-Security-Policy-Report-Only leaked to Production at $origin." >&2
+              cat "$final_headers" >&2
+              exit 1
+            fi
+            if ! grep -Eiq '^content-security-policy[[:space:]]*:' "$final_headers"; then
+              echo "Production response at $origin is missing the existing enforcing Content-Security-Policy header." >&2
+              cat "$final_headers" >&2
+              exit 1
+            fi
+
+            rm -f "$headers" "$final_headers"
+            echo "PASS: $origin serves the existing enforcing CSP and no Report-Only header."
+          done
+
+
   # Use the same Playwright first-fold spec on the deployed production origin,
   # not only against a local Vite preview. This makes consent geometry and
   # primary task visibility a permanent post-deploy regression gate.
@@ -941,15 +996,15 @@ jobs:
       BASE_URL: https://www.digdevbox.com
       NO_WEB_SERVER: 'true'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs.detect-site-changes.outputs.deploy_sha }}
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6.1.0
         with:
           version: 9.11.0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.1.0
         with:
           node-version: '22'
           cache: pnpm
@@ -960,12 +1015,69 @@ jobs:
       - name: Install Chromium for the production screenshot
         run: pnpm exec playwright install chromium
 
-      - name: Capture the live production homepage at 390px and 1440px
+      - name: Verify HTTP Status Checker Production route with no-cache same-build HTML
+        env:
+          SITE_ORIGIN: https://www.digdevbox.com
+        run: |
+          node --input-type=module <<'NODE'
+          import { readBuildSha } from './scripts/lib/build-marker.mjs';
+          import { inspectHttpStatusCheckerProductionPage } from './scripts/lib/http-status-checker-production-smoke.mjs';
+
+          const origin = new URL(process.env.SITE_ORIGIN).origin;
+          async function probe(path) {
+            const url = new URL(path, origin).toString();
+            const response = await fetch(url, {
+              headers: {
+                accept: 'text/html',
+                'accept-language': 'en-US',
+                'cache-control': 'no-cache',
+                pragma: 'no-cache',
+              },
+              redirect: 'manual',
+              signal: AbortSignal.timeout(15000),
+            });
+            return {
+              status: response.status,
+              finalUrl: response.url,
+              body: await response.text(),
+              cfCacheStatus: response.headers.get('cf-cache-status') || 'unreported',
+              cacheControl: response.headers.get('cache-control') || 'unreported',
+            };
+          }
+
+          const [home, checker] = await Promise.all([probe('/'), probe('/http-status-checker/')]);
+          if (home.status !== 200 || home.finalUrl !== new URL('/', origin).toString()) {
+            throw new Error('No-cache Production homepage identity probe failed: HTTP ' + home.status + ', URL ' + home.finalUrl);
+          }
+          const homeSha = readBuildSha(home.body);
+          if (!/^[a-f0-9]{40}$/i.test(homeSha)) {
+            throw new Error('No-cache Production homepage is missing its immutable build marker.');
+          }
+
+          const result = inspectHttpStatusCheckerProductionPage({
+            ...checker,
+            origin,
+            expectedBuildSha: homeSha,
+          });
+          if (!result.ok) {
+            throw new Error('HTTP Status Checker Production route failed: ' + result.failures.join('; '));
+          }
+          console.log('PASS: no-cache Production route is HTTP 200, indexable, canonical, contains the redirect-trace / Edge check time contract, and serves the same build SHA as the homepage (' + result.buildSha + ').');
+          console.log('Cache evidence: cf-cache-status=' + checker.cfCacheStatus + '; cache-control=' + checker.cacheControl + '; requests sent Cache-Control: no-cache and Pragma: no-cache.');
+          NODE
+
+      - name: Verify Unit Converter Production interactions in EN/ZH at 320–1440px
+        run: pnpm exec playwright test src/tools/unit-converter/unit-converter.e2e.spec.ts --project=chromium --reporter=line
+
+      - name: Run HTTP Status Checker mocked journeys against Production in EN/ZH at 320–1440px
+        run: pnpm exec playwright test src/tools/http-status-checker/http-status-checker.e2e.spec.ts --project=chromium --reporter=line
+
+      - name: Capture the live production homepage at 320px, 360px, 390px and 1440px
         run: pnpm exec playwright test src/pages/homepage-visual-baseline.e2e.spec.ts --project=chromium --reporter=line
 
       - name: Upload production homepage screenshots and geometry
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.0
         with:
           name: production-homepage-visual-${{ github.run_id }}
           path: |

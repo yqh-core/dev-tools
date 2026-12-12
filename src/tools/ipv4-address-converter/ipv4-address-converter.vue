@@ -15,7 +15,7 @@ const convertedSections = computed(() => {
     },
     {
       label: 'Hexadecimal: ',
-      value: convertBase({ fromBase: 10, toBase: 16, value: String(ipInDecimal) }).toUpperCase(),
+      value: convertBase({ fromBase: 10, toBase: 16, value: String(ipInDecimal) }).toUpperCase().padStart(8, '0'),
     },
     {
       label: 'Binary: ',
@@ -32,7 +32,7 @@ const convertedSections = computed(() => {
   ];
 });
 
-const { attrs: validationAttrs } = useValidation({
+const validation = useValidation({
   source: rawIpAddress,
   rules: [{ message: 'Invalid ipv4 address', validator: ip => isValidIpv4({ ip }) }],
 });
@@ -40,7 +40,7 @@ const { attrs: validationAttrs } = useValidation({
 
 <template>
   <div>
-    <c-input-text v-model:value="rawIpAddress" label="The ipv4 address:" placeholder="The ipv4 address..." />
+    <c-input-text v-model:value="rawIpAddress" label="The ipv4 address:" placeholder="The ipv4 address..." :validation="validation" />
 
     <n-divider />
 
@@ -52,7 +52,7 @@ const { attrs: validationAttrs } = useValidation({
       label-width="100px"
       label-align="right"
       mb-2
-      :value="validationAttrs.validationStatus === 'error' ? '' : value"
+      :value="validation.attrs.validationStatus === 'error' ? '' : value"
       placeholder="Set a correct ipv4 address"
     />
   </div>

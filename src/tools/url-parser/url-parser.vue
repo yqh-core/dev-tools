@@ -6,6 +6,7 @@ import { withDefaultOnError } from '@/utils/defaults';
 const urlToParse = ref('https://me:pwd@digdevbox.com:3000/url-parser?key1=value&key2=value2#the-hash');
 
 const urlParsed = computed(() => withDefaultOnError(() => new URL(urlToParse.value), undefined));
+const queryParameterEntries = computed(() => [...(urlParsed.value?.searchParams.entries() ?? [])]);
 const urlValidationRules = [
   {
     validator: (value: string) => isNotThrowing(() => new URL(value)),
@@ -49,8 +50,8 @@ const properties: { title: string; key: keyof URL }[] = [
     />
 
     <div
-      v-for="[k, v] in Object.entries(Object.fromEntries(urlParsed?.searchParams.entries() ?? []))"
-      :key="k"
+      v-for="([parameterName, parameterValue], index) in queryParameterEntries"
+      :key="`${parameterName}-${index}`"
       mb-2
       w-full
       flex
@@ -59,8 +60,8 @@ const properties: { title: string; key: keyof URL }[] = [
         <icon-mdi-arrow-right-bottom />
       </div>
 
-      <InputCopyable :value="k" readonly />
-      <InputCopyable :value="v" readonly />
+      <InputCopyable :value="parameterName" readonly />
+      <InputCopyable :value="parameterValue" readonly />
     </div>
   </c-card>
 </template>

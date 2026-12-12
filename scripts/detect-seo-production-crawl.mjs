@@ -4,12 +4,72 @@ import { isCrawlControlFile, isDeployableSiteFile } from './lib/site-file-classi
 
 export { isDeployableSiteFile } from './lib/site-file-classifier.mjs';
 
-export function classifyProductionCrawl({ eventName, source, changedFiles = [] }) {
+const CRAWL_SITES = [
+  { label: 'Main site', slug: 'main', url: 'https://www.digdevbox.com/', max_pages: 260 },
+  { label: 'DigImg', slug: 'digimg', url: 'https://img.digdevbox.com/', max_pages: 160 },
+  { label: 'IP Locator', slug: 'ip-locator', url: 'https://ip.digdevbox.com/', max_pages: 160 },
+  { label: 'StreamPlay', slug: 'streamplay', url: 'https://play.digdevbox.com/', max_pages: 160 },
+  { label: 'TTS Reader', slug: 'tts-reader', url: 'https://ttsreader.digdevbox.com/', max_pages: 160 },
+  { label: 'ImageForge', slug: 'imageforge', url: 'https://draw.digdevbox.com/', max_pages: 160 },
+  { label: 'Forge Notes', slug: 'forge-notes', url: 'https://notes.digdevbox.com/', max_pages: 160 },
+  { label: 'Fangdai (technical health only)', slug: 'fangdai', url: 'https://fangdai.digdevbox.com/', max_pages: 100 },
+  { label: 'Geek Typing (technical health only)', slug: 'geek-typing', url: 'https://geek-typing.digdevbox.com/', max_pages: 100 },
+];
+
+const matrixFor = scope => ({
+  include: scope === 'all'
+    ? CRAWL_SITES
+    : scope === 'main'
+      ? CRAWL_SITES.filter(site => site.slug === 'main')
+      : [],
+});
+
+export function isTargetCurrentMain(targetSha, currentMainSha) {
+  return Boolean(targetSha && currentMainSha && targetSha === currentMainSha);
+}
+
+export function classifyProductionCrawl({
+  eventName,
+  source,
+  currentMainSha = '',
+  changedFiles = [],
+  requestedScope = 'main',
+}) {
+  if (eventName === 'workflow_run'
+      && source?.conclusion === 'success'
+      && source?.head_branch === 'main'
+      && currentMainSha
+      && source?.head_sha !== currentMainSha) {
+    return {
+      shouldRun: false,
+      waitForDeploy: false,
+      siteScope: 'none',
+      siteMatrix: matrixFor('none'),
+      reason: 'The completed Verify SHA is no longer current Main; skip this superseded event and let the current Main Verify result trigger the crawl.',
+      deployableFiles: [],
+      crawlControlChanged: false,
+    };
+  }
   if (eventName !== 'workflow_run') {
+    if (eventName === 'workflow_dispatch' && !['main', 'all'].includes(requestedScope)) {
+      throw new Error('Unsupported manual crawl scope: ' + requestedScope);
+    }
+    // DigDevBox main-site work defaults to Main only. A full portfolio crawl is
+    // available only through an explicit manual selection; schedules never fan out.
+    const siteScope = eventName === 'workflow_dispatch' && requestedScope === 'all'
+      ? 'all'
+      : 'main';
+    const reason = siteScope === 'all'
+      ? 'Manual full-portfolio crawl explicitly selected; inspect the current Production portfolio read-only.'
+      : eventName === 'schedule'
+        ? 'Scheduled crawl: inspect the DigDevBox Main site only; use explicit manual dispatch for a full portfolio audit.'
+        : 'Manual/default crawl: inspect the DigDevBox Main site only.';
     return {
       shouldRun: true,
       waitForDeploy: false,
-      reason: 'Scheduled/manual crawl: inspect current production without waiting for a new deployment.',
+      siteScope,
+      siteMatrix: matrixFor(siteScope),
+      reason,
       deployableFiles: [],
       crawlControlChanged: false,
     };
@@ -19,6 +79,8 @@ export function classifyProductionCrawl({ eventName, source, changedFiles = [] }
     return {
       shouldRun: false,
       waitForDeploy: false,
+      siteScope: 'none',
+      siteMatrix: matrixFor('none'),
       reason: 'The exact Verify run did not complete successfully on main; skip the production crawl.',
       deployableFiles: [],
       crawlControlChanged: false,
@@ -28,16 +90,25 @@ export function classifyProductionCrawl({ eventName, source, changedFiles = [] }
   const files = changedFiles.map(file => String(file));
   const deployableFiles = files.filter(isDeployableSiteFile);
   const crawlControlChanged = files.some(isCrawlControlFile);
+  // A shared crawl-gate implementation changes the checks applied to every
+  // selected site. A workflow orchestration edit, however, stays Main-only so
+  // DigDevBox maintenance cannot silently fan out across independent products.
+  const portfolioGateChanged = files.includes('scripts/seo-crawl-gate.mjs');
   const shouldRun = deployableFiles.length > 0 || crawlControlChanged;
+  const siteScope = !shouldRun ? 'none' : portfolioGateChanged ? 'all' : 'main';
 
   return {
     shouldRun,
     waitForDeploy: deployableFiles.length > 0,
-    reason: shouldRun
-      ? (deployableFiles.length > 0
-          ? 'A production-deployable file changed in the exact Verify commit.'
-          : 'Crawler control-plane files changed; crawl current production without a site deployment wait.')
-      : 'Only project-control documentation or non-deployed scripts changed; skip the production crawl.',
+    siteScope,
+    siteMatrix: matrixFor(siteScope),
+    reason: !shouldRun
+      ? 'Only project-control documentation, test-only or classification scripts changed; skip the live crawl.'
+      : portfolioGateChanged
+        ? 'Shared crawler quality-gate code changed; validate the full Production portfolio against the updated gate.'
+        : crawlControlChanged
+          ? 'Main crawler workflow orchestration changed; validate Main only. Full portfolio scope requires an explicit manual selection.'
+          : 'Main deployable code changed; crawl only the affected DigDevBox Main site.',
     deployableFiles,
     crawlControlChanged,
   };
@@ -54,6 +125,7 @@ async function main() {
   const event = JSON.parse(readFileSync(eventPath, 'utf8'));
   const source = event.workflow_run ?? null;
   let changedFiles = [];
+  let currentMainSha = '';
 
   if (eventName === 'workflow_run'
       && source?.conclusion === 'success'
@@ -67,8 +139,8 @@ async function main() {
       throw new Error('GITHUB_REPOSITORY and GITHUB_TOKEN are required for exact-commit classification.');
     }
 
-    const response = await fetch(
-      'https://api.github.com/repos/' + repository + '/commits/' + source.head_sha,
+    const mainResponse = await fetch(
+      'https://api.github.com/repos/' + repository + '/commits/main',
       {
         headers: {
           authorization: 'Bearer ' + token,
@@ -78,26 +150,57 @@ async function main() {
         signal: AbortSignal.timeout(15000),
       },
     );
-    if (!response.ok) {
-      throw new Error('GitHub commit API returned HTTP ' + response.status + ' for ' + source.head_sha + '.');
+    if (!mainResponse.ok) {
+      throw new Error('GitHub current Main API returned HTTP ' + mainResponse.status + '.');
     }
-    const commit = await response.json();
-    changedFiles = (commit.files ?? []).map(file => file.filename);
-    if (changedFiles.length >= 300) {
-      throw new Error('The commit file list reached the GitHub API 300-file limit; refusing to classify an incomplete file set.');
+    const mainCommit = await mainResponse.json();
+    currentMainSha = mainCommit.sha ?? '';
+    if (!currentMainSha) {
+      throw new Error('GitHub did not return the current Main commit SHA.');
     }
-    console.log('Inspecting exact Verify commit ' + source.head_sha + '.');
-    console.log('Changed files: ' + changedFiles.join(', '));
+    console.log('Current Main SHA: ' + currentMainSha);
+
+    if (source.head_sha === currentMainSha) {
+      const response = await fetch(
+        'https://api.github.com/repos/' + repository + '/commits/' + source.head_sha,
+        {
+          headers: {
+            authorization: 'Bearer ' + token,
+            accept: 'application/vnd.github+json',
+            'x-github-api-version': '2022-11-28',
+          },
+          signal: AbortSignal.timeout(15000),
+        },
+      );
+      if (!response.ok) {
+        throw new Error('GitHub commit API returned HTTP ' + response.status + ' for ' + source.head_sha + '.');
+      }
+      const commit = await response.json();
+      changedFiles = (commit.files ?? []).map(file => file.filename);
+      if (changedFiles.length >= 300) {
+        throw new Error('The commit file list reached the GitHub API 300-file limit; refusing to classify an incomplete file set.');
+      }
+      console.log('Inspecting exact current-Main Verify commit ' + source.head_sha + '.');
+      console.log('Changed files: ' + changedFiles.join(', '));
+    } else {
+      console.log('Skipping superseded Verify SHA ' + source.head_sha + '; current Main is ' + currentMainSha + '.');
+    }
   }
 
-  const decision = classifyProductionCrawl({ eventName, source, changedFiles });
+  const requestedScope = eventName === 'workflow_dispatch'
+    ? (event.inputs?.site_scope ?? 'main')
+    : 'main';
+  const decision = classifyProductionCrawl({ eventName, source, currentMainSha, changedFiles, requestedScope });
   console.log(decision.reason);
   console.log('Deployable production files: ' + decision.deployableFiles.join(', '));
   console.log('Crawler control-plane changed: ' + decision.crawlControlChanged);
+  console.log('Crawl scope: ' + decision.siteScope + ' (' + decision.siteMatrix.include.length + ' site(s)).');
   appendFileSync(
     outputPath,
     'should_run=' + String(decision.shouldRun) + '\n'
-      + 'wait_for_deploy=' + String(decision.waitForDeploy) + '\n',
+      + 'wait_for_deploy=' + String(decision.waitForDeploy) + '\n'
+      + 'site_scope=' + decision.siteScope + '\n'
+      + 'site_matrix=' + JSON.stringify(decision.siteMatrix) + '\n',
   );
 }
 

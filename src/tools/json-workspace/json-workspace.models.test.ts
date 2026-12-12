@@ -107,3 +107,18 @@ describe('inferSchema', () => {
     expect(inferSchema([])).toEqual({ type: 'array', items: {} });
   });
 });
+
+describe('JSONPath unusual object keys', () => {
+  it('decodes JSON escapes in quoted bracket selectors', () => {
+    const value = {
+      'display.name': {
+        'line\nbreak': 'preserved',
+        'quote"key': 'quoted',
+        'slash\\key': 'escaped',
+      },
+    };
+    expect(jsonPath(value, '$["display.name"]["line\\nbreak"]')).toEqual(['preserved']);
+    expect(jsonPath(value, '$["display.name"]["quote\\"key"]')).toEqual(['quoted']);
+    expect(jsonPath(value, '$["display.name"]["slash\\\\key"]')).toEqual(['escaped']);
+  });
+});

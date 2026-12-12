@@ -8,7 +8,7 @@ const productionJob = workflow.split('\n  production-smoke:\n')[1] ?? '';
 
 describe('post-deploy production checkout contract', () => {
   it('checks out the exact deployable SHA selected by the classifier, not the trigger commit', () => {
-    expect(productionJob).toMatch(/uses: actions\/checkout@v4[\s\S]*?ref: \$\{\{ needs\.detect-site-changes\.outputs\.deploy_sha \}\}/);
+    expect(productionJob).toMatch(/uses: actions\/checkout@v7.0.1[\s\S]*?ref: \$\{\{ needs\.detect-site-changes\.outputs\.deploy_sha \}\}/);
     expect(productionJob).not.toMatch(/workflow_run\.head_sha \|\| github\.sha/);
   });
 
@@ -26,10 +26,12 @@ describe('post-deploy superseded-trigger contract', () => {
     expect(productionJob).toMatch(/SUPERSEDED_TRIGGER: \$\{\{ needs\.detect-site-changes\.outputs\.superseded_trigger \}\}/);
   });
 
-  it('rechecks Main and bounds superseded-trigger recovery to six live-marker probes', () => {
+  it('rechecks Main and bounds superseded-trigger recovery to the shared 90-probe ceiling', () => {
     expect(productionJob).toContain('/commits/main');
     expect(productionJob).toContain('Main advanced after release classification');
-    expect(productionJob).toContain('attempts: 6');
+    expect(productionJob).toContain('attempts: 90');
+    expect(productionJob).toContain('intervalMs: 10_000');
+    expect(productionJob).toContain("Waiting for proven current Main Production marker (' + attempt + '/90):");
     expect(productionJob).toContain('assertLiveDeploymentIdentity');
     expect(productionJob).toContain('current Main Production marker');
   });
@@ -98,4 +100,17 @@ it('does not let a failed exact Pages check pass through the exact-marker path',
   const exactMarkerAcceptance = productionJob.indexOf("if (exactHomepageReady)");
   expect(failedCheckGate).toBeGreaterThan(-1);
   expect(exactMarkerAcceptance).toBeGreaterThan(failedCheckGate);
+});
+
+
+describe('post-deploy workflow avoids unrelated Main production runs', () => {
+  it('retains the existing production-smoke job name but gates it on the exact release classifier', () => {
+    expect(workflow).toMatch(/should_smoke: \$\{\{ steps\.detect\.outputs\.should_smoke \}\}/);
+    expect(productionJob).toContain("if: ${{ needs.detect-site-changes.outputs.should_smoke == 'true' }}");
+  });
+
+  it('captures Production homepage visuals only after deployable Main changes', () => {
+    expect(workflow).toMatch(/check_homepage_visual: \$\{\{ steps\.detect\.outputs\.check_homepage_visual \}\}/);
+    expect(workflow).toContain("if: needs.detect-site-changes.outputs.check_homepage_visual == 'true' && needs.production-smoke.result == 'success'");
+  });
 });

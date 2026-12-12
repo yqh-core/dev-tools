@@ -17,6 +17,13 @@ function contrastRatio(first: string, second: string) {
 }
 
 const css = readFileSync(new URL('../styles/api-studio-tokens.css', import.meta.url), 'utf8');
+const marketingHtml = readFileSync(new URL('../../product-api-studio/index.html', import.meta.url), 'utf8');
+const workspaceHtml = readFileSync(new URL('../../product-api-studio/app/index.html', import.meta.url), 'utf8');
+const workspaceShell = readFileSync(new URL('./WorkspaceShell.vue', import.meta.url), 'utf8');
+function themeColor(html: string) {
+  const meta = html.split('name="theme-color"')[1] || '';
+  return meta.split('content="')[1]?.split('"')[0] || '';
+}
 const lightCss = css.split('.api-studio-shell[data-api-theme="light"]')[1] || '';
 function token(name: string) {
   const line = lightCss.split('\n').find(item => item.trim().startsWith(`${name}:`));
@@ -54,5 +61,14 @@ describe('API Studio light theme contrast', () => {
   test('keeps the violet action color aligned across workspace CSS and Naive UI', () => {
     expect(token('--api-primary')).toBe('#7655e8');
     expect(apiStudioLightOverrides.common?.primaryColor).toBe(token('--api-primary'));
+  });
+});
+
+describe('API Studio initial browser chrome colors', () => {
+  test('matches the first-fold marketing canvas and default light workspace', () => {
+    expect(themeColor(marketingHtml)).toBe('#f8f8fc');
+    expect(workspaceShell).toContain('useStorage<ApiTheme>(\'api-studio:theme\', \'light\')');
+    expect(themeColor(workspaceHtml)).toBe('#f7f7fc');
+    expect(token('--api-bg')).toBe('#f7f7fc');
   });
 });

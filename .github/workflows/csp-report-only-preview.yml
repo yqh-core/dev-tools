@@ -1,11 +1,13 @@
 name: csp-report-only-preview
 
+# Preview checks are tied to application/CSP build inputs. Changes to this workflow's
+# own orchestration are covered by the static workflow contract in CI; they must not
+# wait on an unrelated, fixed branch Preview whose build marker cannot change.
 on:
   pull_request:
     paths:
       - 'public/_headers'
       - 'src/csp-report-only.e2e.spec.ts'
-      - '.github/workflows/csp-report-only-preview.yml'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'playwright.config.ts'
@@ -26,16 +28,16 @@ jobs:
       BASE_URL: https://csp-observe.coderkit.pages.dev
       NO_WEB_SERVER: 'true'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6.1.0
         with:
           version: 9.11.0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.1.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
@@ -98,7 +100,7 @@ jobs:
 
       - name: Upload CSP observations and Playwright diagnostics
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.0
         with:
           name: csp-report-only-observations-${{ github.sha }}
           path: |

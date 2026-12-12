@@ -56,7 +56,7 @@ vite.config.ts.timestamp-*.mjs
 # smoke 运行配置/分片产物（.smoke-rc/shard-*.json），一次性诊断产物不入库、不混入提交
 .smoke-rc/
 
-# 构建期决策清单（.build/guides-index-policy.json：本次哪些指南进 sitemap、实测重复度多少）。
+# 构建期决策清单（.build/guides-sitemap-policy.json：生成页与 Sitemap 成员关系；不代表 Google/Bing 已收录）。
 # 不放进 dist —— dist 整个部署，这份文件会把我们自己的重复度实测值变成公开可取的东西。
 .build/
 

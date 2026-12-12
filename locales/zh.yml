@@ -229,6 +229,7 @@ legal:
   faq: '常见问题'
   contact: '联系我们'
   privacySettings: '隐私设置'
+  privacySettingsShort: '隐私'
 faq:
   intro: '这一页只回答站点级的问题：收费、数据去向、设备适配、怎么反馈。具体工具的使用注意点仍写在各自的工具页里，两边不重复回答。'
   contents: '目录'
@@ -555,9 +556,71 @@ tools:
     description: 使用bcrypt对文本字符串进行哈希和比较。Bcrypt是一个基于Blowfish密码的密码哈希函数。
 
   crontab-generator:
-    title: Crontab 表达式生成
-    description: 验证并生成crontab，并获取cron调度的可读描述。
-
+    title: "Crontab 表达式生成器 — Unix Cron"
+    description: "校验标准五字段 Unix cron 表达式，查看排期含义，并按 IANA 时区预览接下来的执行时间。"
+    formatEyebrow: "UNIX CRON · 五字段"
+    editorTitle: "创建 Cron 排期"
+    fieldEditorTitle: "按字段编辑"
+    fieldEditorDescription: "修改下面的一个或多个字段，再应用到表达式。原始表达式仍是快速编辑入口。"
+    fieldEditorInvalidNote: "请先输入有效的五字段表达式，再按字段编辑。"
+    eventBasedNoFields: "{'@'}reboot 没有日历字段可供编辑。"
+    applyFields: "应用字段"
+    advancedOptionsTitle: "高级显示选项"
+    advancedOptionsDescription: "这些选项只改变文字说明，不会改变排期。"
+    verboseDescription: "使用更详细的说明"
+    use24HourTime: "使用 24 小时制"
+    editorDescription: "输入五字段 Unix 表达式或选择常用排期；也可展开按字段编辑。"
+    expressionLabel: "Cron 表达式"
+    expressionPlaceholder: "*/5 * * * *"
+    presetsTitle: "常用排期"
+    presetEveryMinute: "每分钟"
+    presetEveryFiveMinutes: "每 5 分钟"
+    presetEveryFifteenMinutes: "每 15 分钟"
+    presetHourly: "每小时"
+    presetWeekdays: "工作日 09:00"
+    presetWeekly: "每周一 09:00"
+    presetMonthly: "每月 1 日"
+    presetDaily: "每天午夜"
+    meaningTitle: "排期含义"
+    meaningDescription: "将当前表达式转换为易读的文字说明。"
+    fieldMinute: "分钟"
+    fieldHour: "小时"
+    fieldDayOfMonth: "日"
+    fieldMonth: "月"
+    fieldDayOfWeek: "星期"
+    rangeMinute: "0–59"
+    rangeHour: "0–23"
+    rangeDayOfMonth: "1–31"
+    rangeMonth: "1–12 或 JAN–DEC"
+    rangeDayOfWeek: "0–7 或 SUN–SAT"
+    nextRunsTitle: "接下来五次执行时间"
+    nextRunsDescription: "在本地根据所选 IANA 时区计算，不会向服务器发送表达式。"
+    timeZoneLabel: "排期时区"
+    localTimeLabel: "所选时区"
+    utcTimeLabel: "UTC"
+    hostTimeZoneNote: "Cron 实际使用调度主机配置的时区。这里仅改变预览，不会配置或执行任务。"
+    dstNote: "夏令时切换可能导致本地时间跳过或重复；实际行为取决于主机上的 cron 实现。"
+    eventBasedTitle: "事件触发型排期"
+    eventBasedNote: "{'@'}reboot 在 cron 守护进程启动时运行，因此没有可预测的日历执行时间；是否支持取决于主机上的 cron 实现。"
+    macroNote: "支持的快捷宏：{'@'}hourly、{'@'}daily、{'@'}midnight、{'@'}weekly、{'@'}monthly、{'@'}yearly、{'@'}annually 和 {'@'}reboot。"
+    copyExpression: "复制表达式"
+    copied: "已复制"
+    copyFailed: "无法访问剪贴板，请手动选择并复制表达式。"
+    invalidExpression: "请输入有效的五字段 Unix cron 表达式。"
+    invalidField: "「{field}」字段的值无效，请检查取值范围、列表或步长。"
+    noUpcomingRuns: "未来 40 年内没有找到匹配的执行时间。"
+    syntaxTitle: "Unix Cron 语法"
+    syntaxDescription: "字段从左到右依次为：分钟、小时、日、月、星期。"
+    syntaxAny: "* 任意允许值"
+    syntaxList: ", 多个值组成列表"
+    syntaxRange: "- 闭区间范围"
+    syntaxStep: "/ 按步长递增"
+    dayRule: "当「日」和「星期」两个字段都有限定时，任意一个匹配即可执行（OR 语义）。"
+    dialectNote: "本工具面向五字段 Unix cron，支持英文月份/星期名称及列出的快捷宏。六字段秒级语法暂不支持。Quartz/Spring 和 AWS EventBridge 使用其他格式；GitHub Actions 虽为五字段语法，但固定使用 UTC 并有平台限制。"
+    localOnly: "浏览器本地计算"
+    localOnlyDescription: "表达式解析和排期计算均在浏览器完成，不会上传表达式。"
+    fieldBreakdown: "Cron 字段拆解"
+    validBadge: "有效的 Unix Cron"
   http-status-codes:
     title: HTTP 状态码
     description: 搜索已注册的 HTTP 响应状态码，理解协议语义，并区分 HTTP 响应与网络传输故障。
@@ -1027,8 +1090,8 @@ tools:
     description: 将字符串编码和解码为其 Base64 格式表示形式即可。
 
   toml-to-yaml:
-    title: TOML 到 YAML
-    description: Parse and convert TOML to YAML.
+    title: TOML 转 YAML 转换器
+    description: 在浏览器中把 TOML 文档转换为 YAML，将表结构和表数组转换为嵌套映射与列表，适合配置格式迁移。
 
   math-evaluator:
     title: 数学计算器
@@ -1078,7 +1141,35 @@ tools:
 
   json-workspace:
     title: JSON 开发者工作台 — 格式化、查询、树形、Schema 与转换
-    description: 专业 JSON 工作台 — 格式化与校验、交互式树形浏览、JSONPath 查询、推断 JSON Schema、转换为 YAML 或 CSV，全程在浏览器内完成。
+    description: 专业 JSON 工作台 — 格式化与校验、在交互式树形视图中搜索键和值、复制 JSONPath 与节点值、执行 JSONPath 查询、推断 JSON Schema，并转换为 YAML 或 CSV；数据仅在浏览器内处理。
+    tree:
+      title: 树形检查器
+      searchLabel: 搜索键和值
+      searchPlaceholder: 输入键名或值
+      searchHelp: 搜索对象键名和基本类型的值。
+      noMatches: 没有找到匹配的键或值。
+      oneMatch: 找到 1 个匹配项
+      manyMatches: 找到 {count} 个匹配项
+      matchPosition: 第 {current} 项，共 {count} 项
+      previousMatch: 上一个
+      nextMatch: 下一个
+      expandAll: 全部展开
+      collapseAll: 全部折叠
+      keyboardHelp: 使用 ↑ / ↓ 移动，← / → 折叠或展开，Home / End 跳转，Enter 或空格键切换分支。
+      structureLabel: JSON 结构
+      rootNode: 根节点
+      selectedNode: 当前节点
+      copyPath: 复制路径
+      copyValue: 复制值
+      expandNode: 展开 {label}
+      collapseNode: 折叠 {label}
+      pathBoundary: 路径使用本工具支持的 JSONPath 子集，不支持过滤表达式和脚本表达式。
+      clipboardUnavailable: 当前浏览器无法访问剪贴板，请手动选择并复制内容。
+      copyFailed: 复制失败，请检查浏览器剪贴板权限。
+      pathCopied: JSONPath 已复制。
+      valueCopied: 节点值已复制。
+      allExpanded: 已展开全部分支。
+      allCollapsed: 已折叠全部分支。
 
   api-debugger:
     title: API 调试工作台 — cURL 导入、测试断言、响应直传数据管线
@@ -1133,8 +1224,8 @@ tools:
     description: 在线HTML编辑器具有功能丰富的所见即所得编辑器，立即获得内容的源代码。
 
   yaml-to-toml:
-    title: YAML 到 TOML
-    description: 解析YAML并将其转换为TOML。
+    title: YAML 转 TOML 转换器
+    description: 在浏览器中把 YAML 文档转换为 TOML，支持嵌套表和数组，并提示 TOML 无法表示的值，适合配置格式迁移。
 
   mac-address-generator:
     title: MAC 地址生成器
@@ -1582,8 +1673,157 @@ tools:
 
   unit-converter:
     title: "单位换算"
-    description: "长度、面积、体积、重量、速度、时间、数据存储、功率、压力、角度、温度共 11 类单位互转，含市斤、亩等中国单位。"
-
+    description: "覆盖 14 类单位，保留中国市制单位，并明确区分 SI 十进制与 IEC 二进制数据存储单位。"
+    category: "单位类别"
+    categoryPlaceholder: "选择要换算的类别"
+    searchCategories: "搜索类别…"
+    value: "数值"
+    valuePlaceholder: "输入数值"
+    sourceUnit: "原单位"
+    sourceUnitPlaceholder: "选择原单位"
+    searchUnits: "搜索单位…"
+    noOptions: "没有匹配的选项，请尝试其他关键词。"
+    localCalculation: "所有换算均在当前浏览器本地完成，不会将输入发送到服务器。"
+    resultTitle: "换算结果"
+    resultDescription: "列出当前类别支持的全部单位，并标记作为输入的原单位。"
+    tableLabel: "换算结果表格"
+    tableScrollHint: "在较窄屏幕上可横向滚动查看全部单位，数值精度不会被截短。"
+    unitSymbol: "符号"
+    unitName: "单位名称"
+    resultValue: "换算数值"
+    inputMarker: "输入"
+    copyTitle: "可复制的换算摘要"
+    copyDescription: "摘要会为每个结果保留单位符号、名称和数值。"
+    copyMessage: "复制换算摘要"
+    noResult: "请输入有限数值以查看换算结果。"
+    categories:
+      length: "长度"
+      area: "面积"
+      volume: "体积"
+      mass: "质量"
+      speed: "速度"
+      time: "时间"
+      dataStorage: "数据存储"
+      power: "功率"
+      pressure: "压力"
+      angle: "角度"
+      energy: "能量"
+      force: "力"
+      density: "密度"
+      temperature: "温度"
+    units:
+      kilometer: "千米"
+      meter: "米"
+      decimeter: "分米"
+      centimeter: "厘米"
+      millimeter: "毫米"
+      micrometer: "微米"
+      mile: "英里"
+      yard: "码"
+      foot: "英尺"
+      inch: "英寸"
+      nauticalMile: "海里"
+      chineseLi: "市里（500 米）"
+      chineseChi: "市尺（1/3 米）"
+      chineseCun: "市寸（1/30 米）"
+      squareKilometer: "平方千米"
+      hectare: "公顷"
+      squareMeter: "平方米"
+      squareDecimeter: "平方分米"
+      squareCentimeter: "平方厘米"
+      chineseMu: "市亩"
+      acre: "英亩"
+      squareFoot: "平方英尺"
+      squareMile: "平方英里"
+      cubicMeter: "立方米"
+      liter: "升"
+      deciliter: "分升"
+      milliliter: "毫升"
+      cubicCentimeter: "立方厘米"
+      usGallon: "美制液体加仑"
+      imperialGallon: "英制加仑"
+      cubicFoot: "立方英尺"
+      cubicInch: "立方英寸"
+      metricTonne: "公吨"
+      kilogram: "千克"
+      gram: "克"
+      milligram: "毫克"
+      chineseJin: "市斤（500 克）"
+      chineseLiang: "市两（50 克）"
+      pound: "磅"
+      ounce: "盎司"
+      stone: "英石（14 磅）"
+      meterPerSecond: "米每秒"
+      kilometerPerHour: "千米每小时"
+      milePerHour: "英里每小时"
+      footPerSecond: "英尺每秒"
+      knot: "节（海里每小时）"
+      mach: "马赫（标准声速近似值）"
+      millisecond: "毫秒"
+      second: "秒"
+      minute: "分钟"
+      hour: "小时"
+      day: "天"
+      week: "周"
+      thirtyDayMonth: "30 天月"
+      threeHundredSixtyFiveDayYear: "365 天年"
+      bit: "比特"
+      byte: "字节"
+      kilobyteSI: "千字节（SI 十进制）"
+      megabyteSI: "兆字节（SI 十进制）"
+      gigabyteSI: "吉字节（SI 十进制）"
+      terabyteSI: "太字节（SI 十进制）"
+      petabyteSI: "拍字节（SI 十进制）"
+      kibibyte: "千二进制字节（IEC）"
+      mebibyte: "兆二进制字节（IEC）"
+      gibibyte: "吉二进制字节（IEC）"
+      tebibyte: "太二进制字节（IEC）"
+      pebibyte: "拍二进制字节（IEC）"
+      watt: "瓦"
+      kilowatt: "千瓦"
+      megawatt: "兆瓦"
+      metricHorsepower: "公制马力（PS）"
+      imperialHorsepower: "英制马力"
+      caloriePerSecond: "卡每秒"
+      pascal: "帕斯卡"
+      kilopascal: "千帕"
+      megapascal: "兆帕"
+      bar: "巴"
+      atmosphere: "标准大气压"
+      millimeterOfMercury: "毫米汞柱"
+      poundPerSquareInch: "磅力每平方英寸（psi）"
+      degree: "度"
+      radian: "弧度"
+      arcminute: "角分"
+      arcsecond: "角秒"
+      gradian: "百分度（gon）"
+      turn: "整周"
+      megajoule: "兆焦耳"
+      kilojoule: "千焦耳"
+      joule: "焦耳"
+      calorie: "热化学卡"
+      kilocalorie: "千卡"
+      wattHour: "瓦时"
+      kilowattHour: "千瓦时"
+      britishThermalUnit: "英热单位（IT）"
+      electronvolt: "电子伏特"
+      meganewton: "兆牛"
+      kilonewton: "千牛"
+      newton: "牛顿"
+      dyne: "达因"
+      kilogramForce: "千克力"
+      poundForce: "磅力"
+      ounceForce: "盎司力"
+      kilogramPerCubicMeter: "千克每立方米"
+      gramPerCubicCentimeter: "克每立方厘米"
+      kilogramPerLiter: "千克每升"
+      gramPerMilliliter: "克每毫升"
+      gramPerCubicMeter: "克每立方米"
+      poundPerCubicFoot: "磅每立方英尺"
+      poundPerUsGallon: "磅每美制加仑"
+      celsius: "摄氏度"
+      fahrenheit: "华氏度"
+      kelvin: "开尔文"
   json-to-code:
     title: "JSON 生成实体类"
     description: "由 JSON 生成 TypeScript、C#、Java、Go 实体类定义，嵌套对象自动拆成独立类。"
@@ -1593,7 +1833,7 @@ tools:
 
   http-status-checker:
     title: "HTTP 状态码检测"
-    description: "从 DigDevBox 的 Cloudflare 边缘检测公开 URL，查看最终 HTTP 响应状态码、落地 URL 和响应头。"
+    description: "从 DigDevBox 的 Cloudflare 边缘检测公开 URL，查看重定向链、逐跳耗时、最终 HTTP 状态码和选定的响应头。"
     urlLabel: "网址"
     urlPlaceholder: "输入网址，例如 example.com"
     httpsDefaultHint: "未填写协议时默认使用 HTTPS。"
@@ -1606,11 +1846,20 @@ tools:
     checkFailed: "检测失败"
     noStatus: "服务未返回上游 HTTP 状态码。"
     requestContext: "请求由 DigDevBox 的 Cloudflare 边缘发出，使用 DigDevBox/1.0，不带浏览器 Cookie。结果可能与浏览器或 curl 不同。"
-    requestLimits: "优先发送 HEAD 请求；只有未收到响应时才回退到 GET。最多跟随 3 次重定向，只展示最终响应。不返回 Set-Cookie，最多返回 60 个响应头。"
+    requestLimits: "优先发送 HEAD 请求；只有 HEAD 在收到响应前失败时才回退到 GET。最多跟随 3 次重定向，并记录每个已收到的状态码和逐跳耗时。响应头只属于最后收到的响应；省略 Set-Cookie，最多返回 60 个响应头。"
     lookupReceived: "已收到 HTTP 响应"
     upstreamStatus: "上游 HTTP 状态码"
     statusIsNotLookupError: "4xx 或 5xx 是目标站点返回的状态码，不代表检测请求失败。"
     finalUrl: "最终 URL"
+    lastCheckedUrl: "最后检查的 URL"
+    redirectTrace: "重定向链"
+    edgeCheckTime: "边缘检测耗时"
+    redirectHop: "第 {number} 跳"
+    requestMethod: "请求方法"
+    redirectTarget: "重定向到"
+    redirectLoop: "检测到重定向循环；不会再次请求重复的 URL。"
+    redirectLimit: "已达到重定向上限；最后一个 Location 目标未继续请求。"
+    traceExplanation: "耗时从 DigDevBox 的 Cloudflare 边缘测量，直到收到响应头；不会下载响应正文。"
     responseHeaders: "响应头（{count} 个）"
 
   today-in-history:

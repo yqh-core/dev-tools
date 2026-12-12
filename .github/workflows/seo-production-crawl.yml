@@ -2,11 +2,21 @@ name: SEO production crawl audit
 
 on:
   workflow_dispatch:
+    inputs:
+      site_scope:
+        description: "Crawl scope. Default is the DigDevBox Main site; use all only for an intentional read-only portfolio audit."
+        required: true
+        default: main
+        type: choice
+        options:
+          - main
+          - all
   schedule:
     - cron: "23 3 * * 1"
   workflow_run:
     workflows: ["verify"]
     types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
@@ -17,17 +27,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Always run the detector from current Main for workflow_run events.
+  # Checking out a stale Verify SHA would load the old detector and defeat the superseded-event guard.
   detect-site-changes:
     runs-on: ubuntu-latest
     outputs:
       should_run: ${{ steps.detect.outputs.should_run }}
       wait_for_deploy: ${{ steps.detect.outputs.wait_for_deploy }}
+      site_scope: ${{ steps.detect.outputs.site_scope }}
+      site_matrix: ${{ steps.detect.outputs.site_matrix }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
-          ref: ${{ github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.event.workflow_run.head_branch == 'main' && 'main' || github.sha }}
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.1.0
         with:
           node-version: '22'
 
@@ -40,135 +54,37 @@ jobs:
   wait-for-deploy:
     needs: detect-site-changes
     if: ${{ needs.detect-site-changes.outputs.should_run == 'true' && ((github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') || (github.event_name != 'workflow_run' && github.ref == 'refs/heads/main')) }}
+    outputs:
+      target_is_current: ${{ steps.wait.outputs.target_is_current }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+      - uses: actions/setup-node@v7.1.0
         with:
           node-version: '22'
-      - name: Wait for the exact Cloudflare production deployment
+      - name: Re-check current Main and wait for the exact Cloudflare deployment
+        id: wait
         env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
           TARGET_SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_TOKEN: ${{ github.token }}
           WAIT_FOR_DEPLOY: ${{ needs.detect-site-changes.outputs.wait_for_deploy }}
-        run: |
-          node --input-type=module <<'NODE'
-          const token = process.env.GITHUB_TOKEN;
-          const targetSha = process.env.TARGET_SHA;
-          const headers = {
-            authorization: 'Bearer ' + token,
-            accept: 'application/vnd.github+json',
-            'x-github-api-version': '2022-11-28',
-          };
-          const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-          const checksUrl = 'https://api.github.com/repos/' + process.env.GITHUB_REPOSITORY +
-            '/commits/' + targetSha + '/check-runs';
-          let deployed = process.env.WAIT_FOR_DEPLOY !== 'true';
-          if (deployed) {
-            console.log('No exact deployment wait required; checking current production before the scheduled/manual crawl');
-          }
-          for (let attempt = 1; !deployed && attempt <= 90; attempt++) {
-            const response = await fetch(checksUrl, { headers, signal: AbortSignal.timeout(10000) });
-            if (!response.ok) throw new Error('GitHub check-run API HTTP ' + response.status);
-            const payload = await response.json();
-            // Cloudflare Pages now reports one check per Pages project.
-            // This crawler is for Main only: never accept API Studio's deployment.
-            // Require the Main Pages project; never accept an ambiguous or API Studio check.
-            const check = (payload.check_runs || []).find((item) =>
-              item.head_sha === targetSha &&
-              item.name === 'Cloudflare Pages: coderkit'
-            );
-            if (check?.status === 'completed') {
-              if (check.conclusion !== 'success') {
-                throw new Error('Cloudflare Pages deployment concluded ' + check.conclusion +
-                  ': ' + (check.details_url || 'no details URL'));
-              }
-              console.log('PASS: dev-tools production deployment succeeded for ' + targetSha);
-              deployed = true;
-              break;
-            }
-            console.log('Waiting for dev-tools Cloudflare deployment (' + attempt + '/90): ' +
-              (check ? check.name + ' ' + check.status : 'check not created for ' + targetSha +
-                ' (expected Cloudflare Pages: coderkit)'));
-            await sleep(10000);
-          }
-          if (!deployed) throw new Error('dev-tools Cloudflare deployment did not complete within 15 minutes');
-
-          // Forge Notes is deployed from its own repository. Wait for the new
-          // English support page marker (not merely HTTP 200) so the seven-site
-          // crawl cannot race its independent Cloudflare Pages deployment.
-          const notesUrl = 'https://notes.digdevbox.com/about';
-          for (let attempt = 1; attempt <= 60; attempt++) {
-            const response = await fetch(notesUrl, {
-              headers: { 'cache-control': 'no-cache' },
-              redirect: 'follow',
-              signal: AbortSignal.timeout(10000),
-            });
-            const body = await response.text();
-            if (response.ok &&
-                body.includes('About Forge Notes') &&
-                body.includes('Forge Notes is an engineering publication by DigDevBox')) {
-              console.log('PASS: Forge Notes English support page is live after its independent deployment');
-              process.exit(0);
-            }
-            console.log('Waiting for Forge Notes deployment marker (' + attempt + '/60): HTTP ' +
-              response.status);
-            await sleep(10000);
-          }
-          throw new Error('Forge Notes English support page was not live within 10 minutes');
-          NODE
+        run: node scripts/wait-for-seo-production-deploy.mjs
 
   crawl:
     needs: [detect-site-changes, wait-for-deploy]
-    if: ${{ needs.detect-site-changes.outputs.should_run == 'true' && ((github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') || (github.event_name != 'workflow_run' && github.ref == 'refs/heads/main')) }}
+    if: ${{ needs.detect-site-changes.outputs.should_run == 'true' && needs.wait-for-deploy.outputs.target_is_current == 'true' && ((github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') || (github.event_name != 'workflow_run' && github.ref == 'refs/heads/main')) }}
     name: "Crawl ${{ matrix.label }}"
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
       fail-fast: false
       max-parallel: 2
-      matrix:
-        include:
-          - label: Main site
-            slug: main
-            url: https://www.digdevbox.com/
-            max_pages: 260
-          - label: DigImg
-            slug: digimg
-            url: https://img.digdevbox.com/
-            max_pages: 160
-          - label: IP Locator
-            slug: ip-locator
-            url: https://ip.digdevbox.com/
-            max_pages: 160
-          - label: StreamPlay
-            slug: streamplay
-            url: https://play.digdevbox.com/
-            max_pages: 160
-          - label: TTS Reader
-            slug: tts-reader
-            url: https://ttsreader.digdevbox.com/
-            max_pages: 160
-          - label: ImageForge
-            slug: imageforge
-            url: https://draw.digdevbox.com/
-            max_pages: 160
-          - label: Forge Notes
-            slug: forge-notes
-            url: https://notes.digdevbox.com/
-            max_pages: 160
-          # These two properties remain outside the US/EU growth priority, but
-          # are included in the technical health crawl so the full nine-site
-          # estate is monitored for availability, broken links and SEO regressions.
-          - label: Fangdai (technical health only)
-            slug: fangdai
-            url: https://fangdai.digdevbox.com/
-            max_pages: 100
-          - label: Geek Typing (technical health only)
-            slug: geek-typing
-            url: https://geek-typing.digdevbox.com/
-            max_pages: 100
+      matrix: ${{ fromJSON(needs.detect-site-changes.outputs.site_matrix) }}
 
     steps:
       - name: Download pinned SiteOne Crawler release
@@ -328,7 +244,7 @@ jobs:
 
       - name: Upload crawl evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.0
         with:
           name: seo-crawl-${{ matrix.slug }}
           path: reports/
@@ -338,23 +254,25 @@ jobs:
 
   crawl-quality-gate:
     needs: [detect-site-changes, wait-for-deploy, crawl]
-    if: ${{ needs.detect-site-changes.outputs.should_run == 'true' && needs.crawl.result == 'success' && ((github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') || (github.event_name != 'workflow_run' && github.ref == 'refs/heads/main')) }}
+    if: ${{ needs.detect-site-changes.outputs.should_run == 'true' && needs.wait-for-deploy.outputs.target_is_current == 'true' && needs.crawl.result == 'success' && ((github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') || (github.event_name != 'workflow_run' && github.ref == 'refs/heads/main')) }}
     name: Enforce production SEO crawl quality gates
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
 
-      - name: Download all nine production crawl evidence packages
-        uses: actions/download-artifact@v4
+      - name: Download selected production crawl evidence packages
+        uses: actions/download-artifact@v7.0.0
         with:
           pattern: seo-crawl-*
           path: reports
-          merge-multiple: false
+          # Keep the layout stable for both one-site and multi-site matrices.
+          # Every artifact writes slug-prefixed filenames, so merging is collision-free.
+          merge-multiple: true
 
       - name: Validate crawler evidence and enforce growth-site release gates
         run: |
           node scripts/seo-crawl-gate.mjs --self-test
-          node scripts/seo-crawl-gate.mjs reports
+          node scripts/seo-crawl-gate.mjs reports --sites=${{ needs.detect-site-changes.outputs.site_scope }}

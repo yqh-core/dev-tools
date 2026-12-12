@@ -259,17 +259,32 @@ export const GUIDES: Record<string, ToolGuide> = {
   },
 
   '/crontab-generator': {
-    intro: 'Validates a cron expression and translates it into plain language, and can show the coming run times. Verify here before scheduling a job.',
-    steps: ['Enter the cron expression (e.g. */5 * * * *)', 'Check the human-readable description to confirm the frequency is what you intended', 'Cross-check against the time preview'],
-    notes: [
-      'The five fields are minute, hour, day-of-month, month, day-of-week — mixing up the order is the most common mistake',
-      'Mind the server time zone: cron runs on the machine local time',
+    intro: 'Build and validate standard five-field Unix cron expressions, then inspect the next five scheduled times in a selected IANA time zone. The preview is local and does not run your job.',
+    steps: [
+      'Choose a common schedule or enter five fields: minute, hour, day of month, month and day of week',
+      'Use Edit by field to change minute, hour, day, month or weekday; apply the changes back to the expression',
+      'Read the plain-English interpretation, choose the target time zone, review the next five times and copy the expression',
     ],
-    about: 'cron is the time-based scheduler on Unix-like systems, and its expression packs the whole schedule into five fields: minute, hour, day-of-month, month and day-of-week. A single wrong character silently changes when your job runs, so validating the expression and previewing the next run times before committing it to a server saves real debugging time.',
+    notes: [
+      'Standard Unix cron has five fields and a minimum interval of one minute; this editor accepts numeric values, English month/day names, lists, ranges and steps',
+      'Supported shortcuts are @hourly, @daily, @midnight, @weekly, @monthly, @yearly, @annually and @reboot; @reboot is event-based and has no wall-clock preview',
+      'Six-field seconds syntax is intentionally disabled. Quartz/Spring and AWS EventBridge use other formats',
+      'GitHub Actions uses five cron fields but evaluates schedules in UTC and applies platform-specific limits; this selected IANA time zone does not configure an Actions workflow',
+      'Cron uses the time zone configured by the host scheduler. The selected time zone here affects preview only',
+      'When both day-of-month and day-of-week are restricted, common Unix cron implementations use OR semantics; Sunday is 0 or 7 and this Unix numbering is fixed',
+      'Advanced display options affect only the explanation, not the schedule',
+      'Daylight-saving behavior varies by cron implementation; verify the target host documentation before relying on a transition-time schedule',
+      'All parsing and preview calculations run in your browser; no expression is uploaded',
+    ],
+    about: 'A cron expression is a compact schedule, not a command runner. This editor targets the standard five-field Unix format: minute, hour, day of month, month and day of week. It validates numeric values, English month/day names, lists, ranges, steps and the documented shortcuts, explains each field, and calculates the next five wall-clock occurrences using the selected IANA time zone. The optional field editor writes back to the raw expression; advanced display switches affect only the explanation. @reboot is event-based and therefore has no calendar preview. Six-field seconds syntax is intentionally disabled. The preview does not configure a server or guarantee how a particular cron daemon handles daylight-saving transitions. Confirm the host time zone and scheduler dialect before installing the expression.',
     faqs: [
-      { q: 'Why does my job run at the wrong hour?', a: 'Usually a time zone mismatch: cron runs on the server\'s local time, which may differ from yours or be set to UTC. Check the machine with the date command and convert your schedule accordingly.' },
-      { q: 'What is the difference between * and */5?', a: '* means every value of the field; */5 means every 5th value. So * * * * * runs every minute, while */5 * * * * runs every 5 minutes starting from minute 0.' },
-      { q: 'Why do day-of-month and day-of-week not simply add up?', a: 'When both fields are restricted (not *), cron runs the job if EITHER of them matches, not both. That OR semantics surprises most people — restrict only one of the two unless you specifically want it.' },
+      { q: 'Why does this tool reject a six-field expression?', a: 'The default target is standard Unix crontab, which has five fields and runs at minute precision. Quartz/Spring and some cloud schedulers add seconds or use other syntax; use the scheduler-specific documentation for those dialects.' },
+      { q: 'Can I use this expression in GitHub Actions?', a: 'GitHub Actions also uses five cron fields, but scheduled workflows run in UTC and have platform-specific limits. The IANA time-zone selector here is only a preview setting; it does not configure Actions. Verify the GitHub Actions schedule documentation before copying a schedule there.' },
+      { q: 'Does the time-zone selector change my server?', a: 'No. It changes only the browser preview. Cron uses the time zone configured by the host scheduler, so check the target machine or scheduler configuration before deployment.' },
+      { q: 'What happens when daylight saving time starts or ends?', a: 'A local clock time can be skipped when clocks move forward or occur twice when clocks move back. Cron implementations differ in how they handle these transitions; the preview shows matching time-zone instants but cannot guarantee the host daemon policy.' },
+      { q: 'Why do day-of-month and day-of-week use OR semantics?', a: 'In common Unix cron implementations, when both fields are restricted, a match in either field is sufficient. For example, 0 9 1 * 1 runs at 09:00 on the first day of each month and on Mondays.' },
+      { q: 'What does @reboot mean?', a: '@reboot runs when the cron daemon starts. It is an event-based shortcut, not a wall-clock schedule, so there is no next-five-times preview.' },
+      { q: 'Does the tool send my expression to a server?', a: 'No. Validation, natural-language interpretation and next-run calculations happen in your browser. The expression is not executed or uploaded.' },
     ],
     example: { label: 'Fill in a sample expression', text: '*/5 * * * *' },
     relatedNotes: [
@@ -282,7 +297,6 @@ export const GUIDES: Record<string, ToolGuide> = {
       },
     ],
   },
-
   '/date-converter': {
     intro: 'Converts a date between many formats — Unix timestamps, ISO 8601, RFC 3339, RFC 7231, UTC, locale strings, Excel serial numbers and Mongo ObjectIDs.',
     steps: ['Use the current time or enter one manually', 'Read the Unix timestamp and the formatted results', 'Note whether you need seconds or milliseconds'],
@@ -1885,11 +1899,15 @@ export const GUIDES: Record<string, ToolGuide> = {
     intro: 'Converts TOML configuration into YAML, for migrating between configuration formats.',
     steps: ['Paste the TOML', 'Get the YAML result', 'Copy and use it'],
     example: { label: 'Fill in sample TOML', text: 'title = "demo"\n\n[server]\nport = 8080' },
+    notes: [
+      'TOML comments are not part of the parsed value model and are not copied into the YAML output. Whitespace, key formatting and quote style may also change.',
+      'TOML tables become nested YAML mappings, and arrays of tables become YAML sequences of mappings. The conversion preserves parsed data values, not source formatting.',
+    ],
     about: 'Convert TOML into YAML — the direction you need when a Rust or Python project file must become a CI variable file, a Kubernetes-adjacent config, or simply a format your teammates can eyeball. TOML tables map to nested YAML mappings, arrays of tables to YAML lists.',
     faqs: [
-      { q: 'What happens to [tool.x] style table headers?', a: 'Each dotted header becomes the equivalent nested mapping, so [tool.pytest] turns into tool: pytest: {...}. Round-tripping back to TOML reproduces the original structure.' },
-      { q: 'Are arrays of tables supported?', a: 'Yes — [[products]] style arrays become YAML lists of mappings, which is the standard way to express the same data in YAML.' },
-      { q: 'Why does the YAML output quote some values?', a: 'YAML has many implicit-type pitfalls (the Norway problem: "no" parses as false). Emitting quotes where the type could be ambiguous keeps the converted document faithful to the TOML types.' },
+      { q: 'What happens to [tool.x] style table headers?', a: 'Each dotted header becomes the equivalent nested mapping, so [tool.pytest] turns into tool: pytest: {...}. The data hierarchy is retained, but comments and the original TOML formatting are not.' },
+      { q: 'Are arrays of tables supported?', a: 'Yes — [[products]] style arrays become YAML sequences of mappings, which is the standard way to express the same records in YAML.' },
+      { q: 'Why does the YAML output quote some values?', a: 'YAML has many implicit-type pitfalls (the Norway problem: "no" parses as false). Emitting quotes where a value could otherwise be interpreted as another YAML type helps retain the parsed TOML value.' },
     ],
   },
 
@@ -2130,11 +2148,15 @@ export const GUIDES: Record<string, ToolGuide> = {
     intro: 'Converts YAML into TOML format, for configuration migrations.',
     steps: ['Paste the YAML', 'Get the TOML result', 'Copy and use it'],
     example: { label: 'Fill in sample YAML', text: 'title: demo\nserver:\n  port: 8080' },
+    notes: [
+      'TOML requires a top-level table and has no null value. Root scalars, root sequences and YAML null values are rejected with an input-specific validation message.',
+      'YAML comments and anchor syntax are not copied into TOML. Aliases are resolved to their values, and multiline string values are retained even though quoting and formatting can change.',
+    ],
     about: 'Convert YAML configuration into TOML. Typical situation: a tool or language ecosystem expects TOML (Cargo, pyproject.toml, Netlify) while your notes or templates are in YAML — paste one side, copy the other, with nested structures mapped to TOML tables.',
     faqs: [
       { q: 'How do nested YAML maps become TOML?', a: 'Nested mappings become TOML table headers ([section], [section.sub]). The output stays readable, but very deep nesting produces long dotted table names — that is the format\'s nature, not a bug.' },
-      { q: 'What about YAML lists and mixed types?', a: 'Lists map to TOML arrays; lists of maps become arrays of inline tables ([{...}]). Homogeneous lists survive perfectly; exotic mixes may change shape slightly.' },
-      { q: 'Are YAML anchors and multi-line strings converted?', a: 'Anchors are resolved to their values during parsing — the TOML output is always anchor-free. Block scalars become ordinary strings with the newlines preserved.' },
+      { q: 'What about YAML lists and mixed types?', a: 'Lists map to TOML arrays; supported lists of mappings become arrays of inline tables. TOML has no null value, so a YAML list or mapping containing null cannot be converted and is reported before output is generated.' },
+      { q: 'Are YAML anchors, comments and multiline strings preserved?', a: 'Anchors and aliases are resolved into values during parsing, while YAML comments are discarded. Multiline string values remain text, but their source formatting and quoting are rewritten for TOML.' },
     ],
   },
 
@@ -2300,22 +2322,49 @@ export const GUIDES: Record<string, ToolGuide> = {
   },
 
   '/unit-converter': {
-    intro: 'Converts across 11 categories of units, including traditional Chinese units such as jin, liang, mu, chi and li.',
-    steps: ['Pick a category', 'Enter the value and pick the source unit from the dropdown', 'Copy the converted result — every unit in the category is listed at once'],
-    notes: [
-      'Time is calculated as 30 days per month and 365 days per year',
-      'Data storage uses powers of 1024 (KB = 1024 bytes)',
-      'Temperature uses conversion formulas rather than a shared coefficient',
+    intro: 'Convert values across fourteen measurement categories, from length and mass to force, energy, density and temperature. Data storage keeps SI decimal units (kB, MB, GB) separate from IEC binary units (KiB, MiB, GiB).',
+    steps: [
+      'Choose a measurement category.',
+      'Enter the value you want to convert.',
+      'Choose the source unit. The source unit is marked in the results so you can distinguish the input from converted values.',
+      'Read equivalent values for every supported unit in the category.',
+      'Use the copy control to copy the complete conversion summary with symbols and unit names.',
     ],
-    example: { label: 'Fill in a sample amount to convert', text: '100' },
-    about: 'Convert across 11 unit categories — length, area, volume, weight, speed, time, data storage, power, pressure, angle and temperature — with one interface. The everyday answer to "how many GB is 4.7 GiB", "mph to km/h" and whether that 100 kB JSON is actually big.',
+    notes: [
+      'The data-storage reference is the byte (B): 1 B = 8 bit. SI prefixes are decimal (1 kB = 1,000 B; 1 MB = 1,000,000 B); IEC prefixes are binary (1 KiB = 1,024 B; 1 MiB = 1,048,576 B).',
+      'Mass and force are different physical quantities. Kilograms and pounds in the Mass category measure mass; newtons, kilogram-force and pound-force in the Force category measure force. Weight is a gravitational force, not another name for mass.',
+      'Temperature uses affine formulas with offsets, not a shared multiplication factor. For example, 0 °C = 32 °F = 273.15 K.',
+      'Time uses fixed durations for clarity: one month is 30 days and one year is 365 days. It does not model calendar months or leap years.',
+      'Mach is an approximate speed ratio using 340.29 m/s as the reference speed of sound. Actual sound speed changes with temperature and the medium.',
+      'Traditional Chinese units use the modern mainland definitions represented in this tool: 1 市斤 = 500 g, 1 市两 = 50 g, 1 市亩 ≈ 666.6667 m².',
+    ],
+    example: { label: 'Fill in 100', text: '100' },
+    about: 'A unit converter is useful only when the symbol and its definition agree. This tool uses one reference unit for each linear category and converts through that reference, while temperature is handled separately because its scales include offsets. The categories distinguish mass from force and state the fixed time conventions so each result has a defined meaning. Digital storage is especially easy to misread: storage vendors use decimal SI units, while some operating systems display binary IEC units. Both systems are labelled explicitly rather than treating MB and MiB as interchangeable.',
+    articleOnlySections: [
+      {
+        title: 'SI decimal and IEC binary storage units',
+        text: 'The byte (B) is the reference unit. SI prefixes are powers of 1,000: 1 kB = 1,000 B, 1 MB = 1,000,000 B and 1 GB = 1,000,000,000 B. IEC prefixes are powers of 1,024: 1 KiB = 1,024 B, 1 MiB = 1,048,576 B and 1 GiB = 1,073,741,824 B. The symbols are not interchangeable. For example, 1 MiB is 1.048576 MB, while 1 MB is about 0.953674 MiB.',
+      },
+      {
+        title: 'Mass, force and weight are not synonyms',
+        text: 'Mass is measured here in kilograms, grams, pounds and related mass units. Force is measured in newtons and units such as kilogram-force (kgf) or pound-force (lbf). Weight is the gravitational force acting on a mass, so its value depends on the local gravitational field. Do not convert kilograms directly to newtons as if they represented the same physical dimension.',
+      },
+      {
+        title: 'Why temperature needs a different formula',
+        text: 'Celsius, Fahrenheit and Kelvin scales differ by both scale and offset. Converting through Celsius uses °F = (°C × 9/5) + 32 and K = °C + 273.15. This is an affine conversion, not a simple factor ratio. Treating temperature like length or mass would therefore produce incorrect results.',
+      },
+      {
+        title: 'Understand approximation and fixed conventions',
+        text: 'A calendar month has a variable number of days, so this converter deliberately uses 30 days per month and 365 days per year. The Mach factor uses an approximate reference sound speed of 340.29 m/s; actual sound speed depends on temperature and the medium. Some derived factors are rounded to a practical number of significant digits. Display precision does not imply that every physical measurement is exact.',
+      },
+    ],
     faqs: [
-      { q: 'What is the difference between kB and KiB?', a: 'kB is decimal (1 kB = 1000 B); KiB is binary (1 KiB = 1024 B). Storage vendors use decimal, operating systems often report binary, and the gap grows with size — hence "missing" disk space.' },
-      { q: 'How precise are the conversions?', a: 'Factors use standard definitions (inch = 25.4 mm exactly, mile = 1.609344 km). For derived categories like speed, the calculation composes exact factors, so precision is limited by your input, not the table.' },
-      { q: 'Why is temperature in its own category?', a: 'Because temperature conversion is not multiplication by a factor — it needs offsets (0 °C = 273.15 K). Treating it like a scaled unit is a classic bug, so it gets dedicated handling.' },
+      { q: 'What is the difference between MB and MiB?', a: 'MB is decimal: 1 MB = 1,000,000 B. MiB is binary: 1 MiB = 1,048,576 B. The converter keeps the symbols and factors separate.' },
+      { q: 'Is a kilogram the same kind of unit as a newton?', a: 'No. A kilogram measures mass; a newton measures force. Weight is a force caused by gravity, so it depends on gravitational acceleration. Use the Mass and Force categories separately.' },
+      { q: 'Why does one month equal 30 days here?', a: 'A calendar month can have 28 to 31 days. The converter uses a fixed 30-day month and a 365-day year to make the assumptions explicit and repeatable.' },
+      { q: 'Are all conversion factors exact?', a: 'Some definitions are exact by convention, while derived or customary factors may be rounded. The displayed twelve-significant-digit limit is a presentation choice rather than a measurement-accuracy guarantee.' },
     ],
   },
-
   '/ascii-table': {
     intro: 'A reference for the standard ASCII table (0–127), listing the character alongside its decimal, hexadecimal, octal and binary forms, with a short description.',
     steps: ['Type a character (e.g. A) or a code value (e.g. 65, 0x41) in the search box', 'The list filters live', 'Compare against the bases listed for each row'],
@@ -2408,24 +2457,27 @@ export const GUIDES: Record<string, ToolGuide> = {
   },
 
   '/http-status-checker': {
-    intro: 'Checks a public URL from DigDevBox\'s Cloudflare edge and returns the final HTTP status, landing URL and selected response headers.',
+    intro: 'Checks a public URL from DigDevBox\'s Cloudflare edge and shows each received redirect response, the final status and selected headers.',
     steps: [
       'Enter a public URL. HTTPS is assumed when no scheme is supplied.',
       'Choose Check URL or press Enter.',
-      'Read the lookup result separately from the upstream HTTP status. A 404 or 500 is still a received HTTP response; the final URL and response headers appear below.',
+      'Read the final upstream HTTP status separately from whether the edge lookup succeeded. A 404 or 500 is still a received response.',
+      'Review the redirect trace for each response status, the method actually used and the time to receive that hop. The Edge check time covers target validation and waiting for response headers across the full trace.',
     ],
     notes: [
       'Requests originate at DigDevBox\'s Cloudflare edge with the DigDevBox/1.0 user agent, Accept: */* and no browser cookies. Results can differ from a browser or local curl because of region, firewall, user-agent and cache behavior.',
-      'The checker sends HEAD first and retries with GET only if the HEAD request fails before a response is received; a returned 405 is kept as the upstream status. It follows up to 3 redirects and returns only the final response, not an intermediate hop-by-hop timeline.',
-      'Set-Cookie is deliberately omitted, and at most 60 response headers are returned.',
+      'The checker sends HEAD first and retries with GET only if HEAD fails before a response. A returned 405 is kept as the upstream status. Each received response is listed; a redirect loop stops before requesting a repeated URL, and the fourth redirect response is shown but not followed after three redirects have been followed.',
+      'Edge check time measures the edge operation through response headers, including destination revalidation and network waits. It is not browser page-load time or a separate DNS/TLS measurement. The response body is not downloaded.',
+      'Response headers shown belong to the last received hop. Set-Cookie is omitted, and at most 60 response headers are returned.',
       'The endpoint is available after deployment to Cloudflare Pages; local Vite development does not provide the /api/webstatus function.',
     ],
     example: { label: 'Fill in a sample URL', text: 'example.com' },
-    about: 'Check a public URL from DigDevBox\'s Cloudflare edge and inspect the final HTTP response. The result separates whether the lookup received a response from the status returned by the target: an upstream 404 or 500 is still a valid HTTP response. The page shows the final landing URL and selected response headers. Requests use DigDevBox/1.0, Accept: */* and no browser cookies, so results may differ from your browser or curl.',
+    about: 'Check a public URL from DigDevBox\'s Cloudflare edge and inspect the response path. The trace shows each received status, the method used (HEAD or GET), the next Location target and the time to receive the response headers. Edge check time includes target validation and network waits; it is not browser page-load time and the response body is not downloaded. The tool distinguishes an upstream 404 or 500 from a failed lookup and shows the final received response headers.',
     faqs: [
-      { q: 'Why does the result differ from my browser or curl?', a: 'This request comes from DigDevBox\'s Cloudflare edge, uses the DigDevBox/1.0 user agent and Accept: */*, and does not send your browser cookies or cache. Region, firewall rules, user-agent handling and your local network can all change the response. It is not a guarantee of what a search crawler or every visitor sees.' },
+      { q: 'Why does the result differ from my browser or curl?', a: 'This request comes from DigDevBox\'s Cloudflare edge, uses the DigDevBox/1.0 user agent and Accept: */*, and does not send your browser cookies or cache. Region, firewall rules, user-agent handling and your local network can all change the response. It is not a guarantee of what a crawler or every visitor sees.' },
       { q: 'The site loads for me but returns 403 here — why?', a: 'A 403 is the response received from this Cloudflare edge request. A firewall may treat a datacenter source IP, this user agent or this region differently from your browser. It does not prove that the site is unavailable to every visitor.' },
-      { q: 'Does the checker show every redirect?', a: 'It follows up to 3 redirects and displays the final URL, status and response headers. Intermediate hops are not shown as a timeline. Set-Cookie is omitted from the returned headers.' },
+      { q: 'Does the checker show every redirect?', a: 'Yes. It records each response received, up to three followed redirects. A repeated URL stops the trace before that URL is requested again. If another redirect remains after three redirects have been followed, the last Location is shown but not followed.' },
+      { q: 'What does Edge check time measure?', a: 'It measures the edge operation from target validation until response headers arrive across the trace. It includes redirect-hop network waits; it is not the time for a browser to download or render the page, and the body is not downloaded.' },
     ],
     relatedNotes: [
       {

@@ -21,6 +21,13 @@ export function isApiStudioFile(filename) {
     || API_STUDIO_PATH_PREFIXES.some(prefix => filename.startsWith(prefix));
 }
 
+const API_STUDIO_TEST_FILE = /\.(?:spec|test)\.[cm]?[jt]sx?$/i;
+
+export function isApiStudioDeployableFile(filename) {
+  const path = String(filename ?? '');
+  return isApiStudioFile(path) && !API_STUDIO_TEST_FILE.test(path);
+}
+
 export function classifyApiStudioSmoke({
   eventName,
   currentSha,
@@ -46,13 +53,16 @@ export function classifyApiStudioSmoke({
   }
 
   const shouldSmoke = changedFiles.some(isApiStudioFile);
+  const waitForDeploy = changedFiles.some(isApiStudioDeployableFile);
   return {
     shouldSmoke,
     deploySha: source.head_sha,
-    waitForDeploy: shouldSmoke,
-    reason: shouldSmoke
-      ? 'The exact Verify commit changed API Studio code or product assets.'
-      : 'The exact Verify commit did not change API Studio; skip the product-specific smoke.',
+    waitForDeploy,
+    reason: !shouldSmoke
+      ? 'The exact Verify commit did not change API Studio; skip the product-specific smoke.'
+      : waitForDeploy
+        ? 'API Studio deployable code or assets changed; wait for the exact Pages deployment before Production smoke.'
+        : 'Only API Studio tests changed; run the Production smoke against the currently served host without waiting for a product deployment.',
   };
 }
 

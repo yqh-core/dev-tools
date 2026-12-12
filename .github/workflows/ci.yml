@@ -1,12 +1,13 @@
 name: ci
 
-# 质量门禁：lint / 单测 / 类型检查 / 构建。
-# 与 verify.yml 的分工：verify.yml 复刻 Cloudflare 的构建环境做「能不能发布」的判定，
-# ci.yml 做代码质量检查。两者都不负责发布 —— 发布由 Cloudflare Pages Git 集成完成。
+# 质量门禁：lint / 单测 / 类型检查 / Relay 检查。Main 生产构建由 Verify 统一负责，避免重复构建。
+# Main 生产构建与基于 dist/ 的 Chromium 回归由 verify.yml 在同一 runner 顺序执行，
+# 避免两条并行工作流各自编译 Main 产物。CI 手动 dispatch 仍保留独立构建入口。
+# ci.yml 提供快速代码质量反馈；verify.yml 负责 Main 与独立 API Studio 的发布兼容验收。两者都不负责发布 —— 发布由 Cloudflare Pages Git 集成完成。
 #
 # 相对上游的改动：
 # - Node 20 → .nvmrc（22.16.0，与 Cloudflare Pages v3 构建镜像默认值一致）
-# - corepack enable → pnpm/action-setup@v4 钉死 9.11.0（与 package.json 的
+# - corepack enable → pnpm/action-setup@v6.1.0 钉死 9.11.0（与 package.json 的
 #   packageManager 字段一致）。corepack enable 会临时去网络取包，属多余的不确定性。
 on:
   push:
@@ -14,23 +15,63 @@ on:
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
+  pull-requests: read
+  actions: read
 
 jobs:
+  classify-docs-only:
+    if: ${{ github.event_name == 'pull_request' || github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    outputs:
+      docs_only: ${{ steps.classify.outputs.docs_only }}
+      reuse_main_checks: ${{ steps.reuse.outputs.reuse_main_checks }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Test the docs-only classifier
+        run: node --test scripts/classify-docs-only.check.mjs
+      - name: Classify changed paths (fail closed)
+        id: classify
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/classify-docs-only.mjs
+      - name: Test safe Main merge-check reuse and crawl scoping
+        run: node --test scripts/detect-main-merge-reuse.node-check.mjs scripts/seo-crawl-gate-selection.node-check.mjs scripts/seo-production-deploy-guard.node-check.mjs scripts/homepage-discovery.node-check.mjs
+      - name: Test CI and Verify validation ownership
+        run: node --test scripts/workflow-validation-ownership.check.mjs scripts/verify-gate-aggregation.node-check.mjs scripts/unit-converter-production-smoke.node-check.mjs scripts/workflow-action-runtime.node-check.mjs
+      - name: Reuse only successful checks for a tree-identical merged PR
+        id: reuse
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_REF: ${{ github.ref }}
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/detect-main-merge-reuse.mjs
+
   ci:
+    needs: classify-docs-only
+    if: ${{ !cancelled() && (needs.classify-docs-only.result != 'success' || (needs.classify-docs-only.outputs.docs_only != 'true' && needs.classify-docs-only.outputs.reuse_main_checks != 'true')) }}
     runs-on: ubuntu-latest
     # 同 verify.yml：私有仓库的 runner 只有 2 核/7GB，构建需显式放宽 Node 堆上限。
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6.1.0
         with:
           version: 9.11.0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.1.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
@@ -53,141 +94,6 @@ jobs:
       - name: 类型检查
         run: pnpm run typecheck
 
-      - name: 构建
+      - name: 构建主站（仅手动 CI）
+        if: ${{ github.event_name == 'workflow_dispatch' }}
         run: pnpm run build
-
-      # Focused browser checks cover pages with measurable search exposure and
-      # the key usage explanations added for those intents.
-      - name: Install Noto CJK fonts for readable multilingual screenshots
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
-          fc-cache -f
-          fc-match :lang=zh
-
-      - name: Install Chromium for targeted E2E
-        run: pnpm exec playwright install chromium
-
-      - name: E2E — JSON Workspace privacy, JSON Diff, percentage, numeronym, ETA, IPv6 ULA, text statistics, HTTP Headers, Slugify, Basic Auth and Safe Links
-        run: >-
-          pnpm exec playwright test
-          src/tools/json-workspace/json-workspace.e2e.spec.ts
-          src/tools/json-diff/json-diff.e2e.spec.ts
-          src/tools/percentage-calculator/percentage-calculator.e2e.spec.ts
-          src/tools/numeronym-generator/numeronym-generator.e2e.spec.ts
-          src/tools/eta-calculator/eta-calculator.e2e.spec.ts
-          src/tools/ipv6-ula-generator/ipv6-ula-generator.e2e.spec.ts
-          src/tools/text-statistics/text-statistics.e2e.spec.ts
-          src/tools/http-headers/http-headers.e2e.spec.ts
-          src/tools/http-status-codes/http-status-codes.e2e.spec.ts
-          src/tools/http-status-checker/http-status-checker.e2e.spec.ts
-          src/tools/slugify-string/slugify-string.e2e.spec.ts
-          src/tools/redirect-generator/redirect-generator.e2e.spec.ts
-          src/tools/basic-auth-generator/basic-auth-generator.e2e.spec.ts
-          src/tools/htpasswd-generator/htpasswd-generator.e2e.spec.ts
-          src/tools/regex-tester/regex-tester.e2e.spec.ts
-          src/tools/safelink-decoder/safelink-decoder.e2e.spec.ts
-          src/pages/home-task-discovery.e2e.spec.ts
-          src/pages/homepage-visual-baseline.e2e.spec.ts
-          src/components/CollapsibleToolMenu.e2e.spec.ts
-          src/tools/api-debugger/api-studio.e2e.ts
-          src/tools/jwt-parser/jwt-parser.e2e.spec.ts
-          src/analytics-consent.e2e.spec.ts
-          --project=chromium
-
-      - name: Upload consent and privacy settings responsive screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: privacy-consent-responsive-${{ github.sha }}
-          path: test-results/**/privacy-consent-*.png
-          if-no-files-found: warn
-          retention-days: 3
-
-      - name: Upload HTTP Status Codes Playwright traces and responsive screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: http-status-codes-diagnostics-${{ github.sha }}
-          path: |
-            test-results/**/trace.zip
-            test-results/http-status-checker/http-status-codes-*.png
-          if-no-files-found: warn
-          retention-days: 3
-      - name: Upload HTTP Status Checker responsive screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: http-tools-responsive-${{ github.sha }}
-          path: test-results/http-status-checker/
-          if-no-files-found: warn
-          retention-days: 3
-
-      - name: Upload API Studio retry-state screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: api-studio-retry-state-${{ github.sha }}
-          path: |
-            e2e-artifacts/07-single-request-retry-desktop.png
-            e2e-artifacts/08-single-request-retry-mobile.png
-            e2e-artifacts/07-collection-empty-visible-desktop.png
-            e2e-artifacts/07-collection-empty-visible-mobile.png
-            e2e-artifacts/07-collection-empty-visible-mobile-360.png
-            e2e-artifacts/07-collection-empty-visible-mobile-320.png
-          if-no-files-found: warn
-          retention-days: 3
-
-      - name: Upload tool-category disclosure screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: tool-category-disclosures-${{ github.sha }}
-          path: test-results/**/tool-category-*.png
-          if-no-files-found: warn
-          retention-days: 3
-
-      - name: Upload homepage visual baseline artifact
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: homepage-first-fold-${{ github.sha }}
-          path: artifacts/homepage-visual/
-          if-no-files-found: warn
-          retention-days: 3
-
-      - name: Upload JSON Workspace responsive screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: json-workspace-responsive-${{ github.sha }}
-          path: test-results/**/json-workspace-*.png
-          if-no-files-found: warn
-          retention-days: 3
-
-      - name: Upload Percentage Calculator responsive screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: percentage-calculator-responsive-${{ github.sha }}
-          path: test-results/**/percentage-calculator-*.png
-          if-no-files-found: warn
-          retention-days: 3
-
-      - name: Upload ETA Calculator responsive screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: eta-calculator-responsive-${{ github.sha }}
-          path: test-results/**/eta-calculator-*.png
-          if-no-files-found: warn
-          retention-days: 3
-
-      - name: Upload JWT Parser responsive screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: jwt-parser-responsive-${{ github.sha }}
-          path: test-results/**/jwt-parser-*.png
-          if-no-files-found: warn
-          retention-days: 3

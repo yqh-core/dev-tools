@@ -65,16 +65,35 @@ const lossy = computed(() => outputType.value === 'image/jpeg' || outputType.val
 const outW = computed(() => Math.round(box.value.w));
 const outH = computed(() => Math.round(box.value.h));
 
+let cardResizeObserver: ResizeObserver | null = null;
+
 function measure() {
-  if (typeof window !== 'undefined') {
-    displayW.value = Math.min(640, window.innerWidth - 340);
+  if (typeof window === 'undefined') {
+    return;
   }
+  const card = document.querySelector<HTMLElement>('.c-card');
+  if (card) {
+    const style = window.getComputedStyle(card);
+    const horizontalPadding = Number.parseFloat(style.paddingLeft) + Number.parseFloat(style.paddingRight);
+    const availableWidth = card.clientWidth - horizontalPadding;
+    displayW.value = Math.max(1, Math.min(640, availableWidth));
+    return;
+  }
+  displayW.value = Math.max(1, Math.min(640, window.innerWidth - 112));
 }
 onMounted(() => {
   measure();
+  const card = document.querySelector<HTMLElement>('.c-card');
+  if (card) {
+    cardResizeObserver = new ResizeObserver(measure);
+    cardResizeObserver.observe(card);
+  }
   window.addEventListener('resize', measure);
 });
-onBeforeUnmount(() => window.removeEventListener('resize', measure));
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', measure);
+  cardResizeObserver?.disconnect();
+});
 
 function onFilesUpload(file: File) {
   error.value = null;

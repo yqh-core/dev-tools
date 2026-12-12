@@ -266,3 +266,33 @@ describe('G4: 证伪 — 注册表与 importer 不一致时的行为', () => {
     expect(normalizeLocale('')).toBe('en');
   });
 });
+
+describe('Unit Converter bilingual measurement guidance', () => {
+  it('documents fourteen categories and SI/IEC storage prefixes in English', async () => {
+    const guide = (await loadGuides('en'))['/unit-converter'];
+    const text = [guide.intro, ...guide.steps, ...(guide.notes ?? []), guide.about ?? '',
+      ...(guide.articleOnlySections ?? []).map(section => section.text),
+      ...(guide.faqs ?? []).map(item => [item.q, item.a].join(' '))].join(' ');
+
+    expect(guide.intro).toContain('fourteen measurement categories');
+    expect(text).toContain('1 MB = 1,000,000 B');
+    expect(text).toContain('1 MiB = 1,048,576 B');
+    expect(text).toContain('Mass and force are different physical quantities');
+    expect(text).toContain('affine formulas');
+    expect(text).toContain('one month is 30 days');
+  });
+
+  it('keeps the Chinese guide technically equivalent', async () => {
+    const guide = (await loadGuides('zh'))['/unit-converter'];
+    const text = [guide.intro, ...guide.steps, ...(guide.notes ?? []), guide.about ?? '',
+      ...(guide.articleOnlySections ?? []).map(section => section.text),
+      ...(guide.faqs ?? []).map(item => [item.q, item.a].join(' '))].join(' ');
+
+    expect(guide.intro).toContain('14 类');
+    expect(text).toContain('1 MB = 1,000,000 B');
+    expect(text).toContain('1 MiB = 1,048,576 B');
+    expect(text).toContain('质量和力是不同的物理量');
+    expect(text).toContain('仿射');
+    expect(text).toContain('按 30 天');
+  });
+});

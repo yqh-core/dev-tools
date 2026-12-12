@@ -4,7 +4,7 @@ import { TOOL_SEO_PAGES, findOrphanPages } from './tool-page';
 import { STANDALONE_ALLOWLIST } from './clusters';
 
 // F5 防回归门禁的**证伪自检**：证明 findOrphanPages 既是「摆设的反面」（能判红），
-// 又不过度误伤（链到 / 豁免即判绿）。全部用合成小数据，不依赖真实 116 页顺序。
+// 又不过度误伤（链到 / 豁免即判绿）。合成样例不依赖真实工具路由数量或顺序。
 type Page = Parameters<typeof findOrphanPages>[0][number];
 const rel = (p: string) => ({ path: p, name: p });
 const wf = (p: string, current = false) => ({ path: p, name: p, current });
@@ -78,25 +78,29 @@ describe('findOrphanPages — 真实数据当前必须 0 孤立（锁死 F5-02 �
 
   it('白名单非空（清空会让反向自检 0 迭代假通过）', () => {
     // vitest 的 for 循环体 0 次迭代 = 测试静默绿；此处给反向自检补一个
-    // 不依赖循环的对照组：当前恰好 2 条豁免（keycode-info / today-in-history），
+    // 不依赖循环的对照组：当前豁免项均需有独立工具理由；新增条目也必须经过外部入度反向自检，
     // 若将来有人删除白名单，先在这里变红，而不是让 §反向自检 空转。
     expect(STANDALONE_ALLOWLIST.size).toBeGreaterThan(0);
   });
 
-  it('116 页里，非豁免工具全部至少有一个语境入口', () => {
+  it('所有当前注册工具页里，非豁免工具全部至少有一个语境入口', () => {
     const orphans = findOrphanPages(TOOL_SEO_PAGES, STANDALONE_ALLOWLIST);
     // 若这里变红，说明新增/改簇让某个工具重新掉成 R=W=0 且没进白名单。
     expect(orphans).toEqual([]);
   });
 
+  it('独立白名单页不展示虚假的同分类相关工具', () => {
+    for (const path of STANDALONE_ALLOWLIST) {
+      const entry = TOOL_SEO_PAGES.find(item => item.path === path);
+      expect(entry, `独立路由必须存在 SEO entry：${path}`).toBeTruthy();
+      expect(entry!.related, `${path} 不应获得同分类伪相关链接`).toEqual([]);
+      expect(entry!.workflow, `${path} 不应被硬塞进任务工作流`).toEqual([]);
+    }
+  });
+
   it('白名单里的页确实是真的“无近邻”（防止白名单变成藏污纳垢的兜底）', () => {
     // 反向自检：STANDALONE_ALLOWLIST 每个成员在真实数据里必须 R=W=0，
     // 否则它早该归簇、不该躺在白名单里。
-    const asPage = (e: typeof TOOL_SEO_PAGES[number]): Page => ({
-      path: e.path,
-      related: e.related,
-      workflow: e.workflow,
-    });
     // 去掉 allowlist 后，这些页**本应**被判为孤立——用「只喂它自己 + 一个对照」来验证
     // 它在真实 related/workflow 里确实没有外部入度。
     for (const allowPath of STANDALONE_ALLOWLIST) {

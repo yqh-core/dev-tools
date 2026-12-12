@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   type CollectionNode,
   type ScriptEvents,
+  type TreeNode,
   addFolder,
   addRequest,
   ancestorFolders,
@@ -26,9 +27,11 @@ import {
   reorderNode,
   reparentNode,
   requestPathLabel,
+  resolveEffectiveAuth,
   scriptChain,
   serializeCollectionTree,
   uniqueNodeId,
+  updateFolderAuth,
   updateFolderScripts,
   updateRequestNode,
 } from './collection-tree';
@@ -327,13 +330,62 @@ describe('树互操作 round-trip（importCollectionTree ↔ exportCollectionTre
     expect(roundTrip.request.auth).toEqual(request.request.auth);
 
     const safe = exportCollectionTree(imported.tree, true);
-    expect(JSON.stringify(safe)).not.toContain('CLIENT_ID');
+    expect(JSON.stringify(safe)).toContain('{{CLIENT_ID}}');
     const safeRequest = importCollectionTree(JSON.stringify(safe)).tree.items[0];
     if (!('request' in safeRequest)) {
       throw new Error('safe request node missing');
     }
-    expect(safeRequest.request.auth).toBeUndefined();
+    expect(safeRequest.request.auth).toEqual({ type: 'api-key-header', key: 'X-CLIENT-ID', value: '{{CLIENT_ID}}' });
   });
+  it('imports root/folder/request auth intent and fails closed on unsupported declarations', () => {
+    const doc = JSON.stringify({
+      info: { name: 'Auth hierarchy', _postman_id: 'auth-root' },
+      auth: { type: 'bearer', bearer: [{ key: 'token', value: '{{ROOT_TOKEN}}' }] },
+      item: [{
+        name: 'Private API',
+        _postman_id: 'auth-folder',
+        auth: { type: 'basic', basic: [{ key: 'username', value: 'service-user' }, { key: 'password', value: 'folder-password' }] },
+        item: [
+          { name: 'Inherited', _postman_id: 'inherited-request', request: { method: 'GET', url: 'https://api.example.test/inherited' } },
+          { name: 'Public', _postman_id: 'no-auth-request', request: { method: 'GET', url: 'https://api.example.test/public', auth: { type: 'noauth' } } },
+          { name: 'Unsupported', _postman_id: 'unsupported-request', request: { method: 'GET', url: 'https://api.example.test/unsupported', auth: { type: 'oauth2' } } },
+        ],
+      }],
+    });
+    const imported = importCollectionTree(doc);
+    expect(imported.tree.auth).toEqual({ type: 'bearer', token: '{{ROOT_TOKEN}}' });
+    const folder = findNode(imported.tree, 'auth-folder')?.node;
+    expect(folder && 'items' in folder ? folder.auth : undefined).toEqual({
+      type: 'basic', username: 'service-user', password: 'folder-password',
+    });
+    expect(resolveEffectiveAuth(imported.tree, 'inherited-request')).toMatchObject({
+      auth: { type: 'basic', username: 'service-user', password: 'folder-password' },
+      source: { level: 'folder', id: 'auth-folder' },
+    });
+    expect(findRequestNode(imported.tree, 'inherited-request')?.authMode).toBe('inherit');
+    expect(resolveEffectiveAuth(imported.tree, 'no-auth-request')).toMatchObject({
+      auth: { type: 'none' },
+      source: { level: 'request', id: 'no-auth-request' },
+    });
+    expect(findRequestNode(imported.tree, 'no-auth-request')?.authMode).toBe('override');
+    expect(resolveEffectiveAuth(imported.tree, 'unsupported-request').blocked).toContain('unsupported');
+    expect(findRequestNode(imported.tree, 'unsupported-request')?.authBlocked).toContain('unsupported');
+
+    const full = exportCollectionTree(imported.tree, false);
+    const fullRoundTrip = importCollectionTree(JSON.stringify(full)).tree;
+    expect(resolveEffectiveAuth(fullRoundTrip, 'inherited-request').auth).toEqual({ type: 'basic', username: 'service-user', password: 'folder-password' });
+    expect(resolveEffectiveAuth(fullRoundTrip, 'no-auth-request').auth).toEqual({ type: 'none' });
+    expect(resolveEffectiveAuth(fullRoundTrip, 'unsupported-request').blocked).toContain('unsupported');
+
+    const safe = exportCollectionTree(imported.tree, true);
+    const safeText = JSON.stringify(safe);
+    expect(safeText).toContain('{{ROOT_TOKEN}}');
+    expect(safeText).not.toContain('folder-password');
+    expect(safeText).not.toContain('service-user');
+    const safeRoundTrip = importCollectionTree(safeText).tree;
+    expect(resolveEffectiveAuth(safeRoundTrip, 'inherited-request').auth).toEqual({ type: 'basic', username: '', password: '' });
+  });
+
   it('导出保形 + 再导入：嵌套结构与节点 ID round-trip 一致', () => {
     const first = importCollectionTree(nestedDoc).tree;
     const exported = JSON.stringify(exportCollectionTree(first, false));
@@ -364,6 +416,7 @@ describe('持久化（serializeCollectionTree / loadCollectionTree）', () => {
     const request = findRequestNode(original, 'rA1')!;
     const updated = updateRequestNode(original, 'rA1', {
       request: { ...request.request, auth: { type: 'api-key-query', key: 'client_key', value: '{{CLIENT_KEY}}' } },
+      authMode: 'override',
     });
     expect(updated.error).toBeUndefined();
     const loaded = loadCollectionTree(serializeCollectionTree(updated.tree!), null, null);
@@ -371,6 +424,7 @@ describe('持久化（serializeCollectionTree / loadCollectionTree）', () => {
     expect(findRequestNode(loaded.tree, 'rA1')?.request.auth).toEqual({
       type: 'api-key-query', key: 'client_key', value: '{{CLIENT_KEY}}',
     });
+    expect(findRequestNode(loaded.tree, 'rA1')?.authMode).toBe('override');
     const unsupportedAuthTree = parseCollectionTree({
       ...updated.tree!,
       items: [{
@@ -388,8 +442,7 @@ describe('持久化（serializeCollectionTree / loadCollectionTree）', () => {
         },
       }],
     });
-    expect(unsupportedAuthTree).not.toBeNull();
-    expect(unsupportedAuthTree?.items).toHaveLength(0);
+    expect(unsupportedAuthTree).toBeNull();
   });
 
   it('无 tree 键但有旧 flat saved → 升树（migrated=true），集合脚本入根', () => {
@@ -439,6 +492,102 @@ describe('持久化（serializeCollectionTree / loadCollectionTree）', () => {
     expect(countRequests(tree)).toBe(0);
     const { tree: t2 } = loadCollectionTree(JSON.stringify({ nope: 1 }), null, null);
     expect(countRequests(t2)).toBe(0);
+  });
+});
+
+describe('authentication inheritance', () => {
+  it('resolves nearest parent, explicit request override, No Auth, and legacy local behavior', () => {
+    let tree = emptyCollection('Payments');
+    tree = { ...tree, auth: { type: 'bearer', token: '{{ROOT_TOKEN}}' } };
+    tree = addFolder(tree, null, 'Admin', 'admin').tree!;
+    tree = updateFolderAuth(tree, 'admin', { type: 'basic', username: 'svc', password: '{{FOLDER_PASSWORD}}' }).tree;
+    tree = addFolder(tree, 'admin', 'Reports', 'reports').tree!;
+    tree = addRequest(tree, 'reports', { id: 'inherited', name: 'Inherited', request: req() }).tree!;
+    tree = addRequest(tree, 'reports', { id: 'override', name: 'Override', request: { ...req(), auth: { type: 'api-key-header', key: 'X-Key', value: '{{REQUEST_KEY}}' } } }).tree!;
+    tree = addRequest(tree, 'reports', { id: 'no-auth', name: 'Public', request: { ...req(), auth: { type: 'none' } } }).tree!;
+
+    expect(resolveEffectiveAuth(tree, 'inherited')).toMatchObject({
+      auth: { type: 'basic', username: 'svc', password: '{{FOLDER_PASSWORD}}' },
+      source: { level: 'folder', id: 'admin' },
+    });
+    expect(resolveEffectiveAuth(tree, 'override')).toMatchObject({
+      auth: { type: 'api-key-header', key: 'X-Key', value: '{{REQUEST_KEY}}' },
+      source: { level: 'request', id: 'override' },
+    });
+    expect(resolveEffectiveAuth(tree, 'no-auth')).toMatchObject({
+      auth: { type: 'none' },
+      source: { level: 'request', id: 'no-auth' },
+    });
+
+    const toLegacyRequestLocal = (node: TreeNode): TreeNode => {
+      if ('items' in node) {
+        return { ...node, items: node.items.map(toLegacyRequestLocal) };
+      }
+      return node.id === 'inherited' ? { ...node, authMode: undefined, request: req() } : node;
+    };
+    const legacy: CollectionNode = { ...tree, items: tree.items.map(toLegacyRequestLocal) };
+    expect(resolveEffectiveAuth(legacy, 'inherited')).toMatchObject({
+      auth: { type: 'none' },
+      source: { level: 'request', id: 'inherited' },
+    });
+  });
+
+  it('rejects a request that declares inheritance and also persists a child auth profile', () => {
+    const invalid = parseCollectionTree({
+      id: 'root',
+      name: 'API',
+      items: [{
+        id: 'request',
+        name: 'Request',
+        authMode: 'inherit',
+        request: { method: 'GET', url: 'https://api.example.test', headers: [], body: '', auth: { type: 'bearer', token: 'stale-secret' } },
+      }],
+    });
+    expect(invalid).toBeNull();
+    let valid = emptyCollection('API');
+    valid = addRequest(valid, null, { id: 'request', name: 'Request', request: req() }).tree!;
+    const updated = updateRequestNode(valid, 'request', { authMode: 'inherit', request: { ...req(), auth: { type: 'none' } } });
+    expect(updated.error).toContain('cannot also store');
+    expect(findRequestNode(valid, 'request')?.request.auth).toBeUndefined();
+  });
+
+  it('does not fall through from an unsupported parent profile to collection credentials', () => {
+    let tree: CollectionNode = { ...emptyCollection('Protected'), auth: { type: 'bearer' as const, token: 'collection-secret' } };
+    tree = addFolder(tree, null, 'Unsupported', 'unsupported').tree!;
+    tree = updateFolderAuth(tree, 'unsupported', undefined, 'Folder declares unsupported OAuth2 auth.').tree;
+    tree = addRequest(tree, 'unsupported', { id: 'blocked', name: 'Blocked', request: req() }).tree!;
+    expect(resolveEffectiveAuth(tree, 'blocked')).toMatchObject({
+      auth: { type: 'none' },
+      source: { level: 'folder', id: 'unsupported' },
+      blocked: 'Folder declares unsupported OAuth2 auth.',
+    });
+  });
+
+  it('clears an unsupported request-auth block when the user saves an explicit supported override', () => {
+    let tree = emptyCollection('API');
+    tree = addRequest(tree, null, { id: 'blocked', name: 'Blocked', request: req() }).tree!;
+    const blocked = updateRequestNode(tree, 'blocked', { authBlocked: 'Unsupported OAuth2 auth.', authMode: 'override' });
+    expect(blocked.error).toBeUndefined();
+    expect(resolveEffectiveAuth(blocked.tree, 'blocked').blocked).toContain('Unsupported OAuth2');
+    const repaired = updateRequestNode(blocked.tree, 'blocked', {
+      authBlocked: null,
+      authMode: 'override',
+      request: { ...req(), auth: { type: 'bearer', token: '{{ACCESS_TOKEN}}' } },
+    });
+    expect(repaired.error).toBeUndefined();
+    expect(repaired.node?.authBlocked).toBeUndefined();
+    expect(resolveEffectiveAuth(repaired.tree, 'blocked')).toMatchObject({
+      auth: { type: 'bearer', token: '{{ACCESS_TOKEN}}' },
+      source: { level: 'request', id: 'blocked' },
+    });
+  });
+
+  it('keeps effective credentials ephemeral in the execution tree', () => {
+    let tree: CollectionNode = { ...emptyCollection('Collection'), auth: { type: 'bearer' as const, token: 'root-token' } };
+    tree = addRequest(tree, null, { id: 'req', name: 'Health', request: req() }).tree!;
+    const executable = executablesFromTree(tree)[0];
+    expect(executable.request.auth).toEqual({ type: 'bearer', token: 'root-token' });
+    expect(findRequestNode(tree, 'req')?.request.auth).toBeUndefined();
   });
 });
 

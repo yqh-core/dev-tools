@@ -44,3 +44,34 @@ The support matrix is authoritative for scripting compatibility: `docs/api-studi
 - Apidog introduction: https://docs.apidog.com/introduce-apidog-643492m0
 
 No pricing amounts or performance/security benchmark conclusions are used here; verify current plan terms and test products hands-on before future packaging decisions.
+
+
+## 2026-12-02 implementation translation: inherited authentication
+
+The most useful Postman v12 workflow pattern for this product is not a larger authentication catalogue; it is a predictable inheritance chain. API Studio's candidate implements Collection → nearest Folder → Request override, makes the current source visible, allows editing the parent, and lets each request explicitly override or choose No Auth.
+
+Bruno's collection-auth capability is adapted as a local-first reusable parent profile. OpenAPI sync remains separate and must preserve user-authored values. JetBrains' distinction between scratch and persistent requests reinforces a strict rule: the effective auth profile is transient execution context, not data to write into a child request when it inherits. Hoppscotch's reliability/recovery direction reinforces import/export portability and explicit blocked states for unsupported authentication.
+
+Product boundary: No Auth, Bearer, Basic and API Key (header/query) are supported in this slice. Unsupported declared Postman types block the node and cannot fall through to a parent credential. No hosted vault, team sync or protocol parity is implied. Browser localStorage is not encrypted at rest.
+
+
+## Current official competitor check — 2026-12-02
+
+### Postman v12
+Postman's latest v12 authorization guide documents inheritance from a parent Collection or Folder, an **Inherited** section at the top of the auth selector, and **Edit in Parent**. It also explains that generated authorization headers and query parameters are not saved as ordinary request values, and that the editor shows where auth data will be applied. This is a close interaction reference for the API Studio candidate, not a reason to replicate Postman's Vault or hosted workspace.
+Source: https://learning.postman.com/latest-v-12/docs/use/send-requests/authorization/specifying-authorization-details
+
+### Bruno v4.4.0 — released 2026-11-24
+The current changelog explicitly lists improved authentication inheritance across nested folders and corrected No Auth behavior. It also adds Collection auth during OpenAPI import/sync, preserves existing values during OpenAPI sync, and broadens sensitive-field warnings. The first two are direct acceptance criteria for our current PR; OpenAPI value preservation and richer sensitive-field guidance remain follow-on quality work, not shipped claims in #409.
+Source: https://www.usebruno.com/changelog
+
+### Hoppscotch v2026.11.1 — released 2026-11-30
+The latest patch is a reliability release for the self-hosted SPA and Desktop connection/recovery paths, not a new auth feature. The relevant lesson is to treat recoverability and stable local workflows as product quality, not chase protocol count.
+Source: https://github.com/hoppscotch/hoppscotch/releases
+
+### Translation to API Studio
+- Display the effective auth source and let users navigate to its parent; never hide whether a profile is inherited or overridden.
+- Resolve nested folder precedence consistently and treat No Auth as an explicit break.
+- Do not persist generated Authorization headers or API-key query parameters as ordinary request fields.
+- Preserve literal credentials only in auth-profile storage; keep safe export/backup redaction explicit and warn that browser localStorage is not encrypted at rest.
+- Keep OpenAPI sync's value-preserving behavior as a separate acceptance slice.

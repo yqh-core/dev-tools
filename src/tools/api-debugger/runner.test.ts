@@ -1,7 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 import { type Assertion, makeAssertion } from './assertions';
-import { type RunnerPayload, type RunnerResponse, type SendFn, formatCollectionReportText, runCollection } from './runner';
+import { type RunnerPayload, type RunnerResponse, type SendFn, formatCollectionReportText, runCollection, runCollectionTree } from './runner';
 import type { SavedRequest } from './store';
+import { addFolder, addRequest, findRequestNode, updateFolderAuth } from './collection-tree';
+import type { CollectionNode } from './collection-tree';
 
 function resp(patch: Partial<RunnerResponse> = {}): RunnerResponse {
   return { url: 'https://x.test/', status: 200, statusText: 'OK', headers: { 'content-type': 'application/json' }, body: '{"ok":true,"id":42}', elapsedMs: 100, ...patch };
@@ -19,8 +21,20 @@ function saved(name: string, patch: Partial<SavedRequest['request']> = {}, asser
     ...(assertions === undefined ? {} : { assertions }),
   };
 }
+function req() {
+  return { method: 'GET', url: 'https://x.test/', headers: [], body: '' };
+}
+
 function statusAssertion(expected: string): Assertion {
   return { ...makeAssertion(`a-${seq}-${expected}`, 'status'), operator: 'eq', expected };
+}
+
+type RelayFailureMeta = { kind: 'network' } | { kind: 'http'; status: number } | { kind: 'unreadable' };
+function relayError(message: string, failure: RelayFailureMeta, retryable: boolean): Error {
+  const error = new Error(message) as Error & { retryable?: boolean; relayFailure?: RelayFailureMeta };
+  error.retryable = retryable;
+  error.relayFailure = failure;
+  return error;
 }
 
 function tick() {
@@ -62,6 +76,8 @@ describe('runCollection core', () => {
     const send: SendFn = async () => resp({ status: 200 });
     const sum = await runCollection([saved('bad', {}, [statusAssertion('500')])], {}, send, { now: tick() });
     expect(sum.results[0].passed).toBe(false);
+    expect(sum.results[0].errorOrigin).toBe('assertion');
+    expect(sum.results[0].retryable).toBe(false);
     expect(sum.failed).toBe(1);
     expect(sum.assertionsPassed).toBe(0);
     expect(sum.allPassed).toBe(false);
@@ -77,6 +93,8 @@ describe('runCollection core', () => {
     expect(send).not.toHaveBeenCalled();
     expect(summary.results[0].sent).toBe(false);
     expect(summary.results[0].error).toContain('conflicts with a manually configured field');
+    expect(summary.results[0].errorOrigin).toBe('local-preflight');
+    expect(summary.results[0].retryable).toBe(false);
   });
 
   it('missing variables → not sent, failed, readable error (negative control)', async () => {
@@ -86,6 +104,8 @@ describe('runCollection core', () => {
     expect(sum.results[0].sent).toBe(false);
     expect(sum.results[0].passed).toBe(false);
     expect(sum.results[0].error).toContain('Missing variables: nope');
+    expect(sum.results[0].errorOrigin).toBe('local-preflight');
+    expect(sum.results[0].retryable).toBe(false);
   });
 
   it('masks generated API-key query values in progress callbacks but sends the real payload', async () => {
@@ -133,6 +153,8 @@ describe('runCollection core', () => {
       throw new Error(`Upstream rejected Bearer ${secret}`);
     }, { now: tick(), stopOnError: false });
     expect(summary.results[0].error).toBe('Upstream rejected Bearer [REDACTED]');
+    expect(summary.results[0].errorOrigin).toBe('execution');
+    expect(summary.results[0].retryable).toBe(false);
   });
 
   it('send rejection is captured as error, not a crash (negative control)', async () => {
@@ -143,6 +165,28 @@ describe('runCollection core', () => {
     expect(sum.results[0].sent).toBe(false);
     expect(sum.results[0].error).toBe('network down');
     expect(sum.failed).toBe(1);
+  });
+
+  it('classifies API relay failures using safe metadata and never retries automatically', async () => {
+    const network = await runCollection([saved('network')], {}, async () => {
+      throw relayError('relay unavailable', { kind: 'network' }, true);
+    }, { now: tick(), stopOnError: false });
+    expect(network.results[0]).toMatchObject({ sent: false, errorOrigin: 'browser-network', retryable: true });
+
+    const rateLimited = await runCollection([saved('rate-limited')], {}, async () => {
+      throw relayError('relay returned 429', { kind: 'http', status: 429 }, true);
+    }, { now: tick(), stopOnError: false });
+    expect(rateLimited.results[0]).toMatchObject({ sent: false, errorOrigin: 'relay-http', errorStatus: 429, retryable: true });
+
+    const unreadable = await runCollection([saved('unreadable')], {}, async () => {
+      throw relayError('unreadable relay response', { kind: 'unreadable' }, false);
+    }, { now: tick(), stopOnError: false });
+    expect(unreadable.results[0]).toMatchObject({ sent: false, errorOrigin: 'relay-unreadable', retryable: false });
+
+    const upstream503 = await runCollection([saved('upstream-503')], {}, async () => resp({ status: 503, statusText: 'Service Unavailable' }), { now: tick() });
+    expect(upstream503.results[0]).toMatchObject({ sent: true, status: 503, passed: true });
+    expect(upstream503.results[0].errorOrigin).toBeUndefined();
+    expect(upstream503.results[0].retryable).toBeUndefined();
   });
 
   it('empty collection yields vacuous pass with zero stats', async () => {
@@ -188,6 +232,26 @@ describe('runCollection control flow', () => {
     const halt = await runCollection(list, {}, send, { now: tick(), stopOnFailure: true });
     expect(halt.results.length).toBe(1);
     expect(halt.stoppedEarly).toBe(true);
+  });
+
+  it('does not mark the run stopped early when the final planned request fails', async () => {
+    const send: SendFn = async () => resp({ status: 200 });
+    const missingLast = await runCollection([
+      saved('first'),
+      saved('last-missing', { url: 'https://{{missing}}/endpoint' }),
+    ], {}, send, { now: tick() });
+    expect(missingLast.results).toHaveLength(2);
+    expect(missingLast.results[1].sent).toBe(false);
+    expect(missingLast.stoppedEarly).toBe(false);
+
+    const assertionFailureLast = await runCollection([
+      saved('first'),
+      saved('last-assertion-failure', {}, [statusAssertion('500')]),
+    ], {}, send, { now: tick(), stopOnFailure: true });
+    expect(assertionFailureLast.results).toHaveLength(2);
+    expect(assertionFailureLast.results[1].sent).toBe(true);
+    expect(assertionFailureLast.results[1].passed).toBe(false);
+    expect(assertionFailureLast.stoppedEarly).toBe(false);
   });
 
   it('delay sleeps between requests but not after the last', async () => {
@@ -252,6 +316,42 @@ describe('runCollection control flow', () => {
     const sum = await runCollection([saved('a'), saved('b')], {}, send, { now });
     expect(sum.totalDurationMs).toBe(100);
     expect(sum.avgResponseMs).toBe(200);
+  });
+});
+
+describe('runCollectionTree authentication inheritance', () => {
+  it('sends the nearest parent profile without mutating the saved request', async () => {
+    let tree: CollectionNode = { id: 'root', name: 'API', auth: { type: 'bearer', token: 'root-token' }, items: [] };
+    tree = addFolder(tree, null, 'Admin', 'admin').tree!;
+    tree = updateFolderAuth(tree, 'admin', { type: 'basic', username: 'svc', password: 'folder-pass' }).tree;
+    tree = addRequest(tree, 'admin', { id: 'health', name: 'Health', request: { method: 'GET', url: 'https://api.example.test/health', headers: [], body: '' } }).tree!;
+    const sent: RunnerPayload[] = [];
+    const send: SendFn = async (payload) => {
+      sent.push(payload);
+      return resp();
+    };
+    const summary = await runCollectionTree(tree, {}, send);
+    expect(summary.sent).toBe(1);
+    expect(sent).toHaveLength(1);
+    expect(sent[0].headers).toContainEqual({ name: 'Authorization', value: 'Basic c3ZjOmZvbGRlci1wYXNz' });
+    expect(findRequestNode(tree, 'health')?.request.auth).toBeUndefined();
+  });
+
+  it('fails closed on an unsupported inherited auth profile without calling Relay', async () => {
+    let tree: CollectionNode = { id: 'root', name: 'API', auth: { type: 'bearer', token: 'root-token' }, items: [] };
+    tree = addFolder(tree, null, 'OAuth', 'oauth').tree!;
+    tree = updateFolderAuth(tree, 'oauth', undefined, 'Unsupported OAuth2 authentication.').tree;
+    tree = addRequest(tree, 'oauth', { id: 'protected', name: 'Protected', request: req() }).tree!;
+    const sent: RunnerPayload[] = [];
+    const send: SendFn = async (payload) => {
+      sent.push(payload);
+      return resp();
+    };
+    const summary = await runCollectionTree(tree, {}, send);
+    expect(summary.sent).toBe(0);
+    expect(summary.results[0].sent).toBe(false);
+    expect(summary.results[0].error).toContain('Unsupported OAuth2');
+    expect(sent).toHaveLength(0);
   });
 });
 

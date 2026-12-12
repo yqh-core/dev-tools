@@ -355,6 +355,22 @@ export function buildProxyPayload(
   return { payload: { url, method: req.method, headers, body: b.text }, missing };
 }
 
+/** Return only non-secret auth validation state; the transient built payload is discarded here. */
+export function inspectAuthConfig(
+  auth: RequestAuthConfig | undefined,
+  headers: KV[],
+  url: string,
+  env: Record<string, string>,
+): { missing: string[]; collision?: AuthCollision; error?: string; errorCode?: AuthValidationErrorCode } {
+  const validation = buildProxyPayload({ method: 'GET', url, headers, body: '', ...(auth ? { auth } : {}) }, env);
+  return {
+    missing: validation.missing,
+    ...(validation.collision ? { collision: validation.collision } : {}),
+    ...(validation.error ? { error: validation.error } : {}),
+    ...(validation.errorCode ? { errorCode: validation.errorCode } : {}),
+  };
+}
+
 /**
  * Inspect local request setup without performing transport or retaining the
  * resolved proxy payload. Only non-secret reason codes and missing variable

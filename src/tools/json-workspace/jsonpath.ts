@@ -48,17 +48,14 @@ export function parsePath(path: string): Step[] {
     if (p[i] === '\'' || p[i] === '"') {
       const q = p[i];
       i++;
-      let key = '';
+      let raw = '';
       while (i < n && p[i] !== q) {
-        if (p[i] === '\\') {
-          i++;
-          if (i < n) {
-            key += p[i];
-            i++;
-          }
+        if (p[i] === '\\' && i + 1 < n) {
+          raw += p[i] + p[i + 1];
+          i += 2;
           continue;
         }
-        key += p[i];
+        raw += p[i];
         i++;
       }
       if (p[i] !== q) {
@@ -66,6 +63,27 @@ export function parsePath(path: string): Step[] {
       }
       i++;
       expect(']');
+
+      let key = '';
+      if (q === '"') {
+        try {
+          key = JSON.parse(`"${raw}"`) as string;
+        }
+        catch {
+          throw new JsonPathError('Invalid JSON string in property selector');
+        }
+      }
+      else {
+        for (let j = 0; j < raw.length; j++) {
+          if (raw[j] === '\\' && j + 1 < raw.length) {
+            key += raw[j + 1];
+            j++;
+          }
+          else {
+            key += raw[j];
+          }
+        }
+      }
       return { kind: 'child', key };
     }
     let inner = '';

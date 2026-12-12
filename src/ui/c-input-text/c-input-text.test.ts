@@ -40,6 +40,33 @@ describe('CInputText', () => {
     expect(wrapper.vm.value).to.equal('Value');
   });
 
+  it('applies the compact font size override to a readonly native input', () => {
+    const wrapper = mount(CInputText, {
+      props: {
+        inputFontSize: '12px',
+        readonly: true,
+      },
+    });
+
+    const input = wrapper.get('input');
+    expect(input.classes()).toContain('compact-font-size');
+    expect((input.element as HTMLInputElement).style.getPropertyValue('--c-input-font-size')).toBe('12px');
+  });
+
+  it('applies the compact font size override to a readonly native textarea', () => {
+    const wrapper = mount(CInputText, {
+      props: {
+        multiline: true,
+        inputFontSize: '12px',
+        readonly: true,
+      },
+    });
+
+    const textarea = wrapper.get('textarea');
+    expect(textarea.classes()).toContain('compact-font-size');
+    expect((textarea.element as HTMLTextAreaElement).style.getPropertyValue('--c-input-font-size')).toBe('12px');
+  });
+
   it('Renders a provided id', () => {
     const wrapper = shallowMount(CInputText, {
       props: {

@@ -1,5 +1,5 @@
 /**
- * 工具页 SEO 数据层 —— 101 个工具页的**唯一来源**。
+ * 工具页 SEO 数据层 —— 所有可索引工具页的**唯一来源**。
  *
  * 被两处消费，因此必须集中定义（同 `src/seo/routes.ts` 的理由）：
  *   1. `scripts/build-seo.mjs` —— 逐工具页渲染骨架 + 生成 sitemap 的工具部分
@@ -9,8 +9,8 @@
  *
  * 本模块**不生产任何新文案**，只把既有真实数据组装起来：
  *   - 工具名 / 一句话描述 ← `defineTool()` 里的 `tools.<key>.title` / `description`
- *     （101/101 均为真实差异化文案，非模板拼接；按 i18n 默认语言 en 取值）
- *   - 使用说明 ← `src/tools/guides.en.ts` 的 `GUIDES[path]`（101/101 条人工编写，
+ *     （取自每个工具的真实定义，非模板拼接；按 i18n 默认语言 en 取值）
+ *   - 使用说明 ← `src/tools/guides.en.ts` 的 `GUIDES[path]`（人工编写，
  *     与 `guides.zh.ts` 的 key 一一对应，由 `auditToolSeoData` 强制校验）
  *   - 分类 ← `toolsByCategory` 的聚合结果
  *
@@ -45,7 +45,8 @@ export interface ToolSeoEntry {
   /** 人工编写的使用说明；无则为 null，此时骨架不输出使用说明段落。 */
   guide: ToolGuide | null
   /**
-   * 同任务（簇）优先的相关工具，簇内不足时由同分类补齐。
+   * 同任务簇优先；仅非独立白名单的无簇工具才使用受控同分类兜底。
+   * 显式独立工具没有真实相关近邻，related 保持空数组，UI 不渲染误导性区块。
    *
    * 旧的「同分类前 8」会把 `/json-prettify` 链向 `/git-memo`（同属 Development），
    * 对用户毫无意义，也把内链权重散给不相干页面。详见 `src/seo/clusters.ts`。
@@ -80,7 +81,7 @@ function buildEntries(): ToolSeoEntry[] {
   for (const tool of toolsWithCategory) {
     const path = tool.path;
 
-    // —— 数据完整性：这里抛错比构建出 101 个错误页面便宜得多 ——
+    // —— 数据完整性：这里抛错比构建出错误页面后再排查便宜得多 ——
     if (!path || !path.startsWith('/') || path === '/') {
       throw new Error(`[seo/tool-page] 工具路径非法: ${JSON.stringify(path)}（必须是以 / 开头且非根路径）`);
     }
@@ -292,12 +293,15 @@ export function auditToolSeoData() {
     throw new Error(`[seo/tool-page] 簇数据有问题: ${clusterProblems.join('; ')}`);
   }
 
-  // 内链自检：related 不能为空、不能自指 —— 这正是「簇写错 / 分类为空」时
-  // 最容易静默退化成空区块的地方，而空区块在界面上看不出任何异常。
+  // 内链自检：普通工具必须有真实语境入口；显式独立工具不得被宽泛分类兜底污染。
+  // 独立工具 related 为空时，界面会隐藏相关工具区块；其发现入口仍来自工具目录与 Sitemap。
   const linkProblems: string[] = [];
   for (const entry of TOOL_SEO_PAGES) {
-    if (entry.related.length === 0) {
-      linkProblems.push(`${entry.path}: related 为空`);
+    if (entry.related.length === 0 && !STANDALONE_ALLOWLIST.has(entry.path)) {
+      linkProblems.push(`${entry.path}: related 为空（非独立白名单页必须有真实语境入口）`);
+    }
+    if (entry.related.length > 0 && STANDALONE_ALLOWLIST.has(entry.path)) {
+      linkProblems.push(`${entry.path}: 独立白名单页不得填充同分类相关工具`);
     }
     if (entry.related.some(item => item.path === entry.path)) {
       linkProblems.push(`${entry.path}: related 含自身`);
@@ -331,10 +335,9 @@ export function auditToolSeoData() {
     guideLocales: ['en', 'zh'] as const,
     withAbout: TOOL_SEO_PAGES.filter(entry => entry.guide?.about).length,
     withFaqs: TOOL_SEO_PAGES.filter(entry => entry.guide?.faqs?.length).length,
-    // relatedNotes 覆盖：x/101。首页 Blog 区块从这份数据反向聚合，所以这个数字
-    // 同时是「首页会有几篇文章」的上游来源 —— 掉下来肉眼立刻能看出首页少了几张卡。
+    // relatedNotes 覆盖：当前工具路由中的配套文章数量。首页 Blog 区块从这份数据反向聚合。
     withRelatedNotes: TOOL_SEO_PAGES.filter(entry => entry.guide?.relatedNotes?.length).length,
-    // 簇覆盖：x/101。数字掉下来 = 有工具被移出簇或簇数据丢了，肉眼可见。
+    // 簇覆盖：当前工具路由中具有任务工作流关系的数量。
     withCluster: TOOL_SEO_PAGES.filter(entry => entry.cluster).length,
     clusterIds: CLUSTER_IDS,
   };

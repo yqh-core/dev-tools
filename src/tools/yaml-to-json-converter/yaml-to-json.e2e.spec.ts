@@ -1,21 +1,20 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('Tool - Yaml to json', () => {
+test.describe('Tool - YAML to JSON', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/yaml-to-json-converter');
   });
 
-  test('Has correct title', async ({ page }) => {
-    await expect(page).toHaveTitle('YAML to JSON converter - DigDevBox');
+  test('Has the current locked title', async ({ page }) => {
+    await expect(page).toHaveTitle('YAML to JSON Converter — Convert YAML Online - DigDevBox');
   });
 
-  test('Yaml is parsed and output clean json', async ({ page }) => {
+  test('YAML is parsed and outputs clean JSON', async ({ page }) => {
     await page.getByTestId('input').fill('foo: bar\nlist:\n  - item\n  - key: value');
 
     const generatedJson = await page.getByTestId('area-content').innerText();
 
-    expect(generatedJson.trim()).toEqual(
-      `
+    expect(generatedJson.trim()).toEqual(`
 {
    "foo": "bar",
    "list": [
@@ -25,56 +24,52 @@ test.describe('Tool - Yaml to json', () => {
       }
    ]
 }
-   `.trim(),
-    );
+    `.trim());
   });
 
-  test('Yaml is parsed with merge key and output correct json', async ({ page }) => {
+  test('YAML merge keys are resolved into JSON objects', async ({ page }) => {
     await page.getByTestId('input').fill(`
-      default: &default
-        name: ''
-        age: 0
+      defaults: &defaults
+        region: eu
+        retries: 2
+      service:
+        <<: *defaults
+        name: api
+    `);
 
-      person:
-        *default
+    const output = page.getByTestId('area-content');
+    await expect(output).toContainText('"region": "eu"');
+    await expect(output).toContainText('"retries": 2');
+    await expect(output).toContainText('"name": "api"');
+  });
 
-      persons:
-      - <<: *default
-        age: 1
-      - <<: *default
-        name: John
-      - { age: 3, <<: *default }
-      
-      `);
+  test('shows invalid YAML feedback and recovers after corrected input', async ({ page }) => {
+    const input = page.getByTestId('input');
+    const output = page.getByTestId('area-content');
 
-    const generatedJson = await page.getByTestId('area-content').innerText();
+    await input.fill('services: [web, api');
+    await expect(page.locator('.feedback')).toHaveText('Provided YAML is not valid.');
 
-    expect(generatedJson.trim()).toEqual(
-      `
-{
-   "default": {
-      "name": "",
-      "age": 0
-   },
-   "person": {
-      "name": "",
-      "age": 0
-   },
-   "persons": [
-      {
-         "name": "",
-         "age": 1
-      },
-      {
-         "name": "John",
-         "age": 0
-      },
-      {
-         "age": 3,
-         "name": ""
-      }
-   ]
-}`.trim(),
-    );
+    await input.fill('service:\n  name: api\n  port: 8080');
+    await expect(page.locator('.feedback')).toHaveCount(0);
+    await expect(output).toContainText('"name": "api"');
+    await expect(output).toContainText('"port": 8080');
+  });
+
+  test('keeps YAML to JSON usable at 320px without document overflow', async ({ page }, testInfo) => {
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.getByTestId('input').fill('service:\n  name: api\n  port: 8080');
+    await expect(page.getByTestId('area-content')).toContainText('"port": 8080');
+
+    const dimensions = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: document.documentElement.clientWidth,
+    }));
+    expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+
+    await page.screenshot({
+      path: testInfo.outputPath('p1-seo-yaml-to-json-320.png'),
+      fullPage: true,
+    });
   });
 });

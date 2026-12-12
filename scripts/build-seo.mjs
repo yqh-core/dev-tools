@@ -10,11 +10,12 @@
  * 输出 dist/<route>/index.html。复用同一份 vite.config.ts，因此 ?raw / ?component
  * / unplugin 等全部生效，且不需要额外产出 SSR bundle。
  *
- * 预渲染范围（106 个页面）：
- *   - 静态页 5 个  ← src/seo/routes.ts   的 STATIC_ROUTES
- *   - 工具页 101 个 ← src/seo/tool-page.ts 的 TOOL_SEO_PAGES
- * 两处都是**单一事实来源**，本脚本不自己推导清单 —— 页面与 sitemap 用同一个数组，
- * 从根上避免「页面生成了但 sitemap 没有」或反之。
+ * 预渲染路由范围由三个单一事实来源动态决定：
+ *   - 静态页：src/seo/routes.ts 的 STATIC_ROUTES
+ *   - 工具页：src/seo/tool-page.ts 的 TOOL_SEO_PAGES
+ *   - 指南页：src/seo/guide-articles.ts 的 GUIDE_ARTICLE_PAGES
+ * APP_ROUTES 另行生成 noindex 应用空壳，不进入 sitemap。
+ * 页面渲染清单与 sitemap 条目都从以上注册表派生，不在本脚本维护第二份路径清单。
  *
  * 为什么同时生成 sitemap：sitemap 此前是手写的 public/sitemap.xml，与真实路由
  * 各存一份，已经悄悄漏掉了 3 个新建的法务页。改为构建期从同一份路由数据生成，
@@ -28,6 +29,9 @@ import { createServer } from 'vite';
 import { parse } from 'yaml';
 import { parseRegistry } from './lib/locale-registry.mjs';
 import { createSocialCardPng } from './social-cards.mjs';
+import { createSeoBuildInventory } from './seo-build-inventory.mjs';
+import { createGuideSitemapPolicy } from './guide-sitemap-policy.mjs';
+import { assertHomepageDiscovery } from './homepage-discovery.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DRY_RUN = process.argv.includes('--dry-run');
@@ -435,6 +439,7 @@ try {
   }
   const { STATIC_ROUTES, APP_ROUTES } = await vite.ssrLoadModule('/src/seo/routes.ts');
   const { TOOL_SEO_PAGES, auditToolSeoData } = await vite.ssrLoadModule('/src/seo/tool-page.ts');
+  const { inspectSeoRouteInventory } = await vite.ssrLoadModule('/src/seo/route-inventory.ts');
   // Keyword Map 的已落地 title 与 locales/en.yml 逐字比对：drift 即构建失败。
   // 判据全部在 src/seo/keyword-map.ts（不在本脚本里），⛔ 本脚本不改任何现有判据。
   const { auditKeywordMap } = await vite.ssrLoadModule('/src/seo/keyword-map.ts');
@@ -506,11 +511,25 @@ try {
     }];
   }));
 
-  const staticPaths = new Set(STATIC_ROUTES.map(({ path }) => path));
-  const collide = TOOL_SEO_PAGES.filter(({ path }) => staticPaths.has(path));
-  if (collide.length > 0) {
-    throw new Error(`[build-seo] 工具路径与静态路由冲突: ${collide.map(e => e.path).join(', ')}`);
+  // Every generated path must have one owner across static, tool, guide and app-shell
+  // registries. A collision could silently overwrite dist/<route>/index.html even when
+  // sitemap uniqueness still passes (for example, a noindex app shell sharing a tool path).
+  const routeInventory = inspectSeoRouteInventory([
+    { kind: 'static', routes: STATIC_ROUTES },
+    { kind: 'tool', routes: TOOL_SEO_PAGES },
+    { kind: 'guide', routes: GUIDE_ARTICLE_PAGES },
+    { kind: 'app', routes: APP_ROUTES },
+  ]);
+  if (routeInventory.invalid.length > 0) {
+    throw new Error(`[build-seo] 路由注册表存在路径或索引策略错误: ${routeInventory.invalid
+      .map(item => `${item.kind}:${JSON.stringify(item.path)} (${item.reason})`).join(', ')}`);
   }
+  if (routeInventory.collisions.length > 0) {
+    throw new Error(`[build-seo] 不同注册表存在规范 URL 冲突: ${routeInventory.collisions
+      .map(item => `${item.path} <= ${item.owners.map(owner => `${owner.kind}:${owner.path}`).join(' | ')}`)
+      .join('; ')}`);
+  }
+  console.log(`[route-inventory] ${routeInventory.total} 个生成路由（静态 / 工具 / 指南 / 应用空壳）规范路径唯一`);
 
   const template = await readFile(join(root, 'dist/index.html'), 'utf8');
 
@@ -564,6 +583,14 @@ try {
     throw new Error(`[build-seo] 指南页仍缺少独立摘要或复用工具页 meta description: ${repeatedGuideDescriptions.join(', ')}`);
   }
   console.log(`[guides] 指南页 meta description 与对应工具页区分：${GUIDE_ARTICLE_PAGES.length}/${GUIDE_ARTICLE_PAGES.length} PASS`);
+
+  // The first HTML response must expose task-oriented tool discovery before hydration.
+  const homepage = results.find(page => page.kind === 'static' && page.path === '/');
+  if (!homepage) throw new Error('[build-seo] missing the prerendered homepage result');
+  const homepageDiscovery = assertHomepageDiscovery(homepage.html);
+  console.log('[home-discovery] task cards ' + homepageDiscovery.featuredTaskCards
+    + '; category links ' + homepageDiscovery.categoryToolLinks
+    + '; required entry links ' + homepageDiscovery.requiredLinks.join(', '));
 
   const rendered = new Map(results.map(item => [item.path, item.html]));
   const guideNovel = {};
@@ -715,7 +742,7 @@ try {
   }
   console.log(`[guides] 骨架与面板同源：两侧都引用 seo.guideArticleLink + guideArticleHref，${entryScan.expected} 页文案逐字一致`);
   // 中文侧也必须有这条词条：骨架恒按 en 预渲染，zh 缺键时英文页一切正常、
-  // 中文页把键名 `seo.guideArticleLink` 直接渲染到 116 个工具页上。
+  // 中文页把键名 `seo.guideArticleLink` 直接渲染到工具页上。
   const localeGaps = missingLocaleKeys(['seo.guideArticleLink', 'seo.guideSummary', 'seo.faqTitle'], MESSAGES_BY_LOCALE);
   if (localeGaps.length > 0) {
     throw new Error(`[build-seo] 指南入口相关词条两种语言不齐全：${localeGaps.map(g => `${g.key} 缺 ${g.missingIn}`).join(', ')}`);
@@ -764,7 +791,7 @@ try {
     + '且应用与冒烟对「主输入控件」的取法一致',
   );
 
-  // —— F2：可达性按**全部 116 篇**算，不是只算进了 sitemap 的那 81 篇 ——
+  // —— F2：可达性按**全部生成的指南页**算，不是只算进 sitemap 的一部分 ——
   // 只喂收录清单会让「未收录 = 不存在」被静默写进结论，孤岛数量永远比真实情况好看。
   // 种子 = 爬虫真正能拿到的起点（sitemap 全部条目）；节点 = 全部文章页。
   const allPages = results.map(item => ({ path: item.path }));
@@ -798,6 +825,25 @@ try {
     }
     seen.add(loc);
   }
+  const seoBuildInventory = createSeoBuildInventory({
+    generatedAt: new Date().toISOString(),
+    siteOrigin: SITE_ORIGIN,
+    staticRoutes: STATIC_ROUTES.map(({ path }) => path),
+    toolRoutes: TOOL_SEO_PAGES.map(({ path }) => path),
+    guideRoutes: GUIDE_ARTICLE_PAGES.map(({ path }) => path),
+    sitemapGuideRoutes: novelPass.map(({ path }) => path),
+    appRoutes: APP_ROUTES.map(({ path }) => path),
+    sitemapUrls: sitemapEntries.map(({ loc }) => loc),
+  });
+  const { routeHtml, guides, sitemap } = seoBuildInventory;
+  console.log(
+    '[seo-build-inventory] HTML routes: '
+    + routeHtml.prerendered.totalPages + ' prerendered + ' + routeHtml.appShell.pages
+    + ' noindex app shells = ' + routeHtml.totalRegisteredRouteHtml
+    + '; sitemap: ' + sitemap.totalUrls
+    + ' URLs (' + sitemap.staticPages + ' static + ' + sitemap.toolPages + ' tools + '
+    + sitemap.guidePages + ' guides); guide sitemap exclusions: ' + guides.excludedFromSitemap,
+  );
   if (TOOL_SEO_PAGES.length === 0) {
     throw new Error('[build-seo] 未取到任何工具页，src/seo/tool-page.ts 的解析可能已失效');
   }
@@ -836,22 +882,14 @@ try {
   // 刻意写在 dist **外面**：dist 整个会被部署，`/guides/_index-policy.json` 会变成
   // 任何人都能取到的公开文件（把我们自己的重复度实测值发给竞争对手和爬虫）。
   if (!DRY_RUN) {
-    const policy = {
+    const policy = createGuideSitemapPolicy({
       generatedAt: new Date().toISOString(),
       rule: guideAudit.rule,
       minNovelRatio: GUIDE_MIN_NOVEL_RATIO,
-      measured: {
-        min: Math.min(...ratios),
-        median: ratios.slice().sort((a, b) => a - b)[ratios.length >> 1],
-        max: Math.max(...ratios),
-      },
-      generated: GUIDE_ARTICLE_PAGES.length,
-      indexed: novelPass.map(p => canonicalUrl(p.path)),
-      excluded: excludedDetail,
-      excludedTally: excludedDetail.reduce((acc, e) => {
-        acc[e.reason] = (acc[e.reason] || 0) + 1;
-        return acc;
-      }, {}),
+      ratios,
+      generatedGuideUrls: GUIDE_ARTICLE_PAGES.map(page => canonicalUrl(page.path)),
+      includedInSitemapUrls: novelPass.map(page => canonicalUrl(page.path)),
+      excludedFromSitemap: excludedDetail,
       crossLinkScan: { checked: linkScan.checked, dangling: linkScan.dangling },
       entryLinks: {
         expected: entryScan.expected,
@@ -866,8 +904,8 @@ try {
         orphans,
         orphansWithoutToolEdges: orphansNoToolEdge.length,
       },
-    };
-    const policyFile = join(root, '.build/guides-index-policy.json');
+    });
+    const policyFile = join(root, '.build/guides-sitemap-policy.json');
     await mkdir(dirname(policyFile), { recursive: true });
     await writeFile(policyFile, `${JSON.stringify(policy, null, 2)}\n`, 'utf8');
   }
@@ -1148,6 +1186,12 @@ try {
       await writeFile(file, out, 'utf8');
     }
     console.log(`[app-shell] ${route.path.padEnd(42)} 空壳已产出（正文由客户端渲染）robots=${route.robots}; sitemap=excluded`);
+  }
+
+  if (!DRY_RUN) {
+    const inventoryFile = join(root, '.build/seo-build-inventory.json');
+    await mkdir(dirname(inventoryFile), { recursive: true });
+    await writeFile(inventoryFile, JSON.stringify(seoBuildInventory, null, 2) + '\n', 'utf8');
   }
 
   console.log(

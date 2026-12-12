@@ -51,3 +51,49 @@ export function searchBody(body: string, query: string): BodySearchResult {
   }
   return { lines, totalLines: all.length, matchedLines: lines.length, occurrences };
 }
+
+/** Normalize the upstream Content-Type value without parameters for safe display decisions. */
+export function normalizeResponseMediaType(contentType?: string | null): string {
+  return (contentType ?? '').split(';', 1)[0].trim().toLowerCase();
+}
+
+/** Only application JSON media types are pretty-printed; every other or malformed body stays plain text. */
+export function formatResponseBody(body: string, contentType?: string | null): string {
+  const mediaType = normalizeResponseMediaType(contentType);
+  const isApplicationJson = mediaType === 'application/json'
+    || /^application\/[a-z0-9][a-z0-9.+-]*\+json$/.test(mediaType);
+  if (!isApplicationJson) {
+    return body;
+  }
+  try {
+    return JSON.stringify(JSON.parse(body), null, 2);
+  }
+  catch {
+    return body;
+  }
+}
+
+export interface ResponseHeaderEntry {
+  name: string
+  value: string
+}
+
+export interface ResponseHeaderSearchResult {
+  items: ResponseHeaderEntry[]
+  total: number
+}
+
+/** Case-insensitive search across original header names and values; preserves source order and spelling. */
+export function searchResponseHeaders(
+  headers: Record<string, string>,
+  query: string,
+): ResponseHeaderSearchResult {
+  const entries = Object.entries(headers).map(([name, value]) => ({ name, value }));
+  const needle = query.trim().toLowerCase();
+  return {
+    items: needle
+      ? entries.filter(({ name, value }) => `${name}: ${value}`.toLowerCase().includes(needle))
+      : entries,
+    total: entries.length,
+  };
+}

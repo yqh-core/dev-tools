@@ -9,12 +9,13 @@
 //    传输走同源 /api/apiproxy，pm.* 脚本走隔离 Worker（与工具页同一套沙箱，不重复造轮子）。
 //
 // 渲染用「扁平缩进列表」而非递归组件：可控、可键盘访问、缩进即层级，拖拽/脚本面板在后续步骤接入。
-import { nextTick } from 'vue';
+import { nextTick, onBeforeUnmount } from 'vue';
 import type { DropdownOption } from 'naive-ui';
 import type { ChainSource, CollectionNode, RequestNode, TreeNode } from '@/tools/api-debugger/collection-tree';
 import {
   addFolder,
   addRequest,
+  ancestorFolders,
   chainSources,
   countRequests,
   countRequestsNeedingAttention,
@@ -29,7 +30,9 @@ import {
   reorderNode,
   reparentNode,
   requestNodeFromImported,
+  resolveEffectiveAuth,
   serializeCollectionTree,
+  updateFolderAuth,
   updateFolderScripts,
   updateRequestNode,
 } from '@/tools/api-debugger/collection-tree';
@@ -39,28 +42,57 @@ import {
   type RequestAuthConfig,
   type RequestReadiness,
   buildProxyPayload,
+  inspectAuthConfig,
   inspectRequestReadiness,
   redactAuthQueryUrl,
   redactAuthSensitiveText,
+  substituteVars,
 } from '@/tools/api-debugger/engine';
 import {
   API_STUDIO_HISTORY_CAP,
   API_STUDIO_HISTORY_KEY,
+  type ApiStudioHistoryEntry,
   createApiStudioHistoryEntry,
   parseApiStudioHistory,
   pushApiStudioHistory,
   removeApiStudioHistory,
   serializeApiStudioHistory,
 } from '@/tools/api-debugger/request-history';
-import type { ApiStudioHistoryEntry } from '@/tools/api-debugger/request-history';
+import {
+  COLLECTION_RUN_HISTORY_KEY,
+  type CollectionRunHistoryEntry,
+  type CollectionRunHistoryResult,
+  clearCollectionRunHistory,
+  createCollectionRunHistoryEntry,
+  formatCollectionRunHistoryReportText,
+  parseCollectionRunHistory,
+  pushCollectionRunHistory,
+  removeCollectionRunHistoryEntry,
+  serializeCollectionRunHistory,
+} from '@/tools/api-debugger/collection-run-history';
+
 import * as assertionEngine from '@/tools/api-debugger/assertions';
 import { buildUrlWithQuery, parseQueryParams } from '@/tools/api-debugger/query';
 import type { CollectionRunSummary, RunnerResponse, SendFn } from '@/tools/api-debugger/runner';
 import { formatCollectionReportText, runCollectionTree } from '@/tools/api-debugger/runner';
 import { redactText } from '@/tools/api-debugger/report';
-import { formatBytes, searchBody, utf8Bytes } from '@/tools/api-debugger/response';
+import {
+  formatBytes,
+  formatResponseBody,
+  normalizeResponseMediaType,
+  searchBody,
+  searchResponseHeaders,
+  utf8Bytes,
+} from '@/tools/api-debugger/response';
 import { runScriptIsolated } from '@/tools/api-debugger/script-sandbox';
 import * as environmentEngine from '@/tools/api-debugger/environments';
+import {
+  exportPostmanEnvironment,
+  postmanEnvironmentConflicts as getPostmanEnvironmentConflicts,
+  importPostmanEnvironment,
+  parsePostmanEnvironment,
+} from '@/tools/api-debugger/postman-environment';
+import type { PostmanEnvironmentDocument, PostmanEnvironmentImportMode } from '@/tools/api-debugger/postman-environment';
 import { exportCollectionTree, importCollectionTree } from '@/tools/api-debugger/collection';
 import { importOpenApi } from '@/tools/api-debugger/openapi';
 import type { ImportedRequest } from '@/tools/api-debugger/openapi';
@@ -88,6 +120,7 @@ import type {
 type Assertion = assertionEngine.Assertion;
 type AssertionReport = assertionEngine.AssertionReport;
 type AssertionType = assertionEngine.AssertionType;
+type SingleAssertionSnapshot = assertionEngine.AssertableResponse & { requestId: string };
 type EnvStore = environmentEngine.EnvStore;
 type VarScope = environmentEngine.VarScope;
 
@@ -98,6 +131,29 @@ const LEGACY_SAVED_KEY = ['api-debugger', 'saved'].join(':');
 const LEGACY_SCRIPTS_KEY = ['api-debugger', 'collection-scripts'].join(':');
 const requestHistory = ref<ApiStudioHistoryEntry[]>([]);
 const historyNotice = ref('');
+const collectionRunHistory = ref<CollectionRunHistoryEntry[]>([]);
+const selectedCollectionRunId = ref<string | null>(null);
+const collectionRunHistoryNotice = ref('');
+const collectionRunHistoryFilter = ref<'all' | 'failed' | 'not-sent'>('all');
+const selectedCollectionRun = computed(() => collectionRunHistory.value.find(entry => entry.id === selectedCollectionRunId.value) ?? null);
+const collectionRunHistoryResultCounts = computed(() => {
+  const results = selectedCollectionRun.value?.results ?? [];
+  return {
+    all: results.length,
+    failed: results.filter(result => result.sent && !result.passed).length,
+    notSent: results.filter(result => !result.sent).length,
+  };
+});
+const filteredCollectionRunHistoryResults = computed(() => {
+  const results = selectedCollectionRun.value?.results ?? [];
+  if (collectionRunHistoryFilter.value === 'failed') {
+    return results.filter(result => result.sent && !result.passed);
+  }
+  if (collectionRunHistoryFilter.value === 'not-sent') {
+    return results.filter(result => !result.sent);
+  }
+  return results;
+});
 
 const tree = ref<CollectionNode>(emptyRoot());
 const selectedId = ref<string | null>(null);
@@ -117,17 +173,54 @@ const runProgress = ref<{
   total: number
   current: { id: string; name: string; method: string; url: string } | null
 }>({ completed: 0, total: 0, current: null });
+const runResultFilter = ref<'all' | 'failed' | 'not-sent'>('all');
+const runResultCounts = computed(() => {
+  const results = runSummary.value?.results ?? [];
+  return {
+    all: results.length,
+    failed: results.filter(result => result.sent && !result.passed).length,
+    notSent: results.filter(result => !result.sent).length,
+  };
+});
+const filteredRunResults = computed(() => {
+  const results = runSummary.value?.results ?? [];
+  if (runResultFilter.value === 'failed') {
+    return results.filter(result => result.sent && !result.passed);
+  }
+  if (runResultFilter.value === 'not-sent') {
+    return results.filter(result => !result.sent);
+  }
+  return results;
+});
+function runErrorOriginLabel(result: CollectionRunSummary['results'][number]): string {
+  switch (result.errorOrigin) {
+    case 'local-preflight': return 'Local validation';
+    case 'browser-network': return 'Browser → API relay · no HTTP response';
+    case 'relay-http': return `API relay · HTTP ${result.errorStatus ?? 'error'}`;
+    case 'relay-unreadable': return 'API relay · unreadable response';
+    case 'script': return 'Script execution / test';
+    case 'assertion': return 'Response assertion';
+    case 'execution': return 'Request execution';
+    default: return 'Request execution';
+  }
+}
 const runResultStatus = computed(() => {
   const summary = runSummary.value;
   if (!summary) {
     return '';
   }
-  return summary.cancelled ? 'Cancelled' : summary.stoppedEarly ? 'Stopped early' : summary.allPassed ? 'All checks passed' : 'Completed with failures';
+  return summary.cancelled ? 'Cancelled' : summary.stoppedEarly ? 'Stopped early' : summary.allPassed ? 'All checks passed' : 'Completed with issues';
 });
 
-// Postman 导入/导出：filePicker=隐藏文件选择器；importWarnings=上次导入的兼容性提示（UI 可见，不静默丢弃）
+// Postman collection and environment importers are separate, local-only workflows.
 const filePicker = ref<HTMLInputElement | null>(null);
 const importWarnings = ref<string[]>([]);
+const postmanEnvironmentFilePicker = ref<HTMLInputElement | null>(null);
+const postmanEnvironmentDocument = ref<PostmanEnvironmentDocument | null>(null);
+const postmanEnvironmentFileName = ref('');
+const postmanEnvironmentMode = ref<PostmanEnvironmentImportMode>('create');
+const postmanEnvironmentTargetName = ref('');
+const postmanEnvironmentConflictChoices = ref<Record<string, 'keep' | 'incoming'>>({});
 const openApiFilePicker = ref<HTMLInputElement | null>(null);
 const openApiFileName = ref('');
 const openApiSpecText = ref('');
@@ -223,6 +316,78 @@ function loadRequestHistory(): void {
   }
 }
 
+function persistCollectionRunHistory(): void {
+  try {
+    const serialized = serializeCollectionRunHistory(collectionRunHistory.value);
+    localStorage.setItem(COLLECTION_RUN_HISTORY_KEY, serialized);
+    const stored = parseCollectionRunHistory(JSON.parse(serialized), Date.now());
+    const trimmed = stored.length < collectionRunHistory.value.length;
+    collectionRunHistory.value = stored;
+    if (selectedCollectionRunId.value && !stored.some(entry => entry.id === selectedCollectionRunId.value)) {
+      selectedCollectionRunId.value = null;
+    }
+    collectionRunHistoryNotice.value = trimmed
+      ? 'Older run records were removed to stay within this browser’s storage limit.'
+      : '';
+  }
+  catch {
+    collectionRunHistoryNotice.value = 'This history change is only available in this tab because browser storage is unavailable.';
+  }
+}
+
+function loadCollectionRunHistory(): void {
+  let raw: string | null;
+  try {
+    raw = localStorage.getItem(COLLECTION_RUN_HISTORY_KEY);
+  }
+  catch {
+    collectionRunHistory.value = [];
+    collectionRunHistoryNotice.value = 'Collection run history could not be read from this browser profile.';
+    return;
+  }
+
+  if (!raw) {
+    collectionRunHistory.value = [];
+    return;
+  }
+
+  let parsed: unknown = null;
+  try {
+    parsed = JSON.parse(raw);
+  }
+  catch {
+    parsed = null;
+  }
+  collectionRunHistory.value = parseCollectionRunHistory(parsed, Date.now());
+
+  // Normalization is best-effort. Keep successfully parsed history in memory
+  // when storage is read-only or a cleanup write is rejected by the browser.
+  const normalized = serializeCollectionRunHistory(collectionRunHistory.value);
+  if (raw !== normalized) {
+    try {
+      localStorage.setItem(COLLECTION_RUN_HISTORY_KEY, normalized);
+    }
+    catch {
+      collectionRunHistoryNotice.value = 'Saved history is readable, but this browser could not update its stored copy.';
+    }
+  }
+}
+
+function recordCollectionRun(summary: CollectionRunSummary): void {
+  const runId = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+    ? crypto.randomUUID()
+    : `run-${summary.startedAt}-${summary.finishedAt}-${Math.random().toString(36).slice(2, 10)}`;
+  const entry = createCollectionRunHistoryEntry({
+    id: runId,
+    summary,
+    collectionName: tree.value.name,
+    environmentName: selectedEnv.value,
+    secretValues: runSecretValues.value,
+  });
+  collectionRunHistory.value = pushCollectionRunHistory(collectionRunHistory.value, entry);
+  persistCollectionRunHistory();
+}
+
 onMounted(() => {
   if (typeof window === 'undefined') {
     return;
@@ -259,6 +424,7 @@ onMounted(() => {
   }
   renameEnvDraft.value = selectedEnv.value;
   loadRequestHistory();
+  loadCollectionRunHistory();
 });
 
 // ── 扁平可见行（按折叠状态展开，depth 决定缩进）───────────────────────
@@ -975,6 +1141,7 @@ function applyBackupRestore() {
       : 'Restore and automatic rollback both encountered a browser-storage error. Do not refresh this tab until you have exported or copied any unsaved workspace data.';
     return;
   }
+  clearSingleResponse();
   tree.value = next.collection;
   envStore.value = next.environments;
   selectedEnv.value = next.environments.active;
@@ -1014,16 +1181,25 @@ function findInTree(node: CollectionNode, id: string): TreeNode | null {
   return node.id === id ? node : walk(node.items);
 }
 
+const edName = ref('');
+
 function commitRename() {
-  if (!renamingId.value) {
+  const id = renamingId.value;
+  if (!id) {
     return;
   }
-  const r = renameNode(tree.value, renamingId.value, renameValue.value);
+  const r = renameNode(tree.value, id, renameValue.value);
   if (r.error) {
     banner.value = r.error;
   }
   else {
     applyTree(r.tree);
+    // Tree inline rename and the request editor are two views of the same saved
+    // name. Keep the selected editor draft in sync or the next URL/assertion
+    // commitRequest() would silently restore the pre-rename name.
+    if (selectedId.value === id) {
+      edName.value = renameValue.value.trim();
+    }
   }
   renamingId.value = null;
 }
@@ -1047,11 +1223,17 @@ function deleteNodeConfirmed() {
 }
 
 function moveNode(id: string, targetFolderId: string | null) {
-  const r = reparentNode(tree.value, id, targetFolderId);
+  const before = tree.value;
+  const r = reparentNode(before, id, targetFolderId);
   if (r.error) {
     banner.value = r.error;
     return;
   }
+  if (!updateTreeAuthSourceAfterMove(before, r.tree, id)) {
+    return;
+  }
+  // Reparenting can change the effective inherited auth profile for the selected request.
+  clearSingleResponse();
   if (targetFolderId) {
     collapsed.value = new Set([...collapsed.value].filter(x => x !== targetFolderId));
   }
@@ -1073,13 +1255,13 @@ const selectedRequest = computed<RequestNode | null>(() =>
   selectedId.value ? findRequestNode(tree.value, selectedId.value) : null,
 );
 
-const edName = ref('');
 const edMethod = ref('GET');
 const edUrl = ref('');
 const edBody = ref('');
 const edHeaders = ref<KV[]>([]);
 const edQueryParams = ref<KV[]>([]);
 const edAssertions = ref<Assertion[]>([]);
+const edRequestAuthMode = ref<'inherit' | 'override'>('override');
 const edAuthMode = ref<RequestAuthConfig['type']>('none');
 const edAuthToken = ref('');
 const edAuthUsername = ref('');
@@ -1107,38 +1289,314 @@ const authModeOptions = [
   { label: 'API Key · Header', value: 'api-key-header' },
   { label: 'API Key · Query', value: 'api-key-query' },
 ];
-const authLocationPreview = computed(() => {
-  const mask = (value: string) => /^\s*\{\{[^{}]+\}\}\s*$/.test(value) ? value : value ? '••••••' : '(not set)';
-  if (edAuth.value.type === 'none') {
+function loadAuthDraft(auth: RequestAuthConfig | undefined) {
+  const value = auth ?? { type: 'none' as const };
+  edAuthMode.value = value.type;
+  edAuthToken.value = value.type === 'bearer' ? value.token : '';
+  edAuthUsername.value = value.type === 'basic' ? value.username : '';
+  edAuthPassword.value = value.type === 'basic' ? value.password : '';
+  edAuthKey.value = value.type === 'api-key-header' || value.type === 'api-key-query'
+    ? value.key
+    : 'X-API-Key';
+  edAuthValue.value = value.type === 'api-key-header' || value.type === 'api-key-query' ? value.value : '';
+  authReveal.value = false;
+}
+
+const requestAuthResolution = computed(() => selectedRequest.value
+  ? resolveEffectiveAuth(tree.value, selectedRequest.value.id)
+  : null);
+const authEditorDisabled = computed(() => !!selectedRequest.value && edRequestAuthMode.value === 'inherit');
+const authProfileForEditor = computed<RequestAuthConfig>(() => {
+  if (selectedRequest.value && edRequestAuthMode.value === 'inherit') {
+    return requestAuthResolution.value?.auth ?? { type: 'none' };
+  }
+  return edAuth.value;
+});
+
+function authTypeLabel(auth: RequestAuthConfig | undefined): string {
+  switch (auth?.type ?? 'none') {
+    case 'bearer': return 'Bearer';
+    case 'basic': return 'Basic Auth';
+    case 'api-key-header': return 'API Key (header)';
+    case 'api-key-query': return 'API Key (query)';
+    default: return 'No Auth';
+  }
+}
+
+function inheritedAuthForFolder(node: CollectionNode): RequestAuthConfig {
+  if (node.id === tree.value.id) {
+    return { type: 'none' };
+  }
+  const ancestors = [...ancestorFolders(tree.value, node.id)].reverse();
+  for (const parent of ancestors) {
+    if (parent.authBlocked) {
+      return { type: 'none' };
+    }
+    if (parent.auth) {
+      return parent.auth;
+    }
+  }
+  if (tree.value.authBlocked) {
+    return { type: 'none' };
+  }
+  return tree.value.auth ?? { type: 'none' };
+}
+
+const requestAuthSourceLabel = computed(() => {
+  const resolution = requestAuthResolution.value;
+  if (!resolution) {
     return '';
   }
-  if (edAuth.value.type === 'bearer') {
-    return `Authorization: Bearer ${mask(edAuth.value.token)}`;
+  if (resolution.blocked) {
+    return `Blocked · ${resolution.blocked}`;
   }
-  if (edAuth.value.type === 'basic') {
+  if (resolution.source.level === 'request') {
+    return `Request override · ${authTypeLabel(resolution.auth)}`;
+  }
+  if (resolution.source.level === 'folder') {
+    return `Inherited from Folder “${resolution.source.name}” · ${authTypeLabel(resolution.auth)}`;
+  }
+  if (resolution.source.level === 'collection') {
+    return `Inherited from Collection “${resolution.source.name}” · ${authTypeLabel(resolution.auth)}`;
+  }
+  return 'No Auth · no parent profile is configured';
+});
+
+const selectedParentAuthSourceLabel = computed(() => {
+  const node = selectedNode.value;
+  if (!node || !isFolderNode(node)) {
+    return '';
+  }
+  if (node.authBlocked) {
+    return `Blocked · ${node.authBlocked}`;
+  }
+  if (node.auth) {
+    return `This ${node.id === tree.value.id ? 'collection' : 'folder'} defines ${authTypeLabel(node.auth)}`;
+  }
+  if (node.id === tree.value.id) {
+    return 'No collection default · requests without overrides use No Auth';
+  }
+  const ancestors = [...ancestorFolders(tree.value, node.id)].reverse();
+  const parent = ancestors.find(folder => folder.authBlocked || folder.auth) ?? (tree.value.authBlocked || tree.value.auth ? tree.value : null);
+  if (!parent) {
+    return 'Inherits No Auth · no parent profile is configured';
+  }
+  if (parent.authBlocked) {
+    return `Blocked by ${parent.id === tree.value.id ? 'Collection' : 'Folder'} “${parent.name}”`;
+  }
+  return `Inherits from ${parent.id === tree.value.id ? 'Collection' : 'Folder'} “${parent.name}” · ${authTypeLabel(parent.auth)}`;
+});
+
+const singleResponse = ref<RunnerResponse | null>(null);
+const singleAssertionReport = ref<AssertionReport | null>(null);
+// Raw response fields exist only in component memory for local, no-network assertion re-evaluation.
+const singleAssertionSnapshot = ref<SingleAssertionSnapshot | null>(null);
+const singleAssertionFilter = ref<'all' | 'passed' | 'failed'>('all');
+const singleAssertionResultCounts = computed(() => {
+  const results = singleAssertionReport.value?.results ?? [];
+  return {
+    all: results.length,
+    passed: results.filter(result => result.passed).length,
+    failed: results.filter(result => !result.passed).length,
+  };
+});
+const filteredSingleAssertionResults = computed(() => {
+  const results = singleAssertionReport.value?.results ?? [];
+  if (singleAssertionFilter.value === 'passed') {
+    return results.filter(result => result.passed);
+  }
+  if (singleAssertionFilter.value === 'failed') {
+    return results.filter(result => !result.passed);
+  }
+  return results;
+});
+const singleError = ref('');
+
+function saveParentAuth(auth: RequestAuthConfig = edAuth.value) {
+  const node = selectedNode.value;
+  if (!node || !isFolderNode(node)) {
+    return;
+  }
+  const result = updateFolderAuth(tree.value, node.id, auth);
+  if (result.error) {
+    banner.value = result.error;
+    return;
+  }
+  applyTree(result.tree);
+  authCollisionChoice.value = null;
+  singleResponse.value = null;
+  singleAssertionSnapshot.value = null;
+  singleAssertionReport.value = null;
+  singleError.value = '';
+}
+
+function clearParentAuth() {
+  const node = selectedNode.value;
+  if (!node || !isFolderNode(node) || node.id === tree.value.id) {
+    return;
+  }
+  const result = updateFolderAuth(tree.value, node.id);
+  if (result.error) {
+    banner.value = result.error;
+    return;
+  }
+  applyTree(result.tree);
+  loadAuthDraft(inheritedAuthForFolder(findInTree(result.tree, node.id) as CollectionNode));
+  clearSingleResponse();
+  banner.value = 'This folder now inherits authentication from its parent.';
+}
+
+function overrideRequestAuth() {
+  const selected = selectedRequest.value;
+  if (!selected) {
+    return;
+  }
+  loadAuthDraft(requestAuthResolution.value?.auth ?? { type: 'none' });
+  edRequestAuthMode.value = 'override';
+  commitAuth();
+}
+
+function useInheritedRequestAuth() {
+  const selected = selectedRequest.value;
+  if (!selected) {
+    return;
+  }
+  const { auth: _auth, ...requestWithoutAuth } = selected.request;
+  const result = updateRequestNode(tree.value, selected.id, {
+    request: requestWithoutAuth,
+    authMode: 'inherit',
+    authBlocked: null,
+  });
+  if (result.error) {
+    banner.value = result.error;
+    return;
+  }
+  applyTree(result.tree);
+  edRequestAuthMode.value = 'inherit';
+  loadAuthDraft(resolveEffectiveAuth(result.tree, selected.id).auth);
+  authCollisionChoice.value = null;
+  singleResponse.value = null;
+  singleAssertionSnapshot.value = null;
+  singleAssertionReport.value = null;
+  singleError.value = '';
+}
+
+function editAuthParent() {
+  const source = requestAuthResolution.value?.source;
+  if (!source) {
+    return;
+  }
+  selectNode(source.level === 'none' ? tree.value.id : source.id);
+}
+
+function updateTreeAuthSourceAfterMove(treeBefore: CollectionNode, treeAfter: CollectionNode, nodeId: string): boolean {
+  const moved = findInTree(treeBefore, nodeId);
+  if (!moved) {
+    return true;
+  }
+  const requestIds: string[] = [];
+  const collect = (node: TreeNode) => {
+    if (isFolderNode(node)) {
+      node.items.forEach(collect);
+    }
+    else {
+      requestIds.push(node.id);
+    }
+  };
+  collect(moved);
+  const changed = requestIds.map(id => ({
+    before: resolveEffectiveAuth(treeBefore, id),
+    after: resolveEffectiveAuth(treeAfter, id),
+  })).filter(item => JSON.stringify(item.before) !== JSON.stringify(item.after));
+  if (!changed.length) {
+    return true;
+  }
+  const first = changed[0].after;
+  const destination = first.blocked
+    ? 'a blocked authentication state'
+    : first.source.level === 'none'
+      ? 'No Auth'
+      : `${first.source.level === 'folder' ? 'Folder' : first.source.level === 'collection' ? 'Collection' : 'Request'} “${first.source.name}” (${authTypeLabel(first.auth)})`;
+  return window.confirm(`Moving this item changes the authentication source for ${changed.length} request(s). They will use ${destination}. Continue?`);
+}
+
+const authLocationPreview = computed(() => {
+  const auth = authProfileForEditor.value;
+  const mask = (value: string) => /^\s*\{\{[^{}]+\}\}\s*$/.test(value) ? value : value ? '••••••' : '(not set)';
+  if (auth.type === 'none') {
+    return '';
+  }
+  if (auth.type === 'bearer') {
+    return `Authorization: Bearer ${mask(auth.token)}`;
+  }
+  if (auth.type === 'basic') {
     return 'Authorization: Basic ••••••';
   }
-  if (edAuth.value.type === 'api-key-header') {
-    return `${edAuth.value.key || 'X-API-Key'}: ${mask(edAuth.value.value)}`;
+  if (auth.type === 'api-key-header') {
+    return `${auth.key || 'X-API-Key'}: ${mask(auth.value)}`;
   }
-  return `Query parameter ${edAuth.value.key || 'api_key'}=${mask(edAuth.value.value)}`;
+  return `Query parameter ${auth.key || 'api_key'}=${mask(auth.value)}`;
 });
 const sendingSingle = ref(false);
-const singleResponse = ref<RunnerResponse | null>(null);
+
+const responseSectionOrder = ['body', 'headers', 'tests'] as const;
+type ResponseSection = typeof responseSectionOrder[number];
+const singleResponseSection = ref<ResponseSection>('body');
+function focusResponseSection(section: ResponseSection) {
+  singleResponseSection.value = section;
+  return nextTick(() => {
+    document.getElementById(`api-studio-response-tab-${section}`)?.focus();
+  });
+}
+function onResponseSectionKeydown(event: KeyboardEvent, current: ResponseSection) {
+  const currentIndex = responseSectionOrder.indexOf(current);
+  let nextIndex = currentIndex;
+  if (event.key === 'ArrowRight') {
+    nextIndex = (currentIndex + 1) % responseSectionOrder.length;
+  }
+  else if (event.key === 'ArrowLeft') {
+    nextIndex = (currentIndex - 1 + responseSectionOrder.length) % responseSectionOrder.length;
+  }
+  else if (event.key === 'Home') {
+    nextIndex = 0;
+  }
+  else if (event.key === 'End') {
+    nextIndex = responseSectionOrder.length - 1;
+  }
+  else {
+    return;
+  }
+  event.preventDefault();
+  focusResponseSection(responseSectionOrder[nextIndex]);
+}
 const singleResponseBodyQuery = ref('');
+const singleResponseHeaderQuery = ref('');
+const singleResponseContentType = computed(() => {
+  const headers = singleResponse.value?.headers ?? {};
+  const contentType = Object.entries(headers).find(([name]) => name.toLowerCase() === 'content-type')?.[1];
+  return normalizeResponseMediaType(contentType);
+});
 const singleResponseBodyText = computed(() =>
-  singleResponse.value ? formatResponseBody(singleResponse.value.body) : '',
+  singleResponse.value ? formatResponseBody(singleResponse.value.body, singleResponseContentType.value) : '',
 );
 const singleResponseBodyView = computed(() =>
   singleResponse.value ? searchBody(singleResponseBodyText.value, singleResponseBodyQuery.value) : null,
 );
 const singleResponseBodyShown = computed(() => singleResponseBodyView.value?.lines.join('\n') ?? '');
 const singleResponseBodySize = computed(() => formatBytes(utf8Bytes(singleResponseBodyText.value)));
+const singleResponseHeaders = computed(() =>
+  singleResponse.value
+    ? searchResponseHeaders(singleResponse.value.headers, singleResponseHeaderQuery.value)
+    : { items: [], total: 0 },
+);
 watch([singleResponse, selectedId], () => {
-  // The query is transient and must never carry into an unrelated response/request.
+  // Search is transient; a new response or request always opens on the complete Body view.
   singleResponseBodyQuery.value = '';
+  singleResponseHeaderQuery.value = '';
+  singleResponseSection.value = 'body';
+  singleAssertionFilter.value = 'all';
 });
-const singleAssertionReport = ref<AssertionReport | null>(null);
+
 type SingleRelayFailureContext =
   | { kind: 'network' }
   | { kind: 'http'; status: number; statusText: string }
@@ -1147,7 +1605,7 @@ type SingleRelayError = Error & {
   retryable?: boolean
   relayFailure?: SingleRelayFailureContext
 };
-const singleError = ref('');
+
 const singleErrorContext = ref<SingleRelayFailureContext | null>(null);
 const singleErrorOriginLabel = computed(() => {
   const failure = singleErrorContext.value;
@@ -1164,6 +1622,19 @@ const singleErrorOriginLabel = computed(() => {
   return `API relay · HTTP ${failure.status}${statusText ? ` ${statusText}` : ''}`;
 });
 const singleCanRetry = ref(false);
+
+function clearSingleResponse(): void {
+  singleAssertionSnapshot.value = null;
+  singleAssertionReport.value = null;
+  singleResponse.value = null;
+  singleCanRetry.value = false;
+  singleAssertionFilter.value = 'all';
+}
+
+onBeforeUnmount(() => {
+  singleAssertionSnapshot.value = null;
+});
+
 const edPre = ref('');
 const edTest = ref('');
 // 仅在切换选中节点（id 变化）时回填，避免每次提交后 clobber 用户正在编辑的内容。
@@ -1177,16 +1648,15 @@ watch(() => selectedNode.value?.id, () => {
   edHeaders.value = (r?.request.headers ?? []).map(h => ({ ...h }));
   edQueryParams.value = parseQueryParams(r?.request.url ?? '');
   edAssertions.value = (r?.assertions ?? []).map(assertion => ({ ...assertion }));
-  const auth = r?.request.auth ?? { type: 'none' as const };
-  edAuthMode.value = auth.type;
-  edAuthToken.value = auth.type === 'bearer' ? auth.token : '';
-  edAuthUsername.value = auth.type === 'basic' ? auth.username : '';
-  edAuthPassword.value = auth.type === 'basic' ? auth.password : '';
-  edAuthKey.value = auth.type === 'api-key-header' || auth.type === 'api-key-query' ? auth.key : 'X-API-Key';
-  edAuthValue.value = auth.type === 'api-key-header' || auth.type === 'api-key-query' ? auth.value : '';
+  edRequestAuthMode.value = r ? (r.authMode ?? 'override') : 'override';
+  const auth = r
+    ? (r.authMode === 'inherit' ? resolveEffectiveAuth(tree.value, r.id).auth : r.request.auth ?? { type: 'none' as const })
+    : (n && isFolderNode(n) ? (n.auth ?? inheritedAuthForFolder(n)) : { type: 'none' as const });
+  loadAuthDraft(auth);
   authReveal.value = false;
   authCollisionChoice.value = null;
   singleResponse.value = null;
+  singleAssertionSnapshot.value = null;
   singleAssertionReport.value = null;
   singleError.value = '';
   singleErrorContext.value = null;
@@ -1218,19 +1688,21 @@ function commitRequest() {
   }
   // A changed request must not leave an older response looking like the result of the new input.
   singleResponse.value = null;
+  singleAssertionSnapshot.value = null;
   singleError.value = '';
   singleErrorContext.value = null;
   singleCanRetry.value = false;
   authCollisionChoice.value = null;
+  const { auth: _savedAuth, ...requestBase } = s.request;
   const request = {
-    ...s.request,
+    ...requestBase,
     method: edMethod.value,
     url: edUrl.value,
     headers: edHeaders.value.filter(h => h.name.trim()),
     body: edBody.value,
-    auth: edAuth.value,
+    ...(edRequestAuthMode.value === 'override' ? { auth: edAuth.value } : {}),
   };
-  const r = updateRequestNode(tree.value, s.id, { name: edName.value, request });
+  const r = updateRequestNode(tree.value, s.id, { name: edName.value, request, authMode: edRequestAuthMode.value });
   if (r.error) {
     banner.value = r.error;
   }
@@ -1240,24 +1712,40 @@ function commitRequest() {
 }
 
 function commitAuth() {
-  const selected = selectedRequest.value;
-  if (!selected) {
+  const node = selectedNode.value;
+  if (!node) {
+    return;
+  }
+  if (selectedRequest.value && edRequestAuthMode.value === 'inherit') {
     return;
   }
   authCollisionChoice.value = null;
   authReveal.value = false;
   singleResponse.value = null;
+  singleAssertionSnapshot.value = null;
   singleAssertionReport.value = null;
   singleError.value = '';
   singleErrorContext.value = null;
   singleCanRetry.value = false;
-  const request = { ...selected.request, auth: edAuth.value };
-  const result = updateRequestNode(tree.value, selected.id, { request });
-  if (result.error) {
-    banner.value = result.error;
+  if (selectedRequest.value) {
+    const selected = selectedRequest.value;
+    const request = { ...selected.request, auth: edAuth.value };
+    const result = updateRequestNode(tree.value, selected.id, {
+      request,
+      authMode: 'override',
+      authBlocked: null,
+    });
+    if (result.error) {
+      banner.value = result.error;
+      return;
+    }
+    edRequestAuthMode.value = 'override';
+    applyTree(result.tree);
     return;
   }
-  applyTree(result.tree);
+  if (isFolderNode(node)) {
+    saveParentAuth(edAuth.value);
+  }
 }
 
 function onAuthModeChange(value: unknown) {
@@ -1378,15 +1866,6 @@ function isSensitiveHeader(name: string): boolean {
   return ['authorization', 'cookie', 'x-api-key', 'proxy-authorization'].includes(name.trim().toLowerCase());
 }
 
-function formatResponseBody(body: string): string {
-  try {
-    return JSON.stringify(JSON.parse(body), null, 2);
-  }
-  catch {
-    return body;
-  }
-}
-
 function useRedirectTarget() {
   const target = singleResponse.value?.redirect;
   if (!target) {
@@ -1395,6 +1874,7 @@ function useRedirectTarget() {
   edUrl.value = target;
   onUrlChange();
   singleResponse.value = null;
+  singleAssertionSnapshot.value = null;
   singleError.value = '';
   singleErrorContext.value = null;
 }
@@ -1470,11 +1950,12 @@ function onDropRow(row: Row) {
   }
   const finalIndex = pos === 'before' ? refPos : refPos + 1;
   const targetFolderId = row.parentId && row.parentId !== tree.value.id ? row.parentId : null;
-  const r = reparentNode(tree.value, id, targetFolderId, finalIndex);
+  const before = tree.value;
+  const r = reparentNode(before, id, targetFolderId, finalIndex);
   if (r.error) {
     banner.value = r.error;
   }
-  else {
+  else if (updateTreeAuthSourceAfterMove(before, r.tree, id)) {
     applyTree(r.tree);
   }
 }
@@ -1491,6 +1972,22 @@ const newEnvName = ref('');
 const newVarName = ref('');
 const newVarValue = ref('');
 const newVarSecret = ref(false);
+const postmanEnvironmentConflicts = computed(() => postmanEnvironmentDocument.value
+  ? postmanEnvironmentConflictsForTarget()
+  : []);
+function postmanEnvironmentConflictsForTarget(): string[] {
+  if (
+    !postmanEnvironmentDocument.value
+    || !Object.prototype.hasOwnProperty.call(envStore.value.envs, postmanEnvironmentTargetName.value)
+  ) {
+    return [];
+  }
+  return getPostmanEnvironmentConflicts(
+    { ...envStore.value, active: postmanEnvironmentTargetName.value },
+    postmanEnvironmentTargetName.value,
+    postmanEnvironmentDocument.value,
+  );
+}
 
 const selectedEnvStore = computed<EnvStore>(() => ({
   ...envStore.value,
@@ -1506,7 +2003,7 @@ const editorReadinessRequest = computed<ApiRequestState>(() => ({
   url: buildUrlWithQuery(edUrl.value, edQueryParams.value),
   headers: edHeaders.value.filter(header => header.name.trim()),
   body: edBody.value,
-  auth: edAuth.value,
+  auth: authProfileForEditor.value,
 }));
 
 const requestReadinessById = computed(() => {
@@ -1517,10 +2014,18 @@ const requestReadinessById = computed(() => {
         walk(item);
       }
       else {
+        const resolution = resolveEffectiveAuth(tree.value, item.id);
         const request = selectedRequest.value?.id === item.id
           ? editorReadinessRequest.value
-          : item.request;
-        result.set(item.id, inspectRequestReadiness(request, env.value));
+          : { ...item.request, auth: resolution.auth };
+        const readiness = inspectRequestReadiness(request, env.value);
+        result.set(item.id, resolution.blocked
+          ? {
+              needsAttention: true,
+              reasonCodes: [...new Set([...readiness.reasonCodes, 'auth-invalid' as const])],
+              missingVariables: readiness.missingVariables,
+            }
+          : readiness);
       }
     }
   };
@@ -1536,6 +2041,10 @@ const readinessCounts = computed(() => countRequestsNeedingAttention(
 function readinessCountLabel(id: string): string {
   const count = readinessCounts.value.get(id) ?? 0;
   return `${count} ${count === 1 ? 'request needs' : 'requests need'} attention`;
+}
+function readinessCountText(id: string): string {
+  const count = readinessCounts.value.get(id) ?? 0;
+  return `${count} ${count === 1 ? 'issue' : 'issues'}`;
 }
 function treeItemLabel(id: string): string {
   const node = id === tree.value.id ? tree.value : findInTree(tree.value, id);
@@ -1574,13 +2083,12 @@ function readinessReasonLabel(reason: RequestReadiness['reasonCodes'][number]): 
   }
 }
 
-const authPreview = computed(() => buildProxyPayload({
-  method: edMethod.value,
-  url: buildUrlWithQuery(edUrl.value, edQueryParams.value),
-  headers: edHeaders.value.filter(header => header.name.trim()),
-  body: edBody.value,
-  auth: edAuth.value,
-}, env.value));
+const authPreview = computed(() => inspectAuthConfig(
+  authProfileForEditor.value,
+  edHeaders.value.filter(header => header.name.trim()),
+  buildUrlWithQuery(edUrl.value, edQueryParams.value),
+  env.value,
+));
 
 function markedSecretValues(): string[] {
   const store = selectedEnvStore.value;
@@ -1647,7 +2155,9 @@ const scopeRows = computed(() => Object.entries(environmentEngine.scopeVars(sele
   .map(([name, value]) => ({
     name,
     value,
-    secret: environmentEngine.isSecret(selectedEnvStore.value, name),
+    secret: environmentEngine.isVariableSecret(selectedEnvStore.value, activeScope.value, name),
+    enabled: environmentEngine.isVariableEnabled(selectedEnvStore.value, activeScope.value, name),
+    variableType: environmentEngine.getVariableMetadata(selectedEnvStore.value, activeScope.value, name).type,
     effectiveScope: environmentEngine.scopeOf(selectedEnvStore.value, name),
   })));
 
@@ -1662,6 +2172,8 @@ function scopeLabel(scope: VarScope | null): string {
 }
 
 function persistEnvStore(next: EnvStore, preferredEnvironment = selectedEnv.value) {
+  // Credentials may affect response redaction; discard the raw snapshot before any environment mutation.
+  singleAssertionSnapshot.value = null;
   // Studio edits a temporary active environment; keep the legacy API Debugger default unchanged.
   const legacyActive = envStore.value.active;
   const active = Object.prototype.hasOwnProperty.call(next.envs, legacyActive) ? legacyActive : next.active;
@@ -1686,6 +2198,7 @@ function onEnvChange(v: unknown) {
   if (!Object.prototype.hasOwnProperty.call(envStore.value.envs, name)) {
     return;
   }
+  singleAssertionSnapshot.value = null;
   selectedEnv.value = name;
   renameEnvDraft.value = name;
   persistSelectedEnvironment(name);
@@ -1777,12 +2290,10 @@ function renameScopeVariable(oldName: string, newNameValue: string, value: strin
     banner.value = 'A variable with that name already exists in this scope.';
     return;
   }
-  const wasSecret = environmentEngine.isSecret(current, oldName);
+  const metadata = environmentEngine.getVariableMetadata(current, activeScope.value, oldName);
   let next = environmentEngine.removeScopeVar(current, activeScope.value, oldName);
   next = environmentEngine.setScopeVar(next, activeScope.value, newName, value);
-  if (wasSecret) {
-    next = environmentEngine.setSecret(next, newName, true);
-  }
+  next = environmentEngine.setVariableMetadata(next, activeScope.value, newName, metadata);
   if (!variableExistsInAnyScope(next, oldName)) {
     next = environmentEngine.setSecret(next, oldName, false);
   }
@@ -1801,9 +2312,10 @@ function addScopeVariable() {
     return;
   }
   let next = environmentEngine.setScopeVar(current, activeScope.value, name, newVarValue.value);
-  if (newVarSecret.value) {
-    next = environmentEngine.setSecret(next, name, true);
-  }
+  next = environmentEngine.setVariableMetadata(next, activeScope.value, name, {
+    enabled: true,
+    type: newVarSecret.value ? 'secret' : 'default',
+  });
   persistEnvStore(next);
   newVarName.value = '';
   newVarValue.value = '';
@@ -1822,11 +2334,24 @@ function removeScopeVariable(name: string) {
 
 function toggleScopeSecret(name: string) {
   const current = selectedEnvStore.value;
-  const secret = !environmentEngine.isSecret(current, name);
-  persistEnvStore(environmentEngine.setSecret(current, name, secret));
+  const metadata = environmentEngine.getVariableMetadata(current, activeScope.value, name);
+  const secret = metadata.type !== 'secret';
+  persistEnvStore(environmentEngine.setVariableMetadata(current, activeScope.value, name, {
+    ...metadata,
+    type: secret ? 'secret' : 'default',
+  }));
   banner.value = secret
-    ? `Marked "${name}" as secret. This masks the value and blanks it in exports; it does not encrypt browser storage.`
-    : `Removed the secret marker from "${name}".`;
+    ? `Marked "${name}" as secret in ${scopeLabel(activeScope.value)}. Safe exports omit its value; browser storage is not encrypted.`
+    : `Removed the secret type from "${name}" in ${scopeLabel(activeScope.value)}.`;
+}
+
+function setScopeVariableEnabled(name: string, enabled: boolean) {
+  const current = selectedEnvStore.value;
+  const metadata = environmentEngine.getVariableMetadata(current, activeScope.value, name);
+  persistEnvStore(environmentEngine.setVariableMetadata(current, activeScope.value, name, { ...metadata, enabled }));
+  banner.value = enabled
+    ? `Enabled variable "${name}" in ${scopeLabel(activeScope.value)}.`
+    : `Disabled variable "${name}" in ${scopeLabel(activeScope.value)}. References resolve as empty and do not fall back to a broader scope.`;
 }
 
 function isVariableRevealed(name: string): boolean {
@@ -1859,6 +2384,98 @@ function exportEnvironmentVariables() {
   banner.value = ok
     ? 'Exported resolved variables. Secret-marked values were replaced with empty strings.'
     : 'Could not start the variables download. Check browser download permissions.';
+}
+
+function openPostmanEnvironmentPicker() {
+  postmanEnvironmentFilePicker.value?.click();
+}
+
+function onPostmanEnvironmentFilePicked(event: Event) {
+  const input = event.target as HTMLInputElement;
+  const file = input.files?.[0];
+  input.value = '';
+  if (!file) {
+    return;
+  }
+  if (file.size > 2 * 1024 * 1024) {
+    banner.value = 'The Postman environment file is too large (maximum 2 MB).';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = parsePostmanEnvironment(String(reader.result ?? ''));
+      postmanEnvironmentDocument.value = parsed;
+      postmanEnvironmentFileName.value = file.name;
+      postmanEnvironmentTargetName.value = parsed.name;
+      postmanEnvironmentMode.value = Object.prototype.hasOwnProperty.call(envStore.value.envs, parsed.name) ? 'merge' : 'create';
+      postmanEnvironmentConflictChoices.value = {};
+      banner.value = 'Review the environment import preview. Nothing has been changed yet.';
+    }
+    catch (error) {
+      postmanEnvironmentDocument.value = null;
+      banner.value = error instanceof Error ? error.message : 'Could not read that Postman environment file.';
+    }
+  };
+  reader.onerror = () => {
+    banner.value = 'Could not read that file. Check the file and try again.';
+  };
+  reader.readAsText(file);
+}
+
+function cancelPostmanEnvironmentImport() {
+  postmanEnvironmentDocument.value = null;
+  postmanEnvironmentFileName.value = '';
+  postmanEnvironmentConflictChoices.value = {};
+}
+
+function changePostmanEnvironmentMode(mode: PostmanEnvironmentImportMode) {
+  postmanEnvironmentMode.value = mode;
+  if (mode !== 'create' && !Object.prototype.hasOwnProperty.call(envStore.value.envs, postmanEnvironmentTargetName.value)) {
+    postmanEnvironmentTargetName.value = selectedEnv.value;
+  }
+  else if (mode === 'create' && postmanEnvironmentDocument.value) {
+    postmanEnvironmentTargetName.value = postmanEnvironmentDocument.value.name;
+  }
+  postmanEnvironmentConflictChoices.value = {};
+}
+
+function applyPostmanEnvironmentImport() {
+  const document = postmanEnvironmentDocument.value;
+  if (!document) {
+    return;
+  }
+  if (postmanEnvironmentMode.value === 'replace'
+    && !window.confirm(`Replace every variable in "${postmanEnvironmentTargetName.value}" with the imported environment? This cannot be undone.`)) {
+    return;
+  }
+  try {
+    const result = importPostmanEnvironment(selectedEnvStore.value, document, {
+      mode: postmanEnvironmentMode.value,
+      targetName: postmanEnvironmentTargetName.value,
+      conflicts: postmanEnvironmentConflictChoices.value,
+    });
+    persistEnvStore(result.store, result.targetName);
+    cancelPostmanEnvironmentImport();
+    banner.value = `Imported "${result.targetName}": ${result.added} added, ${result.updated} updated, ${result.kept} kept, ${result.disabled} disabled, ${result.secrets} secret.`;
+  }
+  catch (error) {
+    banner.value = error instanceof Error ? error.message : 'The environment could not be imported. Existing data was not changed.';
+  }
+}
+
+function exportPostmanEnvironmentFile(includeSecrets = false) {
+  if (includeSecrets && !window.confirm(`Export literal secret values from "${selectedEnv.value}"? The downloaded JSON will contain credentials in plain text.`)) {
+    return;
+  }
+  const content = JSON.stringify(exportPostmanEnvironment(selectedEnvStore.value, selectedEnv.value, { includeSecrets }), null, 2);
+  const filename = buildDownloadFilename('api-studio', `${selectedEnv.value}.postman_environment.json`);
+  const ok = downloadTextFile({ content, filename, mimeType: 'application/json' });
+  banner.value = ok
+    ? includeSecrets
+      ? 'Exported Postman environment with literal secret values. Keep this file private.'
+      : 'Exported a safe Postman environment. Secret values were blanked; browser storage is not encrypted.'
+    : 'Could not start the environment download. Check browser download permissions.';
 }
 
 // ── 运行 ────────────────────────────────────────────────────────────
@@ -1904,18 +2521,39 @@ async function sendSelectedRequest() {
     return;
   }
 
-  const request = {
+  const resolution = resolveEffectiveAuth(tree.value, selected.id);
+  if (resolution.blocked) {
+    singleResponse.value = null;
+    singleAssertionSnapshot.value = null;
+    singleError.value = resolution.blocked;
+    singleCanRetry.value = false;
+    return;
+  }
+  const { auth: _savedAuth, ...requestBase } = selected.request;
+  const requestForStorage: ApiRequestState = {
+    ...requestBase,
     method: edMethod.value,
     url: buildUrlWithQuery(edUrl.value, edQueryParams.value),
     headers: edHeaders.value.filter(h => h.name.trim()),
     body: edBody.value,
-    auth: edAuth.value,
+    ...(edRequestAuthMode.value === 'override' ? { auth: edAuth.value } : {}),
   };
-  // Persist only the user-authored request profile; generated auth headers/query values stay transient.
-  edUrl.value = request.url;
-  const saved = updateRequestNode(tree.value, selected.id, { name: edName.value, request, assertions: edAssertions.value });
+  const request: ApiRequestState = {
+    ...requestForStorage,
+    auth: edRequestAuthMode.value === 'inherit' ? resolution.auth : edAuth.value,
+  };
+  // Inherited credentials exist only in this explicit Send snapshot, never in the saved request.
+  edUrl.value = requestForStorage.url;
+  const saved = updateRequestNode(tree.value, selected.id, {
+    name: edName.value,
+    request: requestForStorage,
+    authMode: edRequestAuthMode.value,
+    authBlocked: null,
+    assertions: edAssertions.value,
+  });
   if (saved.error) {
     singleResponse.value = null;
+    singleAssertionSnapshot.value = null;
     singleErrorContext.value = null;
     singleError.value = saved.error;
     singleCanRetry.value = false;
@@ -1928,6 +2566,7 @@ async function sendSelectedRequest() {
   const { payload, missing } = built;
   if (built.error || built.collision) {
     singleResponse.value = null;
+    singleAssertionSnapshot.value = null;
     singleErrorContext.value = null;
     singleError.value = built.error ?? `Authentication ${built.collision?.target} "${built.collision?.name}" conflicts with a manually configured field. Choose how to resolve it above.`;
     singleCanRetry.value = false;
@@ -1935,6 +2574,7 @@ async function sendSelectedRequest() {
   }
   if (missing.length) {
     singleResponse.value = null;
+    singleAssertionSnapshot.value = null;
     singleErrorContext.value = null;
     singleError.value = `Missing variables: ${missing.join(', ')}. Define them in the selected environment.`;
     singleCanRetry.value = false;
@@ -1942,6 +2582,9 @@ async function sendSelectedRequest() {
   }
 
   singleCanRetry.value = false;
+  singleAssertionSnapshot.value = null;
+  singleAssertionReport.value = null;
+  singleAssertionFilter.value = 'all';
   sendingSingle.value = true;
   singleError.value = '';
   singleErrorContext.value = null;
@@ -1952,6 +2595,14 @@ async function sendSelectedRequest() {
     // Evaluate against the real response, then redact only the values shown to the user.
     const assertionBody = response.body;
     const assertionHeaders = response.headers;
+    singleAssertionSnapshot.value = {
+      requestId: selected.id,
+      status: response.status,
+      headers: { ...assertionHeaders },
+      body: assertionBody,
+      elapsedMs: response.elapsedMs,
+    };
+    singleAssertionFilter.value = 'all';
     response.url = redactAuthQueryUrl(response.url, request.auth, env.value);
     response.body = redactAuthSensitiveText(assertionBody, request.auth, env.value);
     response.statusText = redactAuthSensitiveText(response.statusText, request.auth, env.value);
@@ -1964,7 +2615,7 @@ async function sendSelectedRequest() {
     if (response.note) {
       response.note = redactAuthSensitiveText(response.note, request.auth, env.value);
     }
-    recordRequestHistory(request, response.status, response.elapsedMs);
+    recordRequestHistory(requestForStorage, response.status, response.elapsedMs);
     singleResponse.value = response;
     // The relay wraps upstream HTTP statuses in a 200 JSON envelope; classify the
     // upstream status too so a returned 503 has a nearby manual retry action.
@@ -1979,6 +2630,7 @@ async function sendSelectedRequest() {
       ...assertionReport,
       results: assertionReport.results.map(item => ({
         ...item,
+        label: redactAuthSensitiveText(item.label, request.auth, env.value),
         actual: redactAuthSensitiveText(item.actual, request.auth, env.value),
         message: redactAuthSensitiveText(item.message, request.auth, env.value),
       })),
@@ -1986,7 +2638,8 @@ async function sendSelectedRequest() {
     banner.value = `Received HTTP ${response.status} in ${response.elapsedMs} ms.`;
   }
   catch (e) {
-    recordRequestHistory(request, null, Date.now() - sendStartedAt);
+    singleAssertionSnapshot.value = null;
+    recordRequestHistory(requestForStorage, null, Date.now() - sendStartedAt);
     const relayFailure = e instanceof Error ? (e as SingleRelayError).relayFailure : undefined;
     singleErrorContext.value = relayFailure
       ? relayFailure.kind === 'http'
@@ -2001,6 +2654,43 @@ async function sendSelectedRequest() {
   finally {
     sendingSingle.value = false;
   }
+}
+
+function reevaluateSingleAssertions(): void {
+  const snapshot = singleAssertionSnapshot.value;
+  const selected = selectedRequest.value;
+  if (!snapshot || !selected || selected.id !== snapshot.requestId || !singleResponse.value) {
+    clearSingleResponse();
+    banner.value = 'The previous response is no longer available. Send the request again before re-evaluating assertions.';
+    return;
+  }
+
+  const resolution = resolveEffectiveAuth(tree.value, selected.id);
+  if (resolution.blocked) {
+    clearSingleResponse();
+    singleError.value = resolution.blocked;
+    banner.value = 'Authentication must be resolved before these assertions can be re-evaluated.';
+    return;
+  }
+
+  const report = assertionEngine.runAssertions(edAssertions.value, {
+    status: snapshot.status,
+    headers: { ...snapshot.headers },
+    body: snapshot.body,
+    elapsedMs: snapshot.elapsedMs,
+  });
+  singleAssertionReport.value = {
+    ...report,
+    results: report.results.map(item => ({
+      ...item,
+      label: redactAuthSensitiveText(item.label, resolution.auth, env.value),
+      actual: redactAuthSensitiveText(item.actual, resolution.auth, env.value),
+      message: redactAuthSensitiveText(item.message, resolution.auth, env.value),
+    })),
+  };
+  singleAssertionFilter.value = 'all';
+  singleResponseSection.value = 'tests';
+  banner.value = 'Assertions re-evaluated against the last response. No request was sent.';
 }
 
 function redactRunText(value: string): string {
@@ -2087,11 +2777,44 @@ async function onRun() {
   const signal = { aborted: false };
   runSignal.value = signal;
   cancelRequested.value = false;
-  runSecretValues.value = environmentEngine.collectSecretValues(envStore.value);
+  const runSecrets = environmentEngine.collectSecretValues(envStore.value);
+  const addAuthSecrets = (auth: RequestAuthConfig) => {
+    const values = auth.type === 'bearer'
+      ? [auth.token]
+      : auth.type === 'basic'
+        ? [auth.username, auth.password]
+        : auth.type === 'api-key-header' || auth.type === 'api-key-query'
+          ? [auth.value]
+          : [];
+    for (const value of values) {
+      if (!value || runSecrets.includes(value)) {
+        continue;
+      }
+      runSecrets.push(value);
+      const resolved = substituteVars(value, env.value);
+      if (!resolved.missing.length && resolved.text && !runSecrets.includes(resolved.text)) {
+        runSecrets.push(resolved.text);
+      }
+    }
+  };
+  const collectAuth = (node: CollectionNode) => {
+    for (const item of node.items) {
+      if (isFolderNode(item)) {
+        collectAuth(item);
+      }
+      else {
+        addAuthSecrets(resolveEffectiveAuth(tree.value, item.id).auth);
+      }
+    }
+  };
+  collectAuth(tree.value);
+  runSecretValues.value = runSecrets;
   runProgress.value = { completed: 0, total: countRequests(tree.value), current: null };
   running.value = true;
   runOutput.value = '';
   runSummary.value = null;
+  selectedCollectionRunId.value = null;
+  runResultFilter.value = 'all';
   try {
     const summary = await runCollectionTree(tree.value, env.value, runnerSend, {
       runScript: (code, snapshot) => runScriptIsolated(code, snapshot, runnerSend),
@@ -2105,6 +2828,7 @@ async function onRun() {
     });
     runSummary.value = summary;
     runOutput.value = formatCollectionReportText(summary, { secretValues: runSecretValues.value });
+    recordCollectionRun(summary);
     if (summary.cancelled) {
       banner.value = `Run cancelled — ${summary.results.length} of ${summary.total} planned request(s) completed.`;
     }
@@ -2115,7 +2839,13 @@ async function onRun() {
       banner.value = `Run finished — all ${summary.results.length} request(s) passed.`;
     }
     else {
-      banner.value = `Run finished with failures — ${summary.failed} request(s) failed.`;
+      const sentFailures = summary.results.filter(result => result.sent && !result.passed).length;
+      const notSent = summary.results.filter(result => !result.sent).length;
+      const issueSummary = [
+        sentFailures ? `${sentFailures} failed` : '',
+        notSent ? `${notSent} not sent` : '',
+      ].filter(Boolean).join(', ');
+      banner.value = `Run finished with issues — ${issueSummary}.`;
     }
   }
   catch (e) {
@@ -2127,14 +2857,85 @@ async function onRun() {
   }
 }
 
+function viewCollectionRunHistory(id: string): void {
+  selectedCollectionRunId.value = id;
+  collectionRunHistoryFilter.value = 'all';
+}
+
+function deleteCollectionRunHistory(id: string): void {
+  collectionRunHistory.value = removeCollectionRunHistoryEntry(collectionRunHistory.value, id);
+  if (selectedCollectionRunId.value === id) {
+    selectedCollectionRunId.value = null;
+  }
+  persistCollectionRunHistory();
+}
+
+function clearAllCollectionRunHistory(): void {
+  if (!collectionRunHistory.value.length || !window.confirm('Clear all saved collection run history from this browser? This cannot be undone.')) {
+    return;
+  }
+  collectionRunHistory.value = clearCollectionRunHistory();
+  selectedCollectionRunId.value = null;
+  collectionRunHistoryFilter.value = 'all';
+  persistCollectionRunHistory();
+}
+
+function collectionRunHistoryErrorLabel(result: CollectionRunHistoryResult): string {
+  switch (result.errorOrigin) {
+    case 'local-preflight': return 'Local validation';
+    case 'browser-network': return 'Browser → API relay';
+    case 'relay-http': return 'API relay response';
+    case 'relay-unreadable': return 'Unreadable API relay response';
+    case 'script': return 'Script execution / test';
+    case 'assertion': return 'Response assertion';
+    case 'execution': return 'Request execution';
+    default: return '';
+  }
+}
+
+function downloadCollectionRunHistoryReport(): void {
+  if (!selectedCollectionRun.value) {
+    return;
+  }
+  const content = formatCollectionRunHistoryReportText(selectedCollectionRun.value);
+  const ok = downloadTextFile({
+    content,
+    filename: buildDownloadFilename('api-studio', 'collection-run-history.txt'),
+    mimeType: 'text/plain',
+  });
+  banner.value = ok ? 'Safe collection run history report downloaded.' : 'Could not download the history report.';
+}
+
 function dismissRun() {
   if (running.value) {
     return;
   }
   runSummary.value = null;
   runOutput.value = '';
+  runResultFilter.value = 'all';
   runProgress.value = { completed: 0, total: 0, current: null };
   cancelRequested.value = false;
+}
+
+async function openRequestFromRun(result: CollectionRunSummary['results'][number]) {
+  const request = findRequestNode(tree.value, result.id);
+  if (!request) {
+    banner.value = 'This request is no longer in the collection. Its result remains in the current run report.';
+    return;
+  }
+
+  // Render the full ancestor path before selecting/focusing the row. Vue batches
+  // reactive updates; waiting here prevents focus/selection racing a collapsed row.
+  const expanded = new Set(collapsed.value);
+  for (const folder of ancestorFolders(tree.value, result.id)) {
+    expanded.delete(folder.id);
+  }
+  collapsed.value = expanded;
+  await nextTick();
+  selectNode(request.id);
+  await nextTick();
+  focusTreeItem(request.id);
+  banner.value = 'Opened the saved request from the run results. No request was sent.';
 }
 
 // ── 视图辅助 ────────────────────────────────────────────────────────
@@ -2265,6 +3066,14 @@ function onMenuSelect(key: string, node: TreeNode) {
         class="api-file-input"
         data-test-id="openapi-file"
         @change="onOpenApiFilePicked"
+      >
+      <input
+        ref="postmanEnvironmentFilePicker"
+        type="file"
+        accept=".postman_environment.json,.json,application/json"
+        class="api-file-input"
+        data-test-id="postman-environment-file"
+        @change="onPostmanEnvironmentFilePicked"
       >
       <input
         ref="backupFilePicker"
@@ -2453,7 +3262,8 @@ function onMenuSelect(key: string, node: TreeNode) {
             aria-hidden="true"
             data-test-id="readiness-count"
             :data-node-id="tree.id"
-          >{{ readinessCountLabel(tree.id) }}</span>
+            :title="readinessCountLabel(tree.id)"
+          >{{ readinessCountText(tree.id) }}</span>
           <span class="api-root-tag">collection</span>
         </div>
 
@@ -2524,7 +3334,8 @@ function onMenuSelect(key: string, node: TreeNode) {
               aria-hidden="true"
               data-test-id="readiness-count"
               :data-node-id="row.node.id"
-            >{{ readinessCountLabel(row.node.id) }}</span>
+              :title="readinessCountLabel(row.node.id)"
+            >{{ readinessCountText(row.node.id) }}</span>
 
             <div class="api-row-actions">
               <button class="api-mini-btn" type="button" title="Add request here" data-test-id="add-request-into" @click.stop="addRequestTo(row.node.id)">
@@ -2563,7 +3374,7 @@ function onMenuSelect(key: string, node: TreeNode) {
               data-test-id="readiness-badge"
               :data-node-id="row.node.id"
               :title="treeItemLabel(row.node.id)"
-            >Needs attention</span>
+            >Setup</span>
 
             <div class="api-row-actions">
               <button class="api-mini-btn" type="button" title="Move up" @click.stop="reorder(row.node.id, -1)">
@@ -2585,6 +3396,112 @@ function onMenuSelect(key: string, node: TreeNode) {
 
     <!-- 请求编辑 / 运行输出 -->
     <section class="api-editor" aria-label="Request">
+      <details v-if="collectionRunHistory.length" class="api-run-history" data-test-id="collection-run-history">
+        <summary class="api-run-history-summary">
+          <span>
+            <strong>Collection run history</strong>
+            <small>{{ collectionRunHistory.length }} saved run(s) · stored in this browser only</small>
+          </span>
+          <span aria-hidden="true">⌄</span>
+        </summary>
+        <div class="api-run-history-content">
+          <p class="api-run-history-note">
+            History keeps safe run metadata only. Request URLs, query values, headers, bodies, response content, scripts and environment values are not retained.
+          </p>
+          <p v-if="collectionRunHistoryNotice" class="api-run-history-notice" role="status" data-test-id="collection-run-history-notice">
+            {{ collectionRunHistoryNotice }}
+          </p>
+          <p v-if="!collectionRunHistory.length" class="api-run-history-empty" data-test-id="collection-run-history-empty">
+            No saved collection runs yet. Run a collection to keep a private summary here.
+          </p>
+          <ol v-else class="api-run-history-list">
+            <li
+              v-for="entry in collectionRunHistory"
+              :key="entry.id"
+              class="api-run-history-item"
+              data-test-id="collection-run-history-item"
+            >
+              <div class="api-run-history-item-copy">
+                <strong>{{ entry.collectionName }}</strong>
+                <span>{{ entry.environmentName }} · {{ new Date(entry.startedAt).toLocaleString() }}</span>
+                <span>{{ entry.passed }} passed · {{ entry.failed }} failed · {{ entry.notSent }} not sent · {{ entry.durationMs }} ms</span>
+              </div>
+              <div class="api-run-history-item-actions">
+                <button
+                  class="api-tool-btn"
+                  type="button"
+                  data-test-id="collection-run-history-open"
+                  :aria-pressed="selectedCollectionRunId === entry.id"
+                  @click="viewCollectionRunHistory(entry.id)"
+                >
+                  View report
+                </button>
+                <button
+                  class="api-tool-btn"
+                  type="button"
+                  data-test-id="collection-run-history-delete"
+                  :aria-label="`Delete run from ${new Date(entry.startedAt).toLocaleString()}`"
+                  @click="deleteCollectionRunHistory(entry.id)"
+                >
+                  Delete
+                </button>
+              </div>
+            </li>
+          </ol>
+          <div v-if="collectionRunHistory.length" class="api-run-history-footer">
+            <span>{{ collectionRunHistory.length }} of 25 saved runs · 30-day retention</span>
+            <button class="api-tool-btn" type="button" data-test-id="collection-run-history-clear" @click="clearAllCollectionRunHistory">
+              Clear all
+            </button>
+          </div>
+
+          <section v-if="selectedCollectionRun" class="api-run-history-detail" data-test-id="collection-run-history-detail" aria-label="Read-only historical collection run">
+            <div class="api-run-history-detail-head">
+              <div>
+                <strong>{{ selectedCollectionRun.collectionName }} · {{ selectedCollectionRun.environmentName }}</strong>
+                <span>{{ new Date(selectedCollectionRun.startedAt).toLocaleString() }} · {{ selectedCollectionRun.durationMs }} ms</span>
+              </div>
+              <button class="api-tool-btn" type="button" data-test-id="collection-run-history-download" @click="downloadCollectionRunHistoryReport">
+                Download safe report
+              </button>
+            </div>
+            <p class="api-run-history-note">
+              Read-only historical summary. Reopening does not send requests. Use the workspace Run button for a new execution.
+            </p>
+            <div class="api-run-history-filters" role="group" aria-label="Filter historical request results">
+              <button class="api-run-filter-button" type="button" data-test-id="collection-run-history-filter-all" :aria-pressed="collectionRunHistoryFilter === 'all'" @click="collectionRunHistoryFilter = 'all'">All <span>{{ collectionRunHistoryResultCounts.all }}</span></button>
+              <button class="api-run-filter-button" type="button" data-test-id="collection-run-history-filter-failed" :aria-pressed="collectionRunHistoryFilter === 'failed'" @click="collectionRunHistoryFilter = 'failed'">Failed <span>{{ collectionRunHistoryResultCounts.failed }}</span></button>
+              <button class="api-run-filter-button" type="button" data-test-id="collection-run-history-filter-not-sent" :aria-pressed="collectionRunHistoryFilter === 'not-sent'" @click="collectionRunHistoryFilter = 'not-sent'">Not sent <span>{{ collectionRunHistoryResultCounts.notSent }}</span></button>
+            </div>
+            <p v-if="!filteredCollectionRunHistoryResults.length" class="api-run-detail-muted">No requests match this filter.</p>
+            <ol v-else class="api-run-request-list">
+              <li
+                v-for="(result, index) in filteredCollectionRunHistoryResults"
+                :key="`${index}-${result.id}`"
+                class="api-run-history-result"
+                data-test-id="collection-run-history-result"
+                :data-outcome="!result.sent ? 'not-sent' : result.passed ? 'passed' : 'failed'"
+              >
+                <span class="api-run-outcome" :data-outcome="!result.sent ? 'not-sent' : result.passed ? 'passed' : 'failed'">
+                  {{ !result.sent ? 'NOT SENT' : result.passed ? 'PASS' : 'FAIL' }}
+                </span>
+                <strong>{{ result.name }}</strong>
+                <code>{{ result.method }}</code>
+                <span v-if="result.sent" class="api-run-request-meta">{{ result.status ?? '—' }} · {{ result.elapsedMs ?? '—' }} ms</span>
+                <span v-if="collectionRunHistoryErrorLabel(result)" class="api-run-history-origin">
+                  {{ collectionRunHistoryErrorLabel(result) }}
+                </span>
+              </li>
+            </ol>
+            <p v-if="selectedCollectionRun.resultsTruncated" class="api-run-history-note">
+              The collection was larger than the history detail limit. Only the first 100 request results are retained.
+            </p>
+            <p class="api-run-history-note">
+              Detailed request and response data was intentionally not saved. Open the current collection and select Run to obtain a fresh full report.
+            </p>
+          </section>
+        </div>
+      </details>
       <div v-if="banner" class="api-banner" role="status" data-test-id="banner">
         {{ banner }}
       </div>
@@ -2659,7 +3576,57 @@ function onMenuSelect(key: string, node: TreeNode) {
             >
               Export resolved variables
             </button>
+            <button class="api-mini-action" type="button" data-test-id="import-postman-environment" @click="openPostmanEnvironmentPicker">
+              Import Postman environment
+            </button>
+            <button class="api-mini-action" type="button" data-test-id="export-postman-environment" @click="exportPostmanEnvironmentFile(false)">
+              Export Postman environment
+            </button>
+            <button class="api-mini-action" type="button" data-test-id="export-postman-environment-with-secrets" @click="exportPostmanEnvironmentFile(true)">
+              Export with secrets…
+            </button>
           </div>
+
+          <section v-if="postmanEnvironmentDocument" class="api-import-notes api-backup-preview" data-test-id="postman-environment-preview" aria-label="Postman environment import preview">
+            <div class="api-import-notes-head">Postman environment import preview</div>
+            <p><strong>{{ postmanEnvironmentFileName }}</strong> · {{ postmanEnvironmentDocument.name }} · {{ postmanEnvironmentDocument.variables.length }} variable(s)</p>
+            <p>{{ postmanEnvironmentDocument.variables.filter(item => item.type === 'secret').length }} secret · {{ postmanEnvironmentDocument.variables.filter(item => !item.enabled).length }} disabled · values are hidden in this preview</p>
+            <div class="api-io-row" role="group" aria-label="Environment import strategy">
+              <label class="api-openapi-field">
+                <span>Import action</span>
+                <select :value="postmanEnvironmentMode" data-test-id="postman-environment-mode" @change="changePostmanEnvironmentMode(($event.target as HTMLSelectElement).value as PostmanEnvironmentImportMode)">
+                  <option value="create">Create new environment</option>
+                  <option value="merge">Merge into existing</option>
+                  <option value="replace">Replace existing environment</option>
+                </select>
+              </label>
+              <label class="api-openapi-field">
+                <span>Target environment</span>
+                <input v-if="postmanEnvironmentMode === 'create'" v-model="postmanEnvironmentTargetName" data-test-id="postman-environment-target-new" aria-label="New environment name">
+                <select v-else v-model="postmanEnvironmentTargetName" data-test-id="postman-environment-target-existing" aria-label="Target existing environment">
+                  <option v-for="option in envOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
+                </select>
+              </label>
+            </div>
+            <div v-if="postmanEnvironmentMode === 'merge' && postmanEnvironmentConflicts.length" class="api-env-import-conflicts" data-test-id="postman-environment-conflicts">
+              <p>Choose what to do with each existing key. Existing values are kept by default.</p>
+              <label v-for="key in postmanEnvironmentConflicts" :key="key" class="api-env-import-conflict">
+                <code>{{ key }}</code>
+                <select :value="postmanEnvironmentConflictChoices[key] ?? 'keep'" :data-test-id="`postman-environment-conflict-${key}`" @change="postmanEnvironmentConflictChoices = { ...postmanEnvironmentConflictChoices, [key]: ($event.target as HTMLSelectElement).value as 'keep' | 'incoming' }">
+                  <option value="keep">Keep existing value</option>
+                  <option value="incoming">Use imported value</option>
+                </select>
+              </label>
+            </div>
+            <ul v-if="postmanEnvironmentDocument.warnings.length">
+              <li v-for="warning in postmanEnvironmentDocument.warnings" :key="warning">{{ warning }}</li>
+            </ul>
+            <p>Import is processed in this browser. It does not send requests or contact the API relay.</p>
+            <div class="api-io-row">
+              <button class="api-mini-action" type="button" data-test-id="apply-postman-environment-import" @click="applyPostmanEnvironmentImport">Apply import</button>
+              <button class="api-mini-action" type="button" data-test-id="cancel-postman-environment-import" @click="cancelPostmanEnvironmentImport">Cancel</button>
+            </div>
+          </section>
 
           <div v-if="scopeRows.length" class="api-env-variable-list" data-test-id="variable-list">
             <div
@@ -2698,16 +3665,23 @@ function onMenuSelect(key: string, node: TreeNode) {
               </div>
               <span class="api-env-origin" data-test-id="scope-origin">
                 {{ row.effectiveScope === activeScope ? 'Effective' : `Overridden by ${scopeLabel(row.effectiveScope)}` }}
+                <span v-if="row.variableType !== 'default'"> · {{ row.variableType }}</span>
               </span>
-              <button
-                class="api-mini-action"
-                :class="{ 'is-secret': row.secret }"
-                type="button"
-                data-test-id="toggle-variable-secret"
-                @click="toggleScopeSecret(row.name)"
-              >
-                {{ row.secret ? 'Secret ✓' : 'Make secret' }}
-              </button>
+              <div class="api-env-variable-actions">
+                <label class="api-env-enabled-toggle">
+                  <input type="checkbox" :checked="row.enabled" :data-test-id="`var-enabled-${row.name}`" @change="setScopeVariableEnabled(row.name, ($event.target as HTMLInputElement).checked)">
+                  Enabled
+                </label>
+                <button
+                  class="api-mini-action"
+                  :class="{ 'is-secret': row.secret }"
+                  type="button"
+                  data-test-id="toggle-variable-secret"
+                  @click="toggleScopeSecret(row.name)"
+                >
+                  {{ row.secret ? 'Secret ✓' : 'Make secret' }}
+                </button>
+              </div>
               <button
                 class="api-mini-action api-env-remove"
                 type="button"
@@ -2750,7 +3724,7 @@ function onMenuSelect(key: string, node: TreeNode) {
         </div>
 
         <p class="api-env-disclosure" data-test-id="environment-disclosure">
-          Saved in this browser's localStorage for this website's origin. Environment names and all three scopes share the legacy API Debugger store; the selection made here does not change its default environment. Secret marking applies to a variable name across scopes, masks its value here and blanks it in exports; it does not encrypt the value at rest. Variables are substituted into requests sent through the first-party API relay.
+          Saved in this browser's localStorage for this website's origin. Environment names and all three scopes share the API Debugger store; the selection made here does not change its default environment. Variable type and enabled state are preserved in backups and Postman environment files. Disabled values resolve as empty and still override broader scopes. Secret values are masked and omitted from safe exports; this does not encrypt the value at rest. Variables are substituted into requests sent through the first-party API relay.
         </p>
       </section>
 
@@ -2776,39 +3750,46 @@ function onMenuSelect(key: string, node: TreeNode) {
           <section class="api-request-section api-auth-section" aria-label="Authorization" data-test-id="request-auth">
             <div class="api-request-section-head">
               <span>Authorization</span>
-              <n-select :value="edAuthMode" :options="authModeOptions" class="api-auth-mode" data-test-id="auth-mode" @update:value="onAuthModeChange" />
+              <n-select :value="edAuthMode" :options="authModeOptions" class="api-auth-mode" data-test-id="auth-mode" :disabled="authEditorDisabled" @update:value="onAuthModeChange" />
             </div>
+            <p class="api-field-hint" data-test-id="auth-inheritance-source">{{ requestAuthSourceLabel }}</p>
+            <div class="api-auth-conflict-actions" data-test-id="auth-inheritance-actions">
+              <button v-if="edRequestAuthMode === 'inherit' || requestAuthResolution?.blocked" class="api-mini-action api-auth-action" type="button" data-test-id="auth-override" @click="overrideRequestAuth">{{ requestAuthResolution?.blocked ? 'Replace blocked auth' : 'Override for this request' }}</button>
+              <button v-else class="api-mini-action api-auth-action" type="button" data-test-id="auth-use-inherited" @click="useInheritedRequestAuth">Use inherited auth</button>
+              <button v-if="requestAuthResolution && requestAuthResolution.source.level !== 'request'" class="api-mini-action api-auth-action" type="button" data-test-id="auth-edit-parent" @click="editAuthParent">Edit parent</button>
+            </div>
+            <p v-if="requestAuthResolution?.blocked" class="api-auth-error" role="alert" data-test-id="auth-blocked">{{ requestAuthResolution.blocked }}</p>
 
             <div v-if="edAuthMode === 'bearer'" class="api-auth-fields">
               <label class="api-auth-field">
                 <span>Bearer token</span>
-                <input v-model="edAuthToken" class="api-kv-input api-auth-input" :type="authReveal ? 'text' : 'password'" autocomplete="off" placeholder="Token or secret variable" data-test-id="auth-bearer-token" @change="commitAuth">
+                <input v-model="edAuthToken" class="api-kv-input api-auth-input" :type="authReveal ? 'text' : 'password'" autocomplete="off" placeholder="Token or secret variable" data-test-id="auth-bearer-token" :disabled="authEditorDisabled" @change="commitAuth">
               </label>
-              <button class="api-mini-action api-auth-action" type="button" :aria-pressed="authReveal" data-test-id="auth-reveal" @click="authReveal = !authReveal">{{ authReveal ? 'Hide value' : 'Show value' }}</button>
+              <button class="api-mini-action api-auth-action" type="button" :aria-pressed="authReveal" data-test-id="auth-reveal" :disabled="authEditorDisabled" @click="authReveal = !authReveal">{{ authReveal ? 'Hide value' : 'Show value' }}</button>
             </div>
 
             <div v-else-if="edAuthMode === 'basic'" class="api-auth-fields api-auth-grid">
               <label class="api-auth-field">
                 <span>Username</span>
-                <input v-model="edAuthUsername" class="api-kv-input api-auth-input" autocomplete="username" placeholder="Username" data-test-id="auth-basic-username" @change="commitAuth">
+                <input v-model="edAuthUsername" class="api-kv-input api-auth-input" autocomplete="username" placeholder="Username" data-test-id="auth-basic-username" :disabled="authEditorDisabled" @change="commitAuth">
               </label>
               <label class="api-auth-field">
                 <span>Password</span>
-                <input v-model="edAuthPassword" class="api-kv-input api-auth-input" :type="authReveal ? 'text' : 'password'" autocomplete="current-password" placeholder="Password" data-test-id="auth-basic-password" @change="commitAuth">
+                <input v-model="edAuthPassword" class="api-kv-input api-auth-input" :type="authReveal ? 'text' : 'password'" autocomplete="current-password" placeholder="Password" data-test-id="auth-basic-password" :disabled="authEditorDisabled" @change="commitAuth">
               </label>
-              <button class="api-mini-action api-auth-action" type="button" :aria-pressed="authReveal" data-test-id="auth-reveal" @click="authReveal = !authReveal">{{ authReveal ? 'Hide password' : 'Show password' }}</button>
+              <button class="api-mini-action api-auth-action" type="button" :aria-pressed="authReveal" data-test-id="auth-reveal" :disabled="authEditorDisabled" @click="authReveal = !authReveal">{{ authReveal ? 'Hide password' : 'Show password' }}</button>
             </div>
 
             <div v-else-if="edAuthMode === 'api-key-header' || edAuthMode === 'api-key-query'" class="api-auth-fields api-auth-grid">
               <label class="api-auth-field">
                 <span>Key name</span>
-                <input v-model="edAuthKey" class="api-kv-input api-auth-input" autocomplete="off" placeholder="X-API-Key" data-test-id="auth-api-key-name" @change="commitAuth">
+                <input v-model="edAuthKey" class="api-kv-input api-auth-input" autocomplete="off" placeholder="X-API-Key" data-test-id="auth-api-key-name" :disabled="authEditorDisabled" @change="commitAuth">
               </label>
               <label class="api-auth-field">
                 <span>Key value</span>
-                <input v-model="edAuthValue" class="api-kv-input api-auth-input" :type="authReveal ? 'text' : 'password'" autocomplete="off" placeholder="Key value or secret variable" data-test-id="auth-api-key-value" @change="commitAuth">
+                <input v-model="edAuthValue" class="api-kv-input api-auth-input" :type="authReveal ? 'text' : 'password'" autocomplete="off" placeholder="Key value or secret variable" data-test-id="auth-api-key-value" :disabled="authEditorDisabled" @change="commitAuth">
               </label>
-              <button class="api-mini-action api-auth-action" type="button" :aria-pressed="authReveal" data-test-id="auth-reveal" @click="authReveal = !authReveal">{{ authReveal ? 'Hide value' : 'Show value' }}</button>
+              <button class="api-mini-action api-auth-action" type="button" :aria-pressed="authReveal" data-test-id="auth-reveal" :disabled="authEditorDisabled" @click="authReveal = !authReveal">{{ authReveal ? 'Hide value' : 'Show value' }}</button>
             </div>
 
             <div v-if="authLocationPreview" class="api-auth-preview" data-test-id="auth-destination">
@@ -2948,10 +3929,21 @@ function onMenuSelect(key: string, node: TreeNode) {
               <div class="api-response-status">
                 <span class="api-response-code" :data-ok="singleResponse.status >= 200 && singleResponse.status < 400">{{ singleResponse.status }} {{ singleResponse.statusText }}</span>
                 <span class="api-field-hint" data-test-id="single-response-meta">
-                  {{ singleResponse.elapsedMs }} ms · {{ singleResponseBodySize }} full body · {{ singleResponse.url }}
+                  {{ singleResponse.elapsedMs }} ms · {{ singleResponseBodySize }} displayed UTF-8 · {{ singleResponse.url }}
+                </span>
+                <span class="api-field-hint" data-test-id="single-response-content-type">
+                  Content-Type: {{ singleResponseContentType || 'not provided' }}
                 </span>
               </div>
               <div class="api-response-head-actions">
+                <button
+                  class="api-mini-action api-response-copy-action"
+                  type="button"
+                  data-test-id="copy-response-headers"
+                  @click="copySingleResponseHeaders"
+                >
+                  Copy headers
+                </button>
                 <button
                   v-if="singleCanRetry"
                   class="api-mini-action api-error-retry"
@@ -2962,7 +3954,7 @@ function onMenuSelect(key: string, node: TreeNode) {
                 >
                   Retry request
                 </button>
-                <button class="api-mini-action" type="button" data-test-id="clear-response" @click="singleResponse = null; singleCanRetry = false">Clear</button>
+                <button class="api-mini-action" type="button" data-test-id="clear-response" @click="clearSingleResponse">Clear</button>
               </div>
             </div>
             <p v-if="singleResponse.note" class="api-response-note">{{ singleResponse.note }}</p>
@@ -2970,75 +3962,192 @@ function onMenuSelect(key: string, node: TreeNode) {
               <span>Redirect target: <code>{{ singleResponse.redirect }}</code></span>
               <button class="api-mini-action" type="button" data-test-id="use-redirect-target" @click="useRedirectTarget">Use target</button>
             </div>
-            <div class="api-response-headers-row">
-              <details class="api-response-headers">
-                <summary>Response headers ({{ Object.keys(singleResponse.headers).length }})</summary>
-                <pre>{{ JSON.stringify(singleResponse.headers, null, 2) }}</pre>
-              </details>
+
+            <div class="api-response-sections" role="tablist" aria-label="Response sections" aria-orientation="horizontal" data-test-id="response-tablist">
               <button
-                class="api-mini-action api-response-copy-action"
+                id="api-studio-response-tab-body"
+                class="api-response-section-button"
                 type="button"
-                data-test-id="copy-response-headers"
-                @click="copySingleResponseHeaders"
+                role="tab"
+                data-test-id="response-section-body"
+                aria-controls="api-studio-response-panel-body"
+                :aria-selected="singleResponseSection === 'body'"
+                :tabindex="singleResponseSection === 'body' ? 0 : -1"
+                @click="singleResponseSection = 'body'"
+                @keydown="onResponseSectionKeydown($event, 'body')"
               >
-                Copy headers
+                Body <span>{{ singleResponseBodySize }}</span>
+              </button>
+              <button
+                id="api-studio-response-tab-headers"
+                class="api-response-section-button"
+                type="button"
+                role="tab"
+                data-test-id="response-section-headers"
+                aria-controls="api-studio-response-panel-headers"
+                :aria-selected="singleResponseSection === 'headers'"
+                :tabindex="singleResponseSection === 'headers' ? 0 : -1"
+                @click="singleResponseSection = 'headers'"
+                @keydown="onResponseSectionKeydown($event, 'headers')"
+              >
+                Headers <span>{{ singleResponseHeaders.total }}</span>
+              </button>
+              <button
+                id="api-studio-response-tab-tests"
+                class="api-response-section-button"
+                type="button"
+                role="tab"
+                data-test-id="response-section-tests"
+                aria-controls="api-studio-response-panel-tests"
+                :aria-selected="singleResponseSection === 'tests'"
+                :tabindex="singleResponseSection === 'tests' ? 0 : -1"
+                @click="singleResponseSection = 'tests'"
+                @keydown="onResponseSectionKeydown($event, 'tests')"
+              >
+                Tests <span>{{ singleAssertionReport?.passed ?? 0 }}/{{ singleAssertionReport?.total ?? 0 }}</span>
               </button>
             </div>
-            <div class="api-response-body-tools" role="group" aria-label="Response body tools">
-              <label class="api-response-search-label" for="api-studio-response-search">Find in body</label>
-              <input
-                id="api-studio-response-search"
-                v-model="singleResponseBodyQuery"
-                class="api-response-search"
-                type="search"
-                autocomplete="off"
-                placeholder="Search response body"
-                data-test-id="response-body-search"
-              >
-              <button
-                class="api-mini-action api-response-copy-action"
-                type="button"
-                data-test-id="copy-response-body"
-                @click="copySingleResponseBody"
-              >
-                Copy body
-              </button>
-              <span
-                v-if="singleResponseBodyQuery.trim() && singleResponseBodyView"
-                class="api-response-search-count"
-                data-test-id="response-body-search-count"
-                role="status"
-                aria-live="polite"
-              >
-                {{ singleResponseBodyView.matchedLines }} / {{ singleResponseBodyView.totalLines }} lines · {{ singleResponseBodyView.occurrences }} matches
-              </span>
-            </div>
-            <p
-              v-if="singleResponseBodyQuery.trim() && singleResponseBodyView?.matchedLines === 0"
-              class="api-response-no-match"
-              data-test-id="single-response-no-match"
-              role="status"
-            >
-              No matching lines.
-            </p>
-            <pre class="api-response-body" data-test-id="single-response-body">{{ singleResponseBodyShown }}</pre>
-            <section v-if="singleAssertionReport" class="api-assertion-results" data-test-id="single-assertion-report" aria-label="Test results">
-              <div class="api-assertion-results-head">
-                <strong>{{ singleAssertionReport.total === 0 ? 'Request sent · no enabled assertions' : `${singleAssertionReport.passed}/${singleAssertionReport.total} assertions passed` }}</strong>
-                <span v-if="singleAssertionReport.failed" class="api-assertion-failed-count">{{ singleAssertionReport.failed }} failed</span>
+
+            <section v-show="singleResponseSection === 'body'" id="api-studio-response-panel-body" class="api-response-section-panel" role="tabpanel" aria-labelledby="api-studio-response-tab-body" tabindex="0" data-test-id="response-body-panel" aria-label="Response body">
+              <p class="api-response-type-note">
+                <span>Content-Type</span>
+                <code>{{ singleResponseContentType || 'Not provided' }}</code>
+                <span>Response content is shown as text. HTML, SVG and scripts are never executed or embedded.</span>
+              </p>
+              <div class="api-response-body-tools" role="group" aria-label="Response body tools">
+                <label class="api-response-search-label" for="api-studio-response-search">Find in body</label>
+                <input
+                  id="api-studio-response-search"
+                  v-model="singleResponseBodyQuery"
+                  class="api-response-search"
+                  type="search"
+                  autocomplete="off"
+                  placeholder="Search response body"
+                  data-test-id="response-body-search"
+                >
+                <button
+                  class="api-mini-action api-response-copy-action"
+                  type="button"
+                  data-test-id="copy-response-body"
+                  @click="copySingleResponseBody"
+                >
+                  Copy body
+                </button>
+                <span
+                  v-if="singleResponseBodyQuery.trim() && singleResponseBodyView"
+                  class="api-response-search-count"
+                  data-test-id="response-body-search-count"
+                  role="status"
+                  aria-live="polite"
+                >
+                  {{ singleResponseBodyView.matchedLines }} / {{ singleResponseBodyView.totalLines }} lines · {{ singleResponseBodyView.occurrences }} matches
+                </span>
               </div>
-              <ul v-if="singleAssertionReport.total" class="api-assertion-result-list">
-                <li v-for="result in singleAssertionReport.results" :key="result.id" :data-passed="result.passed" data-test-id="assertion-result">
-                  <span class="api-assertion-result-state">{{ result.passed ? 'PASS' : 'FAIL' }}</span>
-                  <div class="api-assertion-result-copy">
-                    <strong>{{ result.label }}</strong>
-                    <span>{{ result.message }}</span>
-                  </div>
-                </li>
-              </ul>
+              <p
+                v-if="singleResponseBodyQuery.trim() && singleResponseBodyView?.matchedLines === 0"
+                class="api-response-no-match"
+                data-test-id="single-response-no-match"
+                role="status"
+              >
+                No matching lines.
+              </p>
+              <p v-if="!singleResponseBodyText" class="api-response-empty" data-test-id="single-response-body-empty">
+                Response body is empty.
+              </p>
+              <pre v-else class="api-response-body" data-test-id="single-response-body">{{ singleResponseBodyShown }}</pre>
+            </section>
+
+            <section v-show="singleResponseSection === 'headers'" id="api-studio-response-panel-headers" class="api-response-section-panel" role="tabpanel" aria-labelledby="api-studio-response-tab-headers" tabindex="0" data-test-id="response-headers-panel" aria-label="Response headers">
+              <div class="api-response-body-tools" role="group" aria-label="Response header tools">
+                <label class="api-response-search-label" for="api-studio-response-header-search">Find in headers</label>
+                <input
+                  id="api-studio-response-header-search"
+                  v-model="singleResponseHeaderQuery"
+                  class="api-response-search"
+                  type="search"
+                  autocomplete="off"
+                  placeholder="Search header name or value"
+                  data-test-id="response-header-search"
+                >
+                <span v-if="singleResponseHeaderQuery.trim()" class="api-response-search-count" data-test-id="response-header-search-count" role="status" aria-live="polite">
+                  {{ singleResponseHeaders.items.length }} / {{ singleResponseHeaders.total }} headers
+                </span>
+              </div>
+              <p v-if="!singleResponseHeaders.total" class="api-response-empty" data-test-id="response-headers-empty">
+                No response headers were returned.
+              </p>
+              <p v-else-if="!singleResponseHeaders.items.length" class="api-response-no-match" data-test-id="response-headers-no-match" role="status">
+                No headers match this search.
+              </p>
+              <dl v-else class="api-response-header-list" data-test-id="response-header-list">
+                <div v-for="header in singleResponseHeaders.items" :key="header.name" class="api-response-header-item" data-test-id="response-header-entry">
+                  <dt><code>{{ header.name }}</code></dt>
+                  <dd><code>{{ header.value || '(empty)' }}</code></dd>
+                </div>
+              </dl>
+            </section>
+
+            <section v-show="singleResponseSection === 'tests'" id="api-studio-response-panel-tests" class="api-response-section-panel" role="tabpanel" aria-labelledby="api-studio-response-tab-tests" tabindex="0" data-test-id="response-tests-panel" aria-label="Response tests">
+              <div v-if="singleAssertionSnapshot" class="api-assertion-recheck" data-test-id="assertion-recheck">
+                <p>Uses the last response only. No request or response-test script is run again; response-time checks keep the original elapsed time.</p>
+                <button class="api-mini-action api-assertion-recheck-button" type="button" data-test-id="reevaluate-assertions" @click="reevaluateSingleAssertions">Re-evaluate assertions</button>
+              </div>
+              <section v-if="singleAssertionReport" class="api-assertion-results" data-test-id="single-assertion-report" aria-label="Test results">
+                <div class="api-assertion-results-head">
+                  <strong>{{ singleAssertionReport.total === 0 ? 'Request sent · no enabled assertions' : `${singleAssertionReport.passed}/${singleAssertionReport.total} assertions passed` }}</strong>
+                  <span v-if="singleAssertionReport.failed" class="api-assertion-failed-count">{{ singleAssertionReport.failed }} failed</span>
+                </div>
+                <div v-if="singleAssertionReport.total" class="api-assertion-filter-row" role="group" aria-label="Filter assertion results" data-test-id="assertion-result-filters">
+                  <button class="api-assertion-filter" type="button" data-test-id="assertion-filter-all" :aria-pressed="singleAssertionFilter === 'all'" @click="singleAssertionFilter = 'all'">All <span>{{ singleAssertionResultCounts.all }}</span></button>
+                  <button class="api-assertion-filter" type="button" data-test-id="assertion-filter-passed" :aria-pressed="singleAssertionFilter === 'passed'" @click="singleAssertionFilter = 'passed'">Passed <span>{{ singleAssertionResultCounts.passed }}</span></button>
+                  <button class="api-assertion-filter" type="button" data-test-id="assertion-filter-failed" :aria-pressed="singleAssertionFilter === 'failed'" @click="singleAssertionFilter = 'failed'">Failed <span>{{ singleAssertionResultCounts.failed }}</span></button>
+                </div>
+                <p v-if="singleAssertionReport.total && !filteredSingleAssertionResults.length" class="api-response-empty" data-test-id="assertion-filter-empty">
+                  No {{ singleAssertionFilter }} assertions.
+                </p>
+                <ul v-else-if="filteredSingleAssertionResults.length" class="api-assertion-result-list">
+                  <li v-for="result in filteredSingleAssertionResults" :key="result.id" :data-passed="result.passed" data-test-id="assertion-result">
+                    <span class="api-assertion-result-state">{{ result.passed ? 'PASS' : 'FAIL' }}</span>
+                    <div class="api-assertion-result-copy">
+                      <strong>{{ result.label }}</strong>
+                      <span>{{ result.message }}</span>
+                    </div>
+                  </li>
+                </ul>
+              </section>
+              <p v-else class="api-response-empty" data-test-id="response-tests-empty">
+                Test results are not available for this response.
+              </p>
             </section>
           </section>
         </template>
+
+        <section v-if="selectedNode && isFolderNode(selectedNode)" class="api-request-section api-auth-section" aria-label="Collection or folder authorization" data-test-id="parent-auth-editor">
+          <div class="api-request-section-head">
+            <span>{{ selectedNode.id === tree.id ? 'Collection authorization' : 'Folder authorization' }}</span>
+            <n-select :value="edAuthMode" :options="authModeOptions" class="api-auth-mode" data-test-id="parent-auth-mode" @update:value="onAuthModeChange" />
+          </div>
+          <p class="api-field-hint" data-test-id="parent-auth-source">{{ selectedParentAuthSourceLabel }}</p>
+          <div class="api-auth-conflict-actions">
+            <button v-if="selectedNode.authBlocked" class="api-mini-action api-auth-action" type="button" data-test-id="parent-auth-use-none" @click="saveParentAuth({ type: 'none' })">Replace with No Auth</button>
+            <button v-if="selectedNode.id !== tree.id && selectedNode.auth" class="api-mini-action api-auth-action" type="button" data-test-id="parent-auth-inherit" @click="clearParentAuth">Inherit from parent</button>
+          </div>
+          <div v-if="edAuthMode === 'bearer'" class="api-auth-fields">
+            <label class="api-auth-field"><span>Bearer token</span><input v-model="edAuthToken" class="api-kv-input api-auth-input" :type="authReveal ? 'text' : 'password'" autocomplete="off" placeholder="Token or secret variable" data-test-id="parent-auth-bearer" @change="commitAuth"></label>
+            <button class="api-mini-action api-auth-action" type="button" :aria-pressed="authReveal" @click="authReveal = !authReveal">{{ authReveal ? 'Hide value' : 'Show value' }}</button>
+          </div>
+          <div v-else-if="edAuthMode === 'basic'" class="api-auth-fields api-auth-grid">
+            <label class="api-auth-field"><span>Username</span><input v-model="edAuthUsername" class="api-kv-input api-auth-input" autocomplete="username" placeholder="Username" data-test-id="parent-auth-username" @change="commitAuth"></label>
+            <label class="api-auth-field"><span>Password</span><input v-model="edAuthPassword" class="api-kv-input api-auth-input" :type="authReveal ? 'text' : 'password'" autocomplete="current-password" placeholder="Password" data-test-id="parent-auth-password" @change="commitAuth"></label>
+          </div>
+          <div v-else-if="edAuthMode === 'api-key-header' || edAuthMode === 'api-key-query'" class="api-auth-fields api-auth-grid">
+            <label class="api-auth-field"><span>Key name</span><input v-model="edAuthKey" class="api-kv-input api-auth-input" autocomplete="off" placeholder="X-API-Key" data-test-id="parent-auth-key-name" @change="commitAuth"></label>
+            <label class="api-auth-field"><span>Key value</span><input v-model="edAuthValue" class="api-kv-input api-auth-input" :type="authReveal ? 'text' : 'password'" autocomplete="off" placeholder="Key value or secret variable" data-test-id="parent-auth-key-value" @change="commitAuth"></label>
+          </div>
+          <p v-if="authLocationPreview" class="api-auth-preview" data-test-id="parent-auth-destination"><span class="api-field-hint">Generated destination</span><code>{{ authLocationPreview }}</code></p>
+          <p class="api-field-hint">Descendant requests inherit the nearest configured profile. A request can override it or explicitly choose No Auth.</p>
+          <p class="api-auth-disclosure">Profiles remain in this browser's localStorage and are not encrypted at rest. Use a secret environment variable for reusable credentials.</p>
+        </section>
 
         <!-- 脚本面板 + 三层继承链 -->
         <div class="api-scripts" data-test-id="script-panel">
@@ -3162,8 +4271,9 @@ function onMenuSelect(key: string, node: TreeNode) {
             </strong>
             <span v-if="runSummary" class="api-run-line">
               {{ runSummary.results.length }}/{{ runSummary.total }} requests ·
-              {{ runSummary.results.filter(result => result.passed).length }} passed ·
-              {{ runSummary.results.filter(result => !result.passed).length }} failed ·
+              {{ runSummary.results.filter(result => result.sent && result.passed).length }} passed ·
+              {{ runResultCounts.failed }} failed ·
+              {{ runResultCounts.notSent }} not sent ·
               {{ runSummary.assertionsPassed }}/{{ runSummary.assertionsTotal }} assertions ·
               {{ runSummary.scriptTestsPassed }}/{{ runSummary.scriptTestsTotal }} script tests
               <span v-if="runSummary.total > runSummary.results.length"> · {{ runSummary.total - runSummary.results.length }} not run</span>
@@ -3211,9 +4321,16 @@ function onMenuSelect(key: string, node: TreeNode) {
           </p>
         </div>
 
+        <div v-if="runSummary" class="api-run-filters" role="group" aria-label="Filter collection run results">
+          <button class="api-run-filter-button" type="button" data-test-id="run-filter-all" :aria-pressed="runResultFilter === 'all'" @click="runResultFilter = 'all'">All <span>{{ runResultCounts.all }}</span></button>
+          <button class="api-run-filter-button" type="button" data-test-id="run-filter-failed" :aria-pressed="runResultFilter === 'failed'" @click="runResultFilter = 'failed'">Failed <span>{{ runResultCounts.failed }}</span></button>
+          <button class="api-run-filter-button" type="button" data-test-id="run-filter-not-sent" :aria-pressed="runResultFilter === 'not-sent'" @click="runResultFilter = 'not-sent'">Not sent <span>{{ runResultCounts.notSent }}</span></button>
+          <span class="api-run-filter-count" data-test-id="run-result-filter-count" aria-live="polite">Showing {{ filteredRunResults.length }} of {{ runResultCounts.all }} completed requests</span>
+        </div>
         <div v-if="runSummary" class="api-run-finished">
-          <ol class="api-run-request-list" data-test-id="run-result-list">
-            <li v-for="(result, index) in runSummary.results" :key="`${index}-${result.id}`">
+          <p v-if="!filteredRunResults.length" class="api-run-detail-muted" data-test-id="run-filter-empty">No requests match this filter.</p>
+          <ol v-else class="api-run-request-list" data-test-id="run-result-list">
+            <li v-for="(result, index) in filteredRunResults" :key="`${index}-${result.id}`">
               <details
                 class="api-run-request"
                 data-test-id="run-request-result"
@@ -3230,6 +4347,24 @@ function onMenuSelect(key: string, node: TreeNode) {
                   </span>
                 </summary>
                 <div class="api-run-request-detail">
+                  <div class="api-run-request-actions">
+                    <button
+                      v-if="findRequestNode(tree, result.id)"
+                      class="api-tool-btn api-run-open-request"
+                      type="button"
+                      data-test-id="run-request-open"
+                      aria-label="Open request in collection"
+                      title="Open the saved request without sending it again"
+                      @click="openRequestFromRun(result)"
+                    >
+                      Open request
+                    </button>
+                    <p v-else class="api-run-request-unavailable" data-test-id="run-request-unavailable">
+                      This saved request is no longer in the collection. Its result remains in this run report.
+                    </p>
+                  </div>
+                  <p v-if="result.errorOrigin" class="api-run-error-origin" data-test-id="run-error-origin">{{ runErrorOriginLabel(result) }}<span v-if="result.retryable"> · Manual retry available</span></p>
+                  <p v-if="result.retryable" class="api-run-retry-guidance" data-test-id="run-retry-guidance">Open the saved request, review the current environment and settings, then choose Send. API Studio never retries automatically.</p>
                   <p v-if="result.error" class="api-run-detail-error">{{ redactRunText(result.error) }}</p>
                   <p v-if="result.scriptError" class="api-run-detail-error">{{ redactRunText(result.scriptError) }}</p>
                   <section v-if="result.report?.results.length" class="api-run-checks" aria-label="Request assertions">
@@ -3272,6 +4407,7 @@ function onMenuSelect(key: string, node: TreeNode) {
           </details>
         </div>
       </div>
+
     </section>
 
     <!-- 删除确认 -->
@@ -4110,6 +5246,130 @@ function onMenuSelect(key: string, node: TreeNode) {
   min-width: 0;
 }
 
+.api-response-sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--api-border);
+}
+
+.api-response-section-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 88px;
+  min-height: 44px;
+  padding: 7px 12px;
+  border: 1px solid var(--api-border);
+  border-radius: 999px;
+  background: var(--api-surface);
+  color: var(--api-text-soft);
+  font: inherit;
+  font-size: var(--api-fs-sm);
+  cursor: pointer;
+}
+
+.api-response-section-button span {
+  color: var(--api-text-muted);
+  font-family: var(--api-font-mono);
+  font-size: var(--api-fs-xs);
+}
+
+.api-response-section-button[aria-pressed='true'] {
+  border-color: var(--api-primary);
+  background: var(--api-surface-2);
+  color: var(--api-text);
+  box-shadow: inset 0 0 0 1px var(--api-primary);
+}
+
+.api-response-section-button:focus-visible {
+  outline: 2px solid var(--api-primary);
+  outline-offset: 2px;
+}
+
+.api-response-section-panel {
+  min-width: 0;
+}
+
+.api-response-type-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  margin: 0 0 8px;
+  color: var(--api-text-muted);
+  font-size: var(--api-fs-xs);
+  line-height: 1.5;
+}
+
+.api-response-type-note code {
+  color: var(--api-text);
+  font-family: var(--api-font-mono);
+}
+
+.api-response-empty {
+  margin: 0;
+  padding: 14px 12px;
+  border: 1px dashed var(--api-border);
+  border-radius: var(--api-radius-sm);
+  color: var(--api-text-muted);
+  font-size: var(--api-fs-sm);
+}
+
+.api-response-header-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  border: 1px solid var(--api-border);
+  border-radius: var(--api-radius-sm);
+  overflow: hidden;
+}
+
+.api-response-header-item {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.8fr) minmax(0, 1.4fr);
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--api-border);
+}
+
+.api-response-header-item:last-child {
+  border-bottom: 0;
+}
+
+.api-response-header-item dt,
+.api-response-header-item dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.api-response-header-item dt {
+  color: var(--api-text-soft);
+  font-weight: 650;
+}
+
+.api-response-header-item dd {
+  color: var(--api-text);
+}
+
+.api-response-header-item code {
+  font-family: var(--api-font-mono);
+  font-size: var(--api-fs-xs);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 520px) {
+  .api-response-header-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+
 .api-response-copy-action {
   min-height: 44px;
   padding-inline: 12px;
@@ -4252,6 +5512,55 @@ function onMenuSelect(key: string, node: TreeNode) {
   font-family: var(--api-font-mono);
 }
 
+.api-run-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--api-border);
+}
+
+.api-run-filter-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 11px;
+  border: 1px solid var(--api-border);
+  border-radius: 999px;
+  background: var(--api-surface);
+  color: var(--api-text-soft);
+  font: inherit;
+  font-size: var(--api-fs-sm);
+  cursor: pointer;
+}
+
+.api-run-filter-button[aria-pressed='true'] {
+  border-color: var(--api-primary);
+  color: var(--api-text);
+  box-shadow: inset 0 0 0 1px var(--api-primary);
+}
+
+.api-run-filter-count {
+  margin-left: auto;
+  color: var(--api-text-soft);
+  font-size: var(--api-fs-sm);
+}
+
+.api-run-error-origin {
+  margin: 0 0 4px;
+  color: var(--api-text);
+  font-size: var(--api-fs-sm);
+  font-weight: 650;
+}
+
+.api-run-retry-guidance {
+  margin: 0 0 8px;
+  color: var(--api-text-soft);
+  font-size: var(--api-fs-sm);
+  line-height: 1.5;
+}
 .api-run-output {
   margin: 0;
   padding: 12px;
@@ -4367,6 +5676,27 @@ function onMenuSelect(key: string, node: TreeNode) {
   font-size: var(--api-fs-xs);
 }
 
+.api-run-request-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--api-border);
+}
+
+.api-run-open-request {
+  min-height: 44px;
+}
+
+.api-run-request-unavailable {
+  margin: 0;
+  color: var(--api-text-soft);
+  font-size: var(--api-fs-sm);
+  line-height: 1.45;
+  text-align: right;
+}
+
 .api-run-request-meta {
   color: var(--api-text-muted);
   font-size: var(--api-fs-xs);
@@ -4454,6 +5784,176 @@ function onMenuSelect(key: string, node: TreeNode) {
 
 .api-run-report-actions {
   margin: 9px 0;
+}
+
+.api-run-history {
+  /* Keep the first-screen disclosure visible in the long flex editor.
+     overflow:hidden otherwise lets this flex item shrink and clip its summary. */
+  flex: 0 0 auto;
+  min-width: 0;
+  margin: 0 0 12px;
+  border: 1px solid var(--api-border);
+  border-radius: var(--api-radius);
+  background: var(--api-surface);
+  overflow: hidden;
+}
+
+.api-run-history-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 9px 12px;
+  color: var(--api-text);
+  cursor: pointer;
+}
+
+.api-run-history-summary > span:first-child {
+  display: grid;
+  gap: 3px;
+}
+
+.api-run-history-summary small,
+.api-run-history-item-copy span,
+.api-run-history-detail-head span {
+  color: var(--api-text-muted);
+  font-size: var(--api-fs-xs);
+}
+
+.api-run-history-content {
+  display: grid;
+  gap: 10px;
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--api-border);
+}
+
+.api-run-history-note,
+.api-run-history-notice,
+.api-run-history-empty {
+  margin: 0;
+  color: var(--api-text-soft);
+  font-size: var(--api-fs-sm);
+  line-height: 1.5;
+}
+
+.api-run-history-notice {
+  color: var(--api-warning, var(--api-text));
+}
+
+.api-run-history-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.api-run-history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--api-border);
+  border-radius: var(--api-radius-sm);
+}
+
+.api-run-history-item-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.api-run-history-item-copy strong,
+.api-run-history-item-copy span {
+  overflow-wrap: anywhere;
+}
+
+.api-run-history-item-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.api-run-history-item-actions .api-tool-btn,
+.api-run-history-footer .api-tool-btn,
+.api-run-history-detail-head .api-tool-btn {
+  min-height: 40px;
+}
+
+.api-run-history-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--api-text-muted);
+  font-size: var(--api-fs-xs);
+}
+
+.api-run-history-detail {
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--api-border);
+}
+
+.api-run-history-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.api-run-history-detail-head > div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.api-run-history-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.api-run-history-result {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--api-border);
+}
+
+.api-run-history-result strong {
+  overflow-wrap: anywhere;
+}
+
+.api-run-history-origin {
+  color: var(--api-text-muted);
+  font-size: var(--api-fs-xs);
+}
+
+@media (max-width: 640px) {
+  .api-run-history-item,
+  .api-run-history-detail-head {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .api-run-history-item-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .api-run-history-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
 
 .api-editor-empty {
@@ -4852,6 +6352,64 @@ function onMenuSelect(key: string, node: TreeNode) {
   color: var(--api-danger, #c44);
   font-size: var(--api-fs-xs);
 }
+.api-assertion-recheck {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 10px 0;
+  padding: 9px 10px;
+  border: 1px solid var(--api-border);
+  border-radius: var(--api-radius-sm);
+  background: var(--api-surface-2);
+}
+.api-assertion-recheck p {
+  flex: 1 1 240px;
+  margin: 0;
+  color: var(--api-text-soft);
+  font-size: var(--api-fs-xs);
+  line-height: 1.55;
+}
+.api-assertion-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 9px;
+}
+.api-assertion-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 7px 12px;
+  border: 1px solid var(--api-border);
+  border-radius: 999px;
+  background: var(--api-surface-2);
+  color: var(--api-text-soft);
+  font: inherit;
+  font-size: var(--api-fs-xs);
+  cursor: pointer;
+}
+.api-assertion-recheck-button {
+  min-height: 44px;
+  padding-inline: 14px;
+}
+.api-assertion-filter:focus-visible,
+.api-assertion-recheck-button:focus-visible {
+  outline: 2px solid var(--api-primary, currentColor);
+  outline-offset: 2px;
+}
+.api-assertion-filter[aria-pressed="true"] {
+  border-color: var(--api-accent, var(--api-border));
+  background: var(--api-surface-3);
+  color: var(--api-text);
+  font-weight: 650;
+}
+.api-assertion-filter span {
+  color: var(--api-text);
+  font-variant-numeric: tabular-nums;
+}
 .api-assertion-result-list {
   display: grid;
   gap: 6px;
@@ -5025,7 +6583,7 @@ function onMenuSelect(key: string, node: TreeNode) {
 }
 .api-env-variable-row {
   display: grid;
-  grid-template-columns: minmax(115px, 0.85fr) minmax(180px, 1.35fr) minmax(110px, 0.8fr) auto auto;
+  grid-template-columns: minmax(115px, 0.85fr) minmax(180px, 1.35fr) minmax(110px, 0.8fr) auto;
   align-items: center;
   gap: 7px;
   padding: 8px;
@@ -5041,6 +6599,31 @@ function onMenuSelect(key: string, node: TreeNode) {
 }
 .api-env-variable-value input {
   flex: 1 1 auto;
+}
+.api-env-variable-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.api-env-enabled-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--api-text-soft);
+  font-size: var(--api-fs-xs);
+  white-space: nowrap;
+}
+.api-env-import-conflicts {
+  display: grid;
+  gap: 7px;
+}
+.api-env-import-conflict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 .api-env-origin {
   color: var(--api-text-faint);
@@ -5113,15 +6696,17 @@ function onMenuSelect(key: string, node: TreeNode) {
   }
   .api-env-variable-name,
   .api-env-variable-value,
-  .api-env-origin {
+  .api-env-origin,
+  .api-env-variable-actions {
     grid-column: 1 / -1;
   }
   .api-env-variable-value {
-    grid-column: 1;
+    grid-column: 1 / -1;
   }
   .api-env-variable-row .api-env-remove {
     grid-column: 2;
-    grid-row: 2;
+    grid-row: auto;
+    justify-self: end;
   }
   .api-env-variable-add {
     grid-template-columns: minmax(0, 1fr) auto;

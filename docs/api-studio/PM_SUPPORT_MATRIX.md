@@ -56,3 +56,36 @@
 
 - 浏览器 CSP 评估：页面级 meta CSP 无法表达 connect-src（规范限制），不做虚假声明；Worker 级部署环境验证登记为后续项（终审 P1-09）。
 - CLI 侧沙箱独立传输实现，pm 语义与守卫共用同一份源码（§5 硬约束）。
+
+
+## Authentication inheritance (Collection / Folder / Request)
+
+Authentication inheritance is a workspace request feature, not a `pm.*` script API. It is resolved by the shared tree resolver before explicit Send/Run.
+
+- Resolution order: Collection → nearest Folder → Request override.
+- Request `No Auth` is an explicit override and stops the chain.
+- Old tree requests without `authMode` keep request-local behavior; legacy flat saved requests migrate as overrides.
+- Postman auth omitted means inherit. A declared but unsupported auth scheme is blocked and never falls through to an ancestor profile.
+- Only No Auth, Bearer, Basic and API Key in Header/Query are supported by this slice. No OAuth compatibility is claimed.
+- Passive editing, navigation, readiness and History actions do not call Relay. Only explicit Send/Run materializes outbound credentials.
+- Inherited profiles are not copied into child request data or request/run history. Browser localStorage is not encrypted at rest.
+
+
+## Postman Environment v2 JSON interoperability (environment scope only)
+
+The workspace environment store now keeps backward-compatible variable metadata by scope:
+- Values remain browser-local strings under Environment / shared Collection / Global.
+- Variable metadata is scoped to each Environment (plus the existing shared Collection and Global scopes): `enabled: boolean`, `type: default | secret | any`.
+- Old records with string-only values migrate as enabled/default. Legacy name-wide secret markers are materialized into scoped secret metadata before a scope-specific edit.
+- Resolution remains Environment → Collection → Global. A disabled variable resolves as an empty string while retaining its precedence position; it never falls back to a broader-scope credential.
+- Postman Environment JSON import is limited to one selected Environment. It validates the complete file before mutation and exposes create / merge / replace, per-key keep-or-incoming choices, duplicate-key rejection, unknown-metadata warnings and no-network preview.
+- Postman export is safe-by-default: scoped secret values are blanked while retaining `type: secret`. Literal secret export requires a separate explicit confirmation.
+- API Studio backup v5 preserves variable metadata; v1–v4 remain accepted and migrate with enabled/default semantics (existing legacy secret markers remain secret).
+- This does not claim full Postman data portability. Collection `variable[]` is deferred until Collection variables are keyed to individual Collection IDs. Global environment files are also deferred until their target/collision behavior is explicit.
+- Local storage is plaintext at rest. Secret masking and export redaction do not provide encryption or a hosted vault.
+
+Regression anchors:
+- `src/tools/api-debugger/environments.test.ts`
+- `src/tools/api-debugger/postman-environment.test.ts`
+- `src/tools/api-debugger/backup.test.ts`
+- `src/api-studio-product/postman-environment.site.e2e.spec.ts`

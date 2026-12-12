@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import { stringify as stringifyToml } from 'iarna-toml-esm';
-import { parse as parseYaml } from 'yaml';
-import { withDefaultOnError } from '../../utils/defaults';
+import {
+  convertYamlToToml,
+  getYamlToTomlValidationMessage,
+} from './yaml-to-toml.service';
 import type { UseValidationRule } from '@/composable/validation';
 
-const convertYamlToToml = (value: string) => [stringifyToml(parseYaml(value))].flat().join('\n').trim();
-
-const transformer = (value: string) => value.trim() === '' ? '' : withDefaultOnError(() => convertYamlToToml(value), '');
+const transformer = (value: string) => convertYamlToToml(value);
 
 const rules: UseValidationRule<string>[] = [
   {
-    validator: (v: string) => v === '' || parseYaml(v),
-    message: 'Provided JSON is not valid.',
+    validator: value => getYamlToTomlValidationMessage(value) === null,
+    message: '{0}',
+    getErrorMessage: value => getYamlToTomlValidationMessage(value) ?? '',
   },
 ];
 </script>

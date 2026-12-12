@@ -1,8 +1,8 @@
 name: verify
 
-# 只做质量门禁，不负责发布。
-# 发布由 Cloudflare Pages 的 Git 集成负责（push main 即自动构建上线）。
-# 两条链路职责不重叠 —— Actions 答"能不能发"，Cloudflare 答"发"。
+# 负责 Cloudflare 兼容构建与产品浏览器验收，不负责发布。
+# Main 的 dist/ 构建后立即运行选定 Chromium 回归，测试同一份产物；
+# API Studio 是独立产品，仅在变更触及其产品或共享运行时路径时构建并运行 E2E。发布仍由 Cloudflare Pages Git 集成负责。
 #
 # 这里刻意复刻 Cloudflare 侧的构建环境：node 22.16.0（v3 镜像默认值，来自 .nvmrc）
 # + pnpm 9.11.0（与 package.json 的 packageManager 一致）。
@@ -13,25 +13,64 @@ on:
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
+  pull-requests: read
+  actions: read
 
 jobs:
-  build:
+  classify-docs-only:
+    if: ${{ github.event_name == 'pull_request' || github.event_name == 'push' }}
     runs-on: ubuntu-latest
-    # 仓库转私有后 runner 规格从 4 核/16GB 降到 2 核/7GB（公共仓库才免费给大规格），
-    # Node 默认堆上限不够跑完 vue-tsc + vite 构建，实测在 2GB 附近 OOM（exit 134）。
-    # 显式放宽到 4GB，给系统和其余进程留余量。
+    outputs:
+      docs_only: ${{ steps.classify.outputs.docs_only }}
+      reuse_main_checks: ${{ steps.reuse.outputs.reuse_main_checks }}
+      api_studio_validation: ${{ steps.classify.outputs.api_studio_validation }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Test the docs-only classifier
+        run: node --test scripts/classify-docs-only.check.mjs
+      - name: Classify changed paths (fail closed)
+        id: classify
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/classify-docs-only.mjs
+      - name: Test safe Main merge-check reuse and crawl scoping
+        run: node --test scripts/detect-main-merge-reuse.node-check.mjs scripts/seo-crawl-gate-selection.node-check.mjs scripts/homepage-discovery.node-check.mjs
+      - name: Test CI and Verify validation ownership
+        run: node --test scripts/workflow-validation-ownership.check.mjs scripts/verify-gate-aggregation.node-check.mjs scripts/unit-converter-production-smoke.node-check.mjs scripts/workflow-action-runtime.node-check.mjs
+      - name: Reuse only successful checks for a tree-identical merged PR
+        id: reuse
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_REF: ${{ github.ref }}
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/detect-main-merge-reuse.mjs
+
+  main-validation:
+    needs: classify-docs-only
+    if: ${{ !cancelled() && (needs.classify-docs-only.result != 'success' || (needs.classify-docs-only.outputs.docs_only != 'true' && needs.classify-docs-only.outputs.reuse_main_checks != 'true')) }}
+    runs-on: ubuntu-latest
+    # Keep Main's Cloudflare-compatible build and its browser suite on the same runner/artifact.
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6.1.0
         with:
           version: 9.11.0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.1.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
@@ -52,18 +91,457 @@ jobs:
       - name: 类型检查 + 构建
         run: pnpm run build
 
-      # The independent API Studio product site is a separate build output.
-      # This validates /, /app/, and task guides without changing DigDevBox Main's dist/.
-      - name: 构建独立 API Studio 产品站
-        env:
-          API_STUDIO_SITE_URL: https://apistudio.digdevbox.com
-        run: pnpm run build:api-studio
+      # Focused browser checks cover pages with measurable search exposure and
+      # the key usage explanations added for those intents.
+      - name: Install Noto CJK fonts for readable multilingual screenshots
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          fc-cache -f
+          fc-match :lang=zh
 
-      - name: 安装 Chromium（API Studio 产品站）
+      - name: Install Chromium for targeted E2E
         run: pnpm exec playwright install chromium
 
-      - name: API Studio 独立站浏览器验收
-        run: pnpm run test:e2e:api-studio
+      - name: E2E — JSON Workspace privacy, P0 tools, image/network tools, SVG and key workflows
+        run: >-
+          pnpm exec playwright test
+          src/tools/json-workspace/json-workspace.e2e.spec.ts
+          src/tools/json-diff/json-diff.e2e.spec.ts
+          src/tools/json-viewer/json-viewer.e2e.spec.ts
+          src/tools/password-generator/password-generator.e2e.spec.ts
+          src/tools/uuid-generator/uuid-generator.e2e.spec.ts
+          src/tools/ulid-generator/ulid-generator.e2e.spec.ts
+          src/tools/math-evaluator/math-evaluator.e2e.spec.ts
+          src/tools/base64-string-converter/base64-string-converter.e2e.spec.ts
+          src/tools/url-encoder/url-encoder.e2e.spec.ts
+          src/tools/url-parser/url-parser.e2e.spec.ts
+          src/tools/chmod-calculator/chmod-calculator.e2e.spec.ts
+          src/tools/nanoid-generator/nanoid-generator.e2e.spec.ts
+          src/tools/hmac-generator/hmac-generator.e2e.spec.ts
+          src/tools/color-contrast-checker/color-contrast-checker.e2e.spec.ts
+          src/tools/docker-run-to-docker-compose-converter/docker-run-to-docker-compose-converter.e2e.spec.ts
+          src/tools/prepare-deployment/prepare-deployment.e2e.spec.ts
+          src/tools/regex-memo/regex-memo.e2e.spec.ts
+          src/tools/percentage-calculator/percentage-calculator.e2e.spec.ts
+          src/tools/numeronym-generator/numeronym-generator.e2e.spec.ts
+          src/tools/eta-calculator/eta-calculator.e2e.spec.ts
+          src/tools/ipv6-ula-generator/ipv6-ula-generator.e2e.spec.ts
+          src/tools/text-statistics/text-statistics.e2e.spec.ts
+          src/tools/http-headers/http-headers.e2e.spec.ts
+          src/tools/http-status-codes/http-status-codes.e2e.spec.ts
+          src/tools/http-status-checker/http-status-checker.e2e.spec.ts
+          src/tools/slugify-string/slugify-string.e2e.spec.ts
+          src/tools/redirect-generator/redirect-generator.e2e.spec.ts
+          src/tools/basic-auth-generator/basic-auth-generator.e2e.spec.ts
+          src/tools/htpasswd-generator/htpasswd-generator.e2e.spec.ts
+          src/tools/regex-tester/regex-tester.e2e.spec.ts
+          src/tools/safelink-decoder/safelink-decoder.e2e.spec.ts
+          src/tools/unit-converter/unit-converter.e2e.spec.ts
+          src/tools/unix-timestamp-converter/unix-timestamp-converter.e2e.spec.ts
+          src/tools/crontab-generator/crontab-generator.e2e.spec.ts
+          src/tools/yaml-to-toml/yaml-to-toml.e2e.spec.ts
+          src/tools/toml-to-yaml/toml-to-yaml.e2e.spec.ts
+          src/tools/json-to-toml/json-to-toml.e2e.spec.ts
+          src/tools/toml-to-json/toml-to-json.e2e.spec.ts
+          src/tools/yaml-to-json-converter/yaml-to-json.e2e.spec.ts
+          src/tools/csv-to-json/csv-to-json.e2e.spec.ts
+          src/tools/sql-prettify/sql-prettify.e2e.spec.ts
+          src/tools/base64-file-converter/base64-file-converter.e2e.spec.ts
+          src/tools/pdf-merge/pdf-tools.e2e.spec.ts
+          src/tools/pdf-signature-checker/pdf-signature-checker.e2e.spec.ts
+          src/tools/ipv4-subnet-calculator/ipv4-subnet-calculator.e2e.spec.ts
+          src/tools/ipv4-range-expander/ipv4-range-expander.e2e.spec.ts
+          src/tools/xml-to-json/xml-to-json.e2e.spec.ts
+          src/tools/markdown-to-html/markdown-to-html.e2e.spec.ts
+          src/tools/xml-formatter/xml-formatter.e2e.spec.ts
+          src/tools/yaml-viewer/yaml-viewer.e2e.spec.ts
+          src/tools/case-converter/case-converter.e2e.spec.ts
+          src/tools/user-agent-parser/user-agent-parser.e2e.spec.ts
+          src/tools/otp-code-generator-and-validator/otp-code-generator.e2e.spec.ts
+          src/tools/password-strength-analyser/password-strength-analyser.e2e.spec.ts
+          src/tools/iban-validator-and-parser/iban-validator-and-parser.e2e.spec.ts
+          src/tools/favicon-generator/favicon-generator.e2e.spec.ts
+          src/tools/qr-code-generator/qr-code-generator.e2e.spec.ts
+          src/tools/wifi-qr-code-generator/wifi-qr-code-generator.e2e.spec.ts
+          src/tools/html-entities/html-entities.e2e.spec.ts
+          src/tools/integer-base-converter/integer-base-converter.e2e.spec.ts
+          src/tools/rmb-uppercase/rmb-uppercase.e2e.spec.ts
+          src/tools/html-wysiwyg-editor/html-wysiwyg-editor.e2e.spec.ts
+          src/tools/bcrypt/bcrypt.e2e.spec.ts
+          src/tools/json-to-get-params/json-to-get-params.e2e.spec.ts
+          src/tools/git-memo/git-memo.e2e.spec.ts
+          src/tools/text-replacer/text-replacer.e2e.spec.ts
+          src/tools/mime-types/mime-types.e2e.spec.ts
+          src/tools/phone-parser-and-formatter/phone-parser-and-formatter.e2e.spec.ts
+          src/tools/image-resize/image-resize.e2e.spec.ts
+          src/tools/image-crop/image-crop.e2e.spec.ts
+          src/tools/image-color-picker/image-color-picker.e2e.spec.ts
+          src/tools/image-compress/image-compress.e2e.spec.ts
+          src/tools/image-to-pdf/image-to-pdf.e2e.spec.ts
+          src/tools/text-diff/text-diff.e2e.spec.ts
+          src/tools/rsa-key-pair-generator/rsa-key-pair-generator.e2e.spec.ts
+          src/tools/whois-lookup/whois-lookup.e2e.spec.ts
+          src/tools/meta-tag-generator/meta-tag-generator.e2e.spec.ts
+          src/tools/ipv4-address-converter/ipv4-address-converter.e2e.spec.ts
+          src/tools/mac-address-generator/mac-address-generator.e2e.spec.ts
+          src/tools/svg-placeholder-generator/svg-placeholder-generator.e2e.spec.ts
+          src/tools/temperature-converter/temperature-converter.e2e.spec.ts
+          src/tools/px-rem-converter/px-rem-converter.e2e.spec.ts
+          src/pages/home-task-discovery.e2e.spec.ts
+          src/pages/static-html-discovery.e2e.spec.ts
+          src/pages/homepage-visual-baseline.e2e.spec.ts
+          src/components/CollapsibleToolMenu.e2e.spec.ts
+          src/tools/api-debugger/api-studio.e2e.ts
+          src/tools/jwt-parser/jwt-parser.e2e.spec.ts
+          src/analytics-consent.e2e.spec.ts
+          src/tools/color-converter/color-converter.e2e.spec.ts
+          src/tools/date-time-converter/date-time-converter.e2e.spec.ts
+          src/tools/json-to-csv/json-to-csv.e2e.spec.ts
+          src/tools/json-to-yaml-converter/json-to-yaml.e2e.spec.ts
+          src/tools/list-converter/list-converter.e2e.spec.ts
+          src/tools/text-to-binary/text-to-binary.e2e.spec.ts
+          src/tools/text-to-unicode/text-to-unicode.e2e.spec.ts
+          src/tools/token-generator/token-generator.e2e.spec.ts
+          --project=chromium
+
+      - name: Upload P0 SEO tool responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: p0-seo-tool-responsive-${{ github.sha }}
+          path: test-results/**/p0-seo-*.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload CSV-to-JSON and SQL Formatter responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: csv-to-json-sql-prettify-responsive-${{ github.sha }}
+          path: |
+            test-results/**/seo-p1-csv-to-json-320.png
+            test-results/**/seo-p1-sql-prettify-320.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload Base64, IPv4 and MAC network-tool responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: ipv4-network-tools-responsive-${{ github.sha }}
+          path: |
+            test-results/**/seo-p1-base64-file-converter-320.png
+            test-results/**/seo-p1-ipv4-subnet-calculator-320.png
+            test-results/**/seo-p1-ipv4-range-expander-320.png
+            test-results/**/seo-p2-ipv4-address-converter-320.png
+            test-results/**/seo-p2-mac-address-generator-320.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload PDF Merge, Split, Compress and Watermark responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: pdf-tools-responsive-${{ github.sha }}
+          path: test-results/**/seo-pdf-*-320.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload XML to JSON and Markdown to HTML responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: xml-to-json-markdown-to-html-responsive-${{ github.sha }}
+          path: |
+            test-results/**/seo-p1-xml-to-json-320.png
+            test-results/**/seo-p1-markdown-to-html-320.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload Case Converter and User Agent Parser responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: case-converter-user-agent-parser-responsive-${{ github.sha }}
+          path: |
+            test-results/**/seo-p1-case-converter-320.png
+            test-results/**/seo-p1-user-agent-parser-320.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload XML Formatter and YAML Prettify responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: xml-formatter-yaml-prettify-responsive-${{ github.sha }}
+          path: |
+            test-results/**/p2-seo-xml-formatter-320.png
+            test-results/**/p1-seo-yaml-prettify-*.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload JSON, TOML and YAML converter responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: json-toml-yaml-converters-responsive-${{ github.sha }}
+          path: |
+            test-results/**/p1-seo-json-to-toml-320.png
+            test-results/**/p1-seo-toml-to-json-320.png
+            test-results/**/p1-seo-yaml-to-json-320.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload Temperature and PX to REM responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: temperature-px-rem-responsive-${{ github.sha }}
+          path: |
+            test-results/**/seo-p1-temperature-converter-320.png
+            test-results/**/seo-p1-px-rem-converter-320.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload OTP, Password Strength and IBAN responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: otp-password-iban-responsive-${{ github.sha }}
+          path: |
+            test-results/**/seo-p1-otp-generator-320.png
+            test-results/**/seo-p1-password-strength-320.png
+            test-results/**/seo-p1-iban-validator-320.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload Favicon and QR generators responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: favicon-qr-wifi-generators-responsive-${{ github.sha }}
+          path: |
+            test-results/**/seo-p1-favicon-generator-320.png
+            test-results/**/seo-p1-qr-code-generator-320.png
+            test-results/**/seo-p1-wifi-qr-code-generator-320.png
+          if-no-files-found: warn
+          retention-days: 3
+      - name: Upload HTML Entities, Base Converter and WYSIWYG responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: html-entities-base-wysiwyg-responsive-${{ github.sha }}
+          path: |
+            test-results/**/html-entities-320.png
+            test-results/**/integer-base-converter-320.png
+            test-results/**/html-wysiwyg-editor-320.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload Bcrypt, JSON Query and Git Memo responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: bcrypt-json-query-git-memo-responsive-${{ github.sha }}
+          path: |
+            test-results/**/seo-p1-bcrypt-320.png
+            test-results/**/seo-p1-json-to-get-params-320.png
+            test-results/**/seo-p1-git-memo-320.png
+          if-no-files-found: warn
+          retention-days: 3
+
+
+      - name: Upload Text Replacer, MIME Types and Phone Parser responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: text-mime-phone-responsive-${{ github.sha }}
+          path: |
+            test-results/**/seo-p2-text-replacer-320.png
+            test-results/**/seo-p2-mime-types-320.png
+            test-results/**/seo-p2-phone-parser-320.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload Image tools and SVG Placeholder responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: image-tools-svg-placeholder-responsive-${{ github.sha }}
+          path: |
+            test-results/**/seo-p1-image-resize-320.png
+            test-results/**/seo-p1-image-crop-320.png
+            test-results/**/seo-p1-image-color-picker-320.png
+            test-results/**/seo-p2-svg-placeholder-generator-320.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload P1 existing-route workflow responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: p1-existing-route-workflows-responsive-${{ github.sha }}
+          path: |
+            test-results/**/p1-image-compress-320.png
+            test-results/**/p1-image-to-pdf-320.png
+            test-results/**/p1-text-diff-320.png
+            test-results/**/p1-whois-lookup-320.png
+            test-results/**/p1-og-meta-generator-320.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload consent and privacy settings responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: privacy-consent-responsive-${{ github.sha }}
+          path: test-results/**/privacy-consent-*.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload HTTP Status Codes Playwright traces and responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: http-status-codes-diagnostics-${{ github.sha }}
+          path: |
+            test-results/**/trace.zip
+            test-results/http-status-checker/http-status-codes-*.png
+          if-no-files-found: warn
+          retention-days: 3
+      - name: Upload HTTP Status Checker responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: http-tools-responsive-${{ github.sha }}
+          path: test-results/http-status-checker/
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload API Studio retry-state screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: api-studio-retry-state-${{ github.sha }}
+          path: |
+            e2e-artifacts/07-single-request-retry-desktop.png
+            e2e-artifacts/08-single-request-retry-mobile.png
+            e2e-artifacts/07-collection-empty-visible-desktop.png
+            e2e-artifacts/07-collection-empty-visible-mobile.png
+            e2e-artifacts/07-collection-empty-visible-mobile-360.png
+            e2e-artifacts/07-collection-empty-visible-mobile-320.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload tool-category disclosure screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: tool-category-disclosures-${{ github.sha }}
+          path: test-results/**/tool-category-*.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload homepage visual baseline artifact
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: homepage-first-fold-${{ github.sha }}
+          path: artifacts/homepage-visual/
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload JSON Workspace responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: json-workspace-responsive-${{ github.sha }}
+          path: test-results/**/json-workspace-*.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload Percentage Calculator responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: percentage-calculator-responsive-${{ github.sha }}
+          path: test-results/**/percentage-calculator-*.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload ETA Calculator responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: eta-calculator-responsive-${{ github.sha }}
+          path: test-results/**/eta-calculator-*.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload JWT Parser responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: jwt-parser-responsive-${{ github.sha }}
+          path: test-results/**/jwt-parser-*.png
+          if-no-files-found: warn
+          retention-days: 3
+
+
+      - name: Upload Unit Converter responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: unit-converter-responsive-${{ github.sha }}
+          path: test-results/**/unit-converter-*.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload Crontab Generator responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: crontab-generator-responsive-${{ github.sha }}
+          path: test-results/**/crontab-generator-*.png
+          if-no-files-found: warn
+          retention-days: 3
+
+
+      - name: Upload YAML and TOML converter localized screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: config-converter-responsive-${{ github.sha }}
+          path: test-results/**/config-converter-*.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload RMB uppercase responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: rmb-uppercase-responsive-${{ github.sha }}
+          path: test-results/**/rmb-uppercase-*.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload Eight Existing Routes responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: eight-existing-routes-responsive-${{ github.sha }}
+          path: |
+            test-results/**/seo-p2-color-converter-320.png
+            test-results/**/seo-p2-date-converter-320.png
+            test-results/**/seo-p2-json-to-csv-320.png
+            test-results/**/seo-p2-json-to-yaml-320.png
+            test-results/**/seo-p2-list-converter-320.png
+            test-results/**/seo-p2-text-to-binary-320.png
+            test-results/**/seo-p2-text-to-unicode-320.png
+            test-results/**/seo-p2-token-generator-320.png
+          if-no-files-found: warn
+          retention-days: 3
 
       - name: 校验产物
         run: |
@@ -85,6 +563,56 @@ jobs:
           echo "产物文件数: $(find dist -type f | wc -l)"
           du -sh dist
 
+      - name: 上传产物（便于人工核对）
+        continue-on-error: true
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
+
+  api-studio-validation:
+    needs: classify-docs-only
+    if: ${{ !cancelled() && (needs.classify-docs-only.result != 'success' || needs.classify-docs-only.outputs.api_studio_validation == 'true') }}
+    runs-on: ubuntu-latest
+    # API Studio is a separate Pages product; run its build/E2E only when its own or shared runtime paths change.
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: pnpm/action-setup@v6.1.0
+        with:
+          version: 9.11.0
+
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: 安装依赖
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Noto CJK fonts for readable multilingual screenshots
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          fc-cache -f
+          fc-match :lang=zh
+
+      - name: Install Chromium for API Studio E2E
+        run: pnpm exec playwright install chromium
+
+      # The independent API Studio product site is a separate build output.
+      # This validates /, /app/, and task guides without changing DigDevBox Main's dist/.
+      - name: 构建独立 API Studio 产品站
+        env:
+          API_STUDIO_SITE_URL: https://apistudio.digdevbox.com
+        run: pnpm run build:api-studio
+
+      - name: API Studio 独立站浏览器验收
+        run: pnpm run test:e2e:api-studio
+
       # 这一步是便利项，不是门禁。
       # 实测 GitHub 的 artifacts 后端会偶发失败：
       #   ##[error]Failed to FinalizeArtifact: Received non-retryable error:
@@ -95,7 +623,7 @@ jobs:
       - name: 上传 API Studio 独立站构建产物
         if: always()
         continue-on-error: true
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.0
         with:
           name: api-studio-product-dist
           path: dist-api-studio
@@ -104,16 +632,27 @@ jobs:
       - name: 上传 API Studio 首页和移动工作台视觉验收截图
         if: always()
         continue-on-error: true
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.0
         with:
           name: api-studio-product-visual
           path: test-results/api-studio-product/
           retention-days: 3
 
-      - name: 上传产物（便于人工核对）
-        continue-on-error: true
-        uses: actions/upload-artifact@v4
-        with:
-          name: dist
-          path: dist
-          retention-days: 7
+
+  build:
+    needs: [classify-docs-only, main-validation, api-studio-validation]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Aggregate required validation lanes for the changed product scope
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          CLASSIFIER_RESULT: ${{ needs.classify-docs-only.result }}
+          DOCS_ONLY: ${{ needs.classify-docs-only.outputs.docs_only }}
+          REUSE_MAIN_CHECKS: ${{ needs.classify-docs-only.outputs.reuse_main_checks }}
+          MAIN_VALIDATION_RESULT: ${{ needs.main-validation.result }}
+          API_STUDIO_VALIDATION_RESULT: ${{ needs.api-studio-validation.result }}
+          API_STUDIO_VALIDATION_REQUIRED: ${{ needs.classify-docs-only.outputs.api_studio_validation }}
+        run: node scripts/verify-gate-aggregation.mjs

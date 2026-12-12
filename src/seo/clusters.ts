@@ -19,8 +19,8 @@
  *    取值行为因此是确定的、可测的 —— 不要把顺序当无关紧要的东西随便调整。
  * 2. **顺序即工作流**：簇内顺序表达「先做什么、再做什么」，workflow 区块按这个顺序
  *    渲染。调顺序 = 改产品语义。
- * 3. **簇成员不足时由同分类兜底补齐**（见 `resolveRelated`）。簇是「优先」，不是「唯一」，
- *    这样单个小簇（如 regex 只有 2 个成员）也能给出够用的推荐，不会退化成空区块。
+ * 3. **有任务簇时只推荐簇内成员**。小簇允许输出少于 max 条，不能用宽泛分类项
+ *    为了填满版面而引入弱相关链接；只有没有任何任务簇的工具才使用同分类兜底。
  * 4. 成员 path 必须是真实存在的工具路由 —— 由 `src/seo/tool-page.ts` 的
  *    `auditToolSeoData()` 在构建期校验，写错会让 `npm run build` 直接失败。
  *
@@ -274,11 +274,10 @@ export const TOOL_CLUSTERS: ToolCluster[] = [
       '/htpasswd-generator',
     ],
   },
-  // —— 原单一 `text` 簇有 15 个成员，而 resolveRelated 按簇内顺序 slice(0, max=6)：
-  //    第 7 位及以后的工具（rmb-uppercase 第15、numeronym-generator 第12、
-  //    morse-code-converter 第11）在任何同簇页的「相关工具」里结构性不出现，
-  //    与语义相关性无关。拆成三个 ≤6 成员的语义小簇修掉该缺陷（F5-01，2026-10-20）。
-  //    三个簇互不相交 ⇒ 主簇归属唯一、workflow 顺序仍在各自任务内成立。
+  // —— 原单一 `text` 簇有 15 个成员，而 resolveRelated 每页最多展示 6 个近邻：
+  //    拆成语义任务簇后，编码簇保持 6 个推荐位；Emoji Picker 与 Text to Unicode
+  //    围绕字符选择 / Unicode 码点查看形成直接上下游，因此编码簇扩为 7 个成员，
+  //    每个成员仍恰好能看到其余 6 个近邻（F5-01，2026-10-20 起持续维护）。
   {
     // 把文本转成另一种编码 / 表示形式。
     id: 'text-encoding',
@@ -289,6 +288,7 @@ export const TOOL_CLUSTERS: ToolCluster[] = [
       '/morse-code-converter',
       '/numeronym-generator',
       '/ascii-text-drawer',
+      '/emoji-picker',
     ],
   },
   {
@@ -337,18 +337,25 @@ export const TOOL_CLUSTERS: ToolCluster[] = [
  * 显式「独立工具」白名单：这些页**故意不归入任何簇**，因为没有语义合适的近邻，
  * 硬塞进某个簇反而违反「关联入口要符合用户真实任务」的簇设计原则（见文件头）。
  *
- * 它们不靠簇内链获得入度，靠分类兜底的「相关工具」区块即可（若兜底也够不到，
- * 则由构建门禁 `auditToolSeoData` 拦截）。列在此处的每一个 path 都要写清「为什么没有近邻」，
- * 由 `tool-page.ts` 的 F5 防回归门禁校验：**白名单之外的孤立页会让 `npm run build` 直接失败。**
+ * 这些工具没有语义合适的相关工具近邻，不能制造同分类推荐；它们的「相关工具」区块应保持隐藏。
+ * 它们仍可通过工具目录、自己的规范路由和 Sitemap 被发现，孤立页门禁只豁免其确实不存在的任务边。
+ * 列在此处的每一个 path 都要写清「为什么没有近邻」，由 `tool-page.ts` 的 F5 防回归门禁校验：
+ * **白名单之外的孤立页会让 `npm run build` 直接失败。**
  *
- * 新增条目的门槛：全站 116 个工具里确实找不到同任务伙伴，而不是「暂时没想好放哪」。
+ * 新增条目的门槛：全站工具里确实找不到同任务伙伴，而不是「暂时没想好放哪」。
  */
 export const STANDALONE_ALLOWLIST: ReadonlySet<string> = new Set([
   // JS 键盘事件码实时查询器：全站唯一一件「按下一个键读 keyCode/code/修饰键」的工具，
   // 没有别的键码 / 事件调试器与之同任务。
   '/keycode-info',
+  // Open Graph / Twitter Card 元标签生成：当前没有同任务的社交分享卡片标记生成器或预览/校验工具。
+  // HTML 编辑器与普通网络工具不能替代这项特定的 head 元数据生成任务。
+  '/og-meta-generator',
   // 「历史上的今天」：联网资讯型工具，与任何开发者换算 / 转换 / 编码任务都不同源。
   '/today-in-history',
+  // 随机端口号生成：当前工具集中没有端口分配、端口占用探测或端口服务发现工具；
+  // IPv4 子网 / WHOIS 等网络工具解决的是不同任务，硬归入 IP 簇会制造误导性关联。
+  '/random-port-generator',
 ]);
 
 /** 主簇索引：path → 第一个包含它的簇（多归属时的取值规则，见文件头）。 */
@@ -361,7 +368,7 @@ for (const cluster of TOOL_CLUSTERS) {
   }
 }
 
-/** 取某工具的主簇；不属于任何簇时返回 undefined（调用方需按兜底处理）。 */
+/** 取某工具的主簇；不属于任何簇时返回 undefined（调用方需遵守受控兜底策略）。 */
 export function clusterOf(path: string): ToolCluster | undefined {
   return PRIMARY.get(path);
 }
@@ -372,7 +379,7 @@ export const CLUSTER_IDS: string[] = TOOL_CLUSTERS.map(cluster => cluster.id);
 export interface RelatedOptions<T extends { path: string; category?: string }> {
   /** 当前工具路由（不带尾斜杠）。 */
   path: string
-  /** 当前工具所属分类，用于簇内成员不足时兜底。 */
+  /** 当前工具所属分类；仅非独立白名单的无簇工具可用于受控兜底。 */
   category: string
   /** 候选集：客户端是 store 里的 tools（当前语言），构建期是 toolsWithCategory（en）。 */
   tools: T[]
@@ -381,12 +388,13 @@ export interface RelatedOptions<T extends { path: string; category?: string }> {
 }
 
 /**
- * 相关工具：按定义顺序聚合同一工具所属的全部簇 → 同分类兜底。
+ * 相关工具：按定义顺序聚合同一工具所属的全部簇；仅非独立白名单的无簇工具才使用同分类兜底。
  *
  * 一个工具可以有多个任务关系（例如 Text Replacer 既是文本转换工具，也能实际应用正则表达式）。
- * related 聚合这些关系，让跨任务的下一步可发现；每个簇按自己的成员顺序输出，
- * 同一路径去重，最后再用同分类补齐。resolveWorkflow 仍只使用第一个主簇，
- * 因此多簇关系不会改变工具的主要工作流。
+ * related 聚合这些关系，让跨任务的下一步可发现；每个簇按自己的成员顺序输出并去重。
+ * 有任务簇时不以宽泛分类补齐；无任务簇且不在 STANDALONE_ALLOWLIST 时才按同分类兜底。
+ * 独立工具的相关区块应保持隐藏，避免用数据库分类制造误导性下一步。
+ * resolveWorkflow 仍只使用第一个主簇，因此多簇关系不会改变工具的主要工作流。
  */
 export function resolveRelated<T extends { path: string; category?: string }>(
   { path, category, tools, max = 6 }: RelatedOptions<T>,
@@ -409,7 +417,10 @@ export function resolveRelated<T extends { path: string; category?: string }>(
     }
   }
 
-  if (picked.length < max && category) {
+  // A task cluster is an explicit relevance contract. Do not dilute it with broad
+  // category neighbours merely to fill the UI; sparse clusters are intentional.
+  // Category fallback remains useful for tools that have no task-cluster membership.
+  if (clusters.length === 0 && !STANDALONE_ALLOWLIST.has(path) && picked.length < max && category) {
     for (const tool of tools) {
       if (tool.category === category) {
         push(tool);

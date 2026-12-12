@@ -14,7 +14,13 @@ const customText = ref('');
 const svgString = computed(() => {
   const w = width.value;
   const h = height.value;
-  const text = customText.value.length > 0 ? customText.value : `${w}x${h}`;
+  const rawText = customText.value.length > 0 ? customText.value : `${w}x${h}`;
+  // SVG text nodes are XML, not HTML. Escape user content so it remains literal
+  // and cannot close the text node or introduce additional SVG elements.
+  const text = rawText
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
   const size = useExactSize.value ? ` width="${w}" height="${h}"` : '';
 
   return `
@@ -33,8 +39,8 @@ const { download } = useDownloadFileFromBase64({ source: base64 });
 
 <template>
   <div>
-    <n-form label-placement="left" label-width="100">
-      <div flex gap-3>
+    <n-form label-placement="top">
+      <div class="svg-placeholder-form-row">
         <n-form-item label="Width (in px)" flex-1>
           <n-input-number v-model:value="width" placeholder="SVG width..." min="1" />
         </n-form-item>
@@ -42,7 +48,7 @@ const { download } = useDownloadFileFromBase64({ source: base64 });
           <n-color-picker v-model:value="bgColor" :modes="['hex']" />
         </n-form-item>
       </div>
-      <div flex gap-3>
+      <div class="svg-placeholder-form-row">
         <n-form-item label="Height (in px)" flex-1>
           <n-input-number v-model:value="height" placeholder="SVG height..." min="1" />
         </n-form-item>
@@ -50,20 +56,14 @@ const { download } = useDownloadFileFromBase64({ source: base64 });
           <n-color-picker v-model:value="fgColor" :modes="['hex']" />
         </n-form-item>
       </div>
-      <div flex gap-3>
+      <div class="svg-placeholder-form-row">
         <n-form-item label="Font size" flex-1>
           <n-input-number v-model:value="fontSize" placeholder="Font size..." min="1" />
         </n-form-item>
 
-        <c-input-text
-          v-model:value="customText"
-          label="Custom text"
-          :placeholder="`Default is ${width}x${height}`"
-          label-position="left"
-          label-width="100px"
-          label-align="right"
-          flex-1
-        />
+        <n-form-item label="Custom text" flex-1>
+          <n-input v-model:value="customText" :placeholder="`Default is ${width}x${height}`" />
+        </n-form-item>
       </div>
       <n-form-item label="Use exact size" label-placement="left">
         <n-switch v-model:value="useExactSize" />
@@ -94,7 +94,26 @@ const { download } = useDownloadFileFromBase64({ source: base64 });
 </template>
 
 <style lang="less" scoped>
-.n-input-number {
+.svg-placeholder-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+
+  > * {
+    min-width: 0;
+  }
+}
+
+.n-input-number,
+.n-color-picker,
+.n-input {
   width: 100%;
+}
+
+@media (max-width: 420px) {
+  .svg-placeholder-form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 </style>

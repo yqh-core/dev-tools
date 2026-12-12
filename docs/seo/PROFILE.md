@@ -1,0 +1,67 @@
+# DigDevBox main-site SEO profile
+
+Profile owner: DigDevBox project owner  
+Last verified against repository source: 2026-12-12  
+Repository: `yqh-core/dev-tools`
+
+## Site identity
+
+- Product/site: DigDevBox, a collection of practical developer utilities and task-focused workspaces.
+- Positioning: **Fast, privacy-friendly developer tools for everyday workflows.**
+- Canonical origin: `https://www.digdevbox.com` (source: `src/seo/site.ts`, `SITE_ORIGIN`).
+- Canonical host: `www.digdevbox.com`; non-root canonical paths use a trailing slash through `normalizePath()`.
+- Main audience: developers and technical users who want to complete a concrete everyday workflow quickly.
+- Current content strategy: English-first for the US/EU search scope, with Chinese runtime localization where the product and guides support it.
+- Locale registry facts checked 2026-12-09: `DEFAULT_LOCALE = 'en'`; `ENABLED_LOCALES` currently contains `en` and `zh`; `PLANNED_LOCALES` lists `es`, `ja`, `de`, and `fr` but these are not enabled. Recheck `src/i18n/languages.ts` before reusing these values.
+
+## Locale delivery and indexation boundary — verified 2026-12-09
+
+The application supports English and Chinese runtime localization, but the current SEO delivery model is **single-URL / English-prerendered**, not a separate indexable URL set for each locale:
+
+- `src/i18n/languages.ts` has `URL_LOCALIZED = false` and `DEFAULT_LOCALE = 'en'`.
+- `scripts/build-seo.mjs` prerenders the default locale, so the generated crawl-facing HTML is English by default.
+- A visitor can switch the client-side interface and available guide copy to Chinese, but that switch does not create a distinct `/zh/` canonical route or a separately crawlable Chinese document.
+- `buildAlternateLinks()` deliberately emits the English self-reference and `x-default` to the same canonical URL in single-URL mode. It does not emit a Chinese `hreflang` pointing at that same English HTML.
+- Open Graph `og:locale:alternate` can describe a social locale alternative; it does not establish an independently indexable Chinese page.
+- Therefore describe current SEO indexation scope as **English-first, single-URL**. Do not claim that Chinese search landing pages or full multilingual SEO are live. The presence of Chinese UI/guide strings alone is not evidence of localized search coverage.
+
+This boundary is intentional and protected against false alternates. A future multilingual SEO project must meet the separate-URL requirements in `CONSTRAINTS.md` before changing `URL_LOCALIZED` or expanding the sitemap.
+ 
+## Product and page model
+
+The main site is a product-led utility site, not a generic article directory. A successful tool task is the primary user outcome; reuse and commercial outcomes are downstream measures, not assumptions to insert into copy.
+
+Use the actual application registry and product implementation as the source of truth:
+
+- `src/tools/index.ts` and the tool modules — available tools and implemented behavior.
+- `src/seo/routes.ts` — static SEO route registry.
+- `src/seo/tool-page.ts` — generated tool-page SEO entries and their guide data.
+- `src/tools/guides.en.ts` and `src/tools/guides.zh.ts` — localized usage guidance.
+- `src/seo/guide-articles.ts` — indexable guide-article registry.
+- `src/seo/keyword-map.ts` — intent hypotheses, candidate/landed state and protected title mappings.
+- `src/seo/clusters.ts` — task-based related-tool and workflow relationships.
+- `src/seo/site.ts` — canonical origin and URL normalization.
+
+Tool pages should help a visitor perform the task immediately. Explain the actual input, output, important options, steps, examples, limitations and privacy/data flow only where verified from the implementation. Guides must also solve an independent learning or debugging task; they are not filler added to support a tool URL.
+
+## Existing strategy and dated baseline
+
+The current operating synthesis is `methodology/digdevbox-seo-operating-model-v1.1.md`. It treats SEO as a chain:
+
+Search demand → intent → genuine product capability → canonical page → discoverability → task completion → reuse → commercial value.
+
+Issue #64 records a **2026-12-08 source checkpoint** of 121 tool routes, mapped by 116 primary keyword-map records plus 5 intentional `alsoPaths` aliases, covering 121 unique routes. These are repository registry facts from that dated checkpoint, not sitemap counts, indexed-URL counts, search-demand estimates or traffic forecasts. Recompute from current source before reusing any count.
+
+## Evidence and decision principles
+
+- Use current source, reproducible tests and dated SERP observations to support decisions.
+- Label findings VERIFIED, BASELINE, TO_VERIFY, RECOMMENDATION or BLOCKED.
+- Keyword-map priority is qualitative; it is not search volume, CPC, ranking probability or revenue forecast.
+- Match one primary intent to one canonical page. Check SERP format and cannibalization before proposing a new URL.
+- Prefer improving an existing page or product experience when it solves the same intent.
+- Technical correctness enables discovery; it does not guarantee crawling, indexing, rankings, clicks or revenue.
+- Separate search visibility, tool starts, successful tasks, reuse and revenue.
+
+## Scope isolation
+
+This profile covers only the DigDevBox main-site implementation in `yqh-core/dev-tools`. Do not mix changes from other repositories, sub-sites or products into this work. A cross-site reference may be documented when relevant, but it does not authorize changing another system.

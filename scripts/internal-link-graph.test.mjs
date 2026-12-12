@@ -45,6 +45,29 @@ describe('analyzeInternalLinkGraph', () => {
     expect(result.counts).toEqual([{ route: '/target/', inlinks: 0 }]);
   });
 
+  it('ignores data-href and explicit nofollow anchors when counting crawlable inlinks', () => {
+    const pages = [{
+      file: 'index.html',
+      html: '<link rel="canonical" href="https://www.example.com/">'
+        + '<!-- <a href="/target/">Commented-out link</a> -->'
+        + '<script>const sample = \'<a href="/target/">Script text</a>\';</script>'
+        + '<a data-href="/target/">Data attribute only</a>'
+        + '<a href="/target/" rel="nofollow">Explicit nofollow</a>'
+        + '<a href="/target/" data-rel="nofollow">Real href with unrelated data attribute</a>',
+    }];
+    const result = analyzeInternalLinkGraph(
+      pages,
+      ['https://www.example.com/', 'https://www.example.com/target/'],
+      origin,
+    );
+
+    expect(result.counts).toEqual([
+      { route: '/', inlinks: 0 },
+      { route: '/target/', inlinks: 1 },
+    ]);
+    expect(result.orphans).toEqual(['/']);
+  });
+
   it('resolves relative anchors against the source canonical URL', () => {
     const pages = [
       { file: 'guide/index.html', html: '<link rel="canonical" href="https://www.example.com/guide/"><a href="../tools/">Tool</a>' },

@@ -11,7 +11,8 @@ const theme = computed(() => (apiTheme.value === 'dark' ? darkTheme : null));
 const themeOverrides = computed(() =>
   apiTheme.value === 'dark' ? apiStudioDarkOverrides : apiStudioLightOverrides,
 );
-const version = config.app.version;
+const buildSha = config.app.lastCommitSha;
+const buildLabel = buildSha ? `Build ${buildSha.slice(0, 7)}` : '';
 const methods = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'];
 </script>
 
@@ -39,14 +40,16 @@ const methods = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'];
         <nav class="api-topbar-actions" aria-label="Workspace links">
           <a class="api-iconbtn api-back" href="/docs/">Guides</a>
           <details class="api-settings-menu" data-test-id="workspace-settings">
-            <summary class="api-iconbtn api-settings-trigger" data-test-id="settings-trigger">
+            <summary class="api-iconbtn api-settings-trigger" data-test-id="settings-trigger" aria-label="Workspace settings">
               <svg class="api-settings-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M8.2 2.5h3.6l.45 1.8c.48.17.92.42 1.32.74l1.78-.55 1.8 3.12-1.34 1.25c.08.5.08 1 0 1.5l1.34 1.25-1.8 3.12-1.78-.55c-.4.32-.84.57-1.32.74l-.45 1.8H8.2l-.45-1.8a5.8 5.8 0 0 1-1.32-.74l-1.78.55-1.8-3.12 1.34-1.25a5 5 0 0 1 0-1.5L2.85 7.61l1.8-3.12 1.78.55c.4-.32.84-.57 1.32-.74L8.2 2.5Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
                 <circle cx="10" cy="10" r="2.35" stroke="currentColor" stroke-width="1.35"/>
               </svg>
-              <span>Settings</span>
+              <span class="api-settings-label">Settings</span>
+              <span class="api-settings-chevron" aria-hidden="true">⌄</span>
             </summary>
             <div class="api-settings-panel" role="group" aria-label="Workspace settings" data-test-id="settings-panel">
+              <div class="api-settings-intro"><strong>Workspace settings</strong><span>Preferences are saved in this browser.</span></div>
               <section class="api-settings-section" aria-labelledby="api-settings-appearance">
                 <p class="api-settings-heading" id="api-settings-appearance">Appearance</p>
                 <div class="api-theme-options" role="group" aria-label="Color theme">
@@ -81,7 +84,13 @@ const methods = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'];
               </a>
             </div>
           </details>
-          <span class="api-version">v{{ version }}</span>
+          <span
+            v-if="buildLabel"
+            class="api-build-identity"
+            data-test-id="build-identity"
+            :title="`Build commit ${buildSha}`"
+            :aria-label="`Build commit ${buildSha}`"
+          >{{ buildLabel }}</span>
         </nav>
       </header>
       <main class="api-shell-body">
@@ -179,14 +188,47 @@ const methods = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'];
   min-height: 44px;
   gap: 8px;
   list-style: none;
+  transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+.api-settings-menu > .api-settings-trigger:hover {
+  border-color: var(--api-primary-line);
+}
+.api-settings-menu[open] > .api-settings-trigger {
+  border-color: var(--api-primary-line);
+  background: var(--api-primary-soft);
+  color: var(--api-primary);
 }
 .api-settings-trigger::-webkit-details-marker {
   display: none;
 }
 .api-settings-icon {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   flex: 0 0 auto;
+}
+.api-settings-chevron {
+  color: var(--api-text-muted);
+  font-size: 11px;
+  transition: transform .15s ease;
+}
+.api-settings-menu[open] .api-settings-chevron {
+  transform: rotate(180deg);
+}
+.api-settings-intro {
+  display: grid;
+  gap: 4px;
+  padding: 2px 2px 11px;
+  border-bottom: 1px solid var(--api-border);
+}
+.api-settings-intro strong {
+  color: var(--api-text);
+  font-size: var(--api-fs-sm);
+  font-weight: 700;
+}
+.api-settings-intro span {
+  color: var(--api-text-muted);
+  font-size: var(--api-fs-xs);
+  line-height: 1.4;
 }
 .api-settings-trigger:focus-visible,
 .api-theme-choice:focus-visible,
@@ -314,7 +356,7 @@ const methods = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'];
   cursor: pointer;
 }
 .api-iconbtn:hover { border-color: var(--api-primary-line); color: var(--api-text); }
-.api-version {
+.api-build-identity {
   color: var(--api-text-faint);
   font-family: var(--api-font-mono);
   font-size: var(--api-fs-xs);
@@ -333,10 +375,11 @@ const methods = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'];
   .api-brand { gap: 6px; }
   .api-brand-mark { width: 26px; height: 26px; }
   .api-brand-name { font-size: var(--api-fs); }
-  .api-brand-tag, .api-version { display: none; }
+  .api-brand-tag, .api-build-identity { display: none; }
   .api-topbar-actions { gap: 5px; }
   .api-iconbtn { padding: 0 8px; }
-  .api-settings-trigger { min-height: 44px; gap: 6px; }
+  .api-settings-trigger { min-height: 44px; min-width: 44px; width: 44px; padding: 0; gap: 0; justify-content: center; }
+  .api-settings-label, .api-settings-chevron { display: none; }
   .api-settings-panel {
     position: fixed;
     top: calc(var(--api-topbar-h) + 8px);

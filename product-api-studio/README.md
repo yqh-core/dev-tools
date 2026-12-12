@@ -16,7 +16,7 @@ The source and request engine remain in this monorepo so the existing DigDevBox 
 - `/app/` — real API Studio workspace; `noindex,nofollow`.
 - `/docs/` — public task-guide index.
 - `/docs/first-request/` — Guide 01: Send your first request.
-- `/docs/collections/` — Guide 02: Organize collections and environments.
+- `/docs/collections/` — Guide 02: Organize collections, environments and Postman environment portability.
 - `/docs/scripts-and-assertions/` — Guide 03: Test a response.
 - `/docs/privacy/` — Guide 04: Understand data handling.
 - `/docs/authorization/` — Guide 05: Configure request authorization.

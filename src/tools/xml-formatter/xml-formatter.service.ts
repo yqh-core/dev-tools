@@ -1,4 +1,5 @@
 import xmlFormat, { type XMLFormatterOptions } from 'xml-formatter';
+import convert from 'xml-js';
 import { withDefaultOnError } from '@/utils/defaults';
 
 export { formatXml, isValidXML, minifyXml };
@@ -40,10 +41,12 @@ function isValidXML(rawXml: string): boolean {
   }
 
   try {
-    xmlFormat(cleanedRawXml);
+    // Match the strict parser used by XML-to-JSON conversion; the formatter alone
+    // can tolerate malformed closing tags and leave the user with an empty result.
+    convert.xml2js(cleanedRawXml, { compact: true });
     return true;
   }
-  catch (e) {
+  catch {
     return false;
   }
 }

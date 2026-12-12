@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { clusterOf, resolveRelated, resolveWorkflow } from './clusters';
+import { STANDALONE_ALLOWLIST, clusterOf, resolveRelated, resolveWorkflow } from './clusters';
 
 interface Tool { path: string; category: string }
 
@@ -18,20 +18,30 @@ const tools: Tool[] = [
   { path: '/jwt-parser', category: 'Development' },
   { path: '/base64-string-converter', category: 'Converter' },
   { path: '/base64-file-converter', category: 'Converter' },
+  { path: '/text-to-unicode', category: 'Text' },
+  { path: '/text-to-binary', category: 'Text' },
+  { path: '/text-to-nato-alphabet', category: 'Text' },
+  { path: '/morse-code-converter', category: 'Text' },
+  { path: '/numeronym-generator', category: 'Text' },
+  { path: '/ascii-text-drawer', category: 'Text' },
+  { path: '/emoji-picker', category: 'Text' },
   { path: '/category-only-a', category: 'Standalone' },
   { path: '/category-only-b', category: 'Standalone' },
 ];
 
 describe('resolveRelated — cross-task cluster membership', () => {
-  it('links Regex Tester to the actual regex replacement tool', () => {
+  it('keeps Regex Tester recommendations inside its task cluster instead of filling with broad category neighbours', () => {
     const related = resolveRelated({
       path: '/regex-tester',
       category: 'Development',
       tools,
     }).map(tool => tool.path);
 
-    expect(related).toContain('/regex-memo');
-    expect(related).toContain('/text-replacer');
+    expect(related).toEqual(['/regex-memo', '/text-replacer']);
+    expect(related).not.toContain('/git-memo');
+    expect(related).not.toContain('/random-port-generator');
+    expect(related).not.toContain('/crontab-generator');
+    expect(related).not.toContain('/json-viewer');
   });
 
   it('links Text Replacer back to Regex Tester without changing its primary text workflow', () => {
@@ -72,6 +82,83 @@ describe('resolveRelated — cross-task cluster membership', () => {
     ]);
     expect(related).toContain('/base64-file-converter');
     expect(new Set(related).size).toBe(related.length);
+  });
+
+  it('allows a sparse task cluster to return fewer than max instead of adding weak category matches', () => {
+    const related = resolveRelated({
+      path: '/regex-tester',
+      category: 'Development',
+      tools,
+      max: 6,
+    });
+
+    expect(related.map(tool => tool.path)).toEqual(['/regex-memo', '/text-replacer']);
+    expect(related).toHaveLength(2);
+  });
+
+  it('connects Emoji Picker with Unicode code-point conversion inside the text-encoding task', () => {
+    const expected = [
+      '/text-to-unicode',
+      '/text-to-binary',
+      '/text-to-nato-alphabet',
+      '/morse-code-converter',
+      '/numeronym-generator',
+      '/ascii-text-drawer',
+    ];
+    const related = resolveRelated({
+      path: '/emoji-picker',
+      category: 'Text',
+      tools,
+    }).map(tool => tool.path);
+
+    expect(related).toEqual(expected);
+    expect(resolveRelated({
+      path: '/text-to-unicode',
+      category: 'Text',
+      tools,
+    }).map(tool => tool.path)).toContain('/emoji-picker');
+    expect(clusterOf('/emoji-picker')?.id).toBe('text-encoding');
+    expect(clusterOf('/text-to-unicode')?.id).toBe('text-encoding');
+    expect(resolveWorkflow({ path: '/emoji-picker', tools }).map(item => item.item.path)).toEqual([
+      '/text-to-unicode',
+      '/text-to-binary',
+      '/text-to-nato-alphabet',
+      '/morse-code-converter',
+      '/numeronym-generator',
+      '/ascii-text-drawer',
+      '/emoji-picker',
+    ]);
+  });
+
+  it('does not manufacture same-category links for explicitly standalone tools', () => {
+    const standaloneTools: Tool[] = [
+      { path: '/keycode-info', category: 'Web' },
+      { path: '/og-meta-generator', category: 'Web' },
+      { path: '/url-encoder', category: 'Web' },
+      { path: '/html-entities', category: 'Web' },
+      { path: '/today-in-history', category: 'Network' },
+      { path: '/ipv4-subnet-calculator', category: 'Network' },
+      { path: '/random-port-generator', category: 'Development' },
+      { path: '/git-memo', category: 'Development' },
+      { path: '/crontab-generator', category: 'Development' },
+    ];
+
+    expect([...STANDALONE_ALLOWLIST]).toEqual([
+      '/keycode-info',
+      '/og-meta-generator',
+      '/today-in-history',
+      '/random-port-generator',
+    ]);
+
+    for (const path of STANDALONE_ALLOWLIST) {
+      const category = standaloneTools.find(tool => tool.path === path)?.category;
+      expect(category, `test fixture must contain the standalone route: ${path}`).toBeTruthy();
+      expect(resolveRelated({
+        path,
+        category: category!,
+        tools: standaloneTools,
+      })).toEqual([]);
+    }
   });
 
   it('keeps category fallback when a tool does not belong to any cluster', () => {

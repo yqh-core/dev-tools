@@ -83,6 +83,8 @@ html[data-theme="dark"] {
 /* Main-only consent and preferences surfaces — uses the site's semantic palette. */
 .privacy-settings-toolbar {
   display: inline-flex;
+  flex: 0 0 auto;
+  box-sizing: border-box;
   min-height: 44px;
   align-items: center;
   justify-content: center;
@@ -99,6 +101,10 @@ html[data-theme="dark"] {
 .privacy-settings-toolbar:hover {
   border-color: var(--dd-primary);
   background: var(--dd-primary-soft);
+}
+
+.privacy-settings-toolbar__compact {
+  display: none;
 }
 
 
@@ -254,6 +260,20 @@ html[data-theme="dark"] {
   background: transparent;
   border-color: var(--dd-border);
   color: var(--dd-text-soft);
+}
+
+@media (max-width: 380px) {
+  .privacy-settings-toolbar {
+    padding-inline: 8px;
+  }
+
+  .privacy-settings-toolbar__wide {
+    display: none;
+  }
+
+  .privacy-settings-toolbar__compact {
+    display: inline;
+  }
 }
 
 @media (max-width: 640px) {

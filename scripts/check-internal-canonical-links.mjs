@@ -1,6 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { extractHtmlHrefAttributes } from './html-href-attributes.mjs';
+import { hasExactlyOneRobotsNoindexFollow } from './legacy-noindex-meta.mjs';
 import { analyzeInternalLinkGraph } from './internal-link-graph.mjs';
+import { inspectSitemapOutputParity } from './sitemap-output-parity.mjs';
+import { inspectStructuredDataOutput } from './structured-data-output.mjs';
 
 const root = path.resolve('dist');
 const siteSource = fs.readFileSync(path.resolve('src/seo/site.ts'), 'utf8');
@@ -58,10 +62,7 @@ function assertLegacyNoindexPolicy() {
   const legacyMetaFailures = [];
   for (const file of legacyHtmlFiles) {
     const html = fs.readFileSync(file, 'utf8');
-    const robotsTags = [...html.matchAll(/<meta\b[^>]*\bname\s*=\s*(['"])robots\1[^>]*>/gi)];
-    const robotsContent = robotsTags[0]?.[0]?.match(/\bcontent\s*=\s*(['"])(.*?)\1/i)?.[2] ?? '';
-    const directives = new Set(robotsContent.toLowerCase().split(',').map(value => value.trim()));
-    if (robotsTags.length !== 1 || !directives.has('noindex') || !directives.has('follow')) {
+    if (!hasExactlyOneRobotsNoindexFollow(html)) {
       legacyMetaFailures.push(path.relative(root, file).split(path.sep).join('/'));
     }
   }
@@ -145,8 +146,8 @@ function walk(dir) {
       if (exactRedirectRules.has(servedPath)) continue;
       // Check every served page, including noindex legacy pages: their links can still send crawlers
       // through a redirect before they reach a current canonical destination.
-      for (const match of html.matchAll(/\bhref\s*=\s*(["'])(.*?)\1/gi)) {
-        const raw = match[2].trim();
+      for (const href of extractHtmlHrefAttributes(html)) {
+        const raw = href.trim();
         if (!raw || raw.startsWith('#') || raw.startsWith('?')) continue;
         let url;
         try {
@@ -166,8 +167,8 @@ function walk(dir) {
       }
 
       graphPages.push({ file: relativeFile, html });
-      for (const match of html.matchAll(/\bhref\s*=\s*(["'])(.*?)\1/gi)) {
-        const raw = match[2].trim();
+      for (const href of extractHtmlHrefAttributes(html)) {
+        const raw = href.trim();
         if (!raw || raw.startsWith('#') || raw.startsWith('?')) continue;
         let url;
         try {
@@ -213,6 +214,27 @@ console.log('[internal canonical links] PASS: ' + checked + ' internal route lin
 
 const sitemapText = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 const sitemapUrls = [...sitemapText.matchAll(/<loc>([^<]+)<\/loc>/gi)].map(match => match[1]);
+const sitemapParity = inspectSitemapOutputParity(sitemapUrls, origin, pathname => {
+  const relativeFile = pathname === '/' ? 'index.html' : pathname.slice(1) + 'index.html';
+  const file = path.resolve(root, relativeFile);
+  if (file !== root && !file.startsWith(root + path.sep)) return null;
+  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+});
+if (sitemapParity.failures.length > 0) {
+  console.error('[sitemap output parity] FAIL: ' + sitemapParity.failures.length + ' issue(s)');
+  for (const failure of sitemapParity.failures.slice(0, 100)) console.error(' - ' + failure);
+  if (sitemapParity.failures.length > 100) console.error(' ... and ' + (sitemapParity.failures.length - 100) + ' more');
+  process.exit(1);
+}
+console.log('[sitemap output parity] PASS: ' + sitemapParity.checked + ' entries map to generated, self-canonical, indexable HTML');
+const structuredData = inspectStructuredDataOutput(graphPages, sitemapUrls, origin);
+if (structuredData.failures.length > 0) {
+  console.error('[structured data output] FAIL: ' + structuredData.failures.length + ' issue(s)');
+  for (const failure of structuredData.failures.slice(0, 100)) console.error(' - ' + failure);
+  if (structuredData.failures.length > 100) console.error(' ... and ' + (structuredData.failures.length - 100) + ' more');
+  process.exit(1);
+}
+console.log('[structured data output] PASS: parsed and checked ' + structuredData.checked + ' generated HTML pages');
 const linkGraph = analyzeInternalLinkGraph(graphPages, sitemapUrls, origin);
 const bands = linkGraph.distribution;
 

@@ -2,6 +2,66 @@ import { appendFileSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { isDeployableSiteFile } from './lib/site-file-classifier.mjs';
 
+const PRODUCTION_SMOKE_CONTROL_FILES = new Set([
+  '.github/workflows/post-deploy-seo-smoke.yml',
+  'scripts/detect-post-deploy-release.mjs',
+  'scripts/lib/site-file-classifier.mjs',
+  'scripts/lib/deployment-identity.mjs',
+  'scripts/lib/deployment-polling.mjs',
+  'scripts/lib/crontab-generator-production-smoke.mjs',
+  'scripts/smoke-crontab-generator-production.mjs',
+]);
+
+export function classifyProductionSmokeChanges({ files, complete = true }) {
+  if (!complete || !Array.isArray(files) || files.length === 0 || files.length >= 300) {
+    return {
+      shouldSmoke: true,
+      waitForDeploy: true,
+      checkHomepageVisual: true,
+      checkEtaRelease: true,
+      deployableFiles: [],
+      controlFiles: [],
+      reason: 'Changed-file scope is incomplete; fail open and run the full Production smoke.',
+    };
+  }
+
+  const paths = files.map(file => {
+    if (typeof file === 'string') return file;
+    if (file && typeof file.filename === 'string' && file.filename.length > 0) return file.filename;
+    return null;
+  });
+  if (paths.some(path => path === null)) {
+    return {
+      shouldSmoke: true,
+      waitForDeploy: true,
+      checkHomepageVisual: true,
+      checkEtaRelease: true,
+      deployableFiles: [],
+      controlFiles: [],
+      reason: 'Changed-file response contained an unknown entry; fail open and run the full Production smoke.',
+    };
+  }
+  const deployableFiles = paths.filter(isDeployableSiteFile);
+  const controlFiles = paths.filter(path => PRODUCTION_SMOKE_CONTROL_FILES.has(path));
+  // Editing this workflow changes the release-acceptance contract itself. Run the live
+  // browser regression as well as crawler HTML checks, even without new site assets.
+  const checkProductionBrowserJourneys = deployableFiles.length > 0
+    || controlFiles.includes('.github/workflows/post-deploy-seo-smoke.yml');
+  return {
+    shouldSmoke: deployableFiles.length > 0 || controlFiles.length > 0,
+    waitForDeploy: deployableFiles.length > 0,
+    checkHomepageVisual: checkProductionBrowserJourneys,
+    checkEtaRelease: deployableFiles.some(path => path.startsWith('src/tools/eta-calculator/')),
+    deployableFiles,
+    controlFiles,
+    reason: deployableFiles.length > 0
+      ? 'A Main Production-deployable file changed; run the relevant Production smoke.'
+      : controlFiles.length > 0
+        ? 'Production smoke / deployment-identity controls changed; run the guard without a new site deployment.'
+        : 'Only docs, API Studio-only or unrelated control-plane files changed; skip the Main Production smoke.',
+  };
+}
+
 export async function findLatestDeployableCommit({
   headSha,
   maxDepth = 20,
@@ -76,8 +136,21 @@ export async function resolveCurrentMainRelease({
     fetchCommit,
   });
 
+  const triggerCommit = await fetchCommit(triggerSha);
+  const triggerFiles = triggerCommit.files ?? [];
+  const compareFiles = comparison.files ?? [];
+  const complete = Array.isArray(triggerCommit.files)
+    && triggerFiles.length < 300
+    && (compareStatus === 'identical'
+      || (Array.isArray(comparison.files) && compareFiles.length < 300));
+  const scope = classifyProductionSmokeChanges({
+    files: [...triggerFiles, ...compareFiles],
+    complete,
+  });
+
   return {
     ...release,
+    ...scope,
     triggerSha,
     currentMainSha,
     supersededTrigger: triggerSha !== currentMainSha,
@@ -136,6 +209,7 @@ async function main() {
   const event = JSON.parse(readFileSync(eventPath, 'utf8'));
   let deploySha = process.env.GITHUB_SHA ?? '';
   let waitForDeploy = false;
+  let shouldSmoke = false;
   let checkEtaRelease = false;
   let checkHomepageVisual = false;
   let triggerSha = '';
@@ -143,6 +217,7 @@ async function main() {
   let supersededTrigger = false;
 
   if (eventName === 'workflow_dispatch') {
+    shouldSmoke = true;
     checkEtaRelease = true;
     checkHomepageVisual = true;
     console.log('Manual Production smoke: validate the current release and capture current homepage visuals.');
@@ -165,15 +240,18 @@ async function main() {
       });
       deploySha = result.deploySha;
       waitForDeploy = result.waitForDeploy;
+      shouldSmoke = result.shouldSmoke;
       supersededTrigger = result.supersededTrigger;
-      checkEtaRelease = result.deployableFiles.some(path => path.startsWith('src/tools/eta-calculator/'));
-      checkHomepageVisual = result.deployableFiles.length > 0;
+      checkEtaRelease = result.checkEtaRelease;
+      checkHomepageVisual = result.checkHomepageVisual;
       console.log('Exact successful Verify SHA: ' + triggerSha);
       console.log('Current Main SHA: ' + currentMainSha);
       console.log('Verify ancestry proof: ' + result.compareStatus);
       console.log('Superseded Verify trigger: ' + supersededTrigger);
+      console.log('Production smoke decision: ' + result.reason);
       console.log('Latest deployable Main commit: ' + deploySha);
-      console.log('Deployable files: ' + result.deployableFiles.join(', '));
+      console.log('New deployable files: ' + result.deployableFiles.join(', '));
+      console.log('Production smoke control files: ' + result.controlFiles.join(', '));
     } else {
       console.log('Source Verify did not succeed on main; Production smoke will skip.');
     }
@@ -183,7 +261,8 @@ async function main() {
 
   appendFileSync(
     outputPath,
-    'deploy_sha=' + deploySha + '\n'
+    'should_smoke=' + String(shouldSmoke) + '\n'
+      + 'deploy_sha=' + deploySha + '\n'
       + 'wait_for_deploy=' + String(waitForDeploy) + '\n'
       + 'check_eta_release=' + String(checkEtaRelease) + '\n'
       + 'check_homepage_visual=' + String(checkHomepageVisual) + '\n'

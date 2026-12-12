@@ -17,8 +17,13 @@ test('product homepage explains the task and shows one primary workspace action'
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
 
-  await expect(page.getByRole('heading', { level: 1, name: /API work/i })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /Test APIs/i })).toBeVisible();
   await expect(page.getByRole('link', { name: /Open API Studio/i }).first()).toHaveAttribute('href', '/app/');
+  await expect(page.getByTestId('hero-task-send')).toHaveAttribute('href', '/docs/first-request/');
+  await expect(page.getByTestId('hero-task-organize')).toHaveAttribute('href', '/docs/collections/');
+  await expect(page.getByTestId('hero-task-test')).toHaveAttribute('href', '/docs/scripts-and-assertions/');
+  await expect(page.getByTestId('hero-task-send')).toHaveCSS('color', 'rgb(52, 64, 84)');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#f8f8fc');
   await expect(page.getByText(/GUIDED PREVIEW · SAMPLE DATA/i)).toBeVisible();
   await expect(page.getByText(/not a live API call/i)).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Guides' })).toHaveAttribute('href', '/docs/');
@@ -30,6 +35,7 @@ test('product homepage explains the task and shows one primary workspace action'
     guidedPreview: getComputedStyle(document.querySelector('.guided-demo-preview')!).backgroundColor,
   }));
   expect(palette.scheme).toBe('light');
+  expect(palette.page).toBe('rgb(248, 248, 252)');
   expect(palette.accent).toBe('#7655e8');
   expect(palette.preview).toBe('rgb(12, 23, 35)');
   expect(palette.guidedPreview).toBe('rgb(13, 25, 37)');
@@ -151,7 +157,10 @@ test('homepage remains usable at 390px without horizontal overflow', async ({ pa
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
 
-  await expect(page.getByRole('heading', { level: 1, name: /API work/i })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /Test APIs/i })).toBeVisible();
+  await expect(page.getByTestId('hero-task-send')).toBeVisible();
+  await expect(page.getByTestId('hero-task-organize')).toBeVisible();
+  await expect(page.getByTestId('hero-task-test')).toBeVisible();
   await expect(page.getByRole('link', { name: /Open API Studio/i }).first()).toBeVisible();
 
   const dimensions = await page.evaluate(() => ({
@@ -364,17 +373,22 @@ test('Collection readiness stays local, aggregates collapsed folders and updates
     const usersRequestRow = page.locator('[data-tree-node-id="request-users"]');
     const adminRequestRow = page.locator('[data-tree-node-id="request-admin"]');
 
-    await expect(readinessCount('collection-readiness')).toHaveText('2 requests need attention');
-    await expect(readinessCount('folder-users')).toHaveText('2 requests need attention');
-    await expect(readinessCount('folder-admin')).toHaveText('1 request needs attention');
-    await expect(usersRequestRow.getByTestId('readiness-badge')).toHaveText('Needs attention');
-    await expect(adminRequestRow.getByTestId('readiness-badge')).toHaveText('Needs attention');
+    await expect(readinessCount('collection-readiness')).toHaveText('2 issues');
+    await expect(readinessCount('collection-readiness')).toHaveAttribute('title', '2 requests need attention');
+    await expect(readinessCount('folder-users')).toHaveText('2 issues');
+    await expect(readinessCount('folder-users')).toHaveAttribute('title', '2 requests need attention');
+    await expect(readinessCount('folder-admin')).toHaveText('1 issue');
+    await expect(readinessCount('folder-admin')).toHaveAttribute('title', '1 request needs attention');
+    await expect(usersRequestRow.getByTestId('readiness-badge')).toHaveText('Setup');
+    await expect(usersRequestRow.getByTestId('readiness-badge')).toHaveAttribute('title', /Missing variables: baseUrl/);
+    await expect(adminRequestRow.getByTestId('readiness-badge')).toHaveText('Setup');
+    await expect(adminRequestRow.getByTestId('readiness-badge')).toHaveAttribute('title', /Authentication is incomplete/);
     await expect(usersRequestRow).toHaveAttribute('aria-label', /Missing variables: baseUrl/);
     await expect(adminRequestRow).toHaveAttribute('aria-label', /Authentication is incomplete/);
 
     // A collapsed subtree still contributes to its ancestor's unique-request count.
     await usersRow.getByRole('button', { name: 'Collapse' }).click();
-    await expect(readinessCount('folder-users')).toHaveText('2 requests need attention');
+    await expect(readinessCount('folder-users')).toHaveText('2 issues');
     await expect(page.locator('[data-tree-node-id="request-users"]')).toHaveCount(0);
     await usersRow.getByRole('button', { name: 'Expand' }).click();
     await expect(usersRequestRow).toBeVisible();
@@ -403,10 +417,19 @@ test('Collection readiness stays local, aggregates collapsed folders and updates
           const rowRect = row.getBoundingClientRect();
           return badgeRect.left >= rowRect.left - 1 && badgeRect.right <= rowRect.right + 1;
         }),
+        unreadableBadges: badges
+          .filter(badge => badge.scrollWidth > badge.clientWidth + 1)
+          .map(badge => ({
+            nodeId: badge.getAttribute('data-node-id') ?? '',
+            text: badge.textContent?.trim() ?? '',
+            scrollWidth: badge.scrollWidth,
+            clientWidth: badge.clientWidth,
+          })),
       };
     });
     expect(geometry.document).toBeLessThanOrEqual(geometry.viewport);
     expect(geometry.allBadgesFitRows).toBe(true);
+    expect(geometry.unreadableBadges).toEqual([]);
 
     // Selected request editor drafts take precedence over the last saved tree snapshot.
     await usersRequestRow.getByTestId('tree-name').click();
@@ -414,8 +437,8 @@ test('Collection readiness stays local, aggregates collapsed folders and updates
     await expect(editorUrl).toHaveValue('{{baseUrl}}/users');
     await editorUrl.fill('https://draft.example.test/users');
     await expect(usersRequestRow.getByTestId('readiness-badge')).toHaveCount(0);
-    await expect(readinessCount('collection-readiness')).toHaveText('1 request needs attention');
-    await expect(readinessCount('folder-users')).toHaveText('1 request needs attention');
+    await expect(readinessCount('collection-readiness')).toHaveText('1 issue');
+    await expect(readinessCount('folder-users')).toHaveText('1 issue');
 
     // Restore the missing reference, then add its variable through the existing UI.
     await editorUrl.fill('{{baseUrl}}/users');
@@ -427,9 +450,9 @@ test('Collection readiness stays local, aggregates collapsed folders and updates
     await page.getByTestId('add-variable').click();
 
     await expect(usersRequestRow.getByTestId('readiness-badge')).toHaveCount(0);
-    await expect(readinessCount('collection-readiness')).toHaveText('1 request needs attention');
-    await expect(readinessCount('folder-users')).toHaveText('1 request needs attention');
-    await expect(readinessCount('folder-admin')).toHaveText('1 request needs attention');
+    await expect(readinessCount('collection-readiness')).toHaveText('1 issue');
+    await expect(readinessCount('folder-users')).toHaveText('1 issue');
+    await expect(readinessCount('folder-admin')).toHaveText('1 issue');
     expect(await readReadinessStorageWrites()).toContain('set:api-debugger:env');
     expect(relayRequests).toEqual([]);
 
@@ -437,9 +460,9 @@ test('Collection readiness stays local, aggregates collapsed folders and updates
     const baseUrlVariable = page.locator('[data-test-id="var-row"][data-var-name="baseUrl"]');
     await baseUrlVariable.getByTestId('remove-variable').click();
     await expect(usersRequestRow.getByTestId('readiness-badge')).toBeVisible();
-    await expect(readinessCount('collection-readiness')).toHaveText('2 requests need attention');
-    await expect(readinessCount('folder-users')).toHaveText('2 requests need attention');
-    await expect(readinessCount('folder-admin')).toHaveText('1 request needs attention');
+    await expect(readinessCount('collection-readiness')).toHaveText('2 issues');
+    await expect(readinessCount('folder-users')).toHaveText('2 issues');
+    await expect(readinessCount('folder-admin')).toHaveText('1 issue');
     const persistedTree = await page.evaluate(() => JSON.parse(localStorage.getItem('api-studio:tree') || '{}'));
     expect(persistedTree.items[0].items[0].request.url).toBe('{{baseUrl}}/users');
     expect(relayRequests).toEqual([]);
@@ -579,6 +602,10 @@ test('Authorization editor keeps credentials local until Send and preserves manu
   await page.getByTestId('header-value').last().press('Tab');
 
   const authMode = page.getByTestId('auth-mode');
+  await expect(page.getByTestId('auth-inheritance-source')).toContainText('No Auth');
+  await expect(page.getByTestId('auth-override')).toHaveText('Override for this request');
+  await page.getByTestId('auth-override').click();
+  expect(relayCalls).toBe(0);
   await authMode.click();
   await page.locator('.n-base-select-option').filter({ hasText: 'Bearer Token' }).click();
   const bearerInput = page.getByTestId('auth-bearer-token');
@@ -1740,7 +1767,7 @@ test('completes the first-request journey from a clean /app origin on desktop an
     await expect(page.getByTestId('single-response-body')).toContainText('"id": 42');
     const responseSearch = page.getByRole('searchbox', { name: 'Find in body' });
     await expect(responseSearch).toHaveValue('');
-    await expect(page.getByTestId('single-response-meta')).toContainText('33 B full body');
+    await expect(page.getByTestId('single-response-meta')).toContainText('33 B displayed UTF-8');
 
     // Search filters only the formatted, already-redacted display; it never replays the request.
     await responseSearch.fill('ID');
@@ -1759,6 +1786,10 @@ test('completes the first-request journey from a clean /app origin on desktop an
     await expect(page.getByTestId('single-response-body')).toContainText('"created": true');
     expect(relayAttempts).toBe(2);
 
+    // Assertion results now live in their dedicated response section.
+    const testsSection = page.getByTestId('response-section-tests');
+    await testsSection.click();
+    await expect(testsSection).toHaveAttribute('aria-selected', 'true');
     const assertionReport = page.getByTestId('single-assertion-report');
     await expect(assertionReport).toContainText('2/2 assertions passed');
     await expect(assertionReport.locator('[data-passed="true"]')).toHaveCount(2);
@@ -1839,6 +1870,195 @@ test('completes the first-request journey from a clean /app origin on desktop an
     await page.screenshot({ path: testInfo.outputPath(`first-request-${viewport.name}-keyboard-send.png`), fullPage: true });
     await context.close();
   }
+});
+
+test('collection-run results reopen their saved requests without sending again', async ({ page }, testInfo) => {
+  test.setTimeout(90_000);
+  await page.setViewportSize({ width: 1440, height: 900 });
+
+  const relayPayloads: RelayPayload[] = [];
+  await page.route('**/api/apiproxy', async (route) => {
+    const payload = route.request().postDataJSON() as RelayPayload;
+    relayPayloads.push(payload);
+    const failed = payload.url.endsWith('/fail');
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        url: payload.url,
+        status: failed ? 503 : 200,
+        statusText: failed ? 'Service Unavailable' : 'OK',
+        headers: { 'content-type': 'application/json' },
+        body: '{"ok":true}',
+        elapsedMs: failed ? 18 : 12,
+      }),
+    });
+  });
+
+  await page.goto('/app/');
+  await page.getByTestId('add-folder').click();
+  const outerFolder = page.locator('[data-test-id="tree-row"][data-node-type="folder"][data-node-name="Users"]');
+  await page.locator('.api-rename').fill('Users');
+  await page.locator('.api-rename').press('Enter');
+  await expect(outerFolder).toBeVisible();
+
+  // Create a nested folder through the same context menu available to users.
+  await outerFolder.hover();
+  await outerFolder.getByRole('button', { name: 'More actions' }).click();
+  await page.getByText('Add folder', { exact: true }).click();
+  await page.locator('.api-rename').fill('Read flows');
+  await page.locator('.api-rename').press('Enter');
+  const innerFolder = page.locator('[data-test-id="tree-row"][data-node-type="folder"][data-node-name="Read flows"]');
+  await expect(innerFolder).toBeVisible();
+
+  // PASS result.
+  await innerFolder.hover();
+  await innerFolder.getByTestId('add-request-into').click();
+  await page.locator('.api-rename').fill('List users');
+  await page.locator('.api-rename').press('Enter');
+  await expect(page.getByTestId('editor-name')).toHaveValue('List users');
+  await page.getByTestId('editor-url').fill('https://api.test/users');
+  await page.getByTestId('editor-url').press('Tab');
+  await expect(page.getByTestId('editor-name')).toHaveValue('List users');
+  await page.getByTestId('add-assertion').click();
+  await page.getByTestId('assertion-expected').last().fill('200');
+  await page.getByTestId('assertion-expected').last().press('Tab');
+
+  // FAIL result: a valid upstream response with an assertion mismatch must not stop the run.
+  await innerFolder.hover();
+  await innerFolder.getByTestId('add-request-into').click();
+  await page.locator('.api-rename').fill('Create user');
+  await page.locator('.api-rename').press('Enter');
+  await expect(page.getByTestId('editor-name')).toHaveValue('Create user');
+  await page.getByTestId('editor-url').fill('https://api.test/fail');
+  await page.getByTestId('editor-url').press('Tab');
+  await expect(page.getByTestId('editor-name')).toHaveValue('Create user');
+  await page.getByTestId('add-assertion').click();
+  await page.getByTestId('assertion-expected').last().fill('200');
+  await page.getByTestId('assertion-expected').last().press('Tab');
+
+  // NOT SENT result: an unresolved variable is diagnosed locally; no Relay call is made.
+  await innerFolder.hover();
+  await innerFolder.getByTestId('add-request-into').click();
+  await page.locator('.api-rename').fill('Needs variable');
+  await page.locator('.api-rename').press('Enter');
+  await expect(page.getByTestId('editor-name')).toHaveValue('Needs variable');
+  await page.getByTestId('editor-url').fill('https://api.test/{{missingEndpoint}}');
+  await page.getByTestId('editor-url').press('Tab');
+  await expect(page.getByTestId('editor-name')).toHaveValue('Needs variable');
+  await expect(page.locator('[data-test-id="tree-row"][data-node-name="List users"]')).toBeVisible();
+  await expect(page.locator('[data-test-id="tree-row"][data-node-name="Create user"]')).toBeVisible();
+  await expect(page.locator('[data-test-id="tree-row"][data-node-name="Needs variable"]')).toBeVisible();
+
+  // Hide both ancestors before running so navigation must reveal the complete path.
+  await innerFolder.getByRole('button', { name: 'Collapse' }).click();
+  await outerFolder.getByRole('button', { name: 'Collapse' }).click();
+  await expect(innerFolder).toHaveCount(0);
+
+  await page.getByTestId('run-collection').click();
+  const resultList = page.getByTestId('run-result-list');
+  const resultRows = page.getByTestId('run-request-result');
+  await expect(resultRows).toHaveCount(3);
+  await expect(resultRows.nth(0)).toHaveAttribute('data-outcome', 'passed');
+  await expect(resultRows.nth(1)).toHaveAttribute('data-outcome', 'failed');
+  await expect(resultRows.nth(2)).toHaveAttribute('data-outcome', 'not-sent');
+  await expect(page.getByTestId('banner')).toHaveText('Run finished with issues — 1 failed, 1 not sent.');
+  await expect(page.getByTestId('run-result-status')).toHaveText('Completed with issues');
+  expect(relayPayloads).toHaveLength(2);
+  const allFilter = page.getByTestId('run-filter-all');
+  const failedFilter = page.getByTestId('run-filter-failed');
+  const notSentFilter = page.getByTestId('run-filter-not-sent');
+  await expect(allFilter).toHaveAttribute('aria-pressed', 'true');
+  await expect(allFilter).toContainText('3');
+  await failedFilter.click();
+  await expect(resultRows).toHaveCount(1);
+  await expect(resultRows.first()).toHaveAttribute('data-outcome', 'failed');
+  await expect(page.getByTestId('run-result-filter-count')).toContainText('Showing 1 of 3');
+  await notSentFilter.click();
+  await expect(resultRows).toHaveCount(1);
+  await expect(resultRows.first()).toHaveAttribute('data-outcome', 'not-sent');
+  await allFilter.click();
+  await expect(resultRows).toHaveCount(3);
+  expect(relayPayloads.map(payload => payload.url)).toEqual([
+    'https://api.test/users',
+    'https://api.test/fail',
+  ]);
+
+  // FAIL → exact nested request. Expanding ancestors and selecting it must not
+  // dismiss the result summary or replay the request.
+  const failedResult = resultRows.nth(1);
+  await failedResult.locator('summary').click();
+  await expect(failedResult.getByTestId('run-error-origin')).toContainText('Response assertion');
+  const openFailedRequest = failedResult.getByTestId('run-request-open');
+  await openFailedRequest.focus();
+  await expect(openFailedRequest).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(outerFolder).toBeVisible();
+  await expect(innerFolder).toBeVisible();
+  await expect(outerFolder).toHaveAttribute('aria-expanded', 'true');
+  await expect(innerFolder).toHaveAttribute('aria-expanded', 'true');
+  const failedRequestRow = page.locator('[data-test-id="tree-row"][data-node-name="Create user"]');
+  await expect(failedRequestRow).toHaveAttribute('aria-selected', 'true');
+  await expect(failedRequestRow).toBeFocused();
+  await expect(page.getByTestId('editor-name')).toHaveValue('Create user');
+  await expect(page.getByTestId('editor-url')).toHaveValue('https://api.test/fail');
+  await expect(resultList.locator('[data-test-id="run-request-result"]')).toHaveCount(3);
+  expect(relayPayloads).toHaveLength(2);
+
+  // NOT SENT → exact request is navigable too, even though it never reached Relay.
+  const notSentResult = resultRows.nth(2);
+  await notSentResult.locator('summary').click();
+  await expect(notSentResult.getByTestId('run-error-origin')).toContainText('Local validation');
+  await notSentResult.getByTestId('run-request-open').click();
+  const missingRequestRow = page.locator('[data-test-id="tree-row"][data-node-name="Needs variable"]');
+  await expect(missingRequestRow).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByTestId('editor-name')).toHaveValue('Needs variable');
+  await expect(page.getByTestId('editor-url')).toHaveValue('https://api.test/{{missingEndpoint}}');
+  expect(relayPayloads).toHaveLength(2);
+
+  // If the original request is deleted after a run, its historical result is
+  // retained and the action becomes an explicit unavailable state.
+  const passedResult = resultRows.nth(0);
+  await passedResult.locator('summary').click();
+  await passedResult.getByTestId('run-request-open').click();
+  const passedRequestRow = page.locator('[data-test-id="tree-row"][data-node-name="List users"]');
+  await expect(passedRequestRow).toHaveAttribute('aria-selected', 'true');
+  await passedRequestRow.hover();
+  await passedRequestRow.getByRole('button', { name: 'More actions' }).click();
+  await page.getByText('Delete', { exact: true }).last().click();
+  await page.getByRole('button', { name: 'Delete', exact: true }).last().click();
+  await expect(passedRequestRow).toHaveCount(0);
+  await expect(passedResult.getByTestId('run-request-unavailable')).toContainText('no longer in the collection');
+  await expect(passedResult.getByTestId('run-request-open')).toHaveCount(0);
+  await expect(resultRows).toHaveCount(3);
+
+  // Narrow layout keeps the action touch-sized and the result panel inside the viewport.
+  await page.setViewportSize({ width: 390, height: 844 });
+  const missingOpen = notSentResult.getByTestId('run-request-open');
+  await missingOpen.scrollIntoViewIfNeeded();
+  const openBounds = await missingOpen.boundingBox();
+  expect(openBounds?.height).toBeGreaterThanOrEqual(44);
+  const geometry = await page.evaluate(() => ({
+    documentWidth: document.documentElement.scrollWidth,
+    viewportWidth: document.documentElement.clientWidth,
+  }));
+  expect(geometry.documentWidth).toBeLessThanOrEqual(geometry.viewportWidth);
+  await page.screenshot({ path: testInfo.outputPath('collection-run-request-navigation-mobile.png'), fullPage: true });
+  expect(relayPayloads).toHaveLength(2);
+});
+
+test('collections guide explains how to reopen a request from a run result', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/docs/collections/');
+  await expect(page.getByRole('heading', { level: 1, name: 'Organize requests and environments' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Review and fix a run result' })).toBeVisible();
+  await expect(page.getByText(/PASS, FAIL or NOT SENT/)).toBeVisible();
+  await expect(page.getByText(/without sending it again/)).toBeVisible();
+  const geometry = await page.evaluate(() => ({
+    documentWidth: document.documentElement.scrollWidth,
+    viewportWidth: document.documentElement.clientWidth,
+  }));
+  expect(geometry.documentWidth).toBeLessThanOrEqual(geometry.viewportWidth);
 });
 
 test('collection tree supports managed keyboard navigation and exposes its hierarchy', async ({ page }, testInfo) => {
@@ -2223,4 +2443,247 @@ test('response copy actions show actionable feedback when clipboard permission i
   )).toBeVisible();
   await expect(page.getByTestId('single-response')).toBeVisible();
   expect(relayAttempts).toBe(1);
+});
+
+test('response inspector separates Body, Headers and Tests with safe media-type-aware text display', async ({ page }, testInfo) => {
+  const fixtures = [
+    {
+      contentType: 'application/json; charset=utf-8',
+      body: '{"ok":true,"message":"JSON fixture"}',
+      headers: { 'Content-Type': 'application/json; charset=utf-8', 'X-Request-Id': 'trace-first API_STUDIO_RESPONSE_ONLY_20261203', 'x-cache': 'MISS' },
+    },
+    {
+      contentType: 'text/plain; charset=utf-8',
+      body: '{"plain":true}',
+      headers: { 'content-type': 'text/plain; charset=utf-8', 'X-Request-Id': 'trace-plain' },
+    },
+    {
+      contentType: 'application/problem+json',
+      body: '{"type":"about:blank","title":"Rejected"}',
+      headers: { 'Content-Type': 'application/problem+json', 'X-Request-Id': 'trace-problem' },
+    },
+    {
+      contentType: 'text/problem+json',
+      body: '{"looksLikeJson":true}',
+      headers: { 'Content-Type': 'text/problem+json', 'X-Request-Id': 'trace-text-suffix' },
+    },
+    {
+      contentType: null,
+      body: '{"withoutType":true}',
+      headers: { 'X-Request-Id': 'trace-no-type' },
+    },
+    {
+      contentType: 'application/json; charset=utf-8',
+      body: '{"broken":',
+      headers: { 'content-type': 'application/json; charset=utf-8', 'X-Request-Id': 'trace-malformed' },
+    },
+    {
+      contentType: 'text/html; charset=utf-8',
+      body: '<script>window.__responseScriptRan = true</script><b>HTML as text</b>',
+      headers: { 'content-type': 'text/html; charset=utf-8', 'X-Request-Id': 'trace-html' },
+    },
+    {
+      contentType: 'application/json',
+      body: '',
+      headers: { 'content-type': 'application/json' },
+    },
+  ];
+  let relayAttempts = 0;
+  await page.route('**/api/apiproxy', async (route) => {
+    const fixture = fixtures[Math.min(relayAttempts, fixtures.length - 1)];
+    relayAttempts += 1;
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        url: 'https://api.example.test/inspector',
+        status: 200,
+        statusText: 'OK',
+        headers: fixture.headers,
+        body: fixture.body,
+        elapsedMs: 8,
+      }),
+    });
+  });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/app/');
+  await page.getByTestId('create-first-request').click();
+  await page.getByTestId('editor-url').fill('https://api.example.test/inspector/0');
+  await page.getByTestId('add-assertion').click();
+  await page.getByTestId('assertion-expected').last().fill('200');
+  await page.getByTestId('assertion-expected').last().press('Tab');
+  await page.getByTestId('add-assertion').click();
+  await page.getByTestId('assertion-expected').last().fill('201');
+  await page.getByTestId('assertion-expected').last().press('Tab');
+  await expect(page.getByTestId('assertion-row')).toHaveCount(2);
+  await page.getByTestId('send-request').click();
+  await expect(page.getByTestId('single-response')).toBeVisible();
+
+  const bodyTab = page.getByTestId('response-section-body');
+  const headersTab = page.getByTestId('response-section-headers');
+  const testsTab = page.getByTestId('response-section-tests');
+  await bodyTab.focus();
+  await expect(bodyTab).toBeFocused();
+  await expect(bodyTab).toHaveAttribute('aria-selected', 'true');
+  await expect(bodyTab).toHaveAttribute('tabindex', '0');
+  await expect(page.getByTestId('response-tablist')).toHaveAttribute('role', 'tablist');
+  await expect(page.getByTestId('single-response-content-type')).toContainText('application/json');
+  await expect(page.getByTestId('single-response-meta')).toContainText('displayed UTF-8');
+  await expect(page.getByTestId('single-response-body')).toContainText('"ok": true');
+  await expect(page.getByTestId('single-response-body')).toContainText('"message": "JSON fixture"');
+
+  await page.keyboard.press('ArrowRight');
+  await expect(headersTab).toBeFocused();
+  await expect(headersTab).toHaveAttribute('aria-selected', 'true');
+  await expect(bodyTab).toHaveAttribute('tabindex', '-1');
+  const headerSearch = page.getByTestId('response-header-search');
+  await headerSearch.fill('X-REQUEST-ID');
+  await expect(page.getByTestId('response-header-list').getByTestId('response-header-entry')).toHaveCount(1);
+  await expect(page.getByTestId('response-header-list')).toContainText('X-Request-Id');
+  await expect(page.getByTestId('response-header-list')).toContainText('trace-first');
+  await expect(page.getByTestId('response-header-list')).toContainText('API_STUDIO_RESPONSE_ONLY_20261203');
+  await expect(page.getByTestId('response-header-search-count')).toContainText('1 / 3 headers');
+  await headerSearch.fill('header-that-is-not-present');
+  await expect(page.getByTestId('response-header-search-count')).toContainText('0 / 3 headers');
+  await expect(page.getByTestId('response-headers-no-match')).toBeVisible();
+  await headerSearch.clear();
+  await expect(page.getByTestId('response-header-list').getByTestId('response-header-entry')).toHaveCount(3);
+  await headersTab.focus();
+  await expect(headersTab).toBeFocused();
+
+  await page.keyboard.press('ArrowRight');
+  await expect(testsTab).toBeFocused();
+  await expect(testsTab).toHaveAttribute('aria-selected', 'true');
+  const assertionReport = page.getByTestId('single-assertion-report');
+  await expect(assertionReport).toContainText('1/2 assertions passed');
+  await expect(assertionReport).toContainText('1 failed');
+  await expect(assertionReport.getByTestId('assertion-result')).toHaveCount(2);
+  await expect(assertionReport.locator('[data-passed="true"]')).toHaveCount(1);
+  await expect(assertionReport.locator('[data-passed="false"]')).toHaveCount(1);
+  expect(relayAttempts).toBe(1);
+
+  const allAssertions = page.getByTestId('assertion-filter-all');
+  const passedAssertions = page.getByTestId('assertion-filter-passed');
+  const failedAssertions = page.getByTestId('assertion-filter-failed');
+  await expect(allAssertions).toContainText('All 2');
+  await expect(passedAssertions).toContainText('Passed 1');
+  await expect(failedAssertions).toContainText('Failed 1');
+  await passedAssertions.click();
+  await expect(assertionReport.getByTestId('assertion-result')).toHaveCount(1);
+  await expect(assertionReport.locator('[data-passed="true"]')).toHaveCount(1);
+  await failedAssertions.click();
+  await expect(assertionReport.getByTestId('assertion-result')).toHaveCount(1);
+  await expect(assertionReport.locator('[data-passed="false"]')).toHaveCount(1);
+  await allAssertions.click();
+  await page.getByTestId('assertion-expected').last().fill('200');
+  await page.getByTestId('assertion-expected').last().press('Tab');
+  await expect(assertionReport).toHaveCount(0);
+  await expect(page.getByTestId('reevaluate-assertions')).toBeVisible();
+  const recheckBounds = await page.getByTestId('reevaluate-assertions').boundingBox();
+  expect(recheckBounds?.height).toBeGreaterThanOrEqual(44);
+  await page.getByTestId('reevaluate-assertions').click();
+  await expect(assertionReport).toContainText('2/2 assertions passed');
+  await expect(assertionReport.getByTestId('assertion-result')).toHaveCount(2);
+  await expect(assertionReport.locator('[data-passed="true"]')).toHaveCount(2);
+  await expect(page.getByTestId('single-response-meta')).toContainText('8 ms');
+  await failedAssertions.click();
+  await expect(page.getByTestId('assertion-result')).toHaveCount(0);
+  await expect(page.getByTestId('assertion-filter-empty')).toContainText('No failed assertions');
+  await allAssertions.click();
+  expect(relayAttempts).toBe(1);
+  await expect(page.getByText('Assertions re-evaluated against the last response. No request was sent.')).toBeVisible();
+  const rawResponsePersisted = await page.evaluate(() => {
+    const values = Array.from({ length: localStorage.length }, (_, index) => {
+      const key = localStorage.key(index);
+      return key ? localStorage.getItem(key) ?? '' : '';
+    });
+    return values.some(value => value.includes('API_STUDIO_RESPONSE_ONLY_20261203') || value.includes('trace-first'));
+  });
+  expect(rawResponsePersisted).toBe(false);
+
+  await testsTab.focus();
+  await expect(testsTab).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(bodyTab).toBeFocused();
+  await expect(bodyTab).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('End');
+  await expect(testsTab).toBeFocused();
+  await expect(testsTab).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('Home');
+  await expect(bodyTab).toBeFocused();
+  await expect(bodyTab).toHaveAttribute('aria-selected', 'true');
+
+  await page.getByTestId('response-body-search').fill('JSON fixture');
+  await expect(page.getByTestId('single-response-body')).toContainText('JSON fixture');
+  await expect(page.getByTestId('single-response-body')).not.toContainText('"ok"');
+  await page.getByTestId('response-body-search').fill('value-that-is-not-present');
+  await expect(page.getByTestId('response-body-search-count')).toContainText('0 / 4 lines');
+  await expect(page.getByTestId('single-response-no-match')).toBeVisible();
+  await page.getByTestId('response-body-search').clear();
+  await expect(page.getByTestId('single-response-no-match')).toHaveCount(0);
+  expect(relayAttempts).toBe(1);
+  // The current response panel must be Tests before measuring its filter controls.
+  await testsTab.click();
+  await expect(testsTab).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByTestId('assertion-result-filters')).toBeVisible();
+
+  // Panel navigation and searching must reflow without horizontal scrolling at phone widths.
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const dimensions = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: document.documentElement.clientWidth,
+    }));
+    expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+    for (const id of ['response-section-body', 'response-section-headers', 'response-section-tests']) {
+      const button = page.getByTestId(id);
+      const bounds = await button.boundingBox();
+      expect(bounds?.height).toBeGreaterThanOrEqual(44);
+      await expect(button).toBeVisible();
+    }
+    const filterRow = page.getByTestId('assertion-result-filters');
+    await expect(filterRow).toBeVisible();
+    for (const id of ['assertion-filter-all', 'assertion-filter-passed', 'assertion-filter-failed']) {
+      const button = page.getByTestId(id);
+      const bounds = await button.boundingBox();
+      expect(bounds?.height).toBeGreaterThanOrEqual(44);
+      if (bounds) {
+        expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
+      }
+    }
+    await page.screenshot({ path: testInfo.outputPath(`response-inspector-${width}.png`), fullPage: true });
+  }
+  await page.getByTestId('clear-response').click();
+  await expect(page.getByTestId('single-response')).toHaveCount(0);
+  await expect(page.getByTestId('reevaluate-assertions')).toHaveCount(0);
+
+  const expectedBodies = [
+    '{"plain":true}',
+    JSON.stringify({ type: 'about:blank', title: 'Rejected' }, null, 2),
+    '{"looksLikeJson":true}',
+    '{"withoutType":true}',
+    '{"broken":',
+    '<script>window.__responseScriptRan = true</script><b>HTML as text</b>',
+  ];
+  for (let index = 1; index < fixtures.length; index += 1) {
+    await page.getByTestId('editor-url').fill(`https://api.example.test/inspector/${index}`);
+    await page.getByTestId('send-request').click();
+    const contentType = fixtures[index].contentType ?? '';
+    await expect(page.getByTestId('single-response-content-type')).toContainText(
+      contentType ? contentType.split(';', 1)[0] : 'not provided',
+    );
+    if (index < fixtures.length - 1) {
+      await expect(page.getByTestId('single-response-body')).toHaveText(expectedBodies[index - 1]);
+    }
+    else {
+      await expect(page.getByTestId('single-response-body-empty')).toContainText('Response body is empty');
+    }
+    await expect(bodyTab).toHaveAttribute('aria-selected', 'true');
+    expect(relayAttempts).toBe(index + 1);
+  }
+
+  await expect(page.getByTestId('single-response').locator('script')).toHaveCount(0);
+  const scriptWasExecuted = await page.evaluate(() => Reflect.get(window, '__responseScriptRan'));
+  expect(scriptWasExecuted).toBeUndefined();
 });

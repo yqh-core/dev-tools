@@ -38,8 +38,11 @@ function toPostmanUrl(raw: string): Record<string, unknown> {
   }
 }
 function toPostmanAuth(auth: RequestAuthConfig | undefined): Record<string, unknown> | undefined {
-  if (!auth || auth.type === 'none') {
+  if (!auth) {
     return undefined;
+  }
+  if (auth.type === 'none') {
+    return { type: 'noauth' };
   }
   if (auth.type === 'bearer') {
     return { type: 'bearer', bearer: [{ key: 'token', value: auth.token, type: 'string' }] };
@@ -63,48 +66,99 @@ function toPostmanAuth(auth: RequestAuthConfig | undefined): Record<string, unkn
   };
 }
 
-function parsePostmanAuth(raw: unknown, requestName: string, warnings: string[]): RequestAuthConfig | undefined {
+interface PostmanAuthParseResult {
+  declared: boolean
+  auth?: RequestAuthConfig
+  blocked?: string
+}
+
+function parsePostmanAuthDetailed(raw: unknown, path: string, warnings: string[]): PostmanAuthParseResult {
   if (raw === undefined) {
-    return undefined;
+    return { declared: false };
   }
+  const block = (type: string): PostmanAuthParseResult => {
+    const message = `Item "${path}" declares auth type "${type || 'unknown'}" that is unsupported; it cannot inherit credentials. Configure a supported profile before Send or Run.`;
+    warnings.push(message);
+    return { declared: true, blocked: message };
+  };
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
-    warnings.push(`Request "${requestName}" declares auth in an unsupported shape; configure authentication manually.`);
-    return undefined;
+    return block('invalid-shape');
   }
   const value = raw as Record<string, unknown>;
   const type = typeof value.type === 'string' ? value.type.toLowerCase() : '';
   const fields = Array.isArray(value[type]) ? value[type] as unknown[] : [];
-  const field = (key: string): string => {
-    const match = fields.find(item => !!item && typeof item === 'object' && (item as Record<string, unknown>).key === key) as Record<string, unknown> | undefined;
-    if (match && typeof match.value === 'string') {
-      return match.value;
+  const field = (key: string): string | null => {
+    const entry = fields.find(item => !!item && typeof item === 'object' && (item as Record<string, unknown>).key === key) as Record<string, unknown> | undefined;
+    if (entry) {
+      return typeof entry.value === 'string' ? entry.value : null;
     }
-    return typeof value[key] === 'string' ? value[key] as string : '';
+    if (Object.prototype.hasOwnProperty.call(value, key)) {
+      return typeof value[key] === 'string' ? value[key] as string : null;
+    }
+    return '';
   };
-  let auth: RequestAuthConfig | undefined;
   if (type === 'noauth') {
-    auth = { type: 'none' };
+    warnings.push(`Item "${path}" explicitly disables authentication.`);
+    return { declared: true, auth: { type: 'none' } };
   }
-  else if (type === 'bearer') {
-    auth = { type: 'bearer', token: field('token') };
+  if (type === 'bearer') {
+    const token = field('token');
+    if (token === null) {
+      return block(type);
+    }
+    warnings.push(`Item "${path}" declares auth "${type}"; review local credentials before Send.`);
+    return { declared: true, auth: { type: 'bearer', token } };
   }
-  else if (type === 'basic') {
-    auth = { type: 'basic', username: field('username'), password: field('password') };
+  if (type === 'basic') {
+    const username = field('username');
+    const password = field('password');
+    if (username === null || password === null) {
+      return block(type);
+    }
+    warnings.push(`Item "${path}" declares auth "${type}"; review local credentials before Send.`);
+    return { declared: true, auth: { type: 'basic', username, password } };
   }
-  else if (type === 'apikey') {
-    const location = field('in').toLowerCase();
-    auth = {
-      type: location === 'query' ? 'api-key-query' : 'api-key-header',
-      key: field('key') || (location === 'query' ? 'api_key' : 'X-API-Key'),
-      value: field('value'),
+  if (type === 'apikey') {
+    const location = field('in');
+    const key = field('key');
+    const apiValue = field('value');
+    if (location === null || key === null || apiValue === null || (location.toLowerCase() !== 'header' && location.toLowerCase() !== 'query')) {
+      return block(type);
+    }
+    warnings.push(`Item "${path}" declares auth "${type}"; review local credentials before Send.`);
+    return {
+      declared: true,
+      auth: {
+        type: location.toLowerCase() === 'query' ? 'api-key-query' : 'api-key-header',
+        key: key || (location.toLowerCase() === 'query' ? 'api_key' : 'X-API-Key'),
+        value: apiValue,
+      },
     };
   }
-  else {
-    warnings.push(`Request "${requestName}" declares unsupported auth type "${type || 'unknown'}"; configure authentication manually.`);
-    return undefined;
+  return block(type);
+}
+
+/** Flat legacy import keeps request-local behavior; tree import uses the full tri-state result. */
+function parsePostmanAuth(raw: unknown, requestName: string, warnings: string[]): RequestAuthConfig | undefined {
+  return parsePostmanAuthDetailed(raw, requestName, warnings).auth;
+}
+
+function redactAuthForPostman(auth: RequestAuthConfig): RequestAuthConfig {
+  const ref = (value: string) => /^\s*\{\{[^{}]+\}\}\s*$/.test(value);
+  if (auth.type === 'none') {
+    return { type: 'none' };
   }
-  warnings.push(`Request "${requestName}" declares auth "${type}"; the supported profile was imported as a local draft. Review credentials before Send.`);
-  return auth;
+  if (auth.type === 'bearer') {
+    return { type: 'bearer', token: ref(auth.token) ? auth.token : '' };
+  }
+  if (auth.type === 'basic') {
+    return {
+      type: 'basic',
+      username: ref(auth.username) ? auth.username : '',
+      password: ref(auth.password) ? auth.password : '',
+    };
+  }
+  return { type: auth.type, key: auth.key, value: ref(auth.value) ? auth.value : '' };
 }
 
 // ════════════════════════════════════════════════════════════════════════
@@ -303,10 +357,13 @@ export function importCollectionTree(text: string): ImportCollectionTreeResult {
     ? doc._postman_id
     : (typeof info._postman_id === 'string' ? info._postman_id : deterministicNodeId('collection-root'));
   const rootName = typeof info.name === 'string' && info.name.trim() ? info.name.trim() : 'Imported collection';
+  const rootAuth = parsePostmanAuthDetailed(doc.auth, rootName, warnings);
   const root: CollectionNode = {
     id: rootId,
     name: rootName,
     items: [],
+    ...(rootAuth.auth ? { auth: rootAuth.auth } : {}),
+    ...(rootAuth.blocked ? { authBlocked: rootAuth.blocked } : {}),
     ...(docPre || docTest ? { scripts: { ...(docPre ? { prerequest: docPre } : {}), ...(docTest ? { test: docTest } : {}) } } : {}),
   };
   /** ID 口径：源 `_postman_id ?? id`；缺失用「祖先路径/名」确定性哈希（重导入幂等）；撞 ID 唯一化。 */
@@ -334,10 +391,13 @@ export function importCollectionTree(text: string): ImportCollectionTreeResult {
       }
       if (Array.isArray(it.item)) {
         const folderScripts = cleanScriptEvents({ ...(ownPre ? { prerequest: ownPre } : {}), ...(ownTest ? { test: ownTest } : {}) });
+        const folderAuth = parsePostmanAuthDetailed(it.auth, pathSeed, warnings);
         const folder: CollectionNode = {
           id: nodeId(it, pathSeed),
           name,
           items: [],
+          ...(folderAuth.auth ? { auth: folderAuth.auth } : {}),
+          ...(folderAuth.blocked ? { authBlocked: folderAuth.blocked } : {}),
           ...(folderScripts ? { scripts: folderScripts } : {}),
         };
         parent.items.push(folder);
@@ -349,7 +409,8 @@ export function importCollectionTree(text: string): ImportCollectionTreeResult {
         warnings.push(`Item "${pathSeed}" is neither a folder (no item array) nor a request (no request object) — skipped.`);
         continue;
       }
-      const authProfile = parsePostmanAuth(req.auth, pathSeed, warnings);
+      const authResult = parsePostmanAuthDetailed(req.auth, pathSeed, warnings);
+      const authProfile = authResult.auth;
       // 终审 P1-06：非 raw body 模式（urlencoded/formdata/graphql/file/binary）不静默丢弃——进 warning
       const body = typeof req.body?.raw === 'string' ? req.body.raw : '';
       if (req.body && typeof req.body === 'object' && typeof req.body.raw !== 'string') {
@@ -362,7 +423,14 @@ export function importCollectionTree(text: string): ImportCollectionTreeResult {
         : [];
       const requestState: ApiRequestState = { method, url, headers, body, ...(authProfile ? { auth: authProfile } : {}) };
       const scripts = cleanScriptEvents({ ...(ownPre ? { prerequest: ownPre } : {}), ...(ownTest ? { test: ownTest } : {}) });
-      const node: RequestNode = { id: nodeId(it, pathSeed), name, request: requestState, ...(scripts ? { scripts } : {}) };
+      const node: RequestNode = {
+        id: nodeId(it, pathSeed),
+        name,
+        request: requestState,
+        authMode: authResult.declared ? 'override' : 'inherit',
+        ...(authResult.blocked ? { authBlocked: authResult.blocked } : {}),
+        ...(scripts ? { scripts } : {}),
+      };
       parent.items.push(node);
     }
   };
@@ -394,15 +462,27 @@ export function exportCollectionTree(tree: CollectionNode, stripAuth = true): Re
     const events = eventsOf(node.scripts);
     const base: Record<string, unknown> = { name: node.name, _postman_id: node.id };
     if (isFolderNode(node)) {
-      return { ...base, ...(events.length ? { event: events } : {}), item: node.items.map(exportNode) };
+      const parentAuth = node.authBlocked
+        ? { type: 'x-digdevbox-unsupported' }
+        : node.auth ? toPostmanAuth(stripAuth ? redactAuthForPostman(node.auth) : node.auth) : undefined;
+      return { ...base, ...(events.length ? { event: events } : {}), ...(parentAuth ? { auth: parentAuth } : {}), item: node.items.map(exportNode) };
     }
     const req = stripAuth ? sanitizeForShare(node.request) : node.request;
+    // Legacy leaves export explicit noauth so a later parent profile cannot change their behavior.
+    const requestAuth = node.authBlocked
+      ? { type: 'x-digdevbox-unsupported' }
+      : node.authMode === 'inherit'
+        ? undefined
+        : (node.request.auth ?? { type: 'none' as const });
+    const postmanRequestAuth = requestAuth && requestAuth.type !== 'x-digdevbox-unsupported'
+      ? toPostmanAuth(stripAuth ? redactAuthForPostman(requestAuth as RequestAuthConfig) : requestAuth as RequestAuthConfig)
+      : requestAuth;
     // sanitizeForShare 剔除凭据头/URL 内嵌凭据；请求体原样保留（导出提示已明示该边界）
     const postmanRequest: Record<string, unknown> = {
       method: req.method,
       header: req.headers.map(h => ({ key: h.name, value: h.value })),
       url: toPostmanUrl(req.url),
-      ...(toPostmanAuth(req.auth) ? { auth: toPostmanAuth(req.auth) } : {}),
+      ...(postmanRequestAuth ? { auth: postmanRequestAuth } : {}),
       ...(req.body ? { body: { mode: 'raw', raw: req.body } } : {}),
     };
     return { ...base, ...(events.length ? { event: events } : {}), request: postmanRequest };
@@ -411,6 +491,7 @@ export function exportCollectionTree(tree: CollectionNode, stripAuth = true): Re
   return {
     info: { name: tree.name, _postman_id: tree.id, schema: POSTMAN_SCHEMA },
     ...(docEvents.length ? { event: docEvents } : {}),
+    ...(tree.authBlocked ? { auth: { type: 'x-digdevbox-unsupported' } } : tree.auth ? { auth: toPostmanAuth(stripAuth ? redactAuthForPostman(tree.auth) : tree.auth) } : {}),
     item: tree.items.map(exportNode),
   };
 }
