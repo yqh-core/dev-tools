@@ -347,11 +347,11 @@ test('observes API Debugger script Worker under the script-only Report-Only poli
   expect(
     observations.every(item => item.workerResponses.every(response =>
       response.path.startsWith('/assets/script-worker-')
-        && response.enforcingPolicy.includes("default-src 'none'")
-        && response.enforcingPolicy.includes("script-src 'unsafe-eval'")
-        && !response.enforcingPolicy.includes("script-src 'self'")
-        && response.enforcingPolicy.includes("connect-src 'none'")
-        && response.enforcingPolicy.includes("worker-src 'none'")
+        && response.enforcingPolicy.includes(String.raw`default-src 'none'`)
+        && response.enforcingPolicy.includes(String.raw`script-src 'unsafe-eval'`)
+        && !response.enforcingPolicy.includes(String.raw`script-src 'self'`)
+        && response.enforcingPolicy.includes(String.raw`connect-src 'none'`)
+        && response.enforcingPolicy.includes(String.raw`worker-src 'none'`)
         && response.reportOnlyPolicy.includes("script-src 'self'")
         && !response.reportOnlyPolicy.includes(unsafeEvalToken),
     )),
