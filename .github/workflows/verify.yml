@@ -43,7 +43,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/classify-docs-only.mjs
       - name: Test safe Main merge-check reuse and crawl scoping
-        run: node --test scripts/detect-main-merge-reuse.node-check.mjs scripts/seo-crawl-gate-selection.node-check.mjs
+        run: node --test scripts/detect-main-merge-reuse.node-check.mjs scripts/seo-crawl-gate-selection.node-check.mjs scripts/homepage-discovery.node-check.mjs
       - name: Test CI and Verify validation ownership
         run: node --test scripts/workflow-validation-ownership.check.mjs scripts/verify-gate-aggregation.node-check.mjs scripts/unit-converter-production-smoke.node-check.mjs scripts/workflow-action-runtime.node-check.mjs
       - name: Reuse only successful checks for a tree-identical merged PR
@@ -138,6 +138,7 @@ jobs:
           src/tools/regex-tester/regex-tester.e2e.spec.ts
           src/tools/safelink-decoder/safelink-decoder.e2e.spec.ts
           src/tools/unit-converter/unit-converter.e2e.spec.ts
+          src/tools/unix-timestamp-converter/unix-timestamp-converter.e2e.spec.ts
           src/tools/crontab-generator/crontab-generator.e2e.spec.ts
           src/tools/yaml-to-toml/yaml-to-toml.e2e.spec.ts
           src/tools/toml-to-yaml/toml-to-yaml.e2e.spec.ts
@@ -148,6 +149,7 @@ jobs:
           src/tools/sql-prettify/sql-prettify.e2e.spec.ts
           src/tools/base64-file-converter/base64-file-converter.e2e.spec.ts
           src/tools/pdf-merge/pdf-tools.e2e.spec.ts
+          src/tools/pdf-signature-checker/pdf-signature-checker.e2e.spec.ts
           src/tools/ipv4-subnet-calculator/ipv4-subnet-calculator.e2e.spec.ts
           src/tools/ipv4-range-expander/ipv4-range-expander.e2e.spec.ts
           src/tools/xml-to-json/xml-to-json.e2e.spec.ts
@@ -187,6 +189,14 @@ jobs:
           src/tools/api-debugger/api-studio.e2e.ts
           src/tools/jwt-parser/jwt-parser.e2e.spec.ts
           src/analytics-consent.e2e.spec.ts
+          src/tools/color-converter/color-converter.e2e.spec.ts
+          src/tools/date-time-converter/date-time-converter.e2e.spec.ts
+          src/tools/json-to-csv/json-to-csv.e2e.spec.ts
+          src/tools/json-to-yaml-converter/json-to-yaml.e2e.spec.ts
+          src/tools/list-converter/list-converter.e2e.spec.ts
+          src/tools/text-to-binary/text-to-binary.e2e.spec.ts
+          src/tools/text-to-unicode/text-to-unicode.e2e.spec.ts
+          src/tools/token-generator/token-generator.e2e.spec.ts
           --project=chromium
 
       - name: Upload P0 SEO tool responsive screenshots
@@ -493,6 +503,23 @@ jobs:
         with:
           name: rmb-uppercase-responsive-${{ github.sha }}
           path: test-results/**/rmb-uppercase-*.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload Eight Existing Routes responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: eight-existing-routes-responsive-${{ github.sha }}
+          path: |
+            test-results/**/seo-p2-color-converter-320.png
+            test-results/**/seo-p2-date-converter-320.png
+            test-results/**/seo-p2-json-to-csv-320.png
+            test-results/**/seo-p2-json-to-yaml-320.png
+            test-results/**/seo-p2-list-converter-320.png
+            test-results/**/seo-p2-text-to-binary-320.png
+            test-results/**/seo-p2-text-to-unicode-320.png
+            test-results/**/seo-p2-token-generator-320.png
           if-no-files-found: warn
           retention-days: 3
 
