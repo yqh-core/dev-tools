@@ -161,7 +161,7 @@ test('observes the script-only Report-Only policy without blocking real tool flo
 });
 
 test('observes API Debugger script Worker under the script-only Report-Only policy', async ({ browser }, testInfo) => {
-  const baseUrl = String(testInfo.project.use.baseURL ?? process.env.BASE_URL ?? 'http://127.0.0.1:5050');
+  const baseUrl = String(testInfo.project.use.baseURL ?? 'https://csp-observe.coderkit.pages.dev');
   const viewports = [
     { width: 390, height: 844 },
     { width: 1440, height: 900 },
@@ -269,9 +269,9 @@ test('observes API Debugger script Worker under the script-only Report-Only poli
     expect(response, 'Expected a document response for API Debugger').not.toBeNull();
     expect(response!.status()).toBe(200);
     const documentHeaders = response!.headers();
-    expect(documentHeaders['content-security-policy-report-only']).toContain("script-src 'self'");
-    expect(documentHeaders['content-security-policy-report-only']).not.toContain("'unsafe-eval'");
-    expect(documentHeaders['content-security-policy']).toContain("default-src 'self'");
+    expect(documentHeaders['content-security-policy-report-only']).toContain('script-src \'self\'');
+    expect(documentHeaders['content-security-policy-report-only']).not.toContain('\'unsafe-eval\'');
+    expect(documentHeaders['content-security-policy']).toContain('default-src \'self\'');
 
     const consent = page.locator('#digdevbox-analytics-consent');
     if (await consent.isVisible()) {
