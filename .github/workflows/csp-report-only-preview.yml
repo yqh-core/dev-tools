@@ -66,8 +66,10 @@ jobs:
           set -u
           for attempt in $(seq 1 36); do
             if curl --fail --silent --show-error --max-time 15 \
+              --header "Cache-Control: no-cache" \
+              --header "Pragma: no-cache" \
               --dump-header /tmp/csp-preview-headers \
-              --output /tmp/csp-preview-index.html "$PREVIEW_URL/"; then
+              --output /tmp/csp-preview-index.html "$PREVIEW_URL/?csp_probe=$GITHUB_SHA"; then
               if grep -qi '^content-security-policy-report-only:' /tmp/csp-preview-headers; then
                 actual_sha="$(sed -nE 's/.*name="digdevbox-build-sha" content="([a-f0-9]{40})".*/\\1/p' /tmp/csp-preview-index.html | head -n 1)"
                 if [[ "$actual_sha" == "$EXPECTED_PREVIEW_SHA" ]]; then
