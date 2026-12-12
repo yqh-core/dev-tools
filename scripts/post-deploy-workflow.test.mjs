@@ -26,10 +26,11 @@ describe('post-deploy superseded-trigger contract', () => {
     expect(productionJob).toMatch(/SUPERSEDED_TRIGGER: \$\{\{ needs\.detect-site-changes\.outputs\.superseded_trigger \}\}/);
   });
 
-  it('rechecks Main and bounds superseded-trigger recovery to six live-marker probes', () => {
+  it('rechecks Main and bounds superseded-trigger recovery to the shared 90-probe ceiling', () => {
     expect(productionJob).toContain('/commits/main');
     expect(productionJob).toContain('Main advanced after release classification');
-    expect(productionJob).toContain('attempts: 6');
+    expect(productionJob).toContain('attempts: 90');
+    expect(productionJob).toContain("Waiting for proven current Main Production marker (' + attempt + '/90):");
     expect(productionJob).toContain('assertLiveDeploymentIdentity');
     expect(productionJob).toContain('current Main Production marker');
   });
