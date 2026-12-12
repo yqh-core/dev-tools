@@ -26,7 +26,12 @@ declare global {
 
 test('observes the script-only Report-Only policy without blocking real tool flows', async ({ page }, testInfo) => {
   await page.addInitScript(() => {
-    try { localStorage.setItem('digdevbox.analytics-consent.v1', 'rejected'); } catch {}
+    try {
+      localStorage.setItem('digdevbox.analytics-consent.v1', 'rejected');
+    }
+    catch {
+      // A restricted storage environment must not block CSP observation.
+    }
     const unsafeInlineToken = String.raw`'unsafe-inline'`;
     const safeLocation = (value: string): string => {
       if (!value || ['inline', 'eval', 'wasm-eval', 'self', 'data', 'blob'].includes(value)) {
@@ -194,7 +199,12 @@ test('observes API Debugger script Worker under the script-only Report-Only poli
     let relayRequests = 0;
 
     await page.addInitScript(() => {
-      try { localStorage.setItem('digdevbox.analytics-consent.v1', 'rejected'); } catch {}
+      try {
+      localStorage.setItem('digdevbox.analytics-consent.v1', 'rejected');
+    }
+    catch {
+      // A restricted storage environment must not block CSP observation.
+    }
       const safeLocation = (value: string): string => {
         if (!value || ['inline', 'eval', 'wasm-eval', 'self', 'data', 'blob'].includes(value)) {
           return value;
