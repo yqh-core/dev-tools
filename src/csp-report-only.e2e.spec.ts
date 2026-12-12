@@ -218,7 +218,7 @@ test('observes API Debugger script Worker under the script-only Report-Only poli
           blockedURI: safeLocation(event.blockedURI),
           sourceFile: safeLocation(event.sourceFile),
           lineNumber: event.lineNumber,
-          candidateReportOnly: policy.includes('script-src') && !policy.includes("'unsafe-inline'"),
+          candidateReportOnly: policy.includes('script-src') && !policy.includes('\'unsafe-inline\''),
         });
       });
     });
