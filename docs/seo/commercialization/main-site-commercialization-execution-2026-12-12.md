@@ -2,6 +2,23 @@
 
 > Status: decision record and gated execution plan. This is not a pricing announcement, payment launch, AdSense approval, or Production release authorization.
 
+## Current status superseding older execution snapshots — 2026-12-13
+
+This status update supersedes older `Main`, `PR #517`, `PR #527`, `PR #528` and release-state statements in the historical execution addenda below. Their original timestamps and evidence remain historical records.
+
+- Current Main is `18d33b95a851f132f9f243170ff2de72704fa21c`. PR #527 and PR #529 are integrated; the latter's README positioning, canonical URL-backed links and generated tool list passed the exact-head build guard and 121-link uniqueness/canonical check.
+- Post-merge Main CI/Verify, read-only post-deploy smoke and the Production SEO crawl all passed. The crawl checked 260 URLs (260 HTTP 200, 0 HTTP 404, 0 redirect hops, 0 transport errors). This establishes technical crawl integrity for that run, not search performance, traffic, indexing or revenue.
+- PR #530 remains a separate Preview-only CSP compatibility experiment. Its first custom run stopped before browser execution because the marker parser emitted literal `\\1`; branch commit `d2a5beb050ea09008ea76665a2d2269e7c49a37f` replaces the parser with `grep`/`cut`. The new Preview identity/header gates passed and Chromium observation started. The exact CI/Verify runs also identified an extra workflow-self path trigger that violates the repository's static orchestration contract; fix that on the candidate after the active browser cohort ends. No enforcing CSP or Production response header was changed.
+- The commercial decision does not change: keep the complete nine-operation JSON Workspace free/local-first/no-account; no paid continuity feature, price, account, cloud storage, checkout or WTP claim is established. API Studio team packaging remains deferred pending demand and a server-side security/privacy/retention/support/cost design. AdSense remains BLOCKED/UNKNOWN until current publisher-side Sites/ads.txt, Policy Center and Privacy & Messaging / certified TCF CMP evidence is available.
+- No traffic, GSC, GA4, Bing, ranking, search-performance or analytics data was accessed. No ad/consent/account/payment change, paid spend, Production deployment or Cloudflare/DNS/Pages setting mutation occurred.
+
+
+
+## CSP compatibility finding — 2026-12-13
+
+A Preview-only API Debugger Worker test has now reached browser execution. The Worker asset and the mocked same-origin relay both returned HTTP 200, but the collection runner reported `1/1 sent · 1 failed · Tests 0/0`; the `pm.test` callback did not execute. The Preview enforcing and Report-Only script policies omit `'unsafe-eval'`, while `src/tools/api-debugger/script-worker.ts` uses the `Function` constructor to compile submitted scripts. This is the leading explanation, but the Worker-side exception / `securitypolicyviolation` event has not been captured directly. The desktop homepage selector was also hidden at 1440px, and the workflow self-trigger path violated an existing static CI contract. Do not merge the candidate as passing or add `'unsafe-eval'`; decide a defensible isolated script-execution architecture before any policy change. No Production headers or account settings changed.
+
+
 ## Executive decision
 
 DigDevBox should continue as a useful free developer-tool product while preparing one evidence-backed paid-value candidate. Do **not** add a checkout, subscription, paid wall, account requirement, remote JSON storage, extra ad placement, or new SEO landing page at this checkpoint.
