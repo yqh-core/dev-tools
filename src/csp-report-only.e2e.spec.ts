@@ -177,12 +177,13 @@ test('observes API Debugger script Worker under the script-only Report-Only poli
       enforcingPolicy: string
       reportOnlyPolicy: string
     }>
+    nonWorkerScriptPolicies: string[]
     cspConsole: string[]
     securityPolicyEvents: CspObservation[]
     relayRequests: number
     runnerSummary: string
     runnerResultText: string
-    scriptErrorText: string
+    scriptErrorCount: number
   }> = [];
 
   for (const viewport of viewports) {
@@ -196,6 +197,7 @@ test('observes API Debugger script Worker under the script-only Report-Only poli
       reportOnlyPolicy: string
     }> = [];
     const cspConsole: string[] = [];
+    const nonWorkerScriptPolicies: string[] = [];
     let relayRequests = 0;
 
     await page.addInitScript(() => {
@@ -250,6 +252,9 @@ test('observes API Debugger script Worker under the script-only Report-Only poli
           reportOnlyPolicy: headers['content-security-policy-report-only'] ?? '',
         });
       }
+      else if (request.resourceType() === 'script' && url.origin === new URL(baseUrl).origin) {
+        nonWorkerScriptPolicies.push(response.headers()['content-security-policy'] ?? '');
+      }
     });
     page.on('console', (message) => {
       const value = message.text();
@@ -282,11 +287,17 @@ test('observes API Debugger script Worker under the script-only Report-Only poli
     expect(documentHeaders['content-security-policy-report-only']).toContain('script-src \'self\'');
     expect(documentHeaders['content-security-policy-report-only']).not.toContain('\'unsafe-eval\'');
     expect(documentHeaders['content-security-policy']).toContain('default-src \'self\'');
+    expect(documentHeaders['content-security-policy']).not.toContain('\'unsafe-eval\'');
 
     await page.locator('[data-test-id="url-input"] input').fill('https://api.example.test/csp-worker-probe');
-    await page.locator('[data-test-id="script-test"] textarea').fill(
+    await page.locator('[data-test-id="script-test"] textarea').fill([
       'pm.test("CSP Worker script executes", () => pm.expect(pm.response.code).to.equal(200));',
-    );
+      'pm.test("direct Worker network stays blocked", () => {',
+      '  let blocked = false;',
+      '  try { fetch("https://example.invalid/csp-worker-probe"); } catch (error) { blocked = String(error).includes("sandbox"); }',
+      '  pm.expect(blocked).to.equal(true);',
+      '});',
+    ].join('\n'));
     await page.locator('[data-test-id="save-name"] input').fill('CSP Worker probe');
     await page.getByTestId('save-request').click();
     await expect(page.getByTestId('saved-item')).toHaveCount(1);
@@ -294,11 +305,12 @@ test('observes API Debugger script Worker under the script-only Report-Only poli
     await page.getByTestId('run-collection').click();
     const summary = page.getByTestId('runner-summary');
     await expect(summary).toContainText('1/1 sent');
+    await expect(summary).toContainText('Tests 2/2');
     const runnerResult = page.getByTestId('runner-result-row').first();
-    await expect(runnerResult).toContainText('FAIL');
+    await expect(runnerResult).toContainText('PASS');
     await expect(runnerResult).toContainText('200');
-    const scriptError = page.getByTestId('runner-script-error').first();
-    await expect(scriptError).toContainText('unsafe-eval');
+    const scriptErrors = page.getByTestId('runner-script-error');
+    await expect(scriptErrors).toHaveCount(0);
 
     await page.waitForTimeout(350);
     const securityPolicyEvents = await page.evaluate(() => window.__digdevboxCspObservations ?? []);
@@ -307,12 +319,13 @@ test('observes API Debugger script Worker under the script-only Report-Only poli
       viewport: viewport.width,
       workerUrls,
       workerResponses,
+      nonWorkerScriptPolicies,
       cspConsole,
       securityPolicyEvents,
       relayRequests,
       runnerSummary: (await summary.innerText()).replace(/\s+/g, ' ').trim(),
       runnerResultText: (await runnerResult.innerText()).replace(/\s+/g, ' ').trim(),
-      scriptErrorText: (await scriptError.innerText()).replace(/\s+/g, ' ').trim(),
+      scriptErrorCount: await scriptErrors.count(),
     });
     await context.close();
   }
@@ -333,13 +346,18 @@ test('observes API Debugger script Worker under the script-only Report-Only poli
   const unsafeEvalToken = String.raw`'unsafe-eval'`;
   expect(
     observations.every(item => item.workerResponses.every(response =>
-      response.enforcingPolicy.includes('script-src')
-        && !response.enforcingPolicy.includes(unsafeEvalToken)
-        && response.reportOnlyPolicy.includes('script-src')
+      response.path.startsWith('/assets/script-worker-')
+        && response.enforcingPolicy.includes("default-src 'none'")
+        && response.enforcingPolicy.includes("script-src 'unsafe-eval'")
+        && !response.enforcingPolicy.includes("script-src 'self'")
+        && response.enforcingPolicy.includes("connect-src 'none'")
+        && response.enforcingPolicy.includes("worker-src 'none'")
+        && response.reportOnlyPolicy.includes("script-src 'self'")
         && !response.reportOnlyPolicy.includes(unsafeEvalToken),
     )),
   ).toBe(true);
-  expect(observations.every(item => item.runnerSummary.includes('1/1 sent') && item.runnerSummary.includes('1 failed') && item.runnerSummary.includes('Tests 0/0'))).toBe(true);
-  expect(observations.every(item => item.runnerResultText.includes('FAIL') && item.runnerResultText.includes('200'))).toBe(true);
-  expect(observations.every(item => item.scriptErrorText.includes('unsafe-eval'))).toBe(true);
+  expect(observations.every(item => item.nonWorkerScriptPolicies.every(policy => !policy.includes(unsafeEvalToken)))).toBe(true);
+  expect(observations.every(item => item.runnerSummary.includes('1/1 sent') && item.runnerSummary.includes('0 failed') && item.runnerSummary.includes('Tests 2/2'))).toBe(true);
+  expect(observations.every(item => item.runnerResultText.includes('PASS') && item.runnerResultText.includes('200'))).toBe(true);
+  expect(observations.every(item => item.scriptErrorCount === 0)).toBe(true);
 });
