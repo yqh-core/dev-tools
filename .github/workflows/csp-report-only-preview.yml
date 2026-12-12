@@ -7,6 +7,7 @@ on:
   pull_request:
     paths:
       - 'public/_headers'
+      - '.github/workflows/csp-report-only-preview.yml'
       - 'src/csp-report-only.e2e.spec.ts'
       - 'package.json'
       - 'pnpm-lock.yaml'
@@ -71,7 +72,7 @@ jobs:
               --dump-header /tmp/csp-preview-headers \
               --output /tmp/csp-preview-index.html "$PREVIEW_URL/?csp_probe=$GITHUB_SHA"; then
               if grep -qi '^content-security-policy-report-only:' /tmp/csp-preview-headers; then
-                actual_sha="$(sed -nE 's/.*name="digdevbox-build-sha" content="([a-f0-9]{40})".*/\\1/p' /tmp/csp-preview-index.html | head -n 1)"
+                actual_sha="$(grep -oE '<meta name="digdevbox-build-sha" content="[a-f0-9]{40}"' /tmp/csp-preview-index.html | head -n 1 | cut -d '"' -f 4)"
                 if [[ "$actual_sha" == "$EXPECTED_PREVIEW_SHA" ]]; then
                   echo "Cloudflare Pages Preview serves the Report-Only policy and exact PR-head build SHA $actual_sha."
                   exit 0
