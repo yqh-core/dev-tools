@@ -1,14 +1,16 @@
-## Latest execution checkpoint — 2026-12-12 (Main Production verified; commercial benchmark refreshed)
+## Latest execution checkpoint — 2026-12-12 15:40 UTC
 
-Current Main: `d2da3244b58313d0c434fad83c9086c567de767a`.
+**Current Main:** `f11f7fa1c98e738797ece80626696c16b51d154a`. Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the live exact-SHA execution register.
 
-- PR [#524](https://github.com/yqh-core/dev-tools/pull/524) integrated the 320px RMB uppercase long-result fix. Exact-head CI/Verify and both Pages Previews passed; Main CI/Verify, CoderKit + API Studio Main Pages, Production smoke, homepage visual and technical crawl all passed. See [execution checkpoint](methodology/execution-checkpoint-2026-12-12.md).
-- PR [#525](https://github.com/yqh-core/dev-tools/pull/525) is the active existing-route acceptance / homepage-discovery candidate. Its earlier exact head found one real 320px timestamp-result-fit issue; the current candidate applies a compact result style and complete 89-spec ownership manifest. Exact-head validation is still pending; do not merge using superseded-head results.
-- Commercial benchmark research distinguishes the free individual/local workflow from paid saved collections, long-lived sharing, capacity, team collaboration and commercial desktop/CLI licensing. Competitor list prices are packaging signals only, not DigDevBox WTP or revenue. See [commercial benchmark](market-research/json-workspace-commercial-benchmark-2026-12-12.md).
-- No new URL, guide, sitemap row or S1′ copy edit. No traffic, GSC, GA4, Bing performance, rank, search-performance or analytics data was accessed.
+- **PR #527 — integrated:** squash merge `f11f7fa1c98e738797ece80626696c16b51d154a` from exact candidate `55a4e0abb12cf08f0c501557b83ce6dd2916f118`. Exact-head CI #48989992984 and Verify #48989992975 both succeeded. Main Chromium validation, typecheck/build, SEO example and crawler-gate checks, responsive uploads, artifact integrity and aggregate Build all passed; CoderKit Preview for the exact candidate succeeded. The batch adds existing-route acceptance and homepage discovery checks, fixes identified mobile layout defects, and hardens the bounded post-deploy smoke wait without changing route inventory or protected S1′ copy.
+- **Post-merge Main checks:** CI #48991761941 is SUCCESS. Independent Verify #48991762046 is still IN PROGRESS at the latest poll; do not call the post-merge Main validation terminal until GitHub reports completion. Production publication remains separately gated.
+- **PR #528 — closed unmerged as superseded:** its two changed files are included in #527's consolidated tree and were tested on #527's exact head; no duplicate queue remains.
+- **PR #517 — README and commercial documentation:** old head `59c53409aad988d2350ae0f2ce0d836e5bcc55bd` had exact-head CI #48985160012 and Verify #48985159986 SUCCESS before Main advanced, but is now one commit behind and reports mergeable=false. A clean replacement branch is being rebuilt from current Main; it preserves the approved repository README, canonical `www` links/trailing slashes, existing JSON Workspace feature entry, source-derived README generator and commercialization decision, while keeping current Main's newer overlapping SEO checkpoint/profile content. Old-head checks are not reused.
+- **Commercial route order:** AdSense remains the nearest existing revenue path but BLOCKED on current owner-side Sites, Policy Center and Privacy & messaging / TCF CMP evidence in [Issue #196](https://github.com/yqh-core/dev-tools/issues/196). API Studio team monetization remains deferred under [Issue #303](https://github.com/yqh-core/dev-tools/issues/303), gated on demonstrated demand and server-side security, retention, support and cost design. JSON Workspace remains complete, free, local-first and no-account; saved-workspace continuity is only a hypothesis.
+- **No new URLs, guides, keyword-map promotions, S1′ copy edits, pricing/paywall/payment/account/cloud-storage implementation, ad placements, consent changes, external spend or Production configuration changes. No traffic, GSC, GA4, Bing performance, rankings, search-performance or analytics data was accessed.**
 
 ---
-
+---
 ## Historical checkpoint — 2026-12-11 (crawler SHA guard expanded with race-level tests)
 
 Current Main at that checkpoint: `8f35f01861355c65fac28dd29799627dba6d07b5`.

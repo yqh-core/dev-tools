@@ -1,4 +1,34 @@
-## Current execution checkpoint — 2026-12-11 (crawler SHA guard race tests; next existing-route cohort)
+## Current execution overlay — 2026-12-12 15:40 UTC
+
+**Current Main:** `f11f7fa1c98e738797ece80626696c16b51d154a`. Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) for exact-SHA integration and validation state.
+
+### Current queue
+
+- **PR #527:** merged as `f11f7fa1c98e738797ece80626696c16b51d154a`. Exact candidate `55a4e0abb12cf08f0c501557b83ce6dd2916f118` passed CI #48989992984 and Verify #48989992975; Main Chromium E2E, SEO checks, responsive artifacts, integrity and aggregate Build succeeded. Post-merge Main CI #48991761941 is SUCCESS; Verify #48991762046 is still IN PROGRESS. No Production release is claimed.
+- **PR #528:** closed unmerged as superseded; both workflow/test paths are included and validated in #527.
+- **PR #517:** prior exact head `59c53409aad988d2350ae0f2ce0d836e5bcc55bd` passed CI #48985160012 and Verify #48985159986 before Main advanced. That branch is now stale/non-mergeable. A clean replacement is being created from current Main for the README, source-backed canonical-link generator and commercialization/SEO records; predecessor checks are not reused.
+- The README batch retains the existing public route set, features only the current `/json-workspace/` workflow, and derives generated tool links from `canonicalUrl()`. It does not add a page, guide or sitemap entry.
+
+### Next execution sequence
+
+1. Let the current post-merge Main Verify #48991762046 reach a terminal result; do not run a competing broad Chromium cohort.
+2. Open the clean current-Main README/documentation replacement PR and run exact-head CI + Verify, including the existing `build:main` `scripts/sync-readme.mjs --check` gate. Use only the new head's checks.
+3. Once the integration queue is clean, select the next source-confirmed defect in an existing canonical route or generated HTML. Reuse the current 85-file tool E2E inventory; do not invent coverage gaps.
+4. Keep the work zero-cost and focused on crawlability, meaningful internal task paths, accessibility, real output correctness and maintainable acceptance tests. No thin URLs or bulk keyword-map changes.
+
+### Commercialization boundary
+
+- **AdSense first, but BLOCKED:** wait for owner-side Sites approval/ads.txt, Policy Center and Privacy & messaging / certified TCF CMP evidence in Issue #196. No account change or review request.
+- **API Studio later:** Issue #303 remains a hypothesis for team/business packaging, gated on demonstrated demand and security, retention, support and operating-cost design.
+- **JSON Workspace stays completely free, local-first and no-account.** Saved-workspace continuity is not validated WTP; no price, paid entitlement, checkout or revenue is established.
+- No affiliate/sponsorship partner or repeatable paid-download problem is established.
+
+### Scope restrictions
+
+No new thin routes or guides; no S1′ title/H1/description/body/FAQ/example/locale edits; no canonical, robots, Sitemap or locale-indexation changes; no traffic, Search Console, GA4, Bing, ranking, search-performance or analytics access; no Production publish, AdSense review, ad placement, consent change, account/payment/storage implementation, paid spend or external configuration mutation.
+
+---
+## Historical checkpoint — 2026-12-11 (superseded by the 2026-12-12 overlay)
 
 Current Main: `8f35f01861355c65fac28dd29799627dba6d07b5`.
 

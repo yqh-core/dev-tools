@@ -1,8 +1,17 @@
 # DigDevBox SEO execution checkpoint — 2026-12-12
 
-**Current Main:** `c414078aa5e4f316f2aa5a8ce658360712c7c657` (docs-only API Studio handoff commit).  
-**Prepared combined candidate tree:** `62d2e010ec1f4518a35cffa07a27aa5fed47092a` — preserves #527, #528 and current Main as parents; adds no branch ref or workflow yet.  
+**Current Main:** `f11f7fa1c98e738797ece80626696c16b51d154a` (PR #527 squash integration).  
 **Scope:** existing DigDevBox main-site routes, SEO discovery checks and commercialization records only.
+
+## Current Main integration update — 2026-12-12 15:40 UTC
+
+- PR #527 exact head `55a4e0abb12cf08f0c501557b83ce6dd2916f118` merged as `f11f7fa1c98e738797ece80626696c16b51d154a`. Exact-head CI #48989992984 and independent Verify #48989992975 both SUCCESS. Main Chromium E2E, typecheck/build, SEO example coverage, crawler self-tests, responsive screenshots/uploads, artifact validation and aggregate Build all passed. CoderKit Preview for the exact candidate succeeded.
+- Post-merge Main CI #48991761941: SUCCESS. Post-merge Main Verify #48991762046: IN PROGRESS at the latest poll; no post-merge Main completion or Production publish is claimed.
+- PR #528 closed unmerged as superseded by #527. The exact #527 tree includes `.github/workflows/post-deploy-seo-smoke.yml` and `scripts/post-deploy-workflow.test.mjs`; the combined exact-head checks covered both.
+- PR #517 pre-integration exact head `59c53409aad988d2350ae0f2ce0d836e5bcc55bd` had CI #48985160012 and Verify #48985159986 SUCCESS. Main then advanced, leaving that branch one commit behind and non-mergeable. A clean current-Main replacement branch is being prepared; no old-head result is reused for its eventual validation.
+- Commercialization status unchanged: AdSense is BLOCKED on current owner-side Sites, Policy Center and Privacy & messaging / certified TCF CMP evidence (Issue #196); API Studio business/team packaging remains deferred pending demonstrated demand and security/retention/support/cost design (Issue #303); JSON Workspace stays free/local-first/no-account, with saved-workspace continuity an unvalidated hypothesis.
+- Scope remains main-site only. No new routes/guides, S1′ protected copy, canonical/robots/Sitemap/locale policy, ads/consent, payment/account/storage, Production settings or spend changed. No traffic, GSC, GA4, Bing performance, rankings, search-performance or analytics data was accessed.
+
 
 ## Latest continuation — 2026-12-12
 
