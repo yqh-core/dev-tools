@@ -23,7 +23,7 @@ const tooltipText = computed(() => isJustCopied.value ? 'Copied!' : 'Copy to cli
 </template>
 
 <style scoped lang="less">
-:deep(.input) {
+:deep(.text-sm .input) {
   font-size: 0.75rem;
 }
 </style>
