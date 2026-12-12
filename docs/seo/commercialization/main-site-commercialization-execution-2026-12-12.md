@@ -104,8 +104,8 @@ Payment implementation requires a separate approved decision covering provider/a
 
 ## Immediate execution order
 
-1. Continue the already-open existing-route and crawl-control candidates using their exact current GitHub evidence. Do not re-run checks merely to refresh status; do not merge unvalidated heads.
-2. Keep PR #517 as a Draft documentation checkpoint until its README generator source edit receives its required review/validation. This commercial decision record does not validate that helper.
+1. Continue PR #527 at current head `d5160819b97110aec771f0bd5a2c66ad0b6ee1d6` through exact-head CI / Verify and mobile screenshot inspection. Parent `653a662` passed 490 Main Chromium tests, but parent results do not validate the current mobile follow-up.
+2. PR #517 README generator work is now validated on exact code-bearing head `1eaab2b943eab9c9589a83ac8d78c7bc92f78381`: CI, Main Verify (445 Chromium tests), Build, artifact validation and both relevant Pages Previews passed. The current `build:main` includes `sync-readme.mjs --check`; PR remains Draft/unmerged pending the status-document refresh.
 3. Keep AdSense Issue #196 blocked until current owner-side Sites and Policy Center evidence is available. Do not request review from stale screenshots or empty report rows.
 4. Preserve the JSON Workspace free/local-first baseline. Defer remote persistence, account systems and payment code until the evidence and design gates above are met.
 5. Revisit this decision only when a concrete repeated-workflow request or current AdSense owner evidence changes the decision inputs.

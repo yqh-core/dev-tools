@@ -7,12 +7,13 @@
 
 ## Latest continuation — 2026-12-12
 
-- Latest Main: `b843328aff38e37ac9d7d6fefb6146e21aabe1ef`. This replaces the older Main SHA shown in the historical table below.
-- PR #527 current exact head: `653a662fc42e64388b9917c2abb46bc08ee5565f`. CI SUCCESS; API Studio validation SUCCESS; both Pages Preview checks SUCCESS; Main build and SEO self-checks SUCCESS; Main Chromium E2E IN PROGRESS at this refresh. The candidate is mergeable but remains OPEN / UNMERGED pending terminal exact-head Verify.
-- PR #527 combines the previously separate #514/#515 existing-route acceptance scope and current source corrections; old branch results are not substituted for the combined current-head run.
-- PR #517 remains Draft and stale-base pending reconciliation. It now includes the root README featured JSON Workspace entry, qualified local-first/data-flow wording and canonicalUrl-backed README generator. The generator is covered by the existing Main build check; no duplicate CI lane is warranted.
-- Commercialization remains gated: full free/local JSON Workspace; continuity is unvalidated; no price, provider or WTP result exists. AdSense requires current owner-side Sites/Policy Center evidence before any review request.
-- Production release is separate from CI/Preview and remains gated. No production publish, DNS/Cloudflare setting, payment, consent or analytics change is included. No performance or traffic data was queried.
+- Latest Main: `b843328aff38e37ac9d7d6fefb6146e21aabe1ef`. Older Main entries and the GitHub-work table below are retained as dated history, not current status.
+- PR #517 code-bearing head `1eaab2b943eab9c9589a83ac8d78c7bc92f78381`: exact CI SUCCESS, Main Verify SUCCESS, Build SUCCESS, 445 Main Chromium tests passed, responsive screenshot uploads and artifact integrity passed, both CoderKit and API Studio Pages Previews SUCCESS. README canonical-origin/trailing-slash generation and `sync-readme.mjs --check` passed through the existing `build:main`; API Studio-only validation was skipped because no API Studio code changed. PR is still Draft/unmerged.
+- PR #527 current head `d5160819b97110aec771f0bd5a2c66ad0b6ee1d6` is reconciled to current Main and adds List Converter 320px label/control stacking, bounded two-column wrapper inputs, six-control geometry assertions, and initial-mobile Token Generator drawer assertions. Its parent `653a662` is fully green (CI/Verify, 490 Chromium, all screenshot groups, artifact check and aggregate build); the new exact-head CI/Verify/Preview cohort is in progress and must independently pass.
+- PRs #514 and #515 are closed unmerged as superseded by #527; comments preserve their scope and link the combined acceptance evidence.
+- Post-deploy smoke wait candidate `838501f529de57d1303b0f5d0f81d38d3477f84e` is still an unvalidated branch only; open/validate it after #527's current Chromium cohort.
+- Commercialization: complete local JSON Workspace remains free/no-account; continuity is not validated WTP; AdSense still needs current owner-side Sites/Policy Center evidence. No pricing, provider, revenue, or paid-conversion claim exists.
+- Production is not released by CI or Pages Preview. No Production publish, DNS/Cloudflare setting, payment, consent, or analytics change is included; no traffic/performance data was accessed.
 
 ## Owner constraints retained
 
@@ -22,7 +23,7 @@
 - Keep img.digdevbox.com and other subdomains/repositories outside this main-site workstream.
 - No production deployment, payment provider, paid spend, AdSense review, new ad placements or changes to consent/configuration are authorized by this record.
 
-## Active GitHub work
+## Historical GitHub work snapshot — 2026-12-11 (superseded by the latest continuation)
 
 | PR | Current head / state | Current decision |
 |---|---|---|
@@ -51,7 +52,7 @@ The detailed decision is recorded in [main-site commercialization execution — 
 
 The latest saved crawl is a representative 50-page sample from 2026-12-10, not a complete crawl of all tool routes. It found HTTP 200 and one H1 for the pages in that sample, with no broken internal links, redirect chains or duplicate H1s reported within that limited sample. Its 50-page limit was reached. Do not repeat a sitewide crawl without a concrete code/indexability/rendering question that the result can resolve.
 
-## Next execution order
+## Historical next execution order — 2026-12-11
 
 1. Finish the exact-head CI and Verify cycle on PR #518 after the import-order correction; inspect the final checks and browser evidence before any integration decision.
 2. Preserve #510 and #512 exact-head green evidence; do not treat either as merged or Production-released. Their runtime changes remain separately release-gated.

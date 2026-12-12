@@ -2,33 +2,37 @@
 
 Current Main: `b843328aff38e37ac9d7d6fefb6146e21aabe1ef`.
 
-### Active exact-head cohort — PR #527
-- Current candidate: `653a662fc42e64388b9917c2abb46bc08ee5565f`, reconciled with Main using a non-force two-parent merge; 16 commits ahead, 0 behind.
-- Exact CI, API Studio validation and both Pages Preview checks: SUCCESS.
-- Main example-coverage gate, SEO crawl self-test, typecheck/build and Chromium installation: SUCCESS.
-- Main Chromium E2E: IN PROGRESS at this overlay. The responsive screenshot uploads, artifact integrity and aggregate Build gate remain pending. Do not merge or call fully verified until these finish successfully on this exact head.
-- Scope: existing-route behavior and responsive coverage, homepage initial-HTML discovery guard, compact read-only result controls; no new URL/guide/keyword row or protected S1′ copy change.
+### Validated README / SEO discovery work — PR #517
+- Exact code-bearing head `1eaab2b943eab9c9589a83ac8d78c7bc92f78381`, 0 commits behind current Main.
+- CI, Main Verify and Build all SUCCESS; Main Chromium **445 passed**; artifact validation and responsive screenshot uploads SUCCESS; both CoderKit and API Studio Pages Previews SUCCESS.
+- Existing Main `build:main` passed with the new README `canonicalUrl()` generator and `sync-readme.mjs --check`. API Studio-only validation was skipped because no API Studio source was changed.
+- Root GitHub README now features the existing `/json-workspace/` workflow and a qualified local-first/network-relay data-flow statement.
+- PR remains Draft / unmerged. Any next docs-only status commit leaves the validated product README and generator code unchanged.
 
-### Repository README and documentation
-- PR #517 latest source change `ba4ea9c01ecf7e5b2fc99b944f8ba6604db42e99` adds a real Featured JSON Workspace entry and corrects an over-broad privacy statement to disclose network service/relay boundaries.
-- The README generator now uses the site's canonical URL helper. Reconcile #517 with this Main and validate using the existing `build:main` → `sync-readme.mjs --check` path. No additional workflow is needed.
-- Keep the SEO README, execution checkpoint and this backlog aligned to current Main and exact candidate SHAs. Retain dated older checkpoints as history, not as current status.
+### Active exact-head candidate — PR #527
+- Current head: `d5160819b97110aec771f0bd5a2c66ad0b6ee1d6`; base current Main `b843328`.
+- Parent `653a662` passed exact-head CI and Verify, **490/490 Main Chromium tests**, all responsive screenshot uploads, artifact integrity, aggregate Build, SEO checks and both relevant Pages Previews.
+- New follow-up addresses the manually observed List Converter 320px control overflow, adding mobile label stacking, two-column `minmax(0, 1fr)` wrapper controls and geometry assertions. Token Generator's drawer screenshot was a resize-transition capture; the test now loads directly at 320px and asserts the drawer is closed before capture.
+- Exact-head CI / Main Verify / API Studio Preview checks for `d516081` are running. Do not merge or declare the current head verified until those exact-head gates and screenshots pass.
+
+### Superseded and prepared work
+- PRs #514 and #515 are CLOSED unmerged as superseded by #527, with traceable comments and retained history.
+- Prepared post-deploy smoke bounded-wait branch `838501f529de57d1303b0f5d0f81d38d3477f84e` remains unvalidated and not yet opened as a PR. Sequence it after #527's current Chromium cohort; one shared Chromium cohort at a time.
 
 ### Next sequence and gate controls
-1. Complete #527's single current-Main Chromium cohort and inspect all screenshot/artifact/aggregate results on exact SHA `653a662`.
-2. If green, close #514 and #515 as superseded by #527 with comments linking the combined test/docs coverage; do not run duplicate cohorts.
-3. Reconcile #517 to current Main and run one exact-head CI/Verify cohort, including the existing README generator check.
-4. Only then sequence the prepared smoke wait branch `838501f529de57d1303b0f5d0f81d38d3477f84e` (90 attempts × 10 seconds); one shared Chromium cohort at a time.
-5. Preserve production, DNS/Cloudflare, AdSense, consent, payment and paid-spend gates. CI and Pages Preview are not Production or indexation evidence.
+1. Complete #527's exact-head CI / Verify / Preview and inspect the new List Converter and Token Generator 320px artifacts, then run an exact-head artifact-integrity check.
+2. Refresh this current execution overlay and the dated checkpoint without rewriting historical records.
+3. Open the prepared smoke-wait candidate as one Draft PR only after #527 reaches terminal status, and validate its exact SHA through the existing workflow lanes.
+4. Keep PR #517 Draft until its final documentation refresh is reviewed; it has already passed its code-bearing exact-head README build, 445-test Main Verify and relevant Preview checks.
+5. Preserve the Production, DNS/Cloudflare, AdSense, consent, payment and paid-spend gates. CI and Pages Preview are not Production or indexation evidence.
 
 ### Commercialization decision
-Keep JSON Workspace's complete local-first core free and no-account. Saved workspace continuity remains an unvalidated hypothesis; require repeated, concrete workflow friction and privacy/security/support design before remote persistence, account, paywall, subscription or pricing work. AdSense remains blocked on current owner-side Sites and Policy Center evidence in Issue #196. No revenue, price or willingness-to-pay claim is established.
+Keep JSON Workspace's complete local-first core free and no-account. Saved workspace continuity remains an unvalidated hypothesis; require repeated, concrete workflow friction and a privacy/security/support design before remote persistence, account, paywall, subscription or pricing work. AdSense remains blocked on current owner-side Sites and Policy Center evidence in Issue #196. No revenue, price or willingness-to-pay claim is established.
 
 ### Scope restrictions
 No new thin routes or guides; no S1′ title/H1/description/body/FAQ/example/locale edits; no sitemap/canonical/robots/indexation changes; no traffic, Search Console, GA4, Bing performance, rankings, search-performance or analytics access; no Production publish or external configuration mutation.
 
 ---
-
 ## Historical checkpoint — 2026-12-11 (superseded by the 2026-12-12 overlay)
 
 Current Main: `8f35f01861355c65fac28dd29799627dba6d07b5`.
