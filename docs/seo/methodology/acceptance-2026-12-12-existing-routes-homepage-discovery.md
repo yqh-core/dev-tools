@@ -56,3 +56,21 @@ The parser ignores comments, raw-text elements and inert template descendants, a
 - **IMPLEMENTATION CANDIDATE:** narrow runtime fixes on List Converter and Text-to-Binary; no public SEO copy edits.
 - **PENDING:** current-Main exact-head CI/Verify, screenshot artifact inspection and Preview terminal outcomes.
 - **NOT ESTABLISHED:** indexing, ranking, traffic, revenue, search lift or paid demand.
+
+
+## Additional P1 route acceptance — six existing workflows (2026-12-12)
+
+A follow-up source-only registry/test audit identified six additional existing P1 routes with no module-local browser spec and no direct module E2E entry in the Main Verify list. Their new focused tests are now added to the existing Chromium lane and the validation-ownership inventory; no new Playwright project or runner is introduced.
+
+| Existing route | Browser acceptance added | Boundary preserved |
+|---|---|---|
+| `/image-compress/` | deterministic local image fixture; JPEG output magic and filename; target-KB search path respects its requested ceiling | local canvas encoding; optional telemetry beacon blocked in test; never uploads the selected image |
+| `/image-to-pdf/` | two distinct images in selection order; PDF header and parsed page count; margin control; real download | browser-local image decode/PDF generation |
+| `/text-diff/` | both Monaco diff panes are editable; original and revised content remain distinct; compact viewport fit | uses the shared Monaco diff editor; no new comparison engine or page copy |
+| `/rsa-key-pair-generator/` | generated public/private PEM is parsed and modulus/exponent equality is verified | synthetic test key only; no screenshot, log or upload of private-key material |
+| `/whois-lookup/` | pasted full-URL host normalization; explicit same-origin `/api/whois` request; mocked RDAP response and clear action | test uses a mocked Pages Function; no live registry dependency; accurately remains a server-mediated lookup |
+| `/og-meta-generator/` | title/description/URL/image input produces Open Graph and Twitter markup with valid `content=` attributes | validates generated HTML only; does not claim live social-card preview or platform validation |
+
+The six specs are included in Main Verify and in `workflow-validation-ownership.check.mjs`. One screenshot artifact group records only non-secret, representative 320px task results (RSA is deliberately excluded because its page contains a generated private key). The artifact inventory is pinned in the workflow ownership gate; the audited upload-artifact reference count is updated from 39 to 40 to match the new single group.
+
+These are browser acceptance additions and regression checks, not evidence of search volume, ranking, demand, revenue or user research. No protected title/H1/description/body/FAQ/example/locale copy, route, canonical, robots or Sitemap was changed.

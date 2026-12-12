@@ -177,6 +177,12 @@ jobs:
           src/tools/image-resize/image-resize.e2e.spec.ts
           src/tools/image-crop/image-crop.e2e.spec.ts
           src/tools/image-color-picker/image-color-picker.e2e.spec.ts
+          src/tools/image-compress/image-compress.e2e.spec.ts
+          src/tools/image-to-pdf/image-to-pdf.e2e.spec.ts
+          src/tools/text-diff/text-diff.e2e.spec.ts
+          src/tools/rsa-key-pair-generator/rsa-key-pair-generator.e2e.spec.ts
+          src/tools/whois-lookup/whois-lookup.e2e.spec.ts
+          src/tools/meta-tag-generator/meta-tag-generator.e2e.spec.ts
           src/tools/ipv4-address-converter/ipv4-address-converter.e2e.spec.ts
           src/tools/mac-address-generator/mac-address-generator.e2e.spec.ts
           src/tools/svg-placeholder-generator/svg-placeholder-generator.e2e.spec.ts
@@ -368,6 +374,20 @@ jobs:
             test-results/**/seo-p1-image-crop-320.png
             test-results/**/seo-p1-image-color-picker-320.png
             test-results/**/seo-p2-svg-placeholder-generator-320.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload P1 existing-route workflow responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: p1-existing-route-workflows-responsive-${{ github.sha }}
+          path: |
+            test-results/**/p1-image-compress-320.png
+            test-results/**/p1-image-to-pdf-320.png
+            test-results/**/p1-text-diff-320.png
+            test-results/**/p1-whois-lookup-320.png
+            test-results/**/p1-og-meta-generator-320.png
           if-no-files-found: warn
           retention-days: 3
 
