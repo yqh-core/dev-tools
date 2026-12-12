@@ -80,6 +80,7 @@ test.describe('Unix timestamp converter', () => {
       path: testInfo.outputPath('p0-seo-unix-timestamp-converter-320.png'),
     });
 
+    expect(measurements.fontSize).toBe('12px');
     expect(
       measurements.fits,
       `13-digit value width ${measurements.renderedTextWidth.toFixed(1)}px exceeds input text area ${measurements.availableTextWidth.toFixed(1)}px at ${measurements.fontSize}`,
