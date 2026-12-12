@@ -1,36 +1,31 @@
-## Current execution overlay — 2026-12-12
+## Current execution overlay — 2026-12-12 14:12 UTC
 
-Current Main: `b843328aff38e37ac9d7d6fefb6146e21aabe1ef`.
+**Current Main:** `b843328aff38e37ac9d7d6fefb6146e21aabe1ef`. Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the live exact-SHA execution register.
 
-### Validated README / SEO discovery work — PR #517
-- Exact code-bearing head `1eaab2b943eab9c9589a83ac8d78c7bc92f78381`, 0 commits behind current Main.
-- CI, Main Verify and Build all SUCCESS; Main Chromium **445 passed**; artifact validation and responsive screenshot uploads SUCCESS; both CoderKit and API Studio Pages Previews SUCCESS.
-- Existing Main `build:main` passed with the new README `canonicalUrl()` generator and `sync-readme.mjs --check`. API Studio-only validation was skipped because no API Studio source was changed.
-- Root GitHub README now features the existing `/json-workspace/` workflow and a qualified local-first/network-relay data-flow statement.
-- PR remains Draft / unmerged. Any next docs-only status commit leaves the validated product README and generator code unchanged.
+### Current candidate queue
 
-### Active exact-head candidate — PR #527
-- Current head: `d5160819b97110aec771f0bd5a2c66ad0b6ee1d6`; base current Main `b843328`.
-- Parent `653a662` passed exact-head CI and Verify, **490/490 Main Chromium tests**, all responsive screenshot uploads, artifact integrity, aggregate Build, SEO checks and both relevant Pages Previews.
-- New follow-up addresses the manually observed List Converter 320px control overflow, adding mobile label stacking, two-column `minmax(0, 1fr)` wrapper controls and geometry assertions. Token Generator's drawer screenshot was a resize-transition capture; the test now loads directly at 320px and asserts the drawer is closed before capture.
-- Exact-head CI / Main Verify / API Studio Preview checks for `d516081` are running. Do not merge or declare the current head verified until those exact-head gates and screenshots pass.
+- **PR #517 — docs/README/commercialization alignment:** open, Ready for Review, mergeable and unmerged. Its branch now includes the portfolio monetization decision and current SEO checkpoint synchronization. The validated code-bearing parent `1eaab2b943eab9c9589a83ac8d78c7bc92f78381` is evidence only for that parent. The resulting current PR head must pass its own CI, Verify and relevant Preview checks; do not reuse predecessor-head green runs.
+- **PR #527 — existing-route mobile quality and browser coverage:** exact head `d5160819b97110aec771f0bd5a2c66ad0b6ee1d6`; exact-head CI #48947296610 and Verify #48947296623 SUCCESS. Main Chromium **490/490**; build, SEO gates, responsive screenshots, artifact integrity, aggregate Build and Pages Preview checks passed. It brings the full 85-file existing tool E2E inventory into the Main Verify selection (75 previously selected + 10 newly wired).
+- **PR #528 — post-deploy SEO smoke reliability:** exact head `838501f529de57d1303b0f5d0f81d38d3477f84e`; exact-head CI #48949773832 and Verify #48949773830 SUCCESS; Main Chromium 445 passed; build, SEO self-checks, screenshot artifacts, integrity and aggregate Build passed. Two files only; bounded 90 × 10-second polling retains exact-Main / Cloudflare identity / ancestry / fail-closed checks. It is not a deployment.
+- PRs #463 and #511 remain closed unmerged as superseded; #514 and #515 were closed unmerged as superseded by #527.
 
-### Superseded and prepared work
-- PRs #514 and #515 are CLOSED unmerged as superseded by #527, with traceable comments and retained history.
-- Prepared post-deploy smoke bounded-wait branch `838501f529de57d1303b0f5d0f81d38d3477f84e` remains unvalidated and not yet opened as a PR. Sequence it after #527's current Chromium cohort; one shared Chromium cohort at a time.
+### Next execution sequence
 
-### Next sequence and gate controls
-1. Complete #527's exact-head CI / Verify / Preview and inspect the new List Converter and Token Generator 320px artifacts, then run an exact-head artifact-integrity check.
-2. Refresh this current execution overlay and the dated checkpoint without rewriting historical records.
-3. Open the prepared smoke-wait candidate as one Draft PR only after #527 reaches terminal status, and validate its exact SHA through the existing workflow lanes.
-4. Keep PR #517 Draft until its final documentation refresh is reviewed; it has already passed its code-bearing exact-head README build, 445-test Main Verify and relevant Preview checks.
-5. Preserve the Production, DNS/Cloudflare, AdSense, consent, payment and paid-spend gates. CI and Pages Preview are not Production or indexation evidence.
+1. Keep the PR #517 branch at one final candidate head; read its live head SHA and wait for matching exact-head CI/Verify/Preview to reach terminal status. The earlier parent validation is not reused for a later docs commit.
+2. Do not start another broad Main Chromium cohort while #517's current exact-head validation is active.
+3. After this queue is reconciled, select only a source-confirmed existing-route or generated-HTML gap not already covered by the current 85 E2E specs. Do not invent route-to-module coverage gaps.
+4. Continue zero-cost technical SEO and existing-product reliability. No new URL/Guide, bulk keyword-map promotion, or protected S1′ page-copy change.
 
 ### Commercialization decision
-Keep JSON Workspace's complete local-first core free and no-account. Saved workspace continuity remains an unvalidated hypothesis; require repeated, concrete workflow friction and a privacy/security/support design before remote persistence, account, paywall, subscription or pricing work. AdSense remains blocked on current owner-side Sites and Policy Center evidence in Issue #196. No revenue, price or willingness-to-pay claim is established.
+
+- **AdSense is first in the current revenue-path order** because it builds on the existing site, but remains blocked by missing current owner-side Sites and Policy center evidence in Issue #196. Google states the site must pass review and show Ready before ads can serve; official pages are linked from the commercial execution record. Do not request review from historic screenshots, ads.txt presence or absent report rows.
+- **API Studio is a later team/business path** under Issue #303. Keep its individual workflow no-account; any paid collaboration requires measured demand and a designed server-side security, retention, support and cost model.
+- **JSON Workspace stays fully free, local-first and no-account.** Saved-workspace continuity is unvalidated; no pricing, paywall, hosted JSON, accounts or checkout.
+- No affiliate/sponsorship partner or repeatable paid-download problem is established.
 
 ### Scope restrictions
-No new thin routes or guides; no S1′ title/H1/description/body/FAQ/example/locale edits; no sitemap/canonical/robots/indexation changes; no traffic, Search Console, GA4, Bing performance, rankings, search-performance or analytics access; no Production publish or external configuration mutation.
+
+No new thin routes or guides; no S1′ title/H1/description/body/FAQ/example/locale edits; no canonical, robots, Sitemap or locale-indexation changes; no traffic, Search Console, GA4, Bing, ranking, search-performance or analytics access; no Production publish, AdSense review, ad placement, consent change, account/payment/storage implementation, paid spend or external configuration mutation.
 
 ---
 ## Historical checkpoint — 2026-12-11 (superseded by the 2026-12-12 overlay)
