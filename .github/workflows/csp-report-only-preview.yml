@@ -27,6 +27,8 @@ jobs:
       PREVIEW_URL: https://csp-observe.coderkit.pages.dev
       BASE_URL: https://csp-observe.coderkit.pages.dev
       NO_WEB_SERVER: 'true'
+      GITHUB_TOKEN: ${{ github.token }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -54,6 +56,8 @@ jobs:
             echo "Could not resolve the last Main build-input commit." >&2
             exit 1
           fi
+          expected_tree="$(git rev-parse HEAD^{tree})"
+          echo "EXPECTED_PREVIEW_TREE=$expected_tree" >> "$GITHUB_ENV"
           echo "EXPECTED_PREVIEW_SHA=$expected_sha" >> "$GITHUB_ENV"
           echo "Expected Cloudflare branch Preview build-input SHA: $expected_sha"
 
@@ -66,21 +70,37 @@ jobs:
               --dump-header /tmp/csp-preview-headers \
               --output /tmp/csp-preview-index.html "$PREVIEW_URL/"; then
               if grep -qi '^content-security-policy-report-only:' /tmp/csp-preview-headers; then
-                expected_marker="<meta name=\"digdevbox-build-sha\" content=\"$EXPECTED_PREVIEW_SHA\">"
-                if grep -Fq "$expected_marker" /tmp/csp-preview-index.html; then
-                  echo "Cloudflare Pages Preview serves the Report-Only policy and exact PR-head build SHA $EXPECTED_PREVIEW_SHA."
+                actual_sha="$(sed -nE 's/.*name="digdevbox-build-sha" content="([a-f0-9]{40})".*/\\1/p' /tmp/csp-preview-index.html | head -n 1)"
+                if [[ "$actual_sha" == "$EXPECTED_PREVIEW_SHA" ]]; then
+                  echo "Cloudflare Pages Preview serves the Report-Only policy and exact PR-head build SHA $actual_sha."
                   exit 0
                 fi
-                echo "Preview is serving a stale build marker; expected $EXPECTED_PREVIEW_SHA (attempt $attempt/36)."
+                # A comment-only trigger/revert can create a new commit whose complete Git tree
+                # is identical to an already successful Preview build. Accept that only when
+                # the deployed marker is an ancestor, both trees are identical, and GitHub
+                # has a successful Cloudflare Pages: coderkit check for the marker commit.
+                if [[ "$actual_sha" =~ ^[a-f0-9]{40}$ ]] && git merge-base --is-ancestor "$actual_sha" HEAD; then
+                  actual_tree="$(git rev-parse "${actual_sha}^{tree}")"
+                  if [[ "$actual_tree" == "$EXPECTED_PREVIEW_TREE" ]]; then
+                    checks_payload="$(curl --fail --silent --show-error --max-time 15 \
+                      -H "Authorization: Bearer $GITHUB_TOKEN" \
+                      -H 'Accept: application/vnd.github+json' \
+                      "https://api.github.com/repos/$GITHUB_REPOSITORY/commits/$actual_sha/check-runs?per_page=100" || true)"
+                    if jq -e '[.check_runs[]? | select(.name == "Cloudflare Pages: coderkit" and .status == "completed" and .conclusion == "success")] | length > 0' <<< "$checks_payload" >/dev/null; then
+                      echo "Cloudflare Pages Preview marker $actual_sha is an ancestor of HEAD with an identical Git tree and a successful exact-SHA CoderKit check; accepting the content-identical build."
+                      exit 0
+                    fi
+                  fi
+                fi
+                echo "Preview marker $actual_sha is not yet proven identical to the current PR-head build $EXPECTED_PREVIEW_SHA (attempt $attempt/36)."
               fi
             fi
             echo "Preview/header not ready (attempt $attempt/36); retrying."
             sleep 10
           done
-          echo "Timed out waiting for the branch Preview and Content-Security-Policy-Report-Only header." >&2
+          echo "Timed out waiting for a proven branch Preview and Content-Security-Policy-Report-Only header." >&2
           cat /tmp/csp-preview-headers 2>/dev/null || true
           exit 1
-
       - name: Assert the committed production header source stays unchanged
         run: |
           if grep -qi '^ *Content-Security-Policy-Report-Only:' public/_headers; then
