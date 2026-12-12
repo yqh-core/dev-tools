@@ -43,7 +43,7 @@ test.describe('RMB uppercase formatter range and precision', () => {
     await expect(page.getByLabel('中文大写：')).toHaveValue('人民币壹仟贰佰叁拾肆圆伍角陆分');
   });
 
-  test('wraps the complete uppercase result at 320px and keeps the copy control available', async ({ page }) => {
+  test('wraps the complete uppercase result at 320px and keeps the copy control available', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 320, height: 844 });
     const amount = page.getByPlaceholder('输入金额数字，如 1234.56、107000、0.07');
     const expected = '玖仟玖佰玖拾玖万亿玖仟玖佰玖拾玖亿玖仟玖佰玖拾玖万玖仟玖佰玖拾玖元整';
@@ -74,6 +74,11 @@ test.describe('RMB uppercase formatter range and precision', () => {
       viewportWidth: document.documentElement.clientWidth,
     }));
     expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+    await result.scrollIntoViewIfNeeded();
+    await page.screenshot({
+      path: testInfo.outputPath('rmb-uppercase-long-result-320.png'),
+      fullPage: true,
+    });
   });
 
   test('keeps error and result states readable within a 320px viewport', async ({ page }, testInfo) => {
