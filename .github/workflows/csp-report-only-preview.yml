@@ -56,8 +56,6 @@ jobs:
             echo "Could not resolve the last Main build-input commit." >&2
             exit 1
           fi
-          expected_tree="$(git rev-parse HEAD^{tree})"
-          echo "EXPECTED_PREVIEW_TREE=$expected_tree" >> "$GITHUB_ENV"
           echo "EXPECTED_PREVIEW_SHA=$expected_sha" >> "$GITHUB_ENV"
           echo "Expected Cloudflare branch Preview build-input SHA: $expected_sha"
 
@@ -76,12 +74,11 @@ jobs:
                   exit 0
                 fi
                 # A comment-only trigger/revert can create a new commit whose complete Git tree
-                # is identical to an already successful Preview build. Accept that only when
-                # the deployed marker is an ancestor, both trees are identical, and GitHub
-                # has a successful Cloudflare Pages: coderkit check for the marker commit.
+                # is identical in all Pages build inputs to an already successful Preview build.
+                # Accept that only when the deployed marker is an ancestor, every build-input
+                # file matches HEAD, and GitHub has an exact successful CoderKit check.
                 if [[ "$actual_sha" =~ ^[a-f0-9]{40}$ ]] && git merge-base --is-ancestor "$actual_sha" HEAD; then
-                  actual_tree="$(git rev-parse "${actual_sha}^{tree}")"
-                  if [[ "$actual_tree" == "$EXPECTED_PREVIEW_TREE" ]]; then
+                  if git diff --quiet "$actual_sha" HEAD -- public/_headers scripts/build-main-or-api-studio.mjs scripts/apply-preview-csp-report-only.mjs; then
                     checks_payload="$(curl --fail --silent --show-error --max-time 15 \
                       -H "Authorization: Bearer $GITHUB_TOKEN" \
                       -H 'Accept: application/vnd.github+json' \
