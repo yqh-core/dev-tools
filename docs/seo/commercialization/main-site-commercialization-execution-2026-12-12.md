@@ -14,6 +14,11 @@ This status update supersedes older `Main`, `PR #517`, `PR #527`, `PR #528` and 
 
 
 
+## CSP compatibility finding — 2026-12-13
+
+A Preview-only API Debugger Worker test has now reached browser execution. The Worker asset and the mocked same-origin relay both returned HTTP 200, but the collection runner reported `1/1 sent · 1 failed · Tests 0/0`; the `pm.test` callback did not execute. The Preview enforcing and Report-Only script policies omit `'unsafe-eval'`, while `src/tools/api-debugger/script-worker.ts` uses the `Function` constructor to compile submitted scripts. This is the leading explanation, but the Worker-side exception / `securitypolicyviolation` event has not been captured directly. The desktop homepage selector was also hidden at 1440px, and the workflow self-trigger path violated an existing static CI contract. Do not merge the candidate as passing or add `'unsafe-eval'`; decide a defensible isolated script-execution architecture before any policy change. No Production headers or account settings changed.
+
+
 ## Executive decision
 
 DigDevBox should continue as a useful free developer-tool product while preparing one evidence-backed paid-value candidate. Do **not** add a checkout, subscription, paid wall, account requirement, remote JSON storage, extra ad placement, or new SEO landing page at this checkpoint.
