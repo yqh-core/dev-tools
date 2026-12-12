@@ -31,6 +31,7 @@ const props = withDefaults(
     autosize?: boolean
     autofocus?: boolean
     monospace?: boolean
+    inputClass?: string
   }>(),
   {
     value: '',
@@ -64,7 +65,7 @@ const emit = defineEmits(['update:value']);
 const value = useVModel(props, 'value', emit);
 const showPassword = ref(false);
 
-const { id, placeholder, label, validationRules, labelPosition, labelWidth, labelAlign, autosize, readonly, disabled, clearable, type, multiline, rows, rawText, autofocus, monospace } = toRefs(props);
+const { id, placeholder, label, validationRules, labelPosition, labelWidth, labelAlign, autosize, readonly, disabled, clearable, type, multiline, rows, rawText, autofocus, monospace, inputClass } = toRefs(props);
 
 const validation
   = props.validation
@@ -159,9 +160,7 @@ defineExpose({
           ref="textareaRef"
           v-model="value"
           class="input"
-          :class="{
-            'leading-5 !font-mono': monospace,
-          }"
+          :class="[{ 'leading-5 !font-mono': monospace }, inputClass]"
           :placeholder="placeholder"
           :readonly="readonly"
           :disabled="disabled"
@@ -180,9 +179,7 @@ defineExpose({
           v-model="value"
           :type="htmlInputType"
           class="input"
-          :class="{
-            'leading-5 !font-mono': monospace,
-          }"
+          :class="[{ 'leading-5 !font-mono': monospace }, inputClass]"
           size="1"
           :placeholder="placeholder"
           :readonly="readonly"
