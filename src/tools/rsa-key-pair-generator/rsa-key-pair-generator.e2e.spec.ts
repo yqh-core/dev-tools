@@ -1,4 +1,4 @@
-import { pki } from 'node-forge';
+import forge from 'node-forge';
 import { expect, test } from '@playwright/test';
 
 test.describe('P1 browser acceptance - RSA Key Pair Generator', () => {
@@ -18,8 +18,8 @@ test.describe('P1 browser acceptance - RSA Key Pair Generator', () => {
 
     const publicPem = await publicOutput.innerText();
     const privatePem = await privateOutput.innerText();
-    const publicKey = pki.publicKeyFromPem(publicPem);
-    const privateKey = pki.privateKeyFromPem(privatePem);
+    const publicKey = forge.pki.publicKeyFromPem(publicPem);
+    const privateKey = forge.pki.privateKeyFromPem(privatePem);
     expect(publicKey.n.compareTo(privateKey.n) === 0).toBe(true);
     expect(publicKey.e.compareTo(privateKey.e) === 0).toBe(true);
 
