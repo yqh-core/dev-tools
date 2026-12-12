@@ -18,7 +18,7 @@ test.describe('P1 browser acceptance - WHOIS / RDAP lookup', () => {
         status: 200,
         contentType: 'application/json',
         body: JSON.stringify({
-          raw: 'Domain Name: EXAMPLE.COM\nRegistrar: Example Registrar\nDomain Status: active',
+          raw: 'Domain Name: EXAMPLE.COM\\nRegistrar: Example Registrar\\nDomain Status: active',
         }),
       });
     });
@@ -40,7 +40,9 @@ test.describe('P1 browser acceptance - WHOIS / RDAP lookup', () => {
     expect(sizes.document).toBeLessThanOrEqual(sizes.viewport);
     await page.screenshot({ path: testInfo.outputPath('p1-whois-lookup-320.png'), fullPage: false });
 
-    await page.getByRole('button', { name: 'Clear' }).click();
+    // The input's clearable control and the result's Clear action share a label.
+    // The latter is rendered after the input and is the action that clears the mocked result.
+    await page.getByRole('button', { name: 'Clear' }).last().click();
     await expect(page.locator('pre').filter({ hasText: 'Registrar: Example Registrar' })).toHaveCount(0);
   });
 });
