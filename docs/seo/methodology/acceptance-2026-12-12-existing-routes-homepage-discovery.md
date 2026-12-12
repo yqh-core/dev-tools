@@ -9,6 +9,10 @@
 
 This batch strengthens eight existing canonical routes and adds a build-time contract for the already-existing homepage task navigation. It adds no routes, guide pages, keyword-map entries or sitemap entries.
 
+## Existing browser-acceptance inventory
+
+A static comparison of the current Main tree and the existing Main Verify command found **89** Playwright E2E specs in `src/tools`, `src/pages` and `src/components`; **79** were wired into the Main Chromium lane. The ten not yet selected were exactly the two P0 specs and the eight existing-route specs in this candidate. This batch therefore closes the current source-inventory gap (89/89) without introducing a new browser project or duplicate lane. This is repository test-ownership coverage, not a claim that 89 tools or routes are fully production-accepted.
+
 ## Existing routes
 
 | Route | Acceptance focus |
