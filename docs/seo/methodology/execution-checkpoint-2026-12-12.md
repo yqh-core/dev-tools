@@ -2,8 +2,17 @@
 
 **Repository:** yqh-core/dev-tools  
 **Main baseline before this integration batch:** 8f35f01861355c65fac28dd29799627dba6d07b5  
-**Current integrated Main:** b06ca5af44a727d961cfb5579549915eaae51211  
+**Current Main at latest refresh:** b843328aff38e37ac9d7d6fefb6146e21aabe1ef  
 **Scope:** main-site product quality, crawl/discovery safeguards and commercialization decisions only.
+
+## Latest continuation — 2026-12-12
+
+- Latest Main: `b843328aff38e37ac9d7d6fefb6146e21aabe1ef`. This replaces the older Main SHA shown in the historical table below.
+- PR #527 current exact head: `653a662fc42e64388b9917c2abb46bc08ee5565f`. CI SUCCESS; API Studio validation SUCCESS; both Pages Preview checks SUCCESS; Main build and SEO self-checks SUCCESS; Main Chromium E2E IN PROGRESS at this refresh. The candidate is mergeable but remains OPEN / UNMERGED pending terminal exact-head Verify.
+- PR #527 combines the previously separate #514/#515 existing-route acceptance scope and current source corrections; old branch results are not substituted for the combined current-head run.
+- PR #517 remains Draft and stale-base pending reconciliation. It now includes the root README featured JSON Workspace entry, qualified local-first/data-flow wording and canonicalUrl-backed README generator. The generator is covered by the existing Main build check; no duplicate CI lane is warranted.
+- Commercialization remains gated: full free/local JSON Workspace; continuity is unvalidated; no price, provider or WTP result exists. AdSense requires current owner-side Sites/Policy Center evidence before any review request.
+- Production release is separate from CI/Preview and remains gated. No production publish, DNS/Cloudflare setting, payment, consent or analytics change is included. No performance or traffic data was queried.
 
 ## Owner constraints retained
 
@@ -187,3 +196,31 @@ A focused Main-based branch is prepared for the evidenced superseded-trigger tim
   - Updated head `68d43af3b7ce8c812efb91c4a52e2524e3cd406d` fixes the inventory to the observed 17. The classifier's 34 focused checks now pass (33 general ownership/SEO checks and the previously failing action inventory is being rechecked on the new head); the new exact CI run #48834502531 is active and Verify #48834502267 is queued/starting. Both Pages Preview outcomes remain pending at this poll.
   - Do not merge #519 until exact-head CI, independent Verify and both Pages Preview checks all pass and GitHub reports mergeable.
 - Old PR #518 and #513 remain open as fallbacks only; their stale-base checks are not used for #519. Close them only after #519 has fully passed or been integrated.
+
+
+## Latest PR #519 poll — 2026-12-12
+
+- PR: https://github.com/yqh-core/dev-tools/pull/519
+- Current exact head: `68d43af3b7ce8c812efb91c4a52e2524e3cd406d`; base Main: `b06ca5af44a727d961cfb5579549915eaae51211`.
+- Exact-head CI run #48834502531: **SUCCESS** (Lint, worker lint/bundle, unit tests, type checks and build completed).
+- Exact-head Verify run #48834502267: **IN PROGRESS**. Main validation has reached the broad Chromium E2E step; no failed steps observed at this poll. API Studio lane skipped by the main-site-only scope classifier.
+- Exact classifier checks on both CI and Verify: SUCCESS.
+- Cloudflare Pages `apistudio` check: IN PROGRESS. The current CoderKit Preview result has not yet been returned; therefore the two-Preview requirement is not complete.
+- GitHub currently reports mergeable=true / mergeable_state=unstable while the required checks are active. **Do not merge** until the exact new head has CI, Verify, CoderKit + API Studio Preview success and mergeability is clean.
+- The first head `725d9f7f` failed only because the shared workflow inventory still expected 16 checkout action references; the source-confirmed Main count is 17. The assertion was kept and corrected to 17 in current head `68d43af3`. No validation from the failed first head is reused.
+
+
+## Continuation update — 2026-12-12 04:16 UTC
+
+- Main baseline advanced through documentation-only PR [#526](https://github.com/yqh-core/dev-tools/pull/526), squash merge `d1f54ddbc1a0941228abfcad3038cab37376ff9b`. The merged research note records official competitor packaging evidence for JSON Hero, JSONata Studio, JSONPath Playground and FormatJSON. It explicitly classifies competitor offers as product-positioning evidence, not DigDevBox demand, willingness to pay or revenue.
+- PR #525 remains open, not deployed: [existing-route acceptance and homepage discovery](https://github.com/yqh-core/dev-tools/pull/525), current branch head `32492b33ea1260fd3025fdf08b727e012ea48e4d`, based on prior Main `d2da3244b58313d0c434fad83c9086c567de767a`. The earlier exact-head CI/Verify found one padding lint error and one real 320px Unix Timestamp text-fit failure (489 Chromium passes, 1 failure); both have been corrected in the current candidate. The compact copyable field now styles the actual nested input at 12px, and the mobile test captures the converted value before asserting fit with a width-specific diagnostic. New exact-head CI, Verify and Pages checks were still in progress at this checkpoint; no parent-head validation is reused and no merge/deploy claim is made.
+- Commercial decision unchanged: preserve the JSON Workspace free/local-first core; optional continuity remains a hypothesis only until repeated workflow pain is evidenced. No price, payment provider, checkout, paid entitlement, cloud storage or account system is approved. AdSense Issue #196 remains blocked on current owner-side Sites and Policy Center evidence; ads.txt or historical screenshots are not approval evidence.
+- This continuation did not query traffic, Search Console, GA4, Bing performance, rankings, search-performance or analytics. No protected S1′ copy, route, sitemap, canonical, robots, consent, Cloudflare or Production configuration was changed.
+
+
+## Follow-up correction — 2026-12-12 04:28 UTC
+
+- Exact-head result for PR #525 completed: CI passed, API Studio validation passed, and Cloudflare Pages preview for apistudio and coderkit succeeded; Main Validation failed only on the 320px Unix Timestamp result-fit assertion. Browser measured 13-digit value width 132.3px against 116px available at 16px. This is a real UI defect, not a test-only issue.
+- During follow-up, the old candidate branch became unavailable for further updates. PR #525 was closed as superseded, not merged. Its changes were carried forward to new PR [#527](https://github.com/yqh-core/dev-tools/pull/527), branch `fix/unix-timestamp-compact-input-20261212`. The shared `InputCopyable.vue` was restored to a valid Vue SFC structure and the compact rule now targets the actual nested native `.input` element. The E2E keeps one screenshot capture before the strict width assertion. Candidate head: `78d0178f35cbc7ebb44703b7e88e3fd1bc7eda37`.
+- PR #527 currently has a mergeable branch but exact-head checks are not complete yet (Cloudflare Pages preview was still running at checkpoint time). Do not merge or deploy until CI, main validation, API Studio validation and required previews complete successfully.
+- No production configuration, protected S1′ copy, sitemap, canonical, robots, ads or payment settings changed. No traffic or analytics were queried.

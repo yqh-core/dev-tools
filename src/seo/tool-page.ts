@@ -45,7 +45,8 @@ export interface ToolSeoEntry {
   /** 人工编写的使用说明；无则为 null，此时骨架不输出使用说明段落。 */
   guide: ToolGuide | null
   /**
-   * 同任务簇优先；只有没有任何任务簇的工具才使用同分类兜底。
+   * 同任务簇优先；仅非独立白名单的无簇工具才使用受控同分类兜底。
+   * 显式独立工具没有真实相关近邻，related 保持空数组，UI 不渲染误导性区块。
    *
    * 旧的「同分类前 8」会把 `/json-prettify` 链向 `/git-memo`（同属 Development），
    * 对用户毫无意义，也把内链权重散给不相干页面。详见 `src/seo/clusters.ts`。
@@ -292,12 +293,15 @@ export function auditToolSeoData() {
     throw new Error(`[seo/tool-page] 簇数据有问题: ${clusterProblems.join('; ')}`);
   }
 
-  // 内链自检：related 不能为空、不能自指 —— 这正是「簇写错 / 分类为空」时
-  // 最容易静默退化成空区块的地方，而空区块在界面上看不出任何异常。
+  // 内链自检：普通工具必须有真实语境入口；显式独立工具不得被宽泛分类兜底污染。
+  // 独立工具 related 为空时，界面会隐藏相关工具区块；其发现入口仍来自工具目录与 Sitemap。
   const linkProblems: string[] = [];
   for (const entry of TOOL_SEO_PAGES) {
-    if (entry.related.length === 0) {
-      linkProblems.push(`${entry.path}: related 为空`);
+    if (entry.related.length === 0 && !STANDALONE_ALLOWLIST.has(entry.path)) {
+      linkProblems.push(`${entry.path}: related 为空（非独立白名单页必须有真实语境入口）`);
+    }
+    if (entry.related.length > 0 && STANDALONE_ALLOWLIST.has(entry.path)) {
+      linkProblems.push(`${entry.path}: 独立白名单页不得填充同分类相关工具`);
     }
     if (entry.related.some(item => item.path === entry.path)) {
       linkProblems.push(`${entry.path}: related 含自身`);

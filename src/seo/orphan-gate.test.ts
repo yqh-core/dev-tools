@@ -89,6 +89,15 @@ describe('findOrphanPages — 真实数据当前必须 0 孤立（锁死 F5-02 �
     expect(orphans).toEqual([]);
   });
 
+  it('独立白名单页不展示虚假的同分类相关工具', () => {
+    for (const path of STANDALONE_ALLOWLIST) {
+      const entry = TOOL_SEO_PAGES.find(item => item.path === path);
+      expect(entry, `独立路由必须存在 SEO entry：${path}`).toBeTruthy();
+      expect(entry!.related, `${path} 不应获得同分类伪相关链接`).toEqual([]);
+      expect(entry!.workflow, `${path} 不应被硬塞进任务工作流`).toEqual([]);
+    }
+  });
+
   it('白名单里的页确实是真的“无近邻”（防止白名单变成藏污纳垢的兜底）', () => {
     // 反向自检：STANDALONE_ALLOWLIST 每个成员在真实数据里必须 R=W=0，
     // 否则它早该归簇、不该躺在白名单里。

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { makeNode } from './pipeline';
-import { LINK_LIMIT, LinkTooLargeError, WorkspaceLinkError, decodeLink, encodeBase64Url, encodeLink, validateState } from './workspace-link';
+import { LINK_LIMIT, LinkTooLargeError, MAX_PIPELINE_NODES, WorkspaceLinkError, decodeLink, encodeBase64Url, encodeLink, validateState } from './workspace-link';
 
 describe('workspace deep-link', () => {
   it('round-trips unicode state through a URL hash', () => {
@@ -61,6 +61,14 @@ describe('workspace deep-link', () => {
       nodes: [{ op: 'format', input: '{}', params: { indent: 99, sort: 'yes', query: '$.a', evil: 'x', target: 'csv' } }],
     });
     expect(state.nodes[0].params).toEqual({ query: '$.a', target: 'csv' });
+  });
+
+  it('rejects workspace states with more than the bounded number of steps', () => {
+    const atLimit = Array.from({ length: MAX_PIPELINE_NODES }, () => ({ op: 'format', params: {} }));
+    expect(validateState({ v: 1, nodes: atLimit }).nodes).toHaveLength(MAX_PIPELINE_NODES);
+    const nodes = [...atLimit, { op: 'format', params: {} }];
+    expect(() => validateState({ v: 1, nodes })).toThrow(`Limit is ${MAX_PIPELINE_NODES}`);
+    expect(() => encodeLink(Array.from({ length: MAX_PIPELINE_NODES + 1 }, () => makeNode('format')), 'https://x.test/json-workspace')).toThrow(`Limit is ${MAX_PIPELINE_NODES}`);
   });
 
   it('validateState accepts a serialized state file (file import path)', () => {

@@ -24,12 +24,32 @@ const matrixFor = scope => ({
       : [],
 });
 
+export function isTargetCurrentMain(targetSha, currentMainSha) {
+  return Boolean(targetSha && currentMainSha && targetSha === currentMainSha);
+}
+
 export function classifyProductionCrawl({
   eventName,
   source,
+  currentMainSha = '',
   changedFiles = [],
   requestedScope = 'main',
 }) {
+  if (eventName === 'workflow_run'
+      && source?.conclusion === 'success'
+      && source?.head_branch === 'main'
+      && currentMainSha
+      && source?.head_sha !== currentMainSha) {
+    return {
+      shouldRun: false,
+      waitForDeploy: false,
+      siteScope: 'none',
+      siteMatrix: matrixFor('none'),
+      reason: 'The completed Verify SHA is no longer current Main; skip this superseded event and let the current Main Verify result trigger the crawl.',
+      deployableFiles: [],
+      crawlControlChanged: false,
+    };
+  }
   if (eventName !== 'workflow_run') {
     if (eventName === 'workflow_dispatch' && !['main', 'all'].includes(requestedScope)) {
       throw new Error('Unsupported manual crawl scope: ' + requestedScope);
@@ -105,6 +125,7 @@ async function main() {
   const event = JSON.parse(readFileSync(eventPath, 'utf8'));
   const source = event.workflow_run ?? null;
   let changedFiles = [];
+  let currentMainSha = '';
 
   if (eventName === 'workflow_run'
       && source?.conclusion === 'success'
@@ -118,8 +139,8 @@ async function main() {
       throw new Error('GITHUB_REPOSITORY and GITHUB_TOKEN are required for exact-commit classification.');
     }
 
-    const response = await fetch(
-      'https://api.github.com/repos/' + repository + '/commits/' + source.head_sha,
+    const mainResponse = await fetch(
+      'https://api.github.com/repos/' + repository + '/commits/main',
       {
         headers: {
           authorization: 'Bearer ' + token,
@@ -129,22 +150,47 @@ async function main() {
         signal: AbortSignal.timeout(15000),
       },
     );
-    if (!response.ok) {
-      throw new Error('GitHub commit API returned HTTP ' + response.status + ' for ' + source.head_sha + '.');
+    if (!mainResponse.ok) {
+      throw new Error('GitHub current Main API returned HTTP ' + mainResponse.status + '.');
     }
-    const commit = await response.json();
-    changedFiles = (commit.files ?? []).map(file => file.filename);
-    if (changedFiles.length >= 300) {
-      throw new Error('The commit file list reached the GitHub API 300-file limit; refusing to classify an incomplete file set.');
+    const mainCommit = await mainResponse.json();
+    currentMainSha = mainCommit.sha ?? '';
+    if (!currentMainSha) {
+      throw new Error('GitHub did not return the current Main commit SHA.');
     }
-    console.log('Inspecting exact Verify commit ' + source.head_sha + '.');
-    console.log('Changed files: ' + changedFiles.join(', '));
+    console.log('Current Main SHA: ' + currentMainSha);
+
+    if (source.head_sha === currentMainSha) {
+      const response = await fetch(
+        'https://api.github.com/repos/' + repository + '/commits/' + source.head_sha,
+        {
+          headers: {
+            authorization: 'Bearer ' + token,
+            accept: 'application/vnd.github+json',
+            'x-github-api-version': '2022-11-28',
+          },
+          signal: AbortSignal.timeout(15000),
+        },
+      );
+      if (!response.ok) {
+        throw new Error('GitHub commit API returned HTTP ' + response.status + ' for ' + source.head_sha + '.');
+      }
+      const commit = await response.json();
+      changedFiles = (commit.files ?? []).map(file => file.filename);
+      if (changedFiles.length >= 300) {
+        throw new Error('The commit file list reached the GitHub API 300-file limit; refusing to classify an incomplete file set.');
+      }
+      console.log('Inspecting exact current-Main Verify commit ' + source.head_sha + '.');
+      console.log('Changed files: ' + changedFiles.join(', '));
+    } else {
+      console.log('Skipping superseded Verify SHA ' + source.head_sha + '; current Main is ' + currentMainSha + '.');
+    }
   }
 
   const requestedScope = eventName === 'workflow_dispatch'
     ? (event.inputs?.site_scope ?? 'main')
     : 'main';
-  const decision = classifyProductionCrawl({ eventName, source, changedFiles, requestedScope });
+  const decision = classifyProductionCrawl({ eventName, source, currentMainSha, changedFiles, requestedScope });
   console.log(decision.reason);
   console.log('Deployable production files: ' + decision.deployableFiles.join(', '));
   console.log('Crawler control-plane changed: ' + decision.crawlControlChanged);

@@ -1,96 +1,67 @@
-## Current execution overlay — 2026-12-11 (supersedes active-work statements in the historical log below)
+## Current execution overlay — 2026-12-12
 
-**Current Main:** `8f35f01861355c65fac28dd29799627dba6d07b5`. Older checkpoints below are retained as history; this overlay is the current operating record. This documentation update does not run CI, Verify, build, browser tests, production crawl or deployment.
+Current Main: `b843328aff38e37ac9d7d6fefb6146e21aabe1ef`.
 
-### Repository README canonical-link normalization — 2026-12-11
+### Active exact-head cohort — PR #527
+- Current candidate: `653a662fc42e64388b9917c2abb46bc08ee5565f`, reconciled with Main using a non-force two-parent merge; 16 commits ahead, 0 behind.
+- Exact CI, API Studio validation and both Pages Preview checks: SUCCESS.
+- Main example-coverage gate, SEO crawl self-test, typecheck/build and Chromium installation: SUCCESS.
+- Main Chromium E2E: IN PROGRESS at this overlay. The responsive screenshot uploads, artifact integrity and aggregate Build gate remain pending. Do not merge or call fully verified until these finish successfully on this exact head.
+- Scope: existing-route behavior and responsive coverage, homepage initial-HTML discovery guard, compact read-only result controls; no new URL/guide/keyword row or protected S1′ copy change.
 
-- Source review found `scripts/sync-readme.mjs` emitted all generated tool links on the non-canonical apex host and used raw registry paths without canonical trailing-slash normalization.
-- Updated the generator to load `canonicalUrl()` from `src/seo/site.ts`, so generated links now share the website's single canonical origin and path normalization instead of maintaining a second URL rule.
-- Updated the 121 existing generated README links to `https://www.digdevbox.com/<route>/`; no tool entry, count, search keyword, URL registry, page copy, site runtime or sitemap was changed.
-- This is a repository README/link-generation consistency correction, not an SEO crawl/indexing or ranking result. It was committed with `[skip ci]`; no build/check/test was run, so the new generator change is **NOT VALIDATED** by execution yet.
+### Repository README and documentation
+- PR #517 latest source change `ba4ea9c01ecf7e5b2fc99b944f8ba6604db42e99` adds a real Featured JSON Workspace entry and corrects an over-broad privacy statement to disclose network service/relay boundaries.
+- The README generator now uses the site's canonical URL helper. Reconcile #517 with this Main and validate using the existing `build:main` → `sync-readme.mjs --check` path. No additional workflow is needed.
+- Keep the SEO README, execution checkpoint and this backlog aligned to current Main and exact candidate SHAs. Retain dated older checkpoints as history, not as current status.
 
-### JSON Workspace commercial position — 2026-12-12
+### Next sequence and gate controls
+1. Complete #527's single current-Main Chromium cohort and inspect all screenshot/artifact/aggregate results on exact SHA `653a662`.
+2. If green, close #514 and #515 as superseded by #527 with comments linking the combined test/docs coverage; do not run duplicate cohorts.
+3. Reconcile #517 to current Main and run one exact-head CI/Verify cohort, including the existing README generator check.
+4. Only then sequence the prepared smoke wait branch `838501f529de57d1303b0f5d0f81d38d3477f84e` (90 attempts × 10 seconds); one shared Chromium cohort at a time.
+5. Preserve production, DNS/Cloudflare, AdSense, consent, payment and paid-spend gates. CI and Pages Preview are not Production or indexation evidence.
 
-- Added [JSON Workspace competitive position and commercialization boundary](market-research/json-workspace-commercial-position-2026-12-12.md).
-- Current Main source was mapped for the actual nine pipeline operations, parser/transform targets, type output languages, JSONPath subset, sample-based schema inference, localStorage persistence, state-file export/import and URL-fragment sharing boundary.
-- Official public competitor docs were compared: JSON Hero (free local editor + paid persistence/share pattern; Pro page currently says not on sale), JSONPath Playground (RFC 9535-oriented editor), JSONata Studio (expression debugging and paid remote/team continuity) and FormatJSON (format/diff/schema/export features).
-- Decision: keep the existing workspace free and local-first; defend the linked multi-step pipeline; do not claim full JSONPath/schema validation or introduce paid/cloud features not implemented. Reconsider optional continuity only after a concrete repeat-workflow problem is evidenced.
-- Existing route and S1′ copy remain unchanged. This is a dated source/competitor review, not a traffic or willingness-to-pay result. Documentation only; no tests/build executed.
+### Commercialization decision
+Keep JSON Workspace's complete local-first core free and no-account. Saved workspace continuity remains an unvalidated hypothesis; require repeated, concrete workflow friction and privacy/security/support design before remote persistence, account, paywall, subscription or pricing work. AdSense remains blocked on current owner-side Sites and Policy Center evidence in Issue #196. No revenue, price or willingness-to-pay claim is established.
 
-### Integrated on Main
-- PR #504: nine existing-route product/UX corrections; post-merge Main CI #48598314835 and Verify #48598314698 succeeded.
-- PR #508: source-offset-aware legacy HTML metadata normalization and SEO Growth Engineering Skill v1.0.3; post-merge Main CI #48598331303 and Verify #48598329333 succeeded.
-
-### Open candidate PRs — exact current evidence
-| PR | Exact head | Evidence boundary | Integration/release |
-|---|---|---|---|
-| [#510](https://github.com/yqh-core/dev-tools/pull/510) | `11fef8f0b10eee8833bb4cc117c56d5c935b9830` | Removes fabricated category-fallback links on four standalone existing routes. Exact-head CI #48599691187 and Verify #48599690971 succeeded. | Open / unmerged; runtime-output change; Production separately gated. |
-| [#512](https://github.com/yqh-core/dev-tools/pull/512) | `7623f5fafbda332c37c77121d33bab3c6a3d7c38` | Exact-head CI #48759846551 and Verify #48759846508 succeeded; Main Chromium 439 passed / 0 failed; Pages Preview checks succeeded. Wait helper rechecks Main during and after deployment wait and gates crawl on `target_is_current`. | Open / unmerged / validated candidate; no live crawl dispatched from this review. |
-| [#513](https://github.com/yqh-core/dev-tools/pull/513) | `f75f5506fa4c662032d916e7ee35c125e3473a15` | RMB uppercase range/precision correction; exact-head CI #48714140298 and Verify #48714140278 succeeded; 443 Chromium passed / 0 failed; Preview passed. | Open / unmerged; runtime change; Production separately gated. |
-| [#514](https://github.com/yqh-core/dev-tools/pull/514) | `1ec87bbe75ef1a937e75b2ca20de322eaf3233da` | Parent `fc8f51a` Verify exposed a false fixed-width assertion (actual 115.84375px vs test's 150px threshold). Current test now compares the rendered value's computed text width with available input content width. Latest head was committed with `[skip ci]`; check-runs are empty and it is **NOT REVALIDATED**. | Open / unmerged; correction is test-only; no workflow rerun. |
-| [#515](https://github.com/yqh-core/dev-tools/pull/515) | `36c6aafe095eed4c035803973bb3779a543ab64a` | Parent `d2e82fa` Verify had 476 passes / 1 failure because the test asked for nonexistent id `UTC`; current spec selects the real `UTC format` field. Latest head was committed with `[skip ci]`; check-runs are empty and it is **NOT REVALIDATED**. | Open / unmerged; correction is test-only; no workflow rerun. |
-| [#517](https://github.com/yqh-core/dev-tools/pull/517) | See live PR metadata | Documentation only: README positioning/canonical entry, SEO profile source recheck and this current execution overlay. `[skip ci]`; no runtime tests or release claim. | Open / Draft; keep reviewable and unmerged. |
-
-### Coordinated CSP/CORS and legacy-source hardening — Issue #195
-
-- New source inventory: [CSP/CORS source inventory — 2026-12-11](methodology/csp-cors-source-inventory-2026-12-11.md), grounded in Main `8f35f01861355c65fac28dd29799627dba6d07b5`.
-- Legacy HTTP polyfill source removal across the five named legacy pages is complete; the existing archive `noindex, follow` boundary remains.
-- Cloudflare Pages official docs explain wildcard ACAO on static assets as the platform default. The older crawl artifact covers static resources, not dynamic `/api/apiproxy`; no blanket ACAO removal is recommended.
-- Dynamic Pages Function/effective Production headers remain UNKNOWN; the read-only request in this execution could not resolve the host from the execution environment (not a site-outage finding).
-- CSP in `public/_headers` remains unchanged; the previous Report-Only evidence is Preview-only history, not Production enforcement authorization. Do not alter headers until the actual consumer matrix and a complete compatibility gate exist.
-- Current disposition: close resolved source cleanup/static ACAO interpretation; keep Issue #195 open only for the unknown effective header boundary and a future CSP compatibility/release decision. No test, build, crawl, deployment or config change was made.
-
-### Active sequence and no-repeat policy
-1. PR #512 is exact-head validated but remains unmerged. PRs #510 and #513 are also validated runtime candidates and remain separately release-held.
-2. The latest tips of #514 and #515 are **not tested**. Do not reuse parent-head CI/Verify/Preview as proof for the new tips. Do not trigger duplicate workflows merely to refresh status; the current commits intentionally use `[skip ci]`.
-3. Do not open another shared Chromium cohort or unrelated product branch while the existing route-acceptance candidates remain unresolved. Continue only source-backed, non-duplicative work on the existing plan.
-4. No PR merge, Production deploy, Cloudflare/DNS configuration change, live crawl dispatch, AdSense action or paid spend is part of this checkpoint.
-
-
-### Cross-repository Runner constraint — DigImg only
-
-- The separate private repository `yqh-core/digimg` records a confirmed GitHub-hosted Actions billing-window hard stop in [Issue #79](https://github.com/yqh-core/digimg/issues/79) and [Report #48](https://github.com/yqh-core/digimg/blob/review/digimg-pro-clean-snapshot-20261210/owner-deliveries/pro-commercialization/48-runner-billing-hard-stop-and-no-repeat-policy-2026-12-11.md): included compute $12/$12 exhausted; five budgets are each $0/$0 with 100% Usage blocked; alerts On; `billing_soft_limit_user_budgets=false`; approximate reset 2027-01-01. Do not dispatch/rerun DigImg Actions, repeat zero-step probes, use `ubuntu-slim` as a bypass, change billing protections or touch quarantined Win11 Runner #65.
-- This is a **DigImg private-repository allocation diagnosis**, not evidence that the public `yqh-core/dev-tools` repository has the same runner configuration or billing failure. Keep the scopes separate; do not infer one repository's runner status from the other.
-- DigDevBox PRs #514 and #515 remain latest-head **NOT REVALIDATED** after their `[skip ci]` test-only corrections; there are no check-runs on those tips. Their parent-head results are not reused. This status is not being attributed to the DigImg runner diagnosis.
-- The current SEO documentation change itself uses `[skip ci]`; no new workflow, test, build, browser run or live crawl is requested.
-
-### Commercialization and content boundaries
-- DigDevBox's primary product conversion remains successful completion of a real tool task; reuse and revenue are downstream outcomes, not assumed from page views or URL counts.
-- AdSense readiness remains **BLOCKED on owner-side evidence** in Issue #196: current Sites approval/ads.txt status and Policy Center details are not available in repository evidence. The old “Low value content” screenshot is historical, not current account state. Do not request review without current owner evidence and the applicable approval.
-- No payment/checkout work, paid SEO tooling, promotion, purchased links, or spend.
-- S1′ protected copy, existing URL set, keyword map, canonical, robots, Sitemap, English-first single-URL indexation and analytics-consent boundaries remain frozen.
-- No traffic, GSC, GA4, Bing, rank, search-performance or analytics data was accessed or refreshed. CI/Verify/Preview are not proof of indexing, ranking, traffic, revenue or Production publication.
+### Scope restrictions
+No new thin routes or guides; no S1′ title/H1/description/body/FAQ/example/locale edits; no sitemap/canonical/robots/indexation changes; no traffic, Search Console, GA4, Bing performance, rankings, search-performance or analytics access; no Production publish or external configuration mutation.
 
 ---
 
-## Current Main execution checkpoint — 2026-12-10 (PR #502 integrated; exact checks and screenshot evidence complete)
+## Historical checkpoint — 2026-12-11 (superseded by the 2026-12-12 overlay)
 
-Current Main: `fecb3f491c1dd5e50481b731df0bd1822322c769`.
+Current Main: `8f35f01861355c65fac28dd29799627dba6d07b5`.
 
-### Completed — PR #502: Bcrypt / JSON Query / Git Memo
+### Completed on Main
 
-PR [#502](https://github.com/yqh-core/dev-tools/pull/502) was squash-merged as `fecb3f491c1dd5e50481b731df0bd1822322c769` from exact tested head `e5157f2d6c84d0ad51a147b9173ff3857d2df8a7`.
+- PR #504 integrated nine existing-tool quality/acceptance fixes. Main CI #48598314835 and independent Verify #48598314698 passed.
+- PR #508 integrated source-offset-aware HTML metadata transforms and SEO Growth Engineering Skill v1.0.3. Main CI #48598331303 and Verify #48598329333 passed.
+- No S1′ protected page copy, URL set, canonical, robots, Sitemap or locale-indexation policy was changed.
 
-- Exact PR-head CI [#48555591888](https://github.com/yqh-core/dev-tools/actions/runs/48555591888): SUCCESS.
-- Exact independent Verify [#48555591884](https://github.com/yqh-core/dev-tools/actions/runs/48555591884): SUCCESS; **410 passed / 0 failed** in Main Chromium E2E. Typecheck/build, source example gate, SEO production-crawl gate self-check, responsive uploads, artifact validation and aggregate required build all passed.
-- The first Verify failure was caused by invalid test assumptions (native min/max attributes on Naive UI and a non-existent data-testid), not a demonstrated product regression. Corrected tests exercise real 3 → 4 minimum normalization and the accessible JSON direction control.
-- Product corrections: Bcrypt uses supported rounds range 4–31; JSON Query reverse parsing blocks `__proto__`, `prototype` and `constructor` path segments. Git Memo reference content remains static; browser acceptance covers its destructive `reset --hard` warning.
-- Reviewed artifact #16409039795 contains exactly three 320×844 PNGs. SHA-256: `925fdafad763c9bca51dcc6897cc35554247c2a0b4c0f345093fff3c6ebfbc55`. No document-wide horizontal overflow observed.
-- Post-merge Main CI #48557894767 and Verify #48557894652 both completed successfully. Exact-tree merge reuse matched the tested PR tree; the Main aggregate build gate passed with no redundant Main or API Studio E2E run. No manual Production deployment was triggered.
+### PR #512 — exact-head checkpoint and remaining integration gate
 
-### Next execution — P2 existing-route acceptance and one UI correction
+- Prior head `3d3ed2f0de787b55b9e7c0074548b454962cfa84` passed exact-head CI #48753950349, independent Verify #48753950346 and both Cloudflare Pages Preview checks.
+- The staged follow-up extracts deployment waiting/current-Main checks into `scripts/wait-for-seo-production-deploy.mjs`. Regression tests explicitly simulate Main advancing before the poll, during the wait and immediately after deployment success; test exact Pages success, fail-closed error/timeout, no-deploy workflow_run checks and unchanged schedule/manual behavior.
+- Both the crawl and crawl-quality-gate jobs must require the helper's positive `target_is_current` output. Existing Main Pages deployment evidence is restricted to `Cloudflare Pages: coderkit`.
+- This follow-up is added to PR #512 on top of its current head as one logical commit. Its updated-head CI and independent Verify must run; do not treat the former head's green checks as proof for the new tree. No Production crawl is launched by a PR preview.
 
-Work as one cohort after this documentation synchronization:
-1. `/text-replacer/`: add exact behavioral E2E for literal/regex find and replace, case sensitivity, literal replacement-string semantics, deletion via empty replacement and invalid-regex recovery.
-2. `/mime-types/`: extend existing tests for both lookup directions, fuzzy search/empty states, generated Nginx/Apache/static `_headers` snippets and narrow viewport. Keep the dataset boundary explicit: curated mappings, not the complete IANA registry.
-3. `/phone-parser-and-formatter/`: extend existing single/batch tests and 320px evidence; distinguish ISO country code from full country name in result rows to fix their duplicate `Country` key/label.
-4. Use only the existing Main Chromium Verify lane, exact path-ownership guard and one grouped responsive artifact. Do not create a second runner, workflow, job or Playwright project.
+### Next — source-backed acceptance of six existing routes
 
-No new URL, Guide, keyword-map record, title, H1, description, protected body copy, canonical, robots, sitemap, locale or consent change is included. No traffic/search-performance data is needed for this build-first work.
+A six-route source review is recorded in Issue #64 comment #7616206778. After PR #512's updated exact-head checks pass, group these existing E2E specs into one Main Chromium Verify cohort:
 
-### Boundaries
+1. Color Converter — refresh stale title assertion from the protected keyword-map title; add reverse-format propagation, invalid-input/recovery and narrow-screen assertions.
+2. JSON to CSV — malformed JSON, invalid root/item shape, RFC 4180 quoting/newline fixtures and download behavior.
+3. JSON to YAML — nested structures, supported JSON5 input, invalid feedback/recovery and empty-state behavior.
+4. List Converter — actual ascending/descending control behavior, order-preserving mode, trim/dedupe/wrapping and reverse/sort interaction.
+5. Text to Binary — explicit ASCII/byte-width contract, rejected invalid input and incomplete groups; never allow arbitrary non-binary text to be silently stripped.
+6. Text to Unicode — CJK/emoji scalar-code-point round trips, custom and mixed separators, out-of-range handling and HTML numeric-reference compatibility.
 
-S1′ freeze, existing-route-only policy, English-first single URL and no-cost implementation remain active. CI/Verify and Preview are not evidence of Google indexing, rankings, traffic, revenue or Production publication. DNS/Cloudflare/Worker/Pages settings, analytics consent, AdSense and manual Production release remain separately gated.
+The existing E2E tests contain stale page-title expectations for Color, List, Text to Binary and Text to Unicode. Update tests to the already protected titles; never change S1′ editorial copy to make a stale assertion pass. Source review does not establish that the live pages fail, nor does it establish keyword demand.
+
+### Operating controls
+
+One shared Chromium cohort at a time. Reuse the existing Verify lane, test ownership rules and grouped responsive screenshot upload. No new workflow/job/runner/Playwright project. No URL or guide growth, no keyword-map promotion, and no traffic, GSC, GA4, Bing, ranking, search-performance or analytics queries. CI and Pages Preview are not Production deployment or search-indexing evidence. Keep runtime-release, merge, Production deployment, DNS/Cloudflare, AdSense, consent and paid-spend decisions separate.
 
 ---
 
@@ -869,21 +840,3 @@ Current Main inspection reconfirmed that `.build/guides-index-policy.json` still
 - Keep the artifact outside `dist`; rendered HTML, sitemap.xml, route registry, canonical, robots and page content are unchanged.
 
 This is a build-output evidence correction, not a live indexation fix. Fresh exact-head CI/Verify and generated-output checks are required. No production deploy or Google indexing request is part of this change.
-
-## Main-site commercialization decision — 2026-12-12
-
-Added [the main-site commercialization execution record](../commercialization/main-site-commercialization-execution-2026-12-12.md).
-
-- Keep the existing JSON Workspace free and local-first. Its current linked pipeline is a real product distinction; optional saved-workspace continuity is a candidate only, not a validated paid feature.
-- Do not build a paid wall around the existing local editor or introduce remote JSON storage/account systems without a repeated, concrete continuity problem and a security/privacy/support design.
-- AdSense is blocked on current owner-side Sites and Policy Center evidence tracked by Issue #196. Historical policy screenshots, ads.txt presence and empty reporting rows are not current approval evidence.
-- No DigDevBox price, checkout, provider, entitlement, revenue or willingness-to-pay result is established. No payment setup, ad review, extra ad placement, paid spend, new URL, protected copy change, runtime code or Production change was made.
-- Evidence boundary: product/source and repository policy only. No traffic, GSC, GA4, Bing, rank, search-performance or analytics data was accessed; no tests/build/workflow/live crawl was run for this documentation-only update.
-
-### Commercialization sequence
-1. Preserve and finish the existing product/technical quality work already tracked in the current PR queue.
-2. Wait for concrete repeated workflow evidence before specifying the minimum paid continuity capability.
-3. Define privacy, access, retention, deletion, export, recovery and support responsibilities before any remote data storage.
-4. Decide pricing only after recurring operating cost and a proven value cadence are known.
-5. Start payment-provider and checkout work only after a separate explicit owner decision.
-6. Resolve AdSense Issue #196 only from current owner-side Sites/Policy Center evidence; do not request review from stale screenshots or empty reports.

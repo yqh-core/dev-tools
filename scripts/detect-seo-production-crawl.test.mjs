@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { classifyProductionCrawl, isDeployableSiteFile } from './detect-seo-production-crawl.mjs';
+import { classifyProductionCrawl, isDeployableSiteFile, isTargetCurrentMain } from './detect-seo-production-crawl.mjs';
 
 describe('SEO production crawl change classification', () => {
   it('skips project-control documentation without waiting for a deployment', () => {
@@ -123,6 +124,57 @@ describe('SEO production crawl change classification', () => {
 
     expect(decision.shouldRun).toBe(true);
     expect(decision.waitForDeploy).toBe(true);
+  });
+
+  it('skips a successful but superseded Main Verify event without waiting for an old deployment', () => {
+    const decision = classifyProductionCrawl({
+      eventName: 'workflow_run',
+      source: {
+        conclusion: 'success',
+        head_branch: 'main',
+        head_sha: 'a'.repeat(40),
+      },
+      currentMainSha: 'b'.repeat(40),
+      changedFiles: ['src/tools/example/example.vue'],
+    });
+
+    expect(decision.shouldRun).toBe(false);
+    expect(decision.waitForDeploy).toBe(false);
+    expect(decision.siteScope).toBe('none');
+    expect(decision.siteMatrix.include).toEqual([]);
+    expect(decision.reason).toMatch(/superseded event/);
+  });
+
+  it('loads the current Main detector for workflow_run events so stale commits can self-skip', () => {
+    const workflow = readFileSync(
+      new URL('../.github/workflows/seo-production-crawl.yml', import.meta.url),
+      'utf8',
+    );
+
+    expect(workflow).toContain("ref: ${{ github.event.workflow_run.head_branch == 'main' && 'main' || github.sha }}");
+    expect(workflow).not.toContain("ref: ${{ github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_sha || github.sha }}");
+    const newline = String.fromCharCode(10);
+    const waitJob = workflow.split('  wait-for-deploy:' + newline)[1]?.split(newline + '  crawl:')[0] ?? '';
+    const crawlJob = workflow.split(newline + '  crawl:')[1] ?? '';
+    expect(waitJob).toContain('target_is_current: ${{ steps.wait.outputs.target_is_current }}');
+    expect(waitJob).toContain('id: wait');
+    // The wait logic is isolated in a Node helper and always runs from current Main.
+    expect(waitJob).toContain('ref: main');
+    expect(waitJob).toContain('run: node scripts/wait-for-seo-production-deploy.mjs');
+    expect(crawlJob).toContain('needs: [detect-site-changes, wait-for-deploy]');
+    expect(crawlJob).toContain("needs.wait-for-deploy.outputs.target_is_current == 'true'");
+    expect(crawlJob).not.toContain('confirm-current-main');
+  });
+
+  it('rejects a crawl target when Main advances during the deployment wait', () => {
+    const targetSha = 'a'.repeat(40);
+    const currentMainBeforeWait = targetSha;
+    const currentMainAfterWait = 'b'.repeat(40);
+
+    expect(isTargetCurrentMain(targetSha, currentMainBeforeWait)).toBe(true);
+    // Simulate Main advancing after the initial check but before deployment completes.
+    expect(isTargetCurrentMain(targetSha, currentMainAfterWait)).toBe(false);
+    expect(isTargetCurrentMain(targetSha, '')).toBe(false);
   });
 
   it('skips failed Verify runs and successful runs from non-main branches', () => {

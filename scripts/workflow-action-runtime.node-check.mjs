@@ -16,10 +16,10 @@ const workflows = [
 ].sort();
 
 const expectedActions = {
-  'actions/checkout': { version: 'v7.0.1', count: 16 },
+  'actions/checkout': { version: 'v7.0.1', count: 17 },
   'pnpm/action-setup': { version: 'v6.1.0', count: 7 },
   'actions/setup-node': { version: 'v7.1.0', count: 14 },
-  'actions/upload-artifact': { version: 'v7.0.0', count: 37 },
+  'actions/upload-artifact': { version: 'v7.0.0', count: 38 },
   'actions/cache': { version: 'v5', count: 1 },
   'actions/download-artifact': { version: 'v7.0.0', count: 1 },
 };

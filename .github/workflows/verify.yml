@@ -164,6 +164,7 @@ jobs:
           src/tools/wifi-qr-code-generator/wifi-qr-code-generator.e2e.spec.ts
           src/tools/html-entities/html-entities.e2e.spec.ts
           src/tools/integer-base-converter/integer-base-converter.e2e.spec.ts
+          src/tools/rmb-uppercase/rmb-uppercase.e2e.spec.ts
           src/tools/html-wysiwyg-editor/html-wysiwyg-editor.e2e.spec.ts
           src/tools/bcrypt/bcrypt.e2e.spec.ts
           src/tools/json-to-get-params/json-to-get-params.e2e.spec.ts
@@ -483,6 +484,15 @@ jobs:
         with:
           name: config-converter-responsive-${{ github.sha }}
           path: test-results/**/config-converter-*.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload RMB uppercase responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: rmb-uppercase-responsive-${{ github.sha }}
+          path: test-results/**/rmb-uppercase-*.png
           if-no-files-found: warn
           retention-days: 3
 
