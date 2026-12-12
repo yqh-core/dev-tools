@@ -119,3 +119,31 @@ Payment implementation requires a separate approved decision covering provider/a
 - **NOT ESTABLISHED:** user willingness to pay, DigDevBox price, paid conversion, revenue, market size, SEO lift or Production approval.
 
 Documentation-only decision record. No product code, public page copy, route, account system, remote storage, payment, ad setting or Production configuration changed. No tests, build, workflow, live crawl or traffic/analytics query was run.
+
+
+## Commercial execution addendum — 2026-12-12 14:10 UTC
+
+This addendum supersedes stale workflow wording in the earlier immediate-execution list below. It is written on the open documentation candidate branch, not Main.
+
+### Current monetization route priority
+
+1. **AdSense — first viable route, currently blocked by account-side evidence.** Google documents the site approval and ads.txt state in the AdSense **Sites** list, and site/account policy issues in **Policy center**. A site can serve ads only after it has passed review and shows a **Ready** status. The repository still has no current owner-side Sites/Policy Center capture for the relevant domains, so their live approval/restriction state remains UNKNOWN. The historic “Low value content” screenshot, ads.txt presence and empty reporting rows do not resolve that unknown. Do not request review or add placements until the current account evidence is checked and any listed issue is handled. Official references: [Check the status of your AdSense sites](https://support.google.com/adsense/answer/12170222), [Overview of the Policy center](https://support.google.com/adsense/answer/9485926), [Connect your site to AdSense](https://support.google.com/adsense/answer/7584263), [Make sure your site's pages are ready for AdSense](https://support.google.com/adsense/answer/7299563).
+
+2. **API Studio — later, higher-complexity B2B/team route; not a current paid offer.** The existing API Studio roadmap (#303) keeps personal HTTP testing, collections and data portability usable without an account, and defers shared workspaces, team sync, hosted secrets, governance and paid administration until measured demand and a real server-side security, retention, support and cost model exist. Its collection-scoped variable isolation work is product correctness/portability, not proof of demand or willingness to pay. Do not add sign-in, billing, hosted secrets or team gates as part of this SEO/commercial checkpoint. Roadmap: https://github.com/yqh-core/dev-tools/issues/303.
+
+3. **JSON Workspace — retain the free local-first workflow; continuity is only a hypothesis.** Keep all nine existing pipeline operations, local persistence and file import/export free. Durable cloud collections, cross-device sync, revocable shares and team collaboration remain unbuilt and unvalidated. Do not price or paywall current local functionality, and do not infer DigDevBox willingness to pay from competitor packaging.
+
+Affiliate/sponsorship and a paid template/download pack remain deferred: no confirmed partner, repeated template pain, distinct paid deliverable or commercial terms are recorded.
+
+### Current release / evidence boundary
+
+- Main remains `b843328aff38e37ac9d7d6fefb6146e21aabe1ef`.
+- PR #517 latest documentation head before this addendum: `1137c126352f16929021e8e773e90df66bde36b7`; this update creates a new head and therefore requires its own exact-head checks. The code-bearing parent `1eaab2b943eab9c9589a83ac8d78c7bc92f78381` has already passed the recorded source/build checks.
+- PR #527 remains open/Ready for Review/unmerged at `d5160819b97110aec771f0bd5a2c66ad0b6ee1d6`; exact-head CI #48947296610 and Verify #48947296623 succeeded (490 Chromium passed, 0 failed).
+- PR #528 is **Ready for Review**, not Draft, at `838501f529de57d1303b0f5d0f81d38d3477f84e`; exact-head CI #48949773832 and Verify #48949773830 succeeded (445 Chromium passed). It changes only the bounded, fail-closed post-deploy smoke wait and its test; it is not a Production deployment.
+- All three PRs remain unmerged. This documentation amendment does not merge, deploy, change Cloudflare/Pages/DNS, alter ads/consent, or create billing/account/storage functionality.
+- No traffic, GSC, GA4, Bing, ranking, search-performance or analytics data was accessed.
+
+### Immediate execution boundary
+
+Continue source-backed work on the existing product routes and technical discovery while preserving the S1′ content freeze and single-canonical-URL policy. The only external prerequisite for the AdSense route is the current owner-side Sites and Policy Center state already tracked in Issue #196; do not replace it with inference or reporting data. Keep payment and hosted-feature implementation deferred until their product, legal, security, support and operating-cost gates are actually met.
