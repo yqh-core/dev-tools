@@ -26,6 +26,7 @@ declare global {
 
 test('observes the script-only Report-Only policy without blocking real tool flows', async ({ page }, testInfo) => {
   await page.addInitScript(() => {
+    try { localStorage.setItem('digdevbox.analytics-consent.v1', 'rejected'); } catch {}
     const unsafeInlineToken = String.raw`'unsafe-inline'`;
     const safeLocation = (value: string): string => {
       if (!value || ['inline', 'eval', 'wasm-eval', 'self', 'data', 'blob'].includes(value)) {
@@ -55,6 +56,7 @@ test('observes the script-only Report-Only policy without blocking real tool flo
       });
     });
   });
+  await page.route(/^https:\/\/[^/]*(?:googletagmanager|cloudflareinsights|googlesyndication|doubleclick|adtrafficquality|amplitude)[^/]*\//i, route => route.abort());
 
   const unsafeInlineToken = String.raw`'unsafe-inline'`;
   const observations: CapturedObservation[] = [];
@@ -85,10 +87,6 @@ test('observes the script-only Report-Only policy without blocking real tool flo
 
       if (route === '/') {
         await expect(page.locator('.home-hero-preview')).toBeVisible();
-        const consent = page.locator('#digdevbox-analytics-consent');
-        if (await consent.isVisible()) {
-          await consent.getByRole('button', { name: 'Reject analytics' }).click();
-        }
         await page.getByTestId('home-demo-run').click();
         await expect(page.locator('.home-hero-preview pre code')).toContainText('OUT');
       }
@@ -196,6 +194,7 @@ test('observes API Debugger script Worker under the script-only Report-Only poli
     let relayRequests = 0;
 
     await page.addInitScript(() => {
+      try { localStorage.setItem('digdevbox.analytics-consent.v1', 'rejected'); } catch {}
       const safeLocation = (value: string): string => {
         if (!value || ['inline', 'eval', 'wasm-eval', 'self', 'data', 'blob'].includes(value)) {
           return value;
@@ -222,6 +221,7 @@ test('observes API Debugger script Worker under the script-only Report-Only poli
         });
       });
     });
+    await page.route(/^https:\/\/[^/]*(?:googletagmanager|cloudflareinsights|googlesyndication|doubleclick|adtrafficquality|amplitude)[^/]*\//i, route => route.abort());
 
     page.on('worker', (worker) => {
       const url = new URL(worker.url());
@@ -273,16 +273,11 @@ test('observes API Debugger script Worker under the script-only Report-Only poli
     expect(documentHeaders['content-security-policy-report-only']).not.toContain('\'unsafe-eval\'');
     expect(documentHeaders['content-security-policy']).toContain('default-src \'self\'');
 
-    const consent = page.locator('#digdevbox-analytics-consent');
-    if (await consent.isVisible()) {
-      await consent.getByRole('button', { name: 'Reject analytics' }).click();
-    }
-
-    await page.getByTestId('url-input').fill('https://api.example.test/csp-worker-probe');
-    await page.getByTestId('script-test').fill(
+    await page.locator('[data-test-id="url-input"] input').fill('https://api.example.test/csp-worker-probe');
+    await page.locator('[data-test-id="script-test"] textarea').fill(
       'pm.test("CSP Worker script executes", () => pm.expect(pm.response.code).to.equal(200));',
     );
-    await page.getByTestId('save-name').fill('CSP Worker probe');
+    await page.locator('[data-test-id="save-name"] input').fill('CSP Worker probe');
     await page.getByTestId('save-request').click();
     await expect(page.getByTestId('saved-item')).toHaveCount(1);
 
