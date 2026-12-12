@@ -164,6 +164,7 @@ function formatDateUsingFormatter(formatter: (date: Date) => string, date?: Date
       label-position="left"
       label-align="right"
       :value="formatDateUsingFormatter(fromDate, normalizedDate)"
+      compact
       placeholder="Invalid date..."
       :test-id="name"
       readonly
