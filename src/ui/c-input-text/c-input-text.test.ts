@@ -40,25 +40,25 @@ describe('CInputText', () => {
     expect(wrapper.vm.value).to.equal('Value');
   });
 
-  it('applies a caller-provided class to the native input', () => {
+  it('applies an explicit font size to the native input', () => {
     const wrapper = mount(CInputText, {
       props: {
-        inputClass: 'text-xs',
+        inputFontSize: '12px',
       },
     });
 
-    expect(wrapper.get('input').classes()).toContain('text-xs');
+    expect((wrapper.get('input').element as HTMLInputElement).style.fontSize).toBe('12px');
   });
 
-  it('applies a caller-provided class to the native textarea', () => {
+  it('applies an explicit font size to the native textarea', () => {
     const wrapper = mount(CInputText, {
       props: {
         multiline: true,
-        inputClass: 'text-xs',
+        inputFontSize: '12px',
       },
     });
 
-    expect(wrapper.get('textarea').classes()).toContain('text-xs');
+    expect((wrapper.get('textarea').element as HTMLTextAreaElement).style.fontSize).toBe('12px');
   });
 
   it('Renders a provided id', () => {

@@ -11,7 +11,13 @@ const tooltipText = computed(() => isJustCopied.value ? 'Copied!' : 'Copy to cli
 </script>
 
 <template>
-  <c-input-text v-model:value="value" :multiline="multiline" :rows="1" :autosize="multiline" :input-class="compact ? 'text-xs' : undefined">
+  <c-input-text
+    v-model:value="value"
+    :multiline="multiline"
+    :rows="1"
+    :autosize="multiline"
+    :input-font-size="compact ? '12px' : undefined"
+  >
     <template #suffix>
       <c-tooltip :tooltip="tooltipText">
         <c-button circle variant="text" size="small" @click="copy()">
@@ -21,4 +27,3 @@ const tooltipText = computed(() => isJustCopied.value ? 'Copied!' : 'Copy to cli
     </template>
   </c-input-text>
 </template>
-
