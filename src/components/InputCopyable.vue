@@ -19,12 +19,11 @@ const tooltipText = computed(() => isJustCopied.value ? 'Copied!' : 'Copy to cli
         </c-button>
       </c-tooltip>
     </template>
+  </c-input-text>
+</template>
 
 <style scoped lang="less">
 :deep(.input) {
   font-size: 0.75rem;
 }
 </style>
-
-  </c-input-text>
-</template>
