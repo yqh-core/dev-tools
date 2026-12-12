@@ -70,11 +70,35 @@ test.describe('SEO existing-route acceptance - List Converter', () => {
     await expect(output(page)).toContainText('</ul>');
   });
 
-  test('keeps the controls and converted list inside a 320px viewport', async ({ page }, testInfo) => {
+  test('keeps every option control and the converted list inside a 320px viewport', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 320, height: 844 });
+    // Re-mount at the target width so the mobile layout is measured after its initial state settles.
+    await page.reload();
     await input(page).fill('delta\ncharlie\nbravo\nalpha');
     await expect(output(page)).toContainText('delta, charlie, bravo, alpha');
     await expectNoHorizontalOverflow(page);
+
+    const layout = await page.evaluate(() => {
+      const container = document.querySelector('.list-converter-option-groups');
+      if (!container) {
+        return { controlCount: 0, overflowingControls: ['missing option container'] };
+      }
+      const bounds = container.getBoundingClientRect();
+      const controls = Array.from(container.querySelectorAll(
+        '.list-converter-option-group:last-child .c-select, .list-converter-option-group:last-child .c-input-text',
+      ));
+      return {
+        controlCount: controls.length,
+        overflowingControls: controls
+          .map((element) => {
+            const rect = element.getBoundingClientRect();
+            return { left: rect.left, right: rect.right, containerLeft: bounds.left, containerRight: bounds.right };
+          })
+          .filter(rect => rect.left < bounds.left - 1 || rect.right > bounds.right + 1),
+      };
+    });
+    expect(layout.controlCount).toBe(6);
+    expect(layout.overflowingControls).toEqual([]);
     await page.screenshot({ path: testInfo.outputPath('seo-p2-list-converter-320.png'), fullPage: true });
   });
 });

@@ -70,6 +70,7 @@ function transformer(value: string) {
               label-position="left"
               label-width="120px"
               label-align="right"
+              class="list-converter-mobile-stack"
               mb-2
               :options="sortOrderOptions"
               w-full
@@ -77,12 +78,12 @@ function transformer(value: string) {
               placeholder="Sort alphabetically"
               @update:value="setSortList"
             />
-            <c-input-text v-model:value="conversionConfig.separator" label="Separator" label-position="left" label-width="120px" label-align="right" mb-2 placeholder="," />
-            <n-form-item label="Wrap item" label-placement="left" label-width="120" :show-feedback="false" mb-2>
+            <c-input-text v-model:value="conversionConfig.separator" label="Separator" label-position="left" label-width="120px" label-align="right" class="list-converter-mobile-stack" mb-2 placeholder="," />
+            <n-form-item label="Wrap item" label-placement="top" :show-feedback="false" mb-2 class="list-converter-wrapper-field">
               <c-input-text v-model:value="conversionConfig.itemPrefix" placeholder="Item prefix" test-id="itemPrefix" />
               <c-input-text v-model:value="conversionConfig.itemSuffix" placeholder="Item suffix" test-id="itemSuffix" />
             </n-form-item>
-            <n-form-item label="Wrap list" label-placement="left" label-width="120" :show-feedback="false" mb-2>
+            <n-form-item label="Wrap list" label-placement="top" :show-feedback="false" mb-2 class="list-converter-wrapper-field">
               <c-input-text v-model:value="conversionConfig.listPrefix" placeholder="List prefix" test-id="listPrefix" />
               <c-input-text v-model:value="conversionConfig.listSuffix" placeholder="List suffix" test-id="listSuffix" />
             </n-form-item>
@@ -109,5 +110,36 @@ function transformer(value: string) {
 .list-converter-option-group {
   flex: 1 1 250px;
   min-width: 0;
+}
+
+/*
+ * On narrow screens the label + fixed label column + control cannot fit in
+ * the card. Stack the two single-value controls and make wrapper inputs share
+ * two minmax(0, 1fr) columns so the right-hand field remains fully visible.
+ */
+@media (max-width: 480px) {
+  .list-converter-option-group :deep(.list-converter-mobile-stack) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .list-converter-option-group :deep(.list-converter-mobile-stack > label) {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    text-align: left !important;
+    padding-right: 0;
+    margin-bottom: 4px;
+  }
+
+  .list-converter-option-group :deep(.list-converter-wrapper-field .n-form-item-blank) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .list-converter-option-group :deep(.list-converter-wrapper-field .n-form-item-blank > *) {
+    min-width: 0;
+    width: 100%;
+  }
 }
 </style>

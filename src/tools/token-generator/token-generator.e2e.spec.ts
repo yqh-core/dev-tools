@@ -32,10 +32,16 @@ test.describe('SEO existing-route acceptance - Random Token Generator', () => {
     expect([...value].every(character => allowed.has(character))).toBe(true);
   });
 
-  test('keeps the token controls and output inside a 320px viewport', async ({ page }, testInfo) => {
-    await page.goto('/token-generator/?length=24&uppercase=true&lowercase=true&numbers=true&symbols=false');
+  test('starts with the mobile drawer closed and keeps token controls inside a 320px viewport', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 320, height: 844 });
+    await page.goto('/token-generator/?length=24&uppercase=true&lowercase=true&numbers=true&symbols=false');
     await expect(token(page)).toHaveValue(/^[A-Za-z0-9]{24}$/);
+
+    // Assert the drawer's initial mobile state rather than capturing its width-transition
+    // halfway through a desktop-to-mobile resize.
+    await expect(page.locator('.n-layout-sider')).toHaveCSS('width', '0px');
+    await expect(page.locator('.overlay')).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Toggle menu' })).toBeVisible();
     await expectNoHorizontalOverflow(page);
     await page.screenshot({
       path: testInfo.outputPath('seo-p2-token-generator-320.png'),
