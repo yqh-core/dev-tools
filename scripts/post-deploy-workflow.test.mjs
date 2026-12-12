@@ -30,6 +30,7 @@ describe('post-deploy superseded-trigger contract', () => {
     expect(productionJob).toContain('/commits/main');
     expect(productionJob).toContain('Main advanced after release classification');
     expect(productionJob).toContain('attempts: 90');
+    expect(productionJob).toContain('intervalMs: 10_000');
     expect(productionJob).toContain("Waiting for proven current Main Production marker (' + attempt + '/90):");
     expect(productionJob).toContain('assertLiveDeploymentIdentity');
     expect(productionJob).toContain('current Main Production marker');
