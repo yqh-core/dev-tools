@@ -58,24 +58,38 @@ test.describe('Unix timestamp converter', () => {
     // Verify the rendered 13-digit value fits the actual input text area.
     // This measures the browser's current font and available content width rather than
     // assuming a fixed input width that varies with the responsive label.
-    const millisecondsTextFits = await millisecondsOutput.evaluate((element) => {
+    const measurements = await millisecondsOutput.evaluate((element) => {
       const input = element as HTMLInputElement;
       const canvas = document.createElement('canvas');
       const context = canvas.getContext('2d');
+      const style = getComputedStyle(input);
       if (!context) {
-        return false;
+        return { fits: false, renderedTextWidth: 0, availableTextWidth: 0, fontSize: style.fontSize };
       }
 
-      const style = getComputedStyle(input);
       context.font = style.font;
       const renderedTextWidth = context.measureText(input.value).width;
       const availableTextWidth = input.clientWidth
         - Number.parseFloat(style.paddingLeft)
         - Number.parseFloat(style.paddingRight);
-      return renderedTextWidth <= availableTextWidth;
+      return {
+        fits: renderedTextWidth <= availableTextWidth,
+        renderedTextWidth,
+        availableTextWidth,
+        fontSize: style.fontSize,
+      };
     });
-    expect(millisecondsTextFits).toBe(true);
-    await expectNoHorizontalOverflow(page);
 
+    // Capture the actual 13-digit result before strict assertions so failures retain visual evidence.
+    await millisecondsOutput.scrollIntoViewIfNeeded();
+    await page.screenshot({
+      path: testInfo.outputPath('p0-seo-unix-timestamp-converter-320.png'),
+    });
+
+    expect(
+      measurements.fits,
+      `13-digit value width ${measurements.renderedTextWidth.toFixed(1)}px exceeds input text area ${measurements.availableTextWidth.toFixed(1)}px at ${measurements.fontSize}`,
+    ).toBe(true);
+    await expectNoHorizontalOverflow(page);
   });
 });
