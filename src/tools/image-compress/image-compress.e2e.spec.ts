@@ -9,10 +9,12 @@ async function makeNoiseImage(page: Page) {
     canvas.width = width;
     canvas.height = height;
     const context = canvas.getContext('2d');
-    if (!context) throw new Error('2d canvas context unavailable');
+    if (!context) {
+      throw new Error('2d canvas context unavailable');
+    }
 
     const image = context.createImageData(width, height);
-    let seed = 0x13579bdf;
+    let seed = 0x13579BDF;
     for (let i = 0; i < image.data.length; i += 4) {
       seed = (seed * 1664525 + 1013904223) >>> 0;
       image.data[i] = seed & 255;
@@ -33,9 +35,13 @@ async function makeNoiseImage(page: Page) {
 }
 
 async function readDownload(download: Awaited<ReturnType<import('@playwright/test').Download['createReadStream']>>) {
-  if (!download) throw new Error('download stream unavailable');
+  if (!download) {
+    throw new Error('download stream unavailable');
+  }
   const chunks: Buffer[] = [];
-  for await (const chunk of download) chunks.push(Buffer.from(chunk));
+  for await (const chunk of download) {
+    chunks.push(Buffer.from(chunk));
+  }
   return Buffer.concat(chunks);
 }
 
@@ -65,7 +71,7 @@ test.describe('P1 browser acceptance - Image Compressor', () => {
 
   test('compresses a local image to a real JPEG download without an upload request', async ({ page }, testInfo) => {
     const taskRequests: string[] = [];
-    page.on('request', request => {
+    page.on('request', (request) => {
       if (request.resourceType() === 'fetch' || request.resourceType() === 'xhr') {
         taskRequests.push(request.url());
       }
@@ -83,7 +89,7 @@ test.describe('P1 browser acceptance - Image Compressor', () => {
     const download = await downloadPromise;
     expect(download.suggestedFilename()).toBe('fixture-compressed.jpg');
     const bytes = await readDownload(await download.createReadStream());
-    expect(Array.from(bytes.subarray(0, 3))).toEqual([0xff, 0xd8, 0xff]);
+    expect(Array.from(bytes.subarray(0, 3))).toEqual([0xFF, 0xD8, 0xFF]);
     expect(taskRequests).toEqual([]);
 
     await expectNoHorizontalOverflow(page);

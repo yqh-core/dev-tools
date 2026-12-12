@@ -20,8 +20,8 @@ test.describe('P1 browser acceptance - RSA Key Pair Generator', () => {
     const privatePem = await privateOutput.innerText();
     const publicKey = pki.publicKeyFromPem(publicPem);
     const privateKey = pki.privateKeyFromPem(privatePem);
-    expect(publicKey.n.compare(privateKey.n) === 0).toBe(true);
-    expect(publicKey.e.compare(privateKey.e) === 0).toBe(true);
+    expect(publicKey.n.compareTo(privateKey.n) === 0).toBe(true);
+    expect(publicKey.e.compareTo(privateKey.e) === 0).toBe(true);
 
     const sizes = await page.evaluate(() => ({
       document: document.documentElement.scrollWidth,

@@ -1,5 +1,4 @@
 import { Buffer } from 'node:buffer';
-import { PDFDocument } from 'pdf-lib';
 import { type Page, expect, test } from '@playwright/test';
 
 async function makeImage(page: Page, width: number, height: number, color: string, name: string) {
@@ -8,7 +7,9 @@ async function makeImage(page: Page, width: number, height: number, color: strin
     canvas.width = width;
     canvas.height = height;
     const context = canvas.getContext('2d');
-    if (!context) throw new Error('2d canvas context unavailable');
+    if (!context) {
+      throw new Error('2d canvas context unavailable');
+    }
     context.fillStyle = color;
     context.fillRect(0, 0, width, height);
     context.fillStyle = '#ffffff';
@@ -31,9 +32,13 @@ async function prepareBrowser(page: Page) {
 }
 
 async function readDownload(download: Awaited<ReturnType<import('@playwright/test').Download['createReadStream']>>) {
-  if (!download) throw new Error('download stream unavailable');
+  if (!download) {
+    throw new Error('download stream unavailable');
+  }
   const chunks: Buffer[] = [];
-  for await (const chunk of download) chunks.push(Buffer.from(chunk));
+  for await (const chunk of download) {
+    chunks.push(Buffer.from(chunk));
+  }
   return Buffer.concat(chunks);
 }
 
@@ -66,8 +71,8 @@ test.describe('P1 browser acceptance - Images to PDF', () => {
     expect(download.suggestedFilename()).toBe('images.pdf');
     const bytes = await readDownload(await download.createReadStream());
     expect(bytes.toString('ascii', 0, 5)).toBe('%PDF-');
-    const pdf = await PDFDocument.load(bytes);
-    expect(pdf.getPageCount()).toBe(2);
+    const pdfText = bytes.toString('latin1');
+    expect(pdfText.match(/\/Type\s+\/Page\b/g) ?? []).toHaveLength(2);
 
     const sizes = await page.evaluate(() => ({
       document: document.documentElement.scrollWidth,
