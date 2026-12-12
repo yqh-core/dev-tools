@@ -1,9 +1,10 @@
 # Existing-route product acceptance and homepage discovery guard — 2026-12-12
 
 **Repository:** `yqh-core/dev-tools`  
-**Main baseline:** `1063a3977886f5f6024e34349822f3f950188ea4`  
-**Candidate branch:** `test/seo-existing-tools-and-homepage-discovery-current-main-20261212`  
-**Status:** integrated candidate; exact-head CI, Verify and preview validation pending.
+**Main baseline:** `d2da3244b58313d0c434fad83c9086c567de767a`  
+**Candidate branch:** `test/seo-existing-tools-and-homepage-discovery-main-20261212`  
+**Candidate head before metadata reconciliation:** `de83b47761ed134c5924c6de1c6153b33b2c28e6`  
+**Status:** reconciled onto current Main; exact-head CI, Verify and both relevant Preview checks pending.
 
 ## Scope
 
