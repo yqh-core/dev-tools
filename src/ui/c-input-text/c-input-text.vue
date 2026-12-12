@@ -160,8 +160,8 @@ defineExpose({
           ref="textareaRef"
           v-model="value"
           class="input"
-          :class="{ 'leading-5 !font-mono': monospace }"
-          :style="inputFontSize ? { fontSize: inputFontSize } : undefined"
+          :class="{ 'leading-5 !font-mono': monospace, 'compact-font-size': inputFontSize && readonly }"
+          :style="inputFontSize ? { '--c-input-font-size': inputFontSize } : undefined"
           :placeholder="placeholder"
           :readonly="readonly"
           :disabled="disabled"
@@ -180,8 +180,8 @@ defineExpose({
           v-model="value"
           :type="htmlInputType"
           class="input"
-          :class="{ 'leading-5 !font-mono': monospace }"
-          :style="inputFontSize ? { fontSize: inputFontSize } : undefined"
+          :class="{ 'leading-5 !font-mono': monospace, 'compact-font-size': inputFontSize && readonly }"
+          :style="inputFontSize ? { '--c-input-font-size': inputFontSize } : undefined"
           size="1"
           :placeholder="placeholder"
           :readonly="readonly"
@@ -284,6 +284,10 @@ defineExpose({
     & > .input {
       flex: 1 1 0;
       min-width: 0;
+
+      &.compact-font-size {
+        font-size: var(--c-input-font-size) !important;
+      }
 
       padding: 8px 0;
       outline: none;
