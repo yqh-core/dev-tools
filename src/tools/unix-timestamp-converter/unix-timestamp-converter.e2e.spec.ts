@@ -49,12 +49,6 @@ test.describe('Unix timestamp converter', () => {
     await expect(utcOutput).toHaveValue('Wed, 12 Apr 2023 21:10:24 GMT');
     await expect(utcOutput).toBeVisible();
 
-    // Capture the real mobile result before strict width assertions so failures retain visual evidence.
-    await utcOutput.scrollIntoViewIfNeeded();
-    await page.screenshot({
-      path: testInfo.outputPath('p0-seo-unix-timestamp-converter-320.png'),
-    });
-
     // Verify the rendered 13-digit value fits the actual input text area.
     // This measures the browser's current font and available content width rather than
     // assuming a fixed input width that varies with the responsive label.
