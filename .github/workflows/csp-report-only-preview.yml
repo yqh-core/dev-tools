@@ -7,7 +7,6 @@ on:
   pull_request:
     paths:
       - 'public/_headers'
-      - '.github/workflows/csp-report-only-preview.yml'
       - 'src/csp-report-only.e2e.spec.ts'
       - 'package.json'
       - 'pnpm-lock.yaml'
