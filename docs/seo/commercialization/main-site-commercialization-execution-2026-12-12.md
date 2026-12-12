@@ -104,11 +104,11 @@ Payment implementation requires a separate approved decision covering provider/a
 
 ## Immediate execution order
 
-1. Continue PR #527 at current head `d5160819b97110aec771f0bd5a2c66ad0b6ee1d6` through exact-head CI / Verify and mobile screenshot inspection. Parent `653a662` passed 490 Main Chromium tests, but parent results do not validate the current mobile follow-up.
-2. PR #517 README generator work is now validated on exact code-bearing head `1eaab2b943eab9c9589a83ac8d78c7bc92f78381`: CI, Main Verify (445 Chromium tests), Build, artifact validation and both relevant Pages Previews passed. The current `build:main` includes `sync-readme.mjs --check`; PR remains Draft/unmerged pending the status-document refresh.
-3. Keep AdSense Issue #196 blocked until current owner-side Sites and Policy Center evidence is available. Do not request review from stale screenshots or empty report rows.
-4. Preserve the JSON Workspace free/local-first baseline. Defer remote persistence, account systems and payment code until the evidence and design gates above are met.
-5. Revisit this decision only when a concrete repeated-workflow request or current AdSense owner evidence changes the decision inputs.
+1. PR #527 exact head `d5160819b97110aec771f0bd5a2c66ad0b6ee1d6` is now validated: CI #48947296610 and independent Verify #48947296623 both passed; Main build, SEO self-checks, Main browser validation, responsive artifacts, artifact integrity and aggregate Build all succeeded. API Studio validation and the CoderKit Preview succeeded. The PR remains open/unmerged; Production release is separate.
+2. PR #517 is open, Ready for Review, mergeable and unmerged. Its code-bearing head `1eaab2b943eab9c9589a83ac8d78c7bc92f78381` passed CI, Main Verify (445 Chromium tests), Build, artifact checks and both Pages Previews; `build:main` executed `sync-readme.mjs --check`. The latest head `c19189ed5c833948866389c12cb4a0f4226e01ac` is documentation-only.
+3. Draft [PR #528](https://github.com/yqh-core/dev-tools/pull/528) now contains the two-file bounded post-deploy smoke wait change. It increases the existing poll to at most 90 × 10 seconds and preserves Main-SHA/Cloudflare identity/lineage guards. Exact-head checks are pending; no merge or Production action is implied.
+4. Keep AdSense Issue #196 blocked until current owner-side Sites and Policy Center evidence is available. Do not request review from stale screenshots, public ads.txt or empty report rows.
+5. Preserve the complete JSON Workspace free/local-first/no-account baseline. Saved-workspace continuity remains a hypothesis; defer remote persistence, account systems, pricing and payment code until repeated user friction and the required privacy/security/support design are evidenced.
 
 ## Evidence classification
 
