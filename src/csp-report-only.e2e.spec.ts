@@ -330,10 +330,15 @@ test('observes API Debugger script Worker under the script-only Report-Only poli
   expect(observations.every(item => item.relayRequests === 1)).toBe(true);
   expect(observations.every(item => item.workerUrls.length > 0)).toBe(true);
   expect(observations.every(item => item.workerResponses.some(response => response.status === 200))).toBe(true);
-  expect(observations.every(item => item.workerResponses.every(response =>
-    response.enforcingPolicy.includes('script-src') && !response.enforcingPolicy.includes("'unsafe-eval'")
-      && response.reportOnlyPolicy.includes('script-src') && !response.reportOnlyPolicy.includes("'unsafe-eval'")
-  ))).toBe(true);
+  const unsafeEvalToken = String.raw`'unsafe-eval'`;
+  expect(
+    observations.every(item => item.workerResponses.every(response =>
+      response.enforcingPolicy.includes('script-src')
+        && !response.enforcingPolicy.includes(unsafeEvalToken)
+        && response.reportOnlyPolicy.includes('script-src')
+        && !response.reportOnlyPolicy.includes(unsafeEvalToken),
+    )),
+  ).toBe(true);
   expect(observations.every(item => item.runnerSummary.includes('1/1 sent') && item.runnerSummary.includes('1 failed') && item.runnerSummary.includes('Tests 0/0'))).toBe(true);
   expect(observations.every(item => item.runnerResultText.includes('FAIL') && item.runnerResultText.includes('200'))).toBe(true);
   expect(observations.every(item => item.scriptErrorText.includes('unsafe-eval'))).toBe(true);
