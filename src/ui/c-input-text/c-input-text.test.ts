@@ -40,6 +40,27 @@ describe('CInputText', () => {
     expect(wrapper.vm.value).to.equal('Value');
   });
 
+  it('applies a caller-provided class to the native input', () => {
+    const wrapper = mount(CInputText, {
+      props: {
+        inputClass: 'text-xs',
+      },
+    });
+
+    expect(wrapper.get('input').classes()).toContain('text-xs');
+  });
+
+  it('applies a caller-provided class to the native textarea', () => {
+    const wrapper = mount(CInputText, {
+      props: {
+        multiline: true,
+        inputClass: 'text-xs',
+      },
+    });
+
+    expect(wrapper.get('textarea').classes()).toContain('text-xs');
+  });
+
   it('Renders a provided id', () => {
     const wrapper = shallowMount(CInputText, {
       props: {
