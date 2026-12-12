@@ -155,6 +155,8 @@ test('homepage discovery is asserted against the actual prerendered HTML in both
   assert.ok(buildSeoSource.includes("import { assertHomepageDiscovery } from './homepage-discovery.mjs';"));
   assert.ok(buildSeoSource.includes("const homepageDiscovery = assertHomepageDiscovery(homepage.html);"));
   assert.ok(homepageDiscoveryNodeCheck.includes("assertHomepageDiscovery"));
+  assert.ok(homepageDiscoverySource.includes('const MIN_FEATURED_TASK_CARDS = 5;'));
+  assert.ok(homepageDiscoverySource.includes('const MIN_CATEGORY_TOOL_LINKS = 20;'));
   assert.ok(ci.includes('scripts/homepage-discovery.node-check.mjs'));
   assert.ok(verify.includes('scripts/homepage-discovery.node-check.mjs'));
 });
