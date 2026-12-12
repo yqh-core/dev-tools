@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: read
+  checks: read
 
 jobs:
   report-only-browser-observation:
@@ -84,7 +85,7 @@ jobs:
                       -H 'Accept: application/vnd.github+json' \
                       "https://api.github.com/repos/$GITHUB_REPOSITORY/commits/$actual_sha/check-runs?per_page=100" || true)"
                     if jq -e '[.check_runs[]? | select(.name == "Cloudflare Pages: coderkit" and .status == "completed" and .conclusion == "success")] | length > 0' <<< "$checks_payload" >/dev/null; then
-                      echo "Cloudflare Pages Preview marker $actual_sha is an ancestor of HEAD with an identical Git tree and a successful exact-SHA CoderKit check; accepting the content-identical build."
+                      echo "Cloudflare Pages Preview marker $actual_sha is an ancestor of HEAD with identical Pages build inputs and a successful exact-SHA CoderKit check; accepting the content-identical build."
                       exit 0
                     fi
                   fi
