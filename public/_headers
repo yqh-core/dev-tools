@@ -1,5 +1,4 @@
 # 安全响应头（CF Pages 消费，不对外提供）
-# CSP observation preview build trigger: comment only; enforcing headers remain unchanged.
 # CSP Report-Only experiment: this comment forces a CoderKit Preview build; it does not add or change a response header.
 /*
 	Strict-Transport-Security: max-age=31536000; includeSubDomains
