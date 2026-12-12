@@ -104,11 +104,11 @@ Payment implementation requires a separate approved decision covering provider/a
 
 ## Immediate execution order
 
-1. Continue the already-open existing-route and crawl-control candidates using their exact current GitHub evidence. Do not re-run checks merely to refresh status; do not merge unvalidated heads.
-2. Keep PR #517 as a Draft documentation checkpoint until its README generator source edit receives its required review/validation. This commercial decision record does not validate that helper.
-3. Keep AdSense Issue #196 blocked until current owner-side Sites and Policy Center evidence is available. Do not request review from stale screenshots or empty report rows.
-4. Preserve the JSON Workspace free/local-first baseline. Defer remote persistence, account systems and payment code until the evidence and design gates above are met.
-5. Revisit this decision only when a concrete repeated-workflow request or current AdSense owner evidence changes the decision inputs.
+1. **Integrate only exact-head-validated changes.** PR #527 was squash-merged as `f11f7fa1c98e738797ece80626696c16b51d154a` from exact candidate `55a4e0abb12cf08f0c501557b83ce6dd2916f118`; CI #48989992984 and independent Verify #48989992975 both passed. Post-merge Main CI #48991761941 is SUCCESS and Main Verify #48991762046 remains IN PROGRESS at the latest observation. Production publishing remains a separate release decision.
+2. **Finish the README/SEO documentation integration on current Main.** PR #517's former head `59c53409aad988d2350ae0f2ce0d836e5bcc55bd` passed its own CI #48985160012 and Verify #48985159986, but became stale when Main advanced. A clean replacement branch is based on current Main and preserves the README positioning, canonical links, existing JSON Workspace entry, canonicalUrl-derived list generator and commercial/SEO decision records. The new candidate must pass its own CI/Verify, including the existing `build:main` `scripts/sync-readme.mjs --check` gate; former head results are not reused.
+3. **Keep the post-deploy smoke fix consolidated.** PR #528 is closed unmerged as superseded; its two changed paths were included and tested on #527's exact head. No duplicate PR or extra E2E run is needed.
+4. **AdSense remains blocked** until current owner-side Sites/ads.txt, Policy Center and Privacy & messaging / certified TCF CMP evidence is available under Issue #196. Do not request review from stale screenshots, public ads.txt or empty report rows.
+5. **Keep JSON Workspace complete/free/local-first/no-account.** Saved-workspace continuity remains a hypothesis. Do not add remote persistence, account systems, pricing or payment code until repeated concrete workflow friction and the required privacy/security/support/cost design are evidenced. API Studio team monetization remains deferred under Issue #303.
 
 ## Evidence classification
 
@@ -119,3 +119,39 @@ Payment implementation requires a separate approved decision covering provider/a
 - **NOT ESTABLISHED:** user willingness to pay, DigDevBox price, paid conversion, revenue, market size, SEO lift or Production approval.
 
 Documentation-only decision record. No product code, public page copy, route, account system, remote storage, payment, ad setting or Production configuration changed. No tests, build, workflow, live crawl or traffic/analytics query was run.
+
+
+## Commercial execution addendum — 2026-12-12 14:10 UTC
+
+This addendum supersedes stale workflow wording in the earlier immediate-execution list below. It is written on the open documentation candidate branch, not Main.
+
+### Current monetization route priority
+
+1. **AdSense — first viable route, currently blocked by account-side evidence.** Google documents the site approval and ads.txt state in the AdSense **Sites** list, and site/account policy issues in **Policy center**. A site can serve ads only after it has passed review and shows a **Ready** status. The repository still has no current owner-side Sites/Policy Center capture for the relevant domains, so their live approval/restriction state remains UNKNOWN. The historic “Low value content” screenshot, ads.txt presence and empty reporting rows do not resolve that unknown. Do not request review or add placements until the current account evidence is checked and any listed issue is handled. Official references: [Check the status of your AdSense sites](https://support.google.com/adsense/answer/12170222), [Overview of the Policy center](https://support.google.com/adsense/answer/9485926), [Connect your site to AdSense](https://support.google.com/adsense/answer/7584263), [Make sure your site's pages are ready for AdSense](https://support.google.com/adsense/answer/7299563).
+
+2. **API Studio — later, higher-complexity B2B/team route; not a current paid offer.** The existing API Studio roadmap (#303) keeps personal HTTP testing, collections and data portability usable without an account, and defers shared workspaces, team sync, hosted secrets, governance and paid administration until measured demand and a real server-side security, retention, support and cost model exist. Its collection-scoped variable isolation work is product correctness/portability, not proof of demand or willingness to pay. Do not add sign-in, billing, hosted secrets or team gates as part of this SEO/commercial checkpoint. Roadmap: https://github.com/yqh-core/dev-tools/issues/303.
+
+3. **JSON Workspace — retain the free local-first workflow; continuity is only a hypothesis.** Keep all nine existing pipeline operations, local persistence and file import/export free. Durable cloud collections, cross-device sync, revocable shares and team collaboration remain unbuilt and unvalidated. Do not price or paywall current local functionality, and do not infer DigDevBox willingness to pay from competitor packaging.
+
+Affiliate/sponsorship and a paid template/download pack remain deferred: no confirmed partner, repeated template pain, distinct paid deliverable or commercial terms are recorded.
+
+### Current release / evidence boundary
+
+- Main remains `b843328aff38e37ac9d7d6fefb6146e21aabe1ef`.
+- PR #517 includes this monetization addendum and a subsequent checkpoint synchronization commit. The code-bearing parent `1eaab2b943eab9c9589a83ac8d78c7bc92f78381` passed the recorded source/build checks, but neither those parent results nor results from any predecessor PR tip substitute for CI/Verify on the PR's current exact head. Use the live PR head SHA and only its matching workflow runs for release validation.
+- PR #527 remains open/Ready for Review/unmerged at `d5160819b97110aec771f0bd5a2c66ad0b6ee1d6`; exact-head CI #48947296610 and Verify #48947296623 succeeded (490 Chromium passed, 0 failed).
+- PR #528 is **Ready for Review**, not Draft, at `838501f529de57d1303b0f5d0f81d38d3477f84e`; exact-head CI #48949773832 and Verify #48949773830 succeeded (445 Chromium passed). It changes only the bounded, fail-closed post-deploy smoke wait and its test; it is not a Production deployment.
+- All three PRs remain unmerged. This documentation amendment does not merge, deploy, change Cloudflare/Pages/DNS, alter ads/consent, or create billing/account/storage functionality.
+- No traffic, GSC, GA4, Bing, ranking, search-performance or analytics data was accessed.
+
+### Immediate execution boundary
+
+Continue source-backed work on the existing product routes and technical discovery while preserving the S1′ content freeze and single-canonical-URL policy. The only external prerequisite for the AdSense route is the current owner-side Sites and Policy Center state already tracked in Issue #196; do not replace it with inference or reporting data. Keep payment and hosted-feature implementation deferred until their product, legal, security, support and operating-cost gates are actually met.
+
+
+## Execution status update — 2026-12-12 15:40 UTC
+
+- Main is `f11f7fa1c98e738797ece80626696c16b51d154a`; PR #527 is integrated after all exact-head checks passed. Post-merge CI is successful; post-merge independent Verify is still in progress.
+- The README/documentation batch is being re-based from current Main because the previous #517 branch is no longer mergeable. The candidate is a documentation/build-generator integration only; the build's existing README drift guard must pass on the new exact head.
+- Competitor plan features and prices remain market-positioning evidence, not DigDevBox willingness-to-pay. No price, paid entitlement, payment provider, checkout, conversion or revenue is established.
+- No traffic, GSC, GA4, Bing performance, rankings, search-performance or analytics data was accessed. No Production publish, ad/consent change, payment/account/storage implementation or paid spend occurred.
