@@ -57,7 +57,7 @@ const result = computed(() => formatRmbUppercase(input.value, LEXICON, {
       {{ result.error }}
     </c-alert>
 
-    <InputCopyable v-else-if="result.text" :value="result.text" label="中文大写：" label-position="left" label-width="90px" label-align="right" />
+    <InputCopyable v-else-if="result.text" :value="result.text" multiline label="中文大写：" label-position="left" label-width="90px" label-align="right" />
   </div>
 </template>
 
