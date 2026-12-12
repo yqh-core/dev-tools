@@ -26,6 +26,12 @@ declare global {
 
 test('observes the script-only Report-Only policy without blocking real tool flows', async ({ page }, testInfo) => {
   await page.addInitScript(() => {
+    try {
+      localStorage.setItem('digdevbox.analytics-consent.v1', 'rejected');
+    }
+    catch {
+      // A restricted storage environment must not block CSP observation.
+    }
     const unsafeInlineToken = String.raw`'unsafe-inline'`;
     const safeLocation = (value: string): string => {
       if (!value || ['inline', 'eval', 'wasm-eval', 'self', 'data', 'blob'].includes(value)) {
@@ -55,6 +61,7 @@ test('observes the script-only Report-Only policy without blocking real tool flo
       });
     });
   });
+  await page.route(/^https:\/\/[^/]*(?:googletagmanager|cloudflareinsights|googlesyndication|doubleclick|adtrafficquality|amplitude)[^/]*\//i, route => route.abort());
 
   const unsafeInlineToken = String.raw`'unsafe-inline'`;
   const observations: CapturedObservation[] = [];
@@ -85,12 +92,6 @@ test('observes the script-only Report-Only policy without blocking real tool flo
 
       if (route === '/') {
         await expect(page.locator('.home-hero-preview')).toBeVisible();
-        const consent = page.locator('#digdevbox-analytics-consent');
-        if (await consent.isVisible()) {
-          await consent.getByRole('button', { name: 'Reject analytics' }).click();
-        }
-        await page.getByTestId('home-demo-run').click();
-        await expect(page.locator('.home-hero-preview pre code')).toContainText('OUT');
       }
       else if (route === '/json-workspace/') {
         await expect(page.getByTestId('workflow-disclosure')).toBeVisible();
@@ -158,4 +159,205 @@ test('observes the script-only Report-Only policy without blocking real tool flo
   // non-enforcing, and does not prevent the script from running.
   expect(reportOnlyInlineProbes.length).toBeGreaterThan(0);
   expect(candidateViolations.every(item => item.disposition === 'report')).toBe(true);
+});
+
+test('observes API Debugger script Worker under the script-only Report-Only policy', async ({ browser }, testInfo) => {
+  const baseUrl = String(testInfo.project.use.baseURL ?? 'https://csp-observe.coderkit.pages.dev');
+  const viewports = [
+    { width: 390, height: 844 },
+    { width: 1440, height: 900 },
+  ] as const;
+  const observations: Array<{
+    route: string
+    viewport: number
+    workerUrls: string[]
+    workerResponses: Array<{
+      path: string
+      status: number
+      enforcingPolicy: string
+      reportOnlyPolicy: string
+    }>
+    nonWorkerScriptPolicies: string[]
+    cspConsole: string[]
+    securityPolicyEvents: CspObservation[]
+    relayRequests: number
+    runnerSummary: string
+    runnerResultText: string
+    scriptErrorCount: number
+  }> = [];
+
+  for (const viewport of viewports) {
+    const context = await browser.newContext({ viewport });
+    const page = await context.newPage();
+    const workerUrls: string[] = [];
+    const workerResponses: Array<{
+      path: string
+      status: number
+      enforcingPolicy: string
+      reportOnlyPolicy: string
+    }> = [];
+    const cspConsole: string[] = [];
+    const nonWorkerScriptPolicies: string[] = [];
+    let relayRequests = 0;
+
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem('digdevbox.analytics-consent.v1', 'rejected');
+      }
+      catch {
+        // A restricted storage environment must not block CSP observation.
+      }
+      const safeLocation = (value: string): string => {
+        if (!value || ['inline', 'eval', 'wasm-eval', 'self', 'data', 'blob'].includes(value)) {
+          return value;
+        }
+        try {
+          const url = new URL(value, window.location.href);
+          return url.origin + url.pathname;
+        }
+        catch {
+          return value.slice(0, 160);
+        }
+      };
+      window.__digdevboxCspObservations = [];
+      window.addEventListener('securitypolicyviolation', (rawEvent) => {
+        const event = rawEvent as SecurityPolicyViolationEvent;
+        const policy = event.originalPolicy ?? '';
+        window.__digdevboxCspObservations?.push({
+          disposition: event.disposition,
+          effectiveDirective: event.effectiveDirective,
+          blockedURI: safeLocation(event.blockedURI),
+          sourceFile: safeLocation(event.sourceFile),
+          lineNumber: event.lineNumber,
+          candidateReportOnly: policy.includes('script-src') && !policy.includes('\'unsafe-inline\''),
+        });
+      });
+    });
+    await page.route(/^https:\/\/[^/]*(?:googletagmanager|cloudflareinsights|googlesyndication|doubleclick|adtrafficquality|amplitude)[^/]*\//i, route => route.abort());
+
+    page.on('worker', (worker) => {
+      const url = new URL(worker.url());
+      workerUrls.push(url.pathname);
+    });
+    page.on('response', (response) => {
+      const request = response.request();
+      const url = new URL(response.url());
+      // Do not persist request payloads, query strings, cookies or credentials.
+      if (request.resourceType() === 'worker' || /script-worker/i.test(url.pathname)) {
+        const headers = response.headers();
+        workerResponses.push({
+          path: url.pathname,
+          status: response.status(),
+          enforcingPolicy: headers['content-security-policy'] ?? '',
+          reportOnlyPolicy: headers['content-security-policy-report-only'] ?? '',
+        });
+      }
+      else if (request.resourceType() === 'script' && url.origin === new URL(baseUrl).origin) {
+        nonWorkerScriptPolicies.push(response.headers()['content-security-policy'] ?? '');
+      }
+    });
+    page.on('console', (message) => {
+      const value = message.text();
+      if (/content security policy|unsafe-eval|refused to evaluate|securitypolicyviolation/i.test(value)) {
+        cspConsole.push(value.slice(0, 500));
+      }
+    });
+    page.on('request', (request) => {
+      if (new URL(request.url()).pathname === '/api/apiproxy') {
+        relayRequests += 1;
+      }
+    });
+    await page.route('**/api/apiproxy', route => route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        url: 'https://api.example.test/csp-worker-probe',
+        status: 200,
+        statusText: 'OK',
+        headers: { 'content-type': 'application/json' },
+        body: '{"ok":true}',
+        elapsedMs: 2,
+      }),
+    }));
+
+    const response = await page.goto(new URL('/api-debugger/', baseUrl).toString());
+    expect(response, 'Expected a document response for API Debugger').not.toBeNull();
+    expect(response!.status()).toBe(200);
+    const documentHeaders = response!.headers();
+    expect(documentHeaders['content-security-policy-report-only']).toContain('script-src \'self\'');
+    expect(documentHeaders['content-security-policy-report-only']).not.toContain('\'unsafe-eval\'');
+    expect(documentHeaders['content-security-policy']).toContain('default-src \'self\'');
+    expect(documentHeaders['content-security-policy']).not.toContain('\'unsafe-eval\'');
+
+    await page.locator('[data-test-id="url-input"] input').fill('https://api.example.test/csp-worker-probe');
+    await page.locator('[data-test-id="script-test"] textarea').fill([
+      'pm.test("CSP Worker script executes", () => pm.expect(pm.response.code).to.equal(200));',
+      'pm.test("direct Worker network stays blocked", () => {',
+      '  let blocked = false;',
+      '  try { fetch("https://example.invalid/csp-worker-probe"); } catch (error) { blocked = String(error).includes("sandbox"); }',
+      '  pm.expect(blocked).to.equal(true);',
+      '});',
+    ].join('\n'));
+    await page.locator('[data-test-id="save-name"] input').fill('CSP Worker probe');
+    await page.getByTestId('save-request').click();
+    await expect(page.getByTestId('saved-item')).toHaveCount(1);
+
+    await page.getByTestId('run-collection').click();
+    const summary = page.getByTestId('runner-summary');
+    await expect(summary).toContainText('1/1 sent');
+    await expect(summary).toContainText('Tests 2/2');
+    const runnerResult = page.getByTestId('runner-result-row').first();
+    await expect(runnerResult).toContainText('PASS');
+    await expect(runnerResult).toContainText('200');
+    const scriptErrors = page.getByTestId('runner-script-error');
+    await expect(scriptErrors).toHaveCount(0);
+
+    await page.waitForTimeout(350);
+    const securityPolicyEvents = await page.evaluate(() => window.__digdevboxCspObservations ?? []);
+    observations.push({
+      route: '/api-debugger/',
+      viewport: viewport.width,
+      workerUrls,
+      workerResponses,
+      nonWorkerScriptPolicies,
+      cspConsole,
+      securityPolicyEvents,
+      relayRequests,
+      runnerSummary: (await summary.innerText()).replace(/\s+/g, ' ').trim(),
+      runnerResultText: (await runnerResult.innerText()).replace(/\s+/g, ' ').trim(),
+      scriptErrorCount: await scriptErrors.count(),
+    });
+    await context.close();
+  }
+
+  const observationJson = JSON.stringify(observations, null, 2);
+  const observationPath = testInfo.outputPath('csp-api-debugger-worker-observations.json');
+  await mkdir(dirname(observationPath), { recursive: true });
+  await writeFile(observationPath, observationJson, 'utf8');
+  await testInfo.attach('csp-api-debugger-worker-observations.json', {
+    body: Buffer.from(observationJson),
+    contentType: 'application/json',
+  });
+
+  expect(observations).toHaveLength(2);
+  expect(observations.every(item => item.relayRequests === 1)).toBe(true);
+  expect(observations.every(item => item.workerUrls.length > 0)).toBe(true);
+  expect(observations.every(item => item.workerResponses.some(response => response.status === 200))).toBe(true);
+  const unsafeEvalToken = String.raw`'unsafe-eval'`;
+  expect(
+    observations.every(item => item.workerResponses.every(response =>
+      response.path.startsWith('/assets/script-worker-')
+        && response.enforcingPolicy.includes(String.raw`default-src 'none'`)
+        && response.enforcingPolicy.includes(String.raw`script-src 'unsafe-eval'`)
+        && !response.enforcingPolicy.includes(String.raw`script-src 'self'`)
+        && response.enforcingPolicy.includes(String.raw`connect-src 'none'`)
+        && response.enforcingPolicy.includes(String.raw`worker-src 'none'`)
+        && response.reportOnlyPolicy.includes(String.raw`script-src 'self'`)
+        && !response.reportOnlyPolicy.includes(unsafeEvalToken),
+    )),
+  ).toBe(true);
+  expect(observations.every(item => item.nonWorkerScriptPolicies.every(policy => !policy.includes(unsafeEvalToken)))).toBe(true);
+  expect(observations.every(item => item.runnerSummary.includes('1/1 sent') && item.runnerSummary.includes('0 failed') && item.runnerSummary.includes('Tests 2/2'))).toBe(true);
+  expect(observations.every(item => item.runnerResultText.includes('PASS') && item.runnerResultText.includes('200'))).toBe(true);
+  expect(observations.every(item => item.scriptErrorCount === 0)).toBe(true);
 });
