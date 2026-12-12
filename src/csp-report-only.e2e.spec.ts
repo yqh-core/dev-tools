@@ -352,7 +352,7 @@ test('observes API Debugger script Worker under the script-only Report-Only poli
         && !response.enforcingPolicy.includes(String.raw`script-src 'self'`)
         && response.enforcingPolicy.includes(String.raw`connect-src 'none'`)
         && response.enforcingPolicy.includes(String.raw`worker-src 'none'`)
-        && response.reportOnlyPolicy.includes("script-src 'self'")
+        && response.reportOnlyPolicy.includes(String.raw`script-src 'self'`)
         && !response.reportOnlyPolicy.includes(unsafeEvalToken),
     )),
   ).toBe(true);
