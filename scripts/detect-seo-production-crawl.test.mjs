@@ -233,3 +233,23 @@ describe('SEO production crawl change classification', () => {
     expect(isDeployableSiteFile('DEVELOPER_HANDOFF.md')).toBe(false);
   });
 });
+
+
+describe('Main production Brotli response-header diagnostics', () => {
+  const crawlWorkflow = readFileSync(
+    new URL('../.github/workflows/seo-production-crawl.yml', import.meta.url),
+    'utf8',
+  );
+
+  it('runs the raw-header matrix only for Main and retains it with crawl evidence', () => {
+    const start = crawlWorkflow.indexOf('Capture raw Brotli headers for Main HTML and hashed assets');
+    const end = crawlWorkflow.indexOf('Verify hashed asset cache headers and stable-file revalidation', start);
+    const step = crawlWorkflow.slice(start, end);
+
+    expect(start).toBeGreaterThan(-1);
+    expect(end).toBeGreaterThan(start);
+    expect(step).toContain("if: ${{ matrix.slug == 'main' }}");
+    expect(step).toContain('scripts/probe-production-brotli.mjs');
+    expect(step).toContain('reports/main-brotli-header-matrix.tsv');
+  });
+});

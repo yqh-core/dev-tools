@@ -28,15 +28,17 @@
 - The report has an aggregate warning for 12 pages without a main landmark and one HTML structural issue, but the exported evidence does not provide a complete URL mapping for those findings. Keep them as unresolved route-attribution questions; do not assume they affect all current indexable pages.
 - The sampled legacy archive responses returned `X-Robots-Tag: noindex, follow`; the workflow's seven-route legacy check passed. Keep those routes crawlable so crawlers can read the noindex directive and follow links.
 
-### Brotli discrepancy — do not change edge settings from this report alone
+### Brotli discrepancy — SiteOne v2.5.1 response-header normalization defect
 
-The workflow's independent read-only Cloudflare edge probe recorded:
-- URL: `https://www.digdevbox.com/`
-- HTTP status: `200`
-- Request header: `Accept-Encoding: br`
-- Response header: `Content-Encoding: br`
+The crawl artifact records `options.acceptEncoding = "gzip, deflate, br"`, so the pinned SiteOne run did request Brotli. Its 252-page warning is nevertheless not reliable evidence that Cloudflare failed to serve Brotli.
 
-The same SiteOne report, despite its `acceptEncoding=gzip, deflate, br` option, flagged 252 HTML responses as not supporting Brotli. The crawler artifact does not retain per-response `Content-Encoding` fields, so the discrepancy cannot be attributed conclusively to the CDN or the crawler. Do not change Cloudflare compression configuration based on this contradictory single-run evidence. A future read-only probe should compare the homepage, one indexable tool page and real hashed JS/CSS assets, recording `Accept-Encoding`, `Content-Encoding`, `Vary`, status, MIME type and cache headers independently.
+Source inspection of the exact pinned upstream tag `v2.5.1` explains a false-negative path:
+
+- [`src/engine/http_client.rs`](https://github.com/janreges/siteone-crawler/blob/v2.5.1/src/engine/http_client.rs#L197-L215) explicitly notes that reqwest auto-decompression strips the `Content-Encoding` response header. The fallback reconstruction only runs when both `Transfer-Encoding: chunked` and `Vary: Accept-Encoding` are present, and it inserts the value `gzip` regardless of the original encoding.
+- [`src/analysis/best_practice_analyzer.rs`](https://github.com/janreges/siteone-crawler/blob/v2.5.1/src/analysis/best_practice_analyzer.rs#L864-L881) counts a page as Brotli-supported only when `VisitedUrl.content_encoding == Some("br")`. A stripped header (or the fallback mislabelled as gzip) therefore becomes a false negative.
+- The same run's independent curl probe for `https://www.digdevbox.com/` recorded HTTP 200 with request `Accept-Encoding: br` and response `Content-Encoding: br`. This is direct evidence the root page can be Brotli-compressed, not proof every route or asset is.
+
+A new Main-only, read-only matrix now uses curl (without auto-decompression) to probe the homepage, the indexable `/json-to-code/` route and one actual content-hashed JS plus CSS asset. It records status, `Accept-Encoding`, `Content-Encoding`, `Vary`, `Transfer-Encoding`, `Content-Length`, `Content-Type`, `Cache-Control` and ETag in `reports/main-brotli-header-matrix.tsv`, included in the existing crawl artifact. Failures are informational warnings only; the matrix does not change crawl quality gates or production configuration. Do not change Cloudflare compression settings based on SiteOne v2.5.1's heuristic.
 
 ### Cache
 

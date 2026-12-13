@@ -127,6 +127,12 @@ jobs:
           fi
           rm -f "$headers_file"
 
+      - name: Capture raw Brotli headers for Main HTML and hashed assets
+        if: ${{ matrix.slug == 'main' }}
+        shell: bash
+        run: |
+          node scripts/probe-production-brotli.mjs "${{ matrix.url }}" reports/main-brotli-header-matrix.tsv
+
       - name: Verify hashed asset cache headers and stable-file revalidation
         if: ${{ matrix.slug == 'main' }}
         shell: bash
