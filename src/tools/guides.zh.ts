@@ -4,7 +4,7 @@
  * 与 `guides.en.ts` 的 key 集合必须完全一致：只补一种语言会让另一种语言的
  * 工具页缺说明。该一致性由 `scripts/check-guides-i18n.mjs` 在构建期强制校验。
  *
- * 共 101 条。
+ * 共 121 条（2026-12-13 与工具路由注册表核对）。
  */
 
 import type { ToolGuide } from './guides.types';
