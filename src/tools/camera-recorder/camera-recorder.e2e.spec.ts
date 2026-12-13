@@ -1,7 +1,7 @@
-import { type Page, expect, test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 type WindowWithCameraPermissionCounter = Window & {
-  __cameraPermissionRequests?: number;
+  __cameraPermissionRequests?: number
 };
 
 test.describe('P1 browser acceptance - Camera Recorder permission boundary', () => {
@@ -14,7 +14,7 @@ test.describe('P1 browser acceptance - Camera Recorder permission boundary', () 
       });
 
       const mediaDevices = navigator.mediaDevices;
-      if (mediaDevices?.getUserMedia) {
+      if (mediaDevices) {
         Object.defineProperty(mediaDevices, 'getUserMedia', {
           configurable: true,
           value: async () => {
@@ -27,20 +27,20 @@ test.describe('P1 browser acceptance - Camera Recorder permission boundary', () 
 
       // Keep the permission state deterministic without granting real hardware access.
       const permissions = navigator.permissions;
-      if (permissions?.query) {
+      {
         const originalQuery = permissions.query.bind(permissions);
         Object.defineProperty(permissions, 'query', {
           configurable: true,
-          value: async (descriptor: PermissionDescriptor) => {
+          value: async (descriptor: { name: string }) => {
             if (descriptor.name === 'camera') {
               return {
                 state: 'prompt',
                 onchange: null,
                 addEventListener() {},
                 removeEventListener() {},
-              } as PermissionStatus;
+              } as unknown as PermissionStatus;
             }
-            return originalQuery(descriptor);
+            return originalQuery(descriptor as PermissionDescriptor);
           },
         });
       }
