@@ -11,6 +11,14 @@
 - Commercialization decision remains unchanged: no unsupported pricing/paywall/account/cloud-storage implementation; JSON Workspace remains free/local-first/no-account; API Studio team monetization is deferred; AdSense remains BLOCKED/UNKNOWN pending owner-side evidence in Issue #196.
 
 
+### Commercialization / trust disclosure audit extension — 2026-12-13
+
+Two source audits are complete and documented:
+- [AdSense public-disclosure audit](../commercialization/adsense-public-disclosure-audit-2026-12-13.md): stale Privacy Policy GA4 / localStorage statements and incomplete account-side CMP distinction.
+- [Privacy, storage and request-path audit](../commercialization/privacy-data-handling-disclosure-audit-2026-12-13.md): About / FAQ "never stored" claims conflict with browser-local persistence in JSON Workspace, HTTP Status, WHOIS and API Debugger; About also misstates WHOIS, HTTP Status and Today-in-History request paths.
+
+Both remain **SOURCE AUDIT COMPLETE / PUBLIC COPY RELEASE HELD** under S1′. Do not edit About, FAQ or Privacy Policy until a formal copy-clearance record authorizes one coordinated EN/ZH batch. Keep analytics consent separate from AdSense advertising CMP. Issue #196 remains BLOCKED / UNKNOWN until current owner-side Sites, ads.txt, Policy Center including Regulatory/TCF and Privacy & Messaging/CMP evidence is supplied. No account, ad, consent, production or page-copy mutation was performed. No traffic/performance data or test/build/CI run was used.
+
 ### Integrated state
 
 
