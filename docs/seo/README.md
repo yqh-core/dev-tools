@@ -12,7 +12,7 @@
 
 ---
 
-## Historical checkpoint — 2026-12-11 (crawler SHA guard expanded with race-level tests)## Historical checkpoint — 2026-12-11 (crawler SHA guard expanded with race-level tests)
+## Historical checkpoint — 2026-12-11 (crawler SHA guard expanded with race-level tests)
 
 Current Main at that checkpoint: `8f35f01861355c65fac28dd29799627dba6d07b5`.
 
