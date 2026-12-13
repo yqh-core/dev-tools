@@ -38,9 +38,9 @@ A directory-level inventory finds 29 tool folders without their own same-folder 
 
 1. **Hash Text** — branch `test/p2-hash-json-converter-acceptance-20261213` adds four tests for MD5/SHA-256 reference vectors, Hex/Base64/Base64url/Binary encoding, Hex-only case/MD5 (16) behavior and 320px fit. Stable output test IDs were added to the existing inputs only.
 2. **JSON Minify** — branch adds four tests for JSON5 syntax, strict compact JSON output, malformed-input recovery, clear state, `minified.json` download and 320px fit.
-3. **JSON to XML** — branch now adds ten tests for nested objects, root-element override, array-item renaming, Unicode root names, invalid XML-name feedback/recovery, attributes/text escaping, default repeated array items, malformed JSON recovery, `converted.xml` download and 320px fit.
+3. **JSON to XML** — branch now adds thirteen tests for nested objects, root-element override, multi-key root wrapping, top-level array wrapping, array-item renaming, sibling-array entry preservation, Unicode root names, invalid/reserved/whitespace XML-name feedback and recovery, attributes/text escaping, default repeated array items, malformed JSON recovery, `converted.xml` download and 320px fit.
 
-**Working branch:** `test/p2-hash-json-converter-acceptance-20261213`, initial test-wiring commit `fcf63d8221c53f3fdd5a4a20374a0674e9ad2a53`, with subsequent product, E2E and documentation commits, based on Main `3a052e4112a25a618e6054203cc86f748bdcb3f6`. Each new spec is present exactly once in Verify and the validation-ownership list; the grouped responsive artifact and three screenshot paths are wired. This is a source-reviewed WIP, not merged or validated. The branch adds three E2E spec files and 18 proposed cases in total (Hash Text 4, JSON Minify 4, JSON to XML 10). No tests or build ran. Keep the changes outside an open PR until billing is confirmed unblocked; then run one exact-head validation cohort. No protected copy, route, keyword map, indexation or monetization behavior changed.
+**Working branch:** `test/p2-hash-json-converter-acceptance-20261213`, initial test-wiring commit `fcf63d8221c53f3fdd5a4a20374a0674e9ad2a53`, with subsequent product, E2E and documentation commits, based on Main `3a052e4112a25a618e6054203cc86f748bdcb3f6`. Each new spec is present exactly once in Verify and the validation-ownership list; the grouped responsive artifact and three screenshot paths are wired. This is a source-reviewed WIP, not merged or validated. The branch adds three E2E spec files and 21 proposed cases in total (Hash Text 4, JSON Minify 4, JSON to XML 13). No tests or build ran. Keep the changes outside an open PR until billing is confirmed unblocked; then run one exact-head validation cohort. No protected copy, route, keyword map, indexation or monetization behavior changed.
 
 ### Source-to-description discrepancy — product side addressed on the WIP branch
 
@@ -48,6 +48,7 @@ A directory-level inventory finds 29 tool folders without their own same-folder 
 - The working branch now adds both optional controls, preserves the prior conversion behavior when they are blank, validates XML element names and covers the new behavior/recovery in Playwright source.
 - The existing output area remains the live preview. No protected metadata or page copy was edited; the S1′ freeze remains in force.
 - This is a **source implementation candidate**, not yet tested, merged or deployed. Do not claim the feature is available in Production.
+- The implementation explicitly wraps a top-level array under a custom root as repeated item elements, converts primitive array values to XML text nodes, and rejects compact-mode reserved names / surrounding whitespace. The library's compact representation limitation is recorded in the batch note; same-named sibling arrays flatten into the selected repeated tag group.
 
 ## Validation and operating boundaries
 
