@@ -1,6 +1,6 @@
 ## Current commercialization decision state — 2026-12-13 (after PR #535)
 
-Main is `1becd75c34bcbbc935b31dc924233bbc4f1894e2`. PR #535 is merged; its exact candidate passed 1,781 unit tests, 522 Chromium tests, artifact integrity, aggregate Build and exact CoderKit Preview. Main post-merge classifier/aggregate Build passed. Main post-deploy Production smoke and SEO crawl were still waiting for exact Cloudflare Git deployment at this documentation checkpoint; this record does not claim a new manual Production release.
+Main is `1becd75c34bcbbc935b31dc924233bbc4f1894e2`. PR #535 is merged; its exact candidate passed 1,781 unit tests, 522 Chromium tests, artifact integrity, aggregate Build and exact CoderKit Preview. Main post-merge classifier/aggregate Build passed. Main Production smoke #49090051245 and homepage visual job #151005520809 have now succeeded on the exact Main Git deployment. The technical SEO crawl #49090050754 is still in progress after deployment, Brotli/cache/revalidation and archive-index gates passed. No manual Production release was initiated.
 
 - **Free-core boundary:** JSON Workspace retains nine operations, browser-local workflow and no account. PR #535 improves data-type generation reliability and does not add paid entitlements.
 - **API Studio:** team/B2B packaging remains deferred under Issue #303 until repeated, concrete costly workflow need and a complete security/privacy/retention/deletion/support/cost model exist.

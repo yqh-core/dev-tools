@@ -84,6 +84,6 @@ Candidate tests cover all four render targets, nested-model normalization collis
 - **VERIFIED:** the source paths, SHAs and interpolation/inference behavior listed above, by source inspection.
 - **VERIFIED:** browser behavior for the app route and Workspace integration under exact-head Chromium; responsive evidence and preview deployment.
 - **NOT RUN:** separate compilation of generated Java/Go/C# consumer snippets. Java and Go compilers were present in the local inspection runtime but were not run against generated outputs; no C# compiler was available. Do not overstate app TypeScript typecheck as generated-language compilation.
-- **PRODUCTION PENDING:** post-merge smoke/crawl wait for exact Cloudflare Git deployment was still in progress at the documentation checkpoint.
+- **PRODUCTION PARTIAL:** exact Main Cloudflare Git deployment, production smoke and homepage visual verification are **SUCCESS**; technical SEO crawl remains **IN PROGRESS** on run #49090050754. No manual deploy was initiated.
 - **NOT ESTABLISHED:** market demand, paid conversion, willingness to pay or revenue.
 - Initial source audit did not run tests. The implementation and validation evidence are recorded above; target-language compiler checks remain NOT RUN.
