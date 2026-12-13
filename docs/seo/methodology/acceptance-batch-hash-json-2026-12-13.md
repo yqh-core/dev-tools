@@ -1,10 +1,24 @@
+## Historical P2 batch closeout — PR #534 merged 2026-12-13
+
+- PR #534 squash-merged to Main as `ffe88ccc54aeda6ba86d1077028b63f9a7242a85` from exact branch head `b44b3533555ff1e8a426f1a96c1ece504d36d9bb`.
+- Exact PR CI #49071153515: **SUCCESS**. Exact PR Verify #49071153520: **SUCCESS**; full Chromium **520 passed / 0 failed**, responsive screenshot uploads, artifact-integrity checks and aggregate Build all passed.
+- The grouped `hash-json-converters-responsive` artifact and `dist` artifact were uploaded and non-expired at the time of verification. Cloudflare CoderKit Preview for `b44b353` deployed successfully at `https://6658718b.coderkit.pages.dev`.
+- Both preview hosts could not be opened by the current execution environment because external DNS/network access was unavailable. This is not a manual preview-route smoke pass; the PR body records the limitation. The release decision used exact-head full Chromium tests, the exact-sha Pages deployment and all available CI/Verify/artifact gates.
+- Post-merge Main CI #49072669587: docs/tree-identical classifier **SUCCESS**, application CI safely skipped. Main Verify #49072669643: classifier **SUCCESS**, Main and API Studio browser lanes safely skipped by exact-tree validation reuse, aggregate Build **SUCCESS**.
+- Post-merge Cloudflare CoderKit Pages deployment for merge SHA `ffe88ccc`: **SUCCESS**, immutable Preview `https://1dc8c490.coderkit.pages.dev`.
+- Post-merge Main production smoke #49072695844: **SUCCESS**. Exact Cloudflare Git deployment identity was observed; crawler-facing pages, Unit Converter EN/IEC contract, Crontab five-field contract and Production enforcing-only CSP header assertion passed.
+- Production homepage visual capture and Main SEO crawl were still in progress at this checkpoint. Their workflows do not read search-performance/analytics dashboards and are not to be described as terminal until their jobs finish.
+- PR #534 covered 4 Hash Text, 4 JSON Minify and 15 JSON-to-XML route cases (23 total proposed focused cases), included XML root/item naming controls and serializer-compatible escaping, and did not change public copy, URLs, metadata, canonical, robots, Sitemap, locale or consent.
+
+---
+
 # P2 existing-route browser acceptance batch — 2026-12-13
 
 **Repository:** `yqh-core/dev-tools`  
 **Main base:** `44fba1895b0e6733d677ddafac74fdbf82b0c171`  
 **Working branch:** `test/p2-hash-json-converters-mainline-20261213`  
-**Clean Mainline WIP:** one consolidated candidate commit from current Main; no PR or validation run.  
-**Status:** PR #534 is open/Draft. Initial exact-head CI passed, but Verify exposed a JSON-to-XML runtime regression; the shared active branch is being corrected under the same PR. Nothing is merged or Production-released.
+**Original branch state:** the initial candidate was created from current Main before PR #534 was opened; see the merged closeout and final verification above.  
+**Historical status at branch start:** this candidate has since merged as PR #534; see the closeout section above. That batch was an existing-route validation and XML runtime-correction task, not a page expansion or Production copy release.
 
 ## Scope
 
@@ -34,7 +48,7 @@ No route, page, guide, keyword-map record, title, description, H1, example copy,
 - The prior source audit found a mismatch: the protected English description promised root-element and array-item naming controls that the component did not expose. The copy remains frozen; the implementation now closes the product-side gap rather than weakening or rewriting the description.
 - Added optional **Root element name** and **Array item name** controls to the existing route. Empty fields preserve the previous conversion behavior. A supplied root name replaces the single source root key, or wraps multi-key/array/scalar top-level data in one document element. A supplied array item name renames repeated array-valued property elements recursively; when multiple arrays at one level share the configured name, their item sequences are combined without dropping values.
 - Both settings validate XML element names using a conservative Unicode-aware subset before output is generated; suffixes accept Unicode decimal digits (`Nd`) rather than the broader Unicode Number category (`N`), which includes symbols such as superscript two that XML `NameChar` does not permit. Values with surrounding whitespace and the converter's reserved compact keys (`_text`, `_attributes`, `_cdata`, `_comment`, `_declaration`, `_doctype`, `_instruction`) are rejected; invalid names show field-level feedback and clear the XML output until corrected. A browser regression rejects `valid²` while retaining ordinary decimal digits. Reference: [W3C XML 1.0 NameChar production](https://www.w3.org/TR/xml/#NT-NameChar). The generic transformer still renders the live output preview and existing copy/download path.
-- Expanded JSON to XML browser coverage to **fourteen** cases: nested conversion, root-name override, array-item-name override, Unicode root-name support, single-root wrapping for top-level arrays, multi-property root wrapping, combined single-array-property root + item-name behavior, preservation of entries when arrays share a custom item name, invalid/reserved XML-name feedback/recovery, XML attribute/text escaping, default array naming, malformed JSON feedback/recovery, download filename and 320px fit.
+- Expanded JSON to XML browser coverage to **fifteen** cases: nested conversion, root-name override, array-item-name override, Unicode root-name support, single-root wrapping for top-level arrays, multi-property root wrapping, combined single-array-property root + item-name behavior, preservation of entries when arrays share a custom item name, invalid/reserved XML-name feedback/recovery, XML attribute/text escaping, default array naming, malformed JSON feedback/recovery, download filename and 320px fit.
 - No locale metadata, title, H1, description, examples, URL, keyword map, canonical, robots or Sitemap was changed.
 
 **XML representation note:** the converter uses `xml-js` compact mode. When a custom array item name maps multiple sibling arrays to the same XML tag, their entries become one repeated-tag sequence; compact form cannot preserve the separate source property names or all interleaved mixed-element ordering. With a custom root name, top-level arrays are wrapped in that single root and primitive entries become text nodes. See the [xml-js compact vs non-compact notes](https://github.com/nashwaan/xml-js#compact-vs-non-compact).
@@ -58,12 +72,12 @@ A read-only branch fetch confirmed:
 
 These are source-level wiring checks, **not** test execution or validation success.
 
-## Validation and billing boundary
+## Historical validation and billing boundary
 
 - Exact-head CI #49069953664 on `3cee762` **SUCCESS** (lint, Worker lint/bundle, unit tests and typecheck). Verify #49069953663 passed typecheck/build and 519 of 520 Chromium tests; the sole failure correctly exposed missing XML attribute escaping for ampersands (and adjacent `<`, `>` and quote cases), rather than an empty conversion. All responsive screenshot upload steps completed; artifact-integrity/aggregate Build was skipped after that one E2E failure.
-- The last owner-reported Actions billing snapshot remains the one recorded in the main execution checkpoint: included compute at $12/$12, five $0 “Usage blocked” budgets and a job-start message about recent payment failure or spending-limit requirements. No owner confirmation that this account/billing block has been resolved has been received in this conversation.
-- Do not dispatch, rerun or poll CI/Verify merely to check billing. Keep this branch as a prepared WIP; open the PR and run one consolidated exact-head validation after the owner confirms the billing block is resolved.
-- Do not describe these three specs as passing or merged. The branch now contains 22 proposed test cases (Hash Text 4, JSON Minify 4, JSON to XML 14), but Main remains `3a052e4112a25a618e6054203cc86f748bdcb3f6` until an independently validated change is integrated.
+- The earlier owner-reported Actions billing snapshot is retained only as historical context, not as a current gate. Exact-head CI/Verify later ran successfully on the corrected final candidate.
+- Final corrected PR head `b44b3533555ff1e8a426f1a96c1ece504d36d9bb`: CI #49071153515 **SUCCESS**; Verify #49071153520 **SUCCESS** with 520 Chromium tests passed / 0 failed, responsive screenshot uploads, artifact integrity and aggregate Build all successful.
+- PR #534 squash-merged to Main as `ffe88ccc54aeda6ba86d1077028b63f9a7242a85`. Post-merge docs/tree-identical CI/Verify classifiers and aggregate Build passed; exact SHA CoderKit Pages deploy and post-deploy Main smoke passed. Production visual capture and SEO crawl are tracked separately and must be read from their workflow results.
 
 ## Commercialization decision
 

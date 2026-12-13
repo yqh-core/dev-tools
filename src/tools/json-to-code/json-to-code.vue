@@ -25,6 +25,7 @@ const code = computed(() => renderCode(models.value, lang.value));
       v-model:value="rootName"
       label="Root class name:"
       placeholder="Root"
+      test-id="json-to-code-root-name"
       label-position="left"
       label-width="90px"
       label-align="right"
@@ -43,6 +44,7 @@ const code = computed(() => renderCode(models.value, lang.value));
       v-model:value="input"
       label="JSON："
       placeholder="Paste a JSON object or array of objects, e.g. [{&quot;id&quot;:1,&quot;name&quot;:&quot;devbox&quot;}]"
+      test-id="json-to-code-input"
       multiline
       :rows="6"
       raw-text
@@ -51,11 +53,11 @@ const code = computed(() => renderCode(models.value, lang.value));
       label-align="right"
     />
 
-    <c-alert v-if="parseError" type="warning" title="Parse failed">
+    <c-alert v-if="parseError" type="warning" title="Generation failed">
       {{ parseError }}
     </c-alert>
 
-    <div v-else-if="code" mt-1>
+    <div v-else-if="code" mt-1 data-test-id="json-to-code-output">
       <TextareaCopyable :value="code" />
     </div>
   </div>

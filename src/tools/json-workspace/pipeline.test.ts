@@ -177,4 +177,38 @@ describe('pipeline runOp', () => {
     expect(outputLanguage({ ...live, op: 'types', params: { lang: 'go' } })).toBe('go');
     expect(outputExtension({ ...live, op: 'diff', params: {} })).toBe('txt');
   });
+
+  it('types operation uses the shared generator for all four targets', () => {
+    const input = JSON.stringify({ 'display-name': 'Ada', items: ['text', 4] });
+
+    const ts = runOp('types', input, { lang: 'ts', rootName: '123 root' });
+    expect(ts.ok).toBe(true);
+    if (ts.ok) {
+      expect(ts.output).toContain('export interface Model123Root');
+      expect(ts.output).toContain('"display-name": string');
+      expect(ts.output).toContain('(string | number)[]');
+    }
+
+    const cs = runOp('types', input, { lang: 'cs', rootName: '123 root' });
+    expect(cs.ok).toBe(true);
+    if (cs.ok) {
+      expect(cs.output).toContain('[JsonPropertyName("display-name")]');
+      expect(cs.output).toContain('List<object> Items');
+    }
+
+    const java = runOp('types', input, { lang: 'java', rootName: '123 root' });
+    expect(java.ok).toBe(true);
+    if (java.ok) {
+      expect(java.output).toContain('@JsonProperty("display-name")');
+      expect(java.output).toContain('List<Object> items');
+    }
+
+    const go = runOp('types', input, { lang: 'go', rootName: '123 root' });
+    expect(go.ok).toBe(true);
+    if (go.ok) {
+      expect(go.output).toContain('json:\\\"display-name\\\"');
+      expect(go.output).toContain('[]interface{}');
+    }
+  });
+
 });

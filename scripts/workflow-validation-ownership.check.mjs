@@ -63,6 +63,7 @@ const mainSpecs = [
   'src/tools/hash-text/hash-text.e2e.spec.ts',
   'src/tools/json-minify/json-minify.e2e.spec.ts',
   'src/tools/json-to-xml/json-to-xml.e2e.spec.ts',
+  'src/tools/json-to-code/json-to-code.e2e.spec.ts',
   'src/tools/rmb-uppercase/rmb-uppercase.e2e.spec.ts',
   'src/tools/crontab-generator/crontab-generator.e2e.spec.ts',
   'src/tools/yaml-to-toml/yaml-to-toml.e2e.spec.ts',
@@ -151,6 +152,7 @@ const mainArtifacts = [
   'temperature-px-rem-responsive',
   'eight-existing-routes-responsive',
   'hash-json-converters-responsive',
+  'json-to-code-generation-responsive',
 ];
 
 function jobSection(name, nextName) {

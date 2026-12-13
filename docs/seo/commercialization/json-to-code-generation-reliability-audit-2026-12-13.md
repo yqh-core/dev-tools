@@ -1,6 +1,6 @@
 # JSON to Code generation reliability audit — 2026-12-13
 
-> Status: **SOURCE REVIEW COMPLETE / IMPLEMENTATION QUEUED / NOT VALIDATED**. This is a product-correctness and task-trust audit for an existing tool, not a claim of an exploitable code-execution vulnerability, a compiler pass, a Production defect report or paid-demand validation.
+> Status: **SOURCE REVIEW COMPLETE / IMPLEMENTATION BRANCH PREPARED / EXACT-HEAD VALIDATION PENDING**. This is a product-correctness and task-trust audit for an existing tool, not a claim of an exploitable code-execution vulnerability, a compiler pass, a Production defect report or paid-demand validation.
 
 ## Why this belongs in the commercialization work
 
@@ -10,7 +10,7 @@ This is therefore a **P1 product-reliability candidate**, not a new paid feature
 
 ## Exact Main source inspected
 
-Main baseline: `3a052e4112a25a618e6054203cc86f748bdcb3f6`.
+Main baseline: `ffe88ccc54aeda6ba86d1077028b63f9a7242a85` (post-PR #534 squash merge).
 
 | File | Blob SHA | Source-backed fact |
 |---|---|---|
@@ -49,7 +49,7 @@ For non-empty arrays that are not entirely arrays of plain objects, `infer()` de
 
 **Required behavior:** either infer a deterministic union across all array entries (including null/empty/nested cases) with language-appropriate mapping, or return a clear unsupported heterogeneous-array diagnostic. Never silently describe only the first element as the whole array's type.
 
-## Acceptance batch to implement after the active P2 validation hold is resolved
+## Acceptance batch prepared on the active P1 branch
 
 Keep a **single shared generator change** used by both `/json-to-code/` and JSON Workspace; do not fork a second generator.
 
@@ -61,17 +61,27 @@ Keep a **single shared generator change** used by both `/json-to-code/` and JSON
 6. **Browser acceptance:** one focused E2E spec for editable root name, four target languages, representative edge fixtures, error recovery, copy/output visibility and narrow viewport. Wire into the existing Chromium Verify and ownership guard; do not add a workflow, runner or Playwright project.
 7. **Compiler evidence:** only claim compilation for languages whose real compiler is actually installed and run in the exact acceptance environment. If no compiler is available, report unit/structural/browser evidence accurately and explicitly mark compiler validation NOT RUN.
 
+## Current implementation candidate — 2026-12-13
+
+Branch: `fix/p1-json-to-code-generator-reliability-20261213`, based on Main `ffe88ccc54aeda6ba86d1077028b63f9a7242a85`. No PR opened and no validation run claimed at this checkpoint.
+
+The candidate changes the shared core to a typed inference tree (`primitive`, `model`, `array`, `union`); allocates deterministic collision-free nested model and field identifiers; preserves source JSON names in TypeScript literal property keys, C# `JsonPropertyName`, Java Jackson `@JsonProperty`, and Go interpreted struct-tag strings; escapes quotes, backslashes and control characters at each output-language boundary; and inspects every array element rather than only the first. For C#, Java and Go, heterogeneous unions map to their broad object-like type (`object`, `Object`, `interface{}`); TypeScript keeps the explicit union. Empty arrays remain `any[]` / target equivalent. Top-level mixed arrays/scalars still fail closed because the current product contract generates a root class/object model.
+
+The Java renderer now emits Jackson's `com.fasterxml.jackson.annotation.JsonProperty`; generated Java therefore requires Jackson on the consumer's classpath. This is an output dependency disclosure, not an application runtime dependency. The generator itself remains dependency-free. No Java/C#/Go/TypeScript compiler validation is claimed; actual compiler availability will be checked rather than inferred.
+
+Candidate tests cover all four render targets, nested-model normalization collisions, field-name collisions, Java reserved word handling, root names beginning with digits, metadata escaping (quotes/backslash/newline/tab/backtick), mixed and nested arrays, object-array key merging, fail-closed top-level shapes, and the JSON Workspace `types` pipeline's reuse of the shared core. A focused Chromium spec exercises both the standalone route and Workspace integration and captures a fixed fixture at 320px. Test and validation results remain PENDING until exact-head CI/Verify completes.
+
 ## Sequencing / safeguards
 
-- This candidate is queued **after** the current Hash Text / JSON Minify / JSON to XML P2 batch. Do not create a parallel code WIP while that branch is unvalidated.
-- First reconcile the active branch to its exact Main base; use one consolidated final candidate head. Do not reuse earlier-head CI results.
-- Do not trigger CI/Verify while the owner-reported Actions billing block remains unresolved. Do not repeatedly retry blocked jobs.
+- The prior Hash Text / JSON Minify / JSON to XML P2 batch is now merged as PR #534 at Main SHA `ffe88ccc54aeda6ba86d1077028b63f9a7242a85`; its exact-head CI/Verify evidence is recorded in `docs/seo/methodology/acceptance-batch-hash-json-2026-12-13.md`.
+- The active P1 branch was created from that exact Main SHA. Use one consolidated final candidate head and do not reuse earlier-head CI results.
+- CI/Verify have successfully run on subsequent exact Main commits; the historical billing error is not a reason to defer tests or retry jobs repeatedly.
 - Keep S1′ page copy, metadata, keyword map, route, canonical, robots, Sitemap and locale policy unchanged.
 - No new URL, paid entitlement, login, remote storage or telemetry is justified by this reliability finding.
 
 ## Evidence boundary
 
 - **VERIFIED:** the source paths, SHAs and interpolation/inference behavior listed above, by source inspection.
-- **NOT YET VALIDATED:** runtime output, target-language compilation, browser behavior, Production behavior or user impact.
+- **PENDING:** runtime output, target-language compilation, browser behavior, Production behavior or user impact for this P1 branch. Source audit findings remain source-backed, not compiler/runtime evidence.
 - **NOT ESTABLISHED:** market demand, paid conversion, willingness to pay or revenue.
 - No tests, lint, typecheck, build, compiler or browser run was performed for this audit.
