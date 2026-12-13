@@ -18,12 +18,13 @@
 - Twenty-nine tool folders have no same-folder E2E spec; three PDF siblings are covered by the shared `src/tools/pdf-merge/pdf-tools.e2e.spec.ts`. The other 26 are only candidates for source/route review, not confirmed functional test gaps. Details and next proposed targets: [coverage reconciliation](acceptance-coverage-reconciliation-2026-12-13.md).
 - No browser or unit test was run during this source audit.
 
-## PR #530 — Preview-only CSP Worker investigation
+## PR #530 — Preview-only CSP Worker investigation (exact-head follow-up)
 
-- Confirmed earlier Preview failure: the API Debugger Worker asset and the same-origin relay both returned HTTP 200, then the Worker script runtime reported `EvalError` when `Function()` was blocked by the Worker response CSP. This confirms a Preview Worker-policy compatibility problem, not a Relay outage.
-- Latest recorded candidate head: `11b236a044ae5383da4f79a9af876e0d23498b63`. It proposes a Worker-asset-only evaluation policy while retaining restrictive `default-src 'none'`, `connect-src 'none'` and `worker-src 'none'`; ordinary page/non-Worker scripts are expected to remain without `'unsafe-eval'`.
-- Exact CI #48999851465 failed six quote-style lint violations at lines 350–355 of `src/csp-report-only.e2e.spec.ts`. Verify #48999851470 cancelled Main and API Studio product validation. Dedicated Preview run #48999852035 failed a stale UI assertion: expected `Tests 2/2`, actual runner summary `1/1 sent · 0 failed · Tests 0/0 · pm.test 2/2 · Iterations 1`. The two `pm.test` callbacks appear to pass, but later worker-policy/network assertions were not reached.
-- Correct the summary expectation to `pm.test 2/2` and the six quote-style violations as one batch. The current Preview result is not an overall pass, and the candidate must not merge. Do not broaden the policy, add global `'unsafe-eval'`, or change Production headers/settings.
+- Earlier Preview evidence confirmed the API Debugger Worker asset and same-origin mocked relay returned HTTP 200, while user-script execution failed with `EvalError` when the Worker runtime invoked `Function()` under a restrictive response CSP. The relay was not shown to be down.
+- Current branch: `csp-observe`; exact head `14582b4f1467d85c99f9bba82a2ade064623ac2d`. The source change on this head is limited to correcting both browser assertions to the actual runner label `pm.test 2/2` (the UI summary also contains `Tests 0/0`).
+- Previous head `c6b1f8d9b6871c16a0d1f3f77f9396b159b8268a`: CI #49000612749 and Verify #49000612737 succeeded; dedicated Preview #49000612740 failed at the stale `Tests 2/2` assertion. This prevented subsequent Worker-header, non-Worker policy and direct-network containment assertions from completing.
+- New exact-head checks: CI #49063468098, Verify #49063467813 and dedicated CSP Preview #49063467794 were all `in_progress` when recorded. Do not treat previous-head results as final-head validation, and do not manually dispatch, rerun or poll blocked work.
+- PR #530 remains open/release-held. Do not merge until all exact-head checks are terminal-success and the Worker-only policy, unchanged strict page/non-Worker policy and blocked direct network are demonstrated. No enforcing CSP, Production response header, CORS, DNS, Cloudflare/Pages setting or application-runtime change was made by the summary-label correction.
 
 ## Commercialization decision
 
