@@ -1,9 +1,9 @@
 # Existing-tool E2E coverage reconciliation — 2026-12-13
 
 **Repository:** `yqh-core/dev-tools`  
-**Current Main:** `f426e0796ec62eec104bea11f0bebc962ec5248d`  
+**Current Main:** `${mainSha}` (PR #532 documentation-only child of `f426e0796ec62eec104bea11f0bebc962ec5248d`)  
 **Application-code baseline at PR #531 merge:** `18d33b95a851f132f9f243170ff2de72704fa21c`  
-**Method:** recursive Git tree inventory, exact workflow-file inclusion checks and read-only inspection of existing browser specs. No test, workflow, product or Production change was made by this audit.
+**Method:** recursive Git tree inventory and read-only inspection of Main's workflow/spec files. The 92-file count describes Main at this snapshot. A separate unmerged P2 WIP branch adds three more specs; its status is recorded below. No test execution or Production change is claimed.
 
 ## Verified coverage wiring
 
@@ -41,6 +41,12 @@ A directory-level inventory finds 29 tool folders without their own same-folder 
 3. **JSON to XML** — branch adds five tests for nested objects, attributes/text escaping, repeated array items, malformed-input recovery, `converted.xml` download and 320px fit.
 
 **Working branch:** `test/p2-hash-json-converter-acceptance-20261213`, code/test wiring commit `fcf63d8221c53f3fdd5a4a20374a0674e9ad2a53` (later commits on this branch add only the SEO continuity records), based on Main `3a052e4112a25a618e6054203cc86f748bdcb3f6`. Each new spec is present exactly once in Verify and the validation-ownership list; the grouped responsive artifact and three screenshot paths are wired. This is a source-reviewed WIP, not merged or validated. No tests or build ran. Keep the changes outside an open PR until billing is confirmed unblocked; then run one exact-head validation cohort. No protected copy, route, keyword map, indexation or monetization behavior changed.
+
+### Source-to-description discrepancy recorded, not edited
+
+- The current English `json-to-xml` description in `locales/en.yml` says users can set a root element and array item names and preview the output.
+- The current `src/tools/json-to-xml/json-to-xml.vue` imports JSON5 and `xml-js` and delegates to the generic `FormatTransformer`; the component exposes no root-name or array-item-name controls.
+- This is a source-backed product/metadata promise mismatch worth resolving for searcher trust. The S1′ copy freeze remains active, so this batch does **not** rewrite the protected description or add controls. Keep the discrepancy documented for a separately authorized, complete product/copy review; do not imply those controls exist.
 
 ## Validation and operating boundaries
 
