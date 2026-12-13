@@ -50,7 +50,7 @@ Until all gates pass and a separate implementation decision is recorded, keep th
 
 ## Cost, external systems and publication
 
-The current delegation is no-cost implementation unless separately approved. Do not start paid SEO tools, subscriptions, ads, paid links, promotion, paid content or other spend.
+Prefer no-cost SEO implementation. Do not start paid SEO tools, subscriptions, paid search campaigns, bought links, paid placements, promotion or other spend. AdSense publisher revenue is distinct from paid advertising spend and remains subject to its own approval and policy gates.
 
 The owner has explicitly delegated repository implementation and integration for this main-site SEO scope, effective 2026-12-09. This permits scoped code/documentation changes, PR creation and merging only under the repository verification rules below.
 
@@ -62,6 +62,16 @@ This delegation does **not** authorize:
 - spending money or changing another repository/site.
 
 Those actions remain separately gated.
+
+## All-free product and advertising boundary
+
+- All DigDevBox products and user-facing capabilities remain free. Do not build subscriptions, Pro/Team/B2B tiers, paywalls, paid API quotas, paid downloads, paid templates, paid guides, checkout or paid entitlements.
+- Google organic Search is the primary acquisition channel; it is not a publisher payment mechanism. AdSense is the intended revenue channel on properties that independently pass owner-side approval and applicable policies.
+- Do not add ad inventory, Auto ads changes or consent/CMP behavior without a property-specific evidence and release gate. Ads must remain clearly separate from tool controls and results.
+- Prior paid feature hypotheses in the main-site commercialization record, DigImg Pro plans, API Studio B2B plans, JSON Workspace continuity and Blueprint Atlas paid delivery are superseded by the 2026-12-13 owner decision. Keep legal/rights, security, privacy and release checks intact.
+- Public About / FAQ / Privacy copy remains held by S1′ until explicit clearance and a complete active data-flow inventory.
+
+[All-free Google Search / AdSense model](commercialization/free-first-google-search-adsense-model-2026-12-13.md)
 
 ## Repository integration rules
 

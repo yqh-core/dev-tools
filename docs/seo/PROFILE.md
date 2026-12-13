@@ -44,6 +44,14 @@ Use the actual application registry and product implementation as the source of 
 
 Tool pages should help a visitor perform the task immediately. Explain the actual input, output, important options, steps, examples, limitations and privacy/data flow only where verified from the implementation. Guides must also solve an independent learning or debugging task; they are not filler added to support a tool URL.
 
+## Free product, search acquisition and revenue model
+
+Owner decision effective 2026-12-13: all DigDevBox products and user-facing features are free. No paid tier, subscription, paywall, account upgrade, paid API usage, paid download or B2B/team monetization is part of the product strategy.
+
+For the main site, Google organic Search is the primary discovery/acquisition channel. SEO does not itself pay a publisher; Google AdSense is the intended advertising revenue mechanism, only on properties that individually qualify and are approved. AdSense remains BLOCKED / UNKNOWN pending owner-side Sites, ads.txt, Policy Center and Privacy & messaging / CMP evidence. Ads must not obscure task controls or masquerade as product UI.
+
+This is a portfolio-wide pricing decision, but this profile remains scoped to yqh-core/dev-tools. DigImg and Blueprint Atlas are separate repositories and retain their own implementation, rights, privacy and release gates. See [All-free Google Search / AdSense model](commercialization/free-first-google-search-adsense-model-2026-12-13.md).
+
 ## Existing strategy and dated baseline
 
 The current operating synthesis is `methodology/digdevbox-seo-operating-model-v1.1.md`. It treats SEO as a chain:

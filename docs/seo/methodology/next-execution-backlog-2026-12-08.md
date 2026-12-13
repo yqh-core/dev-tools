@@ -1,6 +1,8 @@
 ## Current execution overlay — 2026-12-13 after PR #535
 
-**Current Main:** `1becd75c34bcbbc935b31dc924233bbc4f1894e2`. This overlay supersedes the older 44fba/3a052e candidate snapshots below; retain those as historical evidence only.
+**Current Main:** `6eeb48de55014d838193e211a81d9ae35af9f56c` (PR #537 docs-only plus all-free decision docs in the active WIP branch; current Main is still the parent `6eeb48de...` while this branch is unmerged). Application-code baseline: `1becd75c34bcbbc935b31dc924233bbc4f1894e2`. This overlay supersedes older candidate snapshots below; retain those as historical evidence only.
+
+**Owner decision — 2026-12-13:** all DigDevBox products and user-facing functionality are free. Google organic Search is the acquisition channel; AdSense is the intended publisher revenue mechanism on individually approved properties. SEO itself is not paid revenue. All paid-feature, Pro, B2B/team, subscription, paid API quota, paid download and checkout proposals are superseded. See [all-free model](../commercialization/free-first-google-search-adsense-model-2026-12-13.md).
 
 - PR #534 merged at `ffe88ccc54aeda6ba86d1077028b63f9a7242a85`.
 - PR #535 merged at `1becd75c34bcbbc935b31dc924233bbc4f1894e2`, completing the shared JSON-to-Code reliability candidate across standalone and JSON Workspace entry points. Exact candidate CI #49074506971 SUCCESS (158/158 files; 1,781/1,781 unit tests). Verify #49074506978 SUCCESS (Main build, 522/522 Chromium, responsive artifacts, artifact integrity and aggregate Build). Exact CoderKit Preview deployed successfully at `https://a501b821.coderkit.pages.dev`.
