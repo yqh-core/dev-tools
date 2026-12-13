@@ -4,7 +4,7 @@
 
 ## Product-quality continuation — 2026-12-13
 
-- The active main-site WIP branch `test/p2-hash-json-converter-acceptance-20261213` now includes a source-side correction for the existing JSON to XML route: optional root-element and array-item naming controls, invalid-name feedback and nine proposed browser assertions. This aligns the shipped-candidate behavior with the existing frozen page description without rewriting public copy or adding a URL.
+- The active main-site WIP branch `test/p2-hash-json-converter-acceptance-20261213` now includes a source-side correction for the existing JSON to XML route: optional root-element and array-item naming controls, Unicode-aware XML-name validation, invalid-name feedback and ten proposed browser assertions. This aligns the shipped-candidate behavior with the existing frozen page description without rewriting public copy or adding a URL.
 - The work improves task completeness and searcher trust, but is **not** evidence of paid demand, conversion, revenue or Production availability. No price, account, cloud storage, paywall, checkout or payment change is included.
 - JSON Workspace remains free/local-first/no-account; API Studio team/B2B monetization remains deferred; AdSense remains BLOCKED/UNKNOWN until current owner-side Sites/ads.txt, Policy Center and Privacy & Messaging / certified TCF CMP evidence is recorded under Issue #196.
 - The code/test branch is not a PR and has not been run through CI, lint, typecheck, build or browser tests. Keep all commercial gates intact; no ad, consent, account or payment action is authorized by this product-quality improvement.
