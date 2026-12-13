@@ -1,6 +1,6 @@
 # DigDevBox SEO execution checkpoint — 2026-12-13
 
-**Current Main:** `f426e0796ec62eec104bea11f0bebc962ec5248d` (documentation-only child of application-code baseline `18d33b95a851f132f9f243170ff2de72704fa21c`)  
+**Current Main:** `3a052e4112a25a618e6054203cc86f748bdcb3f6` (PR #532 documentation-only child of `f426e0796ec62eec104bea11f0bebc962ec5248d`; product-code baseline `18d33b95a851f132f9f243170ff2de72704fa21c`)  
 **Repository:** `yqh-core/dev-tools`  
 **Scope:** Existing DigDevBox main-site routes, technical SEO, product quality and commercialization readiness.
 
@@ -17,6 +17,15 @@
 - The old six-route “next” cohort—Color Converter, JSON to CSV, JSON to YAML, List Converter, Text to Binary and Text to Unicode—is already integrated and included in that successful exact-head run. Do not duplicate it.
 - Twenty-nine tool folders have no same-folder E2E spec; three PDF siblings are covered by the shared `src/tools/pdf-merge/pdf-tools.e2e.spec.ts`. The other 26 are only candidates for source/route review, not confirmed functional test gaps. Details and next proposed targets: [coverage reconciliation](acceptance-coverage-reconciliation-2026-12-13.md).
 - No browser or unit test was run during this source audit.
+
+## P2 existing-route acceptance WIP — Hash Text, JSON Minify, JSON to XML
+
+- Working branch `test/p2-hash-json-converter-acceptance-20261213`, based on current Main `3a052e4112a25a618e6054203cc86f748bdcb3f6`; latest recorded branch head `fcf63d8221c53f3fdd5a4a20374a0674e9ad2a53`. No PR has been opened, no merge is claimed.
+- Adds 13 proposed browser cases across existing routes: Hash Text (4), JSON Minify (4), JSON to XML (5). Coverage includes known digest vectors, Hex/Base64/Base64url/Binary and Hex-only behavior, JSON5 minification, malformed-input recovery, XML attributes/escaping/arrays, downloads and 320px layouts.
+- Main Verify Chromium and ownership contract include each new spec exactly once; grouped responsive artifact `hash-json-converters-responsive` is registered and its three screenshot paths are present.
+- Static GitHub source review confirms the wiring only. **No unit test, lint, typecheck, build or Playwright execution has occurred.**
+- The working copy is intentionally kept outside a PR while the last owner-reported Actions billing/account block remains unresolved. Do not dispatch or rerun CI/Verify until the owner confirms that a single consolidated exact-head validation can proceed.
+- No S1′ page copy, URL, keyword map, canonical, robots, Sitemap, locale, consent, CSP, Production or monetization implementation changed.
 
 ## PR #530 — Preview-only CSP Worker investigation
 
