@@ -12,7 +12,9 @@ const {
   isSupported,
   ensurePermissions,
 } = useDevicesList({
-  requestPermissions: true,
+  // Camera and microphone access must follow the explicit user action below.
+  // VueUse's requestPermissions option otherwise invokes getUserMedia on mount.
+  requestPermissions: false,
   constraints: { video: true, audio: true },
   onUpdated() {
     refreshCurrentDevices();

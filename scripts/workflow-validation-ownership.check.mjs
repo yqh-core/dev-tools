@@ -110,6 +110,7 @@ const mainSpecs = [
   'src/tools/meta-tag-generator/meta-tag-generator.e2e.spec.ts',
   'src/tools/ipv4-address-converter/ipv4-address-converter.e2e.spec.ts',
   'src/tools/mac-address-generator/mac-address-generator.e2e.spec.ts',
+  'src/tools/camera-recorder/camera-recorder.e2e.spec.ts',
   'src/tools/mac-address-lookup/mac-address-lookup.e2e.spec.ts',
   'src/tools/svg-placeholder-generator/svg-placeholder-generator.e2e.spec.ts',
   'src/tools/temperature-converter/temperature-converter.e2e.spec.ts',
