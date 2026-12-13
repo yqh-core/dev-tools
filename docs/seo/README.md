@@ -1,3 +1,11 @@
+## Latest P2 source-review correction — 2026-12-13
+
+- The existing P2 WIP branch `test/p2-hash-json-converter-acceptance-20261213` now includes source correction commit `0a56257a2d3b9ed330a6e6642b87a4b14baba02e`: JSON to XML custom-name validation uses Unicode decimal digits (`\p{Nd}`) instead of the broader Unicode Number category (`\p{N}`), preventing invalid XML names such as `valid²`.
+- The same commit adds an E2E regression assertion and records the W3C XML 1.0 `NameChar` rationale in `methodology/acceptance-batch-hash-json-2026-12-13.md`.
+- This is source-level review/fix only. The branch remains unvalidated; no unit test, lint, typecheck, build or browser run has been executed for this correction. Preserve the one-shared-Chromium-cohort rule and exact-head validation gate.
+
+---
+
 ## Latest continuation addendum — 2026-12-13 (04:15 UTC / 12:15 Asia/Taipei)
 
 **Main:** `44fba1895b0e6733d677ddafac74fdbf82b0c171`. Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the live execution register.
