@@ -76,6 +76,11 @@ test.describe('P2 existing-route acceptance - JSON to XML', () => {
     await rootName.fill('_text');
     await expect(page.locator('.feedback')).toContainText('Do not use converter-reserved names');
 
+    // XML NameChar does not include every Unicode Number-category symbol (e.g. U+00B2).
+    await rootName.fill('valid²');
+    await expect(page.locator('.feedback')).toContainText('Do not use converter-reserved names');
+    await expect(page.getByTestId('area-content')).toBeEmpty();
+
     await rootName.fill('valid-root');
     await expect(page.locator('.feedback')).toHaveCount(0);
     await expect(page.getByTestId('area-content')).toContainText('<valid-root><item>value</item></valid-root>');

@@ -9,7 +9,7 @@ const defaultValue = '{"a":{"_attributes":{"x":"1.234","y":"It\\'s"}}}';
 const rootElementName = ref('');
 const arrayItemName = ref('');
 
-const xmlNamePattern = /^[\p{L}_][\p{L}\p{N}._-]*$/u;
+const xmlNamePattern = /^[\p{L}_][\p{L}\p{Nd}._-]*$/u;
 const xmlReservedNames = new Set(['_attributes', '_cdata', '_comment', '_declaration', '_doctype', '_instruction', '_text']);
 function isXmlNameValid(value: string) {
   if (value === '') {
