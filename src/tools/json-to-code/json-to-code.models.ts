@@ -1,13 +1,20 @@
 /**
- * json-to-code 纯逻辑核心（WP-003 阶段 A 从 json-to-code.vue 抽出，行为逐字保留）。
- * 抽出动机：Work with Data 工作台的 Types 步骤复用同一套生成器，
- * 避免第二份实现漂移；原组件改为导入本模块，挂载式测试不变。
+ * Shared JSON model inference and code rendering for the standalone tool and JSON Workspace.
+ * The generator keeps original JSON keys separate from target-language identifiers so
+ * normalization can never silently change the wire/property name.
  */
 
 export type JsonValue = null | boolean | number | string | JsonValue[] | { [k: string]: JsonValue };
 export type Lang = 'ts' | 'cs' | 'java' | 'go';
+export type PrimitiveType = 'any' | 'null' | 'boolean' | 'number' | 'string';
 
-export interface Field { key: string; type: string; optional: boolean }
+export type InferredType =
+  | { kind: 'primitive'; name: PrimitiveType }
+  | { kind: 'model'; name: string }
+  | { kind: 'array'; item: InferredType }
+  | { kind: 'union'; types: InferredType[] };
+
+export interface Field { key: string; type: InferredType; optional: boolean }
 export interface Model { name: string; fields: Field[] }
 
 export const LANGS: { label: string; value: Lang }[] = [
@@ -17,98 +24,212 @@ export const LANGS: { label: string; value: Lang }[] = [
   { label: 'Go', value: 'go' },
 ];
 
-export function pascal(s: string): string {
-  const parts = s.replace(/[^0-9a-zA-Z]+/g, ' ').trim().split(/\s+/).filter(Boolean);
-  if (!parts.length) {
-    return 'Field';
+const JAVA_RESERVED = new Set([
+  'abstract', 'assert', 'boolean', 'break', 'byte', 'case', 'catch', 'char', 'class', 'const',
+  'continue', 'default', 'do', 'double', 'else', 'enum', 'extends', 'final', 'finally', 'float',
+  'for', 'goto', 'if', 'implements', 'import', 'instanceof', 'int', 'interface', 'long', 'native',
+  'new', 'package', 'private', 'protected', 'public', 'return', 'short', 'static', 'strictfp',
+  'super', 'switch', 'synchronized', 'this', 'throw', 'throws', 'transient', 'try', 'void',
+  'volatile', 'while', 'true', 'false', 'null', '_', 'exports', 'module', 'open', 'opens',
+  'provides', 'requires', 'to', 'transitive', 'uses', 'with', 'var', 'yield', 'record', 'sealed',
+  'permits',
+]);
+
+const TS_RESERVED = new Set([
+  'break', 'case', 'catch', 'class', 'const', 'continue', 'debugger', 'default', 'delete', 'do',
+  'else', 'enum', 'export', 'extends', 'false', 'finally', 'for', 'function', 'if', 'import',
+  'in', 'instanceof', 'new', 'null', 'return', 'super', 'switch', 'this', 'throw', 'true', 'try',
+  'typeof', 'var', 'void', 'while', 'with', 'as', 'implements', 'interface', 'let', 'package',
+  'private', 'protected', 'public', 'static', 'yield', 'any', 'boolean', 'number', 'string',
+  'symbol', 'type', 'from', 'of',
+]);
+
+const NO_RESERVED = new Set<string>();
+
+export function pascal(value: string): string {
+  const parts = value.match(/[A-Za-z0-9]+/g) ?? [];
+  let result = parts.map(part => part.charAt(0).toUpperCase() + part.slice(1)).join('');
+  if (!result) {
+    result = 'Field';
   }
-  return parts.map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('');
+  if (/^[0-9]/.test(result)) {
+    result = `Model${result}`;
+  }
+  return result;
 }
 
-export function safeIdent(s: string): string {
-  const cleaned = s.replace(/[^0-9a-zA-Z_]/g, '_');
-  return /^\d/.test(cleaned) ? `_${cleaned}` : cleaned || 'field';
+export function safeIdent(value: string): string {
+  const normalized = pascal(value);
+  let result = `${normalized.charAt(0).toLowerCase()}${normalized.slice(1)}`;
+  if (/^[0-9]/.test(result)) {
+    result = `field${result}`;
+  }
+  if (JAVA_RESERVED.has(result)) {
+    result += '_';
+  }
+  return result || 'field';
 }
 
-export function isPlainObject(v: JsonValue): v is { [k: string]: JsonValue } {
-  return v !== null && typeof v === 'object' && !Array.isArray(v);
+function allocateIdentifier(preferred: string, used: Set<string>, reserved: Set<string>): string {
+  const initial = preferred || 'Field';
+  const base = reserved.has(initial) ? `${initial}_` : initial;
+  let candidate = base;
+  let suffix = 2;
+  while (used.has(candidate) || reserved.has(candidate)) {
+    candidate = base + suffix;
+    suffix++;
+  }
+  used.add(candidate);
+  return candidate;
+}
+
+function primitive(name: PrimitiveType): InferredType {
+  return { kind: 'primitive', name };
+}
+
+function modelType(name: string): InferredType {
+  return { kind: 'model', name };
+}
+
+function arrayType(item: InferredType): InferredType {
+  return { kind: 'array', item };
+}
+
+function typeSignature(type: InferredType): string {
+  switch (type.kind) {
+    case 'primitive':
+      return `primitive:${type.name}`;
+    case 'model':
+      return `model:${type.name}`;
+    case 'array':
+      return `array:${typeSignature(type.item)}`;
+    case 'union':
+      return `union:${type.types.map(typeSignature).sort().join('|')}`;
+  }
+}
+
+function unionTypes(values: InferredType[]): InferredType {
+  const flattened: InferredType[] = [];
+  const append = (value: InferredType): void => {
+    if (value.kind === 'union') {
+      value.types.forEach(append);
+    }
+    else {
+      flattened.push(value);
+    }
+  };
+  values.forEach(append);
+
+  const unique = new Map<string, InferredType>();
+  flattened.forEach(value => unique.set(typeSignature(value), value));
+  const types = [...unique.values()];
+  if (types.map(typeSignature).includes('primitive:any')) {
+    return primitive('any');
+  }
+  if (types.length === 0) {
+    return primitive('any');
+  }
+  if (types.length === 1) {
+    return types[0];
+  }
+  return { kind: 'union', types };
+}
+
+export function isPlainObject(value: JsonValue): value is { [k: string]: JsonValue } {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
 /**
- * 从 JSON 文本推断模型列表。纯函数，不抛错：解析/形状失败返回 error 文案。
- * 注意：这里用 JSON.parse（与原组件一致），不是 JSON5——类型生成面向严格 JSON。
+ * Infer every observed array item. Object items at the same property path are merged into
+ * one model; primitive, array and null item types are retained as a deterministic union.
  */
 export function inferModels(raw: string, rootName: string): { models: Model[]; error: string } {
   const models: Model[] = [];
+  const usedModelNames = new Set<string>();
 
-  // 这三个函数互相递归（infer → buildModel/mergeModel → infer），
-  // 所以必须用会被提升的 function 声明：
-  // 若保持 const 箭头函数，箭头函数不提升，彼此互调会直接撞 TDZ（运行时 ReferenceError）。
-  // eslint 的 no-use-before-define 在本项目配置为 functions:false，即允许函数声明前向引用。
-  function infer(v: JsonValue, key: string, parent: string): string {
-    if (v === null) {
-      return 'any';
+  function inferFieldValues(values: JsonValue[], key: string, parent: string): InferredType {
+    const types: InferredType[] = [];
+    const objects = values.filter(isPlainObject);
+    if (objects.length > 0) {
+      const nestedName = mergeModel(objects, parent + pascal(key));
+      types.push(modelType(nestedName));
     }
-    if (typeof v === 'boolean') {
-      return 'boolean';
-    }
-    if (typeof v === 'number') {
-      return 'number';
-    }
-    if (typeof v === 'string') {
-      return 'string';
-    }
-    if (Array.isArray(v)) {
-      if (v.length === 0) {
-        return 'any[]';
+
+    const arrays = values.filter((value): value is JsonValue[] => Array.isArray(value));
+    if (arrays.length > 0) {
+      const items: JsonValue[] = [];
+      for (const array of arrays) {
+        items.push(...array);
       }
-      if (v.every(isPlainObject)) {
-        const name = parent + pascal(key);
-        mergeModel(v as { [k: string]: JsonValue }[], name);
-        return `${name}[]`;
+      types.push(arrayType(inferArrayItems(items, key, parent)));
+    }
+
+    for (const value of values) {
+      if (value === null) {
+        types.push(primitive('null'));
       }
-      return `${infer(v[0], key, parent)}[]`;
-    }
-    const name = parent + pascal(key);
-    buildModel(v, name);
-    return name;
-  }
-
-  function buildModel(obj: { [k: string]: JsonValue }, name: string): void {
-    if (models.some(m => m.name === name)) {
-      return;
-    }
-    const model: Model = { name, fields: [] };
-    models.push(model);
-    for (const [k, val] of Object.entries(obj)) {
-      model.fields.push({ key: k, type: infer(val, k, name), optional: val === null });
-    }
-  }
-
-  /** 数组合并：取所有元素键的并集，缺失或为 null 的键标记为可选 */
-  function mergeModel(elements: { [k: string]: JsonValue }[], name: string): void {
-    if (models.some(m => m.name === name)) {
-      return;
-    }
-    const model: Model = { name, fields: [] };
-    models.push(model);
-    const keys: string[] = [];
-    for (const el of elements) {
-      for (const k of Object.keys(el)) {
-        if (!keys.includes(k)) {
-          keys.push(k);
+      else if (!isPlainObject(value) && !Array.isArray(value)) {
+        if (typeof value === 'boolean') {
+          types.push(primitive('boolean'));
+        }
+        else if (typeof value === 'number') {
+          types.push(primitive('number'));
+        }
+        else if (typeof value === 'string') {
+          types.push(primitive('string'));
         }
       }
     }
-    for (const k of keys) {
-      const present = elements.filter(el => k in el).map(el => el[k]);
-      const nonNull = present.filter((x): x is JsonValue => x !== null);
-      const optional = present.length < elements.length || present.includes(null);
-      const type = nonNull.length
-        ? [...new Set(nonNull.map(val => infer(val, k, name)))].join(' | ')
-        : 'any';
-      model.fields.push({ key: k, type, optional });
+
+    return unionTypes(types);
+  }
+
+  function inferArrayItems(values: JsonValue[], key: string, parent: string): InferredType {
+    return values.length === 0 ? primitive('any') : inferFieldValues(values, key, parent);
+  }
+
+  function buildModel(obj: { [k: string]: JsonValue }, requestedName: string): string {
+    const name = allocateIdentifier(requestedName, usedModelNames, NO_RESERVED);
+    const model: Model = { name, fields: [] };
+    models.push(model);
+
+    for (const [key, value] of Object.entries(obj)) {
+      model.fields.push({
+        key,
+        type: value === null ? primitive('any') : inferFieldValues([value], key, name),
+        optional: value === null,
+      });
     }
+    return name;
+  }
+
+  function mergeModel(elements: { [k: string]: JsonValue }[], requestedName: string): string {
+    const name = allocateIdentifier(requestedName, usedModelNames, NO_RESERVED);
+    const model: Model = { name, fields: [] };
+    models.push(model);
+
+    const keys: string[] = [];
+    for (const element of elements) {
+      for (const key of Object.keys(element)) {
+        if (!keys.includes(key)) {
+          keys.push(key);
+        }
+      }
+    }
+
+    for (const key of keys) {
+      const present = elements
+        .filter(element => Object.prototype.hasOwnProperty.call(element, key))
+        .map(element => element[key]);
+      const nonNull = present.filter((value): value is JsonValue => value !== null);
+      const optional = present.length < elements.length || present.includes(null);
+      model.fields.push({
+        key,
+        type: nonNull.length > 0 ? inferFieldValues(nonNull, key, name) : primitive('any'),
+        optional,
+      });
+    }
+    return name;
   }
 
   const trimmed = raw.trim();
@@ -117,114 +238,226 @@ export function inferModels(raw: string, rootName: string): { models: Model[]; e
   }
 
   try {
-    const obj = JSON.parse(trimmed) as JsonValue;
+    const parsed = JSON.parse(trimmed) as JsonValue;
     const root = pascal(rootName || 'Root');
-    if (Array.isArray(obj)) {
-      if (obj.length && obj.every(isPlainObject)) {
-        mergeModel(obj as { [k: string]: JsonValue }[], root);
+    if (Array.isArray(parsed)) {
+      if (parsed.length > 0 && parsed.every(isPlainObject)) {
+        mergeModel(parsed as { [k: string]: JsonValue }[], root);
       }
       else {
-        return { models: [], error: 'The items of the top-level array are not objects, so no class can be generated' };
+        return {
+          models: [],
+          error: 'The top-level array must contain only objects so a root class can be generated.',
+        };
       }
     }
-    else if (isPlainObject(obj)) {
-      buildModel(obj, root);
+    else if (isPlainObject(parsed)) {
+      buildModel(parsed, root);
     }
     else {
-      return { models: [], error: 'The top level must be a JSON object or an array of objects' };
+      return { models: [], error: 'The top level must be a JSON object or an array of objects.' };
     }
   }
-  catch (e) {
-    return { models: [], error: `JSON parse failed: ${(e as Error).message}` };
+  catch (error) {
+    return { models: [], error: `JSON parse failed: ${error instanceof Error ? error.message : String(error)}` };
   }
 
   return { models, error: '' };
 }
 
-/** 把内部 TS 风格类型（支持 [] 与 A | B）映射到目标语言 */
-export function mapType(ts: string, target: Lang): string {
-  if (ts.includes(' | ')) {
-    return target === 'cs' ? 'object' : target === 'java' ? 'Object' : 'interface{}';
+function mapPrimitive(name: PrimitiveType, target: Lang): string {
+  if (name === 'any' || name === 'null') {
+    return target === 'cs' ? 'object' : target === 'java' ? 'Object' : target === 'go' ? 'interface{}' : name;
   }
-  let depth = 0;
-  let base = ts;
-  while (base.endsWith('[]')) {
-    depth++;
-    base = base.slice(0, -2);
-  }
-  let mapped: string;
   if (target === 'ts') {
-    mapped = base;
+    return name;
   }
-  else if (target === 'cs') {
-    mapped = base === 'string' ? 'string' : base === 'number' ? 'double' : base === 'boolean' ? 'bool' : base === 'any' ? 'object' : base;
+  if (target === 'cs') {
+    return name === 'string' ? 'string' : name === 'number' ? 'double' : 'bool';
   }
-  else if (target === 'java') {
-    mapped = base === 'string' ? 'String' : base === 'number' ? 'Double' : base === 'boolean' ? 'Boolean' : base === 'any' ? 'Object' : base;
+  if (target === 'java') {
+    return name === 'string' ? 'String' : name === 'number' ? 'Double' : 'Boolean';
   }
-  else {
-    mapped = base === 'string' ? 'string' : base === 'number' ? 'float64' : base === 'boolean' ? 'bool' : base === 'any' ? 'interface{}' : base;
-  }
-  for (let i = 0; i < depth; i++) {
-    mapped = target === 'go' ? `[]${mapped}` : target === 'ts' ? `${mapped}[]` : `List<${mapped}>`;
-  }
-  return mapped;
+  return name === 'string' ? 'string' : name === 'number' ? 'float64' : 'bool';
 }
 
-/** 渲染目标语言代码。与原组件 computed 逐字一致。 */
+export function mapType(type: InferredType, target: Lang): string {
+  if (type.kind === 'primitive') {
+    return mapPrimitive(type.name, target);
+  }
+  if (type.kind === 'model') {
+    return type.name;
+  }
+  if (type.kind === 'union') {
+    if (target === 'ts') {
+      return type.types.map(value => mapType(value, target)).join(' | ');
+    }
+    return target === 'cs' ? 'object' : target === 'java' ? 'Object' : 'interface{}';
+  }
+
+  const itemType = mapType(type.item, target);
+  if (target === 'ts') {
+    const declaration = type.item.kind === 'union' ? `(${itemType})` : itemType;
+    return `${declaration}[]`;
+  }
+  if (target === 'go') {
+    return `[]${itemType}`;
+  }
+  return `List<${itemType}>`;
+}
+
+function isSafeTsIdentifier(value: string): boolean {
+  return /^[$A-Z_a-z][$0-9A-Z_a-z]*$/.test(value) && !TS_RESERVED.has(value);
+}
+
+function tsPropertyName(value: string): string {
+  return isSafeTsIdentifier(value) ? value : JSON.stringify(value);
+}
+
+function csharpStringLiteral(value: string): string {
+  let escaped = '';
+  for (const character of value) {
+    const code = character.codePointAt(0) ?? 0;
+    if (character === '\\') {
+      escaped += '\\\\';
+    }
+    else if (character === '"') {
+      escaped += '\\"';
+    }
+    else if (character === '\0') {
+      escaped += '\\0';
+    }
+    else if (character === '\b') {
+      escaped += '\\b';
+    }
+    else if (character === '\f') {
+      escaped += '\\f';
+    }
+    else if (character === '\n') {
+      escaped += '\\n';
+    }
+    else if (character === '\r') {
+      escaped += '\\r';
+    }
+    else if (character === '\t') {
+      escaped += '\\t';
+    }
+    else if (character === '\v') {
+      escaped += '\\v';
+    }
+    else if (code <= 0x1F || (code >= 0x7F && code <= 0x9F)) {
+      escaped += `\\u${code.toString(16).padStart(4, '0')}`;
+    }
+    else {
+      escaped += character;
+    }
+  }
+  return `"${escaped}"`;
+}
+
+function javaStringLiteral(value: string): string {
+  let escaped = '';
+  for (const character of value) {
+    const code = character.codePointAt(0) ?? 0;
+    if (character === '\\') {
+      escaped += '\\\\';
+    }
+    else if (character === '"') {
+      escaped += '\\"';
+    }
+    else if (character === '\b') {
+      escaped += '\\b';
+    }
+    else if (character === '\f') {
+      escaped += '\\f';
+    }
+    else if (character === '\n') {
+      escaped += '\\n';
+    }
+    else if (character === '\r') {
+      escaped += '\\r';
+    }
+    else if (character === '\t') {
+      escaped += '\\t';
+    }
+    else if (code <= 0x1F || (code >= 0x7F && code <= 0x9F)) {
+      escaped += `\\${code.toString(8).padStart(3, '0')}`;
+    }
+    else {
+      escaped += character;
+    }
+  }
+  return `"${escaped}"`;
+}
+
+function fieldNames(fields: Field[], target: Lang): string[] {
+  const used = new Set<string>();
+  return fields.map((field) => {
+    const preferred = target === 'java' ? safeIdent(field.key) : pascal(field.key);
+    return allocateIdentifier(preferred, used, target === 'java' ? JAVA_RESERVED : NO_RESERVED);
+  });
+}
+
+/** Render target code without ever using a JSON key as a target-language identifier. */
 export function renderCode(models: Model[], lang: Lang): string {
   if (!models.length) {
     return '';
   }
-  const out: string[] = [];
 
+  const out: string[] = [];
   if (lang === 'ts') {
-    for (const m of models) {
-      out.push(`export interface ${m.name} {`);
-      for (const f of m.fields) {
-        out.push(`  ${safeIdent(f.key)}${f.optional ? '?' : ''}: ${mapType(f.type, 'ts')}`);
+    for (const model of models) {
+      out.push(`export interface ${model.name} {`);
+      for (const field of model.fields) {
+        out.push(`  ${tsPropertyName(field.key)}${field.optional ? '?' : ''}: ${mapType(field.type, 'ts')}`);
       }
       out.push('}', '');
     }
   }
   else if (lang === 'cs') {
     out.push('using System.Collections.Generic;', 'using System.Text.Json.Serialization;', '');
-    for (const m of models) {
-      out.push(`public class ${m.name}`, '{');
-      for (const f of m.fields) {
-        out.push(`    [JsonPropertyName("${f.key}")]`);
-        out.push(`    public ${mapType(f.type, 'cs')} ${pascal(f.key)} { get; set; }`);
-      }
+    for (const model of models) {
+      const names = fieldNames(model.fields, 'cs');
+      out.push(`public class ${model.name}`, '{');
+      model.fields.forEach((field, index) => {
+        out.push(`    [JsonPropertyName(${csharpStringLiteral(field.key)})]`);
+        out.push(`    public ${mapType(field.type, 'cs')} ${names[index]} { get; set; }`);
+      });
       out.push('}', '');
     }
   }
   else if (lang === 'java') {
-    out.push('import java.util.List;', '');
-    for (const m of models) {
-      out.push(`public class ${m.name} {`);
-      for (const f of m.fields) {
-        out.push(`    private ${mapType(f.type, 'java')} ${safeIdent(f.key)};`);
-      }
+    out.push('import com.fasterxml.jackson.annotation.JsonProperty;', 'import java.util.List;', '');
+    for (const model of models) {
+      const names = fieldNames(model.fields, 'java');
+      out.push(`public class ${model.name} {`);
+      model.fields.forEach((field, index) => {
+        out.push(`    @JsonProperty(${javaStringLiteral(field.key)})`);
+        out.push(`    private ${mapType(field.type, 'java')} ${names[index]};`);
+      });
       out.push('');
-      for (const f of m.fields) {
-        const t = mapType(f.type, 'java');
-        const n = safeIdent(f.key);
-        const cap = n.charAt(0).toUpperCase() + n.slice(1);
-        out.push(`    public ${t} get${cap}() { return ${n}; }`);
-        out.push(`    public void set${cap}(${t} ${n}) { this.${n} = ${n}; }`);
+      model.fields.forEach((field, index) => {
+        const type = mapType(field.type, 'java');
+        const name = names[index];
+        const capitalized = pascal(name);
+        out.push(`    public ${type} get${capitalized}() { return ${name}; }`);
+        out.push(`    public void set${capitalized}(${type} ${name}) { this.${name} = ${name}; }`);
         out.push('');
-      }
+      });
       out.push('}', '');
     }
   }
   else {
-    for (const m of models) {
-      out.push(`type ${m.name} struct {`);
-      for (const f of m.fields) {
-        out.push(`\t${pascal(f.key)} ${mapType(f.type, 'go')} \`json:"${f.key}"\``);
-      }
+    for (const model of models) {
+      const names = fieldNames(model.fields, 'go');
+      out.push(`type ${model.name} struct {`);
+      model.fields.forEach((field, index) => {
+        const tag = `json:${JSON.stringify(field.key)}`;
+        out.push(`\t${names[index]} ${mapType(field.type, 'go')} ${JSON.stringify(tag)}`);
+      });
       out.push('}', '');
     }
   }
+
   return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
