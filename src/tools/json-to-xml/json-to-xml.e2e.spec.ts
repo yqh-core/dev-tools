@@ -24,6 +24,12 @@ test.describe('P2 existing-route acceptance - JSON to XML', () => {
     await expect(page.getByTestId('area-content')).toContainText('<document><item>value</item></document>');
   });
 
+  test('wraps multiple top-level object properties in the custom root element', async ({ page }) => {
+    await page.getByTestId('input').fill('{"id":7,"name":"Ada"}');
+    await page.getByTestId('root-element-name').fill('document');
+    await expect(page.getByTestId('area-content')).toContainText('<document><id>7</id><name>Ada</name></document>');
+  });
+
   test('renames repeated array elements while preserving each object value', async ({ page }) => {
     await page.getByTestId('input').fill('{"root":{"people":[{"name":"Ada"},{"name":"Lin"}]}}');
     await page.getByTestId('array-item-name').fill('person');
@@ -33,19 +39,45 @@ test.describe('P2 existing-route acceptance - JSON to XML', () => {
     await expect(output).not.toContainText('<people>');
   });
 
+  test('preserves values from multiple arrays when they share a custom item name', async ({ page }) => {
+    await page.getByTestId('input').fill('{"root":{"people":[{"name":"Ada"}],"pets":[{"name":"Mochi"}]}}');
+    await page.getByTestId('array-item-name').fill('entry');
+    const output = page.getByTestId('area-content');
+    await expect(output).toContainText('<entry><name>Ada</name></entry>');
+    await expect(output).toContainText('<entry><name>Mochi</name></entry>');
+  });
+
   test('accepts Unicode letters in a custom XML root name', async ({ page }) => {
     await page.getByTestId('input').fill('{"source":{"item":"value"}}');
     await page.getByTestId('root-element-name').fill('文档');
     await expect(page.getByTestId('area-content')).toContainText('<文档><item>value</item></文档>');
   });
 
+  test('wraps top-level arrays of primitive values in one custom document root', async ({ page }) => {
+    await page.getByTestId('input').fill('["one",2,true]');
+    await page.getByTestId('root-element-name').fill('values');
+    await expect(page.getByTestId('area-content')).toContainText('<values><item>one</item><item>2</item><item>true</item></values>');
+  });
+
   test('rejects invalid XML element names and recovers after correction', async ({ page }) => {
     await page.getByTestId('input').fill('{"source":{"item":"value"}}');
-    await page.getByTestId('root-element-name').fill('9invalid');
-    await expect(page.locator('.feedback')).toContainText('Use a letter or underscore first');
+    const rootName = page.getByTestId('root-element-name');
+    await rootName.fill('bad name');
+    await expect(page.locator('.feedback')).toContainText('Do not use converter-reserved names');
     await expect(page.getByTestId('area-content')).toBeEmpty();
 
-    await page.getByTestId('root-element-name').fill('valid-root');
+    await rootName.fill('_text');
+    await expect(page.locator('.feedback')).toContainText('Do not use converter-reserved names');
+
+    await rootName.fill('valid-root');
+    await expect(page.locator('.feedback')).toHaveCount(0);
+    await expect(page.getByTestId('area-content')).toContainText('<valid-root><item>value</item></valid-root>');
+
+    await page.getByTestId('array-item-name').fill('_attributes');
+    await expect(page.locator('.feedback')).toContainText('Do not use converter-reserved names');
+    await expect(page.getByTestId('area-content')).toBeEmpty();
+
+    await page.getByTestId('array-item-name').fill('entry');
     await expect(page.locator('.feedback')).toHaveCount(0);
     await expect(page.getByTestId('area-content')).toContainText('<valid-root><item>value</item></valid-root>');
   });
