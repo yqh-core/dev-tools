@@ -21,9 +21,10 @@
 ## P2 existing-route acceptance WIP — Hash Text, JSON Minify, JSON to XML
 
 - Working branch `test/p2-hash-json-converter-acceptance-20261213`, based on current Main `3a052e4112a25a618e6054203cc86f748bdcb3f6`; code/test wiring commit `fcf63d8221c53f3fdd5a4a20374a0674e9ad2a53` (later commits on this branch add only the SEO continuity records). No PR has been opened, no merge is claimed.
-- Adds 13 proposed browser cases across existing routes: Hash Text (4), JSON Minify (4), JSON to XML (5). Coverage includes known digest vectors, Hex/Base64/Base64url/Binary and Hex-only behavior, JSON5 minification, malformed-input recovery, XML attributes/escaping/arrays, downloads and 320px layouts.
+- Adds 17 proposed browser cases across existing routes: Hash Text (4), JSON Minify (4), JSON to XML (9). Coverage includes known digest vectors, Hex/Base64/Base64url/Binary and Hex-only behavior, JSON5 minification, malformed-input recovery, XML attributes/escaping, default and renamed array elements, root-name override, invalid XML-name recovery, downloads and 320px layouts.
+- JSON to XML source now adds optional root-element and array-item name controls to match its frozen English description. Blank values preserve the prior conversion; invalid names show field feedback and suppress output until corrected. This is an existing-route product change on the WIP branch, not a Main/Production feature yet.
 - Main Verify Chromium and ownership contract include each new spec exactly once; grouped responsive artifact `hash-json-converters-responsive` is registered and its three screenshot paths are present.
-- Static GitHub source review confirms the wiring only. **No unit test, lint, typecheck, build or Playwright execution has occurred.**
+- Static GitHub source review confirms the code shape and wiring only. **No unit test, lint, typecheck, build or Playwright execution has occurred.**
 - The working copy is intentionally kept outside a PR while the last owner-reported Actions billing/account block remains unresolved. Do not dispatch or rerun CI/Verify until the owner confirms that a single consolidated exact-head validation can proceed.
 - No S1′ page copy, URL, keyword map, canonical, robots, Sitemap, locale, consent, CSP, Production or monetization implementation changed.
 
@@ -44,7 +45,7 @@
 ## Next work, in order
 
 1. Reconcile the active PR #530 diagnostic candidate as a test/Preview-only change: fix the runner-summary label and six lint quotes; do not repeat its workflows until billing is confirmed unblocked.
-2. Prepare one source-backed browser-acceptance batch for existing routes Hash Text, JSON Minify and JSON to XML. Reuse Verify's current Chromium lane and workflow ownership guard; no new workflow/job/runner/Playwright project.
+2. Keep the current Hash Text / JSON Minify / JSON to XML WIP as the single Main-site acceptance batch. Finish source review and documentation, then perform one exact-head CI/Verify/Preview cohort only after the owner confirms the Actions billing block is cleared; reuse existing lanes only.
 3. Inspect additional same-folder E2E candidates only where source behavior, risk or task correctness justifies a browser test. The 29-folder inventory is not itself proof of missing acceptance.
 4. Keep effective Production CSP/CORS header origin explicitly UNKNOWN until direct response evidence exists; Preview tests cannot establish Production headers.
 5. Keep Issue #64, this checkpoint, the coverage reconciliation and `docs/seo/README.md` synchronized to exact Main/PR SHAs and terminal validation evidence.
