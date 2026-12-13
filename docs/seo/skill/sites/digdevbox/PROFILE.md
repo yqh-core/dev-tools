@@ -19,7 +19,7 @@ All DigDevBox-branded products and user-facing features are free. No paid tier, 
 
 For the main site, Google organic Search is the primary acquisition channel. Organic Search itself does not pay publishers; AdSense is the intended advertising revenue mechanism only for properties that independently qualify and are approved. AdSense is currently BLOCKED / UNKNOWN pending Sites, ads.txt, Policy Center and Privacy & messaging / CMP evidence. Never treat a successful crawl or search visit as revenue.
 
-The main-site SEO profile remains repository-scoped to yqh-core/dev-tools. DigImg, API Studio and Blueprint Atlas have separate code, rights and release gates. Prior paid-feature hypotheses across those products are superseded; required ownership, licensing, privacy and security reviews remain mandatory. [All-free Google Search / AdSense model](commercialization/free-first-google-search-adsense-model-2026-12-13.md)
+The main-site SEO profile remains repository-scoped to yqh-core/dev-tools. DigImg, API Studio and Blueprint Atlas have separate code, rights and release gates. Prior paid-feature hypotheses across those products are superseded; required ownership, licensing, privacy and security reviews remain mandatory. [All-free Google Search / AdSense model](../../../commercialization/free-first-google-search-adsense-model-2026-12-13.md)
 
 ## Current source/build inventory
 
