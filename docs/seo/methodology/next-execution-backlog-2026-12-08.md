@@ -14,7 +14,7 @@
 
 ### Current PR and focused WIP
 
-- PR [#540](https://github.com/yqh-core/dev-tools/pull/540) adds direct browser acceptance for the existing indexable `/api-debugger/` route. Exact-head CI and API Studio validation passed; Main Chromium Verify remained in progress at the latest read. Do not merge until Verify is terminal success and the exact PR head/mergeability are rechecked.
+- PR [#540](https://github.com/yqh-core/dev-tools/pull/540) adds direct browser acceptance for the existing indexable `/api-debugger/` route. On the first head, CI and API Studio validation passed but Main Verify failed in the four new tests because the test selected the `c-input-text` wrapper rather than the internal native input/textarea; the 522 existing Chromium tests passed. Commit `f1be8aaac692b6bf9bb4014ccbf81fbafaf9901e` corrects those locators. New-head checks are pending; no merge until exact-head CI and Verify pass.
 - Branch `seo/guide-novelty-audit-password-generator-fix-20261213` is based on Main `34e79aa9a0bc5798ff81acce6602cd1b05c7f13a`. It adds an internal guide uniqueness/content readiness audit and a P0 Password Generator fix for a confirmed lowercase alphabet omission (`t` missing), with deterministic tests. It also corrects stale guide-count, keyword-map and novelty methodology comments. No validation has been run for this branch; it is not a PR and is not merged.
 - Audit: [guide uniqueness and content readiness](guide-uniqueness-content-readiness-audit-2026-12-13.md). It prioritizes source-backed P0/P1 independent guide tasks and a bounded review of the 21 Sitemap routes with 1–2 inbound links. The 7+ inbound heuristic is diagnostic only, not a ranking factor.
 
