@@ -606,7 +606,7 @@ Never convert keyword-map priority, third-party volume/KD, average position, a s
 
 ## Current Main-based execution and commercialization records — 2026-12-13
 
-- [Execution checkpoint](methodology/execution-checkpoint-2026-12-12.md): exact GitHub revisions, release verification, open PR gates and next execution order.
+- [Execution checkpoint](methodology/execution-checkpoint-2026-12-13.md): exact GitHub revisions, release verification, open PR gates and next execution order.
 - [Main-site commercialization decision](commercialization/main-site-commercialization-execution-2026-12-12.md): preserve the free local-first core; defer subscriptions, accounts and cloud persistence until recurring value is evidenced.
 - [JSON Workspace competitor and product-position research](market-research/json-workspace-commercial-position-2026-12-12.md): official competitor capability and pricing statements, including conflicts/availability caveats.
 - [JSON Workspace commercial benchmark](market-research/json-workspace-commercial-benchmark-2026-12-12.md): current public plan boundaries and the no-price/no-paywall commercialization decision.
