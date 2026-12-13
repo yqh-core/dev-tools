@@ -83,18 +83,19 @@ function escapeXmlAttributeValues(value: unknown): unknown {
     let nextValue = escapeXmlAttributeValues(child);
 
     if (key === '_attributes' && child !== null && typeof child === 'object' && !Array.isArray(child)) {
-      nextValue = {};
+      const escapedAttributes: Record<string, unknown> = {};
       for (const [attributeName, attributeValue] of Object.entries(child)) {
         const safeValue = typeof attributeValue === 'string'
           ? attributeValue.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
           : attributeValue;
-        Object.defineProperty(nextValue, attributeName, {
+        Object.defineProperty(escapedAttributes, attributeName, {
           configurable: true,
           enumerable: true,
           value: safeValue,
           writable: true,
         });
       }
+      nextValue = escapedAttributes;
     }
 
     Object.defineProperty(result, key, {
