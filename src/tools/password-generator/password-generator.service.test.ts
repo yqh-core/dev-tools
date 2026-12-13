@@ -1,7 +1,26 @@
 import { describe, expect, it } from 'vitest';
-import { createPassword } from './password-generator.service';
+import { buildPasswordAlphabet, createPassword } from './password-generator.service';
 
 describe('password generator service', () => {
+  it('includes the full lowercase alphabet except visually ambiguous letters by default', () => {
+    expect(buildPasswordAlphabet({
+      withUppercase: false,
+      withLowercase: true,
+      withNumbers: false,
+      withSymbols: false,
+    })).toBe('abcdefghijkmnpqrstuvwxyz');
+  });
+
+  it('includes every lowercase letter when ambiguous characters are enabled', () => {
+    expect(buildPasswordAlphabet({
+      withUppercase: false,
+      withLowercase: true,
+      withNumbers: false,
+      withSymbols: false,
+      withAmbiguous: true,
+    })).toBe('abcdefghijklmnopqrstuvwxyz');
+  });
+
   it('generates a password of the requested length', () => {
     expect(createPassword({ length: 24 }).length).toBe(24);
   });
