@@ -5,8 +5,8 @@
 ### Current WIP — 2026-12-13 continuation
 
 - Working branch: `test/p2-hash-json-converter-acceptance-20261213`, based on Main `3a052e4112a25a618e6054203cc86f748bdcb3f6`; no PR, merge or Production release.
-- The batch now contains 17 proposed browser cases: Hash Text 4, JSON Minify 4 and JSON to XML 9. Existing Verify/ownership/artifact wiring is reused; no new workflow or runner.
-- JSON to XML has been completed on the WIP source side with optional root-element and array-item naming controls, name validation and focused recovery E2E cases. The frozen locale description is unchanged. Empty controls preserve legacy output. This is not yet validated or available in Production.
+- The batch now contains 18 proposed browser cases: Hash Text 4, JSON Minify 4 and JSON to XML 10. Existing Verify/ownership/artifact wiring is reused; no new workflow or runner.
+- JSON to XML has been completed on the WIP source side with optional root-element and array-item naming controls, Unicode-aware XML-name validation and focused recovery E2E cases. The frozen locale description is unchanged. Empty controls preserve legacy output. This is not yet validated or available in Production.
 - No tests/lint/typecheck/build/Playwright run was performed. The container could not resolve GitHub for a local checkout, and owner-reported Actions billing remains unconfirmed as unblocked. Keep this as the single active main-site source WIP; do not open a PR that would trigger blocked CI.
 - Commercialization decision remains unchanged: no unsupported pricing/paywall/account/cloud-storage implementation; JSON Workspace remains free/local-first/no-account; API Studio team monetization is deferred; AdSense remains BLOCKED/UNKNOWN pending owner-side evidence in Issue #196.
 
