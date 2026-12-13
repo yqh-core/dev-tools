@@ -3,7 +3,7 @@
 **Repository:** `yqh-core/dev-tools`  
 **Main base:** `3a052e4112a25a618e6054203cc86f748bdcb3f6`  
 **Working branch:** `test/p2-hash-json-converter-acceptance-20261213`  
-**Latest branch head at this checkpoint:** `fcf63d8221c53f3fdd5a4a20374a0674e9ad2a53`  
+**Code/test wiring commit:** `fcf63d8221c53f3fdd5a4a20374a0674e9ad2a53` (later commits on this branch add only the SEO continuity records)  
 **Status:** source/test changes committed on a working branch; not opened as a PR, not merged, not validated by CI or a browser run.
 
 ## Scope
