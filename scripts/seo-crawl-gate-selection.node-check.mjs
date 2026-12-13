@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { selectCrawlSites } from './seo-crawl-gate.mjs';
 
@@ -19,4 +20,19 @@ test('ordinary Main deployment scope selects only Main', () => {
 
 test('unknown scope is rejected instead of silently skipping checks', () => {
   assert.throws(() => selectCrawlSites('unknown'), /Unsupported crawl site scope/);
+});
+
+test('production crawls explicitly negotiate Brotli for Main and DigImg', async () => {
+  const workflow = await readFile(new URL('../.github/workflows/seo-production-crawl.yml', import.meta.url), 'utf8');
+
+  assert.match(
+    workflow,
+    /if \[\[ "\$\{\{ matrix\.slug \}\}" == "main" \]\]; then\s+crawl_args\+=\(--accept-encoding=br\)/,
+  );
+  assert.match(
+    workflow,
+    /elif \[\[ "\$\{\{ matrix\.slug \}\}" == "digimg" \]\]; then\s+crawl_args\+=\(--remove-query-params --accept-encoding=br\)/,
+  );
+  assert.match(workflow, /--accept-encoding=br/);
+  assert.match(workflow, /Measure live Brotli negotiation at the Cloudflare edge/);
 });

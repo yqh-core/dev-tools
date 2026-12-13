@@ -217,7 +217,13 @@ jobs:
           # documents (all self-canonicalize to /), so strip query strings in this SEO
           # crawl to avoid counting five copies of the same homepage as duplicate pages.
           crawl_args=()
-          if [[ "${{ matrix.slug }}" == "digimg" ]]; then
+          if [[ "${{ matrix.slug }}" == "main" ]]; then
+            # Ask SiteOne to negotiate Brotli on every visited Main URL; the
+            # separate curl probe below remains a focused Cloudflare edge check.
+            crawl_args+=(--accept-encoding=br)
+          elif [[ "${{ matrix.slug }}" == "digimg" ]]; then
+            # DigImg target-size query strings are tool-state selectors, not
+            # separate indexable documents; remove them while retaining Brotli.
             crawl_args+=(--remove-query-params --accept-encoding=br)
           fi
           "$SITEONE_BIN" \
