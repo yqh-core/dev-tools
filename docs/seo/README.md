@@ -14,6 +14,8 @@
 
 ---
 
+- **P1 generator reliability audit:** the shared JSON-to-code generator is used by both `/json-to-code/` and JSON Workspace's Generate Types operation. Source review identified target-language escaping, identifier-collision and heterogeneous-array inference gaps. Implementation is queued after the active P2 batch; no code or protected copy changed. [Audit](commercialization/json-to-code-generation-reliability-audit-2026-12-13.md).
+
 ## Historical checkpoint — 2026-12-11 (crawler SHA guard expanded with race-level tests)
 
 Current Main at that checkpoint: `8f35f01861355c65fac28dd29799627dba6d07b5`.
