@@ -1,27 +1,93 @@
+## Latest PR #530 validation update — 2026-12-13 (12:23 Asia/Taipei)
+
+**Main:** `44fba1895b0e6733d677ddafac74fdbf82b0c171`. Latest CSP candidate head: `af59c02636ecf6b13526f420a7b3ca2cd76c2ea6`.
+
+- CI [#49065949317](https://github.com/yqh-core/dev-tools/actions/runs/49065949317): **SUCCESS**.
+- Dedicated CSP Preview [#49065949285](https://github.com/yqh-core/dev-tools/actions/runs/49065949285): **SUCCESS**, both browser tests and all job steps passed.
+- Artifact [16655966430](https://github.com/yqh-core/dev-tools/actions/runs/49065949285/artifacts/16655966430) was downloaded and inspected. At 390px and 1440px the Worker JS returned HTTP 200 with the path-scoped policy `default-src 'none'; script-src 'unsafe-eval'; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'`. The strict inherited Report-Only policy remained present without `unsafe-eval`; the document enforcing CSP and 29 ordinary same-origin scripts per viewport also had no `unsafe-eval`. Both `pm.test` assertions passed, the mocked host relay was called once per viewport, runner result was PASS / HTTP 200, script-error count was 0, no CSP console error appeared, and direct Worker `fetch()` was rejected by the sandbox.
+- **Deployment identity qualification:** the Preview wait observed build marker `9de0172fbb3f01f72529b5cc61f68c1dab871a7f`, the last commit changing Pages CSP build inputs. Between that build-input SHA and `af59c02`, only a Worker-source comment, Preview workflow path filter and SEO documentation changed; executable Worker code did not change. This validates the deployed CSP build-input revision, but is not evidence of a separate Pages deployment/check for comment-only SHA `af59c02`.
+- Verify [#49065949276](https://github.com/yqh-core/dev-tools/actions/runs/49065949276): **IN PROGRESS** at the latest read. Typecheck/build and API Studio validation passed; Main Chromium E2E remained in progress. Do not merge PR #530 until full Verify is terminal success.
+- No Production deployment or production CSP change. `public/_headers` remains unchanged. No manual dispatch/rerun.
+
+---
+
+## Current execution overlay — 2026-12-13 (post-Verify, exact Main base)
+
+**Current Main:** `44fba1895b0e6733d677ddafac74fdbf82b0c171` (application-code baseline `18d33b95a851f132f9f243170ff2de72704fa21c`). Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the execution register.
+
+### Current WIP — one clean Mainline branch
+- Branch `test/p2-hash-json-converters-mainline-20261213` is based directly on the current Main and carries the previously prepared 16-path P2 batch.
+- Scope is existing routes only: Hash Text, JSON Minify and JSON to XML; 22 proposed browser cases (4/4/14), existing Verify/ownership wiring and one grouped responsive artifact. No new routes, guide expansion, public copy, title/H1/meta, keyword-map, canonical, robots, Sitemap or locale-indexation change.
+- JSON to XML has optional root-element and array-item controls matching the frozen English description. The XML-name subset uses Unicode letters plus Unicode decimal digits and explicitly rejects superscript-number symbols such as `²`; regression evidence is in the acceptance batch record.
+- The branch also carries three source audits: AdSense public disclosure, browser-local storage/request-path disclosure, and shared JSON-to-Code generator reliability. These are source findings, not legal review, paid-demand evidence or permission to alter public copy.
+- **Validation:** source-only review; no tests, lint, typecheck, build or Playwright run has been performed for this branch. It is not a PR. Do not dispatch validation solely to check billing; wait for owner confirmation that one consolidated exact-head cohort can run.
+
+### PR #530
+- Exact CI #49064583227 and Verify #49064583229: **SUCCESS**, including Main Chromium E2E and aggregate Build.
+- Dedicated CSP Preview #49064583249: **FAILURE BEFORE BROWSER TESTS** because the exact CoderKit Pages Preview/check was absent and only a stale deployment marker was served. The Worker-specific CSP and direct-network assertions remain unverified. PR stays open/unmerged; Production CSP is untouched.
+
+### Commercialization boundary
+- AdSense remains BLOCKED / UNKNOWN pending current owner-side Sites, ads.txt, Policy Center Policy + Regulatory/TCF and Privacy & Messaging / certified TCF CMP evidence (Issue #196).
+- JSON Workspace stays fully free/local-first/no-account. API Studio team/B2B remains deferred; no price, paywall, account, hosted secrets, remote storage, checkout or revenue is established.
+- S1′ copy freeze remains active; privacy and advertising disclosure edits remain prepared only. No traffic/performance analytics, Production, DNS/Cloudflare, consent, account, ad or payment mutation occurred.
+
+---
+
 ## Current execution overlay — 2026-12-13 (supersedes 2026-12-12 overlay)
 
-**Current Main:** `f426e0796ec62eec104bea11f0bebc962ec5248d` (documentation-only merge after product-code baseline `18d33b95a851f132f9f243170ff2de72704fa21c`). Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the execution register.
+**Current Main:** `3a052e4112a25a618e6054203cc86f748bdcb3f6` (PR #532 documentation-only merge after product-code baseline `18d33b95a851f132f9f243170ff2de72704fa21c`). Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the execution register.
+
+### Current WIP — 2026-12-13 continuation
+
+- Working branch: `test/p2-hash-json-converters-mainline-20261213`, based on Main `3a052e4112a25a618e6054203cc86f748bdcb3f6`; no PR, merge or Production release.
+- The batch now contains 22 proposed browser cases: Hash Text 4, JSON Minify 4 and JSON to XML 14. Existing Verify/ownership/artifact wiring is reused; no new workflow or runner.
+- JSON to XML has been completed on the WIP source side with optional root-element and array-item naming controls, Unicode-aware XML-name validation, top-level array/root wrapping, combined root + array naming, reserved-key rejection and focused recovery E2E cases. The frozen locale description is unchanged. Empty controls preserve legacy output. This is not yet validated or available in Production.
+- No tests/lint/typecheck/build/Playwright run was performed. The container could not resolve GitHub for a local checkout, and owner-reported Actions billing remains unconfirmed as unblocked. Keep this as the single active main-site source WIP; do not open a PR that would trigger blocked CI.
+- Commercialization decision remains unchanged: no unsupported pricing/paywall/account/cloud-storage implementation; JSON Workspace remains free/local-first/no-account; API Studio team monetization is deferred; AdSense remains BLOCKED/UNKNOWN pending owner-side evidence in Issue #196.
+
+
+### Commercialization / trust disclosure audit extension — 2026-12-13
+
+Two source audits are complete and documented:
+- [AdSense public-disclosure audit](../commercialization/adsense-public-disclosure-audit-2026-12-13.md): stale Privacy Policy GA4 / localStorage statements and incomplete account-side CMP distinction.
+- [Privacy, storage and request-path audit](../commercialization/privacy-data-handling-disclosure-audit-2026-12-13.md): About / FAQ "never stored" claims conflict with browser-local persistence in JSON Workspace, HTTP Status, WHOIS and API Debugger; About also misstates WHOIS, HTTP Status and Today-in-History request paths.
+
+Both remain **SOURCE AUDIT COMPLETE / PUBLIC COPY RELEASE HELD** under S1′. Do not edit About, FAQ or Privacy Policy until a formal copy-clearance record authorizes one coordinated EN/ZH batch. Keep analytics consent separate from AdSense advertising CMP. Issue #196 remains BLOCKED / UNKNOWN until current owner-side Sites, ads.txt, Policy Center including Regulatory/TCF and Privacy & Messaging/CMP evidence is supplied. No account, ad, consent, production or page-copy mutation was performed. No traffic/performance data or test/build/CI run was used.
 
 ### Integrated state
 
+
 - **PR #527:** merged as `f11f7fa1c98e738797ece80626696c16b51d154a`; exact candidate `55a4e0abb12cf08f0c501557b83ce6dd2916f118` passed Verify #48989992975 including Main Chromium E2E, and CI #48989992984 passed.
 - **PR #529:** merged as `18d33b95a851f132f9f243170ff2de72704fa21c`; canonical README/tool link generation and 121 unique canonical links are integrated.
-- **PR #531:** merged as `f426e0796ec62eec104bea11f0bebc962ec5248d`; documentation-only. No runtime source or workflow changes.
-- Post-merge Main CI/Verify #48993233987/#48993233965 performed docs-only classification/aggregate checks; Verify intentionally skipped Main product validation. The separate exact #527 candidate run remains the current browser-suite evidence.
+- **PR #531:** merged as `f426e0796ec62eec104bea11f0bebc962ec5248d`; documentation-only.
+- **PR #532:** merged as `3a052e4112a25a618e6054203cc86f748bdcb3f6`; documentation-only. No application/runtime source or workflow change.
+- Post-merge docs-only Main CI/Verify completed classifier/aggregate checks; Verify skipped the Main product lane by design. PR #527's exact candidate Verify remains the browser-suite evidence.
 - Production crawl #48993261781: 260/260 HTTP 200, no 404/redirect/transport errors. Technical crawl only; not indexing, traffic or revenue evidence.
+
+### Next source-backed candidate — JSON to Code (queued, not active)
+
+Source-level P1 review is now documented in [JSON to Code generation reliability audit](../commercialization/json-to-code-generation-reliability-audit-2026-12-13.md): unescaped C# attribute / Go struct-tag string interpolation, normalized/reserved-identifier and nested-model collisions, plus heterogeneous arrays inferred from only the first item. The same generator is imported by JSON Workspace's existing `types` pipeline operation, so this affects the connected workbench as well as `/json-to-code/`. The route has eight component-level tests; no same-folder E2E spec was found. This is a source-backed candidate, not a confirmed Production defect, security exploit or paid-demand signal. After the current Hash Text / JSON Minify / JSON to XML batch closes, implement one shared fix with target-specific escaping, deterministic collision handling, explicit mixed-array behavior, unit + browser acceptance, and compiler validation only where a real compiler is actually run. No code was changed by this audit.
+
 
 ### Acceptance coverage — old six-route queue CLOSED
 
 - Recursive Main inventory: 121 tool `index.ts` directories; 92 local E2E spec files; zero of those 92 missing from Verify's Chromium command or workflow ownership checker.
 - The prior six-route queue (Color Converter, JSON to CSV, JSON to YAML, List Converter, Text to Binary, Text to Unicode) was already present and passed in exact Verify #48989992975. Do not open a duplicate PR or add another workflow lane.
 - 29 tool folders have no same-folder E2E spec. Three PDF sibling folders are covered by the combined PDF suite; the other 26 are candidates for source/route review, not proven gaps. See [coverage reconciliation](acceptance-coverage-reconciliation-2026-12-13.md).
-- Next candidate batch from source review: Hash Text, JSON Minify, JSON to XML. Test-only and existing canonical routes; do not change S1′ page copy, keyword map, URL set, sitemap or indexation.
+
+### Current P2 WIP — Hash Text, JSON Minify and JSON to XML
+
+- Branch `test/p2-hash-json-converters-mainline-20261213`, code/test wiring commit `fcf63d8221c53f3fdd5a4a20374a0674e9ad2a53` (later commits on this branch add only the SEO continuity records), based on Main `3a052e4112a25a618e6054203cc86f748bdcb3f6`. This is a committed working branch, **not an open PR and not merged**.
+- Thirteen browser test cases are drafted: Hash Text (4), JSON Minify (4), JSON to XML (5). They cover source-backed behavior, known digest vectors, parser error recovery, XML escaping and arrays, downloads and 320px layouts.
+- All three specs appear once in Verify's Main Chromium command and once in `mainSpecs` in the ownership contract. The grouped responsive artifact and screenshot paths are registered.
+- No unit, lint, typecheck, build or browser test has been executed. Static source wiring checks passed; they are not validation evidence.
+- Do not open the PR or trigger CI/Verify until owner confirmation that the documented billing/account block is resolved; then use one exact-head integrated validation cohort.
 
 ### PR #530 — latest candidate not merge-ready
 
 - Current recorded candidate head `11b236a044ae5383da4f79a9af876e0d23498b63`.
 - CI #48999851465 failed six lint quote-style errors in the Preview E2E spec. Verify #48999851470 cancelled Main and API Studio validation. Dedicated Preview #48999852035 failed because the test expected `Tests 2/2`, while the runner returned `Tests 0/0 · pm.test 2/2` and `1/1 sent · 0 failed`. The script's two `pm.test` callbacks appear to pass, but final Worker CSP/network assertions were not reached.
-- Fix one coherent spec/formatting batch; do not merge or alter Production CSP. No global `'unsafe-eval'`, no page-wide weakening.
+- Do not merge or alter Production CSP; no global `'unsafe-eval'`, no page-wide weakening.
 
 ### Commercialization boundary
 
@@ -32,7 +98,7 @@
 
 ### Actions billing / validation control
 
-Last owner-reported Billing Overview snapshot (not independently refreshed): included compute $12.00/$12.00 used; five $0 budgets (Actions AI Credit SKUs, Codespaces, Packages, Actions and Git LFS) showed “Usage blocked”; earlier job-start error mentioned recent payment failure or a spending-limit increase; reset estimate was near 2027-01-01 at the time. Treat as an account/billing block, not a code failure. Do not dispatch/re-run blocked CI/Verify jobs or repeatedly check whether the account has changed. Resume one consolidated exact-head validation only after owner confirmation that billing is unblocked.
+Last owner-reported Billing Overview snapshot (not independently refreshed): included compute $12.00/$12.00 used; five $0 budgets (Actions AI Credit SKUs, Codespaces, Packages, Actions and Git LFS) showed “Usage blocked”; earlier job-start error mentioned recent payment failure or a spending-limit increase; reset estimate was near 2027-01-01 at the time. Do not dispatch/re-run/poll blocked CI/Verify jobs or open a PR just to check the account. Resume one consolidated exact-head validation only after the owner confirms billing is unblocked.
 
 ### Scope restrictions
 

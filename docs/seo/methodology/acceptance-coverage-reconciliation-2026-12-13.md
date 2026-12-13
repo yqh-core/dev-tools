@@ -1,9 +1,9 @@
 # Existing-tool E2E coverage reconciliation — 2026-12-13
 
 **Repository:** `yqh-core/dev-tools`  
-**Current Main:** `f426e0796ec62eec104bea11f0bebc962ec5248d`  
+**Current Main:** `44fba1895b0e6733d677ddafac74fdbf82b0c171` (PR #532 documentation-only child of `f426e0796ec62eec104bea11f0bebc962ec5248d`)  
 **Application-code baseline at PR #531 merge:** `18d33b95a851f132f9f243170ff2de72704fa21c`  
-**Method:** recursive Git tree inventory, exact workflow-file inclusion checks and read-only inspection of existing browser specs. No test, workflow, product or Production change was made by this audit.
+**Method:** recursive Git tree inventory and read-only inspection of Main's workflow/spec files. The 92-file count describes Main at this snapshot. A separate unmerged P2 WIP branch adds three more specs; its status is recorded below. No test execution or Production change is claimed.
 
 ## Verified coverage wiring
 
@@ -34,18 +34,40 @@ A directory-level inventory finds 29 tool folders without their own same-folder 
 
 - `ascii-table`, `ascii-text-drawer`, `benchmark-builder`, `bip39-generator`, `camera-recorder`, `chronometer`, `device-information`, `email-normalizer`, `emoji-picker`, `encryption`, `fullwidth-converter`, `hash-text`, `json-minify`, `json-to-code`, `json-to-xml`, `keycode-info`, `linux-commands`, `lorem-ipsum-generator`, `mac-address-lookup`, `morse-code-converter`, `random-port-generator`, `reaction-time-test`, `roman-numeral-converter`, `string-obfuscator`, `text-to-nato-alphabet`, `today-in-history`.
 
-### Next small acceptance cohort proposed from source review
+### Next small acceptance cohort prepared on a working branch
 
-1. **Hash Text** — it already has service unit tests but no route E2E. Add browser checks for known MD5/SHA-256 vectors, Hex/Base64/Base64URL/Binary encoding, Hex-only letter-case behavior and the existing 16-character MD5 convention. Do not persist synthetic input or output in screenshots/artifacts; verify the browser flow remains local.
-2. **JSON Minify** — no local unit/E2E spec. Cover JSON5-compatible input, compact output, invalid-input feedback/recovery, clearing and download behavior using the existing canonical route.
-3. **JSON to XML** — no local unit/E2E spec. Cover nested values, attributes, arrays and XML escaping; verify malformed-input feedback and download behavior. Assert actual serializer output only after confirming the fixture against the pinned `xml-js` implementation.
+1. **Hash Text** — branch `test/p2-hash-json-converters-mainline-20261213` adds four tests for MD5/SHA-256 reference vectors, Hex/Base64/Base64url/Binary encoding, Hex-only case/MD5 (16) behavior and 320px fit. Stable output test IDs were added to the existing inputs only.
+2. **JSON Minify** — branch adds four tests for JSON5 syntax, strict compact JSON output, malformed-input recovery, clear state, `minified.json` download and 320px fit.
+3. **JSON to XML** — branch now adds fourteen tests for nested objects, root-element override, multi-key root wrapping, top-level array wrapping, combined root + single-array-property naming, array-item renaming, sibling-array entry preservation, Unicode root names, invalid/reserved/whitespace XML-name feedback and recovery, attributes/text escaping, default repeated array items, malformed JSON recovery, `converted.xml` download and 320px fit.
 
-This is a source-backed product-quality proposal, not a traffic-derived priority or permission to edit protected page copy, keyword maps, route metadata or indexation policy. Reuse the existing Main Verify Chromium lane and artifact approach; do not create new infrastructure.
+**Working branch:** `test/p2-hash-json-converters-mainline-20261213`, initial test-wiring commit `fcf63d8221c53f3fdd5a4a20374a0674e9ad2a53`, with subsequent product, E2E and documentation commits, based on Main `3a052e4112a25a618e6054203cc86f748bdcb3f6`. Each new spec is present exactly once in Verify and the validation-ownership list; the grouped responsive artifact and three screenshot paths are wired. This is a source-reviewed WIP, not merged or validated. The branch adds three E2E spec files and 22 proposed cases in total (Hash Text 4, JSON Minify 4, JSON to XML 14). No tests or build ran. Keep the changes outside an open PR until billing is confirmed unblocked; then run one exact-head validation cohort. No protected copy, route, keyword map, indexation or monetization behavior changed.
+
+### Source-to-description discrepancy — product side addressed on the WIP branch
+
+- The prior source-only audit found that the English description in `locales/en.yml` promised root-element and array-item naming controls while the component exposed neither.
+- The working branch now adds both optional controls, preserves the prior conversion behavior when they are blank, validates XML element names and covers the new behavior/recovery in Playwright source.
+- The existing output area remains the live preview. No protected metadata or page copy was edited; the S1′ freeze remains in force.
+- This is a **source implementation candidate**, not yet tested, merged or deployed. Do not claim the feature is available in Production.
+- The implementation explicitly wraps a top-level array under a custom root as repeated item elements, converts primitive array values to XML text nodes, and rejects compact-mode reserved names / surrounding whitespace. The library's compact representation limitation is recorded in the batch note; same-named sibling arrays flatten into the selected repeated tag group.
+
+### Next source-backed candidate — JSON to Code (queued after the current batch)
+
+- The existing `/json-to-code/` route generates TypeScript, C#, Java and Go models; its current component-level unit suite contains eight tests, while no same-folder `json-to-code.e2e.spec.ts` was found in this source review.
+- Source review found a correctness boundary worth testing before any copy/keyword work: `src/tools/json-to-code/json-to-code.models.ts` interpolates input JSON property names directly into C# `JsonPropertyName("...")` string literals and Go raw struct-tag literals. Valid JSON keys containing quotes, backslashes, newlines or backticks can therefore produce malformed target-language source. Identifier normalization may also create reserved-word or collision cases for Java/C#/Go.
+- **This is a queued source-review candidate, not a confirmed Production defect or a new active workstream.** After the current Hash Text / JSON Minify / JSON to XML batch is validated and closed, design one focused unit + browser acceptance slice for escaped C#/Go metadata, reserved identifiers, normalized-name collisions, nested models, invalid JSON recovery and all four language outputs. Keep the route and protected copy unchanged; do not claim compiler validation unless an actual compiler is run.
+
 
 ## Validation and operating boundaries
 
-- This document records source inventory and the historical exact-head run above. **No test was run during the 2026-12-13 audit.**
-- Current Main `f426e079...` is a documentation-only child of `18d33b95...`; the latest docs-only Verify run skipped Main product validation by design. Do not describe that run as a fresh 92-spec execution.
+
+- The inventory source check and the P2 branch wiring check are read-only GitHub source inspections. **No test was run during the 2026-12-13 audit or for the new P2 branch.**
+- Current Main `3a052e4112a25a618e6054203cc86f748bdcb3f6` is a documentation-only child of `f426e079...`; docs-only Verify skipped Main product validation by design. Do not describe that run as a fresh 92-spec execution or as validation of the three new specs.
+- The P2 branch is not merged; do not count its three specs in Main's 92-file baseline until merge.
 - The last owner-reported Actions Billing Overview showed included compute usage at **$12.00 / $12.00**, five budget caps at **$0 / “Usage blocked”** (Actions AI Credit SKUs, Codespaces, Packages, Actions and Git LFS), and an earlier job-start message about failed recent account payment or a required spending-limit change. The snapshot projected the included-usage reset near **2027-01-01**. This is owner-reported historical state, not a newly fetched live account reading.
 - Do not manually re-dispatch, re-run or poll blocked CI/Verify jobs to see whether billing has changed. Read-only inspection of existing run results is allowed. Resume one consolidated exact-head validation only after the owner confirms the billing/account block is resolved.
 - No traffic, GSC, GA4, Bing, rank tracking, search-performance or analytics data was accessed. No Production deployment, AdSense action, consent mutation, payment/storage implementation, DNS/Cloudflare setting change or S1′ copy/route/indexation change was made.
+
+
+## Commercialization-relevant generator correctness — 2026-12-13
+
+The `/json-to-code/` route shares its inference/renderer module with JSON Workspace's existing Generate Types pipeline operation. A source-only audit identified three P1 correctness classes: unescaped source-language strings/tags, lossy identifier collisions/reserved names, and heterogeneous arrays inferred from only the first item. This is now a queued reliability candidate after the active Hash Text / JSON Minify / JSON to XML batch, not a confirmed Production defect or separate code WIP. See [the detailed audit](../commercialization/json-to-code-generation-reliability-audit-2026-12-13.md). The eight existing component tests were inspected but not run; compiler/browser validation remains outstanding.

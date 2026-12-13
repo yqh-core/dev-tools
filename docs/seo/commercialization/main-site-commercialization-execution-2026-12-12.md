@@ -1,22 +1,79 @@
+## Latest PR #530 validation update — 2026-12-13 (12:23 Asia/Taipei)
+
+**Main:** `44fba1895b0e6733d677ddafac74fdbf82b0c171`. Latest CSP candidate head: `af59c02636ecf6b13526f420a7b3ca2cd76c2ea6`.
+
+- CI [#49065949317](https://github.com/yqh-core/dev-tools/actions/runs/49065949317): **SUCCESS**.
+- Dedicated CSP Preview [#49065949285](https://github.com/yqh-core/dev-tools/actions/runs/49065949285): **SUCCESS**, both browser tests and all job steps passed.
+- Artifact [16655966430](https://github.com/yqh-core/dev-tools/actions/runs/49065949285/artifacts/16655966430) was downloaded and inspected. At 390px and 1440px the Worker JS returned HTTP 200 with the path-scoped policy `default-src 'none'; script-src 'unsafe-eval'; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'`. The strict inherited Report-Only policy remained present without `unsafe-eval`; the document enforcing CSP and 29 ordinary same-origin scripts per viewport also had no `unsafe-eval`. Both `pm.test` assertions passed, the mocked host relay was called once per viewport, runner result was PASS / HTTP 200, script-error count was 0, no CSP console error appeared, and direct Worker `fetch()` was rejected by the sandbox.
+- **Deployment identity qualification:** the Preview wait observed build marker `9de0172fbb3f01f72529b5cc61f68c1dab871a7f`, the last commit changing Pages CSP build inputs. Between that build-input SHA and `af59c02`, only a Worker-source comment, Preview workflow path filter and SEO documentation changed; executable Worker code did not change. This validates the deployed CSP build-input revision, but is not evidence of a separate Pages deployment/check for comment-only SHA `af59c02`.
+- Verify [#49065949276](https://github.com/yqh-core/dev-tools/actions/runs/49065949276): **IN PROGRESS** at the latest read. Typecheck/build and API Studio validation passed; Main Chromium E2E remained in progress. Do not merge PR #530 until full Verify is terminal success.
+- No Production deployment or production CSP change. `public/_headers` remains unchanged. No manual dispatch/rerun.
+
+---
+
+## Latest commercialization gate update — 2026-12-13 (after PR #530 terminal Verify)
+
+This update supersedes the older operational snapshots below while preserving their historical evidence.
+
+### Product-quality candidate
+- The clean WIP branch `test/p2-hash-json-converters-mainline-20261213` is based directly on Main `44fba1895b0e6733d677ddafac74fdbf82b0c171` and carries 16 changed paths. It proposes 22 existing-route browser cases for Hash Text (4), JSON Minify (4) and JSON to XML (14), with no URL expansion, protected-copy/metadata change or monetization behavior.
+- JSON to XML adds optional root-element and array-item naming controls to fulfil the existing frozen English description. Its conservative validator uses Unicode decimal digits (`\\p{Nd}`) for suffixes and rejects XML-invalid symbols such as `valid²`; a browser regression and W3C NameChar rationale are included.
+- The branch also carries source-only audits for AdSense disclosure, local storage/request-path privacy and JSON-to-Code generation reliability. These audits do not authorize public-copy edits or establish paid demand.
+
+### PR #530 exact-head gate
+- CI #49064583227: **SUCCESS**.
+- Verify #49064583229: **SUCCESS**, including Main Chromium E2E, API Studio validation, artifact checks and aggregate Build.
+- Dedicated CSP Preview #49064583249: **FAILURE BEFORE BROWSER TESTS** because the exact CoderKit Pages Preview/check did not appear; the fixed URL kept serving the prior build marker through all 36 attempts. No Worker-specific response header or network-containment result was collected. Keep PR #530 open and release-held; do not change Production CSP or accept a stale Preview.
+
+### Monetization decisions remain gated
+- **JSON Workspace:** all nine existing operations remain free, local-first and no-account. No account, paywall, cloud storage, subscription or checkout.
+- **API Studio:** team/B2B packaging remains deferred until repeatable costly workflow evidence and a real security, privacy, retention, deletion, support and operating-cost design exist.
+- **AdSense:** **BLOCKED / UNKNOWN** pending owner-side Sites/ads.txt, Policy Center Policy + Regulatory/TCF, and Privacy & Messaging / certified TCF CMP evidence. The 2026-10-15 TCF-report migration to Policy Center → Regulatory issue is recorded in Issue #196. No review request, auto-ad placement or account/consent change.
+- **Public privacy/disclosure copy:** source audits are **PREPARED / COPY RELEASE HELD** by S1′. No About, FAQ or Privacy Policy text was changed.
+
+The P2 branch is not a PR and has not been validated. The previous Actions billing snapshot is owner-reported historical evidence, not a live account-state result; no manual workflow dispatch/rerun was performed. No traffic/performance analytics or revenue reports were queried. No Production deployment, payment or external configuration mutation occurred.
+
+---
+
+## Latest commercialization gate update — 2026-12-13 (04:15 UTC / 12:15 Asia/Taipei)
+
+This update supersedes older operational snapshots below while preserving their exact historical evidence.
+
+### Product quality as the commercialization prerequisite
+- The P2 branch `test/p2-hash-json-converters-mainline-20261213` contains 22 proposed existing-route browser cases for Hash Text, JSON Minify and JSON to XML. The XML converter's optional root-element and array-item names now exist in source on that branch to meet the frozen route description. These changes are **not merged, tested or Production-available**. They improve reliability and task completion; they are not paid features or evidence of willingness to pay.
+- The same WIP contains source audits of the public trust/privacy disclosure and shared JSON-to-Code generation reliability. S1′ public page copy remains frozen; no EN/ZH About, FAQ or Privacy Policy edit is authorized by the audits alone.
+
+### Security / operational quality gate — PR #530
+- Exact candidate `9de0172fbb3f01f72529b5cc61f68c1dab871a7f`: CI #49064583227 **SUCCESS**; API Studio validation #49064583229 **SUCCESS**; Main Chromium Verify #49064583229 still **IN PROGRESS**.
+- CSP Preview #49064583249 failed before browser execution because the fixed CoderKit branch URL returned only stale build marker `14582b4f1467d85c99f9bba82a2ade064623ac2d` for all 36 attempts; no exact-head `Cloudflare Pages: coderkit` check was present. Only the API Studio Pages check was in progress. Therefore no new Worker-only response header, no strict non-Worker response, and no direct-network containment result were observed. This is an infrastructure/readiness blocker, not proof of a Worker-policy defect or pass. PR remains open/unmerged; Production header source untouched.
+
+### Monetization decisions remain gated
+- **JSON Workspace:** nine operations remain free, local-first and no-account. No paywall, pricing, account, hosted storage, checkout, subscription or collaboration plan is justified by the current product-quality work.
+- **API Studio:** team/B2B packaging remains deferred under Issue #303 until repeatable costly workflow evidence and verified backend security, privacy, retention, deletion, support and operating-cost design exist.
+- **AdSense:** **BLOCKED / UNKNOWN**. The prepared audit now records Google’s 2026-10-15 change: the former separate TCF error report was removed and TCF-string errors now appear in **Policy Center → Regulatory issue**. The owner evidence still needed is current Sites approval + ads.txt state, Policy Center regulatory/policy/ad-serving status, and Privacy & Messaging / certified TCF CMP integration. See [Issue #196](https://github.com/yqh-core/dev-tools/issues/196). No review request, auto-ad placement, publisher-account action or ad-serving configuration changed.
+- GA4 analytics opt-in is not an advertising CMP. It is not a substitute for TCF/CMP evidence or an AdSense approval signal.
+- GitHub Actions billing: the previous owner-reported $12/$12 included compute and $0 “Usage blocked” budgets remain a historical snapshot, not a live recheck. Successful CI and API Studio jobs on PR #530 confirm those jobs actually ran, but do not prove every limit is resolved. No manual dispatch/rerun was performed.
+
+No traffic, GSC, GA4, Bing search performance, rankings, analytics, ad-performance or revenue data was accessed. No Production, DNS, Cloudflare/Pages setting, account, consent, ad, payment or public SEO copy change was made.
+
+---
+
 # DigDevBox main-site commercialization execution — 2026-12-12
 
 > Status: decision record and gated execution plan. This is not a pricing announcement, payment launch, AdSense approval, or Production release authorization.
 
-## Latest operational follow-up — 2026-12-13 (Asia/Taipei)
+## Product-quality continuation — 2026-12-13
 
-- Last observed Main before this docs handoff: `3a052e4112a25a618e6054203cc86f748bdcb3f6` (PR #532 documentation-only reconciliation). The application-code baseline remains `18d33b95a851f132f9f243170ff2de72704fa21c`.
-- PR #530 current branch `csp-observe` exact head: `14582b4f1467d85c99f9bba82a2ade064623ac2d`. The two `Tests 2/2` references were changed to `pm.test 2/2`, but this label-only edit did not fix Worker execution.
-- Dedicated Preview #49063467794 failed at the API Debugger Worker acceptance. The page-level Report-Only observation passed, but the runner showed `1/1 sent · 1 failed · Tests 0/0 · Iterations 1`; the custom script assertions did not execute. Trace artifact #16655330329 records the Worker JS returning HTTP 200 with the generic site-wide enforcing CSP, no path-specific Worker policy and no `'unsafe-eval'`. The intended isolated Worker response policy remains unproven/unapplied in this Preview. CI #49063468098 and Verify #49063467813 were still in progress at the last read. PR #530 remains open/release-held.
-- Required follow-up is a verifiable Preview-only Worker response-policy mechanism plus Worker-side failure/policy evidence. Preserve the source/Production CSP unchanged; do not add global `'unsafe-eval'`, broaden the site-wide policy or alter Production settings.
-- Commercialization decisions are unchanged: AdSense remains BLOCKED/UNKNOWN pending owner-side Sites/ads.txt, Policy Center and Privacy & Messaging / certified TCF CMP evidence (Issue #196); JSON Workspace remains entirely free/local-first/no-account; API Studio B2B/team monetization remains deferred pending repeated costly-workflow evidence and a server-side operating/security design (Issue #303). No pricing, paywall, checkout, remote storage, ad placement or review request is authorized by this checkpoint.
-- The next product-quality cohort remains the three existing routes Hash Text, JSON Minify and JSON to XML, to be prepared only after the current shared Verify Chromium cohort is terminal. No URL, page copy, keyword map, canonical, robots, Sitemap or locale policy change is included.
-- No traffic, GSC, GA4, Bing performance, rankings, search-performance or analytics data was accessed. No Production, DNS, Cloudflare/Pages, AdSense, consent or paid-spend mutation occurred. The last owner-reported Actions billing snapshot remains historical and unconfirmed; no manual workflow reruns or dispatches were made.
+- The active main-site WIP branch `test/p2-hash-json-converters-mainline-20261213` now includes a source-side correction for the existing JSON to XML route: optional root-element and array-item naming controls, Unicode-aware XML-name validation, reserved-key handling, root-array wrapping, combined root/array naming and fourteen proposed browser assertions. This aligns the shipped-candidate behavior with the existing frozen page description without rewriting public copy or adding a URL.
+- The work improves task completeness and searcher trust, but is **not** evidence of paid demand, conversion, revenue or Production availability. No price, account, cloud storage, paywall, checkout or payment change is included.
+- JSON Workspace remains free/local-first/no-account; API Studio team/B2B monetization remains deferred; AdSense remains BLOCKED/UNKNOWN until current owner-side Sites/ads.txt, Policy Center and Privacy & Messaging / certified TCF CMP evidence is recorded under Issue #196.
+- The code/test branch is not a PR and has not been run through CI, lint, typecheck, build or browser tests. Keep all commercial gates intact; no ad, consent, account or payment action is authorized by this product-quality improvement.
 
 ## Current status superseding older execution snapshots — 2026-12-13
 
 This status supersedes earlier Main/PR release snapshots below. Historical check results remain attributed to their exact heads.
 
-- Current Main is `f426e0796ec62eec104bea11f0bebc962ec5248d`, PR #531's documentation-only merge. Its parent is `18d33b95a851f132f9f243170ff2de72704fa21c`; the merge changes only three SEO documentation files, not application/runtime source or validation workflows.
+- Current Main is `3a052e4112a25a618e6054203cc86f748bdcb3f6`, merged through PR #532. PR #532 is a documentation-only child of `f426e0796ec62eec104bea11f0bebc962ec5248d`; it does not change application/runtime source, validation workflows or monetization behavior.
 - PR #527 is integrated as `f11f7fa1c98e738797ece80626696c16b51d154a`; exact Verify [#48989992975](https://github.com/yqh-core/dev-tools/actions/runs/48989992975) passed Main validation, including the targeted Chromium E2E step, on exact candidate `55a4e0abb12cf08f0c501557b83ce6dd2916f118`. PR #529 is integrated as `18d33b95a851f132f9f243170ff2de72704fa21c`; PR #531's docs-only merge follows it.
 - A recursive source audit found 121 tool entry directories and 92 local Playwright E2E spec files. All 92 spec files are wired into the existing Verify Chromium command and ownership check. The six-route cohort described as “next” in earlier backlog text is already covered and passed in #527's exact Verify run. The remaining 29 folders without a same-folder spec are candidates for review, not automatically proven test gaps; three PDF siblings are included in the shared PDF E2E suite.
 - The next proposed source-backed acceptance batch is Hash Text, JSON Minify and JSON to XML. These remain existing URLs; no page copy, URL, keyword map, canonical, robots, Sitemap or locale-indexation change is included.
@@ -27,6 +84,7 @@ This status supersedes earlier Main/PR release snapshots below. Historical check
 - The last owner-reported Actions Billing Overview showed included compute usage at $12.00/$12.00, five $0 “Usage blocked” budgets (Actions AI Credit SKUs, Codespaces, Packages, Actions and Git LFS), and an earlier job-start block about failed recent account payment or spending-limit requirements. Its reset estimate was near 2027-01-01 at the time of that snapshot. This is not a live account recheck: do not dispatch or rerun blocked workflows until the owner confirms the account/billing condition is resolved.
 - No traffic, GSC, GA4, Bing, rankings, search-performance, analytics or revenue-report data was accessed. No AdSense/account, payment, cloud-storage, consent, Production, DNS, Cloudflare/Pages setting or S1′ content mutation occurred.
 
+- A source/test WIP branch `test/p2-hash-json-converters-mainline-20261213` prepares browser acceptance for three existing tools (Hash Text, JSON Minify and JSON to XML). It adds no price, entitlement, account, storage, checkout, ad, consent or revenue capability and is not merged or validated. The free/local-first JSON Workspace decision and all current monetization gates remain unchanged.
 ## CSP Worker candidate status — 2026-12-13 (latest recorded head)
 
 - Earlier dedicated Preview evidence confirmed the API Debugger Worker failed under the page's strict Worker CSP with an explicit `EvalError` when its isolated script runtime invoked the `Function` constructor. The Worker asset and the synthetic same-origin relay returned HTTP 200; this was a Worker policy compatibility issue, not proof of a relay outage.
@@ -187,3 +245,30 @@ Continue source-backed work on the existing product routes and technical discove
 - The README/documentation batch is being re-based from current Main because the previous #517 branch is no longer mergeable. The candidate is a documentation/build-generator integration only; the build's existing README drift guard must pass on the new exact head.
 - Competitor plan features and prices remain market-positioning evidence, not DigDevBox willingness-to-pay. No price, paid entitlement, payment provider, checkout, conversion or revenue is established.
 - No traffic, GSC, GA4, Bing performance, rankings, search-performance or analytics data was accessed. No Production publish, ad/consent change, payment/account/storage implementation or paid spend occurred.
+
+
+## Public privacy disclosure reconciliation — 2026-12-13
+
+**Status: PREPARED / PUBLIC-COPY RELEASE HELD.** A Main-source audit identified stale Privacy Policy statements in both EN and ZH: the pages say Google Analytics is not deployed, describe only one local-storage preference and state that the site does not use cookies to track behavior, while the current Main `analytics-consent.js` implements GA4 loading and path-only page views after explicit analytics acceptance and stores a separate consent choice. The Privacy Policy also names two backend-query features while the current FAQ and source identify a third, automatic first-party `/api/today` request.
+
+Audit and source blob SHAs: [AdSense public-disclosure audit](adsense-public-disclosure-audit-2026-12-13.md). This is source-level evidence only; no runtime visitor, cookie population, ad-serving or account approval state is inferred.
+
+Keep #196 **BLOCKED / UNKNOWN** pending current owner-side Sites, ads.txt, Policy Center (including Regulatory / TCF) and Privacy & Messaging / CMP evidence. Keep all affected Privacy Policy and FAQ text **NOT AUTHORIZED FOR EDITING** under the S1′ copy freeze. No public content, GA4, AdSense, CMP, account, consent or Production configuration changed. No tests or build were run.
+
+
+## JSON generation reliability — P1 product-trust candidate (2026-12-13)
+
+A current-Main source audit found correctness gaps in the shared JSON-to-code generator used by both the standalone `/json-to-code/` tool and JSON Workspace's existing **Generate Types** pipeline operation: unescaped JSON property names can corrupt C# attributes / Go struct tags; lossy identifier normalization can collide or emit reserved/invalid identifiers; and heterogeneous arrays are typed from only their first element. Full source paths, blob SHAs and acceptance scope are recorded in [JSON to Code generation reliability audit](json-to-code-generation-reliability-audit-2026-12-13.md).
+
+Disposition: **P1 PRODUCT RELIABILITY / IMPLEMENTATION QUEUED AFTER THE ACTIVE P2 BATCH**. Keep the shared implementation single-source and improve it before considering any paid continuity feature. This is not evidence of market demand, a Production incident or a paid feature. JSON Workspace stays free/local-first/no-account. No page copy, URL, keyword map, account, remote storage, payment, runtime source or test was changed by this audit.
+
+
+## Privacy, browser storage and request-path disclosure audit — 2026-12-13
+
+A second, broader source audit is recorded in [privacy-data-handling-disclosure-audit-2026-12-13.md](privacy-data-handling-disclosure-audit-2026-12-13.md). It identifies additional EN/ZH About and FAQ issues beyond the GA4 mismatch already recorded:
+
+- About says user input is never stored, but JSON Workspace intentionally persists pipeline inputs in browser localStorage; HTTP Status stores the entered URL; WHOIS stores the entered domain; API Debugger persists request fields, environment data, history, saved requests, assertions and scripts. These are browser-local, not cloud storage, but they are still storage. JSON Workspace explicitly warns it is not encrypted.
+- About / FAQ blur the request chain: WHOIS sends the entered domain to a first-party Pages Function that then calls public RDAP / IANA infrastructure; HTTP Status sends the entered URL to a first-party Pages Function that fetches the selected destination; Today in History automatically calls the first-party `/api/today` function, which uses an in-code dataset and does not forward a user-entered value to a third party.
+- About's "we collect nothing" and the FAQ's blanket "not stored" statements need careful reconciliation with optional GA4 analytics, browser-local persistence and route-specific request behavior. Analytics consent is not AdSense advertising consent.
+
+This is source-level documentation only. No public About/FAQ/Privacy copy or storage/network behavior was changed. Preserve S1′ and keep all copy edits **PREPARED / NOT AUTHORIZED** until formal clearance. Do not claim the three known routes exhaust every network-capable tool; the full 121-tool request inventory is not complete. AdSense remains BLOCKED / UNKNOWN pending owner-side Sites, Policy Center (including Regulatory/TCF) and Privacy & Messaging/CMP evidence.

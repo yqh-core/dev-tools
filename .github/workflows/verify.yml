@@ -203,7 +203,22 @@ jobs:
           src/tools/text-to-binary/text-to-binary.e2e.spec.ts
           src/tools/text-to-unicode/text-to-unicode.e2e.spec.ts
           src/tools/token-generator/token-generator.e2e.spec.ts
+          src/tools/hash-text/hash-text.e2e.spec.ts
+          src/tools/json-minify/json-minify.e2e.spec.ts
+          src/tools/json-to-xml/json-to-xml.e2e.spec.ts
           --project=chromium
+
+      - name: Upload Hash Text and JSON converters responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: hash-json-converters-responsive-${{ github.sha }}
+          path: |
+            test-results/**/seo-p2-hash-text-320.png
+            test-results/**/seo-p2-json-minify-320.png
+            test-results/**/seo-p2-json-to-xml-320.png
+          if-no-files-found: warn
+          retention-days: 3
 
       - name: Upload P0 SEO tool responsive screenshots
         if: always()
