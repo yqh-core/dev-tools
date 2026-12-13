@@ -19,7 +19,7 @@
 
 ### Current P2 WIP — Hash Text, JSON Minify and JSON to XML
 
-- Branch `test/p2-hash-json-converter-acceptance-20261213`, latest head `fcf63d8221c53f3fdd5a4a20374a0674e9ad2a53`, based on Main `3a052e4112a25a618e6054203cc86f748bdcb3f6`. This is a committed working branch, **not an open PR and not merged**.
+- Branch `test/p2-hash-json-converter-acceptance-20261213`, code/test wiring commit `fcf63d8221c53f3fdd5a4a20374a0674e9ad2a53` (later commits on this branch add only the SEO continuity records), based on Main `3a052e4112a25a618e6054203cc86f748bdcb3f6`. This is a committed working branch, **not an open PR and not merged**.
 - Thirteen browser test cases are drafted: Hash Text (4), JSON Minify (4), JSON to XML (5). They cover source-backed behavior, known digest vectors, parser error recovery, XML escaping and arrays, downloads and 320px layouts.
 - All three specs appear once in Verify's Main Chromium command and once in `mainSpecs` in the ownership contract. The grouped responsive artifact and screenshot paths are registered.
 - No unit, lint, typecheck, build or browser test has been executed. Static source wiring checks passed; they are not validation evidence.
