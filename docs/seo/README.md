@@ -1,6 +1,6 @@
 ## Current Main and execution checkpoint — 2026-12-13 (after PR #535)
 
-**Main:** `1becd75c34bcbbc935b31dc924233bbc4f1894e2`. Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the live execution register.
+**Main:** `97a63aca41ec10c2dd50bd7db35bbfb5fdfaacc6` (docs-only closeout after application-code baseline `1becd75c34bcbbc935b31dc924233bbc4f1894e2`). Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the live execution register.
 
 ### Integrated work
 - PR [#534](https://github.com/yqh-core/dev-tools/pull/534) merged as `ffe88ccc54aeda6ba86d1077028b63f9a7242a85`: Hash Text, JSON Minify and JSON-to-XML existing-route acceptance, XML-name controls and serializer compatibility. Exact PR CI/Verify, 520/520 Chromium and artifacts passed; Main production smoke, homepage visual and technical SEO crawl passed on the subsequent exact Main revision.
@@ -23,7 +23,7 @@
 1. Close out the exact Main post-merge deployment/smoke/crawl state. No traffic, GSC, GA4, Bing performance, ranking, search-performance, ad-performance or revenue data is part of this checkpoint.
 2. Keep the S1′ content freeze, URL/title/H1/meta locks, keyword map, canonical, robots, Sitemap, locale and consent boundaries unchanged.
 3. After post-merge closeout, conduct a source-first review of remaining existing tools without a dedicated local E2E spec; select only a confirmed user-task/data-handling/accessibility/correctness gap. Current Main has 121 tool entry directories and 95 local tool E2E specs; all 95 paths are present exactly once in both Verify Chromium wiring and the validation-ownership contract. The 23 remaining no-local-spec candidates are source-review targets, **not confirmed defects or test requirements**. Three PDF sibling routes already share the PDF tools E2E suite. Do not chase spec counts or add routes.
-4. Treat the AdSense and privacy disclosure audits as prepared source evidence only. Public-copy edits remain held pending explicit coordinated EN/ZH clearance. AdSense remains BLOCKED/UNKNOWN pending owner-side account evidence; API Studio B2B remains deferred; JSON Workspace stays free, local-first and no-account. PR #530 remains security-held.
+4. The bilingual privacy-disclosure copy package is now prepared as an **internal draft only** at [bilingual-privacy-disclosure-copy-clearance-draft-2026-12-13.md](commercialization/bilingual-privacy-disclosure-copy-clearance-draft-2026-12-13.md). It does not authorize public-copy edits: S1′ clearance, a complete source/data-flow inventory, current AdSense Sites/Policy Center evidence and Privacy & messaging / CMP verification remain release gates. AdSense remains BLOCKED/UNKNOWN; API Studio B2B remains deferred; JSON Workspace stays free, local-first and no-account. PR #530 remains security-held.
 
 ### Unchanged restrictions
 No new URL, public copy, SEO metadata, canonical/robots/Sitemap/locale/consent behavior, paywall, account, hosted storage, checkout, ad/CMP or CSP change. No paid spend. No traffic or analytics data accessed. A green CI/build/Preview is not proof of Production deployment, indexing, search visibility, demand or revenue.
