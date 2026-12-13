@@ -4,6 +4,11 @@
  * 用户脚本只在这里跑：Worker 上下文没有 DOM、没有 window、没有页面凭据引用；
  * 超时与资源控制由主线程（script-sandbox.ts）terminate 负责；
  * pm.sendRequest 不在 Worker 直发网络，而是消息往返主线程的 apiproxy（权限控制在宿主）。
+ * CSP contract: this bundled asset is expected to be served only under the path-scoped
+ * /assets/script-worker-*.js response policy. Dynamic evaluation belongs only
+ * to this isolated Worker; connect-src 'none' and worker-src 'none' keep direct
+ * network access and child Workers closed. Keep the response rule and Preview
+ * regression checks synchronized with changes to this runtime.
  */
 import { type BridgeResponse, CONSOLE_TOTAL_MAX_BYTES, type RuntimeIO, type ScriptOutcomeData, type ScriptSnapshot, createPmAPI, installSandboxGuards, utf8Bytes } from './script-runtime';
 

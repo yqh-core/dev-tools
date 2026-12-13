@@ -8,6 +8,7 @@ on:
     paths:
       - 'public/_headers'
       - 'src/csp-report-only.e2e.spec.ts'
+      - 'src/tools/api-debugger/script-*.ts'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'playwright.config.ts'

@@ -1,3 +1,22 @@
+## Latest exact-head checkpoint — 2026-12-13 (12:20 Asia/Taipei)
+
+**Current Main:** `44fba1895b0e6733d677ddafac74fdbf82b0c171` (PR #533 documentation-only). **Application/runtime baseline:** `18d33b95a851f132f9f243170ff2de72704fa21c`.
+
+### PR #530 — exact CSP Worker validation
+- Candidate `9de0172fbb3f01f72529b5cc61f68c1dab871a7f): CI #49064583227 **SUCCESS**; Verify #49064583229 **SUCCESS** including full Main Chromium cohort, typecheck/build, API Studio product validation and aggregate build.
+- Dedicated Preview #49064583249 **FAILED BEFORE BROWSER TESTS**. Its 36-attempt readiness step saw stale CoderKit build marker `14582b4f1467d85c99f9bba82a2ade064623ac2d` on every attempt; exact-head check-runs had no `Cloudflare Pages: coderkit` check. The prior response headers were returned, and the production-header assertion, Chromium setup and Worker-policy/network tests were skipped.
+- Conclusion: the code's Main/CI acceptance is green, but the new Worker-only CSP behavior remains **UNVERIFIED**. Failure is a CoderKit Preview deployment/readiness blocker, not a demonstrated Worker policy regression. Keep PR #530 open and do not merge.
+- Candidate trigger correction: add `src/tools/api-debugger/script-*.ts` to the CSP Preview workflow's PR path filters and document the Worker response-CSP contract beside the isolated Worker runtime. This makes relevant Worker source changes trigger both CoderKit's app build and the dedicated Preview acceptance. It is staged for a new single exact-head validation; success has not yet been observed.
+
+### SEO/product work queue
+- P2 WIP branch `test/p2-hash-json-converter-acceptance-20261213`: 22 proposed browser cases for Hash Text, JSON Minify and JSON to XML across existing routes only. Includes optional XML root/item naming behavior to match frozen route description. Static source review only; not yet validated or merged.
+- Existing SEO architecture remains authoritative. No new URLs, keyword-map changes, S1′ copy changes, canonical/robots/Sitemap/locale changes.
+- Commercial gates: JSON Workspace free/local-first/no-account; API Studio B2B deferred; AdSense BLOCKED/UNKNOWN pending owner-side evidence. Google TCF report moved to Policy Center → Regulatory issue on 2026-10-15; see Issue #196. Disclosure audits remain prepared/source-only, no public copy clearance.
+
+No traffic, GSC, GA4, Bing performance, rankings, analytics, ad-performance or revenue data was accessed. No Production, DNS, Cloudflare Pages configuration, consent, ad, account or payment changes were made. The previous Actions billing snapshot remains historical; no manual re-runs/dispatches were made.
+
+---
+
 # DigDevBox SEO execution checkpoint — 2026-12-13
 
 **Current Main:** `f426e0796ec62eec104bea11f0bebc962ec5248d` (documentation-only child of application-code baseline `18d33b95a851f132f9f243170ff2de72704fa21c`)  

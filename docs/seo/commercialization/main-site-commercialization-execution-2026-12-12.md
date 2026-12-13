@@ -1,3 +1,16 @@
+## Latest commercialization and release gate — 2026-12-13 (12:20 Asia/Taipei)
+
+- PR #530 candidate `9de0172fbb3f01f72529b5cc61f68c1dab871a7f` passed CI #49064583227 and complete Verify #49064583229, including Main Chromium and API Studio validation. Dedicated CSP Preview #49064583249 stopped at readiness: all 36 attempts served old CoderKit marker `14582b4`, while the exact commit lacked the `Cloudflare Pages: coderkit` check. Browser policy and direct-network tests did not run. Treat this as a Pages Preview deployment gate; keep PR unmerged and Production CSP unchanged.
+- A follow-up trigger correction adds the API Debugger Worker source family (`src/tools/api-debugger/script-*.ts`) to the dedicated CSP Preview workflow's path filter and records the Worker response-policy contract beside its runtime. This should make the app-source PR change result in a fresh CoderKit Preview; this is an implementation hypothesis until exact-head Pages evidence appears.
+- The next P2 product-quality WIP remains the 22-case Hash Text / JSON Minify / JSON to XML existing-route cohort. It is separate, unvalidated and must not compete with the active exact-head CSP Verify.
+- JSON Workspace remains fully free, local-first and no-account. API Studio team/B2B monetization remains deferred until repeated costly workflow evidence and complete server-side security/privacy/retention/deletion/support/cost design exist.
+- AdSense remains **BLOCKED / UNKNOWN** pending current owner-side Sites approval + ads.txt, Policy Center policy/regulatory/ad-serving details and Privacy & Messaging / certified TCF CMP evidence. Google’s 2026-10-15 announcement moved TCF-string errors from the retired standalone error report to Policy Center → Regulatory issue. GA4 analytics consent is not a substitute for an advertising CMP.
+- Source privacy/disclosure audits do not authorize editing About, FAQ or EN/ZH Privacy Policy. S1′ remains frozen pending a coordinated copy-release record. No review request, ad placement, account, CMP or consent mutation.
+- Prior Actions billing details are historical and not independently refreshed. The PR #530 CI/Verify jobs ran and passed; this does not prove all usage budgets are resolved. No manual reruns or dispatches.
+- No traffic, GSC, GA4, Bing performance, rankings, search-performance, analytics, ad-performance or revenue data was accessed. No Production deployment, public page copy, DNS, Cloudflare setting, payment, ad, consent or account change occurred.
+
+---
+
 # DigDevBox main-site commercialization execution — 2026-12-12
 
 > Status: decision record and gated execution plan. This is not a pricing announcement, payment launch, AdSense approval, or Production release authorization.
