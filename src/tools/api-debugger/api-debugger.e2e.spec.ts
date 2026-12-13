@@ -10,7 +10,7 @@ test.describe('API Debugger existing SEO route', () => {
     });
 
     await page.goto('/api-debugger/');
-    await page.getByTestId('curl-input').fill(
+    await page.getByTestId('curl-input').locator('textarea').fill(
       'curl -X POST https://api.example.com/login -H \'Content-Type: application/json\' -d \'{"u":"a","p":"b"}\'',
     );
     await page.getByTestId('curl-import').click();
@@ -41,7 +41,7 @@ test.describe('API Debugger existing SEO route', () => {
     });
 
     await page.goto('/api-debugger/');
-    await page.getByTestId('url-input').fill('https://api.example.test/v1/users');
+    await page.getByTestId('url-input').locator('input').fill('https://api.example.test/v1/users');
     await page.getByTestId('snippet-status').click();
     await page.getByTestId('send-btn').click();
 
@@ -74,7 +74,7 @@ test.describe('API Debugger existing SEO route', () => {
     });
 
     await page.goto('/api-debugger/');
-    await page.getByTestId('url-input').fill('https://{{HOST}}/v1/users');
+    await page.getByTestId('url-input').locator('input').fill('https://{{HOST}}/v1/users');
     await page.getByTestId('send-btn').click();
 
     await expect(page.getByTestId('send-error')).toContainText('Missing variables: HOST');
@@ -91,7 +91,7 @@ test.describe('API Debugger existing SEO route', () => {
     });
 
     await page.goto('/api-debugger/');
-    await page.getByTestId('url-input').fill('https://api.example.test/unavailable');
+    await page.getByTestId('url-input').locator('input').fill('https://api.example.test/unavailable');
     await page.getByTestId('send-btn').click();
 
     await expect(page.getByTestId('send-error')).toHaveText('Mock relay failure');
