@@ -179,7 +179,7 @@ describe('pipeline runOp', () => {
   });
 
   it('types operation uses the shared generator for all four targets', () => {
-    const input = JSON.stringify({ 'display-name': 'Ada', items: ['text', 4] });
+    const input = JSON.stringify({ 'display-name': 'Ada', 'items': ['text', 4] });
 
     const ts = runOp('types', input, { lang: 'ts', rootName: '123 root' });
     expect(ts.ok).toBe(true);
@@ -210,5 +210,4 @@ describe('pipeline runOp', () => {
       expect(go.output).toContain('[]interface{}');
     }
   });
-
 });
