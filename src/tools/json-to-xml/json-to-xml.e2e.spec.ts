@@ -1,0 +1,67 @@
+import { expect, test } from '@playwright/test';
+
+async function expectNoHorizontalOverflow(page: import('@playwright/test').Page) {
+  const dimensions = await page.evaluate(() => ({
+    documentWidth: document.documentElement.scrollWidth,
+    viewportWidth: document.documentElement.clientWidth,
+  }));
+  expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+}
+
+test.describe('P2 existing-route acceptance - JSON to XML', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/json-to-xml/');
+  });
+
+  test('converts nested JSON objects into XML elements', async ({ page }) => {
+    await page.getByTestId('input').fill('{"root":{"item":"one","nested":{"value":"two"}}}');
+    await expect(page.getByTestId('area-content')).toContainText('<root><item>one</item><nested><value>two</value></nested></root>');
+  });
+
+  test('serializes attributes and escapes XML attribute and text values', async ({ page }) => {
+    await page.getByTestId('input').fill("{root: {_attributes: {note: 'A & B'}, item: {_text: '<value>'}}}");
+    const output = page.getByTestId('area-content');
+    await expect(output).toContainText('note="A &amp; B"');
+    await expect(output).toContainText('&lt;value&gt;');
+  });
+
+  test('preserves repeated array items as repeated XML elements', async ({ page }) => {
+    await page.getByTestId('input').fill('{"root":{"item":[{"_text":"first"},{"_text":"second"}]}}');
+    const output = page.getByTestId('area-content');
+    await expect(output).toContainText('<item>first</item>');
+    await expect(output).toContainText('<item>second</item>');
+  });
+
+  test('shows malformed JSON feedback and recovers after corrected input', async ({ page }) => {
+    const input = page.getByTestId('input');
+    const output = page.getByTestId('area-content');
+
+    await input.fill('{root: }');
+    await expect(page.locator('.feedback')).toHaveText('Provided JSON is not valid.');
+    await expect(output).toBeEmpty();
+
+    await input.fill('{"root":{"item":"recovered"}}');
+    await expect(page.locator('.feedback')).toHaveCount(0);
+    await expect(output).toContainText('<root><item>recovered</item></root>');
+  });
+
+  test('downloads the converted XML with its registered filename', async ({ page }) => {
+    await page.getByTestId('input').fill('{"root":{"item":"download"}}');
+    const downloadPromise = page.waitForEvent('download');
+    await page.getByTestId('download-button').click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toBe('converted.xml');
+  });
+
+  test('keeps JSON input and XML output usable at 320px', async ({ page }, testInfo) => {
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.getByTestId('input').fill('{"root":{"item":"mobile"}}');
+    await expect(page.getByTestId('area-content')).toContainText('<root><item>mobile</item></root>');
+    await expectNoHorizontalOverflow(page);
+
+    await page.screenshot({
+      path: testInfo.outputPath('seo-p2-json-to-xml-320.png'),
+      fullPage: true,
+    });
+  });
+});
