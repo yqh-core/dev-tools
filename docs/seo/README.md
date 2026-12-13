@@ -1,6 +1,16 @@
-## Current Main and execution checkpoint — 2026-12-13 (after PR #538 all-free model)
+## Current Main and execution checkpoint — 2026-12-13 (after PR #539 and main-site continuation)
 
-**Main:** `82ec98eb918d77936c7c79b681425b66e87bab24` (PR #538 all-free strategy/docs-only merge; application-code baseline `1becd75c34bcbbc935b31dc924233bbc4f1894e2`). Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the live execution register.
+**Main:** `34e79aa9a0bc5798ff81acce6602cd1b05c7f13a` (PR #539 README/backlog/commercialization documentation refresh). **Application-code baseline:** `1becd75c34bcbbc935b31dc924233bbc4f1894e2`. Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the live execution register.
+
+### Latest main-site SEO continuation
+
+- The six-video integrated method and SEO Growth Engineering Skill remain the governing framework. Current work is limited to `yqh-core/dev-tools`; other sites are explicitly deferred.
+- PR [#540](https://github.com/yqh-core/dev-tools/pull/540) adds direct browser acceptance for the existing indexable `/api-debugger/` page. At the latest check read, exact-head CI and API Studio validation succeeded, Main Chromium E2E was still in progress, and the PR remained open. Do not merge until the Main Verify job is terminal success and the PR head/mergeability are rechecked.
+- The 2026-12-13 PR #535 exact Verify build reports 121 tool pages / 121 bilingual guide entries, 547 valid guide-to-guide links, 121/121 guide entry links, 0 orphan guides, and 78/121 guide pages meeting the internal 30% sentence-novelty Sitemap threshold. The other 43 remain generated/accessibly linked/self-canonical but are omitted from Sitemap for novelty only. This is a local duplication safeguard, not a Google ranking factor or indexation measurement.
+- A source-first content audit is recorded at [guide uniqueness/content readiness audit](methodology/guide-uniqueness-content-readiness-audit-2026-12-13.md). It prioritizes five P0 guide topics and 26 P1 opportunities by the existing qualitative keyword map, not by traffic forecasts.
+- A focused P0 Password Generator character-pool defect was found: its lowercase source omitted `t`. Working branch `seo/guide-novelty-audit-password-generator-fix-20261213` factors the alphabet builder and adds deterministic regression tests. This is source-reviewed WIP only; no test/build has been run and no PR is open.
+- Stale guide-count, keyword-map-count and novelty-comment documentation is being reconciled on that same branch. S1′ public copy, titles/H1/meta, routes, Sitemap rules, canonical/robots, locales and consent behavior remain unchanged.
+
 
 ### Owner decision — all products remain free
 
