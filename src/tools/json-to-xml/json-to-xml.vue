@@ -10,14 +10,19 @@ const rootElementName = ref('');
 const arrayItemName = ref('');
 
 const xmlNamePattern = /^[\p{L}_][\p{L}\p{N}._-]*$/u;
+const xmlReservedNames = new Set(['_attributes', '_cdata', '_comment', '_declaration', '_doctype', '_instruction', '_text']);
 function isXmlNameValid(value: string) {
-  return value.trim() === '' || xmlNamePattern.test(value.trim());
+  if (value === '') {
+    return true;
+  }
+
+  return value === value.trim() && xmlNamePattern.test(value) && !xmlReservedNames.has(value);
 }
 
 const xmlNameRules: UseValidationRule<string>[] = [
   {
     validator: isXmlNameValid,
-    message: 'Use a letter or underscore first, then letters, numbers, dots, dashes or underscores.',
+    message: 'Use a letter or underscore first, then letters, numbers, dots, dashes or underscores. Do not use converter-reserved names such as _text or _attributes.',
   },
 ];
 
@@ -51,9 +56,42 @@ function renameArrayItems(value: unknown, itemName: string): unknown {
   return result;
 }
 
-function applyRootElementName(value: unknown, name: string): unknown {
+function normalizeRootArrayItem(value: unknown, itemName: string): unknown {
+  if (Array.isArray(value)) {
+    return { [itemName]: value.map(item => normalizeRootArrayItem(item, itemName)) };
+  }
+
+  if (value === null) {
+    return {};
+  }
+
+  if (typeof value === 'object') {
+    return value;
+  }
+
+  return { _text: String(value) };
+}
+
+function applyRootElementName(value: unknown, name: string, itemName: string): unknown {
   if (!name) {
     return value;
+  }
+
+  if (Array.isArray(value)) {
+    const elementName = itemName || 'item';
+    return {
+      [name]: {
+        [elementName]: value.map(item => normalizeRootArrayItem(item, elementName)),
+      },
+    };
+  }
+
+  if (value === null) {
+    return { [name]: {} };
+  }
+
+  if (typeof value !== 'object') {
+    return { [name]: { _text: String(value) } };
   }
 
   if (value !== null && typeof value === 'object' && !Array.isArray(value)) {
@@ -77,7 +115,7 @@ function transformer(value: string) {
   return withDefaultOnError(() => {
     const parsed = JSON5.parse(value);
     const withArrayNames = renameArrayItems(parsed, arrayItemName.value.trim());
-    const withRootName = applyRootElementName(withArrayNames, rootElementName.value.trim());
+    const withRootName = applyRootElementName(withArrayNames, rootElementName.value.trim(), arrayItemName.value.trim());
     return convert.js2xml(withRootName as any, { compact: true });
   }, '');
 }
