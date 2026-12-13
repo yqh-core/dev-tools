@@ -22,6 +22,8 @@ Do not build paid tiers, subscriptions, paid API usage, account upgrades, paywal
 
 Ads must be clearly separate from tools, controls and results, must not induce accidental clicks, and must never replace a promised tool function. Keep GA4 analytics consent separate from AdSense advertising consent/CMP requirements. Each property needs its own verified Sites, ads.txt, Policy Center and Privacy & messaging / CMP evidence; account authentication or another site's approval is insufficient.
 
+Policy reference: [All-free Google Search / AdSense model](../commercialization/free-first-google-search-adsense-model-2026-12-13.md).
+
 ## Four quality gates
 | Gate | Question | Release evidence |
 |---|---|---|
