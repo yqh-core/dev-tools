@@ -33,6 +33,12 @@ test.describe('P2 existing-route acceptance - JSON to XML', () => {
     await expect(output).not.toContainText('<people>');
   });
 
+  test('accepts Unicode letters in a custom XML root name', async ({ page }) => {
+    await page.getByTestId('input').fill('{"source":{"item":"value"}}');
+    await page.getByTestId('root-element-name').fill('文档');
+    await expect(page.getByTestId('area-content')).toContainText('<文档><item>value</item></文档>');
+  });
+
   test('rejects invalid XML element names and recovers after correction', async ({ page }) => {
     await page.getByTestId('input').fill('{"source":{"item":"value"}}');
     await page.getByTestId('root-element-name').fill('9invalid');
