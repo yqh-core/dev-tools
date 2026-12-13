@@ -33,6 +33,7 @@ No route, page, guide, keyword-map record, title, description, H1, example copy,
 
 - Added five browser tests: nested element conversion; XML attribute/text escaping; repeated array item serialization; invalid JSON feedback and recovery; registered `converted.xml` download; and 320px fit.
 - The existing converter implementation and protected public wording are unchanged.
+- **SEO copy/product mismatch recorded, not edited:** English locale description claims root-element and array-item naming controls and a preview. Current `json-to-xml.vue` only delegates to the generic `FormatTransformer` and does not expose those naming controls. The S1′ freeze remains active, so the description is not changed in this batch; schedule a separately approved full product/copy correction rather than leaving this claim undocumented.
 
 ### Existing validation integration
 
