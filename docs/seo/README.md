@@ -1,6 +1,6 @@
-## Current Main and execution checkpoint — 2026-12-13 (after PR #537 and all-free decision)
+## Current Main and execution checkpoint — 2026-12-13 (after PR #538 all-free model)
 
-**Main:** `6eeb48de55014d838193e211a81d9ae35af9f56c` (PR #537 docs-only merge; application-code baseline `1becd75c34bcbbc935b31dc924233bbc4f1894e2`). Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the live execution register.
+**Main:** `82ec98eb918d77936c7c79b681425b66e87bab24` (PR #538 all-free strategy/docs-only merge; application-code baseline `1becd75c34bcbbc935b31dc924233bbc4f1894e2`). Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the live execution register.
 
 ### Owner decision — all products remain free
 
@@ -8,6 +8,8 @@
 - Google organic Search is the primary acquisition channel; SEO itself does not pay publishers. AdSense is the intended advertising revenue mechanism on eligible, separately approved properties.
 - This supersedes prior paid-feature candidates in DigImg Pro, Blueprint Atlas, API Studio and JSON Workspace research. Rights, privacy, security, publisher and release gates remain mandatory.
 - See [All-free Google Search / AdSense model](commercialization/free-first-google-search-adsense-model-2026-12-13.md). AdSense remains BLOCKED / UNKNOWN until owner-side Sites, ads.txt, Policy Center and Privacy & messaging / CMP evidence is reconciled. No traffic or performance data is part of this continuation.
+
+- PR [#538](https://github.com/yqh-core/dev-tools/pull/538) merged as `82ec98eb918d77936c7c79b681425b66e87bab24`: records the portfolio-wide all-free decision, Google organic Search acquisition and AdSense target revenue path; supersedes paid Pro/B2B/subscription/checkout candidates across DigImg, Blueprint Atlas, API Studio and JSON Workspace. PR CI #49100359549 and Verify #49100359553 passed the docs-only classifier and aggregate Build; product/browser lanes skipped by design. Post-merge CI #49100565606 and Verify #49100565568 also passed docs-only classification/Build. No public copy, runtime, ad, CMP, consent, route, DNS or production setting changed.
 
 ### Integrated work
 - PR [#534](https://github.com/yqh-core/dev-tools/pull/534) merged as `ffe88ccc54aeda6ba86d1077028b63f9a7242a85`: Hash Text, JSON Minify and JSON-to-XML existing-route acceptance, XML-name controls and serializer compatibility. Exact PR CI/Verify, 520/520 Chromium and artifacts passed; Main production smoke, homepage visual and technical SEO crawl passed on the subsequent exact Main revision.
