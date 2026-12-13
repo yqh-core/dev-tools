@@ -10,6 +10,18 @@ Search query → SERP evidence → intent → product capability → canonical p
 
 The primary conversion for a developer utility is normally successful task completion. Revenue and monetization are later outcomes to measure, not assumptions to insert into page copy.
 
+## Commercial model — owner decision 2026-12-13
+
+DigDevBox is an all-free product portfolio. The commercial path is not a paid feature funnel:
+
+Google organic Search discovery → relevant existing canonical page → successful free task → repeat use.
+
+AdSense is the intended advertising revenue mechanism on each property only when the property is independently approved and policy/consent compliant. SEO and organic rankings are acquisition, not direct payment. A crawl pass, indexable route, search visit or task completion is not revenue evidence.
+
+Do not build paid tiers, subscriptions, paid API usage, account upgrades, paywalls, paid downloads, paid templates or B2B/team entitlements. Prior paid-feature hypotheses in historical planning documents are superseded. Keep all functionality available without payment; do not degrade the free experience to increase ad exposure.
+
+Ads must be clearly separate from tools, controls and results, must not induce accidental clicks, and must never replace a promised tool function. Keep GA4 analytics consent separate from AdSense advertising consent/CMP requirements. Each property needs its own verified Sites, ads.txt, Policy Center and Privacy & messaging / CMP evidence; account authentication or another site's approval is insufficient.
+
 ## Four quality gates
 | Gate | Question | Release evidence |
 |---|---|---|
@@ -97,7 +109,7 @@ DigDevBox is still in its construction phase and has a small organic-search samp
 - Use the source registries, actual product behavior, archived research, existing SERP observations and current build gates to choose and validate work. When a task requires fresh SERP verification, do that targeted research; do not substitute a low-volume analytics export for user-intent research.
 - Prioritize shared technical integrity and crawl/index controls, then improve existing canonical tool and guide experiences, task-cluster discovery, information architecture, structured data, mobile usability, performance and accessibility.
 - Work within the S1′ freeze: do not edit protected page content before an authoritative release/clearance. Continue shared architecture and other permitted non-frozen work; prepare page-quality batches for execution after clearance.
-- Prefer no-cost changes. Do not start paid tools, AI prompt tracking, ads, paid links or promotion without separate explicit cost approval.
+- Prefer no-cost changes. Do not start paid tools, AI prompt tracking, paid search campaigns, purchased links or paid promotion. AdSense publishing is the target revenue mechanism, not paid ad spend, and remains gated by site approval and consent/policy evidence.
 - Search/analytics data remain useful as occasional regression checks and later iteration evidence. Small samples are not a reason to postpone useful site construction and are not a basis for claims about growth.
 
 ## Measurement and experimentation
