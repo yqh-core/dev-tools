@@ -305,7 +305,7 @@ test('observes API Debugger script Worker under the script-only Report-Only poli
     await page.getByTestId('run-collection').click();
     const summary = page.getByTestId('runner-summary');
     await expect(summary).toContainText('1/1 sent');
-    await expect(summary).toContainText('Tests 2/2');
+    await expect(summary).toContainText('pm.test 2/2');
     const runnerResult = page.getByTestId('runner-result-row').first();
     await expect(runnerResult).toContainText('PASS');
     await expect(runnerResult).toContainText('200');
@@ -357,7 +357,7 @@ test('observes API Debugger script Worker under the script-only Report-Only poli
     )),
   ).toBe(true);
   expect(observations.every(item => item.nonWorkerScriptPolicies.every(policy => !policy.includes(unsafeEvalToken)))).toBe(true);
-  expect(observations.every(item => item.runnerSummary.includes('1/1 sent') && item.runnerSummary.includes('0 failed') && item.runnerSummary.includes('Tests 2/2'))).toBe(true);
+  expect(observations.every(item => item.runnerSummary.includes('1/1 sent') && item.runnerSummary.includes('0 failed') && item.runnerSummary.includes('pm.test 2/2'))).toBe(true);
   expect(observations.every(item => item.runnerResultText.includes('PASS') && item.runnerResultText.includes('200'))).toBe(true);
   expect(observations.every(item => item.scriptErrorCount === 0)).toBe(true);
 });
