@@ -52,7 +52,7 @@ describe('MAC address lookup models', () => {
 
     it('deduplicates concurrent imports and reuses the loaded database', async () => {
       let attempts = 0;
-      let resolveDatabase: ((database: VendorDatabase) => void) | undefined;
+      let resolveDatabase: ((database: Record<string, string>) => void) | undefined;
       const loadDatabase = () => {
         attempts += 1;
         return new Promise<Record<string, string>>((resolve) => {
