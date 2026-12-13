@@ -14,16 +14,17 @@
 ### Integrated state
 
 
-### Next source-backed candidate — JSON to Code (queued, not active)
-
-A read-only source pass found a specific follow-up candidate at `/json-to-code/`: the generator currently inserts arbitrary JSON property names directly into C# `JsonPropertyName` string literals and Go raw struct-tag literals. Valid JSON keys containing quotes, backslashes, line breaks or backticks may yield invalid generated code. The page already has eight component-level unit tests but no same-folder browser spec was found in the current audit. After the current P2 batch closes, add fixtures for string/tag escaping, target-language reserved identifiers, normalized-name collisions, nested models and all four language outputs. This is a source-backed candidate only; no code was changed and compiler validation must not be claimed without an actual compiler.
-
 - **PR #527:** merged as `f11f7fa1c98e738797ece80626696c16b51d154a`; exact candidate `55a4e0abb12cf08f0c501557b83ce6dd2916f118` passed Verify #48989992975 including Main Chromium E2E, and CI #48989992984 passed.
 - **PR #529:** merged as `18d33b95a851f132f9f243170ff2de72704fa21c`; canonical README/tool link generation and 121 unique canonical links are integrated.
 - **PR #531:** merged as `f426e0796ec62eec104bea11f0bebc962ec5248d`; documentation-only.
 - **PR #532:** merged as `3a052e4112a25a618e6054203cc86f748bdcb3f6`; documentation-only. No application/runtime source or workflow change.
 - Post-merge docs-only Main CI/Verify completed classifier/aggregate checks; Verify skipped the Main product lane by design. PR #527's exact candidate Verify remains the browser-suite evidence.
 - Production crawl #48993261781: 260/260 HTTP 200, no 404/redirect/transport errors. Technical crawl only; not indexing, traffic or revenue evidence.
+
+### Next source-backed candidate — JSON to Code (queued, not active)
+
+A read-only source pass found a specific follow-up candidate at `/json-to-code/`: the generator currently inserts arbitrary JSON property names directly into C# `JsonPropertyName` string literals and Go raw struct-tag literals. Valid JSON keys containing quotes, backslashes, line breaks or backticks may yield invalid generated code. The page already has eight component-level unit tests but no same-folder browser spec was found in the current audit. After the current P2 batch closes, add fixtures for string/tag escaping, target-language reserved identifiers, normalized-name collisions, nested models and all four language outputs. This is a source-backed candidate only; no code was changed and compiler validation must not be claimed without an actual compiler.
+
 
 ### Acceptance coverage — old six-route queue CLOSED
 
