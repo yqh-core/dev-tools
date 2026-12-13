@@ -1,31 +1,29 @@
 <script setup lang="ts">
 import { macAddressValidationRules } from '@/utils/macAddress';
 import { useCopy } from '@/composable/copy';
+import { getVendorPrefix, useVendorDatabase } from './mac-address-lookup.models';
 
 const getVendorValue = (address: string) => address.trim().replace(/[.:-]/g, '').toUpperCase().substring(0, 6);
 
 const macAddress = ref('20:37:06:12:34:56');
 
-// oui-data 整包约 1MB，改为按需动态加载：仅在工具挂载后才拉取，
-// 并拆成独立 chunk，避免拖慢首屏与其它工具。
-const db = shallowRef<Record<string, string> | null>(null);
-
-const details = computed<string | undefined>(() => {
-  if (!db.value) {
-    return undefined;
-  }
-  return db.value[getVendorValue(macAddress.value)];
+// Keep the approximately 1 MB OUI dataset lazy-loaded so it does not delay the
+// initial route or other tools. The loader owns loading/error/retry state.
+const { database: vendorDatabase, status: databaseStatus, load: loadVendorDb } = useVendorDatabase(async () => {
+  const mod = await import('oui-data');
+  return mod.default as Record<string, string>;
 });
 
-async function loadVendorDb() {
-  if (db.value) {
-    return;
+const details = computed<string | undefined>(() => {
+  if (databaseStatus.value !== 'ready') {
+    return undefined;
   }
-  const mod = await import('oui-data');
-  db.value = mod.default as Record<string, string>;
-}
+  return vendorDatabase.value?.[getVendorPrefix(macAddress.value)];
+});
 
-onMounted(loadVendorDb);
+onMounted(() => {
+  void loadVendorDb();
+});
 
 const { copy } = useCopy({ source: () => details.value ?? '', text: 'Vendor info copied to the clipboard' });
 </script>
@@ -50,7 +48,20 @@ const { copy } = useCopy({ source: () => details.value ?? '', text: 'Vendor info
       Vendor info:
     </div>
     <c-card mb-5>
-      <div v-if="details">
+      <div v-if="databaseStatus === 'loading'" role="status" aria-live="polite" italic op-60>
+        Loading vendor database…
+      </div>
+
+      <div v-else-if="databaseStatus === 'error'" role="alert">
+        <div mb-3>
+          Vendor data could not be loaded. Please try again.
+        </div>
+        <c-button type="primary" size="small" @click="loadVendorDb">
+          Retry
+        </c-button>
+      </div>
+
+      <div v-else-if="details">
         <div v-for="(detail, index) of details.split('\n')" :key="index">
           {{ detail }}
         </div>
@@ -62,7 +73,7 @@ const { copy } = useCopy({ source: () => details.value ?? '', text: 'Vendor info
     </c-card>
 
     <div flex justify-center>
-      <c-button :disabled="!details" @click="copy()">
+      <c-button :disabled="databaseStatus !== 'ready' || !details" @click="copy()">
         Copy vendor info
       </c-button>
     </div>

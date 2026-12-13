@@ -185,6 +185,7 @@ jobs:
           src/tools/meta-tag-generator/meta-tag-generator.e2e.spec.ts
           src/tools/ipv4-address-converter/ipv4-address-converter.e2e.spec.ts
           src/tools/mac-address-generator/mac-address-generator.e2e.spec.ts
+          src/tools/mac-address-lookup/mac-address-lookup.e2e.spec.ts
           src/tools/svg-placeholder-generator/svg-placeholder-generator.e2e.spec.ts
           src/tools/temperature-converter/temperature-converter.e2e.spec.ts
           src/tools/px-rem-converter/px-rem-converter.e2e.spec.ts
@@ -263,6 +264,7 @@ jobs:
             test-results/**/seo-p1-ipv4-range-expander-320.png
             test-results/**/seo-p2-ipv4-address-converter-320.png
             test-results/**/seo-p2-mac-address-generator-320.png
+            test-results/**/seo-p1-mac-address-lookup-320.png
           if-no-files-found: warn
           retention-days: 3
 
