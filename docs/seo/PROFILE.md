@@ -71,7 +71,7 @@ The PR #535 exact-head Verify build reports:
 - This threshold is an internal duplicate-content safeguard, not a Google ranking factor or indexation signal. It must not be lowered or met through bulk paraphrasing/word-count padding.
 - The Sitemap contains 206 URLs: 7 static pages + 121 tool pages + 78 eligible guides. This is a build registry count, not a Google crawl/index count.
 
-The next editorial investment is source-backed independent guide material for the P0/P1 tasks listed in [the guide content readiness audit](methodology/guide-uniqueness-content-readiness-audit-2026-12-13.md). Public guide text remains held under S1′ until formal EN/ZH clearance.
+The next editorial investment is source-backed independent guide material for the P0/P1 tasks listed in [the guide content readiness audit](methodology/guide-uniqueness-content-readiness-audit-2026-12-13.md) and the [P0 guide page-quality briefs](methodology/p0-guide-page-quality-briefs-2026-12-13.md). The briefs flag product-claim mismatches for review; they do not authorize public edits. Public guide text remains held under S1′ until formal EN/ZH clearance.
 
 ## Current P0 product correctness finding — Password Generator
 
