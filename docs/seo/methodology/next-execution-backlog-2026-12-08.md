@@ -1,18 +1,33 @@
-## Current execution overlay — 2026-12-13 after PR #538
+## Current execution overlay — 2026-12-13 after PR #539 and main-site SEO continuation
 
-**Current Main:** `82ec98eb918d77936c7c79b681425b66e87bab24` (PR #538 all-free strategy/docs-only merge). Application-code baseline: `1becd75c34bcbbc935b31dc924233bbc4f1894e2`. This overlay supersedes older candidate snapshots below; retain those as historical evidence only.
+**Current Main:** `34e79aa9a0bc5798ff81acce6602cd1b05c7f13a` (PR #539 documentation-only refresh). **Application-code baseline:** `1becd75c34bcbbc935b31dc924233bbc4f1894e2`. This overlay supersedes older candidate snapshots below; retain those as historical evidence only.
 
-**Owner decision:** all DigDevBox products and user-facing functionality are free. Google organic Search is the acquisition channel; AdSense is the intended publisher revenue mechanism on individually approved properties. SEO itself is not paid revenue. Paid Pro/B2B/team/subscription/API quota/download/checkout proposals are superseded. See [all-free model](../commercialization/free-first-google-search-adsense-model-2026-12-13.md).
+**Owner decision — 2026-12-13:** all DigDevBox products and user-facing features are free. Google organic Search is acquisition; AdSense is the intended publisher revenue mechanism only on individually approved and compliant properties. No Pro, Team, B2B entitlement, subscription, paid API quota, paywall, paid download, checkout or paid feature access. See [all-free model](../commercialization/free-first-google-search-adsense-model-2026-12-13.md).
 
-**Owner decision — 2026-12-13:** all DigDevBox products and user-facing functionality are free. Google organic Search is the acquisition channel; AdSense is the intended publisher revenue mechanism on individually approved properties. SEO itself is not paid revenue. All paid-feature, Pro, B2B/team, subscription, paid API quota, paid download and checkout proposals are superseded. See [all-free model](../commercialization/free-first-google-search-adsense-model-2026-12-13.md).
+### Integrated Main-site work and verification
 
-- PR #534 merged at `ffe88ccc54aeda6ba86d1077028b63f9a7242a85`.
-- PR #535 merged at `1becd75c34bcbbc935b31dc924233bbc4f1894e2`, completing the shared JSON-to-Code reliability candidate across standalone and JSON Workspace entry points.
-- PR #538 merged at `82ec98eb918d77936c7c79b681425b66e87bab24`, establishing the all-free portfolio/Search/AdSense model. Exact PR CI #49100359549 and Verify #49100359553 passed; post-merge CI #49100565606 and Verify #49100565568 passed docs-only classification/Build. No product or production behavior changed. Exact candidate CI #49074506971 SUCCESS (158/158 files; 1,781/1,781 unit tests). Verify #49074506978 SUCCESS (Main build, 522/522 Chromium, responsive artifacts, artifact integrity and aggregate Build). Exact CoderKit Preview deployed successfully at `https://a501b821.coderkit.pages.dev`.
-- Post-merge Main CI/Verify classifiers and aggregate Build passed through tree-identical validation reuse. Cloudflare CoderKit Main deployment and Production smoke #49090051245 **SUCCESS**; Production homepage visual job #151005520809 **SUCCESS** with 320/360/390/1440 screenshots and EN/ZH interaction checks. Main technical SEO crawl #49090050754 and quality gate #151006802687 **SUCCESS**; see main-site-technical-crawl-2026-12-13.md for scope, evidence, indexation/accessibility interpretation and non-blocking measurement discrepancies. No manual deployment was initiated.
-- One current next queue: finish post-merge deployment checks, then source-review the 23 remaining existing tool directories without their own local E2E spec. Check shared coverage first; three PDF siblings are already covered by the PDF suite. Do not add pages, blanket tests, workflows or runners simply to increase counts.
-- S1′ copy, current URLs, title/H1/meta, keyword map, canonical, robots, Sitemap, locale and consent remain unchanged. JSON Workspace stays free/local-first/no-account; API Studio B2B monetization is retired; all API Studio features remain free; AdSense BLOCKED/UNKNOWN; PR #530 security-held. Public privacy/ad disclosure audits stay held pending formal copy clearance.
-- No traffic, GSC, GA4, Bing performance, ranking, search-performance, ad-performance or revenue data accessed. No paid spend, production settings, DNS, CSP, consent or account mutation.
+- PR #534 merged at `ffe88ccc54aeda6ba86d1077028b63f9a7242a85`; PR #535 merged at `1becd75c34bcbbc935b31dc924233bbc4f1894e2`. The latter repairs the shared JSON-to-Code generator used by `/json-to-code/` and JSON Workspace Generate Types.
+- PR #538 merged at `82ec98eb918d77936c7c79b681425b66e87bab24`, recording the all-free Google Search / AdSense model. PR #539 merged at `34e79aa9a0bc5798ff81acce6602cd1b05c7f13a`, refreshing the SEO README, execution backlog and commercialization continuity.
+- PR #535 exact Verify [#49074506978](https://github.com/yqh-core/dev-tools/actions/runs/49074506978) passed **522/522 Chromium tests**, build, responsive artifacts and artifact integrity; exact CI [#49074506971](https://github.com/yqh-core/dev-tools/actions/runs/49074506971) passed 1,781/1,781 unit tests and all configured lint/type checks. Exact CoderKit Preview succeeded; later Main production smoke/homepage visual and technical SEO crawl are recorded in `docs/seo/methodology/main-site-technical-crawl-2026-12-13.md`.
+- The latest baseline build reports 121 tool pages, 121 EN/ZH guide keys, 121 generated guide pages, 547 valid guide-to-guide links, 121/121 tool-page guide entry links and 0 guide orphans. The 206-URL Sitemap comprises 7 static + 121 tools + 78 guides.
+- Guide novelty: min 9.9%, median 33.3%, max 50.6%; 78/121 pass the existing 30% internal sentence-novelty rule, and 43 remain omitted from Sitemap for novelty only. All 43 still exist and are linked/self-canonical; Sitemap omission is not a noindex or an indexation-status claim. Do not lower the threshold or bulk-paraphrase to meet a quota.
+
+### Current PR and focused WIP
+
+- PR [#540](https://github.com/yqh-core/dev-tools/pull/540) adds direct browser acceptance for the existing indexable `/api-debugger/` route. Exact-head CI and API Studio validation passed; Main Chromium Verify remained in progress at the latest read. Do not merge until Verify is terminal success and the exact PR head/mergeability are rechecked.
+- Branch `seo/guide-novelty-audit-password-generator-fix-20261213` is based on Main `34e79aa9a0bc5798ff81acce6602cd1b05c7f13a`. It adds an internal guide uniqueness/content readiness audit and a P0 Password Generator fix for a confirmed lowercase alphabet omission (`t` missing), with deterministic tests. It also corrects stale guide-count, keyword-map and novelty methodology comments. No validation has been run for this branch; it is not a PR and is not merged.
+- Audit: [guide uniqueness and content readiness](guide-uniqueness-content-readiness-audit-2026-12-13.md). It prioritizes source-backed P0/P1 independent guide tasks and a bounded review of the 21 Sitemap routes with 1–2 inbound links. The 7+ inbound heuristic is diagnostic only, not a ranking factor.
+
+### Current priority and release gates
+
+1. Finish exact-head PR #540 validation, then merge only if both required workflows pass.
+2. Finish the Password Generator fix and metadata/comment reconciliation as one cohesive branch; validate once PR #540 has cleared the active Chromium cohort and Actions capacity is available. Do not re-run blocked jobs or bypass billing restrictions.
+3. Prepare independent P0/P1 guide content briefs from product facts and reproducible examples. No public EN/ZH copy release while S1′ remains frozen.
+4. Review low-inbound links for genuine missing task relationships only. No arbitrary linking, new routes, cloned pages or bulk guide expansion.
+5. AdSense remains BLOCKED / UNKNOWN pending owner-side Sites, ads.txt, Policy Center and Privacy & Messaging / CMP evidence (Issue #196). No review request, account change, ad placement or consent mutation.
+
+No traffic, GSC, GA4, Bing performance, rankings, ad-performance or revenue reports accessed. No paid spend, public copy, Production deployment, DNS, Cloudflare/Pages settings, consent, AdSense or account settings changed.
+
 
 ---
 
