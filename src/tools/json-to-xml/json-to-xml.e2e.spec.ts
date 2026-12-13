@@ -18,6 +18,32 @@ test.describe('P2 existing-route acceptance - JSON to XML', () => {
     await expect(page.getByTestId('area-content')).toContainText('<root><item>one</item><nested><value>two</value></nested></root>');
   });
 
+  test('overrides the source root element name without changing nested elements', async ({ page }) => {
+    await page.getByTestId('input').fill('{"source":{"item":"value"}}');
+    await page.getByTestId('root-element-name').fill('document');
+    await expect(page.getByTestId('area-content')).toContainText('<document><item>value</item></document>');
+  });
+
+  test('renames repeated array elements while preserving each object value', async ({ page }) => {
+    await page.getByTestId('input').fill('{"root":{"people":[{"name":"Ada"},{"name":"Lin"}]}}');
+    await page.getByTestId('array-item-name').fill('person');
+    const output = page.getByTestId('area-content');
+    await expect(output).toContainText('<person><name>Ada</name></person>');
+    await expect(output).toContainText('<person><name>Lin</name></person>');
+    await expect(output).not.toContainText('<people>');
+  });
+
+  test('rejects invalid XML element names and recovers after correction', async ({ page }) => {
+    await page.getByTestId('input').fill('{"source":{"item":"value"}}');
+    await page.getByTestId('root-element-name').fill('9invalid');
+    await expect(page.locator('.feedback')).toContainText('Use a letter or underscore first');
+    await expect(page.getByTestId('area-content')).toBeEmpty();
+
+    await page.getByTestId('root-element-name').fill('valid-root');
+    await expect(page.locator('.feedback')).toHaveCount(0);
+    await expect(page.getByTestId('area-content')).toContainText('<valid-root><item>value</item></valid-root>');
+  });
+
   test('serializes attributes and escapes XML attribute and text values', async ({ page }) => {
     await page.getByTestId('input').fill("{root: {_attributes: {note: 'A & B'}, item: {_text: '<value>'}}}");
     const output = page.getByTestId('area-content');
@@ -25,7 +51,7 @@ test.describe('P2 existing-route acceptance - JSON to XML', () => {
     await expect(output).toContainText('&lt;value&gt;');
   });
 
-  test('preserves repeated array items as repeated XML elements', async ({ page }) => {
+  test('preserves repeated array items as repeated XML elements by default', async ({ page }) => {
     await page.getByTestId('input').fill('{"root":{"item":[{"_text":"first"},{"_text":"second"}]}}');
     const output = page.getByTestId('area-content');
     await expect(output).toContainText('<item>first</item>');
