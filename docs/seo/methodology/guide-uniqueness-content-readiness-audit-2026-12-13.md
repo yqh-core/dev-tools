@@ -42,6 +42,8 @@ The job also reports 249 prerendered HTML routes plus one noindex application sh
 
 ## The 43 guide exclusions and qualitative route priorities
 
+P0 page-level source fact locks and editorial briefs are maintained separately in [P0 guide page-quality briefs](p0-guide-page-quality-briefs-2026-12-13.md). The briefs flag several existing claims needing review (notably custom format-token wording on Date Converter, the microseconds/2038 boundary on Unix Timestamp, and unconditional password-strength statements); no public text was changed.
+
 All ratios below are from the same exact-head build. Keyword priority is the existing source-map qualitative priority, **not** search volume, traffic prediction or revenue potential.
 
 ### P0 — first editorial evidence cohort (5)
