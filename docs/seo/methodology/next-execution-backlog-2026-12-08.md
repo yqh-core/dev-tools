@@ -1,13 +1,14 @@
 ## Current execution overlay — 2026-12-13 (supersedes 2026-12-12 overlay)
 
-**Current Main:** `f426e0796ec62eec104bea11f0bebc962ec5248d` (documentation-only merge after product-code baseline `18d33b95a851f132f9f243170ff2de72704fa21c`). Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the execution register.
+**Current Main:** `3a052e4112a25a618e6054203cc86f748bdcb3f6` (PR #532 documentation-only merge after product-code baseline `18d33b95a851f132f9f243170ff2de72704fa21c`). Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the execution register.
 
 ### Integrated state
 
 - **PR #527:** merged as `f11f7fa1c98e738797ece80626696c16b51d154a`; exact candidate `55a4e0abb12cf08f0c501557b83ce6dd2916f118` passed Verify #48989992975 including Main Chromium E2E, and CI #48989992984 passed.
 - **PR #529:** merged as `18d33b95a851f132f9f243170ff2de72704fa21c`; canonical README/tool link generation and 121 unique canonical links are integrated.
-- **PR #531:** merged as `f426e0796ec62eec104bea11f0bebc962ec5248d`; documentation-only. No runtime source or workflow changes.
-- Post-merge Main CI/Verify #48993233987/#48993233965 performed docs-only classification/aggregate checks; Verify intentionally skipped Main product validation. The separate exact #527 candidate run remains the current browser-suite evidence.
+- **PR #531:** merged as `f426e0796ec62eec104bea11f0bebc962ec5248d`; documentation-only.
+- **PR #532:** merged as `3a052e4112a25a618e6054203cc86f748bdcb3f6`; documentation-only. No application/runtime source or workflow change.
+- Post-merge docs-only Main CI/Verify completed classifier/aggregate checks; Verify skipped the Main product lane by design. PR #527's exact candidate Verify remains the browser-suite evidence.
 - Production crawl #48993261781: 260/260 HTTP 200, no 404/redirect/transport errors. Technical crawl only; not indexing, traffic or revenue evidence.
 
 ### Acceptance coverage — old six-route queue CLOSED
@@ -15,13 +16,20 @@
 - Recursive Main inventory: 121 tool `index.ts` directories; 92 local E2E spec files; zero of those 92 missing from Verify's Chromium command or workflow ownership checker.
 - The prior six-route queue (Color Converter, JSON to CSV, JSON to YAML, List Converter, Text to Binary, Text to Unicode) was already present and passed in exact Verify #48989992975. Do not open a duplicate PR or add another workflow lane.
 - 29 tool folders have no same-folder E2E spec. Three PDF sibling folders are covered by the combined PDF suite; the other 26 are candidates for source/route review, not proven gaps. See [coverage reconciliation](acceptance-coverage-reconciliation-2026-12-13.md).
-- Next candidate batch from source review: Hash Text, JSON Minify, JSON to XML. Test-only and existing canonical routes; do not change S1′ page copy, keyword map, URL set, sitemap or indexation.
+
+### Current P2 WIP — Hash Text, JSON Minify and JSON to XML
+
+- Branch `test/p2-hash-json-converter-acceptance-20261213`, latest head `fcf63d8221c53f3fdd5a4a20374a0674e9ad2a53`, based on Main `3a052e4112a25a618e6054203cc86f748bdcb3f6`. This is a committed working branch, **not an open PR and not merged**.
+- Thirteen browser test cases are drafted: Hash Text (4), JSON Minify (4), JSON to XML (5). They cover source-backed behavior, known digest vectors, parser error recovery, XML escaping and arrays, downloads and 320px layouts.
+- All three specs appear once in Verify's Main Chromium command and once in `mainSpecs` in the ownership contract. The grouped responsive artifact and screenshot paths are registered.
+- No unit, lint, typecheck, build or browser test has been executed. Static source wiring checks passed; they are not validation evidence.
+- Do not open the PR or trigger CI/Verify until owner confirmation that the documented billing/account block is resolved; then use one exact-head integrated validation cohort.
 
 ### PR #530 — latest candidate not merge-ready
 
 - Current recorded candidate head `11b236a044ae5383da4f79a9af876e0d23498b63`.
 - CI #48999851465 failed six lint quote-style errors in the Preview E2E spec. Verify #48999851470 cancelled Main and API Studio validation. Dedicated Preview #48999852035 failed because the test expected `Tests 2/2`, while the runner returned `Tests 0/0 · pm.test 2/2` and `1/1 sent · 0 failed`. The script's two `pm.test` callbacks appear to pass, but final Worker CSP/network assertions were not reached.
-- Fix one coherent spec/formatting batch; do not merge or alter Production CSP. No global `'unsafe-eval'`, no page-wide weakening.
+- Do not merge or alter Production CSP; no global `'unsafe-eval'`, no page-wide weakening.
 
 ### Commercialization boundary
 
@@ -32,7 +40,7 @@
 
 ### Actions billing / validation control
 
-Last owner-reported Billing Overview snapshot (not independently refreshed): included compute $12.00/$12.00 used; five $0 budgets (Actions AI Credit SKUs, Codespaces, Packages, Actions and Git LFS) showed “Usage blocked”; earlier job-start error mentioned recent payment failure or a spending-limit increase; reset estimate was near 2027-01-01 at the time. Treat as an account/billing block, not a code failure. Do not dispatch/re-run blocked CI/Verify jobs or repeatedly check whether the account has changed. Resume one consolidated exact-head validation only after owner confirmation that billing is unblocked.
+Last owner-reported Billing Overview snapshot (not independently refreshed): included compute $12.00/$12.00 used; five $0 budgets (Actions AI Credit SKUs, Codespaces, Packages, Actions and Git LFS) showed “Usage blocked”; earlier job-start error mentioned recent payment failure or a spending-limit increase; reset estimate was near 2027-01-01 at the time. Do not dispatch/re-run/poll blocked CI/Verify jobs or open a PR just to check the account. Resume one consolidated exact-head validation only after the owner confirms billing is unblocked.
 
 ### Scope restrictions
 
