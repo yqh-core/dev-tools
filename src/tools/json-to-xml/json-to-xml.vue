@@ -5,7 +5,7 @@ import { withDefaultOnError } from '@/utils/defaults';
 import type { UseValidationRule } from '@/composable/validation';
 import CInputText from '@/ui/c-input-text/c-input-text.vue';
 
-const defaultValue = '{"a":{"_attributes":{"x":"1.234","y":"It\\'s"}}}';
+const defaultValue = '{"a":{"_attributes":{"x":"1.234","y":"It\'s"}}}';
 const rootElementName = ref('');
 const arrayItemName = ref('');
 

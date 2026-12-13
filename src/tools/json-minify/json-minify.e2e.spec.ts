@@ -6,7 +6,7 @@ test.describe('P2 existing-route acceptance - JSON Minify', () => {
   });
 
   test('minifies JSON5 input into compact strict JSON', async ({ page }) => {
-    await page.getByTestId('input').fill("{foo: 'bar', list: [1, 2,],}");
+    await page.getByTestId('input').fill(`{foo: 'bar', list: [1, 2,],}`);
     await expect(page.getByTestId('area-content')).toContainText('{"foo":"bar","list":[1,2]}');
   });
 
