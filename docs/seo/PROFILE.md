@@ -1,7 +1,7 @@
 # DigDevBox main-site SEO profile
 
 Profile owner: DigDevBox project owner  
-Last verified against repository source: 2026-12-12  
+Last verified against repository source and exact PR #542 build: 2026-12-13  
 Repository: `yqh-core/dev-tools`
 
 ## Site identity
@@ -58,7 +58,24 @@ The current operating synthesis is `methodology/digdevbox-seo-operating-model-v1
 
 Search demand → intent → genuine product capability → canonical page → discoverability → task completion → reuse → commercial value.
 
-Issue #64 records a **2026-12-08 source checkpoint** of 121 tool routes, mapped by 116 primary keyword-map records plus 5 intentional `alsoPaths` aliases, covering 121 unique routes. These are repository registry facts from that dated checkpoint, not sitemap counts, indexed-URL counts, search-demand estimates or traffic forecasts. Recompute from current source before reusing any count.
+Issue #64 and the 2026-12-13 source reconciliation confirm 121 tool routes, mapped by 116 primary keyword-map records plus 5 intentional `alsoPaths` aliases, covering 121 unique routes. The five aliases inherit their owner record's intent and are not independent primary keyword targets. These are repository registry facts, not Sitemap counts, indexed-URL counts, search-demand estimates or traffic forecasts.
+
+## Guide uniqueness and Sitemap baseline — verified 2026-12-13
+
+The exact PR #542 Verify build [#49107806970](https://github.com/yqh-core/dev-tools/actions/runs/49107806970), Main validation job [#151060433472](https://github.com/yqh-core/dev-tools/actions/runs/49107806970/job/151060433472), reports:
+
+- 121 tool routes have matching English and Chinese guide records (121 / 121 keys, identical).
+- 121 guide article pages are generated; 121 include FAQ sections; average guide structure is 5.09 sections.
+- 547 guide-to-guide links all resolve; 121/121 tool-page guide-entry links exist; 0 generated guides are orphaned.
+- Rendered sentence novelty versus each corresponding tool page ranges from 9.9% to 50.6% (median 33.3%). The existing internal 30% threshold includes 78/121 guides in the Sitemap. The other 43 pass the structural rule but fail novelty only; they remain generated, accessible and self-canonical, but omitted from the Sitemap.
+- This threshold is an internal duplicate-content safeguard, not a Google ranking factor or indexation signal. It must not be lowered or met through bulk paraphrasing/word-count padding.
+- The Sitemap contains 206 URLs: 7 static pages + 121 tool pages + 78 eligible guides. This is a build registry count, not a Google crawl/index count.
+
+The next editorial investment is source-backed independent guide material for the P0/P1 tasks listed in [the guide content readiness audit](methodology/guide-uniqueness-content-readiness-audit-2026-12-13.md) and the [P0 guide page-quality briefs](methodology/p0-guide-page-quality-briefs-2026-12-13.md). The briefs flag product-claim mismatches for review; they do not authorize public edits. Public guide text remains held under S1′ until formal EN/ZH clearance.
+
+## Current P0 product correctness finding — Password Generator
+
+Source review on 2026-12-13 found that the lowercase character literal omitted `t` even though lowercase was an enabled character class. PR [#542](https://github.com/yqh-core/dev-tools/pull/542) is merged as `3b2ee40b3c0dcf82e0c072b6a713dd90f40a75f4`: it factors testable alphabet construction, restores the complete lowercase alphabet, preserves the default exclusion of visually ambiguous glyphs and adds deterministic default/ambiguity-enabled regression tests. Exact CI passed 158 files / 1,783 unit tests; Verify passed 526/526 Chromium and build. Exact Main Production smoke/crawl remain pending the Cloudflare Pages `coderkit` deployment check at this profile update.
 
 ## Evidence and decision principles
 
