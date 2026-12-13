@@ -1,29 +1,29 @@
-## Live Main checkpoint — 2026-12-13 (after PR #543)
+## Live Main checkpoint — 2026-12-14 (after PR #546)
 
-**Current Main:** f143503948d199fdcb5800a949b9b0e759c25c67 (PR [#543](https://github.com/yqh-core/dev-tools/pull/543), six SEO documentation files only). **Application source baseline:** 3b2ee40b3c0dcf82e0c072b6a713dd90f40a75f4 (PR #542 Password Generator character-pool correction). The docs-only Main advance did not change the deployed application source.
+**Current Main:** `b62abd14bf49c4e0cc3466837a30442e9007a853` (PR [#546](https://github.com/yqh-core/dev-tools/pull/546), existing Camera Recorder route only). **Current release evidence:** exact Main SHA has successful Cloudflare Pages CoderKit deployment marker, Production smoke, homepage visual, Main technical crawl and production crawl quality gate. See [the 2026-12-14 execution checkpoint](methodology/execution-checkpoint-2026-12-14.md).
 
-### Exact deployment and release-gate reconciliation
+### Mainline status
 
-- Cloudflare Pages check [Cloudflare Pages: coderkit](https://github.com/yqh-core/dev-tools/commit/3b2ee40b3c0dcf82e0c072b6a713dd90f40a75f4/checks) for exact application SHA 3b2ee40b3c0dcf82e0c072b6a713dd90f40a75f4: **SUCCESS**, completed 2026-12-13 12:33:06 UTC. The check output reported Latest commit: 3b2ee40 and a successful Pages deployment marker. This is deployment-identity evidence, not a substitute for the custom-domain browser smoke or a technical crawl.
-- Post-deploy SEO smoke [#49108939542](https://github.com/yqh-core/dev-tools/actions/runs/49108939542), job [#151064065270](https://github.com/yqh-core/dev-tools/actions/runs/49108939542/job/151064065270): **FAILED CLOSED before page assertions**. While waiting for the exact deployment, Main advanced from the classified application SHA 3b2ee40 to docs-only SHA f143503. The guard raised “Main advanced after release classification”; crawler-facing page probes, Unit Converter/Crontab assertions, CSP assertion and homepage visual were not run. This is an orchestration/superseded-target outcome, not a reproduced page defect.
-- SEO production crawl [#49108939554](https://github.com/yqh-core/dev-tools/actions/runs/49108939554), wait job [#151064054572](https://github.com/yqh-core/dev-tools/actions/runs/49108939554/job/151064054572): wait job **SUCCESS**, but it detected the newer Main and deliberately skipped the actual crawl matrix and enforcement job. Therefore this run is **not a production crawl pass**.
-- Last completed production technical crawl remains [#49090050754](https://github.com/yqh-core/dev-tools/actions/runs/49090050754) on application SHA 1becd75c34bcbbc935b31dc924233bbc4f1894e2 (260/260 HTTP 200). Do not transfer that result to the later Password Generator SHA.
-- **Release disposition:** exact Pages deployment marker for 3b2ee40 is confirmed; post-deploy browser smoke and production crawl for that application source remain **NOT ACCEPTED / NOT RUN TO COMPLETION**. No manual deployment, DNS, Cloudflare setting, CSP, consent, ad or account mutation occurred.
+- PR [#545](https://github.com/yqh-core/dev-tools/pull/545) merged at `bb6be52e4048897ba83295ebc2cdfb260eddeb3e`: MAC Vendor Lookup now distinguishes loading, ready/no-match and import-error states; keeps OUI data lazy-loaded; exposes reload-safe retry; and has model/browser acceptance for known, unknown, failed-chunk recovery and 320px layout. Its prior "next P1 defect" entry is closed and superseded.
+- PR [#546](https://github.com/yqh-core/dev-tools/pull/546) merged at `b62abd14bf49c4e0cc3466837a30442e9007a853`: Camera Recorder requests camera/microphone permission only after the explicit user action, not on page mount. The separate webcam preview still requires its own explicit action.
+- On exact Main SHA `b62abd14bf49c4e0cc3466837a30442e9007a853`, Production smoke, homepage visual, Main production crawl and SEO crawl quality gate all report SUCCESS. These are technical release checks, not indexation/ranking/traffic evidence.
 
-### PR #543 and current SEO evidence
+### Active SEO validation
 
-- PR [#543](https://github.com/yqh-core/dev-tools/pull/543) merged at Main SHA f143503948d199fdcb5800a949b9b0e759c25c67. Its six-file diff is documentation-only: current SEO README/profile/checkpoint/backlog plus the source-backed guide uniqueness audit and five P0 page fact-lock briefs. It fixed a guide-route reference typo and did not change application code, public copy, metadata, URL, keyword map, canonical, robots, Sitemap, locale, CMP or ad behavior.
-- PR #542 remains the latest application-source change. Its exact CI and Verify passed: 158 test files / 1,783 unit tests, Main build/typecheck and 526/526 Chromium tests.
-- Source/build baseline: 121 tool routes; 121 tool-page guide/FAQ records; 121 generated guide articles; 547 guide-to-guide links resolve; zero orphan guides. The 30% local novelty safeguard includes 78/121 guides in Sitemap and leaves 43 generated/self-canonical pages out of Sitemap. Sitemap build count is 206 URLs. These are repository/build facts, not Search Console, indexation or traffic evidence.
-- P0 guide fact-lock briefs (JWT, Date, Basic Auth, Unix Timestamp, Password Generator) remain internal-only. Public EN/ZH guide and About/FAQ/Privacy copy remains held by S1′.
+- PR [#547](https://github.com/yqh-core/dev-tools/pull/547), exact head `4cbe16f83b608283f00452e1298bf96153af9e80`, asks SiteOne to negotiate Brotli on each Main crawl URL and adds source-level argument regression coverage.
+- Exact-head CI and both Pages Preview checks report SUCCESS. Main Verify / Chromium was still **IN PROGRESS** at the last observed snapshot (2026-12-13 16:33:39 UTC). No new or overlapping browser run should be started; update this checkpoint only after the exact-head run reaches a terminal result.
+- Scope is crawler request negotiation only; it does not change Cloudflare compression settings, response headers, caching, DNS or application runtime.
 
-### Current priorities and commercial boundary
+### Current SEO and commercialization rules
 
-1. Keep SEO work on existing routes: correct product states, real task completion, accessibility, responsive behavior, safe failure/retry and crawl integrity. Do not add routes or lower the guide novelty safeguard.
-2. The next source-confirmed P1 product issue is MAC Vendor Lookup: its lazy-loaded OUI database currently renders the same “Unknown vendor” message while still loading and after a genuine no-match, and import failure has no visible retry state. Preserve lazy loading and the existing route; split loading / loaded-no-match / load-error states and add focused tests.
-3. Keep the five P0 guide briefs internal until formal coordinated S1′ EN/ZH copy clearance. Do not edit public guide text, titles, H1s or meta.
-4. All products and user-facing features remain free. Google organic Search is acquisition; AdSense is the intended publisher revenue path only for independently approved and compliant properties. AdSense remains **BLOCKED / UNKNOWN** pending owner-side Sites/ads.txt, Policy Center (including Regulatory/TCF) and Privacy & Messaging / certified CMP evidence in [Issue #196](https://github.com/yqh-core/dev-tools/issues/196). No review request, ad placement, CMP/consent, account or production setting changes.
-5. Do not inspect GSC, GA4, Bing performance, rankings, traffic, ad reports, earnings or revenue. Do not merge a later docs-only Main advance during an active application-release smoke/crawl wait; complete the exact application deployment gate first, or explicitly classify the newer commit as docs-only without claiming the skipped checks passed.
+1. Continue on existing routes and the existing route/keyword/cluster/canonical/robots/Sitemap system. Do not add thin pages or lower guide uniqueness gates.
+2. Keep S1′ protected copy frozen. The five P0 guide fact-lock briefs and bilingual privacy-copy drafts remain internal until formal coordinated EN/ZH clearance.
+3. All DigDevBox products and user-facing features remain free. Google organic Search is acquisition; AdSense is the intended publisher revenue path only for independently eligible/approved properties. No paid tiers, subscriptions, paywalls, paid APIs, paid downloads, cloud-sync upsells or B2B/Team checkout.
+4. AdSense remains **BLOCKED / UNKNOWN** pending owner-side Sites/ads.txt, Policy Center (including Regulatory/TCF), and Privacy & Messaging/CMP evidence under [Issue #196](https://github.com/yqh-core/dev-tools/issues/196). No review request, ad placement, CMP/consent or account mutation.
+5. Keep JSON Workspace local-first, complete, free and no-account. Blueprint Atlas public package distribution remains rights/licence-gated.
+6. Keep API Debugger Worker CSP diagnostic #530 security-held; do not add `'unsafe-eval'` to enforcing CSP without a safe execution design.
+
+**Measurement boundary:** no traffic, GSC, GA4, Bing performance, rankings, search-performance, ad reports, earnings or revenue data is part of this execution. No paid spend or manual Production configuration change.
 
 Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the execution register.
 
@@ -739,10 +739,11 @@ Never convert keyword-map priority, third-party volume/KD, average position, a s
 - No production deployment, DNS, analytics-consent change, AdSense review or sitewide page expansion is authorized by this archive.
 
 
-## Current Main-based execution and commercialization records — 2026-12-13
+## Current Main-based execution and commercialization records — 2026-12-14
 
-- [Execution checkpoint](methodology/execution-checkpoint-2026-12-13.md): exact GitHub revisions, release verification, open PR gates and next execution order.
-- [Main-site commercialization decision](commercialization/main-site-commercialization-execution-2026-12-12.md): preserve the free local-first core; defer subscriptions, accounts and cloud persistence until recurring value is evidenced.
+- [Current execution checkpoint — 2026-12-14](methodology/execution-checkpoint-2026-12-14.md): current Main, completed release evidence, PR #547 validation state and owner boundaries.
+- [Definitive all-free Google Search / AdSense model](commercialization/free-first-google-search-adsense-model-2026-12-13.md): supersedes older paid-feature and subscription hypotheses across the portfolio.
+- [Historical main-site commercialization research](commercialization/main-site-commercialization-execution-2026-12-12.md): retained as background only where it does not conflict with the 2026-12-13 all-free decision.
 - [JSON Workspace competitor and product-position research](market-research/json-workspace-commercial-position-2026-12-12.md): official competitor capability and pricing statements, including conflicts/availability caveats.
 - [JSON Workspace commercial benchmark](market-research/json-workspace-commercial-benchmark-2026-12-12.md): current public plan boundaries and the no-price/no-paywall commercialization decision.
 
