@@ -2,6 +2,15 @@
 
 > Status: decision record and gated execution plan. This is not a pricing announcement, payment launch, AdSense approval, or Production release authorization.
 
+## Latest operational follow-up — 2026-12-13 (Asia/Taipei)
+
+- Last observed Main before this docs handoff: `3a052e4112a25a618e6054203cc86f748bdcb3f6` (PR #532 documentation-only reconciliation). The application-code baseline remains `18d33b95a851f132f9f243170ff2de72704fa21c`.
+- PR #530 current branch `csp-observe` exact head: `14582b4f1467d85c99f9bba82a2ade064623ac2d`. Two browser assertions were corrected to expect the actual runner summary token `pm.test 2/2`. This is a test-only correction, not a CSP policy or application-runtime change.
+- Exact-head CI #49063468098, Verify #49063467813 and dedicated Preview #49063467794 were all `in_progress` at the time of this record. Previous-head CI/Verify success and Preview failure are not substituted for the new head. Keep PR #530 open until all exact-head checks pass and its Worker/non-Worker/network assertions complete.
+- Commercialization decisions are unchanged: AdSense remains BLOCKED/UNKNOWN pending owner-side Sites/ads.txt, Policy Center and Privacy & Messaging / certified TCF CMP evidence (Issue #196); JSON Workspace remains entirely free/local-first/no-account; API Studio B2B/team monetization remains deferred pending repeated costly-workflow evidence and a server-side operating/security design (Issue #303). No pricing, paywall, checkout, remote storage, ad placement or review request is authorized by this checkpoint.
+- The next product-quality cohort remains the three existing routes Hash Text, JSON Minify and JSON to XML, to be prepared only after the current shared Verify Chromium cohort is terminal. No URL, page copy, keyword map, canonical, robots, Sitemap or locale policy change is included.
+- No traffic, GSC, GA4, Bing performance, rankings, search-performance or analytics data was accessed. No Production, DNS, Cloudflare/Pages, AdSense, consent or paid-spend mutation occurred. The last owner-reported Actions billing snapshot remains historical and unconfirmed; no manual workflow reruns or dispatches were made.
+
 ## Current status superseding older execution snapshots — 2026-12-13
 
 This status supersedes earlier Main/PR release snapshots below. Historical check results remain attributed to their exact heads.
