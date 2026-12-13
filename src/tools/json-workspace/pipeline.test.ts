@@ -206,7 +206,7 @@ describe('pipeline runOp', () => {
     const go = runOp('types', input, { lang: 'go', rootName: '123 root' });
     expect(go.ok).toBe(true);
     if (go.ok) {
-      expect(go.output).toContain('json:\\\"display-name\\\"');
+      expect(go.output).toContain(String.raw`json:\"display-name\"`);
       expect(go.output).toContain('[]interface{}');
     }
   });

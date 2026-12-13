@@ -48,21 +48,21 @@ const NO_RESERVED = new Set<string>();
 
 export function pascal(value: string): string {
   const parts = value.match(/[A-Za-z0-9]+/g) ?? [];
-  let result = parts.map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join('');
+  let result = parts.map(part => part.charAt(0).toUpperCase() + part.slice(1)).join('');
   if (!result) {
     result = 'Field';
   }
   if (/^[0-9]/.test(result)) {
-    result = 'Model' + result;
+    result = `Model${result}`;
   }
   return result;
 }
 
 export function safeIdent(value: string): string {
   const normalized = pascal(value);
-  let result = normalized.charAt(0).toLowerCase() + normalized.slice(1);
+  let result = `${normalized.charAt(0).toLowerCase()}${normalized.slice(1)}`;
   if (/^[0-9]/.test(result)) {
-    result = 'field' + result;
+    result = `field${result}`;
   }
   if (JAVA_RESERVED.has(result)) {
     result += '_';
@@ -72,7 +72,7 @@ export function safeIdent(value: string): string {
 
 function allocateIdentifier(preferred: string, used: Set<string>, reserved: Set<string>): string {
   const initial = preferred || 'Field';
-  const base = reserved.has(initial) ? initial + '_' : initial;
+  const base = reserved.has(initial) ? `${initial}_` : initial;
   let candidate = base;
   let suffix = 2;
   while (used.has(candidate) || reserved.has(candidate)) {
@@ -98,13 +98,13 @@ function arrayType(item: InferredType): InferredType {
 function typeSignature(type: InferredType): string {
   switch (type.kind) {
     case 'primitive':
-      return 'primitive:' + type.name;
+      return `primitive:${type.name}`;
     case 'model':
-      return 'model:' + type.name;
+      return `model:${type.name}`;
     case 'array':
-      return 'array:' + typeSignature(type.item);
+      return `array:${typeSignature(type.item)}`;
     case 'union':
-      return 'union:' + type.types.map(typeSignature).sort().join('|');
+      return `union:${type.types.map(typeSignature).sort().join('|')}`;
   }
 }
 
@@ -121,9 +121,9 @@ function unionTypes(values: InferredType[]): InferredType {
   values.forEach(append);
 
   const unique = new Map<string, InferredType>();
-  flattened.forEach((value) => unique.set(typeSignature(value), value));
+  flattened.forEach(value => unique.set(typeSignature(value), value));
   const types = [...unique.values()];
-  if (types.some((value) => value.kind === 'primitive' && value.name === 'any')) {
+  if (types.map(typeSignature).includes('primitive:any')) {
     return primitive('any');
   }
   if (types.length === 0) {
@@ -219,10 +219,10 @@ export function inferModels(raw: string, rootName: string): { models: Model[]; e
 
     for (const key of keys) {
       const present = elements
-        .filter((element) => Object.prototype.hasOwnProperty.call(element, key))
-        .map((element) => element[key]);
+        .filter(element => Object.prototype.hasOwnProperty.call(element, key))
+        .map(element => element[key]);
       const nonNull = present.filter((value): value is JsonValue => value !== null);
-      const optional = present.length < elements.length || present.some((value) => value === null);
+      const optional = present.length < elements.length || present.includes(null);
       model.fields.push({
         key,
         type: nonNull.length > 0 ? inferFieldValues(nonNull, key, name) : primitive('any'),
@@ -259,7 +259,7 @@ export function inferModels(raw: string, rootName: string): { models: Model[]; e
     }
   }
   catch (error) {
-    return { models: [], error: 'JSON parse failed: ' + (error instanceof Error ? error.message : String(error)) };
+    return { models: [], error: `JSON parse failed: ${error instanceof Error ? error.message : String(error)}` };
   }
 
   return { models, error: '' };
@@ -290,19 +290,20 @@ export function mapType(type: InferredType, target: Lang): string {
   }
   if (type.kind === 'union') {
     if (target === 'ts') {
-      return type.types.map((value) => mapType(value, target)).join(' | ');
+      return type.types.map(value => mapType(value, target)).join(' | ');
     }
     return target === 'cs' ? 'object' : target === 'java' ? 'Object' : 'interface{}';
   }
 
   const itemType = mapType(type.item, target);
   if (target === 'ts') {
-    return (type.item.kind === 'union' ? '(' + itemType + ')' : itemType) + '[]';
+    const declaration = type.item.kind === 'union' ? `(${itemType})` : itemType;
+    return `${declaration}[]`;
   }
   if (target === 'go') {
-    return '[]' + itemType;
+    return `[]${itemType}`;
   }
-  return 'List<' + itemType + '>';
+  return `List<${itemType}>`;
 }
 
 function isSafeTsIdentifier(value: string): boolean {
@@ -344,12 +345,14 @@ function csharpStringLiteral(value: string): string {
     else if (character === '\v') {
       escaped += '\\v';
     }
-    else if (code <= 0x1f || (code >= 0x7f && code <= 0x9f)) {
-      escaped += '\\u' + code.toString(16).padStart(4, '0');
+    else if (code <= 0x1F || (code >= 0x7F && code <= 0x9F)) {
+      escaped += `\\u${code.toString(16).padStart(4, '0')}`;
     }
-    else escaped += character;
+    else {
+      escaped += character;
+    }
   }
-  return '"' + escaped + '"';
+  return `"${escaped}"`;
 }
 
 function javaStringLiteral(value: string): string {
@@ -377,12 +380,14 @@ function javaStringLiteral(value: string): string {
     else if (character === '\t') {
       escaped += '\\t';
     }
-    else if (code <= 0x1f || (code >= 0x7f && code <= 0x9f)) {
-      escaped += '\\' + code.toString(8).padStart(3, '0');
+    else if (code <= 0x1F || (code >= 0x7F && code <= 0x9F)) {
+      escaped += `\\${code.toString(8).padStart(3, '0')}`;
     }
-    else escaped += character;
+    else {
+      escaped += character;
+    }
   }
-  return '"' + escaped + '"';
+  return `"${escaped}"`;
 }
 
 function fieldNames(fields: Field[], target: Lang): string[] {
@@ -402,9 +407,9 @@ export function renderCode(models: Model[], lang: Lang): string {
   const out: string[] = [];
   if (lang === 'ts') {
     for (const model of models) {
-      out.push('export interface ' + model.name + ' {');
+      out.push(`export interface ${model.name} {`);
       for (const field of model.fields) {
-        out.push('  ' + tsPropertyName(field.key) + (field.optional ? '?' : '') + ': ' + mapType(field.type, 'ts'));
+        out.push(`  ${tsPropertyName(field.key)}${field.optional ? '?' : ''}: ${mapType(field.type, 'ts')}`);
       }
       out.push('}', '');
     }
@@ -413,10 +418,10 @@ export function renderCode(models: Model[], lang: Lang): string {
     out.push('using System.Collections.Generic;', 'using System.Text.Json.Serialization;', '');
     for (const model of models) {
       const names = fieldNames(model.fields, 'cs');
-      out.push('public class ' + model.name, '{');
+      out.push(`public class ${model.name}`, '{');
       model.fields.forEach((field, index) => {
-        out.push('    [JsonPropertyName(' + csharpStringLiteral(field.key) + ')]');
-        out.push('    public ' + mapType(field.type, 'cs') + ' ' + names[index] + ' { get; set; }');
+        out.push(`    [JsonPropertyName(${csharpStringLiteral(field.key)})]`);
+        out.push(`    public ${mapType(field.type, 'cs')} ${names[index]} { get; set; }`);
       });
       out.push('}', '');
     }
@@ -425,18 +430,18 @@ export function renderCode(models: Model[], lang: Lang): string {
     out.push('import com.fasterxml.jackson.annotation.JsonProperty;', 'import java.util.List;', '');
     for (const model of models) {
       const names = fieldNames(model.fields, 'java');
-      out.push('public class ' + model.name + ' {');
+      out.push(`public class ${model.name} {`);
       model.fields.forEach((field, index) => {
-        out.push('    @JsonProperty(' + javaStringLiteral(field.key) + ')');
-        out.push('    private ' + mapType(field.type, 'java') + ' ' + names[index] + ';');
+        out.push(`    @JsonProperty(${javaStringLiteral(field.key)})`);
+        out.push(`    private ${mapType(field.type, 'java')} ${names[index]};`);
       });
       out.push('');
       model.fields.forEach((field, index) => {
         const type = mapType(field.type, 'java');
         const name = names[index];
         const capitalized = pascal(name);
-        out.push('    public ' + type + ' get' + capitalized + '() { return ' + name + '; }');
-        out.push('    public void set' + capitalized + '(' + type + ' ' + name + ') { this.' + name + ' = ' + name + '; }');
+        out.push(`    public ${type} get${capitalized}() { return ${name}; }`);
+        out.push(`    public void set${capitalized}(${type} ${name}) { this.${name} = ${name}; }`);
         out.push('');
       });
       out.push('}', '');
@@ -445,10 +450,10 @@ export function renderCode(models: Model[], lang: Lang): string {
   else {
     for (const model of models) {
       const names = fieldNames(model.fields, 'go');
-      out.push('type ' + model.name + ' struct {');
+      out.push(`type ${model.name} struct {`);
       model.fields.forEach((field, index) => {
-        const tag = 'json:' + JSON.stringify(field.key);
-        out.push('\t' + names[index] + ' ' + mapType(field.type, 'go') + ' ' + JSON.stringify(tag));
+        const tag = `json:${JSON.stringify(field.key)}`;
+        out.push(`\t${names[index]} ${mapType(field.type, 'go')} ${JSON.stringify(tag)}`);
       });
       out.push('}', '');
     }

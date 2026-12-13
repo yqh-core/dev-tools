@@ -10,7 +10,7 @@ test.describe('JSON to Code shared generator', () => {
       'display-name': 'Ada',
       'foo-bar': 'one',
       'foo bar': 'two',
-      values: ['text', 7],
+      'values': ['text', 7],
     });
     await page.getByTestId('json-to-code-input').fill(fixture);
 
@@ -40,7 +40,7 @@ test.describe('JSON to Code shared generator', () => {
     await page.goto('/json-workspace/');
     await page.getByTestId('json-input').fill(JSON.stringify({
       'display-name': 'Ada',
-      values: ['text', 7],
+      'values': ['text', 7],
     }));
     await page.getByTestId('step-0-next').click();
     await page.getByText('Generate Types', { exact: true }).click();

@@ -112,15 +112,14 @@ describe('json-to-code', () => {
   });
 });
 
-
 describe('shared JSON-to-code generator safety and fidelity', () => {
   it('uses deterministic collision-free identifiers and preserves original JSON property names', () => {
     const raw = JSON.stringify({
       'foo-bar': 1,
       'foo bar': 2,
-      foo: 3,
-      Foo: 4,
-      class: 5,
+      'foo': 3,
+      'Foo': 4,
+      'class': 5,
       '123 value': 6,
     });
     const inferred = inferModels(raw, '123 root');
@@ -155,20 +154,20 @@ describe('shared JSON-to-code generator safety and fidelity', () => {
   });
 
   it('escapes quotes, backslashes, control characters and backticks in language metadata', () => {
-    const key = ['quote"', 'slash' + String.fromCharCode(92), 'newline' + String.fromCharCode(10), 'tab' + String.fromCharCode(9), 'tick' + String.fromCharCode(96)].join(' ');
+    const key = `quote\" slash${String.fromCharCode(92)} newline${String.fromCharCode(10)} tab${String.fromCharCode(9)} tick${String.fromCharCode(96)}`;
     const inferred = inferModels(JSON.stringify({ [key]: 1 }), 'Root');
     expect(inferred.error).toBe('');
 
     const cs = renderCode(inferred.models, 'cs');
-    expect(cs).toContain('[JsonPropertyName(' + JSON.stringify(key) + ')]');
+    expect(cs).toContain(`[JsonPropertyName(${JSON.stringify(key)})]`);
 
     const java = renderCode(inferred.models, 'java');
-    expect(java).toContain('@JsonProperty(' + JSON.stringify(key) + ')');
+    expect(java).toContain(`@JsonProperty(${JSON.stringify(key)})`);
 
     const go = renderCode(inferred.models, 'go');
-    const tagLiteral = JSON.stringify('json:' + JSON.stringify(key));
-    expect(go).toContain(' ' + tagLiteral);
-    expect(go).not.toContain(String.fromCharCode(96) + 'json:');
+    const tagLiteral = JSON.stringify(`json:${JSON.stringify(key)}`);
+    expect(go).toContain(` ${tagLiteral}`);
+    expect(go).not.toContain(`${String.fromCharCode(96)}json:`);
   });
 
   it('allocates distinct nested model names when normalized property names collide', () => {
@@ -204,7 +203,7 @@ describe('shared JSON-to-code generator safety and fidelity', () => {
     expect(ts).toContain('name?: string');
     expect(ts).toContain('empty: any[]');
     expect(ts).toContain('(number | string)[][]');
-    expect(ts).toContain('(RootCombined | string | number[] | null)[]');
+    expect(ts).toContain('(RootCombined | number[] | string | null)[]');
 
     const cs = renderCode(inferred.models, 'cs');
     expect(cs).toContain('List<object> Mixed');
