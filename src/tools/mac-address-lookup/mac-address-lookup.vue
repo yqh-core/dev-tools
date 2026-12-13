@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { macAddressValidationRules } from '@/utils/macAddress';
-import { useCopy } from '@/composable/copy';
 import { getVendorPrefix, useVendorDatabase } from './mac-address-lookup.models';
+import { useCopy } from '@/composable/copy';
+import { macAddressValidationRules } from '@/utils/macAddress';
 
 const macAddress = ref('20:37:06:12:34:56');
 
@@ -19,9 +19,7 @@ const details = computed<string | undefined>(() => {
   return vendorDatabase.value?.[getVendorPrefix(macAddress.value)];
 });
 
-onMounted(() => {
-  void loadVendorDb();
-});
+onMounted(loadVendorDb);
 
 function retryVendorDb() {
   // Start a fresh document/module map after a failed code-split chunk request.

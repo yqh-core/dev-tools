@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getVendorPrefix, useVendorDatabase, type VendorDatabase } from './mac-address-lookup.models';
+import { getVendorPrefix, useVendorDatabase } from './mac-address-lookup.models';
 
 describe('MAC address lookup models', () => {
   describe('getVendorPrefix', () => {
@@ -13,7 +13,7 @@ describe('MAC address lookup models', () => {
 
   describe('useVendorDatabase', () => {
     it('starts in loading state and becomes ready after the database resolves', async () => {
-      const loadDatabase = async (): Promise<VendorDatabase> => ({
+      const loadDatabase = async (): Promise<Record<string, string>> => ({
         203706: 'Cisco Systems, Inc',
       });
       const result = useVendorDatabase(loadDatabase);
@@ -29,7 +29,7 @@ describe('MAC address lookup models', () => {
 
     it('exposes a recoverable error state and retries a failed import', async () => {
       let attempts = 0;
-      const loadDatabase = async (): Promise<VendorDatabase> => {
+      const loadDatabase = async (): Promise<Record<string, string>> => {
         attempts += 1;
         if (attempts === 1) {
           throw new Error('chunk unavailable');
@@ -55,7 +55,7 @@ describe('MAC address lookup models', () => {
       let resolveDatabase: ((database: VendorDatabase) => void) | undefined;
       const loadDatabase = () => {
         attempts += 1;
-        return new Promise<VendorDatabase>((resolve) => {
+        return new Promise<Record<string, string>>((resolve) => {
           resolveDatabase = resolve;
         });
       };
