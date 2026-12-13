@@ -97,9 +97,12 @@ function applyRootElementName(value: unknown, name: string, itemName: string): u
   if (value !== null && typeof value === 'object' && !Array.isArray(value)) {
     const entries = Object.entries(value);
 
-    // Preserve the existing one-key conversion shape while allowing its root tag to be renamed.
+    // Preserve one-key scalar/object shapes, but keep a repeated child element beneath the custom document root.
     if (entries.length === 1 && !entries[0][0].startsWith('_')) {
-      return { [name]: entries[0][1] };
+      const [childName, childValue] = entries[0];
+      return {
+        [name]: Array.isArray(childValue) ? { [childName]: childValue } : childValue,
+      };
     }
   }
 
