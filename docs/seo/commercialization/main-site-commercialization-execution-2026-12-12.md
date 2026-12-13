@@ -185,3 +185,12 @@ Continue source-backed work on the existing product routes and technical discove
 - The README/documentation batch is being re-based from current Main because the previous #517 branch is no longer mergeable. The candidate is a documentation/build-generator integration only; the build's existing README drift guard must pass on the new exact head.
 - Competitor plan features and prices remain market-positioning evidence, not DigDevBox willingness-to-pay. No price, paid entitlement, payment provider, checkout, conversion or revenue is established.
 - No traffic, GSC, GA4, Bing performance, rankings, search-performance or analytics data was accessed. No Production publish, ad/consent change, payment/account/storage implementation or paid spend occurred.
+
+
+## Public privacy disclosure reconciliation — 2026-12-13
+
+**Status: PREPARED / PUBLIC-COPY RELEASE HELD.** A Main-source audit identified stale Privacy Policy statements in both EN and ZH: the pages say Google Analytics is not deployed, describe only one local-storage preference and state that the site does not use cookies to track behavior, while the current Main `analytics-consent.js` implements GA4 loading and path-only page views after explicit analytics acceptance and stores a separate consent choice. The Privacy Policy also names two backend-query features while the current FAQ and source identify a third, automatic first-party `/api/today` request.
+
+Audit and source blob SHAs: [AdSense public-disclosure audit](adsense-public-disclosure-audit-2026-12-13.md). This is source-level evidence only; no runtime visitor, cookie population, ad-serving or account approval state is inferred.
+
+Keep #196 **BLOCKED / UNKNOWN** pending current owner-side Sites, ads.txt, Policy Center (including Regulatory / TCF) and Privacy & Messaging / CMP evidence. Keep all affected Privacy Policy and FAQ text **NOT AUTHORIZED FOR EDITING** under the S1′ copy freeze. No public content, GA4, AdSense, CMP, account, consent or Production configuration changed. No tests or build were run.
