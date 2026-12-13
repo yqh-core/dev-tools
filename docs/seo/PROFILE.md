@@ -1,7 +1,7 @@
 # DigDevBox main-site SEO profile
 
 Profile owner: DigDevBox project owner  
-Last verified against repository source: 2026-12-12  
+Last verified against repository source: 2026-12-13  
 Repository: `yqh-core/dev-tools`
 
 ## Site identity
@@ -58,7 +58,24 @@ The current operating synthesis is `methodology/digdevbox-seo-operating-model-v1
 
 Search demand → intent → genuine product capability → canonical page → discoverability → task completion → reuse → commercial value.
 
-Issue #64 records a **2026-12-08 source checkpoint** of 121 tool routes, mapped by 116 primary keyword-map records plus 5 intentional `alsoPaths` aliases, covering 121 unique routes. These are repository registry facts from that dated checkpoint, not sitemap counts, indexed-URL counts, search-demand estimates or traffic forecasts. Recompute from current source before reusing any count.
+Issue #64 and the 2026-12-13 source reconciliation confirm 121 tool routes, mapped by 116 primary keyword-map records plus 5 intentional `alsoPaths` aliases, covering 121 unique routes. The five aliases inherit their owner record's intent and are not independent primary keyword targets. These are repository registry facts, not Sitemap counts, indexed-URL counts, search-demand estimates or traffic forecasts.
+
+## Guide uniqueness and Sitemap baseline — verified 2026-12-13
+
+The PR #535 exact-head Verify build reports:
+
+- 121 tool routes have matching English and Chinese guide records (121 / 121 keys, identical).
+- 121 guide article pages are generated; 121 include FAQ sections; average guide structure is 5.09 sections.
+- 547 guide-to-guide links all resolve; 121/121 tool-page guide-entry links exist; 0 generated guides are orphaned.
+- Rendered sentence novelty versus each corresponding tool page ranges from 9.9% to 50.6% (median 33.3%). The existing internal 30% threshold includes 78/121 guides in the Sitemap. The other 43 pass the structural rule but fail novelty only; they remain generated, accessible and self-canonical, but omitted from the Sitemap.
+- This threshold is an internal duplicate-content safeguard, not a Google ranking factor or indexation signal. It must not be lowered or met through bulk paraphrasing/word-count padding.
+- The Sitemap contains 206 URLs: 7 static pages + 121 tool pages + 78 eligible guides. This is a build registry count, not a Google crawl/index count.
+
+The next editorial investment is source-backed independent guide material for the P0/P1 tasks listed in [the guide content readiness audit](methodology/guide-uniqueness-content-readiness-audit-2026-12-13.md). Public guide text remains held under S1′ until formal EN/ZH clearance.
+
+## Current P0 product correctness finding — Password Generator
+
+Source review on 2026-12-13 found that the lowercase character literal omitted `t` even though lowercase was an enabled character class. Working branch `seo/guide-novelty-audit-password-generator-fix-20261213` extracts a testable alphabet builder, restores full lowercase coverage while preserving intentional ambiguous-character defaults, and adds deterministic unit regressions. This is WIP only; no test/build has been run, no PR is open, and no Production fix is claimed.
 
 ## Evidence and decision principles
 
