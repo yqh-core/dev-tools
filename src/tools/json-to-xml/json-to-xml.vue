@@ -3,11 +3,82 @@ import convert from 'xml-js';
 import JSON5 from 'json5';
 import { withDefaultOnError } from '@/utils/defaults';
 import type { UseValidationRule } from '@/composable/validation';
+import CInputText from '@/ui/c-input-text/c-input-text.vue';
 
-const defaultValue = '{"a":{"_attributes":{"x":"1.234","y":"It\'s"}}}';
+const defaultValue = '{"a":{"_attributes":{"x":"1.234","y":"It\\'s"}}}';
+const rootElementName = ref('');
+const arrayItemName = ref('');
+
+const xmlNamePattern = /^[A-Za-z_][A-Za-z0-9._-]*$/;
+function isXmlNameValid(value: string) {
+  return value.trim() === '' || xmlNamePattern.test(value.trim());
+}
+
+const xmlNameRules: UseValidationRule<string>[] = [
+  {
+    validator: isXmlNameValid,
+    message: 'Use a letter or underscore first, then letters, numbers, dots, dashes or underscores.',
+  },
+];
+
+function renameArrayItems(value: unknown, itemName: string): unknown {
+  if (Array.isArray(value)) {
+    return value.map(item => renameArrayItems(item, itemName));
+  }
+
+  if (value === null || typeof value !== 'object') {
+    return value;
+  }
+
+  const result = Object.create(null) as Record<string, unknown>;
+
+  for (const [key, child] of Object.entries(value)) {
+    const renamedKey = itemName && !key.startsWith('_') && Array.isArray(child) ? itemName : key;
+    const renamedValue = renameArrayItems(child, itemName);
+
+    if (itemName && renamedKey === itemName && Object.prototype.hasOwnProperty.call(result, renamedKey)) {
+      const current = result[renamedKey];
+      result[renamedKey] = [
+        ...(Array.isArray(current) ? current : [current]),
+        ...(Array.isArray(renamedValue) ? renamedValue : [renamedValue]),
+      ];
+    }
+    else {
+      result[renamedKey] = renamedValue;
+    }
+  }
+
+  return result;
+}
+
+function applyRootElementName(value: unknown, name: string): unknown {
+  if (!name) {
+    return value;
+  }
+
+  if (value !== null && typeof value === 'object' && !Array.isArray(value)) {
+    const entries = Object.entries(value);
+
+    // Preserve the existing one-key conversion shape while allowing its root tag to be renamed.
+    if (entries.length === 1 && !entries[0][0].startsWith('_')) {
+      return { [name]: entries[0][1] };
+    }
+  }
+
+  // Multiple top-level keys, arrays and scalar values need one XML document element.
+  return { [name]: value };
+}
+
 function transformer(value: string) {
+  if (!isXmlNameValid(rootElementName.value) || !isXmlNameValid(arrayItemName.value)) {
+    return '';
+  }
+
   return withDefaultOnError(() => {
-    return convert.js2xml(JSON5.parse(value), { compact: true });
+    const parsed = JSON5.parse(value);
+    const withArrayNames = renameArrayItems(parsed, arrayItemName.value.trim());
+    const withRootName = applyRootElementName(withArrayNames, rootElementName.value.trim());
+    return convert.js2xml(withRootName as any, { compact: true });
   }, '');
 }
 
@@ -20,6 +91,25 @@ const rules: UseValidationRule<string>[] = [
 </script>
 
 <template>
+  <div class="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+    <CInputText
+      v-model:value="rootElementName"
+      label="Root element name (optional)"
+      placeholder="Keep the source root name"
+      test-id="root-element-name"
+      :validation-rules="xmlNameRules"
+      raw-text
+    />
+    <CInputText
+      v-model:value="arrayItemName"
+      label="Array item name (optional)"
+      placeholder="Keep each array's source key"
+      test-id="array-item-name"
+      :validation-rules="xmlNameRules"
+      raw-text
+    />
+  </div>
+
   <format-transformer
     input-label="Your JSON content"
     :input-default="defaultValue"
