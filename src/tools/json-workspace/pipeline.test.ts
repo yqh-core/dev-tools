@@ -85,7 +85,7 @@ describe('pipeline runOp', () => {
     expect(go.ok).toBe(true);
     if (go.ok) {
       expect(go.output).toContain('type User struct');
-      expect(go.output).toContain('json:"id"');
+      expect(go.output).toContain(String.raw`json:\"id\"`);
     }
   });
 
