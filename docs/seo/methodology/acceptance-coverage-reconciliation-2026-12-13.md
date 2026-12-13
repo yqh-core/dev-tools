@@ -1,3 +1,23 @@
+## Current Main coverage reconciliation — 2026-12-13 (post PR #535)
+
+**Current Main:** `1becd75c34bcbbc935b31dc924233bbc4f1894e2`. This section supersedes the historical 92-spec snapshot below.
+
+A recursive Git tree check against this exact SHA found **121 tool entry directories** and **95 local tool Playwright specs**. The complete 95-file spec set appears exactly once in both the existing Main Verify Chromium command and `scripts/workflow-validation-ownership.check.mjs`; the comparison found no missing or extra entries in either list.
+
+The four existing-route specs added across PR #534 and PR #535 are:
+- `src/tools/hash-text/hash-text.e2e.spec.ts`
+- `src/tools/json-minify/json-minify.e2e.spec.ts`
+- `src/tools/json-to-xml/json-to-xml.e2e.spec.ts`
+- `src/tools/json-to-code/json-to-code.e2e.spec.ts`
+
+PR #535's exact candidate Verify completed **522/522 Chromium tests passed**; its generated-code route coverage includes standalone JSON-to-Code and JSON Workspace Generate Types, plus a 320px responsive screenshot. All screenshot artifact groups and artifact integrity validation passed. The 522 count is the full selected Main browser cohort for that exact Verify run, not the count of local spec files.
+
+There are **26 tool directories without a same-folder E2E file**. Three PDF siblings (`pdf-split`, `pdf-compress`, `pdf-watermark`) are already exercised by the shared `src/tools/pdf-merge/pdf-tools.e2e.spec.ts` suite. The remaining 23 directories listed in the historical candidate section are source-review targets only; lack of a same-folder spec does not prove absence of coverage, a defect or commercial priority. Review existing shared coverage and real behavior before adding tests.
+
+No new workflow, runner or Playwright project was added for either PR #534 or #535. Do not create duplicate coverage for the merged routes.
+
+---
+
 # Existing-tool E2E coverage reconciliation — 2026-12-13
 
 **Repository:** `yqh-core/dev-tools`  

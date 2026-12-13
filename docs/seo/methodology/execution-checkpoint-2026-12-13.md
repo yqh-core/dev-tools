@@ -1,3 +1,35 @@
+## Current Main and execution checkpoint — 2026-12-13 (after PR #535)
+
+**Main:** `1becd75c34bcbbc935b31dc924233bbc4f1894e2`. Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the live execution register.
+
+### Integrated work
+- PR [#534](https://github.com/yqh-core/dev-tools/pull/534) merged as `ffe88ccc54aeda6ba86d1077028b63f9a7242a85`: Hash Text, JSON Minify and JSON-to-XML existing-route acceptance, XML-name controls and serializer compatibility. Exact PR CI/Verify, 520/520 Chromium and artifacts passed; Main production smoke, homepage visual and technical SEO crawl passed on the subsequent exact Main revision.
+- PR [#535](https://github.com/yqh-core/dev-tools/pull/535) merged as `1becd75c34bcbbc935b31dc924233bbc4f1894e2`. It repairs the shared JSON-to-Code inference/rendering core used by `/json-to-code/` and JSON Workspace's existing Generate Types operation: source-key-preserving TypeScript/C#/Java/Go metadata, deterministic collision-free identifiers and model names, whole-array heterogeneous inference and merged object-array shapes, and fail-closed unsupported top-level shapes.
+- PR #535 exact candidate `ba04a2040443d8e5b97b167369d96a740caad432`: CI [#49074506971](https://github.com/yqh-core/dev-tools/actions/runs/49074506971) **SUCCESS**, 158/158 test files and 1,781/1,781 unit tests; Lint, Worker lint/bundle and typecheck passed. Verify [#49074506978](https://github.com/yqh-core/dev-tools/actions/runs/49074506978) **SUCCESS**, including Main build, **522/522 Chromium tests**, all responsive screenshot uploads, artifact integrity and aggregate Build. Exact CoderKit Preview [`a501b821.coderkit.pages.dev`](https://a501b821.coderkit.pages.dev) **deployed successfully**.
+- Responsive artifact [16659702259](https://github.com/yqh-core/dev-tools/actions/runs/49074506978/artifacts/16659702259) was downloaded and visually inspected. The 320px fixture shows the generated TypeScript preserves original property names and the mixed string/number array union. The first-visit analytics-choice notice is visible in the screenshot; no consent setting was altered.
+- Generated Java/Go/C# consumer snippets were **not** separately compiled. Java and Go compilers existed in the local inspection runtime but were not run against generated snippets; no C# compiler was available. The app TypeScript typecheck is not a substitute for target-language compilation.
+
+### Post-merge and Production state
+- Main is confirmed at the exact PR #535 merge SHA above.
+- Post-merge CI [#49090009630](https://github.com/yqh-core/dev-tools/actions/runs/49090009630) classifier passed and application CI was safely skipped for the tree-identical merged PR.
+- Post-merge Verify [#49090009629](https://github.com/yqh-core/dev-tools/actions/runs/49090009629) classifier passed; exact-tree reuse skipped Main/API application lanes as designed; aggregate Build job [#151004208489](https://github.com/yqh-core/dev-tools/actions/runs/49090009629) **SUCCESS**.
+- Main Production smoke [#49090051245](https://github.com/yqh-core/dev-tools/actions/runs/49090051245): **SUCCESS**. Exact Cloudflare Git deployment identity was observed; crawler-facing pages, Unit Converter EN/IEC storage notation, Crontab five-field route contract, and Production enforcing-only CSP passed.
+- Production homepage visual job [#151005520809](https://github.com/yqh-core/dev-tools/actions/runs/49090051245/job/151005520809): **SUCCESS**. Unit Converter EN/ZH interactions and HTTP Status Checker mocked journeys passed at 320–1440px; homepage screenshots/geometry were captured at 320, 360, 390 and 1440px. Artifact [16665849147](https://github.com/yqh-core/dev-tools/actions/runs/49090051245/artifacts/16665849147) was uploaded and inspected.
+- Technical SEO crawl [#49090050754](https://github.com/yqh-core/dev-tools/actions/runs/49090050754): **SUCCESS**. SiteOne crawl job #151005458734 visited 260 URLs; all 260 returned HTTP 200, with 0 404s, 0 redirect hops and 0 crawler transport errors. Quality-gate job #151006802687 **PASSED** (260 crawled, 260 HTTP 200, 0 untriaged 404s, 0 redirects, 0 transport errors, 0 accepted false positives; 29 out-of-scope links skipped). Artifact [16666685641](https://github.com/yqh-core/dev-tools/actions/runs/49090050754/artifacts/16666685641) uploaded and inspected. Details and measurement caveats: [Main-site technical crawl audit](main-site-technical-crawl-2026-12-13.md).
+- API Studio production smoke [#49090050773] was correctly skipped because PR #535 changed Main tools, not API Studio.
+- The exact PR Preview deployment is evidence for the Preview commit, not Main Production. No manual Production deploy, DNS change, Pages setting change or other Production action was initiated. Do not mark Production smoke/crawl complete until the exact Main Git deployment is identified and the workflows finish.
+
+### Next execution order
+1. Close out the exact Main post-merge deployment/smoke/crawl state. No traffic, GSC, GA4, Bing performance, ranking, search-performance, ad-performance or revenue data is part of this checkpoint.
+2. Keep the S1′ content freeze, URL/title/H1/meta locks, keyword map, canonical, robots, Sitemap, locale and consent boundaries unchanged.
+3. After post-merge closeout, conduct a source-first review of remaining existing tools without a dedicated local E2E spec; select only a confirmed user-task/data-handling/accessibility/correctness gap. Current Main has 121 tool entry directories and 95 local tool E2E specs; all 95 paths are present exactly once in both Verify Chromium wiring and the validation-ownership contract. The 23 remaining no-local-spec candidates are source-review targets, **not confirmed defects or test requirements**. Three PDF sibling routes already share the PDF tools E2E suite. Do not chase spec counts or add routes.
+4. Treat the AdSense and privacy disclosure audits as prepared source evidence only. Public-copy edits remain held pending explicit coordinated EN/ZH clearance. AdSense remains BLOCKED/UNKNOWN pending owner-side account evidence; API Studio B2B remains deferred; JSON Workspace stays free, local-first and no-account. PR #530 remains security-held.
+
+### Unchanged restrictions
+No new URL, public copy, SEO metadata, canonical/robots/Sitemap/locale/consent behavior, paywall, account, hosted storage, checkout, ad/CMP or CSP change. No paid spend. No traffic or analytics data accessed. A green CI/build/Preview is not proof of Production deployment, indexing, search visibility, demand or revenue.
+
+---
+
 ## Latest PR #530 validation update — 2026-12-13 (12:23 Asia/Taipei)
 
 **Main:** `44fba1895b0e6733d677ddafac74fdbf82b0c171`. Latest CSP candidate head: `af59c02636ecf6b13526f420a7b3ca2cd76c2ea6`.
