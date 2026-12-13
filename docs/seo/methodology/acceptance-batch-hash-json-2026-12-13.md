@@ -33,8 +33,8 @@ No route, page, guide, keyword-map record, title, description, H1, example copy,
 
 - The prior source audit found a mismatch: the protected English description promised root-element and array-item naming controls that the component did not expose. The copy remains frozen; the implementation now closes the product-side gap rather than weakening or rewriting the description.
 - Added optional **Root element name** and **Array item name** controls to the existing route. Empty fields preserve the previous conversion behavior. A supplied root name replaces the single source root key, or wraps multi-key/array/scalar top-level data in one document element. A supplied array item name renames repeated array-valued property elements recursively; when multiple arrays at one level share the configured name, their item sequences are combined without dropping values.
-- Both settings validate XML element names before output is generated; invalid names show field-level feedback and clear the XML output until corrected. The generic transformer still renders the live output preview and existing copy/download path.
-- Expanded JSON to XML browser coverage to **nine** cases: nested conversion, root-name override, array-item-name override, invalid XML-name feedback/recovery, XML attribute/text escaping, default array naming, malformed JSON feedback/recovery, download filename and 320px fit.
+- Both settings validate XML element names using a Unicode-aware supported-name subset before output is generated; invalid names show field-level feedback and clear the XML output until corrected. The generic transformer still renders the live output preview and existing copy/download path.
+- Expanded JSON to XML browser coverage to **ten** cases: nested conversion, root-name override, array-item-name override, Unicode root-name support, invalid XML-name feedback/recovery, XML attribute/text escaping, default array naming, malformed JSON feedback/recovery, download filename and 320px fit.
 - No locale metadata, title, H1, description, examples, URL, keyword map, canonical, robots or Sitemap was changed.
 
 ### Existing validation integration
@@ -61,7 +61,7 @@ These are source-level wiring checks, **not** test execution or validation succe
 - No unit tests, lint, typecheck, build or Playwright run was executed for this batch or the added XML controls. The code and E2E specs have been inspected through GitHub source reads only.
 - The last owner-reported Actions billing snapshot remains the one recorded in the main execution checkpoint: included compute at $12/$12, five $0 “Usage blocked” budgets and a job-start message about recent payment failure or spending-limit requirements. No owner confirmation that this account/billing block has been resolved has been received in this conversation.
 - Do not dispatch, rerun or poll CI/Verify merely to check billing. Keep this branch as a prepared WIP; open the PR and run one consolidated exact-head validation after the owner confirms the billing block is resolved.
-- Do not describe these three specs as passing or merged. The branch now contains 17 proposed test cases (Hash Text 4, JSON Minify 4, JSON to XML 9), but Main remains `3a052e4112a25a618e6054203cc86f748bdcb3f6` until an independently validated change is integrated.
+- Do not describe these three specs as passing or merged. The branch now contains 18 proposed test cases (Hash Text 4, JSON Minify 4, JSON to XML 10), but Main remains `3a052e4112a25a618e6054203cc86f748bdcb3f6` until an independently validated change is integrated.
 
 ## Commercialization decision
 
