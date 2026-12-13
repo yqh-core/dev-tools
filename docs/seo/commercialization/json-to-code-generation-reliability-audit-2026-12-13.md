@@ -10,16 +10,16 @@ This is therefore a **P1 product-reliability candidate**, not a new paid feature
 
 ## Exact Main source inspected
 
-Main baseline: \`3a052e4112a25a618e6054203cc86f748bdcb3f6\`.
+Main baseline: `3a052e4112a25a618e6054203cc86f748bdcb3f6`.
 
 | File | Blob SHA | Source-backed fact |
 |---|---|---|
-| \`src/tools/json-to-code/json-to-code.models.ts\` | \`f80823b3424c2a6dd8c2569ba1442e8455d6af3c\` | Shared inference and renderer for TypeScript, C#, Java and Go. |
-| \`src/tools/json-to-code/json-to-code.vue\` | \`b757b8c0ac9576e1ff5e5e331c09ed4923aaeeb6\` | Existing \`/json-to-code/\` UI accepts editable root class name, target language and arbitrary valid JSON text. |
-| \`src/tools/json-to-code/json-to-code.test.ts\` | \`0cb8348a64b679beb9e24f8d690c3e6712ba303f\` | Eight component-level tests cover flat/nested objects, object-array merge, null fields, invalid JSON, Java switching and basic Go slices. |
-| \`src/tools/json-workspace/pipeline.ts\` | \`569c825064ca917356df584902ed528c0f25aa28\` | JSON Workspace's \`types\` operation calls the same \`inferModels\` and \`renderCode\`; this is a shared core, not a standalone-page-only issue. |
-| \`src/tools/json-workspace/pipeline-defs.ts\` | \`e25fdb4958d5d1dfd3a3cd25c1fbc03e107e8d8e\` | \`types\` is one of the nine registered pipeline operations; supported targets are TS, C#, Java and Go. |
-| \`src/tools/json-workspace/pipeline.test.ts\` | \`ec2f9f8ce867f923f95b81d9f565f4990ee35f1d\` | Existing shared-core coverage verifies basic TypeScript and Go output, but not hostile/edge property identifiers or full target-language behavior. |
+| `src/tools/json-to-code/json-to-code.models.ts` | `f80823b3424c2a6dd8c2569ba1442e8455d6af3c` | Shared inference and renderer for TypeScript, C#, Java and Go. |
+| `src/tools/json-to-code/json-to-code.vue` | `b757b8c0ac9576e1ff5e5e331c09ed4923aaeeb6` | Existing `/json-to-code/` UI accepts editable root class name, target language and arbitrary valid JSON text. |
+| `src/tools/json-to-code/json-to-code.test.ts` | `0cb8348a64b679beb9e24f8d690c3e6712ba303f` | Eight component-level tests cover flat/nested objects, object-array merge, null fields, invalid JSON, Java switching and basic Go slices. |
+| `src/tools/json-workspace/pipeline.ts` | `569c825064ca917356df584902ed528c0f25aa28` | JSON Workspace's `types` operation calls the same `inferModels` and `renderCode`; this is a shared core, not a standalone-page-only issue. |
+| `src/tools/json-workspace/pipeline-defs.ts` | `e25fdb4958d5d1dfd3a3cd25c1fbc03e107e8d8e` | `types` is one of the nine registered pipeline operations; supported targets are TS, C#, Java and Go. |
+| `src/tools/json-workspace/pipeline.test.ts` | `ec2f9f8ce867f923f95b81d9f565f4990ee35f1d` | Existing shared-core coverage verifies basic TypeScript and Go output, but not hostile/edge property identifiers or full target-language behavior. |
 
 The English route description is frozen and promises TypeScript, C#, Java and Go model classes with nested objects split into classes. No title, H1, description, keyword ownership or route change is proposed.
 
@@ -27,7 +27,7 @@ The English route description is frozen and promises TypeScript, C#, Java and Go
 
 ### P1 — JSON property strings are interpolated without target-language escaping
 
-The C# renderer emits a raw \`[JsonPropertyName("\${f.key}")]\` string literal. Go emits a raw struct-tag literal containing \`json:"\${f.key}"\`.
+The C# renderer emits a raw `[JsonPropertyName("${f.key}")]` string literal. Go emits a raw struct-tag literal containing `json:"${f.key}"`.
 
 Valid JSON property names may contain escaped quotes, backslashes and control characters. After JSON parsing, these are ordinary string values; direct interpolation does not encode them for the target syntax. A property name containing a quote can break the C# string literal. A property name containing a backtick can terminate Go's raw struct-tag literal. A line break/control character may also create malformed output. This is generated-source corruption, not evidence that the input is executed.
 
@@ -36,28 +36,28 @@ Valid JSON property names may contain escaped quotes, backslashes and control ch
 ### P1 — normalized identifiers can collide or remain reserved
 
 The current normalizers are lossy:
-- \`pascal()\` removes punctuation and joins tokens. Distinct keys such as \`foo-bar\` and \`foo bar\` both normalize to \`FooBar\`; \`foo\` and \`Foo\` also collide in C# and Go field names.
-- \`safeIdent()\` replaces non-ASCII/non-identifier characters with underscores. Distinct keys can collapse to the same identifier; Java output also needs reserved-word handling, not only punctuation replacement.
-- Root class names are normalized with \`pascal()\` but are not checked for a leading digit. A root such as \`123 root\` can still produce a declaration starting with a digit.
+- `pascal()` removes punctuation and joins tokens. Distinct keys such as `foo-bar` and `foo bar` both normalize to `FooBar`; `foo` and `Foo` also collide in C# and Go field names.
+- `safeIdent()` replaces non-ASCII/non-identifier characters with underscores. Distinct keys can collapse to the same identifier; Java output also needs reserved-word handling, not only punctuation replacement.
+- Root class names are normalized with `pascal()` but are not checked for a leading digit. A root such as `123 root` can still produce a declaration starting with a digit.
 - Nested model names are formed by concatenating normalized property names. The model builder returns early when a model with the same name already exists, so a normalization collision can silently reuse/drop a different inferred shape rather than only producing a duplicate field.
 
 **Required behavior:** generate deterministic, target-valid, collision-free identifiers; preserve original JSON names via language metadata; use stable suffixes or a fail-closed diagnostic when generated names collide; validate user-supplied root names and nested model names.
 
 ### P1 — heterogeneous arrays infer only the first element
 
-For non-empty arrays that are not entirely arrays of plain objects, \`infer()\` derives the item type from \`v[0]\` and does not inspect later entries. A valid value such as \`["x", 1]\` therefore generates a string-array type even though a number is present; \`[{"id":1}, "x"]\` can similarly underrepresent the observed data. The internal type mapper already has a union branch, but this array inference path does not build a union from every element.
+For non-empty arrays that are not entirely arrays of plain objects, `infer()` derives the item type from `v[0]` and does not inspect later entries. A valid value such as `["x", 1]` therefore generates a string-array type even though a number is present; `[{"id":1}, "x"]` can similarly underrepresent the observed data. The internal type mapper already has a union branch, but this array inference path does not build a union from every element.
 
 **Required behavior:** either infer a deterministic union across all array entries (including null/empty/nested cases) with language-appropriate mapping, or return a clear unsupported heterogeneous-array diagnostic. Never silently describe only the first element as the whole array's type.
 
 ## Acceptance batch to implement after the active P2 validation hold is resolved
 
-Keep a **single shared generator change** used by both \`/json-to-code/\` and JSON Workspace; do not fork a second generator.
+Keep a **single shared generator change** used by both `/json-to-code/` and JSON Workspace; do not fork a second generator.
 
 1. **String/tag escaping:** valid JSON keys containing quote, backslash, newline, tab and backtick; assert C# attributes and Go JSON tags preserve the exact key and do not break the generated source's string delimiters.
-2. **Identifiers:** reserved words in Java/C#/Go/TypeScript contexts; root names beginning with digits; punctuation/Unicode normalization; deterministic suffixes for collisions (including \`foo-bar\` vs \`foo bar\`, and \`foo\` vs \`Foo\`).
+2. **Identifiers:** reserved words in Java/C#/Go/TypeScript contexts; root names beginning with digits; punctuation/Unicode normalization; deterministic suffixes for collisions (including `foo-bar` vs `foo bar`, and `foo` vs `Foo`).
 3. **Model graph:** same-normalized nested model names with different shapes must not silently reuse/drop fields; deep nested arrays; repeated nested objects.
 4. **Array inference:** homogeneous primitives, mixed primitive unions, object arrays with optional fields, null-containing arrays, mixed object/primitive arrays, empty arrays and nested arrays. Decide union vs fail-closed behavior explicitly.
-5. **Regression:** preserve existing TypeScript/C#/Java/Go output for ordinary identifiers; invalid JSON recovery remains visible; ensure the JSON Workspace \`types\` step uses the exact same generator behavior.
+5. **Regression:** preserve existing TypeScript/C#/Java/Go output for ordinary identifiers; invalid JSON recovery remains visible; ensure the JSON Workspace `types` step uses the exact same generator behavior.
 6. **Browser acceptance:** one focused E2E spec for editable root name, four target languages, representative edge fixtures, error recovery, copy/output visibility and narrow viewport. Wire into the existing Chromium Verify and ownership guard; do not add a workflow, runner or Playwright project.
 7. **Compiler evidence:** only claim compilation for languages whose real compiler is actually installed and run in the exact acceptance environment. If no compiler is available, report unit/structural/browser evidence accurately and explicitly mark compiler validation NOT RUN.
 
