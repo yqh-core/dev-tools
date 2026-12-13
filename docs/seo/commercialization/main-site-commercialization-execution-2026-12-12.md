@@ -1,3 +1,26 @@
+## Latest commercialization gate update — 2026-12-13 (04:15 UTC / 12:15 Asia/Taipei)
+
+This update supersedes older operational snapshots below while preserving their exact historical evidence.
+
+### Product quality as the commercialization prerequisite
+- The P2 branch `test/p2-hash-json-converter-acceptance-20261213` contains 22 proposed existing-route browser cases for Hash Text, JSON Minify and JSON to XML. The XML converter's optional root-element and array-item names now exist in source on that branch to meet the frozen route description. These changes are **not merged, tested or Production-available**. They improve reliability and task completion; they are not paid features or evidence of willingness to pay.
+- The same WIP contains source audits of the public trust/privacy disclosure and shared JSON-to-Code generation reliability. S1′ public page copy remains frozen; no EN/ZH About, FAQ or Privacy Policy edit is authorized by the audits alone.
+
+### Security / operational quality gate — PR #530
+- Exact candidate `9de0172fbb3f01f72529b5cc61f68c1dab871a7f`: CI #49064583227 **SUCCESS**; API Studio validation #49064583229 **SUCCESS**; Main Chromium Verify #49064583229 still **IN PROGRESS**.
+- CSP Preview #49064583249 failed before browser execution because the fixed CoderKit branch URL returned only stale build marker `14582b4f1467d85c99f9bba82a2ade064623ac2d` for all 36 attempts; no exact-head `Cloudflare Pages: coderkit` check was present. Only the API Studio Pages check was in progress. Therefore no new Worker-only response header, no strict non-Worker response, and no direct-network containment result were observed. This is an infrastructure/readiness blocker, not proof of a Worker-policy defect or pass. PR remains open/unmerged; Production header source untouched.
+
+### Monetization decisions remain gated
+- **JSON Workspace:** nine operations remain free, local-first and no-account. No paywall, pricing, account, hosted storage, checkout, subscription or collaboration plan is justified by the current product-quality work.
+- **API Studio:** team/B2B packaging remains deferred under Issue #303 until repeatable costly workflow evidence and verified backend security, privacy, retention, deletion, support and operating-cost design exist.
+- **AdSense:** **BLOCKED / UNKNOWN**. The prepared audit now records Google’s 2026-10-15 change: the former separate TCF error report was removed and TCF-string errors now appear in **Policy Center → Regulatory issue**. The owner evidence still needed is current Sites approval + ads.txt state, Policy Center regulatory/policy/ad-serving status, and Privacy & Messaging / certified TCF CMP integration. See [Issue #196](https://github.com/yqh-core/dev-tools/issues/196). No review request, auto-ad placement, publisher-account action or ad-serving configuration changed.
+- GA4 analytics opt-in is not an advertising CMP. It is not a substitute for TCF/CMP evidence or an AdSense approval signal.
+- GitHub Actions billing: the previous owner-reported $12/$12 included compute and $0 “Usage blocked” budgets remain a historical snapshot, not a live recheck. Successful CI and API Studio jobs on PR #530 confirm those jobs actually ran, but do not prove every limit is resolved. No manual dispatch/rerun was performed.
+
+No traffic, GSC, GA4, Bing search performance, rankings, analytics, ad-performance or revenue data was accessed. No Production, DNS, Cloudflare/Pages setting, account, consent, ad, payment or public SEO copy change was made.
+
+---
+
 # DigDevBox main-site commercialization execution — 2026-12-12
 
 > Status: decision record and gated execution plan. This is not a pricing announcement, payment launch, AdSense approval, or Production release authorization.
