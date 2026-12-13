@@ -1,32 +1,46 @@
-## Live Main checkpoint — 2026-12-13 (after PR #540)
+## Live Main checkpoint — 2026-12-13 (after PR #542)
 
-**Current Main:** `179b3d68bff0795b980b4ccbecd1115388ed0b0c` (PR #540 squash merge). **Application/runtime baseline:** `1becd75c34bcbbc935b31dc924233bbc4f1894e2`; PR #540 changed only browser-test coverage, Verify workflow/ownership wiring and SEO acceptance documentation. Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the live execution register.
+**Current Main:** `3b2ee40b3c0dcf82e0c072b6a713dd90f40a75f4` (PR #542 squash merge). **Application source baseline:** `3b2ee40b3c0dcf82e0c072b6a713dd90f40a75f4`; the only deployable application source change in this batch is the Password Generator service fix. **Production identity:** pending exact Cloudflare Pages `coderkit` deployment confirmation; do not claim the new runtime is live until the post-deploy gate passes. Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the live execution register.
 
-### PR #540 — existing API Debugger route acceptance
-- [PR #540](https://github.com/yqh-core/dev-tools/pull/540) merged at `179b3d68bff0795b980b4ccbecd1115388ed0b0c` from exact head `c7388260875605c8eb0c2f3d24373d62b56b6419`.
-- Direct route: `/api-debugger/`. Added four Playwright journeys: cURL import without sending; mocked same-origin relay success plus status assertion and 320px response layout; unresolved-variable fail-closed before relay; and relay failure without a false success state.
-- Exact PR CI [#49106240563](https://github.com/yqh-core/dev-tools/actions/runs/49106240563): **SUCCESS**. Exact independent Verify [#49106240551](https://github.com/yqh-core/dev-tools/actions/runs/49106240551): **SUCCESS**, including Main build/typecheck and **526/526 Chromium tests**. The first two test-only candidate failures were corrected against the actual `c-input-text` DOM (test-id is on a wrapper div; assertions now target the native input/textarea); final exact head is the one merged.
-- Post-merge CI [#49107323771](https://github.com/yqh-core/dev-tools/actions/runs/49107323771): classifier passed; app CI skipped because the merged diff is test/workflow/docs-only. Post-merge Verify [#49107323753](https://github.com/yqh-core/dev-tools/actions/runs/49107323753): classifier passed; Main application validation skipped under ownership classification; **API Studio validation and its Pages check were still in progress at the last read**. Do not call these post-merge checks complete until terminal status is recorded.
-- No API Debugger component/runtime, route, indexable page copy, metadata, canonical, robots, Sitemap, locale, consent/CMP, ad placement, CSP, DNS, production environment or account setting was changed. The successful PR branch Preview is Preview evidence only; no manual production deploy was initiated.
+### Integrated Mainline changes
+- [PR #540](https://github.com/yqh-core/dev-tools/pull/540) merged as `179b3d68bff0795b980b4ccbecd1115388ed0b0c`: four direct `/api-debugger/` Playwright journeys cover cURL import without sending, mocked same-origin relay success/status + 320px response layout, unresolved-variable fail-closed behavior, and relay failure presentation. Exact PR CI #49106240563 and Verify #49106240551 passed; 526/526 Chromium tests.
+- [PR #541](https://github.com/yqh-core/dev-tools/pull/541) merged as `274f2e397b323c89790025c09ba3f5259a1a1ec6`: reconciled README, checkpoint and backlog; documentation-only.
+- [PR #542](https://github.com/yqh-core/dev-tools/pull/542) merged as `3b2ee40b3c0dcf82e0c072b6a713dd90f40a75f4`: restores the missing lowercase `t` in Password Generator while retaining Web Crypto `getRandomValues` + rejection sampling and default ambiguous-character exclusions. Exact PR CI #49107807001 passed: 158 test files / 1,783 unit tests. Exact Verify #49107806970 passed Main build/typecheck, 526/526 Chromium tests and responsive screenshot uploads; aggregate Build passed. Only the service and its unit-test file changed.
+- Post-merge Main CI #49108911566 and Verify #49108911539: classification and aggregate Build **SUCCESS**; app lanes skipped under exact-tree reuse because the same merged tree had already passed the exact PR CI/Verify gates. The full Main E2E evidence is the exact PR Verify above, not a fresh post-merge browser execution.
+- Sibling API Studio post-deploy smoke #49108939458 was correctly skipped because PR #542 touched only DigDevBox Main. The automatic Cloudflare Pages `apistudio` check is a separate project and is not evidence for `www.digdevbox.com`.
 
-### Current SEO and technical evidence
-- The last documented Main Production smoke is [#49090051245](https://github.com/yqh-core/dev-tools/actions/runs/49090051245), homepage visual job #151005520809; the bounded technical crawl is [#49090050754](https://github.com/yqh-core/dev-tools/actions/runs/49090050754), quality gate #151006802687. Exact application deployment identity recorded for those production checks is `1becd75c34bcbbc935b31dc924233bbc4f1894e2`. The crawl visited 260 URLs: 260 HTTP 200, 0 404, 0 redirect hops, 0 transport errors, 29 out-of-scope links skipped. This remains technical QA, not Google indexation, rankings, demand, traffic or revenue evidence.
-- PR #540 did not change application/runtime source; therefore it does not require reinterpreting those existing production product checks as if a new tool version shipped. Do not claim that PR #540 caused a new production runtime release.
-- The crawl's Brotli discrepancy, un-attributed wildcard ACAO warning and aggregate main-landmark/HTML structure warnings remain evidence-qualified follow-ups. Do not change Cloudflare/CSP/CORS settings from aggregate or contradictory evidence; first obtain route- and response-specific proof.
+### Exact Main Production release gates — in progress
+- [Post-deploy SEO smoke #49108939542](https://github.com/yqh-core/dev-tools/actions/runs/49108939542): change classifier confirms `src/tools/password-generator/password-generator.service.ts` is the only deployable Main file; Production smoke is waiting for the exact Cloudflare Git deployment identity and will probe crawler-facing pages at `https://www.digdevbox.com`.
+- [SEO production crawl audit #49108939554](https://github.com/yqh-core/dev-tools/actions/runs/49108939554): classifier selected Main scope only; deployment gate is waiting for the exact Cloudflare Pages deployment before the read-only crawl and quality gate.
+- **Release state:** PR merged and CI/Verify passed; Production runtime acceptance remains **PENDING** until both exact-SHA workflows finish. No manual deployment, Cloudflare setting, DNS, CSP, consent or account mutation was made.
 
-### Current commercial model and release boundaries
-- All DigDevBox products and features remain free. Google organic Search is the acquisition channel; AdSense is the intended publisher-revenue path only for each property that independently receives approval and meets policy/CMP requirements. No paid tier, B2B/team tier, paywall, paid quota, paid download or checkout.
-- AdSense remains **BLOCKED / UNKNOWN** pending owner-side Sites/ads.txt, Policy Center (including Regulatory/TCF) and Privacy & Messaging / CMP evidence in [Issue #196](https://github.com/yqh-core/dev-tools/issues/196). No review request, account change, ad-placement or consent mutation.
-- S1′ remains frozen: public EN/ZH About, FAQ, Privacy and guide copy cannot be edited without formal coordinated copy clearance and complete data-flow reconciliation. Existing URL/title/H1/meta, keyword map, canonical, robots, Sitemap and locale rules remain protected.
-- No GSC, GA4, Bing performance, traffic, rankings, ad reports, earnings or revenue data accessed. No paid spend.
+### Main SEO build baseline — verified from exact PR #542 Verify build
+- 121 tool routes; 121/121 tool pages have usage guidance and FAQs; 115/121 show task-cluster workflow blocks across 26 clusters.
+- 121/121 guide records in both EN and ZH with matching keys; 121 guide articles generated, all 121 contain FAQs, average 5.09 sections.
+- 121/121 guide descriptions differ from their matching tool-page meta descriptions; 121/121 tool-page guide-entry links exist.
+- 547 guide-to-guide links resolve; 121/121 generated guides are discoverable; zero orphan guides.
+- Novelty: min 9.9%, median 33.3%, max 50.6%. Existing 30% local safeguard admits 78/121 guides to Sitemap; 43 remain generated, accessible and self-canonical but omitted from Sitemap solely for novelty. Do not lower the threshold or treat it as a Google ranking/indexation signal.
+- Generated HTML: 249 prerendered pages plus one noindex app shell = 250; Sitemap: 206 URLs (7 static + 121 tools + 78 eligible guides). These are build/source counts, not provider crawl or index counts.
+- Internal link graph: 21 Sitemap routes have only 1–2 inbound links, 70 have 3–6, 115 have 7+. Treat as discovery diagnostics, not ranking thresholds. Add context links only where they represent genuine next tasks.
+- Supporting internal records: [guide uniqueness/content readiness audit](methodology/guide-uniqueness-content-readiness-audit-2026-12-13.md) and [five P0 guide page-quality briefs](methodology/p0-guide-page-quality-briefs-2026-12-13.md).
+
+### Current execution and commercial boundaries
+- The guide-uniqueness audit and five P0 page fact-lock briefs are internal-only. They document actual product limits and where the article must solve an independent learning/debugging task; no public guide wording was changed.
+- The P0 editorial order remains JWT Parser, Date Converter, Basic Auth Generator, Unix Timestamp Converter and Password Generator. Password Generator's code defect is fixed, but its guide novelty and claim-quality issue remains a separate editorial item.
+- P1 source-reviewed product candidate: MAC Vendor Lookup conflates lazy-load-in-progress and genuine unknown OUI as one state, and has no visible import-failure/retry state. Logged in Issue #64; not yet implemented. Keep the efficient lazy-loaded dataset, add explicit loading/ready/error + retry and targeted tests in a bounded later batch.
+- All DigDevBox tools and user-facing functionality remain free. Organic Google Search is the acquisition channel; AdSense is the intended publisher revenue path only after individual property approval and policy/CMP readiness. AdSense remains **BLOCKED / UNKNOWN** pending owner-side Sites, ads.txt, Policy Center (including Regulatory/TCF) and Privacy & Messaging / certified CMP evidence in [Issue #196](https://github.com/yqh-core/dev-tools/issues/196). No review request or account mutation.
+- S1′ remains frozen: no public EN/ZH About, FAQ, Privacy or guide copy edits without formal coordinated copy clearance and source/data-flow reconciliation. Existing routes, titles, H1s, meta, keyword map, canonical, robots, Sitemap, locale and consent boundaries remain protected.
+- No GSC, GA4, Bing performance, rankings, traffic, ad reports, earnings or revenue data accessed. No paid spend.
 
 ### Next implementation order
-1. Close the post-merge API Studio validation and corresponding Pages check for `179b3d68bff0795b980b4ccbecd1115388ed0b0c`; distinguish automatic branch/Pages checks from a deliberate production release.
-2. Port only the source-reviewed Password Generator fix from `seo/guide-novelty-audit-password-generator-fix-20261213` onto a clean branch from current Main. The confirmed defect is that the lowercase alphabet literal omits `t`; preserve the default exclusion of visually ambiguous glyphs and test both default and ambiguity-enabled alphabets. Do not merge that 24-commit WIP branch wholesale; it contains stale ancestry and docs updates. Run one exact-head CI/Verify cohort on the clean cohesive PR.
-3. Keep the five P0 guide fact-lock briefs internal. Improve existing guide information value only after explicit S1′ clearance; do not lower the 30% novelty safeguard, bulk-paraphrase or add routes.
-4. Continue source-first review of remaining existing tools only where a real correctness, task-completion, accessibility or data-handling defect is evidenced; do not chase E2E-file counts.
+1. Close exact Main Production smoke and crawl for `3b2ee40b3c0dcf82e0c072b6a713dd90f40a75f4`; record the Cloudflare Pages `coderkit` marker, relevant URL/status evidence and the quality-gate result. A PR merge or a CI green build alone does not establish Production release.
+2. Keep guide uniqueness and P0 briefs internal; only publish new EN/ZH article-only sections after formal S1′ clearance. Do not lower the 30% safeguard, paraphrase-pad articles, add routes or assert Search Console/indexation facts.
+3. Implement the bounded MAC Vendor Lookup loading/ready/error/retry state with focused unit/E2E coverage, preserving lazy loading and the existing route.
+4. Continue source-first review for genuine user-task, correctness, accessibility or data-handling gaps; do not chase missing E2E-spec counts.
+5. Keep AdSense blocked until the owner-side evidence gate is satisfied; no ad, CMP, consent, account, DNS or production settings changes from SEO work.
 
 ---
+
 
 ## Historical checkpoint — 2026-12-13 (after PR #538; superseded by live Main checkpoint above)
 
