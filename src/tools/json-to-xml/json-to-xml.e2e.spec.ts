@@ -30,6 +30,13 @@ test.describe('P2 existing-route acceptance - JSON to XML', () => {
     await expect(page.getByTestId('area-content')).toContainText('<document><id>7</id><name>Ada</name></document>');
   });
 
+  test('keeps a custom root above a single top-level array property', async ({ page }) => {
+    await page.getByTestId('input').fill('{"people":[{"name":"Ada"},{"name":"Lin"}]}');
+    await page.getByTestId('root-element-name').fill('document');
+    await page.getByTestId('array-item-name').fill('person');
+    await expect(page.getByTestId('area-content')).toContainText('<document><person><name>Ada</name></person><person><name>Lin</name></person></document>');
+  });
+
   test('renames repeated array elements while preserving each object value', async ({ page }) => {
     await page.getByTestId('input').fill('{"root":{"people":[{"name":"Ada"},{"name":"Lin"}]}}');
     await page.getByTestId('array-item-name').fill('person');
