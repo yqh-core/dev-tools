@@ -60,6 +60,9 @@ const mainSpecs = [
   'src/tools/text-to-binary/text-to-binary.e2e.spec.ts',
   'src/tools/text-to-unicode/text-to-unicode.e2e.spec.ts',
   'src/tools/token-generator/token-generator.e2e.spec.ts',
+  'src/tools/hash-text/hash-text.e2e.spec.ts',
+  'src/tools/json-minify/json-minify.e2e.spec.ts',
+  'src/tools/json-to-xml/json-to-xml.e2e.spec.ts',
   'src/tools/rmb-uppercase/rmb-uppercase.e2e.spec.ts',
   'src/tools/crontab-generator/crontab-generator.e2e.spec.ts',
   'src/tools/yaml-to-toml/yaml-to-toml.e2e.spec.ts',
@@ -147,6 +150,7 @@ const mainArtifacts = [
   'json-toml-yaml-converters-responsive',
   'temperature-px-rem-responsive',
   'eight-existing-routes-responsive',
+  'hash-json-converters-responsive',
 ];
 
 function jobSection(name, nextName) {
@@ -246,6 +250,7 @@ test('All original Main screenshot and trace artifacts remain in the Main lane',
   assert.ok(mainValidation.includes('name: Upload Unit Converter responsive screenshots'));
   assert.ok(mainValidation.includes('name: Upload Crontab Generator responsive screenshots'));
   assert.ok(mainValidation.includes('name: Upload Image tools and SVG Placeholder responsive screenshots'));
+  assert.ok(mainValidation.includes('name: Upload Hash Text and JSON converters responsive screenshots'));
   assert.ok(mainValidation.includes('name: 上传产物（便于人工核对）'));
 });
 
