@@ -64,6 +64,7 @@ const mainSpecs = [
   'src/tools/json-minify/json-minify.e2e.spec.ts',
   'src/tools/json-to-xml/json-to-xml.e2e.spec.ts',
   'src/tools/json-to-code/json-to-code.e2e.spec.ts',
+  'src/tools/api-debugger/api-debugger.e2e.spec.ts',
   'src/tools/rmb-uppercase/rmb-uppercase.e2e.spec.ts',
   'src/tools/crontab-generator/crontab-generator.e2e.spec.ts',
   'src/tools/yaml-to-toml/yaml-to-toml.e2e.spec.ts',
