@@ -123,7 +123,7 @@ This is a source/build-level discovery diagnostic only. The build itself labels 
 
 ## Reconciliation and next order
 
-1. Complete PR #540's direct `/api-debugger/` route acceptance. CI passed; API Studio validation passed; Main Chromium verification is still in progress at the latest read. Do not merge until exact-head CI and independent Verify are both terminal success and the PR is re-fetched at the same SHA.
+1. Complete PR #540's direct `/api-debugger/` route acceptance. Initial CI and API Studio validation passed; first Main Verify failed because four new tests targeted the `c-input-text` wrapper instead of the native input/textarea (the 522 pre-existing Chromium tests passed). Commit `f1be8aaac692b6bf9bb4014ccbf81fbafaf9901e` fixes those selectors; new exact-head CI/Verify is pending. Do not merge until both corrected exact-head workflows pass and the PR is re-fetched at the same SHA.
 2. Validate the Password Generator character-pool fix in this working branch, then run the existing exact-head CI and Verify gates once as a cohesive batch.
 3. Prepare P0/P1 guide evidence briefs; do not edit protected public copy under S1′.
 4. Review the 21 low-inbound Sitemap routes for genuine missing task-context links only; no indiscriminate related-link expansion.
