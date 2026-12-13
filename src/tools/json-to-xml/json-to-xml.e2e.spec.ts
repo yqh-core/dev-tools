@@ -101,9 +101,9 @@ test.describe('P2 existing-route acceptance - JSON to XML', () => {
   });
 
   test('serializes attributes and escapes XML attribute and text values', async ({ page }) => {
-    await page.getByTestId('input').fill('{root: {_attributes: {note: \'A & B\'}, item: {_text: \'<value>\'}}}');
+    await page.getByTestId('input').fill('{root: {_attributes: {note: \'A & B < C > D "quote"\'}, item: {_text: \'<value>\'}}}');
     const output = page.getByTestId('area-content');
-    await expect(output).toContainText('note="A &amp; B"');
+    await expect(output).toContainText('note="A &amp; B &lt; C &gt; D &quot;quote&quot;"');
     await expect(output).toContainText('&lt;value&gt;');
   });
 

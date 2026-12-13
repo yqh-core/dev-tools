@@ -69,6 +69,45 @@ function renameArrayItems(value: unknown, itemName: string): unknown {
   return result;
 }
 
+function escapeXmlAttributeValues(value: unknown): unknown {
+  if (Array.isArray(value)) {
+    return value.map(escapeXmlAttributeValues);
+  }
+
+  if (value === null || typeof value !== 'object') {
+    return value;
+  }
+
+  const result = {} as Record<string, unknown>;
+  for (const [key, child] of Object.entries(value)) {
+    let nextValue = escapeXmlAttributeValues(child);
+
+    if (key === '_attributes' && child !== null && typeof child === 'object' && !Array.isArray(child)) {
+      nextValue = {};
+      for (const [attributeName, attributeValue] of Object.entries(child)) {
+        const safeValue = typeof attributeValue === 'string'
+          ? attributeValue.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          : attributeValue;
+        Object.defineProperty(nextValue, attributeName, {
+          configurable: true,
+          enumerable: true,
+          value: safeValue,
+          writable: true,
+        });
+      }
+    }
+
+    Object.defineProperty(result, key, {
+      configurable: true,
+      enumerable: true,
+      value: nextValue,
+      writable: true,
+    });
+  }
+
+  return result;
+}
+
 function normalizeRootArrayItem(value: unknown, itemName: string): unknown {
   if (Array.isArray(value)) {
     return { [itemName]: value.map(item => normalizeRootArrayItem(item, itemName)) };
@@ -131,7 +170,8 @@ function transformer(value: string) {
   return withDefaultOnError(() => {
     const parsed = JSON5.parse(value);
     const withArrayNames = renameArrayItems(parsed, arrayItemName.value.trim());
-    const withRootName = applyRootElementName(withArrayNames, rootElementName.value.trim(), arrayItemName.value.trim());
+    const withEscapedAttributes = escapeXmlAttributeValues(withArrayNames);
+    const withRootName = applyRootElementName(withEscapedAttributes, rootElementName.value.trim(), arrayItemName.value.trim());
     return convert.js2xml(withRootName as any, { compact: true });
   }, '');
 }
