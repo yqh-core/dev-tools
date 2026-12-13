@@ -50,14 +50,15 @@ A directory-level inventory finds 29 tool folders without their own same-folder 
 - This is a **source implementation candidate**, not yet tested, merged or deployed. Do not claim the feature is available in Production.
 - The implementation explicitly wraps a top-level array under a custom root as repeated item elements, converts primitive array values to XML text nodes, and rejects compact-mode reserved names / surrounding whitespace. The library's compact representation limitation is recorded in the batch note; same-named sibling arrays flatten into the selected repeated tag group.
 
-## Validation and operating boundaries
-
-
 ### Next source-backed candidate — JSON to Code (queued after the current batch)
 
 - The existing `/json-to-code/` route generates TypeScript, C#, Java and Go models; its current component-level unit suite contains eight tests, while no same-folder `json-to-code.e2e.spec.ts` was found in this source review.
 - Source review found a correctness boundary worth testing before any copy/keyword work: `src/tools/json-to-code/json-to-code.models.ts` interpolates input JSON property names directly into C# `JsonPropertyName("...")` string literals and Go raw struct-tag literals. Valid JSON keys containing quotes, backslashes, newlines or backticks can therefore produce malformed target-language source. Identifier normalization may also create reserved-word or collision cases for Java/C#/Go.
 - **This is a queued source-review candidate, not a confirmed Production defect or a new active workstream.** After the current Hash Text / JSON Minify / JSON to XML batch is validated and closed, design one focused unit + browser acceptance slice for escaped C#/Go metadata, reserved identifiers, normalized-name collisions, nested models, invalid JSON recovery and all four language outputs. Keep the route and protected copy unchanged; do not claim compiler validation unless an actual compiler is run.
+
+
+## Validation and operating boundaries
+
 
 - The inventory source check and the P2 branch wiring check are read-only GitHub source inspections. **No test was run during the 2026-12-13 audit or for the new P2 branch.**
 - Current Main `3a052e4112a25a618e6054203cc86f748bdcb3f6` is a documentation-only child of `f426e079...`; docs-only Verify skipped Main product validation by design. Do not describe that run as a fresh 92-spec execution or as validation of the three new specs.
