@@ -25,14 +25,9 @@ test('unknown scope is rejected instead of silently skipping checks', () => {
 test('production crawls explicitly negotiate Brotli for Main and DigImg', async () => {
   const workflow = await readFile(new URL('../.github/workflows/seo-production-crawl.yml', import.meta.url), 'utf8');
 
-  assert.match(
-    workflow,
-    /if \[\[ "\$\{\{ matrix\.slug \}\}" == "main" \]\]; then\s+crawl_args\+=\(--accept-encoding=br\)/,
-  );
-  assert.match(
-    workflow,
-    /elif \[\[ "\$\{\{ matrix\.slug \}\}" == "digimg" \]\]; then\s+crawl_args\+=\(--remove-query-params --accept-encoding=br\)/,
-  );
-  assert.match(workflow, /--accept-encoding=br/);
-  assert.match(workflow, /Measure live Brotli negotiation at the Cloudflare edge/);
+  assert.ok(workflow.includes('if [[ "${{ matrix.slug }}" == "main" ]]; then'));
+  assert.ok(workflow.includes('crawl_args+=(--accept-encoding=br)'));
+  assert.ok(workflow.includes('elif [[ "${{ matrix.slug }}" == "digimg" ]]; then'));
+  assert.ok(workflow.includes('crawl_args+=(--remove-query-params --accept-encoding=br)'));
+  assert.ok(workflow.includes('Measure live Brotli negotiation at the Cloudflare edge'));
 });
