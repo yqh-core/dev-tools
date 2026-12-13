@@ -12,7 +12,7 @@
  * enforced at build time by `scripts/check-guides-i18n.mjs`, so adding a tool
  * cannot land with only one language covered.
  *
- * 101 entries.
+ * 121 entries (verified against the tool route registry on 2026-12-13).
  */
 
 import type { ToolGuide } from './guides.types';
