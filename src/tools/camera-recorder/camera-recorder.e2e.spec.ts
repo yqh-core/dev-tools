@@ -27,23 +27,18 @@ test.describe('P1 browser acceptance - Camera Recorder permission boundary', () 
 
       // Keep the permission state deterministic without granting real hardware access.
       const permissions = navigator.permissions;
-      {
-        const originalQuery = permissions.query.bind(permissions);
-        Object.defineProperty(permissions, 'query', {
-          configurable: true,
-          value: async (descriptor: { name: string }) => {
-            if (descriptor.name === 'camera') {
-              return {
-                state: 'prompt',
-                onchange: null,
-                addEventListener() {},
-                removeEventListener() {},
-              } as unknown as PermissionStatus;
-            }
-            return originalQuery(descriptor as PermissionDescriptor);
-          },
-        });
-      }
+      const originalQuery = permissions.query.bind(permissions);
+      const cameraPermissionStatus = new EventTarget() as unknown as PermissionStatus;
+      Object.defineProperty(cameraPermissionStatus, 'state', { value: 'prompt' });
+      Object.defineProperty(permissions, 'query', {
+        configurable: true,
+        value: async (descriptor: { name: string }) => {
+          if (descriptor.name === 'camera') {
+            return cameraPermissionStatus;
+          }
+          return originalQuery(descriptor as PermissionDescriptor);
+        },
+      });
     });
 
     await page.addInitScript(() => {
