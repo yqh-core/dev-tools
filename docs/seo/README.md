@@ -1,3 +1,16 @@
+## Latest PR #530 validation update — 2026-12-13 (12:23 Asia/Taipei)
+
+**Main:** `44fba1895b0e6733d677ddafac74fdbf82b0c171`. Latest CSP candidate head: `af59c02636ecf6b13526f420a7b3ca2cd76c2ea6`.
+
+- CI [#49065949317](https://github.com/yqh-core/dev-tools/actions/runs/49065949317): **SUCCESS**.
+- Dedicated CSP Preview [#49065949285](https://github.com/yqh-core/dev-tools/actions/runs/49065949285): **SUCCESS**, both browser tests and all job steps passed.
+- Artifact [16655966430](https://github.com/yqh-core/dev-tools/actions/runs/49065949285/artifacts/16655966430) was downloaded and inspected. At 390px and 1440px the Worker JS returned HTTP 200 with the path-scoped policy `default-src 'none'; script-src 'unsafe-eval'; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'`. The strict inherited Report-Only policy remained present without `unsafe-eval`; the document enforcing CSP and 29 ordinary same-origin scripts per viewport also had no `unsafe-eval`. Both `pm.test` assertions passed, the mocked host relay was called once per viewport, runner result was PASS / HTTP 200, script-error count was 0, no CSP console error appeared, and direct Worker `fetch()` was rejected by the sandbox.
+- **Deployment identity qualification:** the Preview wait observed build marker `9de0172fbb3f01f72529b5cc61f68c1dab871a7f`, the last commit changing Pages CSP build inputs. Between that build-input SHA and `af59c02`, only a Worker-source comment, Preview workflow path filter and SEO documentation changed; executable Worker code did not change. This validates the deployed CSP build-input revision, but is not evidence of a separate Pages deployment/check for comment-only SHA `af59c02`.
+- Verify [#49065949276](https://github.com/yqh-core/dev-tools/actions/runs/49065949276): **IN PROGRESS** at the latest read. Typecheck/build and API Studio validation passed; Main Chromium E2E remained in progress. Do not merge PR #530 until full Verify is terminal success.
+- No Production deployment or production CSP change. `public/_headers` remains unchanged. No manual dispatch/rerun.
+
+---
+
 ## Latest authoritative continuation — 2026-12-13 (Asia/Taipei)
 
 **Current Main:** `44fba1895b0e6733d677ddafac74fdbf82b0c171` (documentation-only checkpoint; application-code baseline remains `18d33b95a851f132f9f243170ff2de72704fa21c`). Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the live execution register.
