@@ -194,3 +194,10 @@ Continue source-backed work on the existing product routes and technical discove
 Audit and source blob SHAs: [AdSense public-disclosure audit](adsense-public-disclosure-audit-2026-12-13.md). This is source-level evidence only; no runtime visitor, cookie population, ad-serving or account approval state is inferred.
 
 Keep #196 **BLOCKED / UNKNOWN** pending current owner-side Sites, ads.txt, Policy Center (including Regulatory / TCF) and Privacy & Messaging / CMP evidence. Keep all affected Privacy Policy and FAQ text **NOT AUTHORIZED FOR EDITING** under the S1′ copy freeze. No public content, GA4, AdSense, CMP, account, consent or Production configuration changed. No tests or build were run.
+
+
+## JSON generation reliability — P1 product-trust candidate (2026-12-13)
+
+A current-Main source audit found correctness gaps in the shared JSON-to-code generator used by both the standalone `/json-to-code/` tool and JSON Workspace's existing **Generate Types** pipeline operation: unescaped JSON property names can corrupt C# attributes / Go struct tags; lossy identifier normalization can collide or emit reserved/invalid identifiers; and heterogeneous arrays are typed from only their first element. Full source paths, blob SHAs and acceptance scope are recorded in [JSON to Code generation reliability audit](json-to-code-generation-reliability-audit-2026-12-13.md).
+
+Disposition: **P1 PRODUCT RELIABILITY / IMPLEMENTATION QUEUED AFTER THE ACTIVE P2 BATCH**. Keep the shared implementation single-source and improve it before considering any paid continuity feature. This is not evidence of market demand, a Production incident or a paid feature. JSON Workspace stays free/local-first/no-account. No page copy, URL, keyword map, account, remote storage, payment, runtime source or test was changed by this audit.
