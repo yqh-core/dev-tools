@@ -5,7 +5,7 @@
 ### PR #540 — existing /api-debugger route acceptance
 
 - PR [#540](https://github.com/yqh-core/dev-tools/pull/540), head `20c1c369d24c1e9dee8e1eccf9db254f46e64cb8`, adds four tests on the indexable `/api-debugger/` route: cURL import without sending, mocked same-origin relay success + status assertion + 320px layout, unresolved-variable fail-closed behavior, and relay-failure presentation.
-- CI and API Studio validation are **SUCCESS**; Main Chromium E2E is **IN PROGRESS** at the latest check read. PR remains open / not merged. Re-fetch exact head and require all required checks terminal-success before merge.
+- Initial CI and API Studio validation were **SUCCESS**; the first Main Verify was **FAILURE** because the four new tests filled the `c-input-text` wrapper instead of its internal native input/textarea. All 522 pre-existing Chromium tests passed. Commit `f1be8aaac692b6bf9bb4014ccbf81fbafaf9901e` fixes the locators. New-head checks are pending; PR remains open/unmerged until exact-head CI and Verify pass.
 - The branch introduces no new workflow, runner, route, public copy, SEO metadata, Sitemap, canonical, robots, locale or consent changes. Production remains unchanged.
 
 ### Main-site guide uniqueness audit
