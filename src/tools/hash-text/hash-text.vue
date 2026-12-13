@@ -97,7 +97,7 @@ const md5Hex16 = computed(() => md5HexTo16(hashText('MD5', clearText.value)));
           <n-input-group-label style="flex: 0 0 120px">
             {{ algo }}
           </n-input-group-label>
-          <InputCopyable :value="digest(algo)" readonly />
+          <InputCopyable :value="digest(algo)" :test-id="`hash-text-${algo.toLowerCase()}`" readonly />
         </n-input-group>
       </div>
 
