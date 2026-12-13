@@ -34,18 +34,19 @@ A directory-level inventory finds 29 tool folders without their own same-folder 
 
 - `ascii-table`, `ascii-text-drawer`, `benchmark-builder`, `bip39-generator`, `camera-recorder`, `chronometer`, `device-information`, `email-normalizer`, `emoji-picker`, `encryption`, `fullwidth-converter`, `hash-text`, `json-minify`, `json-to-code`, `json-to-xml`, `keycode-info`, `linux-commands`, `lorem-ipsum-generator`, `mac-address-lookup`, `morse-code-converter`, `random-port-generator`, `reaction-time-test`, `roman-numeral-converter`, `string-obfuscator`, `text-to-nato-alphabet`, `today-in-history`.
 
-### Next small acceptance cohort proposed from source review
+### Next small acceptance cohort prepared on a working branch
 
-1. **Hash Text** — it already has service unit tests but no route E2E. Add browser checks for known MD5/SHA-256 vectors, Hex/Base64/Base64URL/Binary encoding, Hex-only letter-case behavior and the existing 16-character MD5 convention. Do not persist synthetic input or output in screenshots/artifacts; verify the browser flow remains local.
-2. **JSON Minify** — no local unit/E2E spec. Cover JSON5-compatible input, compact output, invalid-input feedback/recovery, clearing and download behavior using the existing canonical route.
-3. **JSON to XML** — no local unit/E2E spec. Cover nested values, attributes, arrays and XML escaping; verify malformed-input feedback and download behavior. Assert actual serializer output only after confirming the fixture against the pinned `xml-js` implementation.
+1. **Hash Text** — branch `test/p2-hash-json-converter-acceptance-20261213` adds four tests for MD5/SHA-256 reference vectors, Hex/Base64/Base64url/Binary encoding, Hex-only case/MD5 (16) behavior and 320px fit. Stable output test IDs were added to the existing inputs only.
+2. **JSON Minify** — branch adds four tests for JSON5 syntax, strict compact JSON output, malformed-input recovery, clear state, `minified.json` download and 320px fit.
+3. **JSON to XML** — branch adds five tests for nested objects, attributes/text escaping, repeated array items, malformed-input recovery, `converted.xml` download and 320px fit.
 
-This is a source-backed product-quality proposal, not a traffic-derived priority or permission to edit protected page copy, keyword maps, route metadata or indexation policy. Reuse the existing Main Verify Chromium lane and artifact approach; do not create new infrastructure.
+**Working branch:** `test/p2-hash-json-converter-acceptance-20261213`, latest head `fcf63d8221c53f3fdd5a4a20374a0674e9ad2a53`, based on Main `3a052e4112a25a618e6054203cc86f748bdcb3f6`. Each new spec is present exactly once in Verify and the validation-ownership list; the grouped responsive artifact and three screenshot paths are wired. This is a source-reviewed WIP, not merged or validated. No tests or build ran. Keep the changes outside an open PR until billing is confirmed unblocked; then run one exact-head validation cohort. No protected copy, route, keyword map, indexation or monetization behavior changed.
 
 ## Validation and operating boundaries
 
-- This document records source inventory and the historical exact-head run above. **No test was run during the 2026-12-13 audit.**
-- Current Main `f426e079...` is a documentation-only child of `18d33b95...`; the latest docs-only Verify run skipped Main product validation by design. Do not describe that run as a fresh 92-spec execution.
+- The inventory source check and the P2 branch wiring check are read-only GitHub source inspections. **No test was run during the 2026-12-13 audit or for the new P2 branch.**
+- Current Main `3a052e4112a25a618e6054203cc86f748bdcb3f6` is a documentation-only child of `f426e079...`; docs-only Verify skipped Main product validation by design. Do not describe that run as a fresh 92-spec execution or as validation of the three new specs.
+- The P2 branch is not merged; do not count its three specs in Main's 92-file baseline until merge.
 - The last owner-reported Actions Billing Overview showed included compute usage at **$12.00 / $12.00**, five budget caps at **$0 / “Usage blocked”** (Actions AI Credit SKUs, Codespaces, Packages, Actions and Git LFS), and an earlier job-start message about failed recent account payment or a required spending-limit change. The snapshot projected the included-usage reset near **2027-01-01**. This is owner-reported historical state, not a newly fetched live account reading.
 - Do not manually re-dispatch, re-run or poll blocked CI/Verify jobs to see whether billing has changed. Read-only inspection of existing run results is allowed. Resume one consolidated exact-head validation only after the owner confirms the billing/account block is resolved.
 - No traffic, GSC, GA4, Bing, rank tracking, search-performance or analytics data was accessed. No Production deployment, AdSense action, consent mutation, payment/storage implementation, DNS/Cloudflare setting change or S1′ copy/route/indexation change was made.
