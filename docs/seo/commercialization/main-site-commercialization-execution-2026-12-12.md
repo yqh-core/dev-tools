@@ -1,3 +1,19 @@
+# Current owner decision — all-free products, Google Search acquisition and AdSense revenue (2026-12-13)
+
+**This section supersedes every paid product candidate in the historical plan below.**
+
+- All DigDevBox products and user-facing features are free. No subscriptions, paid tiers, paywalls, paid API quotas, paid downloads, paid templates, paid account upgrades or B2B/team entitlements.
+- Google organic Search is the primary acquisition channel. SEO itself does not pay publishers; AdSense is the intended revenue mechanism on each separately approved property.
+- DigImg Pro, Blueprint Atlas paid downloads/licences, API Studio B2B/team packaging and JSON Workspace paid continuity are no longer product monetization workstreams. Existing features remain free. Do not implement checkout, account upgrades or paid gates.
+- Blueprint Atlas source/package distribution still requires rights-holder attestation and approved licensing. A free release does not waive copyright, third-party asset or redistribution rights.
+- AdSense remains BLOCKED / UNKNOWN pending current owner-side Sites/ads.txt, Policy Center (including Regulatory/TCF) and Privacy & messaging / certified CMP evidence. No review request, ad placement or account/consent change has been made.
+- The bilingual privacy-disclosure draft remains internal-only and NOT APPROVED FOR PUBLICATION; S1′ clearance and a complete active data-flow inventory are still required.
+- Organic discovery, indexing, task completion, ad serving and revenue are different evidence layers. No traffic, GSC, GA4, Bing performance, ad-performance or revenue data was accessed.
+
+Policy: [All-free Google Search / AdSense model](commercialization/free-first-google-search-adsense-model-2026-12-13.md)
+
+---
+
 ## Current commercialization decision state — 2026-12-13 (after PR #535)
 
 Main is `97a63aca41ec10c2dd50bd7db35bbfb5fdfaacc6` (a docs-only technical-crawl closeout after application-code baseline `1becd75c34bcbbc935b31dc924233bbc4f1894e2`). PR #535 is merged; its exact candidate passed 1,781 unit tests, 522 Chromium tests, artifact integrity, aggregate Build and exact CoderKit Preview. Main post-merge classifier/aggregate Build passed. Main Production smoke #49090051245 and homepage visual job #151005520809 have now succeeded on the exact Main Git deployment. The technical SEO crawl #49090050754 and quality gate #151006802687 are **SUCCESS** (260/260 observed URLs HTTP 200; 0 404, redirects or transport errors; 29 out-of-scope links skipped). Measurement caveats and source-backed observations are in main-site-technical-crawl-2026-12-13.md. No manual Production release was initiated.
