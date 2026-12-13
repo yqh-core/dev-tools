@@ -1,3 +1,28 @@
+## Latest continuation addendum — 2026-12-13 (04:15 UTC / 12:15 Asia/Taipei)
+
+**Main:** `44fba1895b0e6733d677ddafac74fdbf82b0c171`. Live register: [Issue #64](https://github.com/yqh-core/dev-tools/issues/64).
+
+### PR #530 — exact CSP Worker Preview gate
+- Candidate head `9de0172fbb3f01f72529b5cc61f68c1dab871a7f`, based on Main with 0 commits behind.
+- CI #49064583227: **SUCCESS**. API Studio validation in Verify #49064583229: **SUCCESS**. Main Verify #49064583229 remains **IN PROGRESS** in the existing Chromium cohort.
+- Dedicated CSP Preview #49064583249: **FAILURE before browser assertions**. The exact-branch Preview wait exhausted all 36 attempts. The URL continued serving marker `14582b4f1467d85c99f9bba82a2ade064623ac2d`, not the expected new build-input SHA `9de0172...`. The current exact-head check-runs list had no `Cloudflare Pages: coderkit` check; `Cloudflare Pages: apistudio` was still in progress. The returned HTTP 200 response carried the previous general site-wide enforcing CSP and script-only Report-Only header. Production-header source assertion, Chromium installation and the Worker-policy/network-containment browser tests were skipped.
+- Classification: **CoderKit exact Preview not deployed/ready**. This does not establish a failure or success of the new Worker policy. No merge. `public/_headers` remains unchanged. PR description and Issue #64 now record the evidence.
+- Next controlled action after the active Main Verify is terminal: ensure a CoderKit Pages build is triggered by a relevant Worker source/build input, then require a successful exact-branch Pages check and marker before evaluating the Worker-specific CSP and blocked-network assertions. Do not dispatch/re-run workflows, accept stale Preview, or broaden site-wide policy.
+
+### Existing-route P2 batch — still one WIP
+- Branch `test/p2-hash-json-converter-acceptance-20261213`; latest SEO documentation commit `1b4fcbb5453b955c5602023d0233e3ea30239708`; comparison before this docs-only addendum was 72 commits ahead / 1 behind Main.
+- Adds 22 proposed browser cases for Hash Text (4), JSON Minify (4) and JSON to XML (14); updates existing Verify / ownership / responsive artifact wiring; JSON to XML includes the root/item naming controls already promised by the frozen page description.
+- Source-side audits for public trust/privacy, AdSense and the shared JSON-to-Code generator are prepared. Nothing in the branch is merged or runtime-validated. Do not start its shared Verify while PR #530 Main Verify is active.
+
+### Commercialization and measurement boundary
+- JSON Workspace remains free, local-first and no-account. API Studio team/B2B monetization remains deferred until repeated costly workflow and full backend operational/security/privacy evidence exist. No paid feature, price, WTP, account, cloud storage or revenue is established.
+- AdSense remains BLOCKED/UNKNOWN. Google’s 2026-10-15 update moves the former standalone TCF error report into **Policy Center → Regulatory issue**; see the updated owner evidence path in the prepared audit and [Issue #196](https://github.com/yqh-core/dev-tools/issues/196). Current Sites/ads.txt, Policy Center/ad-serving and Privacy & Messaging/certified-TCF evidence are still owner-side blockers. No review request or account configuration change.
+- S1′ public copy remains frozen. Source disclosure findings are not authorization to edit About, FAQ or Privacy Policy; wait for coordinated EN/ZH copy clearance.
+- The previous Actions billing snapshot is historical, not a live account-state claim. CI and API Studio jobs ran on this candidate; the active Main Verify is still running. No manual reruns or dispatches.
+- No traffic, GSC, GA4, Bing performance, rankings, search-performance, analytics, ad-performance or revenue data was accessed. No Production, consent, ad placement, DNS, Cloudflare/Pages settings or payment/account changes occurred.
+
+---
+
 # DigDevBox SEO execution checkpoint — 2026-12-13
 
 **Current Main:** `3a052e4112a25a618e6054203cc86f748bdcb3f6` (PR #532 documentation-only child of `f426e0796ec62eec104bea11f0bebc962ec5248d`; product-code baseline `18d33b95a851f132f9f243170ff2de72704fa21c`)  
