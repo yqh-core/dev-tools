@@ -1,7 +1,7 @@
 # Existing-tool E2E coverage reconciliation — 2026-12-13
 
 **Repository:** `yqh-core/dev-tools`  
-**Current Main:** `${mainSha}` (PR #532 documentation-only child of `f426e0796ec62eec104bea11f0bebc962ec5248d`)  
+**Current Main:** `3a052e4112a25a618e6054203cc86f748bdcb3f6` (PR #532 documentation-only child of `f426e0796ec62eec104bea11f0bebc962ec5248d`)  
 **Application-code baseline at PR #531 merge:** `18d33b95a851f132f9f243170ff2de72704fa21c`  
 **Method:** recursive Git tree inventory and read-only inspection of Main's workflow/spec files. The 92-file count describes Main at this snapshot. A separate unmerged P2 WIP branch adds three more specs; its status is recorded below. No test execution or Production change is claimed.
 
