@@ -2,6 +2,15 @@
 
 **Current Main:** `3a052e4112a25a618e6054203cc86f748bdcb3f6` (PR #532 documentation-only merge after product-code baseline `18d33b95a851f132f9f243170ff2de72704fa21c`). Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the execution register.
 
+### Current WIP — 2026-12-13 continuation
+
+- Working branch: `test/p2-hash-json-converter-acceptance-20261213`, based on Main `3a052e4112a25a618e6054203cc86f748bdcb3f6`; no PR, merge or Production release.
+- The batch now contains 17 proposed browser cases: Hash Text 4, JSON Minify 4 and JSON to XML 9. Existing Verify/ownership/artifact wiring is reused; no new workflow or runner.
+- JSON to XML has been completed on the WIP source side with optional root-element and array-item naming controls, name validation and focused recovery E2E cases. The frozen locale description is unchanged. Empty controls preserve legacy output. This is not yet validated or available in Production.
+- No tests/lint/typecheck/build/Playwright run was performed. The container could not resolve GitHub for a local checkout, and owner-reported Actions billing remains unconfirmed as unblocked. Keep this as the single active main-site source WIP; do not open a PR that would trigger blocked CI.
+- Commercialization decision remains unchanged: no unsupported pricing/paywall/account/cloud-storage implementation; JSON Workspace remains free/local-first/no-account; API Studio team monetization is deferred; AdSense remains BLOCKED/UNKNOWN pending owner-side evidence in Issue #196.
+
+
 ### Integrated state
 
 - **PR #527:** merged as `f11f7fa1c98e738797ece80626696c16b51d154a`; exact candidate `55a4e0abb12cf08f0c501557b83ce6dd2916f118` passed Verify #48989992975 including Main Chromium E2E, and CI #48989992984 passed.
