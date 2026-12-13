@@ -14,7 +14,7 @@
 - Google organic Search is the primary acquisition channel; AdSense is the intended revenue mechanism on independently approved properties. Search itself is not publisher revenue.
 - Do not change ad inventory, Auto ads, analytics consent or CMP configuration without their separate property-specific policy and release gates.
 - Earlier DigImg Pro, API Studio B2B, JSON Workspace paid continuity and Blueprint Atlas paid-delivery hypotheses are superseded. Legal rights, licence, privacy, security and release constraints still apply.
-- Current portfolio decision: [All-free Google Search / AdSense model](commercialization/free-first-google-search-adsense-model-2026-12-13.md)
+- Current portfolio decision: [All-free Google Search / AdSense model](../../../commercialization/free-first-google-search-adsense-model-2026-12-13.md)
 
 ## Scope and change controls
 
