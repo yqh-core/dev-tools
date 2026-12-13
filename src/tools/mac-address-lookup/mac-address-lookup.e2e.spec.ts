@@ -48,11 +48,14 @@ test.describe('P1 browser acceptance - MAC Vendor Lookup', () => {
 
     await visit(page);
 
-    await expect(page.getByRole('alert')).toContainText('Vendor data could not be loaded. Please try again.');
+    await expect(page.getByRole('alert')).toContainText('Vendor data could not be loaded. Reload this page to retry.');
     expect(failedOUIChunk).toBe(true);
-    await expect(page.getByRole('button', { name: 'Retry', exact: true })).toBeEnabled();
+    await expect(page.getByRole('button', { name: 'Reload and retry', exact: true })).toBeEnabled();
 
-    await page.getByRole('button', { name: 'Retry', exact: true }).click();
+    await Promise.all([
+      page.waitForNavigation(),
+      page.getByRole('button', { name: 'Reload and retry', exact: true }).click(),
+    ]);
 
     await expect(knownVendor(page)).toBeVisible();
     await expect(copyButton(page)).toBeEnabled();

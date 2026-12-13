@@ -3,8 +3,6 @@ import { macAddressValidationRules } from '@/utils/macAddress';
 import { useCopy } from '@/composable/copy';
 import { getVendorPrefix, useVendorDatabase } from './mac-address-lookup.models';
 
-const getVendorValue = (address: string) => address.trim().replace(/[.:-]/g, '').toUpperCase().substring(0, 6);
-
 const macAddress = ref('20:37:06:12:34:56');
 
 // Keep the approximately 1 MB OUI dataset lazy-loaded so it does not delay the
@@ -24,6 +22,11 @@ const details = computed<string | undefined>(() => {
 onMounted(() => {
   void loadVendorDb();
 });
+
+function retryVendorDb() {
+  // Start a fresh document/module map after a failed code-split chunk request.
+  window.location.reload();
+}
 
 const { copy } = useCopy({ source: () => details.value ?? '', text: 'Vendor info copied to the clipboard' });
 </script>
@@ -54,10 +57,10 @@ const { copy } = useCopy({ source: () => details.value ?? '', text: 'Vendor info
 
       <div v-else-if="databaseStatus === 'error'" role="alert">
         <div mb-3>
-          Vendor data could not be loaded. Please try again.
+          Vendor data could not be loaded. Reload this page to retry.
         </div>
-        <c-button type="primary" size="small" @click="loadVendorDb">
-          Retry
+        <c-button type="primary" size="small" @click="retryVendorDb">
+          Reload and retry
         </c-button>
       </div>
 
