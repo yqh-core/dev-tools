@@ -42,7 +42,7 @@ export function buildPasswordAlphabet({
     withUppercase ? strip('ABCDEFGHIJKLMNOPQRSTUVWXYZ') : '',
     withLowercase ? strip('abcdefghijklmnopqrstuvwxyz') : '',
     withNumbers ? strip('0123456789') : '',
-    withSymbols ? strip('.,;:!?./-"'#{([-|\\@)]=}*+') : '',
+    withSymbols ? strip('.,;:!?./-"\'#{([-|\\@)]=}*+') : '',
   ].join('');
 }
 
