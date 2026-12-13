@@ -59,3 +59,14 @@
 - **Actions billing (owner-reported last snapshot; not refreshed):** included compute was $12.00/$12.00; five budgets (Actions AI Credit SKUs, Codespaces, Packages, Actions and Git LFS) were $0 with “Usage blocked”; an earlier job-start message cited failed recent payment or a spending-limit increase. The included-usage reset was estimated near 2027-01-01 at the time of that snapshot. Do not dispatch/re-run blocked jobs; inspect existing results read-only and resume one consolidated exact-head validation only after the owner confirms billing is unblocked.
 - CI, Preview and crawler runs do not imply a Production deployment, ranking, indexation, customer demand or revenue. No Production deployment, payment/provider setup, ad/consent changes or Cloudflare/DNS/Pages setting mutations are authorized by this record.
 
+
+## Commercialization / public trust readiness audit — 2026-12-13
+
+Two source-only audit records are now part of this single WIP and are linked from `docs/seo/README.md` and the commercialization decision record:
+
+1. [AdSense public-disclosure audit](../commercialization/adsense-public-disclosure-audit-2026-12-13.md): EN/ZH Privacy Policy says Google Analytics is not deployed and describes only one local-storage preference, but Main contains an opt-in GA4 flow and a separate consent key. The policy's two-feature backend description also omits the automatic first-party `/api/today` request.
+2. [Privacy, storage and request-path audit](../commercialization/privacy-data-handling-disclosure-audit-2026-12-13.md): About / FAQ overstate "never stored" / "collect nothing"; current Main confirms browser-local persistence in JSON Workspace, HTTP Status, WHOIS and API Debugger. About also mischaracterizes the three request paths: WHOIS goes through a first-party function to RDAP/IANA, HTTP Status uses a first-party function to request the selected target, and Today in History automatically calls a first-party in-code dataset function without forwarding user-entered input to a third party.
+
+Both are **SOURCE AUDIT COMPLETE / PUBLIC COPY RELEASE HELD**. S1′ remains frozen. No About, FAQ, Privacy, Terms, title/H1/description, URL, keyword map, canonical, robots, Sitemap or locale copy changed. No consent or AdSense settings were changed. Issue #196 remains BLOCKED / UNKNOWN pending current owner-side Sites, ads.txt, Policy Center including Regulatory/TCF, and Privacy & Messaging/CMP evidence. Issue #64 records the continuation.
+
+No full 121-tool network inventory, live request capture, legal opinion, tests, lint, typecheck, build, CI or browser validation was performed for these documentation audits. Keep all copy edits gated and do not infer analytics/advertising consent equivalence.
