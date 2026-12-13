@@ -46,6 +46,12 @@ test.describe('P2 existing-route acceptance - JSON to XML', () => {
     await expect(output).not.toContainText('<people>');
   });
 
+  test('preserves __proto__ as JSON data while renaming nested arrays', async ({ page }) => {
+    await page.getByTestId('input').fill('{"__proto__":{"people":[{"name":"Ada"}]}}');
+    await page.getByTestId('array-item-name').fill('person');
+    await expect(page.getByTestId('area-content')).toContainText('<__proto__><person><name>Ada</name></person></__proto__>');
+  });
+
   test('preserves values from multiple arrays when they share a custom item name', async ({ page }) => {
     await page.getByTestId('input').fill('{"root":{"people":[{"name":"Ada"}],"pets":[{"name":"Mochi"}]}}');
     await page.getByTestId('array-item-name').fill('entry');

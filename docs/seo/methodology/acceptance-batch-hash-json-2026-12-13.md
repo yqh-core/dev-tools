@@ -4,7 +4,7 @@
 **Main base:** `44fba1895b0e6733d677ddafac74fdbf82b0c171`  
 **Working branch:** `test/p2-hash-json-converters-mainline-20261213`  
 **Clean Mainline WIP:** one consolidated candidate commit from current Main; no PR or validation run.  
-**Status:** source/test changes committed on a working branch; not opened as a PR, not merged, and not validated by CI or a browser run.
+**Status:** PR #534 is open/Draft. Initial exact-head CI passed, but Verify exposed a JSON-to-XML runtime regression; the shared active branch is being corrected under the same PR. Nothing is merged or Production-released.
 
 ## Scope
 
@@ -60,7 +60,7 @@ These are source-level wiring checks, **not** test execution or validation succe
 
 ## Validation and billing boundary
 
-- No unit tests, lint, typecheck, build or Playwright run was executed for this batch or the added XML controls. The code and E2E specs have been inspected through GitHub source reads only.
+- Exact-head CI #49068131821 on `6e8d269` passed lint, unit tests, typecheck and Worker bundle checks. Verify #49068131810 passed typecheck/build, but Main Chromium E2E failed: 13 JSON-to-XML browser cases received an empty output; screenshot uploads completed and the output artifact/aggregate gate was skipped.
 - The last owner-reported Actions billing snapshot remains the one recorded in the main execution checkpoint: included compute at $12/$12, five $0 “Usage blocked” budgets and a job-start message about recent payment failure or spending-limit requirements. No owner confirmation that this account/billing block has been resolved has been received in this conversation.
 - Do not dispatch, rerun or poll CI/Verify merely to check billing. Keep this branch as a prepared WIP; open the PR and run one consolidated exact-head validation after the owner confirms the billing block is resolved.
 - Do not describe these three specs as passing or merged. The branch now contains 22 proposed test cases (Hash Text 4, JSON Minify 4, JSON to XML 14), but Main remains `3a052e4112a25a618e6054203cc86f748bdcb3f6` until an independently validated change is integrated.
@@ -68,3 +68,12 @@ These are source-level wiring checks, **not** test execution or validation succe
 ## Commercialization decision
 
 No monetization behavior changes in this batch. JSON Workspace remains entirely free, local-first and no-account; API Studio team packaging is still deferred; AdSense remains BLOCKED/UNKNOWN pending owner-side Sites, ads.txt, Policy Center and Privacy & Messaging / certified TCF CMP evidence. No price, paywall, account, remote storage, payment, partner or revenue claim is introduced.
+
+
+## Latest exact-head failure diagnosis and correction — 2026-12-13
+
+- PR #534 exact head `6e8d26998c8b8e57a6c3ce5af87cc96e86a8466e`; CI #49068131821 **SUCCESS**; Verify #49068131810 **FAILURE** at Main Chromium E2E. The 13 failures clustered in JSON-to-XML output assertions (empty output) rather than independent expected-value mismatches. Hash Text / JSON Minify responsive-artifact upload completed; grouped output validation and aggregate Build were skipped after the browser failure.
+- Root cause: `renameArrayItems()` rebuilt JSON objects with `Object.create(null)`. The locked `xml-js@1.6.11` compact serializer invokes `hasOwnProperty()` on each element; a null-prototype node therefore throws, while `withDefaultOnError()` hides the exception and returns an empty string. This affected default conversion too because objects were recursively cloned even when the optional rename was blank.
+- Correction in the active PR: construct normal objects so the serializer's expected method exists, but install every input-derived key with `Object.defineProperty` (enumerable/configurable/writable) so `__proto__` remains an own data property rather than mutating the prototype. Added a browser regression for a JSON `__proto__` key combined with nested array-item renaming. This preserves arbitrary JSON keys and avoids weakening the serializer or the regression.
+- The candidate remains Draft/unmerged. The corrected exact head must pass a fresh CI and full Verify including every JSON-to-XML case, responsive artifacts, artifact integrity and aggregate Build. No tests on the corrected head are claimed until those runs finish. The failed exact-head run is not reusable as validation evidence.
+- Do not start the queued JSON-to-Code P1 implementation until this P2 batch is closed; keep one active product-code WIP. Keep S1′ copy, route/metadata/indexation, commercialization boundaries and no-traffic policy unchanged.

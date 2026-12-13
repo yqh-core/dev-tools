@@ -35,7 +35,9 @@ function renameArrayItems(value: unknown, itemName: string): unknown {
     return value;
   }
 
-  const result = Object.create(null) as Record<string, unknown>;
+  // xml-js 1.6.11's compact serializer calls hasOwnProperty() on each node,
+  // so retain Object.prototype while defining untrusted keys as own data properties.
+  const result = {} as Record<string, unknown>;
 
   for (const [key, child] of Object.entries(value)) {
     const renamedKey = itemName && !key.startsWith('_') && Array.isArray(child) ? itemName : key;
@@ -43,13 +45,24 @@ function renameArrayItems(value: unknown, itemName: string): unknown {
 
     if (itemName && renamedKey === itemName && Object.prototype.hasOwnProperty.call(result, renamedKey)) {
       const current = result[renamedKey];
-      result[renamedKey] = [
-        ...(Array.isArray(current) ? current : [current]),
-        ...(Array.isArray(renamedValue) ? renamedValue : [renamedValue]),
-      ];
+      Object.defineProperty(result, renamedKey, {
+        configurable: true,
+        enumerable: true,
+        value: [
+          ...(Array.isArray(current) ? current : [current]),
+          ...(Array.isArray(renamedValue) ? renamedValue : [renamedValue]),
+        ],
+        writable: true,
+      });
     }
     else {
-      result[renamedKey] = renamedValue;
+      // defineProperty avoids invoking Object.prototype.__proto__ when JSON contains that key.
+      Object.defineProperty(result, renamedKey, {
+        configurable: true,
+        enumerable: true,
+        value: renamedValue,
+        writable: true,
+      });
     }
   }
 
