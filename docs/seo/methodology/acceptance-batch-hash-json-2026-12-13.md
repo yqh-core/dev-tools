@@ -22,7 +22,7 @@ No route, page, guide, keyword-map record, title, description, H1, example copy,
 
 - Added stable `data-test-id` selectors to the existing per-algorithm digest fields (`hash-text-md5`, `hash-text-sha256`, etc.). The existing MD5 (16) selector remains unchanged.
 - Added four browser tests: known MD5/SHA-256 vectors for `abc`; Hex case switching and the established MD5 (16) slice; Base64/Base64url output and hiding Hex-only controls; 128-bit Binary output and 320px no-overflow screenshot.
-- The test uses a fixed non-sensitive reference string. No user value, digest or test payload is uploaded.
+- The test uses only the fixed public reference string `abc`; the responsive screenshot can display that fixture and its deterministic digest. No user-provided content or personal data is captured or uploaded.
 
 ### JSON Minify
 
