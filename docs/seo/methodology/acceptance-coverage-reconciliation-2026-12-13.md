@@ -7,9 +7,9 @@
 
 ## Verified inventory
 
-A recursive Main tree check found **121 tool entry directories** and **95 local Playwright E2E spec files**. The current validation-ownership record and Main Verify command already contain the 95-file baseline exactly once; this reconciliation adds one new direct browser spec for the API Debugger tool route.
+A recursive Main tree check on the PR base found **121 tool entry directories** and **95 local Playwright E2E spec files**. The current validation-ownership record and Main Verify command contain that 95-file baseline exactly once. This PR adds one direct browser spec for the API Debugger tool route; its candidate branch therefore contains 96 local specs, with 25 directories still lacking a same-folder spec.
 
-There are **26 tool directories without a same-folder `*.e2e.spec.ts`**. Three PDF siblings are already covered by the shared `src/tools/pdf-merge/pdf-tools.e2e.spec.ts` suite, so there are **23 remaining source-review candidates**, not 23 confirmed defects:
+Before this PR, there were **26 tool directories without a same-folder `*.e2e.spec.ts`**. Three PDF siblings are already covered by the shared `src/tools/pdf-merge/pdf-tools.e2e.spec.ts` suite. The base Main therefore had **23 source-review candidates** below; this PR addresses the P1 API Debugger candidate, leaving **22** after merge, not 23 confirmed defects:
 
 - `api-debugger`
 - `ascii-table`
@@ -35,7 +35,7 @@ There are **26 tool directories without a same-folder `*.e2e.spec.ts`**. Three P
 - `text-to-nato-alphabet`
 - `today-in-history`
 
-The shared PDF suite covers `/pdf-split/`, `/pdf-compress/` and `/pdf-watermark/`. A missing same-folder spec is only an inventory signal: inspect shared coverage, implementation and real user-task risks before creating another test.
+The shared PDF suite covers `/pdf-split/`, `/pdf-compress/` and `/pdf-watermark/`. After this PR's proposed API Debugger test, the 22 remaining non-PDF candidates are the 22 names below other than `api-debugger`. A missing same-folder spec is only an inventory signal: inspect shared coverage, implementation and real user-task risks before creating another test.
 
 ## Completed existing-route acceptance
 
