@@ -9,7 +9,7 @@ const defaultValue = '{"a":{"_attributes":{"x":"1.234","y":"It\\'s"}}}';
 const rootElementName = ref('');
 const arrayItemName = ref('');
 
-const xmlNamePattern = /^[A-Za-z_][A-Za-z0-9._-]*$/;
+const xmlNamePattern = /^[\p{L}_][\p{L}\p{N}._-]*$/u;
 function isXmlNameValid(value: string) {
   return value.trim() === '' || xmlNamePattern.test(value.trim());
 }
