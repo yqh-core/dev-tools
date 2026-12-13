@@ -18,12 +18,14 @@
 - Twenty-nine tool folders have no same-folder E2E spec; three PDF siblings are covered by the shared `src/tools/pdf-merge/pdf-tools.e2e.spec.ts`. The other 26 are only candidates for source/route review, not confirmed functional test gaps. Details and next proposed targets: [coverage reconciliation](acceptance-coverage-reconciliation-2026-12-13.md).
 - No browser or unit test was run during this source audit.
 
-## PR #530 — Preview-only CSP Worker investigation
+## PR #530 — Preview-only CSP Worker investigation (exact-head artifact diagnosis)
 
-- Confirmed earlier Preview failure: the API Debugger Worker asset and the same-origin relay both returned HTTP 200, then the Worker script runtime reported `EvalError` when `Function()` was blocked by the Worker response CSP. This confirms a Preview Worker-policy compatibility problem, not a Relay outage.
-- Latest recorded candidate head: `11b236a044ae5383da4f79a9af876e0d23498b63`. It proposes a Worker-asset-only evaluation policy while retaining restrictive `default-src 'none'`, `connect-src 'none'` and `worker-src 'none'`; ordinary page/non-Worker scripts are expected to remain without `'unsafe-eval'`.
-- Exact CI #48999851465 failed six quote-style lint violations at lines 350–355 of `src/csp-report-only.e2e.spec.ts`. Verify #48999851470 cancelled Main and API Studio product validation. Dedicated Preview run #48999852035 failed a stale UI assertion: expected `Tests 2/2`, actual runner summary `1/1 sent · 0 failed · Tests 0/0 · pm.test 2/2 · Iterations 1`. The two `pm.test` callbacks appear to pass, but later worker-policy/network assertions were not reached.
-- Correct the summary expectation to `pm.test 2/2` and the six quote-style violations as one batch. The current Preview result is not an overall pass, and the candidate must not merge. Do not broaden the policy, add global `'unsafe-eval'`, or change Production headers/settings.
+- Earlier Preview evidence confirmed the API Debugger Worker asset and same-origin mocked relay returned HTTP 200, while user-script execution failed under the Worker response CSP. The relay was not shown to be down.
+- Current branch: `csp-observe`; exact head `14582b4f1467d85c99f9bba82a2ade064623ac2d`. This head only changed two browser expectations from `Tests 2/2` to `pm.test 2/2`; this was not sufficient to fix Worker execution.
+- Dedicated Preview [#49063467794](https://github.com/yqh-core/dev-tools/actions/runs/49063467794): the general page-level Report-Only observation passed, but API Debugger Worker acceptance failed. Actual summary: `1/1 sent · 1 failed · Tests 0/0 · Iterations 1`. User-script test callbacks did not execute; the direct-network assertion was not reached.
+- Read-only review of Playwright trace in artifact [#16655330329](https://github.com/yqh-core/dev-tools/actions/runs/49063467794/artifacts/16655330329) shows `/assets/script-worker-b2b75ebb.js` returned HTTP 200 with the generic site-wide enforcing CSP (`script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' ...`), not a path-specific Worker policy and without `'unsafe-eval'`. This is consistent with the existing Worker execution/CSP incompatibility, but the run does not prove the intended isolated Worker policy has been applied.
+- CI #49063468098 and Verify #49063467813 were still `in_progress` at the last status read. Do not treat earlier-head success as evidence for this exact head. No manual dispatch or rerun was performed.
+- PR #530 remains open/release-held. A verifiable **Preview-only** Worker response-policy mechanism and Worker-side error/policy instrumentation are required before acceptance. Preserve the committed/source Production header unchanged; do not add global `'unsafe-eval'` or modify Production CSP, CORS, DNS or Cloudflare settings.
 
 ## Commercialization decision
 
