@@ -52,6 +52,17 @@ Official references:
 - Google AdSense: [Policy Center](https://support.google.com/adsense/answer/9485926)
 - Google AdSense: [Check the status of your AdSense sites](https://support.google.com/adsense/answer/12170222)
 
+
+### Current Policy Center navigation note — checked 2026-12-13
+
+Google's 15 October 2026 AdSense announcement says the former standalone downloadable TCF error report was removed from **Brand Safety → Content → Blocking controls → European regulations**. TCF-string errors are now surfaced in **Policy Center** under **Regulatory issue**. The current Policy Center guide separately describes consent/CMP and TCF-string problems as regulatory issues, including “Consent requirement: No CMP” and “TCF: CMP status error” examples.
+
+For owner-side evidence, capture the current Policy Center **Regulatory issue** details and affected site/ad-serving status; do not rely on the retired standalone TCF error report as the only evidence. Also capture any **Policy issue** and advertiser-preference entries separately. This changes where the owner should inspect current TCF evidence, not the need to verify the actual Sites approval, ads.txt, CMP identity/certification, Privacy & Messaging configuration and ad-serving status.
+
+Official current references:
+- [Google AdSense announcements — “TCF error report migration to Policy center” (15 October 2026)](https://support.google.com/adsense/announcements/9189068?hl=en)
+- [Understand policy issues, regulatory issues, advertiser preferences, and ad serving statuses](https://support.google.com/adsense/answer/15689616)
+
 ## Required disposition
 
 1. Keep Issue [#196](https://github.com/yqh-core/dev-tools/issues/196) **BLOCKED / UNKNOWN** until the owner supplies current Sites (site URL, exact approval status, exact ads.txt status), site-detail issue panels, Policy Center including Policy and Regulatory / TCF issues, and Privacy & Messaging / CMP configuration evidence.
