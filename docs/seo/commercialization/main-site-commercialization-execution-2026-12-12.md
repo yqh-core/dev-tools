@@ -10,7 +10,7 @@
 - The bilingual privacy-disclosure draft remains internal-only and NOT APPROVED FOR PUBLICATION; S1′ clearance and a complete active data-flow inventory are still required.
 - Organic discovery, indexing, task completion, ad serving and revenue are different evidence layers. No traffic, GSC, GA4, Bing performance, ad-performance or revenue data was accessed.
 
-Policy: [All-free Google Search / AdSense model](commercialization/free-first-google-search-adsense-model-2026-12-13.md)
+Policy: [All-free Google Search / AdSense model](free-first-google-search-adsense-model-2026-12-13.md)
 
 ---
 
