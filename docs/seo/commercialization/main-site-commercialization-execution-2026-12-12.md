@@ -1,3 +1,16 @@
+## Current commercialization decision state — 2026-12-13 (after PR #535)
+
+Main is `1becd75c34bcbbc935b31dc924233bbc4f1894e2`. PR #535 is merged; its exact candidate passed 1,781 unit tests, 522 Chromium tests, artifact integrity, aggregate Build and exact CoderKit Preview. Main post-merge classifier/aggregate Build passed. Main post-deploy Production smoke and SEO crawl were still waiting for exact Cloudflare Git deployment at this documentation checkpoint; this record does not claim a new manual Production release.
+
+- **Free-core boundary:** JSON Workspace retains nine operations, browser-local workflow and no account. PR #535 improves data-type generation reliability and does not add paid entitlements.
+- **API Studio:** team/B2B packaging remains deferred under Issue #303 until repeated, concrete costly workflow need and a complete security/privacy/retention/deletion/support/cost model exist.
+- **AdSense:** BLOCKED / UNKNOWN pending owner-side Sites approval and ads.txt status, Policy Center including Regulatory/TCF evidence, and Privacy & Messaging / certified TCF CMP state. No account review or consent/ad action.
+- **Public privacy and advertising disclosures:** the two source audits remain PREPARED / COPY RELEASE HELD under S1′. Do not edit About, FAQ, Privacy Policy, legal metadata or page copy without coordinated EN/ZH clearance.
+- **Payment / storage:** no accounts, checkout, payment provider, hosted secrets, remote sync, subscription, cloud persistence, affiliate or sponsorship offer is established or implemented.
+- **Evidence boundary:** competitor pricing or a technical release is not DigDevBox willingness-to-pay, paid conversion or revenue. No search performance, traffic, analytics, ad performance or revenue data was accessed.
+
+---
+
 ## Latest PR #530 validation update — 2026-12-13 (12:23 Asia/Taipei)
 
 **Main:** `44fba1895b0e6733d677ddafac74fdbf82b0c171`. Latest CSP candidate head: `af59c02636ecf6b13526f420a7b3ca2cd76c2ea6`.
