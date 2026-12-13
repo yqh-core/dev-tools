@@ -15,8 +15,8 @@ test.describe('API Debugger existing SEO route', () => {
     );
     await page.getByTestId('curl-import').click();
 
-    await expect(page.getByTestId('url-input')).toHaveValue('https://api.example.com/login');
-    await expect(page.getByTestId('body-input')).toHaveValue('{"u":"a","p":"b"}');
+    await expect(page.getByTestId('url-input').locator('input')).toHaveValue('https://api.example.com/login');
+    await expect(page.getByTestId('body-input').locator('textarea')).toHaveValue('{"u":"a","p":"b"}');
     await expect(page.getByTestId('banner')).toContainText('cURL imported into the request builder.');
     expect(relayRequests).toEqual([]);
   });
