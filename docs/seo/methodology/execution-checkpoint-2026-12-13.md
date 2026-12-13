@@ -1,6 +1,6 @@
 # DigDevBox SEO execution checkpoint — 2026-12-13
 
-**Current Main:** `18d33b95a851f132f9f243170ff2de72704fa21c`  
+**Current Main:** `f426e0796ec62eec104bea11f0bebc962ec5248d` (documentation-only child of application-code baseline `18d33b95a851f132f9f243170ff2de72704fa21c`)  
 **Repository:** `yqh-core/dev-tools`  
 **Scope:** Existing DigDevBox main-site routes, technical SEO, product quality and commercialization readiness.
 
@@ -10,20 +10,20 @@
 - PR #529 integrated repository positioning, the existing JSON Workspace entry, canonical URL-backed tool links and source-derived README generation. The exact-head README guard passed and the generated list contained 121 unique canonical links.
 - Post-merge Main CI #48993233987 and Verify #48993233965 passed. Post-deploy smoke #48993261772 passed. Production SEO crawl #48993261781 passed with 260/260 HTTP 200, zero 404, zero redirect hops, zero crawler transport errors and zero accepted false positives. This proves technical crawl integrity for that run only; it does not prove search visibility, indexing, traffic, demand or revenue.
 
+## Existing-route E2E coverage reconciliation — 2026-12-13
+
+- The current source tree has 121 tool `index.ts` directories and 92 local Playwright E2E spec files. All 92 are included in the Main Verify Chromium invocation and the workflow ownership contract; no existing local spec is missing from either list.
+- The exact PR #527 candidate `55a4e0abb12cf08f0c501557b83ce6dd2916f118` contains the same 92 specs. Exact Verify [#48989992975](https://github.com/yqh-core/dev-tools/actions/runs/48989992975) completed SUCCESS; the Main validation and targeted Chromium E2E steps completed SUCCESS.
+- The old six-route “next” cohort—Color Converter, JSON to CSV, JSON to YAML, List Converter, Text to Binary and Text to Unicode—is already integrated and included in that successful exact-head run. Do not duplicate it.
+- Twenty-nine tool folders have no same-folder E2E spec; three PDF siblings are covered by the shared `src/tools/pdf-merge/pdf-tools.e2e.spec.ts`. The other 26 are only candidates for source/route review, not confirmed functional test gaps. Details and next proposed targets: [coverage reconciliation](acceptance-coverage-reconciliation-2026-12-13.md).
+- No browser or unit test was run during this source audit.
+
 ## PR #530 — Preview-only CSP Worker investigation
 
-### What passed
-
-- Candidate commit `d2a5beb050ea09008ea76665a2d2269e7c49a37f` replaces the faulty shell back-reference parser with `grep -oE ... | cut`.
-- Run #48997598740 passed the exact Preview marker/identity check, Report-Only header presence check and assertion that committed production header source remained unchanged.
-- The script Worker loaded from same-origin with HTTP 200; the synthetic same-origin `/api/apiproxy` response was also HTTP 200.
-
-### What failed / what it means
-
-- The browser suite did not pass. The homepage test attempted to click `home-demo-run` at 1440px when the control was not visible at that viewport. Fix the test expectation; do not infer a homepage regression.
-- The API Debugger collection runner reported `1/1 sent · 1 failed · Tests 0/0`; the submitted `pm.test` was not executed. Both Preview enforcing and Report-Only `script-src` directives omit `'unsafe-eval'`. Main source `src/tools/api-debugger/script-worker.ts` captures `RawFunction = Function` and invokes it to compile user-submitted text. This is the leading explanation for the script failure, but the trace did not capture the Worker-side exception or `securitypolicyviolation` event directly. Keep the exact cause as TO_VERIFY until Worker-side instrumentation confirms it.
-- CI #48997598780 and Verify #48997598765 failed one static contract because the workflow file was added to its own `pull_request.paths` filter. The contract intentionally excludes workflow-only orchestration changes from the fixed Pages Preview trigger; downstream product-validation jobs were cancelled. Remove only that self-trigger path before further work.
-- Do not merge PR #530 as a passing compatibility change. Do not modify `public/_headers`, enforcing CSP, Production CORS/CSP, Cloudflare settings, DNS, consent or AdSense. Never add `'unsafe-eval'` as a shortcut. The compatibility issue requires a defensible script-execution architecture or a fully validated, isolated design; current evidence does not authorize a policy change.
+- Confirmed earlier Preview failure: the API Debugger Worker asset and the same-origin relay both returned HTTP 200, then the Worker script runtime reported `EvalError` when `Function()` was blocked by the Worker response CSP. This confirms a Preview Worker-policy compatibility problem, not a Relay outage.
+- Latest recorded candidate head: `11b236a044ae5383da4f79a9af876e0d23498b63`. It proposes a Worker-asset-only evaluation policy while retaining restrictive `default-src 'none'`, `connect-src 'none'` and `worker-src 'none'`; ordinary page/non-Worker scripts are expected to remain without `'unsafe-eval'`.
+- Exact CI #48999851465 failed six quote-style lint violations at lines 350–355 of `src/csp-report-only.e2e.spec.ts`. Verify #48999851470 cancelled Main and API Studio product validation. Dedicated Preview run #48999852035 failed a stale UI assertion: expected `Tests 2/2`, actual runner summary `1/1 sent · 0 failed · Tests 0/0 · pm.test 2/2 · Iterations 1`. The two `pm.test` callbacks appear to pass, but later worker-policy/network assertions were not reached.
+- Correct the summary expectation to `pm.test 2/2` and the six quote-style violations as one batch. The current Preview result is not an overall pass, and the candidate must not merge. Do not broaden the policy, add global `'unsafe-eval'`, or change Production headers/settings.
 
 ## Commercialization decision
 
@@ -34,11 +34,11 @@
 
 ## Next work, in order
 
-1. Resolve the PR #530 test/workflow defects without weakening production policy; capture Worker-side CSP/exception evidence before making any compatibility claim.
-2. Decide an execution architecture that preserves the sandbox's isolation boundaries while respecting the enforcing CSP; do not select a shortcut that requires unapproved unsafe-eval.
-3. Continue source-backed acceptance and product-quality work on existing canonical routes; prioritize task correctness, keyboard/mobile behavior, first-screen task clarity, real examples and accurate privacy/data-flow wording. Do not rewrite frozen S1′ copy.
-4. Keep effective Production CSP/CORS header origin explicitly UNKNOWN until direct response evidence is available; do not infer it from static Pages behavior or Preview headers.
-5. Keep Issue #64, this checkpoint and `docs/seo/README.md` synchronized to exact Main/PR SHAs and terminal validation evidence.
+1. Reconcile the active PR #530 diagnostic candidate as a test/Preview-only change: fix the runner-summary label and six lint quotes; do not repeat its workflows until billing is confirmed unblocked.
+2. Prepare one source-backed browser-acceptance batch for existing routes Hash Text, JSON Minify and JSON to XML. Reuse Verify's current Chromium lane and workflow ownership guard; no new workflow/job/runner/Playwright project.
+3. Inspect additional same-folder E2E candidates only where source behavior, risk or task correctness justifies a browser test. The 29-folder inventory is not itself proof of missing acceptance.
+4. Keep effective Production CSP/CORS header origin explicitly UNKNOWN until direct response evidence exists; Preview tests cannot establish Production headers.
+5. Keep Issue #64, this checkpoint, the coverage reconciliation and `docs/seo/README.md` synchronized to exact Main/PR SHAs and terminal validation evidence.
 
 ## Owner constraints
 
@@ -46,5 +46,6 @@
 - Preserve S1′ protected page copy, route inventory, keyword map, canonical, robots, Sitemap, locale and consent.
 - No thin/doorway pages, unsupported search-volume claims or external paid SEO spend.
 - Keep DigDevBox main-site changes in `yqh-core/dev-tools`; other subdomains/repositories are outside this scope.
+- **Actions billing (owner-reported last snapshot; not refreshed):** included compute was $12.00/$12.00; five budgets (Actions AI Credit SKUs, Codespaces, Packages, Actions and Git LFS) were $0 with “Usage blocked”; an earlier job-start message cited failed recent payment or a spending-limit increase. The included-usage reset was estimated near 2027-01-01 at the time of that snapshot. Do not dispatch/re-run blocked jobs; inspect existing results read-only and resume one consolidated exact-head validation only after the owner confirms billing is unblocked.
 - CI, Preview and crawler runs do not imply a Production deployment, ranking, indexation, customer demand or revenue. No Production deployment, payment/provider setup, ad/consent changes or Cloudflare/DNS/Pages setting mutations are authorized by this record.
 
