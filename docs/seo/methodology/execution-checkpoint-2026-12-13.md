@@ -1,3 +1,36 @@
+## Latest continuation — 2026-12-13 (Main-site guide quality / P0 product correctness)
+
+**Documentation Main base:** `34e79aa9a0bc5798ff81acce6602cd1b05c7f13a` (PR #539). **Application-code baseline:** `1becd75c34bcbbc935b31dc924233bbc4f1894e2`. Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the execution register.
+
+### PR #540 — existing /api-debugger route acceptance
+
+- PR [#540](https://github.com/yqh-core/dev-tools/pull/540), head `20c1c369d24c1e9dee8e1eccf9db254f46e64cb8`, adds four tests on the indexable `/api-debugger/` route: cURL import without sending, mocked same-origin relay success + status assertion + 320px layout, unresolved-variable fail-closed behavior, and relay-failure presentation.
+- CI and API Studio validation are **SUCCESS**; Main Chromium E2E is **IN PROGRESS** at the latest check read. PR remains open / not merged. Re-fetch exact head and require all required checks terminal-success before merge.
+- The branch introduces no new workflow, runner, route, public copy, SEO metadata, Sitemap, canonical, robots, locale or consent changes. Production remains unchanged.
+
+### Main-site guide uniqueness audit
+
+- Audit: [guide-uniqueness-content-readiness-audit-2026-12-13.md](guide-uniqueness-content-readiness-audit-2026-12-13.md).
+- PR #535 exact Verify build #49074506978: 121 tool routes, 121 EN and 121 ZH guide keys (identical), 121 generated guide pages, 547 valid guide-to-guide links, 121/121 tool-page guide entry links, and 0 orphan guides.
+- Guide novelty ratio min 9.9% / median 33.3% / max 50.6%; 78/121 pass the existing local 30% novelty rule and enter the generated 206-URL Sitemap (7 static + 121 tools + 78 guides). The other 43 fail novelty only (0 structural failures), remain accessible/self-canonical and are omitted from Sitemap. Do not describe this as noindex or a Google indexing result.
+- P0 guide topics: JWT decode-vs-verify, date format/time-zone interpretation, Basic Auth UTF-8/HTTPS examples, Unix seconds vs milliseconds, and password-generator character/security semantics. P1 topics follow the source-backed list in the audit. Public copy remains held by S1′; this is internal evidence/planning only.
+- The same build reports 21 Sitemap routes with only 1–2 internal inbound links; review for genuine missing task links only. Do not treat 7+ inbound links as a ranking-factor threshold.
+
+### P0 product correctness WIP
+
+- Branch `seo/guide-novelty-audit-password-generator-fix-20261213` is based on Main `34e79aa9a0bc5798ff81acce6602cd1b05c7f13a`.
+- Source review found the lowercase alphabet literal in `src/tools/password-generator/password-generator.service.ts` omitted `t`. The branch extracts `buildPasswordAlphabet()`, restores the full a–z pool while preserving the deliberate default exclusion of ambiguous `l` and `o`, and adds deterministic regression tests for both default and ambiguity-enabled pools.
+- This branch also refreshes stale guide/keyword-map/novelty-count comments and contains the internal content readiness audit. It has not been unit-tested, built or browser-validated; it is not a PR and is not merged. Do not claim the fix is released.
+
+### Operating and release boundaries
+
+- Stay on DigDevBox main site only; other sites remain deferred.
+- All products/features remain free. Google organic Search is the acquisition channel. AdSense remains BLOCKED / UNKNOWN pending owner-side Sites, ads.txt, Policy Center and Privacy & Messaging / CMP evidence.
+- Do not lower the guide novelty threshold, bulk-paraphrase, create new URLs, alter public EN/ZH guide text, title/H1/meta, canonical, robots, Sitemap or locale. No public copy change under S1′.
+- No traffic, GSC, GA4, Bing performance, rankings, ad-performance or revenue data accessed. No Production, DNS, Cloudflare/Pages, ad, CMP, consent, account or payment settings changed.
+
+---
+
 ## Current Main and execution checkpoint — 2026-12-13 (after PR #535)
 
 **Main:** `1becd75c34bcbbc935b31dc924233bbc4f1894e2`. Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the live execution register.
