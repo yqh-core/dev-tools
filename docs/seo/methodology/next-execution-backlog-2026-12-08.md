@@ -1,4 +1,34 @@
-## Current execution overlay — 2026-12-13 after PR #538
+## Live Main checkpoint — 2026-12-13 (after PR #540)
+
+**Current Main:** `179b3d68bff0795b980b4ccbecd1115388ed0b0c` (PR #540 squash merge). **Application/runtime baseline:** `1becd75c34bcbbc935b31dc924233bbc4f1894e2`; PR #540 changed only browser-test coverage, Verify workflow/ownership wiring and SEO acceptance documentation. Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the live execution register.
+
+### PR #540 — existing API Debugger route acceptance
+- [PR #540](https://github.com/yqh-core/dev-tools/pull/540) merged at `179b3d68bff0795b980b4ccbecd1115388ed0b0c` from exact head `c7388260875605c8eb0c2f3d24373d62b56b6419`.
+- Direct route: `/api-debugger/`. Added four Playwright journeys: cURL import without sending; mocked same-origin relay success plus status assertion and 320px response layout; unresolved-variable fail-closed before relay; and relay failure without a false success state.
+- Exact PR CI [#49106240563](https://github.com/yqh-core/dev-tools/actions/runs/49106240563): **SUCCESS**. Exact independent Verify [#49106240551](https://github.com/yqh-core/dev-tools/actions/runs/49106240551): **SUCCESS**, including Main build/typecheck and **526/526 Chromium tests**. The first two test-only candidate failures were corrected against the actual `c-input-text` DOM (test-id is on a wrapper div; assertions now target the native input/textarea); final exact head is the one merged.
+- Post-merge CI [#49107323771](https://github.com/yqh-core/dev-tools/actions/runs/49107323771): classifier passed; app CI skipped because the merged diff is test/workflow/docs-only. Post-merge Verify [#49107323753](https://github.com/yqh-core/dev-tools/actions/runs/49107323753): classifier passed; Main application validation skipped under ownership classification; **API Studio validation and its Pages check were still in progress at the last read**. Do not call these post-merge checks complete until terminal status is recorded.
+- No API Debugger component/runtime, route, indexable page copy, metadata, canonical, robots, Sitemap, locale, consent/CMP, ad placement, CSP, DNS, production environment or account setting was changed. The successful PR branch Preview is Preview evidence only; no manual production deploy was initiated.
+
+### Current SEO and technical evidence
+- The last documented Main Production smoke is [#49090051245](https://github.com/yqh-core/dev-tools/actions/runs/49090051245), homepage visual job #151005520809; the bounded technical crawl is [#49090050754](https://github.com/yqh-core/dev-tools/actions/runs/49090050754), quality gate #151006802687. Exact application deployment identity recorded for those production checks is `1becd75c34bcbbc935b31dc924233bbc4f1894e2`. The crawl visited 260 URLs: 260 HTTP 200, 0 404, 0 redirect hops, 0 transport errors, 29 out-of-scope links skipped. This remains technical QA, not Google indexation, rankings, demand, traffic or revenue evidence.
+- PR #540 did not change application/runtime source; therefore it does not require reinterpreting those existing production product checks as if a new tool version shipped. Do not claim that PR #540 caused a new production runtime release.
+- The crawl's Brotli discrepancy, un-attributed wildcard ACAO warning and aggregate main-landmark/HTML structure warnings remain evidence-qualified follow-ups. Do not change Cloudflare/CSP/CORS settings from aggregate or contradictory evidence; first obtain route- and response-specific proof.
+
+### Current commercial model and release boundaries
+- All DigDevBox products and features remain free. Google organic Search is the acquisition channel; AdSense is the intended publisher-revenue path only for each property that independently receives approval and meets policy/CMP requirements. No paid tier, B2B/team tier, paywall, paid quota, paid download or checkout.
+- AdSense remains **BLOCKED / UNKNOWN** pending owner-side Sites/ads.txt, Policy Center (including Regulatory/TCF) and Privacy & Messaging / CMP evidence in [Issue #196](https://github.com/yqh-core/dev-tools/issues/196). No review request, account change, ad-placement or consent mutation.
+- S1′ remains frozen: public EN/ZH About, FAQ, Privacy and guide copy cannot be edited without formal coordinated copy clearance and complete data-flow reconciliation. Existing URL/title/H1/meta, keyword map, canonical, robots, Sitemap and locale rules remain protected.
+- No GSC, GA4, Bing performance, traffic, rankings, ad reports, earnings or revenue data accessed. No paid spend.
+
+### Next implementation order
+1. Close the post-merge API Studio validation and corresponding Pages check for `179b3d68bff0795b980b4ccbecd1115388ed0b0c`; distinguish automatic branch/Pages checks from a deliberate production release.
+2. Port only the source-reviewed Password Generator fix from `seo/guide-novelty-audit-password-generator-fix-20261213` onto a clean branch from current Main. The confirmed defect is that the lowercase alphabet literal omits `t`; preserve the default exclusion of visually ambiguous glyphs and test both default and ambiguity-enabled alphabets. Do not merge that 24-commit WIP branch wholesale; it contains stale ancestry and docs updates. Run one exact-head CI/Verify cohort on the clean cohesive PR.
+3. Keep the five P0 guide fact-lock briefs internal. Improve existing guide information value only after explicit S1′ clearance; do not lower the 30% novelty safeguard, bulk-paraphrase or add routes.
+4. Continue source-first review of remaining existing tools only where a real correctness, task-completion, accessibility or data-handling defect is evidenced; do not chase E2E-file counts.
+
+---
+
+## Historical execution overlay — 2026-12-13 after PR #538 (superseded by live Main checkpoint above)
 
 **Current Main:** `82ec98eb918d77936c7c79b681425b66e87bab24` (PR #538 all-free strategy/docs-only merge). Application-code baseline: `1becd75c34bcbbc935b31dc924233bbc4f1894e2`. This overlay supersedes older candidate snapshots below; retain those as historical evidence only.
 
