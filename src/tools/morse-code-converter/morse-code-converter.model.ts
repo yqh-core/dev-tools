@@ -115,7 +115,7 @@ export function decodeMorse(raw: string): MorseConversionResult {
   if (unknown.length > 0) {
     return {
       output: '',
-      error: `Unknown Morse sequence(s): ${unknown.join(', ')}. Check the letter groups before decoding.`,
+      error: `Unknown Morse sequence(s): "${unknown.join('", "')}". Check the letter groups before decoding.`,
     };
   }
 
