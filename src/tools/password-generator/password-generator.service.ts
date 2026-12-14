@@ -1,4 +1,5 @@
 import { secureRandomInt } from '@/utils/secureRandom';
+
 export interface PasswordCharacterOptions {
   withUppercase?: boolean
   withLowercase?: boolean
