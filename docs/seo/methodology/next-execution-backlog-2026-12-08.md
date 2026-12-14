@@ -19,8 +19,8 @@
 - Noindex and external-host skips are interpreted in the dedicated report; no sibling-site crawl is in scope.
 
 ### Production-crawl follow-up integrated in this batch
-- Five-route live Brotli probes now record root, tools catalog, API Debugger, JSON Workspace and Token Generator guide instead of treating one homepage response as universal proof.
-- The noindex verification now samples the specific `/legacy/formatcpp/` route associated with the heading warning, plus the legacy root and the existing legacy sample set.
+- This PR adds five-route live Brotli probes for the root, tools catalog, API Debugger, JSON Workspace and Token Generator guide instead of treating one homepage response as universal proof. A post-merge production crawl is still required to collect those results.
+- This PR extends the noindex verification to sample the specific `/legacy/formatcpp/` route associated with the heading warning, plus the legacy root and existing legacy sample set.
 - These changes are diagnostic/test-only: no response header, edge compression, CSP/CORS, DNS, Cloudflare, consent/CMP or Production configuration changed.
 - Full analysis: `docs/seo/methodology/production-technical-crawl-2026-12-14.md`.
 
