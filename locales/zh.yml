@@ -1116,6 +1116,9 @@ tools:
   numeronym-generator:
     title: 数字缩略词生成器 — i18n、a11y、k8s
     description: 粘贴单词、短语或列表，按 Unicode 字母计数生成数字缩略词；支持复合词、保留大小写、批量复制，并查询 i18n、a11y、k8s 等常见形式。
+    inputLabel: 单词、短语或待查询列表
+    referenceTableLabel: 常见开发者数字缩略词参考表
+    batchTableLabel: 数字缩略词批量生成结果
     tryExample: '试试示例：'
     exampleInternationalization: 'internationalization → i18n'
     exampleAccessibility: 'accessibility → a11y'
@@ -1509,6 +1512,7 @@ tools:
   text-statistics:
     title: 文本统计 — 在线字数与字符数统计工具
     description: 统计字数、字符、Unicode 单元、行数和 UTF-8 字节，分析高频词，并估算阅读与演讲时间。所有文本均在浏览器本地处理。
+    inputLabel: 输入文本
     speakingTime: 预计朗读时间
     speakingSpeed: 朗读速度
     speakingSpeedAria: 每分钟朗读词数
