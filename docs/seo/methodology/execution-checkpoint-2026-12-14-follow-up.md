@@ -59,3 +59,39 @@ This is a fresh public Main HTML/static-resource snapshot, not a route-complete 
 4. Keep AdSense blocked pending owner-side evidence; keep all current features free and the S1′ content freeze active.
 
 Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the execution register.
+
+## 2026-12-14 continuation — runtime boundaries, AdSense readiness and active accessibility batch
+
+**Main baseline:** `45f434091f6fe36c3cd3b414a465dc2b936b11b1` (after PRs #557 and #558).
+
+### Merged documentation and current evidence
+
+- [PR #557](https://github.com/yqh-core/dev-tools/pull/557) merged to Main as `047a5a3a3e735d65659ceb7bc22c7406fd4a23ef`. It adds the first-party runtime / third-party data-boundary follow-up to the 121-route inventory: GA4 vs Plausible vs AdSense, PWA/service-worker scope, WHOIS / HTTP Status / Today in History / API Debugger request paths, and API-relay request content vs abuse-control metadata. Production tracker flags and Cloudflare/provider retention remain UNKNOWN; this is a targeted source review, not a full transitive dependency or platform-log audit.
+- [PR #558](https://github.com/yqh-core/dev-tools/pull/558) merged to Main as `45f434091f6fe36c3cd3b414a465dc2b936b11b1`. The locked `plausible-tracker@0.3.8` is deprecated; upstream `plausible/plausible-tracker` is archived and directs users to `@plausible-analytics/tracker`. This is a maintenance finding, not proof that Production tracking is active or a known vulnerability. `VITE_TRACKER_ENABLED`, `VITE_PLAUSIBLE_DOMAIN` and `VITE_PLAUSIBLE_API_HOST` must be confirmed before any migrate/remove decision. No package, event, consent or Production change was made.
+- Google AdSense requirements were rechecked against current official guidance: ownership verification / ads.txt are not equivalent to approval; a site must pass review and show **Ready** in Sites before serving ads. Google also expects sufficient unique value, original useful content, clear navigation and pages that deliver their promised service. For personalized ads to users in the EEA, UK and Switzerland, Google requires a Google-certified CMP integrated with IAB TCF. These are readiness requirements, not an assertion that DigDevBox is approved. Owner-side evidence remains outstanding in [Issue #196](https://github.com/yqh-core/dev-tools/issues/196).
+
+### Existing-tool accessibility PR #556 — exact status
+
+- Corrected candidate head: `3106d7667a7046e829902065648a4dbc2ac7a1b4`.
+- Generic CI [#49294069645](https://github.com/yqh-core/dev-tools/actions/runs/49294069645): **SUCCESS**.
+- Independent Verify [#49294069792](https://github.com/yqh-core/dev-tools/actions/runs/49294069792): **IN PROGRESS** at checkpoint update; no failure recorded after the earlier test-only correction (540 passed / 1 failed was the previous head, not this corrected head).
+- The current job is generating/uploading its broad responsive screenshot set. Cloudflare reports a successful **Preview** deployment for the corrected head; this is not a Production release or approval.
+- PR #556 still targets the earlier Main baseline `0b5bbcd` and is two Main commits behind. Its branch and the new Main both touched `docs/seo/README.md`; GitHub currently reports the PR is not mergeable. Do not merge it on the stale base. After Verify completes, reconcile that README against current Main while preserving the PR #556 checkpoint, then treat any changed head as a new validation candidate and require its exact-head CI + independent Verify before merge.
+
+### Current commercialization state
+
+- **Product decision unchanged:** every DigDevBox product and user-facing feature remains free. No subscription, paid tier, paywall, metered paid usage, paid API quota, paid download, affiliate or sponsorship offer is being introduced.
+- Organic Search remains the discovery path; AdSense remains the intended publisher-revenue route only for each independently approved property.
+- AdSense remains **BLOCKED / UNKNOWN** until current owner-side Sites approval + ads.txt status, site-detail issue text, Policy Center (including Regulatory / TCF) and Privacy & Messaging / certified CMP evidence are recorded. The analytics-only GA4 prompt is not an advertising CMP.
+- S1′ public About / FAQ / Privacy copy remains frozen. No protected public copy or metadata was changed. No ad placement, Auto ads, CMP, consent, account, Cloudflare, DNS or Production setting was changed.
+
+### Next execution order
+
+1. Complete the current exact-head Verify for PR #556 without manual duplicate dispatch or blind rerun.
+2. Reconcile the PR #556 branch with the latest Main docs-only commits, preserving both the existing-tool checkpoint and the newly merged runtime / Plausible documentation; revalidate the final exact head.
+3. Continue Issue #195 only with an exact Production response-origin and CSP consumer/compatibility matrix. Do not weaken CSP or remove Pages static CORS behavior by heuristic.
+4. Continue Issue #259 only for current, route-attributed findings. The latest crawl’s form-label / heading findings map to intentional noindex legacy surfaces; missing-main aggregate attribution remains unresolved. Do not patch legacy markup or alter indexability to improve aggregate crawler scoring.
+5. Keep AdSense at BLOCKED / UNKNOWN pending owner-side evidence. Confirm Plausible Production build variables before any decision about the archived package.
+6. Keep the existing 121-route keyword / cluster / canonical / robots / Sitemap sources of truth, single-URL English-first model and 30% guide-novelty safeguard. No new pages or traffic refresh.
+
+**Measurement boundary:** no GSC, GA4 event, Bing performance, ranking, traffic, ad-performance, earnings or revenue data was accessed for this continuation. This checkpoint records repository, source, exact-head CI/Verify and Preview evidence only; it makes no indexing, ranking, revenue or Production deployment claim.
