@@ -493,16 +493,19 @@ const displayedObservedRate = computed(() => {
       :label="$t('tools.eta-calculator.additionalPauseMinutes')"
       :show-feedback="false"
     >
-      <n-input-number
-        v-model:value="additionalPauseMinutes"
-        :min="0"
-        :max="10080"
-        :step="5"
-        data-test-id="eta-pause-minutes"
-      />
-      <p ml-2 text-xs opacity-65>
-        {{ $t('tools.eta-calculator.additionalPauseHelp') }}
-      </p>
+      <div class="w-full min-w-0">
+        <n-input-number
+          v-model:value="additionalPauseMinutes"
+          class="w-full"
+          :min="0"
+          :max="10080"
+          :step="5"
+          data-test-id="eta-pause-minutes"
+        />
+        <p mt-1 text-xs opacity-65>
+          {{ $t('tools.eta-calculator.additionalPauseHelp') }}
+        </p>
+      </div>
     </n-form-item>
 
     <c-card data-test-id="eta-schedule-card">
