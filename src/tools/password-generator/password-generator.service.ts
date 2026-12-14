@@ -1,20 +1,4 @@
-/**
- * 密码学安全随机整数 [0, max)。
- * 与 token-generator 的普通随机源（Math.random 系）不同：
- * 这里用 Web Crypto（crypto.getRandomValues），适合生成真实密码。
- * 拒绝采样消除模偏差（rejection sampling）。
- */
-function secureRandomInt(max: number): number {
-  const range = 4294967296; // 2^32
-  const limit = range - (range % max);
-  const buffer = new Uint32Array(1);
-  let value: number;
-  do {
-    crypto.getRandomValues(buffer);
-    value = buffer[0];
-  } while (value >= limit);
-  return value % max;
-}
+import { secureRandomInt } from '@/utils/secureRandom';
 
 export interface PasswordCharacterOptions {
   withUppercase?: boolean

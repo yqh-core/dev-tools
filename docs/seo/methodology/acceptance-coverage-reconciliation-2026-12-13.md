@@ -1,3 +1,47 @@
+# Main-site browser acceptance coverage — current reconciliation (2026-12-14, post PR #548 merge)
+
+**Current Main:** `0396fc3458c5af08062641fb642c0481e49c7d49`  
+**Morse PR #548:** merged as `0396fc3`; exact PR CI + Verify and post-merge Main CI + Verify all **SUCCESS**.  
+**Current candidate:** `seo/token-generator-csprng-20261214`, based on Main above.  
+**Scope:** Existing DigDevBox Main routes only.
+
+## Newly integrated acceptance
+
+- `/morse-code-converter/` is now covered by a dedicated pure-model unit suite and Main Chromium browser suite. It verifies supported mappings, unsupported CJK/emoji rejection, invalid dot/dash sequence handling, error recovery, word separators and 320px horizontal overflow. PR #548 is merged; post-merge Main checks passed.
+- The token generator already had Main browser coverage and a 320px screenshot. The current candidate extends that same existing spec with an out-of-range query parameter case; no new test lane or screenshot artifact is introduced.
+- Token unit tests now explicitly cover the complete uppercase/lowercase alphabets (including N/n), use of Web Crypto, rejection sampling and the existing symbol set. A shared utility test suite verifies unbiased integer sampling and invalid inputs.
+
+## Remaining historical source-review candidates
+
+The following names are still inventory candidates from the prior review, not confirmed defects:
+
+- `ascii-table`
+- `ascii-text-drawer`
+- `benchmark-builder`
+- `bip39-generator`
+- `chronometer`
+- `device-information`
+- `email-normalizer`
+- `emoji-picker`
+- `encryption`
+- `fullwidth-converter`
+- `keycode-info`
+- `linux-commands`
+- `lorem-ipsum-generator`
+- `morse-code-converter` — resolved by PR #548; retain here only as historical inventory.
+- `random-port-generator`
+- `reaction-time-test`
+- `roman-numeral-converter`
+- `string-obfuscator`
+- `text-to-nato-alphabet`
+- `today-in-history`
+
+Inspect implementation, shared suites and task risk before adding coverage or changing code. Never add tests merely to raise a count.
+
+No URL, sitemap, route inventory, keyword map, title/H1/meta, guide copy, canonical, robots, locale, consent, AdSense, Production, DNS or Cloudflare configuration changed in the Morse merge or the token candidate. No traffic, GSC, GA4, Bing, ranking, ad or revenue data was accessed.
+
+---
+
 # Main-site browser acceptance coverage — current reconciliation (2026-12-14)
 
 **Current Main:** `5875e67cfb371fcc990e3d4be1083c74538ae629`  

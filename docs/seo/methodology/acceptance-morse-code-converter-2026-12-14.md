@@ -1,12 +1,13 @@
 # Existing-route acceptance: Morse Code Converter — 2026-12-14
 
 **Repository:** `yqh-core/dev-tools`  
-**Main base:** `5875e67cfb371fcc990e3d4be1083c74538ae629`  
+**Original Main base:** `5875e67cfb371fcc990e3d4be1083c74538ae629`  
+**Merged Main:** `0396fc3458c5af08062641fb642c0481e49c7d49`  
 **PR:** [#548](https://github.com/yqh-core/dev-tools/pull/548)  
 **Branch:** `seo/morse-code-data-loss-20261214`  
 
 **Route:** `/morse-code-converter/`  
-**Status:** implementation and test sources prepared; exact-head CI / Verify pending.
+**Status:** MERGED into Main via PR #548; PR and post-merge validation all successful.
 
 ## Source-confirmed defect
 
@@ -50,4 +51,4 @@ The all-free model remains in effect. AdSense remains BLOCKED / UNKNOWN pending 
 - Source defect: **VERIFIED** by Main implementation.
 - Pure model and browser test sources: **ADDED**.
 - Initial checks for the first code-only head were cancelled when this branch received follow-up execution-record commits. Exact-head CI / Verify for the final PR head remain **PENDING**.
-- Preview / Production release: **NOT STARTED / NOT AUTHORIZED BY THIS CANDIDATE**.
+- No separate manual Production deployment, DNS, Cloudflare/Pages, consent or AdSense mutation was performed; post-merge CI/Verify do not alone prove a production release.
