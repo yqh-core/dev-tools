@@ -35,6 +35,23 @@ test.describe('Static HTML internal-link discovery', () => {
     expect(paths).toContain('/json-workspace/');
   });
 
+  test('Tools Catalog exposes all registered tool routes in the initial HTML', async ({ request }) => {
+    const document = await fetchStaticDocument(request, '/tools/');
+    const cards = [...document.querySelectorAll<HTMLAnchorElement>('.catalog-card')];
+
+    // Keep this in sync with the verified 121-route registry baseline. API Studio is a separate flagship.
+    expect(cards).toHaveLength(121);
+    expect(cards.every((card) => card.getAttribute('href')?.startsWith('/'))).toBe(true);
+
+    const toolPaths = hrefPaths(document, '.catalog-card[href]');
+    expect(toolPaths).toHaveLength(121);
+    expect(new Set(toolPaths).size).toBe(121);
+    expect(toolPaths.every((path) => path.endsWith('/'))).toBe(true);
+
+    expect(toolPaths).not.toContain('/api-studio/');
+    expect(hrefPaths(document, '.catalog-flagship[href]')).toContain('/api-studio/');
+  });
+
   test('JSON Workspace exposes JSON workflow and related-tool anchors before JavaScript runs', async ({ request }) => {
     const document = await fetchStaticDocument(request, '/json-workspace/');
     const workflowPaths = hrefPaths(document, '.dd-tool-workflow a[href]');
