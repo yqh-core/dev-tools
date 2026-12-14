@@ -1,3 +1,11 @@
+## Current candidate checkpoint — 2026-12-14 (PR #556)
+
+[Existing-tool mobile accessibility checkpoint](./methodology/mobile-a11y-checkpoint-2026-12-14-pr556.md) records the four-route scope, the initial exact-head validation failure and the narrowly corrected test assertion. Original corrected-head CI and Verify passed; the clean Mainline successor requires its own exact-head validation before merge.
+
+The main-site operating state remains: 121 tool routes, 121 EN/ZH guide records, 116 primary keyword records plus five aliases, 121 generated guides, 547 resolving guide-to-guide links, and a 206-URL Sitemap. Keep the 30% guide-novelty safeguard and S1′ public-copy freeze intact. All products remain free; AdSense remains BLOCKED / UNKNOWN pending current owner-side approval, Policy Center and CMP evidence. No traffic or analytics data is used as a decision input.
+
+---
+
 ## Plausible dependency maintenance note — 2026-12-14
 
 The runtime review now records that Main locks deprecated `plausible-tracker@0.3.8`, while the upstream repo is archived and points to `@plausible-analytics/tracker`. This is a maintenance concern, not evidence of a live Production tracker or known exploit. The actual Pages environment flag and Plausible domain/API-host values remain unknown; no blind upgrade, removal, analytics or consent change was made. See [runtime boundary review §7A](./commercialization/runtime-third-party-boundary-review-2026-12-14.md).
