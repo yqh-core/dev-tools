@@ -131,5 +131,4 @@ test.describe('Tool - Numeronym generator', () => {
       await input.fill('');
     }
   });
-
 });
