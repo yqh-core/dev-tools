@@ -1,3 +1,21 @@
+## Production technical crawl checkpoint — 2026-12-14
+
+**Application revision:** `603dc60f62bbbf345c85b2abb4daebd583386237`  
+**Main at report time:** `fa350894abb5fcb7ed9bb4d3eebd529e5a39612f`  
+**Production crawl:** [#49246300874](https://github.com/yqh-core/dev-tools/actions/runs/49246300874) — **SUCCESS**; artifact `seo-crawl-main` / ID `16731527526`.
+
+- 260/260 URLs returned HTTP 200, with zero 404s and zero redirects. The total includes 252 HTML documents and 8 static files. Average request time was 0.163 seconds; slowest non-media response was 0.596 seconds.
+- SiteOne overall score 9.0/10: Performance 10.0, SEO 9.7, Security 8.5, Accessibility 8.4, Best Practices 8.5. These are crawler technical scores, not search-performance metrics.
+- Every indexable page has title, description and canonical; title/description uniqueness passed. Existing title/meta length notices remain under S1′ and are not authorized for blanket rewriting.
+- 29 skipped URLs are out-of-scope hosts (16 Notes subdomain links plus sibling/external hosts), not 404s.
+- Three intentional noindex surfaces include the API Studio app shell and legacy archive routes. The legacy C++ page accounts for the explicit heading-structure warning; it remains noindex.
+- A direct production homepage probe returned `Content-Encoding: br`, while SiteOne's generic analysis still reported Brotli missing across HTML pages. The crawl workflow now records five representative Main route probes to resolve this discrepancy without touching edge settings.
+- Security/accessibility warnings are triaged in the existing Issues #195/#259. No CORS/CSP/Cloudflare/consent/AdSense or production header change was made.
+
+Full evidence and interpretation: [Production technical crawl — 2026-12-14](methodology/production-technical-crawl-2026-12-14.md).
+
+---
+
 ## Live Main checkpoint — 2026-12-14 (post PR #549 merge)
 
 **Current Main:** `603dc60f62bbbf345c85b2abb4daebd583386237`. PR [#548](https://github.com/yqh-core/dev-tools/pull/548) and PR [#549](https://github.com/yqh-core/dev-tools/pull/549) are merged.
