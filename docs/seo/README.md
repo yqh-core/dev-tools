@@ -1,3 +1,15 @@
+## Live continuation — 2026-12-15 (PR #570 integrated; Tools Catalog discovery candidate)
+
+**Current Main:** `763832d91dd8f341a3978a38de94e11674ad8769`. PR [#570](https://github.com/yqh-core/dev-tools/pull/570) is merged. Its exact-head CI and Verify both completed **SUCCESS** before merge. It prevents stale guide content during asynchronous route/locale changes without editing frozen guide copy or changing SEO URL/indexation rules.
+
+**Current candidate branch:** `seo/tools-catalog-static-html-discovery-2026-12-15`. The next existing-route discovery guard verifies that `/tools/` exposes the full 121-tool route set as distinct, root-relative, trailing-slash links in initial HTML, while keeping API Studio as a separate flagship destination. The change adds no route and does not alter runtime behavior; the outdated fixed “101 tools” source comment is corrected to refer to the registered tool set.
+
+Detailed scope, evidence boundaries, preserved constraints and the pending exact-head CI/Verify gate: [2026-12-15 Tools Catalog static-discovery checkpoint](./methodology/execution-checkpoint-2026-12-15-tools-catalog-static-discovery.md).
+
+No traffic, search-performance, analytics-event, advertising-performance or revenue data was accessed. No Production deployment, AdSense/account, CMP/consent, DNS or Cloudflare setting was changed. The all-free product decision and AdSense BLOCKED / UNKNOWN owner-evidence gate remain in force.
+
+---
+
 ## Current Mainline status — 2026-12-14 (PRs #560–#569 integrated)
 
 **Current Main:** c6293f164e4fb543e98d6a0dc16cbcf3fccf2903 (PR #569 squash merge). Exact-head CI [#49331010408](https://github.com/yqh-core/dev-tools/actions/runs/49331010408) and Verify [#49331010387](https://github.com/yqh-core/dev-tools/actions/runs/49331010387) both **SUCCESS**. Main Verify passed the type/build gates and the Chromium E2E cohort, including the newly added Chinese-locale guide-summary regression. API Studio independent validation also passed. Exact-head CoderKit Pages Preview succeeded. An automatically triggered API Studio Pages Preview is separate and is not Main-site validation. No Main Production deployment, effective Cloudflare edge-header capture or post-merge Production crawl is claimed.
