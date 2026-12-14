@@ -1,3 +1,15 @@
+## Latest execution reconciliation — 2026-12-14 (API Studio CLI boundary)
+
+**Main baseline:** 3afdb769999a885c57a05f36ff7cc4f8cee2fb9e.
+
+- The follow-up source review covered 105 selected runtime TypeScript helper files in addition to all 134 tool Vue component files. No new browser-route request family was found.
+- It identified the separately built API Studio CLI (package.json bin / scripts/build-cli.mjs): local collection/environment/data-file reads and report writes; direct Node fetch from the user's machine to user-selected API targets; no DigDevBox /api/apiproxy relay on that CLI path. This is outside the 121 browser routes and needs a separate disclosure/security boundary if promoted. Repository package configuration does not prove npm publication.
+- The CLI sandbox is documented as not a complete malicious-code security boundary; same-account filesystem/direct-network residuals remain. Do not describe it as a hardened isolation boundary.
+- The browser route inventory, request families and commercial gates remain in the [tool data-flow inventory](./commercialization/tool-data-flow-inventory-2026-12-14.md). Public copy remains S1′-held; all user-facing features remain free; AdSense remains BLOCKED / UNKNOWN.
+- No traffic, GSC, GA4, Bing performance, rankings, ad metrics or revenue data accessed.
+
+---
+
 ## Latest execution reconciliation — 2026-12-14 (main-site data-flow inventory)
 
 **Main baseline:** 3f0d9f8b93426020c15bb35f73e2e851f32490b0.  
