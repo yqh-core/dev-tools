@@ -5,7 +5,7 @@
 - PR #551 merged; exact PR-head CI/Verify/Preview and post-merge CI/docs-only Verify/Aggregate Build passed. No application runtime or Production configuration changed.
 - Crawl artifact [#16731527526](https://github.com/yqh-core/dev-tools/actions/runs/49246300874/artifacts/16731527526) was inspected. Form-label and heading notices map to intentionally noindex legacy pages; phone example values map to the existing phone tool and its guide; the main-landmark summary has no reliable route attribution. See [execution checkpoint](./execution-checkpoint-2026-12-14-follow-up.md).
 - The historical P2 Hash Text / JSON Minify / JSON to XML working branch is diverged (8 ahead / 17 behind) and superseded by source/specs already integrated in Main. No PR or revalidation is needed from that branch.
-- Current next tasks: consume the five per-route Brotli observations on the next natural crawl; continue Issue #259 with source attribution; continue Issue #195 with route-specific security evidence. Keep protected copy, sitemap/indexation and production settings unchanged.
+- Current next tasks: keep the Brotli mismatch documented (five direct edge probes are successful; SiteOne still flags 251 HTML URLs) and do not change Cloudflare compression; continue Issue #259 with source attribution; continue Issue #195 with route-specific security evidence. Keep protected copy, sitemap/indexation and production settings unchanged.
 - Commercial model unchanged: all features free; AdSense BLOCKED / UNKNOWN pending owner-side account/CMP evidence. No traffic, GSC, GA4, Bing, ranking or revenue data accessed.
 
 ---
