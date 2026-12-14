@@ -1,3 +1,15 @@
+## Current execution overlay — 2026-12-14 (API relay abuse-control metadata)
+
+**Main baseline:** 47fe4e30d74305b4270c109f0ff1ecf204ecf55f.
+
+- Source review confirms the API Debugger relay consumes cf-connecting-ip for abuse control. Default mode uses raw IP as an in-memory isolate Map key and timestamp buckets; optional shared mode uses HMAC-derived Durable Object identity and timestamp/lease state. Production mode and Cloudflare Pages binding/secret are UNKNOWN.
+- Update the production evidence checklist to include API_RELAY_RATE_LIMIT_MODE, shared limiter binding/secret (if applicable), and Pages/Worker edge logging-retention settings, in addition to VITE_TRACKER_ENABLED and platform/provider retention.
+- The 134 Vue component pass + 105 selected runtime TypeScript helper pass found no additional browser-route request family. The API Studio CLI remains a separate local/direct-network product boundary, outside the 121 browser routes.
+- See [tool data-flow inventory](../commercialization/tool-data-flow-inventory-2026-12-14.md), sections 5.4, 7A and 8. Keep S1′ copy held and AdSense blocked under #196 until all release/evidence gates are satisfied.
+- No traffic, GSC, GA4 event data, Bing performance, ranking, ad metrics or earnings data accessed.
+
+---
+
 ## Current execution overlay — 2026-12-14 (API Studio CLI boundary)
 
 **Main baseline:** 3afdb769999a885c57a05f36ff7cc4f8cee2fb9e.
