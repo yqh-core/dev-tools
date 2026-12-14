@@ -90,6 +90,29 @@ test.describe('Static HTML internal-link discovery', () => {
     await expect(page.locator('#what-it-is')).toContainText('根据已知吞吐速率或手动输入的进度样本');
   });
 
+  test('Tools Catalog exposes all 121 tool destinations in the initial HTML', async ({ request }) => {
+    const document = await fetchStaticDocument(request, '/tools/');
+    const cards = [...document.querySelectorAll<HTMLElement>('.catalog-card')];
+    const rawHrefs = cards.map(card => card.getAttribute('href')?.trim() ?? '');
+
+    // Pin the accepted route inventory; update this only alongside the canonical tool registry.
+    expect(cards, 'The server-rendered catalog should expose all 121 registered tools').toHaveLength(121);
+    expect(rawHrefs.every(Boolean), 'Every catalog card must have a non-empty href').toBe(true);
+    expect(rawHrefs.every(href => href.startsWith('/') && !href.startsWith('//'))).toBe(true);
+
+    const toolPaths = rawHrefs.map(href => new URL(href, document.location.href).pathname);
+    expect(new Set(toolPaths).size, 'Catalog destinations must be unique').toBe(121);
+    expect(toolPaths.every(path => path.endsWith('/'))).toBe(true);
+
+    for (const path of ['/json-workspace/', '/jwt-parser/', '/percentage-calculator/', '/http-status-codes/']) {
+      expect(toolPaths, `The initial catalog HTML should include ${path}`).toContain(path);
+    }
+
+    // API Studio is a separate flagship product destination, not one of the 121 tool routes.
+    expect(hrefPaths(document, '.catalog-flagship[href]')).toContain('/api-studio/');
+    expect(toolPaths).not.toContain('/api-studio/');
+  });
+
   const representativeToolGuidePairs = [
     { toolPath: '/numeronym-generator/', guidePath: '/guides/numeronym-generator/' },
     { toolPath: '/percentage-calculator/', guidePath: '/guides/percentage-calculator/' },
