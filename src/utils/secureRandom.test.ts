@@ -18,7 +18,7 @@ describe('secureRandomInt', () => {
   });
 
   it('rejects the biased upper tail before applying modulo', () => {
-    const words = [0xffff_ffff, 5];
+    const words = [0xFFFF_FFFF, 5];
     const nextWord = vi.fn(() => words.shift() ?? 0);
 
     expect(secureRandomInt(3, nextWord)).toBe(2);
@@ -26,7 +26,7 @@ describe('secureRandomInt', () => {
   });
 
   it('accepts the full unsigned 32-bit range', () => {
-    expect(secureRandomInt(0x1_0000_0000, () => 0xffff_ffff)).toBe(0xffff_ffff);
+    expect(secureRandomInt(0x1_0000_0000, () => 0xFFFF_FFFF)).toBe(0xFFFF_FFFF);
   });
 
   it('rejects invalid range sizes', () => {
