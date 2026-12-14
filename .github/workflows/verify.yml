@@ -95,6 +95,14 @@ jobs:
       # the key usage explanations added for those intents.
       - name: Install Noto CJK fonts for readable multilingual screenshots
         run: |
+          # The hosted Ubuntu image may include a Microsoft apt feed that returns 403.
+          # It is not needed for Node/Chromium verification; keep Ubuntu package updates strict.
+          for source in /etc/apt/sources.list.d/*; do
+            [ -f "$source" ] || continue
+            if grep -q "packages.microsoft.com" "$source"; then
+              sudo mv "$source" "$source.disabled"
+            fi
+          done
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends fonts-noto-cjk
           fc-cache -f
@@ -636,6 +644,14 @@ jobs:
 
       - name: Install Noto CJK fonts for readable multilingual screenshots
         run: |
+          # The hosted Ubuntu image may include a Microsoft apt feed that returns 403.
+          # It is not needed for Node/Chromium verification; keep Ubuntu package updates strict.
+          for source in /etc/apt/sources.list.d/*; do
+            [ -f "$source" ] || continue
+            if grep -q "packages.microsoft.com" "$source"; then
+              sudo mv "$source" "$source.disabled"
+            fi
+          done
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends fonts-noto-cjk
           fc-cache -f
