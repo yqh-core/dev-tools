@@ -43,7 +43,7 @@ const MORSE: Record<string, string> = {
   '.': '.-.-.-',
   ',': '--..--',
   '?': '..--..',
-  "'": '.----.',
+  '\'': '.----.',
   '!': '-.-.--',
   '/': '-..-.',
   '(': '-.--.',
@@ -75,7 +75,7 @@ export function encodeMorse(raw: string): MorseConversionResult {
 
   // Do not silently drop CJK, emoji, or any other character absent from the map.
   const unsupported = [...new Set(
-    [...trimmed].filter((character) => !/\s/u.test(character) && !hasOwn(MORSE, character.toUpperCase())),
+    [...trimmed].filter(character => !/\s/u.test(character) && !hasOwn(MORSE, character.toUpperCase())),
   )];
 
   if (unsupported.length > 0) {
@@ -109,7 +109,7 @@ export function decodeMorse(raw: string): MorseConversionResult {
   }
 
   const words = cleaned.split('/');
-  const codes = words.flatMap((word) => word.trim().split(/\s+/u).filter(Boolean));
+  const codes = words.flatMap(word => word.trim().split(/\s+/u).filter(Boolean));
   const unknown = [...new Set(codes.filter(code => !hasOwn(REVERSE_MORSE, code)))];
 
   if (unknown.length > 0) {
