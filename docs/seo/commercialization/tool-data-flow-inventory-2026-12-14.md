@@ -1,0 +1,181 @@
+# Main-site tool and data-flow inventory — 2026-12-14
+
+> **Status: SOURCE REVIEW / CLIENT-COMPONENT PASS COMPLETE; TRANSITIVE DEPENDENCIES AND PRODUCTION-PLATFORM RETENTION NOT FULLY VERIFIED; PUBLIC COPY RELEASE HELD.** This is an engineering inventory, not a legal opinion, live network capture, account attestation or authorization to change public copy.
+
+**Repository:** yqh-core/dev-tools  
+**Main baseline inspected:** 3f0d9f8b93426020c15bb35f73e2e851f32490b0  
+**SEO scope:** the 121 main-site tool routes recorded in the current SEO profile. The component scan found 134 Vue files under src/tools; that is a component-file count, not a route count.
+
+## 1. Executive result
+
+The existing About / FAQ / Privacy wording cannot safely make a blanket "nothing is stored" or "all tools are local-only" promise.
+
+The source review identified:
+
+- **30 of the 121 tool routes** persist at least one input, workflow, history item or setting in browser localStorage.
+- Additional site-wide local persistence stores language choice, favourites, recently used tool paths, collapsed navigation state and whether a tool guide was opened.
+- Four request families are present in the main-site product code: WHOIS/RDAP lookup, HTTP Status checking, Today in History data loading and the API Debugger relay. The first three use the common first-party tool-fetch helper; API Debugger has its own explicit POST relay.
+- Several other tools use browser capabilities locally: FileReader / ArrayBuffer, Blob object URLs, clipboard, dedicated Web Workers and camera / microphone recording. These are not, by themselves, evidence of an upload to DigDevBox.
+- Optional GA4 analytics code, a build-time optional Plausible tracker and an AdSense loader are separate from tool processing. The current production values for the Plausible build flag, live AdSense approval / serving and CMP configuration cannot be established from repository source alone.
+
+**Decision:** keep S1′ public-copy freeze. Do not edit About, FAQ, Privacy Policy, legal metadata, titles, H1s, descriptions, routes, canonicals, robots or Sitemap from this inventory alone.
+
+## 2. Scope and method
+
+This read-only pass inspected the current Main source tree, including:
+
+- All 134 Vue component files under src/tools (including nested tool subcomponents).
+- Shared app and layout components that own language, navigation, recent-use and guide state.
+- src/tools/tools.store.ts, src/stores/style.store.ts, src/composable/toolFetch.ts and src/composable/copy.ts.
+- The known main-site request-bearing tool components and their corresponding Pages Functions.
+- API Debugger request assembly, isolated script Worker and relay implementation.
+- Global analytics / advertising entry points in src/config.ts, src/plugins/plausible.plugin.ts, public/analytics-consent.js and index.html.
+
+The scan looked for localStorage / useStorage, session persistence, direct fetch / request clients, Workers / postMessage, file APIs / object URLs, clipboard and media-device APIs. This is source inspection, not runtime instrumentation. It does not inspect every transitive dependency, Cloudflare account setting, Pages environment variable, infrastructure access log, third-party retention policy or live AdSense account panel.
+
+## 3. Browser-local persistence found in tool routes
+
+VueUse useStorage / useLocalStorage and direct localStorage calls persist the following values. Browser localStorage is browser-profile storage, not cloud sync, but it is still storage and is not encrypted by this application.
+
+| Tool route | Persisted value or setting |
+|---|---|
+| API Debugger | Request method, URL, headers, body, environments, saved requests, history, assertions and collection scripts. Stored credentials are not encrypted at rest; masking them in the editor is not encryption. |
+| ASCII Text Drawer | Font and output-width preferences. |
+| Base64 String Converter | URL-safe encode / decode preferences. |
+| Benchmark Builder | Benchmark suites and unit preference. |
+| Color Contrast Checker | Foreground and background colours. |
+| CSV to JSON | Input text. |
+| Fullwidth Converter | Input text. |
+| HTML WYSIWYG Editor | HTML content. |
+| HTTP Status Checker | User-entered URL. |
+| IPv4 Address Converter | IP-address input. |
+| IPv4 Range Expander | Start and end addresses. |
+| IPv4 Subnet Calculator | CIDR / IP input. |
+| JSON to Code | JSON input and root type name. |
+| JSON to GET Params | JSON input. |
+| JSON Viewer | Raw JSON and formatting / sorting options. |
+| JSON Workspace | Pipeline nodes, input overrides and operation parameters. The UI explicitly says this data stays in browser localStorage, is not cloud-synced and is not encrypted. |
+| List Converter | Conversion configuration. |
+| MAC Address Generator | Quantity, prefix and separator. |
+| MIME Types | Show-all-rows preference. |
+| Morse Code Converter | Input text. |
+| Nano ID Generator | Length, quantity, preset and custom alphabet. |
+| Percentage Calculator | Batch calculation history. |
+| PX to REM Converter | Input value. |
+| RMB Uppercase | Input value. |
+| Text Replacer | Source text. |
+| ULID Generator | Quantity and output format. |
+| UUID Generator | Version and quantity. |
+| WHOIS Lookup | Domain input. |
+| XML Formatter | Indentation, collapse-content and formatting-mode preferences. |
+| YAML Viewer | Raw YAML and formatting / sorting options. |
+
+The 30-route count above is a source classification, not a user count or an estimate of how many visitors have saved data. The browser may retain these values until the user clears site data or the feature removes / replaces them; no uniform expiry policy was established in this pass.
+
+## 4. Site-wide browser-local state
+
+The main site also stores interface and navigation state outside individual tool pages:
+
+| Source | Stored state |
+|---|---|
+| src/App.vue | Selected interface locale. |
+| src/tools/tools.store.ts | Favourite tool identifiers and recently used tool paths. The recent list is capped at 12 paths; it does not need an account. |
+| src/components/CollapsibleToolMenu.vue | Collapsed / expanded category state. |
+| src/stores/style.store.ts | Small-screen / navigation menu collapsed preference. |
+| src/layouts/tool.layout.vue | Whether the tool-guide panel was previously opened. |
+
+These values are browser preferences / navigation history, not proof that the corresponding tool input was sent to a server.
+
+A generic query-parameter-or-storage helper also exists in src/composable/queryParams.ts; this pass did not establish an additional active route consumer beyond the explicitly listed components. Do not count a helper's theoretical capability as an active data flow without locating its call site.
+
+## 5. Main-site network request paths
+
+### 5.1 WHOIS / RDAP Lookup
+
+**Browser → DigDevBox:** the user submits a normalized domain to the first-party GET endpoint /api/whois. The domain field itself is also persisted locally.
+
+**DigDevBox Pages Function → external services:** the function queries rdap.org for domain-registration data. Its fallback path reads the IANA RDAP bootstrap file at data.iana.org/rdap/dns.json and then queries the selected authoritative RDAP service.
+
+**Disclosure implication:** this is not merely a browser-to-third-party request. The entered domain reaches a DigDevBox first-party endpoint and the function then makes external RDAP requests.
+
+### 5.2 HTTP Status Checker
+
+**Browser → DigDevBox:** the user submits a URL to the first-party GET endpoint /api/webstatus. The URL input is also persisted locally.
+
+**DigDevBox Pages Function → DNS / destination:** the function resolves the target through DNS-over-HTTPS providers at cloudflare-dns.com and dns.google, then makes a server-side HEAD request (falling back to GET when the HEAD attempt throws). Redirects are revalidated before a hop is followed. The function returns response status, selected headers and hop information; it does not download and return the target response body.
+
+**Disclosure implication:** the entered URL is processed by the first-party function; DNS providers receive the hostname lookup, and the target website receives a request from the DigDevBox edge. It is not accurate to describe this as browser-only processing.
+
+### 5.3 Today in History
+
+**Browser → DigDevBox:** the page automatically requests the first-party GET endpoint /api/today when it mounts. There is no user-entered query value.
+
+**DigDevBox Pages Function:** it returns a curated dataset bundled in the function. The inspected function does not call a third-party history API.
+
+**Disclosure implication:** this is an automatic first-party data request, not a user-submitted value being forwarded to a third party.
+
+### 5.4 API Debugger
+
+**Browser → DigDevBox:** only after the user explicitly presses Send / Run, the page posts a request description to /api/apiproxy. The payload may include the target URL, method, headers, body and resolved credentials. Those values are also stored in the API Debugger's browser localStorage stores, including plaintext credential-bearing values.
+
+**DigDevBox Pages Function → target:** the relay validates the request and destination, enforces bounded request / response sizes, and performs the outbound request. Cross-origin and HTTPS-to-HTTP redirects are not automatically followed with credentials / request body; the user must explicitly decide whether to send to the redirect destination. Destination DNS checks use the shared SSRF guard and DNS-over-HTTPS providers.
+
+**Script execution:** the user script runs in an isolated Worker. Direct Worker network access and direct persistence / child Worker escape routes are blocked; pm.sendRequest uses the host page's relay bridge. This does not mean an explicitly sent request is local-only: its request configuration and response necessarily pass through the first-party relay and the selected target.
+
+**Disclosure implication:** this workflow should be described as browser-local configuration with explicit first-party relay and user-selected outbound requests. The API Debugger's localStorage is not an encrypted secrets vault.
+
+## 6. Browser-local operations that are not equivalent to uploads
+
+The component / helper review found these local browser processing patterns:
+
+- File-based tools read selected files through FileReader, File.arrayBuffer or browser file APIs, process them in the page, then use Blob / object URLs for preview or download. No matching file-upload endpoint was found in the reviewed tool components.
+- Camera Recorder requests camera / microphone permission only after the user action, records through MediaRecorder and exposes a local Blob URL for playback / download. No upload path was found in the inspected recorder component and helper.
+- JSON Diff and Regex Tester use dedicated Web Workers with postMessage for local processing. These messages are not HTTP requests.
+- Clipboard helpers write the selected output to the browser clipboard. A clipboard operation is local device interaction, not a DigDevBox server upload.
+- MAC Address Lookup lazily imports a bundled vendor/OUI dataset; the inspected component does not send the entered MAC address to a remote vendor lookup endpoint.
+
+These are findings from the inspected source paths, not a universal guarantee about every third-party dependency or browser extension. Do not convert them into an unqualified "nothing ever leaves the browser" statement.
+
+## 7. Analytics and advertising are separate systems
+
+| System | Source evidence | What remains unknown |
+|---|---|---|
+| GA4 analytics | public/analytics-consent.js stores the analytics choice under digdevbox.analytics-consent.v1. After explicit analytics acceptance it loads the Google tag and sends path-only page_view events; reject / revoke paths are implemented. | This source does not establish any visitor's choice or actual event volume. |
+| Plausible tracker | src/config.ts defaults VITE_TRACKER_ENABLED to false; src/plugins/plausible.plugin.ts enables automatic pageviews when the flag is true. | The effective Production Pages build environment value is not visible in this repository review. Do not claim the live tracker is either active or inactive without the deployment configuration evidence. |
+| AdSense | index.html contains the publisher meta and adsbygoogle.js loader; public/ads.txt contains a seller declaration. | These do not prove site approval, ad-unit placement, active ad serving, policy clearance or a certified CMP. Issue #196 remains BLOCKED / UNKNOWN pending current owner-side evidence. |
+
+GA4 analytics consent is not advertising consent. Do not treat the analytics script as a substitute for the Google-certified CMP / IAB TCF requirements that may apply to AdSense ad serving in relevant regions. No ad placement, Auto ads, CMP, consent, account setting or AdSense review request was changed by this work.
+
+## 8. Retention and trust boundaries
+
+- Browser-local storage is not cloud storage, but it is still persistence. The API Debugger stores request data and credential-bearing values in localStorage without encryption at rest; the UI's masking / safe-export behaviour does not encrypt the underlying browser value.
+- The reviewed main-site Pages Function source did not show explicit application-level persistence of WHOIS, HTTP Status or API Debugger request bodies. This is not evidence that Cloudflare infrastructure logs, operational telemetry or provider-side logs do not exist.
+- Retention / access practices for Cloudflare Pages and DNS providers, RDAP providers, user-selected target services, Google Analytics, Plausible (if enabled) and AdSense were not established from the source tree.
+- Do not claim a zero-retention guarantee or "we collect nothing" until the infrastructure and third-party retention boundaries are verified.
+- The API Studio app shell and its independent product deployment have additional local environment / collection / run-history state in src/pages/ApiStudio.page.vue. The noindex /api-studio/ app shell is not one of the 121 main-site tool routes; keep its separate property and disclosure review out of this main-site route count.
+
+## 9. Commercial and SEO decisions
+
+- The product model remains all-free. Do not implement subscriptions, paid tiers, paywalls, paid API quotas, accounts, paid downloads, checkout or hosted-storage upsells.
+- Google organic Search remains the acquisition path. AdSense is the intended publisher-revenue path only after the property independently passes account approval, policy and consent requirements.
+- AdSense remains BLOCKED / UNKNOWN under Issue #196 pending current Sites / ads.txt, Policy Center (including Regulatory / TCF issues) and Privacy & Messaging / certified CMP evidence.
+- S1′ remains frozen. This inventory does not authorize public About / FAQ / Privacy edits, titles, H1s, metadata, route additions, locale expansion, Sitemap changes, consent changes or ad placement.
+- Preserve the existing route / keyword / cluster / canonical / robots / Sitemap sources of truth. Do not add pages to explain the audit findings.
+
+## 10. Remaining evidence gaps and next steps
+
+1. **Complete transitive source review:** trace indirect network / persistence behaviour in any remaining imported runtime helpers and third-party packages before labelling the full 121-route data-flow inventory exhaustive. The component pass found the main known sinks but is not a substitute for reviewing every imported module.
+2. **Production build configuration:** obtain an evidence-backed value for VITE_TRACKER_ENABLED and any related tracker configuration from the Pages deployment setup. Source defaults are not production proof.
+3. **Platform-level retention:** verify the applicable Cloudflare Pages / Functions logging and retention configuration and the relevant provider disclosure boundaries. These cannot be inferred from the repository's function code.
+4. **Publisher evidence:** keep Issue #196 blocked until owner-side Sites / ads.txt, Policy Center Regulatory / TCF and Privacy & Messaging / CMP evidence is available for this exact property.
+5. **Coordinated bilingual copy:** only after the remaining inventory, platform evidence and formal S1′ copy clearance are complete, prepare one source-backed EN/ZH About / FAQ / Privacy change with regression tests. Do not publish piecemeal wording.
+
+## Evidence references
+
+- Main-site constraints: ../CONSTRAINTS.md
+- Main-site profile and 121-route / 206-Sitemap baseline: ../PROFILE.md
+- Privacy / storage / request-path audit: ./privacy-data-handling-disclosure-audit-2026-12-13.md
+- AdSense public-disclosure audit: ./adsense-public-disclosure-audit-2026-12-13.md
+- Free-first Search / AdSense decision: ./free-first-google-search-adsense-model-2026-12-13.md
+- Current execution checkpoint: ../methodology/execution-checkpoint-2026-12-14-follow-up.md
+- Execution register: GitHub Issue #64
