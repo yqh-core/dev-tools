@@ -1,3 +1,18 @@
+## Latest execution reconciliation — 2026-12-14 (main-site data-flow inventory)
+
+**Main baseline:** 3f0d9f8b93426020c15bb35f73e2e851f32490b0.  
+**Working branch:** seo/tool-data-flow-inventory-2026-12-14 (documentation-only).
+
+- Completed a first-pass source inventory of the 121 main-site tool routes. All 134 Vue component files under src/tools were scanned; 30 distinct tool routes persist some inputs, workflow data, history or settings in browser localStorage. Site-wide locale, favourites, recently used paths and navigation preferences are also persisted locally.
+- Mapped the four main-site request families: WHOIS → first-party Pages Function → RDAP/IANA; HTTP Status → first-party Pages Function → Cloudflare/Google DNS-over-HTTPS and user-selected destination; Today in History → automatic first-party bundled dataset; API Debugger → explicit first-party relay → user-selected target.
+- Separated local FileReader/ArrayBuffer, Blob/object URL, clipboard, Web Worker and camera/microphone paths from actual network requests. Identified optional GA4, build-flag-controlled Plausible (Production value UNKNOWN) and AdSense bootstrap (approval/serving/CMP UNKNOWN).
+- This is a route-component source pass, not a final transitive-dependency or Cloudflare / provider retention attestation. Public About/FAQ/Privacy text remains held under S1′; no content, ad, CMP, consent or Production change is authorized.
+- AdSense remains BLOCKED / UNKNOWN under Issue #196; all products remain free. No traffic, GSC, GA4 event data, Bing performance, rankings, ad metrics or earnings were accessed.
+
+Full findings and exact source boundaries: [main-site tool and data-flow inventory](./commercialization/tool-data-flow-inventory-2026-12-14.md). Continue through Issue #64.
+
+---
+
 ## Latest execution reconciliation — 2026-12-14 (PR #551 merged)
 
 **Main:** `956765ccc0fe04edf1b2d73804ffce534202202c`.
