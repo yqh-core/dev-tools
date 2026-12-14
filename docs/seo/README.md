@@ -1,3 +1,9 @@
+## Plausible dependency maintenance note — 2026-12-14
+
+The runtime review now records that Main locks deprecated `plausible-tracker@0.3.8`, while the upstream repo is archived and points to `@plausible-analytics/tracker`. This is a maintenance concern, not evidence of a live Production tracker or known exploit. The actual Pages environment flag and Plausible domain/API-host values remain unknown; no blind upgrade, removal, analytics or consent change was made. See [runtime boundary review §7A](./commercialization/runtime-third-party-boundary-review-2026-12-14.md).
+
+---
+
 ## Current SEO execution checkpoint — 2026-12-14 (runtime / third-party boundary)
 
 [Runtime and third-party boundary review](./commercialization/runtime-third-party-boundary-review-2026-12-14.md) supplements the 121-route data-flow inventory with source evidence for GA4, Plausible, AdSense loader, generated PWA/service worker, first-party request paths and API relay abuse-control metadata. This is a targeted first-party review, not a full transitive dependency or Production-retention audit. S1′ public copy remains frozen; AdSense remains BLOCKED / UNKNOWN pending owner-side #196 evidence. No traffic or analytics data was accessed and no Production / Cloudflare / consent / AdSense setting changed.
