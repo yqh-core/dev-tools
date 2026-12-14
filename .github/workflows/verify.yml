@@ -204,6 +204,7 @@ jobs:
           src/tools/list-converter/list-converter.e2e.spec.ts
           src/tools/text-to-binary/text-to-binary.e2e.spec.ts
           src/tools/text-to-unicode/text-to-unicode.e2e.spec.ts
+          src/tools/morse-code-converter/morse-code-converter.e2e.spec.ts
           src/tools/token-generator/token-generator.e2e.spec.ts
           src/tools/hash-text/hash-text.e2e.spec.ts
           src/tools/json-minify/json-minify.e2e.spec.ts
@@ -219,6 +220,15 @@ jobs:
         with:
           name: json-to-code-generation-responsive-${{ github.sha }}
           path: test-results/**/seo-p1-json-to-code-320.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload Morse Code Converter responsive screenshot
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: morse-code-converter-responsive-${{ github.sha }}
+          path: test-results/**/seo-p2-morse-code-converter-320.png
           if-no-files-found: warn
           retention-days: 3
 
