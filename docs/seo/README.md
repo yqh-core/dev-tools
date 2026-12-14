@@ -1,3 +1,44 @@
+## Live Main checkpoint — 2026-12-14 (Morse existing-route correction candidate)
+
+**Current Main:** `5875e67cfb371fcc990e3d4be1083c74538ae629`. **Latest application-source baseline:** `b62abd14bf49c4e0cc3466837a30442e9007a853` (PR #546 Camera Recorder permission gate); Main commit #547 updates only production crawler Brotli negotiation. Candidate branch: `seo/morse-code-data-loss-20261214`, based directly on current Main.
+
+### Current Main exact release evidence
+
+- Main CI [#49136483412](https://github.com/yqh-core/dev-tools/actions/runs/49136483412): **SUCCESS** for exact SHA `5875e67`.
+- Main Verify [#49136483429](https://github.com/yqh-core/dev-tools/actions/runs/49136483429): **SUCCESS** for exact SHA `5875e67`.
+- Post-deploy SEO smoke [#49136518022](https://github.com/yqh-core/dev-tools/actions/runs/49136518022): **SUCCESS** for exact SHA `5875e67`.
+- Production SEO technical crawl [#49136518052](https://github.com/yqh-core/dev-tools/actions/runs/49136518052): **SUCCESS** for exact SHA `5875e67`. This is release/crawl transport and page-quality evidence only, not Google indexation, search performance or traffic evidence.
+- No new manual Production deployment, DNS, Cloudflare/Pages configuration, CSP, consent, AdSense, account, payment or advertising mutation was performed.
+
+### Mainline work completed since the previous checkpoint
+
+- PR [#545](https://github.com/yqh-core/dev-tools/pull/545) merged as `bb6be52`: MAC Vendor Lookup now separates loading / ready-no-match / import-error states, retains the lazy OUI import, gives a retry path after chunk failure and keeps Copy disabled unless a vendor exists. Unit and 320px browser acceptance were integrated.
+- PR [#546](https://github.com/yqh-core/dev-tools/pull/546) merged as `b62abd14`: Camera Recorder requests media permission only after an explicit user action. The route and product scope stayed unchanged.
+- PR [#547](https://github.com/yqh-core/dev-tools/pull/547) merged as `5875e67`: SiteOne now explicitly requests Brotli for each Main crawl URL (and retains DigImg's existing query-stripping + Brotli behavior). This changes crawl negotiation only; it does not change Cloudflare compression settings.
+
+### Existing-route Morse Code correction candidate
+
+Source review found a concrete task-integrity defect in `/morse-code-converter/`:
+
+- The encoder silently filtered out characters with no entry in its A–Z / digit / punctuation map, yielding a plausible but incomplete result for CJK, emoji and other unsupported input.
+- The decoder silently replaced unknown dot/dash groups with `?` instead of telling the user the sequence was not recognized.
+- The invalid-character message listed a comma although the actual decoder accepted only dots, dashes, whitespace and slash (with `|` / full-width pipe normalized to a slash).
+
+The candidate extracts a pure conversion model, fails closed with a specific error and empty output on unsupported input, retains the current mapping and word separators, and adds unit + Playwright acceptance for punctuation, digits, round-trip decoding, invalid characters/groups, recovery and 320px overflow. The existing canonical URL, tool registry, keyword map, title/H1/meta, EN/ZH guide copy, canonical, robots, Sitemap, locale and internal-link graph remain unchanged. The historical Guide descriptions are read-only and were not edited.
+
+Candidate exact-head CI/Verify and Preview/release gates remain **PENDING** until GitHub reports their terminal states. Do not merge based on source review alone.
+
+### Commercialization and operating boundary
+
+- All DigDevBox products/features remain free. Google organic Search is acquisition; AdSense is the intended revenue mechanism only for a separately approved and policy/consent-compliant property. No checkout, paid tier, account upsell or paywall work.
+- AdSense remains **BLOCKED / UNKNOWN** in Issue #196 pending current owner-side Sites approval + ads.txt status, Policy Center (including Regulatory/TCF) and Privacy & Messaging / certified CMP evidence. No review request, ad placement, CMP, consent or account action.
+- About / FAQ / Privacy copy remains held by S1′ and the source-only disclosure audits. No public-copy clearance or complete all-tool runtime data-flow inventory has been asserted.
+- No GSC, GA4, Bing performance, rank tracking, traffic, ad reports, earnings or revenue data accessed. No paid spend.
+
+Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the live execution register.
+
+---
+
 ## Live Main checkpoint — 2026-12-13 (after PR #543)
 
 **Current Main:** f143503948d199fdcb5800a949b9b0e759c25c67 (PR [#543](https://github.com/yqh-core/dev-tools/pull/543), six SEO documentation files only). **Application source baseline:** 3b2ee40b3c0dcf82e0c072b6a713dd90f40a75f4 (PR #542 Password Generator character-pool correction). The docs-only Main advance did not change the deployed application source.
