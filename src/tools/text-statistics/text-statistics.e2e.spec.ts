@@ -68,7 +68,7 @@ test.describe('Tool - text statistics', () => {
 
   test('keeps long-text analysis usable at 390px and 320px', async ({ page }, testInfo) => {
     const input = page.getByLabel('Your text');
-    await input.fill(`supercalifragilisticexpialidociouswithoutspaces supercalifragilisticexpialidociouswithoutspaces supercalifragilisticexpialidociouswithoutspaces  emoji 👨‍👩‍👧 statistics`);
+    await input.fill('supercalifragilisticexpialidociouswithoutspaces supercalifragilisticexpialidociouswithoutspaces supercalifragilisticexpialidociouswithoutspaces  emoji 👨‍👩‍👧 statistics');
     const table = page.getByRole('table', { name: 'Top terms', exact: true });
 
     for (const width of [390, 320]) {
