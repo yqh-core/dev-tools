@@ -63,7 +63,7 @@ The last completed technical crawl still measures application revision `603dc60f
 
 The next code batch is a source-backed externalization of the existing SSR SEO skeleton in `src/seo/ToolSeoPage.vue`:
 
-1. Replace the 41 static `style` attributes and one fixed `:style` binding with semantic `.dd-tool-seo` descendant classes.
+1. Replace the 40 static `style` attributes and one fixed `:style` binding with semantic `.dd-tool-seo` descendant classes.
 2. Add a dedicated `public/css/dd-tool-seo.css` and link it from `index.html` inside `<head>`. Keep the styles isolated from the cross-site shared `dd-shell.css` source; the stylesheet must load before the initial HTML paints.
 3. Preserve the existing computed presentation: 800px max width, centered layout, 32px/16px padding, typography, margins, borders and opacity values. Do not change the text, headings, link targets/order or guide disclosures.
 4. Extend the per-page `scripts/build-seo.mjs` output guard to require the SEO skeleton and stylesheet link and reject any inline `style` attribute in the skeleton block for every tool page.

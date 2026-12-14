@@ -1,0 +1,163 @@
+/* DigDevBox main-site tool SEO skeleton.
+ * Loaded from index.html so the initial prerendered HTML remains styled without JavaScript.
+ * Keep every selector inside the .dd-tool-seo namespace.
+ */
+.dd-tool-seo {
+  box-sizing: border-box;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+.dd-tool-seo a {
+  color: inherit;
+}
+
+.dd-tool-seo > .dd-tool-breadcrumb {
+  font-size: 13px;
+  opacity: .6;
+  margin-bottom: 16px;
+}
+
+.dd-tool-seo .dd-tool-breadcrumb-current {
+  opacity: .9;
+}
+
+.dd-tool-seo > .dd-tool-heading {
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.25;
+  margin: 0 0 12px;
+}
+
+.dd-tool-seo > .dd-tool-lead {
+  font-size: 16px;
+  line-height: 1.8;
+  opacity: .85;
+  margin: 0 0 10px;
+}
+
+.dd-tool-seo > .dd-tool-description {
+  font-size: 15px;
+  line-height: 1.8;
+  opacity: .75;
+  margin: 0 0 20px;
+}
+
+.dd-tool-seo > .dd-tool-guide {
+  margin: 0 0 20px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.dd-tool-seo .dd-tool-guide-summary {
+  cursor: pointer;
+  opacity: .9;
+}
+
+.dd-tool-seo .dd-tool-about-heading {
+  font-size: 16px;
+  font-weight: 500;
+  opacity: .85;
+  margin: 10px 0 6px;
+}
+
+.dd-tool-seo .dd-tool-about-copy {
+  margin: 0;
+  opacity: .85;
+}
+
+.dd-tool-seo > .dd-tool-guide > .dd-tool-steps {
+  margin: 10px 0 0;
+  padding-left: 22px;
+  opacity: .85;
+}
+
+.dd-tool-seo > .dd-tool-guide > .dd-tool-guide-notes {
+  margin: 10px 0 0;
+  padding-left: 22px;
+  opacity: .75;
+  font-size: 14px;
+}
+
+.dd-tool-seo .dd-tool-faq-heading {
+  font-size: 16px;
+  font-weight: 500;
+  opacity: .85;
+  margin: 14px 0 6px;
+}
+
+.dd-tool-seo .dd-tool-faq-list {
+  margin: 0;
+}
+
+.dd-tool-seo .dd-tool-faq-question {
+  font-weight: 500;
+  opacity: .85;
+  margin-top: 8px;
+}
+
+.dd-tool-seo .dd-tool-faq-answer {
+  margin: 2px 0 0;
+  opacity: .75;
+}
+
+.dd-tool-seo .dd-tool-guide-article {
+  margin: 14px 0 0;
+  font-size: 15px;
+}
+
+.dd-tool-seo > .dd-tool-category {
+  font-size: 14px;
+  opacity: .7;
+  margin: 0 0 24px;
+}
+
+.dd-tool-seo > .dd-tool-workflow {
+  margin: 0 0 24px;
+}
+
+.dd-tool-seo .dd-tool-section-heading {
+  font-size: 16px;
+  font-weight: 500;
+  opacity: .8;
+  margin: 0 0 10px;
+}
+
+.dd-tool-seo .dd-tool-flow-links {
+  margin: 0;
+  font-size: 15px;
+  line-height: 2.2;
+}
+
+.dd-tool-seo .dd-tool-flow-separator {
+  opacity: .4;
+}
+
+.dd-tool-seo .dd-tool-flow-current {
+  font-weight: 600;
+}
+
+.dd-tool-seo .dd-tool-link-list {
+  margin: 0;
+  padding-left: 22px;
+  line-height: 2;
+  font-size: 15px;
+}
+
+.dd-tool-seo > .dd-site-footer {
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(128, 128, 128, .25);
+  font-size: 13px;
+  opacity: .8;
+}
+
+.dd-tool-seo .dd-tool-footer-links {
+  margin: 0;
+}
+
+.dd-tool-seo .dd-tool-footer-trust {
+  margin: 6px 0 0;
+  opacity: .85;
+}

@@ -1,3 +1,4 @@
+import process from 'node:process';
 import { JSDOM } from 'jsdom';
 import { type APIRequestContext, expect, test } from '@playwright/test';
 
@@ -68,4 +69,69 @@ test.describe('Static HTML internal-link discovery', () => {
       expect(breadcrumbPaths).toContain(toolPath);
     });
   }
+
+  test('tool SEO skeleton keeps its initial layout with JavaScript disabled on desktop and 320px screens', async ({ browser }) => {
+    const baseURL = process.env.BASE_URL || 'http://localhost:5050';
+
+    for (const width of [1440, 320]) {
+      const context = await browser.newContext({
+        baseURL,
+        javaScriptEnabled: false,
+        viewport: { width, height: 900 },
+      });
+      const page = await context.newPage();
+      const stylesheetResponse = page.waitForResponse((response) => {
+        return new URL(response.url()).pathname === '/css/dd-tool-seo.css';
+      });
+
+      const response = await page.goto('/json-workspace/', { waitUntil: 'load' });
+      expect(response?.status(), 'The no-JavaScript tool route should return prerendered HTML').toBe(200);
+      expect((await stylesheetResponse).status(), 'The dedicated SEO stylesheet should load').toBe(200);
+
+      const skeleton = page.locator('article.dd-tool-seo');
+      await expect(skeleton).toHaveCount(1);
+      await expect(skeleton.locator('h1')).toBeVisible();
+      await expect(skeleton.locator('details > summary')).toBeVisible();
+      await expect(skeleton.locator('[style]')).toHaveCount(0);
+      await expect(page.locator('link[rel="stylesheet"][href="/css/dd-tool-seo.css"]')).toHaveCount(1);
+
+      const layout = await skeleton.evaluate((element) => {
+        const root = window.getComputedStyle(element);
+        const heading = window.getComputedStyle(element.querySelector('h1')!);
+        const lead = window.getComputedStyle(element.querySelector('.dd-tool-lead')!);
+        const rect = element.getBoundingClientRect();
+
+        return {
+          maxWidth: root.maxWidth,
+          boxSizing: root.boxSizing,
+          paddingTop: root.paddingTop,
+          paddingLeft: root.paddingLeft,
+          headingFontSize: heading.fontSize,
+          headingLineHeight: heading.lineHeight,
+          headingMarginBottom: heading.marginBottom,
+          leadFontSize: lead.fontSize,
+          viewportWidth: window.innerWidth,
+          documentWidth: document.documentElement.scrollWidth,
+          left: rect.left,
+          right: rect.right,
+          width: rect.width,
+        };
+      });
+
+      expect(layout.maxWidth).toBe('800px');
+      expect(layout.boxSizing).toBe('border-box');
+      expect(layout.paddingTop).toBe('32px');
+      expect(layout.paddingLeft).toBe('16px');
+      expect(layout.headingFontSize).toBe('32px');
+      expect(layout.headingLineHeight).toBe('40px');
+      expect(layout.headingMarginBottom).toBe('12px');
+      expect(layout.leadFontSize).toBe('16px');
+      expect(layout.documentWidth).toBeLessThanOrEqual(layout.viewportWidth);
+      expect(layout.left).toBeGreaterThanOrEqual(0);
+      expect(layout.right).toBeLessThanOrEqual(layout.viewportWidth);
+      expect(layout.width).toBeLessThanOrEqual(width);
+
+      await context.close();
+    }
+  });
 });

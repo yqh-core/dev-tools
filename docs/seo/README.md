@@ -24,7 +24,7 @@ All DigDevBox user-facing features remain free. Organic Search is the acquisitio
 
 ### Active execution order
 
-1. Next existing-route code task: remove the 41 static inline `style` attributes and one fixed `:style` binding from `src/seo/ToolSeoPage.vue`. Use a dedicated same-origin `public/css/dd-tool-seo.css` linked from `index.html` (not the cross-site shared shell), semantic classes, a generated-output assertion, and no-JavaScript desktop/320px computed-style acceptance. Preserve exact visible layout and all existing SEO text/links.
+1. Next existing-route code task: remove the 40 static inline `style` attributes and one fixed `:style` binding from `src/seo/ToolSeoPage.vue`. Use a dedicated same-origin `public/css/dd-tool-seo.css` linked from `index.html` (not the cross-site shared shell), semantic classes, a generated-output assertion, and no-JavaScript desktop/320px computed-style acceptance. Preserve exact visible layout and all existing SEO text/links.
 2. Continue Issue #195 only with exact production response-origin and CSP consumer/browser-compatibility evidence. Do not blanket-remove ACAO or weaken CSP; PR #530 remains Preview-only and must not promote Worker `unsafe-eval`.
 3. Keep AdSense BLOCKED / UNKNOWN until the owner-side evidence listed above is available; do not use empty reporting or analytics data as a substitute.
 
