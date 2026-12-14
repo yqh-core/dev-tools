@@ -210,3 +210,13 @@
     line-height: 1.7;
     color: #8a8f98;
 }
+
+/* Static SEO footer rendered before Vue mounts; keep presentation in the shared stylesheet. */
+.dd-seo-footer {
+  max-width: 800px;
+  margin: 48px auto 0;
+  padding: 24px 16px;
+  border-top: 1px solid rgba(128, 128, 128, .25);
+  font-size: 14px;
+  line-height: 2;
+}

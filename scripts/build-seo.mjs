@@ -99,7 +99,7 @@ const FOOTER_LINKS = [
 ];
 
 const STATIC_FOOTER = `
-<footer class="dd-seo-footer" style="max-width:800px;margin:48px auto 0;padding:24px 16px;border-top:1px solid rgba(128,128,128,.25);font-size:14px;line-height:2">
+<footer class="dd-seo-footer">
   <nav>
 ${FOOTER_LINKS.map(l => `    <a href="${l.href}">${l.text}</a>`).join(' ·\n')}
   </nav>
@@ -1009,6 +1009,7 @@ try {
     const canonicalCount = (out.match(/rel=["']canonical["']/gi) ?? []).length;
     const hasDescription = /<meta[^>]+name=["']description["']/i.test(out);
     const mainLandmarkCount = (out.match(/<main(?:\s|>)/gi) ?? []).length;
+    const seoFooterTag = out.match(/<footer\b[^>]*class=["'][^"']*\bdd-seo-footer\b[^"']*["'][^>]*>/i)?.[0] ?? '';
     const hasAdsense = out.includes('ca-pub-7944759654100814');
 
     const problems = [];
@@ -1016,6 +1017,8 @@ try {
     if (canonicalCount !== 1) { problems.push(`canonical=${canonicalCount}`); }
     if (!hasDescription) { problems.push('description 缺失'); }
     if (mainLandmarkCount !== 1) { problems.push(`main landmark=${mainLandmarkCount}`); }
+    if (!seoFooterTag) { problems.push('SEO 静态页脚缺失'); }
+    if (/\sstyle\s*=/i.test(seoFooterTag)) { problems.push('SEO 静态页脚不应包含 inline style'); }
     if (!hasAdsense) { problems.push('AdSense 丢失'); }
     if (!out.includes(`rel="canonical" href="${canonical}"`) && !out.includes(`rel='canonical' href='${canonical}'`)) {
       problems.push(`canonical 未自指(${canonical})`);
