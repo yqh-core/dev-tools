@@ -1,3 +1,14 @@
+## Latest execution reconciliation — 2026-12-14 (PR #551 merged)
+
+**Main:** `956765ccc0fe04edf1b2d73804ffce534202202c`.
+
+- PR [#551](https://github.com/yqh-core/dev-tools/pull/551) is merged. Exact PR CI/Verify and CoderKit Preview passed; post-merge CI and docs-only Verify/Aggregate Build also passed. This documentation/crawler-probe merge is not a new Production release.
+- The 2026-12-14 crawl artifact was inspected at row level: all missing-form-label examples and heading defects belong to intentionally noindex `/legacy/` surfaces; phone-example warnings identify the phone-parser tool and guide; missing-main-landmark rows lack route attribution and have inconsistent aggregate counts. Do not patch shared UI or rewrite frozen guide copy from these notices alone.
+- The old P2 hash/JSON branch is superseded and diverged from Main; the relevant route source/spec files and Verify wiring already exist on Main. Do not rebase, merge or revalidate that branch.
+- AdSense remains BLOCKED / UNKNOWN pending owner-side account and CMP evidence; all products remain free. No traffic/performance analytics were accessed.
+- Full exact evidence, route attribution and next execution order: [follow-up checkpoint](./methodology/execution-checkpoint-2026-12-14-follow-up.md).
+
+---
 ## Production technical crawl checkpoint — 2026-12-14
 
 **Application revision:** `603dc60f62bbbf345c85b2abb4daebd583386237`  
