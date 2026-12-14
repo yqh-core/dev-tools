@@ -69,21 +69,21 @@ test.describe('Static HTML internal-link discovery', () => {
     });
   }
 
-test('tool SEO skeleton keeps its initial layout with JavaScript disabled on desktop and 320px screens', async ({ browser }) => {
-  const baseURL = process.env.BASE_URL || 'http://localhost:5050';
 
-  for (const width of [1440, 320]) {
-    const context = await browser.newContext({
-      baseURL,
-      javaScriptEnabled: false,
-      viewport: { width, height: 900 },
-    });
-    const page = await context.newPage();
-    const stylesheetResponse = page.waitForResponse((response) => {
-      return new URL(response.url()).pathname === '/css/dd-tool-seo.css';
-    });
+  test('tool SEO skeleton keeps its initial layout with JavaScript disabled on desktop and 320px screens', async ({ browser }) => {
+    const baseURL = require('process').env.BASE_URL || 'http://localhost:5050';
 
-    try {
+    for (const width of [1440, 320]) {
+      const context = await browser.newContext({
+        baseURL,
+        javaScriptEnabled: false,
+        viewport: { width, height: 900 },
+      });
+      const page = await context.newPage();
+      const stylesheetResponse = page.waitForResponse((response) => {
+        return new URL(response.url()).pathname === '/css/dd-tool-seo.css';
+      });
+
       const response = await page.goto('/json-workspace/', { waitUntil: 'load' });
       expect(response?.status(), 'The no-JavaScript tool route should return prerendered HTML').toBe(200);
       expect((await stylesheetResponse).status(), 'The dedicated SEO stylesheet should load').toBe(200);
@@ -130,9 +130,8 @@ test('tool SEO skeleton keeps its initial layout with JavaScript disabled on des
       expect(layout.left).toBeGreaterThanOrEqual(0);
       expect(layout.right).toBeLessThanOrEqual(layout.viewportWidth);
       expect(layout.width).toBeLessThanOrEqual(width);
-    } finally {
+
       await context.close();
     }
-  }
-});
+  });
 });
