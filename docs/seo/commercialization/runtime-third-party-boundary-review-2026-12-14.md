@@ -84,6 +84,25 @@ The base HTML includes an inline JSON-LD data block and a module bootstrap; the 
 - The presence of a package in the lockfile is not proof that it runs on every page, makes network calls, or stores user data.
 - The review did **not** perform a complete transitive package call-graph audit, a software-composition vulnerability scan, vendor source audit, runtime network recording, generated-worker bundle inspection or deployment-environment inspection. No universal claim about all dependencies is made.
 
+## 7A. Plausible tracker package maintenance status — 2026-12-14
+
+The Main dependency manifests declare `plausible-tracker: ^0.3.8`; the committed pnpm lock resolves it to **0.3.8**. The upstream `plausible/plausible-tracker` repository is archived / read-only (archived 2025-08-12), and its own README says the package is no longer maintained and points users to `@plausible-analytics/tracker`. npm also marks the unscoped `plausible-tracker` package deprecated. Plausible's current official npm-package documentation identifies `@plausible-analytics/tracker` as the maintained package, with the current API centered on `init()` and a versioned lockfile.
+
+**What this does and does not establish:**
+- It establishes a dependency-maintenance concern: the locked package line is on an upstream-archived / deprecated package.
+- It does not establish a known exploitable vulnerability, an operational failure, or that Production currently sends Plausible events.
+- `src/config.ts` defaults `VITE_TRACKER_ENABLED` to false, and `src/plugins/plausible.plugin.ts` uses a no-op tracker when that flag is false. The effective Cloudflare Pages Production flag, `VITE_PLAUSIBLE_DOMAIN` and `VITE_PLAUSIBLE_API_HOST` remain unavailable in this repository snapshot. Their values must not be inferred from defaults.
+- The current upstream package has a different import / initialization API; it is not a drop-in version bump. A migration could change page-view timing, routing behavior, event payloads, domain/API host configuration, consent expectations and CSP/network requirements.
+
+**Disposition:** do not blindly upgrade, remove or enable the tracker in this docs-only continuation. First obtain the Production environment values and confirm whether the integration is intended to be active. If enabled, create a separate, narrowly scoped migration with an explicit configuration mapping, preserve the existing analytics/advertising consent separation, test SPA pageviews and blocked/disabled behavior, inspect the exact outbound request path, update the lockfile, and validate Preview before any Production release. If the flag is false and the project intends to keep it false, document that decision and consider a separate safe dependency-removal proposal rather than carrying an unused archived package indefinitely. No tracker configuration, dependency manifest, lockfile, analytics event collection or consent behavior changed here.
+
+**Upstream references checked on 2026-12-14:**
+- [Archived upstream repository](https://github.com/plausible/plausible-tracker): read-only since 2025-08-12.
+- [Archived repository README](https://github.com/plausible/plausible-tracker/blob/master/README.md): explicitly says no longer maintained and links to the replacement package.
+- [Current official Plausible npm package guide](https://plausible.io/docs/npm-package): current package name, initialization flow, browser-only execution, pageview behavior, and recommendation to review and commit lockfile changes.
+- [Official tracker changelog](https://github.com/plausible/analytics/blob/master/tracker/npm_package/CHANGELOG.md): current scoped package release history.
+- [Deprecated unscoped npm package](https://www.npmjs.com/package/plausible-tracker): deprecated status.
+
 ## 8. Decisions and remaining evidence
 
 1. Keep the 121-route data-flow inventory as the source-backed boundary for product and disclosure work; this addendum supplements it rather than creating a second registry.
