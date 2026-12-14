@@ -11,6 +11,26 @@ test.describe('Homepage task discovery', () => {
     await expect(directoryLink).toBeVisible();
   });
 
+  test('keeps all five featured task cards pointed at their intended primary destinations', async ({ page }) => {
+    await page.goto('/');
+
+    const expectedDestinations = [
+      '/api-studio/',
+      '/json-workspace/',
+      '/jwt-parser/',
+      '/percentage-calculator/',
+      '/http-status-checker/',
+    ] as const;
+    const cards = page.locator('#home-featured .featured-task-card');
+    await expect(cards).toHaveCount(expectedDestinations.length);
+
+    for (const [index, destination] of expectedDestinations.entries()) {
+      const primaryLink = cards.nth(index).locator('.featured-task-primary');
+      await expect(primaryLink).toBeVisible();
+      await expect(primaryLink).toHaveAttribute('href', destination);
+    }
+  });
+
   test('surfaces API Studio in the mobile hero before the long workflow preview', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
