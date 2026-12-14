@@ -35,7 +35,7 @@ The last completed Production technical crawl still applies only to application 
 
 Two source-confirmed correctness defects were fixed in the active branch:
 
-1. `ROMAN_NUMBER_REGEX` allows every segment to match zero characters. The empty string therefore passed validation and `romanToArabic('')` returned `0`; the UI showed a misleading zero and left Copy enabled. `isValidRomanNumber` now requires at least one character before applying the canonical-form regex. Empty input returns an invalid/null state instead of zero.
+1. `ROMAN_NUMBER_REGEX` allows every segment to match zero characters. The empty string therefore passed validation and `romanToArabic('')` returned `0`; the UI showed a misleading zero and left Copy enabled. `isValidRomanNumber` now requires non-empty input with no leading/trailing whitespace before applying the canonical-form regex. Empty, whitespace-only and newline-suffixed inputs return an invalid/null state instead of zero.
 2. The Arabic output copy getter used `() => String(outputNumeral)`, stringifying the ComputedRef object. It now reads `outputNumeral.value`, so the clipboard source is the actual converted numeric value.
 
 Coverage added in the active branch:

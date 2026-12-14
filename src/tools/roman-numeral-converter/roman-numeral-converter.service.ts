@@ -33,7 +33,9 @@ export function arabicToRoman(num: number) {
 const ROMAN_NUMBER_REGEX = /^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/;
 
 export function isValidRomanNumber(romanNumber: string) {
-  return romanNumber.length > 0 && ROMAN_NUMBER_REGEX.test(romanNumber);
+  return romanNumber.length > 0
+    && romanNumber === romanNumber.trim()
+    && ROMAN_NUMBER_REGEX.test(romanNumber);
 }
 
 export function romanToArabic(s: string) {

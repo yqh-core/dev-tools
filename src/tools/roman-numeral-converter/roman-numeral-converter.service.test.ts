@@ -83,6 +83,8 @@ describe('isValidRomanNumber', () => {
     expect(isValidRomanNumber('')).toBe(false);
     expect(isValidRomanNumber(' ')).toBe(false);
     expect(isValidRomanNumber('\n')).toBe(false);
+    expect(isValidRomanNumber('I\n')).toBe(false);
+    expect(isValidRomanNumber('I ')).toBe(false);
   });
 
   it('accepts canonical Roman numerals within the supported range', () => {
@@ -100,7 +102,7 @@ describe('isValidRomanNumber', () => {
 
 describe('romanToArabic', () => {
   it('returns null for empty, whitespace-only and malformed input', () => {
-    for (const value of ['', ' ', '\n', 'IIII', 'IIV', 'VX', 'MMMM']) {
+    for (const value of ['', ' ', '\n', 'I\n', 'I ', 'IIII', 'IIV', 'VX', 'MMMM']) {
       expect(romanToArabic(value)).toBeNull();
     }
   });

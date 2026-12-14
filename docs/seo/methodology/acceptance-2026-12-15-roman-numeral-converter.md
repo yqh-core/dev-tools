@@ -11,10 +11,23 @@ Repair two observable correctness defects in the existing `/roman-numeral-conver
 
 ## Implementation
 
-- `isValidRomanNumber` now explicitly requires a non-empty string before applying the existing canonical-form regex.
+- `isValidRomanNumber` now explicitly requires non-empty input with no leading/trailing whitespace before applying the existing canonical-form regex; this also blocks the JavaScript `# Acceptance — Roman Numeral Converter existing-route correctness (2026-12-15)
+
+## Objective
+
+Repair two observable correctness defects in the existing `/roman-numeral-converter/` route while preserving its public SEO contract and free-product behavior.
+
+## Source findings
+
+1. The canonical Roman numeral regex allowed each of its component groups to match an empty string. As a result, `isValidRomanNumber('')` returned `true`, `romanToArabic('')` reduced an empty sequence to `0`, the UI displayed `0`, and the Copy action stayed enabled for blank input.
+2. The Arabic output copy source was `() => String(outputNumeral)`. `outputNumeral` is a Vue ComputedRef object. The project locks `@vueuse/core@10.3.0`, whose `useClipboard` calls `toValue(source)`, invoking the getter and receiving the object's string representation rather than the computed numeric value.
+
+## Implementation
+
+-  anchor from accepting a match before a final line terminator.
 - `romanToArabic` returns `null` for empty, whitespace-only and non-canonical values via the existing validation contract.
 - The Arabic output clipboard getter reads `outputNumeral.value`.
-- Service tests cover empty and whitespace values, valid canonical numerals from 1 to 3999, malformed repetition/subtractive patterns, lowercase/non-Roman characters, and reverse conversion values including `XLII` → `42` and `MMMCMXCIX` → `3999`.
+- Service tests cover empty and whitespace values, leading/trailing spaces and newlines, valid canonical numerals from 1 to 3999, malformed repetition/subtractive patterns, lowercase/non-Roman characters, and reverse conversion values including `XLII` → `42` and `MMMCMXCIX` → `3999`.
 
 ## Browser acceptance
 
