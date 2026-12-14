@@ -1,3 +1,40 @@
+## Current execution overlay — 2026-12-14 (post PR #548 merge)
+
+**Current Main:** `0396fc3458c5af08062641fb642c0481e49c7d49`. This overlay supersedes the earlier 2026-12-14 candidate state below; retain older records as historical evidence.
+
+### Completed: Morse Code Converter data integrity
+
+- [PR #548](https://github.com/yqh-core/dev-tools/pull/548) merged to Main as `0396fc3`.
+- The existing `/morse-code-converter/` route no longer silently drops unsupported Unicode or turns unknown Morse groups into `?`; failures return explicit errors with no partial output. The page error state is announced with `role="alert"`.
+- Unit and Main Chromium acceptance cover mappings, punctuation, digits, invalid Unicode/groups, recovery, pipe word separators and 320px overflow.
+- PR CI #49215632750 + Verify #49215632749 both **SUCCESS** on exact head `d62e4852`; Verify explicitly passed font installation, Chromium, E2E, screenshot artifact integrity and aggregate Build.
+- Main push CI #49242298071 + Verify #49242298126 both **SUCCESS** on exact Main `0396fc3`.
+- Existing URL and frozen SEO metadata/copy were unchanged. Production release remains a separate gate; no deployment or external setting change is claimed.
+
+### Current cohesive candidate: Token Generator security and alphabet correctness
+
+- Branch: `seo/token-generator-csprng-20261214`, based on Main `0396fc3458c5af08062641fb642c0481e49c7d49`.
+- Source-confirmed defect 1: the existing token-generator uppercase/lowercase character strings omit N/n.
+- Source-confirmed defect 2: token characters are shuffled using the generic `Math.random()` helper, while the existing Password Generator uses a separate Web Crypto rejection-sampling implementation.
+- Candidate: consolidate the unbiased Web Crypto integer sampler in `src/utils/secureRandom.ts`; preserve Password Generator behavior by reusing it; restore complete A–Z/a–z token alphabets; sample token characters independently and uniformly; reject invalid lengths and lengths above the existing 512-character UI cap; use Unicode code points for custom alphabets.
+- Tests: shared sampler range/rejection behavior, Web Crypto use, token alphabet completeness, enabled character classes, symbol set, custom Unicode alphabets, invalid lengths, and explicit evidence that token generation does not call `Math.random()`.
+- Existing route browser acceptance adds a guard for an out-of-range `length=513` URL parameter; the existing 320px check remains.
+- No new runner, Playwright project or workflow lane. No public title/H1/meta/guide/keyword/canonical/robots/Sitemap change. Exact-head CI/Verify pending until PR creation.
+
+### Next execution order
+
+1. Complete source/test/doc batch for Token Generator and open one PR; merge only after exact-head CI and Verify pass. Confirm merged Main CI/Verify before starting another code batch.
+2. Continue source-led review of existing P0/P1 tool flows for correctness, crypto/security, data integrity, permission behavior, error/retry handling and mobile accessibility. A route without a dedicated E2E file is only a review candidate, not proof of a defect.
+3. Preserve title locks, S1′ copy freeze, route inventory, guide novelty thresholds, keyword map, canonical, robots and Sitemap unless a separate evidence-backed unfreeze is approved.
+4. Keep public About/FAQ/Privacy copy held until the complete data-flow evidence and coordinated EN/ZH clearance are available.
+5. Keep AdSense **BLOCKED / UNKNOWN** until the exact owner-side evidence in Issue #196 is supplied; no account review or configuration change.
+
+**Commercial model:** all products/features stay free; organic Search is acquisition, AdSense is the intended future revenue mechanism only after independent approval and privacy/CMP compliance. No paywall, subscription, paid API quota, paid download, account upsell or checkout.
+
+No traffic, GSC, GA4, Bing performance, ranking, ad-performance, earnings or revenue data was accessed. No paid spend or Production/DNS/Cloudflare mutation was performed.
+
+---
+
 ## Current execution overlay — 2026-12-14
 
 **Main:** `5875e67cfb371fcc990e3d4be1083c74538ae629`. **Application-source baseline:** `b62abd14bf49c4e0cc3466837a30442e9007a853`. This overlay supersedes the 2026-12-13 overlay below; retain older snapshots as historical evidence.
