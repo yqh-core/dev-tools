@@ -2,7 +2,7 @@
 
 **Current Main:** `5875e67cfb371fcc990e3d4be1083c74538ae629`  
 **Application source baseline:** `b62abd14bf49c4e0cc3466837a30442e9007a853`  
-**Candidate:** `seo/morse-code-data-loss-20261214` based on Main above.  
+**Candidate:** [PR #548](https://github.com/yqh-core/dev-tools/pull/548), branch `seo/morse-code-data-loss-20261214`, head `e1830f1478752e02a2615890b1e74d0d94257429`, based on Main above. CI #49214227005 and Verify #49214226979 are queued.  
 **Scope:** Existing DigDevBox Main routes only.
 
 ## Reconciliation since the 2026-12-13 inventory
