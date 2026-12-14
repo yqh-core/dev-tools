@@ -18,7 +18,7 @@ Source: Production technical crawl run [#49246300874](https://github.com/yqh-cor
 - **Heading / H1 notices:** the skipped heading and missing H1 are confined to `/legacy/formatcpp/`; `/api-studio/` has no headings because it is an intentionally noindex application shell. Do not add these surfaces to the sitemap or edit them to optimize the crawler score.
 - **Non-clickable phone examples:** the report identifies `/phone-parser-and-formatter/` and `/guides/phone-parser-and-formatter/` for the sample number `+16502530000`; the guide also lists `650-253-0000` and `+1 650-253-0000`. These are examples, not confirmed contact details. Blindly wrapping them in `tel:` could initiate an unintended call. Preserve the S1′ public-copy freeze; only change markup after the actual content source and user intent are confirmed.
 - **Missing main landmark:** the summary reports three pages, but the report does not provide route-level detail and its analysis summary has inconsistent counts. No route can be safely attributed from this artifact. Do not add a blanket `<main>` or shared-layout patch from this aggregate signal.
-- The aggregate Brotli heuristic still disagrees with a successful homepage `Content-Encoding: br` probe. PR #551 adds probes for `/`, `/tools/`, `/api-debugger/`, `/json-workspace/` and `/guides/token-generator/`; their per-route results require the next natural post-merge crawl. Do not change Cloudflare compression settings from the heuristic alone.
+- Post-PR #551 Production crawl [#49252245782](https://github.com/yqh-core/dev-tools/actions/runs/49252245782), artifact [#16734995561](https://github.com/yqh-core/dev-tools/actions/runs/49252245782/artifacts/16734995561), completed the exact deployment-wait, actual crawl and quality-gate jobs successfully on Main `956765c`. It again returned 260/260 HTTP 200, zero 404s and zero redirects (average request time 0.139s; maximum 0.438s). All five new edge probes — `/`, `/tools/`, `/api-debugger/`, `/json-workspace/` and `/guides/token-generator/` — returned HTTP 200 with `Accept-Encoding: br` and `Content-Encoding: br`. SiteOne still reports 251 HTML pages without Brotli. Therefore, Brotli is directly confirmed on the five sampled routes and the remaining discrepancy is in the crawler's aggregate detection; this does not justify changing Cloudflare compression or claiming every URL was independently probed.
 
 ## Stale P2 branch reconciliation
 
@@ -35,7 +35,7 @@ Source: Production technical crawl run [#49246300874](https://github.com/yqh-cor
 
 ## Next execution order
 
-1. Use the five route-level Brotli observations from the next natural post-merge crawl to reconcile the crawler heuristic; do not trigger a production release solely to obtain a report.
+1. Keep the Brotli discrepancy evidence-led: five representative routes have direct successful Brotli negotiation, while SiteOne's aggregate detector still flags 251 HTML pages. Do not change Cloudflare settings or trigger another production crawl solely to chase this heuristic; revisit only if a later application release changes the edge behavior.
 2. Continue Issue #259 from exact source-attributed findings. Legacy form/heading notices are intentionally noindex; phone examples and main-landmark rows need source-level/semantic review before any public change.
 3. Continue Issue #195 only with a route-specific response-header and CSP consumer matrix; no broad wildcard/CSP changes.
 4. Keep AdSense blocked pending owner-side evidence; keep all current features free and the S1′ content freeze active.
