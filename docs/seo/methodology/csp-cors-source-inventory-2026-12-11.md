@@ -66,3 +66,18 @@ Historical evidence:
 ## Single current decision
 
 Close the legacy-source-removal subtask and static-asset ACAO source explanation as documented. Keep Issue #195 open only for the still-unverified effective Production header boundary and a future complete CSP compatibility/release decision. Do not repeat old source scans, old Report-Only runs, or zero-value crawl/traffic checks.
+
+
+## Latest Main Production crawl evidence — 2026-12-14
+
+**Application revision:** `603dc60f62bbbf345c85b2abb4daebd583386237`  
+**Run:** [Production SEO crawl #49246300874](https://github.com/yqh-core/dev-tools/actions/runs/49246300874) — SUCCESS; artifact ID `16731527526`.
+
+- The crawl covered 260 responses (252 HTML documents, 8 static assets); all were HTTP 200, with zero 404s and zero redirects. This is a static Main-origin crawl, not an exercise of the dynamic Pages Function response path.
+- Wildcard `Access-Control-Allow-Origin: *` was observed on static Pages responses, alongside the existing CSP containing script/style `unsafe-inline` and `wasm-unsafe-eval`. This is consistent with the previously documented Cloudflare Pages static-resource default; it is not evidence that the dynamic `/api/apiproxy` Function exposes private responses. The Function's effective Production headers remain UNKNOWN until directly captured.
+- The direct homepage probe returned HTTP 200 with `Content-Encoding: br`; SiteOne's generic analyzer simultaneously reported Brotli unsupported on 252 HTML pages. This discrepancy is unresolved. The existing workflow now records five representative route probes. Do not change edge compression from the heuristic alone.
+- The crawler reported one legacy heading-structure defect at `/legacy/formatcpp/`, an intentionally noindex page. The API Studio shell and legacy archive also remain noindex. Do not reindex or change protected content to clear this warning.
+- Aggregate accessibility warnings (forms, main landmarks and phone links) are not fully route-attributed in the exported report; follow Issue #259 and perform source-level attribution before any shared-component change.
+- No production CORS/CSP header, Cloudflare, DNS, worker, consent/CMP or AdSense configuration changed.
+
+The full crawl interpretation is recorded in `production-technical-crawl-2026-12-14.md`. This adds evidence; it does not close Issues #195 or #259.
