@@ -9,7 +9,7 @@ test.describe('Tool - Math evaluator', () => {
   });
 
   test('evaluates common functions and constants', async ({ page }) => {
-    const expression = page.getByPlaceholder(EXPRESSION_PLACEHOLDER, { exact: true });
+    const expression = page.getByRole('textbox', { name: 'Math expression', exact: true });
     const resultCard = page.locator('.c-card').filter({ hasText: 'Result' });
 
     await expect(expression).toBeVisible();
@@ -21,7 +21,7 @@ test.describe('Tool - Math evaluator', () => {
   });
 
   test('shows invalid-expression feedback and recovers on valid input', async ({ page }) => {
-    const expression = page.getByPlaceholder(EXPRESSION_PLACEHOLDER, { exact: true });
+    const expression = page.getByRole('textbox', { name: 'Math expression', exact: true });
     const resultCard = page.locator('.c-card').filter({ hasText: 'Result' });
 
     await expression.fill('2 +');
@@ -33,7 +33,7 @@ test.describe('Tool - Math evaluator', () => {
   });
 
   test('returns fractional results and restores the empty state when cleared', async ({ page }) => {
-    const expression = page.getByPlaceholder(EXPRESSION_PLACEHOLDER, { exact: true });
+    const expression = page.getByRole('textbox', { name: 'Math expression', exact: true });
     const resultCard = page.locator('.c-card').filter({ hasText: 'Result' });
 
     await expression.fill('2^-2');
@@ -46,7 +46,7 @@ test.describe('Tool - Math evaluator', () => {
 
   test('keeps the existing input usable without horizontal overflow at 320px', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
-    const expression = page.getByPlaceholder(EXPRESSION_PLACEHOLDER, { exact: true });
+    const expression = page.getByRole('textbox', { name: 'Math expression', exact: true });
 
     await expect(expression).toBeVisible();
     await expression.fill('sqrt(144)');
