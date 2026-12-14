@@ -92,14 +92,17 @@ test.describe('Static HTML internal-link discovery', () => {
 
   test('Tools Catalog exposes all 121 tool destinations in the initial HTML', async ({ request }) => {
     const document = await fetchStaticDocument(request, '/tools/');
-    const cards = [...document.querySelectorAll<HTMLAnchorElement>('.catalog-card[href]')];
+    const cards = [...document.querySelectorAll<HTMLElement>('.catalog-card')];
     const rawHrefs = cards.map(card => card.getAttribute('href')?.trim() ?? '');
-    const toolPaths = rawHrefs.map(href => new URL(href, document.location.href).pathname);
 
     // Pin the accepted route inventory; update this only alongside the canonical tool registry.
     expect(cards, 'The server-rendered catalog should expose all 121 registered tools').toHaveLength(121);
     expect(rawHrefs.every(Boolean), 'Every catalog card must have a non-empty href').toBe(true);
+    expect(rawHrefs.every(href => href.startsWith('/') && !href.startsWith('//'))).toBe(true);
+
+    const toolPaths = rawHrefs.map(href => new URL(href, document.location.href).pathname);
     expect(new Set(toolPaths).size, 'Catalog destinations must be unique').toBe(121);
+    expect(toolPaths.every(path => path.endsWith('/'))).toBe(true);
 
     for (const path of ['/json-workspace/', '/jwt-parser/', '/percentage-calculator/', '/http-status-codes/']) {
       expect(toolPaths, `The initial catalog HTML should include ${path}`).toContain(path);

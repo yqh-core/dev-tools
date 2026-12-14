@@ -14,9 +14,9 @@ Protect the existing `/tools/` directory as a server-rendered discovery surface 
 ## Acceptance
 
 - Request `/tools/` using the static-document helper.
-- Exactly 121 `.catalog-card[href]` links exist in the initial HTML.
-- Every card has a non-empty href.
-- All 121 normalized destination paths are unique.
+- Exactly 121 `.catalog-card` elements exist in the initial HTML, including any element whose href is missing.
+- Every card has a non-empty, single-slash root-relative href; protocol-relative and external destinations are rejected.
+- All 121 normalized destination paths are unique and use the canonical trailing-slash shape.
 - Representative canonical tool routes are present: `/json-workspace/`, `/jwt-parser/`, `/percentage-calculator/` and `/http-status-codes/`.
 - The API Studio flagship link exists separately and does not appear among the tool-card paths.
 

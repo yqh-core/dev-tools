@@ -45,10 +45,11 @@ Source review:
 
 Acceptance added to the existing `static-html-discovery.e2e.spec.ts`:
 1. Fetch `/tools/` through the initial HTML request helper (no client-side hydration).
-2. Require exactly 121 `.catalog-card[href]` tool cards.
-3. Reject empty hrefs and duplicate normalized path destinations.
+2. Require exactly 121 `.catalog-card` elements, selecting cards regardless of whether an href exists so missing destinations cannot disappear from the count.
+3. Reject empty, external, protocol-relative or non-canonical hrefs; require all destinations to be unique and trailing-slash canonical paths.
 4. Confirm representative existing routes, including JSON Workspace, JWT Parser, Percentage Calculator and HTTP Status Codes.
 5. Confirm API Studio appears as the separate flagship link and is not counted as a tool card.
+6. Remove the obsolete fixed “101 tools” value from the source comment; tool count continues to come from the shared registry.
 
 This is a regression-coverage task, not a claim that the live directory is currently missing links. No runtime component, public copy, title/H1/meta, canonical, robots, Sitemap, keyword map, locale URL architecture or page inventory is changed. Exact-head CI/Verify must pass before merge. If the acceptance fails, inspect the actual SSR/store source and repair only the reproduced root cause; do not weaken the 121-route baseline.
 
@@ -62,7 +63,7 @@ This is a regression-coverage task, not a claim that the live directory is curre
 
 ## 5. Remaining blockers and execution order
 
-1. Finish the `/tools/` initial-HTML discovery acceptance on the branch above. Merge only after exact-head CI and independent Verify are terminal SUCCESS; preserve the Main Chromium evidence and exact tested SHA.
+1. Finish the `/tools/` initial-HTML discovery acceptance on the branch above. The first exact-head run passed, but review identified that `.catalog-card[href]` could omit a card missing its href. The follow-up now counts every `.catalog-card`, validates each destination and removes the obsolete 101-tool source comment. Merge only after the updated exact-head CI and independent Verify are terminal SUCCESS; preserve the Main Chromium evidence and exact tested SHA.
 2. Continue Issue #195 only when exact Production response-origin/header evidence or a new, reproducible source-backed compatibility defect exists. Do not repeat the known failed resolver probe, blanket-remove static Pages ACAO, alter CSP by guesswork or introduce `unsafe-eval`.
 3. Keep Issue #196 BLOCKED / UNKNOWN until owner-side AdSense and certified CMP evidence is available. No review request, placements or Auto ads change.
 4. Keep the five bilingual guide accuracy findings documented in Issue #64. They are source-backed factual issues, but public copy remains frozen until coordinated EN/ZH copy clearance; do not add a false OTP verification feature merely to match inaccurate guide text.
@@ -72,7 +73,7 @@ This is a regression-coverage task, not a claim that the live directory is curre
 
 - PR #570: merged; exact-head CI/Verify and preview checks passed.
 - PR #570 post-merge Main workflow: Main application checks were skipped/reused by the repository's exact-tree/path classifier; separate API Studio post-merge checks are not Main Production evidence.
-- Current catalog acceptance branch: test and documentation changes prepared; exact-head CI/Verify pending.
+- Catalog acceptance candidate on `seo/tools-catalog-static-discovery-2026-12-15`: first exact-head CI #49341479085 and Main Verify #49341479121 passed. A focused follow-up strengthens card selection and removes an obsolete source comment; its new SHA must receive its own exact-head CI/Verify before merge.
 - Production deployment/crawl after PR #570: **NOT VERIFIED**.
 - AdSense account approval / serving / CMP readiness: **BLOCKED / UNKNOWN**.
 - Traffic, GSC, GA4 event data, Bing performance, rankings, ad performance, earnings and revenue: **NOT ACCESSED**.
