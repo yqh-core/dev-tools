@@ -20,6 +20,18 @@ Source: Production technical crawl run [#49246300874](https://github.com/yqh-cor
 - **Missing main landmark:** the summary reports three pages, but the report does not provide route-level detail and its analysis summary has inconsistent counts. No route can be safely attributed from this artifact. Do not add a blanket `<main>` or shared-layout patch from this aggregate signal.
 - Post-PR #551 Production crawl [#49252245782](https://github.com/yqh-core/dev-tools/actions/runs/49252245782), artifact [#16734995561](https://github.com/yqh-core/dev-tools/actions/runs/49252245782/artifacts/16734995561), completed the exact deployment-wait, actual crawl and quality-gate jobs successfully on Main `956765c`. It again returned 260/260 HTTP 200, zero 404s and zero redirects (average request time 0.139s; maximum 0.438s). All five new edge probes — `/`, `/tools/`, `/api-debugger/`, `/json-workspace/` and `/guides/token-generator/` — returned HTTP 200 with `Accept-Encoding: br` and `Content-Encoding: br`. SiteOne still reports 251 HTML pages without Brotli. Therefore, Brotli is directly confirmed on the five sampled routes and the remaining discrepancy is in the crawler's aggregate detection; this does not justify changing Cloudflare compression or claiming every URL was independently probed.
 
+
+### Latest post-PR #551 crawl — current accessibility and compression triage
+
+Run [#49252245782](https://github.com/yqh-core/dev-tools/actions/runs/49252245782), artifact [#16734995561](https://github.com/yqh-core/dev-tools/actions/runs/49252245782/artifacts/16734995561), Main `956765c`. The exact deployment-wait gate, production crawl and quality gate all passed.
+
+- 260/260 URLs returned HTTP 200; zero 404s and zero redirects. Average request time was 0.139s and the slowest non-media response was 0.438s.
+- **Form labels:** latest detail rows map only to `/legacy/`, `/legacy/formatcs/`, `/legacy/formatjs/`, `/legacy/html2cj/` and `/legacy/htmloutjs/`. The latest SEO table marks all five routes `robotsIndex=0`. These are archived/noindex content, not the current product form components.
+- **Headings:** the latest detail rows map to `/legacy/formatjs/`, `/legacy/html2cj/`, `/legacy/formatcs/` and `/legacy/htmloutjs/`, all with `robotsIndex=0`; `/api-studio/` is an intentional noindex application shell with no headings. Do not add headings or indexability to these surfaces merely to clear crawler warnings.
+- **Phone values:** `/phone-parser-and-formatter/` and `/guides/phone-parser-and-formatter/` contain the example `+16502530000`; the guide also contains `650-253-0000` and `+1 650-253-0000`. The tool component uses a sample number as an input placeholder. It is not a verified contact number and should not become a `tel:` link.
+- **Main landmark:** SiteOne summary reports six pages, while the detailed accessibility aggregate contains only one warning and one pass and supplies no affected URLs. Route attribution remains unknown; no shared layout patch is justified.
+- **Brotli:** the five exact probes (`/`, `/tools/`, `/api-debugger/`, `/json-workspace/`, `/guides/token-generator/`) all returned HTTP 200, `Accept-Encoding: br` and `Content-Encoding: br`. SiteOne nevertheless reports 251 HTML URLs without Brotli. This confirms Brotli negotiation on the sampled routes while leaving a mismatch in the crawler aggregate; it does not prove every HTML URL was directly probed and does not justify Cloudflare changes.
+
 ## Stale P2 branch reconciliation
 
 - The old branch `test/p2-hash-json-converters-mainline-20261213` is 8 commits ahead and 17 behind current Main and has diverged. Do not open a PR from it or re-run its older validation.
