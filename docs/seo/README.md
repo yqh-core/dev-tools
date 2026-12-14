@@ -1,31 +1,37 @@
-## Live Main checkpoint — 2026-12-14 (post Morse merge; Token Generator security candidate)
+## Live Main checkpoint — 2026-12-14 (post PR #549 merge)
 
-**Current Main:** `0396fc3458c5af08062641fb642c0481e49c7d49`. PR [#548](https://github.com/yqh-core/dev-tools/pull/548) merged at 2026-12-14 08:14 UTC with squash commit `0396fc3`; its source and tests are integrated on Main.
+**Current Main:** `603dc60f62bbbf345c85b2abb4daebd583386237`. PR [#548](https://github.com/yqh-core/dev-tools/pull/548) and PR [#549](https://github.com/yqh-core/dev-tools/pull/549) are merged.
 
-### Exact validation evidence
+### Mainline merge and exact validation evidence
 
-- PR CI [#49215632750](https://github.com/yqh-core/dev-tools/actions/runs/49215632750): **SUCCESS** on exact PR head `d62e4852`.
-- PR Verify [#49215632749](https://github.com/yqh-core/dev-tools/actions/runs/49215632749): **SUCCESS** on the same exact PR head. Main typecheck/build, CJK font installation, Chromium, the selected product E2E cohort, Morse responsive screenshot, artifact integrity and aggregate Build all passed.
-- Post-merge Main CI [#49242298071](https://github.com/yqh-core/dev-tools/actions/runs/49242298071): **SUCCESS** on exact Main `0396fc3`.
-- Post-merge Main Verify [#49242298126](https://github.com/yqh-core/dev-tools/actions/runs/49242298126): **SUCCESS** on the same exact Main.
-- No Production release, manual deployment, DNS, Cloudflare/Pages, CSP, consent/CMP or AdSense change is claimed by these CI/Verify results.
+- **Morse Code Converter — PR #548 / `0396fc3`:** the existing route rejects unsupported characters and unknown Morse groups rather than silently losing/rewriting data; error state is announced with `role="alert"`.
+  - PR CI [#49215632750](https://github.com/yqh-core/dev-tools/actions/runs/49215632750) + Verify [#49215632749](https://github.com/yqh-core/dev-tools/actions/runs/49215632749): **SUCCESS** on exact PR head `d62e4852`.
+  - Post-merge Main CI [#49242298071](https://github.com/yqh-core/dev-tools/actions/runs/49242298071) + Verify [#49242298126](https://github.com/yqh-core/dev-tools/actions/runs/49242298126): **SUCCESS** on Main `0396fc3`.
+- **Token Generator / shared Web Crypto — PR #549 / `603dc60`:** restores missing N/n, replaces token generation's `Math.random()` shuffle with independent Web Crypto sampling through an unbiased rejection-sampling helper, reuses that helper in Password Generator, and fails closed for invalid or over-512 lengths.
+  - PR CI [#49243803772](https://github.com/yqh-core/dev-tools/actions/runs/49243803772) + Verify [#49243803878](https://github.com/yqh-core/dev-tools/actions/runs/49243803878): **SUCCESS** on exact PR head `925cde1`.
+  - Verify passed Main build, CJK fonts, Chromium, the selected Main E2E cohort including Token Generator's 320px and `length=513` cases, API Studio independent build/browser validation, all required responsive artifacts, and aggregate Build.
+  - Post-merge Main CI [#49245935104](https://github.com/yqh-core/dev-tools/actions/runs/49245935104) + Verify [#49245935083](https://github.com/yqh-core/dev-tools/actions/runs/49245935083): **SUCCESS** on exact Main `603dc60`. The Main Verify classifier safely reused successful checks for the tree-identical merged Main; API Studio post-merge validation ran and passed.
+- Earlier PRs #545 (MAC Vendor Lookup), #546 (Camera Recorder explicit media permission) and #547 (production crawl Brotli negotiation) remain completed Mainline work.
 
-### Next existing-route correction — Token Generator
+No Production deployment, manual release, DNS, Cloudflare/Pages, CSP, consent/CMP or AdSense account/configuration change is claimed by CI/Verify.
 
-Source review on current Main found two concrete defects in `/token-generator/`:
+### SEO and release scope
 
-- Its built-in uppercase and lowercase alphabets are `ABCDEFGHIJKLMOPQRSTUVWXYZ` and `abcdefghijklmopqrstuvwxyz`, so **N/n are absent** although the UI labels the sets as full upper/lowercase.
-- It imports `shuffleString` from `src/utils/random.ts`, which uses `Math.random()`. The separate Password Generator already uses Web Crypto with rejection sampling for password generation; the token tool did not.
+Both #548 and #549 changed existing routes only. Protected titles, H1s, meta descriptions, guide copy, keyword map, canonical, robots, Sitemap, locale, internal-link graph and frozen S1′ public copy were preserved. No new route or new Playwright runner/project/workflow lane was introduced.
 
-Candidate branch: `seo/token-generator-csprng-20261214`, based on current Main `0396fc3`. The cohesive candidate introduces a shared Web Crypto unsigned-integer sampler with rejection sampling, reuses it in Password Generator (preserving its existing behavior), restores complete A–Z/a–z token alphabets, samples token characters directly and uniformly, and fails closed for invalid or over-limit lengths (the existing UI maximum is 512). Existing route and protected page metadata stay unchanged. Unit and existing-route browser tests cover the full alphabet, crypto source, rejection sampling, Unicode custom alphabets and out-of-range URL parameters. Exact-head validation is pending until a PR is opened.
+### Next execution order
 
-No new URL, keyword-map expansion, title/H1/meta change, guide-copy edit, canonical, robots, Sitemap, locale, consent, ad or payment behavior is included.
+1. Continue source-led review of existing Main routes for concrete task correctness, data/crypto integrity, failure/retry behavior, permission boundaries, keyboard/screen-reader use and mobile layout. Missing E2E coverage alone is not a confirmed defect.
+2. Preserve S1′, title locks, route inventory, guide novelty thresholds, keyword map, canonical, robots and Sitemap unless separate source evidence and an explicit unfreeze justify a change.
+3. Keep public About/FAQ/Privacy copy held until the complete active data-flow inventory and coordinated EN/ZH copy clearance are available.
+4. Keep AdSense **BLOCKED / UNKNOWN** until current owner-side Sites/ads.txt, Policy Center (including Regulatory/TCF), and Privacy & Messaging / certified CMP evidence is supplied.
 
 ### Commercialization and evidence boundary
 
-All DigDevBox product features remain free. Organic Search remains acquisition; AdSense remains BLOCKED / UNKNOWN pending current owner-side Sites/ads.txt, Policy Center including Regulatory/TCF, and Privacy & Messaging / certified CMP evidence. S1′ public-copy freeze remains in force. No payment/account/checkout, ad-placement, CMP, consent, DNS, Cloudflare or Production setting changed.
+All DigDevBox products and user-facing features remain free. Google organic Search is acquisition; AdSense is the intended revenue mechanism only on independently approved, policy/consent-compliant properties. No paywall, subscription, paid API quota, paid download, account upsell, checkout, affiliate or sponsorship work is authorized.
 
-No GSC, GA4, Bing performance, ranking, traffic, ad report, earnings or revenue data was accessed. PR/source validation and technical crawl evidence are not search-performance or revenue evidence.
+No traffic, GSC, GA4, Bing performance, ranking, ad-performance, earnings or revenue data was accessed. No paid spend. Technical CI/Verify evidence is not search-performance or revenue evidence.
+
 
 ---
 

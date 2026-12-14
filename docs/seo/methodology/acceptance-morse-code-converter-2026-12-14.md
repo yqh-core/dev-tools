@@ -50,5 +50,7 @@ The all-free model remains in effect. AdSense remains BLOCKED / UNKNOWN pending 
 
 - Source defect: **VERIFIED** by Main implementation.
 - Pure model and browser test sources: **ADDED**.
-- Initial checks for the first code-only head were cancelled when this branch received follow-up execution-record commits. Exact-head CI / Verify for the final PR head remain **PENDING**.
+- Final exact-head PR CI [#49215632750](https://github.com/yqh-core/dev-tools/actions/runs/49215632750) and Verify [#49215632749](https://github.com/yqh-core/dev-tools/actions/runs/49215632749): **SUCCESS** on `d62e4852`.
+- Squash merge commit: `0396fc3458c5af08062641fb642c0481e49c7d49`.
+- Post-merge Main CI [#49242298071](https://github.com/yqh-core/dev-tools/actions/runs/49242298071) and Verify [#49242298126](https://github.com/yqh-core/dev-tools/actions/runs/49242298126): **SUCCESS** on exact Main `0396fc3`.
 - No separate manual Production deployment, DNS, Cloudflare/Pages, consent or AdSense mutation was performed; post-merge CI/Verify do not alone prove a production release.

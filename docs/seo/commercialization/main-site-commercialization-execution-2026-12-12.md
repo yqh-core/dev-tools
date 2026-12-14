@@ -12,6 +12,20 @@
 
 Policy: [All-free Google Search / AdSense model](free-first-google-search-adsense-model-2026-12-13.md)
 
+
+## Engineering and commercialization checkpoint — 2026-12-14 (after PR #549)
+
+**Current Main:** `603dc60f62bbbf345c85b2abb4daebd583386237`.
+
+- PR #548 integrated the Morse converter data-loss correction; exact PR CI/Verify and post-merge Main CI/Verify succeeded.
+- PR #549 integrated the Token Generator N/n alphabet correction and shared Web Crypto rejection-sampling helper; exact PR CI/Verify succeeded, including the Main Chromium acceptance cohort, API Studio independent build/browser validation, responsive artifacts and aggregate Build.
+- Post-merge Main CI [#49245935104](https://github.com/yqh-core/dev-tools/actions/runs/49245935104) and Verify [#49245935083](https://github.com/yqh-core/dev-tools/actions/runs/49245935083) both **SUCCESS** on `603dc60`.
+- These are product/build validation results, not evidence of search growth, ad serving or revenue. No GSC, GA4, Bing performance, ranking, traffic, ad report or revenue data was accessed.
+- The all-free decision remains unchanged. AdSense remains **BLOCKED / UNKNOWN** pending owner-side Sites/ads.txt, Policy Center (including Regulatory/TCF), and Privacy & Messaging / certified CMP evidence.
+- Public privacy/advertising copy remains PREPARED / COPY RELEASE HELD under S1′ until the full active data-flow inventory and coordinated EN/ZH clearance exist.
+- No checkout, subscription, account upgrade, paid API, ad placement, CMP/consent, DNS, Cloudflare, Production or external account setting was changed.
+
+
 ---
 
 ## Current commercialization decision state — 2026-12-13 (after PR #535)
