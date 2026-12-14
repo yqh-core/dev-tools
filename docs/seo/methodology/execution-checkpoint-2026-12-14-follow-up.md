@@ -70,13 +70,12 @@ Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the executio
 - [PR #558](https://github.com/yqh-core/dev-tools/pull/558) merged to Main as `45f434091f6fe36c3cd3b414a465dc2b936b11b1`. The locked `plausible-tracker@0.3.8` is deprecated; upstream `plausible/plausible-tracker` is archived and directs users to `@plausible-analytics/tracker`. This is a maintenance finding, not proof that Production tracking is active or a known vulnerability. `VITE_TRACKER_ENABLED`, `VITE_PLAUSIBLE_DOMAIN` and `VITE_PLAUSIBLE_API_HOST` must be confirmed before any migrate/remove decision. No package, event, consent or Production change was made.
 - Google AdSense requirements were rechecked against current official guidance: ownership verification / ads.txt are not equivalent to approval; a site must pass review and show **Ready** in Sites before serving ads. Google also expects sufficient unique value, original useful content, clear navigation and pages that deliver their promised service. For personalized ads to users in the EEA, UK and Switzerland, Google requires a Google-certified CMP integrated with IAB TCF. These are readiness requirements, not an assertion that DigDevBox is approved. Owner-side evidence remains outstanding in [Issue #196](https://github.com/yqh-core/dev-tools/issues/196).
 
-### Existing-tool accessibility PR #556 — exact status
+### Existing-tool accessibility continuation — clean Mainline candidate
 
-- Corrected candidate head: `3106d7667a7046e829902065648a4dbc2ac7a1b4`.
-- Generic CI [#49294069645](https://github.com/yqh-core/dev-tools/actions/runs/49294069645): **SUCCESS**.
-- Independent Verify [#49294069792](https://github.com/yqh-core/dev-tools/actions/runs/49294069792): **IN PROGRESS** at checkpoint update; no failure recorded after the earlier test-only correction (540 passed / 1 failed was the previous head, not this corrected head).
-- The current job is generating/uploading its broad responsive screenshot set. Cloudflare reports a successful **Preview** deployment for the corrected head; this is not a Production release or approval.
-- PR #556 still targets the earlier Main baseline `0b5bbcd` and is two Main commits behind. Its branch and the new Main both touched `docs/seo/README.md`; GitHub currently reports the PR is not mergeable. Do not merge it on the stale base. After Verify completes, reconcile that README against current Main while preserving the PR #556 checkpoint, then treat any changed head as a new validation candidate and require its exact-head CI + independent Verify before merge.
+- Original [PR #556](https://github.com/yqh-core/dev-tools/pull/556) corrected head `3106d7667a7046e829902065648a4dbc2ac7a1b4` completed generic CI [#49294069645](https://github.com/yqh-core/dev-tools/actions/runs/49294069645) and independent Verify [#49294069792](https://github.com/yqh-core/dev-tools/actions/runs/49294069792) successfully. Its Cloudflare deployment was Preview only.
+- Main advanced through #557, #558 and #559 while #556 remained open. The shared README was reconciled, but GitHub continued to report the old PR as not mergeable. No stale-base merge was attempted.
+- The same four-route improvements, localization labels, E2E coverage and checkpoint are preserved on clean Mainline branch `seo/existing-tool-mobile-a11y-mainline-2026-12-14`, based on current Main `3a8f101938bbfcdcd6570ca25837d0add644bc42`. The new PR will receive its own exact-head CI and independent Verify before merge.
+- The old #556 branch is historical / superseded; no Production deployment or protected public copy / SEO metadata change is claimed.
 
 ### Current commercialization state
 
