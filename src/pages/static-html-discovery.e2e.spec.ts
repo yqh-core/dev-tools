@@ -51,6 +51,19 @@ test.describe('Static HTML internal-link discovery', () => {
     expect(breadcrumbPaths).toContain('/json-workspace/');
   });
 
+  test('renders the guide article summary in the saved UI locale', async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem('locale', 'zh');
+    });
+    await page.goto('/guides/eta-calculator/');
+
+    await expect(page.locator('html')).toHaveAttribute('lang', /^zh/i);
+    await expect(page.locator('article > h1')).toContainText('ETA 计算器');
+    await expect(page.locator('article > p').first()).toHaveText(
+      '根据已知处理速率或手动输入的进度，估算下载、构建和批处理何时完成。可标注工作单位、加入计划缓冲，并选择连续或工作日排程。',
+    );
+  });
+
   const representativeToolGuidePairs = [
     { toolPath: '/numeronym-generator/', guidePath: '/guides/numeronym-generator/' },
     { toolPath: '/percentage-calculator/', guidePath: '/guides/percentage-calculator/' },
