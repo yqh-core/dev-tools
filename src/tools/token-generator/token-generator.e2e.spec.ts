@@ -32,6 +32,11 @@ test.describe('SEO existing-route acceptance - Random Token Generator', () => {
     expect([...value].every(character => allowed.has(character))).toBe(true);
   });
 
+  test('fails closed for an out-of-range length supplied through the URL', async ({ page }) => {
+    await page.goto('/token-generator/?length=513&uppercase=true&lowercase=true&numbers=true&symbols=false');
+    await expect(token(page)).toHaveValue('');
+  });
+
   test('starts with the mobile drawer closed and keeps token controls inside a 320px viewport', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 320, height: 844 });
     await page.goto('/token-generator/?length=24&uppercase=true&lowercase=true&numbers=true&symbols=false');
