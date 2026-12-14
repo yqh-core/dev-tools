@@ -1,0 +1,61 @@
+# Execution checkpoint — 2026-12-14 (PR #551 merged; crawl attribution reconciled)
+
+**Main:** 956765ccc0fe04edf1b2d73804ffce534202202c (PR #551 squash merge).
+**Application revision measured by the latest completed Production crawl:** 603dc60f62bbbf345c85b2abb4daebd583386237.
+
+## Mainline close-out
+
+- PR [#551](https://github.com/yqh-core/dev-tools/pull/551) merged as 956765c. It adds a five-route Brotli negotiation probe to the existing production crawler and extends verification of the intentional legacy noindex pages. It does not change application runtime, published copy, indexation policy, CSP/CORS, Cloudflare settings or Production configuration.
+- Exact PR-head CI [#49249425497](https://github.com/yqh-core/dev-tools/actions/runs/49249425497) and Verify [#49249425447](https://github.com/yqh-core/dev-tools/actions/runs/49249425447) passed for 85b7c0343debf86a7e601efdc0de654cb44a3946. CoderKit Preview deployed successfully at that exact commit.
+- Post-merge CI [#49252182790](https://github.com/yqh-core/dev-tools/actions/runs/49252182790) and Verify [#49252182729](https://github.com/yqh-core/dev-tools/actions/runs/49252182729) passed on Main 956765c. Verify classified the change as docs/operations-only, passed the aggregate Build, and correctly skipped Main/API application browser lanes. This is not a new Production deploy or post-merge crawl.
+
+## Production crawl evidence and exact accessibility attribution
+
+Source: Production technical crawl run [#49246300874](https://github.com/yqh-core/dev-tools/actions/runs/49246300874), report artifact [#16731527526](https://github.com/yqh-core/dev-tools/actions/runs/49246300874/artifacts/16731527526), application revision 603dc60.
+
+- Crawl: 260/260 requested URLs returned HTTP 200; zero 404s and zero redirects. SiteOne score 9.0/10 is a technical crawler score only, not a search-performance measurement.
+- **Missing form labels:** the detailed report identifies `/legacy/` (`input#q`) and `/legacy/formatcpp/` (`textarea#content`, `input#dd-q`). Both routes are intentionally noindex legacy surfaces. Do not reindex them or change the current product UI to improve this count.
+- **Heading / H1 notices:** the skipped heading and missing H1 are confined to `/legacy/formatcpp/`; `/api-studio/` has no headings because it is an intentionally noindex application shell. Do not add these surfaces to the sitemap or edit them to optimize the crawler score.
+- **Non-clickable phone examples:** the report identifies `/phone-parser-and-formatter/` and `/guides/phone-parser-and-formatter/` for the sample number `+16502530000`; the guide also lists `650-253-0000` and `+1 650-253-0000`. These are examples, not confirmed contact details. Blindly wrapping them in `tel:` could initiate an unintended call. Preserve the S1′ public-copy freeze; only change markup after the actual content source and user intent are confirmed.
+- **Missing main landmark:** the summary reports three pages, but the report does not provide route-level detail and its analysis summary has inconsistent counts. No route can be safely attributed from this artifact. Do not add a blanket `<main>` or shared-layout patch from this aggregate signal.
+- Post-PR #551 Production crawl [#49252245782](https://github.com/yqh-core/dev-tools/actions/runs/49252245782), artifact [#16734995561](https://github.com/yqh-core/dev-tools/actions/runs/49252245782/artifacts/16734995561), completed the exact deployment-wait, actual crawl and quality-gate jobs successfully on Main `956765c`. It again returned 260/260 HTTP 200, zero 404s and zero redirects (average request time 0.139s; maximum 0.438s). All five new edge probes — `/`, `/tools/`, `/api-debugger/`, `/json-workspace/` and `/guides/token-generator/` — returned HTTP 200 with `Accept-Encoding: br` and `Content-Encoding: br`. SiteOne still reports 251 HTML pages without Brotli. Therefore, Brotli is directly confirmed on the five sampled routes and the remaining discrepancy is in the crawler's aggregate detection; this does not justify changing Cloudflare compression or claiming every URL was independently probed.
+
+
+### Latest post-PR #551 crawl — current accessibility and compression triage
+
+Run [#49252245782](https://github.com/yqh-core/dev-tools/actions/runs/49252245782), artifact [#16734995561](https://github.com/yqh-core/dev-tools/actions/runs/49252245782/artifacts/16734995561), Main `956765c`. The exact deployment-wait gate, production crawl and quality gate all passed.
+
+- 260/260 URLs returned HTTP 200; zero 404s and zero redirects. Average request time was 0.139s and the slowest non-media response was 0.438s.
+- **Form labels:** latest detail rows map only to `/legacy/`, `/legacy/formatcs/`, `/legacy/formatjs/`, `/legacy/html2cj/` and `/legacy/htmloutjs/`. The latest SEO table marks all five routes `robotsIndex=0`. These are archived/noindex content, not the current product form components.
+- **Headings:** the latest detail rows map to `/legacy/formatjs/`, `/legacy/html2cj/`, `/legacy/formatcs/` and `/legacy/htmloutjs/`, all with `robotsIndex=0`; `/api-studio/` is an intentional noindex application shell with no headings. Do not add headings or indexability to these surfaces merely to clear crawler warnings.
+- **Phone values:** `/phone-parser-and-formatter/` and `/guides/phone-parser-and-formatter/` contain the example `+16502530000`; the guide also contains `650-253-0000` and `+1 650-253-0000`. The tool component uses a sample number as an input placeholder. It is not a verified contact number and should not become a `tel:` link.
+- **Main landmark:** SiteOne summary reports six pages, while the detailed accessibility aggregate contains only one warning and one pass and supplies no affected URLs. Route attribution remains unknown; no shared layout patch is justified.
+- **Brotli:** the five exact probes (`/`, `/tools/`, `/api-debugger/`, `/json-workspace/`, `/guides/token-generator/`) all returned HTTP 200, `Accept-Encoding: br` and `Content-Encoding: br`. SiteOne nevertheless reports 251 HTML URLs without Brotli. This confirms Brotli negotiation on the sampled routes while leaving a mismatch in the crawler aggregate; it does not prove every HTML URL was directly probed and does not justify Cloudflare changes.
+
+### Current Production CSP/CORS response-header snapshot
+
+The same post-#551 crawl artifact [#16734995561](https://github.com/yqh-core/dev-tools/actions/runs/49252245782/artifacts/16734995561) records `Access-Control-Allow-Origin: *` on all 260 responses and one `Content-Security-Policy` value on all 260. Its policy still includes `script-src 'unsafe-inline' 'wasm-unsafe-eval'` and `style-src 'unsafe-inline'`; SiteOne reported 502 security warnings, primarily from these broad-policy checks.
+
+This is a fresh public Main HTML/static-resource snapshot, not a route-complete dynamic Pages Function/API consumer inventory and not proof of an exploitable issue. Continue Issue #195's source-led CSP/CORS review and Report-Only/Preview acceptance. Do not blanket-remove static Pages ACAO or inline allowances until dynamic consumers, inline hashes/nonces and third-party integrations are mapped and browser-tested. No header or Production setting changed.
+
+## Stale P2 branch reconciliation
+
+- The old branch `test/p2-hash-json-converters-mainline-20261213` is 8 commits ahead and 17 behind current Main and has diverged. Do not open a PR from it or re-run its older validation.
+- Its Hash Text and JSON Minify E2E specs, JSON to XML UI and E2E spec have the same blob SHAs as current Main; Main Verify already includes those existing specs. The route behavior and acceptance batch were integrated through the later Mainline product/acceptance work. The branch-specific workflow/scripts are older than current Main and must not replace current validation wiring.
+- Treat that branch as superseded, not as an outstanding implementation task. Preserve its historical notes; do not merge or rebase it.
+
+## Commercialization and trust boundary
+
+- All DigDevBox products and user-facing features remain free. Organic Search is the acquisition path; AdSense is the planned publisher revenue path only after site approval and policy/consent readiness. No subscription, paywall, paid API quota, paid download, account upsell, checkout, affiliate or sponsorship implementation is authorized.
+- AdSense remains **BLOCKED / UNKNOWN** in [Issue #196](https://github.com/yqh-core/dev-tools/issues/196) until current owner-side Sites/ads.txt, Policy Center (including Regulatory/TCF) and Privacy & Messaging / certified CMP evidence is supplied. Analytics consent is not advertising consent. No review request, ad placement, CMP, consent, account or payment change was made.
+- S1′ public-copy freeze remains active. About/FAQ/Privacy disclosure audits remain source-level/prepared only until complete data-flow inventory and coordinated EN/ZH clearance. No route/title/H1/meta/keyword-map/canonical/robots/Sitemap/locale change is included here.
+- No GSC, GA4, Bing performance, ranking, traffic, ad-performance, earnings or revenue data was accessed. No paid spend.
+
+## Next execution order
+
+1. Keep the Brotli discrepancy evidence-led: five representative routes have direct successful Brotli negotiation, while SiteOne's aggregate detector still flags 251 HTML pages. Do not change Cloudflare settings or trigger another production crawl solely to chase this heuristic; revisit only if a later application release changes the edge behavior.
+2. Continue Issue #259 from exact source-attributed findings. Legacy form/heading notices are intentionally noindex; phone examples and main-landmark rows need source-level/semantic review before any public change.
+3. Continue Issue #195 only with a route-specific response-header and CSP consumer matrix; no broad wildcard/CSP changes.
+4. Keep AdSense blocked pending owner-side evidence; keep all current features free and the S1′ content freeze active.
+
+Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the execution register.
