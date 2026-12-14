@@ -1,3 +1,34 @@
+## Live Main checkpoint — 2026-12-14 (post Morse merge; Token Generator security candidate)
+
+**Current Main:** `0396fc3458c5af08062641fb642c0481e49c7d49`. PR [#548](https://github.com/yqh-core/dev-tools/pull/548) merged at 2026-12-14 08:14 UTC with squash commit `0396fc3`; its source and tests are integrated on Main.
+
+### Exact validation evidence
+
+- PR CI [#49215632750](https://github.com/yqh-core/dev-tools/actions/runs/49215632750): **SUCCESS** on exact PR head `d62e4852`.
+- PR Verify [#49215632749](https://github.com/yqh-core/dev-tools/actions/runs/49215632749): **SUCCESS** on the same exact PR head. Main typecheck/build, CJK font installation, Chromium, the selected product E2E cohort, Morse responsive screenshot, artifact integrity and aggregate Build all passed.
+- Post-merge Main CI [#49242298071](https://github.com/yqh-core/dev-tools/actions/runs/49242298071): **SUCCESS** on exact Main `0396fc3`.
+- Post-merge Main Verify [#49242298126](https://github.com/yqh-core/dev-tools/actions/runs/49242298126): **SUCCESS** on the same exact Main.
+- No Production release, manual deployment, DNS, Cloudflare/Pages, CSP, consent/CMP or AdSense change is claimed by these CI/Verify results.
+
+### Next existing-route correction — Token Generator
+
+Source review on current Main found two concrete defects in `/token-generator/`:
+
+- Its built-in uppercase and lowercase alphabets are `ABCDEFGHIJKLMOPQRSTUVWXYZ` and `abcdefghijklmopqrstuvwxyz`, so **N/n are absent** although the UI labels the sets as full upper/lowercase.
+- It imports `shuffleString` from `src/utils/random.ts`, which uses `Math.random()`. The separate Password Generator already uses Web Crypto with rejection sampling for password generation; the token tool did not.
+
+Candidate branch: `seo/token-generator-csprng-20261214`, based on current Main `0396fc3`. The cohesive candidate introduces a shared Web Crypto unsigned-integer sampler with rejection sampling, reuses it in Password Generator (preserving its existing behavior), restores complete A–Z/a–z token alphabets, samples token characters directly and uniformly, and fails closed for invalid or over-limit lengths (the existing UI maximum is 512). Existing route and protected page metadata stay unchanged. Unit and existing-route browser tests cover the full alphabet, crypto source, rejection sampling, Unicode custom alphabets and out-of-range URL parameters. Exact-head validation is pending until a PR is opened.
+
+No new URL, keyword-map expansion, title/H1/meta change, guide-copy edit, canonical, robots, Sitemap, locale, consent, ad or payment behavior is included.
+
+### Commercialization and evidence boundary
+
+All DigDevBox product features remain free. Organic Search remains acquisition; AdSense remains BLOCKED / UNKNOWN pending current owner-side Sites/ads.txt, Policy Center including Regulatory/TCF, and Privacy & Messaging / certified CMP evidence. S1′ public-copy freeze remains in force. No payment/account/checkout, ad-placement, CMP, consent, DNS, Cloudflare or Production setting changed.
+
+No GSC, GA4, Bing performance, ranking, traffic, ad report, earnings or revenue data was accessed. PR/source validation and technical crawl evidence are not search-performance or revenue evidence.
+
+---
+
 ## Live Main checkpoint — 2026-12-14 (Morse existing-route correction candidate)
 
 **Current Main:** `5875e67cfb371fcc990e3d4be1083c74538ae629`. **Latest application-source baseline:** `b62abd14bf49c4e0cc3466837a30442e9007a853` (PR #546 Camera Recorder permission gate); Main commit #547 updates only production crawler Brotli negotiation. Candidate [PR #548](https://github.com/yqh-core/dev-tools/pull/548), branch `seo/morse-code-data-loss-20261214`, based directly on current Main. The initial code-only candidate head was superseded by follow-up execution-document updates; CI #49214227005 and Verify #49214226979 for that intermediate SHA were cancelled. Only checks matching the final current PR head count toward merge.
