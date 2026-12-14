@@ -11,7 +11,7 @@
 
 ### Current cohesive candidate — Morse Code data-loss prevention
 
-- Branch: `seo/morse-code-data-loss-20261214`, base Main `5875e67cfb371fcc990e3d4be1083c74538ae629`.
+- PR [#548](https://github.com/yqh-core/dev-tools/pull/548), branch `seo/morse-code-data-loss-20261214`, head `e1830f1478752e02a2615890b1e74d0d94257429`, base Main `5875e67cfb371fcc990e3d4be1083c74538ae629`. CI #49214227005 and Verify #49214226979 are queued; no merge until both finish successfully.
 - Existing defect: encoding silently omitted unsupported characters; decoding converted unrecognized dot/dash groups to `?`; the invalid-character message contradicted the accepted character set.
 - Proposed fix: a pure model retains the established A–Z / digits / punctuation mapping, returns no partial output for unsupported input, surfaces the exact offending characters or unknown sequences, correctly reports decoder syntax, and keeps existing slash / pipe word boundaries.
 - Acceptance: unit cases for mapping, punctuation, digits, unsupported Unicode, unknown codes and empty input; browser cases for normal conversion, error/recovery and 320px no-overflow; one responsive screenshot artifact.
