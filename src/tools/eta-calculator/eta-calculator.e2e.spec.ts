@@ -488,4 +488,3 @@ test('keeps observed pace, weekday schedule and deadline usable at 320px', async
     fullPage: true,
   });
 });
-
