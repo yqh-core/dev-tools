@@ -1,3 +1,11 @@
+## Current candidate checkpoint — 2026-12-14 (PR #556)
+
+[Existing-tool mobile accessibility checkpoint](./methodology/mobile-a11y-checkpoint-2026-12-14-pr556.md) records the four-route scope, the initial exact-head validation failure and the narrowly corrected test assertion. Corrected-head CI/Verify remain pending; no merge or Production release is implied.
+
+The main-site operating state remains: 121 tool routes, 121 EN/ZH guide records, 116 primary keyword records plus five aliases, 121 generated guides, 547 resolving guide-to-guide links, and a 206-URL Sitemap. Keep the 30% guide-novelty safeguard and S1′ public-copy freeze intact. All products remain free; AdSense remains BLOCKED / UNKNOWN pending current owner-side approval, Policy Center and CMP evidence. No traffic or analytics data is used as a decision input.
+
+---
+
 ## Latest execution reconciliation — 2026-12-14 (API relay abuse-control metadata)
 
 **Main baseline:** 47fe4e30d74305b4270c109f0ff1ecf204ecf55f.
