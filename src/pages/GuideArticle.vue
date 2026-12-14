@@ -8,6 +8,7 @@ import { GUIDE_PREFIX, buildGuideSections, getGuideArticle } from '@/seo/guide-a
 import { loadGuides } from '@/tools/guides';
 import { normalizePath } from '@/seo/site';
 import { buildGuideMetaDescription } from '@/seo/guide-links';
+import { DEFAULT_LOCALE, normalizeLocale } from '@/i18n/languages';
 
 /**
  * 工具指南文章页 `/guides/<slug>`。
@@ -30,25 +31,52 @@ const toolPath = computed(() => page.value?.toolPath ?? '');
  * 这里必须读 locale —— 不读的话中文用户会在中文界面里看到英文正文，
  * 正是「guides 拆成两份语言」当初要消除的那个语言断层。
  */
-const localized = ref<ToolGuide | null>(null);
+const localized = ref<{
+  path: string
+  locale: string
+  guide: ToolGuide | null
+} | null>(null);
 
 watch(
   [toolPath, locale],
   async ([path, loc]) => {
+    // Never let a previous route/locale remain the active guide while the next
+    // lazy-loaded dictionary is pending.
+    localized.value = null;
     if (!path) {
-      localized.value = null;
       return;
     }
-    const table = await loadGuides(String(loc));
-    // 竞态保护：快速切 slug / 语言时，只有最后一次请求的结果才允许落盘。
-    if (toolPath.value === path && String(locale.value) === loc) {
-      localized.value = table[path] ?? null;
+
+    const resolvedLocale = normalizeLocale(String(loc));
+    const table = await loadGuides(resolvedLocale);
+
+    // A slow import from an earlier route or locale must not overwrite the
+    // latest selection. The stored identity also gates rendering below.
+    if (
+      toolPath.value === path
+      && normalizeLocale(String(locale.value)) === resolvedLocale
+    ) {
+      localized.value = {
+        path,
+        locale: resolvedLocale,
+        guide: table[path] ?? null,
+      };
     }
   },
   { immediate: true },
 );
 
-const activeGuide = computed(() => localized.value ?? page.value?.entry.guide ?? null);
+const activeGuide = computed(() => {
+  const currentLocale = normalizeLocale(String(locale.value));
+  const current = localized.value;
+  if (current?.path === toolPath.value && current.locale === currentLocale) {
+    return current.guide;
+  }
+
+  // The build-time snapshot is English. It is safe as the initial SSG/CSR
+  // fallback only while the active locale resolves to the default language.
+  return currentLocale === DEFAULT_LOCALE ? page.value?.entry.guide ?? null : null;
+});
 const sections = computed(() => (activeGuide.value ? buildGuideSections(activeGuide.value) : []));
 
 /**
@@ -131,7 +159,7 @@ usePageSeo(String(route.path), title, description);
     </p>
   </div>
 
-  <article v-else mx-auto mt-50px max-w-760px px-4>
+  <article v-else mx-auto mt-50px max-w-760px px-4 :aria-busy="!activeGuide">
     <nav text-13px op-65>
       <RouterLink :to="normalizePath('/')">
         {{ t('legal.siteName') }}
@@ -152,7 +180,7 @@ usePageSeo(String(route.path), title, description);
       {{ toolDescription }}
     </p>
 
-    <nav mt-6 aria-labelledby="guide-toc">
+    <nav v-if="sections.length" mt-6 aria-labelledby="guide-toc">
       <h2 id="guide-toc" text-18px font-semibold>
         {{ t('guideArticle.contents') }}
       </h2>
