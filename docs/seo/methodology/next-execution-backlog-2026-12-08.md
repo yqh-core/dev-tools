@@ -1,3 +1,15 @@
+## Current execution overlay — 2026-12-14 (API Studio CLI boundary)
+
+**Main baseline:** 3afdb769999a885c57a05f36ff7cc4f8cee2fb9e.
+
+- Targeted review of 105 likely data-boundary runtime TypeScript helper files found no additional browser-route network sink beyond the four mapped request families.
+- Separately documented the API Studio CLI: local collection/env/data-file input and local reports; direct Node fetch to user-selected targets (not the browser's DigDevBox relay); same-account filesystem/direct-network sandbox residual. It is not one of the 121 browser routes and must not be conflated with browser-local processing or relay behavior.
+- See the [tool data-flow inventory](../commercialization/tool-data-flow-inventory-2026-12-14.md), section 7A. Npm publication status is UNKNOWN; repository bin/build declarations do not prove public distribution.
+- Next: finish remaining transitive import / dependency boundaries and Production platform-retention evidence, then prepare coordinated EN/ZH disclosure only after S1′ clearance. Keep AdSense blocked pending owner-side #196 evidence; no ad, CMP or consent change.
+- No traffic, GSC, GA4 event data, Bing performance, ranking, ad metrics or earnings data accessed.
+
+---
+
 ## Current execution overlay — 2026-12-14 (main-site data-flow inventory)
 
 **Main baseline:** 3f0d9f8b93426020c15bb35f73e2e851f32490b0.
