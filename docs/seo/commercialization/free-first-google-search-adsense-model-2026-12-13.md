@@ -117,6 +117,24 @@ Keep those documents as historical analysis where useful, but place an explicit 
 - AdSense Policy Center: https://support.google.com/adsense/answer/9485926
 - AdSense site readiness: https://support.google.com/adsense/answer/7299563
 - AdSense CMP / TCF requirements: https://support.google.com/adsense/answer/13554116
+- AdSense site management / approval requires a site review and the exact `Ready` status before serving ads: https://support.google.com/adsense/answer/12131223
+- AdSense content and user experience guidance: https://support.google.com/adsense/answer/10015918
+
+## 9A. Official AdSense readiness re-check — 2026-12-14
+
+The current Google AdSense Help Center was re-checked against this repository's existing all-free model and Issue #196. The guidance reinforces the existing approval gate and the existing no-thin-content / product-quality strategy:
+
+1. **Site approval and ads.txt are separate states.** Google says it verifies site ownership using ad code, an ads.txt file or a meta tag, reviews the site against its policies, and only permits ad serving after the site passes review and displays **Ready** in the Sites page. An ads.txt status such as Authorized is not a replacement for a Ready site status. Google recommends ads.txt as a supply-chain protection measure; it is not a site approval certificate.
+2. **The site itself must provide distinct value and usable navigation.** Google's content / user-experience guidance calls for enough unique, useful content that explains the site's purpose, originality and substance compared with other sites, no copied or lightly altered duplicate pages, clear and accurate navigation, and pages that deliver the service promised. This supports the current 30% guide-novelty safeguard, existing-route improvements, accessible tool interactions and the prohibition on bulk thin pages. It does not imply a guaranteed approval outcome.
+3. **Personalized ads in certain regions have an explicit CMP gate.** Google requires a Google-certified CMP integrated with the IAB TCF when serving personalized ads to users in the EEA, UK and Switzerland. The certified-CMP list is maintained by Google and should be rechecked before any future implementation. This is separate from the site's analytics-only GA4 preference.
+
+**Implementation consequence:** no review request, script, ad placement, CMP, consent signal or account setting is changed by this re-check. The owner must still supply current per-site Sites / ads.txt status, Policy Center (including Regulatory / TCF) and Privacy & Messaging / CMP evidence in Issue #196. Until that exists, the main-site AdSense disposition stays **BLOCKED / UNKNOWN**.
+
+Official sources re-checked on 2026-12-14:
+- [AdSense site management](https://support.google.com/adsense/answer/12131223): ownership verification, review and Ready-before-serving sequence.
+- [Check the status of your AdSense sites](https://support.google.com/adsense/answer/12170222): exact site approval and ads.txt status meanings.
+- [Google AdSense content and user experience](https://support.google.com/adsense/answer/10015918): unique value, originality, navigation, duplicate-content and task-delivery guidance.
+- [Google consent management requirements for EEA, UK and Switzerland](https://support.google.com/adsense/answer/13554116): certified CMP + TCF for personalized ads in these regions.
 
 ## 10. Current implementation status
 
