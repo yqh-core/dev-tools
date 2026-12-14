@@ -114,7 +114,7 @@ test.describe('Tool - Numeronym generator', () => {
       await expect(reference).toBeVisible();
       await assertPageFits();
       await page.screenshot({
-        path: testInfo.outputPath(\`numeronym-reference-\${width}.png\`),
+        path: testInfo.outputPath(`numeronym-reference-${width}.png`),
         fullPage: true,
       });
 
@@ -125,7 +125,7 @@ test.describe('Tool - Numeronym generator', () => {
       await expect(page.getByTestId('numeronym-batch-scroll')).toHaveCSS('overflow-x', 'auto');
       await assertPageFits();
       await page.screenshot({
-        path: testInfo.outputPath(\`numeronym-batch-\${width}.png\`),
+        path: testInfo.outputPath(`numeronym-batch-${width}.png`),
         fullPage: true,
       });
       await input.fill('');
