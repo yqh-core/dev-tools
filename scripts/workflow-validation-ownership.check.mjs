@@ -59,6 +59,7 @@ const mainSpecs = [
   'src/tools/list-converter/list-converter.e2e.spec.ts',
   'src/tools/text-to-binary/text-to-binary.e2e.spec.ts',
   'src/tools/text-to-unicode/text-to-unicode.e2e.spec.ts',
+  'src/tools/morse-code-converter/morse-code-converter.e2e.spec.ts',
   'src/tools/token-generator/token-generator.e2e.spec.ts',
   'src/tools/hash-text/hash-text.e2e.spec.ts',
   'src/tools/json-minify/json-minify.e2e.spec.ts',
@@ -156,6 +157,7 @@ const mainArtifacts = [
   'eight-existing-routes-responsive',
   'hash-json-converters-responsive',
   'json-to-code-generation-responsive',
+  'morse-code-converter-responsive',
 ];
 
 function jobSection(name, nextName) {

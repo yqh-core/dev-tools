@@ -1,3 +1,35 @@
+## Current execution overlay — 2026-12-14
+
+**Main:** `5875e67cfb371fcc990e3d4be1083c74538ae629`. **Application-source baseline:** `b62abd14bf49c4e0cc3466837a30442e9007a853`. This overlay supersedes the 2026-12-13 overlay below; retain older snapshots as historical evidence.
+
+### Completed Mainline slices
+
+1. **MAC Vendor Lookup — PR #545 / `bb6be52`:** explicit loading, known vendor, true no-match, import failure/retry; lazy OUI loading retained; model unit tests + 320px browser acceptance.
+2. **Camera Recorder permission — PR #546 / `b62abd14`:** no eager camera/microphone permission request; acquisition begins only after explicit user action; existing route preserved.
+3. **Production crawl Brotli negotiation — PR #547 / `5875e67`:** SiteOne explicitly requests Brotli for each Main crawl URL; crawler request arguments are covered by the normal CI/Verify self-test. No Cloudflare edge setting changed.
+4. **Exact Main gates on `5875e67`:** CI #49136483412, Verify #49136483429, post-deploy SEO smoke #49136518022 and Production SEO technical crawl #49136518052 all **SUCCESS**. The crawl is technical release evidence, not search-performance or traffic evidence.
+
+### Current cohesive candidate — Morse Code data-loss prevention
+
+- PR [#548](https://github.com/yqh-core/dev-tools/pull/548), branch `seo/morse-code-data-loss-20261214`, base Main `5875e67cfb371fcc990e3d4be1083c74538ae629`. The initial code-only candidate's CI #49214227005 and Verify #49214226979 were cancelled after follow-up docs commits changed the branch head. Treat only the final current PR head's exact-head checks as authoritative; no merge until both finish successfully.
+- Existing defect: encoding silently omitted unsupported characters; decoding converted unrecognized dot/dash groups to `?`; the invalid-character message contradicted the accepted character set.
+- Proposed fix: a pure model retains the established A–Z / digits / punctuation mapping, returns no partial output for unsupported input, surfaces the exact offending characters or unknown sequences, correctly reports decoder syntax, and keeps existing slash / pipe word boundaries.
+- Acceptance: unit cases for mapping, punctuation, digits, unsupported Unicode, unknown codes and empty input; browser cases for normal conversion, error/recovery and 320px no-overflow; one responsive screenshot artifact.
+- Validation wiring: reuses the existing Main Chromium lane, ownership guard and screenshot upload pattern. No new runner, project, workflow lane or standalone URL.
+- Candidate CI/Verify / exact-head results: **PENDING** until terminal GitHub checks are observed. No Production release is implied.
+
+### Current next execution order
+
+1. Finish the Morse candidate's exact-head CI and Verify. Merge only after both are terminal SUCCESS, PR head remains unchanged and GitHub reports mergeable. Keep Production separate.
+2. Reconcile the remaining existing-route source-review inventory; a missing local E2E file is not itself a confirmed defect. Prioritize concrete task correctness, security, data handling, accessibility or failure/retry behavior; do not increase spec counts for their own sake.
+3. Keep the five P0 guide fact-lock briefs internal until formal S1′ EN/ZH copy clearance. Preserve the guide novelty safeguard; no new page, URL or keyword-map expansion.
+4. Keep public privacy / advertising copy held until complete source and runtime data-flow facts and coordinated EN/ZH clearance exist.
+5. Keep AdSense **BLOCKED / UNKNOWN** until the exact owner-side evidence in Issue #196 is supplied. Do not request review or change CMP, consent, ads or account settings.
+
+**Commercial model:** all products and user-facing features remain free. Organic Search is acquisition; AdSense is the target revenue path only for an independently approved property. No subscription, Pro/Team/B2B package, paid API quota, paywall, paid download, affiliate or sponsorship offer. No traffic/GSC/GA4/Bing/rank/ad-performance/earnings/revenue data accessed.
+
+---
+
 ## Current execution overlay — 2026-12-13 (after PR #543)
 
 **Main:** f143503948d199fdcb5800a949b9b0e759c25c67 (PR #543, six SEO documentation files only). **Application source baseline:** 3b2ee40b3c0dcf82e0c072b6a713dd90f40a75f4 (PR #542). The newer docs commit does not change application code.
