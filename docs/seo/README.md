@@ -1,28 +1,35 @@
-## Latest Mainline status — 2026-12-15 (PR #572 integrated)
+## Latest Mainline status — 2026-12-15 (PR #572 and #573 integrated)
 
-**Current Main:** `9488f1c9f2f399f4fa61a4bff20d80f11efd72f8` (PR #572 squash merge, 2026-12-14 17:31:30 UTC).
+**Current Main:** `ecd99c206b86b4947e2d0591bb11ed5eda733b8f` (PR #573 documentation-only squash merge, 2026-12-14 17:45:47 UTC).
 
-PR [#572](https://github.com/yqh-core/dev-tools/pull/572) protects initial-HTML discovery on the existing `/tools/` directory. Its regression test counts all 121 `.catalog-card` elements (including any card missing an href), requires non-empty single-slash root-relative links, unique destinations and canonical trailing slashes, checks representative existing routes, and keeps the API Studio flagship destination separate. It also replaces the stale fixed “101 tools” source comment with wording tied to the registered tool list. No runtime page behavior, public copy, route, metadata, keyword map, canonical, robots, Sitemap or locale behavior changed.
+PR [#572](https://github.com/yqh-core/dev-tools/pull/572) protects initial-HTML discovery on the existing `/tools/` directory. Its regression test counts all 121 `.catalog-card` elements (including cards missing href), requires non-empty single-slash root-relative links, unique destinations and canonical trailing slashes, checks representative existing routes, and keeps the API Studio flagship destination separate. It also replaces the stale fixed “101 tools” source comment with wording tied to the registered tool list. No runtime page behavior or public SEO copy changed.
 
-Exact PR-head CI [#49345142131](https://github.com/yqh-core/dev-tools/actions/runs/49345142131) and independent Verify [#49345142207](https://github.com/yqh-core/dev-tools/actions/runs/49345142207) both **SUCCESS** on `95fc770a013c68f0ba8861d4fb618eac4f519c32`. Verify included Main typecheck/build, SEO gates, full Chromium E2E, responsive screenshots and artifact integrity, API Studio validation, and aggregate Build. Post-merge Main CI [#49348770599](https://github.com/yqh-core/dev-tools/actions/runs/49348770599) and Verify [#49348770787](https://github.com/yqh-core/dev-tools/actions/runs/49348770787) also **SUCCESS**. The post-merge path classifier skipped Main application validation because the merged source changes were test/docs/comment-only; API Studio validation and aggregate Build passed. No Production deployment or fresh Production crawl is claimed.
+Exact PR-head CI [#49345142131](https://github.com/yqh-core/dev-tools/actions/runs/49345142131) and independent Verify [#49345142207](https://github.com/yqh-core/dev-tools/actions/runs/49345142207) both **SUCCESS** on `95fc770a013c68f0ba8861d4fb618eac4f519c32`. Post-merge Main CI [#49348770599](https://github.com/yqh-core/dev-tools/actions/runs/49348770599) and Verify [#49348770787](https://github.com/yqh-core/dev-tools/actions/runs/49348770787) also **SUCCESS**.
 
-Duplicate PR #571 was closed without merging after its overlapping implementation failed Lint on two `arrow-parens` violations. PR #572 is the sole integrated catalog acceptance.
+PR [#573](https://github.com/yqh-core/dev-tools/pull/573) synchronized this README, the dated execution checkpoint and the #572 acceptance ledger to the merged state. It was documentation-only and squash-merged as `ecd99c206b86b4947e2d0591bb11ed5eda733b8f`. Exact docs-only classifier and Verify/aggregate Build passed: CI [#49349826311](https://github.com/yqh-core/dev-tools/actions/runs/49349826311), Verify [#49349826354](https://github.com/yqh-core/dev-tools/actions/runs/49349826354). Its Cloudflare Pages `apistudio` preview context was still `IN_PROGRESS` after merge; GitHub reported the PR clean/mergeable and it did not block the docs-only merge. It is not evidence of a Production deploy.
 
-### Current next batch
+Post-#573 Main CI [#49351748095](https://github.com/yqh-core/dev-tools/actions/runs/49351748095) and Verify [#49351748301](https://github.com/yqh-core/dev-tools/actions/runs/49351748301) completed **SUCCESS**. Automatic downstream SEO production crawl audit [#49351848773](https://github.com/yqh-core/dev-tools/actions/runs/49351848773) and post-deploy smoke [#49351848801](https://github.com/yqh-core/dev-tools/actions/runs/49351848801) ran their change detectors successfully, then **SKIPPED** the production crawl/smoke jobs because PR #573 changed documentation only. No new Production crawl or app deployment is claimed.
 
-Source review has queued a correctness fix for the existing P2 route `/roman-numeral-converter/` (not a new URL):
-- The Roman validation regex allows every segment to match zero characters, so an empty string is accepted and `romanToArabic('')` returns `0`; the UI also treats blank input as valid and leaves Copy enabled.
-- The Arabic-result copy source is `() => String(outputNumeral)`, which stringifies the ComputedRef object rather than its value. The lockfile pins `@vueuse/core@10.3.0`; its `useClipboard` uses `toValue(source)`, so it evaluates this getter and receives the object string rather than the numeral.
-- The existing service tests cover Arabic-to-Roman only. No route-specific Roman Numeral Converter E2E spec is registered in Main Verify or the validation-ownership list.
+Duplicate PR #571 was closed without merging after its overlapping implementation failed Lint on two `arrow-parens` violations. PR #572 remains the sole integrated catalog acceptance.
 
-Next acceptance: reject empty Roman input; add bidirectional service tests for empty/valid/invalid boundaries; correct the Arabic copy getter; verify blank-input validation, valid recovery and exact clipboard contents in the existing Main Chromium lane. Preserve the current route and public copy/title/meta/keyword assignment. No volume/KD/SERP estimates are claimed.
+### Current active batch
+
+PR [#574](https://github.com/yqh-core/dev-tools/pull/574) is the active Main existing-route correctness batch for `/roman-numeral-converter/`, branch `seo/roman-numeral-converter-correctness-2026-12-15`, now rebased onto Main `ecd99c206b86b4947e2d0591bb11ed5eda733b8f`.
+
+- Reject empty Roman input instead of treating it as valid zero.
+- Fix Arabic-result clipboard source to read the computed numeric value rather than stringify the ComputedRef object.
+- Add service-level tests for empty/whitespace, canonical valid values, malformed forms and both conversion directions.
+- Add Main Chromium acceptance for blank/invalid feedback, disabled Copy, recovery on valid input, exact clipboard text (`42` for `XLII`) and a 320px no-overflow screenshot.
+- Register the spec in the Main Verify lane and workflow ownership list, add a dedicated screenshot artifact, and keep the approved action-runtime inventory in sync with the additional `upload-artifact` action.
+
+The first two pre-rebase CI attempts surfaced and fixed only maintenance issues in the validation harness: the explicit action inventory still expected 43 uploads after adding the new screenshot artifact, then the appended unit tests had an extra blank line. Neither was merged. The rebased head must receive fresh exact-head CI and independent Verify; no previous SHA results are reused.
 
 ### Preserved SEO and commercial boundaries
 - 121 tool routes, 121 EN/ZH guide records, 116 primary keywords + 5 intentional aliases, 206 Sitemap URLs, the existing 30% guide novelty/shape safeguards and the English-first single-URL architecture remain unchanged.
 - S1–S12 and S1′ copy freeze remains active; no protected editorial copy changes are authorized.
 - All user-facing features remain free. AdSense remains BLOCKED / UNKNOWN pending owner-side Sites/ads.txt, site-detail, Policy Center Regulatory/TCF and Privacy & Messaging / certified CMP evidence under Issue #196. No account-side review, ad placement, Auto ads or CMP change.
 - Issue #195 remains evidence-gated; no broad CORS/CSP/header change or Cloudflare/DNS change from inference.
-- No traffic, GSC, GA4 event, Bing performance, rankings, ad-performance or revenue data accessed. No Main Production deployment or post-#570 crawl claimed.
+- No traffic, GSC, GA4 event, Bing performance, rankings, ad-performance or revenue data accessed. The post-#573 automated Production crawl and smoke jobs were skipped by the docs-only change detector.
 
 [Current detailed execution checkpoint](./methodology/execution-checkpoint-2026-12-15-mainline-current.md) is the active continuation record. The 2026-12-14 PR #560–#569 section below is retained as a historical snapshot.
 
