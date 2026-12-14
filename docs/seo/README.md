@@ -1,6 +1,6 @@
 ## Live Main checkpoint — 2026-12-14 (Morse existing-route correction candidate)
 
-**Current Main:** `5875e67cfb371fcc990e3d4be1083c74538ae629`. **Latest application-source baseline:** `b62abd14bf49c4e0cc3466837a30442e9007a853` (PR #546 Camera Recorder permission gate); Main commit #547 updates only production crawler Brotli negotiation. Candidate [PR #548](https://github.com/yqh-core/dev-tools/pull/548), branch `seo/morse-code-data-loss-20261214`, exact head `e1830f1478752e02a2615890b1e74d0d94257429`, based directly on current Main. PR is open; CI #49214227005 and Verify #49214226979 were queued when this checkpoint was written.
+**Current Main:** `5875e67cfb371fcc990e3d4be1083c74538ae629`. **Latest application-source baseline:** `b62abd14bf49c4e0cc3466837a30442e9007a853` (PR #546 Camera Recorder permission gate); Main commit #547 updates only production crawler Brotli negotiation. Candidate [PR #548](https://github.com/yqh-core/dev-tools/pull/548), branch `seo/morse-code-data-loss-20261214`, based directly on current Main. The initial code-only candidate head was superseded by follow-up execution-document updates; CI #49214227005 and Verify #49214226979 for that intermediate SHA were cancelled. Only checks matching the final current PR head count toward merge.
 
 ### Current Main exact release evidence
 
