@@ -65,6 +65,7 @@ const REVERSE_MORSE: Record<string, string> = Object.fromEntries(
 );
 
 const EMPTY_RESULT: MorseConversionResult = { output: '', error: '' };
+const hasOwn = (record: Record<string, string>, key: string) => Object.prototype.hasOwnProperty.call(record, key);
 
 export function encodeMorse(raw: string): MorseConversionResult {
   const trimmed = raw.trim();
@@ -74,7 +75,7 @@ export function encodeMorse(raw: string): MorseConversionResult {
 
   // Do not silently drop CJK, emoji, or any other character absent from the map.
   const unsupported = [...new Set(
-    [...trimmed].filter((character) => !/\s/u.test(character) && !Object.hasOwn(MORSE, character.toUpperCase())),
+    [...trimmed].filter((character) => !/\s/u.test(character) && !hasOwn(MORSE, character.toUpperCase())),
   )];
 
   if (unsupported.length > 0) {
@@ -109,7 +110,7 @@ export function decodeMorse(raw: string): MorseConversionResult {
 
   const words = cleaned.split('/');
   const codes = words.flatMap((word) => word.trim().split(/\s+/u).filter(Boolean));
-  const unknown = [...new Set(codes.filter(code => !Object.hasOwn(REVERSE_MORSE, code)))];
+  const unknown = [...new Set(codes.filter(code => !hasOwn(REVERSE_MORSE, code)))];
 
   if (unknown.length > 0) {
     return {
