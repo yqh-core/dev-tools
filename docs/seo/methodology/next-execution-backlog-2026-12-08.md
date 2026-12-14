@@ -1,3 +1,42 @@
+## Current execution overlay — 2026-12-14 (Main production crawl reconciled)
+
+**Main:** `fa350894abb5fcb7ed9bb4d3eebd529e5a39612f`  
+**Application baseline:** `603dc60f62bbbf345c85b2abb4daebd583386237`.
+
+### Completed Mainline application work
+1. PR #545 MAC Vendor Lookup loading/no-match/import-error/retry states — merged `bb6be52`.
+2. PR #546 Camera Recorder explicit media permission — merged `b62abd14`.
+3. PR #547 SiteOne Main Brotli negotiation — merged `5875e67`.
+4. PR #548 Morse unsupported-text/unknown-code data-loss protection — merged `0396fc3`.
+5. PR #549 Token Generator full alphabet + shared unbiased Web Crypto sampler, reused in Password Generator — merged `603dc60`.
+6. PR #550 execution/acceptance/commercialization documentation reconciliation — merged `fa35089`.
+
+### Production technical crawl — exact evidence
+- [Production crawl #49246300874](https://github.com/yqh-core/dev-tools/actions/runs/49246300874) and crawl-quality gate: **SUCCESS** on app revision `603dc60`.
+- [Post-deploy SEO smoke #49246300764](https://github.com/yqh-core/dev-tools/actions/runs/49246300764) and [API Studio smoke #49246300893](https://github.com/yqh-core/dev-tools/actions/runs/49246300893): **SUCCESS**.
+- 260/260 URLs HTTP 200; zero 404; zero redirects; robots.txt 200. Average response 0.163s, slowest non-media response 0.596s.
+- Overall SiteOne technical score 9.0/10 (Performance 10.0, SEO 9.7, Security 8.5, Accessibility 8.4, Best Practices 8.5). This is not a Google ranking or user-acquisition signal.
+- Noindex and external-host skips are interpreted in the dedicated report; no sibling-site crawl is in scope.
+
+### Production-crawl follow-up integrated in this batch
+- Five-route live Brotli probes now record root, tools catalog, API Debugger, JSON Workspace and Token Generator guide instead of treating one homepage response as universal proof.
+- The noindex verification now samples the specific `/legacy/formatcpp/` route associated with the heading warning, plus the legacy root and the existing legacy sample set.
+- These changes are diagnostic/test-only: no response header, edge compression, CSP/CORS, DNS, Cloudflare, consent/CMP or Production configuration changed.
+- Full analysis: `docs/seo/methodology/production-technical-crawl-2026-12-14.md`.
+
+### Current next execution order
+1. Use the next Main technical crawl artifact to reconcile SiteOne's 252-page Brotli heuristic against per-route `Content-Encoding` probes; don't change Cloudflare compression until the discrepancy is proven.
+2. Continue Issue #195 CSP/CORS work using the existing source inventory and dedicated Report-Only Preview evidence; no global header relaxation or broad removal of wildcard ACAO from static Pages resources.
+3. Continue Issue #259 accessibility follow-up with route-specific source attribution for missing form labels/main landmarks/phone links. The current crawl only reports aggregate counts; do not patch shared UI blindly.
+4. Keep noindex legacy/app-shell routes outside sitemap and S1′ copy changes. No new page/keyword-map expansion.
+5. AdSense remains **BLOCKED / UNKNOWN** until owner-side Sites/ads.txt, Policy Center including Regulatory/TCF, and Privacy & Messaging / certified CMP evidence exists.
+
+**Commercial model:** all features remain free; organic Search is acquisition, AdSense is intended revenue only after independent approval and policy/consent compliance. No paywall, subscription, paid API, paid download, account upsell or checkout.
+
+No GSC, GA4, Bing performance, ranking, traffic, ad-performance, earnings or revenue data accessed. No paid spend.
+
+---
+
 ## Current execution overlay — 2026-12-14 (post PR #549 Main verification)
 
 **Current Main:** `603dc60f62bbbf345c85b2abb4daebd583386237`. This overlay supersedes earlier 2026-12-14 candidate snapshots below; retain older snapshots as historical evidence.
