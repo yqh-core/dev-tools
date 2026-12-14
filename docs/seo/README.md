@@ -1,4 +1,24 @@
-## Current Mainline status — 2026-12-14 (PRs #560–#569 integrated)
+## Latest Mainline status — 2026-12-15 (PR #570 integrated)
+
+**Current Main:** `763832d91dd8f341a3978a38de94e11674ad8769` (PR #570 squash merge, 2026-12-14 16:54:49 UTC). PR #570 corrected GuideArticle's async route/locale state handling so stale guide sections cannot appear under a newly selected locale or route. It also added a delayed-Chinese-chunk Chromium regression.
+
+Exact PR-head checks on `84d99928f92ad9d00ea21ca912a7bb9ce51a01c3` passed: CI [#49336343936](https://github.com/yqh-core/dev-tools/actions/runs/49336343936) and independent Verify [#49336343888](https://github.com/yqh-core/dev-tools/actions/runs/49336343888), including Main build/typecheck/Chromium coverage, plus CoderKit and API Studio Previews. Post-merge Main app checks were skipped/reused by the existing classifier; separate API Studio post-merge checks are not Main-site Production evidence. No post-#570 Production deployment/crawl is claimed.
+
+### Current active batch
+The next existing-route candidate from Issue #64 is a static-HTML discovery acceptance for `/tools/`. The source renders `.catalog-card` links from the existing shared tool registry; the existing no-JavaScript request/JSDOM spec does not yet assert full directory coverage. Branch `seo/tools-catalog-static-discovery-2026-12-15` adds an initial-response test for 121 unique tool destinations, rejects empty/duplicate links, checks representative routes, and keeps API Studio's flagship link separate. This is a coverage guard, not a finding of broken live links. Exact-head CI/Verify are required before merge.
+
+### Preserved SEO and commercial boundaries
+- 121 tool routes, 121 EN/ZH guide records, 116 primary keywords + 5 intentional aliases, 206 Sitemap URLs, the existing 30% guide novelty/shape safeguards and the English-first single-URL architecture remain unchanged.
+- S1–S12 and S1′ copy freeze remains active; no protected editorial copy changes are authorized.
+- All user-facing features remain free. AdSense remains BLOCKED / UNKNOWN pending owner-side Sites/ads.txt, site-detail, Policy Center Regulatory/TCF and Privacy & Messaging / certified CMP evidence under Issue #196. No account-side review, ad placement, Auto ads or CMP change is authorized by repository evidence.
+- Issue #195 remains evidence-gated; no broad CORS/CSP/header change or Cloudflare/DNS change from inference.
+- No traffic, GSC, GA4 event, Bing performance, rankings, ad-performance or revenue data accessed. No Main Production deployment or post-#570 crawl claimed.
+
+[Current detailed execution checkpoint](./methodology/execution-checkpoint-2026-12-15-mainline-current.md) is the active continuation record. The 2026-12-14 PR #560–#569 section below is retained as a historical snapshot.
+
+---
+
+## Historical Mainline snapshot — 2026-12-14 (PRs #560–#569 integrated)
 
 **Current Main:** c6293f164e4fb543e98d6a0dc16cbcf3fccf2903 (PR #569 squash merge). Exact-head CI [#49331010408](https://github.com/yqh-core/dev-tools/actions/runs/49331010408) and Verify [#49331010387](https://github.com/yqh-core/dev-tools/actions/runs/49331010387) both **SUCCESS**. Main Verify passed the type/build gates and the Chromium E2E cohort, including the newly added Chinese-locale guide-summary regression. API Studio independent validation also passed. Exact-head CoderKit Pages Preview succeeded. An automatically triggered API Studio Pages Preview is separate and is not Main-site validation. No Main Production deployment, effective Cloudflare edge-header capture or post-merge Production crawl is claimed.
 
@@ -40,7 +60,7 @@ All user-facing DigDevBox features remain free. Organic Search is the acquisitio
 
 **Measurement boundary:** no GSC, GA4 event, Bing performance, rankings, traffic, ad-performance, earnings or revenue data was accessed for #560–#569. No Main Production deployment, DNS/Cloudflare setting, consent/CMP or AdSense account mutation is claimed.
 
-[Current detailed execution checkpoint](./methodology/execution-checkpoint-2026-12-14-mainline-current.md) is the single active checkpoint. Older dated sections below are historical evidence, not current candidates.
+[Historical detailed checkpoint through PR #569](./methodology/execution-checkpoint-2026-12-14-mainline-current.md) is the single active checkpoint. Older dated sections below are historical evidence, not current candidates.
 
 ---
 
