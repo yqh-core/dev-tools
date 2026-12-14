@@ -1,10 +1,11 @@
 # Existing-route acceptance: Token Generator — 2026-12-14
 
 **Repository:** `yqh-core/dev-tools`  
-**Main base:** `0396fc3458c5af08062641fb642c0481e49c7d49`  
+**Original Main base:** `0396fc3458c5af08062641fb642c0481e49c7d49`  
+**Merged Main:** `603dc60f62bbbf345c85b2abb4daebd583386237`  
 **Branch:** `seo/token-generator-csprng-20261214`  
 **Route:** `/token-generator/`  
-**Status:** implementation and tests prepared; exact-head CI / Verify pending.
+**Status:** MERGED into Main via PR #549; exact PR CI/Verify and post-merge Main CI/Verify all successful.
 
 ## Source-confirmed defects
 
@@ -53,5 +54,7 @@ AdSense remains BLOCKED / UNKNOWN pending current owner-side Sites/ads.txt, Poli
 - Source findings: **VERIFIED** against Main `0396fc3`.
 - Shared Web Crypto sampler, Token Generator fix and Password Generator refactor: **ADDED**.
 - Unit and existing-route browser coverage: **ADDED**.
-- Exact-head CI / Verify and Main release gates: **PENDING**.
-- Production deployment: **NOT CLAIMED**.
+- PR CI [#49243803772](https://github.com/yqh-core/dev-tools/actions/runs/49243803772) and Verify [#49243803878](https://github.com/yqh-core/dev-tools/actions/runs/49243803878): **SUCCESS** on exact PR head `925cde1`.
+- Squash merge commit: `603dc60f62bbbf345c85b2abb4daebd583386237`.
+- Post-merge Main CI [#49245935104](https://github.com/yqh-core/dev-tools/actions/runs/49245935104) and Verify [#49245935083](https://github.com/yqh-core/dev-tools/actions/runs/49245935083): **SUCCESS** on exact Main `603dc60`, including post-merge API Studio validation and aggregate Build.
+- No manual Production deployment, DNS, Cloudflare/Pages, consent/CMP or AdSense mutation was performed. CI/Verify are technical release evidence, not proof of a manually initiated Production release.
