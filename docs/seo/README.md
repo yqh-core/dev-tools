@@ -10,7 +10,7 @@ No traffic, search-performance, analytics-event, advertising-performance or reve
 
 ---
 
-## Current Mainline status — 2026-12-14 (PRs #560–#569 integrated)
+## Prior Mainline status — 2026-12-14 (Main `c6293f164e4fb543e98d6a0dc16cbcf3fccf2903`; PRs #560–#569)
 
 **Current Main:** c6293f164e4fb543e98d6a0dc16cbcf3fccf2903 (PR #569 squash merge). Exact-head CI [#49331010408](https://github.com/yqh-core/dev-tools/actions/runs/49331010408) and Verify [#49331010387](https://github.com/yqh-core/dev-tools/actions/runs/49331010387) both **SUCCESS**. Main Verify passed the type/build gates and the Chromium E2E cohort, including the newly added Chinese-locale guide-summary regression. API Studio independent validation also passed. Exact-head CoderKit Pages Preview succeeded. An automatically triggered API Studio Pages Preview is separate and is not Main-site validation. No Main Production deployment, effective Cloudflare edge-header capture or post-merge Production crawl is claimed.
 
