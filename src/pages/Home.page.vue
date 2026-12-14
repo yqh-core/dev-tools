@@ -284,7 +284,28 @@ if (LEGACY_POPULAR_TOOL_PATHS.length !== 12) {
 }
 assertHomeToolPaths(LEGACY_POPULAR_TOOL_PATHS, 'LEGACY_POPULAR_TOOL_PATHS', toolsWithCategory);
 
-// Product-shell destinations (e.g. API Studio) may be primary entries without being tools-index routes.
+// A task card's primary CTA must match its first task tool. Product-shell destinations
+// are the only explicit exception because they do not belong to the tool registry.
+// This keeps the card icon, accessible name and primary destination describing one task.
+const PRODUCT_SHELL_PRIMARY_PATHS = new Set(['/api-studio']);
+const featuredTaskIds = FEATURED_TASKS.map(task => task.id);
+if (new Set(featuredTaskIds).size !== FEATURED_TASKS.length) {
+  throw new Error('[Home.page] FEATURED_TASKS contains duplicate task ids');
+}
+const featuredPrimaryPaths = FEATURED_TASKS.map(task => task.primaryPath);
+if (new Set(featuredPrimaryPaths).size !== FEATURED_TASKS.length) {
+  throw new Error('[Home.page] FEATURED_TASKS contains duplicate primary destinations');
+}
+const misalignedPrimaryTasks = FEATURED_TASKS.filter((task) => {
+  return !PRODUCT_SHELL_PRIMARY_PATHS.has(task.primaryPath)
+    && task.toolPaths[0] !== task.primaryPath;
+});
+if (misalignedPrimaryTasks.length > 0) {
+  throw new Error(
+    `[Home.page] Featured task primary destination must match the first task tool: ${misalignedPrimaryTasks.map(task => task.id).join(', ')}`,
+  );
+}
+
 const FEATURED_TASK_PATHS = [...new Set(FEATURED_TASKS.flatMap(task => task.toolPaths))];
 assertHomeToolPaths(FEATURED_TASK_PATHS, 'FEATURED_TASKS', toolsWithCategory);
 assertHomeToolPaths(
