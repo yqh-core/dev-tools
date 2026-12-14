@@ -79,7 +79,7 @@ SiteOne's summary flags 2 pages with missing form labels, 3 pages without a main
 
 ## Follow-up now incorporated in the existing crawl workflow
 
-- The live Brotli step now samples five representative Main URLs rather than using the homepage as the only direct edge probe. This is evidence collection only; failures remain warnings until the SiteOne mismatch is explained.
+- The live Brotli step is extended to sample five representative Main URLs rather than using the homepage as the only direct edge probe. This is evidence collection only; the new per-route results await a post-merge crawl and failures remain warnings until the SiteOne mismatch is explained.
 - The legacy noindex verification samples `/legacy/` and `/legacy/formatcpp/` in addition to the previously sampled legacy routes, so the exact legacy page associated with the heading warning is covered.
 - No new runner, GitHub Action, workflow lane or product test project was added.
 
