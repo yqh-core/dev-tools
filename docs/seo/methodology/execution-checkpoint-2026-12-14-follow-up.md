@@ -70,12 +70,27 @@ Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the executio
 - [PR #558](https://github.com/yqh-core/dev-tools/pull/558) merged to Main as `45f434091f6fe36c3cd3b414a465dc2b936b11b1`. The locked `plausible-tracker@0.3.8` is deprecated; upstream `plausible/plausible-tracker` is archived and directs users to `@plausible-analytics/tracker`. This is a maintenance finding, not proof that Production tracking is active or a known vulnerability. `VITE_TRACKER_ENABLED`, `VITE_PLAUSIBLE_DOMAIN` and `VITE_PLAUSIBLE_API_HOST` must be confirmed before any migrate/remove decision. No package, event, consent or Production change was made.
 - Google AdSense requirements were rechecked against current official guidance: ownership verification / ads.txt are not equivalent to approval; a site must pass review and show **Ready** in Sites before serving ads. Google also expects sufficient unique value, original useful content, clear navigation and pages that deliver their promised service. For personalized ads to users in the EEA, UK and Switzerland, Google requires a Google-certified CMP integrated with IAB TCF. These are readiness requirements, not an assertion that DigDevBox is approved. Owner-side evidence remains outstanding in [Issue #196](https://github.com/yqh-core/dev-tools/issues/196).
 
-### Existing-tool accessibility continuation — clean Mainline candidate
+### Existing-tool accessibility batch — merged to Main
 
-- Original [PR #556](https://github.com/yqh-core/dev-tools/pull/556) corrected head `3106d7667a7046e829902065648a4dbc2ac7a1b4` completed generic CI [#49294069645](https://github.com/yqh-core/dev-tools/actions/runs/49294069645) and independent Verify [#49294069792](https://github.com/yqh-core/dev-tools/actions/runs/49294069792) successfully. Its Cloudflare deployment was Preview only.
-- Main advanced through #557, #558 and #559 while #556 remained open. The shared README was reconciled, but GitHub continued to report the old PR as not mergeable. No stale-base merge was attempted.
-- The same four-route improvements, localization labels, E2E coverage and checkpoint are preserved on clean Mainline branch `seo/existing-tool-mobile-a11y-mainline-2026-12-14`, based on current Main `3a8f101938bbfcdcd6570ca25837d0add644bc42`. The new PR will receive its own exact-head CI and independent Verify before merge.
-- The old #556 branch is historical / superseded; no Production deployment or protected public copy / SEO metadata change is claimed.
+- [PR #560](https://github.com/yqh-core/dev-tools/pull/560) merged by squash to Main as `72c2ec8e835dcfa5f22f46b7433f49c5de35065e`, based on current Main `3a8f101`.
+- Exact candidate head: `2c08522d6a643c0f142ba6355bcb9da01ac9a549`.
+- CI [#49297495934](https://github.com/yqh-core/dev-tools/actions/runs/49297495934) and independent Verify [#49297495821](https://github.com/yqh-core/dev-tools/actions/runs/49297495821): **SUCCESS**. Main type/build, SEO/example gates, broad Chromium E2E, responsive screenshot generation, artifact integrity and aggregate Build passed.
+- Post-merge Main CI [#49300394947](https://github.com/yqh-core/dev-tools/actions/runs/49300394947) and Verify [#49300394849](https://github.com/yqh-core/dev-tools/actions/runs/49300394849): **SUCCESS**. Exact-tree reuse was verified by the repository's classifier; docs classifier and aggregate Build passed, while app-specific lanes were skipped as safe tree-identical reuse.
+- Old PRs #448, #452 and #556 were closed unmerged as superseded; no unique needed changes were dropped. The existing Percentage Calculator mobile/keyboard test was already in Main and was not duplicated.
+
+### Bounded CSP reduction — PR #561
+
+- Candidate: [PR #561](https://github.com/yqh-core/dev-tools/pull/561), branch `seo/externalize-prerender-footer-style-mainline-2026-12-14`, based directly on Main `72c2ec8`.
+- The static prerender footer in `scripts/build-seo.mjs` previously emitted a fixed inline style attribute. The PR moves those exact style declarations into the already-loaded same-origin `public/css/dd-shell.css`, preserving the footer's max-width, spacing, border, font-size and line-height.
+- The normal per-page build output guard also requires the footer and rejects a footer opening tag with any inline style attribute.
+- Exact-head generic CI #49300673227 and independent Verify #49300673168 are in progress at this checkpoint. Lint, API relay Worker lint/bundle, dependency install, SEO example/crawler prechecks have passed; no failure is reported. Merge only after both exact-head checks are terminal SUCCESS.
+- This removes one deterministic inline-style consumer only. It does not prove all inline styles are gone, does not authorize removing `style-src 'unsafe-inline'`, and does not change `public/_headers`, any CSP/CORS directive or Production setting.
+
+### Accessibility issue #259 close-out
+
+- Issue [#259](https://github.com/yqh-core/dev-tools/issues/259) closed as completed after source/crawl reconciliation. API Studio's visually-hidden H1 was fixed in #358; the build pipeline guarantees exactly one `<main>` on every prerendered static/tool/guide page; remaining form/heading crawl rows map to intentional noindex legacy URLs; example phone numbers are not contact links.
+- Unattributed/inconsistent SiteOne main-landmark aggregates do not justify changing the shared layout. Effective Production CSP/CORS and API Debugger sandbox work remain under #195.
+
 
 ### Current commercialization state
 
