@@ -121,7 +121,7 @@ test.describe('Tool - Numeronym generator', () => {
       await input.fill('internationalization, supercalifragilisticexpialidocious; accessibility\nmultilingualization');
       await expect(batch).toBeVisible();
       await expect(batch.getByRole('columnheader')).toHaveCount(4);
-      await expect(batch.locator('th').evaluateAll(headers => headers.every(header => header.getAttribute('scope') === 'col'))).toBe(true);
+      expect(await batch.locator('th').evaluateAll(headers => headers.every(header => header.getAttribute('scope') === 'col'))).toBe(true);
       await expect(page.getByTestId('numeronym-batch-scroll')).toHaveCSS('overflow-x', 'auto');
       await assertPageFits();
       await page.screenshot({
