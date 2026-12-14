@@ -14,7 +14,7 @@ The source review identified:
 
 - **30 of the 121 tool routes** persist at least one input, workflow, history item or setting in browser localStorage.
 - Additional site-wide local persistence stores language choice, favourites, recently used tool paths, collapsed navigation state and whether a tool guide was opened.
-- Four request families are present in the main-site product code: WHOIS/RDAP lookup, HTTP Status checking, Today in History data loading and the API Debugger relay. The first three use the common first-party tool-fetch helper; API Debugger has its own explicit POST relay.
+- Four request families are present in the main-site product code: WHOIS/RDAP lookup, HTTP Status checking, Today in History data loading and the API Debugger relay. The first three use the common first-party tool-fetch helper; API Debugger has its own explicit POST relay. The relay also processes the client IP for abuse prevention; its effective Production limiter mode is UNKNOWN.
 - Several other tools use browser capabilities locally: FileReader / ArrayBuffer, Blob object URLs, clipboard, dedicated Web Workers and camera / microphone recording. These are not, by themselves, evidence of an upload to DigDevBox.
 - Optional GA4 analytics code, a build-time optional Plausible tracker and an AdSense loader are separate from tool processing. The current production values for the Plausible build flag, live AdSense approval / serving and CMP configuration cannot be established from repository source alone.
 
@@ -125,6 +125,11 @@ A generic query-parameter-or-storage helper also exists in src/composable/queryP
 
 **Disclosure implication:** this workflow should be described as browser-local configuration with explicit first-party relay and user-selected outbound requests. The API Debugger's localStorage is not an encrypted secrets vault.
 
+**Rate-limit identity and metadata (separate from request content):**
+- The relay reads the Cloudflare-provided cf-connecting-ip value to apply per-IP abuse limits. In the default local mode (API_RELAY_RATE_LIMIT_MODE absent or local), the Pages Function uses an in-isolate Map keyed by the raw IP and stores request timestamps. It prunes timestamps older than the 60-second rate window when that IP is seen again and evicts oldest Map entries when the bucket count exceeds 5,000 (down to 4,000); it is in-memory state, not a durable application database. An idle IP key can remain in that isolate until eviction or isolate disposal, so do not describe this as a guaranteed 60-second deletion.
+- If the environment selects shared mode, the function HMAC-SHA256s the IP using API_RELAY_RATE_LIMIT_HMAC_KEY and derives the Durable Object identity from that digest. The Durable Object stores only rate-window timestamps and short concurrency leases (20-second TTL); its cleanup alarm removes expired timestamps/leases. The limiter request itself carries a lease ID, not the user's API URL, headers or body. The HMAC-derived identity is pseudonymous rather than the raw IP, but the effective Worker/Pages binding and secret remain external configuration.
+- functions/api/apiproxy.js defaults the mode to local when no mode variable is set. The repository does not establish the effective Production mode, whether the shared binding/secret are configured, or the platform-level retention of edge request metadata. workers/api-relay-limiter/wrangler.toml sets observability.enabled=false for that Worker configuration; this does not establish all Pages/Cloudflare edge logging settings.
+
 ## 6. Browser-local operations that are not equivalent to uploads
 
 The component / helper review found these local browser processing patterns:
@@ -172,7 +177,7 @@ Source evidence: package.json declares the api-studio bin as dist-cli/api-studio
 ## 8. Retention and trust boundaries
 
 - Browser-local storage is not cloud storage, but it is still persistence. The API Debugger stores request data and credential-bearing values in localStorage without encryption at rest; the UI's masking / safe-export behaviour does not encrypt the underlying browser value.
-- The reviewed main-site Pages Function source did not show explicit application-level persistence of WHOIS, HTTP Status or API Debugger request bodies. This is not evidence that Cloudflare infrastructure logs, operational telemetry or provider-side logs do not exist.
+- The reviewed main-site Pages Function source did not show explicit application-level persistence of WHOIS, HTTP Status or API Debugger request bodies. The API Debugger relay does process the client IP for per-IP abuse control: raw IP in the default in-memory isolate Map, or HMAC-derived Durable Object identity plus rate timestamps / short leases in optional shared mode. Effective Production mode is UNKNOWN. This is not evidence that Cloudflare infrastructure logs, operational telemetry or provider-side logs do not exist.
 - Retention / access practices for Cloudflare Pages and DNS providers, RDAP providers, user-selected target services, Google Analytics, Plausible (if enabled) and AdSense were not established from the source tree.
 - Do not claim a zero-retention guarantee or "we collect nothing" until the infrastructure and third-party retention boundaries are verified.
 - The API Studio app shell and its independent product deployment have additional local environment / collection / run-history state in src/pages/ApiStudio.page.vue. The noindex /api-studio/ app shell is not one of the 121 main-site tool routes; keep its separate property and disclosure review out of this main-site route count.
@@ -187,11 +192,10 @@ Source evidence: package.json declares the api-studio bin as dist-cli/api-studio
 
 ## 10. Remaining evidence gaps and next steps
 
-1. **Complete transitive source review:** trace indirect network / persistence behaviour in any remaining imported runtime helpers and third-party packages before labelling the full 121-route data-flow inventory exhaustive. The component pass found the main known sinks but is not a substitute for reviewing every imported module.
-2. **Production build configuration:** obtain an evidence-backed value for VITE_TRACKER_ENABLED and any related tracker configuration from the Pages deployment setup. Source defaults are not production proof.
-3. **Platform-level retention:** verify the applicable Cloudflare Pages / Functions logging and retention configuration and the relevant provider disclosure boundaries. These cannot be inferred from the repository's function code.
-4. **Publisher evidence:** keep Issue #196 blocked until owner-side Sites / ads.txt, Policy Center Regulatory / TCF and Privacy & Messaging / CMP evidence is available for this exact property.
-5. **Coordinated bilingual copy:** only after the remaining inventory, platform evidence and formal S1′ copy clearance are complete, prepare one source-backed EN/ZH About / FAQ / Privacy change with regression tests. Do not publish piecemeal wording.
+1. **Remaining transitive boundary review:** the 134 Vue component pass and 105 selected runtime TypeScript helper pass found the known browser sinks and no additional browser-route request family. Still trace imported third-party runtime behavior where material; this is not a full dependency audit or a universal claim about every dependency.
+2. **Production configuration and retention:** obtain evidence for VITE_TRACKER_ENABLED, API_RELAY_RATE_LIMIT_MODE, the shared limiter binding/secret (if enabled), Cloudflare Pages / Functions / Worker edge logging-retention settings, and relevant third-party provider retention boundaries. Source defaults are not production proof.
+3. **Publisher evidence:** keep Issue #196 blocked until owner-side Sites / ads.txt, Policy Center Regulatory / TCF and Privacy & Messaging / CMP evidence is available for this exact property.
+4. **Coordinated bilingual copy:** only after the remaining inventory, platform evidence and formal S1′ copy clearance are complete, prepare one source-backed EN/ZH About / FAQ / Privacy change with regression tests. Do not publish piecemeal wording.
 
 ## Evidence references
 

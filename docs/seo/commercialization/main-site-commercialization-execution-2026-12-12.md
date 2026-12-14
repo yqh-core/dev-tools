@@ -1,3 +1,13 @@
+## Latest commercialization status — 2026-12-14 (API relay identity / retention boundary)
+
+- Source inspection confirms that API Debugger relay abuse protection processes cf-connecting-ip. Default mode uses an in-memory per-isolate Map keyed by raw IP with timestamp buckets and bounded eviction; optional shared mode derives a Durable Object key using HMAC and stores rate timestamps / short concurrency leases. The code defaults to local mode if no mode variable is present, but effective Production mode, binding/secret and Pages edge retention are UNKNOWN.
+- This metadata is separate from the relayed request body. The source comment and reviewed Function code do not show application-level request/response body logging or persistence; this is not a zero-retention guarantee for Cloudflare infrastructure.
+- The exact behavior and evidence gaps are recorded in [tool-data-flow-inventory-2026-12-14.md](./tool-data-flow-inventory-2026-12-14.md), sections 5.4 and 8. Do not publish a blanket 'no data retained' claim. Public About/FAQ/Privacy remains frozen under S1′.
+- All user-facing features remain free. AdSense is still BLOCKED / UNKNOWN pending owner-side Sites / ads.txt, Policy Center Regulatory / TCF, and Privacy & Messaging / certified CMP evidence.
+- No traffic, analytics, rankings, ad-performance or revenue data accessed. No CMP, consent, Cloudflare, account, ad or Production setting changed.
+
+---
+
 ## Latest commercialization status — 2026-12-14 (separate API Studio CLI boundary)
 
 - A targeted review of 105 likely data-boundary runtime TypeScript helper files found no additional browser-route network sink, but confirmed the separately built API Studio CLI path. It reads local collection / environment / iteration files, writes local reports, and sends requests directly from the user's Node runtime to selected API targets rather than through DigDevBox's browser relay.

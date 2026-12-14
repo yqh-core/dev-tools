@@ -1,3 +1,14 @@
+## Latest execution reconciliation — 2026-12-14 (API relay abuse-control metadata)
+
+**Main baseline:** 47fe4e30d74305b4270c109f0ff1ecf204ecf55f.
+
+- The API Debugger relay reads the Cloudflare-provided client IP for per-IP rate control. Source supports a default local isolate Map keyed by raw IP (60-second request window, bounded bucket eviction) and an optional shared Durable Object mode using an HMAC-derived identifier, timestamps and short concurrency leases.
+- The effective Production mode, binding/secret and Pages / edge log-retention configuration are not evidenced in the repository. The new inventory explicitly separates abuse-control metadata from request content and records the exact source-level behavior without implying zero retention.
+- Full evidence: [tool data-flow inventory](./commercialization/tool-data-flow-inventory-2026-12-14.md), section 5.4 and section 8. Public copy remains S1′-held; AdSense remains BLOCKED / UNKNOWN; all products remain free.
+- No traffic, GSC, GA4, Bing performance, ranking, ad-performance or revenue data accessed.
+
+---
+
 ## Latest execution reconciliation — 2026-12-14 (API Studio CLI boundary)
 
 **Main baseline:** 3afdb769999a885c57a05f36ff7cc4f8cee2fb9e.
