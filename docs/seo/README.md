@@ -1,3 +1,20 @@
+## Current Mainline status — 2026-12-14 (PR #560 integrated)
+
+[PR #560](https://github.com/yqh-core/dev-tools/pull/560) merged the four-route accessibility / responsive acceptance batch to Main as `72c2ec8e835dcfa5f22f46b7433f49c5de35065e`.
+
+- Math Evaluator: visible programmatic input name and accessible-name browser acceptance.
+- Numeronym Generator: localized accessible input/table names, column header scope, bounded table scrolling, keyboard and 390px/320px acceptance.
+- Text Statistics: native localized text-field label, named/scoped term table, bounded scrolling, long-token/Unicode keyboard/mobile acceptance.
+- ETA Calculator: full-width optional pause input and 320px observed-pace + weekday schedule + deadline workflow.
+- Exact-head CI [#49297495934](https://github.com/yqh-core/dev-tools/actions/runs/49297495934) and independent Verify [#49297495821](https://github.com/yqh-core/dev-tools/actions/runs/49297495821): **SUCCESS**. Main Chromium E2E, responsive screenshot uploads, artifact validation and aggregate build all passed. Post-merge Main CI/Verify [#49300394947](https://github.com/yqh-core/dev-tools/actions/runs/49300394947) / [#49300394849](https://github.com/yqh-core/dev-tools/actions/runs/49300394849) reused the exact successful candidate tree; required docs classifier and aggregate Build passed and application lanes were skipped under tree-identical validation reuse.
+- Stale PRs #448, #452 and #556 are closed unmerged as superseded; their remaining required changes are represented in #560/Main.
+
+Current bounded CSP follow-up: [PR #561](https://github.com/yqh-core/dev-tools/pull/561) removes one known inline style from the prerendered SEO footer and moves the same declarations to the already-loaded `public/css/dd-shell.css`. It adds a generated-output assertion that every prerendered footer exists and contains no inline style attribute. The current exact-head CI and Verify are running without recorded failures; they must pass before merge. This reduces one inline style only and does **not** authorize any `style-src` CSP change.
+
+The main-site operating baseline remains 121 tool routes, 121 EN/ZH guide records, 116 primary keyword records + 5 intentional aliases, 121 generated guides, 547 resolving guide-to-guide links, and a 206-URL Sitemap. Keep the 30% guide-novelty safeguard, English-first single-URL model and S1′ public-copy freeze. All products/features remain free. AdSense stays BLOCKED / UNKNOWN pending owner-side Sites/ads.txt, Policy Center (including Regulatory/TCF) and Privacy & Messaging / certified CMP evidence in #196. No traffic or analytics data is used as a decision input.
+
+---
+
 ## Current candidate checkpoint — 2026-12-14 (PR #556)
 
 [Existing-tool mobile accessibility checkpoint](./methodology/mobile-a11y-checkpoint-2026-12-14-pr556.md) records the four-route scope, the initial exact-head validation failure and the narrowly corrected test assertion. Original corrected-head CI and Verify passed; the clean Mainline successor requires its own exact-head validation before merge.
