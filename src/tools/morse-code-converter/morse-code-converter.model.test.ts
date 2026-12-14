@@ -34,7 +34,7 @@ describe('Morse code conversion', () => {
     });
     expect(decodeMorse('... ........ ---')).toEqual({
       output: '',
-      error: 'Unknown Morse sequence(s): ......... Check the letter groups before decoding.',
+      error: 'Unknown Morse sequence(s): ........ Check the letter groups before decoding.',
     });
   });
 
