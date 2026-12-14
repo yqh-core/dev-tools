@@ -41,7 +41,7 @@ test.describe('SEO existing-route acceptance - Morse Code Converter', () => {
     await expect(output(page)).toContainText('SOS OK');
 
     await input(page).fill('... ........ ---');
-    await expect(page.getByRole('alert')).toContainText('Unknown Morse sequence(s): .........');
+    await expect(page.getByRole('alert')).toContainText('Unknown Morse sequence(s): ........');
     await expect(output(page)).toHaveCount(0);
 
     await input(page).fill('... , ---');
