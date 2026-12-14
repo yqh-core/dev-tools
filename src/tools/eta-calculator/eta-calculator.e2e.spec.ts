@@ -451,6 +451,9 @@ test.describe('ETA Calculator weekday schedule in the device timezone', () => {
 });
 
 test('keeps observed pace, weekday schedule and deadline usable at 320px', async ({ page }, testInfo) => {
+  await page.addInitScript(() => {
+    Date.now = () => Date.parse('2026-12-14T09:00:00Z');
+  });
   await page.setViewportSize({ width: 320, height: 844 });
   await page.goto('/eta-calculator');
   await page.getByTestId('eta-scenario-migration').click();
@@ -469,12 +472,7 @@ test('keeps observed pace, weekday schedule and deadline usable at 320px', async
   await fill('eta-pause-minutes', '15');
 
   const deadline = page.getByTestId('eta-deadline-input');
-  await deadline.fill(await page.evaluate(() => {
-    const date = new Date(Date.now() + 6 * 60 * 60 * 1000);
-    const pad = (value: number) => String(value).padStart(2, '0');
-    const datePart = [date.getFullYear(), pad(date.getMonth() + 1), pad(date.getDate())].join('-');
-    return `${datePart}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
-  }));
+  await deadline.fill('2026-12-15T15:00');
 
   await expect(page.getByTestId('eta-observed-rate')).toContainText('100');
   await expect(page.getByTestId('eta-working-start')).toBeVisible();
