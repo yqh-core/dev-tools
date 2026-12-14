@@ -69,7 +69,7 @@ test.describe('Static HTML internal-link discovery', () => {
     await expect(page.locator('#what-it-is')).toContainText('Estimate remaining task time');
 
     let delayedGuideChunks = 0;
-    await page.route(/guides\\.zh.*\\.js/, async (route) => {
+    await page.route(/guides[.]zh.*[.]js/, async (route) => {
       delayedGuideChunks += 1;
       await new Promise(resolve => setTimeout(resolve, 750));
       await route.continue();
