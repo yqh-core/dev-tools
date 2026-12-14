@@ -1,19 +1,24 @@
-# Main-site browser acceptance coverage — current reconciliation (2026-12-14, post PR #548 merge)
+# Main-site browser acceptance coverage — current reconciliation (2026-12-14, after PR #549)
 
-**Current Main:** `0396fc3458c5af08062641fb642c0481e49c7d49`  
-**Morse PR #548:** merged as `0396fc3`; exact PR CI + Verify and post-merge Main CI + Verify all **SUCCESS**.  
-**Current candidate:** `seo/token-generator-csprng-20261214`, based on Main above.  
-**Scope:** Existing DigDevBox Main routes only.
+**Current Main:** `603dc60f62bbbf345c85b2abb4daebd583386237`  
+**PR #548 Morse:** merged; exact PR CI/Verify and post-merge Main CI/Verify all **SUCCESS**.  
+**PR #549 Token Generator:** merged; exact PR CI/Verify and post-merge Main CI/Verify all **SUCCESS**.  
+**Scope:** existing DigDevBox Main routes only.
 
-## Newly integrated acceptance
+## Newly integrated and verified acceptance
 
-- `/morse-code-converter/` is now covered by a dedicated pure-model unit suite and Main Chromium browser suite. It verifies supported mappings, unsupported CJK/emoji rejection, invalid dot/dash sequence handling, error recovery, word separators and 320px horizontal overflow. PR #548 is merged; post-merge Main checks passed.
-- The token generator already had Main browser coverage and a 320px screenshot. The current candidate extends that same existing spec with an out-of-range query parameter case; no new test lane or screenshot artifact is introduced.
-- Token unit tests now explicitly cover the complete uppercase/lowercase alphabets (including N/n), use of Web Crypto, rejection sampling and the existing symbol set. A shared utility test suite verifies unbiased integer sampling and invalid inputs.
+- `/morse-code-converter/`: dedicated pure-model unit suite and Main Chromium suite cover supported mappings, unsupported CJK/emoji rejection, invalid Morse groups, no-partial-output behavior, recovery, pipe word separators and 320px overflow. PR #548 merged as `0396fc3`.
+- `/token-generator/`: existing Main E2E suite retains title, alphabet, refresh, symbols and 320px assertions. PR #549 adds:
+  - service unit coverage proving full uppercase/lowercase alphabets (including N/n);
+  - enabled classes, symbol set, custom Unicode code points and invalid length boundaries;
+  - direct Web Crypto use and absence of `Math.random()` in token generation;
+  - a browser guard for an out-of-range `length=513` URL parameter.
+- Shared `src/utils/secureRandom.ts` has unit coverage for unbiased rejection sampling, Web Crypto and invalid source/range values; Password Generator reuses the helper and is covered by the independent API Studio lane.
+- PR #549 Verify included the Main Chromium cohort, Token Generator 320px screenshot, all required screenshot artifacts, API Studio independent build/browser verification and aggregate Build. Post-merge Main CI/Verify passed.
 
 ## Remaining historical source-review candidates
 
-The following names are still inventory candidates from the prior review, not confirmed defects:
+These are inventory candidates, not confirmed defects; inspect current implementation and user-task risk before changing code or adding coverage:
 
 - `ascii-table`
 - `ascii-text-drawer`
@@ -28,7 +33,6 @@ The following names are still inventory candidates from the prior review, not co
 - `keycode-info`
 - `linux-commands`
 - `lorem-ipsum-generator`
-- `morse-code-converter` — resolved by PR #548; retain here only as historical inventory.
 - `random-port-generator`
 - `reaction-time-test`
 - `roman-numeral-converter`
@@ -36,9 +40,10 @@ The following names are still inventory candidates from the prior review, not co
 - `text-to-nato-alphabet`
 - `today-in-history`
 
-Inspect implementation, shared suites and task risk before adding coverage or changing code. Never add tests merely to raise a count.
+Never add tests merely to raise a count. Missing local E2E coverage is not proof of a defect.
 
-No URL, sitemap, route inventory, keyword map, title/H1/meta, guide copy, canonical, robots, locale, consent, AdSense, Production, DNS or Cloudflare configuration changed in the Morse merge or the token candidate. No traffic, GSC, GA4, Bing, ranking, ad or revenue data was accessed.
+No route, URL, keyword map, title/H1/meta, guide, canonical, robots, Sitemap, locale, consent, AdSense, DNS, Cloudflare or Production setting changed in #548/#549. No traffic, GSC, GA4, Bing performance, ranking, ad or revenue data was accessed.
+
 
 ---
 
