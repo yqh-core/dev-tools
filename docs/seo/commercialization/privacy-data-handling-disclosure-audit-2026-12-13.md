@@ -4,7 +4,7 @@
 
 # Privacy, storage and request-path disclosure audit — 2026-12-13
 
-> Status: **SOURCE AUDIT COMPLETE / PUBLIC COPY RELEASE HELD**. Findings below are source-backed repository observations, not a legal opinion, a live network capture, a full exhaustive inventory of every tool's runtime request behavior, or permission to change protected public copy.
+> Status: **INITIAL SOURCE AUDIT + ROUTE-COMPONENT PASS COMPLETE / TRANSITIVE DEPENDENCY AND PLATFORM RETENTION REVIEW PENDING / PUBLIC COPY RELEASE HELD**. Findings below are source-backed repository observations, not a legal opinion, a live network capture, a full exhaustive inventory of every tool's runtime request behavior, or permission to change protected public copy.
 
 ## Executive result
 
