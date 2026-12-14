@@ -1,3 +1,13 @@
+## Latest commercialization status — 2026-12-14 (separate API Studio CLI boundary)
+
+- A targeted review of 105 likely data-boundary runtime TypeScript helper files found no additional browser-route network sink, but confirmed the separately built API Studio CLI path. It reads local collection / environment / iteration files, writes local reports, and sends requests directly from the user's Node runtime to selected API targets rather than through DigDevBox's browser relay.
+- The CLI is not a browser route and is excluded from the 121-route / 30-localStorage-route inventory. Its separately documented child-process sandbox is not a complete malicious-code security boundary; same-account filesystem/direct-network residuals remain. Any public distribution or promotion needs its own disclosure and security review. Repository bin/build configuration does not establish npm publication.
+- Full boundary is recorded in [tool-data-flow-inventory-2026-12-14.md](./tool-data-flow-inventory-2026-12-14.md), section 7A. No paid tier, fee, package publication, account or checkout status is inferred.
+- All products remain free; AdSense remains BLOCKED / UNKNOWN pending owner-side Sites / ads.txt, Policy Center Regulatory / TCF and Privacy & Messaging / certified CMP evidence. S1′ public copy remains held.
+- No traffic, analytics, ranking, ad-performance or revenue data accessed. No ad, consent, CMP, account or Production setting changed.
+
+---
+
 ## Latest commercialization status — 2026-12-14 (main-site data-flow inventory)
 
 - The first-pass component inventory now identifies 30/121 main-site tool routes with browser-local persistence, plus global locale, favourites, recent-tool paths and interface preferences. LocalStorage is not cloud sync, but it is still storage; API Debugger credential-bearing values are not encrypted at rest.

@@ -1,6 +1,6 @@
 # Main-site tool and data-flow inventory — 2026-12-14
 
-> **Status: SOURCE REVIEW / CLIENT-COMPONENT PASS COMPLETE; TRANSITIVE DEPENDENCIES AND PRODUCTION-PLATFORM RETENTION NOT FULLY VERIFIED; PUBLIC COPY RELEASE HELD.** This is an engineering inventory, not a legal opinion, live network capture, account attestation or authorization to change public copy.
+> **Status: 121-ROUTE COMPONENT REVIEW + SELECTED RUNTIME-HELPER REVIEW COMPLETE; TRANSITIVE DEPENDENCIES AND PRODUCTION-PLATFORM RETENTION NOT FULLY VERIFIED; PUBLIC COPY RELEASE HELD.** This is an engineering inventory, not a legal opinion, live network capture, account attestation or authorization to change public copy.
 
 **Repository:** yqh-core/dev-tools  
 **Main baseline inspected:** 3f0d9f8b93426020c15bb35f73e2e851f32490b0  
@@ -25,6 +25,7 @@ The source review identified:
 This read-only pass inspected the current Main source tree, including:
 
 - All 134 Vue component files under src/tools (including nested tool subcomponents).
+- 105 runtime TypeScript helper files selected by likely data-boundary paths (service / engine / store / worker / API / request / file / media / parser / sandbox / pipeline). This is a targeted path-based pass, not every runtime TypeScript module in the repository.
 - Shared app and layout components that own language, navigation, recent-use and guide state.
 - src/tools/tools.store.ts, src/stores/style.store.ts, src/composable/toolFetch.ts and src/composable/copy.ts.
 - The known main-site request-bearing tool components and their corresponding Pages Functions.
@@ -146,6 +147,28 @@ These are findings from the inspected source paths, not a universal guarantee ab
 
 GA4 analytics consent is not advertising consent. Do not treat the analytics script as a substitute for the Google-certified CMP / IAB TCF requirements that may apply to AdSense ad serving in relevant regions. No ad placement, Auto ads, CMP, consent, account setting or AdSense review request was changed by this work.
 
+## 7A. Separate API Studio CLI distribution boundary (not one of the 121 browser routes)
+
+The repository also contains an API Studio CLI execution entry. It is not registered in src/tools/index.ts, is not a browser page and is excluded from both the 121-route main-site inventory and the 30-route browser-localStorage count.
+
+Source evidence: package.json declares the api-studio bin as dist-cli/api-studio-cli.mjs, provides build:cli / cli scripts, and build:main builds the CLI. docs/api-cli/README.md documents local build/run. These facts establish repository build and packaging configuration only; they do not establish that a package has been published to npm or that an end-user downloaded it.
+
+**CLI local filesystem path:**
+- The operator supplies a Postman v2.1 collection JSON file or directory, an optional environment file, and optional CSV/JSON iteration-data file.
+- The CLI reads these files on the user's machine. The CLI host writes requested JSON/JUnit reports to selected local paths and prints progress to stdout/stderr.
+- The CLI itself does not use the browser's localStorage and does not send its request payload to DigDevBox's first-party /api/apiproxy relay.
+
+**CLI network path:**
+- src/tools/api-cli/run.ts implements buildCliSend() using Node's direct fetch(payload.url, ...). The request method, headers and body are sent from the CLI host to the operator-selected target. The transport follows redirects (redirect: follow).
+- This differs from the browser API Debugger, which sends the explicit request via DigDevBox's first-party relay and its SSRF / redirect controls before the relay contacts the target.
+- The selected API destination sees the CLI host's request. Its own access logs / retention are outside this repository's control. The CLI does not make DigDevBox an intermediary for this transport.
+
+**CLI script sandbox boundary:**
+- User scripts run in a child-process sandbox with a cleaned minimal environment, isolated temporary working directory, process-group termination, wall-clock limit and RSS soft limit.
+- The project documentation explicitly records that this is not a complete malicious-code security boundary: a same-account filesystem and direct-network residual remains reachable through a sufficiently obfuscated constructor-chain escape. Treat scripts and collections as executable input; only run trusted material, and use a low-privilege identity / environment for CI.
+- Reports are redacted by default for known secrets and sensitive request/response fields, but redaction is not a reason to put real credentials or production secrets into an untrusted collection or script.
+
+**Disclosure / scope decision:** if this CLI is promoted or distributed outside repository contributors, its local-file and direct-network behavior needs a separate CLI-specific product disclosure and security review. Do not fold its behavior into the browser tool's local-processing or first-party-relay statements. No paid tier, fee, npm publication, account or checkout status is inferred here.
 ## 8. Retention and trust boundaries
 
 - Browser-local storage is not cloud storage, but it is still persistence. The API Debugger stores request data and credential-bearing values in localStorage without encryption at rest; the UI's masking / safe-export behaviour does not encrypt the underlying browser value.
