@@ -1,3 +1,4 @@
+import process from 'node:process';
 import { JSDOM } from 'jsdom';
 import { type APIRequestContext, expect, test } from '@playwright/test';
 
@@ -69,9 +70,8 @@ test.describe('Static HTML internal-link discovery', () => {
     });
   }
 
-
   test('tool SEO skeleton keeps its initial layout with JavaScript disabled on desktop and 320px screens', async ({ browser }) => {
-    const baseURL = require('process').env.BASE_URL || 'http://localhost:5050';
+    const baseURL = process.env.BASE_URL || 'http://localhost:5050';
 
     for (const width of [1440, 320]) {
       const context = await browser.newContext({
