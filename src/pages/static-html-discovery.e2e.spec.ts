@@ -75,8 +75,8 @@ test.describe('Static HTML internal-link discovery', () => {
       await route.continue();
     });
 
-    await page.getByRole('combobox').first().click();
-    await page.getByRole('option', { name: '中文' }).click();
+    await page.locator('.c-select-input').first().click();
+    await page.locator('.c-select-dropdown-option').filter({ hasText: '中文' }).click();
 
     await expect.poll(() => delayedGuideChunks).toBeGreaterThan(0);
     await expect(page.locator('html')).toHaveAttribute('lang', /^zh/i);
