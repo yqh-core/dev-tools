@@ -82,6 +82,12 @@ function descOf(path: string, fallback: string) {
 
 const toolH1 = computed(() => (page.value ? coreOf(page.value.toolPath, page.value.entry.h1) : ''));
 
+// Keep the visible tool summary and the guide page's metadata fallback on the same
+// locale-aware source. ToolSeoEntry is a build-time English snapshot, not runtime UI copy.
+const toolDescription = computed(() => (
+  page.value ? descOf(page.value.toolPath, page.value.entry.description) : ''
+));
+
 /**
  * 「下一篇」只列**真的有文章页**的相关工具。
  * 不过滤的话，指向无 guide 工具会变成软 404（有 200、有内容，但内容是「没找到」）——
@@ -105,10 +111,7 @@ const description = computed(() => {
   if (!page.value) {
     return '';
   }
-  return buildGuideMetaDescription(
-    activeGuide.value,
-    descOf(page.value.toolPath, page.value.entry.description),
-  );
+  return buildGuideMetaDescription(activeGuide.value, toolDescription.value);
 });
 
 // 第一个形参是普通字符串（不是 MaybeRef）：一次渲染内 path 不会变。
@@ -146,7 +149,7 @@ usePageSeo(String(route.path), title, description);
     </h1>
 
     <p mt-3 text-16px op-80>
-      {{ page.entry.description }}
+      {{ toolDescription }}
     </p>
 
     <nav mt-6 aria-labelledby="guide-toc">
