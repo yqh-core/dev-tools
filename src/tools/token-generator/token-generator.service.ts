@@ -19,7 +19,7 @@ export function buildTokenAlphabet({
     withUppercase ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' : '',
     withLowercase ? 'abcdefghijklmnopqrstuvwxyz' : '',
     withNumbers ? '0123456789' : '',
-    withSymbols ? `.,;:!?./-"'#{([-|\\@)]=}*+` : '',
+    withSymbols ? '.,;:!?./-"\\'#{([-|\\\\@)]=}*+' : '',
   ].join('');
 }
 
