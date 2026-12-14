@@ -1,26 +1,36 @@
-## Current Mainline status — 2026-12-14 (PR #560 integrated)
+## Current Mainline status — 2026-12-14 (PRs #560–#563 integrated)
 
-[PR #560](https://github.com/yqh-core/dev-tools/pull/560) merged the four-route accessibility / responsive acceptance batch to Main as `72c2ec8e835dcfa5f22f46b7433f49c5de35065e`.
+**Current Main:** `787e21d0439ae6009ee8c3f4c93798cfcc8b7f32`. The #563 squash merge is on Main. The post-merge Verify run [#49306333337](https://github.com/yqh-core/dev-tools/actions/runs/49306333337) completed successfully: classifier and aggregate Build passed; Main/API application lanes were safely skipped under exact-tree merge-check reuse. This is repository validation, not a Production deployment or crawl.
 
-- Math Evaluator: visible programmatic input name and accessible-name browser acceptance.
-- Numeronym Generator: localized accessible input/table names, column header scope, bounded table scrolling, keyboard and 390px/320px acceptance.
-- Text Statistics: native localized text-field label, named/scoped term table, bounded scrolling, long-token/Unicode keyboard/mobile acceptance.
-- ETA Calculator: full-width optional pause input and 320px observed-pace + weekday schedule + deadline workflow.
-- Exact-head CI [#49297495934](https://github.com/yqh-core/dev-tools/actions/runs/49297495934) and independent Verify [#49297495821](https://github.com/yqh-core/dev-tools/actions/runs/49297495821): **SUCCESS**. Main Chromium E2E, responsive screenshot uploads, artifact validation and aggregate build all passed. Post-merge Main CI/Verify [#49300394947](https://github.com/yqh-core/dev-tools/actions/runs/49300394947) / [#49300394849](https://github.com/yqh-core/dev-tools/actions/runs/49300394849) reused the exact successful candidate tree; required docs classifier and aggregate Build passed and application lanes were skipped under tree-identical validation reuse.
-- Stale PRs #448, #452 and #556 are closed unmerged as superseded; their remaining required changes are represented in #560/Main.
+### Mainline changes just integrated
 
-Current bounded CSP follow-up: [PR #561](https://github.com/yqh-core/dev-tools/pull/561) removes one known inline style from the prerendered SEO footer and moves the same declarations to the already-loaded `public/css/dd-shell.css`. It adds a generated-output assertion that every prerendered footer exists and contains no inline style attribute. The current exact-head CI and Verify are running without recorded failures; they must pass before merge. This reduces one inline style only and does **not** authorize any `style-src` CSP change.
+- [PR #560](https://github.com/yqh-core/dev-tools/pull/560) — four existing routes (Math Evaluator, Numeronym Generator, Text Statistics and ETA Calculator) received source-backed accessibility, keyboard and 320px/390px responsive acceptance. Exact-head CI [#49297495934](https://github.com/yqh-core/dev-tools/actions/runs/49297495934) and Verify [#49297495821](https://github.com/yqh-core/dev-tools/actions/runs/49297495821) passed. Post-merge Main CI/Verify [#49300394947](https://github.com/yqh-core/dev-tools/actions/runs/49300394947) / [#49300394849](https://github.com/yqh-core/dev-tools/actions/runs/49300394849) passed.
+- [PR #561](https://github.com/yqh-core/dev-tools/pull/561) — removed one deterministic inline style from the static SEO footer; exact declarations moved to the existing same-origin stylesheet and the generated HTML guard rejects a footer style attribute. Exact-head CI [#49300673227](https://github.com/yqh-core/dev-tools/actions/runs/49300673227) and Verify [#49300673168](https://github.com/yqh-core/dev-tools/actions/runs/49300673168) passed; CoderKit Pages Preview was confirmed for exact head `7d2c5dca139dada0c0032d86ada6326a27437dfd`. This is one bounded removal, not authority to change CSP.
+- [PR #562](https://github.com/yqh-core/dev-tools/pull/562) — documentation-only checkpoint reconciliation, merged as `7b22e313e0a449e338f41df5f74c4199d7d03ed1`.
+- [PR #563](https://github.com/yqh-core/dev-tools/pull/563) — public Actions log privacy for guide/Sitemap diagnostics, merged as `787e21d0439ae6009ee8c3f4c93798cfcc8b7f32`. Exact candidate head `cebcc41ab0bce43c94907d86e30bd3207b57335c`; CI [#49303738453](https://github.com/yqh-core/dev-tools/actions/runs/49303738453) and independent Verify [#49303738181](https://github.com/yqh-core/dev-tools/actions/runs/49303738181) both **SUCCESS**. Per-guide slug/ratio/reason and global novelty distribution values were removed from console output; public logs now contain aggregate counts only. Detailed per-route diagnostics remain in local `.build/guides-sitemap-policy.json`, outside `dist` and outside the workflow artifact allowlist.
 
-The main-site operating baseline remains 121 tool routes, 121 EN/ZH guide records, 116 primary keyword records + 5 intentional aliases, 121 generated guides, 547 resolving guide-to-guide links, and a 206-URL Sitemap. Keep the 30% guide-novelty safeguard, English-first single-URL model and S1′ public-copy freeze. All products/features remain free. AdSense stays BLOCKED / UNKNOWN pending owner-side Sites/ads.txt, Policy Center (including Regulatory/TCF) and Privacy & Messaging / certified CMP evidence in #196. No traffic or analytics data is used as a decision input.
+### Preserved SEO system and indexation rules
 
----
+- 121 tool routes; 121 EN/ZH guide records; 116 primary keyword records + 5 intentional aliases; 121 generated guide pages; 121 guide entry links; 547 resolving guide-to-guide links; zero orphan guides.
+- Sitemap remains 206 registry URLs = 7 static + 121 tool + 78 guide pages. The other 43 generated guides remain accessible and self-canonical but excluded under the current 30% novelty + shape safeguards. Do not lower the gate or pad pages to increase count.
+- Keep the existing keyword-map / routes / clusters / guide registry / canonical / robots / sitemap / internal-link sources of truth. No parallel SEO system.
+- English-first single-URL indexation remains. Do not create a separate `/zh/` canonical family or hreflang URL expansion.
+- S1–S12 and S1′ public-copy freeze remain in effect. Do not change protected title/H1/meta/FAQ/About/Privacy copy or bulk-expand pages without a separate, evidence-backed unfreeze.
+- Latest Production technical crawl evidence remains tied to application revision `603dc60f62bbbf345c85b2abb4daebd583386237`: 260/260 sampled URLs HTTP 200, zero 404/redirect; five representative Brotli probes succeeded. Later Main merges did not run a new Production crawl; do not promote CI/Preview into a Production claim.
 
-## Current candidate checkpoint — 2026-12-14 (PR #556)
+### Commercialization boundary
 
-[Existing-tool mobile accessibility checkpoint](./methodology/mobile-a11y-checkpoint-2026-12-14-pr556.md) records the four-route scope, the initial exact-head validation failure and the narrowly corrected test assertion. Original corrected-head CI and Verify passed; the clean Mainline successor requires its own exact-head validation before merge.
+All DigDevBox user-facing features remain free. Organic Search is the acquisition path. AdSense is the intended publisher-revenue path only after site-specific approval and consent/policy readiness. AdSense remains **BLOCKED / UNKNOWN** under [Issue #196](https://github.com/yqh-core/dev-tools/issues/196) pending owner-side Sites approval + ads.txt status, site-detail issue text, Policy Center including Regulatory/TCF, and Privacy & Messaging / certified CMP evidence. The GA4 analytics prompt is not an advertising CMP. No ad placement, review request, CMP/consent, account, payment, Cloudflare, DNS or Production setting changed.
 
-The main-site operating state remains: 121 tool routes, 121 EN/ZH guide records, 116 primary keyword records plus five aliases, 121 generated guides, 547 resolving guide-to-guide links, and a 206-URL Sitemap. Keep the 30% guide-novelty safeguard and S1′ public-copy freeze intact. All products remain free; AdSense remains BLOCKED / UNKNOWN pending current owner-side approval, Policy Center and CMP evidence. No traffic or analytics data is used as a decision input.
+### Active execution order
 
+1. Next existing-route code task: remove the 41 static inline `style` attributes and one fixed `:style` binding from `src/seo/ToolSeoPage.vue`. Use a dedicated same-origin `public/css/dd-tool-seo.css` linked from `index.html` (not the cross-site shared shell), semantic classes, a generated-output assertion, and no-JavaScript desktop/320px computed-style acceptance. Preserve exact visible layout and all existing SEO text/links.
+2. Continue Issue #195 only with exact production response-origin and CSP consumer/browser-compatibility evidence. Do not blanket-remove ACAO or weaken CSP; PR #530 remains Preview-only and must not promote Worker `unsafe-eval`.
+3. Keep AdSense BLOCKED / UNKNOWN until the owner-side evidence listed above is available; do not use empty reporting or analytics data as a substitute.
+
+**Measurement boundary:** no GSC, GA4 event, Bing performance, rankings, traffic, ad metrics, earnings or revenue data was accessed for these changes. No Production release, DNS/Cloudflare setting, consent/CMP or AdSense account mutation is claimed.
+
+[Current detailed execution checkpoint](./methodology/execution-checkpoint-2026-12-14-mainline-current.md) is the single active checkpoint. Older dated sections below are historical evidence, not current candidates.
 ---
 
 ## Plausible dependency maintenance note — 2026-12-14
