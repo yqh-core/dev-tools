@@ -45,13 +45,23 @@ test.describe('P1 browser acceptance - Camera Recorder permission boundary', () 
       localStorage.setItem('digdevbox.analytics-consent.v1', 'rejected');
       localStorage.setItem('isMenuCollapsed', 'true');
     });
+
+    // The global policy stays restrictive; only the recorder route receives
+    // same-origin microphone access for its explicit user-initiated workflow.
+    const homepageResponse = await page.request.get('/');
+    expect(homepageResponse.status()).toBe(200);
+    const homepagePolicy = homepageResponse.headers()['permissions-policy'] ?? '';
+    expect(homepagePolicy).toContain('geolocation=()');
+    expect(homepagePolicy).toContain('microphone=()');
+    expect(homepagePolicy).toContain('camera=(self)');
+
     const documentResponse = await page.goto('/camera-recorder/');
     expect(documentResponse?.status()).toBe(200);
     const permissionsPolicy = documentResponse?.headers()['permissions-policy'] ?? '';
     expect(permissionsPolicy).toContain('geolocation=()');
     expect(permissionsPolicy).toContain('camera=(self)');
     // Audio capture is explicitly requested by Camera Recorder after the user clicks
-    // Grant permission; scope microphone access to this origin rather than disabling it.
+    // Grant permission; scope microphone access to this route and this origin.
     expect(permissionsPolicy).toContain('microphone=(self)');
 
     const permissionButton = page.getByRole('button', { name: 'Grant permission', exact: true });
