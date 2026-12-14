@@ -1,37 +1,35 @@
-## Current execution overlay — 2026-12-14 (post PR #548 merge)
+## Current execution overlay — 2026-12-14 (post PR #549 Main verification)
 
-**Current Main:** `0396fc3458c5af08062641fb642c0481e49c7d49`. This overlay supersedes the earlier 2026-12-14 candidate state below; retain older records as historical evidence.
+**Current Main:** `603dc60f62bbbf345c85b2abb4daebd583386237`. This overlay supersedes earlier 2026-12-14 candidate snapshots below; retain older snapshots as historical evidence.
 
-### Completed: Morse Code Converter data integrity
+### Completed Mainline slices
 
-- [PR #548](https://github.com/yqh-core/dev-tools/pull/548) merged to Main as `0396fc3`.
-- The existing `/morse-code-converter/` route no longer silently drops unsupported Unicode or turns unknown Morse groups into `?`; failures return explicit errors with no partial output. The page error state is announced with `role="alert"`.
-- Unit and Main Chromium acceptance cover mappings, punctuation, digits, invalid Unicode/groups, recovery, pipe word separators and 320px overflow.
-- PR CI #49215632750 + Verify #49215632749 both **SUCCESS** on exact head `d62e4852`; Verify explicitly passed font installation, Chromium, E2E, screenshot artifact integrity and aggregate Build.
-- Main push CI #49242298071 + Verify #49242298126 both **SUCCESS** on exact Main `0396fc3`.
-- Existing URL and frozen SEO metadata/copy were unchanged. Production release remains a separate gate; no deployment or external setting change is claimed.
+1. **MAC Vendor Lookup — PR #545 / `bb6be52`:** explicit loading, known vendor, true no-match, import failure/retry; lazy OUI loading retained; unit + 320px browser acceptance.
+2. **Camera Recorder permission — PR #546 / `b62abd14`:** media permission requested only after explicit user action; existing route preserved.
+3. **Production crawl Brotli negotiation — PR #547 / `5875e67`:** SiteOne explicitly requests Brotli for each Main crawl URL; no Cloudflare edge configuration changed.
+4. **Morse Code Converter — PR #548 / `0396fc3`:** unsupported Unicode and unknown Morse sequences fail explicitly without partial output; accessible error announcement; unit + Main Chromium + 320px acceptance.
+5. **Token Generator + shared secure random — PR #549 / `603dc60`:** complete A–Z/a–z alphabets restored; token generation now samples with Web Crypto and unbiased rejection sampling; Password Generator reuses the helper; invalid/over-limit query lengths fail closed.
 
-### Current cohesive candidate: Token Generator security and alphabet correctness
+### Exact merge and validation evidence
 
-- Branch: `seo/token-generator-csprng-20261214`, based on Main `0396fc3458c5af08062641fb642c0481e49c7d49`.
-- Source-confirmed defect 1: the existing token-generator uppercase/lowercase character strings omit N/n.
-- Source-confirmed defect 2: token characters are shuffled using the generic `Math.random()` helper, while the existing Password Generator uses a separate Web Crypto rejection-sampling implementation.
-- Candidate: consolidate the unbiased Web Crypto integer sampler in `src/utils/secureRandom.ts`; preserve Password Generator behavior by reusing it; restore complete A–Z/a–z token alphabets; sample token characters independently and uniformly; reject invalid lengths and lengths above the existing 512-character UI cap; use Unicode code points for custom alphabets.
-- Tests: shared sampler range/rejection behavior, Web Crypto use, token alphabet completeness, enabled character classes, symbol set, custom Unicode alphabets, invalid lengths, and explicit evidence that token generation does not call `Math.random()`.
-- Existing route browser acceptance adds a guard for an out-of-range `length=513` URL parameter; the existing 320px check remains.
-- No new runner, Playwright project or workflow lane. No public title/H1/meta/guide/keyword/canonical/robots/Sitemap change. Exact-head CI/Verify pending until PR creation.
+- PR #548 CI #49215632750 + Verify #49215632749: **SUCCESS** on exact PR head `d62e4852`; Main CI #49242298071 + Verify #49242298126: **SUCCESS** on exact Main `0396fc3`.
+- PR #549 CI #49243803772 + Verify #49243803878: **SUCCESS** on exact PR head `925cde1`; Verify passed Main Chromium E2E, Token Generator's existing-route 320px and over-limit URL coverage, CJK font setup, artifact integrity, API Studio independent build/browser validation and aggregate Build.
+- Current Main CI #49245935104 + Verify #49245935083: **SUCCESS** on exact Main `603dc60`; post-merge API Studio validation and aggregate Build succeeded. Main build reuse was allowed only after safe tree-identical PR check matching.
 
-### Next execution order
+No manual Production deployment or external setting mutation is implied by these technical gates.
 
-1. Complete source/test/doc batch for Token Generator and open one PR; merge only after exact-head CI and Verify pass. Confirm merged Main CI/Verify before starting another code batch.
-2. Continue source-led review of existing P0/P1 tool flows for correctness, crypto/security, data integrity, permission behavior, error/retry handling and mobile accessibility. A route without a dedicated E2E file is only a review candidate, not proof of a defect.
-3. Preserve title locks, S1′ copy freeze, route inventory, guide novelty thresholds, keyword map, canonical, robots and Sitemap unless a separate evidence-backed unfreeze is approved.
-4. Keep public About/FAQ/Privacy copy held until the complete data-flow evidence and coordinated EN/ZH clearance are available.
-5. Keep AdSense **BLOCKED / UNKNOWN** until the exact owner-side evidence in Issue #196 is supplied; no account review or configuration change.
+### Current next execution order
 
-**Commercial model:** all products/features stay free; organic Search is acquisition, AdSense is the intended future revenue mechanism only after independent approval and privacy/CMP compliance. No paywall, subscription, paid API quota, paid download, account upsell or checkout.
+1. Continue source-led, evidence-backed review of existing routes: task correctness, crypto/data integrity, error/retry paths, privacy, permissions, accessibility and mobile behavior.
+2. Avoid test-count growth for its own sake; add a focused spec only when it closes a real acceptance gap or protects a concrete defect.
+3. Preserve protected copy and technical SEO architecture: S1′, title locks, keyword map, route inventory, guide novelty rules, canonical, robots, Sitemap, locale and internal-link graph.
+4. Keep public About/FAQ/Privacy wording held pending complete source/runtime data-flow evidence and coordinated EN/ZH clearance.
+5. Keep AdSense **BLOCKED / UNKNOWN** until owner-side Sites/ads.txt, Policy Center (including Regulatory/TCF) and Privacy & Messaging / certified CMP evidence is available. No review request or account/consent action.
 
-No traffic, GSC, GA4, Bing performance, ranking, ad-performance, earnings or revenue data was accessed. No paid spend or Production/DNS/Cloudflare mutation was performed.
+**Commercial model:** all products/features free; organic Search is acquisition; AdSense is the target revenue path only after independent approval and policy/consent compliance. No paywall, subscription, paid API, paid download, account upsell or checkout.
+
+No traffic, GSC, GA4, Bing performance, ranking, ad report, earnings or revenue data accessed. No paid spend, DNS/Cloudflare/Production change.
+
 
 ---
 
