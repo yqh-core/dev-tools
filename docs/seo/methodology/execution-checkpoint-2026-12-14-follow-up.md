@@ -1,3 +1,5 @@
+> **Historical checkpoint — superseded 2026-12-14.** This document preserves the earlier PR #551 / Production crawl-attribution snapshot. Its old “Next execution order” is historical and is not the active backlog. Use the [current Mainline execution checkpoint](./execution-checkpoint-2026-12-14-mainline-current.md) for the authoritative Main state after PRs #560–#563.
+
 # Execution checkpoint — 2026-12-14 (PR #551 merged; crawl attribution reconciled)
 
 **Main:** 956765ccc0fe04edf1b2d73804ffce534202202c (PR #551 squash merge).
