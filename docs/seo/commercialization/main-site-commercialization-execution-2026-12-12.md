@@ -1,3 +1,14 @@
+## Latest commercialization status — 2026-12-14 (main-site data-flow inventory)
+
+- The first-pass component inventory now identifies 30/121 main-site tool routes with browser-local persistence, plus global locale, favourites, recent-tool paths and interface preferences. LocalStorage is not cloud sync, but it is still storage; API Debugger credential-bearing values are not encrypted at rest.
+- Four request families have been source-mapped: WHOIS/RDAP; HTTP Status with DNS-over-HTTPS and server-side target requests; automatic Today-in-History; and API Debugger's explicit first-party relay. Local browser file, Worker, clipboard and camera paths are distinguished from network requests.
+- The inventory is recorded in [tool-data-flow-inventory-2026-12-14.md](./tool-data-flow-inventory-2026-12-14.md). This is a first-pass route-component review, not a final transitive dependency, Production environment or Cloudflare retention attestation. Public About/FAQ/Privacy copy remains S1′-held.
+- Plausible's source default is disabled, but its effective Production build flag is UNKNOWN. GA4 is implemented behind explicit analytics consent. The AdSense loader and ads.txt seller declaration do not prove approval or actual serving.
+- All products remain free. Google organic Search is the acquisition path; AdSense remains BLOCKED / UNKNOWN pending owner-side Sites / ads.txt, Policy Center Regulatory / TCF and Privacy & Messaging / CMP evidence in Issue #196. No paid tier, subscription, paywall or checkout work.
+- No traffic / analytics / ranking / ad-performance / earnings reports were accessed. No public copy, ad, CMP, consent, account, DNS, Cloudflare or Production setting changed.
+
+---
+
 ## Latest commercialization status — 2026-12-14 (after PR #551 and crawl artifact review)
 
 - Main is `956765ccc0fe04edf1b2d73804ffce534202202c`; PR #551 integrated only crawler diagnostics and SEO evidence documentation. Post-merge CI and docs-only Verify/Aggregate Build succeeded; this does not claim a new Production release.

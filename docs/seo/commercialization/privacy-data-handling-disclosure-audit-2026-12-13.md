@@ -1,6 +1,10 @@
+> **Follow-up 2026-12-14:** the first-pass main-site route-component inventory is now recorded in [tool-data-flow-inventory-2026-12-14.md](./tool-data-flow-inventory-2026-12-14.md). It identifies 30/121 tool routes with localStorage persistence, site-wide navigation / locale persistence, and the four request families described there. This advances the source mapping but does not close transitive dependency, Production tracker flag, Cloudflare/platform retention or third-party provider review. The previous audit's explicit "not exhaustive" boundary remains in force. Public copy remains held.
+
+---
+
 # Privacy, storage and request-path disclosure audit — 2026-12-13
 
-> Status: **SOURCE AUDIT COMPLETE / PUBLIC COPY RELEASE HELD**. Findings below are source-backed repository observations, not a legal opinion, a live network capture, a full exhaustive inventory of every tool's runtime request behavior, or permission to change protected public copy.
+> Status: **INITIAL SOURCE AUDIT + ROUTE-COMPONENT PASS COMPLETE / TRANSITIVE DEPENDENCY AND PLATFORM RETENTION REVIEW PENDING / PUBLIC COPY RELEASE HELD**. Findings below are source-backed repository observations, not a legal opinion, a live network capture, a full exhaustive inventory of every tool's runtime request behavior, or permission to change protected public copy.
 
 ## Executive result
 

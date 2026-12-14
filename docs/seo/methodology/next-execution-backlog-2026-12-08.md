@@ -1,3 +1,16 @@
+## Current execution overlay — 2026-12-14 (main-site data-flow inventory)
+
+**Main baseline:** 3f0d9f8b93426020c15bb35f73e2e851f32490b0.
+
+- First-pass source review mapped all 134 Vue component files under src/tools against the 121 tool-route baseline. Thirty tool routes persist some user inputs, workflow data, history or preferences in browser localStorage. Site-level locale, favourites, recently-used paths and navigation / guide preferences are also stored locally.
+- Four request families are identified and source-attributed: WHOIS/RDAP; HTTP Status with Cloudflare + Google DNS-over-HTTPS and destination request; automatic Today-in-History dataset; API Debugger explicit relay to user-selected targets.
+- File APIs, Blob object URLs, clipboard, local Workers and explicit camera/microphone recording are documented separately from server upload / outbound request paths.
+- See [tool data-flow inventory](../commercialization/tool-data-flow-inventory-2026-12-14.md). This client-component pass is not an exhaustive transitive dependency or platform-retention audit. Public EN/ZH copy remains frozen.
+- Next order: (1) finish the transitive helper / dependency review and capture production tracker-config evidence; (2) keep AdSense blocked pending owner-side evidence in #196; (3) continue #195 only with route-specific CSP/CORS source evidence; (4) close #259 only for correctly attributed, actionable current-page findings. Do not make blanket shared-layout, CSP/CORS, Cloudflare or public-copy changes from aggregate crawl warnings.
+- No traffic, GSC, GA4, Bing, ranking, AdSense performance or revenue reports were accessed. No Production or account setting changed.
+
+---
+
 ## Current execution overlay — 2026-12-14 (post PR #551; artifact attribution complete)
 
 **Main:** `956765ccc0fe04edf1b2d73804ffce534202202c`.
