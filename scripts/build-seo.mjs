@@ -32,6 +32,7 @@ import { createSocialCardPng } from './social-cards.mjs';
 import { createSeoBuildInventory } from './seo-build-inventory.mjs';
 import { createGuideSitemapPolicy } from './guide-sitemap-policy.mjs';
 import { assertHomepageDiscovery } from './homepage-discovery.mjs';
+import { formatGuideSitemapLog } from './guide-sitemap-log.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DRY_RUN = process.argv.includes('--dry-run');
@@ -599,15 +600,9 @@ try {
   }
   const ratios = Object.values(guideNovel);
   const novelPass = GUIDE_ARTICLE_PAGES.filter(p => p.indexable && guideNovel[p.path] >= GUIDE_MIN_NOVEL_RATIO);
-  console.log(
-    `[guides] 信息增量实测：min ${(Math.min(...ratios) * 100).toFixed(1)}%`
-    + ` / 中位 ${(ratios.slice().sort((a, b) => a - b)[ratios.length >> 1] * 100).toFixed(1)}%`
-    + ` / max ${(Math.max(...ratios) * 100).toFixed(1)}%`
-    + `；过门槛(>=${GUIDE_MIN_NOVEL_RATIO * 100}%)且形状合格的 ${novelPass.length}/${GUIDE_ARTICLE_PAGES.length} 篇进 sitemap`,
-  );
   const notIndexed = GUIDE_ARTICLE_PAGES.filter(p => !novelPass.includes(p));
-  // 每篇被排除都要说清是**哪一条**没过：只看总比例会把「形状不合格但增量很高」
-  // 和「形状合格但和工具页几乎逐字重复」混成一堆，人工复核就没法判。
+  // Keep per-route paths/ratios/reasons for the local .build policy artifact only.
+  // Never print those values: this repository is public and Actions logs are public too.
   const excludedDetail = notIndexed.map((p) => {
     const ratio = guideNovel[p.path];
     const shapePass = p.indexable;
@@ -620,15 +615,12 @@ try {
       reason: !shapePass && !novelPasses ? 'shape+novelty' : shapePass ? 'novelty' : 'shape',
     };
   });
-  const excludedByShape = excludedDetail.filter(e => !e.shapePass).length;
-  console.log(`[guides] 暂不收录 ${notIndexed.length} 篇（仍可访问、canonical 自指）`
-    + `；其中形状条件未过 ${excludedByShape} 篇`);
-  if (excludedDetail.length > 0) {
-    console.log(
-      `[guides] 暂不收录清单(带实测值与原因): `
-      + excludedDetail.map(e => `${e.route.replace('/guides/', '')}=${(e.novelRatio * 100).toFixed(0)}%/${e.reason}`).join(' '),
-    );
-  }
+  console.log(formatGuideSitemapLog({
+    generated: GUIDE_ARTICLE_PAGES.length,
+    included: novelPass.length,
+    minNovelRatio: GUIDE_MIN_NOVEL_RATIO,
+    excludedDetails: excludedDetail,
+  }));
 
   // —— 文章互链完整性（软 404 判据）——
   // 指向 /guides/<x> 的链接必须对应一篇真的生成了的文章。这一刻手里有全量清单和全量 HTML，
