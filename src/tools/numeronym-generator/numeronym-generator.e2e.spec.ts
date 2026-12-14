@@ -77,4 +77,59 @@ test.describe('Tool - Numeronym generator', () => {
     await expect(examples).toContainText('observability');
     await expect(page.getByTestId('numeronym-reference').locator('tbody tr')).toHaveCount(11);
   });
+
+  test('provides an accessible input name and labelled table columns', async ({ page }) => {
+    const input = page.getByRole('textbox', { name: 'Word, phrase, or list of terms', exact: true });
+    await expect(input).toBeVisible();
+    const reference = page.getByRole('table', { name: 'Common developer numeronym reference', exact: true });
+    await expect(reference.getByRole('columnheader')).toHaveCount(3);
+    expect(await reference.locator('th').evaluateAll(headers => headers.every(header => header.getAttribute('scope') === 'col'))).toBe(true);
+    await expect(page.getByTestId('numeronym-reference-scroll')).toHaveCSS('overflow-x', 'auto');
+  });
+
+  test('supports keyboard-only quick examples', async ({ page }) => {
+    const input = page.getByRole('textbox', { name: 'Word, phrase, or list of terms', exact: true });
+    const firstExample = page.getByTestId('try-internationalization');
+    await input.focus();
+    await page.keyboard.press('Tab');
+    await expect(firstExample).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.getByTestId('numeronym')).toHaveValue('i18n');
+  });
+
+  test('keeps reference and batch tables within 390px and 320px viewports', async ({ page }, testInfo) => {
+    const input = page.getByRole('textbox', { name: 'Word, phrase, or list of terms', exact: true });
+    const reference = page.getByRole('table', { name: 'Common developer numeronym reference', exact: true });
+    const batch = page.getByRole('table', { name: 'Generated numeronym results', exact: true });
+    const assertPageFits = async () => {
+      const dimensions = await page.evaluate(() => ({
+        documentWidth: document.documentElement.scrollWidth,
+        viewportWidth: document.documentElement.clientWidth,
+      }));
+      expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth + 1);
+    };
+
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      await expect(reference).toBeVisible();
+      await assertPageFits();
+      await page.screenshot({
+        path: testInfo.outputPath(\`numeronym-reference-\${width}.png\`),
+        fullPage: true,
+      });
+
+      await input.fill('internationalization, supercalifragilisticexpialidocious; accessibility\nmultilingualization');
+      await expect(batch).toBeVisible();
+      await expect(batch.getByRole('columnheader')).toHaveCount(4);
+      await expect(batch.locator('th').evaluateAll(headers => headers.every(header => header.getAttribute('scope') === 'col'))).toBe(true);
+      await expect(page.getByTestId('numeronym-batch-scroll')).toHaveCSS('overflow-x', 'auto');
+      await assertPageFits();
+      await page.screenshot({
+        path: testInfo.outputPath(\`numeronym-batch-\${width}.png\`),
+        fullPage: true,
+      });
+      await input.fill('');
+    }
+  });
+
 });
