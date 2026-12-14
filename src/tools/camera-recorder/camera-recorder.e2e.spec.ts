@@ -45,7 +45,14 @@ test.describe('P1 browser acceptance - Camera Recorder permission boundary', () 
       localStorage.setItem('digdevbox.analytics-consent.v1', 'rejected');
       localStorage.setItem('isMenuCollapsed', 'true');
     });
-    await page.goto('/camera-recorder/');
+    const documentResponse = await page.goto('/camera-recorder/');
+    expect(documentResponse?.status()).toBe(200);
+    const permissionsPolicy = documentResponse?.headers()['permissions-policy'] ?? '';
+    expect(permissionsPolicy).toContain('geolocation=()');
+    expect(permissionsPolicy).toContain('camera=(self)');
+    // Audio capture is explicitly requested by Camera Recorder after the user clicks
+    // Grant permission; scope microphone access to this origin rather than disabling it.
+    expect(permissionsPolicy).toContain('microphone=(self)');
 
     const permissionButton = page.getByRole('button', { name: 'Grant permission', exact: true });
     await expect(permissionButton).toBeVisible();
