@@ -64,6 +64,32 @@ test.describe('Static HTML internal-link discovery', () => {
     );
   });
 
+  test('does not show a previous-locale guide while the selected locale chunk is loading', async ({ page }) => {
+    await page.goto('/guides/eta-calculator/');
+    await expect(page.locator('#what-it-is')).toContainText('Estimate remaining task time');
+
+    let delayedGuideChunks = 0;
+    await page.route(/guides[.]zh.*[.]js/, async (route) => {
+      delayedGuideChunks += 1;
+      await new Promise(resolve => setTimeout(resolve, 750));
+      await route.continue();
+    });
+
+    await page.locator('.c-select-input').first().click();
+    await page.locator('.c-select-dropdown-option').filter({ hasText: '中文' }).click();
+
+    await expect.poll(() => delayedGuideChunks).toBeGreaterThan(0);
+    await expect(page.locator('html')).toHaveAttribute('lang', /^zh/i);
+    await expect(page.locator('article')).toHaveAttribute('aria-busy', 'true');
+    await expect(page.locator('article > h1')).toContainText('ETA 计算器');
+    await expect(page.locator('article > p').first()).toContainText('根据已知处理速率');
+
+    // The previous English article must not remain under a newly selected Chinese header.
+    await expect(page.locator('#what-it-is')).toHaveCount(0);
+    await expect(page.locator('article')).toHaveAttribute('aria-busy', 'false');
+    await expect(page.locator('#what-it-is')).toContainText('根据已知吞吐速率或手动输入的进度样本');
+  });
+
   const representativeToolGuidePairs = [
     { toolPath: '/numeronym-generator/', guidePath: '/guides/numeronym-generator/' },
     { toolPath: '/percentage-calculator/', guidePath: '/guides/percentage-calculator/' },
