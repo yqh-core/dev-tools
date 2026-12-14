@@ -1,6 +1,6 @@
 # Main-site tool and data-flow inventory — 2026-12-14
 
-> **Status: 121-ROUTE COMPONENT REVIEW + SELECTED RUNTIME-HELPER REVIEW COMPLETE; TRANSITIVE DEPENDENCIES AND PRODUCTION-PLATFORM RETENTION NOT FULLY VERIFIED; PUBLIC COPY RELEASE HELD.** This is an engineering inventory, not a legal opinion, live network capture, account attestation or authorization to change public copy.
+> **Status: 121-ROUTE COMPONENT REVIEW + SELECTED RUNTIME-HELPER AND FIRST-PARTY INTEGRATION BOUNDARY REVIEW COMPLETE; FULL TRANSITIVE DEPENDENCY AND PRODUCTION-PLATFORM RETENTION NOT FULLY VERIFIED; PUBLIC COPY RELEASE HELD.** This is an engineering inventory, not a legal opinion, live network capture, account attestation or authorization to change public copy.
 
 **Repository:** yqh-core/dev-tools  
 **Main baseline inspected:** 3f0d9f8b93426020c15bb35f73e2e851f32490b0  
@@ -189,6 +189,18 @@ Source evidence: package.json declares the api-studio bin as dist-cli/api-studio
 - AdSense remains BLOCKED / UNKNOWN under Issue #196 pending current Sites / ads.txt, Policy Center (including Regulatory / TCF issues) and Privacy & Messaging / certified CMP evidence.
 - S1′ remains frozen. This inventory does not authorize public About / FAQ / Privacy edits, titles, H1s, metadata, route additions, locale expansion, Sitemap changes, consent changes or ad placement.
 - Preserve the existing route / keyword / cluster / canonical / robots / Sitemap sources of truth. Do not add pages to explain the audit findings.
+
+## 9A. First-party runtime and third-party boundary follow-up — 2026-12-14
+
+A targeted follow-up inspected the main HTML integration points, runtime tracker gate, PWA registration / Workbox configuration, request-bearing Pages Functions, API relay Durable Object implementation, API Debugger script Worker and the declared/locked dependency manifests.
+
+The exact findings, source paths and limits are documented in [Runtime and third-party boundary review](./runtime-third-party-boundary-review-2026-12-14.md). Key additions:
+- Distinguishes explicit GA4 opt-in, the environment-gated Plausible tracker, and the base-HTML AdSense loader. Production tracker values, publisher approval, CMP and actual ad serving remain unknown.
+- Confirms that WHOIS, HTTP Status and API Debugger carry user-entered values through first-party Pages Functions to external RDAP / DNS / selected targets, while Today in History returns a bundled dataset.
+- Separates API relay request/response content from rate-limit metadata: local mode uses an isolate Map keyed by raw IP; optional shared mode stores HMAC-keyed rate timestamps and 20-second leases in a SQLite-backed Durable Object, with cleanup logic. Effective Production mode and platform log retention remain unknown.
+- Documents the generated PWA service-worker configuration and the CSP source allowlist without treating either as proof of active third-party requests or of complete cache behavior.
+
+This is a targeted first-party source review, not a full direct/transitive dependency audit, runtime network capture, legal review, or Cloudflare account attestation. It does not change the existing S1′ copy hold or Issue #196 AdSense evidence gate.
 
 ## 10. Remaining evidence gaps and next steps
 
