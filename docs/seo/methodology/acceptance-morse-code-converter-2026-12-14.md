@@ -2,7 +2,9 @@
 
 **Repository:** `yqh-core/dev-tools`  
 **Main base:** `5875e67cfb371fcc990e3d4be1083c74538ae629`  
+**PR:** [#548](https://github.com/yqh-core/dev-tools/pull/548)  
 **Branch:** `seo/morse-code-data-loss-20261214`  
+**Candidate head:** `e1830f1478752e02a2615890b1e74d0d94257429`  
 **Route:** `/morse-code-converter/`  
 **Status:** implementation and test sources prepared; exact-head CI / Verify pending.
 
