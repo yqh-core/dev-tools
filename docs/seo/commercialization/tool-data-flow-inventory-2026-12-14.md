@@ -193,10 +193,9 @@ Source evidence: package.json declares the api-studio bin as dist-cli/api-studio
 ## 10. Remaining evidence gaps and next steps
 
 1. **Remaining transitive boundary review:** the 134 Vue component pass and 105 selected runtime TypeScript helper pass found the known browser sinks and no additional browser-route request family. Still trace imported third-party runtime behavior where material; this is not a full dependency audit or a universal claim about every dependency.
-2. **Production configuration and retention:** obtain evidence for VITE_TRACKER_ENABLED, API_RELAY_RATE_LIMIT_MODE, the shared limiter binding/secret (if enabled), and the applicable Pages / Worker edge logging-retention settings. Source defaults are not production proof.
-3. **Platform-level retention:** verify the applicable Cloudflare Pages / Functions logging and retention configuration and the relevant provider disclosure boundaries. These cannot be inferred from the repository's function code.
-4. **Publisher evidence:** keep Issue #196 blocked until owner-side Sites / ads.txt, Policy Center Regulatory / TCF and Privacy & Messaging / CMP evidence is available for this exact property.
-5. **Coordinated bilingual copy:** only after the remaining inventory, platform evidence and formal S1′ copy clearance are complete, prepare one source-backed EN/ZH About / FAQ / Privacy change with regression tests. Do not publish piecemeal wording.
+2. **Production configuration and retention:** obtain evidence for VITE_TRACKER_ENABLED, API_RELAY_RATE_LIMIT_MODE, the shared limiter binding/secret (if enabled), Cloudflare Pages / Functions / Worker edge logging-retention settings, and relevant third-party provider retention boundaries. Source defaults are not production proof.
+3. **Publisher evidence:** keep Issue #196 blocked until owner-side Sites / ads.txt, Policy Center Regulatory / TCF and Privacy & Messaging / CMP evidence is available for this exact property.
+4. **Coordinated bilingual copy:** only after the remaining inventory, platform evidence and formal S1′ copy clearance are complete, prepare one source-backed EN/ZH About / FAQ / Privacy change with regression tests. Do not publish piecemeal wording.
 
 ## Evidence references
 
