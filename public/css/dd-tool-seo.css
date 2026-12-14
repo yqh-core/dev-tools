@@ -124,17 +124,17 @@
   margin: 0 0 10px;
 }
 
-.dd-tool-seo .dd-tool-workflow-links {
+.dd-tool-seo .dd-tool-flow-links {
   margin: 0;
   font-size: 15px;
   line-height: 2.2;
 }
 
-.dd-tool-seo .dd-tool-workflow-separator {
+.dd-tool-seo .dd-tool-flow-separator {
   opacity: .4;
 }
 
-.dd-tool-seo .dd-tool-workflow-current {
+.dd-tool-seo .dd-tool-flow-current {
   font-weight: 600;
 }
 

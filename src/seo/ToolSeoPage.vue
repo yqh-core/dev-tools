@@ -148,10 +148,10 @@ const lead = entry.guide?.intro
       <h2 class="dd-tool-section-heading">
         {{ t('tool.workflowTitle', { cluster: t(`clusters.${entry.cluster}`) }) }}
       </h2>
-      <p class="dd-tool-workflow-links">
+      <p class="dd-tool-flow-links">
         <template v-for="(node, index) in entry.workflow" :key="node.path">
-          <span v-if="index > 0" class="dd-tool-workflow-separator"> → </span>
-          <strong v-if="node.current" class="dd-tool-workflow-current">{{ node.name }}</strong>
+          <span v-if="index > 0" class="dd-tool-flow-separator"> → </span>
+          <strong v-if="node.current" class="dd-tool-flow-current">{{ node.name }}</strong>
           <a v-else :href="`${node.path}/`">{{ node.name }}</a>
         </template>
       </p>
