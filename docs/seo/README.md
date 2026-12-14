@@ -9,7 +9,7 @@
 - Every indexable page has title, description and canonical; title/description uniqueness passed. Existing title/meta length notices remain under S1′ and are not authorized for blanket rewriting.
 - 29 skipped URLs are out-of-scope hosts (16 Notes subdomain links plus sibling/external hosts), not 404s.
 - Three intentional noindex surfaces include the API Studio app shell and legacy archive routes. The legacy C++ page accounts for the explicit heading-structure warning; it remains noindex.
-- A direct production homepage probe returned `Content-Encoding: br`, while SiteOne's generic analysis still reported Brotli missing across HTML pages. The crawl workflow now records five representative Main route probes to resolve this discrepancy without touching edge settings.
+- A direct production homepage probe returned `Content-Encoding: br`, while SiteOne's generic analysis still reported Brotli missing across HTML pages. This production-crawl follow-up PR adds five representative Main route probes; only a subsequent post-merge crawl can confirm their actual per-route results. No edge setting is changed.
 - Security/accessibility warnings are triaged in the existing Issues #195/#259. No CORS/CSP/Cloudflare/consent/AdSense or production header change was made.
 
 Full evidence and interpretation: [Production technical crawl — 2026-12-14](methodology/production-technical-crawl-2026-12-14.md).
