@@ -1,6 +1,5 @@
 import { expect, test } from '@playwright/test';
 
-const EXPRESSION_PLACEHOLDER = 'Your math expression (ex: 2*sqrt(6) )...';
 const INVALID_EXPRESSION_MESSAGE = 'Invalid expression. Please check your input.';
 
 test.describe('Tool - Math evaluator', () => {
