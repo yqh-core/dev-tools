@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { buildTokenAlphabet, MAX_TOKEN_LENGTH, createToken } from './token-generator.service';
+import { MAX_TOKEN_LENGTH, buildTokenAlphabet, createToken } from './token-generator.service';
 
 describe('token-generator', () => {
   describe('buildTokenAlphabet', () => {
