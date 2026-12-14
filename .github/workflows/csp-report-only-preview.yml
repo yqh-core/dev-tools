@@ -1,8 +1,8 @@
 name: csp-report-only-preview
 
-# Preview checks are tied to application/CSP build inputs. Changes to this workflow's
-# own orchestration are covered by the static workflow contract in CI; they must not
-# wait on an unrelated, fixed branch Preview whose build marker cannot change.
+# Preview checks are tied to actual CSP directives. A Permissions-Policy-only edit is
+# covered by its route-specific browser acceptance and must not wait on an unrelated
+# fixed CSP observation branch whose build-input marker cannot change.
 on:
   pull_request:
     paths:
@@ -33,19 +33,48 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
 
+      # public/_headers also contains Permissions-Policy and other non-CSP headers.
+      # Only run the fixed Report-Only Preview when a CSP policy directive actually changes.
+      - name: Detect CSP policy changes
+        id: detect-csp
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          extract_csp() {
+            git show "$1:public/_headers" \
+              | grep -Ei '^[[:space:]]*Content-Security-Policy(-Report-Only)?:' \
+              | sed -E 's/^[[:space:]]+//; s/[[:space:]]+/ /g' || true
+          }
+          base_policy="$(extract_csp "$BASE_SHA")"
+          head_policy="$(extract_csp "$HEAD_SHA")"
+          if [[ "$base_policy" == "$head_policy" ]]; then
+            echo "required=false" >> "$GITHUB_OUTPUT"
+            echo "No CSP directive changed. Route-specific response-header E2E covers this non-CSP edit; skipping the fixed CSP observation Preview."
+          else
+            echo "required=true" >> "$GITHUB_OUTPUT"
+            echo "CSP directive changed. Running the Report-Only Preview observation."
+          fi
+
       - uses: pnpm/action-setup@v6.1.0
+        if: steps.detect-csp.outputs.required == 'true'
         with:
           version: 9.11.0
 
       - uses: actions/setup-node@v7.1.0
+        if: steps.detect-csp.outputs.required == 'true'
         with:
           node-version-file: .nvmrc
           cache: pnpm
 
       - name: Install dependencies
+        if: steps.detect-csp.outputs.required == 'true'
         run: pnpm install --frozen-lockfile
 
       - name: Resolve the latest CoderKit build-input commit
+        if: steps.detect-csp.outputs.required == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -58,6 +87,7 @@ jobs:
           echo "Expected Cloudflare branch Preview build-input SHA: $expected_sha"
 
       - name: Wait for the exact branch Preview and Report-Only header
+        if: steps.detect-csp.outputs.required == 'true'
         shell: bash
         run: |
           set -u
@@ -82,6 +112,7 @@ jobs:
           exit 1
 
       - name: Assert the committed production header source stays unchanged
+        if: steps.detect-csp.outputs.required == 'true'
         run: |
           if grep -qi '^ *Content-Security-Policy-Report-Only:' public/_headers; then
             echo "Report-Only must be injected into the dedicated Preview build output, not source headers." >&2
@@ -89,9 +120,11 @@ jobs:
           fi
 
       - name: Install Chromium and runtime dependencies
+        if: steps.detect-csp.outputs.required == 'true'
         run: pnpm exec playwright install chromium
 
       - name: Observe CSP violations and prove core flows remain usable
+        if: steps.detect-csp.outputs.required == 'true'
         run: >-
           pnpm exec playwright test
           src/csp-report-only.e2e.spec.ts
@@ -99,7 +132,7 @@ jobs:
           --reporter=line
 
       - name: Upload CSP observations and Playwright diagnostics
-        if: always()
+        if: always() && steps.detect-csp.outputs.required == 'true'
         uses: actions/upload-artifact@v7.0.0
         with:
           name: csp-report-only-observations-${{ github.sha }}
