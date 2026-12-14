@@ -32,6 +32,12 @@ Run [#49252245782](https://github.com/yqh-core/dev-tools/actions/runs/4925224578
 - **Main landmark:** SiteOne summary reports six pages, while the detailed accessibility aggregate contains only one warning and one pass and supplies no affected URLs. Route attribution remains unknown; no shared layout patch is justified.
 - **Brotli:** the five exact probes (`/`, `/tools/`, `/api-debugger/`, `/json-workspace/`, `/guides/token-generator/`) all returned HTTP 200, `Accept-Encoding: br` and `Content-Encoding: br`. SiteOne nevertheless reports 251 HTML URLs without Brotli. This confirms Brotli negotiation on the sampled routes while leaving a mismatch in the crawler aggregate; it does not prove every HTML URL was directly probed and does not justify Cloudflare changes.
 
+### Current Production CSP/CORS response-header snapshot
+
+The same post-#551 crawl artifact [#16734995561](https://github.com/yqh-core/dev-tools/actions/runs/49252245782/artifacts/16734995561) records `Access-Control-Allow-Origin: *` on all 260 responses and one `Content-Security-Policy` value on all 260. Its policy still includes `script-src 'unsafe-inline' 'wasm-unsafe-eval'` and `style-src 'unsafe-inline'`; SiteOne reported 502 security warnings, primarily from these broad-policy checks.
+
+This is a fresh public Main HTML/static-resource snapshot, not a route-complete dynamic Pages Function/API consumer inventory and not proof of an exploitable issue. Continue Issue #195's source-led CSP/CORS review and Report-Only/Preview acceptance. Do not blanket-remove static Pages ACAO or inline allowances until dynamic consumers, inline hashes/nonces and third-party integrations are mapped and browser-tested. No header or Production setting changed.
+
 ## Stale P2 branch reconciliation
 
 - The old branch `test/p2-hash-json-converters-mainline-20261213` is 8 commits ahead and 17 behind current Main and has diverged. Do not open a PR from it or re-run its older validation.
