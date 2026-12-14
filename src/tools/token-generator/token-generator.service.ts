@@ -2,6 +2,11 @@ import { secureRandomInt } from '@/utils/secureRandom';
 
 export const MAX_TOKEN_LENGTH = 512;
 
+const SYMBOL_CHARACTERS = [
+  '.', ',', ';', ':', '!', '?', '.', '/', '-', '"',
+  String.fromCharCode(39), '#', '{', '(', '[', '-', '|', '\\', '@', ')', ']', '=', '}', '*', '+',
+].join('');
+
 export interface TokenCharacterOptions {
   withUppercase?: boolean
   withLowercase?: boolean
@@ -19,7 +24,7 @@ export function buildTokenAlphabet({
     withUppercase ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' : '',
     withLowercase ? 'abcdefghijklmnopqrstuvwxyz' : '',
     withNumbers ? '0123456789' : '',
-    withSymbols ? '.,;:!?./-"\\'#{([-|\\\\@)]=}*+' : '',
+    withSymbols ? SYMBOL_CHARACTERS : '',
   ].join('');
 }
 
