@@ -1050,6 +1050,11 @@ try {
     }
     if (kind === 'tool') {
       const entry = TOOL_SEO_ENTRIES_BY_PATH.get(path);
+      const toolSkeleton = out.match(/<article\b[^>]*class=["'][^"']*\bdd-tool-seo\b[^"']*["'][^>]*>[\s\S]*?<\/article>/i)?.[0] ?? '';
+      const toolSeoStylesheetLinks = out.match(/<link\b(?=[^>]*\brel=["']stylesheet["'])(?=[^>]*\bhref=["']\/css\/dd-tool-seo\.css["'])[^>]*>/gi) ?? [];
+      if (!toolSkeleton) { problems.push('工具页预渲染 SEO 骨架缺失'); }
+      if (/\sstyle\s*=/i.test(toolSkeleton)) { problems.push('工具页 SEO 骨架不应包含 inline style'); }
+      if (toolSeoStylesheetLinks.length !== 1) { problems.push('工具页 SEO 样式表引用数量异常(' + toolSeoStylesheetLinks.length + ')'); }
       const expectedTitle = normalizeSeoText(entry.name);
       const expectedFullTitle = normalizeSeoText(`${entry.name} - ${messages.site.name}`);
       const actualTitle = normalizeSeoText(extractSocialTitle(out));

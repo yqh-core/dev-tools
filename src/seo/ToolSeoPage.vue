@@ -47,31 +47,29 @@ usePageSeo(entry.path, `${pageToolTitle} - ${t('site.name')}`, entry.description
 const lead = entry.guide?.intro
   ?? t('seo.leadFallback', { name: pageToolTitle, category: entry.category });
 
-// 骨架是纯静态 HTML（无响应式状态），样式只能用内联属性：
-// SFC 的 <style scoped> 会被提取进客户端 chunk，不会出现在预渲染出的 HTML 里。
-const box = 'max-width:800px;margin:0 auto;padding:32px 16px;box-sizing:border-box';
+// 样式由 index.html 预先加载的同源 dd-tool-seo.css 提供，确保禁用 JS 时首屏骨架仍有样式。
 </script>
 
 <template>
-  <article class="dd-tool-seo" :style="box">
-    <nav style="font-size:13px;opacity:.6;margin-bottom:16px">
-      <a href="/" style="color:inherit">{{ t('home.home') }}</a>
+  <article class="dd-tool-seo">
+    <nav class="dd-tool-breadcrumb">
+      <a href="/">{{ t('home.home') }}</a>
       <span> / </span>
       <span>{{ entry.category }}</span>
       <span> / </span>
-      <span style="opacity:.9">{{ pageToolTitle }}</span>
+      <span class="dd-tool-breadcrumb-current">{{ pageToolTitle }}</span>
     </nav>
 
-    <h1 style="font-size:32px;font-weight:400;line-height:1.25;margin:0 0 12px">
+    <h1 class="dd-tool-heading">
       {{ entry.h1 }}
     </h1>
 
-    <p class="dd-tool-lead" style="font-size:16px;line-height:1.8;opacity:.85;margin:0 0 10px">
+    <p class="dd-tool-lead">
       {{ lead }}
     </p>
 
     <!-- 与首段不同来源：这句是 tools.<key>.description 的原文 -->
-    <p v-if="lead !== entry.description" class="dd-tool-desc" style="font-size:15px;line-height:1.8;opacity:.75;margin:0 0 20px">
+    <p v-if="lead !== entry.description" class="dd-tool-description">
       {{ entry.description }}
     </p>
 
@@ -82,8 +80,8 @@ const box = 'max-width:800px;margin:0 auto;padding:32px 16px;box-sizing:border-b
       HTML 源码里，能被不执行 JS 的抓取器读到。
       工具的用途简介（guide.intro）不在这里，它已作为上方可见的首段输出。
     -->
-    <details v-if="entry.guide" class="dd-tool-guide" style="margin:0 0 20px;font-size:15px;line-height:1.8">
-      <summary style="cursor:pointer;opacity:.9">
+    <details v-if="entry.guide" class="dd-tool-guide">
+      <summary class="dd-tool-guide-summary">
         {{ t('seo.guideSummary') }}
       </summary>
       <!--
@@ -91,33 +89,33 @@ const box = 'max-width:800px;margin:0 auto;padding:32px 16px;box-sizing:border-b
         同一批 i18n 词条：骨架侧多输出的任何一句话，都必须在用户展开面板后逐字可见。
       -->
       <section v-if="entry.guide.about" class="dd-tool-about">
-        <h2 style="font-size:16px;font-weight:500;opacity:.85;margin:10px 0 6px">
+        <h2 class="dd-tool-about-heading">
           {{ t('seo.aboutTitle', { name: pageToolTitle }) }}
         </h2>
-        <p style="margin:0;opacity:.85">
+        <p class="dd-tool-about-copy">
           {{ entry.guide.about }}
         </p>
       </section>
-      <ol style="margin:10px 0 0;padding-left:22px;opacity:.85">
+      <ol class="dd-tool-steps">
         <li v-for="(step, index) in entry.guide.steps" :key="index">
           {{ step }}
         </li>
       </ol>
-      <ul v-if="entry.guide.notes?.length" style="margin:10px 0 0;padding-left:22px;opacity:.75;font-size:14px">
+      <ul v-if="entry.guide.notes?.length" class="dd-tool-guide-notes">
         <li v-for="(note, index) in entry.guide.notes" :key="index">
           {{ note }}
         </li>
       </ul>
       <section v-if="entry.guide.faqs?.length" class="dd-tool-faqs">
-        <h2 style="font-size:16px;font-weight:500;opacity:.85;margin:14px 0 6px">
+        <h2 class="dd-tool-faq-heading">
           {{ t('seo.faqTitle') }}
         </h2>
-        <dl style="margin:0">
+        <dl class="dd-tool-faq-list">
           <template v-for="(faq, index) in entry.guide.faqs" :key="index">
-            <dt style="font-weight:500;opacity:.85;margin-top:8px">
+            <dt class="dd-tool-faq-question">
               {{ faq.q }}
             </dt>
-            <dd style="margin:2px 0 0;opacity:.75">
+            <dd class="dd-tool-faq-answer">
               {{ faq.a }}
             </dd>
           </template>
@@ -129,14 +127,14 @@ const box = 'max-width:800px;margin:0 auto;padding:32px 16px;box-sizing:border-b
         构建期门禁（build-seo 的 scanToolEntryLinks）逐页核这条链接在不在。
         不做 {name} 插值：骨架恒按 en 渲染，插值会让两侧在非英文界面下逐字不一致。
       -->
-      <p v-if="entry.guide" class="dd-tool-guide-article" style="margin:14px 0 0;font-size:15px">
-        <a :href="guideArticleHref(entry.path)" style="color:inherit">
+      <p v-if="entry.guide" class="dd-tool-guide-article">
+        <a :href="guideArticleHref(entry.path)">
           {{ t('seo.guideArticleLink') }}
         </a>
       </p>
     </details>
 
-    <p class="dd-tool-category" style="font-size:14px;opacity:.7;margin:0 0 24px">
+    <p class="dd-tool-category">
       {{ t('seo.categoryLine', { category: entry.category }) }}
       <span v-if="!entry.guide">{{ t('seo.guideMissing') }}</span>
     </p>
@@ -146,26 +144,26 @@ const box = 'max-width:800px;margin:0 auto;padding:32px 16px;box-sizing:border-b
       链接集合与顺序逐字一致 —— 骨架不写任何真实页面上没有的内容。
       「当前工具」在真实页上是高亮态，这里用 <strong> 表达同一事实。
     -->
-    <section v-if="entry.workflow.length" class="dd-tool-workflow" style="margin:0 0 24px">
-      <h2 style="font-size:16px;font-weight:500;opacity:.8;margin:0 0 10px">
+    <section v-if="entry.workflow.length" class="dd-tool-workflow">
+      <h2 class="dd-tool-section-heading">
         {{ t('tool.workflowTitle', { cluster: t(`clusters.${entry.cluster}`) }) }}
       </h2>
-      <p style="margin:0;font-size:15px;line-height:2.2">
+      <p class="dd-tool-workflow-links">
         <template v-for="(node, index) in entry.workflow" :key="node.path">
-          <span v-if="index > 0" style="opacity:.4"> → </span>
-          <strong v-if="node.current" style="font-weight:600">{{ node.name }}</strong>
-          <a v-else :href="`${node.path}/`" style="color:inherit">{{ node.name }}</a>
+          <span v-if="index > 0" class="dd-tool-workflow-separator"> → </span>
+          <strong v-if="node.current" class="dd-tool-workflow-current">{{ node.name }}</strong>
+          <a v-else :href="`${node.path}/`">{{ node.name }}</a>
         </template>
       </p>
     </section>
 
     <section v-if="entry.related.length" class="dd-tool-related">
-      <h2 style="font-size:16px;font-weight:500;opacity:.8;margin:0 0 10px">
+      <h2 class="dd-tool-section-heading">
         {{ t('tool.relatedTitle') }}
       </h2>
-      <ul style="margin:0;padding-left:22px;line-height:2;font-size:15px">
+      <ul class="dd-tool-link-list">
         <li v-for="item in entry.related" :key="item.path">
-          <a :href="`${item.path}/`" style="color:inherit">{{ item.name }}</a>
+          <a :href="`${item.path}/`">{{ item.name }}</a>
         </li>
       </ul>
     </section>
@@ -175,27 +173,27 @@ const box = 'max-width:800px;margin:0 auto;padding:32px 16px;box-sizing:border-b
       同一组外链 —— 骨架与真实页逐字一致，不构成 cloaking。
     -->
     <section v-if="entry.guide?.relatedNotes?.length" class="dd-tool-notes">
-      <h2 style="font-size:16px;font-weight:500;opacity:.8;margin:0 0 10px">
+      <h2 class="dd-tool-section-heading">
         {{ t('tool.notesTitle') }}
       </h2>
-      <ul style="margin:0;padding-left:22px;line-height:2;font-size:15px">
+      <ul class="dd-tool-link-list">
         <li v-for="note in entry.guide.relatedNotes" :key="note.slug">
-          <a :href="note.url" style="color:inherit">{{ note.title }}</a>
+          <a :href="note.url">{{ note.title }}</a>
         </li>
       </ul>
     </section>
 
-    <footer class="dd-site-footer" style="margin-top:28px;padding-top:14px;border-top:1px solid rgba(128,128,128,.25);font-size:13px;opacity:.8">
-      <p style="margin:0">
+    <footer class="dd-site-footer">
+      <p class="dd-tool-footer-links">
         {{ t('network.label') }}
-        <a href="https://ip.digdevbox.com/" style="color:inherit">{{ t('network.ip') }}</a> ·
-        <a href="https://play.digdevbox.com/" style="color:inherit">{{ t('network.play') }}</a> ·
-        <a href="https://draw.digdevbox.com/" style="color:inherit">{{ t('network.draw') }}</a> ·
-        <a href="https://img.digdevbox.com/" style="color:inherit">{{ t('network.img') }}</a> ·
-        <a href="https://ttsreader.digdevbox.com/" style="color:inherit">Text to Speech</a> ·
-        <a href="https://notes.digdevbox.com/" style="color:inherit">{{ t('network.notes') }}</a>
+        <a href="https://ip.digdevbox.com/">{{ t('network.ip') }}</a> ·
+        <a href="https://play.digdevbox.com/">{{ t('network.play') }}</a> ·
+        <a href="https://draw.digdevbox.com/">{{ t('network.draw') }}</a> ·
+        <a href="https://img.digdevbox.com/">{{ t('network.img') }}</a> ·
+        <a href="https://ttsreader.digdevbox.com/">Text to Speech</a> ·
+        <a href="https://notes.digdevbox.com/">{{ t('network.notes') }}</a>
       </p>
-      <p style="margin:6px 0 0;opacity:.85">
+      <p class="dd-tool-footer-trust">
         {{ t('trust') }}
       </p>
     </footer>
