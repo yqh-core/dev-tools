@@ -39,9 +39,11 @@ const result = computed(() => direction.value === 'encode'
       label-align="right"
     />
 
-    <c-alert v-if="result.error" type="warning" title="Invalid input">
-      {{ result.error }}
-    </c-alert>
+    <div v-if="result.error" role="alert" data-test-id="morse-code-error">
+      <c-alert type="warning" title="Invalid input">
+        {{ result.error }}
+      </c-alert>
+    </div>
 
     <div v-else-if="result.output" mt-1>
       <div mb-1 text-13px op-70>
