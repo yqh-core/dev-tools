@@ -1,0 +1,43 @@
+# Execution checkpoint — 2026-12-14 (PR #551 merged; crawl attribution reconciled)
+
+**Main:** 956765ccc0fe04edf1b2d73804ffce534202202c (PR #551 squash merge).
+**Application revision measured by the latest completed Production crawl:** 603dc60f62bbbf345c85b2abb4daebd583386237.
+
+## Mainline close-out
+
+- PR [#551](https://github.com/yqh-core/dev-tools/pull/551) merged as 956765c. It adds a five-route Brotli negotiation probe to the existing production crawler and extends verification of the intentional legacy noindex pages. It does not change application runtime, published copy, indexation policy, CSP/CORS, Cloudflare settings or Production configuration.
+- Exact PR-head CI [#49249425497](https://github.com/yqh-core/dev-tools/actions/runs/49249425497) and Verify [#49249425447](https://github.com/yqh-core/dev-tools/actions/runs/49249425447) passed for 85b7c0343debf86a7e601efdc0de654cb44a3946. CoderKit Preview deployed successfully at that exact commit.
+- Post-merge CI [#49252182790](https://github.com/yqh-core/dev-tools/actions/runs/49252182790) and Verify [#49252182729](https://github.com/yqh-core/dev-tools/actions/runs/49252182729) passed on Main 956765c. Verify classified the change as docs/operations-only, passed the aggregate Build, and correctly skipped Main/API application browser lanes. This is not a new Production deploy or post-merge crawl.
+
+## Production crawl evidence and exact accessibility attribution
+
+Source: Production technical crawl run [#49246300874](https://github.com/yqh-core/dev-tools/actions/runs/49246300874), report artifact [#16731527526](https://github.com/yqh-core/dev-tools/actions/runs/49246300874/artifacts/16731527526), application revision 603dc60.
+
+- Crawl: 260/260 requested URLs returned HTTP 200; zero 404s and zero redirects. SiteOne score 9.0/10 is a technical crawler score only, not a search-performance measurement.
+- **Missing form labels:** the detailed report identifies `/legacy/` (`input#q`) and `/legacy/formatcpp/` (`textarea#content`, `input#dd-q`). Both routes are intentionally noindex legacy surfaces. Do not reindex them or change the current product UI to improve this count.
+- **Heading / H1 notices:** the skipped heading and missing H1 are confined to `/legacy/formatcpp/`; `/api-studio/` has no headings because it is an intentionally noindex application shell. Do not add these surfaces to the sitemap or edit them to optimize the crawler score.
+- **Non-clickable phone examples:** the report identifies `/phone-parser-and-formatter/` and `/guides/phone-parser-and-formatter/` for the sample number `+16502530000`; the guide also lists `650-253-0000` and `+1 650-253-0000`. These are examples, not confirmed contact details. Blindly wrapping them in `tel:` could initiate an unintended call. Preserve the S1′ public-copy freeze; only change markup after the actual content source and user intent are confirmed.
+- **Missing main landmark:** the summary reports three pages, but the report does not provide route-level detail and its analysis summary has inconsistent counts. No route can be safely attributed from this artifact. Do not add a blanket `<main>` or shared-layout patch from this aggregate signal.
+- The aggregate Brotli heuristic still disagrees with a successful homepage `Content-Encoding: br` probe. PR #551 adds probes for `/`, `/tools/`, `/api-debugger/`, `/json-workspace/` and `/guides/token-generator/`; their per-route results require the next natural post-merge crawl. Do not change Cloudflare compression settings from the heuristic alone.
+
+## Stale P2 branch reconciliation
+
+- The old branch `test/p2-hash-json-converters-mainline-20261213` is 8 commits ahead and 17 behind current Main and has diverged. Do not open a PR from it or re-run its older validation.
+- Its Hash Text and JSON Minify E2E specs, JSON to XML UI and E2E spec have the same blob SHAs as current Main; Main Verify already includes those existing specs. The route behavior and acceptance batch were integrated through the later Mainline product/acceptance work. The branch-specific workflow/scripts are older than current Main and must not replace current validation wiring.
+- Treat that branch as superseded, not as an outstanding implementation task. Preserve its historical notes; do not merge or rebase it.
+
+## Commercialization and trust boundary
+
+- All DigDevBox products and user-facing features remain free. Organic Search is the acquisition path; AdSense is the planned publisher revenue path only after site approval and policy/consent readiness. No subscription, paywall, paid API quota, paid download, account upsell, checkout, affiliate or sponsorship implementation is authorized.
+- AdSense remains **BLOCKED / UNKNOWN** in [Issue #196](https://github.com/yqh-core/dev-tools/issues/196) until current owner-side Sites/ads.txt, Policy Center (including Regulatory/TCF) and Privacy & Messaging / certified CMP evidence is supplied. Analytics consent is not advertising consent. No review request, ad placement, CMP, consent, account or payment change was made.
+- S1′ public-copy freeze remains active. About/FAQ/Privacy disclosure audits remain source-level/prepared only until complete data-flow inventory and coordinated EN/ZH clearance. No route/title/H1/meta/keyword-map/canonical/robots/Sitemap/locale change is included here.
+- No GSC, GA4, Bing performance, ranking, traffic, ad-performance, earnings or revenue data was accessed. No paid spend.
+
+## Next execution order
+
+1. Use the five route-level Brotli observations from the next natural post-merge crawl to reconcile the crawler heuristic; do not trigger a production release solely to obtain a report.
+2. Continue Issue #259 from exact source-attributed findings. Legacy form/heading notices are intentionally noindex; phone examples and main-landmark rows need source-level/semantic review before any public change.
+3. Continue Issue #195 only with a route-specific response-header and CSP consumer matrix; no broad wildcard/CSP changes.
+4. Keep AdSense blocked pending owner-side evidence; keep all current features free and the S1′ content freeze active.
+
+Use [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) as the execution register.
