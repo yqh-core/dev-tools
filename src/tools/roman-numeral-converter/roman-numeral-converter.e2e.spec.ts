@@ -5,7 +5,7 @@ test.describe('Roman Numeral Converter existing-route acceptance', () => {
     await page.goto('/roman-numeral-converter/');
   });
 
-  const romanCard = (page: import('@playwright/test').Page) => page.locator('.n-card').nth(1);
+  const romanCard = (page: import('@playwright/test').Page) => page.locator('.c-card').nth(1);
   const romanInput = (page: import('@playwright/test').Page) => romanCard(page).getByPlaceholder('Input text');
   const arabicResult = (page: import('@playwright/test').Page) => romanCard(page).locator('.result');
   const copyArabicButton = (page: import('@playwright/test').Page) => romanCard(page).getByRole('button', { name: 'Copy', exact: true });
