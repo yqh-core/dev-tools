@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 
 type WindowWithCameraPermissionCounter = Window & {
@@ -5,7 +6,21 @@ type WindowWithCameraPermissionCounter = Window & {
 };
 
 test.describe('P1 browser acceptance - Camera Recorder permission boundary', () => {
-  test('does not request camera or microphone access until the user clicks Grant permission', async ({ page }, testInfo) => {
+  test('keeps microphone access route-scoped and does not request media before user action', async ({ page }, testInfo) => {
+    // Playwright Verify serves the built app with local Vite Preview, which does not
+    // execute Cloudflare Pages' _headers rules. Assert the deployed header source
+    // contract here; validate the user interaction in the browser below.
+    const headerSource = await readFile(new URL('../../../public/_headers', import.meta.url), 'utf8');
+    expect(headerSource).toContain('Permissions-Policy: geolocation=(), microphone=(), camera=(self)');
+    for (const route of ['/camera-recorder', '/camera-recorder/', '/camera-recorder/*']) {
+      const escapedRoute = route.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const routeRule = new RegExp(
+        `^${escapedRoute}\\r?\\n[\\t ]*! Permissions-Policy\\r?\\n[\\t ]*Permissions-Policy: geolocation=\\(\\), microphone=\\(self\\), camera=\\(self\\)$`,
+        'm',
+      );
+      expect(headerSource).toMatch(routeRule);
+    }
+
     await page.addInitScript(() => {
       Object.defineProperty(window, '__cameraPermissionRequests', {
         configurable: true,
@@ -45,24 +60,7 @@ test.describe('P1 browser acceptance - Camera Recorder permission boundary', () 
       localStorage.setItem('digdevbox.analytics-consent.v1', 'rejected');
       localStorage.setItem('isMenuCollapsed', 'true');
     });
-
-    // The global policy stays restrictive; only the recorder route receives
-    // same-origin microphone access for its explicit user-initiated workflow.
-    const homepageResponse = await page.request.get('/');
-    expect(homepageResponse.status()).toBe(200);
-    const homepagePolicy = homepageResponse.headers()['permissions-policy'] ?? '';
-    expect(homepagePolicy).toContain('geolocation=()');
-    expect(homepagePolicy).toContain('microphone=()');
-    expect(homepagePolicy).toContain('camera=(self)');
-
-    const documentResponse = await page.goto('/camera-recorder/');
-    expect(documentResponse?.status()).toBe(200);
-    const permissionsPolicy = documentResponse?.headers()['permissions-policy'] ?? '';
-    expect(permissionsPolicy).toContain('geolocation=()');
-    expect(permissionsPolicy).toContain('camera=(self)');
-    // Audio capture is explicitly requested by Camera Recorder after the user clicks
-    // Grant permission; scope microphone access to this route and this origin.
-    expect(permissionsPolicy).toContain('microphone=(self)');
+    await page.goto('/camera-recorder/');
 
     const permissionButton = page.getByRole('button', { name: 'Grant permission', exact: true });
     await expect(permissionButton).toBeVisible();
