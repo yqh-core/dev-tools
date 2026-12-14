@@ -1,3 +1,48 @@
+# Main-site browser acceptance coverage — current reconciliation (2026-12-14)
+
+**Current Main:** `5875e67cfb371fcc990e3d4be1083c74538ae629`  
+**Application source baseline:** `b62abd14bf49c4e0cc3466837a30442e9007a853`  
+**Candidate:** `seo/morse-code-data-loss-20261214` based on Main above.  
+**Scope:** Existing DigDevBox Main routes only.
+
+## Reconciliation since the 2026-12-13 inventory
+
+The list below that date was an inventory of source-review candidates, not a list of confirmed defects.
+
+- PR #540 added direct browser acceptance for the indexable `/api-debugger/` tool route.
+- PR #545 added direct browser acceptance for `/mac-address-lookup/`, including known vendor, genuine no-match, failed lazy chunk / reload recovery and 320px fit.
+- PR #546 added direct browser acceptance for `/camera-recorder/` to validate explicit permission acquisition and the recording workflow.
+- The current candidate adds direct browser acceptance for `/morse-code-converter/` together with a conversion-model unit suite. It addresses silent loss of unsupported text and unrecognized Morse sequences.
+- The current candidate registers its E2E spec exactly once in Main Verify and the workflow ownership guard, and uploads a 320px screenshot under the new `morse-code-converter-responsive` artifact. It adds no runner, project or separate workflow.
+
+After #540, #545 and #546, the other source-review candidates from the historical list remain:
+
+- `ascii-table`
+- `ascii-text-drawer`
+- `benchmark-builder`
+- `bip39-generator`
+- `chronometer`
+- `device-information`
+- `email-normalizer`
+- `emoji-picker`
+- `encryption`
+- `fullwidth-converter`
+- `keycode-info`
+- `linux-commands`
+- `lorem-ipsum-generator`
+- `random-port-generator`
+- `reaction-time-test`
+- `roman-numeral-converter`
+- `string-obfuscator`
+- `text-to-nato-alphabet`
+- `today-in-history`
+
+The Morse candidate is not a merged Main acceptance item until its exact-head CI and Verify pass and the PR is integrated. The 19 names above are inventory candidates only: inspect shared suites, implementation and user-task risk before adding coverage or changing code. Never add tests merely to raise a count.
+
+No route inventory, public SEO copy, title/H1/meta, keyword map, canonical, robots, Sitemap, locale, consent, AdSense, Production setting, DNS or Cloudflare configuration changed in this reconciliation. No traffic, GSC, GA4, Bing performance, ranking, ad performance or revenue data was accessed.
+
+---
+
 # DigDevBox main-site browser coverage reconciliation — 2026-12-13
 
 **Repository:** `yqh-core/dev-tools`  
