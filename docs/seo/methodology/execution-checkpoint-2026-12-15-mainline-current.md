@@ -1,7 +1,7 @@
 # DigDevBox Mainline SEO execution checkpoint — 2026-12-15
 
 **Repository:** `yqh-core/dev-tools`  
-**Current Main baseline:** `9488f1c9f2f399f4fa61a4bff20d80f11efd72f8`  
+**Current Main baseline:** `e4ca4d5608ca1413bd0053c06bb78d1ce8d80135`  
 **Timezone:** Asia/Taipei (UTC+8)  
 **Scope:** DigDevBox Main site only. No traffic, GSC, GA4, Bing performance, ranking, ad-performance or revenue data accessed.
 
@@ -27,28 +27,27 @@ PR #570 remains the immediately preceding runtime change: it fixed GuideArticle'
 
 The last completed Production technical crawl still applies only to application revision `603dc60f62bbbf345c85b2abb4daebd583386237`: 260/260 sampled URLs returned HTTP 200 with zero 404/redirect; five representative Brotli probes succeeded. It predates PRs #560–#572 and must not be represented as post-merge Production validation.
 
-## 3. Active P2 existing-route batch — Roman Numeral Converter (PR #574)
+## 3. Completed P2 existing-route batch — Roman Numeral Converter (PR #574)
 
 **Route:** `/roman-numeral-converter/`  
-**PR:** [#574](https://github.com/yqh-core/dev-tools/pull/574), branch `seo/roman-numeral-converter-correctness-2026-12-15`, rebased onto Main `ecd99c206b86b4947e2d0591bb11ed5eda733b8f`.  
-**Keyword-map priority:** P2; existing bidirectional Roman/Arabic conversion intent. No search-volume, difficulty or SERP metrics are asserted.
+**PR:** [#574](https://github.com/yqh-core/dev-tools/pull/574), branch `seo/roman-numeral-converter-correctness-2026-12-15`.  
+**Exact PR head:** `3f0cc9824a59cd628db99e67291681dc007cc661`.  
+**Merged Main:** `e4ca4d5608ca1413bd0053c06bb78d1ce8d80135` (squash merge, 2026-12-15 01:41:32 UTC).
 
-Two source-confirmed correctness defects were fixed in the active branch:
+### Source-confirmed defects and fixes
 
-1. `ROMAN_NUMBER_REGEX` allows every segment to match zero characters. The empty string therefore passed validation and `romanToArabic('')` returned `0`; the UI showed a misleading zero and left Copy enabled. `isValidRomanNumber` now requires non-empty input with no leading/trailing whitespace before applying the canonical-form regex. Empty, whitespace-only and newline-suffixed inputs return an invalid/null state instead of zero.
-2. The Arabic output copy getter used `() => String(outputNumeral)`, stringifying the ComputedRef object. It now reads `outputNumeral.value`, so the clipboard source is the actual converted numeric value.
+1. The canonical regex accepted an empty string because each group could match zero characters. Empty input returned zero and Copy remained enabled. The validator now explicitly requires non-empty, trimmed input before applying the canonical regex.
+2. The Arabic-result copy source previously stringified the ComputedRef object; it now reads `outputNumeral.value`.
 
-Coverage added in the active branch:
-- Service tests for empty and whitespace input, canonical numerals across 1–3999, malformed subtractive/repetition forms, out-of-range forms and both conversion directions.
-- A route-specific Chromium spec for initial valid output, blank/invalid feedback, disabled Copy, malformed input rejection, recovery on valid input and exact clipboard contents (`XLII` → `42`).
-- A 320px viewport no-horizontal-overflow check and screenshot artifact `roman-numeral-converter-responsive`.
-- Main Verify and workflow-validation ownership registration for the new spec/artifact. The approved Node 24 action inventory was updated from 43 to 44 `actions/upload-artifact` references because the new screenshot needs its own artifact.
+### Acceptance and validation
 
-Two early pre-rebase validation attempts exposed only harness maintenance errors (the action-reference inventory count and one extra blank line in the appended service tests); both were corrected before the new rebased head. The current PR head must pass fresh exact-head CI and independent Verify. No results from an earlier SHA may be reused.
+- Service tests cover empty/whitespace and newline values, canonical numerals 1–3999, malformed subtractive/repetition forms and both conversion directions.
+- Main Chromium tests verify blank/malformed feedback, disabled Copy, valid recovery, exact clipboard contents (`XLII` → `42`) and a 320px no-overflow screenshot.
+- The spec is registered exactly once in Main Verify and workflow validation ownership. Dedicated screenshot artifact is included; approved `actions/upload-artifact` reference count moved from 43 to 44.
+- Exact-head CI [#49355178443](https://github.com/yqh-core/dev-tools/actions/runs/49355178443) and Verify [#49355178490](https://github.com/yqh-core/dev-tools/actions/runs/49355178490) both **SUCCESS**; exact-head Cloudflare Pages Preview successful.
+- PR #574 squash-merged as `e4ca4d5608ca1413bd0053c06bb78d1ce8d80135`. Post-merge Main CI #49440431525 and Verify #49440431563 were **IN PROGRESS** at this checkpoint; no terminal result inferred.
 
-No new URL, public copy, title/H1/meta, keyword assignment, canonical, robots, Sitemap, locale architecture or guide content is part of this task. Do not increase the 121-route inventory or use test count as a goal.
-
-Acceptance contract: [Roman Numeral Converter existing-route acceptance](./acceptance-2026-12-15-roman-numeral-converter.md).
+This was a correctness improvement to an existing P2 route. No URL, public copy, metadata, keyword mapping, canonical, robots, Sitemap, locale architecture, guide content, analytics, ads, consent/CMP, DNS, Cloudflare, Pages, Worker or Production setting changed. Preview and CI are not Production deployment evidence.
 
 ## 4. Google Search Central documentation review — 2026-12-15
 
@@ -67,7 +66,7 @@ Acceptance contract: [Roman Numeral Converter existing-route acceptance](./accep
 
 ## 6. Remaining blockers and execution order
 
-1. Complete PR #574 on the rebased exact head: CI lint/Worker/unit/type gates and independent Verify Main build plus Chromium acceptance, exact clipboard assertion and screenshot artifact integrity. Merge only when the exact current head passes both required workflows and GitHub reports clean/mergeable.
+1. Select the next Main-only existing-route or tool-to-guide task from fresh source-backed inspection. Require a reproducible user-task defect and an existing-route acceptance contract before opening another code batch; Roman Numeral Converter is now merged.
 2. Continue Issue #195 only when exact Production response-origin/header evidence or a new, reproducible source-backed compatibility defect exists. Do not repeat the known failed resolver probe, blanket-remove static Pages ACAO, alter CSP by guesswork or introduce `unsafe-eval`.
 3. Keep Issue #196 BLOCKED / UNKNOWN until owner-side AdSense and certified CMP evidence is available. No review request, placements or Auto ads change.
 4. Keep the five bilingual guide accuracy findings documented in Issue #64. They are source-backed factual issues, but public copy remains frozen until coordinated EN/ZH copy clearance; do not add a false OTP verification feature merely to match inaccurate guide text.
@@ -79,7 +78,7 @@ Acceptance contract: [Roman Numeral Converter existing-route acceptance](./accep
 - PR #572: merged as `9488f1c9f2f399f4fa61a4bff20d80f11efd72f8`; exact-head SHA `95fc770a013c68f0ba8861d4fb618eac4f519c32`; CI #49345142131 and Verify #49345142207 **SUCCESS**; post-merge CI #49348770599 and Verify #49348770787 **SUCCESS**.
 - PR #573: documentation-only; merged as `ecd99c206b86b4947e2d0591bb11ed5eda733b8f`; exact docs CI #49349826311 and Verify #49349826354 **SUCCESS**; post-merge Main CI #49351748095 and Verify #49351748301 **SUCCESS**. The external Cloudflare Pages `apistudio` preview context remained pending after merge; no preview success is claimed.
 - PR #573 downstream production workflows: SEO crawl audit #49351848773 and post-deploy SEO smoke #49351848801 completed their change detectors successfully and **SKIPPED** actual crawl/smoke because the change set was documentation-only. API Studio production smoke #49351851287 was also skipped. No new Production crawl or deploy is claimed.
-- PR #574: active Roman Numeral Converter correctness batch, rebased onto `ecd99c206b86b4947e2d0591bb11ed5eda733b8f`; current exact head and CI/Verify result are tracked on [the PR](https://github.com/yqh-core/dev-tools/pull/574).
+- PR #574: merged as `e4ca4d5608ca1413bd0053c06bb78d1ce8d80135`; exact-head SHA `3f0cc9824a59cd628db99e67291681dc007cc661`; CI #49355178443 and Verify #49355178490 **SUCCESS**; exact-head Cloudflare Pages Preview successful. Post-merge CI #49440431525 and Verify #49440431563 were **IN PROGRESS** at checkpoint time.
 - Duplicate PR #571: closed without merge; overlapping Lint failure was due to two arrow-parens violations.
 - Production deployment/crawl after PR #570: **NOT VERIFIED**. The 260-URL production crawl remains tied to the older `603dc60` application revision.
 - AdSense account approval / serving / CMP readiness: **BLOCKED / UNKNOWN**.
