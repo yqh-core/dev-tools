@@ -9,8 +9,7 @@
 export class JsonNumberPrecisionError extends Error {
   constructor(token: string) {
     super(
-      'Numeric value "' + token + '" cannot be safely round-tripped by JavaScript Number. '
-      + 'The operation was stopped to prevent rounding; store exact identifiers as strings, or use a lossless-decimal workflow for high-precision numeric quantities.',
+      `Numeric value "${token}" cannot be safely round-tripped by JavaScript Number. The operation was stopped to prevent rounding; store exact identifiers as strings, or use a lossless-decimal workflow for high-precision numeric quantities.`,
     );
     this.name = 'JsonNumberPrecisionError';
   }
@@ -86,7 +85,7 @@ function decimalSignature(token: string): string {
   }
 
   const exponent = explicitExponent - fractionalDigits.length + trailingZeroCount;
-  return sign + digits + 'e' + exponent;
+  return `${sign}${digits}e${exponent}`;
 }
 
 function isUnsafeNumber(token: string): boolean {
@@ -124,7 +123,7 @@ function findUnsafeToken(source: string): void {
   while (index < source.length) {
     const character = source[index];
 
-    if (character === '"' || character === "'") {
+    if (character === '"' || character === '\'') {
       const end = skipQuotedString(source, index);
       lastSignificant = source[end - 1] ?? character;
       index = end;
