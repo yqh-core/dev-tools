@@ -1,7 +1,7 @@
 # DigDevBox Mainline SEO execution checkpoint — 2026-12-15
 
 **Repository:** `yqh-core/dev-tools`  
-**Current application Main:** `cf45630f15bdda820b1f5cb9f64a3653c77fb75d` (PR #584 squash merge; PR #583 is its parent)  
+**Current application Main:** `79ea10a8324dc1258f06689d2d655c88d840e2ee` (PR #586 squash merge; #584/#583 are its parents)  
 **Timezone:** Asia/Taipei (UTC+8)  
 **Scope:** DigDevBox Main site only. No traffic, GSC, GA4, Bing performance, ranking, ad-performance or revenue data accessed.
 
@@ -127,7 +127,8 @@ No route, public copy, metadata, keyword mapping, canonical, robots, Sitemap, gu
 
 ## 8. Remaining blockers and execution order
 
-1. PRs #583 and #584 are merged with exact-head CI/Verify and Preview evidence. Confirm the existing post-merge Main CI/Verify runs for #584 reach terminal status, then select the next Main-only existing-route, generated-HTML or tool-to-guide task from source-backed evidence.
+1. PRs #583, #584 and #586 are merged with exact-head CI/Verify and Preview evidence. PR #584 post-merge CI/Verify both completed successfully. PR #586 post-merge Verify run #49545704559 has Main validation skipped by exact-tree reuse; its independent API Studio validation was still running at this checkpoint. Refresh that existing run; do not dispatch duplicates.
+2. Continue the existing-route numeric-integrity queue with JSON to TOML. Use the acceptance contract below; do not widen it to other adapters without separate source proof.
 2. Continue Issue #195 only when exact Production response-origin/header evidence or a new, reproducible source-backed compatibility defect exists. Do not repeat the known failed resolver probe, blanket-remove static Pages ACAO, alter CSP by guesswork or introduce `unsafe-eval`.
 3. Keep Issue #196 BLOCKED / UNKNOWN until owner-side AdSense and certified CMP evidence is available. No review request, placements or Auto ads change.
 4. Keep the five bilingual guide accuracy findings documented in Issue #64. They are source-backed factual issues, but public copy remains frozen until coordinated EN/ZH copy clearance; do not add a false OTP verification feature merely to match inaccurate guide text.
@@ -208,32 +209,52 @@ The contract explicitly does not claim arbitrary-precision arithmetic or lossles
 
 No Production deployment or fresh Production crawl is claimed. No URL, title/H1/meta/FAQ/public copy, keyword map, guide, canonical, robots, Sitemap, locale, analytics/consent, ads/CMP, AdSense, DNS, Cloudflare, Pages, Worker or Production setting changed. No traffic, GSC, GA4, Bing performance, ranking, ad-performance or revenue data accessed.
 
-## 12. Active P1 existing-route candidate — YAML integer integrity
+## 12. Completed P1 existing-route batch — YAML integer integrity (PR #586)
 
 **Routes:** `/yaml-to-json-converter/` and JSON Workspace's YAML Parse step  
 **Branch:** `seo/yaml-json-integer-integrity-2026-12-15`  
-**Base:** documentation Main `6687c92b3518c804ab1771da8babbb09240786f7`; application Main `cf45630f15bdda820b1f5cb9f64a3653c77fb75d`.
+**Exact PR head:** `29c03f018e3394bfc261ab2a19d80bf90c5eb1d6`  
+**Merged Main:** `79ea10a8324dc1258f06689d2d655c88d840e2ee` (squash merge).
 
-### Source-confirmed behavior
+### Source-confirmed behavior and implementation
 
-The YAML parser's default integer conversion can turn an integer outside JavaScript's safe range into a rounded `Number` before JSON serialization. YAML non-finite values also need to be blocked because JSON serialization maps them to `null`. Separately, the standalone YAML-to-JSON transform used a truthiness check that omitted valid top-level `0` and `false`.
+The YAML parser's default integer conversion could round integers outside JavaScript's safe range before JSON serialization. Non-finite YAML values could serialize as JSON `null`, and the standalone transform previously suppressed valid top-level `0` and `false`.
 
-### Candidate implementation
+The merged implementation uses the existing `yaml` dependency's `intAsBigInt` mode, converts only safe integers to JSON numbers, rejects unsafe integer magnitudes and non-finite values, preserves merge-key processing and quoted large integer strings, and correctly emits falsey scalar values.
 
-- Shared `parseYamlToJsonValue` uses the existing `yaml` dependency's `intAsBigInt` mode, converting only safe integers to JSON `Number` and rejecting unsafe integer magnitudes.
-- Rejects non-finite YAML numbers before JSON serialization.
-- Reuses the parser in the JSON Workspace YAML Parse step and standalone YAML converter.
-- Fixes falsey scalar output by treating only `null` / `undefined` as empty.
-- Preserves merge-key processing and quoted large integer values.
-- Contract: [YAML integer preservation for JSON output](./acceptance-2026-12-15-yaml-json-integer-integrity.md).
+### Acceptance and validation
 
-### Explicit limit
+- Unit and pipeline tests cover both safe-integer boundaries, positive/negative unsafe integers, quoted values, merge keys, non-finite values and falsey scalars.
+- Chromium tests cover the standalone converter and JSON Workspace YAML file import.
+- Exact-head CI [#49542646887](https://github.com/yqh-core/dev-tools/actions/runs/49542646887): **SUCCESS**.
+- Exact-head Verify [#49542647387](https://github.com/yqh-core/dev-tools/actions/runs/49542647387): **SUCCESS**, including Main Chromium E2E and responsive screenshot/artifact integrity.
+- Exact-head Cloudflare Pages CoderKit Preview: **SUCCESS** for commit `29c03f0`; [Preview](https://50cb1441.coderkit.pages.dev).
+- PR #586 merged as `79ea10a8324dc1258f06689d2d655c88d840e2ee`.
+- Post-merge Verify [#49545704559](https://github.com/yqh-core/dev-tools/actions/runs/49545704559): docs/source-tree classifier **SUCCESS**; Main validation **SKIPPED** because the exact same tree already passed PR-head Main validation; independent API Studio validation was **IN_PROGRESS** when this checkpoint was recorded. Do not mark this post-merge workflow fully closed until that job is terminal.
 
-This batch does not promise arbitrary-precision decimal or fractional lexical preservation. It does not certify separate CSV/XML/TOML pathways. No new routes, metadata, keyword, guide, canonical, robots, Sitemap, locale or frozen public-copy changes.
+No Production deployment or fresh Production crawl is claimed. No URL, title/H1/meta/FAQ/public copy, keyword map, guide, canonical, robots, Sitemap, locale, analytics/consent, ads/CMP, AdSense, DNS, Cloudflare, Pages, Worker or Production setting changed. No traffic, GSC, GA4, Bing performance, ranking, ad-performance or revenue data accessed.
 
-**Validation status:** implementation and candidate regressions are assembled. Exact-head CI, independent Verify and Cloudflare Pages Preview are **PENDING**; no merge is authorized until they are terminal successes. No Production deployment or fresh Production crawl is claimed. No traffic, GSC, GA4, Bing, ranking, advertising-performance or revenue data accessed.
+## 13. Active P1 existing-route candidate — JSON to TOML numeric fidelity
 
-## 13. Validation and authorization ledger
+**Route:** `/json-to-toml/`  
+**Branch:** `seo/json-to-toml-precision-guard-2026-12-15`  
+**Base Main:** `79ea10a8324dc1258f06689d2d655c88d840e2ee`
+
+The current route parses JSON5 directly into JavaScript values and passes them to the TOML stringifier. The shared numeric guard introduced in PR #584 was not applied to this converter. Unsafe integers, precision-changing decimals, underflow and negative zero can therefore be changed before TOML serialization.
+
+The candidate:
+- Adds explicit opt-ins to the shared guard for JSON5 non-finite values and negative zero. Default JSON behavior remains strict.
+- Uses those opt-ins only for JSON to TOML because the locked TOML serializer supports `inf`, `-inf`, `nan` and preserves negative zero as `-0.0`.
+- Blocks numeric values that cannot be represented safely by JavaScript Number and gives the existing input validator a precise explanation.
+- Preserves quoted large identifiers and the existing JSON5 syntax.
+- Adds service/unit and Chromium regressions for numeric precision, non-finite TOML values and the existing mobile viewport.
+- Contract: [JSON to TOML numeric fidelity](./acceptance-2026-12-15-json-to-toml-numeric-fidelity.md).
+
+**Validation status:** implementation and acceptance tests are being assembled on the feature branch; exact-head CI, Verify and Pages Preview are not yet claimed. No merge until all exact-head gates pass.
+
+**Scope:** existing route only. No new URL, title/H1/meta, keyword, guide, canonical, robots, Sitemap, locale or S1′ public-copy change. No traffic or commercial-performance data accessed. No Production, Ads/CMP, consent, Cloudflare or DNS change.
+
+## 14. Validation and authorization ledger
 
 - PR #570: merged as `763832d91dd8f341a3978a38de94e11674ad8769`; exact-head CI/Verify passed.
 - PR #572: merged as `9488f1c9f2f399f4fa61a4bff20d80f11efd72f8`; exact-head SHA `95fc770a013c68f0ba8861d4fb618eac4f519c32`; CI #49345142131 and Verify #49345142207 **SUCCESS**; post-merge CI #49348770599 and Verify #49348770787 **SUCCESS**.
@@ -255,3 +276,7 @@ This checkpoint supersedes earlier dated active Mainline summaries. Older docume
 
 - PR #583: merged as `1e298e2d6be63839c0d6bd02b5eb237d5d4ad61d`; exact PR head `20e93a3dbf37455bc1f8f1e6f23dfbac5830c237`; CI #49491811160 and Verify #49491811046 **SUCCESS**; exact-head Preview successful; post-merge Main CI #49539138647 and Verify #49539138635 **SUCCESS**.
 - PR #584: merged as `cf45630f15bdda820b1f5cb9f64a3653c77fb75d`; exact PR head `08bdc2ecf7ec9278d4a0f56e9424868cdba3eab2`; CI #49493995441 and Verify #49493995410 **SUCCESS**; exact-head Preview successful. At checkpoint preparation, post-merge Main CI #49539178821 and Verify #49539178976 were **IN PROGRESS**; no terminal result is claimed.
+
+- PR #584 post-merge Main CI #49539178821 and Verify #49539178976 both later completed **SUCCESS**; the earlier in-progress note above is superseded by this ledger.
+- PR #585 post-merge Main CI #49539903647 and Verify #49539903661 both completed **SUCCESS**.
+- PR #586 exact-head CI #49542646887 and Verify #49542647387 both **SUCCESS**; Pages CoderKit Preview for exact head `29c03f0` **SUCCESS**; squash merge `79ea10a8324dc1258f06689d2d655c88d840e2ee`. Post-merge Verify #49545704559: Main validation skipped by exact-tree reuse; API Studio validation was still in progress at this checkpoint.

@@ -50,4 +50,28 @@ describe('JSON numeric precision guard', () => {
       .toContain('store exact identifiers as strings');
     expect(jsonNumberPrecisionError('{"id":42}')).toBe('');
   });
+
+  it('can allow JSON5 non-finite values for a target format that represents them', () => {
+    const source = '{ positive: Infinity, negative: -Infinity, notANumber: NaN }';
+    expect(() => assertSafeJsonNumbers(source, { allowNonFinite: true })).not.toThrow();
+    expect(jsonNumberPrecisionError(source, { allowNonFinite: true })).toBe('');
+  });
+
+  it('continues rejecting lossy finite numbers when non-finite values are allowed', () => {
+    expect(() => assertSafeJsonNumbers(
+      '{ id: 9007199254740993, amount: 0.10000000000000001 }',
+      { allowNonFinite: true },
+    )).toThrow(JsonNumberPrecisionError);
+  });
+
+  it('can allow negative zero when the target format preserves it as a signed float', () => {
+    expect(() => assertSafeJsonNumbers(
+      '{ integerZero: -0, floatZero: -0.0 }',
+      { allowNegativeZero: true },
+    )).not.toThrow();
+    expect(() => assertSafeJsonNumbers(
+      '{ underflow: -1e-400 }',
+      { allowNegativeZero: true },
+    )).toThrow(JsonNumberPrecisionError);
+  });
 });

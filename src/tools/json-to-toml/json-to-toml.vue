@@ -1,16 +1,33 @@
 <script setup lang="ts">
-import { stringify as stringifyToml } from 'iarna-toml-esm';
 import JSON5 from 'json5';
-import { withDefaultOnError } from '../../utils/defaults';
+import { convertJsonToToml } from './json-to-toml.service';
+import { assertSafeJsonNumbers, jsonNumberPrecisionError } from '@/utils/json-number-precision';
 import type { UseValidationRule } from '@/composable/validation';
-
-const convertJsonToToml = (value: string) => [stringifyToml(JSON5.parse(value))].flat().join('\n').trim();
+import { withDefaultOnError } from '@/utils/defaults';
 
 const transformer = (value: string) => value.trim() === '' ? '' : withDefaultOnError(() => convertJsonToToml(value), '');
 
+function hasSafeNumbers(value: string): boolean {
+  if (value.trim() === '') {
+    return true;
+  }
+  try {
+    assertSafeJsonNumbers(value, { allowNonFinite: true, allowNegativeZero: true });
+    return true;
+  }
+  catch {
+    return false;
+  }
+}
+
 const rules: UseValidationRule<string>[] = [
   {
-    validator: (v: string) => v === '' || JSON5.parse(v),
+    validator: hasSafeNumbers,
+    message: '{0}',
+    getErrorMessage: value => jsonNumberPrecisionError(value, { allowNonFinite: true, allowNegativeZero: true }),
+  },
+  {
+    validator: (value: string) => value === '' || JSON5.parse(value),
     message: 'Provided JSON is not valid.',
   },
 ];
