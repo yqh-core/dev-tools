@@ -1,4 +1,4 @@
-## Latest Mainline status — 2026-12-15 (PRs #574, #577, #578, #579 and #581 integrated)
+## Latest Mainline status — 2026-12-15 (PRs #574, #577, #578, #579 and #581 integrated; Unit Converter batch active)
 
 **Current application Main:** `6ab5460a33b057b9748af1d489a9ab588f62132a` (PR #581 squash merge).
 
@@ -54,6 +54,20 @@ The active batch:
 
 **Validation and merge:** Exact-head CI [#49472348379](https://github.com/yqh-core/dev-tools/actions/runs/49472348379) and independent Verify [#49472348619](https://github.com/yqh-core/dev-tools/actions/runs/49472348619) both completed **SUCCESS** on exact PR head `0c35601facd62b659199e8a884b6e202d5360ca4`. The exact-head Cloudflare Pages Preview deployed successfully. PR #581 was squash-merged as `6ab5460a33b057b9748af1d489a9ab588f62132a`. Post-merge Main CI [#49490756422](https://github.com/yqh-core/dev-tools/actions/runs/49490756422) and Verify [#49490756545](https://github.com/yqh-core/dev-tools/actions/runs/49490756545) both completed **SUCCESS**. Verify's Main validation included typecheck/build, the Main Chromium cohort and responsive screenshot artifact checks. This is CI/Verify and Preview evidence only; no Production deployment or fresh Production crawl is claimed.
 
+### Active P1 existing-route batch — Unit Converter temperature arithmetic range
+
+Branch `seo/unit-converter-temperature-overflow-2026-12-15`, based on application Main `6ab5460a33b057b9748af1d489a9ab588f62132a`.
+
+The existing `/unit-converter/` temperature path had an avoidable intermediate overflow. Fahrenheit-to-Celsius multiplied by 5 before dividing by 9; Celsius-to-Fahrenheit multiplied by 9 before dividing by 5. At finite values near `Number.MAX_VALUE`, those intermediate products could overflow even when the final converted value is representable.
+
+The active batch:
+- Reorders the operations to use the finite ratios `5 / 9` and `9 / 5`, preserving original temperature definitions and normal-range outputs.
+- Adds a service regression proving that `Number.MAX_VALUE` Fahrenheit converts to a finite Celsius value, converts back to the original Fahrenheit value and remains finite in Kelvin.
+- Adds a Main Chromium regression covering the visible °C, °F and K result rows for the same extreme finite input.
+- Acceptance contract: [range-safe Unit Converter temperature conversion](./methodology/acceptance-2026-12-15-unit-converter-temperature-range.md).
+
+**Validation status:** implementation and acceptance are on the active branch; exact-head CI and independent Verify are required before merge. Existing route only: no URL, title/H1/meta, keyword map, canonical, robots, Sitemap, guide or protected editorial copy changes.
+
 ### Preserved SEO and commercialization boundaries
 - 121 tool routes, 121 EN/ZH guide records, 116 primary keywords + 5 intentional aliases, 206 Sitemap URLs, 30% guide novelty safeguard and English-first single-URL architecture remain unchanged.
 - S1–S12 and S1′ public-copy freeze remains active. No protected editorial changes without coordinated clearance.
@@ -70,7 +84,7 @@ The active batch:
 - References: [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), [Google Search documentation updates](https://developers.google.com/search/updates), [SoftwareApplication structured data](https://developers.google.com/search/docs/appearance/structured-data/software-app).
 
 ### Next work selection
-Select the next Main-only existing-route, generated-HTML or tool-to-guide task from source-backed evidence, require a reproducible defect and acceptance contract, then close the code/test/docs batch before exact-head CI and independent Verify. Keep the existing route/Sitemap architecture and protected copy unchanged; do not add thin pages or parallel SEO registries.
+Complete the active Unit Converter temperature-range batch through exact-head CI and independent Verify, then select the next Main-only existing-route, generated-HTML or tool-to-guide task from source-backed evidence. Require a reproducible defect and acceptance contract before implementation. Keep the existing route/Sitemap architecture and protected copy unchanged; do not add thin pages or parallel SEO registries.
 
 ---
 ## Historical Mainline snapshot — 2026-12-14 (PRs #560–#569 integrated)

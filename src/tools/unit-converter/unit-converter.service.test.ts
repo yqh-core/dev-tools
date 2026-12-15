@@ -121,4 +121,17 @@ describe('Temperature affine conversion', () => {
       expect(fromCelsius(toCelsius(36.6, unit), unit)).toBeCloseTo(36.6, 9);
     }
   });
+  it('avoids intermediate overflow for finite Fahrenheit values near the numeric limit', () => {
+    const fahrenheit = Number.MAX_VALUE;
+    const celsius = toCelsius(fahrenheit, 'Fahrenheit');
+
+    expect(Number.isFinite(celsius)).toBe(true);
+    expect(celsius).toBe(fahrenheit * (5 / 9));
+
+    const result = rows('Temperature', fahrenheit, 'Fahrenheit');
+    expect(result.Celsius).toBe(celsius);
+    expect(result.Fahrenheit).toBe(fahrenheit);
+    expect(Number.isFinite(result.Kelvin)).toBe(true);
+  });
+
 });

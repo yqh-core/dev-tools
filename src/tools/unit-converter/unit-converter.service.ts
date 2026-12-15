@@ -362,7 +362,7 @@ export function unitsOf(category: Category): string[] {
 
 export function toCelsius(value: number, unit: TemperatureUnit): number {
   if (unit === 'Fahrenheit') {
-    return ((value - 32) * 5) / 9;
+    return (value - 32) * (5 / 9);
   }
   if (unit === 'Kelvin') {
     return value - 273.15;
@@ -372,7 +372,7 @@ export function toCelsius(value: number, unit: TemperatureUnit): number {
 
 export function fromCelsius(value: number, unit: TemperatureUnit): number {
   if (unit === 'Fahrenheit') {
-    return (value * 9) / 5 + 32;
+    return value * (9 / 5) + 32;
   }
   if (unit === 'Kelvin') {
     return value + 273.15;
