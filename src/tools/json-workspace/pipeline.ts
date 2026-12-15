@@ -17,6 +17,7 @@ import { formatJson } from '../json-viewer/json.models';
 import { diff } from '../json-diff/json-diff.models';
 import type { Difference } from '../json-diff/json-diff.types';
 import { inferModels, renderCode } from '../json-to-code/json-to-code.models';
+import { convertTomlToJson } from '../toml-to-json/toml.services';
 import { inferSchemaDocument } from './schema';
 import { jsonPath } from './jsonpath';
 import { TransformError, toCsv } from './transform';
@@ -24,8 +25,6 @@ import { DEFAULT_INPUT, type NodeParams, type NodeResult, type OpId, type Pipeli
 import { csvToObjects } from '@/utils/csv';
 import { assertSafeJsonNumbers } from '@/utils/json-number-precision';
 import { parseYamlToJsonValue } from '@/utils/yaml-json-precision';
-import { convertTomlToJson } from '../toml-to-json/toml.services';
-
 // 纯定义（类型/常量/节点工厂）移入 pipeline-defs 叶模块——CLI 图只经 defs 取 makeNode，
 // 不再把转换工具链（yaml/xml-js/lodash/json5/toml）拖进 CLI bundle（终审 P1-07 图手术）。
 // 此处全量 re-export：UI/测试既有导入路径零改动。

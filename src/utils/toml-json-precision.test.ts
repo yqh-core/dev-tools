@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { assertTomlIntegerRange, stringifyTomlAsJson, TomlJsonConversionError } from './toml-json-precision';
+import { assertTomlIntegerRange, TomlJsonConversionError, stringifyTomlAsJson } from './toml-json-precision';
 
 describe('TOML to JSON integer range', () => {
   it('accepts the inclusive signed 64-bit decimal boundaries', () => {

@@ -77,7 +77,7 @@ export function assertTomlIntegerRange(source: string): void {
   while (index < source.length) {
     const character = source[index];
 
-    if (character === '"' || character === "'") {
+    if (character === '"' || character === '\'') {
       index = skipTomlString(source, index);
       continue;
     }
@@ -117,7 +117,7 @@ export function assertTomlIntegerRange(source: string): void {
             const integer = parseTomlIntegerToken(token);
             if (integer < TOML_MIN_INTEGER || integer > TOML_MAX_INTEGER) {
               throw new TomlJsonConversionError(
-                'TOML integer "' + token + '" is outside the signed 64-bit range (-9223372036854775808 to 9223372036854775807). The value was rejected to prevent wraparound.',
+                `TOML integer "${token}" is outside the signed 64-bit range (-9223372036854775808 to 9223372036854775807). The value was rejected to prevent wraparound.`,
               );
             }
           }
@@ -146,7 +146,7 @@ function serializeTomlValue(value: unknown, indentWidth: number, depth: number, 
   if (typeof value === 'number') {
     if (!Number.isFinite(value)) {
       throw new TomlJsonConversionError(
-        'TOML non-finite numeric value "' + String(value) + '" cannot be represented in JSON. Replace it with a finite value before converting.',
+        `TOML non-finite numeric value "${String(value)}" cannot be represented in JSON. Replace it with a finite value before converting.`,
       );
     }
     return Object.is(value, -0) ? '-0' : JSON.stringify(value);
@@ -174,21 +174,21 @@ function serializeTomlValue(value: unknown, indentWidth: number, depth: number, 
       }
       const items = value.map(item => serializeTomlValue(item, indentWidth, depth + 1, ancestors));
       return indentWidth === 0
-        ? '[' + items.join(',') + ']'
-        : '[\n' + items.map(item => indent(depth + 1) + item).join(',\n') + '\n' + indent(depth) + ']';
+        ? `[${items.join(',')}]`
+        : `[\n${items.map(item => `${indent(depth + 1)}${item}`).join(',\n')}\n${indent(depth)}]`;
     }
 
     const object = value as Record<string, unknown>;
     const entries = Object.keys(object).map((key) => {
       const serialized = serializeTomlValue(object[key], indentWidth, depth + 1, ancestors);
-      return JSON.stringify(key) + ':' + (indentWidth === 0 ? '' : ' ') + serialized;
+      return `${JSON.stringify(key)}:${indentWidth === 0 ? '' : ' '}${serialized}`;
     });
     if (entries.length === 0) {
       return '{}';
     }
     return indentWidth === 0
-      ? '{' + entries.join(',') + '}'
-      : '{\n' + entries.map(entry => indent(depth + 1) + entry).join(',\n') + '\n' + indent(depth) + '}';
+      ? `{${entries.join(',')}}`
+      : `{\n${entries.map(entry => `${indent(depth + 1)}${entry}`).join(',\n')}\n${indent(depth)}}`;
   }
   finally {
     ancestors.delete(value);
