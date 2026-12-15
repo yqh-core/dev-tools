@@ -127,7 +127,8 @@ export function runOp(op: OpId, input: string, params: NodeParams = {}): NodeRes
       }
       case 'query': {
         assertSafeJsonNumbers(input);
-        const matches = jsonPath(JSON5.parse(input), params.query ?? '
+        const matches = jsonPath(JSON5.parse(input), params.query ?? '$');
+        return { ok: true, output: JSON.stringify(matches, null, 2) };
       }
       case 'transform': {
         assertSafeJsonNumbers(input);
