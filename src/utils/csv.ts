@@ -132,6 +132,8 @@ function serializeCsv(rows: string[][], options: ParseCsvOptions = {}): string {
 
 interface CsvToObjectsResult {
   headers: string[]
+  /** Generated keys for cells beyond the source header; always collision-free. */
+  extraHeaders: string[]
   rows: Record<string, string>[]
   /** 表头里的重名原始列（改名前的名字） */
   duplicateHeaders: string[]
@@ -181,6 +183,25 @@ function uniqueHeaders(raw: string[]): { headers: string[]; duplicates: string[]
   return { headers, duplicates, renamed };
 }
 
+function makeExtraHeaders(baseHeaders: string[], count: number): string[] {
+  const used = new Set(baseHeaders);
+  const extraHeaders: string[] = [];
+
+  for (let i = 1; i <= count; i++) {
+    const base = `__extra_${String(i)}`;
+    let candidate = base;
+    let suffix = 2;
+    while (used.has(candidate)) {
+      candidate = `${base}__${String(suffix)}`;
+      suffix++;
+    }
+    used.add(candidate);
+    extraHeaders.push(candidate);
+  }
+
+  return extraHeaders;
+}
+
 /**
  * CSV → 对象数组。
  * 首行作表头（`header: false` 时按列号生成 key，首行也当数据）。
@@ -191,6 +212,7 @@ function csvToObjects(text: string, options: CsvToObjectsOptions = {}): CsvToObj
   const parsed = parseCsv(text, options);
   const empty: CsvToObjectsResult = {
     headers: [],
+    extraHeaders: [],
     rows: [],
     duplicateHeaders: [],
     renamed: [],
@@ -204,30 +226,38 @@ function csvToObjects(text: string, options: CsvToObjectsOptions = {}): CsvToObj
   const first = parsed[0];
   const body = header ? parsed.slice(1) : parsed;
   const baseHeaders = header ? first : first.map((_v, i) => `column_${String(i + 1)}`);
-  const { headers, duplicates, renamed } = uniqueHeaders(baseHeaders);
+  const { headers: sourceHeaders, duplicates, renamed } = uniqueHeaders(baseHeaders);
+  const maxExtraCount = body.reduce(
+    (max, cells) => Math.max(max, cells.length - sourceHeaders.length),
+    0,
+  );
+  const extraHeaders = makeExtraHeaders(sourceHeaders, maxExtraCount);
+  const outputHeaders = [...sourceHeaders, ...extraHeaders];
 
   const rowsWithExtraCells: number[] = [];
   const rowsWithMissingCells: number[] = [];
 
   const rows = body.map((cells, idx) => {
     const obj: Record<string, string> = {};
-    headers.forEach((h, col) => {
+    sourceHeaders.forEach((h, col) => {
       obj[h] = cells[col] ?? '';
     });
-    if (cells.length > headers.length) {
+    extraHeaders.forEach((h, extraIndex) => {
+      obj[h] = cells[sourceHeaders.length + extraIndex] ?? '';
+    });
+
+    if (cells.length > sourceHeaders.length) {
       rowsWithExtraCells.push(idx + 1);
-      cells.slice(headers.length).forEach((v, k) => {
-        obj[`__extra_${String(k + 1)}`] = v;
-      });
     }
-    else if (cells.length < headers.length) {
+    else if (cells.length < sourceHeaders.length) {
       rowsWithMissingCells.push(idx + 1);
     }
     return obj;
   });
 
   return {
-    headers,
+    headers: outputHeaders,
+    extraHeaders,
     rows,
     duplicateHeaders: duplicates,
     renamed,
