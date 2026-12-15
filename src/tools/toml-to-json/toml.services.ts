@@ -1,6 +1,6 @@
 import { parse as parseToml } from 'iarna-toml-esm';
 import { isNotThrowing } from '../../utils/boolean';
-import { assertTomlIntegerRange, stringifyTomlAsJson, TomlJsonConversionError } from '@/utils/toml-json-precision';
+import { TomlJsonConversionError, assertTomlIntegerRange, stringifyTomlAsJson } from '@/utils/toml-json-precision';
 
 export { convertTomlToJson, isValidToml, tomlJsonConversionError };
 
