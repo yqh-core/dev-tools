@@ -74,5 +74,4 @@ describe('JSON numeric precision guard', () => {
       { allowNegativeZero: true },
     )).toThrow(JsonNumberPrecisionError);
   });
-
 });
