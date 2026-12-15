@@ -9,6 +9,15 @@ test.describe('JSON Workspace first-use privacy and hierarchy', () => {
     await page.reload();
   });
 
+  test('blocks formatting when a JSON integer would be silently rounded', async ({ page }) => {
+    const input = page.getByTestId('json-input');
+    await input.fill('{"accountId":9007199254740993}');
+
+    await expect(page.getByTestId('step-0-error'))
+      .toContainText("outside JavaScript's safe precision range");
+    await expect(page.getByTestId('format-output')).toHaveCount(0);
+  });
+
   test('discloses local persistence and share-link contents before the action', async ({ page }) => {
     const persistence = page.getByTestId('persistence-disclosure');
     const shareWarning = page.getByTestId('share-link-disclosure');
