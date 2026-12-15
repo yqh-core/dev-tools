@@ -16,7 +16,6 @@ describe('json models', () => {
   });
 });
 
-
 describe('formatJson numeric fidelity', () => {
   it('refuses to rewrite an integer outside JavaScript safe precision', () => {
     expect(() => formatJson({ rawJson: '{"accountId":9007199254740993}' }))
