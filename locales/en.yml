@@ -477,6 +477,7 @@ tools:
         wholeZero: The whole value cannot be zero.
         startZero: The starting value cannot be zero for percentage change.
         differenceZero: Percentage difference is undefined when both values are zero.
+        resultRange: The calculation result exceeds the supported numeric range.
 
     guide:
       title: "Percentage formulas and common pitfalls"
