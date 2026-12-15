@@ -62,11 +62,26 @@ describe('csv-to-json service', () => {
     expect(r.warnings.join(' ')).toContain('"a" → "a__2"');
   });
 
-  it('行比表头长：多余值保留在 __extra_N 并报行号', () => {
-    const r = convertCsvToJson('a,b\n1,2,3', H);
+  it('行比表头长：多余值保留在额外列并报行号', () => {
+    const r = convertCsvToJson('a,b\\n1,2,3', H);
 
     expect(JSON.parse(r.json)).toEqual([{ a: '1', b: '2', __extra_1: '3' }]);
     expect(r.warnings.join(' ')).toMatch(/Row 1 .*more values than the header/);
+    expect(r.warnings.join(' ')).toContain('"__extra_1"');
+  });
+
+  it('额外列与原始表头重名时不覆盖字段，并报告实际分配的键', () => {
+    const r = convertCsvToJson('name,__extra_1,__extra_1__2\\nAda,kept,also,overflow', H);
+
+    expect(JSON.parse(r.json)).toEqual([{
+      name: 'Ada',
+      __extra_1: 'kept',
+      __extra_1__2: 'also',
+      __extra_1__3: 'overflow',
+    }]);
+    expect(r.headers).toEqual(['name', '__extra_1', '__extra_1__2', '__extra_1__3']);
+    expect(r.columnCount).toBe(4);
+    expect(r.warnings.join(' ')).toContain('"__extra_1__3"');
   });
 
   it('行比表头短：补空串并报行号', () => {
