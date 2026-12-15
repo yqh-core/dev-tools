@@ -220,7 +220,7 @@ describe('pipeline numeric fidelity', () => {
     const result = runOp(op, unsafe, { query: '$.accountId', target: 'yaml' });
     expect(result.ok).toBe(false);
     if (!result.ok) {
-      expect(result.error).toContain('outside JavaScript');
+      expect(result.error).toContain('cannot be safely round-tripped');
       expect(result.error).toContain('prevent rounding');
     }
   });
