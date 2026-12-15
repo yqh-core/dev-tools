@@ -10,8 +10,15 @@ describe('JSON numeric precision guard', () => {
     '{"amount":0x20000000000001}',
     '{"amount":1e-400}',
     '{"amount":-0}',
+    '{"amount":-0x0}',
+    '{"amount":0.10000000000000001}',
+    '{"amount":1.0000000000000001}',
   ])('rejects a numeric literal that cannot be safely represented: %s', (source) => {
     expect(() => assertSafeJsonNumbers(source)).toThrow(JsonNumberPrecisionError);
+  });
+
+  it('allows decimal spellings that normalize to the same numeric value', () => {
+    expect(() => assertSafeJsonNumbers('{"amount":1.2300,"fraction":0.1,"tiny":1e-7}')).not.toThrow();
   });
 
   it('allows values at the positive and negative safe-integer boundaries', () => {
