@@ -1,5 +1,6 @@
 import { type MaybeRef, get } from '@vueuse/core';
 import JSON5 from 'json5';
+import { assertSafeJsonNumbers } from '@/utils/json-number-precision';
 
 export { sortObjectKeys, formatJson };
 
@@ -29,7 +30,9 @@ function formatJson({
   sortKeys?: MaybeRef<boolean>
   indentSize?: MaybeRef<number>
 }) {
-  const parsedObject = JSON5.parse(get(rawJson));
+  const source = get(rawJson);
+  assertSafeJsonNumbers(source);
+  const parsedObject = JSON5.parse(source);
 
   return JSON.stringify(get(sortKeys) ? sortObjectKeys(parsedObject) : parsedObject, null, get(indentSize));
 }
