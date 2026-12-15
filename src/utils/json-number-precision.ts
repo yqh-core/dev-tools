@@ -1,20 +1,23 @@
 /**
  * Detect JSON5 numeric literals that JavaScript Number cannot safely round-trip.
  *
- * JSON.parse / JSON5.parse materialize every number as an IEEE-754 Number. Large
- * integer values can therefore collapse to a neighbouring value before
- * JSON.stringify writes them back. This lightweight lexer skips quoted strings
- * and JSON5 comments so digits in text are never mistaken for numeric values.
+ * JSON.parse / JSON5.parse materialize every number as an IEEE-754 Number. Some
+ * large integers and high-precision decimal literals can therefore change when
+ * JSON.stringify serializes them. This small lexer skips strings and JSON5
+ * comments so digits in text are never mistaken for numeric values.
  */
 export class JsonNumberPrecisionError extends Error {
   constructor(token: string) {
-    super(`Numeric value "${token}" is outside JavaScript's safe precision range (±${Number.MAX_SAFE_INTEGER}). The operation was stopped to prevent rounding; quote exact identifiers or values as JSON strings.`);
+    super(
+      'Numeric value "' + token + '" cannot be safely round-tripped by JavaScript Number. '
+      + 'The operation was stopped to prevent rounding; quote exact identifiers or values as JSON strings.',
+    );
     this.name = 'JsonNumberPrecisionError';
   }
 }
 
-const NUMBER_TOKEN = /[+-]?(?:0[xX][0-9a-fA-F]+|(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?)/y;
-const NON_FINITE_TOKEN = /[+-]?(?:Infinity|NaN)\\b/y;
+const NUMBER_TOKEN = /[+-]?(?:0[xX][0-9a-fA-F]+|(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)/y;
+const NON_FINITE_TOKEN = /[+-]?(?:Infinity|NaN)\b/y;
 
 function isValueBoundary(character: string | null): boolean {
   return character === null || character === '{' || character === '[' || character === ':' || character === ',';
@@ -25,7 +28,7 @@ function skipQuotedString(source: string, start: number): number {
   let index = start + 1;
 
   while (index < source.length) {
-    if (source[index] === '\\\\') {
+    if (source[index] === '\\') {
       index += 2;
       continue;
     }
@@ -41,13 +44,13 @@ function skipQuotedString(source: string, start: number): number {
 function skipTrivia(source: string, start: number): number {
   let index = start;
   while (index < source.length) {
-    if (/\\s/.test(source[index])) {
+    if (/\s/.test(source[index])) {
       index++;
       continue;
     }
     if (source[index] === '/' && source[index + 1] === '/') {
       index += 2;
-      while (index < source.length && source[index] !== '\\n' && source[index] !== '\\r') {
+      while (index < source.length && source[index] !== '\n' && source[index] !== '\r') {
         index++;
       }
       continue;
@@ -61,12 +64,38 @@ function skipTrivia(source: string, start: number): number {
   return index;
 }
 
+/** Normalize an exact decimal token without converting its digits through Number. */
+function decimalSignature(token: string): string {
+  const sign = token.startsWith('-') ? '-' : '+';
+  const unsigned = token.replace(/^[+-]/, '');
+  const exponentParts = unsigned.split(/[eE]/);
+  const mantissa = exponentParts[0];
+  const explicitExponent = exponentParts.length > 1 ? Number(exponentParts[1]) : 0;
+  const decimalParts = mantissa.split('.');
+  const fractionalDigits = decimalParts[1] ?? '';
+  let digits = (decimalParts[0] + fractionalDigits).replace(/^0+/, '');
+
+  if (!digits) {
+    return '0';
+  }
+
+  let trailingZeroCount = 0;
+  while (digits.endsWith('0')) {
+    digits = digits.slice(0, -1);
+    trailingZeroCount++;
+  }
+
+  const exponent = explicitExponent - fractionalDigits.length + trailingZeroCount;
+  return sign + digits + 'e' + exponent;
+}
+
 function isUnsafeNumber(token: string): boolean {
   const unsigned = token.replace(/^[+-]/, '');
 
   if (/^0[xX]/.test(unsigned)) {
     try {
-      return BigInt(unsigned) > BigInt(Number.MAX_SAFE_INTEGER);
+      const integer = BigInt(unsigned);
+      return (integer === 0n && token.startsWith('-')) || integer > BigInt(Number.MAX_SAFE_INTEGER);
     }
     catch {
       return true;
@@ -74,7 +103,7 @@ function isUnsafeNumber(token: string): boolean {
   }
 
   const parsed = Number(token);
-  if (!Number.isFinite(parsed) || Math.abs(parsed) > Number.MAX_SAFE_INTEGER) {
+  if (!Number.isFinite(parsed) || Math.abs(parsed) > Number.MAX_SAFE_INTEGER || Object.is(parsed, -0)) {
     return true;
   }
 
@@ -83,20 +112,12 @@ function isUnsafeNumber(token: string): boolean {
     return true;
   }
 
-  if (Object.is(parsed, -0)) {
-    return true;
-  }
-
-  // Near the safe-integer boundary, fractional/exponent forms can lose digits
-  // even when Number() rounds the result back to MAX_SAFE_INTEGER.
-  if (Math.abs(parsed) >= Number.MAX_SAFE_INTEGER && /[.eE]/.test(token)) {
-    return true;
-  }
-
-  return false;
+  // Compare exact decimal values, not approximate binary floating-point values.
+  // This catches e.g. 0.10000000000000001 -> 0.1 while allowing 1.2300 -> 1.23.
+  return decimalSignature(token) !== decimalSignature(parsed.toString());
 }
 
-function findUnsafeToken(source: string): string | undefined {
+function findUnsafeToken(source: string): void {
   let index = 0;
   let lastSignificant: string | null = null;
 
@@ -111,12 +132,11 @@ function findUnsafeToken(source: string): string | undefined {
     }
 
     if (character === '/' && (source[index + 1] === '/' || source[index + 1] === '*')) {
-      const end = skipTrivia(source, index);
-      index = end;
+      index = skipTrivia(source, index);
       continue;
     }
 
-    if (/\\s/.test(character)) {
+    if (/\s/.test(character)) {
       index++;
       continue;
     }
@@ -136,7 +156,7 @@ function findUnsafeToken(source: string): string | undefined {
         continue;
       }
 
-      if (/[+\\-.0-9]/.test(character)) {
+      if (/[+\-.0-9]/.test(character)) {
         NUMBER_TOKEN.lastIndex = index;
         const match = NUMBER_TOKEN.exec(source);
         if (match) {
@@ -154,8 +174,6 @@ function findUnsafeToken(source: string): string | undefined {
     lastSignificant = character;
     index++;
   }
-
-  return undefined;
 }
 
 /** Throw before parsing/stringifying when a numeric literal could be changed. */
