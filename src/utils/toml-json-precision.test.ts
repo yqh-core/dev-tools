@@ -69,7 +69,7 @@ describe('TOML values to exact JSON', () => {
     expect(stringifyTomlAsJson({ created: date }, 2)).toContain('"created": "2026-12-15T13:18:00.000Z"');
   });
 
-  it.each([Infinity, -Infinity, Number.NaN])('rejects non-finite values instead of writing JSON null', (value) => {
+  it.each([Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY, Number.NaN])('rejects non-finite values instead of writing JSON null', (value) => {
     expect(() => stringifyTomlAsJson({ value })).toThrow(/cannot be represented in JSON/);
   });
 });
