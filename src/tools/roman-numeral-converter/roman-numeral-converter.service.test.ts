@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { arabicToRoman } from './roman-numeral-converter.service';
+import {
+  arabicToRoman,
+  isValidRomanNumber,
+  romanToArabic,
+} from './roman-numeral-converter.service';
 
 describe('roman-numeral-converter', () => {
   describe('arabicToRoman', () => {
@@ -71,5 +75,44 @@ describe('roman-numeral-converter', () => {
       expect(arabicToRoman(1000)).toEqual('M');
       expect(arabicToRoman(2000)).toEqual('MM');
     });
+  });
+});
+
+describe('isValidRomanNumber', () => {
+  it('rejects empty and whitespace-only input', () => {
+    expect(isValidRomanNumber('')).toBe(false);
+    expect(isValidRomanNumber(' ')).toBe(false);
+    expect(isValidRomanNumber('\n')).toBe(false);
+    expect(isValidRomanNumber('I\n')).toBe(false);
+    expect(isValidRomanNumber('I ')).toBe(false);
+  });
+
+  it('accepts canonical Roman numerals within the supported range', () => {
+    for (const value of ['I', 'IV', 'IX', 'XLII', 'MMXXVI', 'MMMCMXCIX']) {
+      expect(isValidRomanNumber(value)).toBe(true);
+    }
+  });
+
+  it('rejects malformed, non-canonical and out-of-range Roman numerals', () => {
+    for (const value of ['IIII', 'IIV', 'VX', 'MMMM', 'iv', 'ABC']) {
+      expect(isValidRomanNumber(value)).toBe(false);
+    }
+  });
+});
+
+describe('romanToArabic', () => {
+  it('returns null for empty, whitespace-only and malformed input', () => {
+    for (const value of ['', ' ', '\n', 'I\n', 'I ', 'IIII', 'IIV', 'VX', 'MMMM']) {
+      expect(romanToArabic(value)).toBeNull();
+    }
+  });
+
+  it('converts canonical Roman numerals across the supported range', () => {
+    expect(romanToArabic('I')).toBe(1);
+    expect(romanToArabic('IV')).toBe(4);
+    expect(romanToArabic('IX')).toBe(9);
+    expect(romanToArabic('XLII')).toBe(42);
+    expect(romanToArabic('MMXXVI')).toBe(2026);
+    expect(romanToArabic('MMMCMXCIX')).toBe(3999);
   });
 });

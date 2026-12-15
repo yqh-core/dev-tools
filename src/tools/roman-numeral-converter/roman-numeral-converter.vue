@@ -36,13 +36,13 @@ const validationRoman = useValidation({
 });
 
 const { copy: copyRoman } = useCopy({ source: outputRoman, text: 'Roman number copied to the clipboard' });
-const { copy: copyArabic } = useCopy({ source: () => String(outputNumeral), text: 'Arabic number copied to the clipboard' });
+const { copy: copyArabic } = useCopy({ source: () => String(outputNumeral.value), text: 'Arabic number copied to the clipboard' });
 </script>
 
 <template>
   <div>
     <c-card title="Arabic to roman">
-      <div flex items-center justify-between>
+      <div class="flex flex-wrap items-center justify-between gap-3">
         <n-form-item v-bind="validationNumeral as any">
           <n-input-number v-model:value="inputNumeral" :min="1" style="width: 200px" :show-button="false" />
         </n-form-item>
@@ -55,7 +55,7 @@ const { copy: copyArabic } = useCopy({ source: () => String(outputNumeral), text
       </div>
     </c-card>
     <c-card title="Roman to arabic" mt-5>
-      <div flex items-center justify-between>
+      <div class="flex flex-wrap items-center justify-between gap-3">
         <c-input-text v-model:value="inputRoman" style="width: 200px" :validation="validationRoman" />
 
         <div class="result">
