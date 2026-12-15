@@ -1,7 +1,7 @@
 # DigDevBox Mainline SEO execution checkpoint — 2026-12-15
 
 **Repository:** `yqh-core/dev-tools`  
-**Current application Main:** `6ab5460a33b057b9748af1d489a9ab588f62132a` (PR #581 squash merge)  
+**Current application Main:** `cf45630f15bdda820b1f5cb9f64a3653c77fb75d` (PR #584 squash merge; PR #583 is its parent)  
 **Timezone:** Asia/Taipei (UTC+8)  
 **Scope:** DigDevBox Main site only. No traffic, GSC, GA4, Bing performance, ranking, ad-performance or revenue data accessed.
 
@@ -23,6 +23,10 @@ PR [#579](https://github.com/yqh-core/dev-tools/pull/579) fixed strict calendar 
 
 PR #570 remains the immediately preceding runtime change: it fixed GuideArticle's stale content during asynchronous route/locale transitions and added a delayed-Chinese-chunk Chromium regression. Its merge commit is `763832d91dd8f341a3978a38de94e11674ad8769`.
 
+PR [#583](https://github.com/yqh-core/dev-tools/pull/583) subsequently fixed the existing Unit Converter's avoidable intermediate overflow in Fahrenheit/Celsius arithmetic; it was squash-merged as `1e298e2d6be63839c0d6bd02b5eb237d5d4ad61d`. Exact-head CI #49491811160 and independent Verify #49491811046 both **SUCCESS**; Preview succeeded; post-merge Main CI #49539138647 and Verify #49539138635 both **SUCCESS**.
+
+PR [#584](https://github.com/yqh-core/dev-tools/pull/584) then added a pre-parse JSON numeric-fidelity guard across JSON Prettify, JSON Workspace's JSON-input operations, and JSON Diff's main-thread and Worker paths; it also corrected falsey JSON validation for `false`, `null` and `0`. It was squash-merged as `cf45630f15bdda820b1f5cb9f64a3653c77fb75d`. Exact-head CI #49493995441 and independent Verify #49493995410 both **SUCCESS**; Preview succeeded. Post-merge Main CI #49539178821 and Verify #49539178976 were still **IN PROGRESS** when this checkpoint was prepared. No terminal post-merge success is claimed here.
+
 ## 2. Current SEO engineering baseline
 
 - 121 canonical tool routes; 121 EN and 121 ZH guide records.
@@ -33,7 +37,7 @@ PR #570 remains the immediately preceding runtime change: it fixed GuideArticle'
 - Keep the existing route, keyword, cluster, guide, canonical, robots, Sitemap and internal-link sources of truth. Do not create parallel systems or low-value pages.
 - S1–S12 and S1′ public-copy freeze remain in force. Do not edit protected titles, H1s, descriptions, FAQs, examples, About, Privacy or other frozen copy without a separate coordinated clearance record.
 
-The last completed Production technical crawl still applies only to application revision `603dc60f62bbbf345c85b2abb4daebd583386237`: 260/260 sampled URLs returned HTTP 200 with zero 404/redirect; five representative Brotli probes succeeded. It predates PRs #560–#581 and must not be represented as post-merge Production validation.
+The last completed Production technical crawl still applies only to application revision `603dc60f62bbbf345c85b2abb4daebd583386237`: 260/260 sampled URLs returned HTTP 200 with zero 404/redirect; five representative Brotli probes succeeded. It predates PRs #560–#584 and must not be represented as post-merge Production validation.
 
 ## 3. Completed P2 existing-route batch — Roman Numeral Converter (PR #574)
 
@@ -123,7 +127,7 @@ No route, public copy, metadata, keyword mapping, canonical, robots, Sitemap, gu
 
 ## 8. Remaining blockers and execution order
 
-1. Complete the active Unit Converter temperature-range batch only after exact-head CI and independent Verify both finish **SUCCESS**. Then select the next Main-only existing-route, generated-HTML or tool-to-guide task from source-backed evidence.
+1. PRs #583 and #584 are merged with exact-head CI/Verify and Preview evidence. Confirm the existing post-merge Main CI/Verify runs for #584 reach terminal status, then select the next Main-only existing-route, generated-HTML or tool-to-guide task from source-backed evidence.
 2. Continue Issue #195 only when exact Production response-origin/header evidence or a new, reproducible source-backed compatibility defect exists. Do not repeat the known failed resolver probe, blanket-remove static Pages ACAO, alter CSP by guesswork or introduce `unsafe-eval`.
 3. Keep Issue #196 BLOCKED / UNKNOWN until owner-side AdSense and certified CMP evidence is available. No review request, placements or Auto ads change.
 4. Keep the five bilingual guide accuracy findings documented in Issue #64. They are source-backed factual issues, but public copy remains frozen until coordinated EN/ZH copy clearance; do not add a false OTP verification feature merely to match inaccurate guide text.
@@ -152,27 +156,61 @@ The observed-pace path already had result postconditions; the known-rate path la
 
 This remains existing-route correctness work. No routes, title/H1/meta, keyword/canonical/Sitemap, guide copy, public frozen editorial text, analytics, ads/CMP, DNS, Cloudflare, Pages, Worker or Production settings changed. No traffic/GSC/GA4/Bing/ranking/revenue data used.
 
-## 10. Active P1 existing-route batch — Unit Converter temperature arithmetic range
+## 10. Completed P1 existing-route batch — Unit Converter temperature arithmetic range (PR #583)
 
 **Route:** `/unit-converter/`  
 **Branch:** `seo/unit-converter-temperature-overflow-2026-12-15`  
-**Base:** application Main `6ab5460a33b057b9748af1d489a9ab588f62132a`.
+**Base:** application Main `6ab5460a33b057b9748af1d489a9ab588f62132a`  
+**Merge:** `1e298e2d6be63839c0d6bd02b5eb237d5d4ad61d`
 
-### Source-confirmed defect
+### Source-confirmed defect and implementation
 
-Fahrenheit-to-Celsius evaluated `((value - 32) * 5) / 9`; Celsius-to-Fahrenheit evaluated `(value * 9) / 5 + 32`. For finite values near `Number.MAX_VALUE`, intermediate multiplication overflowed even where the final mathematical conversion remains representable. The Unit Converter consequently showed em dashes for the affected temperature outputs.
+Fahrenheit-to-Celsius evaluated `((value - 32) * 5) / 9`; Celsius-to-Fahrenheit evaluated `(value * 9) / 5 + 32`. For finite values near `Number.MAX_VALUE`, intermediate multiplication overflowed even when the final mathematical result remained representable.
 
-### Active implementation and acceptance
+The implementation now multiplies by finite ratios `5 / 9` and `9 / 5` respectively. Supported units, normal-range behavior, precision policy, route and page copy remain unchanged.
 
-- Reorder Fahrenheit-to-Celsius to multiply by `5 / 9`, and Celsius-to-Fahrenheit to multiply by `9 / 5`, avoiding unnecessary intermediate overflow without changing unit definitions.
-- Service regression verifies that `Number.MAX_VALUE` Fahrenheit produces a finite Celsius value, returns to the original Fahrenheit value and remains finite in Kelvin.
-- Main Chromium regression verifies the visible °C, °F and K rows for the extreme finite input.
+### Acceptance and validation
+
+- Service regression verifies `Number.MAX_VALUE` Fahrenheit converts to finite Celsius and Kelvin values and round-trips to the original Fahrenheit value.
+- Main Chromium regression verifies the visible °C, °F and K result rows for the extreme finite input.
 - Contract: [range-safe Unit Converter temperature conversion](./acceptance-2026-12-15-unit-converter-temperature-range.md).
-- Exact-head CI and independent Verify are **PENDING**; do not merge until both are terminal **SUCCESS**.
+- Exact PR head `20e93a3dbf37455bc1f8f1e6f23dfbac5830c237`: CI [#49491811160](https://github.com/yqh-core/dev-tools/actions/runs/49491811160) and independent Verify [#49491811046](https://github.com/yqh-core/dev-tools/actions/runs/49491811046) both **SUCCESS**; exact-head Cloudflare Pages Preview successful.
+- Post-merge Main CI [#49539138647](https://github.com/yqh-core/dev-tools/actions/runs/49539138647) and Verify [#49539138635](https://github.com/yqh-core/dev-tools/actions/runs/49539138635) both **SUCCESS**.
 
-This is correctness work on the existing route only. No URL, title/H1/meta, keyword mapping, canonical, robots, Sitemap, guide, protected editorial copy, analytics, ads, CMP/consent, DNS, Cloudflare, Pages, Worker or Production settings changed. No traffic/GSC/GA4/Bing/ranking/revenue data used.
+No Production deployment or fresh Production crawl is claimed. No route, metadata, keyword mapping, canonical, robots, Sitemap, guide, frozen public copy, analytics, ads/CMP, DNS, Cloudflare, Pages, Worker or Production setting changed.
 
-## 11. Validation and authorization ledger
+## 11. Completed P1 existing-route batch — JSON numeric precision integrity (PR #584)
+
+**Routes:** `/json-prettify/`, `/json-workspace/`, `/json-diff/`  
+**Branch:** `seo/json-numeric-precision-guard-2026-12-15`  
+**Base:** Main `cb80cf4ae40ffe6f818b0905904da0f38f1b5482`  
+**Merge:** `cf45630f15bdda820b1f5cb9f64a3653c77fb75d`
+
+### Source-confirmed defect and implementation
+
+JavaScript `JSON.parse` / `JSON5.parse` materializes numeric literals as IEEE-754 `Number`. Unsafe integers and certain high-precision decimals may therefore change silently when serialized; comparisons can also collapse distinct input numbers after rounding.
+
+A JSON5-aware pre-parse scanner now blocks unsafe integer magnitudes, precision-changing decimal tokens, non-finite JSON5 values, underflow and negative zero. It is applied to:
+- JSON Prettify's shared formatter and validation.
+- JSON Workspace's JSON-input format, minify, tree, query, transform and diff operations.
+- JSON Diff's main-thread inputs and Worker parsing path.
+
+The same batch fixes validation for valid JSON primitives `false`, `null` and `0`. Tests also preserve safe integer boundaries, equivalent decimal spellings and digits in quoted strings, property names and comments.
+
+The contract explicitly does not claim arbitrary-precision arithmetic or lossless handling for the separate YAML/CSV/XML/TOML/.env adapters. Contract: [JSON numeric precision integrity](./acceptance-2026-12-15-json-numeric-precision.md).
+
+### Acceptance and validation
+
+- Utility/unit tests cover integer, fractional, exponent, hexadecimal, underflow, negative-zero and non-finite cases plus safe and ignored-token cases.
+- Pipeline tests cover all JSON Workspace JSON-input operations; Chromium tests cover JSON Prettify, JSON Workspace and JSON Diff's user-visible rejection behavior.
+- Exact PR head `08bdc2ecf7ec9278d4a0f56e9424868cdba3eab2`: CI [#49493995441](https://github.com/yqh-core/dev-tools/actions/runs/49493995441) and independent Verify [#49493995410](https://github.com/yqh-core/dev-tools/actions/runs/49493995410) both **SUCCESS**; exact-head Cloudflare Pages Preview successful.
+- Post-merge Main CI [#49539178821](https://github.com/yqh-core/dev-tools/actions/runs/49539178821) and Verify [#49539178976](https://github.com/yqh-core/dev-tools/actions/runs/49539178976) were **IN PROGRESS** when this checkpoint was prepared. Refresh only these existing runs; do not dispatch duplicates.
+
+No Production deployment or fresh Production crawl is claimed. No URL, title/H1/meta/FAQ/public copy, keyword map, guide, canonical, robots, Sitemap, locale, analytics/consent, ads/CMP, AdSense, DNS, Cloudflare, Pages, Worker or Production setting changed. No traffic, GSC, GA4, Bing performance, ranking, ad-performance or revenue data accessed.
+
+## 12. Validation and authorization ledger
+
+## 12. Validation and authorization ledger
 
 - PR #570: merged as `763832d91dd8f341a3978a38de94e11674ad8769`; exact-head CI/Verify passed.
 - PR #572: merged as `9488f1c9f2f399f4fa61a4bff20d80f11efd72f8`; exact-head SHA `95fc770a013c68f0ba8861d4fb618eac4f519c32`; CI #49345142131 and Verify #49345142207 **SUCCESS**; post-merge CI #49348770599 and Verify #49348770787 **SUCCESS**.
@@ -191,3 +229,6 @@ This is correctness work on the existing route only. No URL, title/H1/meta, keyw
 - Paid spend, Production/DNS/Cloudflare/Pages/Worker changes, account-side AdSense review, CMP/consent changes: **NOT PERFORMED**.
 
 This checkpoint supersedes earlier dated active Mainline summaries. Older documents remain historical evidence and should not be used as the current PR/branch state.
+
+- PR #583: merged as `1e298e2d6be63839c0d6bd02b5eb237d5d4ad61d`; exact PR head `20e93a3dbf37455bc1f8f1e6f23dfbac5830c237`; CI #49491811160 and Verify #49491811046 **SUCCESS**; exact-head Preview successful; post-merge Main CI #49539138647 and Verify #49539138635 **SUCCESS**.
+- PR #584: merged as `cf45630f15bdda820b1f5cb9f64a3653c77fb75d`; exact PR head `08bdc2ecf7ec9278d4a0f56e9424868cdba3eab2`; CI #49493995441 and Verify #49493995410 **SUCCESS**; exact-head Preview successful. At checkpoint preparation, post-merge Main CI #49539178821 and Verify #49539178976 were **IN PROGRESS**; no terminal result is claimed.
