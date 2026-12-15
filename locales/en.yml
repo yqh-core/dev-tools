@@ -854,6 +854,7 @@ tools:
     weekdayScheduleHelp: Only Monday-Friday time between these hours is counted in your local timezone ({timezone}). Work starts at the next opening when the start time is outside the window.
     workingWindowCounted: Time counted inside working windows (includes buffer and planned pauses)
     workingScheduleError: Choose valid 24-hour times. The closing time must be later than the opening time on the same day.
+    resultRangeError: The estimate exceeds the supported numeric range. Reduce the total work or planned pause, use a higher processing rate or a shorter rate interval.
     remainingWorkLabel: Remaining work
     baseProcessingDurationLabel: Processing time before buffer and pauses
     calendarDurationLabel: Estimated duration including buffer and planned pauses
