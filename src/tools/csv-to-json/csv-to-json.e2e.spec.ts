@@ -47,6 +47,19 @@ test.describe('P1 browser acceptance - CSV to JSON', () => {
     await expect(page.getByText(/Row 2 had fewer values than the header/)).toBeVisible();
   });
 
+  test('keeps source headers when an extra-cell key would collide', async ({ page }) => {
+    await input(page).fill('name,__extra_1,__extra_1__2\nAda,kept,also,overflow');
+
+    await expect(page.getByText('(1 rows × 4 cols)', { exact: true })).toBeVisible();
+    await expect(page.locator('table thead')).toContainText('__extra_1');
+    await expect(page.locator('table thead')).toContainText('__extra_1__2');
+    await expect(page.locator('table thead')).toContainText('__extra_1__3');
+    await expect(output(page)).toContainText('"__extra_1": "kept"');
+    await expect(output(page)).toContainText('"__extra_1__2": "also"');
+    await expect(output(page)).toContainText('"__extra_1__3": "overflow"');
+    await expect(page.getByText(/collision-free columns/)).toBeVisible();
+  });
+
   test('shows a line-specific parse error instead of rendering or downloading partial JSON', async ({ page }) => {
     await input(page).fill('a,b\n"unclosed,2');
 

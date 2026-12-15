@@ -16,7 +16,7 @@ interface CsvToJsonResult {
   warnings: string[]
   rowCount: number
   columnCount: number
-  /** 解析出的表头（已去重/补列名），供界面渲染数据预览表 */
+  /** 解析出的完整输出表头（含冲突安全的额外列），供界面渲染数据预览表 */
   headers: string[]
   /** 解析出的记录，供界面渲染数据预览表（与 json 字段同源，不二次解析） */
   rows: Record<string, string>[]
@@ -40,7 +40,7 @@ function countCsvRows(csv: string): number {
  * CSV → JSON 数组。
  *
  * 解析全部走 `@/utils/csv`，页面不自己写解析器。这里只负责把解析器的
- * **结构化回报翻译成用户能看懂的话**：重名列被改名、某行比表头长/短、
+ * **结构化回报翻译成用户能看懂的话**：重名列被改名、多余单元格列被无冲突地追加、某行比表头长/短、
  * 只有表头没有数据 —— 这几种情况都不丢数据，但必须让用户知道结果不是"原样"的。
  */
 function convertCsvToJson(csv: string, options: CsvToJsonOptions): CsvToJsonResult {
@@ -76,7 +76,7 @@ function convertCsvToJson(csv: string, options: CsvToJsonOptions): CsvToJsonResu
   if (parsed.rowsWithExtraCells.length > 0) {
     warnings.push(
       `Row ${parsed.rowsWithExtraCells.join(', row ')} had more values than the header; `
-      + 'the extra values are kept under "__extra_N" keys.',
+      + `the extra values are kept under collision-free columns: ${parsed.extraHeaders.map(h => `"${h}"`).join(', ')}.`,
     );
   }
 

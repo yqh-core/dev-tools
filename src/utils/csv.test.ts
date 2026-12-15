@@ -59,7 +59,7 @@ describe('csv utils (RFC 4180)', () => {
       expect(serializeCsv([['hello "world"']])).not.toBe('hello \\"world\\"');
     });
 
-    it('含换行的值被引号包住，换行原样保留（不折成字面 \\n）', () => {
+    it('含换行的值被引号包住，换行原样保留（不折成字面 \n）', () => {
       expect(serializeCsv([['line1\nline2']])).toBe('"line1\nline2"');
     });
 
@@ -150,9 +150,34 @@ describe('csv utils (RFC 4180)', () => {
       expect(r.rowsWithMissingCells).toEqual([1]);
     });
 
-    it('长行的多余单元格不丢，记下行号并放进 __extra_N', () => {
+    it('长行的多余单元格不丢，并将额外字段追加到输出表头', () => {
       const r = csvToObjects('a,b\n1,2,3');
+      expect(r.headers).toEqual(['a', 'b', '__extra_1']);
+      expect(r.extraHeaders).toEqual(['__extra_1']);
       expect(r.rows).toEqual([{ a: '1', b: '2', __extra_1: '3' }]);
+      expect(r.rowsWithExtraCells).toEqual([1]);
+    });
+
+    it('额外字段名与原始表头冲突时分配新键，不覆盖原始值', () => {
+      const r = csvToObjects('name,__extra_1,__extra_1__2\nAda,kept,also,overflow');
+      expect(r.headers).toEqual(['name', '__extra_1', '__extra_1__2', '__extra_1__3']);
+      expect(r.extraHeaders).toEqual(['__extra_1__3']);
+      expect(r.rows).toEqual([{
+        name: 'Ada',
+        __extra_1: 'kept',
+        __extra_1__2: 'also',
+        __extra_1__3: 'overflow',
+      }]);
+      expect(r.rowsWithExtraCells).toEqual([1]);
+    });
+
+    it('为所有记录提供稳定的额外列，并保留行间差异', () => {
+      const r = csvToObjects('a\n1,2,3\n4');
+      expect(r.headers).toEqual(['a', '__extra_1', '__extra_2']);
+      expect(r.rows).toEqual([
+        { a: '1', __extra_1: '2', __extra_2: '3' },
+        { a: '4', __extra_1: '', __extra_2: '' },
+      ]);
       expect(r.rowsWithExtraCells).toEqual([1]);
     });
 
@@ -165,6 +190,7 @@ describe('csv utils (RFC 4180)', () => {
     it('空文本不炸', () => {
       expect(csvToObjects('')).toEqual({
         headers: [],
+        extraHeaders: [],
         rows: [],
         duplicateHeaders: [],
         renamed: [],
