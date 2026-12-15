@@ -123,13 +123,36 @@ No route, public copy, metadata, keyword mapping, canonical, robots, Sitemap, gu
 
 ## 8. Remaining blockers and execution order
 
-1. Select the next Main-only existing-route, generated-HTML or tool-to-guide task from source-backed evidence, require a reproducible defect and acceptance contract, then close the code/test/docs batch before final exact-head CI and Verify.
+1. Complete the active ETA Calculator finite-result batch only after exact-head CI and independent Verify both finish **SUCCESS**. Then select the next Main-only existing-route, generated-HTML or tool-to-guide task from source-backed evidence.
 2. Continue Issue #195 only when exact Production response-origin/header evidence or a new, reproducible source-backed compatibility defect exists. Do not repeat the known failed resolver probe, blanket-remove static Pages ACAO, alter CSP by guesswork or introduce `unsafe-eval`.
 3. Keep Issue #196 BLOCKED / UNKNOWN until owner-side AdSense and certified CMP evidence is available. No review request, placements or Auto ads change.
 4. Keep the five bilingual guide accuracy findings documented in Issue #64. They are source-backed factual issues, but public copy remains frozen until coordinated EN/ZH copy clearance; do not add a false OTP verification feature merely to match inaccurate guide text.
 5. Keep DigDevBox Main ahead of DigImg and other sites until the Main existing-route acceptance queue advances.
 
-## 9. Validation and authorization ledger
+## 9. Active P1 existing-route batch — ETA Calculator finite-result guard
+
+**Route:** `/eta-calculator/`  
+**Branch:** `seo/eta-calculator-finite-result-guard-2026-12-15`  
+**Branch base:** docs-only Mainline merge `534a5b087fc08e46c2bc689a65d55e755db77fa2`; current application Main remains `2e2f771eaad6c60b5c7536e9988a46b12b8581f1`.
+
+### Source-confirmed defect
+
+`calculateRemainingEta` checks the five input values for finiteness but did not enforce finite derived outputs. For example, `Number.MAX_VALUE` units at one unit per 86,400,000 ms overflows the base duration. A base duration of `1e308` with a 100% buffer also overflows when base and buffer are added. All source inputs in both examples are finite.
+
+The observed-pace path already had result postconditions; the known-rate path lacked the equivalent guard. Its Vue caller did not catch the RangeError or present a user-facing range message, so `Infinity` could flow into duration and finish-time formatting.
+
+### Active implementation and acceptance
+
+- Add finite postconditions to `calculateRemainingEta`.
+- Unify the Vue estimate error boundary for known-rate and observed modes; catch numeric-range failures and show a localized error rather than formatting or copying invalid durations.
+- Validate that the total estimate plus planned pause remains finite before exposing finish-time or copy actions.
+- English/Chinese error messages and unit/Chromium regression tests are included.
+- Contract: [ETA Calculator finite-result guard](./acceptance-2026-12-15-eta-calculator-finite-result.md).
+- Exact-head CI and independent Verify are **PENDING**; do not merge until both are terminal **SUCCESS**.
+
+This remains existing-route correctness work. No routes, title/H1/meta, keyword/canonical/Sitemap, guide copy, public frozen editorial text, analytics, ads/CMP, DNS, Cloudflare, Pages, Worker or Production settings changed. No traffic/GSC/GA4/Bing/ranking/revenue data used.
+
+## 10. Validation and authorization ledger
 
 - PR #570: merged as `763832d91dd8f341a3978a38de94e11674ad8769`; exact-head CI/Verify passed.
 - PR #572: merged as `9488f1c9f2f399f4fa61a4bff20d80f11efd72f8`; exact-head SHA `95fc770a013c68f0ba8861d4fb618eac4f519c32`; CI #49345142131 and Verify #49345142207 **SUCCESS**; post-merge CI #49348770599 and Verify #49348770787 **SUCCESS**.
@@ -146,4 +169,4 @@ No route, public copy, metadata, keyword mapping, canonical, robots, Sitemap, gu
 - Traffic, GSC, GA4 event data, Bing performance, rankings, ad performance, earnings and revenue: **NOT ACCESSED**.
 - Paid spend, Production/DNS/Cloudflare/Pages/Worker changes, account-side AdSense review, CMP/consent changes: **NOT PERFORMED**.
 
-This checkpoint supersedes earlier dated active Mainline summaries. Older documents remain historical evidence and should not be used as the current PR/branch state.
+This checkpoint supersedes earlier dated active Mainline summaries. Older documents remain historical evidence and should not be used as the current PR/branch state. Older documents remain historical evidence and should not be used as the current PR/branch state.
