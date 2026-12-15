@@ -25,7 +25,7 @@ PR #570 remains the immediately preceding runtime change: it fixed GuideArticle'
 
 PR [#583](https://github.com/yqh-core/dev-tools/pull/583) subsequently fixed the existing Unit Converter's avoidable intermediate overflow in Fahrenheit/Celsius arithmetic; it was squash-merged as `1e298e2d6be63839c0d6bd02b5eb237d5d4ad61d`. Exact-head CI #49491811160 and independent Verify #49491811046 both **SUCCESS**; Preview succeeded; post-merge Main CI #49539138647 and Verify #49539138635 both **SUCCESS**.
 
-PR [#584](https://github.com/yqh-core/dev-tools/pull/584) then added a pre-parse JSON numeric-fidelity guard across JSON Prettify, JSON Workspace's JSON-input operations, and JSON Diff's main-thread and Worker paths; it also corrected falsey JSON validation for `false`, `null` and `0`. It was squash-merged as `cf45630f15bdda820b1f5cb9f64a3653c77fb75d`. Exact-head CI #49493995441 and independent Verify #49493995410 both **SUCCESS**; Preview succeeded. Post-merge Main CI #49539178821 and Verify #49539178976 were still **IN PROGRESS** when this checkpoint was prepared. No terminal post-merge success is claimed here.
+PR [#584](https://github.com/yqh-core/dev-tools/pull/584) then added a pre-parse JSON numeric-fidelity guard across JSON Prettify, JSON Workspace's JSON-input operations, and JSON Diff's main-thread and Worker paths; it also corrected falsey JSON validation for `false`, `null` and `0`. It was squash-merged as `cf45630f15bdda820b1f5cb9f64a3653c77fb75d`. Exact-head CI #49493995441 and independent Verify #49493995410 both **SUCCESS**; Preview succeeded. Post-merge Main CI #49539178821 completed **SUCCESS**; independent Verify #49539178976 remained **IN PROGRESS** when this checkpoint was prepared. No post-merge Verify success is claimed here.
 
 ## 2. Current SEO engineering baseline
 
@@ -204,7 +204,7 @@ The contract explicitly does not claim arbitrary-precision arithmetic or lossles
 - Utility/unit tests cover integer, fractional, exponent, hexadecimal, underflow, negative-zero and non-finite cases plus safe and ignored-token cases.
 - Pipeline tests cover all JSON Workspace JSON-input operations; Chromium tests cover JSON Prettify, JSON Workspace and JSON Diff's user-visible rejection behavior.
 - Exact PR head `08bdc2ecf7ec9278d4a0f56e9424868cdba3eab2`: CI [#49493995441](https://github.com/yqh-core/dev-tools/actions/runs/49493995441) and independent Verify [#49493995410](https://github.com/yqh-core/dev-tools/actions/runs/49493995410) both **SUCCESS**; exact-head Cloudflare Pages Preview successful.
-- Post-merge Main CI [#49539178821](https://github.com/yqh-core/dev-tools/actions/runs/49539178821) and Verify [#49539178976](https://github.com/yqh-core/dev-tools/actions/runs/49539178976) were **IN PROGRESS** when this checkpoint was prepared. Refresh only these existing runs; do not dispatch duplicates.
+- Post-merge Main CI [#49539178821](https://github.com/yqh-core/dev-tools/actions/runs/49539178821) completed **SUCCESS**; independent Verify [#49539178976](https://github.com/yqh-core/dev-tools/actions/runs/49539178976) remained **IN PROGRESS** when this checkpoint was prepared. Refresh only this existing Verify run; do not dispatch duplicates.
 
 No Production deployment or fresh Production crawl is claimed. No URL, title/H1/meta/FAQ/public copy, keyword map, guide, canonical, robots, Sitemap, locale, analytics/consent, ads/CMP, AdSense, DNS, Cloudflare, Pages, Worker or Production setting changed. No traffic, GSC, GA4, Bing performance, ranking, ad-performance or revenue data accessed.
 
