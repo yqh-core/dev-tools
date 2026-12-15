@@ -22,6 +22,7 @@ import { jsonPath } from './jsonpath';
 import { TransformError, toCsv } from './transform';
 import { DEFAULT_INPUT, type NodeParams, type NodeResult, type OpId, type PipelineNode, makeNode } from './pipeline-defs';
 import { csvToObjects } from '@/utils/csv';
+import { assertSafeJsonNumbers } from '@/utils/json-number-precision';
 
 // 纯定义（类型/常量/节点工厂）移入 pipeline-defs 叶模块——CLI 图只经 defs 取 makeNode，
 // 不再把转换工具链（yaml/xml-js/lodash/json5/toml）拖进 CLI bundle（终审 P1-07 图手术）。
@@ -117,13 +118,94 @@ export function runOp(op: OpId, input: string, params: NodeParams = {}): NodeRes
         return { ok: true, output: formatJson({ rawJson: input, indentSize: params.indent ?? 2, sortKeys: params.sort ?? false }) };
       }
       case 'minify': {
+        assertSafeJsonNumbers(input);
         return { ok: true, output: JSON.stringify(JSON5.parse(input)) };
       }
       case 'tree': {
+        assertSafeJsonNumbers(input);
         return { ok: true, output: JSON.stringify(JSON5.parse(input), null, 2) };
       }
       case 'query': {
-        const matches = jsonPath(JSON5.parse(input), params.query ?? '$');
+        assertSafeJsonNumbers(input);
+        const matches = jsonPath(JSON5.parse(input), params.query ?? '
+        return { ok: true, output: JSON.stringify(matches, null, 2) };
+      }
+      case 'transform': {
+        assertSafeJsonNumbers(input);
+        const value = JSON5.parse(input);
+        const target = params.target ?? 'yaml';
+        if (target === 'yaml') {
+          return { ok: true, output: yamlStringify(value) };
+        }
+        if (target === 'csv') {
+          return { ok: true, output: toCsv(value) };
+        }
+        if (target === 'xml') {
+          if (value === null || typeof value !== 'object') {
+            throw new TransformError('XML output requires a JSON object or array at the top level');
+          }
+          return { ok: true, output: js2xml(value, { compact: true, spaces: 2 }) };
+        }
+        if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+          throw new TransformError('TOML output requires a JSON object at the top level');
+        }
+        return { ok: true, output: tomlStringify(value as Record<string, unknown>) };
+      }
+      case 'schema': {
+        return { ok: true, output: JSON.stringify(inferSchemaDocument(JSON5.parse(input), 'Inferred from sample'), null, 2) };
+      }
+      case 'types': {
+        const { models, error } = inferModels(input, params.rootName ?? 'Root');
+        if (error) {
+          return { ok: false, error };
+        }
+        return { ok: true, output: renderCode(models, params.lang ?? 'ts') };
+      }
+      case 'diff': {
+        const other = params.other ?? '';
+        if (other.trim() === '') {
+          return { ok: false, error: 'Diff needs a second JSON input — paste it in the "Other JSON" field.' };
+        }
+        assertSafeJsonNumbers(input);
+        assertSafeJsonNumbers(other);
+        return { ok: true, output: diffToText(JSON5.parse(input), JSON5.parse(other)) };
+      }
+    }
+  }
+  catch (e) {
+    return { ok: false, error: e instanceof Error ? e.message : String(e) };
+  }
+}
+
+/** 步骤输出的语言/扩展名（下载与高亮用）。 */
+export function outputLanguage(node: PipelineNode): string {
+  switch (node.op) {
+    case 'transform':
+      return node.params.target ?? 'yaml';
+    case 'types': {
+      const lang = node.params.lang ?? 'ts';
+      return lang === 'ts' ? 'typescript' : lang === 'cs' ? 'csharp' : lang;
+    }
+    case 'diff':
+      return 'text';
+    default:
+      return 'json';
+  }
+}
+
+export function outputExtension(node: PipelineNode): string {
+  switch (node.op) {
+    case 'transform':
+      return node.params.target ?? 'yaml';
+    case 'types':
+      return node.params.lang ?? 'ts';
+    case 'diff':
+      return 'txt';
+    default:
+      return 'json';
+  }
+}
+);
         return { ok: true, output: JSON.stringify(matches, null, 2) };
       }
       case 'transform': {
