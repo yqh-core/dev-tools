@@ -62,10 +62,12 @@ function normalizeYamlJsonValues(value: unknown, visited = new WeakSet<object>()
   // instances intact because JSON.stringify already serializes them as strings.
   if (!(value instanceof Date)) {
     for (const key of Object.keys(value)) {
-      (value as Record<string, unknown>)[key] = normalizeYamlJsonValues(
-        (value as Record<string, unknown>)[key],
-        visited,
-      );
+      Object.defineProperty(value, key, {
+        configurable: true,
+        enumerable: true,
+        writable: true,
+        value: normalizeYamlJsonValues((value as Record<string, unknown>)[key], visited),
+      });
     }
   }
 
