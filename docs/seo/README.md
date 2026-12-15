@@ -1,4 +1,4 @@
-## Latest Mainline status — 2026-12-15 (PRs #574, #577, #578, #579, #581, #583 and #584 integrated)
+## Latest Mainline status — 2026-12-15 (PRs #574, #577, #578, #579, #581, #583 and #584 integrated; YAML integrity candidate active)
 
 **Current application Main:** `cf45630f15bdda820b1f5cb9f64a3653c77fb75d` (PR #584 squash merge; PR #583 is its parent).
 
@@ -80,6 +80,23 @@ Existing route only. No URL, title/H1/meta, keyword map, canonical, robots, Site
 
 Existing routes only. No new URL, title/H1/meta/FAQ/public-copy edits, guide/Sitemap/canonical/robots/locale changes, paid dependency, analytics/consent, ads/CMP, AdSense, DNS, Cloudflare, Pages, Worker or Production setting changes. No Production deployment or fresh Production crawl is claimed.
 
+### Active P1 existing-route candidate — YAML integer integrity (validation pending)
+
+Branch `seo/yaml-json-integer-integrity-2026-12-15`, based on documentation Main `6687c92b3518c804ab1771da8babbb09240786f7` and application Main `cf45630f15bdda820b1f5cb9f64a3653c77fb75d`.
+
+A source-backed correctness gap was found in the existing `/yaml-to-json-converter/` and JSON Workspace YAML Parse path: YAML's default integer-to-JavaScript-`Number` conversion can round values outside the safe-integer range before JSON serialization. Non-finite YAML numeric values can become JSON `null`; the standalone converter also previously suppressed valid top-level `0` and `false` through a truthiness check.
+
+The candidate:
+- Adds a shared YAML-to-JSON parser using the existing YAML dependency's `intAsBigInt` mode; safe integers become JSON numbers, while unsafe integer values are rejected with quoted-string guidance.
+- Rejects non-finite YAML numbers before they can be silently serialized as `null`.
+- Reuses the helper in both existing pages and corrects standalone falsey-scalar output.
+- Adds utility, pipeline and Chromium coverage for boundaries, merge keys, quoted values, invalid/non-finite values, falsey scalars and YAML file import.
+- Acceptance contract: [YAML integer preservation for JSON output](./methodology/acceptance-2026-12-15-yaml-json-integer-integrity.md).
+
+**Validation status:** implementation and tests are assembled on the feature branch. Exact-head CI, independent Verify and Preview have not yet been run. Do not merge until those gates finish successfully.
+
+**Scope limit:** this does not promise arbitrary-precision decimal/fractional spelling preservation, and it does not certify CSV/XML/TOML conversion semantics. Existing routes only; no URL, SEO metadata, keyword map, guide, Sitemap, canonical, robots, locale or public-copy changes. No traffic, GSC, analytics, ranking or revenue data accessed.
+
 ### Preserved SEO and commercialization boundaries
 - 121 tool routes, 121 EN/ZH guide records, 116 primary keywords + 5 intentional aliases, 206 Sitemap URLs, 30% guide novelty safeguard and English-first single-URL architecture remain unchanged.
 - S1–S12 and S1′ public-copy freeze remains active. No protected editorial changes without coordinated clearance.
@@ -96,7 +113,7 @@ Existing routes only. No new URL, title/H1/meta/FAQ/public-copy edits, guide/Sit
 - References: [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), [Google Search documentation updates](https://developers.google.com/search/updates), [SoftwareApplication structured data](https://developers.google.com/search/docs/appearance/structured-data/software-app).
 
 ### Next work selection
-With the Unit Converter and JSON numeric-integrity batches merged, select the next Main-only existing-route, generated-HTML or tool-to-guide task from source-backed evidence. Require a reproducible defect and acceptance contract before implementation. Keep the existing route/Sitemap architecture and protected copy unchanged; do not add thin pages or parallel SEO registries.
+Complete the active YAML integer-integrity candidate only after exact-head CI, independent Verify and Preview are successful. Then select the next Main-only existing-route, generated-HTML or tool-to-guide task from source-backed evidence. Require a reproducible defect and acceptance contract before implementation. Keep the existing route/Sitemap architecture and protected copy unchanged; do not add thin pages or parallel SEO registries.
 
 ---
 ## Historical Mainline snapshot — 2026-12-14 (PRs #560–#569 integrated)

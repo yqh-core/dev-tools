@@ -208,9 +208,32 @@ The contract explicitly does not claim arbitrary-precision arithmetic or lossles
 
 No Production deployment or fresh Production crawl is claimed. No URL, title/H1/meta/FAQ/public copy, keyword map, guide, canonical, robots, Sitemap, locale, analytics/consent, ads/CMP, AdSense, DNS, Cloudflare, Pages, Worker or Production setting changed. No traffic, GSC, GA4, Bing performance, ranking, ad-performance or revenue data accessed.
 
-## 12. Validation and authorization ledger
+## 12. Active P1 existing-route candidate — YAML integer integrity
 
-## 12. Validation and authorization ledger
+**Routes:** `/yaml-to-json-converter/` and JSON Workspace's YAML Parse step  
+**Branch:** `seo/yaml-json-integer-integrity-2026-12-15`  
+**Base:** documentation Main `6687c92b3518c804ab1771da8babbb09240786f7`; application Main `cf45630f15bdda820b1f5cb9f64a3653c77fb75d`.
+
+### Source-confirmed behavior
+
+The YAML parser's default integer conversion can turn an integer outside JavaScript's safe range into a rounded `Number` before JSON serialization. YAML non-finite values also need to be blocked because JSON serialization maps them to `null`. Separately, the standalone YAML-to-JSON transform used a truthiness check that omitted valid top-level `0` and `false`.
+
+### Candidate implementation
+
+- Shared `parseYamlToJsonValue` uses the existing `yaml` dependency's `intAsBigInt` mode, converting only safe integers to JSON `Number` and rejecting unsafe integer magnitudes.
+- Rejects non-finite YAML numbers before JSON serialization.
+- Reuses the parser in the JSON Workspace YAML Parse step and standalone YAML converter.
+- Fixes falsey scalar output by treating only `null` / `undefined` as empty.
+- Preserves merge-key processing and quoted large integer values.
+- Contract: [YAML integer preservation for JSON output](./acceptance-2026-12-15-yaml-json-integer-integrity.md).
+
+### Explicit limit
+
+This batch does not promise arbitrary-precision decimal or fractional lexical preservation. It does not certify separate CSV/XML/TOML pathways. No new routes, metadata, keyword, guide, canonical, robots, Sitemap, locale or frozen public-copy changes.
+
+**Validation status:** implementation and candidate regressions are assembled. Exact-head CI, independent Verify and Cloudflare Pages Preview are **PENDING**; no merge is authorized until they are terminal successes. No Production deployment or fresh Production crawl is claimed. No traffic, GSC, GA4, Bing, ranking, advertising-performance or revenue data accessed.
+
+## 13. Validation and authorization ledger
 
 - PR #570: merged as `763832d91dd8f341a3978a38de94e11674ad8769`; exact-head CI/Verify passed.
 - PR #572: merged as `9488f1c9f2f399f4fa61a4bff20d80f11efd72f8`; exact-head SHA `95fc770a013c68f0ba8861d4fb618eac4f519c32`; CI #49345142131 and Verify #49345142207 **SUCCESS**; post-merge CI #49348770599 and Verify #49348770787 **SUCCESS**.
