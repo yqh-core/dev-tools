@@ -48,6 +48,31 @@ name = "item"
     await expect(output).toContainText('port = 8_080');
   });
 
+  test('refuses precision-losing numeric values and recovers with quoted identifiers', async ({ page }) => {
+    const input = page.getByTestId('input');
+    const output = page.getByTestId('area-content');
+
+    await input.fill('{ id: 9007199254740993 }');
+    await expect(page.locator('.feedback')).toContainText('cannot be safely round-tripped');
+    await expect(output).toBeEmpty();
+
+    await input.fill('{ id: "9007199254740993" }');
+    await expect(page.locator('.feedback')).toHaveCount(0);
+    await expect(output).toContainText('id = "9007199254740993"');
+  });
+
+  test('keeps TOML-supported Infinity and NaN values', async ({ page }) => {
+    await page.getByTestId('input').fill(
+      '{ positive: Infinity, negative: -Infinity, notANumber: NaN }',
+    );
+
+    const output = page.getByTestId('area-content');
+    await expect(page.locator('.feedback')).toHaveCount(0);
+    await expect(output).toContainText('positive = inf');
+    await expect(output).toContainText('negative = -inf');
+    await expect(output).toContainText('notANumber = nan');
+  });
+
   test('keeps JSON to TOML usable at 320px without document overflow', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 320, height: 844 });
     await page.getByTestId('input').fill('{"service": {"name": "api", "port": 8080}}');

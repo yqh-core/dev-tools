@@ -116,7 +116,7 @@ function isUnsafeNumber(token: string): boolean {
   return decimalSignature(token) !== decimalSignature(parsed.toString());
 }
 
-function findUnsafeToken(source: string): void {
+function findUnsafeToken(source: string, options: JsonNumberPrecisionOptions): void {
   let index = 0;
   let lastSignificant: string | null = null;
 
@@ -147,7 +147,7 @@ function findUnsafeToken(source: string): void {
         const token = nonFinite[0];
         const next = skipTrivia(source, index + token.length);
         // JSON5 permits words such as Infinity as unquoted object property names.
-        if (source[next] !== ':') {
+        if (source[next] !== ':' && !options.allowNonFinite) {
           throw new JsonNumberPrecisionError(token);
         }
         lastSignificant = token[token.length - 1];
@@ -175,15 +175,24 @@ function findUnsafeToken(source: string): void {
   }
 }
 
+export interface JsonNumberPrecisionOptions {
+  /**
+   * Allow JSON5 Infinity / -Infinity / NaN tokens when the target format can
+   * represent them (for example TOML's inf / -inf / nan). Unsafe finite
+   * integers and precision-changing decimals are still rejected.
+   */
+  allowNonFinite?: boolean
+}
+
 /** Throw before parsing/stringifying when a numeric literal could be changed. */
-export function assertSafeJsonNumbers(source: string): void {
-  findUnsafeToken(source);
+export function assertSafeJsonNumbers(source: string, options: JsonNumberPrecisionOptions = {}): void {
+  findUnsafeToken(source, options);
 }
 
 /** Return the precise user-facing precision error, or an empty string. */
-export function jsonNumberPrecisionError(source: string): string {
+export function jsonNumberPrecisionError(source: string, options: JsonNumberPrecisionOptions = {}): string {
   try {
-    assertSafeJsonNumbers(source);
+    assertSafeJsonNumbers(source, options);
     return '';
   }
   catch (error) {

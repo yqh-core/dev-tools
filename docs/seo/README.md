@@ -1068,3 +1068,12 @@ Never convert keyword-map priority, third-party volume/KD, average position, a s
 - [JSON Workspace commercial benchmark](market-research/json-workspace-commercial-benchmark-2026-12-12.md): current public plan boundaries and the no-price/no-paywall commercialization decision.
 
 These are source/evidence records, not claims of rankings, traffic, sales, revenue or paid demand. No traffic, Search Console, GA4, Bing performance, ranking or analytics data is included.
+
+
+## Mainline existing-route numeric-integrity work — 2026-12-15
+
+- [YAML integer preservation for JSON output](methodology/acceptance-2026-12-15-yaml-json-integer-integrity.md): merged implementation for the YAML-to-JSON converter and JSON Workspace YAML Parse; exact-head CI, Verify and Preview passed. Post-merge API Studio validation is tracked separately in Issue #64.
+- [JSON to TOML numeric fidelity](methodology/acceptance-2026-12-15-json-to-toml-numeric-fidelity.md): acceptance contract for the next existing-route correctness batch. The shared scanner's TOML-specific non-finite opt-in keeps JSON behavior strict while preserving TOML's supported `inf`, `-inf` and `nan` values.
+- [Current Mainline execution checkpoint](methodology/execution-checkpoint-2026-12-15-mainline-current.md): latest integrated revisions, validation gates and active work.
+
+No new routes, public copy, search/traffic measurement, advertising or Production settings are part of these batches.
