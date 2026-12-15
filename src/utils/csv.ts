@@ -205,7 +205,7 @@ function makeExtraHeaders(baseHeaders: string[], count: number): string[] {
 /**
  * CSV → 对象数组。
  * 首行作表头（`header: false` 时按列号生成 key，首行也当数据）。
- * 重名列改名保序；短行补空串；长行不丢数据（多出的单元格并入 `__extra_N` 列并回报行号）。
+ * 重名列改名保序；短行补空串；长行不丢数据（多出的单元格追加到与原表头不冲突的额外列，并回报行号）。
  */
 function csvToObjects(text: string, options: CsvToObjectsOptions = {}): CsvToObjectsResult {
   const { header = true } = options;
