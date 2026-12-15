@@ -1,5 +1,10 @@
 import { type Page, expect, test } from '@playwright/test';
 
+async function selectFormat(page: Page, testId: string, format: string) {
+  await page.getByTestId(testId).locator('.c-select-input').click();
+  await page.locator('.c-select-dropdown-option').filter({ hasText: format }).click();
+}
+
 async function expectNoHorizontalOverflow(page: Page) {
   const dimensions = await page.evaluate(() => ({
     documentWidth: document.documentElement.scrollWidth,
@@ -48,5 +53,40 @@ test.describe('SEO existing-route acceptance - Date Converter', () => {
       path: testInfo.outputPath('seo-p2-date-converter-320.png'),
       fullPage: true,
     });
+  });
+});
+
+
+test.describe('Date Converter strict calendar validation', () => {
+  test.use({ locale: 'en-GB', timezoneId: 'Europe/Paris' });
+
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/date-converter/');
+  });
+
+  test('rejects impossible RFC 3339 dates and accepts a real leap day', async ({ page }) => {
+    const input = page.getByTestId('date-time-converter-input');
+    const formatId = 'date-time-converter-format-select';
+
+    await input.fill('2023-02-31T12:00:00Z');
+    await selectFormat(page, formatId, 'RFC 3339');
+    await expect(page.getByTestId('RFC 3339')).toHaveValue('');
+    await expect(page.getByTestId('ISO 8601')).toHaveValue('');
+
+    await input.fill('2024-02-29T12:00:00Z');
+    await selectFormat(page, formatId, 'RFC 3339');
+    await expect(page.getByTestId('RFC 3339')).toHaveValue(/^2024-02-29T/);
+  });
+
+  test('rejects an RFC 7231 weekday that does not match its calendar date', async ({ page }) => {
+    const input = page.getByTestId('date-time-converter-input');
+
+    await input.fill('Mon, 06 Nov 1994 08:49:37 GMT');
+    await expect(page.getByTestId('RFC 7231')).toHaveValue('');
+    await expect(page.getByTestId('UTC format')).toHaveValue('');
+
+    await input.fill('Sun, 06 Nov 1994 08:49:37 GMT');
+    await expect(page.getByTestId('RFC 7231')).toHaveValue('Sun, 06 Nov 1994 08:49:37 GMT');
+    await expect(page.getByTestId('UTC format')).toHaveValue('Sun, 06 Nov 1994 08:49:37 GMT');
   });
 });
