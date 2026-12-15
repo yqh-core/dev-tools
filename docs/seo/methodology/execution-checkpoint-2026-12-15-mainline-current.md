@@ -1,7 +1,7 @@
 # DigDevBox Mainline SEO execution checkpoint — 2026-12-15
 
 **Repository:** `yqh-core/dev-tools`  
-**Main baseline before active PR #577:** `7bd523df143076f6d02b0d79acdbc0b7153fd695`  
+**Current Main:** `aff8f631c1312c068d6ca7c5b4598cdbcf47a712`  
 **Timezone:** Asia/Taipei (UTC+8)  
 **Scope:** DigDevBox Main site only. No traffic, GSC, GA4, Bing performance, ranking, ad-performance or revenue data accessed.
 
@@ -53,7 +53,7 @@ The last completed Production technical crawl still applies only to application 
 
 This was a correctness improvement to an existing P2 route. No URL, public copy, metadata, keyword mapping, canonical, robots, Sitemap, locale architecture, guide content, analytics, ads, consent/CMP, DNS, Cloudflare, Pages, Worker or Production setting changed. Preview and CI are not Production deployment evidence.
 
-## 4. Active P1 existing-route batch — Percentage Calculator finite-result guard (PR #577)
+## 4. Completed P1 existing-route batch — Percentage Calculator finite-result guard (PR #577)
 
 **Route:** `/percentage-calculator/`  
 **PR:** [#577](https://github.com/yqh-core/dev-tools/pull/577), branch `seo/percentage-batch-finite-output-2026-12-15`.  
@@ -71,7 +71,7 @@ This was a correctness improvement to an existing P2 route. No URL, public copy,
 - Chromium checks verify the English error, no visible `Infinity` / `NaN`, and the Chinese localized error.
 - The acceptance contract is [Percentage Calculator batch finite-result guard](./acceptance-2026-12-15-percentage-batch-finite-output.md).
 
-**Validation status:** PR #577 is open. Exact-head CI and independent Verify are required before merge; no result is assumed until both complete successfully.
+**Validation and merge:** Exact-head CI [#49441499487](https://github.com/yqh-core/dev-tools/actions/runs/49441499487) and independent Verify [#49441499481](https://github.com/yqh-core/dev-tools/actions/runs/49441499481) both completed **SUCCESS** on exact PR head `892b82faac4e37d7e66dead3bdb3e53f44924481`. Cloudflare Pages Preview for commit `892b82f` reported **Deploy successful**. PR #577 was squash-merged as `aff8f631c1312c068d6ca7c5b4598cdbcf47a712`.
 
 This is an existing P1 route correctness fix. No URL, page title/H1/description, keyword map, canonical, robots, Sitemap, guide, protected editorial copy, analytics, advertising, consent/CMP, DNS, Cloudflare, Pages, Worker or Production setting changes. No traffic/GSC/GA4/Bing/ranking/revenue data used.
 
@@ -92,7 +92,7 @@ This is an existing P1 route correctness fix. No URL, page title/H1/description,
 
 ## 7. Remaining blockers and execution order
 
-1. Complete PR #577 only after its final exact-head CI and independent Verify both finish **SUCCESS**. Then refresh the current Mainline checkpoint and select the next Main-only existing-route or tool-to-guide task from source-backed evidence.
+1. Select the next Main-only existing-route or tool-to-guide task from source-backed evidence, require a reproducible user-task defect and acceptance contract, then close the code/test/docs batch before final exact-head CI and Verify.
 2. Continue Issue #195 only when exact Production response-origin/header evidence or a new, reproducible source-backed compatibility defect exists. Do not repeat the known failed resolver probe, blanket-remove static Pages ACAO, alter CSP by guesswork or introduce `unsafe-eval`.
 3. Keep Issue #196 BLOCKED / UNKNOWN until owner-side AdSense and certified CMP evidence is available. No review request, placements or Auto ads change.
 4. Keep the five bilingual guide accuracy findings documented in Issue #64. They are source-backed factual issues, but public copy remains frozen until coordinated EN/ZH copy clearance; do not add a false OTP verification feature merely to match inaccurate guide text.
@@ -106,7 +106,7 @@ This is an existing P1 route correctness fix. No URL, page title/H1/description,
 - PR #573 downstream production workflows: SEO crawl audit #49351848773 and post-deploy SEO smoke #49351848801 completed their change detectors successfully and **SKIPPED** actual crawl/smoke because the change set was documentation-only. API Studio production smoke #49351851287 was also skipped. No new Production crawl or deploy is claimed.
 - PR #574: merged as `e4ca4d5608ca1413bd0053c06bb78d1ce8d80135`; exact-head SHA `3f0cc9824a59cd628db99e67291681dc007cc661`; CI #49355178443 and Verify #49355178490 **SUCCESS**; exact-head Cloudflare Pages Preview successful. Post-merge Main CI #49440431525 and Verify #49440431563 both **SUCCESS**.
 - PR #576: documentation-only; merged as `7bd523df143076f6d02b0d79acdbc0b7153fd695`; final exact-head CI #49440886383 and Verify #49440886455 **SUCCESS**.
-- PR #577: active P1 Percentage Calculator finite-result guard; branch `seo/percentage-batch-finite-output-2026-12-15`; exact-head checks pending on the latest branch commit. Do not merge until both exact-head CI and independent Verify are **SUCCESS**.
+- PR #577: merged as `aff8f631c1312c068d6ca7c5b4598cdbcf47a712`; exact-head SHA `892b82faac4e37d7e66dead3bdb3e53f44924481`; CI #49441499487 and independent Verify #49441499481 both **SUCCESS**; Cloudflare Pages Preview successful. This is not Production deployment/crawl evidence.
 - Duplicate PR #571: closed without merge; overlapping Lint failure was due to two arrow-parens violations.
 - Production deployment/crawl after PR #570: **NOT VERIFIED**. The 260-URL production crawl remains tied to the older `603dc60` application revision.
 - AdSense account approval / serving / CMP readiness: **BLOCKED / UNKNOWN**.
