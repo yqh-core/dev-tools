@@ -23,6 +23,21 @@ test.describe('P0 browser acceptance - JSON Prettify', () => {
     await expect(formatted).toContainText('"recovered": true');
   });
 
+  test('accepts falsey JSON values and refuses integers that would be rounded', async ({ page }) => {
+    const input = page.getByPlaceholder('Paste your raw JSON here...');
+    const formatted = page.getByTestId('area-content');
+
+    for (const value of ['false', 'null', '0']) {
+      await input.fill(value);
+      await expect(formatted).toContainText(value);
+      await expect(page.getByText('Provided JSON is not valid.', { exact: true })).toHaveCount(0);
+    }
+
+    await input.fill('{"accountId":9007199254740993}');
+    await expect(page.getByText(/Numeric value "9007199254740993".*prevent rounding/)).toBeVisible();
+    await expect(formatted).toBeEmpty();
+  });
+
   test('honors sort-key and indentation controls and copies the formatted result', async ({ page }) => {
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
 
