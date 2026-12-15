@@ -1,6 +1,6 @@
-## Latest Mainline status — 2026-12-15 (PRs #574, #577, #578, #579 and #581 integrated; Unit Converter batch active)
+## Latest Mainline status — 2026-12-15 (PRs #574, #577, #578, #579, #581, #583 and #584 integrated)
 
-**Current application Main:** `6ab5460a33b057b9748af1d489a9ab588f62132a` (PR #581 squash merge).
+**Current application Main:** `cf45630f15bdda820b1f5cb9f64a3653c77fb75d` (PR #584 squash merge; PR #583 is its parent).
 
 PR [#574](https://github.com/yqh-core/dev-tools/pull/574) closes the existing P2 correctness batch for `/roman-numeral-converter/`:
 - Empty and whitespace-only Roman input is invalid; it no longer renders or copies a misleading zero.
@@ -54,19 +54,31 @@ The active batch:
 
 **Validation and merge:** Exact-head CI [#49472348379](https://github.com/yqh-core/dev-tools/actions/runs/49472348379) and independent Verify [#49472348619](https://github.com/yqh-core/dev-tools/actions/runs/49472348619) both completed **SUCCESS** on exact PR head `0c35601facd62b659199e8a884b6e202d5360ca4`. The exact-head Cloudflare Pages Preview deployed successfully. PR #581 was squash-merged as `6ab5460a33b057b9748af1d489a9ab588f62132a`. Post-merge Main CI [#49490756422](https://github.com/yqh-core/dev-tools/actions/runs/49490756422) and Verify [#49490756545](https://github.com/yqh-core/dev-tools/actions/runs/49490756545) both completed **SUCCESS**. Verify's Main validation included typecheck/build, the Main Chromium cohort and responsive screenshot artifact checks. This is CI/Verify and Preview evidence only; no Production deployment or fresh Production crawl is claimed.
 
-### Active P1 existing-route batch — Unit Converter temperature arithmetic range
+### Completed P1 existing-route batch — Unit Converter temperature arithmetic range (PR #583)
 
-Branch `seo/unit-converter-temperature-overflow-2026-12-15`, based on application Main `6ab5460a33b057b9748af1d489a9ab588f62132a`.
+[PR #583](https://github.com/yqh-core/dev-tools/pull/583), branch `seo/unit-converter-temperature-overflow-2026-12-15`, fixes an avoidable intermediate-overflow defect on the existing `/unit-converter/` route. Fahrenheit-to-Celsius now multiplies by the finite ratio `5 / 9`; Celsius-to-Fahrenheit uses `9 / 5`. This preserves representable finite results without changing unit definitions, normal-range behavior or page copy.
 
-The existing `/unit-converter/` temperature path had an avoidable intermediate overflow. Fahrenheit-to-Celsius multiplied by 5 before dividing by 9; Celsius-to-Fahrenheit multiplied by 9 before dividing by 5. At finite values near `Number.MAX_VALUE`, those intermediate products could overflow even when the final converted value is representable.
-
-The active batch:
-- Reorders the operations to use the finite ratios `5 / 9` and `9 / 5`, preserving original temperature definitions and normal-range outputs.
-- Adds a service regression proving that `Number.MAX_VALUE` Fahrenheit converts to a finite Celsius value, converts back to the original Fahrenheit value and remains finite in Kelvin.
-- Adds a Main Chromium regression covering the visible °C, °F and K result rows for the same extreme finite input.
+- Service coverage verifies that `Number.MAX_VALUE` Fahrenheit produces finite Celsius and Kelvin values and round-trips to Fahrenheit.
+- Main Chromium coverage checks the visible °C, °F and K rows for the extreme finite input.
 - Acceptance contract: [range-safe Unit Converter temperature conversion](./methodology/acceptance-2026-12-15-unit-converter-temperature-range.md).
+- Exact PR head `20e93a3dbf37455bc1f8f1e6f23dfbac5830c237`: CI [#49491811160](https://github.com/yqh-core/dev-tools/actions/runs/49491811160) and independent Verify [#49491811046](https://github.com/yqh-core/dev-tools/actions/runs/49491811046) both **SUCCESS**; Cloudflare Pages Preview deployed successfully.
+- PR #583 squash-merged as `1e298e2d6be63839c0d6bd02b5eb237d5d4ad61d`. Post-merge Main CI [#49539138647](https://github.com/yqh-core/dev-tools/actions/runs/49539138647) and Verify [#49539138635](https://github.com/yqh-core/dev-tools/actions/runs/49539138635) both **SUCCESS**.
 
-**Validation status:** implementation and acceptance are on the active branch; exact-head CI and independent Verify are required before merge. Existing route only: no URL, title/H1/meta, keyword map, canonical, robots, Sitemap, guide or protected editorial copy changes.
+Existing route only. No URL, title/H1/meta, keyword map, canonical, robots, Sitemap, guide or protected editorial copy changes; no Production deployment or fresh Production crawl is claimed.
+
+### Completed P1 existing-route batch — JSON numeric precision integrity (PR #584)
+
+[PR #584](https://github.com/yqh-core/dev-tools/pull/584), branch `seo/json-numeric-precision-guard-2026-12-15`, prevents silent numeric-value changes across the existing `/json-prettify/`, `/json-workspace/` and `/json-diff/` workflows.
+
+- A JSON5-aware pre-parse guard rejects unsafe integers, precision-changing decimals, non-finite values, underflow and negative zero before parse/serialize or comparison.
+- The guard is applied to JSON Prettify, JSON Workspace JSON-input format/minify/tree/query/transform/diff operations, and JSON Diff's main-thread and Worker paths.
+- Valid `false`, `null` and `0` JSON values are not misreported as invalid. Harmless equivalent decimal spellings, safe integer boundaries, strings, property identifiers and comments remain covered.
+- The acceptance boundary explicitly excludes lossless arbitrary-precision arithmetic and separate YAML/CSV/XML/TOML/.env parsing adapters.
+- Acceptance contract: [JSON numeric precision integrity](./methodology/acceptance-2026-12-15-json-numeric-precision.md).
+- Exact PR head `08bdc2ecf7ec9278d4a0f56e9424868cdba3eab2`: CI [#49493995441](https://github.com/yqh-core/dev-tools/actions/runs/49493995441) and independent Verify [#49493995410](https://github.com/yqh-core/dev-tools/actions/runs/49493995410) both **SUCCESS**; Cloudflare Pages Preview deployed successfully.
+- PR #584 squash-merged as `cf45630f15bdda820b1f5cb9f64a3653c77fb75d`. Post-merge Main CI [#49539178821](https://github.com/yqh-core/dev-tools/actions/runs/49539178821) and Verify [#49539178976](https://github.com/yqh-core/dev-tools/actions/runs/49539178976) were **IN PROGRESS** at the time of this checkpoint; update this status only after reading the existing runs to terminal completion.
+
+Existing routes only. No new URL, title/H1/meta/FAQ/public-copy edits, guide/Sitemap/canonical/robots/locale changes, paid dependency, analytics/consent, ads/CMP, AdSense, DNS, Cloudflare, Pages, Worker or Production setting changes. No Production deployment or fresh Production crawl is claimed.
 
 ### Preserved SEO and commercialization boundaries
 - 121 tool routes, 121 EN/ZH guide records, 116 primary keywords + 5 intentional aliases, 206 Sitemap URLs, 30% guide novelty safeguard and English-first single-URL architecture remain unchanged.
@@ -74,7 +86,7 @@ The active batch:
 - All user-facing features remain free. Organic Search is acquisition; AdSense is intended revenue only after property-specific approval and policy/consent readiness.
 - AdSense remains **BLOCKED / UNKNOWN** under [Issue #196](https://github.com/yqh-core/dev-tools/issues/196), pending owner-side Sites/ads.txt, site details, Policy Center Regulatory/TCF and Privacy & Messaging / certified CMP evidence. No review request, placement, Auto ads or CMP/consent mutation.
 - Issue #195 remains evidence-gated; no speculative CSP/CORS, DNS, Cloudflare, Pages, Worker or Production changes.
-- No traffic, GSC, GA4 event, Bing performance, rankings, ad metrics or revenue data accessed. The latest completed Production crawl predates PR #574; PRs #574, #577, #578, #579 and #581 are not represented as a new Production crawl/deploy.
+- No traffic, GSC, GA4 event, Bing performance, rankings, ad metrics or revenue data accessed. The latest completed Production crawl predates PR #574; PRs #574, #577, #578, #579, #581, #583 and #584 are not represented as a new Production crawl/deploy.
 
 ### Google Search Central guidance checked — 2026-12-15
 
@@ -84,7 +96,7 @@ The active batch:
 - References: [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), [Google Search documentation updates](https://developers.google.com/search/updates), [SoftwareApplication structured data](https://developers.google.com/search/docs/appearance/structured-data/software-app).
 
 ### Next work selection
-Complete the active Unit Converter temperature-range batch through exact-head CI and independent Verify, then select the next Main-only existing-route, generated-HTML or tool-to-guide task from source-backed evidence. Require a reproducible defect and acceptance contract before implementation. Keep the existing route/Sitemap architecture and protected copy unchanged; do not add thin pages or parallel SEO registries.
+With the Unit Converter and JSON numeric-integrity batches merged, select the next Main-only existing-route, generated-HTML or tool-to-guide task from source-backed evidence. Require a reproducible defect and acceptance contract before implementation. Keep the existing route/Sitemap architecture and protected copy unchanged; do not add thin pages or parallel SEO registries.
 
 ---
 ## Historical Mainline snapshot — 2026-12-14 (PRs #560–#569 integrated)
