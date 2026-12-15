@@ -119,11 +119,20 @@ describe('pipeline runOp', () => {
     if (yaml.ok) {
       expect(JSON.parse(yaml.output)).toEqual({ a: 1, b: ['x'] });
     }
-    const csv = runOp('parse', 'a,b\n1,2\n', { source: 'csv' });
+    const csv = runOp('parse', 'a,b\\n1,2\\n', { source: 'csv' });
     expect(csv.ok).toBe(true);
     if (csv.ok) {
       expect(JSON.parse(csv.output)).toEqual([{ a: '1', b: '2' }]);
     }
+    const csvExtraHeaderCollision = runOp(
+      'parse',
+      '__extra_1,__extra_1__2\\nkept,also,overflow',
+      { source: 'csv' },
+    );
+    expect(csvExtraHeaderCollision).toEqual({
+      ok: true,
+      output: '[\\n  {\\n    "__extra_1": "kept",\\n    "__extra_1__2": "also",\\n    "__extra_1__3": "overflow"\\n  }\\n]',
+    });
     const xml = runOp('parse', '<r><a>1</a></r>', { source: 'xml' });
     expect(xml.ok).toBe(true);
     if (xml.ok) {
