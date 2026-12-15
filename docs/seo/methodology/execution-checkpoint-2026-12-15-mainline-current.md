@@ -145,8 +145,8 @@ The observed-pace path already had result postconditions; the known-rate path la
 
 - Add finite postconditions to `calculateRemainingEta`.
 - Unify the Vue estimate error boundary for known-rate and observed modes; catch numeric-range failures and show a localized error rather than formatting or copying invalid durations.
-- Validate that the total estimate plus planned pause remains finite before exposing finish-time or copy actions.
-- English/Chinese error messages and unit/Chromium regression tests are included.
+- Validate the total estimate plus planned pause before exposing finish-time or copy actions; reject finite durations outside the browser Date range and weekday scheduler's supported calendar horizon.
+- English/Chinese error messages, service overflow tests and Chromium regressions for arithmetic and finish-timestamp bounds are included.
 - Contract: [ETA Calculator finite-result guard](./acceptance-2026-12-15-eta-calculator-finite-result.md).
 - Exact-head CI and independent Verify are **PENDING**; do not merge until both are terminal **SUCCESS**.
 
