@@ -94,7 +94,6 @@ test.describe('Unix timestamp converter', () => {
   });
 });
 
-
 test.describe('Unix Timestamp Converter strict calendar validation', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/unix-timestamp-converter/');
