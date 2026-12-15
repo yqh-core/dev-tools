@@ -1,6 +1,6 @@
-## Latest Mainline status — 2026-12-15 (PRs #574, #577, #578 and #579 integrated; ETA Calculator batch active)
+## Latest Mainline status — 2026-12-15 (PRs #574, #577, #578, #579 and #581 integrated)
 
-**Current application Main:** `2e2f771eaad6c60b5c7536e9988a46b12b8581f1` (PR #579 squash merge).
+**Current application Main:** `6ab5460a33b057b9748af1d489a9ab588f62132a` (PR #581 squash merge).
 
 PR [#574](https://github.com/yqh-core/dev-tools/pull/574) closes the existing P2 correctness batch for `/roman-numeral-converter/`:
 - Empty and whitespace-only Roman input is invalid; it no longer renders or copies a misleading zero.
@@ -38,7 +38,7 @@ PR [#577](https://github.com/yqh-core/dev-tools/pull/577), branch `seo/percentag
 
 This was existing-route correctness work only. No URL, title/H1/description, keyword mapping, canonical, robots, Sitemap, protected editorial copy, analytics, advertising, CMP/consent, DNS, Cloudflare, Pages, Worker or Production setting changed. No traffic, GSC, GA4, Bing performance, ranking, ad-performance or revenue data was accessed.
 
-### Active P1 existing-route batch — ETA Calculator finite-result guard
+### Completed P1 existing-route batch — ETA Calculator finite-result guard
 
 Branch `seo/eta-calculator-finite-result-guard-2026-12-15`, based on the current Mainline docs-closeout commit `534a5b087fc08e46c2bc689a65d55e755db77fa2` (application code baseline remains `2e2f771eaad6c60b5c7536e9988a46b12b8581f1`).
 
@@ -52,7 +52,7 @@ The active batch:
 - Adds service tests for base-duration overflow and buffer-sum overflow, plus Main Chromium tests for arithmetic overflow and unsupported finish timestamps. They check the alert, withheld outputs, no visible `Infinity` / `NaN` / `Invalid Date`, and no uncaught page error.
 - Acceptance contract: [ETA Calculator finite-result guard](./methodology/acceptance-2026-12-15-eta-calculator-finite-result.md).
 
-**Validation status:** implementation and acceptance are on the active branch; exact-head CI and independent Verify are required before merge. This is an existing-route correctness batch only: no new URLs, page titles/H1/meta, keyword mapping, canonical, robots, Sitemap, protected guide/editorial copy, analytics, ads, CMP/consent or Production settings changed.
+**Validation and merge:** Exact-head CI [#49472348379](https://github.com/yqh-core/dev-tools/actions/runs/49472348379) and independent Verify [#49472348619](https://github.com/yqh-core/dev-tools/actions/runs/49472348619) both completed **SUCCESS** on exact PR head `0c35601facd62b659199e8a884b6e202d5360ca4`. The exact-head Cloudflare Pages Preview deployed successfully. PR #581 was squash-merged as `6ab5460a33b057b9748af1d489a9ab588f62132a`. Post-merge Main CI [#49490756422](https://github.com/yqh-core/dev-tools/actions/runs/49490756422) and Verify [#49490756545](https://github.com/yqh-core/dev-tools/actions/runs/49490756545) both completed **SUCCESS**. Verify's Main validation included typecheck/build, the Main Chromium cohort and responsive screenshot artifact checks. This is CI/Verify and Preview evidence only; no Production deployment or fresh Production crawl is claimed.
 
 ### Preserved SEO and commercialization boundaries
 - 121 tool routes, 121 EN/ZH guide records, 116 primary keywords + 5 intentional aliases, 206 Sitemap URLs, 30% guide novelty safeguard and English-first single-URL architecture remain unchanged.
@@ -60,7 +60,7 @@ The active batch:
 - All user-facing features remain free. Organic Search is acquisition; AdSense is intended revenue only after property-specific approval and policy/consent readiness.
 - AdSense remains **BLOCKED / UNKNOWN** under [Issue #196](https://github.com/yqh-core/dev-tools/issues/196), pending owner-side Sites/ads.txt, site details, Policy Center Regulatory/TCF and Privacy & Messaging / certified CMP evidence. No review request, placement, Auto ads or CMP/consent mutation.
 - Issue #195 remains evidence-gated; no speculative CSP/CORS, DNS, Cloudflare, Pages, Worker or Production changes.
-- No traffic, GSC, GA4 event, Bing performance, rankings, ad metrics or revenue data accessed. The latest completed Production crawl predates PR #574; PRs #574, #577, #578 and #579 are not represented as a new Production crawl/deploy.
+- No traffic, GSC, GA4 event, Bing performance, rankings, ad metrics or revenue data accessed. The latest completed Production crawl predates PR #574; PRs #574, #577, #578, #579 and #581 are not represented as a new Production crawl/deploy.
 
 ### Google Search Central guidance checked — 2026-12-15
 
@@ -70,7 +70,7 @@ The active batch:
 - References: [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), [Google Search documentation updates](https://developers.google.com/search/updates), [SoftwareApplication structured data](https://developers.google.com/search/docs/appearance/structured-data/software-app).
 
 ### Next work selection
-Complete the active ETA Calculator finite-result batch through exact-head CI and independent Verify, then select the next Main-only existing-route, generated-HTML or tool-to-guide task from source-backed evidence. Keep the existing route/Sitemap architecture and protected copy unchanged; do not add thin pages or parallel SEO registries.
+Select the next Main-only existing-route, generated-HTML or tool-to-guide task from source-backed evidence, require a reproducible defect and acceptance contract, then close the code/test/docs batch before exact-head CI and independent Verify. Keep the existing route/Sitemap architecture and protected copy unchanged; do not add thin pages or parallel SEO registries.
 
 ---
 ## Historical Mainline snapshot — 2026-12-14 (PRs #560–#569 integrated)
