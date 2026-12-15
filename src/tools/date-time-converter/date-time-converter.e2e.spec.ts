@@ -56,7 +56,6 @@ test.describe('SEO existing-route acceptance - Date Converter', () => {
   });
 });
 
-
 test.describe('Date Converter strict calendar validation', () => {
   test.use({ locale: 'en-GB', timezoneId: 'Europe/Paris' });
 
