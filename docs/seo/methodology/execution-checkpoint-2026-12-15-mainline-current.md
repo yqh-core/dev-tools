@@ -1,7 +1,7 @@
 # DigDevBox Mainline SEO execution checkpoint — 2026-12-15
 
 **Repository:** `yqh-core/dev-tools`  
-**Current Main before active date-parser batch:** `a49657d26909f0051c7c7924087c96c43819200c`  
+**Current application Main:** `2e2f771eaad6c60b5c7536e9988a46b12b8581f1` (PR #579 squash merge)  
 **Timezone:** Asia/Taipei (UTC+8)  
 **Scope:** DigDevBox Main site only. No traffic, GSC, GA4, Bing performance, ranking, ad-performance or revenue data accessed.
 
@@ -18,6 +18,8 @@ PR [#574](https://github.com/yqh-core/dev-tools/pull/574) closed the existing Ro
 PR [#576](https://github.com/yqh-core/dev-tools/pull/576) synchronized the latest Mainline README/checkpoint and merged documentation-only as `7bd523df143076f6d02b0d79acdbc0b7153fd695`. Its final exact-head CI #49440886383 and Verify #49440886455 both completed **SUCCESS**.
 
 PR [#578](https://github.com/yqh-core/dev-tools/pull/578) updated the SEO README and current Mainline checkpoint after PR #577. It was documentation-only and merged as `a49657d26909f0051c7c7924087c96c43819200c`; exact-head CI #49462962629 and Verify #49462962681 both completed **SUCCESS**.
+
+PR [#579](https://github.com/yqh-core/dev-tools/pull/579) fixed strict calendar parsing on `/date-converter/` and `/unix-timestamp-converter/`. Exact head `7b6319a3887af214485f2538bdae378a0dfeb36f` passed CI #49463474179 and independent Verify #49463474254; squash merge commit: `2e2f771eaad6c60b5c7536e9988a46b12b8581f1`. Post-merge CI #49470427910 and Verify #49470427859 both completed **SUCCESS**; Verify's independent API Studio validation and aggregate Build passed, while Main validation was skipped under the exact-tree classifier after exact-head Main validation had passed. This is not Production deploy/crawl evidence.
 
 PR #570 remains the immediately preceding runtime change: it fixed GuideArticle's stale content during asynchronous route/locale transitions and added a delayed-Chinese-chunk Chromium regression. Its merge commit is `763832d91dd8f341a3978a38de94e11674ad8769`.
 
@@ -77,36 +79,38 @@ This was a correctness improvement to an existing P2 route. No URL, public copy,
 
 This is an existing P1 route correctness fix. No URL, page title/H1/description, keyword map, canonical, robots, Sitemap, guide, protected editorial copy, analytics, advertising, consent/CMP, DNS, Cloudflare, Pages, Worker or Production setting changes. No traffic/GSC/GA4/Bing/ranking/revenue data used.
 
-## 5. Active P1 existing-route batch — strict calendar validation (Date Converter + Unix Timestamp Converter)
+## 5. Completed P1 existing-route batch — strict calendar validation (Date Converter + Unix Timestamp Converter)
 
 **Routes:** `/date-converter/` and `/unix-timestamp-converter/`  
-**Branch:** `seo/date-time-strict-calendar-validation-2026-12-15`.  
-**Main base:** `a49657d26909f0051c7c7924087c96c43819200c`.  
-**Priority:** existing-route correctness; no new route or keyword assignment.
+**PR:** [#579](https://github.com/yqh-core/dev-tools/pull/579).  
+**Exact PR head:** `7b6319a3887af214485f2538bdae378a0dfeb36f`.  
+**Merged application Main:** `2e2f771eaad6c60b5c7536e9988a46b12b8581f1` (squash merge).
 
-### Source-confirmed defects
+### Source-confirmed defects and implementation
 
-- Both components used native `new Date()` as the RFC 3339 parser. The current JS runtime accepted `2023-02-31T12:00:00Z` and normalized it to `2023-03-03T12:00:00.000Z` while treating it as valid. This allows a plausible but incorrect output.
-- Both components used native Date parsing for RFC 7231 / UTC date strings. Native parsing can ignore a mismatched weekday. `isUTCDateString` already used exact `toUTCString()` round-tripping for auto-detection, but manual format selection bypassed the strictness at the parser.
+- Native `new Date()` accepted the impossible RFC 3339 day `2023-02-31T12:00:00Z` and normalized it to March 3, 2023 while still returning a valid Date. Both tools now use date-fns `parseISO` for RFC 3339 inputs.
+- Native Date parsing could ignore an RFC 7231 weekday mismatch. Both tools now use shared `parseStrictUTCDateString`, accepting only exact canonical `toUTCString()` round-trips for RFC 7231 / UTC formats.
+- General JS locale-date parsing remains unchanged.
 
-### Implementation and acceptance
+### Acceptance and validation
 
-- RFC 3339 parsing now uses date-fns `parseISO` in both route components.
-- New shared `parseStrictUTCDateString` accepts only a canonical value that round-trips to the exact original `toUTCString()` string; invalid weekday/date returns Invalid Date.
-- Both route components use that parser for RFC 7231 / UTC format choices; general JS locale parsing is unchanged.
-- Unit tests cover canonical UTC, mismatched weekday and impossible calendar day.
-- Chromium regressions on both routes cover invalid RFC 3339 day, valid leap day, mismatched RFC 7231 weekday and canonical weekday counterpart.
-- Acceptance contract: [Strict calendar validation in date converters](./acceptance-2026-12-15-date-calendar-strictness.md).
+- Unit tests accept a canonical RFC 7231 string and reject wrong weekdays and impossible calendar days.
+- Chromium regressions on both routes cover February 31 rejection, valid leap day acceptance, weekday mismatch rejection and canonical weekday acceptance.
+- Exact-head CI [#49463474179](https://github.com/yqh-core/dev-tools/actions/runs/49463474179) and independent Verify [#49463474254](https://github.com/yqh-core/dev-tools/actions/runs/49463474254) both completed **SUCCESS** on the exact PR head.
+- PR #579 squash-merged as `2e2f771eaad6c60b5c7536e9988a46b12b8581f1`.
+- Post-merge CI [#49470427910](https://github.com/yqh-core/dev-tools/actions/runs/49470427910) is **SUCCESS**. Post-merge Verify [#49470427859](https://github.com/yqh-core/dev-tools/actions/runs/49470427859) completed **SUCCESS**, including independent API Studio validation and aggregate Build; Main validation was skipped by exact-tree reuse after the PR head's successful Main validation. No Production deployment, Preview success or fresh Production crawl is claimed.
 
-**Validation status:** branch implementation and tests are committed; exact-head CI and independent Verify are not yet complete. No merge, Preview success, Production deployment or Production crawl is claimed.
-
-This is existing-route product correctness. No public SEO metadata, route, keyword map, canonical, robots, Sitemap, guide, protected copy, analytics, ads, CMP/consent, DNS, Cloudflare, Pages, Worker or Production setting is changed. No traffic/GSC/GA4/Bing/ranking/revenue data used.
+No route, public copy, metadata, keyword mapping, canonical, robots, Sitemap, guide content, protected editorial copy, analytics, ads, CMP/consent, DNS, Cloudflare, Pages, Worker or Production setting changed. No traffic/GSC/GA4/Bing/ranking/revenue data used.
 
 ## 6. Google Search Central documentation review — 2026-12-15
 
 - The December 7 Sitemap guidance reiterates that `<lastmod>` should be emitted only when it reflects a verifiable significant page change; date-time values require an explicit timezone offset. Current `scripts/build-seo.mjs` emits no `<lastmod>`, so no guessed timestamp or sitemap change is justified.
 - The December 9 explicit-video file guidance and December 11 UGC/forum program update do not apply to DigDevBox's current product-led, English-first, non-UGC site.
+- The December 15 JavaScript guidance clarifies that Google may skip rendering after encountering `noindex` in the initial HTML. The `/api-studio` app shell is intentionally non-indexable: the current build writes `noindex,follow` in its first HTML, omits canonical/hreflang, excludes the route from Sitemap and asserts those conditions. This is aligned with the guidance; never place this initial `noindex` on pages intended for indexing.
+- Google ended FAQ rich results effective May 7, 2026 and removed its FAQ rich-result documentation June 15. Visible FAQs remain useful product content; no FAQ rich-result benefit is expected. Existing FAQPage markup is unchanged, and no Google FAQ rich-result eligibility is claimed.
+- Google's current SoftwareApplication rich-result documentation requires `name`, `offers.price`, and a rating or review. The DigDevBox generator emits the app name and free offer but no verified review/aggregateRating source. The current markup therefore is **not eligible** for this Google rich result; do not fabricate ratings. No new review markup or fake evidence is added.
 - Google's December 1 AI Search guidance says AI Search features build on core Search ranking/quality systems. Continue the existing user-task/product-evidence workflow; do not create a parallel “GEO” page system.
+- References: [Google Search documentation updates](https://developers.google.com/search/updates), [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), [SoftwareApplication structured data](https://developers.google.com/search/docs/appearance/structured-data/software-app), [Search appearance structured data](https://developers.google.com/search/docs/appearance/structured-data).
 - References: [Search Central documentation updates](https://developers.google.com/search/updates?hl=en), [Sitemap `<lastmod>` guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), [AI Search guidance](https://developers.google.com/search/blog/2026/12/the-ai-search-conversation).
 
 ## 7. Commercialization decision and gates
@@ -119,7 +123,7 @@ This is existing-route product correctness. No public SEO metadata, route, keywo
 
 ## 8. Remaining blockers and execution order
 
-1. Complete the active Date Converter / Unix Timestamp Converter batch only when exact-head CI and independent Verify both finish **SUCCESS**. Then refresh the current Mainline checkpoint and select the next existing-route or tool-to-guide task from source-backed evidence.
+1. Select the next Main-only existing-route, generated-HTML or tool-to-guide task from source-backed evidence, require a reproducible defect and acceptance contract, then close the code/test/docs batch before final exact-head CI and Verify.
 2. Continue Issue #195 only when exact Production response-origin/header evidence or a new, reproducible source-backed compatibility defect exists. Do not repeat the known failed resolver probe, blanket-remove static Pages ACAO, alter CSP by guesswork or introduce `unsafe-eval`.
 3. Keep Issue #196 BLOCKED / UNKNOWN until owner-side AdSense and certified CMP evidence is available. No review request, placements or Auto ads change.
 4. Keep the five bilingual guide accuracy findings documented in Issue #64. They are source-backed factual issues, but public copy remains frozen until coordinated EN/ZH copy clearance; do not add a false OTP verification feature merely to match inaccurate guide text.
@@ -135,9 +139,9 @@ This is existing-route product correctness. No public SEO metadata, route, keywo
 - PR #576: documentation-only; merged as `7bd523df143076f6d02b0d79acdbc0b7153fd695`; final exact-head CI #49440886383 and Verify #49440886455 **SUCCESS**.
 - PR #577: merged as `aff8f631c1312c068d6ca7c5b4598cdbcf47a712`; exact-head SHA `892b82faac4e37d7e66dead3bdb3e53f44924481`; CI #49441499487 and independent Verify #49441499481 both **SUCCESS**; Cloudflare Pages Preview successful. This is not Production deployment/crawl evidence.
 - PR #578: documentation-only; merged as `a49657d26909f0051c7c7924087c96c43819200c`; exact-head CI #49462962629 and Verify #49462962681 both **SUCCESS**.
-- Active date-parser batch: branch `seo/date-time-strict-calendar-validation-2026-12-15`, based on Main `a49657d26909f0051c7c7924087c96c43819200c`; exact-head CI/Verify pending after code, unit, E2E and acceptance-doc changes.
+- PR #579: merged as `2e2f771eaad6c60b5c7536e9988a46b12b8581f1`; exact PR head `7b6319a3887af214485f2538bdae378a0dfeb36f`; exact-head CI #49463474179 and Verify #49463474254 **SUCCESS**. Post-merge CI #49470427910 and Verify #49470427859 **SUCCESS**; Verify's API Studio validation and aggregate Build passed, and Main validation was skipped after exact-head validation was reused.
 - Duplicate PR #571: closed without merge; overlapping Lint failure was due to two arrow-parens violations.
-- Production deployment/crawl after PR #570: **NOT VERIFIED**. The 260-URL production crawl remains tied to the older `603dc60` application revision.
+- Production deployment/crawl after PR #579: **NOT VERIFIED**. The 260-URL production crawl remains tied to the older `603dc60` application revision.
 - AdSense account approval / serving / CMP readiness: **BLOCKED / UNKNOWN**.
 - Traffic, GSC, GA4 event data, Bing performance, rankings, ad performance, earnings and revenue: **NOT ACCESSED**.
 - Paid spend, Production/DNS/Cloudflare/Pages/Worker changes, account-side AdSense review, CMP/consent changes: **NOT PERFORMED**.
