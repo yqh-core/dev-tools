@@ -1044,6 +1044,7 @@ tools:
     weekdayScheduleHelp: 只统计你本地时区（{timezone}）中周一至周五、上述起止时间之间的时段。开始时间若不在工作窗口内，任务会从下一个工作日的开工时间继续。
     workingWindowCounted: 工作时段内计入的时间（包含缓冲和计划暂停）
     workingScheduleError: 请输入有效的 24 小时制时间；同一天的下班时间必须晚于上班时间。
+    resultRangeError: 估算结果超出支持的数值范围。请减少任务总量或计划暂停时间、提高处理速率，或缩短速率时间区间。
     remainingWorkLabel: 剩余工作量
     baseProcessingDurationLabel: 基础处理时间（不含缓冲和计划暂停）
     calendarDurationLabel: 预计总耗时（含缓冲和计划暂停）

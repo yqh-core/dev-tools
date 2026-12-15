@@ -47,15 +47,22 @@ export function calculateRemainingEta(input: EtaCalculationInput): EtaEstimate {
   }
 
   const remainingUnits = totalUnits - completedUnits;
+  const completionPercent = (completedUnits / totalUnits) * 100;
   const baseDurationMs = (remainingUnits / unitsPerInterval) * intervalMs;
   const bufferDurationMs = baseDurationMs * (bufferPercent / 100);
+  const durationMs = baseDurationMs + bufferDurationMs;
+
+  if (![remainingUnits, completionPercent, baseDurationMs, bufferDurationMs, durationMs]
+    .every(Number.isFinite)) {
+    throw new RangeError('ETA result exceeds the supported numeric range');
+  }
 
   return {
     remainingUnits,
-    completionPercent: (completedUnits / totalUnits) * 100,
+    completionPercent,
     baseDurationMs,
     bufferDurationMs,
-    durationMs: baseDurationMs + bufferDurationMs,
+    durationMs,
   };
 }
 

@@ -1,4 +1,4 @@
-## Latest Mainline status — 2026-12-15 (PRs #574, #577, #578 and #579 integrated)
+## Latest Mainline status — 2026-12-15 (PRs #574, #577, #578 and #579 integrated; ETA Calculator batch active)
 
 **Current application Main:** `2e2f771eaad6c60b5c7536e9988a46b12b8581f1` (PR #579 squash merge).
 
@@ -38,6 +38,22 @@ PR [#577](https://github.com/yqh-core/dev-tools/pull/577), branch `seo/percentag
 
 This was existing-route correctness work only. No URL, title/H1/description, keyword mapping, canonical, robots, Sitemap, protected editorial copy, analytics, advertising, CMP/consent, DNS, Cloudflare, Pages, Worker or Production setting changed. No traffic, GSC, GA4, Bing performance, ranking, ad-performance or revenue data was accessed.
 
+### Active P1 existing-route batch — ETA Calculator finite-result guard
+
+Branch `seo/eta-calculator-finite-result-guard-2026-12-15`, based on the current Mainline docs-closeout commit `534a5b087fc08e46c2bc689a65d55e755db77fa2` (application code baseline remains `2e2f771eaad6c60b5c7536e9988a46b12b8581f1`).
+
+A source-confirmed numeric-boundary defect exists in the existing `/eta-calculator/` route: `calculateRemainingEta` validates finite input values but previously returned arithmetic outputs without checking them. Finite values can overflow the base duration, the buffer duration, or their sum. The observed-pace mode already guards its computed outputs, but the known-rate mode did not; its Vue caller also did not catch `RangeError`.
+
+The active batch:
+- Adds finite postconditions for remaining units, completion percentage, base duration, buffer duration and final duration.
+- Converts numeric-range errors in both calculation modes into an explicit result alert; checks planned-pause addition and projected finish timestamps before displaying or copying a finish estimate.
+- Rejects mathematically finite durations outside the browser Date range or weekday scheduler's supported calendar horizon.
+- Adds English and Simplified Chinese error text.
+- Adds service tests for base-duration overflow and buffer-sum overflow, plus Main Chromium tests for arithmetic overflow and unsupported finish timestamps. They check the alert, withheld outputs, no visible `Infinity` / `NaN` / `Invalid Date`, and no uncaught page error.
+- Acceptance contract: [ETA Calculator finite-result guard](./methodology/acceptance-2026-12-15-eta-calculator-finite-result.md).
+
+**Validation status:** implementation and acceptance are on the active branch; exact-head CI and independent Verify are required before merge. This is an existing-route correctness batch only: no new URLs, page titles/H1/meta, keyword mapping, canonical, robots, Sitemap, protected guide/editorial copy, analytics, ads, CMP/consent or Production settings changed.
+
 ### Preserved SEO and commercialization boundaries
 - 121 tool routes, 121 EN/ZH guide records, 116 primary keywords + 5 intentional aliases, 206 Sitemap URLs, 30% guide novelty safeguard and English-first single-URL architecture remain unchanged.
 - S1–S12 and S1′ public-copy freeze remains active. No protected editorial changes without coordinated clearance.
@@ -54,7 +70,7 @@ This was existing-route correctness work only. No URL, title/H1/description, key
 - References: [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), [Google Search documentation updates](https://developers.google.com/search/updates), [SoftwareApplication structured data](https://developers.google.com/search/docs/appearance/structured-data/software-app).
 
 ### Next work selection
-Continue with a source-backed existing-route, generated-HTML or tool-to-guide task that has a reproducible defect and acceptance test. Keep the existing route/Sitemap architecture and protected copy unchanged; do not add thin pages or parallel SEO registries.
+Complete the active ETA Calculator finite-result batch through exact-head CI and independent Verify, then select the next Main-only existing-route, generated-HTML or tool-to-guide task from source-backed evidence. Keep the existing route/Sitemap architecture and protected copy unchanged; do not add thin pages or parallel SEO registries.
 
 ---
 ## Historical Mainline snapshot — 2026-12-14 (PRs #560–#569 integrated)

@@ -60,55 +60,90 @@ watch(unitCount, (value) => {
   }
 });
 
-const estimate = computed(() => {
-  if (calculationMode.value === 'observed') {
-    try {
-      return calculateObservedPaceEta({
+const estimateState = computed(() => {
+  try {
+    const estimate = calculationMode.value === 'observed'
+      ? calculateObservedPaceEta({
         totalUnits: unitCount.value,
         completedUnits: completedUnitCount.value,
         elapsedMs: elapsedMs.value,
         bufferPercent: bufferPercent.value,
+      })
+      : calculateRemainingEta({
+        totalUnits: unitCount.value,
+        completedUnits: completedUnitCount.value,
+        unitsPerInterval: unitPerTimeSpan.value,
+        intervalMs: timeSpan.value * timeSpanUnitMultiplier.value,
+        bufferPercent: bufferPercent.value,
       });
-    }
-    catch (error) {
-      if (error instanceof RangeError) {
-        return null;
-      }
-      throw error;
-    }
-  }
 
-  return calculateRemainingEta({
-    totalUnits: unitCount.value,
-    completedUnits: completedUnitCount.value,
-    unitsPerInterval: unitPerTimeSpan.value,
-    intervalMs: timeSpan.value * timeSpanUnitMultiplier.value,
-    bufferPercent: bufferPercent.value,
-  });
-});
-
-const projectedDurationMs = computed(() => (
-  estimate.value ? estimate.value.durationMs + additionalPauseMs.value : 0
-));
-
-const projectedFinishAt = computed<number | null>(() => {
-  if (!estimate.value) {
-    return null;
-  }
-  const anchor = calculationMode.value === 'observed' ? Date.now() : startedAt.value;
-  if (scheduleMode.value === 'calendar') {
-    return anchor + projectedDurationMs.value;
-  }
-  try {
-    return calculateWorkingHoursFinishAt(anchor, projectedDurationMs.value, workingHoursSchedule.value);
+    return { estimate, error: null as 'range' | 'input' | null };
   }
   catch (error) {
     if (error instanceof RangeError) {
-      return null;
+      return {
+        estimate: null,
+        error: error.message === 'ETA result exceeds the supported numeric range' ? 'range' as const : 'input' as const,
+      };
     }
     throw error;
   }
 });
+
+const estimate = computed(() => estimateState.value.estimate);
+const projectedDurationMs = computed(() => {
+  if (!estimate.value || estimate.value.remainingUnits === 0) {
+    return 0;
+  }
+  const durationMs = estimate.value.durationMs + additionalPauseMs.value;
+  return Number.isFinite(durationMs) ? durationMs : 0;
+});
+
+const projectedFinishState = computed(() => {
+  if (!estimate.value || estimate.value.remainingUnits === 0) {
+    return { finishAt: null, error: null as 'range' | 'schedule' | null };
+  }
+
+  const durationMs = estimate.value.durationMs + additionalPauseMs.value;
+  if (!Number.isFinite(durationMs)) {
+    return { finishAt: null, error: 'range' as const };
+  }
+
+  const anchor = calculationMode.value === 'observed' ? Date.now() : startedAt.value;
+  if (scheduleMode.value === 'calendar') {
+    const finishAt = anchor + durationMs;
+    if (!Number.isFinite(finishAt) || !Number.isFinite(new Date(finishAt).getTime())) {
+      return { finishAt: null, error: 'range' as const };
+    }
+    return { finishAt, error: null };
+  }
+
+  try {
+    return {
+      finishAt: calculateWorkingHoursFinishAt(anchor, durationMs, workingHoursSchedule.value),
+      error: null,
+    };
+  }
+  catch (error) {
+    if (error instanceof RangeError) {
+      return {
+        finishAt: null,
+        error: error.message === 'Working-hours estimate exceeds the supported calendar range'
+          ? 'range' as const
+          : 'schedule' as const,
+      };
+    }
+    throw error;
+  }
+});
+
+const resultRangeError = computed(() => (
+  estimateState.value.error === 'range' || projectedFinishState.value.error === 'range'
+));
+
+const projectedFinishAt = computed<number | null>(() => (
+  resultRangeError.value ? null : projectedFinishState.value.finishAt
+));
 
 const progressPercent = computed(() => Math.round(
   estimate.value?.completionPercent
@@ -147,7 +182,7 @@ function formatEtaDuration(durationMs: number): string {
 }
 
 const displayedDuration = computed(() => {
-  if (!estimate.value) {
+  if (!estimate.value || resultRangeError.value) {
     return '—';
   }
   return formatEtaDuration(projectedDurationMs.value);
@@ -173,7 +208,7 @@ function copyRemainingDuration() {
   }
 }
 const deadlineAnalysis = computed(() => {
-  if (deadlineAt.value === null || !estimate.value) {
+  if (deadlineAt.value === null || !estimate.value || resultRangeError.value) {
     return null;
   }
 
@@ -552,14 +587,14 @@ const displayedObservedRate = computed(() => {
             {{ $t('tools.eta-calculator.weekdayScheduleHelp', { timezone: localTimeZone }) }}
           </p>
           <p
-            v-if="projectedFinishAt === null && estimate"
+            v-if="projectedFinishAt === null && estimate && !resultRangeError"
             role="alert"
             text-sm
             data-test-id="eta-working-schedule-error"
           >
             {{ $t('tools.eta-calculator.workingScheduleError') }}
           </p>
-          <p v-if="estimate && estimate.remainingUnits > 0" text-sm data-test-id="eta-working-window-counted">
+          <p v-if="estimate && !resultRangeError && estimate.remainingUnits > 0" text-sm data-test-id="eta-working-window-counted">
             {{ $t('tools.eta-calculator.workingWindowCounted') }}:
             <strong tabular-nums>{{ formatEtaDuration(projectedDurationMs) }}</strong>
           </p>
@@ -648,6 +683,14 @@ const displayedObservedRate = computed(() => {
     <n-divider />
     <c-card data-test-id="eta-result">
       <div flex flex-col gap-3>
+        <p
+          v-if="resultRangeError"
+          role="alert"
+          text-sm
+          data-test-id="eta-range-error"
+        >
+          {{ $t('tools.eta-calculator.resultRangeError') }}
+        </p>
         <n-statistic
           v-if="calculationMode === 'observed' && estimate && estimate.remainingUnits > 0"
           :label="$t('tools.eta-calculator.observedRateLabel')"
@@ -658,34 +701,34 @@ const displayedObservedRate = computed(() => {
         <n-statistic v-if="estimate" :label="$t('tools.eta-calculator.remainingWorkLabel')" data-test-id="eta-remaining">
           {{ estimate.remainingUnits }} {{ displayedWorkUnit }}
         </n-statistic>
-        <n-statistic v-if="estimate && estimate.remainingUnits > 0" :label="$t('tools.eta-calculator.baseProcessingDurationLabel')" data-test-id="eta-base-duration">
+        <n-statistic v-if="estimate && !resultRangeError && estimate.remainingUnits > 0" :label="$t('tools.eta-calculator.baseProcessingDurationLabel')" data-test-id="eta-base-duration">
           {{ formatEtaDuration(estimate.baseDurationMs) }}
         </n-statistic>
         <n-statistic
-          v-if="estimate && estimate.remainingUnits > 0"
+          v-if="estimate && !resultRangeError && estimate.remainingUnits > 0"
           :label="$t(scheduleMode === 'weekdays' ? 'tools.eta-calculator.workWindowDurationLabel' : 'tools.eta-calculator.calendarDurationLabel')"
           data-test-id="eta-duration"
         >
           {{ displayedDuration }}
         </n-statistic>
         <n-statistic
-          v-if="estimate && bufferPercent > 0 && estimate.remainingUnits > 0"
+          v-if="estimate && !resultRangeError && bufferPercent > 0 && estimate.remainingUnits > 0"
           :label="$t('tools.eta-calculator.bufferAllowanceLabel')"
           data-test-id="eta-buffer-time"
         >
           {{ formatEtaDuration(estimate.bufferDurationMs) }}
         </n-statistic>
         <n-statistic
-          v-if="estimate && additionalPauseMinutes > 0 && estimate.remainingUnits > 0"
+          v-if="estimate && !resultRangeError && additionalPauseMinutes > 0 && estimate.remainingUnits > 0"
           :label="$t('tools.eta-calculator.additionalPauseResult')"
           data-test-id="eta-pause-time"
         >
           {{ formatEtaDuration(additionalPauseMs) }}
         </n-statistic>
-        <n-statistic v-if="estimate && estimate.remainingUnits > 0" :label="$t('tools.eta-calculator.projectedCompletionLabel')" data-test-id="eta-finish">
+        <n-statistic v-if="estimate && !resultRangeError && estimate.remainingUnits > 0" :label="$t('tools.eta-calculator.projectedCompletionLabel')" data-test-id="eta-finish">
           <span data-test-id="eta-finish-local">{{ formattedEndAt }}</span>
         </n-statistic>
-        <div v-if="estimate && estimate.remainingUnits > 0" flex flex-wrap gap-2>
+        <div v-if="estimate && !resultRangeError && estimate.remainingUnits > 0" flex flex-wrap gap-2>
           <n-button
             secondary
             data-test-id="eta-copy-finish"
@@ -705,7 +748,7 @@ const displayedObservedRate = computed(() => {
           {{ $t('tools.eta-calculator.completeMessage') }}
         </p>
         <p
-          v-if="calculationMode === 'observed' && !estimate && completedUnitCount < unitCount"
+          v-if="calculationMode === 'observed' && !estimate && !resultRangeError && completedUnitCount < unitCount"
           role="alert"
           text-sm
           data-test-id="eta-observed-error"
