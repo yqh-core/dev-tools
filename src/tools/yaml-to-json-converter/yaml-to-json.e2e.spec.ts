@@ -56,6 +56,25 @@ test.describe('Tool - YAML to JSON', () => {
     await expect(output).toContainText('"port": 8080');
   });
 
+  test('preserves falsey YAML scalars and refuses integers outside JSON safe range', async ({ page }) => {
+    const input = page.getByTestId('input');
+    const output = page.getByTestId('area-content');
+
+    await input.fill('0');
+    await expect(output).toContainText('0');
+
+    await input.fill('false');
+    await expect(output).toContainText('false');
+
+    await input.fill('accountId: 9007199254740993');
+    await expect(page.locator('.feedback')).toContainText('safe-integer range');
+    await expect(output).toBeEmpty();
+
+    await input.fill('accountId: "9007199254740993"');
+    await expect(page.locator('.feedback')).toHaveCount(0);
+    await expect(output).toContainText('"accountId": "9007199254740993"');
+  });
+
   test('keeps YAML to JSON usable at 320px without document overflow', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 320, height: 844 });
     await page.getByTestId('input').fill('service:\n  name: api\n  port: 8080');
