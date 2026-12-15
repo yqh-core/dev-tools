@@ -76,7 +76,7 @@ function convertCsvToJson(csv: string, options: CsvToJsonOptions): CsvToJsonResu
   if (parsed.rowsWithExtraCells.length > 0) {
     warnings.push(
       `Row ${parsed.rowsWithExtraCells.join(', row ')} had more values than the header; `
-      + 'the extra values are kept under "__extra_N" keys.',
+      + `the extra values are kept under collision-free columns: ${parsed.extraHeaders.map(h => `"${h}"`).join(', ')}.`,
     );
   }
 
