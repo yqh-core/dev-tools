@@ -1,6 +1,6 @@
-## Latest Mainline status — 2026-12-15 (PR #574 integrated)
+## Latest Mainline status — 2026-12-15 (PRs #574 and #577 integrated)
 
-**Main baseline before active PR #577:** `7bd523df143076f6d02b0d79acdbc0b7153fd695` (PR #576 documentation-only closeout merge). The current application baseline includes PR #574.
+**Current Main:** `aff8f631c1312c068d6ca7c5b4598cdbcf47a712` (PR #577 squash merge).
 
 PR [#574](https://github.com/yqh-core/dev-tools/pull/574) closes the existing P2 correctness batch for `/roman-numeral-converter/`:
 - Empty and whitespace-only Roman input is invalid; it no longer renders or copies a misleading zero.
@@ -13,16 +13,16 @@ Exact-head CI [#49355178443](https://github.com/yqh-core/dev-tools/actions/runs/
 
 Post-merge Main CI [#49440431525](https://github.com/yqh-core/dev-tools/actions/runs/49440431525) and Verify [#49440431563](https://github.com/yqh-core/dev-tools/actions/runs/49440431563) both completed **SUCCESS** after the merge. This confirms Main CI/Verify only; no Production deployment or fresh post-merge Production crawl is claimed.
 
-### Active P1 existing-route batch — Percentage Calculator (PR #577)
+### Completed P1 existing-route batch — Percentage Calculator (PR #577)
 
-PR [#577](https://github.com/yqh-core/dev-tools/pull/577), branch `seo/percentage-batch-finite-output-2026-12-15`, addresses a source-confirmed edge case in the existing `/percentage-calculator/` batch workflow: finite input cells can still overflow JavaScript arithmetic, and the batch runner previously accepted `Infinity` / `NaN` as successful row results that could be copied/exported.
+PR [#577](https://github.com/yqh-core/dev-tools/pull/577), branch `seo/percentage-batch-finite-output-2026-12-15`, merged as `aff8f631c1312c068d6ca7c5b4598cdbcf47a712`, addresses a source-confirmed edge case in the existing `/percentage-calculator/` batch workflow: finite input cells can still overflow JavaScript arithmetic, and the batch runner previously accepted `Infinity` / `NaN` as successful row results that could be copied/exported.
 
 - A shared postcondition now turns non-finite generated formula/result tokens into a row-level error and clears both fields.
 - The new result-range error is localized in English and Simplified Chinese using the existing locale mechanism.
 - Unit coverage exercises all seven modes with finite inputs that overflow; Chromium coverage checks English and Chinese feedback and rejects visible `Infinity` / `NaN` results.
 - Acceptance contract: [Percentage Calculator batch finite-result guard](./methodology/acceptance-2026-12-15-percentage-batch-finite-output.md).
 - This is existing-route correctness only: no route, title/H1/meta, keyword mapping, canonical, robots, Sitemap, protected editorial copy, analytics, ads, CMP/consent or Production setting changed.
-- PR #577 remains subject to exact-head CI and independent Verify. No Production deployment or fresh crawl is implied.
+- Exact-head CI [#49441499487](https://github.com/yqh-core/dev-tools/actions/runs/49441499487) and independent Verify [#49441499481](https://github.com/yqh-core/dev-tools/actions/runs/49441499481) both completed **SUCCESS** on `892b82faac4e37d7e66dead3bdb3e53f44924481`; the Cloudflare Pages Preview was successful. PR #577 was squash-merged as `aff8f631c1312c068d6ca7c5b4598cdbcf47a712`. This is exact-head CI/Verify and Preview evidence; it is not proof of a Production deployment or fresh Production crawl.
 
 ### Preserved SEO and commercialization boundaries
 - 121 tool routes, 121 EN/ZH guide records, 116 primary keywords + 5 intentional aliases, 206 Sitemap URLs, 30% guide novelty safeguard and English-first single-URL architecture remain unchanged.
@@ -30,10 +30,10 @@ PR [#577](https://github.com/yqh-core/dev-tools/pull/577), branch `seo/percentag
 - All user-facing features remain free. Organic Search is acquisition; AdSense is intended revenue only after property-specific approval and policy/consent readiness.
 - AdSense remains **BLOCKED / UNKNOWN** under [Issue #196](https://github.com/yqh-core/dev-tools/issues/196), pending owner-side Sites/ads.txt, site details, Policy Center Regulatory/TCF and Privacy & Messaging / certified CMP evidence. No review request, placement, Auto ads or CMP/consent mutation.
 - Issue #195 remains evidence-gated; no speculative CSP/CORS, DNS, Cloudflare, Pages, Worker or Production changes.
-- No traffic, GSC, GA4 event, Bing performance, rankings, ad metrics or revenue data accessed. The latest Production crawl predates PR #574.
+- No traffic, GSC, GA4 event, Bing performance, rankings, ad metrics or revenue data accessed. The latest completed Production crawl predates PR #574; neither PR #574 nor #577 is represented as a new Production crawl/deploy.
 
 ### Next work selection
-After PR #577 closes, select the next Main-only existing-route or tool-to-guide task from a fresh source-backed inspection, with a reproducible task defect and acceptance test. Do not add thin pages or parallel SEO registries.
+With PR #577 integrated, select the next Main-only existing-route or tool-to-guide task from a fresh source-backed inspection, with a reproducible task defect and acceptance test. Do not add thin pages or parallel SEO registries.
 
 ---
 ## Historical Mainline snapshot — 2026-12-14 (PRs #560–#569 integrated)
