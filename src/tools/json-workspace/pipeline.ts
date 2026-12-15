@@ -166,9 +166,9 @@ export function runOp(op: OpId, input: string, params: NodeParams = {}): NodeRes
         if (other.trim() === '') {
           return { ok: false, error: 'Diff needs a second JSON input — paste it in the "Other JSON" field.' };
         }
-        return { ok: true, output: diffToText(JSON5.parse(input), JSON5.parse(other)) };
         assertSafeJsonNumbers(input);
         assertSafeJsonNumbers(other);
+        return { ok: true, output: diffToText(JSON5.parse(input), JSON5.parse(other)) };
       }
     }
   }
