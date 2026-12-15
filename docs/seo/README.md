@@ -1,6 +1,6 @@
-## Latest Mainline status — 2026-12-15 (PRs #574, #577 and #578 integrated; date-parser batch active)
+## Latest Mainline status — 2026-12-15 (PRs #574, #577, #578 and #579 integrated)
 
-**Current Main before active date-parser batch:** `a49657d26909f0051c7c7924087c96c43819200c` (PR #578 documentation-only closeout merge).
+**Current application Main:** `2e2f771eaad6c60b5c7536e9988a46b12b8581f1` (PR #579 squash merge).
 
 PR [#574](https://github.com/yqh-core/dev-tools/pull/574) closes the existing P2 correctness batch for `/roman-numeral-converter/`:
 - Empty and whitespace-only Roman input is invalid; it no longer renders or copies a misleading zero.
@@ -24,17 +24,19 @@ PR [#577](https://github.com/yqh-core/dev-tools/pull/577), branch `seo/percentag
 - This is existing-route correctness only: no route, title/H1/meta, keyword mapping, canonical, robots, Sitemap, protected editorial copy, analytics, ads, CMP/consent or Production setting changed.
 - Exact-head CI [#49441499487](https://github.com/yqh-core/dev-tools/actions/runs/49441499487) and independent Verify [#49441499481](https://github.com/yqh-core/dev-tools/actions/runs/49441499481) both completed **SUCCESS** on `892b82faac4e37d7e66dead3bdb3e53f44924481`; the Cloudflare Pages Preview was successful. PR #577 was squash-merged as `aff8f631c1312c068d6ca7c5b4598cdbcf47a712`. This is exact-head CI/Verify and Preview evidence; it is not proof of a Production deployment or fresh Production crawl.
 
-### Active P1 existing-route batch — Date Converter and Unix Timestamp Converter
+### Completed P1 existing-route batch — Date Converter and Unix Timestamp Converter
 
-The branch `seo/date-time-strict-calendar-validation-2026-12-15` addresses a source-confirmed date-integrity defect on existing `/date-converter/` and `/unix-timestamp-converter/` routes. Native `new Date()` accepts impossible calendar dates by normalizing them (for example, `2023-02-31T12:00:00Z` becomes March 3) and may ignore a mismatched RFC 7231 weekday. The browser runtime behavior was reproduced directly.
+[PR #579](https://github.com/yqh-core/dev-tools/pull/579), branch `seo/date-time-strict-calendar-validation-2026-12-15`, was squash-merged into Main as `2e2f771eaad6c60b5c7536e9988a46b12b8581f1`. It fixes source-confirmed date-integrity defects in the existing `/date-converter/` and `/unix-timestamp-converter/` routes.
 
-- RFC 3339 inputs now use date-fns `parseISO` in both route components.
-- RFC 7231 / UTC strings now use a shared exact round-trip parser; manual format selection can no longer bypass the weekday/calendar check.
-- General JS locale date input remains unchanged.
-- Unit and Chromium coverage exercises impossible dates, an actual leap day, mismatched weekday and canonical weekday on both routes.
-- Acceptance: [Strict calendar validation in date converters](./methodology/acceptance-2026-12-15-date-calendar-strictness.md).
-- Existing routes only: no URL, title/H1/description, keyword mapping, canonical, robots, Sitemap, protected editorial copy, analytics, ads/CMP or Production configuration change.
-- Branch PR validation is pending; no merge or Production deployment/crawl is claimed.
+- RFC 3339 input now uses date-fns `parseISO`; invalid calendar dates no longer normalize into a different valid date.
+- RFC 7231 / UTC input now uses a shared exact `toUTCString()` round-trip parser, rejecting a weekday that conflicts with the calendar date.
+- General JavaScript locale-date input remains unchanged.
+- Shared utility tests cover canonical UTC strings, mismatched weekdays and impossible calendar dates. Chromium tests on both routes cover February 31 rejection, the valid 2024 leap day, mismatched weekday rejection and canonical weekday acceptance.
+- Acceptance contract: [Strict calendar validation in date converters](./methodology/acceptance-2026-12-15-date-calendar-strictness.md).
+- Exact-head CI [#49463474179](https://github.com/yqh-core/dev-tools/actions/runs/49463474179) and independent Verify [#49463474254](https://github.com/yqh-core/dev-tools/actions/runs/49463474254) both completed **SUCCESS** on `7b6319a3887af214485f2538bdae378a0dfeb36f`.
+- Post-merge CI [#49470427910](https://github.com/yqh-core/dev-tools/actions/runs/49470427910) completed **SUCCESS**. Post-merge Verify [#49470427859](https://github.com/yqh-core/dev-tools/actions/runs/49470427859) is still running its independent API Studio validation; its Main validation lane was skipped by the exact-tree reuse classifier after the exact PR head had already passed. No Production deploy or fresh Production crawl is claimed.
+
+This was existing-route correctness work only. No URL, title/H1/description, keyword mapping, canonical, robots, Sitemap, protected editorial copy, analytics, advertising, CMP/consent, DNS, Cloudflare, Pages, Worker or Production setting changed. No traffic, GSC, GA4, Bing performance, ranking, ad-performance or revenue data was accessed.
 
 ### Preserved SEO and commercialization boundaries
 - 121 tool routes, 121 EN/ZH guide records, 116 primary keywords + 5 intentional aliases, 206 Sitemap URLs, 30% guide novelty safeguard and English-first single-URL architecture remain unchanged.
@@ -42,10 +44,17 @@ The branch `seo/date-time-strict-calendar-validation-2026-12-15` addresses a sou
 - All user-facing features remain free. Organic Search is acquisition; AdSense is intended revenue only after property-specific approval and policy/consent readiness.
 - AdSense remains **BLOCKED / UNKNOWN** under [Issue #196](https://github.com/yqh-core/dev-tools/issues/196), pending owner-side Sites/ads.txt, site details, Policy Center Regulatory/TCF and Privacy & Messaging / certified CMP evidence. No review request, placement, Auto ads or CMP/consent mutation.
 - Issue #195 remains evidence-gated; no speculative CSP/CORS, DNS, Cloudflare, Pages, Worker or Production changes.
-- No traffic, GSC, GA4 event, Bing performance, rankings, ad metrics or revenue data accessed. The latest completed Production crawl predates PR #574; PRs #574, #577 and #578 are not represented as a new Production crawl/deploy.
+- No traffic, GSC, GA4 event, Bing performance, rankings, ad metrics or revenue data accessed. The latest completed Production crawl predates PR #574; PRs #574, #577, #578 and #579 are not represented as a new Production crawl/deploy.
+
+### Google Search Central guidance checked — 2026-12-15
+
+- Google's December 15 JavaScript guidance warns that a crawler may stop rendering after encountering a `noindex` tag in the original HTML. DigDevBox's `/api-studio` is intentionally a non-indexable app shell; the generated first HTML contains `noindex,follow`, has no canonical/hreflang and is excluded from the Sitemap. The existing build checks these conditions, so this behavior is intentional and aligned; do not copy this directive onto indexable pages.
+- Google no longer displays FAQ rich results (effective May 7, 2026); the FAQ documentation was removed June 15. Keep visible FAQs where they help users, but do not promise or optimize for Google FAQ rich snippets. Existing FAQPage markup is not changed in this pass; the visible FAQ content remains useful, but no Google FAQ rich-result eligibility is claimed.
+- Google's SoftwareApplication rich-result requirements include the app name, offer price and a rating or review. DigDevBox currently emits the name and free offer but has no verified user rating/review source. Therefore the current markup must not be described as eligible for that Google rich result; do not fabricate ratings or reviews. Retain the descriptive markup for now and revisit only if authentic review evidence becomes available.
+- References: [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), [Google Search documentation updates](https://developers.google.com/search/updates), [SoftwareApplication structured data](https://developers.google.com/search/docs/appearance/structured-data/software-app).
 
 ### Next work selection
-After the date-parser batch closes, select the next Main-only existing-route or tool-to-guide task from a fresh source-backed inspection, with a reproducible task defect and acceptance test. Do not add thin pages or parallel SEO registries.
+Continue with a source-backed existing-route, generated-HTML or tool-to-guide task that has a reproducible defect and acceptance test. Keep the existing route/Sitemap architecture and protected copy unchanged; do not add thin pages or parallel SEO registries.
 
 ---
 ## Historical Mainline snapshot — 2026-12-14 (PRs #560–#569 integrated)
