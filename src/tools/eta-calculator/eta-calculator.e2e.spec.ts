@@ -495,3 +495,24 @@ test('keeps observed pace, weekday schedule and deadline usable at 320px', async
     fullPage: true,
   });
 });
+
+
+test('reports a numeric-range error instead of rendering an infinite rate-based ETA', async ({ page }) => {
+  const pageErrors: string[] = [];
+  page.on('pageerror', error => pageErrors.push(error.message));
+
+  await page.goto('/eta-calculator/');
+  await page.getByTestId('eta-total').locator('input').fill('1e308');
+  await page.getByTestId('eta-total').locator('input').press('Tab');
+
+  const resultError = page.getByTestId('eta-range-error');
+  await expect(resultError).toBeVisible();
+  await expect(resultError).toContainText('supported numeric range');
+  await expect(page.getByTestId('eta-duration')).toHaveCount(0);
+  await expect(page.getByTestId('eta-finish')).toHaveCount(0);
+  await expect(page.getByTestId('eta-copy-finish')).toHaveCount(0);
+
+  const resultText = await page.getByTestId('eta-result').innerText();
+  expect(resultText).not.toMatch(/\b(?:Infinity|NaN)\b/);
+  expect(pageErrors).toEqual([]);
+});
