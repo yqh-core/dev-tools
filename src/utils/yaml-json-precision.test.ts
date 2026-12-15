@@ -25,6 +25,11 @@ describe('YAML to JSON numeric fidelity', () => {
     expect(() => parseYamlToJsonValue(source)).toThrow(/safe-integer range/);
   });
 
+  it('preserves falsey YAML scalar values', () => {
+    expect(parseYamlToJsonValue('0')).toBe(0);
+    expect(parseYamlToJsonValue('false')).toBe(false);
+  });
+
   it('keeps a quoted large integer as a string', () => {
     expect(parseYamlToJsonValue('id: "9007199254740993"\n'))
       .toEqual({ id: '9007199254740993' });
