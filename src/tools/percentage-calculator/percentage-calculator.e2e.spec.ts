@@ -476,6 +476,19 @@ test.describe('Percentage calculator primary UI Chinese localization', () => {
   });
 });
 
+test('reports non-finite batch results instead of displaying Infinity or NaN', async ({ page }) => {
+  await page.goto('/percentage-calculator');
+  const panel = page.getByTestId('percentage-batch-panel');
+  await panel.locator('summary').click();
+  await page.getByTestId('percentage-batch-mode').selectOption('percent-of');
+  await page.getByTestId('percentage-batch-input').fill('1e308\t1e308');
+  await page.getByTestId('percentage-batch-run').click();
+
+  const row = page.getByTestId('percentage-batch-result-1');
+  await expect(row).toContainText('The calculation result exceeds the supported numeric range.');
+  await expect(row).not.toContainText(/Infinity|NaN/);
+});
+
 test.describe('Percentage calculator batch Chinese localization', () => {
   test.use({ locale: 'zh-CN' });
 
@@ -491,6 +504,17 @@ test.describe('Percentage calculator batch Chinese localization', () => {
     await page.getByTestId('percentage-batch-run').click();
     await expect(page.getByTestId('percentage-batch-result-1')).toContainText('\u6574\u4F53\u6570\u503C\u4E0D\u80FD\u4E3A\u96F6');
   });
+  test('localizes non-finite batch-result feedback in Chinese', async ({ page }) => {
+    await page.goto('/percentage-calculator');
+    const panel = page.getByTestId('percentage-batch-panel');
+    await panel.locator('summary').click();
+    await page.getByTestId('percentage-batch-mode').selectOption('percent-of');
+    await page.getByTestId('percentage-batch-input').fill('1e308\t1e308');
+    await page.getByTestId('percentage-batch-run').click();
+
+    await expect(page.getByTestId('percentage-batch-result-1')).toContainText('计算结果超出当前数值范围。');
+  });
+
   test('renders the sequential adjustment workflow in Chinese', async ({ page }) => {
     await page.goto('/percentage-calculator');
     const panel = page.getByTestId('percentage-sequential-panel');

@@ -475,6 +475,7 @@ tools:
         wholeZero: 整体数值不能为零。
         startZero: 计算百分比变化时，起始值不能为零。
         differenceZero: 两个数值都为零时，百分比差异没有定义。
+        resultRange: 计算结果超出当前数值范围。
 
     guide:
       title: "百分比公式与常见误区"

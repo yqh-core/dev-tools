@@ -461,6 +461,7 @@ function percentageBatchErrorMessage(error: string): string {
     'The whole value cannot be zero.': 'tools.percentage-calculator.batch.errors.wholeZero',
     'The starting value cannot be zero for percentage change.': 'tools.percentage-calculator.batch.errors.startZero',
     'Percentage difference is undefined when both values are zero.': 'tools.percentage-calculator.batch.errors.differenceZero',
+    'The calculation result exceeds the supported numeric range.': 'tools.percentage-calculator.batch.errors.resultRange',
   };
   const key = errorKeys[error];
   return key ? t(key) : error;

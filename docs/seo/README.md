@@ -1,6 +1,6 @@
 ## Latest Mainline status — 2026-12-15 (PR #574 integrated)
 
-**Current Main:** `e4ca4d5608ca1413bd0053c06bb78d1ce8d80135` (PR #574 squash merge, 2026-12-15 01:41:32 UTC).
+**Main baseline before active PR #577:** `7bd523df143076f6d02b0d79acdbc0b7153fd695` (PR #576 documentation-only closeout merge). The current application baseline includes PR #574.
 
 PR [#574](https://github.com/yqh-core/dev-tools/pull/574) closes the existing P2 correctness batch for `/roman-numeral-converter/`:
 - Empty and whitespace-only Roman input is invalid; it no longer renders or copies a misleading zero.
@@ -13,6 +13,17 @@ Exact-head CI [#49355178443](https://github.com/yqh-core/dev-tools/actions/runs/
 
 Post-merge Main CI [#49440431525](https://github.com/yqh-core/dev-tools/actions/runs/49440431525) and Verify [#49440431563](https://github.com/yqh-core/dev-tools/actions/runs/49440431563) both completed **SUCCESS** after the merge. This confirms Main CI/Verify only; no Production deployment or fresh post-merge Production crawl is claimed.
 
+### Active P1 existing-route batch — Percentage Calculator (PR #577)
+
+PR [#577](https://github.com/yqh-core/dev-tools/pull/577), branch `seo/percentage-batch-finite-output-2026-12-15`, addresses a source-confirmed edge case in the existing `/percentage-calculator/` batch workflow: finite input cells can still overflow JavaScript arithmetic, and the batch runner previously accepted `Infinity` / `NaN` as successful row results that could be copied/exported.
+
+- A shared postcondition now turns non-finite generated formula/result tokens into a row-level error and clears both fields.
+- The new result-range error is localized in English and Simplified Chinese using the existing locale mechanism.
+- Unit coverage exercises all seven modes with finite inputs that overflow; Chromium coverage checks English and Chinese feedback and rejects visible `Infinity` / `NaN` results.
+- Acceptance contract: [Percentage Calculator batch finite-result guard](./methodology/acceptance-2026-12-15-percentage-batch-finite-output.md).
+- This is existing-route correctness only: no route, title/H1/meta, keyword mapping, canonical, robots, Sitemap, protected editorial copy, analytics, ads, CMP/consent or Production setting changed.
+- PR #577 remains subject to exact-head CI and independent Verify. No Production deployment or fresh crawl is implied.
+
 ### Preserved SEO and commercialization boundaries
 - 121 tool routes, 121 EN/ZH guide records, 116 primary keywords + 5 intentional aliases, 206 Sitemap URLs, 30% guide novelty safeguard and English-first single-URL architecture remain unchanged.
 - S1–S12 and S1′ public-copy freeze remains active. No protected editorial changes without coordinated clearance.
@@ -22,7 +33,7 @@ Post-merge Main CI [#49440431525](https://github.com/yqh-core/dev-tools/actions/
 - No traffic, GSC, GA4 event, Bing performance, rankings, ad metrics or revenue data accessed. The latest Production crawl predates PR #574.
 
 ### Next work selection
-The Roman Numeral Converter batch is integrated. Select the next Main-only existing-route or tool-to-guide task from a fresh source-backed inspection, with a reproducible task defect and acceptance test. Do not add thin pages or parallel SEO registries.
+After PR #577 closes, select the next Main-only existing-route or tool-to-guide task from a fresh source-backed inspection, with a reproducible task defect and acceptance test. Do not add thin pages or parallel SEO registries.
 
 ---
 ## Historical Mainline snapshot — 2026-12-14 (PRs #560–#569 integrated)
