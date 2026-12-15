@@ -347,7 +347,7 @@ onMounted(() => {
     <div v-for="(node, i) in nodes" :key="node.uid" class="step-card" :data-test-id="`step-${i}`">
       <div class="step-head">
         <span class="step-num">Step {{ i + 1 }}</span>
-        <n-select :value="node.op" :options="OP_OPTIONS" size="small" style="width: 200px" @update:value="(v: OpId) => changeOp(i, v)" />
+        <n-select :value="node.op" :options="OP_OPTIONS" :data-test-id="i === 0 ? 'step-0-op' : undefined" size="small" style="width: 200px" @update:value="(v: OpId) => changeOp(i, v)" />
         <n-tag v-if="i > 0 && node.inputOverride !== undefined" size="small" type="warning">
           pinned input
         </n-tag>
@@ -386,7 +386,7 @@ onMounted(() => {
         </template>
         <template v-else-if="node.op === 'parse'">
           <n-form-item label="Source" label-placement="left" :show-feedback="false">
-            <n-select :value="node.params.source ?? 'yaml'" :options="SOURCE_OPTIONS" size="small" style="width: 140px" @update:value="(v: 'yaml' | 'csv' | 'xml' | 'toml' | 'env') => patchParams(i, { source: v })" />
+            <n-select :value="node.params.source ?? 'yaml'" :options="SOURCE_OPTIONS" :data-test-id="firstIndexOf('parse') === i ? 'parse-source' : undefined" size="small" style="width: 140px" @update:value="(v: 'yaml' | 'csv' | 'xml' | 'toml' | 'env') => patchParams(i, { source: v })" />
           </n-form-item>
         </template>
         <template v-else-if="node.op === 'diff'">

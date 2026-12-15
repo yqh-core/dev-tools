@@ -49,6 +49,34 @@ foo = "bar"
     await expect(output).toContainText('"name": "api"');
   });
 
+  test('preserves signed 64-bit integers and blocks out-of-range values', async ({ page }) => {
+    const input = page.getByTestId('input');
+    const output = page.getByTestId('area-content');
+
+    await input.fill('max = 9223372036854775807\nmin = -9223372036854775808\nid = 9007199254740993');
+    await expect(page.locator('.feedback')).toHaveCount(0);
+    await expect(output).toContainText('"max": 9223372036854775807');
+    await expect(output).toContainText('"min": -9223372036854775808');
+    await expect(output).toContainText('"id": 9007199254740993');
+
+    await input.fill('id = 9223372036854775808');
+    await expect(page.locator('.feedback')).toContainText('outside the signed 64-bit range');
+    await expect(output).toBeEmpty();
+  });
+
+  test('refuses TOML non-finite values and recovers with finite input', async ({ page }) => {
+    const input = page.getByTestId('input');
+    const output = page.getByTestId('area-content');
+
+    await input.fill('value = inf');
+    await expect(page.locator('.feedback')).toContainText('cannot be represented in JSON');
+    await expect(output).toBeEmpty();
+
+    await input.fill('value = 42');
+    await expect(page.locator('.feedback')).toHaveCount(0);
+    await expect(output).toContainText('"value": 42');
+  });
+
   test('keeps TOML to JSON usable at 320px without document overflow', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 320, height: 844 });
     await page.getByTestId('input').fill('[service]\nport = 8080');

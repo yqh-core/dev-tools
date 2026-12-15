@@ -12,11 +12,12 @@
 import JSON5 from 'json5';
 import { stringify as yamlStringify } from 'yaml';
 import { js2xml, xml2js } from 'xml-js';
-import { parse as tomlParse, stringify as tomlStringify } from 'iarna-toml-esm';
+import { stringify as tomlStringify } from 'iarna-toml-esm';
 import { formatJson } from '../json-viewer/json.models';
 import { diff } from '../json-diff/json-diff.models';
 import type { Difference } from '../json-diff/json-diff.types';
 import { inferModels, renderCode } from '../json-to-code/json-to-code.models';
+import { convertTomlToJson } from '../toml-to-json/toml.services';
 import { inferSchemaDocument } from './schema';
 import { jsonPath } from './jsonpath';
 import { TransformError, toCsv } from './transform';
@@ -108,7 +109,7 @@ export function runOp(op: OpId, input: string, params: NodeParams = {}): NodeRes
           value = xml2js(input, { compact: true });
         }
         else if (source === 'toml') {
-          value = tomlParse(input);
+          return { ok: true, output: convertTomlToJson(input, 2) };
         }
         else {
           value = parseEnv(input);

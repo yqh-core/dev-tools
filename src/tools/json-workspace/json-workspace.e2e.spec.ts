@@ -348,6 +348,31 @@ test.describe('JSON Workspace import, state portability and recovery', () => {
     await expect(page.getByTestId('format-output').getByTestId('area-content')).toContainText('"PORT": "8787"');
   });
 
+  test('parses TOML signed 64-bit integers as exact JSON number tokens', async ({ page }) => {
+    // Seed the existing local-first workspace state so this regression isolates
+    // the TOML parsing path instead of depending on Naive UI dropdown internals.
+    await page.evaluate(() => {
+      localStorage.setItem('json-workspace:pipeline-v1', JSON.stringify([{
+        uid: 'toml-integer-fidelity',
+        op: 'parse',
+        params: { source: 'toml' },
+        inputOverride: 'id = 9223372036854775807',
+      }]));
+    });
+    await page.reload();
+
+    const output = page.getByTestId('step-0-output').getByTestId('area-content');
+    await expect(output).toContainText('"id": 9223372036854775807');
+
+    await page.getByTestId('json-input').fill('id = 9223372036854775808');
+    await expect(page.getByTestId('step-0-error')).toContainText('outside the signed 64-bit range');
+    await expect(page.getByTestId('step-0-output')).toHaveCount(0);
+
+    await page.getByTestId('json-input').fill('id = 9007199254740993');
+    await expect(output).toContainText('"id": 9007199254740993');
+    await expect(page.getByTestId('step-0-error')).toHaveCount(0);
+  });
+
   test('refuses YAML file imports with integers outside the safe JSON number range', async ({ page }) => {
     await page.getByTestId('input-file').setInputFiles({
       name: 'large-id.yaml',
