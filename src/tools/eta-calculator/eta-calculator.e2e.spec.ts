@@ -496,7 +496,6 @@ test('keeps observed pace, weekday schedule and deadline usable at 320px', async
   });
 });
 
-
 test('reports a numeric-range error instead of rendering an infinite rate-based ETA', async ({ page }) => {
   const pageErrors: string[] = [];
   page.on('pageerror', error => pageErrors.push(error.message));
@@ -516,7 +515,6 @@ test('reports a numeric-range error instead of rendering an infinite rate-based 
   expect(resultText).not.toMatch(/\b(?:Infinity|NaN)\b/);
   expect(pageErrors).toEqual([]);
 });
-
 
 test('rejects finite durations that exceed the browser date range', async ({ page }) => {
   const pageErrors: string[] = [];
