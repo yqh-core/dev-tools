@@ -10,7 +10,7 @@ export class JsonNumberPrecisionError extends Error {
   constructor(token: string) {
     super(
       'Numeric value "' + token + '" cannot be safely round-tripped by JavaScript Number. '
-      + 'The operation was stopped to prevent rounding; quote exact identifiers or values as JSON strings.',
+      + 'The operation was stopped to prevent rounding; store exact identifiers as strings, or use a lossless-decimal workflow for high-precision numeric quantities.',
     );
     this.name = 'JsonNumberPrecisionError';
   }
