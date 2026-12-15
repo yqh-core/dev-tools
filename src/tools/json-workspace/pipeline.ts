@@ -10,7 +10,7 @@
  */
 
 import JSON5 from 'json5';
-import { parse as yamlParse, stringify as yamlStringify } from 'yaml';
+import { stringify as yamlStringify } from 'yaml';
 import { js2xml, xml2js } from 'xml-js';
 import { parse as tomlParse, stringify as tomlStringify } from 'iarna-toml-esm';
 import { formatJson } from '../json-viewer/json.models';
@@ -23,6 +23,7 @@ import { TransformError, toCsv } from './transform';
 import { DEFAULT_INPUT, type NodeParams, type NodeResult, type OpId, type PipelineNode, makeNode } from './pipeline-defs';
 import { csvToObjects } from '@/utils/csv';
 import { assertSafeJsonNumbers } from '@/utils/json-number-precision';
+import { parseYamlToJsonValue } from '@/utils/yaml-json-precision';
 
 // 纯定义（类型/常量/节点工厂）移入 pipeline-defs 叶模块——CLI 图只经 defs 取 makeNode，
 // 不再把转换工具链（yaml/xml-js/lodash/json5/toml）拖进 CLI bundle（终审 P1-07 图手术）。
@@ -98,7 +99,7 @@ export function runOp(op: OpId, input: string, params: NodeParams = {}): NodeRes
         const source = params.source ?? 'yaml';
         let value: unknown;
         if (source === 'yaml') {
-          value = yamlParse(input, { merge: true });
+          value = parseYamlToJsonValue(input);
         }
         else if (source === 'csv') {
           value = csvToObjects(input).rows;
