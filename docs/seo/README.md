@@ -1077,3 +1077,13 @@ These are source/evidence records, not claims of rankings, traffic, sales, reven
 - [Current Mainline execution checkpoint](methodology/execution-checkpoint-2026-12-15-mainline-current.md): latest integrated revisions, validation gates and active work.
 
 No new routes, public copy, search/traffic measurement, advertising or Production settings are part of these batches.
+
+
+## Mainline TOML numeric fidelity — 2026-12-15
+
+- PR [#586](https://github.com/yqh-core/dev-tools/pull/586) merged YAML integer preservation for the YAML-to-JSON converter and JSON Workspace YAML Parse.
+- PR [#587](https://github.com/yqh-core/dev-tools/pull/587) merged numeric safety for JSON→TOML, preserving TOML-supported non-finite values and signed negative zero without relaxing the shared JSON guard.
+- [TOML to JSON integer fidelity](methodology/acceptance-2026-12-15-toml-json-integer-fidelity.md): next existing-route correctness batch for `/toml-to-json/` and JSON Workspace TOML Parse; preserves signed 64-bit BigInt tokens and rejects non-JSON TOML values.
+- [Current Mainline execution checkpoint](methodology/execution-checkpoint-2026-12-15-mainline-current.md): exact Main SHA, accepted batches, validation state and current P1 queue.
+
+No new route, public SEO copy, traffic measurement, analytics, advertising or Production configuration is included.

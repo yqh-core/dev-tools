@@ -348,6 +348,17 @@ test.describe('JSON Workspace import, state portability and recovery', () => {
     await expect(page.getByTestId('format-output').getByTestId('area-content')).toContainText('"PORT": "8787"');
   });
 
+  test('parses TOML signed 64-bit integers as exact JSON number tokens', async ({ page }) => {
+    await page.getByTestId('json-input').fill('id = 9223372036854775807');
+    await page.getByTestId('step-0-op').click();
+    await page.getByRole('option', { name: 'Parse to JSON' }).click();
+    await page.getByTestId('parse-source').click();
+    await page.getByRole('option', { name: 'TOML' }).click();
+
+    const output = page.getByTestId('step-0-output').getByTestId('area-content');
+    await expect(output).toContainText('"id": 9223372036854775807');
+  });
+
   test('refuses YAML file imports with integers outside the safe JSON number range', async ({ page }) => {
     await page.getByTestId('input-file').setInputFiles({
       name: 'large-id.yaml',

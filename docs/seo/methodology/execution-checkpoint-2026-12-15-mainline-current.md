@@ -1,7 +1,7 @@
 # DigDevBox Mainline SEO execution checkpoint — 2026-12-15
 
 **Repository:** `yqh-core/dev-tools`  
-**Current application Main:** `79ea10a8324dc1258f06689d2d655c88d840e2ee` (PR #586 squash merge; #584/#583 are its parents)  
+**Current application Main:** `97173633b36451587f998b7fc6e921dd8cece850` (PR #587 squash merge; #586/#584/#583 are its parents)  
 **Timezone:** Asia/Taipei (UTC+8)  
 **Scope:** DigDevBox Main site only. No traffic, GSC, GA4, Bing performance, ranking, ad-performance or revenue data accessed.
 
@@ -234,27 +234,61 @@ The merged implementation uses the existing `yaml` dependency's `intAsBigInt` mo
 
 No Production deployment or fresh Production crawl is claimed. No URL, title/H1/meta/FAQ/public copy, keyword map, guide, canonical, robots, Sitemap, locale, analytics/consent, ads/CMP, AdSense, DNS, Cloudflare, Pages, Worker or Production setting changed. No traffic, GSC, GA4, Bing performance, ranking, ad-performance or revenue data accessed.
 
-## 13. Active P1 existing-route candidate — JSON to TOML numeric fidelity
+## 13. Completed P1 existing-route batch — JSON to TOML numeric fidelity (PR #587)
 
-**Route:** `/json-to-toml/`  
-**Branch:** `seo/json-to-toml-precision-guard-2026-12-15`  
-**Base Main:** `79ea10a8324dc1258f06689d2d655c88d840e2ee`
+**Route:** \`/json-to-toml/\`  
+**Branch:** \`seo/json-to-toml-precision-guard-2026-12-15\`  
+**Exact PR head:** \`4a78f059a7a8d0b9a3953586068add5365372b42\`  
+**Merged Main:** \`97173633b36451587f998b7fc6e921dd8cece850\` (squash merge).
 
-The current route parses JSON5 directly into JavaScript values and passes them to the TOML stringifier. The shared numeric guard introduced in PR #584 was not applied to this converter. Unsafe integers, precision-changing decimals, underflow and negative zero can therefore be changed before TOML serialization.
+### Source-confirmed behavior and implementation
 
-The candidate:
-- Adds explicit opt-ins to the shared guard for JSON5 non-finite values and negative zero. Default JSON behavior remains strict.
-- Uses those opt-ins only for JSON to TOML because the locked TOML serializer supports `inf`, `-inf`, `nan` and preserves negative zero as `-0.0`.
-- Blocks numeric values that cannot be represented safely by JavaScript Number and gives the existing input validator a precise explanation.
-- Preserves quoted large identifiers and the existing JSON5 syntax.
-- Adds service/unit and Chromium regressions for numeric precision, non-finite TOML values and the existing mobile viewport.
-- Contract: [JSON to TOML numeric fidelity](./acceptance-2026-12-15-json-to-toml-numeric-fidelity.md).
+The existing JSON5 converter had not applied the shared JSON numeric-fidelity guard. Unsafe finite integers, precision-changing decimals, underflow and negative zero could therefore be changed by JavaScript Number before TOML serialization.
 
-**Validation status:** implementation and acceptance tests are being assembled on the feature branch; exact-head CI, Verify and Pages Preview are not yet claimed. No merge until all exact-head gates pass.
+The batch applies the shared guard on this existing route. The guard remains strict by default for JSON-facing workflows; TOML alone opts into values that the locked TOML serializer can preserve: \`inf\`, \`-inf\`, \`nan\` and signed negative zero as \`-0.0\`. The UI shows a precise representation warning and does not silently return an empty output.
 
-**Scope:** existing route only. No new URL, title/H1/meta, keyword, guide, canonical, robots, Sitemap, locale or S1′ public-copy change. No traffic or commercial-performance data accessed. No Production, Ads/CMP, consent, Cloudflare or DNS change.
+### Acceptance and validation
 
-## 14. Validation and authorization ledger
+- Service/unit tests cover safe boundaries, unsafe integers, precision-changing decimals, underflow, quoted values, JSON5 comments, negative-zero round-trip and TOML non-finite values.
+- Chromium tests cover rejected numeric values, recovery with quoted identifiers, TOML-supported non-finite values and the 320px layout.
+- Exact-head CI [#49548035862](https://github.com/yqh-core/dev-tools/actions/runs/49548035862): **SUCCESS**.
+- Exact-head Verify [#49548035868](https://github.com/yqh-core/dev-tools/actions/runs/49548035868): **SUCCESS**, including Main typecheck/build, targeted Chromium E2E, all responsive screenshot uploads, final artifact validation and upload.
+- Exact-head Cloudflare Pages CoderKit Preview: **SUCCESS** for \`4a78f05\`; [Preview](https://1a584797.coderkit.pages.dev).
+- Exact-head Cloudflare Pages API Studio Preview: **SUCCESS**; [Preview](https://ee1c7bee.apistudio-7a6.pages.dev).
+- PR #587 merged as \`97173633b36451587f998b7fc6e921dd8cece850\`.
+- Post-merge Main CI [#49550584131](https://github.com/yqh-core/dev-tools/actions/runs/49550584131) and Verify [#49550583971](https://github.com/yqh-core/dev-tools/actions/runs/49550583971) both completed **SUCCESS**.
+
+No Production deployment or fresh Production crawl is claimed. No URL, title/H1/meta/FAQ/public copy, keyword map, guide, canonical, robots, Sitemap, locale, analytics/consent, ads/CMP, AdSense, DNS, Cloudflare, Pages, Worker or Production setting changed. No traffic, GSC, GA4, Bing performance, ranking, ad-performance or revenue data accessed.
+
+## 14. Active P1 existing-route candidate — TOML to JSON integer fidelity
+
+**Surfaces:** \`/toml-to-json/\` and JSON Workspace's \`Parse to JSON\` step with \`Source = TOML\`  
+**Branch:** \`seo/toml-json-64bit-fidelity-2026-12-15\`  
+**Base Main:** \`97173633b36451587f998b7fc6e921dd8cece850\`
+
+### Source-confirmed behavior
+
+Both existing paths parse TOML into JavaScript values and then rely on JSON.stringify. The locked parser returns BigInt for integer values outside JavaScript's safe-number range; JSON.stringify throws on BigInt. The standalone page's \`withDefaultOnError\` then suppresses the exception into empty output, while the JSON Workspace path turns it into a generic step exception.
+
+The parser's BigInt wrapper applies signed 64-bit narrowing. The candidate validates original integer tokens before parsing so invalid out-of-range literals cannot be silently wrapped to another integer.
+
+TOML also supports \`inf\`, \`-inf\` and \`nan\`, but JSON does not. JSON.stringify maps non-finite values to \`null\`, which is not a faithful conversion.
+
+### Candidate implementation
+
+- Add a shared source scanner for TOML integer ranges, excluding strings, multiline strings, comments, float/date tokens, numeric-looking bare keys and table headers.
+- Enforce the TOML signed 64-bit range before parser narrowing.
+- Emit BigInt values as exact raw JSON numeric tokens without converting through Number or quoting them.
+- Preserve negative zero as JSON \`-0\` and date/time values as ISO strings.
+- Reject non-finite TOML values with visible, actionable feedback.
+- Reuse one shared conversion service in the standalone page and JSON Workspace TOML Parse.
+- Contract: [TOML to JSON integer fidelity](./acceptance-2026-12-15-toml-json-integer-fidelity.md).
+
+**Validation status:** implementation, utility/service/pipeline tests, browser coverage and acceptance documents are being assembled on the branch. No exact-head CI, Verify or Preview result is claimed yet. No merge until every exact-head gate is terminal SUCCESS.
+
+**Scope:** existing surfaces only. No new URL, title/H1/meta, keyword, guide, canonical, robots, Sitemap, locale or S1′ public-copy change. No traffic or commercial-performance data accessed. No Production, Ads/CMP, consent, Cloudflare or DNS change.
+
+## 15. Validation and authorization ledger
 
 - PR #570: merged as `763832d91dd8f341a3978a38de94e11674ad8769`; exact-head CI/Verify passed.
 - PR #572: merged as `9488f1c9f2f399f4fa61a4bff20d80f11efd72f8`; exact-head SHA `95fc770a013c68f0ba8861d4fb618eac4f519c32`; CI #49345142131 and Verify #49345142207 **SUCCESS**; post-merge CI #49348770599 and Verify #49348770787 **SUCCESS**.
@@ -280,3 +314,6 @@ This checkpoint supersedes earlier dated active Mainline summaries. Older docume
 - PR #584 post-merge Main CI #49539178821 and Verify #49539178976 both later completed **SUCCESS**; the earlier in-progress note above is superseded by this ledger.
 - PR #585 post-merge Main CI #49539903647 and Verify #49539903661 both completed **SUCCESS**.
 - PR #586 exact-head CI #49542646887 and Verify #49542647387 both **SUCCESS**; Pages CoderKit Preview for exact head `29c03f0` **SUCCESS**; squash merge `79ea10a8324dc1258f06689d2d655c88d840e2ee`. Post-merge Verify #49545704559: Main validation skipped by exact-tree reuse; API Studio validation was still in progress at this checkpoint.
+
+- PR #587 exact-head CI #49548035862 and independent Verify #49548035868 both **SUCCESS**, including Main Chromium E2E and all screenshot/artifact checks; exact-head CoderKit and API Studio Pages Previews both **SUCCESS**; squash merge `97173633b36451587f998b7fc6e921dd8cece850`.
+- PR #587 post-merge Main CI #49550584131 and Verify #49550583971 both completed **SUCCESS**.

@@ -134,6 +134,22 @@ describe('pipeline runOp', () => {
     if (toml.ok) {
       expect(JSON.parse(toml.output)).toEqual({ a: 1 });
     }
+    const exactToml = runOp('parse', 'id = 9223372036854775807\n', { source: 'toml' });
+    expect(exactToml).toEqual({
+      ok: true,
+      output: '{\n  "id": 9223372036854775807\n}',
+    });
+    const invalidTomlRange = runOp('parse', 'id = 9223372036854775808\n', { source: 'toml' });
+    expect(invalidTomlRange.ok).toBe(false);
+    if (!invalidTomlRange.ok) {
+      expect(invalidTomlRange.error).toContain('signed 64-bit range');
+    }
+    const nonFiniteToml = runOp('parse', 'value = inf\n', { source: 'toml' });
+    expect(nonFiniteToml.ok).toBe(false);
+    if (!nonFiniteToml.ok) {
+      expect(nonFiniteToml.error).toContain('cannot be represented in JSON');
+    }
+
     const env = runOp('parse', 'A=1\n# comment\nexport B="two"\n', { source: 'env' });
     expect(env.ok).toBe(true);
     if (env.ok) {
