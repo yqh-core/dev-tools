@@ -13,7 +13,7 @@ describe('JSON numeric precision guard', () => {
     '{"amount":-0x0}',
     '{"amount":0.10000000000000001}',
     '{"amount":1.0000000000000001}',
-  ])('rejects a numeric literal that cannot be safely represented: %s', (source) => {
+  ])('rejects a numeric literal that cannot be safely round-tripped: %s', (source) => {
     expect(() => assertSafeJsonNumbers(source)).toThrow(JsonNumberPrecisionError);
   });
 
@@ -47,7 +47,7 @@ describe('JSON numeric precision guard', () => {
 
   it('returns a useful message for the UI', () => {
     expect(jsonNumberPrecisionError('{"id":9007199254740993}'))
-      .toContain('quote exact identifiers or values as JSON strings');
+      .toContain('store exact identifiers as strings');
     expect(jsonNumberPrecisionError('{"id":42}')).toBe('');
   });
 });
