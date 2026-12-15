@@ -216,7 +216,7 @@ describe('pipeline runOp', () => {
 describe('pipeline numeric fidelity', () => {
   const unsafe = '{"accountId":9007199254740993}';
 
-  it.each(['minify', 'tree', 'query', 'transform'] as const)('%s refuses unsafe numeric input before serialization', (op) => {
+  it.each(['format', 'minify', 'tree', 'query', 'transform'] as const)('%s refuses unsafe numeric input before serialization', (op) => {
     const result = runOp(op, unsafe, { query: '$.accountId', target: 'yaml' });
     expect(result.ok).toBe(false);
     if (!result.ok) {
