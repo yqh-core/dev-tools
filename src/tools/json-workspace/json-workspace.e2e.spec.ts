@@ -352,7 +352,7 @@ test.describe('JSON Workspace import, state portability and recovery', () => {
     await page.getByTestId('input-file').setInputFiles({
       name: 'large-id.yaml',
       mimeType: 'text/yaml',
-      buffer: Buffer.from('accountId: 9007199254740993\\n'),
+      buffer: Buffer.from('accountId: 9007199254740993\n'),
     });
 
     await expect(page.getByTestId('banner')).toContainText('YAML imported');
