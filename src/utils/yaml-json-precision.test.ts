@@ -31,7 +31,7 @@ describe('YAML to JSON numeric fidelity', () => {
   });
 
   it('preserves merge-key behavior while checking merged values', () => {
-    expect(parseYamlToJsonValue([
+    expect(() => parseYamlToJsonValue([
       'defaults: &defaults',
       '  retries: 3',
       '  id: 9007199254740993',
@@ -39,7 +39,7 @@ describe('YAML to JSON numeric fidelity', () => {
       '  <<: *defaults',
       '  name: api',
       '',
-    ].join('\n'))).toThrow;
+    ].join('\n'))).toThrow(/safe-integer range/);
   });
 
   it.each(['value: .inf\n', 'value: -.inf\n', 'value: .nan\n'])(
