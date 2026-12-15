@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { PercentageBatchRow } from './percentage-calculator.batch';
+import type { PercentageBatchMode, PercentageBatchRow } from './percentage-calculator.batch';
 import { percentageBatchToCsv, percentageBatchToTsv, runPercentageBatch } from './percentage-calculator.batch';
 
 describe('percentage batch calculations', () => {
@@ -87,6 +87,25 @@ describe('percentage batch calculations', () => {
     expect(partToWhole.error).toContain('whole value cannot be zero');
     expect(percentageChange.error).toContain('starting value cannot be zero');
     expect(percentageDifference.error).toContain('both values are zero');
+  });
+
+  it('returns a row-level error when finite inputs overflow a calculated result', () => {
+    const cases: Array<{ input: string; mode: PercentageBatchMode }> = [
+      { input: '1e308\t1e308', mode: 'percent-of' },
+      { input: '1e308\t1e-308', mode: 'part-to-whole' },
+      { input: '1e308\t-1e308', mode: 'percentage-change' },
+      { input: '1e308\t1000', mode: 'adjustment' },
+      { input: '1e308\t-99', mode: 'reverse' },
+      { input: '1.7e308\t-1.7e308', mode: 'percentage-difference' },
+      { input: '-1e308\t1e308', mode: 'percentage-points' },
+    ];
+
+    for (const { input, mode } of cases) {
+      const [row] = runPercentageBatch(input, mode);
+      expect(row.error).toBe('The calculation result exceeds the supported numeric range.');
+      expect(row.formula).toBe('');
+      expect(row.result).toBe('');
+    }
   });
 
   it('returns no rows for empty or whitespace-only input', () => {
