@@ -130,7 +130,7 @@ test.describe('Tool - JSON diff', () => {
     await page.getByTestId('rightJson').fill('{"accountId":9007199254740992}');
 
     await expect(page.getByTestId('comparison-error'))
-      .toContainText("outside JavaScript's safe precision range");
+      .toContainText("cannot be safely round-tripped");
     await expect(page.getByTestId('diff-result')).toHaveCount(0);
     await expect(page.getByTestId('change-list')).toHaveCount(0);
   });
