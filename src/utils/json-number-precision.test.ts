@@ -1,0 +1,46 @@
+import { describe, expect, it } from 'vitest';
+import { assertSafeJsonNumbers, JsonNumberPrecisionError, jsonNumberPrecisionError } from './json-number-precision';
+
+describe('JSON numeric precision guard', () => {
+  it.each([
+    '{"accountId":9007199254740992}',
+    '{"accountId":9007199254740993}',
+    '{"accountId":-9007199254740992}',
+    '{"amount":1e20}',
+    '{"amount":0x20000000000001}',
+    '{"amount":1e-400}',
+    '{"amount":-0}',
+  ])('rejects a numeric literal that cannot be safely represented: %s', (source) => {
+    expect(() => assertSafeJsonNumbers(source)).toThrow(JsonNumberPrecisionError);
+  });
+
+  it('allows values at the positive and negative safe-integer boundaries', () => {
+    expect(() => assertSafeJsonNumbers('{"max":9007199254740991,"min":-9007199254740991}')).not.toThrow();
+  });
+
+  it('does not mistake digits in strings, property names or comments for values', () => {
+    expect(() => assertSafeJsonNumbers(`{
+      "accountId": "9007199254740993",
+      id20261215: 42,
+      /* archived value: 9007199254740993 */
+      // also ignore 9007199254740993
+      "safe": 7
+    }`)).not.toThrow();
+  });
+
+  it('detects JSON5 numeric forms and non-finite values', () => {
+    expect(() => assertSafeJsonNumbers('{ amount: +9007199254740993 }')).toThrow(JsonNumberPrecisionError);
+    expect(() => assertSafeJsonNumbers('{ amount: Infinity }')).toThrow(JsonNumberPrecisionError);
+    expect(() => assertSafeJsonNumbers('{ amount: NaN }')).toThrow(JsonNumberPrecisionError);
+  });
+
+  it('does not treat JSON5 Infinity as a property name as a numeric value', () => {
+    expect(() => assertSafeJsonNumbers('{ Infinity: "property name" }')).not.toThrow();
+  });
+
+  it('returns a useful message for the UI', () => {
+    expect(jsonNumberPrecisionError('{"id":9007199254740993}'))
+      .toContain('quote exact identifiers or values as JSON strings');
+    expect(jsonNumberPrecisionError('{"id":42}')).toBe('');
+  });
+});
