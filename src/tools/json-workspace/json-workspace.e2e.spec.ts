@@ -14,7 +14,7 @@ test.describe('JSON Workspace first-use privacy and hierarchy', () => {
     await input.fill('{"accountId":9007199254740993}');
 
     await expect(page.getByTestId('step-0-error'))
-      .toContainText("cannot be safely round-tripped");
+      .toContainText('cannot be safely round-tripped');
     await expect(page.getByTestId('format-output')).toHaveCount(0);
   });
 
