@@ -44,8 +44,8 @@ describe('JSON to TOML numeric fidelity', () => {
     );
     const parsed = parseToml(output) as Record<string, unknown>;
 
-    expect(parsed.positive).toBe(Infinity);
-    expect(parsed.negative).toBe(-Infinity);
+    expect(parsed.positive).toBe(Number.POSITIVE_INFINITY);
+    expect(parsed.negative).toBe(Number.NEGATIVE_INFINITY);
     expect(Number.isNaN(parsed.notANumber)).toBe(true);
   });
 

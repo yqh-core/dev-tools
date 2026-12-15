@@ -1,4 +1,4 @@
-import { parse as parseToml, stringify as stringifyToml } from 'iarna-toml-esm';
+import { stringify as stringifyToml } from 'iarna-toml-esm';
 import JSON5 from 'json5';
 import { assertSafeJsonNumbers } from '@/utils/json-number-precision';
 
