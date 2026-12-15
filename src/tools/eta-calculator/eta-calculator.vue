@@ -64,18 +64,18 @@ const estimateState = computed(() => {
   try {
     const estimate = calculationMode.value === 'observed'
       ? calculateObservedPaceEta({
-          totalUnits: unitCount.value,
-          completedUnits: completedUnitCount.value,
-          elapsedMs: elapsedMs.value,
-          bufferPercent: bufferPercent.value,
-        })
+        totalUnits: unitCount.value,
+        completedUnits: completedUnitCount.value,
+        elapsedMs: elapsedMs.value,
+        bufferPercent: bufferPercent.value,
+      })
       : calculateRemainingEta({
-          totalUnits: unitCount.value,
-          completedUnits: completedUnitCount.value,
-          unitsPerInterval: unitPerTimeSpan.value,
-          intervalMs: timeSpan.value * timeSpanUnitMultiplier.value,
-          bufferPercent: bufferPercent.value,
-        });
+        totalUnits: unitCount.value,
+        completedUnits: completedUnitCount.value,
+        unitsPerInterval: unitPerTimeSpan.value,
+        intervalMs: timeSpan.value * timeSpanUnitMultiplier.value,
+        bufferPercent: bufferPercent.value,
+      });
 
     return { estimate, error: null as 'range' | 'input' | null };
   }
@@ -115,13 +115,13 @@ const projectedFinishState = computed(() => {
     if (!Number.isFinite(finishAt) || !Number.isFinite(new Date(finishAt).getTime())) {
       return { finishAt: null, error: 'range' as const };
     }
-    return { finishAt, error: null as const };
+    return { finishAt, error: null };
   }
 
   try {
     return {
       finishAt: calculateWorkingHoursFinishAt(anchor, durationMs, workingHoursSchedule.value),
-      error: null as const,
+      error: null,
     };
   }
   catch (error) {
