@@ -11,7 +11,7 @@ PR [#574](https://github.com/yqh-core/dev-tools/pull/574) closes the existing P2
 
 Exact-head CI [#49355178443](https://github.com/yqh-core/dev-tools/actions/runs/49355178443) and Verify [#49355178490](https://github.com/yqh-core/dev-tools/actions/runs/49355178490) both **SUCCESS** on `3f0cc9824a59cd628db99e67291681dc007cc661`; the Cloudflare Pages Preview was successful. PR merged as `e4ca4d5608ca1413bd0053c06bb78d1ce8d80135`.
 
-Post-merge Main CI [#49440431525](https://github.com/yqh-core/dev-tools/actions/runs/49440431525) and Verify [#49440431563](https://github.com/yqh-core/dev-tools/actions/runs/49440431563) were **IN PROGRESS** when recorded. No terminal result, Production deployment or post-merge Production acceptance is inferred.
+Post-merge Main CI [#49440431525](https://github.com/yqh-core/dev-tools/actions/runs/49440431525) and Verify [#49440431563](https://github.com/yqh-core/dev-tools/actions/runs/49440431563) both completed **SUCCESS** after the merge. This confirms Main CI/Verify only; no Production deployment or fresh post-merge Production crawl is claimed.
 
 ### Preserved SEO and commercialization boundaries
 - 121 tool routes, 121 EN/ZH guide records, 116 primary keywords + 5 intentional aliases, 206 Sitemap URLs, 30% guide novelty safeguard and English-first single-URL architecture remain unchanged.
