@@ -143,22 +143,22 @@ describe('pipeline runOp', () => {
 
 
   it('rejects YAML integers outside the safe JSON number range', () => {
-    const unsafe = runOp('parse', 'accountId: 9007199254740993\\n', { source: 'yaml' });
+    const unsafe = runOp('parse', 'accountId: 9007199254740993\n', { source: 'yaml' });
     expect(unsafe.ok).toBe(false);
     if (!unsafe.ok) {
       expect(unsafe.error).toContain('safe-integer range');
       expect(unsafe.error).toContain('Quote the value');
     }
 
-    const safe = runOp('parse', 'accountId: 9007199254740991\\n', { source: 'yaml' });
+    const safe = runOp('parse', 'accountId: 9007199254740991\n', { source: 'yaml' });
     expect(safe).toEqual({
       ok: true,
-      output: '{\\n  "accountId": 9007199254740991\\n}',
+      output: '{\n  "accountId": 9007199254740991\n}',
     });
   });
 
   it('rejects non-finite YAML numbers instead of serializing them as JSON null', () => {
-    const result = runOp('parse', 'value: .inf\\n', { source: 'yaml' });
+    const result = runOp('parse', 'value: .inf\n', { source: 'yaml' });
     expect(result.ok).toBe(false);
     if (!result.ok) {
       expect(result.error).toContain('finite JSON number');
