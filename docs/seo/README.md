@@ -46,9 +46,10 @@ A source-confirmed numeric-boundary defect exists in the existing `/eta-calculat
 
 The active batch:
 - Adds finite postconditions for remaining units, completion percentage, base duration, buffer duration and final duration.
-- Converts numeric-range errors in both calculation modes into an explicit result alert; also checks the addition of planned pause time before displaying or copying a finish estimate.
+- Converts numeric-range errors in both calculation modes into an explicit result alert; checks planned-pause addition and projected finish timestamps before displaying or copying a finish estimate.
+- Rejects mathematically finite durations outside the browser Date range or weekday scheduler's supported calendar horizon.
 - Adds English and Simplified Chinese error text.
-- Adds service tests for base-duration overflow and buffer-sum overflow, plus a Main Chromium test that checks the alert, withheld outputs, no visible `Infinity` / `NaN`, and no uncaught page error.
+- Adds service tests for base-duration overflow and buffer-sum overflow, plus Main Chromium tests for arithmetic overflow and unsupported finish timestamps. They check the alert, withheld outputs, no visible `Infinity` / `NaN` / `Invalid Date`, and no uncaught page error.
 - Acceptance contract: [ETA Calculator finite-result guard](./methodology/acceptance-2026-12-15-eta-calculator-finite-result.md).
 
 **Validation status:** implementation and acceptance are on the active branch; exact-head CI and independent Verify are required before merge. This is an existing-route correctness batch only: no new URLs, page titles/H1/meta, keyword mapping, canonical, robots, Sitemap, protected guide/editorial copy, analytics, ads, CMP/consent or Production settings changed.
