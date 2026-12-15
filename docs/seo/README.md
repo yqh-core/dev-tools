@@ -76,7 +76,7 @@ Existing route only. No URL, title/H1/meta, keyword map, canonical, robots, Site
 - The acceptance boundary explicitly excludes lossless arbitrary-precision arithmetic and separate YAML/CSV/XML/TOML/.env parsing adapters.
 - Acceptance contract: [JSON numeric precision integrity](./methodology/acceptance-2026-12-15-json-numeric-precision.md).
 - Exact PR head `08bdc2ecf7ec9278d4a0f56e9424868cdba3eab2`: CI [#49493995441](https://github.com/yqh-core/dev-tools/actions/runs/49493995441) and independent Verify [#49493995410](https://github.com/yqh-core/dev-tools/actions/runs/49493995410) both **SUCCESS**; Cloudflare Pages Preview deployed successfully.
-- PR #584 squash-merged as `cf45630f15bdda820b1f5cb9f64a3653c77fb75d`. Post-merge Main CI [#49539178821](https://github.com/yqh-core/dev-tools/actions/runs/49539178821) and Verify [#49539178976](https://github.com/yqh-core/dev-tools/actions/runs/49539178976) were **IN PROGRESS** at the time of this checkpoint; update this status only after reading the existing runs to terminal completion.
+- PR #584 squash-merged as `cf45630f15bdda820b1f5cb9f64a3653c77fb75d`. Post-merge Main CI [#49539178821](https://github.com/yqh-core/dev-tools/actions/runs/49539178821) completed **SUCCESS**; independent Verify [#49539178976](https://github.com/yqh-core/dev-tools/actions/runs/49539178976) remained **IN PROGRESS** at the time of this checkpoint. Do not treat the post-merge batch as fully closed until Verify is terminal.
 
 Existing routes only. No new URL, title/H1/meta/FAQ/public-copy edits, guide/Sitemap/canonical/robots/locale changes, paid dependency, analytics/consent, ads/CMP, AdSense, DNS, Cloudflare, Pages, Worker or Production setting changes. No Production deployment or fresh Production crawl is claimed.
 
