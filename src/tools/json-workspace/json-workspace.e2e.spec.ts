@@ -348,6 +348,18 @@ test.describe('JSON Workspace import, state portability and recovery', () => {
     await expect(page.getByTestId('format-output').getByTestId('area-content')).toContainText('"PORT": "8787"');
   });
 
+  test('refuses YAML file imports with integers outside the safe JSON number range', async ({ page }) => {
+    await page.getByTestId('input-file').setInputFiles({
+      name: 'large-id.yaml',
+      mimeType: 'text/yaml',
+      buffer: Buffer.from('accountId: 9007199254740993\\n'),
+    });
+
+    await expect(page.getByTestId('banner')).toContainText('YAML imported');
+    await expect(page.getByTestId('step-0-error')).toContainText('safe-integer range');
+    await expect(page.getByTestId('step-0-error')).toContainText('Quote the value');
+  });
+
   test('rejects files above 5 MiB without overwriting the current input', async ({ page }) => {
     const input = page.getByTestId('json-input');
     await input.fill('{"keep":"current"}');
