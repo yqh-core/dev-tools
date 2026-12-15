@@ -1,0 +1,175 @@
+/**
+ * Detect JSON5 numeric literals that JavaScript Number cannot safely round-trip.
+ *
+ * JSON.parse / JSON5.parse materialize every number as an IEEE-754 Number. Large
+ * integer values can therefore collapse to a neighbouring value before
+ * JSON.stringify writes them back. This lightweight lexer skips quoted strings
+ * and JSON5 comments so digits in text are never mistaken for numeric values.
+ */
+export class JsonNumberPrecisionError extends Error {
+  constructor(token: string) {
+    super(`Numeric value "${token}" is outside JavaScript's safe precision range (±${Number.MAX_SAFE_INTEGER}). The operation was stopped to prevent rounding; quote exact identifiers or values as JSON strings.`);
+    this.name = 'JsonNumberPrecisionError';
+  }
+}
+
+const NUMBER_TOKEN = /[+-]?(?:0[xX][0-9a-fA-F]+|(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?)/y;
+const NON_FINITE_TOKEN = /[+-]?(?:Infinity|NaN)\\b/y;
+
+function isValueBoundary(character: string | null): boolean {
+  return character === null || character === '{' || character === '[' || character === ':' || character === ',';
+}
+
+function skipQuotedString(source: string, start: number): number {
+  const quote = source[start];
+  let index = start + 1;
+
+  while (index < source.length) {
+    if (source[index] === '\\\\') {
+      index += 2;
+      continue;
+    }
+    if (source[index] === quote) {
+      return index + 1;
+    }
+    index++;
+  }
+
+  return source.length;
+}
+
+function skipTrivia(source: string, start: number): number {
+  let index = start;
+  while (index < source.length) {
+    if (/\\s/.test(source[index])) {
+      index++;
+      continue;
+    }
+    if (source[index] === '/' && source[index + 1] === '/') {
+      index += 2;
+      while (index < source.length && source[index] !== '\\n' && source[index] !== '\\r') {
+        index++;
+      }
+      continue;
+    }
+    if (source[index] === '/' && source[index + 1] === '*') {
+      const end = source.indexOf('*/', index + 2);
+      return end < 0 ? source.length : skipTrivia(source, end + 2);
+    }
+    break;
+  }
+  return index;
+}
+
+function isUnsafeNumber(token: string): boolean {
+  const unsigned = token.replace(/^[+-]/, '');
+
+  if (/^0[xX]/.test(unsigned)) {
+    try {
+      return BigInt(unsigned) > BigInt(Number.MAX_SAFE_INTEGER);
+    }
+    catch {
+      return true;
+    }
+  }
+
+  const parsed = Number(token);
+  if (!Number.isFinite(parsed) || Math.abs(parsed) > Number.MAX_SAFE_INTEGER) {
+    return true;
+  }
+
+  const mantissa = token.split(/[eE]/, 1)[0].replace(/^[+-]/, '');
+  if (parsed === 0 && /[1-9]/.test(mantissa)) {
+    return true;
+  }
+
+  if (Object.is(parsed, -0)) {
+    return true;
+  }
+
+  // Near the safe-integer boundary, fractional/exponent forms can lose digits
+  // even when Number() rounds the result back to MAX_SAFE_INTEGER.
+  if (Math.abs(parsed) >= Number.MAX_SAFE_INTEGER && /[.eE]/.test(token)) {
+    return true;
+  }
+
+  return false;
+}
+
+function findUnsafeToken(source: string): string | undefined {
+  let index = 0;
+  let lastSignificant: string | null = null;
+
+  while (index < source.length) {
+    const character = source[index];
+
+    if (character === '"' || character === "'") {
+      const end = skipQuotedString(source, index);
+      lastSignificant = source[end - 1] ?? character;
+      index = end;
+      continue;
+    }
+
+    if (character === '/' && (source[index + 1] === '/' || source[index + 1] === '*')) {
+      const end = skipTrivia(source, index);
+      index = end;
+      continue;
+    }
+
+    if (/\\s/.test(character)) {
+      index++;
+      continue;
+    }
+
+    if (isValueBoundary(lastSignificant)) {
+      NON_FINITE_TOKEN.lastIndex = index;
+      const nonFinite = NON_FINITE_TOKEN.exec(source);
+      if (nonFinite) {
+        const token = nonFinite[0];
+        const next = skipTrivia(source, index + token.length);
+        // JSON5 permits words such as Infinity as unquoted object property names.
+        if (source[next] !== ':') {
+          throw new JsonNumberPrecisionError(token);
+        }
+        lastSignificant = token[token.length - 1];
+        index += token.length;
+        continue;
+      }
+
+      if (/[+\\-.0-9]/.test(character)) {
+        NUMBER_TOKEN.lastIndex = index;
+        const match = NUMBER_TOKEN.exec(source);
+        if (match) {
+          const token = match[0];
+          if (isUnsafeNumber(token)) {
+            throw new JsonNumberPrecisionError(token);
+          }
+          lastSignificant = token[token.length - 1];
+          index += token.length;
+          continue;
+        }
+      }
+    }
+
+    lastSignificant = character;
+    index++;
+  }
+
+  return undefined;
+}
+
+/** Throw before parsing/stringifying when a numeric literal could be changed. */
+export function assertSafeJsonNumbers(source: string): void {
+  findUnsafeToken(source);
+}
+
+/** Return the precise user-facing precision error, or an empty string. */
+export function jsonNumberPrecisionError(source: string): string {
+  try {
+    assertSafeJsonNumbers(source);
+    return '';
+  }
+  catch (error) {
+    return error instanceof Error ? error.message : String(error);
+  }
+}
