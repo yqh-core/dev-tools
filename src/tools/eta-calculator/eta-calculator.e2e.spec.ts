@@ -516,3 +516,19 @@ test('reports a numeric-range error instead of rendering an infinite rate-based 
   expect(resultText).not.toMatch(/\b(?:Infinity|NaN)\b/);
   expect(pageErrors).toEqual([]);
 });
+
+
+test('rejects finite durations that exceed the browser date range', async ({ page }) => {
+  const pageErrors: string[] = [];
+  page.on('pageerror', error => pageErrors.push(error.message));
+
+  await page.goto('/eta-calculator/');
+  await page.getByTestId('eta-total').locator('input').fill('1e20');
+  await page.getByTestId('eta-total').locator('input').press('Tab');
+
+  await expect(page.getByTestId('eta-range-error')).toBeVisible();
+  await expect(page.getByTestId('eta-finish')).toHaveCount(0);
+  const resultText = await page.getByTestId('eta-result').innerText();
+  expect(resultText).not.toMatch(/\\b(?:Infinity|NaN|Invalid Date)\\b/);
+  expect(pageErrors).toEqual([]);
+});
