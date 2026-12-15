@@ -45,7 +45,7 @@ The last completed Production technical crawl still applies only to application 
 - Main Chromium tests verify blank/malformed feedback, disabled Copy, valid recovery, exact clipboard contents (`XLII` → `42`) and a 320px no-overflow screenshot.
 - The spec is registered exactly once in Main Verify and workflow validation ownership. Dedicated screenshot artifact is included; approved `actions/upload-artifact` reference count moved from 43 to 44.
 - Exact-head CI [#49355178443](https://github.com/yqh-core/dev-tools/actions/runs/49355178443) and Verify [#49355178490](https://github.com/yqh-core/dev-tools/actions/runs/49355178490) both **SUCCESS**; exact-head Cloudflare Pages Preview successful.
-- PR #574 squash-merged as `e4ca4d5608ca1413bd0053c06bb78d1ce8d80135`. Post-merge Main CI #49440431525 and Verify #49440431563 were **IN PROGRESS** at this checkpoint; no terminal result inferred.
+- PR #574 squash-merged as `e4ca4d5608ca1413bd0053c06bb78d1ce8d80135`. Post-merge Main CI [#49440431525](https://github.com/yqh-core/dev-tools/actions/runs/49440431525) and Verify [#49440431563](https://github.com/yqh-core/dev-tools/actions/runs/49440431563) both completed **SUCCESS** after the merge. No Production deployment or fresh post-merge Production crawl is claimed.
 
 This was a correctness improvement to an existing P2 route. No URL, public copy, metadata, keyword mapping, canonical, robots, Sitemap, locale architecture, guide content, analytics, ads, consent/CMP, DNS, Cloudflare, Pages, Worker or Production setting changed. Preview and CI are not Production deployment evidence.
 
