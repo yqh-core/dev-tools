@@ -1,7 +1,7 @@
 # DigDevBox Mainline SEO execution checkpoint — 2026-12-15
 
 **Repository:** `yqh-core/dev-tools`  
-**Current application Main:** `2e2f771eaad6c60b5c7536e9988a46b12b8581f1` (PR #579 squash merge)  
+**Current application Main:** `6ab5460a33b057b9748af1d489a9ab588f62132a` (PR #581 squash merge)  
 **Timezone:** Asia/Taipei (UTC+8)  
 **Scope:** DigDevBox Main site only. No traffic, GSC, GA4, Bing performance, ranking, ad-performance or revenue data accessed.
 
@@ -33,7 +33,7 @@ PR #570 remains the immediately preceding runtime change: it fixed GuideArticle'
 - Keep the existing route, keyword, cluster, guide, canonical, robots, Sitemap and internal-link sources of truth. Do not create parallel systems or low-value pages.
 - S1–S12 and S1′ public-copy freeze remain in force. Do not edit protected titles, H1s, descriptions, FAQs, examples, About, Privacy or other frozen copy without a separate coordinated clearance record.
 
-The last completed Production technical crawl still applies only to application revision `603dc60f62bbbf345c85b2abb4daebd583386237`: 260/260 sampled URLs returned HTTP 200 with zero 404/redirect; five representative Brotli probes succeeded. It predates PRs #560–#572 and must not be represented as post-merge Production validation.
+The last completed Production technical crawl still applies only to application revision `603dc60f62bbbf345c85b2abb4daebd583386237`: 260/260 sampled URLs returned HTTP 200 with zero 404/redirect; five representative Brotli probes succeeded. It predates PRs #560–#581 and must not be represented as post-merge Production validation.
 
 ## 3. Completed P2 existing-route batch — Roman Numeral Converter (PR #574)
 
@@ -123,17 +123,17 @@ No route, public copy, metadata, keyword mapping, canonical, robots, Sitemap, gu
 
 ## 8. Remaining blockers and execution order
 
-1. Complete the active ETA Calculator finite-result batch only after exact-head CI and independent Verify both finish **SUCCESS**. Then select the next Main-only existing-route, generated-HTML or tool-to-guide task from source-backed evidence.
+1. Select the next Main-only existing-route, generated-HTML or tool-to-guide task from source-backed evidence. Require a reproducible defect and acceptance contract, then complete code, tests and docs before exact-head CI and independent Verify.
 2. Continue Issue #195 only when exact Production response-origin/header evidence or a new, reproducible source-backed compatibility defect exists. Do not repeat the known failed resolver probe, blanket-remove static Pages ACAO, alter CSP by guesswork or introduce `unsafe-eval`.
 3. Keep Issue #196 BLOCKED / UNKNOWN until owner-side AdSense and certified CMP evidence is available. No review request, placements or Auto ads change.
 4. Keep the five bilingual guide accuracy findings documented in Issue #64. They are source-backed factual issues, but public copy remains frozen until coordinated EN/ZH copy clearance; do not add a false OTP verification feature merely to match inaccurate guide text.
 5. Keep DigDevBox Main ahead of DigImg and other sites until the Main existing-route acceptance queue advances.
 
-## 9. Active P1 existing-route batch — ETA Calculator finite-result guard
+## 9. Completed P1 existing-route batch — ETA Calculator finite-result guard
 
 **Route:** `/eta-calculator/`  
 **Branch:** `seo/eta-calculator-finite-result-guard-2026-12-15`  
-**Branch base:** docs-only Mainline merge `534a5b087fc08e46c2bc689a65d55e755db77fa2`; current application Main remains `2e2f771eaad6c60b5c7536e9988a46b12b8581f1`.
+**Branch base:** docs-only Mainline merge `534a5b087fc08e46c2bc689a65d55e755db77fa2`; merged application Main is `6ab5460a33b057b9748af1d489a9ab588f62132a`.
 
 ### Source-confirmed defect
 
@@ -148,7 +148,7 @@ The observed-pace path already had result postconditions; the known-rate path la
 - Validate the total estimate plus planned pause before exposing finish-time or copy actions; reject finite durations outside the browser Date range and weekday scheduler's supported calendar horizon.
 - English/Chinese error messages, service overflow tests and Chromium regressions for arithmetic and finish-timestamp bounds are included.
 - Contract: [ETA Calculator finite-result guard](./acceptance-2026-12-15-eta-calculator-finite-result.md).
-- Exact-head CI and independent Verify are **PENDING**; do not merge until both are terminal **SUCCESS**.
+- Exact PR head `0c35601facd62b659199e8a884b6e202d5360ca4`: CI [#49472348379](https://github.com/yqh-core/dev-tools/actions/runs/49472348379) **SUCCESS**; independent Verify [#49472348619](https://github.com/yqh-core/dev-tools/actions/runs/49472348619) **SUCCESS**. Verify completed Main typecheck/build, the Main Chromium E2E cohort and responsive screenshot artifact validation. Exact-head Cloudflare Pages Preview reported **Deploy successful**. PR #581 squash-merged as `6ab5460a33b057b9748af1d489a9ab588f62132a`. Post-merge Main CI [#49490756422](https://github.com/yqh-core/dev-tools/actions/runs/49490756422) and Verify [#49490756545](https://github.com/yqh-core/dev-tools/actions/runs/49490756545) both **SUCCESS**. No Production deployment or fresh Production crawl is claimed.
 
 This remains existing-route correctness work. No routes, title/H1/meta, keyword/canonical/Sitemap, guide copy, public frozen editorial text, analytics, ads/CMP, DNS, Cloudflare, Pages, Worker or Production settings changed. No traffic/GSC/GA4/Bing/ranking/revenue data used.
 
@@ -163,10 +163,11 @@ This remains existing-route correctness work. No routes, title/H1/meta, keyword/
 - PR #577: merged as `aff8f631c1312c068d6ca7c5b4598cdbcf47a712`; exact-head SHA `892b82faac4e37d7e66dead3bdb3e53f44924481`; CI #49441499487 and independent Verify #49441499481 both **SUCCESS**; Cloudflare Pages Preview successful. This is not Production deployment/crawl evidence.
 - PR #578: documentation-only; merged as `a49657d26909f0051c7c7924087c96c43819200c`; exact-head CI #49462962629 and Verify #49462962681 both **SUCCESS**.
 - PR #579: merged as `2e2f771eaad6c60b5c7536e9988a46b12b8581f1`; exact PR head `7b6319a3887af214485f2538bdae378a0dfeb36f`; exact-head CI #49463474179 and Verify #49463474254 **SUCCESS**. Post-merge CI #49470427910 and Verify #49470427859 **SUCCESS**; Verify's API Studio validation and aggregate Build passed, and Main validation was skipped after exact-head validation was reused.
+- PR #581: merged as `6ab5460a33b057b9748af1d489a9ab588f62132a`; exact PR head `0c35601facd62b659199e8a884b6e202d5360ca4`; CI #49472348379 and independent Verify #49472348619 **SUCCESS**; exact-head Cloudflare Pages Preview successful. Post-merge Main CI #49490756422 and Verify #49490756545 both **SUCCESS**; Verify completed Main typecheck/build, Chromium E2E and screenshot artifact validation. This is not Production deployment or fresh Production crawl evidence.
 - Duplicate PR #571: closed without merge; overlapping Lint failure was due to two arrow-parens violations.
-- Production deployment/crawl after PR #579: **NOT VERIFIED**. The 260-URL production crawl remains tied to the older `603dc60` application revision.
+- Production deployment/crawl after PR #581: **NOT VERIFIED**. The 260-URL production crawl remains tied to the older `603dc60` application revision.
 - AdSense account approval / serving / CMP readiness: **BLOCKED / UNKNOWN**.
 - Traffic, GSC, GA4 event data, Bing performance, rankings, ad performance, earnings and revenue: **NOT ACCESSED**.
 - Paid spend, Production/DNS/Cloudflare/Pages/Worker changes, account-side AdSense review, CMP/consent changes: **NOT PERFORMED**.
 
-This checkpoint supersedes earlier dated active Mainline summaries. Older documents remain historical evidence and should not be used as the current PR/branch state. Older documents remain historical evidence and should not be used as the current PR/branch state.
+This checkpoint supersedes earlier dated active Mainline summaries. Older documents remain historical evidence and should not be used as the current PR/branch state.
