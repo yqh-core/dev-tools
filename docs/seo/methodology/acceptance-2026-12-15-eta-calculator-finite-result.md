@@ -18,14 +18,14 @@ The observed-pace path already guards its computed outputs. The known-rate path 
 
 - Validate the derived remaining units, completion percentage, base duration, buffer duration and total duration after calculating them. Throw a `RangeError` when any result is not finite.
 - Use one estimate-state boundary for both rate and observed modes. Convert supported numeric-range errors into a visible, localized result message rather than allowing them to crash rendering.
-- Include the sum of the estimate and additional planned pauses in the output-range check. Do not format, copy or show a finish time for an out-of-range result.
+- Include the sum of the estimate and additional planned pauses in the output-range check. Also reject a mathematically finite duration if its projected finish is outside the browser's supported Date range or the weekday scheduler's supported calendar horizon. Do not format, copy or show a finish time for an out-of-range result.
 - Add matching English and Simplified Chinese result-range feedback.
 
 ## Acceptance tests
 
 - Service tests cover both finite-input base-duration overflow and finite base-plus-buffer overflow.
 - Existing normal-rate, observed-pace, deadline, weekday schedule, copy and responsive cases remain unchanged.
-- Main Chromium test enters a finite but extreme total, verifies the localized numeric-range alert, verifies duration/finish/copy outputs are withheld, rejects visible `Infinity` / `NaN`, and asserts no uncaught page error.
+- Main Chromium tests cover a finite total that overflows arithmetic and a larger but still finite duration outside the browser Date range. Both verify the numeric-range alert, withheld finish output, no visible `Infinity` / `NaN` / `Invalid Date`, and no uncaught page error.
 
 ## SEO and release scope
 
