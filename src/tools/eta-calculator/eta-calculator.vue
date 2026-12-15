@@ -98,33 +98,52 @@ const projectedDurationMs = computed(() => {
   const durationMs = estimate.value.durationMs + additionalPauseMs.value;
   return Number.isFinite(durationMs) ? durationMs : 0;
 });
-const resultRangeError = computed(() => (
-  estimateState.value.error === 'range'
-  || Boolean(
-    estimate.value
-    && estimate.value.remainingUnits > 0
-    && !Number.isFinite(estimate.value.durationMs + additionalPauseMs.value),
-  )
-));
 
-const projectedFinishAt = computed<number | null>(() => {
-  if (!estimate.value || resultRangeError.value) {
-    return null;
+const projectedFinishState = computed(() => {
+  if (!estimate.value || estimate.value.remainingUnits === 0) {
+    return { finishAt: null, error: null as 'range' | 'schedule' | null };
   }
+
+  const durationMs = estimate.value.durationMs + additionalPauseMs.value;
+  if (!Number.isFinite(durationMs)) {
+    return { finishAt: null, error: 'range' as const };
+  }
+
   const anchor = calculationMode.value === 'observed' ? Date.now() : startedAt.value;
   if (scheduleMode.value === 'calendar') {
-    return anchor + projectedDurationMs.value;
+    const finishAt = anchor + durationMs;
+    if (!Number.isFinite(finishAt) || !Number.isFinite(new Date(finishAt).getTime())) {
+      return { finishAt: null, error: 'range' as const };
+    }
+    return { finishAt, error: null as const };
   }
+
   try {
-    return calculateWorkingHoursFinishAt(anchor, projectedDurationMs.value, workingHoursSchedule.value);
+    return {
+      finishAt: calculateWorkingHoursFinishAt(anchor, durationMs, workingHoursSchedule.value),
+      error: null as const,
+    };
   }
   catch (error) {
     if (error instanceof RangeError) {
-      return null;
+      return {
+        finishAt: null,
+        error: error.message === 'Working-hours estimate exceeds the supported calendar range'
+          ? 'range' as const
+          : 'schedule' as const,
+      };
     }
     throw error;
   }
 });
+
+const resultRangeError = computed(() => (
+  estimateState.value.error === 'range' || projectedFinishState.value.error === 'range'
+));
+
+const projectedFinishAt = computed<number | null>(() => (
+  resultRangeError.value ? null : projectedFinishState.value.finishAt
+));
 
 const progressPercent = computed(() => Math.round(
   estimate.value?.completionPercent
