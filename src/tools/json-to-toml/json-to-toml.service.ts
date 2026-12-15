@@ -7,12 +7,13 @@ export { convertJsonToToml };
 /**
  * Convert JSON5 to TOML without silently rounding values through JavaScript Number.
  *
- * TOML supports inf / -inf / nan, so these JSON5 values remain allowed here.
+ * TOML supports inf / -inf / nan and distinguishes negative zero as -0.0, so
+ * these JSON5 values remain allowed here.
  * Finite integers outside the safe Number range and precision-changing decimal
  * tokens must be quoted / represented as strings or handled by a lossless format.
  */
 function convertJsonToToml(source: string): string {
-  assertSafeJsonNumbers(source, { allowNonFinite: true });
+  assertSafeJsonNumbers(source, { allowNonFinite: true, allowNegativeZero: true });
   const value = JSON5.parse(source);
   return [stringifyToml(value)].flat().join('\n').trim();
 }

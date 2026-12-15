@@ -8,7 +8,7 @@ Prevent the existing JSON to TOML converter from silently changing JSON5 numeric
 
 The current converter parses JSON5 and immediately passes the resulting object to the TOML stringifier. The repository already has a JSON5-aware lexical guard for unsafe integers, high-precision decimals, underflow, negative zero and non-finite values, but that guard was not applied to the standalone JSON-to-TOML route.
 
-The dependency is locked to `iarna-toml-esm@3.0.5`. Its upstream TOML 1.0 implementation supports `inf`, `-inf` and `nan`; rejecting all JSON5 non-finite values would incorrectly narrow existing TOML output capability. The scanner therefore allows these three value classes only when the caller explicitly opts in, while keeping the default strict behavior for JSON output workflows.
+The dependency is locked to `iarna-toml-esm@3.0.5`. Its upstream TOML 1.0 implementation supports `inf`, `-inf` and `nan`; rejecting all JSON5 non-finite values would incorrectly narrow existing TOML output capability. The scanner therefore allows TOML-supported non-finite values and signed negative zero only when the caller explicitly opts in, while keeping the default strict behavior for JSON output workflows.
 
 References:
 - [iarna-toml upstream changelog](https://github.com/iarna/iarna-toml/blob/latest/CHANGELOG.md) — documents TOML `nan`, `inf`, `-inf` handling.
@@ -29,7 +29,9 @@ References:
 | Safe integer values including the positive/negative JavaScript safe-integer boundary | Convert without changing the integer value |
 | Integer magnitude outside the safe JavaScript Number range | Reject before conversion with an exact-value warning |
 | Decimal literal whose value changes through Number parsing, such as `0.10000000000000001` | Reject before conversion |
-| Underflow, negative zero and non-finite JSON5 values | Reject lossy finite forms; allow TOML-supported `Infinity`, `-Infinity`, `NaN` |
+| Underflow (for example `-1e-400`) | Reject because the value collapses to zero before serialization |
+| Negative zero (`-0`, `-0.0`) | Preserve as TOML `-0.0` |
+| JSON5 `Infinity`, `-Infinity`, `NaN` | Preserve as TOML `inf`, `-inf`, `nan` |
 | Quoted large identifier | Preserve as a TOML string |
 | Digits inside JSON5 strings, comments and property names | Do not trigger the numeric guard |
 | Invalid JSON5 syntax | Keep the existing generic invalid-JSON feedback |
@@ -50,7 +52,7 @@ No new URL, title/H1/meta/FAQ/public-copy edit, keyword-map or cluster entry, gu
 
 ## Validation requirements
 
-- Unit tests cover safe values, unsafe positive/negative integers, precision-changing decimals, underflow, negative zero, quoted large identifiers and TOML non-finite values.
+- Unit tests cover safe values, unsafe positive/negative integers, precision-changing decimals, underflow, default rejection of negative zero in JSON, explicit TOML negative-zero preservation, quoted large identifiers and TOML non-finite values.
 - The shared scanner retains default strict behavior for JSON workflows.
 - Chromium acceptance covers user-visible precision feedback, correction to a quoted identifier, TOML non-finite outputs and 320px layout.
 - Exact PR-head CI, independent Verify and exact-head Pages Preview must all be terminal successes before merge.

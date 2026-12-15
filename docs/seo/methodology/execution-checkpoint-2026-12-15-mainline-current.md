@@ -243,8 +243,8 @@ No Production deployment or fresh Production crawl is claimed. No URL, title/H1/
 The current route parses JSON5 directly into JavaScript values and passes them to the TOML stringifier. The shared numeric guard introduced in PR #584 was not applied to this converter. Unsafe integers, precision-changing decimals, underflow and negative zero can therefore be changed before TOML serialization.
 
 The candidate:
-- Adds an explicit opt-in to the shared guard for JSON5 non-finite values. Default JSON behavior remains strict.
-- Uses that opt-in only for JSON to TOML because the locked TOML 1.0 stringifier supports `inf`, `-inf` and `nan`.
+- Adds explicit opt-ins to the shared guard for JSON5 non-finite values and negative zero. Default JSON behavior remains strict.
+- Uses those opt-ins only for JSON to TOML because the locked TOML serializer supports `inf`, `-inf`, `nan` and preserves negative zero as `-0.0`.
 - Blocks numeric values that cannot be represented safely by JavaScript Number and gives the existing input validator a precise explanation.
 - Preserves quoted large identifiers and the existing JSON5 syntax.
 - Adds service/unit and Chromium regressions for numeric precision, non-finite TOML values and the existing mobile viewport.

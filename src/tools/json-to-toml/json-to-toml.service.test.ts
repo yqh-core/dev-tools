@@ -17,7 +17,6 @@ describe('JSON to TOML numeric fidelity', () => {
     '{ id: -9007199254740992 }',
     '{ amount: 0.10000000000000001 }',
     '{ amount: 1e-400 }',
-    '{ amount: -0 }',
   ])('rejects a finite JSON5 number that cannot round-trip exactly: %s', (source) => {
     expect(() => convertJsonToToml(source)).toThrow(/cannot be safely round-tripped/);
   });
@@ -27,6 +26,16 @@ describe('JSON to TOML numeric fidelity', () => {
     const parsed = parseToml(output) as Record<string, unknown>;
 
     expect(parsed.id).toBe('9007199254740993');
+  });
+
+  it('preserves negative zero as a TOML signed float', () => {
+    const output = convertJsonToToml('{ integerZero: -0, floatZero: -0.0 }');
+    const parsed = parseToml(output) as Record<string, unknown>;
+
+    expect(output).toContain('integerZero = -0.0');
+    expect(output).toContain('floatZero = -0.0');
+    expect(Object.is(parsed.integerZero, -0)).toBe(true);
+    expect(Object.is(parsed.floatZero, -0)).toBe(true);
   });
 
   it('preserves JSON5 non-finite values supported by TOML', () => {

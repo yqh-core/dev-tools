@@ -12,7 +12,7 @@ function hasSafeNumbers(value: string): boolean {
     return true;
   }
   try {
-    assertSafeJsonNumbers(value, { allowNonFinite: true });
+    assertSafeJsonNumbers(value, { allowNonFinite: true, allowNegativeZero: true });
     return true;
   }
   catch {
@@ -24,7 +24,7 @@ const rules: UseValidationRule<string>[] = [
   {
     validator: hasSafeNumbers,
     message: '{0}',
-    getErrorMessage: value => jsonNumberPrecisionError(value, { allowNonFinite: true }),
+    getErrorMessage: value => jsonNumberPrecisionError(value, { allowNonFinite: true, allowNegativeZero: true }),
   },
   {
     validator: (value: string) => value === '' || JSON5.parse(value),

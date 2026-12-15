@@ -64,4 +64,16 @@ describe('JSON numeric precision guard', () => {
     )).toThrow(JsonNumberPrecisionError);
   });
 
+  
+  it('can allow negative zero when the target format preserves it as a signed float', () => {
+    expect(() => assertSafeJsonNumbers(
+      '{ integerZero: -0, floatZero: -0.0 }',
+      { allowNegativeZero: true },
+    )).not.toThrow();
+    expect(() => assertSafeJsonNumbers(
+      '{ underflow: -1e-400 }',
+      { allowNegativeZero: true },
+    )).toThrow(JsonNumberPrecisionError);
+  });
+
 });

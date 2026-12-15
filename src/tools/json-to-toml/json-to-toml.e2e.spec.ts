@@ -63,7 +63,7 @@ name = "item"
 
   test('keeps TOML-supported Infinity and NaN values', async ({ page }) => {
     await page.getByTestId('input').fill(
-      '{ positive: Infinity, negative: -Infinity, notANumber: NaN }',
+      '{ positive: Infinity, negative: -Infinity, notANumber: NaN, negativeZero: -0 }',
     );
 
     const output = page.getByTestId('area-content');
@@ -71,6 +71,7 @@ name = "item"
     await expect(output).toContainText('positive = inf');
     await expect(output).toContainText('negative = -inf');
     await expect(output).toContainText('notANumber = nan');
+    await expect(output).toContainText('negativeZero = -0.0');
   });
 
   test('keeps JSON to TOML usable at 320px without document overflow', async ({ page }, testInfo) => {
