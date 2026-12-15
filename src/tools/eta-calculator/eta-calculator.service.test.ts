@@ -97,6 +97,26 @@ describe('calculateRemainingEta', () => {
     expect(() => calculateRemainingEta({ ...base, totalUnits: Number.POSITIVE_INFINITY })).toThrow(RangeError);
     expect(() => calculateRemainingEta({ ...base, unitsPerInterval: Number.NaN })).toThrow(RangeError);
   });
+
+  it('rejects finite inputs whose base duration overflows', () => {
+    expect(() => calculateRemainingEta({
+      totalUnits: Number.MAX_VALUE,
+      completedUnits: 0,
+      unitsPerInterval: 1,
+      intervalMs: 86_400_000,
+      bufferPercent: 0,
+    })).toThrow('ETA result exceeds the supported numeric range');
+  });
+
+  it('rejects a finite base duration when buffer addition overflows', () => {
+    expect(() => calculateRemainingEta({
+      totalUnits: 1e308,
+      completedUnits: 0,
+      unitsPerInterval: 1,
+      intervalMs: 1,
+      bufferPercent: 100,
+    })).toThrow('ETA result exceeds the supported numeric range');
+  });
 });
 
 describe('calculateObservedPaceEta', () => {
