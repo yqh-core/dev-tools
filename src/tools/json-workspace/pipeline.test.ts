@@ -141,7 +141,6 @@ describe('pipeline runOp', () => {
     }
   });
 
-
   it('rejects YAML integers outside the safe JSON number range', () => {
     const unsafe = runOp('parse', 'accountId: 9007199254740993\n', { source: 'yaml' });
     expect(unsafe.ok).toBe(false);
