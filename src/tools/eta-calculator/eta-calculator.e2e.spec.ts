@@ -529,6 +529,6 @@ test('rejects finite durations that exceed the browser date range', async ({ pag
   await expect(page.getByTestId('eta-range-error')).toBeVisible();
   await expect(page.getByTestId('eta-finish')).toHaveCount(0);
   const resultText = await page.getByTestId('eta-result').innerText();
-  expect(resultText).not.toMatch(/\\b(?:Infinity|NaN|Invalid Date)\\b/);
+  expect(resultText).not.toMatch(/\b(?:Infinity|NaN|Invalid Date)\b/);
   expect(pageErrors).toEqual([]);
 });
