@@ -29,6 +29,8 @@ function csvCell(value: string, protectFormula = false): string {
   return `"${safe.replace(/"/g, '""')}"`;
 }
 
+const NON_FINITE_RESULT_ERROR = 'The calculation result exceeds the supported numeric range.';
+
 function makeError(
   lineNumber: number,
   label: string,
@@ -147,6 +149,12 @@ export function runPercentageBatch(
         result = `${numberText(value)} percentage points`;
         break;
       }
+    }
+
+    if (!error && (/\b(?:Infinity|NaN)\b/.test(formula) || /\b(?:Infinity|NaN)\b/.test(result))) {
+      error = NON_FINITE_RESULT_ERROR;
+      formula = '';
+      result = '';
     }
 
     rows.push({ lineNumber, label, inputs: cells, formula, result, error });
