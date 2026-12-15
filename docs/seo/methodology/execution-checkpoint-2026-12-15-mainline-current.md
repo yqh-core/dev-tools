@@ -123,7 +123,7 @@ No route, public copy, metadata, keyword mapping, canonical, robots, Sitemap, gu
 
 ## 8. Remaining blockers and execution order
 
-1. Select the next Main-only existing-route, generated-HTML or tool-to-guide task from source-backed evidence. Require a reproducible defect and acceptance contract, then complete code, tests and docs before exact-head CI and independent Verify.
+1. Complete the active Unit Converter temperature-range batch only after exact-head CI and independent Verify both finish **SUCCESS**. Then select the next Main-only existing-route, generated-HTML or tool-to-guide task from source-backed evidence.
 2. Continue Issue #195 only when exact Production response-origin/header evidence or a new, reproducible source-backed compatibility defect exists. Do not repeat the known failed resolver probe, blanket-remove static Pages ACAO, alter CSP by guesswork or introduce `unsafe-eval`.
 3. Keep Issue #196 BLOCKED / UNKNOWN until owner-side AdSense and certified CMP evidence is available. No review request, placements or Auto ads change.
 4. Keep the five bilingual guide accuracy findings documented in Issue #64. They are source-backed factual issues, but public copy remains frozen until coordinated EN/ZH copy clearance; do not add a false OTP verification feature merely to match inaccurate guide text.
@@ -152,7 +152,27 @@ The observed-pace path already had result postconditions; the known-rate path la
 
 This remains existing-route correctness work. No routes, title/H1/meta, keyword/canonical/Sitemap, guide copy, public frozen editorial text, analytics, ads/CMP, DNS, Cloudflare, Pages, Worker or Production settings changed. No traffic/GSC/GA4/Bing/ranking/revenue data used.
 
-## 10. Validation and authorization ledger
+## 10. Active P1 existing-route batch — Unit Converter temperature arithmetic range
+
+**Route:** `/unit-converter/`  
+**Branch:** `seo/unit-converter-temperature-overflow-2026-12-15`  
+**Base:** application Main `6ab5460a33b057b9748af1d489a9ab588f62132a`.
+
+### Source-confirmed defect
+
+Fahrenheit-to-Celsius evaluated `((value - 32) * 5) / 9`; Celsius-to-Fahrenheit evaluated `(value * 9) / 5 + 32`. For finite values near `Number.MAX_VALUE`, intermediate multiplication overflowed even where the final mathematical conversion remains representable. The Unit Converter consequently showed em dashes for the affected temperature outputs.
+
+### Active implementation and acceptance
+
+- Reorder Fahrenheit-to-Celsius to multiply by `5 / 9`, and Celsius-to-Fahrenheit to multiply by `9 / 5`, avoiding unnecessary intermediate overflow without changing unit definitions.
+- Service regression verifies that `Number.MAX_VALUE` Fahrenheit produces a finite Celsius value, returns to the original Fahrenheit value and remains finite in Kelvin.
+- Main Chromium regression verifies the visible °C, °F and K rows for the extreme finite input.
+- Contract: [range-safe Unit Converter temperature conversion](./acceptance-2026-12-15-unit-converter-temperature-range.md).
+- Exact-head CI and independent Verify are **PENDING**; do not merge until both are terminal **SUCCESS**.
+
+This is correctness work on the existing route only. No URL, title/H1/meta, keyword mapping, canonical, robots, Sitemap, guide, protected editorial copy, analytics, ads, CMP/consent, DNS, Cloudflare, Pages, Worker or Production settings changed. No traffic/GSC/GA4/Bing/ranking/revenue data used.
+
+## 11. Validation and authorization ledger
 
 - PR #570: merged as `763832d91dd8f341a3978a38de94e11674ad8769`; exact-head CI/Verify passed.
 - PR #572: merged as `9488f1c9f2f399f4fa61a4bff20d80f11efd72f8`; exact-head SHA `95fc770a013c68f0ba8861d4fb618eac4f519c32`; CI #49345142131 and Verify #49345142207 **SUCCESS**; post-merge CI #49348770599 and Verify #49348770787 **SUCCESS**.

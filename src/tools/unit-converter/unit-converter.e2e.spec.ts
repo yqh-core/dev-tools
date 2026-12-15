@@ -129,3 +129,23 @@ test('Chinese Unit Converter localizes category/unit names and keeps symbols int
     await context.close();
   }
 });
+
+test('converts extreme finite Fahrenheit values without intermediate overflow', async ({ page }) => {
+  await page.goto('/unit-converter/');
+
+  const category = page.getByTestId('unit-converter-category');
+  await chooseOption(category, 'Temperature');
+  const source = page.getByTestId('unit-converter-source-unit');
+  await chooseOption(source, '°F — degree Fahrenheit');
+
+  const valueInput = page.getByLabel('Value');
+  await valueInput.fill(Number.MAX_VALUE.toString());
+  await valueInput.press('Tab');
+
+  await expect(page.locator('[data-test-id="unit-converter-result-row"][data-unit="°C"]'))
+    .toContainText('9.987184e+307');
+  await expect(page.locator('[data-test-id="unit-converter-result-row"][data-unit="°F"]'))
+    .toContainText('1.797693e+308');
+  await expect(page.locator('[data-test-id="unit-converter-result-row"][data-unit="K"]'))
+    .toContainText('9.987184e+307');
+});
