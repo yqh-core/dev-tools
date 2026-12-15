@@ -25,6 +25,7 @@ import {
   isTimestamp,
   isUTCDateString,
   isUnixTimestamp,
+  parseStrictUTCDateString,
 } from '@/utils/datetime';
 import { withDefaultOnError } from '@/utils/defaults';
 import { useValidation } from '@/composable/validation';
@@ -55,13 +56,13 @@ const formats: DateFormat[] = [
   {
     name: 'RFC 3339',
     fromDate: formatRFC3339,
-    toDate,
+    toDate: parseISO,
     formatMatcher: date => isRFC3339DateString(date),
   },
   {
     name: 'RFC 7231',
     fromDate: formatRFC7231,
-    toDate,
+    toDate: parseStrictUTCDateString,
     formatMatcher: date => isRFC7231DateString(date),
   },
   {
@@ -79,7 +80,7 @@ const formats: DateFormat[] = [
   {
     name: 'UTC format',
     fromDate: date => date.toUTCString(),
-    toDate,
+    toDate: parseStrictUTCDateString,
     formatMatcher: date => isUTCDateString(date),
   },
   {

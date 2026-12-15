@@ -1,6 +1,11 @@
-import { expect, test } from '@playwright/test';
+import { type Page, expect, test } from '@playwright/test';
 
-async function expectNoHorizontalOverflow(page: import('@playwright/test').Page) {
+async function selectFormat(page: Page, testId: string, format: string) {
+  await page.getByTestId(testId).locator('.c-select-input').click();
+  await page.locator('.c-select-dropdown-option').filter({ hasText: format }).click();
+}
+
+async function expectNoHorizontalOverflow(page: Page) {
   const dimensions = await page.evaluate(() => ({
     documentWidth: document.documentElement.scrollWidth,
     viewportWidth: document.documentElement.clientWidth,
@@ -86,5 +91,37 @@ test.describe('Unix timestamp converter', () => {
       `13-digit value width ${measurements.renderedTextWidth.toFixed(1)}px exceeds input text area ${measurements.availableTextWidth.toFixed(1)}px at ${measurements.fontSize}`,
     ).toBe(true);
     await expectNoHorizontalOverflow(page);
+  });
+});
+
+test.describe('Unix Timestamp Converter strict calendar validation', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/unix-timestamp-converter/');
+  });
+
+  test('rejects impossible RFC 3339 dates and accepts a real leap day', async ({ page }) => {
+    const input = page.getByTestId('unix-timestamp-converter-input');
+    const formatId = 'unix-timestamp-converter-format-select';
+
+    await input.fill('2023-02-31T12:00:00Z');
+    await selectFormat(page, formatId, 'RFC 3339');
+    await expect(page.getByTestId('RFC 3339')).toHaveValue('');
+    await expect(page.getByTestId('ISO 8601')).toHaveValue('');
+
+    await input.fill('2024-02-29T12:00:00Z');
+    await selectFormat(page, formatId, 'RFC 3339');
+    await expect(page.getByTestId('RFC 3339')).toHaveValue(/^2024-02-29T/);
+  });
+
+  test('rejects an RFC 7231 weekday that does not match its calendar date', async ({ page }) => {
+    const input = page.getByTestId('unix-timestamp-converter-input');
+    const formatId = 'unix-timestamp-converter-format-select';
+
+    await input.fill('Mon, 06 Nov 1994 08:49:37 GMT');
+    await selectFormat(page, formatId, 'UTC format');
+    await expect(page.getByTestId('UTC format')).toHaveValue('');
+
+    await input.fill('Sun, 06 Nov 1994 08:49:37 GMT');
+    await expect(page.getByTestId('UTC format')).toHaveValue('Sun, 06 Nov 1994 08:49:37 GMT');
   });
 });

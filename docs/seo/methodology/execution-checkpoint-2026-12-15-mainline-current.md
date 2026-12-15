@@ -1,7 +1,7 @@
 # DigDevBox Mainline SEO execution checkpoint — 2026-12-15
 
 **Repository:** `yqh-core/dev-tools`  
-**Current Main:** `aff8f631c1312c068d6ca7c5b4598cdbcf47a712`  
+**Current Main before active date-parser batch:** `a49657d26909f0051c7c7924087c96c43819200c`  
 **Timezone:** Asia/Taipei (UTC+8)  
 **Scope:** DigDevBox Main site only. No traffic, GSC, GA4, Bing performance, ranking, ad-performance or revenue data accessed.
 
@@ -16,6 +16,8 @@ Post-#573 Main CI #49351748095 and Verify #49351748301 both completed **SUCCESS*
 PR [#574](https://github.com/yqh-core/dev-tools/pull/574) closed the existing Roman Numeral Converter P2 correctness batch. Exact-head CI #49355178443 and Verify #49355178490 passed, its Cloudflare Pages Preview succeeded, and it merged as `e4ca4d5608ca1413bd0053c06bb78d1ce8d80135`. Post-merge Main CI #49440431525 and Verify #49440431563 both completed **SUCCESS**. This is CI/Verify evidence only, not Production deployment/crawl evidence.
 
 PR [#576](https://github.com/yqh-core/dev-tools/pull/576) synchronized the latest Mainline README/checkpoint and merged documentation-only as `7bd523df143076f6d02b0d79acdbc0b7153fd695`. Its final exact-head CI #49440886383 and Verify #49440886455 both completed **SUCCESS**.
+
+PR [#578](https://github.com/yqh-core/dev-tools/pull/578) updated the SEO README and current Mainline checkpoint after PR #577. It was documentation-only and merged as `a49657d26909f0051c7c7924087c96c43819200c`; exact-head CI #49462962629 and Verify #49462962681 both completed **SUCCESS**.
 
 PR #570 remains the immediately preceding runtime change: it fixed GuideArticle's stale content during asynchronous route/locale transitions and added a delayed-Chinese-chunk Chromium regression. Its merge commit is `763832d91dd8f341a3978a38de94e11674ad8769`.
 
@@ -75,14 +77,39 @@ This was a correctness improvement to an existing P2 route. No URL, public copy,
 
 This is an existing P1 route correctness fix. No URL, page title/H1/description, keyword map, canonical, robots, Sitemap, guide, protected editorial copy, analytics, advertising, consent/CMP, DNS, Cloudflare, Pages, Worker or Production setting changes. No traffic/GSC/GA4/Bing/ranking/revenue data used.
 
-## 5. Google Search Central documentation review — 2026-12-15
+## 5. Active P1 existing-route batch — strict calendar validation (Date Converter + Unix Timestamp Converter)
+
+**Routes:** `/date-converter/` and `/unix-timestamp-converter/`  
+**Branch:** `seo/date-time-strict-calendar-validation-2026-12-15`.  
+**Main base:** `a49657d26909f0051c7c7924087c96c43819200c`.  
+**Priority:** existing-route correctness; no new route or keyword assignment.
+
+### Source-confirmed defects
+
+- Both components used native `new Date()` as the RFC 3339 parser. The current JS runtime accepted `2023-02-31T12:00:00Z` and normalized it to `2023-03-03T12:00:00.000Z` while treating it as valid. This allows a plausible but incorrect output.
+- Both components used native Date parsing for RFC 7231 / UTC date strings. Native parsing can ignore a mismatched weekday. `isUTCDateString` already used exact `toUTCString()` round-tripping for auto-detection, but manual format selection bypassed the strictness at the parser.
+
+### Implementation and acceptance
+
+- RFC 3339 parsing now uses date-fns `parseISO` in both route components.
+- New shared `parseStrictUTCDateString` accepts only a canonical value that round-trips to the exact original `toUTCString()` string; invalid weekday/date returns Invalid Date.
+- Both route components use that parser for RFC 7231 / UTC format choices; general JS locale parsing is unchanged.
+- Unit tests cover canonical UTC, mismatched weekday and impossible calendar day.
+- Chromium regressions on both routes cover invalid RFC 3339 day, valid leap day, mismatched RFC 7231 weekday and canonical weekday counterpart.
+- Acceptance contract: [Strict calendar validation in date converters](./acceptance-2026-12-15-date-calendar-strictness.md).
+
+**Validation status:** branch implementation and tests are committed; exact-head CI and independent Verify are not yet complete. No merge, Preview success, Production deployment or Production crawl is claimed.
+
+This is existing-route product correctness. No public SEO metadata, route, keyword map, canonical, robots, Sitemap, guide, protected copy, analytics, ads, CMP/consent, DNS, Cloudflare, Pages, Worker or Production setting is changed. No traffic/GSC/GA4/Bing/ranking/revenue data used.
+
+## 6. Google Search Central documentation review — 2026-12-15
 
 - The December 7 Sitemap guidance reiterates that `<lastmod>` should be emitted only when it reflects a verifiable significant page change; date-time values require an explicit timezone offset. Current `scripts/build-seo.mjs` emits no `<lastmod>`, so no guessed timestamp or sitemap change is justified.
 - The December 9 explicit-video file guidance and December 11 UGC/forum program update do not apply to DigDevBox's current product-led, English-first, non-UGC site.
 - Google's December 1 AI Search guidance says AI Search features build on core Search ranking/quality systems. Continue the existing user-task/product-evidence workflow; do not create a parallel “GEO” page system.
 - References: [Search Central documentation updates](https://developers.google.com/search/updates?hl=en), [Sitemap `<lastmod>` guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), [AI Search guidance](https://developers.google.com/search/blog/2026/12/the-ai-search-conversation).
 
-## 6. Commercialization decision and gates
+## 7. Commercialization decision and gates
 
 - All user-facing DigDevBox functionality remains free. Organic Search is the acquisition route; AdSense is the intended publisher-revenue route only after property-specific approval and policy/consent readiness.
 - AdSense remains **BLOCKED / UNKNOWN** under [Issue #196](https://github.com/yqh-core/dev-tools/issues/196), pending owner-side Sites approval and ads.txt state, the exact site-detail issue, Policy Center (including Regulatory/TCF) evidence, and Privacy & Messaging / certified CMP evidence.
@@ -90,15 +117,15 @@ This is an existing P1 route correctness fix. No URL, page title/H1/description,
 - Do not add subscriptions, paid tiers, paywalls, checkout, paid API quotas/downloads, affiliate/sponsorship or hosted storage. Do not request AdSense review or change ads, account, consent/CMP, DNS, Cloudflare, Pages, Worker or Production settings from repository-only evidence.
 - Existing privacy/data-flow inventories remain source-level evidence, not a Cloudflare/provider retention attestation. Public privacy disclosure copy remains S1′-held until the full evidence and coordinated copy-clearance gate are complete.
 
-## 7. Remaining blockers and execution order
+## 8. Remaining blockers and execution order
 
-1. Select the next Main-only existing-route or tool-to-guide task from source-backed evidence, require a reproducible user-task defect and acceptance contract, then close the code/test/docs batch before final exact-head CI and Verify.
+1. Complete the active Date Converter / Unix Timestamp Converter batch only when exact-head CI and independent Verify both finish **SUCCESS**. Then refresh the current Mainline checkpoint and select the next existing-route or tool-to-guide task from source-backed evidence.
 2. Continue Issue #195 only when exact Production response-origin/header evidence or a new, reproducible source-backed compatibility defect exists. Do not repeat the known failed resolver probe, blanket-remove static Pages ACAO, alter CSP by guesswork or introduce `unsafe-eval`.
 3. Keep Issue #196 BLOCKED / UNKNOWN until owner-side AdSense and certified CMP evidence is available. No review request, placements or Auto ads change.
 4. Keep the five bilingual guide accuracy findings documented in Issue #64. They are source-backed factual issues, but public copy remains frozen until coordinated EN/ZH copy clearance; do not add a false OTP verification feature merely to match inaccurate guide text.
 5. Keep DigDevBox Main ahead of DigImg and other sites until the Main existing-route acceptance queue advances.
 
-## 8. Validation and authorization ledger
+## 9. Validation and authorization ledger
 
 - PR #570: merged as `763832d91dd8f341a3978a38de94e11674ad8769`; exact-head CI/Verify passed.
 - PR #572: merged as `9488f1c9f2f399f4fa61a4bff20d80f11efd72f8`; exact-head SHA `95fc770a013c68f0ba8861d4fb618eac4f519c32`; CI #49345142131 and Verify #49345142207 **SUCCESS**; post-merge CI #49348770599 and Verify #49348770787 **SUCCESS**.
@@ -107,6 +134,8 @@ This is an existing P1 route correctness fix. No URL, page title/H1/description,
 - PR #574: merged as `e4ca4d5608ca1413bd0053c06bb78d1ce8d80135`; exact-head SHA `3f0cc9824a59cd628db99e67291681dc007cc661`; CI #49355178443 and Verify #49355178490 **SUCCESS**; exact-head Cloudflare Pages Preview successful. Post-merge Main CI #49440431525 and Verify #49440431563 both **SUCCESS**.
 - PR #576: documentation-only; merged as `7bd523df143076f6d02b0d79acdbc0b7153fd695`; final exact-head CI #49440886383 and Verify #49440886455 **SUCCESS**.
 - PR #577: merged as `aff8f631c1312c068d6ca7c5b4598cdbcf47a712`; exact-head SHA `892b82faac4e37d7e66dead3bdb3e53f44924481`; CI #49441499487 and independent Verify #49441499481 both **SUCCESS**; Cloudflare Pages Preview successful. This is not Production deployment/crawl evidence.
+- PR #578: documentation-only; merged as `a49657d26909f0051c7c7924087c96c43819200c`; exact-head CI #49462962629 and Verify #49462962681 both **SUCCESS**.
+- Active date-parser batch: branch `seo/date-time-strict-calendar-validation-2026-12-15`, based on Main `a49657d26909f0051c7c7924087c96c43819200c`; exact-head CI/Verify pending after code, unit, E2E and acceptance-doc changes.
 - Duplicate PR #571: closed without merge; overlapping Lint failure was due to two arrow-parens violations.
 - Production deployment/crawl after PR #570: **NOT VERIFIED**. The 260-URL production crawl remains tied to the older `603dc60` application revision.
 - AdSense account approval / serving / CMP readiness: **BLOCKED / UNKNOWN**.

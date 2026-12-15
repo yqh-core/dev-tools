@@ -55,6 +55,19 @@ export function isUTCDateString(date?: string) {
 }
 
 /**
+ * Parse an RFC 7231 / `toUTCString()` value only when the input round-trips exactly.
+ * Native `Date` parsing ignores a mismatched weekday and can normalize impossible
+ * calendar dates; the round-trip guard prevents those values from being accepted.
+ */
+export function parseStrictUTCDateString(date: string): Date {
+  if (!isUTCDateString(date)) {
+    return new Date(Number.NaN);
+  }
+
+  return new Date(date);
+}
+
+/**
  * Convert a JS `Date` into the Excel serial number: whole days since 1900-01-01
  * (with the spreadsheet 1900 leap-year bug baked in, matching Excel), plus the
  * fractional part for the time of day.
