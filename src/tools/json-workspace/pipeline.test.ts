@@ -212,7 +212,6 @@ describe('pipeline runOp', () => {
   });
 });
 
-
 describe('pipeline numeric fidelity', () => {
   const unsafe = '{"accountId":9007199254740993}';
 
