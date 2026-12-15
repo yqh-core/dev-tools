@@ -3,6 +3,8 @@ import JSON5 from 'json5';
 import { useStorage } from '@vueuse/core';
 import { formatJson } from './json.models';
 import { withDefaultOnError } from '@/utils/defaults';
+import { isNotThrowing } from '@/utils/boolean';
+import { jsonNumberPrecisionError } from '@/utils/json-number-precision';
 import { useValidation } from '@/composable/validation';
 import TextareaCopyable from '@/components/TextareaCopyable.vue';
 
@@ -17,8 +19,13 @@ const rawJsonValidation = useValidation({
   source: rawJson,
   rules: [
     {
-      validator: v => v === '' || JSON5.parse(v),
+      validator: v => v === '' || isNotThrowing(() => JSON5.parse(v)),
       message: 'Provided JSON is not valid.',
+    },
+    {
+      validator: v => v === '' || jsonNumberPrecisionError(v) === '',
+      message: '{0}',
+      getErrorMessage: v => jsonNumberPrecisionError(v),
     },
   ],
 });
