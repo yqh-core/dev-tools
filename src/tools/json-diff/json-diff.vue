@@ -7,6 +7,7 @@ import { type ArrayComparisonMode, diff, flattenDifferences, parseIgnorePaths } 
 import type { Difference } from './json-diff.types';
 import type { JsonDiffWorkerResponse } from './json-diff.worker.types';
 import { isNotThrowing } from '@/utils/boolean';
+import { jsonNumberPrecisionError } from '@/utils/json-number-precision';
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const WORKER_THRESHOLD = 150_000;
@@ -67,6 +68,13 @@ function compareInputs() {
     return;
   }
   if (!leftText.trim() || !rightText.trim()) {
+    return;
+  }
+
+  const leftPrecisionError = jsonNumberPrecisionError(leftText);
+  const rightPrecisionError = jsonNumberPrecisionError(rightText);
+  if (leftPrecisionError || rightPrecisionError) {
+    comparisonError.value = leftPrecisionError || rightPrecisionError;
     return;
   }
 

@@ -211,3 +211,28 @@ describe('pipeline runOp', () => {
     }
   });
 });
+
+describe('pipeline numeric fidelity', () => {
+  const unsafe = '{"accountId":9007199254740993}';
+
+  it.each(['format', 'minify', 'tree', 'query', 'transform'] as const)('%s refuses unsafe numeric input before serialization', (op) => {
+    const result = runOp(op, unsafe, { query: '$.accountId', target: 'yaml' });
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.error).toContain('cannot be safely round-tripped');
+      expect(result.error).toContain('prevent rounding');
+    }
+  });
+
+  it('refuses unsafe values on either side of a diff', () => {
+    const leftUnsafe = runOp('diff', unsafe, { other: '{"accountId":1}' });
+    const rightUnsafe = runOp('diff', '{"accountId":1}', { other: unsafe });
+
+    expect(leftUnsafe.ok).toBe(false);
+    expect(rightUnsafe.ok).toBe(false);
+    if (!leftUnsafe.ok && !rightUnsafe.ok) {
+      expect(leftUnsafe.error).toContain('prevent rounding');
+      expect(rightUnsafe.error).toContain('prevent rounding');
+    }
+  });
+});
