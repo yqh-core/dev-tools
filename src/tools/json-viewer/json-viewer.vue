@@ -23,7 +23,7 @@ const rawJsonValidation = useValidation({
       message: 'Provided JSON is not valid.',
     },
     {
-      validator: v => v === '' || jsonNumberPrecisionError(v) === '',
+      validator: v => v === '' || !isNotThrowing(() => JSON5.parse(v)) || jsonNumberPrecisionError(v) === '',
       message: '{0}',
       getErrorMessage: v => jsonNumberPrecisionError(v),
     },
