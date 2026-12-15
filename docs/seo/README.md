@@ -1,6 +1,6 @@
-## Latest Mainline status — 2026-12-15 (PRs #574 and #577 integrated)
+## Latest Mainline status — 2026-12-15 (PRs #574, #577 and #578 integrated; date-parser batch active)
 
-**Current Main:** `aff8f631c1312c068d6ca7c5b4598cdbcf47a712` (PR #577 squash merge).
+**Current Main before active date-parser batch:** `a49657d26909f0051c7c7924087c96c43819200c` (PR #578 documentation-only closeout merge).
 
 PR [#574](https://github.com/yqh-core/dev-tools/pull/574) closes the existing P2 correctness batch for `/roman-numeral-converter/`:
 - Empty and whitespace-only Roman input is invalid; it no longer renders or copies a misleading zero.
@@ -24,16 +24,28 @@ PR [#577](https://github.com/yqh-core/dev-tools/pull/577), branch `seo/percentag
 - This is existing-route correctness only: no route, title/H1/meta, keyword mapping, canonical, robots, Sitemap, protected editorial copy, analytics, ads, CMP/consent or Production setting changed.
 - Exact-head CI [#49441499487](https://github.com/yqh-core/dev-tools/actions/runs/49441499487) and independent Verify [#49441499481](https://github.com/yqh-core/dev-tools/actions/runs/49441499481) both completed **SUCCESS** on `892b82faac4e37d7e66dead3bdb3e53f44924481`; the Cloudflare Pages Preview was successful. PR #577 was squash-merged as `aff8f631c1312c068d6ca7c5b4598cdbcf47a712`. This is exact-head CI/Verify and Preview evidence; it is not proof of a Production deployment or fresh Production crawl.
 
+### Active P1 existing-route batch — Date Converter and Unix Timestamp Converter
+
+The branch `seo/date-time-strict-calendar-validation-2026-12-15` addresses a source-confirmed date-integrity defect on existing `/date-converter/` and `/unix-timestamp-converter/` routes. Native `new Date()` accepts impossible calendar dates by normalizing them (for example, `2023-02-31T12:00:00Z` becomes March 3) and may ignore a mismatched RFC 7231 weekday. The browser runtime behavior was reproduced directly.
+
+- RFC 3339 inputs now use date-fns `parseISO` in both route components.
+- RFC 7231 / UTC strings now use a shared exact round-trip parser; manual format selection can no longer bypass the weekday/calendar check.
+- General JS locale date input remains unchanged.
+- Unit and Chromium coverage exercises impossible dates, an actual leap day, mismatched weekday and canonical weekday on both routes.
+- Acceptance: [Strict calendar validation in date converters](./methodology/acceptance-2026-12-15-date-calendar-strictness.md).
+- Existing routes only: no URL, title/H1/description, keyword mapping, canonical, robots, Sitemap, protected editorial copy, analytics, ads/CMP or Production configuration change.
+- Branch PR validation is pending; no merge or Production deployment/crawl is claimed.
+
 ### Preserved SEO and commercialization boundaries
 - 121 tool routes, 121 EN/ZH guide records, 116 primary keywords + 5 intentional aliases, 206 Sitemap URLs, 30% guide novelty safeguard and English-first single-URL architecture remain unchanged.
 - S1–S12 and S1′ public-copy freeze remains active. No protected editorial changes without coordinated clearance.
 - All user-facing features remain free. Organic Search is acquisition; AdSense is intended revenue only after property-specific approval and policy/consent readiness.
 - AdSense remains **BLOCKED / UNKNOWN** under [Issue #196](https://github.com/yqh-core/dev-tools/issues/196), pending owner-side Sites/ads.txt, site details, Policy Center Regulatory/TCF and Privacy & Messaging / certified CMP evidence. No review request, placement, Auto ads or CMP/consent mutation.
 - Issue #195 remains evidence-gated; no speculative CSP/CORS, DNS, Cloudflare, Pages, Worker or Production changes.
-- No traffic, GSC, GA4 event, Bing performance, rankings, ad metrics or revenue data accessed. The latest completed Production crawl predates PR #574; neither PR #574 nor #577 is represented as a new Production crawl/deploy.
+- No traffic, GSC, GA4 event, Bing performance, rankings, ad metrics or revenue data accessed. The latest completed Production crawl predates PR #574; PRs #574, #577 and #578 are not represented as a new Production crawl/deploy.
 
 ### Next work selection
-With PR #577 integrated, select the next Main-only existing-route or tool-to-guide task from a fresh source-backed inspection, with a reproducible task defect and acceptance test. Do not add thin pages or parallel SEO registries.
+After the date-parser batch closes, select the next Main-only existing-route or tool-to-guide task from a fresh source-backed inspection, with a reproducible task defect and acceptance test. Do not add thin pages or parallel SEO registries.
 
 ---
 ## Historical Mainline snapshot — 2026-12-14 (PRs #560–#569 integrated)
