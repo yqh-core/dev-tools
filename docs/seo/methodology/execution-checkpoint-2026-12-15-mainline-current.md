@@ -19,7 +19,7 @@ PR [#576](https://github.com/yqh-core/dev-tools/pull/576) synchronized the lates
 
 PR [#578](https://github.com/yqh-core/dev-tools/pull/578) updated the SEO README and current Mainline checkpoint after PR #577. It was documentation-only and merged as `a49657d26909f0051c7c7924087c96c43819200c`; exact-head CI #49462962629 and Verify #49462962681 both completed **SUCCESS**.
 
-PR [#579](https://github.com/yqh-core/dev-tools/pull/579) fixed strict calendar parsing on `/date-converter/` and `/unix-timestamp-converter/`. Exact head `7b6319a3887af214485f2538bdae378a0dfeb36f` passed CI #49463474179 and independent Verify #49463474254; squash merge commit: `2e2f771eaad6c60b5c7536e9988a46b12b8581f1`. Post-merge CI #49470427910 is **SUCCESS**; post-merge Verify #49470427859 is still running its independent API Studio validation, with Main validation reused/skipped under the exact-tree classifier. This is not Production deploy/crawl evidence.
+PR [#579](https://github.com/yqh-core/dev-tools/pull/579) fixed strict calendar parsing on `/date-converter/` and `/unix-timestamp-converter/`. Exact head `7b6319a3887af214485f2538bdae378a0dfeb36f` passed CI #49463474179 and independent Verify #49463474254; squash merge commit: `2e2f771eaad6c60b5c7536e9988a46b12b8581f1`. Post-merge CI #49470427910 and Verify #49470427859 both completed **SUCCESS**; Verify's independent API Studio validation and aggregate Build passed, while Main validation was skipped under the exact-tree classifier after exact-head Main validation had passed. This is not Production deploy/crawl evidence.
 
 PR #570 remains the immediately preceding runtime change: it fixed GuideArticle's stale content during asynchronous route/locale transitions and added a delayed-Chinese-chunk Chromium regression. Its merge commit is `763832d91dd8f341a3978a38de94e11674ad8769`.
 
@@ -98,7 +98,7 @@ This is an existing P1 route correctness fix. No URL, page title/H1/description,
 - Chromium regressions on both routes cover February 31 rejection, valid leap day acceptance, weekday mismatch rejection and canonical weekday acceptance.
 - Exact-head CI [#49463474179](https://github.com/yqh-core/dev-tools/actions/runs/49463474179) and independent Verify [#49463474254](https://github.com/yqh-core/dev-tools/actions/runs/49463474254) both completed **SUCCESS** on the exact PR head.
 - PR #579 squash-merged as `2e2f771eaad6c60b5c7536e9988a46b12b8581f1`.
-- Post-merge CI [#49470427910](https://github.com/yqh-core/dev-tools/actions/runs/49470427910) is **SUCCESS**. Post-merge Verify [#49470427859](https://github.com/yqh-core/dev-tools/actions/runs/49470427859) remains in progress for independent API Studio validation; Main validation was skipped by exact-tree reuse after the PR head's successful Main validation. No Production deployment, Preview success or fresh Production crawl is claimed.
+- Post-merge CI [#49470427910](https://github.com/yqh-core/dev-tools/actions/runs/49470427910) is **SUCCESS**. Post-merge Verify [#49470427859](https://github.com/yqh-core/dev-tools/actions/runs/49470427859) completed **SUCCESS**, including independent API Studio validation and aggregate Build; Main validation was skipped by exact-tree reuse after the PR head's successful Main validation. No Production deployment, Preview success or fresh Production crawl is claimed.
 
 No route, public copy, metadata, keyword mapping, canonical, robots, Sitemap, guide content, protected editorial copy, analytics, ads, CMP/consent, DNS, Cloudflare, Pages, Worker or Production setting changed. No traffic/GSC/GA4/Bing/ranking/revenue data used.
 
@@ -139,7 +139,7 @@ No route, public copy, metadata, keyword mapping, canonical, robots, Sitemap, gu
 - PR #576: documentation-only; merged as `7bd523df143076f6d02b0d79acdbc0b7153fd695`; final exact-head CI #49440886383 and Verify #49440886455 **SUCCESS**.
 - PR #577: merged as `aff8f631c1312c068d6ca7c5b4598cdbcf47a712`; exact-head SHA `892b82faac4e37d7e66dead3bdb3e53f44924481`; CI #49441499487 and independent Verify #49441499481 both **SUCCESS**; Cloudflare Pages Preview successful. This is not Production deployment/crawl evidence.
 - PR #578: documentation-only; merged as `a49657d26909f0051c7c7924087c96c43819200c`; exact-head CI #49462962629 and Verify #49462962681 both **SUCCESS**.
-- PR #579: merged as `2e2f771eaad6c60b5c7536e9988a46b12b8581f1`; exact PR head `7b6319a3887af214485f2538bdae378a0dfeb36f`; exact-head CI #49463474179 and Verify #49463474254 **SUCCESS**. Post-merge CI #49470427910 **SUCCESS**; Verify #49470427859 remained in progress for API Studio validation at checkpoint time.
+- PR #579: merged as `2e2f771eaad6c60b5c7536e9988a46b12b8581f1`; exact PR head `7b6319a3887af214485f2538bdae378a0dfeb36f`; exact-head CI #49463474179 and Verify #49463474254 **SUCCESS**. Post-merge CI #49470427910 and Verify #49470427859 **SUCCESS**; Verify's API Studio validation and aggregate Build passed, and Main validation was skipped after exact-head validation was reused.
 - Duplicate PR #571: closed without merge; overlapping Lint failure was due to two arrow-parens violations.
 - Production deployment/crawl after PR #579: **NOT VERIFIED**. The 260-URL production crawl remains tied to the older `603dc60` application revision.
 - AdSense account approval / serving / CMP readiness: **BLOCKED / UNKNOWN**.
