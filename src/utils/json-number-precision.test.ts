@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { assertSafeJsonNumbers, JsonNumberPrecisionError, jsonNumberPrecisionError } from './json-number-precision';
+import { assertSafeJsonNumbers, jsonNumberPrecisionError, JsonNumberPrecisionError } from './json-number-precision';
 
 describe('JSON numeric precision guard', () => {
   it.each([
