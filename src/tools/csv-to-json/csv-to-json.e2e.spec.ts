@@ -48,7 +48,7 @@ test.describe('P1 browser acceptance - CSV to JSON', () => {
   });
 
   test('keeps source headers when an extra-cell key would collide', async ({ page }) => {
-    await input(page).fill('name,__extra_1,__extra_1__2\\nAda,kept,also,overflow');
+    await input(page).fill('name,__extra_1,__extra_1__2\nAda,kept,also,overflow');
 
     await expect(page.getByText('(1 rows × 4 cols)', { exact: true })).toBeVisible();
     await expect(page.locator('table thead')).toContainText('__extra_1');
