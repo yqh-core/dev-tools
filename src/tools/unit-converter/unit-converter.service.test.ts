@@ -133,5 +133,4 @@ describe('Temperature affine conversion', () => {
     expect(result.Fahrenheit).toBe(fahrenheit);
     expect(Number.isFinite(result.Kelvin)).toBe(true);
   });
-
 });
