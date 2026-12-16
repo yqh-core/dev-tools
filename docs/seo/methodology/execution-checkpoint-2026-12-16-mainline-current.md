@@ -52,14 +52,23 @@ The exact-Main Production crawl run #49572002916 was gated on the deployed Main 
 
 The browser-side generator initialization, generate/copy interaction, keyboard behavior and fresh-profile service-worker state were not verified by the crawler. Do not claim the tool interaction itself is browser-confirmed broken or fixed.
 
-### Repository/cache evidence checked
+### Original Production artifact and repository/cache evidence checked
 
+The original crawler artifact ZIP (artifact 16895829594 from run #49572002916) was downloaded and inspected, rather than relying only on the enforcement summary.
+
+- The report lists 251 HTML-classified responses (the missing JavaScript request's 404 body is also HTML). Its aggregate cache table records 250 responses with Cache-Control public, max-age=0, must-revalidate; 7 with public, max-age=14400, must-revalidate; 2 with public, max-age=31536000, immutable; and 1 with no-store.
+- The same aggregate table records CF-Cache-Status values: DYNAMIC (250), REVALIDATED (6), HIT (1), BYPASS (1), MISS (1) and EXPIRED (1). These values are aggregated across the crawl and are not mapped to each URL in the exported report. They must not be used to claim which individual response was HIT or carried the single Age observation.
+- The current shared JavaScript bundle, /assets/index-d948c395.js, returned HTTP 200 (1,145,432 bytes); the stylesheet /assets/index-9e6a6bb1.css also returned HTTP 200 (57,206 bytes).
+- The distinct /assets/index-9d8b9f79.js request returned HTTP 404 (1,978 bytes) and had no usable cacheLifetime value in the results record.
+- This evidence makes a sitewide long-lived stale-HTML cache less likely: the 250 ordinary HTML responses were observed with DYNAMIC status and the dominant HTML revalidation policy. It does not conclusively exclude one URL-specific cache anomaly because the exported header aggregation does not retain a per-URL header mapping, and the exact page HTML body was not included in the artifact.
+
+Repository observations remain:
 - Current public/_headers gives immutable caching only to /assets/*; it does not define a separate Cache-Control rule for the HTML documents.
 - Current Vite PWA configuration uses the generated service worker with autoUpdate. The inspected configuration does not define a custom runtime API-cache rule; this does not prove the generated worker's complete cache behavior or a visitor's current browser cache state.
-- Cloudflare Pages documentation says Pages static HTML defaults to revalidation, while custom Cache Rules or legacy Page Rules on a proxied custom domain can take precedence and can make stale HTML possible across deployments. These are diagnostic possibilities, not proof that a particular rule exists on this zone.
-- The exact current Production HTML response headers, cache status/age, served script reference and zone-level Cache Rules were not available from this repository-only inspection.
+- Cloudflare Pages documentation says Pages static HTML defaults to revalidation, while custom Cache Rules or legacy Page Rules on a proxied custom domain can take precedence. That remains a read-only diagnostic possibility, not proof that such a rule exists on this zone.
+- The exact response header set for the Random Port Generator HTML and the individual cache status/age for the failing JS URL remain unavailable.
 
-**No Cloudflare, DNS, Pages, Worker, cache rule, purge, secret or Production setting was changed.** No root cause is inferred from the _headers file alone.
+**No Cloudflare, DNS, Pages, Worker, cache rule, purge, secret or Production setting was changed.** The broad stale-HTML explanation is downgraded, not declared impossible; no source fix is selected before the page's actual script reference and deployed asset manifest are compared.
 
 ### Issue #590 acceptance sequence
 
