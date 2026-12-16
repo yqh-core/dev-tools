@@ -1,7 +1,8 @@
 # DigDevBox Mainline SEO and commercialization checkpoint — 2026-12-16
 
 **Repository:** yqh-core/dev-tools  
-**Current documentation/control Main:** 6b8123af30cfe83a7ecb9ff95bfdb8b2fc791f17 (PR #602 merged).  
+**Main HEAD before this documentation checkpoint:** 6b8123af30cfe83a7ecb9ff95bfdb8b2fc791f17 (PR #602 merged; this was the base immediately before PR #603).  
+**Checkpoint integration:** PR #603 merged as c6626b4cd454a1c81e546ae27e3c51addcf163ec; exact-head CI #49807301241 and independent Verify #49807301418 both SUCCESS.  
 **Current application Main:** 9543792c4444ab3e7972369012db07ebea3dd672  
 **Timezone:** Asia/Taipei (UTC+8)  
 **Scope:** DigDevBox main site only. This checkpoint is based on repository source, exact GitHub checks and the dated Production crawl below. It is not a traffic or revenue report.
