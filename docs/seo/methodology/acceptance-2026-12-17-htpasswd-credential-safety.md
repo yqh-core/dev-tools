@@ -25,7 +25,7 @@ The route's existing service already rejects empty usernames and passwords, so n
 1. Initial username and password controls are empty.
 2. Clicking Generate before entering a username shows the existing username-required validation and produces no output.
 3. Both password-entry controls render with `type=password` and remain masked unless the user activates the existing show/hide affordance.
-4. Existing browser coverage still verifies multi-user APR1 output, independent salts, duplicate-name and empty-password rejection, download, verifier round-trip, bcrypt output and 390px layout.
+4. Existing browser coverage still verifies multi-user APR1 output, independent salts, duplicate-name and empty-password rejection, download, verifier round-trip, bcrypt output and 390px layout. The 390px flow explicitly supplies credentials after the form's new empty default.
 5. Existing shared `secureRandomInt` tests retain coverage for rejection sampling and invalid random-source values.
 6. Exact-head CI and independent Verify must both be terminal SUCCESS before merge. The existing Verify Main Chromium cohort already owns this route's E2E file; do not add a separate workflow or duplicate lane.
 
