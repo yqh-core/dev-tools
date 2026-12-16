@@ -27,7 +27,8 @@ All tools and capabilities remain free/local-first. Organic Search remains the a
 ## Validation and release
 
 - Source and test changes are recorded on the candidate branch. The first candidate CI exposed one import-order lint error; this was corrected and the latest candidate then also added masked password fields. The earlier failure is not evidence about the current head.
-- PR exact-head CI / independent Verify: PENDING until GitHub reports terminal results on the final head.
+- The first exact-head Verify built the application successfully but exposed an outdated 390px E2E setup that relied on the removed preset account (it only filled a second row, leaving row one invalid). The regression now fills the initial row as a real user does; no production product logic change was required.
+- Re-run exact-head CI / independent Verify after this E2E correction; merge remains blocked until both are terminal SUCCESS.
 - Production deployment and live task acceptance: NOT CLAIMED.
 - No manual workflow dispatch, GSC, GA4, Bing performance, traffic, ranking, ad-performance or revenue query.
 - No DNS, Cloudflare, Pages, Worker, secret, billing or Production setting changed.
