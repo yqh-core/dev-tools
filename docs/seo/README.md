@@ -1,6 +1,18 @@
-## Latest Mainline status — 2026-12-15 (PRs #574, #577, #578, #579, #581, #583 and #584 integrated; YAML integrity candidate active)
+# Current Mainline pointer — 2026-12-16
 
-**Current application Main:** `cf45630f15bdda820b1f5cb9f64a3653c77fb75d` (PR #584 squash merge; PR #583 is its parent).
+**Current application Main:** b74a09c001d73235f09fb609592235768d1d7e43  
+**Authoritative checkpoint:** [Execution and commercialization checkpoint — 2026-12-16](./methodology/execution-checkpoint-2026-12-16-mainline-current.md)  
+**Latest integrated reliability regression:** [PR #593](https://github.com/yqh-core/dev-tools/pull/593), merged as `b74a09c`; Production Issue #590 remains open.  
+**Highest-priority open issue:** [#590 — Production asset reference on Random Port Generator](https://github.com/yqh-core/dev-tools/issues/590)  
+**Commercialization gate:** [#196 — AdSense owner-side site readiness and Policy Center audit](https://github.com/yqh-core/dev-tools/issues/196), still BLOCKED / UNKNOWN.
+
+This pointer supersedes older dated Mainline snapshots below. Their details remain as historical evidence; their former active-candidate labels are not current status. No traffic, Search Console, analytics, ranking, advertising-performance or revenue data is included in the current checkpoint.
+
+---
+
+## Historical Mainline status — 2026-12-15 (superseded by the 2026-12-16 checkpoint)
+
+**Application Main at this historical snapshot:** `cf45630f15bdda820b1f5cb9f64a3653c77fb75d` (PR #584 squash merge; PR #583 is its parent).
 
 PR [#574](https://github.com/yqh-core/dev-tools/pull/574) closes the existing P2 correctness batch for `/roman-numeral-converter/`:
 - Empty and whitespace-only Roman input is invalid; it no longer renders or copies a misleading zero.
