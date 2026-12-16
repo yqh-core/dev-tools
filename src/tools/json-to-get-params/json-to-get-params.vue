@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { jsonNumberPrecisionError } from '@/utils/json-number-precision';
+
 type Direction = 'to-get' | 'to-json';
 
 const input = useStorage('json-to-get-params:input', '');
@@ -71,7 +73,15 @@ const result = computed(() => {
 
   if (direction.value === 'to-get') {
     try {
-      const pairs = flatten(JSON.parse(raw), '', []);
+      // Parse only to preserve the existing JSON syntax feedback. Do not use
+      // any parsed numeric value until the original tokens pass the precision guard.
+      const parsed = JSON.parse(raw);
+      const precisionError = jsonNumberPrecisionError(raw);
+      if (precisionError !== '') {
+        return { output: '', error: precisionError };
+      }
+
+      const pairs = flatten(parsed, '', []);
       const output = pairs.map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join('&');
       return { output, error: '' };
     }
