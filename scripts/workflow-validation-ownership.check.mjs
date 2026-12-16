@@ -13,6 +13,7 @@ const postDeploySmoke = await readFile(new URL('../.github/workflows/post-deploy
 const releaseDetector = await readFile(new URL('./detect-post-deploy-release.mjs', import.meta.url), 'utf8');
 const unitConverterSmoke = await readFile(new URL('./lib/unit-converter-production-smoke.mjs', import.meta.url), 'utf8');
 const crontabSmoke = await readFile(new URL('./smoke-crontab-generator-production.mjs', import.meta.url), 'utf8');
+const randomPortE2E = await readFile(new URL('../src/tools/random-port-generator/random-port-generator.e2e.spec.ts', import.meta.url), 'utf8');
 const aggregate = await readFile(new URL('./verify-gate-aggregation.mjs', import.meta.url), 'utf8');
 const classifier = await readFile(new URL('./classify-docs-only.mjs', import.meta.url), 'utf8');
 const ciWorkflow = await readFile(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8');
@@ -357,4 +358,14 @@ test('Post-deploy Production smoke verifies the Crontab Generator route and its 
     origin: 'https://www.digdevbox.com',
   });
   assert.equal(rejected.ok, false);
+});
+
+test('Post-deploy Production smoke verifies Random Port Generator assets and its real task journey', () => {
+  assert.ok(postDeploySmoke.includes('name: Verify Random Port Generator production assets and Generate/Refresh/Copy at desktop and 320px'));
+  assert.ok(postDeploySmoke.includes('run: pnpm exec playwright test src/tools/random-port-generator/random-port-generator.e2e.spec.ts --project=chromium --reporter=line'));
+  assert.ok(randomPortE2E.includes("test('loads all route assets, refreshes a valid port and copies the exact result'"));
+  assert.ok(randomPortE2E.includes("test('keeps the port and actions inside a 320px viewport'"));
+  assert.ok(randomPortE2E.includes('failedAssets'));
+  assert.ok(randomPortE2E.includes("grantPermissions(['clipboard-read', 'clipboard-write'])"));
+  assert.ok(releaseDetector.includes("controlFiles.includes('.github/workflows/post-deploy-seo-smoke.yml')"));
 });
