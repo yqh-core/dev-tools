@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import convert from 'xml-js';
 import JSON5 from 'json5';
+import { jsonNumberPrecisionError } from '@/utils/json-number-precision';
 import { withDefaultOnError } from '@/utils/defaults';
 import type { UseValidationRule } from '@/composable/validation';
 import CInputText from '@/ui/c-input-text/c-input-text.vue';
@@ -168,6 +169,10 @@ function transformer(value: string) {
     return '';
   }
 
+  if (value.trim() === '' || jsonNumberPrecisionError(value) !== '') {
+    return '';
+  }
+
   return withDefaultOnError(() => {
     const parsed = JSON5.parse(value);
     const withArrayNames = renameArrayItems(parsed, arrayItemName.value.trim());
@@ -178,6 +183,11 @@ function transformer(value: string) {
 }
 
 const rules: UseValidationRule<string>[] = [
+  {
+    validator: (v: string) => v.trim() === '' || jsonNumberPrecisionError(v) === '',
+    message: '{0}',
+    getErrorMessage: value => jsonNumberPrecisionError(value),
+  },
   {
     validator: (v: string) => v === '' || JSON5.parse(v),
     message: 'Provided JSON is not valid.',

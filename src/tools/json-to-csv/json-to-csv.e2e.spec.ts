@@ -23,6 +23,23 @@ test.describe('SEO existing-route acceptance - JSON to CSV', () => {
     await expect(output(page)).toContainText('19,22000,Female,France,N');
   });
 
+  test('refuses precision-losing numbers and recovers when exact identifiers are quoted', async ({ page }) => {
+    const source = input(page);
+    const result = output(page);
+
+    await source.fill('[{ id: 9007199254740993 }]');
+    await expect(page.locator('.feedback')).toContainText('cannot be safely round-tripped');
+    await expect(result).toBeEmpty();
+
+    await source.fill('[{ amount: 0.10000000000000001 }]');
+    await expect(page.locator('.feedback')).toContainText('cannot be safely round-tripped');
+    await expect(result).toBeEmpty();
+
+    await source.fill('[{ id: "9007199254740993" }]');
+    await expect(page.locator('.feedback')).toHaveCount(0);
+    await expect(result).toContainText('9007199254740993');
+  });
+
   test('reports malformed JSON and unsupported input shapes', async ({ page }) => {
     await input(page).fill('{not valid JSON');
     await expect(page.getByText('Provided JSON is not valid.', { exact: true })).toBeVisible();

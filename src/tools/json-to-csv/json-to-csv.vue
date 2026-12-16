@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import JSON5 from 'json5';
 import { convertArrayToCsv, csvShapeError } from './json-to-csv.service';
+import { jsonNumberPrecisionError } from '@/utils/json-number-precision';
 import type { UseValidationRule } from '@/composable/validation';
 import { withDefaultOnError } from '@/utils/defaults';
 
 function transformer(value: string) {
   return withDefaultOnError(() => {
-    if (value === '') {
+    if (value.trim() === '' || jsonNumberPrecisionError(value) !== '') {
       return '';
     }
     const parsed = JSON5.parse(value);
@@ -17,6 +18,11 @@ function transformer(value: string) {
 }
 
 const rules: UseValidationRule<string>[] = [
+  {
+    validator: (v: string) => v.trim() === '' || jsonNumberPrecisionError(v) === '',
+    message: '{0}',
+    getErrorMessage: value => jsonNumberPrecisionError(value),
+  },
   {
     validator: (v: string) => {
       if (v.trim() === '') {
