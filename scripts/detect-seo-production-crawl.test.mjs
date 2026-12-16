@@ -145,6 +145,43 @@ describe('SEO production crawl change classification', () => {
     expect(decision.reason).toMatch(/superseded event/);
   });
 
+  it('continues a superseded Verify crawl only after the detector proves later Main commits are non-deployable', () => {
+    const decision = classifyProductionCrawl({
+      eventName: 'workflow_run',
+      source: {
+        conclusion: 'success',
+        head_branch: 'main',
+        head_sha: 'a'.repeat(40),
+      },
+      currentMainSha: 'b'.repeat(40),
+      mainAdvanceSafe: true,
+      changedFiles: ['src/tools/json-to-get-params/json-to-get-params.vue'],
+    });
+
+    expect(decision.shouldRun).toBe(true);
+    expect(decision.waitForDeploy).toBe(true);
+    expect(decision.siteScope).toBe('main');
+    expect(decision.siteMatrix.include.map(site => site.slug)).toEqual(['main']);
+    expect(decision.deployableFiles).toEqual(['src/tools/json-to-get-params/json-to-get-params.vue']);
+  });
+
+  it('does not treat a superseded Verify event as safe without the ancestry proof flag', () => {
+    const decision = classifyProductionCrawl({
+      eventName: 'workflow_run',
+      source: {
+        conclusion: 'success',
+        head_branch: 'main',
+        head_sha: 'a'.repeat(40),
+      },
+      currentMainSha: 'b'.repeat(40),
+      changedFiles: ['src/tools/example/example.vue'],
+      mainAdvanceSafe: false,
+    });
+
+    expect(decision.shouldRun).toBe(false);
+    expect(decision.siteScope).toBe('none');
+  });
+
   it('loads the current Main detector for workflow_run events so stale commits can self-skip', () => {
     const workflow = readFileSync(
       new URL('../.github/workflows/seo-production-crawl.yml', import.meta.url),
