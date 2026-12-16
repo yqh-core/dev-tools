@@ -18,6 +18,23 @@ test.describe('P2 existing-route acceptance - JSON to XML', () => {
     await expect(page.getByTestId('area-content')).toContainText('<root><item>one</item><nested><value>two</value></nested></root>');
   });
 
+  test('refuses precision-losing numbers and recovers when exact identifiers are quoted', async ({ page }) => {
+    const source = page.getByTestId('input');
+    const result = page.getByTestId('area-content');
+
+    await source.fill('{ root: { id: 9007199254740993 } }');
+    await expect(page.locator('.feedback')).toContainText('cannot be safely round-tripped');
+    await expect(result).toBeEmpty();
+
+    await source.fill('{ root: { amount: 0.10000000000000001 } }');
+    await expect(page.locator('.feedback')).toContainText('cannot be safely round-tripped');
+    await expect(result).toBeEmpty();
+
+    await source.fill('{ root: { id: "9007199254740993" } }');
+    await expect(page.locator('.feedback')).toHaveCount(0);
+    await expect(result).toContainText('<root><id>9007199254740993</id></root>');
+  });
+
   test('overrides the source root element name without changing nested elements', async ({ page }) => {
     await page.getByTestId('input').fill('{"source":{"item":"value"}}');
     await page.getByTestId('root-element-name').fill('document');
