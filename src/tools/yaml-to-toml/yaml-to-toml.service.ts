@@ -1,6 +1,45 @@
 import { stringify as stringifyToml } from 'iarna-toml-esm';
 import { parse as parseYaml } from 'yaml';
 
+const TOML_MIN_INTEGER = -(1n << 63n);
+const TOML_MAX_INTEGER = (1n << 63n) - 1n;
+
+export class YamlTomlIntegerRangeError extends Error {
+  constructor(value: bigint) {
+    super(
+      `YAML integer "${value.toString()}" is outside TOML's signed 64-bit integer range (-9223372036854775808 to 9223372036854775807). It cannot be represented in TOML; quote it only when the value is an identifier that should be text.`,
+    );
+    this.name = 'YamlTomlIntegerRangeError';
+  }
+}
+
+function assertTomlIntegerRange(value: unknown, seen = new WeakSet<object>()): void {
+  if (typeof value === 'bigint') {
+    if (value < TOML_MIN_INTEGER || value > TOML_MAX_INTEGER) {
+      throw new YamlTomlIntegerRangeError(value);
+    }
+    return;
+  }
+
+  if (value === null || typeof value !== 'object' || value instanceof Date || seen.has(value)) {
+    return;
+  }
+
+  seen.add(value);
+  const values = Array.isArray(value) ? value : Object.values(value);
+  for (const item of values) {
+    assertTomlIntegerRange(item, seen);
+  }
+}
+
+function parseYamlForToml(value: string): unknown {
+  // Preserve integer tokens as BigInt until the TOML range check and serializer.
+  // Parsing through Number first would silently round identifiers above 2^53 - 1.
+  const parsed = parseYaml(value, { intAsBigInt: true });
+  assertTomlIntegerRange(parsed);
+  return parsed;
+}
+
 function isMapping(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object'
     && value !== null
@@ -35,10 +74,12 @@ export function getYamlToTomlValidationMessage(value: string): string | null {
 
   let parsed: unknown;
   try {
-    parsed = parseYaml(value);
+    parsed = parseYamlForToml(value);
   }
-  catch {
-    return 'Provided YAML is not valid.';
+  catch (error) {
+    return error instanceof YamlTomlIntegerRangeError
+      ? error.message
+      : 'Provided YAML is not valid.';
   }
 
   if (!isMapping(parsed)) {
@@ -69,7 +110,7 @@ export function convertYamlToToml(value: string): string {
   }
 
   try {
-    return [stringifyToml(parseYaml(value))].flat().join('\n').trim();
+    return [stringifyToml(parseYamlForToml(value))].flat().join('\n').trim();
   }
   catch {
     return '';

@@ -1,7 +1,7 @@
 # DigDevBox Mainline SEO and commercialization checkpoint — 2026-12-16
 
 **Repository:** yqh-core/dev-tools  
-**Current application Main:** 11acb103220f31097e3b7b058355d74f83012214  
+**Current application Main:** b74a09c001d73235f09fb609592235768d1d7e43  
 **Timezone:** Asia/Taipei (UTC+8)  
 **Scope:** DigDevBox main site only. This checkpoint is based on repository source, exact GitHub checks and the dated Production crawl below. It is not a traffic or revenue report.
 
@@ -9,8 +9,8 @@
 
 The Main site remains in construction mode. The next increment is not more URLs or a wider keyword list: it is to protect the usefulness, reliability and discoverability of the existing product set.
 
-- **Current Main:** 11acb103220f31097e3b7b058355d74f83012214, following PR #594.
-- **Latest product-integrity changes:** PR #588 (TOML-to-JSON integer fidelity), PR #589 (CSV surplus-column collision handling), PR #593 (Random Port Generator production-mode runtime regression coverage) and PR #594 (JSON5 numeric-fidelity guards for JSON→YAML/CSV/XML) are merged.
+- **Current Main:** b74a09c001d73235f09fb609592235768d1d7e43, following PR #593.
+- **Latest product-integrity changes:** PR #588 (TOML-to-JSON integer fidelity), PR #589 (CSV surplus-column collision handling) and PR #593 (Random Port Generator production-mode runtime regression coverage) are merged.
 - **Highest-priority open Production gate:** Issue #590 — the Dec 15 exact-Main Production crawl found one missing hashed JavaScript asset referenced by Random Port Generator.
 - **SEO architecture:** preserve the existing 121-route / keyword / guide / sitemap source-of-truth system and its content-quality safeguards.
 - **Commercial model:** all DigDevBox features remain free. Organic Search is the acquisition channel; AdSense remains blocked/unknown pending owner-side approval, policy and CMP evidence under Issue #196.
@@ -33,35 +33,6 @@ Merged to Main as 3e6dfbfd33360c46e435d350f142bd17fe146f87 from exact PR head ea
 The shared CSV projection now allocates overflow-column names without overwriting source headers such as __extra_1. It keeps generated columns stable across rows, exposes the full preview shape, and reports the actual generated keys. The shared behavior covers both CSV-to-JSON and JSON Workspace's CSV Parse workflow.
 
 Exact-head CI #49568616952 and Verify #49568617080 concluded SUCCESS; Main and API Studio validation, build, and both CoderKit/API Studio Preview checks passed on that head. Post-merge Main CI #49571490019 was classified docs-only and its CI job skipped; post-merge Verify #49571489941 completed its build and API Studio validation while Main validation was skipped by the classifier. Do not describe those skipped post-merge jobs as a fresh Main runtime test.
-
-## PR #594 — JSON5 converter numeric-fidelity protection (merged 2026-12-16)
-
-[PR #594](https://github.com/yqh-core/dev-tools/pull/594) was squash-merged as Main commit `11acb103220f31097e3b7b058355d74f83012214` from exact head `464cf02a1ed2c3d808e79f608bcc469f9644b47c`.
-
-The batch closes a source-confirmed silent precision-loss gap in three existing JSON5 routes:
-- `/json-to-yaml-converter/`
-- `/json-to-csv/`
-- `/json-to-xml/`
-
-All three routes now call the shared `jsonNumberPrecisionError` before JSON5 parsing in the transformer, so unsafe integer or precision-changing decimal tokens cannot continue to produce transformed output. The validation layer still presents the actionable precision error. The existing route-specific syntax/shape/XML-name checks and JSON5 syntax remain intact. No route, title/H1/meta/body copy, keyword mapping, guide, canonical, robots, Sitemap, locale or internal-link changes were made.
-
-**Exact-head validation on `464cf02`:**
-- CI [#49726868736](https://github.com/yqh-core/dev-tools/actions/runs/49726868736): **SUCCESS**; lint, Worker lint/bundle, unit tests and typecheck succeeded.
-- Independent Verify [#49726868766](https://github.com/yqh-core/dev-tools/actions/runs/49726868766): **SUCCESS**.
-- Main Chromium: **574 passed / 0 failed**, including the three new precision-fidelity journeys.
-- Example coverage, SEO crawl-gate self-test, production-mode typecheck/build: **SUCCESS**.
-- All configured responsive screenshot uploads, artifact validation and manual-review artifact upload: **SUCCESS**. Production-mode Verify dist contained 1,144 files and artifact `16967317067` was uploaded (SHA-256 `cea7efb2f632b7373e3df03c2882cc63a4b204a01d8be7be49e42819663e6fb6`).
-- Exact-head CoderKit and API Studio Preview checks: **SUCCESS**, both identifying `464cf02`.
-- API Studio product validation was skipped by the changed-path classifier because this was a Main-only change; it is not represented as a fresh API Studio test pass.
-
-**Post-merge validation on Main `11acb10`:**
-- Main ref now resolves to `11acb103220f31097e3b7b058355d74f83012214`.
-- Push-triggered Verify [#49729039225](https://github.com/yqh-core/dev-tools/actions/runs/49729039225): aggregate **SUCCESS**. Build aggregation succeeded; Main validation and API Studio validation were skipped by the exact-tree classifier because the exact merged tree had already passed their required validation lanes on `464cf02`.
-- Push-triggered CI [#49729039188](https://github.com/yqh-core/dev-tools/actions/runs/49729039188): the duplicate CI lane was skipped by the exact-tree classifier after exact-head CI passed; the classifier itself succeeded. This is safe check reuse, not a second full CI run.
-- Post-merge wait-for-deployment and production smoke workflows [#49729077325](https://github.com/yqh-core/dev-tools/actions/runs/49729077325) and [#49729077231](https://github.com/yqh-core/dev-tools/actions/runs/49729077231) are still **IN PROGRESS** at this checkpoint snapshot. Do not describe Production deployment, production smoke or fresh Production crawl as passed. This automatic Main/Git integration pipeline is separate from Preview checks and does not close Issue #590.
-- The API Studio Pages check for the merge SHA was still building at this snapshot; do not describe it as terminal success.
-
-This batch does not address or close Production asset incident #590. No traffic, Search Console, GA4, ranking, ad-performance or revenue data was accessed. No Ads/CMP/consent, DNS, Cloudflare environment/cache/Worker or production-setting mutation was made by the repository change.
 
 ## 3. Production asset incident — Issue #590
 
