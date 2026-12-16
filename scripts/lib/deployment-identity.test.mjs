@@ -335,6 +335,7 @@ describe('SEO Production deployment wait accepts only proven non-deployable Main
       token: 'test-token',
       waitForDeploy: true,
       fetchImpl,
+      timeoutSignal: () => undefined,
       sleepImpl: async () => {},
       maxAttempts: 3,
     });
@@ -375,6 +376,7 @@ describe('SEO Production deployment wait accepts only proven non-deployable Main
       token: 'test-token',
       waitForDeploy: true,
       fetchImpl,
+      timeoutSignal: () => undefined,
       sleepImpl: async () => {},
     });
 
