@@ -32,8 +32,9 @@ test.describe('Tool - YAML to TOML', () => {
     ].join('\n'));
 
     // The TOML serializer may insert valid digit separators for readability.
-    // Ignore separators while checking that no integer digit was rounded.
-    const output = (await page.getByTestId('area-content').innerText()).replaceAll('_', '');
+    // Normalize separators only between digits, preserving underscores in keys.
+    const output = (await page.getByTestId('area-content').innerText())
+      .replace(/(\d)_(?=\d)/g, '$1');
     expect(output).toContain('account_id = 9007199254740993');
     expect(output).toContain('max = 9223372036854775807');
     expect(output).toContain('min = -9223372036854775808');

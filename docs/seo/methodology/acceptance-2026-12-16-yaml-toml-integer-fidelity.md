@@ -43,6 +43,7 @@ No new dependency, paid service, ad placement, consent/CMP, AdSense, DNS, Cloudf
 
 - Service tests cover signed 64-bit boundaries, values beyond those boundaries, nested arrays, and quoted large identifiers.
 - Chromium tests verify exact output and an actionable rejection with no partial output.
+- The serializer may use legal underscores between digits for readability; test normalization removes only digit separators and preserves meaningful underscores in TOML keys.
 - The existing Main Verify command already selects `src/tools/yaml-to-toml/yaml-to-toml.e2e.spec.ts`; keep the existing workflow lane and ownership inventory rather than creating a parallel workflow.
 - Exact-head CI, independent Verify, and relevant CoderKit Preview must reach terminal success before merge.
 - Record post-merge Main validation separately. Preview/CI are not Production deployment or fresh Production crawl evidence.

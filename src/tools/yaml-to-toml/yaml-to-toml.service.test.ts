@@ -44,9 +44,9 @@ describe('YAML to TOML conversion', () => {
     const output = convertYamlToToml(input);
     const parsed = parseToml(output) as Record<string, unknown>;
     const nested = parsed.nested as { ids: bigint[] };
-    // TOML permits digit separators; normalize the serializer's readability
-    // formatting before asserting that the exact source digits were retained.
-    const normalizedOutput = output.replaceAll('_', '');
+    // TOML permits digit separators. Normalize only separators between digits;
+    // do not remove underscores that are part of TOML keys such as account_id.
+    const normalizedOutput = output.replace(/(\d)_(?=\d)/g, '$1');
 
     expect(normalizedOutput).toContain('account_id = 9007199254740993');
     expect(normalizedOutput).toContain('max = 9223372036854775807');
