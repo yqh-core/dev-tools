@@ -277,6 +277,7 @@ describe('non-deployable Main advances after release classification', () => {
       { ...docsOnlyComparison, files: Array.from({ length: 300 }, () => ({ filename: 'README.md' })) },
       { ...docsOnlyComparison, files: [{ status: 'modified' }] },
       { ...docsOnlyComparison, files: [{ filename: 'renamed.md', status: 'renamed' }] },
+      { ...docsOnlyComparison, files: [{ filename: 'docs/seo/new.md', previous_filename: 'src/pages/old.vue', status: 'renamed' }] },
     ];
     for (const comparison of comparisons) {
       expect(inspectNonDeployableMainAdvance({
