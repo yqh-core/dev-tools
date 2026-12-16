@@ -137,6 +137,7 @@ async function main() {
   let changedFiles = [];
   let currentMainSha = '';
   let mainAdvanceComparison;
+  let mainAdvanceSafe = false;
 
   if (eventName === 'workflow_run'
       && source?.conclusion === 'success'
