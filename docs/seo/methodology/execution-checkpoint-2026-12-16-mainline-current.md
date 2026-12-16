@@ -1,7 +1,7 @@
 # DigDevBox Mainline SEO and commercialization checkpoint — 2026-12-16
 
 **Repository:** yqh-core/dev-tools  
-**Current application Main:** 11acb103220f31097e3b7b058355d74f83012214  
+**Current application Main:** 9543792c4444ab3e7972369012db07ebea3dd672  
 **Timezone:** Asia/Taipei (UTC+8)  
 **Scope:** DigDevBox main site only. This checkpoint is based on repository source, exact GitHub checks and the dated Production crawl below. It is not a traffic or revenue report.
 
@@ -9,8 +9,8 @@
 
 The Main site remains in construction mode. The next increment is not more URLs or a wider keyword list: it is to protect the usefulness, reliability and discoverability of the existing product set.
 
-- **Current Main:** 11acb103220f31097e3b7b058355d74f83012214, following PR #594.
-- **Latest product-integrity changes:** PR #588 (TOML-to-JSON integer fidelity), PR #589 (CSV surplus-column collision handling), PR #593 (Random Port Generator production-mode runtime regression coverage) and PR #594 (JSON5 numeric-fidelity guards for JSON→YAML/CSV/XML) are merged.
+- **Current Main:** 9543792c4444ab3e7972369012db07ebea3dd672, following PR #597. PR #595 is the documentation-only checkpoint and does not replace the application revision.
+- **Latest product-integrity changes:** PR #588 (TOML-to-JSON integer fidelity), PR #589 (CSV surplus-column collision handling), PR #593 (Random Port Generator production-mode runtime regression coverage), PR #594 (JSON5 converter precision guards), PR #596 (YAML-to-TOML signed 64-bit integer fidelity) and PR #597 (JSON-to-GET-parameters precision guard) are merged.
 - **Highest-priority open Production gate:** Issue #590 — the Dec 15 exact-Main Production crawl found one missing hashed JavaScript asset referenced by Random Port Generator.
 - **SEO architecture:** preserve the existing 121-route / keyword / guide / sitemap source-of-truth system and its content-quality safeguards.
 - **Commercial model:** all DigDevBox features remain free. Organic Search is the acquisition channel; AdSense remains blocked/unknown pending owner-side approval, policy and CMP evidence under Issue #196.
@@ -62,6 +62,43 @@ All three routes now call the shared `jsonNumberPrecisionError` before JSON5 par
 - The API Studio Pages check for the merge SHA was still building at this snapshot; do not describe it as terminal success.
 
 This batch does not address or close Production asset incident #590. No traffic, Search Console, GA4, ranking, ad-performance or revenue data was accessed. No Ads/CMP/consent, DNS, Cloudflare environment/cache/Worker or production-setting mutation was made by the repository change.
+
+## Current Mainline continuation — PR #596 and #597 (2026-12-16)
+
+The application Main has advanced from `11acb103` through two source-confirmed, existing-route data-integrity fixes. Both were merged only after exact-head CI, independent Main Verify, and relevant CoderKit Preview success.
+
+### PR #596 — YAML → TOML signed 64-bit integer fidelity
+
+[PR #596](https://github.com/yqh-core/dev-tools/pull/596) merged as `c8001df91ccbcb1970a7033199fea1a5e0caa0c8` from exact head `a769506f3cb87548d48d8475779b9c87a574968b`.
+
+- Exact-head CI [#49745056480](https://github.com/yqh-core/dev-tools/actions/runs/49745056480): **SUCCESS**.
+- Independent Verify [#49745056511](https://github.com/yqh-core/dev-tools/actions/runs/49745056511): **SUCCESS**, including Main validation and aggregate Build; API Studio validation correctly skipped by changed-path scope.
+- CoderKit Preview deployed the exact head `a769506`: https://c25f041b.coderkit.pages.dev .
+- Post-merge Main CI [#49756979602](https://github.com/yqh-core/dev-tools/actions/runs/49756979602) and Verify [#49756979566](https://github.com/yqh-core/dev-tools/actions/runs/49756979566) concluded **SUCCESS**. The merge-SHA workflows reuse the already successful exact-tree validation; distinguish skipped duplicate lanes from the full pre-merge validation.
+- Existing route only: `/yaml-to-toml/`. YAML integer scalars remain BigInt through range validation and TOML serialization; signed 64-bit boundaries are exact and out-of-range values fail closed. Quoted identifiers remain text.
+
+### PR #597 — JSON → GET parameters numeric precision
+
+[PR #597](https://github.com/yqh-core/dev-tools/pull/597) merged as `9543792c4444ab3e7972369012db07ebea3dd672` from exact head `d65e106b305ca9b75f69a8ee5aa343d647aa7c60`.
+
+- Exact-head CI [#49757369509](https://github.com/yqh-core/dev-tools/actions/runs/49757369509): **SUCCESS**.
+- Independent Verify [#49757369455](https://github.com/yqh-core/dev-tools/actions/runs/49757369455): **SUCCESS**, including Main validation and aggregate Build; API Studio validation correctly skipped by changed-path scope.
+- CoderKit Preview deployed exact head `d65e106`: https://9da89e3b.coderkit.pages.dev .
+- Post-merge Main CI [#49761510595](https://github.com/yqh-core/dev-tools/actions/runs/49761510595) and Verify [#49761510642](https://github.com/yqh-core/dev-tools/actions/runs/49761510642) concluded **SUCCESS**. Exact-tree reuse skipped duplicate full CI/Main validation on the merge SHA; the exact PR head above contains the full acceptance evidence.
+- Existing route only: `/json-to-get-params/`. The route first preserves its normal JSON syntax feedback, then applies the existing shared `jsonNumberPrecisionError` to the original tokens before using parsed values. Unsafe integers and precision-changing decimals produce visible guidance and no query output; quoted large identifiers and both safe-integer boundaries remain supported; GET params → JSON remains unchanged.
+- Acceptance: [JSON to GET parameters numeric precision](./acceptance-2026-12-16-json-to-get-params-precision.md).
+
+### Scope and SEO interpretation
+
+Both changes improve the correctness of existing user tasks. Neither creates URLs or changes title/H1/meta/body copy, keyword ownership, canonical, robots, Sitemap, locale architecture, guide inventory, or internal-link registries. The S1–S12 and S1′ editorial freezes remain unchanged. No traffic, Search Console, analytics, ranking, ad-performance or revenue data was accessed.
+
+The current Google Search Central guidance was rechecked on 2026-12-16:
+- [Search Essentials](https://developers.google.com/search/docs/essentials): helpful, reliable, people-first content; descriptive terms in prominent page elements; crawlable links; and accessible supporting resources remain core practices.
+- [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics): Google processes JavaScript through crawling, rendering and indexing. A document with HTTP 200 is queued for rendering subject to directives; non-200 document responses may skip rendering. A missing referenced asset is therefore a separate resource/rendering issue and must not be conflated with the document's own HTTP status.
+- [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content): retain first-hand task utility, accuracy, completeness and a satisfying user outcome; do not manufacture bulk pages or rewrite existing content for search engines alone.
+- [Link best practices](https://developers.google.com/search/docs/crawling-indexing/links-crawlable): use real crawlable anchors and contextual descriptive text; retain the existing source-of-truth internal-link graph.
+
+Applied to DigDevBox: keep improving task correctness and first-party resource/rendering reliability before pursuing page-count growth or generic keyword expansion. The 121-route architecture and current sitemap/content quality gates remain appropriate; no crawl-budget work is indicated by the current site size.
 
 ## 3. Production asset incident — Issue #590
 
