@@ -23,6 +23,7 @@ const mainSpecs = [
   'src/tools/json-viewer/json-viewer.e2e.spec.ts',
   'src/tools/password-generator/password-generator.e2e.spec.ts',
   'src/tools/uuid-generator/uuid-generator.e2e.spec.ts',
+  'src/tools/random-port-generator/random-port-generator.e2e.spec.ts',
   'src/tools/ulid-generator/ulid-generator.e2e.spec.ts',
   'src/tools/math-evaluator/math-evaluator.e2e.spec.ts',
   'src/tools/base64-string-converter/base64-string-converter.e2e.spec.ts',
@@ -160,6 +161,7 @@ const mainArtifacts = [
   'json-to-code-generation-responsive',
   'morse-code-converter-responsive',
   'roman-numeral-converter-responsive',
+  'random-port-generator-responsive',
 ];
 
 function jobSection(name, nextName) {
@@ -213,6 +215,13 @@ test('Main validation keeps its Cloudflare build and runs all Main browser specs
     assert.equal(mainValidation.split(spec).length - 1, 1, 'Main spec must appear exactly once: ' + spec);
     assert.ok(!apiStudioValidation.includes(spec), 'Main spec must not move to API Studio lane: ' + spec);
   }
+});
+
+test('Main route-asset regression is exercised against the explicit production-mode build', () => {
+  assert.ok(mainValidation.includes('VITE_VERCEL_ENV: production'));
+  assert.ok(mainValidation.includes('src/tools/random-port-generator/random-port-generator.e2e.spec.ts'));
+  assert.ok(mainValidation.includes('name: Upload Random Port Generator responsive screenshot'));
+  assert.ok(mainValidation.includes('test-results/**/random-port-generator-320.png'));
 });
 
 test('API Studio lane is path-gated and fails closed when the classifier is unavailable', () => {
