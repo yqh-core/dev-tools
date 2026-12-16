@@ -40,20 +40,46 @@ The Main site remains in construction mode. The next increment is not more URLs 
 
 No new routes, guides, keyword records, titles/H1/meta/body copy, canonical, robots, Sitemap, locale, internal-link graph, analytics, consent, advertising, AdSense, DNS, Cloudflare, Pages, Worker or Production setting changes were made in either batch.
 
-### Current Production incident boundary — Issue #590
+### Current Production incident boundary — Issue #590 (updated 2026-12-16)
 
-Issue [#590](https://github.com/yqh-core/dev-tools/issues/590) remains **OPEN / ROOT CAUSE UNKNOWN**. The original exact-Main Production crawl #49572002916 reported one 404 for `/assets/index-9d8b9f79.js` referenced by the HTTP-200 Random Port Generator document. PR #593 improved production-mode Verify fidelity and route browser regression coverage; it did not prove that the Production asset graph was repaired.
+Issue [#590](https://github.com/yqh-core/dev-tools/issues/590) remains **OPEN — RECOVERY OBSERVED ON `c8001df` / LATEST APPLICATION MAIN `9543792` NOT PRODUCTION-VERIFIED / ROOT CAUSE UNKNOWN / PRODUCTION TASK JOURNEY TO_VERIFY**.
 
-A fresh direct page/asset response could not be obtained through the current external web-access surface on 2026-12-16. Therefore this checkpoint does not claim that the old 404 is still reproducible today, nor that it has recovered. No Cloudflare Pages production build log/manifest, custom-domain response headers, cache rule, DNS, Worker or secret state was accessible or changed during this continuation. Root cause remains unknown until owner-side deployed manifest and exact served document-to-asset mapping are compared.
+#### Fresh Production recovery evidence on application Main `c8001df`
 
-Google Search Central's current crawling-error guidance says both server response and rendering matter, including loading/running embedded resources such as scripts; a soft 404 classification requires the rendered result to be blank, nearly blank or show a prominent error. Keep the distinction between an HTTP-200 document and a missing JS asset, and do not label this page a soft 404 without rendered-content evidence. Do not hide the resource with robots.txt, redirect it to the homepage, weaken the crawler gate or change cache rules speculatively.
+PR #596's Main application commit `c8001df91ccbcb1970a7033199fea1a5e0caa0c8` reached the exact Production identity gate. The later Main production crawl [#49757031987](https://github.com/yqh-core/dev-tools/actions/runs/49757031987) completed its deployment wait, Main crawl and quality enforcement jobs with **SUCCESS**. Its artifact [16979701488](https://github.com/yqh-core/dev-tools/actions/runs/49757031987) was downloaded and inspected:
+
+- 260 visited results; all 260 returned HTTP 200; the 404 table has zero rows; the redirects table has zero rows.
+- `/random-port-generator/` returned HTTP 200 and the SiteOne heading record contains its H1, “Random port generator”.
+- The crawled shared JavaScript entry `/assets/index-144b748e.js` returned HTTP 200 (1,145,561 bytes; cache lifetime 31,536,000 seconds). The shared stylesheet `/assets/index-9e6a6bb1.css` returned HTTP 200 (57,206 bytes; the same one-year cache lifetime).
+- The previous failing hash `/assets/index-9d8b9f79.js` is absent from this later report.
+- Post-deploy smoke [#49757032164](https://github.com/yqh-core/dev-tools/actions/runs/49757032164) completed **SUCCESS**, including its homepage visual job.
+
+**Conclusion:** the Dec 15 asset 404 was not reproduced in the fresh Production crawl on `c8001df`. This is positive recovery evidence for that exact Production application revision, not proof of the historical root cause or the route's full browser task acceptance. The smoke's visual check is the homepage; it does not exercise Random Port Generator Generate/Copy/Refresh.
+
+#### Latest application Main `9543792` is not Production-verified
+
+PR #597 merged the current application Main as `9543792c4444ab3e7972369012db07ebea3dd672`. Its exact-head CI, Main Verify and CoderKit Preview passed. Its automatic Production wait/smoke [#49761578300](https://github.com/yqh-core/dev-tools/actions/runs/49761578300), however, stopped at the release-identity boundary:
+
+- No exact `Cloudflare Pages: coderkit` check appeared for `9543792`; the live marker observed by the waiter was still `c8001df`.
+- After ten of ninety possible polls, Main advanced to the docs-only checkpoint `d114daece5bafa02b881f9cec08a0f92d093d789`; the script correctly aborted the superseded event.
+- The paired SEO crawl [#49761578412](https://github.com/yqh-core/dev-tools/actions/runs/49761578412) skipped its Main crawl and quality gate. Later docs-only PR #598 smoke/crawl workflows [#49762055232](https://github.com/yqh-core/dev-tools/actions/runs/49762055232) and [#49762055380](https://github.com/yqh-core/dev-tools/actions/runs/49762055380) also skipped Production work by path scope.
+
+Therefore `c8001df` is the last Production application build marker positively observed in these records. Do not describe `9543792` as deployed or crawled in Production until a matching Pages identity and fresh production crawl are recorded.
+
+#### Evidence limits and next bounded action
+
+The original SiteOne artifact #16895829594 preserves the 404-to-referrer relationship and per-URL status/type/size/cache lifetime, but not the fetched HTML body or exact response headers per URL. Its response-header table aggregates values across the entire crawl. The newer artifact #16979701488 has the same response-evidence limitation. The existing workflow's separate hashed-asset cache probe checks the homepage HTML and its top-level JS/CSS, not the Random Port Generator route's complete dynamic-import graph.
+
+If a first-party JS/CSS 4xx recurs, the narrow evidence improvement should conditionally capture only the affected referrer HTML and an immediate re-probe of the exact failed asset, including a whitelisted header set (Date, Content-Type, Cache-Control, Age, ETag, Last-Modified, CF-Cache-Status and CF-Ray). Label the probe as a second request; do not imply it is the original crawler response. Keep the existing SiteOne failure gate unchanged. The fresh `c8001df` crawl has zero 404 findings, so no speculative cache, DNS, Cloudflare or Pages mutation is warranted on this evidence alone.
+
+Google Search Central's current crawling-error guidance says both document response and rendered content matter, including loading/running embedded resources such as scripts. A soft 404 should only be claimed when rendered content is blank, nearly blank or prominently erroneous. Keep an HTTP-200 document distinct from a missing JS asset. Do not hide the asset in robots.txt, redirect it to the homepage or weaken the crawler gate.
 
 Official guidance checked 2026-12-16:
 - https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors
 - https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
 - https://developers.google.com/search/docs/essentials
 
-No GSC, GA4, Bing performance, traffic, rankings, ad performance or revenue data was accessed. Preserve the 121-route SEO architecture, 30% guide novelty gate, English-first single-URL architecture and S1–S12/S1′ public-copy freeze. AdSense #196 remains BLOCKED / UNKNOWN.
+No Cloudflare Pages environment, cache rule, DNS, Worker, secret or Production setting changed. No deployment, cache purge or manual workflow dispatch was initiated by this checkpoint update. No GSC, GA4, Bing performance, traffic, rankings, ad performance or revenue data was accessed. Preserve the 121-route SEO architecture, 30% guide novelty gate, English-first single-URL architecture and S1–S12/S1′ public-copy freeze. AdSense #196 remains BLOCKED / UNKNOWN.
 
 ---
 
