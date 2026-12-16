@@ -79,7 +79,12 @@ jobs:
         run: |
           node --input-type=module <<'NODE'
           import { readBuildSha, readHomeHeroTitle } from './scripts/lib/build-marker.mjs';
-          import { assertLiveDeploymentIdentity, inspectLiveDeploymentIdentity, inspectNonDeployableMainAdvance, inspectProvenDescendantDeploymentIdentity } from './scripts/lib/deployment-identity.mjs';
+          import {
+            assertLiveDeploymentIdentity,
+            inspectLiveDeploymentIdentity,
+            inspectNonDeployableMainAdvance,
+            inspectProvenDescendantDeploymentIdentity,
+          } from './scripts/lib/deployment-identity.mjs';
           import { pollUntil } from './scripts/lib/deployment-polling.mjs';
           if (process.env.SOURCE_CONCLUSION !== 'success') {
             console.log('Source verify did not succeed; skipping production SEO smoke.');
