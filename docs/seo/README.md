@@ -1,6 +1,7 @@
 # Current Mainline pointer — 2026-12-16
 
-**Current documentation/control Main:** `6b8123af30cfe83a7ecb9ff95bfdb8b2fc791f17` (PR #602 merged; current default-branch HEAD).  
+**Main HEAD before this documentation checkpoint:** `6b8123af30cfe83a7ecb9ff95bfdb8b2fc791f17` (PR #602 was merged; this was the base immediately before PR #603).  
+**Checkpoint integration:** [PR #603](https://github.com/yqh-core/dev-tools/pull/603) merged as `c6626b4cd454a1c81e546ae27e3c51addcf163ec`; exact-head CI #49807301241 and Verify #49807301418 both **SUCCESS**.  
 **Current application Main:** `9543792c4444ab3e7972369012db07ebea3dd672` (PR #597; no newer application-source release has been merged).  
 **Authoritative checkpoint:** [Execution and commercialization checkpoint — 2026-12-16](./methodology/execution-checkpoint-2026-12-16-mainline-current.md)  
 **Latest product-integrity changes:** PR #594 (JSON5 precision protection for JSON→YAML/CSV/XML), PR #596 (YAML→TOML signed 64-bit integer fidelity), and PR #597 (JSON→GET params numeric-precision guard) are integrated. PR #593's production-mode runtime regression remains in Main validation.  
