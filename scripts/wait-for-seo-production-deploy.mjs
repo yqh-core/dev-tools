@@ -12,6 +12,7 @@ export async function waitForExactProductionDeployment({
   token,
   waitForDeploy,
   fetchImpl = fetch,
+  timeoutSignal = ms => AbortSignal.timeout(ms),
   sleepImpl = ms => new Promise(resolve => setTimeout(resolve, ms)),
   maxAttempts = 90,
   pollIntervalMs = 10000,
@@ -42,7 +43,7 @@ export async function waitForExactProductionDeployment({
   async function getJson(url, label) {
     const response = await fetchImpl(url, {
       headers,
-      signal: AbortSignal.timeout(15000),
+      signal: timeoutSignal(15000),
     });
     if (!response.ok) {
       throw new Error(label + ' API HTTP ' + response.status);
