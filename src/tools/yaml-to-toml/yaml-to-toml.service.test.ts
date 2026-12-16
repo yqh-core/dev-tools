@@ -44,10 +44,13 @@ describe('YAML to TOML conversion', () => {
     const output = convertYamlToToml(input);
     const parsed = parseToml(output) as Record<string, unknown>;
     const nested = parsed.nested as { ids: bigint[] };
+    // TOML permits digit separators; normalize the serializer's readability
+    // formatting before asserting that the exact source digits were retained.
+    const normalizedOutput = output.replaceAll('_', '');
 
-    expect(output).toContain('account_id = 9007199254740993');
-    expect(output).toContain('max = 9223372036854775807');
-    expect(output).toContain('min = -9223372036854775808');
+    expect(normalizedOutput).toContain('account_id = 9007199254740993');
+    expect(normalizedOutput).toContain('max = 9223372036854775807');
+    expect(normalizedOutput).toContain('min = -9223372036854775808');
     expect(parsed.account_id).toBe(9007199254740993n);
     expect(parsed.max).toBe(9223372036854775807n);
     expect(parsed.min).toBe(-9223372036854775808n);

@@ -31,9 +31,12 @@ test.describe('Tool - YAML to TOML', () => {
       'min: -9223372036854775808',
     ].join('\n'));
 
-    await expect(page.getByTestId('area-content')).toContainText('account_id = 9007199254740993');
-    await expect(page.getByTestId('area-content')).toContainText('max = 9223372036854775807');
-    await expect(page.getByTestId('area-content')).toContainText('min = -9223372036854775808');
+    // The TOML serializer may insert valid digit separators for readability.
+    // Ignore separators while checking that no integer digit was rounded.
+    const output = (await page.getByTestId('area-content').innerText()).replaceAll('_', '');
+    expect(output).toContain('account_id = 9007199254740993');
+    expect(output).toContain('max = 9223372036854775807');
+    expect(output).toContain('min = -9223372036854775808');
   });
 
   test('Refuses integers outside TOML signed 64-bit range without partial output', async ({ page }) => {
