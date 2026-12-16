@@ -2,6 +2,7 @@
 /** Local .htpasswd generation and verification for Apache / Nginx Basic Auth. */
 import { compareSync } from 'bcryptjs';
 import CryptoJS from 'crypto-js';
+import { secureRandomInt } from '@/utils/secureRandom';
 import { apr1Verify } from './apr1';
 import { type HtpasswdEntry, buildHtpasswdLines, hashHtpasswdPassword } from './htpasswd-generator.service';
 
@@ -13,7 +14,8 @@ const FORMATS: { label: string; value: Fmt; hint: string }[] = [
   { label: 'Plain text (never for production)', value: 'plain', hint: 'Debugging only; never use in production' },
 ];
 const COSTS = [4, 6, 8, 10, 12];
-const entries = ref<HtpasswdEntry[]>([{ username: 'admin', password: 'myPassword' }]);
+// Never prefill a deployable credential: a user must supply their own username and password.
+const entries = ref<HtpasswdEntry[]>([{ username: '', password: '' }]);
 const fmt = ref<Fmt>('apr1');
 const salt = ref('');
 const cost = ref(10);
@@ -24,9 +26,8 @@ const activeHint = computed(() => FORMATS.find(f => f.value === fmt.value)?.hint
 const SALT_CHARS = './0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 
 function randomSalt(len = 8) {
-  const array = new Uint8Array(len);
-  crypto.getRandomValues(array);
-  return Array.from(array, b => SALT_CHARS[b % SALT_CHARS.length]).join('');
+  // Reuse rejection sampling so each salt character is uniform across the APR1 alphabet.
+  return Array.from({ length: len }, () => SALT_CHARS[secureRandomInt(SALT_CHARS.length)]).join('');
 }
 
 function addEntry() {
