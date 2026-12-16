@@ -2,7 +2,8 @@
 
 **Current application Main:** 9543792c4444ab3e7972369012db07ebea3dd672  
 **Authoritative checkpoint:** [Execution and commercialization checkpoint — 2026-12-16](./methodology/execution-checkpoint-2026-12-16-mainline-current.md)  
-**Latest integrated product-integrity changes:** [PR #596](https://github.com/yqh-core/dev-tools/pull/596), merged as `c8001df` (YAML→TOML signed 64-bit integer fidelity), and [PR #597](https://github.com/yqh-core/dev-tools/pull/597), merged as `9543792` (JSON→GET params numeric-precision guard). PR #593 remains the latest Random Port Generator runtime regression coverage; Production Issue #590 remains open / root cause unknown.  
+**Latest integrated product-integrity changes:** [PR #596](https://github.com/yqh-core/dev-tools/pull/596), merged as `c8001df` (YAML→TOML signed 64-bit integer fidelity), and [PR #597](https://github.com/yqh-core/dev-tools/pull/597), merged as `9543792` (JSON→GET params numeric-precision guard). PR #593 remains the latest Random Port Generator runtime regression coverage.  
+**Last verified Production application revision:** `c8001df91ccbcb1970a7033199fea1a5e0caa0c8`; production crawl #49757031987 returned 260/260 HTTP 200, zero 404 and zero redirects. Latest application Main `9543792` is not yet Production-verified. Issue #590 remains open with recovery observed on `c8001df`, root cause unknown, and the Production generate/copy journey still to verify.  
 **Highest-priority open issue:** [#590 — Production asset reference on Random Port Generator](https://github.com/yqh-core/dev-tools/issues/590)  
 **Commercialization gate:** [#196 — AdSense owner-side site readiness and Policy Center audit](https://github.com/yqh-core/dev-tools/issues/196), still BLOCKED / UNKNOWN.
 
