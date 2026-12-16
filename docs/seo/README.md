@@ -1,14 +1,15 @@
 # Current Mainline pointer — 2026-12-16
 
-**Current application Main:** 9543792c4444ab3e7972369012db07ebea3dd672  
+**Current documentation/control Main:** `6b8123af30cfe83a7ecb9ff95bfdb8b2fc791f17` (PR #602 merged; current default-branch HEAD).  
+**Current application Main:** `9543792c4444ab3e7972369012db07ebea3dd672` (PR #597; no newer application-source release has been merged).  
 **Authoritative checkpoint:** [Execution and commercialization checkpoint — 2026-12-16](./methodology/execution-checkpoint-2026-12-16-mainline-current.md)  
-**Latest integrated product-integrity changes:** [PR #596](https://github.com/yqh-core/dev-tools/pull/596), merged as `c8001df` (YAML→TOML signed 64-bit integer fidelity), and [PR #597](https://github.com/yqh-core/dev-tools/pull/597), merged as `9543792` (JSON→GET params numeric-precision guard). PR #593 remains the latest Random Port Generator runtime regression coverage.  
-**Last verified Production application revision:** `c8001df91ccbcb1970a7033199fea1a5e0caa0c8`; production crawl #49757031987 returned 260/260 HTTP 200, zero 404 and zero redirects. Latest application Main `9543792` is not yet Production-verified. Issue #590 remains open with recovery observed on `c8001df`, root cause unknown, and the Production generate/copy journey still to verify.  
-**Highest-priority open issue:** [#590 — Production asset reference on Random Port Generator](https://github.com/yqh-core/dev-tools/issues/590)  
-**Commercialization gate:** [#196 — AdSense owner-side site readiness and Policy Center audit](https://github.com/yqh-core/dev-tools/issues/196), still BLOCKED / UNKNOWN.
+**Latest product-integrity changes:** PR #594 (JSON5 precision protection for JSON→YAML/CSV/XML), PR #596 (YAML→TOML signed 64-bit integer fidelity), and PR #597 (JSON→GET params numeric-precision guard) are integrated. PR #593's production-mode runtime regression remains in Main validation.  
+**Production validation recovery:** [PR #600](https://github.com/yqh-core/dev-tools/pull/600), merged as `48c6a67`, makes the automatic deployment wait / production smoke / SEO crawl robust to proven docs-only Main advances while still failing closed on deployable or unknown changes.  
+**Random Port Generator task acceptance:** [PR #602](https://github.com/yqh-core/dev-tools/pull/602) merged as `6b8123a`. Exact-head CI [#49795620515](https://github.com/yqh-core/dev-tools/actions/runs/49795620515) and independent Verify [#49795620557](https://github.com/yqh-core/dev-tools/actions/runs/49795620557) both **SUCCESS** on `8cd2544`; Cloudflare Preview deployed successfully. The post-deploy Production browser lane now includes asset, Generate/Refresh/Copy and 320px checks. This test-only merge did not deploy a new application build or itself produce Production task-acceptance evidence.  
+**Last verified Production application revision:** `c8001df91ccbcb1970a7033199fea1a5e0caa0c8`; production crawl #49757031987 returned 260/260 HTTP 200, zero 404 and zero redirects. Latest application Main `9543792` remains not Production-verified. Issue #590 stays open pending exact deployed identity and live Generate/Refresh/Copy acceptance.  
+**Commercialization gate:** [#196 — AdSense owner-side site readiness and Policy Center audit](https://github.com/yqh-core/dev-tools/issues/196), still BLOCKED / UNKNOWN pending owner-side Sites, Policy Center and certified CMP evidence.
 
-This pointer supersedes older dated Mainline snapshots below. Their details remain as historical evidence; their former active-candidate labels are not current status. No traffic, Search Console, analytics, ranking, advertising-performance or revenue data is included in the current checkpoint.
-
+This pointer supersedes older dated Mainline snapshots below. Their details remain historical evidence; their former active-candidate labels are not current status. No traffic, Search Console, analytics, ranking, advertising-performance or revenue data is included in this checkpoint.
 ---
 
 ## Historical Mainline status — 2026-12-15 (superseded by the 2026-12-16 checkpoint)
