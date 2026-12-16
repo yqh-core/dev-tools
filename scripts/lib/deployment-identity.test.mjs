@@ -301,11 +301,15 @@ describe('SEO Production deployment wait accepts only proven non-deployable Main
     files: [{ filename: 'docs/seo/checkpoint.md', status: 'modified' }],
   };
 
-  it('waits for and accepts the exact target Pages deployment while Main has only docs descendants', async () => {
+  it('accepts a docs-only Main advance that occurs during the exact target deployment wait', async () => {
     let checkRequests = 0;
+    let mainRequests = 0;
     const fetchImpl = async (url) => {
       if (url.endsWith('/commits/main')) {
-        return new Response(JSON.stringify({ sha: currentMainSha }), { status: 200 });
+        mainRequests++;
+        return new Response(JSON.stringify({
+          sha: mainRequests === 1 ? targetSha : currentMainSha,
+        }), { status: 200 });
       }
       if (url.endsWith('/compare/' + targetSha + '...' + currentMainSha)) {
         return new Response(JSON.stringify(comparison), { status: 200 });
@@ -341,11 +345,15 @@ describe('SEO Production deployment wait accepts only proven non-deployable Main
     expect(checkRequests).toBe(2);
   });
 
-  it('rejects a later Main advance with deployable files before polling Pages', async () => {
+  it('stops the deployment wait when Main advances to a deployable commit', async () => {
     let checkRequests = 0;
+    let mainRequests = 0;
     const fetchImpl = async (url) => {
       if (url.endsWith('/commits/main')) {
-        return new Response(JSON.stringify({ sha: currentMainSha }), { status: 200 });
+        mainRequests++;
+        return new Response(JSON.stringify({
+          sha: mainRequests === 1 ? targetSha : currentMainSha,
+        }), { status: 200 });
       }
       if (url.endsWith('/compare/' + targetSha + '...' + currentMainSha)) {
         return new Response(JSON.stringify({
