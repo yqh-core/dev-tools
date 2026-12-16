@@ -9,9 +9,10 @@ Scope: main site only.
 - Re-read the in-repository SEO Growth Engineering Skill v1.0.3, DigDevBox profile/constraints, v1.1 operating model and the current Mainline checkpoint.
 - Confirmed the current application Main is `9543792c4444ab3e7972369012db07ebea3dd672`; verified Production marker `48c6a6780732d19478db77d46b1fb8301f4abf1e` is a proven non-deployable descendant. The current Production crawl and Random Port Generator browser acceptance are already recorded in Issue #64 and the Dec 16 checkpoint; they were not rerun.
 - Preserved the known production crawl status: 260 URLs, 257 HTTP 200, zero 404/redirects, three crawler transport timeouts. The three timed-out guide URLs remain TO_VERIFY as transport observations, not page failures.
-- Inspected the existing .htpasswd route and found a source-confirmed preset credential (`admin / myPassword`) which could be emitted by the default Generate action. The new acceptance record scopes the remediation to the existing route.
+- Inspected the existing .htpasswd route and found a source-confirmed preset credential (`admin / myPassword`) which could be emitted by the default Generate action. It also confirmed both password inputs used the reusable input component's default visible-text type instead of its existing password mode. The acceptance record scopes the remediation to this existing route.
 - Identified an existing shared rejection-sampling helper (`src/utils/secureRandom.ts`) and reused it for APR1 salt character selection instead of keeping direct modulo selection.
-- Added a browser regression for empty initial credentials and fail-closed generation before any output is produced.
+- Switched both password-entry controls to the existing masked `type=password` component mode; no new password-input component or dependency was introduced.
+- Added browser regressions for empty initial credentials, fail-closed generation and masked generated/verification password fields.
 
 ## SEO and product impact
 
@@ -25,8 +26,8 @@ All tools and capabilities remain free/local-first. Organic Search remains the a
 
 ## Validation and release
 
-- Source and test changes are recorded on the candidate branch.
-- PR exact-head CI / independent Verify: PENDING until GitHub reports terminal results.
+- Source and test changes are recorded on the candidate branch. The first candidate CI exposed one import-order lint error; this was corrected and the latest candidate then also added masked password fields. The earlier failure is not evidence about the current head.
+- PR exact-head CI / independent Verify: PENDING until GitHub reports terminal results on the final head.
 - Production deployment and live task acceptance: NOT CLAIMED.
 - No manual workflow dispatch, GSC, GA4, Bing performance, traffic, ranking, ad-performance or revenue query.
 - No DNS, Cloudflare, Pages, Worker, secret, billing or Production setting changed.
