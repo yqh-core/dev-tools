@@ -79,7 +79,7 @@ jobs:
         run: |
           node --input-type=module <<'NODE'
           import { readBuildSha, readHomeHeroTitle } from './scripts/lib/build-marker.mjs';
-          import { assertLiveDeploymentIdentity, inspectLiveDeploymentIdentity, inspectProvenDescendantDeploymentIdentity } from './scripts/lib/deployment-identity.mjs';
+          import { assertLiveDeploymentIdentity, inspectLiveDeploymentIdentity, inspectNonDeployableMainAdvance, inspectProvenDescendantDeploymentIdentity } from './scripts/lib/deployment-identity.mjs';
           import { pollUntil } from './scripts/lib/deployment-polling.mjs';
           if (process.env.SOURCE_CONCLUSION !== 'success') {
             console.log('Source verify did not succeed; skipping production SEO smoke.');
@@ -122,10 +122,25 @@ jobs:
               throw new Error('Cannot revalidate current Main SHA (GitHub HTTP ' + response.status + ').');
             }
             const payload = await response.json();
-            if (payload.sha !== currentMainSha) {
-              throw new Error('Main advanced after release classification: classified Main SHA=' + currentMainSha
-                + ', observed Main SHA=' + (payload.sha || 'missing')
-                + '; rerun verification for the current Main head.');
+            const observedMainSha = String(payload.sha || '').toLowerCase();
+            if (!/^[a-f0-9]{40}$/i.test(observedMainSha)) {
+              throw new Error('Main advanced after release classification: GitHub returned an invalid observed Main SHA.');
+            }
+            if (observedMainSha !== currentMainSha) {
+              const comparison = await compareCommits(currentMainSha, observedMainSha);
+              const advance = inspectNonDeployableMainAdvance({
+                classifiedMainSha: currentMainSha,
+                observedMainSha,
+                comparison,
+              });
+              if (!advance.matches) {
+                throw new Error('Main advanced after release classification with deployable or unproven changes: classified Main SHA='
+                  + currentMainSha + ', observed Main SHA=' + observedMainSha + '; '
+                  + advance.failures.join('; ') + '; rerun verification for the current Main head.');
+              }
+              console.log('Accepted later current Main SHA ' + observedMainSha
+                + ' because the complete ancestry comparison proves only non-deployable changes after '
+                + currentMainSha + '.');
             }
           }
 
