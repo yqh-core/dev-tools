@@ -161,7 +161,7 @@ function useGenerated() {
           <c-button v-if="entries.length > 1" @click="removeEntry(index)">Remove</c-button>
         </div>
         <c-input-text v-model:value="entry.username" label="Username:" placeholder="admin" raw-text />
-        <c-input-text v-model:value="entry.password" label="Password:" placeholder="Password" raw-text />
+        <c-input-text v-model:value="entry.password" label="Password:" placeholder="Password" type="password" raw-text />
       </div>
       <div flex items-center gap-2>
         <c-button @click="addEntry">Add user</c-button>
@@ -196,7 +196,7 @@ function useGenerated() {
     <div flex flex-col gap-3>
       <div text-16px fw-600>Verify an existing .htpasswd line</div>
       <c-input-text v-model:value="line" label="Line content:" placeholder="admin:$apr1$xxxx$…" raw-text />
-      <c-input-text v-model:value="passwordToCheck" label="Password to check:" placeholder="Password to check" raw-text />
+      <c-input-text v-model:value="passwordToCheck" label="Password to check:" placeholder="Password to check" type="password" raw-text />
       <div flex items-center gap-2>
         <c-button type="primary" @click="verify">Verify</c-button>
         <span v-if="parsed" text-13px op-60>Detected format: {{ detected }}</span>
