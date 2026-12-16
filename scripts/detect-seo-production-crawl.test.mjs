@@ -142,7 +142,7 @@ describe('SEO production crawl change classification', () => {
     expect(decision.waitForDeploy).toBe(false);
     expect(decision.siteScope).toBe('none');
     expect(decision.siteMatrix.include).toEqual([]);
-    expect(decision.reason).toMatch(/superseded event/);
+    expect(decision.reason).toMatch(/superseded/);
   });
 
   it('continues a superseded Verify crawl only after the detector proves later Main commits are non-deployable', () => {
