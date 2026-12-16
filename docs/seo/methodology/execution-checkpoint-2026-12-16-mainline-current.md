@@ -1,7 +1,7 @@
 # DigDevBox Mainline SEO and commercialization checkpoint — 2026-12-16
 
 **Repository:** yqh-core/dev-tools  
-**Current application Main:** b74a09c001d73235f09fb609592235768d1d7e43  
+**Current application Main:** 11acb103220f31097e3b7b058355d74f83012214  
 **Timezone:** Asia/Taipei (UTC+8)  
 **Scope:** DigDevBox main site only. This checkpoint is based on repository source, exact GitHub checks and the dated Production crawl below. It is not a traffic or revenue report.
 
@@ -9,8 +9,8 @@
 
 The Main site remains in construction mode. The next increment is not more URLs or a wider keyword list: it is to protect the usefulness, reliability and discoverability of the existing product set.
 
-- **Current Main:** b74a09c001d73235f09fb609592235768d1d7e43, following PR #593.
-- **Latest product-integrity changes:** PR #588 (TOML-to-JSON integer fidelity), PR #589 (CSV surplus-column collision handling) and PR #593 (Random Port Generator production-mode runtime regression coverage) are merged.
+- **Current Main:** 11acb103220f31097e3b7b058355d74f83012214, following PR #594.
+- **Latest product-integrity changes:** PR #588 (TOML-to-JSON integer fidelity), PR #589 (CSV surplus-column collision handling), PR #593 (Random Port Generator production-mode runtime regression coverage) and PR #594 (JSON5 numeric-fidelity guards for JSON→YAML/CSV/XML) are merged.
 - **Highest-priority open Production gate:** Issue #590 — the Dec 15 exact-Main Production crawl found one missing hashed JavaScript asset referenced by Random Port Generator.
 - **SEO architecture:** preserve the existing 121-route / keyword / guide / sitemap source-of-truth system and its content-quality safeguards.
 - **Commercial model:** all DigDevBox features remain free. Organic Search is the acquisition channel; AdSense remains blocked/unknown pending owner-side approval, policy and CMP evidence under Issue #196.
