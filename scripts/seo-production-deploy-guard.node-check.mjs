@@ -36,6 +36,20 @@ function queuedFetch(steps) {
 }
 
 const main = sha => ({ path: '/commits/main', payload: { sha } });
+function compare(baseSha, headSha, files = [{ filename: 'docs/seo/current-checkpoint.md', status: 'modified' }]) {
+  return {
+    path: '/compare/' + baseSha + '...' + headSha,
+    payload: {
+      status: 'ahead',
+      base_commit: { sha: baseSha },
+      merge_base_commit: { sha: baseSha },
+      total_commits: 1,
+      commits: [{ sha: headSha }],
+      files,
+    },
+  };
+}
+
 const checks = (status, conclusion) => ({
   path: '/commits/' + targetSha + '/check-runs',
   payload: {
@@ -49,8 +63,11 @@ const checks = (status, conclusion) => ({
   },
 });
 
-test('skips a superseded Verify event before requesting deployment checks', async () => {
-  const queue = queuedFetch([main(newerSha)]);
+test('skips a superseded Verify event when later Main contains deployable changes', async () => {
+  const queue = queuedFetch([
+    main(newerSha),
+    compare(targetSha, newerSha, [{ filename: 'src/pages/Home.page.vue', status: 'modified' }]),
+  ]);
   const result = await waitForExactProductionDeployment({
     eventName: 'workflow_run',
     targetSha,
@@ -62,16 +79,17 @@ test('skips a superseded Verify event before requesting deployment checks', asyn
 
   assert.equal(result.targetIsCurrent, false);
   assert.equal(result.deploymentCompleted, false);
-  assert.equal(queue.requests.length, 1);
-  assert.equal(queue.requests[0].endsWith('/commits/main'), true);
+  assert.equal(queue.requests.length, 2);
+  assert.equal(queue.requests[1].includes('/compare/'), true);
 });
 
-test('re-checks current Main on every wait cycle and exits when Main advances', async () => {
+test('re-checks current Main on every wait cycle and exits when Main advances with deployable files', async () => {
   const queue = queuedFetch([
     main(targetSha),
     main(targetSha),
     checks('in_progress'),
     main(newerSha),
+    compare(targetSha, newerSha, [{ filename: 'src/pages/Home.page.vue', status: 'modified' }]),
   ]);
   const sleeps = [];
 
@@ -88,16 +106,17 @@ test('re-checks current Main on every wait cycle and exits when Main advances', 
 
   assert.equal(result.targetIsCurrent, false);
   assert.equal(result.deploymentCompleted, false);
-  assert.equal(queue.requests.length, 4);
+  assert.equal(queue.requests.length, 5);
   assert.deepEqual(sleeps, [5000]);
 });
 
-test('re-checks Main after the exact deployment succeeds before unlocking crawl', async () => {
+test('re-checks Main after exact deployment succeeds and rejects deployable descendants', async () => {
   const queue = queuedFetch([
     main(targetSha),
     main(targetSha),
     checks('completed', 'success'),
     main(newerSha),
+    compare(targetSha, newerSha, [{ filename: 'src/pages/Home.page.vue', status: 'modified' }]),
   ]);
 
   const result = await waitForExactProductionDeployment({
@@ -111,6 +130,29 @@ test('re-checks Main after the exact deployment succeeds before unlocking crawl'
 
   assert.equal(result.targetIsCurrent, false);
   assert.equal(result.deploymentCompleted, true);
+});
+
+test('accepts the exact deployment when later Main commits are fully proven docs-only', async () => {
+  const queue = queuedFetch([
+    main(targetSha),
+    main(targetSha),
+    checks('completed', 'success'),
+    main(newerSha),
+    compare(targetSha, newerSha),
+  ]);
+
+  const result = await waitForExactProductionDeployment({
+    eventName: 'workflow_run',
+    targetSha,
+    repository,
+    token,
+    waitForDeploy: true,
+    fetchImpl: queue.fetchImpl,
+  });
+
+  assert.equal(result.targetIsCurrent, true);
+  assert.equal(result.deploymentCompleted, true);
+  assert.match(result.reason, /non-deployable/);
 });
 
 test('permits the crawl only when exact deployment succeeds and Main remains on that SHA', async () => {
@@ -179,10 +221,32 @@ test('fails closed when the exact deployment does not appear before the poll lim
   );
 });
 
-test('re-checks Main for workflow_run events that do not wait for a deployment', async () => {
+test('allows a no-wait crawl only when a Main advance is proven docs-only', async () => {
   const queue = queuedFetch([
     main(targetSha),
     main(newerSha),
+    compare(targetSha, newerSha),
+  ]);
+
+  const result = await waitForExactProductionDeployment({
+    eventName: 'workflow_run',
+    targetSha,
+    repository,
+    token,
+    waitForDeploy: false,
+    fetchImpl: queue.fetchImpl,
+  });
+
+  assert.equal(result.targetIsCurrent, true);
+  assert.equal(result.deploymentCompleted, false);
+  assert.match(result.reason, /non-deployable/);
+});
+
+test('blocks a no-wait crawl when later Main contains deployable files', async () => {
+  const queue = queuedFetch([
+    main(targetSha),
+    main(newerSha),
+    compare(targetSha, newerSha, [{ filename: 'src/pages/Home.page.vue', status: 'modified' }]),
   ]);
 
   const result = await waitForExactProductionDeployment({
