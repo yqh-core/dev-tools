@@ -154,7 +154,14 @@ describe('SEO production crawl change classification', () => {
         head_sha: 'a'.repeat(40),
       },
       currentMainSha: 'b'.repeat(40),
-      mainAdvanceSafe: true,
+      mainAdvanceComparison: {
+        status: 'ahead',
+        base_commit: { sha: 'a'.repeat(40) },
+        merge_base_commit: { sha: 'a'.repeat(40) },
+        total_commits: 1,
+        commits: [{ sha: 'b'.repeat(40) }],
+        files: [{ filename: 'docs/seo/checkpoint.md', status: 'modified' }],
+      },
       changedFiles: ['src/tools/json-to-get-params/json-to-get-params.vue'],
     });
 
@@ -175,7 +182,14 @@ describe('SEO production crawl change classification', () => {
       },
       currentMainSha: 'b'.repeat(40),
       changedFiles: ['src/tools/example/example.vue'],
-      mainAdvanceSafe: false,
+      mainAdvanceComparison: {
+        status: 'ahead',
+        base_commit: { sha: 'a'.repeat(40) },
+        merge_base_commit: { sha: 'a'.repeat(40) },
+        total_commits: 1,
+        commits: [{ sha: 'b'.repeat(40) }],
+        files: [{ filename: 'src/pages/Home.page.vue', status: 'modified' }],
+      },
     });
 
     expect(decision.shouldRun).toBe(false);
