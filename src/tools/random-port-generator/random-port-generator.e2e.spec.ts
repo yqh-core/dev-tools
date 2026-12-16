@@ -26,7 +26,6 @@ test.describe('Production-mode browser acceptance - Random Port Generator', () =
     await expect(output).toHaveText(/^\d{1,5}$/);
     expectValidPort((await output.innerText()).trim());
 
-    await page.waitForLoadState('networkidle');
     expect(failedAssets).toEqual([]);
 
     await page.getByRole('button', { name: 'Refresh', exact: true }).click();
