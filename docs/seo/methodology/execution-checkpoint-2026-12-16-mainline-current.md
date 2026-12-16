@@ -1,7 +1,7 @@
 # DigDevBox Mainline SEO and commercialization checkpoint — 2026-12-16
 
 **Repository:** yqh-core/dev-tools  
-**Current application Main:** 3e6dfbfd33360c46e435d350f142bd17fe146f87  
+**Current application Main:** b74a09c001d73235f09fb609592235768d1d7e43  
 **Timezone:** Asia/Taipei (UTC+8)  
 **Scope:** DigDevBox main site only. This checkpoint is based on repository source, exact GitHub checks and the dated Production crawl below. It is not a traffic or revenue report.
 
@@ -9,8 +9,8 @@
 
 The Main site remains in construction mode. The next increment is not more URLs or a wider keyword list: it is to protect the usefulness, reliability and discoverability of the existing product set.
 
-- **Current Main:** 3e6dfbfd33360c46e435d350f142bd17fe146f87, following PR #589.
-- **Latest product-integrity changes:** PR #588 (TOML-to-JSON integer fidelity) and PR #589 (CSV surplus-column collision handling) are merged.
+- **Current Main:** b74a09c001d73235f09fb609592235768d1d7e43, following PR #593.
+- **Latest product-integrity changes:** PR #588 (TOML-to-JSON integer fidelity), PR #589 (CSV surplus-column collision handling) and PR #593 (Random Port Generator production-mode runtime regression coverage) are merged.
 - **Highest-priority open Production gate:** Issue #590 — the Dec 15 exact-Main Production crawl found one missing hashed JavaScript asset referenced by Random Port Generator.
 - **SEO architecture:** preserve the existing 121-route / keyword / guide / sitemap source-of-truth system and its content-quality safeguards.
 - **Commercial model:** all DigDevBox features remain free. Organic Search is the acquisition channel; AdSense remains blocked/unknown pending owner-side approval, policy and CMP evidence under Issue #196.
@@ -114,19 +114,22 @@ Official references:
 - Sitemap best practices: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
 - Technical SEO / crawl-budget guidance: https://developers.google.com/search/docs/fundamentals/get-started
 
-### PR #593 remediation implementation status — 2026-12-16
+### PR #593 remediation implementation status — 2026-12-16 (merged)
 
-[PR #593](https://github.com/yqh-core/dev-tools/pull/593) is open against Main `3e6dfbfd33360c46e435d350f142bd17fe146f87`. It adds:
+[PR #593](https://github.com/yqh-core/dev-tools/pull/593) was squash-merged into Main as `b74a09c001d73235f09fb609592235768d1d7e43` from exact PR head `ddf6ee02288a37ed386cb9eb1829a91ad21532ae`.
 
-1. `VITE_VERCEL_ENV=production` to the Main Verify validation job so its route registry does not silently use the development fallback.
-2. A Chromium regression for the existing Random Port Generator route, checking first-party JS/CSS asset responses, valid port output, Refresh, exact clipboard Copy and 320px overflow.
-3. A retained 320px screenshot artifact and workflow ownership assertions.
+The merged batch:
+1. Sets `VITE_VERCEL_ENV=production` explicitly in the Main Verify job, preventing the test build from silently using `src/config.ts`'s development fallback. This is a GitHub Verify change, **not** a Cloudflare Pages Production environment change.
+2. Adds a Main Chromium regression for the existing Random Port Generator route: hashed JS/CSS response success, generated port range (1024–65535), Refresh producing a valid port, and Copy writing the exact displayed value to the clipboard.
+3. Adds 320px viewport assertions requiring the generated result, Copy and Refresh controls to have bounding boxes fully inside the viewport before a screenshot is retained. Workflow ownership and dated acceptance documentation are updated with the test.
 
-The first CI attempt on `b43ecbb8401a390360ed5f44eb96713023cd7461` found one new-test lint issue (`prefer-template`) in the asset-failure message. It was corrected in `2ffaf651ab05ae497b18fe5c468cc7aa05eb47eb`.
+**Exact-head validation on `ddf6ee0`:**
+- CI run [#49714122299](https://github.com/yqh-core/dev-tools/actions/runs/49714122299): **SUCCESS**.
+- Independent Verify run [#49714122265](https://github.com/yqh-core/dev-tools/actions/runs/49714122265): **SUCCESS**. Main validation completed the full selected Chromium E2E job and uploaded the responsive screenshot. The API Studio validation lane was skipped by the changed-path classifier because this is a Main-only batch; that skip is expected and is not represented as a pass.
+- Exact-head Cloudflare Pages CoderKit Preview and API Studio Preview checks both completed **SUCCESS**. These are Preview checks, not Production deployment evidence.
+- Screenshot artifact [16960149683](https://github.com/yqh-core/dev-tools/actions/runs/49714122265) was downloaded and visually inspected. The 320×844 capture shows the generated port value and both Copy and Refresh controls within the viewport. This closes the prior screenshot-evidence gap where an earlier capture showed only the page header.
 
-At this checkpoint, exact-head CI run [49711708572](https://github.com/yqh-core/dev-tools/actions/runs/49711708572) and Verify run [49711708518](https://github.com/yqh-core/dev-tools/actions/runs/49711708518) had not reached terminal results; Main validation and the CI job were still in progress, and the API Studio Pages Preview was still in progress. The classifier checks passed; API Studio validation was skipped by scope. No pass or merge is claimed.
-
-This PR improves local build fidelity and regression detection only. It does not establish the effective Cloudflare Pages Production environment, fix the served asset graph, deploy or close Issue #590. The Production acceptance criteria remain unchanged.
+**Production boundary:** PR #593 improves Verify build-mode fidelity and adds a reproducible browser regression, but it does not establish the effective Cloudflare Pages Production environment or prove that the deployed asset graph is fixed. It did not change Production JavaScript, Pages environment variables, cache rules, DNS, Worker, service worker policy, CSP/CORS, or Production settings. No Production deployment, cache purge or fresh post-merge Production crawl is claimed. Issue #590 remains open; root cause of the observed `index-9d8b9f79.js` 404 remains **UNKNOWN** pending the owner-side Pages build/manifest and response evidence.
 
 ### Issue #590 acceptance sequence
 
@@ -180,8 +183,8 @@ No AdSense review, ad-unit placement, Auto ads, account mutation, CMP/consent ch
 
 ## 7. Change and evidence ledger
 
-- Verified GitHub Main ref: 3e6dfbfd33360c46e435d350f142bd17fe146f87.
-- Verified exact-head checks: PR #588 head 533f3b1 and PR #589 head eaa0f7a.
+- Verified GitHub Main ref after PR #593: b74a09c001d73235f09fb609592235768d1d7e43.
+- Verified exact-head checks: PR #588 head 533f3b1, PR #589 head eaa0f7a, and PR #593 head ddf6ee0 (CI, Main Verify and both Pages Preview checks SUCCESS).
 - Verified Production crawl incident: run #49572002916; acceptance remains open under Issue #590.
 - No traffic, search-performance or revenue query performed.
 - No paid spend, production deploy, DNS, Cloudflare/Pages/Worker/cache, AdSense account, ad-serving or CMP/consent mutation performed by this checkpoint.
