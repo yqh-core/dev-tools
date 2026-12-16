@@ -25,11 +25,11 @@ This section supersedes the interim status recorded below while preserving the o
 [Production crawl #49797518016](https://github.com/yqh-core/dev-tools/actions/runs/49797518016), targeting `48c6`, completed deployment wait, Main crawl and quality enforcement with **SUCCESS**. Artifact [#16999881696](https://github.com/yqh-core/dev-tools/actions/runs/49797518016/artifacts/16999881696) records:
 
 - 260 URLs visited; 257 HTTP 200; zero HTTP 404; zero redirect hops.
-- Three crawler transport timeouts, zero accepted false positives, and 26 out-of-scope links skipped.
+- Three crawler transport timeouts on `/guides/pdf-split/`, `/guides/htpasswd-generator/` and `/guides/rsa-key-pair-generator/`; zero accepted false positives; 26 out-of-scope links skipped.
 - `/random-port-generator/` and `/guides/random-port-generator/` both returned HTTP 200.
 - The enforced Production SEO crawl gate passed.
 
-The three timeouts are not 404s and were not accepted as false positives. They were not independently classified as persistent page failures in this session; retain them as crawler-transport uncertainty, not as proof of unavailable pages.
+The three timeouts are not 404s and were not accepted as false positives. The external page-fetch attempt in this session could not independently establish whether these were persistent page failures; retain them as crawler-transport uncertainty, not as proof of unavailable pages.
 
 #### Random Port Generator Production task acceptance
 
@@ -85,11 +85,11 @@ The following is the newest control-plane state and supersedes any older active-
 - Independent Verify [#49795620557](https://github.com/yqh-core/dev-tools/actions/runs/49795620557): **SUCCESS**.
 - Exact branch Preview deployed successfully at https://seo-production-random-port-j.coderkit.pages.dev .
 - The post-deploy Production browser lane now runs the existing Random Port Generator E2E spec after production identity and smoke gates. It checks first-party route JS/CSS asset responses, a valid generated port, Refresh, exact clipboard Copy, and that the task output/actions fit a 320px viewport. Workflow-ownership regression coverage prevents the lane from silently disappearing.
-- This is a test/control integration only. It did not change application route code, SEO metadata, sitemap, canonical, robots, page copy, Cloudflare configuration or Production settings. The merge itself does not prove that the post-deploy Production test has run; it will provide task acceptance only when a qualifying deployed application revision reaches that lane and the lane executes successfully.
+- PR #602 was a test/control integration only and did not change application route code, SEO metadata, sitemap, canonical, robots, page copy, Cloudflare configuration or Production settings. Its post-merge Production run subsequently executed against the proven live build and passed; see the final acceptance section above.
 
 #### Current release and Production evidence boundaries
 
-- Current default-branch documentation/control HEAD: `6b8123af30cfe83a7ecb9ff95bfdb8b2fc791f17`.
+- Main HEAD before this final documentation update: `ffed00de78adfabac8b20880c56cbdf1e51ede0a` (PR #604 merged; PR #605 will record the final acceptance closeout).
 - Current application Main remains `9543792c4444ab3e7972369012db07ebea3dd672`.
 - Current verified Production build marker is `48c6a6780732d19478db77d46b1fb8301f4abf1e`, a non-deployable descendant of application Main `9543792`; its crawl and Random Port Production task acceptance are detailed in the final section above.
 - Issue #590 is now **CLOSED / OPERATIONALLY RESOLVED**; the historical cause remains UNKNOWN. The current regression and deployment-identity checks are integrated.
@@ -152,7 +152,7 @@ PR #596's Main application commit `c8001df91ccbcb1970a7033199fea1a5e0caa0c8` rea
 
 **Conclusion:** the Dec 15 asset 404 was not reproduced in the fresh Production crawl on `c8001df`. This is positive recovery evidence for that exact Production application revision, not proof of the historical root cause or the route's full browser task acceptance. The smoke's visual check is the homepage; it does not exercise Random Port Generator Generate/Copy/Refresh.
 
-#### Latest application Main `9543792` is not Production-verified
+#### Historical application Main `9543792` deployment-identity gap before PR #600 recovery
 
 PR #597 merged the current application Main as `9543792c4444ab3e7972369012db07ebea3dd672`. Its exact-head CI, Main Verify and CoderKit Preview passed. Its automatic Production wait/smoke [#49761578300](https://github.com/yqh-core/dev-tools/actions/runs/49761578300), however, stopped at the release-identity boundary:
 
@@ -160,7 +160,7 @@ PR #597 merged the current application Main as `9543792c4444ab3e7972369012db07eb
 - After ten of ninety possible polls, Main advanced to the docs-only checkpoint `d114daece5bafa02b881f9cec08a0f92d093d789`; the script correctly aborted the superseded event.
 - The paired SEO crawl [#49761578412](https://github.com/yqh-core/dev-tools/actions/runs/49761578412) skipped its Main crawl and quality gate. Later docs-only PR #598 smoke/crawl workflows [#49762055232](https://github.com/yqh-core/dev-tools/actions/runs/49762055232) and [#49762055380](https://github.com/yqh-core/dev-tools/actions/runs/49762055380) also skipped Production work by path scope.
 
-Therefore `c8001df` is the last Production application build marker positively observed in these records. Do not describe `9543792` as deployed or crawled in Production until a matching Pages identity and fresh production crawl are recorded.
+At that historical point, `c8001df` was the last Production application build marker positively observed. PR #600 later restored the deployment-identity wait across proven docs-only advances; Production marker `48c6` was then accepted as a non-deployable descendant of `9543792`, with the fresh crawl and route-level browser acceptance recorded in the final section above.
 
 #### Evidence limits and next bounded action
 
@@ -226,7 +226,7 @@ All three routes now call the shared `jsonNumberPrecisionError` before JSON5 par
 
 This batch does not address or close Production asset incident #590. No traffic, Search Console, GA4, ranking, ad-performance or revenue data was accessed. No Ads/CMP/consent, DNS, Cloudflare environment/cache/Worker or production-setting mutation was made by the repository change.
 
-## 3. Production asset incident — Issue #590
+## 3. Historical Production asset incident — Issue #590 (investigation before final closeout)
 
 The exact-Main Production crawl run #49572002916 was gated on the deployed Main SHA and found:
 
