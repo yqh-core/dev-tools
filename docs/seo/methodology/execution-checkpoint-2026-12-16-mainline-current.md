@@ -1,7 +1,7 @@
 # DigDevBox Mainline SEO and commercialization checkpoint — 2026-12-16
 
 **Repository:** yqh-core/dev-tools  
-**Current application Main:** 11acb103220f31097e3b7b058355d74f83012214  
+**Current application Main:** 9543792c4444ab3e7972369012db07ebea3dd672  
 **Timezone:** Asia/Taipei (UTC+8)  
 **Scope:** DigDevBox main site only. This checkpoint is based on repository source, exact GitHub checks and the dated Production crawl below. It is not a traffic or revenue report.
 
@@ -9,14 +9,55 @@
 
 The Main site remains in construction mode. The next increment is not more URLs or a wider keyword list: it is to protect the usefulness, reliability and discoverability of the existing product set.
 
-- **Current Main:** 11acb103220f31097e3b7b058355d74f83012214, following PR #594.
-- **Latest product-integrity changes:** PR #588 (TOML-to-JSON integer fidelity), PR #589 (CSV surplus-column collision handling), PR #593 (Random Port Generator production-mode runtime regression coverage) and PR #594 (JSON5 numeric-fidelity guards for JSON→YAML/CSV/XML) are merged.
+- **Current Main:** 9543792c4444ab3e7972369012db07ebea3dd672, following PR #597.
+- **Latest product-integrity changes:** PR #588 (TOML-to-JSON integer fidelity), PR #589 (CSV surplus-column collision handling), PR #593 (Random Port Generator production-mode runtime regression coverage), PR #594 (JSON5 numeric-fidelity guards), PR #596 (YAML→TOML signed 64-bit integer fidelity) and PR #597 (JSON→GET parameters numeric-precision guard) are merged.
 - **Highest-priority open Production gate:** Issue #590 — the Dec 15 exact-Main Production crawl found one missing hashed JavaScript asset referenced by Random Port Generator.
 - **SEO architecture:** preserve the existing 121-route / keyword / guide / sitemap source-of-truth system and its content-quality safeguards.
 - **Commercial model:** all DigDevBox features remain free. Organic Search is the acquisition channel; AdSense remains blocked/unknown pending owner-side approval, policy and CMP evidence under Issue #196.
 - **Measurement boundary:** no GSC, GA4 event, Bing performance, rankings, traffic, ad-performance, earnings or revenue data was accessed for this checkpoint.
 
-## 2. Mainline integration and verification
+## 2. Latest Mainline continuation — PR #596 and #597 (2026-12-16)
+
+### PR #596 — YAML → TOML signed 64-bit integer fidelity
+
+[PR #596](https://github.com/yqh-core/dev-tools/pull/596) merged as `c8001df91ccbcb1970a7033199fea1a5e0caa0c8` from exact head `a769506f3cb87548d48d8475779b9c87a574968b`.
+
+- Existing `/yaml-to-toml/` conversion now parses integer tokens as BigInt, preserves valid TOML signed 64-bit digits, and rejects values outside the range without partial output.
+- Exact-head CI #49745056480 and Verify #49745056511: **SUCCESS**; Main validation and aggregate build passed. API Studio validation skipped by expected changed-path classification.
+- Exact-head CoderKit Preview deployed commit `a769506`: https://c25f041b.coderkit.pages.dev .
+- Post-merge Main CI #49756979602 and Verify #49756979566: **SUCCESS**.
+
+### PR #597 — JSON → GET parameters precision protection
+
+[PR #597](https://github.com/yqh-core/dev-tools/pull/597) merged as `9543792c4444ab3e7972369012db07ebea3dd672` from exact head `d65e106b305ca9b75f69a8ee5aa343d647aa7c60`.
+
+- Existing `/json-to-get-params/` reuses the shared `jsonNumberPrecisionError` scanner after JSON syntax validation and before parsed values are flattened. Unsafe integer and precision-changing decimal tokens fail closed with the shared actionable message and no query output.
+- Quoted large identifiers and positive/negative safe-integer boundaries remain valid. The reverse GET params → JSON direction remains unchanged; query values remain strings.
+- Exact-head CI #49757369509: **SUCCESS**. Independent Verify #49757369455: **SUCCESS**, including Main typecheck/build, the selected Main Chromium cohort, screenshot uploads, artifact validation and manual-review artifact upload. API Studio product validation skipped as expected for this Main-only scope.
+- Exact-head CoderKit Pages Preview comment confirms deployment of `d65e106`: https://9da89e3b.coderkit.pages.dev .
+- Post-merge Main CI #49761510595: workflow **SUCCESS**; duplicate CI lane skipped by exact-tree classifier after exact-head CI passed.
+- Post-merge Main Verify #49761510642: aggregate **SUCCESS**; build passed, Main and API Studio product lanes skipped by exact-tree reuse/scope classification. This is not represented as a fresh second Main browser run or Production verification.
+
+No new routes, guides, keyword records, titles/H1/meta/body copy, canonical, robots, Sitemap, locale, internal-link graph, analytics, consent, advertising, AdSense, DNS, Cloudflare, Pages, Worker or Production setting changes were made in either batch.
+
+### Current Production incident boundary — Issue #590
+
+Issue [#590](https://github.com/yqh-core/dev-tools/issues/590) remains **OPEN / ROOT CAUSE UNKNOWN**. The original exact-Main Production crawl #49572002916 reported one 404 for `/assets/index-9d8b9f79.js` referenced by the HTTP-200 Random Port Generator document. PR #593 improved production-mode Verify fidelity and route browser regression coverage; it did not prove that the Production asset graph was repaired.
+
+A fresh direct page/asset response could not be obtained through the current external web-access surface on 2026-12-16. Therefore this checkpoint does not claim that the old 404 is still reproducible today, nor that it has recovered. No Cloudflare Pages production build log/manifest, custom-domain response headers, cache rule, DNS, Worker or secret state was accessible or changed during this continuation. Root cause remains unknown until owner-side deployed manifest and exact served document-to-asset mapping are compared.
+
+Google Search Central's current crawling-error guidance says both server response and rendering matter, including loading/running embedded resources such as scripts; a soft 404 classification requires the rendered result to be blank, nearly blank or show a prominent error. Keep the distinction between an HTTP-200 document and a missing JS asset, and do not label this page a soft 404 without rendered-content evidence. Do not hide the resource with robots.txt, redirect it to the homepage, weaken the crawler gate or change cache rules speculatively.
+
+Official guidance checked 2026-12-16:
+- https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors
+- https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+- https://developers.google.com/search/docs/essentials
+
+No GSC, GA4, Bing performance, traffic, rankings, ad performance or revenue data was accessed. Preserve the 121-route SEO architecture, 30% guide novelty gate, English-first single-URL architecture and S1–S12/S1′ public-copy freeze. AdSense #196 remains BLOCKED / UNKNOWN.
+
+---
+
+## 3. Mainline integration and verification
 
 ### PR #588 — TOML to JSON integer fidelity
 
