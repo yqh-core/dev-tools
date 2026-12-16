@@ -35,23 +35,30 @@ export function classifyProductionCrawl({
   currentMainSha = '',
   changedFiles = [],
   requestedScope = 'main',
-  mainAdvanceSafe = false,
+  mainAdvanceComparison = undefined,
 }) {
   if (eventName === 'workflow_run'
       && source?.conclusion === 'success'
       && source?.head_branch === 'main'
       && currentMainSha
-      && source?.head_sha !== currentMainSha
-      && !mainAdvanceSafe) {
-    return {
-      shouldRun: false,
-      waitForDeploy: false,
-      siteScope: 'none',
-      siteMatrix: matrixFor('none'),
-      reason: 'The completed Verify SHA is no longer current Main; skip this superseded event and let the current Main Verify result trigger the crawl.',
-      deployableFiles: [],
-      crawlControlChanged: false,
-    };
+      && source?.head_sha !== currentMainSha) {
+    const advance = inspectNonDeployableMainAdvance({
+      classifiedMainSha: source.head_sha,
+      observedMainSha: currentMainSha,
+      comparison: mainAdvanceComparison,
+    });
+    if (!advance.matches) {
+      return {
+        shouldRun: false,
+        waitForDeploy: false,
+        siteScope: 'none',
+        siteMatrix: matrixFor('none'),
+        reason: 'The completed Verify SHA was superseded by deployable or unproven Main changes; skip this release: '
+          + advance.failures.join('; '),
+        deployableFiles: [],
+        crawlControlChanged: false,
+      };
+    }
   }
   if (eventName !== 'workflow_run') {
     if (eventName === 'workflow_dispatch' && !['main', 'all'].includes(requestedScope)) {
@@ -129,7 +136,7 @@ async function main() {
   const source = event.workflow_run ?? null;
   let changedFiles = [];
   let currentMainSha = '';
-  let mainAdvanceSafe = false;
+  let mainAdvanceComparison;
 
   if (eventName === 'workflow_run'
       && source?.conclusion === 'success'
@@ -179,11 +186,11 @@ async function main() {
       if (!compareResponse.ok) {
         throw new Error('GitHub Main ancestry API returned HTTP ' + compareResponse.status + '.');
       }
-      const comparison = await compareResponse.json();
+      mainAdvanceComparison = await compareResponse.json();
       const advance = inspectNonDeployableMainAdvance({
         classifiedMainSha: source.head_sha,
         observedMainSha: currentMainSha,
-        comparison,
+        comparison: mainAdvanceComparison,
       });
       if (!advance.matches) {
         console.log('Skipping superseded Verify SHA ' + source.head_sha
@@ -231,7 +238,7 @@ async function main() {
     currentMainSha,
     changedFiles,
     requestedScope,
-    mainAdvanceSafe,
+    mainAdvanceComparison,
   });
   console.log(decision.reason);
   console.log('Deployable production files: ' + decision.deployableFiles.join(', '));
