@@ -65,6 +65,9 @@ jobs:
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: '22'
+      # Main may advance while Pages is deploying. The wait helper accepts only
+      # a complete Git ancestry proof whose intervening Main changes are all
+      # classified non-deployable; any product/runtime change still supersedes the target.
       - name: Re-check current Main and wait for the exact Cloudflare deployment
         id: wait
         env:

@@ -4,8 +4,10 @@ import { describe, expect, it } from 'vitest';
 import {
   assertLiveDeploymentIdentity,
   inspectLiveDeploymentIdentity,
+  inspectNonDeployableMainAdvance,
   inspectProvenDescendantDeploymentIdentity,
 } from './deployment-identity.mjs';
+import { waitForExactProductionDeployment } from '../wait-for-seo-production-deploy.mjs';
 
 
 describe('post-deploy smoke harness source', () => {
@@ -218,5 +220,169 @@ describe('proven descendant Production build markers', () => {
     for (const overrides of cases) {
       expect(inspectProvenDescendantDeploymentIdentity({ ...baseIdentity, ...overrides }).matches).toBe(false);
     }
+  });
+});
+
+
+describe('non-deployable Main advances after release classification', () => {
+  const classifiedMainSha = 'a'.repeat(40);
+  const observedMainSha = 'b'.repeat(40);
+  const docsOnlyComparison = {
+    status: 'ahead',
+    base_commit: { sha: classifiedMainSha },
+    merge_base_commit: { sha: classifiedMainSha },
+    total_commits: 1,
+    commits: [{ sha: observedMainSha }],
+    files: [{ filename: 'docs/seo/methodology/checkpoint.md', status: 'modified' }],
+  };
+
+  it('accepts the same Main SHA without needing a comparison', () => {
+    expect(inspectNonDeployableMainAdvance({
+      classifiedMainSha,
+      observedMainSha: classifiedMainSha,
+    })).toEqual({ matches: true, failures: [], advanced: false });
+  });
+
+  it('accepts a complete ancestry proof when every later change is non-deployable', () => {
+    expect(inspectNonDeployableMainAdvance({
+      classifiedMainSha,
+      observedMainSha,
+      comparison: docsOnlyComparison,
+    })).toEqual({ matches: true, failures: [], advanced: true });
+  });
+
+  it('rejects any later Main commit containing deployable site files', () => {
+    const result = inspectNonDeployableMainAdvance({
+      classifiedMainSha,
+      observedMainSha,
+      comparison: {
+        ...docsOnlyComparison,
+        files: [
+          { filename: 'docs/seo/checkpoint.md', status: 'modified' },
+          { filename: 'src/tools/random-port-generator/random-port-generator.vue', status: 'modified' },
+        ],
+      },
+    });
+    expect(result.matches).toBe(false);
+    expect(result.failures.join('; ')).toContain('deployable site files');
+  });
+
+  it('fails closed for divergent, incomplete, truncated and unknown-path comparisons', () => {
+    const comparisons = [
+      { ...docsOnlyComparison, status: 'behind' },
+      { ...docsOnlyComparison, base_commit: { sha: 'c'.repeat(40) } },
+      { ...docsOnlyComparison, merge_base_commit: { sha: 'c'.repeat(40) } },
+      { ...docsOnlyComparison, commits: [] },
+      { ...docsOnlyComparison, total_commits: 250, commits: [] },
+      { ...docsOnlyComparison, files: Array.from({ length: 300 }, () => ({ filename: 'README.md' })) },
+      { ...docsOnlyComparison, files: [{ status: 'modified' }] },
+      { ...docsOnlyComparison, files: [{ filename: 'renamed.md', status: 'renamed' }] },
+      { ...docsOnlyComparison, files: [{ filename: 'docs/seo/new.md', previous_filename: 'src/pages/old.vue', status: 'renamed' }] },
+    ];
+    for (const comparison of comparisons) {
+      expect(inspectNonDeployableMainAdvance({
+        classifiedMainSha,
+        observedMainSha,
+        comparison,
+      }).matches).toBe(false);
+    }
+  });
+});
+
+describe('SEO Production deployment wait accepts only proven non-deployable Main advances', () => {
+  const targetSha = '1'.repeat(40);
+  const currentMainSha = '2'.repeat(40);
+  const comparison = {
+    status: 'ahead',
+    base_commit: { sha: targetSha },
+    merge_base_commit: { sha: targetSha },
+    total_commits: 1,
+    commits: [{ sha: currentMainSha }],
+    files: [{ filename: 'docs/seo/checkpoint.md', status: 'modified' }],
+  };
+
+  it('accepts a docs-only Main advance that occurs during the exact target deployment wait', async () => {
+    let checkRequests = 0;
+    let mainRequests = 0;
+    const fetchImpl = async (url) => {
+      if (url.endsWith('/commits/main')) {
+        mainRequests++;
+        return new Response(JSON.stringify({
+          sha: mainRequests === 1 ? targetSha : currentMainSha,
+        }), { status: 200 });
+      }
+      if (url.endsWith('/compare/' + targetSha + '...' + currentMainSha)) {
+        return new Response(JSON.stringify(comparison), { status: 200 });
+      }
+      if (url.endsWith('/commits/' + targetSha + '/check-runs')) {
+        checkRequests++;
+        return new Response(JSON.stringify({
+          check_runs: checkRequests >= 2 ? [{
+            head_sha: targetSha,
+            name: 'Cloudflare Pages: coderkit',
+            status: 'completed',
+            conclusion: 'success',
+          }] : [],
+        }), { status: 200 });
+      }
+      throw new Error('Unexpected GitHub request: ' + url);
+    };
+
+    const result = await waitForExactProductionDeployment({
+      eventName: 'workflow_run',
+      targetSha,
+      repository: 'yqh-core/dev-tools',
+      token: 'test-token',
+      waitForDeploy: true,
+      fetchImpl,
+      timeoutSignal: () => undefined,
+      sleepImpl: async () => {},
+      maxAttempts: 3,
+    });
+
+    expect(result.targetIsCurrent).toBe(true);
+    expect(result.deploymentCompleted).toBe(true);
+    expect(result.reason).toContain('non-deployable');
+    expect(checkRequests).toBe(2);
+  });
+
+  it('stops the deployment wait when Main advances to a deployable commit', async () => {
+    let checkRequests = 0;
+    let mainRequests = 0;
+    const fetchImpl = async (url) => {
+      if (url.endsWith('/commits/main')) {
+        mainRequests++;
+        return new Response(JSON.stringify({
+          sha: mainRequests === 1 ? targetSha : currentMainSha,
+        }), { status: 200 });
+      }
+      if (url.endsWith('/compare/' + targetSha + '...' + currentMainSha)) {
+        return new Response(JSON.stringify({
+          ...comparison,
+          files: [{ filename: 'src/pages/Home.page.vue', status: 'modified' }],
+        }), { status: 200 });
+      }
+      if (url.endsWith('/commits/' + targetSha + '/check-runs')) {
+        checkRequests++;
+        return new Response(JSON.stringify({ check_runs: [] }), { status: 200 });
+      }
+      throw new Error('Unexpected GitHub request: ' + url);
+    };
+
+    const result = await waitForExactProductionDeployment({
+      eventName: 'workflow_run',
+      targetSha,
+      repository: 'yqh-core/dev-tools',
+      token: 'test-token',
+      waitForDeploy: true,
+      fetchImpl,
+      timeoutSignal: () => undefined,
+      sleepImpl: async () => {},
+    });
+
+    expect(result.targetIsCurrent).toBe(false);
+    expect(result.deploymentCompleted).toBe(false);
+    expect(result.reason).toContain('deployable');
+    expect(checkRequests).toBe(0);
   });
 });

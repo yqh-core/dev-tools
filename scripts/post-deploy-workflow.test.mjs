@@ -51,10 +51,12 @@ describe('post-deploy superseded-trigger contract', () => {
 });
 
 
-it('fails fast if Main advances after classification, including during either polling path', () => {
+it('rechecks Main and accepts only ancestry-proven non-deployable advances during either polling path', () => {
   expect(productionJob).toContain('async function assertMainIsStillCurrent()');
   expect(productionJob).toContain('await assertMainIsStillCurrent();');
-  expect(productionJob).toContain('Main advanced after release classification');
+  expect(productionJob).toContain('inspectNonDeployableMainAdvance');
+  expect(productionJob).toContain('compareCommits(currentMainSha, observedMainSha)');
+  expect(productionJob).toContain('Main advanced after release classification with deployable or unproven changes');
   expect(productionJob).toContain("error?.message?.startsWith('Main advanced after release classification')");
 });
 

@@ -140,6 +140,88 @@ export function inspectProvenDescendantDeploymentIdentity({
   return { matches: failures.length === 0, failures };
 }
 
+
+/**
+ * Confirm that Main advanced after a release classification only through
+ * commits that cannot change the deployed Main site. GitHub compare evidence
+ * must be complete; unknown paths and truncated responses fail closed.
+ */
+export function inspectNonDeployableMainAdvance({
+  classifiedMainSha,
+  observedMainSha,
+  comparison,
+}) {
+  const failures = [];
+  const isSha = value => SHA_PATTERN.test(String(value ?? ''));
+  const classified = String(classifiedMainSha ?? '').toLowerCase();
+  const observed = String(observedMainSha ?? '').toLowerCase();
+
+  if (!isSha(classified)) failures.push('classified Main SHA is missing or invalid');
+  if (!isSha(observed)) failures.push('observed Main SHA is missing or invalid');
+  if (failures.length) return { matches: false, failures, advanced: false };
+
+  if (classified === observed) {
+    return { matches: true, failures: [], advanced: false };
+  }
+
+  if (!comparison || typeof comparison !== 'object') {
+    failures.push('Main advance comparison is missing');
+    return { matches: false, failures, advanced: true };
+  }
+
+  if (comparison.status !== 'ahead') {
+    failures.push('Main advance ancestry is not proven (status=' + (comparison.status || 'unknown') + ')');
+  }
+  if (String(comparison.base_commit?.sha ?? '').toLowerCase() !== classified) {
+    failures.push('Main advance comparison base does not match the classified Main SHA');
+  }
+  if (String(comparison.merge_base_commit?.sha ?? '').toLowerCase() !== classified) {
+    failures.push('classified Main SHA is not proven as the merge base of observed Main');
+  }
+
+  const totalCommits = comparison.total_commits;
+  if (!Number.isInteger(totalCommits) || totalCommits < 1 || totalCommits >= 250
+      || !Array.isArray(comparison.commits) || comparison.commits.length !== totalCommits) {
+    failures.push('Main advance commit list is incomplete or truncated');
+  }
+  else if (!comparison.commits.some(commit => String(commit?.sha ?? '').toLowerCase() === observed)) {
+    failures.push('Main advance commit list does not contain the observed Main SHA');
+  }
+
+  if (!Array.isArray(comparison.files) || comparison.files.length >= 300) {
+    failures.push('Main advance changed-file list is missing or may be truncated');
+  }
+  else {
+    const changedPaths = [];
+    for (const file of comparison.files) {
+      if (!file || typeof file.filename !== 'string' || file.filename.length === 0) {
+        failures.push('Main advance changed-file list contains an unknown path');
+        continue;
+      }
+      changedPaths.push(file.filename);
+      if (file.status === 'renamed') {
+        if (typeof file.previous_filename !== 'string' || file.previous_filename.length === 0) {
+          failures.push('Main advance rename is missing its previous path');
+        }
+        else {
+          changedPaths.push(file.previous_filename);
+        }
+      }
+      else if (file.previous_filename) {
+        changedPaths.push(file.previous_filename);
+      }
+    }
+
+    const deployable = changedPaths.filter(isDeployableSiteFile);
+    if (deployable.length) {
+      failures.push('Main advanced with deployable site files: '
+        + [...new Set(deployable)].slice(0, 8).join(', '));
+    }
+  }
+
+  return { matches: failures.length === 0, failures, advanced: true };
+}
+
 export function assertLiveDeploymentIdentity(input) {
   const result = inspectLiveDeploymentIdentity(input);
   if (!result.matches) {

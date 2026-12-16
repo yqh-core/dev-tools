@@ -1,5 +1,6 @@
 import { appendFileSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { inspectNonDeployableMainAdvance } from './lib/deployment-identity.mjs';
 
 const API_VERSION = '2022-11-28';
 const CLOUDFLARE_MAIN_CHECK = 'Cloudflare Pages: coderkit';
@@ -11,6 +12,7 @@ export async function waitForExactProductionDeployment({
   token,
   waitForDeploy,
   fetchImpl = fetch,
+  timeoutSignal = ms => AbortSignal.timeout(ms),
   sleepImpl = ms => new Promise(resolve => setTimeout(resolve, ms)),
   maxAttempts = 90,
   pollIntervalMs = 10000,
@@ -41,7 +43,7 @@ export async function waitForExactProductionDeployment({
   async function getJson(url, label) {
     const response = await fetchImpl(url, {
       headers,
-      signal: AbortSignal.timeout(15000),
+      signal: timeoutSignal(15000),
     });
     if (!response.ok) {
       throw new Error(label + ' API HTTP ' + response.status);
@@ -61,29 +63,61 @@ export async function waitForExactProductionDeployment({
     return sha;
   }
 
-  async function isTargetCurrent() {
-    return (await getCurrentMainSha()) === normalizedTarget;
+  async function inspectTargetCompatibility() {
+    const currentMainSha = await getCurrentMainSha();
+    if (currentMainSha === normalizedTarget) {
+      return { matches: true, failures: [], advanced: false, currentMainSha };
+    }
+
+    const comparison = await getJson(
+      'https://api.github.com/repos/' + repository
+        + '/compare/' + normalizedTarget + '...' + currentMainSha,
+      'GitHub Main ancestry comparison',
+    );
+    return {
+      ...inspectNonDeployableMainAdvance({
+        classifiedMainSha: normalizedTarget,
+        observedMainSha: currentMainSha,
+        comparison,
+      }),
+      currentMainSha,
+    };
   }
 
-  // Catch a superseded Verify event before performing any deployment wait.
-  if (!(await isTargetCurrent())) {
+  // A docs-only Main commit may land while Cloudflare is deploying the exact
+  // Verify SHA. Keep accepting that release only when complete GitHub ancestry
+  // evidence proves that every intervening change is non-deployable for Main.
+  const initialCompatibility = await inspectTargetCompatibility();
+  if (!initialCompatibility.matches) {
     return {
       targetIsCurrent: false,
       deploymentCompleted: false,
-      reason: 'The completed Verify SHA is no longer current Main; skip this superseded event.',
+      reason: 'The Verify SHA is no longer current and the later Main ancestry is not proven docs/control-only: '
+        + initialCompatibility.failures.join('; '),
     };
+  }
+
+  if (initialCompatibility.advanced) {
+    onProgress({
+      attempt: 0,
+      maxAttempts,
+      status: 'current Main advanced only through proven non-deployable changes (' + initialCompatibility.currentMainSha + ')',
+    });
   }
 
   if (waitForDeploy !== true) {
     // Crawler-control-only changes still need a final re-check immediately
     // before they are allowed to unlock the production crawl.
-    const targetIsCurrent = await isTargetCurrent();
+    const finalCompatibility = await inspectTargetCompatibility();
     return {
-      targetIsCurrent,
+      targetIsCurrent: finalCompatibility.matches,
       deploymentCompleted: false,
-      reason: targetIsCurrent
-        ? 'Current Main still matches the successful Verify SHA.'
-        : 'Main advanced after the initial detector check; skip this superseded event.',
+      reason: finalCompatibility.matches
+        ? (finalCompatibility.advanced
+            ? 'Current Main contains only ancestry-proven non-deployable changes beyond the successful Verify SHA.'
+            : 'Current Main still matches the successful Verify SHA.')
+        : 'Main advanced with deployable or unproven changes after the initial detector check: '
+          + finalCompatibility.failures.join('; '),
     };
   }
 
@@ -91,13 +125,15 @@ export async function waitForExactProductionDeployment({
     + '/commits/' + normalizedTarget + '/check-runs';
 
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    // Main can advance after detect-site-changes has completed. Re-check it
-    // on every poll before waiting for a deployment belonging to the old SHA.
-    if (!(await isTargetCurrent())) {
+    // Main can advance after detection. Re-check on every poll; allow only
+    // ancestry-proven non-deployable descendants, never an unverified later SHA.
+    const pollCompatibility = await inspectTargetCompatibility();
+    if (!pollCompatibility.matches) {
       return {
         targetIsCurrent: false,
         deploymentCompleted: false,
-        reason: 'Main advanced while waiting for the deployment; skip this superseded event.',
+        reason: 'Main advanced with deployable or unproven changes while waiting: '
+          + pollCompatibility.failures.join('; '),
       };
     }
 
@@ -113,15 +149,19 @@ export async function waitForExactProductionDeployment({
           + ': ' + (deployment.details_url || 'no details URL'));
       }
 
-      // Close the race between the final deployment check and unlocking the
-      // crawl job. The crawl job also requires this explicit output to be true.
-      const targetIsCurrent = await isTargetCurrent();
+      // Close the race between the deployment check and unlocking the crawl.
+      // A docs/control-only descendant is safe because the exact deployable SHA
+      // was checked above and the full ancestry comparison is required again here.
+      const finalCompatibility = await inspectTargetCompatibility();
       return {
-        targetIsCurrent,
+        targetIsCurrent: finalCompatibility.matches,
         deploymentCompleted: true,
-        reason: targetIsCurrent
-          ? 'Exact Cloudflare Main deployment succeeded and the Verify SHA remains current Main.'
-          : 'Main advanced after the exact deployment completed; skip this superseded event.',
+        reason: finalCompatibility.matches
+          ? (finalCompatibility.advanced
+              ? 'Exact Cloudflare deployment succeeded; all later Main commits are proven non-deployable.'
+              : 'Exact Cloudflare Main deployment succeeded and the Verify SHA remains current Main.')
+          : 'Main advanced with deployable or unproven changes after deployment: '
+            + finalCompatibility.failures.join('; '),
       };
     }
 

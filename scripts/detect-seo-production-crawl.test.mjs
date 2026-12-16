@@ -142,7 +142,68 @@ describe('SEO production crawl change classification', () => {
     expect(decision.waitForDeploy).toBe(false);
     expect(decision.siteScope).toBe('none');
     expect(decision.siteMatrix.include).toEqual([]);
-    expect(decision.reason).toMatch(/superseded event/);
+    expect(decision.reason).toMatch(/superseded/);
+  });
+
+  it('continues a superseded Verify crawl only after the detector proves later Main commits are non-deployable', () => {
+    const decision = classifyProductionCrawl({
+      eventName: 'workflow_run',
+      source: {
+        conclusion: 'success',
+        head_branch: 'main',
+        head_sha: 'a'.repeat(40),
+      },
+      currentMainSha: 'b'.repeat(40),
+      mainAdvanceComparison: {
+        status: 'ahead',
+        base_commit: { sha: 'a'.repeat(40) },
+        merge_base_commit: { sha: 'a'.repeat(40) },
+        total_commits: 1,
+        commits: [{ sha: 'b'.repeat(40) }],
+        files: [{ filename: 'docs/seo/checkpoint.md', status: 'modified' }],
+      },
+      changedFiles: ['src/tools/json-to-get-params/json-to-get-params.vue'],
+    });
+
+    expect(decision.shouldRun).toBe(true);
+    expect(decision.waitForDeploy).toBe(true);
+    expect(decision.siteScope).toBe('main');
+    expect(decision.siteMatrix.include.map(site => site.slug)).toEqual(['main']);
+    expect(decision.deployableFiles).toEqual(['src/tools/json-to-get-params/json-to-get-params.vue']);
+  });
+
+  it('rejects a superseded Verify event when the ancestry proof contains deployable changes', () => {
+    const decision = classifyProductionCrawl({
+      eventName: 'workflow_run',
+      source: {
+        conclusion: 'success',
+        head_branch: 'main',
+        head_sha: 'a'.repeat(40),
+      },
+      currentMainSha: 'b'.repeat(40),
+      changedFiles: ['src/tools/example/example.vue'],
+      mainAdvanceComparison: {
+        status: 'ahead',
+        base_commit: { sha: 'a'.repeat(40) },
+        merge_base_commit: { sha: 'a'.repeat(40) },
+        total_commits: 1,
+        commits: [{ sha: 'b'.repeat(40) }],
+        files: [{ filename: 'src/pages/Home.page.vue', status: 'modified' }],
+      },
+    });
+
+    expect(decision.shouldRun).toBe(false);
+    expect(decision.siteScope).toBe('none');
+  });
+
+  it('uses the shared fail-closed ancestry verifier before accepting a superseded Verify event', () => {
+    const detector = readFileSync(
+      new URL('./detect-seo-production-crawl.mjs', import.meta.url),
+      'utf8',
+    );
+    expect(detector).toContain('inspectNonDeployableMainAdvance');
+    expect(detector).toContain('/compare/\' + source.head_sha + \'...\' + currentMainSha');
+    expect(detector).toContain('comparison: mainAdvanceComparison');
   });
 
   it('loads the current Main detector for workflow_run events so stale commits can self-skip', () => {
