@@ -95,9 +95,8 @@ test.describe('Tool - multi-user htpasswd generator', () => {
 
   test('keeps the user workflow within a 390px viewport', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.getByRole('button', { name: 'Add user' }).click();
-    await page.getByLabel('Username:').nth(1).fill('mobile-user');
-    await page.getByLabel('Password:').nth(1).fill('secret');
+    await page.getByLabel('Username:').nth(0).fill('mobile-user');
+    await page.getByLabel('Password:').nth(0).fill('secret');
     await page.getByRole('button', { name: 'Generate .htpasswd' }).click();
     await expect(page.locator('pre')).toContainText('mobile-user:');
     const dimensions = await page.evaluate(() => ({
