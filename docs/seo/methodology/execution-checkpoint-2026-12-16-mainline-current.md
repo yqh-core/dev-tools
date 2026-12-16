@@ -68,15 +68,34 @@ Repository observations remain:
 - Cloudflare Pages documentation says Pages static HTML defaults to revalidation, while custom Cache Rules or legacy Page Rules on a proxied custom domain can take precedence. That remains a read-only diagnostic possibility, not proof that such a rule exists on this zone.
 - The exact response header set for the Random Port Generator HTML and the individual cache status/age for the failing JS URL remain unavailable.
 
+### Exact-tree build artifact comparison
+
+The PR #589 Main Verify artifact was downloaded and inspected:
+
+- Artifact ID 16895393203 (dist, from run #49568617080) was built from PR head eaa0f7a12b5a8a2edc0c448225d97db986e4ba15.
+- GitHub's commit objects show that this PR head and deployed Main 3e6dfbfd33360c46e435d350f142bd17fe146f87 have the **same Git tree SHA**: 10a510aa5d0fec916802107634aab065b06481a9. This is exact source-tree parity, even though the commit SHAs differ.
+- That Verify dist contains 382 /assets files. It includes assets/index-fe6e8794.js (1,145,352 bytes), assets/index-9e6a6bb1.css (57,206 bytes), assets/random-port-generator-b6bffc97.js (792 bytes), and assets/random-port-generator-95e78649.css. Its generated random-port-generator/index.html references the shared /assets/index-fe6e8794.js entry; the shared bundle maps the route's dynamic import to random-port-generator-b6bffc97.js.
+- No file named index-9d8b9f79.js exists in that dist artifact, and no JavaScript file in the artifact contains that hash.
+- The Production crawl for deployed Main instead fetched /assets/index-d948c395.js (1,145,432 bytes) successfully and requested /assets/index-9d8b9f79.js, which returned 404. Its CSS hash is the same index-9e6a6bb1.css as the Verify artifact.
+
+**Interpretation:** this is a real difference between the observed Production asset graph and the exact-tree GitHub Verify dist. It is not yet proof of a Pages deployment omission: the two builds are not proven byte-for-byte environment-equivalent. The production main JS filename/size differs from the Verify entry JS; Cloudflare Pages supplies CF_PAGES_COMMIT_SHA at build time, while Verify's build does not. Other Pages build environment values and build logs have not been read.
+
+### Build-environment parity gap
+
+- .github/workflows/verify.yml invokes pnpm run build without explicitly setting VITE_VERCEL_ENV.
+- src/config.ts defines app.env from VITE_VERCEL_ENV with default development; src/router.ts includes demoRoutes when app.env is development.
+- scripts/build-main-or-api-studio.mjs selects the normal Main build outside the dedicated API Studio preview branch. Cloudflare Pages Git integration, not GitHub Actions, is the publisher.
+- The effective CoderKit Pages Production value of VITE_VERCEL_ENV and the exact Pages build environment/log are not available in the connected GitHub repository context. Do not infer them or mutate them. Their parity with Verify must be checked read-only in the Pages project before using the Verify dist as proof of missing-file publication.
+
 ### Route-level code-splitting evidence
 
 - The client router in src/router.ts builds tool routes from the tools registry and uses each tool's component loader.
 - src/tools/random-port-generator/index.ts registers the actual UI with component: () => import('./random-port-generator.vue'), so the real Random Port Generator component is loaded as a route-level dynamic import.
-- src/entry-server.ts and scripts/build-seo.mjs deliberately pre-render tool URLs with the ToolSeoPage SEO skeleton, not the real tool component. This keeps Node prerender independent of browser-only tool dependencies. Therefore, a successful HTML/prerender check is not evidence that the real route chunk was downloaded or the Generate/Copy/Refresh UI hydrated successfully.
-- The failed file name is consistent with a generated route chunk, but the Production artifact did not include the served main JS contents or the Pages build manifest. It is not yet proven that index-9d8b9f79.js is specifically the Random Port Generator component chunk.
-- The next decisive comparison is the exact deployed main JS dynamic-import mapping and/or Vite build manifest against the CoderKit Pages deployment's published assets. This determines whether the mapping references an asset absent from the deployment, or whether a stale shell/SW is responsible.
+- src/entry-server.ts and scripts/build-seo.mjs deliberately pre-render tool URLs with the ToolSeoPage SEO skeleton, not the real tool component. A successful static HTML crawl is not evidence that the real route chunk was downloaded or Generate/Copy/Refresh hydrated successfully.
+- The exact-tree Verify artifact proves the expected Random Port Generator component chunk name for that build, but it is not the production deployment artifact. The 404 filename index-9d8b9f79.js is not the route component filename in Verify dist.
+- The decisive missing evidence is the exact CoderKit Pages Production build log/asset manifest and the production main JS dynamic-import mapping. Compare those first, then verify service-worker/browser behavior if necessary.
 
-**No Cloudflare, DNS, Pages, Worker, cache rule, purge, secret or Production setting was changed.** The broad stale-HTML explanation is downgraded, not declared impossible; the code-split chunk hypothesis is stronger but still not proven until the deployed JS mapping and asset manifest are compared.
+**No Cloudflare, DNS, Pages, Worker, cache rule, purge, secret or Production setting was changed.** Root cause remains UNKNOWN. The current evidence points to a Production-vs-Verify asset graph discrepancy rather than a sitewide stale-HTML cache, but does not yet prove whether this is build environment parity, published asset omission, or one URL-specific stale response.
 
 ### Issue #590 acceptance sequence
 
