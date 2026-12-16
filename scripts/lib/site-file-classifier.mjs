@@ -29,6 +29,8 @@ const NON_DEPLOYABLE_FILES = new Set([
   'src/tools/pdf-merge/pdf-lib-test-adapter.fixture.d.mts',
   'scripts/detect-seo-production-crawl.mjs',
   'scripts/detect-seo-production-crawl.test.mjs',
+  // GitHub Actions-only wait helper; it does not participate in the site build.
+  'scripts/wait-for-seo-production-deploy.mjs',
   'scripts/detect-post-deploy-release.mjs',
   'scripts/detect-post-deploy-release.test.mjs',
   'scripts/lib/deployment-identity.mjs',
