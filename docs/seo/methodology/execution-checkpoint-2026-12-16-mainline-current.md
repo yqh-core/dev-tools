@@ -1,17 +1,51 @@
 # DigDevBox Mainline SEO and commercialization checkpoint — 2026-12-16
 
 **Repository:** yqh-core/dev-tools  
+**Current documentation/control Main:** 6b8123af30cfe83a7ecb9ff95bfdb8b2fc791f17 (PR #602 merged).  
 **Current application Main:** 9543792c4444ab3e7972369012db07ebea3dd672  
 **Timezone:** Asia/Taipei (UTC+8)  
 **Scope:** DigDevBox main site only. This checkpoint is based on repository source, exact GitHub checks and the dated Production crawl below. It is not a traffic or revenue report.
 
 ## 1. Executive status
 
+### Current execution update — PR #600 / PR #602 integrated (2026-12-16)
+
+The following is the newest control-plane state and supersedes any older active-candidate wording below. It does not replace the separately identified application and Production build markers.
+
+#### PR #600 — production validation survives proven documentation-only Main advances
+
+[PR #600](https://github.com/yqh-core/dev-tools/pull/600) is integrated in Main commit `48c6a6780732d19478db77d46b1fb8301f4abf1e`, the parent of the current PR #602 merge. It updates the release wait, post-deploy smoke and SEO Production crawl guards so that a later Main commit is accepted only when GitHub ancestry, merge-base, complete commit/change-file evidence and the existing deployability classifier prove the advance is non-deployable documentation-only work. Runtime, asset, unknown-path, incomplete-comparison or uncertain-ancestry changes still fail closed. This prevents a docs-only checkpoint from incorrectly superseding a valid application deployment while a release waiter is running; it does not itself deploy or crawl the application.
+
+#### PR #602 — Random Port Generator Production task journey test
+
+[PR #602](https://github.com/yqh-core/dev-tools/pull/602) was squash-merged on 2026-12-16 as `6b8123af30cfe83a7ecb9ff95bfdb8b2fc791f17` from exact head `8cd2544ca96bf05b2e2d234a40a1e62174a67d90`.
+
+- Exact-head CI [#49795620515](https://github.com/yqh-core/dev-tools/actions/runs/49795620515): **SUCCESS**.
+- Independent Verify [#49795620557](https://github.com/yqh-core/dev-tools/actions/runs/49795620557): **SUCCESS**.
+- Exact branch Preview deployed successfully at https://seo-production-random-port-j.coderkit.pages.dev .
+- The post-deploy Production browser lane now runs the existing Random Port Generator E2E spec after production identity and smoke gates. It checks first-party route JS/CSS asset responses, a valid generated port, Refresh, exact clipboard Copy, and that the task output/actions fit a 320px viewport. Workflow-ownership regression coverage prevents the lane from silently disappearing.
+- This is a test/control integration only. It did not change application route code, SEO metadata, sitemap, canonical, robots, page copy, Cloudflare configuration or Production settings. The merge itself does not prove that the post-deploy Production test has run; it will provide task acceptance only when a qualifying deployed application revision reaches that lane and the lane executes successfully.
+
+#### Current release and Production evidence boundaries
+
+- Current default-branch documentation/control HEAD: `6b8123af30cfe83a7ecb9ff95bfdb8b2fc791f17`.
+- Current application Main remains `9543792c4444ab3e7972369012db07ebea3dd672`.
+- Last positively verified Production application build remains `c8001df91ccbcb1970a7033199fea1a5e0caa0c8`; its fresh crawl returned 260/260 HTTP 200 with zero 404s and zero redirects.
+- The latest application Main `9543792` is still **NOT PRODUCTION-VERIFIED**. The historical Random Port Generator asset 404 was not reproduced on `c8001df`, but its root cause remains UNKNOWN and the latest Main Generate/Refresh/Copy journey remains TO_VERIFY. Keep Issue #590 OPEN until a matching deployed build identity and the new post-deploy browser lane both pass.
+- No new Production deployment, live crawl, manual Actions dispatch, cache purge, or Cloudflare/DNS/Pages/Worker mutation was initiated by the PR #602 merge.
+
+#### Commercialization boundary
+
+The free/local-first product model remains unchanged. AdSense remains **BLOCKED / UNKNOWN** under [Issue #196](https://github.com/yqh-core/dev-tools/issues/196): repository source confirms the publisher loader and ads.txt declaration, but current Sites approval, exact site-level issue text, Policy Center state, Auto ads state, and applicable Google-certified CMP/TCF evidence remain owner-side gates. Do not infer approval or ad serving from source code, ads.txt, analytics consent or empty report rows. No ad placement, Auto ads, CMP, consent, AdSense review request or account setting was changed.
+
+Measurement boundary: no GSC, GA4, Bing performance, traffic, ranking, ad-performance, earnings or revenue data was accessed for this update.
+
+
 The Main site remains in construction mode. The next increment is not more URLs or a wider keyword list: it is to protect the usefulness, reliability and discoverability of the existing product set.
 
-- **Current Main:** 9543792c4444ab3e7972369012db07ebea3dd672, following PR #597.
+- **Current documentation/control Main:** `6b8123af30cfe83a7ecb9ff95bfdb8b2fc791f17`, following PR #602; **current application Main:** `9543792c4444ab3e7972369012db07ebea3dd672` (PR #597).
 - **Latest product-integrity changes:** PR #588 (TOML-to-JSON integer fidelity), PR #589 (CSV surplus-column collision handling), PR #593 (Random Port Generator production-mode runtime regression coverage), PR #594 (JSON5 numeric-fidelity guards), PR #596 (YAML→TOML signed 64-bit integer fidelity) and PR #597 (JSON→GET parameters numeric-precision guard) are merged.
-- **Highest-priority open Production gate:** Issue #590 — the Dec 15 exact-Main Production crawl found one missing hashed JavaScript asset referenced by Random Port Generator.
+- **Highest-priority open Production gate:** Issue #590 — recovery of the prior asset 404 was observed on `c8001df`, but latest application Main `9543792` is not Production-verified and the live Generate/Refresh/Copy journey is not yet accepted.
 - **SEO architecture:** preserve the existing 121-route / keyword / guide / sitemap source-of-truth system and its content-quality safeguards.
 - **Commercial model:** all DigDevBox features remain free. Organic Search is the acquisition channel; AdSense remains blocked/unknown pending owner-side approval, policy and CMP evidence under Issue #196.
 - **Measurement boundary:** no GSC, GA4 event, Bing performance, rankings, traffic, ad-performance, earnings or revenue data was accessed for this checkpoint.
