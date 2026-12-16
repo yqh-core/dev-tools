@@ -5,6 +5,15 @@ test.describe('Tool - multi-user htpasswd generator', () => {
     await page.goto('/htpasswd-generator');
   });
 
+  test('starts without a reusable default credential', async ({ page }) => {
+    await expect(page.getByLabel('Username:').nth(0)).toHaveValue('');
+    await expect(page.getByLabel('Password:').nth(0)).toHaveValue('');
+
+    await page.getByRole('button', { name: 'Generate .htpasswd' }).click();
+    await expect(page.getByText('User 1: username is required')).toBeVisible();
+    await expect(page.locator('pre')).toHaveCount(0);
+  });
+
   test('adds users and generates independently salted apr1 entries', async ({ page }) => {
     await page.getByLabel('Username:').nth(0).fill('alice');
     await page.getByLabel('Password:').nth(0).fill('alice-secret');
@@ -14,9 +23,9 @@ test.describe('Tool - multi-user htpasswd generator', () => {
     await page.getByRole('button', { name: 'Generate .htpasswd' }).click();
 
     const output = page.locator('pre');
-    await expect(output).toContainText(/^alice:\$apr1\$/);
-    await expect(output).toContainText(/\nbob:\$apr1\$/);
-    const lines = (await output.innerText()).split('\n');
+    await expect(output).toContainText(/^alice:\\$apr1\\$/);
+    await expect(output).toContainText(/\\nbob:\\$apr1\\$/);
+    const lines = (await output.innerText()).split('\\n');
     expect(lines).toHaveLength(2);
     expect(lines[0].split('$')[2]).not.toEqual(lines[1].split('$')[2]);
   });
@@ -58,7 +67,7 @@ test.describe('Tool - multi-user htpasswd generator', () => {
     await page.getByLabel('Username:').nth(0).fill('apache-user');
     await page.getByLabel('Password:').nth(0).fill('secret');
     await page.getByRole('button', { name: 'Generate .htpasswd' }).click();
-    await expect(page.locator('pre')).toContainText(/^apache-user:\$2a\$10\$/);
+    await expect(page.locator('pre')).toContainText(/^apache-user:\\$2a\\$10\\$/);
     await expect(page.getByText(/Nginx delegates to system crypt/)).toBeVisible();
   });
 
@@ -76,7 +85,7 @@ test.describe('Tool - multi-user htpasswd generator', () => {
     await page.getByLabel('Password:').nth(0).fill('secret');
     await page.getByRole('button', { name: 'Generate .htpasswd' }).click();
     await page.getByRole('button', { name: 'Copy file' }).click();
-    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toMatch(/^alice:\$apr1\$/);
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toMatch(/^alice:\\$apr1\\$/);
   });
 
   test('keeps the user workflow within a 390px viewport', async ({ page }) => {
