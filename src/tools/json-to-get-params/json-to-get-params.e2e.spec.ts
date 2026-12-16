@@ -56,6 +56,30 @@ test.describe('P1 browser acceptance - JSON to Query String Converter', () => {
     await expect(output).toContainText('items%5B1%5D=2');
   });
 
+  test('refuses unsafe integers and precision-changing decimals without partial output', async ({ page }) => {
+    const input = page.getByPlaceholder(/Paste JSON or a query string/);
+    const output = page.getByTestId('area-content');
+
+    await input.fill('{"account_id":9007199254740993}');
+    await expect(page.getByText(/cannot be safely round-tripped by JavaScript Number/)).toBeVisible();
+    await expect(output).toHaveCount(0);
+
+    await input.fill('{"ratio":0.10000000000000001}');
+    await expect(page.getByText(/cannot be safely round-tripped by JavaScript Number/)).toBeVisible();
+    await expect(output).toHaveCount(0);
+  });
+
+  test('preserves quoted large identifiers and the safe-integer boundary', async ({ page }) => {
+    await page.getByPlaceholder(/Paste JSON or a query string/).fill(
+      '{"account_id":"9007199254740993","max_safe":9007199254740991,"min_safe":-9007199254740991}',
+    );
+
+    const output = page.getByTestId('area-content');
+    await expect(output).toContainText('account_id=9007199254740993');
+    await expect(output).toContainText('max_safe=9007199254740991');
+    await expect(output).toContainText('min_safe=-9007199254740991');
+  });
+
   test('rebuilds nested JSON from an encoded query string and a full URL', async ({ page }) => {
     await page.getByRole('button', { name: 'GET params → JSON' }).click();
     await page.getByPlaceholder(/Paste JSON or a query string/).fill(
@@ -71,6 +95,10 @@ test.describe('P1 browser acceptance - JSON to Query String Converter', () => {
 
   test('shows parse feedback for invalid JSON and invalid query escapes', async ({ page }) => {
     await page.getByPlaceholder(/Paste JSON or a query string/).fill('{broken');
+    await expect(page.getByText(/JSON parse failed:/)).toBeVisible();
+
+    // JSON syntax errors must remain distinct from precision warnings.
+    await page.getByPlaceholder(/Paste JSON or a query string/).fill('Infinity');
     await expect(page.getByText(/JSON parse failed:/)).toBeVisible();
 
     await page.getByRole('button', { name: 'GET params → JSON' }).click();
