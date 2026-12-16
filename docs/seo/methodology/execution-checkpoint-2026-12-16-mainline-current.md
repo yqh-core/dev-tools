@@ -1,0 +1,123 @@
+# DigDevBox Mainline SEO and commercialization checkpoint — 2026-12-16
+
+**Repository:** yqh-core/dev-tools  
+**Current application Main:** 3e6dfbfd33360c46e435d350f142bd17fe146f87  
+**Timezone:** Asia/Taipei (UTC+8)  
+**Scope:** DigDevBox main site only. This checkpoint is based on repository source, exact GitHub checks and the dated Production crawl below. It is not a traffic or revenue report.
+
+## 1. Executive status
+
+The Main site remains in construction mode. The next increment is not more URLs or a wider keyword list: it is to protect the usefulness, reliability and discoverability of the existing product set.
+
+- **Current Main:** 3e6dfbfd33360c46e435d350f142bd17fe146f87, following PR #589.
+- **Latest product-integrity changes:** PR #588 (TOML-to-JSON integer fidelity) and PR #589 (CSV surplus-column collision handling) are merged.
+- **Highest-priority open Production gate:** Issue #590 — the Dec 15 exact-Main Production crawl found one missing hashed JavaScript asset referenced by Random Port Generator.
+- **SEO architecture:** preserve the existing 121-route / keyword / guide / sitemap source-of-truth system and its content-quality safeguards.
+- **Commercial model:** all DigDevBox features remain free. Organic Search is the acquisition channel; AdSense remains blocked/unknown pending owner-side approval, policy and CMP evidence under Issue #196.
+- **Measurement boundary:** no GSC, GA4 event, Bing performance, rankings, traffic, ad-performance, earnings or revenue data was accessed for this checkpoint.
+
+## 2. Mainline integration and verification
+
+### PR #588 — TOML to JSON integer fidelity
+
+Merged to Main as 2ebf676b9a43985f26c88e9a8da380c9071b8023 from exact PR head 533f3b1dfc16e1a3eb7ee7d950af0babc24ebebd.
+
+The shared converter now preserves signed 64-bit TOML integers as exact JSON number tokens, rejects integer literals outside TOML's signed 64-bit range before parser narrowing, preserves negative zero and date/time values, and refuses TOML non-finite values rather than silently converting them to JSON null. The implementation is shared by the standalone TOML-to-JSON route and JSON Workspace's TOML Parse step.
+
+Exact-head checks read from GitHub for commit 533f3b1: CI, Main validation, API Studio validation, build and both CoderKit/API Studio Pages preview checks all concluded SUCCESS. This is exact-head validation and Preview evidence, not a new Production crawl.
+
+### PR #589 — collision-safe CSV surplus columns
+
+Merged to Main as 3e6dfbfd33360c46e435d350f142bd17fe146f87 from exact PR head eaa0f7a12b5a8a2edc0c448225d97db986e4ba15.
+
+The shared CSV projection now allocates overflow-column names without overwriting source headers such as __extra_1. It keeps generated columns stable across rows, exposes the full preview shape, and reports the actual generated keys. The shared behavior covers both CSV-to-JSON and JSON Workspace's CSV Parse workflow.
+
+Exact-head CI #49568616952 and Verify #49568617080 concluded SUCCESS; Main and API Studio validation, build, and both CoderKit/API Studio Preview checks passed on that head. Post-merge Main CI #49571490019 was classified docs-only and its CI job skipped; post-merge Verify #49571489941 completed its build and API Studio validation while Main validation was skipped by the classifier. Do not describe those skipped post-merge jobs as a fresh Main runtime test.
+
+## 3. Production asset incident — Issue #590
+
+The exact-Main Production crawl run #49572002916 was gated on the deployed Main SHA and found:
+
+- Referring route: https://www.digdevbox.com/random-port-generator/
+- Missing asset: https://www.digdevbox.com/assets/index-9d8b9f79.js
+- Crawl result: 260 requested URLs; 259 HTTP 200; one HTTP 404; zero redirect hops; zero crawler transport errors; zero accepted false positives.
+- The crawl job completed; the quality-enforcement job failed on this asset 404.
+- The companion post-deploy smoke #49572002925 passed its configured production-smoke and homepage-visual jobs. API Studio Production smoke #49572002920 was skipped by scope and is not a fresh API Studio pass.
+
+**Root cause remains UNKNOWN.** The evidence does not yet distinguish:
+1. stale HTML or an intermediate cache serving a removed asset hash;
+2. incomplete or inconsistent asset publication for the deployed Pages revision;
+3. an incorrect asset base/path or deployment-manifest reference;
+4. a browser/service-worker cache serving an older shell.
+
+The browser-side generator initialization, generate/copy interaction, keyboard behavior and fresh-profile service-worker state were not verified by the crawler. Do not claim the tool interaction itself is browser-confirmed broken or fixed.
+
+### Repository/cache evidence checked
+
+- Current public/_headers gives immutable caching only to /assets/*; it does not define a separate Cache-Control rule for the HTML documents.
+- Current Vite PWA configuration uses the generated service worker with autoUpdate. The inspected configuration does not define a custom runtime API-cache rule; this does not prove the generated worker's complete cache behavior or a visitor's current browser cache state.
+- Cloudflare Pages documentation says Pages static HTML defaults to revalidation, while custom Cache Rules or legacy Page Rules on a proxied custom domain can take precedence and can make stale HTML possible across deployments. These are diagnostic possibilities, not proof that a particular rule exists on this zone.
+- The exact current Production HTML response headers, cache status/age, served script reference and zone-level Cache Rules were not available from this repository-only inspection.
+
+**No Cloudflare, DNS, Pages, Worker, cache rule, purge, secret or Production setting was changed.** No root cause is inferred from the _headers file alone.
+
+### Issue #590 acceptance sequence
+
+1. Capture the exact document response for the canonical Random Port Generator URL: status, response body/build marker, Cache-Control, Age, ETag, Last-Modified, CF-Cache-Status and CF-Ray.
+2. Extract every referenced first-party JS/CSS asset from that exact HTML response and check each asset against the same Production origin. Compare the referenced hashes with the deployed build asset manifest.
+3. Determine whether the failing document is stale, the asset is absent from the deployment, or the generated path is wrong. Inspect the effective custom-domain cache rules and service-worker/browser state read-only before choosing a remedy.
+4. Make only the narrow source/deployment correction supported by evidence; add a deterministic regression test for the confirmed failure mode. Do not weaken the crawl quality gate.
+5. Verify exact-head CI and independent Verify before merge. Then separately verify exact deployed Main identity, the asset references, Random Port Generator interaction, and a fresh post-deploy crawl.
+
+## 4. SEO architecture and content safeguards
+
+The latest source/build checkpoint records:
+
+- 121 canonical tool routes;
+- 121 EN and 121 ZH guide records;
+- 116 primary keyword records plus 5 intentional aliases;
+- 121 generated guide URLs, 121 tool-to-guide entry links, 547 resolving guide-to-guide links and zero orphan guides;
+- Sitemap: 206 registry URLs — 7 static, 121 tool and 78 guide URLs. The other 43 generated guides remain accessible/self-canonical but outside the 30% novelty and shape safeguards.
+
+These are source/build inventory facts, not current Google indexation or ranking claims. Retain the 30% guide novelty threshold; do not pad copy to force sitemap inclusion.
+
+Keep the English-default, single-URL indexation model. Do not add a /zh/ canonical family or hreflang routes while the separate localized-URL gates are unmet. Preserve S1–S12 and the S1′ public-copy freeze: no unapproved title, H1, description, body copy, FAQ, examples, About, Privacy, canonical, robots or sitemap rewrite.
+
+## 5. Commercialization decision
+
+The owner decision dated 2026-12-13 remains definitive:
+
+- DigDevBox tools and user-facing product capabilities remain free.
+- Google organic Search is acquisition, not direct revenue.
+- AdSense is the intended publisher-revenue mechanism only after each site's approval and applicable policy/consent readiness.
+- No subscriptions, Pro/Team/B2B tiers, paywalls, paid API quotas, paid downloads, checkout, affiliate/sponsored listings, cloud-sync upsells or paid entitlements.
+- Do not degrade the free task experience to increase ad exposure.
+
+### Current gates
+
+- **AdSense — BLOCKED / UNKNOWN:** Issue #196 still requires current owner-side Sites approval and ads.txt status, exact site-detail issue text, Policy Center including Regulatory/TCF evidence, and Privacy & Messaging / certified CMP evidence. Source code, ads.txt and an authenticated connector do not prove approval or active serving.
+- GA4 analytics consent is not an advertising CMP. Do not change the analytics gate or advertising consent based on source-only evidence.
+- JSON Workspace remains a free, local-first, no-account workflow; its nine operations remain free. Do not convert persistence, sharing or continuity hypotheses into paid features.
+- API Studio remains within its existing free/local-first boundary. Its security, retention and legal gates still apply; do not infer B2B demand or authorize paid entitlements.
+
+No AdSense review, ad-unit placement, Auto ads, account mutation, CMP/consent change or public privacy-copy edit was performed.
+
+## 6. Next execution order
+
+1. Resolve Issue #590 with exact origin/header/asset-manifest evidence before other broad SEO work. The fix must address the actual source, not simply hide the crawler error or weaken the gate.
+2. After the asset gate is green, continue existing-route product reliability and task-success improvements, prioritizing data fidelity, safe failure behavior, accessible controls and narrow-screen usability.
+3. Maintain the shared route, keyword, cluster, guide, canonical, robots, sitemap and prerender sources of truth. Do not build parallel SEO registries or low-value pages.
+4. Prepare any S1′ page-quality changes as source-backed briefs; do not publish protected copy until a formal clearance is recorded.
+5. Continue AdSense only when the owner supplies the exact owner-side evidence listed in Issue #196. Until then, leave all advertising/consent settings unchanged.
+6. Update this checkpoint and the existing Issue #64 progress record after each coherent batch; do not create a parallel backlog or use routine low-volume traffic exports as an implementation prerequisite.
+
+## 7. Change and evidence ledger
+
+- Verified GitHub Main ref: 3e6dfbfd33360c46e435d350f142bd17fe146f87.
+- Verified exact-head checks: PR #588 head 533f3b1 and PR #589 head eaa0f7a.
+- Verified Production crawl incident: run #49572002916; acceptance remains open under Issue #590.
+- No traffic, search-performance or revenue query performed.
+- No paid spend, production deploy, DNS, Cloudflare/Pages/Worker/cache, AdSense account, ad-serving or CMP/consent mutation performed by this checkpoint.
+- No manual Actions dispatch or repeated validation run initiated for this documentation update.
+
+**Authorization status:** repository documentation and progress-record update is within the delegated main-site SEO scope. Runtime correction and any production/platform mutation remain subject to exact evidence and the repository's CI/Verify/release gates.
