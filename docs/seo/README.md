@@ -1,7 +1,8 @@
 # Current Mainline pointer — 2026-12-16
 
-**Current application Main:** 3e6dfbfd33360c46e435d350f142bd17fe146f87  
+**Current application Main:** b74a09c001d73235f09fb609592235768d1d7e43  
 **Authoritative checkpoint:** [Execution and commercialization checkpoint — 2026-12-16](./methodology/execution-checkpoint-2026-12-16-mainline-current.md)  
+**Latest integrated reliability regression:** [PR #593](https://github.com/yqh-core/dev-tools/pull/593), merged as `b74a09c`; Production Issue #590 remains open.  
 **Highest-priority open issue:** [#590 — Production asset reference on Random Port Generator](https://github.com/yqh-core/dev-tools/issues/590)  
 **Commercialization gate:** [#196 — AdSense owner-side site readiness and Policy Center audit](https://github.com/yqh-core/dev-tools/issues/196), still BLOCKED / UNKNOWN.
 
