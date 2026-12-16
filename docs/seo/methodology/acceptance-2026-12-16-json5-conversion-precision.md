@@ -49,3 +49,8 @@ Correction: each of the three transformer functions now calls `jsonNumberPrecisi
 The same Verify run's example audit, SEO crawl-gate self-test, production-mode type/build, and all responsive screenshot upload/artifact jobs completed successfully. The overall Verify remains **FAILURE** because of the three converter output-suppression failures; API Studio validation was skipped by the changed-path classifier.
 
 The branch is synchronized with documentation-only Main commit `c1ed7549e50ba1cabd9e08e411015c7972f297e9` as the second parent of the corrective merge commit. Current-head CI, Verify and exact-head Preview must all be rerun. No prior-head result is reused.
+
+
+## Lint follow-up — 2026-12-16
+
+The first corrected-head CI [#49726563005](https://github.com/yqh-core/dev-tools/actions/runs/49726563005) found one blocking lint error in the expanded JSON→YAML transformer: `antfu/top-level-function` requires a top-level function with a block body to use a `function` declaration. The original one-expression arrow function had not triggered the rule; expanding it into a block exposed the rule. The implementation has been converted to a named function declaration without changing behavior. The other lint output consisted of existing warnings and was not changed or mass-fixed. Fresh exact-head CI/Verify/Preview validation is required.
