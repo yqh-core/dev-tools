@@ -24,6 +24,28 @@ test.describe('Tool - YAML to TOML', () => {
     await expect(page.getByTestId('area-content')).toContainText('key = "value"');
   });
 
+  test('Keeps large integer values exact in the generated TOML', async ({ page }) => {
+    await page.getByTestId('input').fill([
+      'account_id: 9007199254740993',
+      'max: 9223372036854775807',
+      'min: -9223372036854775808',
+    ].join('\n'));
+
+    // The TOML serializer may insert valid digit separators for readability.
+    // Normalize separators only between digits, preserving underscores in keys.
+    const output = (await page.getByTestId('area-content').innerText())
+      .replace(/(\d)_(?=\d)/g, '$1');
+    expect(output).toContain('account_id = 9007199254740993');
+    expect(output).toContain('max = 9223372036854775807');
+    expect(output).toContain('min = -9223372036854775808');
+  });
+
+  test('Refuses integers outside TOML signed 64-bit range without partial output', async ({ page }) => {
+    await page.getByTestId('input').fill('account_id: 9223372036854775808');
+    await expect(page.locator('.feedback')).toContainText('signed 64-bit integer range');
+    await expect(page.getByTestId('area-content')).toBeEmpty();
+  });
+
   test('Shows a YAML-specific error for malformed YAML', async ({ page }) => {
     await page.getByTestId('input').fill('title: [broken');
     await expect(page.locator('.feedback')).toHaveText('Provided YAML is not valid.');

@@ -29,6 +29,50 @@ describe('YAML to TOML conversion', () => {
     expect(parseToml(output)).toEqual(parseYaml(input));
   });
 
+  it('preserves large integers exactly through TOML BigInt serialization', () => {
+    const input = [
+      'account_id: 9007199254740993',
+      'max: 9223372036854775807',
+      'min: -9223372036854775808',
+      'nested:',
+      '  ids:',
+      '    - 9007199254740995',
+      '    - 9223372036854775806',
+      '',
+    ].join('\n');
+
+    const output = convertYamlToToml(input);
+    const parsed = parseToml(output) as Record<string, unknown>;
+    const nested = parsed.nested as { ids: bigint[] };
+    // TOML permits digit separators. Normalize only separators between digits;
+    // do not remove underscores that are part of TOML keys such as account_id.
+    const normalizedOutput = output.replace(/(\d)_(?=\d)/g, '$1');
+
+    expect(normalizedOutput).toContain('account_id = 9007199254740993');
+    expect(normalizedOutput).toContain('max = 9223372036854775807');
+    expect(normalizedOutput).toContain('min = -9223372036854775808');
+    expect(parsed.account_id).toBe(9007199254740993n);
+    expect(parsed.max).toBe(9223372036854775807n);
+    expect(parsed.min).toBe(-9223372036854775808n);
+    expect(nested.ids).toEqual([9007199254740995n, 9223372036854775806n]);
+  });
+
+  it.each([
+    'account_id: 9223372036854775808',
+    'account_id: -9223372036854775809',
+    'items:\n  - 1\n  - 9223372036854775808',
+  ])('rejects YAML integers outside TOML signed 64-bit range: %s', (input) => {
+    expect(getYamlToTomlValidationMessage(input)).toContain('signed 64-bit integer range');
+    expect(convertYamlToToml(input)).toBe('');
+  });
+
+  it('keeps a quoted large identifier as text', () => {
+    const output = convertYamlToToml('account_id: "9223372036854775808"');
+    const parsed = parseToml(output) as Record<string, unknown>;
+
+    expect(parsed.account_id).toBe('9223372036854775808');
+  });
+
   it('rejects invalid YAML with a format-specific message', () => {
     expect(getYamlToTomlValidationMessage('title: [broken')).toBe('Provided YAML is not valid.');
     expect(convertYamlToToml('title: [broken')).toBe('');
