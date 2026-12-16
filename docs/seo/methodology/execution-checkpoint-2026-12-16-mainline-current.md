@@ -68,7 +68,15 @@ Repository observations remain:
 - Cloudflare Pages documentation says Pages static HTML defaults to revalidation, while custom Cache Rules or legacy Page Rules on a proxied custom domain can take precedence. That remains a read-only diagnostic possibility, not proof that such a rule exists on this zone.
 - The exact response header set for the Random Port Generator HTML and the individual cache status/age for the failing JS URL remain unavailable.
 
-**No Cloudflare, DNS, Pages, Worker, cache rule, purge, secret or Production setting was changed.** The broad stale-HTML explanation is downgraded, not declared impossible; no source fix is selected before the page's actual script reference and deployed asset manifest are compared.
+### Route-level code-splitting evidence
+
+- The client router in src/router.ts builds tool routes from the tools registry and uses each tool's component loader.
+- src/tools/random-port-generator/index.ts registers the actual UI with component: () => import('./random-port-generator.vue'), so the real Random Port Generator component is loaded as a route-level dynamic import.
+- src/entry-server.ts and scripts/build-seo.mjs deliberately pre-render tool URLs with the ToolSeoPage SEO skeleton, not the real tool component. This keeps Node prerender independent of browser-only tool dependencies. Therefore, a successful HTML/prerender check is not evidence that the real route chunk was downloaded or the Generate/Copy/Refresh UI hydrated successfully.
+- The failed file name is consistent with a generated route chunk, but the Production artifact did not include the served main JS contents or the Pages build manifest. It is not yet proven that index-9d8b9f79.js is specifically the Random Port Generator component chunk.
+- The next decisive comparison is the exact deployed main JS dynamic-import mapping and/or Vite build manifest against the CoderKit Pages deployment's published assets. This determines whether the mapping references an asset absent from the deployment, or whether a stale shell/SW is responsible.
+
+**No Cloudflare, DNS, Pages, Worker, cache rule, purge, secret or Production setting was changed.** The broad stale-HTML explanation is downgraded, not declared impossible; the code-split chunk hypothesis is stronger but still not proven until the deployed JS mapping and asset manifest are compared.
 
 ### Issue #590 acceptance sequence
 
