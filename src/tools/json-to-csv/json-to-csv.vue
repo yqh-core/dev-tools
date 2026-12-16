@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import JSON5 from 'json5';
-import { jsonNumberPrecisionError } from '@/utils/json-number-precision';
 import { convertArrayToCsv, csvShapeError } from './json-to-csv.service';
+import { jsonNumberPrecisionError } from '@/utils/json-number-precision';
 import type { UseValidationRule } from '@/composable/validation';
 import { withDefaultOnError } from '@/utils/defaults';
 
