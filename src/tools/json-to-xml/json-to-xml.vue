@@ -169,6 +169,10 @@ function transformer(value: string) {
     return '';
   }
 
+  if (value.trim() === '' || jsonNumberPrecisionError(value) !== '') {
+    return '';
+  }
+
   return withDefaultOnError(() => {
     const parsed = JSON5.parse(value);
     const withArrayNames = renameArrayItems(parsed, arrayItemName.value.trim());

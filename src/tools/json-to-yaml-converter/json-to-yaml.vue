@@ -6,7 +6,13 @@ import type { UseValidationRule } from '@/composable/validation';
 import { isNotThrowing } from '@/utils/boolean';
 import { withDefaultOnError } from '@/utils/defaults';
 
-const transformer = (value: string) => withDefaultOnError(() => stringify(JSON5.parse(value)), '');
+const transformer = (value: string) => {
+  if (value.trim() === '' || jsonNumberPrecisionError(value) !== '') {
+    return '';
+  }
+
+  return withDefaultOnError(() => stringify(JSON5.parse(value)), '');
+};
 
 const rules: UseValidationRule<string>[] = [
   {

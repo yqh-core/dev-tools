@@ -7,7 +7,7 @@ import { withDefaultOnError } from '@/utils/defaults';
 
 function transformer(value: string) {
   return withDefaultOnError(() => {
-    if (value === '') {
+    if (value.trim() === '' || jsonNumberPrecisionError(value) !== '') {
       return '';
     }
     const parsed = JSON5.parse(value);
