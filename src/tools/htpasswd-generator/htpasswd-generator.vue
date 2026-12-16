@@ -2,9 +2,9 @@
 /** Local .htpasswd generation and verification for Apache / Nginx Basic Auth. */
 import { compareSync } from 'bcryptjs';
 import CryptoJS from 'crypto-js';
-import { secureRandomInt } from '@/utils/secureRandom';
 import { apr1Verify } from './apr1';
 import { type HtpasswdEntry, buildHtpasswdLines, hashHtpasswdPassword } from './htpasswd-generator.service';
+import { secureRandomInt } from '@/utils/secureRandom';
 
 type Fmt = 'bcrypt' | 'apr1' | 'sha1' | 'plain';
 const FORMATS: { label: string; value: Fmt; hint: string }[] = [
