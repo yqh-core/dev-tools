@@ -17,7 +17,7 @@ test.describe('Production-mode browser acceptance - Random Port Generator', () =
         && /\.(?:js|css)$/.test(url.pathname)
         && !response.ok()
       ) {
-        failedAssets.push(url.pathname + ' → HTTP ' + response.status());
+        failedAssets.push(`${url.pathname} → HTTP ${response.status()}`);
       }
     });
 
