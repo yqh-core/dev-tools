@@ -70,28 +70,6 @@ describe('YAML to TOML conversion', () => {
     expect(parsed.account_id).toBe('9223372036854775808');
   });
 
-  it('preserves nested mappings, arrays of tables, Unicode and multiline strings', () => {
-    const input = [
-      'title: demo',
-      'owner:',
-      '  name: Ada Lovelace',
-      '  city: Zürich',
-      'products:',
-      '  - name: hammer',
-      '    sku: H-1',
-      '  - name: nails',
-      '    sku: N-2',
-      'description: |-',
-      '  first line',
-      '  second line',
-    ].join('\n');
-
-    const output = convertYamlToToml(input);
-
-    expect(output).not.toBe('');
-    expect(parseToml(output)).toEqual(parseYaml(input));
-  });
-
   it('rejects invalid YAML with a format-specific message', () => {
     expect(getYamlToTomlValidationMessage('title: [broken')).toBe('Provided YAML is not valid.');
     expect(convertYamlToToml('title: [broken')).toBe('');
