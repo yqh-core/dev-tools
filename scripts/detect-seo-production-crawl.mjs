@@ -1,5 +1,6 @@
 import { appendFileSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { inspectNonDeployableMainAdvance } from './lib/deployment-identity.mjs';
 import { isCrawlControlFile, isDeployableSiteFile } from './lib/site-file-classifier.mjs';
 
 export { isDeployableSiteFile } from './lib/site-file-classifier.mjs';
@@ -34,12 +35,14 @@ export function classifyProductionCrawl({
   currentMainSha = '',
   changedFiles = [],
   requestedScope = 'main',
+  mainAdvanceSafe = false,
 }) {
   if (eventName === 'workflow_run'
       && source?.conclusion === 'success'
       && source?.head_branch === 'main'
       && currentMainSha
-      && source?.head_sha !== currentMainSha) {
+      && source?.head_sha !== currentMainSha
+      && !mainAdvanceSafe) {
     return {
       shouldRun: false,
       waitForDeploy: false,
@@ -126,6 +129,7 @@ async function main() {
   const source = event.workflow_run ?? null;
   let changedFiles = [];
   let currentMainSha = '';
+  let mainAdvanceSafe = false;
 
   if (eventName === 'workflow_run'
       && source?.conclusion === 'success'
@@ -160,7 +164,40 @@ async function main() {
     }
     console.log('Current Main SHA: ' + currentMainSha);
 
-    if (source.head_sha === currentMainSha) {
+    if (source.head_sha !== currentMainSha) {
+      const compareResponse = await fetch(
+        'https://api.github.com/repos/' + repository + '/compare/' + source.head_sha + '...' + currentMainSha,
+        {
+          headers: {
+            authorization: 'Bearer ' + token,
+            accept: 'application/vnd.github+json',
+            'x-github-api-version': '2022-11-28',
+          },
+          signal: AbortSignal.timeout(15000),
+        },
+      );
+      if (!compareResponse.ok) {
+        throw new Error('GitHub Main ancestry API returned HTTP ' + compareResponse.status + '.');
+      }
+      const comparison = await compareResponse.json();
+      const advance = inspectNonDeployableMainAdvance({
+        classifiedMainSha: source.head_sha,
+        observedMainSha: currentMainSha,
+        comparison,
+      });
+      if (!advance.matches) {
+        console.log('Skipping superseded Verify SHA ' + source.head_sha
+          + '; later Main changes are deployable or cannot be proven non-deployable: '
+          + advance.failures.join('; '));
+      }
+      else {
+        mainAdvanceSafe = true;
+        console.log('Verify SHA ' + source.head_sha + ' remains the latest deployable Main revision; '
+          + 'current Main advanced only through ancestry-proven non-deployable changes (' + currentMainSha + ').');
+      }
+    }
+
+    if (source.head_sha === currentMainSha || mainAdvanceSafe) {
       const response = await fetch(
         'https://api.github.com/repos/' + repository + '/commits/' + source.head_sha,
         {
@@ -180,17 +217,22 @@ async function main() {
       if (changedFiles.length >= 300) {
         throw new Error('The commit file list reached the GitHub API 300-file limit; refusing to classify an incomplete file set.');
       }
-      console.log('Inspecting exact current-Main Verify commit ' + source.head_sha + '.');
+      console.log('Inspecting deployable and crawl-control changes from Verify commit ' + source.head_sha + '.');
       console.log('Changed files: ' + changedFiles.join(', '));
-    } else {
-      console.log('Skipping superseded Verify SHA ' + source.head_sha + '; current Main is ' + currentMainSha + '.');
     }
   }
 
   const requestedScope = eventName === 'workflow_dispatch'
     ? (event.inputs?.site_scope ?? 'main')
     : 'main';
-  const decision = classifyProductionCrawl({ eventName, source, currentMainSha, changedFiles, requestedScope });
+  const decision = classifyProductionCrawl({
+    eventName,
+    source,
+    currentMainSha,
+    changedFiles,
+    requestedScope,
+    mainAdvanceSafe,
+  });
   console.log(decision.reason);
   console.log('Deployable production files: ' + decision.deployableFiles.join(', '));
   console.log('Crawler control-plane changed: ' + decision.crawlControlChanged);
