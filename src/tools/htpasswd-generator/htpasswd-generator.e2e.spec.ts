@@ -14,6 +14,11 @@ test.describe('Tool - multi-user htpasswd generator', () => {
     await expect(page.locator('pre')).toHaveCount(0);
   });
 
+  test('masks new and verification passwords while typing', async ({ page }) => {
+    await expect(page.getByLabel('Password:').nth(0)).toHaveAttribute('type', 'password');
+    await expect(page.getByLabel('Password to check:')).toHaveAttribute('type', 'password');
+  });
+
   test('adds users and generates independently salted apr1 entries', async ({ page }) => {
     await page.getByLabel('Username:').nth(0).fill('alice');
     await page.getByLabel('Password:').nth(0).fill('alice-secret');
