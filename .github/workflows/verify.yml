@@ -63,6 +63,9 @@ jobs:
     # Keep Main's Cloudflare-compatible build and its browser suite on the same runner/artifact.
     env:
       NODE_OPTIONS: --max-old-space-size=4096
+      # Verify the same route registry mode intended for the production Pages build.
+      # src/config.ts otherwise falls back to "development" when this app-specific flag is absent.
+      VITE_VERCEL_ENV: production
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -119,6 +122,7 @@ jobs:
           src/tools/json-viewer/json-viewer.e2e.spec.ts
           src/tools/password-generator/password-generator.e2e.spec.ts
           src/tools/uuid-generator/uuid-generator.e2e.spec.ts
+          src/tools/random-port-generator/random-port-generator.e2e.spec.ts
           src/tools/ulid-generator/ulid-generator.e2e.spec.ts
           src/tools/math-evaluator/math-evaluator.e2e.spec.ts
           src/tools/base64-string-converter/base64-string-converter.e2e.spec.ts
@@ -259,6 +263,15 @@ jobs:
             test-results/**/seo-p2-hash-text-320.png
             test-results/**/seo-p2-json-minify-320.png
             test-results/**/seo-p2-json-to-xml-320.png
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Upload Random Port Generator responsive screenshot
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: random-port-generator-responsive-${{ github.sha }}
+          path: test-results/**/random-port-generator-320.png
           if-no-files-found: warn
           retention-days: 3
 
