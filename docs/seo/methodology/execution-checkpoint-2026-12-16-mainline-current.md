@@ -97,6 +97,37 @@ The PR #589 Main Verify artifact was downloaded and inspected:
 
 **No Cloudflare, DNS, Pages, Worker, cache rule, purge, secret or Production setting was changed.** Root cause remains UNKNOWN. The current evidence points to a Production-vs-Verify asset graph discrepancy rather than a sitewide stale-HTML cache, but does not yet prove whether this is build environment parity, published asset omission, or one URL-specific stale response.
 
+### Google Search interpretation and current technical priorities
+
+The relevant Google Search Central guidance was checked against the live public documentation on 2026-12-16:
+
+- Search Essentials prioritizes helpful, reliable, people-first content; descriptive language in prominent page locations; and crawlable links.
+- Google's JavaScript SEO guide separates crawling, rendering and indexing. A URL returning HTTP 200 is normally queued for rendering; a non-200 **document response** may be skipped. This is distinct from a referenced JavaScript asset returning 404.
+- This route's document response was crawled as HTTP 200 and the repository intentionally pre-renders its ToolSeoPage skeleton. Therefore, the missing asset is accurately classified as a Production runtime/rendering-integrity defect. It is not accurate to call the document URL itself a 404, or to claim the page is automatically excluded from indexing. A broken entry script can still prevent client-side hydration and the real tool interaction; verify the static content and browser behavior separately.
+- Google recommends standard crawlable anchor links with href attributes. Sitemap URLs should be the preferred canonical URLs; sitemap inclusion is a discovery signal, not an indexing command.
+- The current site is a small, curated product set, not a web-scale crawl-budget case. Continue to prioritize product-task usefulness, first-party asset health, route/sitemap/canonical parity and true internal links. Do not create bulk URLs or tune crawl budget as a substitute for fixing product quality.
+
+Official references:
+- Search Essentials: https://developers.google.com/search/docs/essentials
+- JavaScript SEO basics: https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+- Crawlable links: https://developers.google.com/search/docs/crawling-indexing/links-crawlable
+- Sitemap best practices: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+- Technical SEO / crawl-budget guidance: https://developers.google.com/search/docs/fundamentals/get-started
+
+### PR #593 remediation implementation status — 2026-12-16
+
+[PR #593](https://github.com/yqh-core/dev-tools/pull/593) is open against Main `3e6dfbfd33360c46e435d350f142bd17fe146f87`. It adds:
+
+1. `VITE_VERCEL_ENV=production` to the Main Verify validation job so its route registry does not silently use the development fallback.
+2. A Chromium regression for the existing Random Port Generator route, checking first-party JS/CSS asset responses, valid port output, Refresh, exact clipboard Copy and 320px overflow.
+3. A retained 320px screenshot artifact and workflow ownership assertions.
+
+The first CI attempt on `b43ecbb8401a390360ed5f44eb96713023cd7461` found one new-test lint issue (`prefer-template`) in the asset-failure message. It was corrected in `2ffaf651ab05ae497b18fe5c468cc7aa05eb47eb`.
+
+At this checkpoint, exact-head CI run [49711708572](https://github.com/yqh-core/dev-tools/actions/runs/49711708572) and Verify run [49711708518](https://github.com/yqh-core/dev-tools/actions/runs/49711708518) had not reached terminal results; Main validation and the CI job were still in progress, and the API Studio Pages Preview was still in progress. The classifier checks passed; API Studio validation was skipped by scope. No pass or merge is claimed.
+
+This PR improves local build fidelity and regression detection only. It does not establish the effective Cloudflare Pages Production environment, fix the served asset graph, deploy or close Issue #590. The Production acceptance criteria remain unchanged.
+
 ### Issue #590 acceptance sequence
 
 1. Capture the exact document response for the canonical Random Port Generator URL: status, response body/build marker, Cache-Control, Age, ETag, Last-Modified, CF-Cache-Status and CF-Ray.
