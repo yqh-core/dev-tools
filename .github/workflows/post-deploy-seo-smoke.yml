@@ -1092,6 +1092,12 @@ jobs:
       - name: Run HTTP Status Checker mocked journeys against Production in EN/ZH at 320–1440px
         run: pnpm exec playwright test src/tools/http-status-checker/http-status-checker.e2e.spec.ts --project=chromium --reporter=line
 
+      # This route previously referenced a missing hashed JS bundle in Production.
+      # Exercise the actual live route, all requested JS/CSS assets, clipboard Copy,
+      # Refresh, and the 320px layout after the release identity gate succeeds.
+      - name: Verify Random Port Generator production assets and Generate/Refresh/Copy at desktop and 320px
+        run: pnpm exec playwright test src/tools/random-port-generator/random-port-generator.e2e.spec.ts --project=chromium --reporter=line
+
       - name: Capture the live production homepage at 320px, 360px, 390px and 1440px
         run: pnpm exec playwright test src/pages/homepage-visual-baseline.e2e.spec.ts --project=chromium --reporter=line
 
