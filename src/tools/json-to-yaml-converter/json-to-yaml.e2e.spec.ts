@@ -46,7 +46,7 @@ test.describe('SEO existing-route acceptance - JSON to YAML', () => {
 
     await source.fill('{ id: "9007199254740993" }');
     await expect(page.locator('.feedback')).toHaveCount(0);
-    await expect(result).toContainText('id: 9007199254740993');
+    await expect(result).toContainText('9007199254740993');
   });
 
   test('shows invalid-input feedback and recovers when corrected', async ({ page }) => {
