@@ -172,7 +172,7 @@ describe('SEO production crawl change classification', () => {
     expect(decision.deployableFiles).toEqual(['src/tools/json-to-get-params/json-to-get-params.vue']);
   });
 
-  it('does not treat a superseded Verify event as safe without the ancestry proof flag', () => {
+  it('rejects a superseded Verify event when the ancestry proof contains deployable changes', () => {
     const decision = classifyProductionCrawl({
       eventName: 'workflow_run',
       source: {
@@ -194,6 +194,16 @@ describe('SEO production crawl change classification', () => {
 
     expect(decision.shouldRun).toBe(false);
     expect(decision.siteScope).toBe('none');
+  });
+
+  it('uses the shared fail-closed ancestry verifier before accepting a superseded Verify event', () => {
+    const detector = readFileSync(
+      new URL('./detect-seo-production-crawl.mjs', import.meta.url),
+      'utf8',
+    );
+    expect(detector).toContain('inspectNonDeployableMainAdvance');
+    expect(detector).toContain('/compare/\' + source.head_sha + \'...\' + currentMainSha');
+    expect(detector).toContain('comparison: mainAdvanceComparison');
   });
 
   it('loads the current Main detector for workflow_run events so stale commits can self-skip', () => {
