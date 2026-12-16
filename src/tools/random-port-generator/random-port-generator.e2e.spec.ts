@@ -8,10 +8,6 @@ function expectValidPort(value: string) {
 }
 
 test.describe('Production-mode browser acceptance - Random Port Generator', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto('/random-port-generator/');
-  });
-
   test('loads all route assets, refreshes a valid port and copies the exact result', async ({ page }) => {
     const failedAssets: string[] = [];
     page.on('response', (response) => {
@@ -25,6 +21,7 @@ test.describe('Production-mode browser acceptance - Random Port Generator', () =
       }
     });
 
+    await page.goto('/random-port-generator/');
     const output = page.locator('.port');
     await expect(output).toHaveText(/^\d{1,5}$/);
     expectValidPort((await output.innerText()).trim());
@@ -43,6 +40,7 @@ test.describe('Production-mode browser acceptance - Random Port Generator', () =
   });
 
   test('keeps the port and actions inside a 320px viewport', async ({ page }, testInfo) => {
+    await page.goto('/random-port-generator/');
     await page.setViewportSize({ width: 320, height: 844 });
     const output = page.locator('.port');
     await expect(output).toHaveText(/^\d{1,5}$/);
