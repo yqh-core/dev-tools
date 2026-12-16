@@ -22,7 +22,8 @@ Source inspection confirms:
    - the generated port is an integer in the supported 1024–65535 range;
    - Refresh continues to produce a valid port;
    - Copy writes the exact displayed value to the clipboard;
-   - the controls and generated value fit a 320px viewport without horizontal overflow.
+   - the 320px regression sets the viewport before navigation, scrolls the app's internal layout container to the actual tool, and asserts the generated value plus Copy and Refresh bounding boxes all fit inside the 320×844 viewport;
+   - the retained screenshot is captured only after those viewport-bound assertions, so the evidence includes the real control surface rather than only the page's top section.
 4. Upload the 320px screenshot as a retained Verify artifact.
 5. Extend scripts/workflow-validation-ownership.check.mjs so future workflow edits cannot silently remove this route spec, its production-mode setting or screenshot artifact.
 
