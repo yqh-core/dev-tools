@@ -1092,6 +1092,12 @@ jobs:
       - name: Run HTTP Status Checker mocked journeys against Production in EN/ZH at 320–1440px
         run: pnpm exec playwright test src/tools/http-status-checker/http-status-checker.e2e.spec.ts --project=chromium --reporter=line
 
+      # The Production crawl detected a first-party hashed JS 404 on this existing route.
+      # Run the full existing IPv4 task suite on the exact deployed SHA and fail on any
+      # non-2xx first-party JS/CSS response before accepting the browser interactions.
+      - name: Verify IPv4 Subnet Calculator Production assets, subnet calculations and 320px layout
+        run: pnpm exec playwright test src/tools/ipv4-subnet-calculator/ipv4-subnet-calculator.e2e.spec.ts --project=chromium --reporter=line
+
       # This route previously referenced a missing hashed JS bundle in Production.
       # Exercise the actual live route, all requested JS/CSS assets, clipboard Copy,
       # Refresh, and the 320px layout after the release identity gate succeeds.
