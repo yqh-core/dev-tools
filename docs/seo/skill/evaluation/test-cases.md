@@ -13,3 +13,8 @@ T10 old GSC metrics → BASELINE only, request current data.
 
 T11 generated-HTML comment/raw-text/template markup → ignore fake meta/link/script/anchor tags; exact real elements and attributes alone determine canonical, robots, internal-link and JSON-LD findings.
 T12 attribute lookalikes → `data-href`, `xlink:href` and `data-name` must not satisfy exact `href` or `name` contracts; preserve case-insensitive attribute-name handling and quoted/unquoted values.
+
+T13 JavaScript canonical parity → the original HTTP response and rendered/hydrated DOM contain exactly one canonical with the same absolute URL. If a source canonical cannot be emitted, do not emit a conflicting temporary source URL.
+T14 noindex and hydration → a page intended for indexing does not ship source-level `noindex` expecting JavaScript to remove it; a deliberately non-indexable app shell retains its intentional source-level noindex and remains excluded from canonical/Sitemap indexation.
+T15 canonical signal consistency → redirects, internal links, HTML canonical and Sitemap entries converge on the chosen preferred URL; do not use robots.txt or noindex as a canonical-selection substitute.
+T16 core-update timing → do not wait for named core updates to make useful improvements, and do not attribute ranking changes to update timing without supporting evidence.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.4 — 2026-12-17
+- Add Google Search Central's December 15 JavaScript/noindex clarification: an indexable page must not rely on JavaScript to remove a source-level `noindex`; preserve intentional app-shell noindex as a separate indexation decision.
+- Add the December 17 JavaScript canonical rule: keep source and rendered canonical URLs identical, or omit the source canonical when it genuinely cannot be supplied before rendering; align redirects, internal links and Sitemap signals.
+- Record Google's December 9 clarification that smaller core updates can occur continuously; do not wait for named updates or attribute changes to update timing without evidence.
+- Add test cases for source/rendered canonical parity, exactly-one canonical, noindex source behavior and cross-signal consistency. Link the DigDevBox regression added in PR #613.
+- Validation scope: knowledge/evaluation documentation only. No site route, page copy, canonical, robots, Sitemap, app code, account, consent or Production setting is changed by this Skill revision.
+
 ## 1.0.3 — 2026-12-09
 - Require offset-based actual-element parsing for source-HTML transformations, not only read-only generated-HTML validation.
 - Require preservation of comments, raw-text examples and inert templates; exact-attribute matching; idempotency; and fail-closed handling of ambiguous head structure.
@@ -19,4 +26,4 @@
 - Validation: exact-path documentation references reviewed; profile, constraints and Skill index links checked in the documentation PR. Exact-head CI and Verify tracked in PR #428.
 
 ## 1.0.0 — 2026-11-29
-Initial portable master skill, six modules, templates, evidence rules, site isolation, DigDevBox constraints, adapters and acceptance tests.
+Initial portable master Skill: six modules, templates, evidence rules, site isolation, adapters and acceptance tests.
