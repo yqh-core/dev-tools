@@ -1,3 +1,11 @@
+import {
+  calculateBatchPartToWhole,
+  calculateBatchPercentageAdjustment,
+  calculatePercentOf,
+  calculatePercentageChange,
+  calculatePercentageDifference,
+} from './percentage-calculator.math';
+
 export type PercentageBatchMode =
   | 'percent-of'
   | 'part-to-whole'
@@ -88,7 +96,7 @@ export function runPercentageBatch(
 
     switch (mode) {
       case 'percent-of': {
-        const value = a / 100 * b;
+        const value = calculatePercentOf(a, b);
         formula = `(${numberText(a)} ÷ 100) × ${numberText(b)} = ${numberText(value)}`;
         result = numberText(value);
         break;
@@ -98,7 +106,7 @@ export function runPercentageBatch(
           error = 'The whole value cannot be zero.';
           break;
         }
-        const value = a / b * 100;
+        const value = calculateBatchPartToWhole(a, b);
         formula = `(${numberText(a)} ÷ ${numberText(b)}) × 100 = ${numberText(value)}%`;
         result = `${numberText(value)}%`;
         break;
@@ -108,15 +116,16 @@ export function runPercentageBatch(
           error = 'The starting value cannot be zero for percentage change.';
           break;
         }
-        const value = (b - a) / a * 100;
-        formula = `(${numberText(b)} − ${numberText(a)}) ÷ ${numberText(a)} × 100 = ${numberText(value)}%`;
+        const difference = b - a;
+        const value = calculatePercentageChange(a, b);
+        formula = Number.isFinite(difference)
+          ? `(${numberText(b)} − ${numberText(a)}) ÷ ${numberText(a)} × 100 = ${numberText(value)}%`
+          : `(${numberText(b)} ÷ ${numberText(a)} − 1) × 100 = ${numberText(value)}%`;
         result = `${numberText(value)}%`;
         break;
       }
       case 'adjustment': {
-        const delta = a * b / 100;
-        const increased = a + delta;
-        const decreased = a - delta;
+        const { increase: increased, decrease: decreased } = calculateBatchPercentageAdjustment(a, b);
         formula = `Increase: ${numberText(a)} × (1 + ${numberText(b)} ÷ 100) = ${numberText(increased)}; Decrease: ${numberText(a)} × (1 − ${numberText(b)} ÷ 100) = ${numberText(decreased)}`;
         result = `Increase: ${numberText(increased)} | Decrease: ${numberText(decreased)}`;
         break;
@@ -133,13 +142,17 @@ export function runPercentageBatch(
         break;
       }
       case 'percentage-difference': {
-        const averageMagnitude = (Math.abs(a) + Math.abs(b)) / 2;
-        if (averageMagnitude === 0) {
+        const value = calculatePercentageDifference(a, b);
+        if (value === null) {
           error = 'Percentage difference is undefined when both values are zero.';
           break;
         }
-        const value = Math.abs(a - b) / averageMagnitude * 100;
-        formula = `|${numberText(a)} − ${numberText(b)}| ÷ (${numberText(averageMagnitude)}) × 100 = ${numberText(value)}%`;
+        const averageMagnitude = (Math.abs(a) + Math.abs(b)) / 2;
+        const denominator = Number.isFinite(averageMagnitude) && averageMagnitude > 0
+          ? `(${numberText(averageMagnitude)})`
+          : `((|${numberText(a)}| + |${numberText(b)}|) ÷ 2)`;
+        const numerator = `|${numberText(a)} − ${numberText(b)}|`;
+        formula = `${numerator} ÷ ${denominator} × 100 = ${numberText(value)}%`;
         result = `${numberText(value)}%`;
         break;
       }

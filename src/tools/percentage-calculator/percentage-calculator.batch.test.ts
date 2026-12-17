@@ -89,14 +89,12 @@ describe('percentage batch calculations', () => {
     expect(percentageDifference.error).toContain('both values are zero');
   });
 
-  it('returns a row-level error when finite inputs overflow a calculated result', () => {
+  it('rejects results that remain outside the supported numeric range', () => {
     const cases: Array<{ input: string; mode: PercentageBatchMode }> = [
       { input: '1e308\t1e308', mode: 'percent-of' },
       { input: '1e308\t1e-308', mode: 'part-to-whole' },
-      { input: '1e308\t-1e308', mode: 'percentage-change' },
       { input: '1e308\t1000', mode: 'adjustment' },
       { input: '1e308\t-99', mode: 'reverse' },
-      { input: '1.7e308\t-1.7e308', mode: 'percentage-difference' },
       { input: '-1e308\t1e308', mode: 'percentage-points' },
     ];
 
@@ -106,6 +104,26 @@ describe('percentage batch calculations', () => {
       expect(row.formula).toBe('');
       expect(row.result).toBe('');
     }
+  });
+
+  it('preserves representable results when percentage arithmetic would overflow or underflow an intermediate', () => {
+    const [tinyPercent] = runPercentageBatch('1e-322\t1e5', 'percent-of');
+    expect(tinyPercent.error).toBe('');
+    expect(Number(tinyPercent.result)).toBeGreaterThan(0);
+    expect(Number(tinyPercent.result)).toBeLessThan(1e-318);
+
+    const [tinyPart] = runPercentageBatch('1e-322\t50', 'part-to-whole');
+    expect(tinyPart).toMatchObject({ result: '2e-322%', error: '' });
+
+    const [extremeChange] = runPercentageBatch('1e308\t-1e308', 'percentage-change');
+    expect(extremeChange).toMatchObject({ result: '-200%', error: '' });
+
+    const [extremeDifference] = runPercentageBatch('1.7e308\t-1.7e308', 'percentage-difference');
+    expect(extremeDifference).toMatchObject({ result: '200%', error: '' });
+    expect(extremeDifference.formula).not.toContain('Infinity');
+
+    const [largeAdjustment] = runPercentageBatch('1e155\t1e155', 'adjustment');
+    expect(largeAdjustment).toMatchObject({ result: 'Increase: 1e+308 | Decrease: -1e+308', error: '' });
   });
 
   it('returns no rows for empty or whitespace-only input', () => {
