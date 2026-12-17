@@ -73,7 +73,6 @@ describe('list-converter', () => {
       expect(convert(input, options)).toEqual(expected);
     });
 
-
     it('trims items before removing duplicates', () => {
       const options: ConvertOptions = {
         separator: ', ',
