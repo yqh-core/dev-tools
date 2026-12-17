@@ -2,8 +2,8 @@
 
 ## Current execution overlay — PR #619 production acceptance complete
 
-**Current Main:** `7c1a3a69b5b1d745d2f22cff33f371d7d4d12d94` (PR #619 merged).  
-**Current Production-deployed app:** `9afef01cb8bcc0803a428f81919ef2ff628c07ed` (PR #619 is test/workflow/docs only; no application deployment).  
+**Current Main:** `f90d9182ceab103b1d87ef25d4678f3400219694` (PR #620 merged).  
+**Last Production-deployed app accepted before PR #620:** `9afef01cb8bcc0803a428f81919ef2ff628c07ed`; PR #620 changes the existing Phone Parser app UI and the new deploy is currently being verified.  
 **Latest accepted Main Production crawl:** [#50085909772](https://github.com/yqh-core/dev-tools/actions/runs/50085909772), attempt 2; SiteOne crawl and downstream quality gate **SUCCESS**.
 
 ### Closed production asset incident — Issue #617
@@ -14,17 +14,18 @@
 - The old `index-5ff49051.js` failure has not reappeared in the fresh crawl. The historical serving layer remains UNKNOWN because the original crawl lacks raw served HTML and response headers. No cache purge, allowlist, redirect, robots or speculative Pages/Cloudflare configuration change.
 - Issue #617 is **CLOSED / COMPLETED** on current Production acceptance, not on an inferred historical root cause.
 
-### Active product-quality candidate — PR #620
-- [PR #620](https://github.com/yqh-core/dev-tools/pull/620), branch `fix/phone-parser-csv-formula-safety-2026-12-17`; exact head `80c3ade3cb46c58b0bdc7060083d9f5df5c102ec`.
+### PR #620 — Phone Parser CSV safety improvement merged; Production verification pending
+- [PR #620](https://github.com/yqh-core/dev-tools/pull/620) merged by squash as Main `f90d9182ceab103b1d87ef25d4678f3400219694` from exact head `80c3ade3cb46c58b0bdc7060083d9f5df5c102ec`.
 - Existing Phone Parser batch CSV now offers explicit spreadsheet-safe and raw export formats. Safe mode prefixes a tab to cells beginning (after whitespace/BOM) with common spreadsheet formula triggers (`=`, `+`, `-`, `@`, tab/CR/LF and full-width equivalents); raw mode retains the original cell values. The UI states the leading-tab trade-off.
 - Unit and browser tests cover common triggers, quotes, whitespace/BOM, international phone numbers, formula-like unparseable input and both download formats.
-- Exact-head CI #50088266194: **SUCCESS**. Independent Main Verify #50088266115 was in Main Chromium E2E at the time of this checkpoint. CoderKit and API Studio previews: **SUCCESS**; API Studio-specific validation is path-skipped. **Do not merge** until exact-head Verify, browser screenshots/artifacts, integrity, aggregate Build and applicable preview checks are terminal SUCCESS.
+- Exact-head CI #50088266194 and independent Main Verify #50088266115: **SUCCESS**, including the full Main Chromium cohort, CSV download regression, responsive screenshot uploads, artifact integrity and aggregate Build. CoderKit and API Studio Preview checks: **SUCCESS**; API Studio-specific validation was path-skipped. Production acceptance is still pending for new Main.
 
 ### Next engineering focus
-1. Complete exact-head PR #620 validation and merge only if every applicable check is green.
-2. After that merge/deploy, inspect the next fresh Main-only crawl for recurrence of the five guide `-2:TIMEOUT` records. If the same URLs time out again, use route-level Production response evidence before any content, routing, cache or infrastructure edit; do not classify crawler timeouts as 404s.
-3. Continue existing-route correctness, accessibility, privacy/data-integrity and first-party asset reliability work. No new page, guide or keyword-map promotion without distinct intent, implemented functionality and first-hand value.
-4. Keep public S1–S12 / S1′ copy frozen; use existing route/keyword/cluster/guide/canonical/robots/sitemap/prerender sources of truth. Preserve 121 tool routes, 121 EN + 121 ZH guide records, 116 primary keyword records + 5 aliases, 30% novelty floor, English-first single-URL indexation and the last verified 206-URL Sitemap structure unless a formal plan update is justified.
+1. Complete the new PR #620 Production deployment identity, browser smoke, fresh Main-only crawl and downstream quality gate. The pre-merge CI/Verify/Preview checks are complete but are not Production acceptance.
+2. Compare the five guide `-2:TIMEOUT` URLs with the fresh crawl. They are distinct crawler transport failures, not HTTP 404s. If the same URLs recur, capture route-level response evidence before any content, routing, cache or infrastructure edit.
+3. Re-check the four response-time outliers above. Their response sizes and HTTP 200 status were unchanged versus the prior scan, and crawler configuration was identical; do not modify source or edge settings from one anomalous scan.
+4. Continue existing-route correctness, accessibility, privacy/data-integrity and first-party asset reliability work. No new page, guide or keyword-map promotion without distinct intent, implemented functionality and first-hand value.
+5. Keep public S1–S12 / S1′ copy frozen; use existing route/keyword/cluster/guide/canonical/robots/sitemap/prerender sources of truth. Preserve 121 tool routes, 121 EN + 121 ZH guide records, 116 primary keyword records + 5 aliases, 30% novelty floor, English-first single-URL indexation and the last verified 206-URL Sitemap structure unless a formal plan update is justified.
 
 ### Commercialization
 - All products remain free/local-first. No paywall, subscription, paid API quota, checkout, paid download, account tier, cloud-storage monetization or affiliate fallback.

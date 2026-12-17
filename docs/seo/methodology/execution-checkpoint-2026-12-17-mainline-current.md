@@ -1,10 +1,32 @@
 # DigDevBox main-site SEO execution checkpoint — 2026-12-17
 
 **Repository:** `yqh-core/dev-tools`  
-**Current Main:** `7c1a3a69b5b1d745d2f22cff33f371d7d4d12d94` (PR #619 merged; production asset acceptance workflow and route-level build-marker guard).  
-**Current Production-deployed application revision:** `9afef01cb8bcc0803a428f81919ef2ff628c07ed` (PR #615; exact deployment and full post-deploy Smoke SUCCESS).  
-**Latest accepted Main Production crawl:** [#50085909772](https://github.com/yqh-core/dev-tools/actions/runs/50085909772), attempt 2, on Main `7c1a3a6`; SiteOne crawl + downstream quality gate SUCCESS (260 results: 255 HTTP 200, 0 HTTP 404, 0 redirects, 5 crawler transport timeouts on guide URLs).  
+**Current Main:** `f90d9182ceab103b1d87ef25d4678f3400219694` (PR #620 merged; existing Phone Parser CSV export safety improvement).  
+**Last Production-deployed application revision accepted before PR #620:** `9afef01cb8bcc0803a428f81919ef2ff628c07ed`. The new application release from PR #620 is in the exact Cloudflare deployment / Production smoke / crawl acceptance path; do not claim it deployed until the live marker is proven.  
+**Last accepted Main Production crawl before PR #620 release:** [#50085909772](https://github.com/yqh-core/dev-tools/actions/runs/50085909772), attempt 2, on prior Main `7c1a3a6`; SiteOne crawl + downstream quality gate SUCCESS (260 results: 255 HTTP 200, 0 HTTP 404, 0 redirects, 5 crawler transport timeouts on guide URLs). New release crawl #50092136955 is in progress.  
 **Scope:** DigDevBox Main only. No traffic, GSC, GA4, Bing performance, rankings, ad-performance, earnings or revenue data accessed.
+
+## Latest Mainline continuation — PR #620 merged; Production release acceptance pending (2026-12-17)
+
+- [PR #620](https://github.com/yqh-core/dev-tools/pull/620) merged by squash as Main `f90d9182ceab103b1d87ef25d4678f3400219694` from exact head `80c3ade3cb46c58b0bdc7060083d9f5df5c102ec`.
+- Product change is confined to the existing `/phone-parser-and-formatter/` route. Batch CSV now offers an explicitly labeled spreadsheet-safe format and a raw format. The safe format prefixes a tab to spreadsheet-triggering cells (including formula markers and leading tab/CR/LF after whitespace/BOM); the raw format preserves the original cell values. The UI explains that the inserted tab remains part of the safe cell value. No route, guide, keyword, sitemap, metadata or protected public copy changed.
+- Exact PR-head CI #50088266194 and independent Verify #50088266115 both **SUCCESS**. Main Chromium E2E passed, including the new CSV download browser regression; all responsive screenshots, artifact integrity, upload and aggregate Build passed. CoderKit and API Studio Preview checks were **SUCCESS**; API Studio-specific validation was path-skipped.
+- Post-merge Main CI #50092054087 and Verify #50092054282: **SUCCESS**. The Main Verify classifier safely skipped redundant main/API Studio product test lanes for the exact tree-validated PR, while aggregate Build passed.
+- New application Production rollout is being checked by [Post-deploy SEO Smoke #50092137772](https://github.com/yqh-core/dev-tools/actions/runs/50092137772) and [SEO Production crawl #50092136955](https://github.com/yqh-core/dev-tools/actions/runs/50092136955). At this checkpoint both runs are **IN PROGRESS** in the Cloudflare deployment identity wait. The last accepted live application remains `9afef01...` until the new `f90d918...` deployment marker is proven. Do not claim PR #620's UI change has shipped until Production Smoke/browser acceptance and the fresh Main crawl plus quality gate complete successfully.
+- The next crawl should check recurrence of the five prior `-2:TIMEOUT` guide URLs and the separate response-time anomaly below.
+
+## SiteOne response-time comparison — classify as a single-crawl anomaly, not a confirmed application defect
+
+The previous accepted Production crawl #50054002956 and latest accepted crawl #50085909772 used the same SiteOne Crawler 2.5.1.20260627 version and same relevant settings (mobile UA, one worker, one request per second, 20-second timeout, 260 URL cap, Brotli enabled). Four unrelated documents returned HTTP 200 with exactly the same response byte sizes across both runs, while measured crawler elapsed time rose sharply only in the later run:
+
+| URL | Response bytes (both runs) | Prior elapsed | Latest elapsed | Status |
+|---|---:|---:|---:|---|
+| `/sql-prettify/` | 12,370 | 0.148 s | 18.620 s | 200 → 200 |
+| `/uuid-generator/` | 12,212 | 0.063 s | 4.948 s | 200 → 200 |
+| `/guides/chmod-calculator/` | 10,956 | 0.180 s | 6.476 s | 200 → 200 |
+| `/guides/ipv4-address-converter/` | 13,741 | 0.151 s | 4.583 s | 200 → 200 |
+
+The later scan also recorded five distinct `-2:TIMEOUT` guide requests. Same crawler configuration, identical response sizes, successful HTTP statuses and simultaneous timing spikes across unrelated page types do **not** establish a page-code regression or attribute the delay to the origin, Cloudflare edge, runner or crawler network. Treat this as a **single-crawl latency/transport anomaly with UNKNOWN cause**. No route code, cache, Cloudflare or Production setting was changed. Re-check on the fresh post-PR #620 Production crawl; only investigate an implementation defect if the same page(s) reproduce with route-specific evidence.
 
 ## Current Production acceptance — PR #619 closeout (2026-12-17)
 
