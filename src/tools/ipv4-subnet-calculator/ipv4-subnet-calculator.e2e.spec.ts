@@ -8,9 +8,33 @@ async function expectNoHorizontalOverflow(page: Page) {
   expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
 }
 
+const failedFirstPartyAssets = new WeakMap<Page, string[]>();
+
 test.describe('P1 browser acceptance - IPv4 Subnet Calculator', () => {
   test.beforeEach(async ({ page }) => {
+    const failures: string[] = [];
+    const appOrigin = new URL(process.env.BASE_URL || 'http://localhost:5050').origin;
+    failedFirstPartyAssets.set(page, failures);
+    page.on('response', (response) => {
+      const url = new URL(response.url());
+      if (
+        url.origin === appOrigin
+        && url.pathname.startsWith('/assets/')
+        && /\.(?:js|css)$/.test(url.pathname)
+        && !response.ok()
+      ) {
+        failures.push(`${url.pathname} → HTTP ${response.status()}`);
+      }
+    });
+
     await page.goto('/ipv4-subnet-calculator/');
+  });
+
+  test.afterEach(async ({ page }) => {
+    expect(
+      failedFirstPartyAssets.get(page) ?? [],
+      'IPv4 Subnet Calculator must not reference a missing first-party JS/CSS asset',
+    ).toEqual([]);
   });
 
   const input = (page: Page) => page.getByPlaceholder('The ipv4 address...');
