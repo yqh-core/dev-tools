@@ -372,3 +372,15 @@ This is source-level documentation only. No public About/FAQ/Privacy copy or sto
 - No traffic, GSC, GA4, Bing performance, ranking, ad-performance or revenue data accessed. No manual Production deployment, DNS, Cloudflare, Pages, Worker, billing or runner setting changed.
 - Detailed release identity, Google Search Central review and next execution order: [2026-12-17 main-site SEO checkpoint](../methodology/execution-checkpoint-2026-12-17-mainline-current.md).
 
+
+
+---
+
+## Production verification after PR #606 — 2026-12-17
+
+- Exact Main application commit `071336d9673b6f91d832ab9dd3ebb32323c4aeea` is now confirmed deployed to Cloudflare Pages. The wait job recorded the exact commit; the live homepage build marker returned that same SHA.
+- Production SEO smoke [#49976378270](https://github.com/yqh-core/dev-tools/actions/runs/49976378270) **SUCCESS**. It verified the production root and canonical host, robots, Sitemap, sampled legacy noindex directives, tool/guide routes, unique social-card files, Unit Converter, Crontab Generator, Production enforcing-only CSP and the responsive browser flows.
+- Production crawl [#49976378328](https://github.com/yqh-core/dev-tools/actions/runs/49976378328), crawl job [#154048315265](https://github.com/yqh-core/dev-tools/actions/runs/49976378328/job/154048315265), and quality gate [#154050316794](https://github.com/yqh-core/dev-tools/actions/runs/49976378328/job/154050316794) all **SUCCESS**: 260/260 HTTP 200, zero 404, zero redirect hops, zero crawler transport failures, zero false positives, 26 out-of-scope links skipped.
+- Tool-level diagnostics remain separately classified: five direct edge Brotli probes passed, while SiteOne's aggregate analyzer reported Brotli warnings for 251 HTML pages; its 502 security warning records are 251 wildcard ACAO and 251 generic CSP-strength warnings, not 502 HTTP responses. Existing Issue #195 is the source/security track; no CORS, CSP, Cloudflare or compression setting was changed.
+- No traffic, GSC, GA4, Bing performance, ranking, ad-performance or revenue data accessed. AdSense remains BLOCKED / UNKNOWN; all user-facing products remain free, and no account, CMP, consent or advertising setting changed.
+
