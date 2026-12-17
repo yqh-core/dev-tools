@@ -72,5 +72,60 @@ describe('list-converter', () => {
 </ul>`;
       expect(convert(input, options)).toEqual(expected);
     });
+
+
+    it('trims items before removing duplicates', () => {
+      const options: ConvertOptions = {
+        separator: ', ',
+        trimItems: true,
+        removeDuplicates: true,
+        itemPrefix: '',
+        itemSuffix: '',
+        listPrefix: '',
+        listSuffix: '',
+        reverseList: false,
+        sortList: null,
+        lowerCase: false,
+        keepLineBreaks: false,
+      };
+
+      expect(convert(' alpha\\nalpha\\n beta \\nbeta', options)).toBe('alpha, beta');
+    });
+
+    it('sorts the normalized values when trimming is enabled', () => {
+      const options: ConvertOptions = {
+        separator: ', ',
+        trimItems: true,
+        removeDuplicates: false,
+        itemPrefix: '',
+        itemSuffix: '',
+        listPrefix: '',
+        listSuffix: '',
+        reverseList: false,
+        sortList: 'asc',
+        lowerCase: false,
+        keepLineBreaks: false,
+      };
+
+      expect(convert(' bravo\\nalpha\\n charlie', options)).toBe('alpha, bravo, charlie');
+    });
+
+    it('preserves distinct whitespace-bearing values when trimming is disabled', () => {
+      const options: ConvertOptions = {
+        separator: ', ',
+        trimItems: false,
+        removeDuplicates: true,
+        itemPrefix: '',
+        itemSuffix: '',
+        listPrefix: '',
+        listSuffix: '',
+        reverseList: false,
+        sortList: null,
+        lowerCase: false,
+        keepLineBreaks: false,
+      };
+
+      expect(convert(' alpha\\nalpha', options)).toBe(' alpha, alpha');
+    });
   });
 });

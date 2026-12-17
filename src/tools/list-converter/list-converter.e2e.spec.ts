@@ -36,6 +36,12 @@ test.describe('SEO existing-route acceptance - List Converter', () => {
     await expect(output(page)).toContainText('charlie, bravo, alpha');
   });
 
+  test('trims items before sorting so leading whitespace does not change alphabetical order', async ({ page }) => {
+    await input(page).fill(' bravo\\nalpha\\n charlie');
+    await chooseSort(page, 'Sort ascending');
+    await expect(output(page)).toContainText('alpha, bravo, charlie');
+  });
+
   test('reverses the list and clears the selected sort mode when reverse is enabled', async ({ page }) => {
     await input(page).fill('charlie\nalpha\nbravo');
     await chooseSort(page, 'Sort ascending');
@@ -49,7 +55,7 @@ test.describe('SEO existing-route acceptance - List Converter', () => {
   });
 
   test('trims items, removes duplicates and applies item wrappers without sorting', async ({ page }) => {
-    await input(page).fill(' 1\n 2\n 2\n 4\n 4\n 3\n 5');
+    await input(page).fill(' 1\n1\n 2\n2\n 4\n4\n 3\n 5');
     await page.getByTestId('removeDuplicates').check();
     await page.getByTestId('itemPrefix').fill('\'');
     await page.getByTestId('itemSuffix').fill('\'');

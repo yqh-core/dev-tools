@@ -1,3 +1,14 @@
+## Current execution overlay — 2026-12-17 (List Converter whitespace normalization)
+
+**Main at PR start:** `87902724106123683d8b50464bf70ebf59e9a4b0`. **Current app / Production baseline:** `091167d688352aea7a1b7d8b5af9dcee62ab8708`.
+
+- Existing-route source review found that `src/tools/list-converter/list-converter.models.ts` trimmed list items only after optional duplicate removal and sorting. When Trim was on, whitespace-only variants could remain duplicated and invisible leading spaces could change alphabetical order.
+- Selected one bounded P1 correctness fix for `/list-converter/`; no new page, guide, keyword mapping, title, H1, metadata or URL is required.
+- Implementation moves trim before empty-line removal, duplicate removal, reverse and sort. With Trim off, values remain byte-for-byte whitespace-distinct as before.
+- Unit cases cover normalized duplicate handling, trim-aware sorting and trim-disabled compatibility. Existing Main Chromium E2E is already wired for List Converter; strengthen its mixed-whitespace duplicate case and add one browser sort regression. Reuse the same Verify lane and 320px artifact; no CI workflow ownership changes.
+- Preserve S1–S12 / S1′, 121 tool routes, 30% guide novelty floor and the 206-URL last-verified Sitemap baseline. All products remain free/local-first; AdSense stays BLOCKED / UNKNOWN under Issue #196 pending current owner-side account/CMP evidence.
+- No traffic/GSC/GA4/Bing performance, rankings, ad-performance or revenue data accessed. No production, DNS, Cloudflare, Pages, Worker, consent or publisher-account changes.
+
 ## Current execution overlay — 2026-12-14 (API relay abuse-control metadata)
 
 **Main baseline:** 47fe4e30d74305b4270c109f0ff1ecf204ecf55f.

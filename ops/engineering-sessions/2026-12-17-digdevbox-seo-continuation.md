@@ -120,3 +120,13 @@ Complete exact-head PR CI/Verify on the final PR head, merge only if both pass a
 - PR #610's exact application-source baseline `091167d` is now confirmed deployed: Production Main Smoke #50054003254 and Production SEO crawl/quality gate #50054002956 both completed SUCCESS. The crawl gate verified 260/260 HTTP 200, zero 404, redirects, crawler transport errors and accepted false positives; 29 out-of-scope links skipped.
 - PR #612 is being fast-forward synchronized with the new Main while preserving its three documentation updates. Its previous head validation is superseded; rerun CI and independent Verify against the new exact head before merge.
 - AdSense remains BLOCKED / UNKNOWN under Issue #196 pending owner-side Sites, Policy Center/Regulatory/TCF and Privacy & Messaging/certified CMP evidence. Keep all features free/local-first. No GSC, GA4, Bing performance, ranking, traffic, ad-performance or revenue data was accessed.
+
+## Mainline continuation after PR #614 — List Converter correctness candidate (2026-12-17)
+
+- Main baseline at branch creation: `87902724106123683d8b50464bf70ebf59e9a4b0`; PR #614 Skill v1.0.4 merge.
+- Source review found a reproducible normalization-order gap on the existing `/list-converter/` route: optional trimming occurred after duplicate removal and sorting. Consequently, whitespace variants could survive as separate duplicates, and leading whitespace could influence alphabetic ordering with Trim enabled.
+- The candidate moves trim immediately after splitting, removes empty normalized entries, and then runs existing duplicate/reverse/sort operations. Trim-disabled values retain their whitespace identity.
+- Added unit cases for whitespace duplicates, normalized sorting and trim-disabled compatibility; strengthened the existing E2E duplicate fixture and added an ascending-sort regression with leading spaces. The route's existing List Converter E2E file is already wired into the Main Verify Chromium cohort.
+- No route, public copy, title/H1/description, keyword map, canonical, robots, Sitemap, locale, ad/consent, account, DNS, Cloudflare, Pages, Worker or Production setting changed. S1–S12 and S1′ remain frozen; all features remain free/local-first.
+- Exact PR head validation and merge remain pending until GitHub CI, independent Verify and applicable Preview checks are terminal SUCCESS.
+- AdSense remains BLOCKED / UNKNOWN under Issue #196 pending current owner-side Sites, Policy Center / Regulatory-TCF and Privacy & Messaging / certified CMP evidence. No traffic/GSC/GA4/Bing/ranking/revenue data accessed.
