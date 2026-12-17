@@ -2,11 +2,11 @@
 import { getCountries, getCountryCallingCode, parsePhoneNumber } from 'libphonenumber-js/max';
 import lookup from 'country-code-lookup';
 import {
+  type PhoneCsvExportMode,
   encodePhoneCsvCell,
   formatTypeToHumanReadable,
   getDefaultCountryCode,
   getFullCountryName,
-  type PhoneCsvExportMode,
 } from './phone-parser-and-formatter.models';
 import { withDefaultOnError } from '@/utils/defaults';
 import { booleanToHumanReadable } from '@/utils/boolean';
