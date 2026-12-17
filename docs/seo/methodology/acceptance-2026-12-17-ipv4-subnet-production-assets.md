@@ -13,7 +13,7 @@ The exact Main Production crawl [#50068905671](https://github.com/yqh-core/dev-t
 - Referring document: `/ipv4-subnet-calculator/`, which itself returned HTTP 200; the page and its guide are not page-level 404s.
 - The crawler's selected deployment identity and Crawl Main job succeeded. The failure was isolated to the enforced asset-status gate.
 
-The source route is a standard Vite lazy-loaded Vue tool. The existing route E2E suite already verifies subnet calculations, custom CIDR input, invalid-prefix handling, Next/Previous block navigation and the 320px viewport. The prior Production browser suite did not execute this route, so it did not observe the missing lazy-loaded asset.
+The source route is a standard Vite page whose tool component is lazy-loaded. The failed URL is named `index-5ff49051.js`; without the exact served HTML and asset graph, do not infer whether that resource is the initial app entry or a route-specific chunk. The existing route E2E suite already verifies subnet calculations, custom CIDR input, invalid-prefix handling, Next/Previous block navigation and the 320px viewport. The prior Production browser suite did not execute this route, so it did not observe the failed first-party script request.
 
 ## Bounded regression change
 
