@@ -64,8 +64,19 @@ export function calculatePercentageAdjustment(
   value: number,
   percentage: number,
 ): { increase: number; decrease: number } {
-  // Calculate each requested result directly; value * percentage / 100 can
-  // overflow even when value * (1 ± percentage / 100) remains representable.
+  // Preserve the original operation order for ordinary finite products so
+  // familiar results (for example 100 + 15%) do not gain a rounding artifact.
+  // If the shared delta multiplication overflows, calculate each final value
+  // directly: those results may still fit in the supported Number range.
+  const product = value * percentage;
+  if (Number.isFinite(product)) {
+    const delta = product / 100;
+    return {
+      increase: value + delta,
+      decrease: value - delta,
+    };
+  }
+
   return {
     increase: value * (1 + percentage / 100),
     decrease: value * (1 - percentage / 100),

@@ -123,7 +123,7 @@ describe('percentage batch calculations', () => {
     expect(extremeDifference.formula).not.toContain('Infinity');
 
     const [largeAdjustment] = runPercentageBatch('1e155\t1e155', 'adjustment');
-    expect(largeAdjustment).toMatchObject({ result: 'Increase: 1e308 | Decrease: -1e308', error: '' });
+    expect(largeAdjustment).toMatchObject({ result: 'Increase: 1e+308 | Decrease: -1e+308', error: '' });
   });
 
   it('returns no rows for empty or whitespace-only input', () => {
