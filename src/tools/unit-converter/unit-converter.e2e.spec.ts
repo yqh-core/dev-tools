@@ -149,3 +149,23 @@ test('converts extreme finite Fahrenheit values without intermediate overflow', 
   await expect(page.locator('[data-test-id="unit-converter-result-row"][data-unit="K"]'))
     .toContainText('9.987184e+307');
 });
+
+test('preserves representable linear conversions near the numeric limit', async ({ page }) => {
+  await page.goto('/unit-converter/');
+
+  const category = page.getByTestId('unit-converter-category');
+  await chooseOption(category, 'Length');
+  const source = page.getByTestId('unit-converter-source-unit');
+  await chooseOption(source, 'km — kilometer');
+
+  const valueInput = page.getByLabel('Value');
+  await valueInput.fill(Number.MAX_VALUE.toString());
+  await valueInput.press('Tab');
+
+  await expect(page.locator('[data-test-id="unit-converter-result-row"][data-unit="km"]'))
+    .toContainText('1.797693e+308');
+  await expect(page.locator('[data-test-id="unit-converter-result-row"][data-unit="mi"]'))
+    .toContainText('1.117035e+308');
+  await expect(page.locator('[data-test-id="unit-converter-result-row"][data-unit="m"]'))
+    .toContainText('—');
+});

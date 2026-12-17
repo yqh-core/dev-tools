@@ -395,6 +395,12 @@ export function convertRow(category: Category, value: number, fromUnit: string):
   if (!Object.prototype.hasOwnProperty.call(factors, fromUnit)) {
     throw new RangeError(['Unsupported', category, 'unit:', fromUnit].join(' '));
   }
-  const referenceValue = value * factors[fromUnit];
-  return Object.fromEntries(Object.entries(factors).map(([unit, factor]) => [unit, referenceValue / factor]));
+  const sourceFactor = factors[fromUnit];
+  // Convert each result directly from the source unit instead of materializing
+  // the reference quantity. A finite source value can overflow in that
+  // intermediate multiplication even when the requested result is representable.
+  return Object.fromEntries(Object.entries(factors).map(([unit, factor]) => [
+    unit,
+    value * (sourceFactor / factor),
+  ]));
 }

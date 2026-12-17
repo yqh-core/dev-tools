@@ -110,6 +110,17 @@ describe('Other physical dimensions', () => {
   });
 });
 
+describe('Linear conversions near numeric limits', () => {
+  it('avoids overflowing a reference-unit intermediate when the result is representable', () => {
+    const result = rows('Length', Number.MAX_VALUE, 'km');
+
+    expect(result.km).toBe(Number.MAX_VALUE);
+    expect(Number.isFinite(result.mi)).toBe(true);
+    expect(result.mi).toBe(Number.MAX_VALUE * (1000 / 1609.344));
+    expect(Number.isFinite(result.m)).toBe(false);
+  });
+});
+
 describe('Temperature affine conversion', () => {
   it('keeps offsets and temperature symbols separate from linear factors', () => {
     expect(rows('Temperature', 0, 'Celsius').Fahrenheit).toBe(32);
