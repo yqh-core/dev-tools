@@ -59,3 +59,14 @@ Complete exact-head PR CI/Verify on the final PR head, merge only if both pass a
 - Reconciled the 2026-12-07 Sitemap lastmod change: only a significant and verifiably accurate page update is eligible; timestamps with a time component need the W3C Datetime timezone offset. Do not invent build-time dates.
 - All features remain free/local-first. AdSense is still BLOCKED / UNKNOWN under Issue #196 pending current owner-side Sites, Policy Center/TCF and certified CMP evidence. No ad, account, Auto ads, CMP, consent, DNS, Cloudflare, Pages, Worker or Production configuration changed.
 - No GSC, GA4, Bing performance, ranking, traffic, ad-performance or revenue data was inspected; no CI/Verify was manually rerun and no billing/runner change was attempted.
+
+
+## Post-merge follow-through for PR #611 — 2026-12-17
+
+- PR #611 merged at Main commit `ffb47f3c213882c72f37a914d84140f238a735ea` after converting the validated Draft to Ready for Review and rechecking exact-head CI/Verify SUCCESS plus mergeability.
+- Post-merge Main CI #50051252884 and independent Verify #50051252767 both completed SUCCESS.
+- Post-deploy SEO smoke #50051342644 and API Studio production smoke #50051342612 completed SUCCESS.
+- Automatic Production crawl #50051342636 passed exact deployment identity/wait, direct Brotli, hashed asset/cache and legacy noindex preflights. The full SiteOne crawl was in progress; no final crawl/quality-gate pass is claimed yet.
+- The #610 Percentage Calculator branch and #612 documentation branch were each synchronized with current Main by merge commits, preserving prior branch commits and using fast-forward ref updates (no force-push). Both branches are now 0 commits behind Main and have new exact-head CI/Verify workflows.
+- Current #610 synchronized head: `19d913d63c83f999ab42eabba1cb50ee1f8cf01d`; CI #50051484016 in progress, Verify #50051484067 pending.
+- Current #612 synchronized head: `c3dd9466e09a2929f873f0b2bff7166add306203`; CI #50051509169 and Verify #50051509062 queued.
