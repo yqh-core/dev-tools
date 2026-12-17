@@ -1098,6 +1098,9 @@ jobs:
       - name: Verify Random Port Generator production assets and Generate/Refresh/Copy at desktop and 320px
         run: pnpm exec playwright test src/tools/random-port-generator/random-port-generator.e2e.spec.ts --project=chromium --reporter=line
 
+      - name: Verify IPv4 Subnet Calculator Production assets, calculations, block navigation and 320px layout
+        run: pnpm exec playwright test src/tools/ipv4-subnet-calculator/ipv4-subnet-calculator.e2e.spec.ts --project=chromium --reporter=line
+
       - name: Capture the live production homepage at 320px, 360px, 390px and 1440px
         run: pnpm exec playwright test src/pages/homepage-visual-baseline.e2e.spec.ts --project=chromium --reporter=line
 
