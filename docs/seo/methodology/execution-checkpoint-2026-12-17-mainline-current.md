@@ -10,9 +10,10 @@
 - Exact PR head `39e575409dbdb95050709c93942f8d79bd0cdd26): CI [#49854010117](https://github.com/yqh-core/dev-tools/actions/runs/49854010117) SUCCESS; independent Verify [#49854010094](https://github.com/yqh-core/dev-tools/actions/runs/49854010094) SUCCESS. Main Chromium validation included the existing htpasswd spec and completed 580 passed / 0 failed. Both CoderKit and API Studio Pages Preview deployments succeeded.
 - PR #606 changed only the existing `/htpasswd-generator/` route, its existing E2E spec, a source-backed acceptance record, and the dated engineering-session note. It removes the public preset `admin / myPassword`, starts with empty credential fields, fails closed when credentials are omitted, masks both password-entry fields, and reuses the existing rejection-sampling helper for APR1 salt characters.
 - Post-merge CI workflow [#49976263078](https://github.com/yqh-core/dev-tools/actions/runs/49976263078) and Verify workflow [#49976263184](https://github.com/yqh-core/dev-tools/actions/runs/49976263184) completed SUCCESS. Verify's aggregate Build succeeded; Main/API Studio validation lanes were skipped by the repository's exact-tree reuse classifier because the exact PR head had already passed their validation.
-- Post-merge Production SEO smoke [#49976378270](https://github.com/yqh-core/dev-tools/actions/runs/49976378270) and Production crawl audit [#49976378328](https://github.com/yqh-core/dev-tools/actions/runs/49976378328) were still in the deployment-identity wait / crawl pipeline when this checkpoint was written. Do not mark the new Main as Production-verified until those workflows reach terminal SUCCESS and the exact deployed application identity is recorded.
-- Last verified Production marker before PR #606 remains `48c6a6780732d19478db77d46b1fb8301f4abf1e`, proven for application Main `9543792c4444ab3e7972369012db07ebea3dd672`. This older evidence does not prove that `071336d` is live.
-- The previous Production crawl [#49797518016](https://github.com/yqh-core/dev-tools/actions/runs/49797518016) observed 260 URLs, 257 HTTP 200, zero 404, zero redirect hops, three crawler transport timeouts, zero accepted false positives and 26 out-of-scope links skipped. Those three timeouts remain transport observations, not confirmed page failures. Do not repeat the crawl merely to produce a newer timestamp.
+- Post-merge Cloudflare Pages Production deployment completed for the exact Main commit `071336d9673b6f91d832ab9dd3ebb32323c4aeea`. The deployment wait log confirmed `Cloudflare Pages deployment succeeded for exact commit 071336d...`; the live homepage build marker then returned the same SHA and H1 `Tools for real developer tasks`.
+- Production Smoke [#49976378270](https://github.com/yqh-core/dev-tools/actions/runs/49976378270): **SUCCESS**. Production SEO crawl [#49976378328](https://github.com/yqh-core/dev-tools/actions/runs/49976378328) and its quality-gate job: **SUCCESS**.
+- **Verified Production application revision:** `071336d9673b6f91d832ab9dd3ebb32323c4aeea` (PR #606). The exact Cloudflare deployment and live homepage marker both match this revision; PR #606 is now deployed, not merely Preview-tested.
+- **Latest Production crawl:** [#49976378328](https://github.com/yqh-core/dev-tools/actions/runs/49976378328), crawl job [#154048315265](https://github.com/yqh-core/dev-tools/actions/runs/49976378328/job/154048315265), quality gate job [#154050316794](https://github.com/yqh-core/dev-tools/actions/runs/49976378328/job/154050316794): **SUCCESS**. The gate recorded 260 URLs, 260 HTTP 200, zero 404, zero redirect hops, zero crawler transport errors, zero accepted false positives and 26 out-of-scope links skipped. SiteOne measured 130 ms average response, 188 ms P90 and 382 ms maximum for the crawl's requests.
 
 ## SEO system baseline and protected boundaries
 
@@ -63,6 +64,31 @@ The older branch `seo/yaml-json-integer-integrity-2026-12-15` is stale and must 
 These are completed existing-route correctness batches, not new work. The remaining stale branch is 16 commits ahead and 18 behind current Main, so it is not a valid integration candidate. Source and merge records take precedence over an old backlog label. Do not duplicate these changes or re-run their route suites without a new, separately reproduced defect.
 
 
+
+## Production acceptance details and interpretation — 2026-12-17
+
+### Browser and route smoke
+
+The exact Production revision `071336d` passed:
+- Homepage visual captures at 320, 360, 390 and 1440 CSS pixels.
+- Unit Converter interactions in English and Chinese across 320–1440px, including the 14-category display and separate SI decimal / IEC binary notation.
+- HTTP Status Checker mocked journeys in English and Chinese across 320–1440px.
+- Random Port Generator production asset loading plus Generate / Refresh / exact clipboard Copy at desktop and 320px.
+- Crontab Generator route, canonical and five-field Unix cron contract.
+- Root canonical host, `robots.txt`, `sitemap.xml`, sampled legacy archive `noindex` headers, selected tool/guide pages and six unique 1200×630 route-specific social-card PNGs (all HTTP 200 with expected metadata).
+- Production enforces the existing Content-Security-Policy; no Preview-only Report-Only CSP header leaked.
+
+### Crawler diagnostics that must not be over-interpreted
+
+- Five direct Cloudflare edge probes (homepage, `/tools/`, `/api-debugger/`, `/json-workspace/`, and `/guides/token-generator/`) each confirmed Brotli. In the same run, SiteOne's aggregate analyzer marked 251 HTML pages as not supporting Brotli. This is a **tool-vs-direct-probe discrepancy**, not a confirmed site-wide compression failure. Preserve the per-URL evidence; do not change Cloudflare compression or caching based on that aggregate warning alone.
+- SiteOne reported 251 page-level warnings for wildcard `Access-Control-Allow-Origin` and 251 for its generic CSP-strength heuristic (502 warning records total). This is **not HTTP 502 status responses**: the crawl's 260 observed URLs all returned HTTP 200. The static-asset wildcard ACAO behavior and CSP threat-model constraints are already tracked in Issue [#195](https://github.com/yqh-core/dev-tools/issues/195). Do not add blanket CORS changes or relax CSP / `unsafe-eval` from a crawler warning.
+- The analyzer also reported title lengths outside its suggested 10–60-character band (40 pages) and descriptions outside 50–160 characters (35 pages). These are SiteOne heuristics, not Google's mandatory character limits. Do not mass-rewrite protected S1–S12 / S1′ copy or chase arbitrary counts. Review a specific indexable page only when a concrete relevance, accuracy or snippet-quality issue is established.
+- One form-label warning and two main-landmark warnings were reported in aggregate, without affected URL identities in the retained job log. They are not evidence that a named route is broken. No broad HTML/template change was made without route-level evidence.
+- Two sampled pages lacked an `html lang` attribute; legacy noindex pages are part of this crawl sample. Do not change canonical indexable pages from this aggregate alone; inspect a specific route before action.
+
+The aggregate SiteOne report's overall score was 9.2/10, with SEO 10/10, Performance 10/10 and Accessibility 9.2/10. These are crawler-tool scores, not Google ratings or ranking evidence. The repository's stricter production crawl quality gate passed independently of the generic analyzer warnings.
+
+
 ## Current Google documentation deltas checked on 2026-12-17
 
 Official change log: https://developers.google.com/search/updates
@@ -97,7 +123,7 @@ Official references:
 
 ## Next execution order
 
-1. Close the post-merge Production identity, smoke and crawl evidence for `071336d`; update this checkpoint only with the exact reported SHA and terminal workflow outcomes. Do not manually deploy or alter Cloudflare/Pages settings.
+1. Keep `071336d` as the verified application/Production baseline. Do not repeat the 260-URL crawl just to refresh its date; trigger another Production crawl only after a material deployable source change or a specific release/incident question.
 2. Reconcile the remaining existing-route correctness candidates against current Main before implementation. A stale branch or a missing route-local E2E file is not sufficient evidence of a defect. Require a reproducible source-level correctness, security, accessibility, data-integrity or failure/retry problem.
 3. Continue route discovery and product-task quality improvements using existing route/keyword/cluster registries. Preserve frozen editorial copy, and add no URL unless all distinct-intent and product-value gates pass.
 4. Keep the all-free product path. Resolve AdSense only when owner-side account evidence is supplied; until then, continue product trust and organic acquisition engineering without changing ad or consent settings.
