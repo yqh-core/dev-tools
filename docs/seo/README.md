@@ -1,6 +1,5 @@
 # Current Mainline pointer — 2026-12-17 (PR #620 deployed to homepage; route-level Production acceptance blocked)
 
-
 > **Current Mainline update — 2026-12-18:** Main now includes PR #623, merged as `8dc48a414775af9d033cbe4f6205743c05ba465`. The merged change improves Production Smoke diagnostics for route build-marker mismatches and adds the existing Phone Parser CSV browser regression to the Production browser lane. The observed `/json-diff/` mismatch has **not** been attributed or proven fixed; keep Issue #622 open until post-merge Production Smoke, browser acceptance and the next Main-only crawl/quality gate complete. See [the current execution checkpoint](methodology/execution-checkpoint-2026-12-17-mainline-current.md) and [Google Search Central guidance check](methodology/google-search-guidance-check-2026-12-18.md).
 
 **Current Main:** `f90d9182ceab103b1d87ef25d4678f3400219694` ([PR #620](https://github.com/yqh-core/dev-tools/pull/620) merged). Main post-merge CI #50092054087 and Verify #50092054282 both **SUCCESS**. PR #620 adds spreadsheet-safe and raw batch CSV export to the existing Phone Parser route; it does not add URLs or change protected SEO copy.
