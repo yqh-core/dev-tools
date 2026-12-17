@@ -130,3 +130,42 @@ Complete exact-head PR CI/Verify on the final PR head, merge only if both pass a
 - No route, public copy, title/H1/description, keyword map, canonical, robots, Sitemap, locale, ad/consent, account, DNS, Cloudflare, Pages, Worker or Production setting changed. S1–S12 and S1′ remain frozen; all features remain free/local-first.
 - Exact PR head validation and merge remain pending until GitHub CI, independent Verify and applicable Preview checks are terminal SUCCESS.
 - AdSense remains BLOCKED / UNKNOWN under Issue #196 pending current owner-side Sites, Policy Center / Regulatory-TCF and Privacy & Messaging / certified CMP evidence. No traffic/GSC/GA4/Bing/ranking/revenue data accessed.
+
+
+## Mainline closeout after PR #615 — 2026-12-17
+
+- PR [#615](https://github.com/yqh-core/dev-tools/pull/615) was squash-merged after exact-head CI #50065301500, independent Main Verify #50065301468 (Chromium E2E, responsive artifacts and Aggregate Build) and both CoderKit / API Studio Preview checks completed SUCCESS.
+- Main merge commit: `9afef01cb8bcc0803a428f81919ef2ff628c07ed`. The existing `/list-converter/` implementation now normalizes optional trim before empty-line removal, duplicate removal, reverse and sorting. Trim-disabled whitespace identity remains unchanged. No page, keyword, public metadata or protected copy changed.
+- Post-merge Main CI / Verify used the exact-tree safe reuse classifier; classifiers and Aggregate Build passed. API Studio validation remained out of scope and correctly skipped.
+- Post-deploy SEO smoke #50068905880 and SEO Production crawl audit #50068905671 are in progress at the exact Cloudflare Git deployment wait. Prior Production baseline remains `091167d` until exact new deployment identity and both terminal smoke/crawl gates are confirmed.
+- Commercialization: the free/local-first model remains in force. AdSense Issue #196 is BLOCKED / UNKNOWN pending owner-side Sites, Policy Center including Regulatory/TCF, and Privacy & Messaging / certified CMP evidence. Public Google guidance was checked: Sites `Ready` and ads.txt `Authorized` are separate states; personalized ads in EEA / UK / Switzerland require a Google-certified CMP integrated with IAB TCF. No review, ad, CMP/consent, account or Production setting changed.
+- No traffic, GSC, GA4, Bing performance, ranking, ad-performance, earnings or revenue data accessed; no DNS, Cloudflare, Pages, Worker or billing changes.
+
+
+
+## Production verification progression after PR #615 — 2026-12-17 (13:58 UTC)
+
+- Cloudflare Git deployment identity for Main `9afef01cb8bcc0803a428f81919ef2ff628c07ed` was confirmed by the successful `wait-for-deploy` job in Production crawl audit #50068905671.
+- Post-deploy SEO smoke #50068905880: the dedicated `production-smoke` job completed SUCCESS, covering deployed crawler-facing pages, Unit Converter SI/IEC storage notation, Crontab Generator five-field Unix contract and enforcing-only Production CSP. The separate `production-homepage-visual` job remained IN PROGRESS while capturing the live homepage across 320 / 360 / 390 / 1440px; therefore the overall workflow is not yet terminal.
+- SEO Production crawl #50068905671: deployment wait, edge Brotli negotiation, hashed-asset cache / revalidation and legacy noindex checks passed. The polite Main-site crawl remained IN PROGRESS; report upload and downstream quality-gate result were not yet available.
+- Do not claim aggregate Production Smoke or fresh SEO crawl acceptance until the remaining visual and crawl-quality gates are terminal SUCCESS.
+- No Cloudflare configuration, DNS, response policy, CSP/CORS, ad, CMP, consent or publisher-account setting was changed.
+
+
+## Post-deploy Main SEO smoke completed — 2026-12-17 (13:59 UTC)
+
+- The full Post-deploy SEO smoke workflow [#50068905880](https://github.com/yqh-core/dev-tools/actions/runs/50068905880) is terminal **SUCCESS** on Main `9afef01cb8bcc0803a428f81919ef2ff628c07ed`.
+- Both `production-smoke` and `production-homepage-visual` jobs passed. Coverage included exact deployment identity and crawler-facing pages, Unit Converter SI / IEC notation and EN/ZH interactions, Crontab five-field Unix behavior, HTTP Status Checker live route and mocked journeys, Random Port Generator production assets and Generate / Refresh / Copy journeys, enforcing-only Production CSP, and homepage artifacts at 320 / 360 / 390 / 1440px.
+- The separate Production SEO crawl [#50068905671](https://github.com/yqh-core/dev-tools/actions/runs/50068905671) is still active at the polite Main-site crawl step. Deployment identity, Brotli negotiation, hashed-asset cache / revalidation and legacy noindex probes have passed; report upload and downstream quality gate remain pending.
+- No traffic, GSC, GA4 event, Bing performance, rankings, ad metrics or revenue data was accessed. No Production setting was changed.
+
+
+## Production asset 404 and crawl gate failure — 2026-12-17 (14:06 UTC)
+
+- Exact Main `9afef01cb8bcc0803a428f81919ef2ff628c07ed` was deployed by Cloudflare Pages (CoderKit check SUCCESS). Full Post-deploy Smoke [#50068905880](https://github.com/yqh-core/dev-tools/actions/runs/50068905880) completed SUCCESS, both jobs.
+- Production SiteOne crawl [#50068905671](https://github.com/yqh-core/dev-tools/actions/runs/50068905671) crawled 260 URLs and uploaded artifact ID `17124855503` (168,292 bytes). Main crawl job succeeded, but downstream enforcement job #154364420312 failed: 259 HTTP 200 / 1 HTTP 404 / zero redirect hops / zero transport errors / zero accepted false positives / 26 out-of-scope skips.
+- Blocking resource: `https://www.digdevbox.com/assets/index-5ff49051.js` HTTP 404, discovered from `https://www.digdevbox.com/ipv4-subnet-calculator/` (document HTTP 200; guide HTTP 200). This is a missing first-party JS asset. The artifact does not include the full served HTML / dynamic import graph / Pages deployment manifest / effective cache evidence; external page fetch could not be established in this session. Cause remains UNKNOWN.
+- New issue [#617](https://github.com/yqh-core/dev-tools/issues/617) records the evidence and required acceptance. [PR #618](https://github.com/yqh-core/dev-tools/pull/618) adds same-origin JS/CSS response capture to the existing IPv4 E2E suite and adds its subnet / invalid-prefix / next-previous / 320px checks to the post-deploy Production browser lane. This does not suppress the crawler failure or prove cause. Exact-head gates are pending.
+- Previous Random Port Generator asset issue #590 was operationally resolved by a later successful crawl/browser lane, but its historical cause remained UNKNOWN. Do not infer this new 404 has the same cause or treat #590 as proof.
+- Do not change Cloudflare, cache rules, DNS, Worker, response headers, Pages, account, secrets or Production configuration; do not weaken the crawl gate or modify protected S1–S12/S1′ copy.
+- No traffic, GSC, GA4 events, Bing performance, ranking, ad-performance, earnings or revenue data accessed.

@@ -1,4 +1,21 @@
-## Current execution overlay — 2026-12-17 (List Converter whitespace normalization)
+## Current execution overlay — 2026-12-17 (PR #615 deployed; IPv4 asset crawl gate blocked)
+
+**Current Main:** `9afef01cb8bcc0803a428f81919ef2ff628c07ed`.  
+**Current Production-deployed app:** `9afef01cb8bcc0803a428f81919ef2ff628c07ed` (Smoke SUCCESS). **Last accepted whole-site Production crawl:** `091167d688352aea7a1b7d8b5af9dcee62ab8708`.
+
+- PR [#615](https://github.com/yqh-core/dev-tools/pull/615) is merged. The existing List Converter route now trims normalized items before empty-line removal, duplicate removal, reverse and sort; trim-disabled whitespace semantics are preserved.
+- Exact PR-head CI #50065301500, Main Verify #50065301468 (Chromium, responsive artifacts and Build) and CoderKit / API Studio Pages Previews all completed SUCCESS. Main squash merge: `9afef01cb8bcc0803a428f81919ef2ff628c07ed`.
+- Post-merge exact-tree classifier / Aggregate Build completed successfully; the existing successful PR-head Main validation was reused. This is not a new Production result.
+- Exact Cloudflare Git deployment identity and full Post-deploy Main SEO smoke [#50068905880](https://github.com/yqh-core/dev-tools/actions/runs/50068905880) are **SUCCESS**, including the Production browser journeys and homepage screenshots. Production crawl [#50068905671](https://github.com/yqh-core/dev-tools/actions/runs/50068905671) collected the 260-URL report, but its downstream quality gate **FAILED** on one first-party JS 404: `/assets/index-5ff49051.js` referenced by `/ipv4-subnet-calculator/` (page itself HTTP 200). Totals: 259 HTTP 200 / 1 HTTP 404 / 0 redirects / 0 crawler transport errors. Track [Issue #617](https://github.com/yqh-core/dev-tools/issues/617); [PR #618](https://github.com/yqh-core/dev-tools/pull/618) adds a route-specific Production asset + task regression. Root cause UNKNOWN; do not whitelist, alter cache settings or claim accepted crawl.
+- Preserve the existing 121-route source of truth, 121 EN + 121 ZH guide records, 116 primary keywords + 5 aliases, 30% guide novelty floor, English-first single-URL model, 206-URL last verified Sitemap baseline and S1–S12 / S1′ copy freeze.
+- Next Main-site engineering work remains existing-route and evidence-led: validate real task behavior, data integrity, privacy boundaries, permissions, accessibility and failure/retry states. Do not create a new page or guide without independently distinct user intent, implemented functionality and unique first-hand value.
+- Security / privacy gates remain separate: Issue #195 needs exact Production response-origin and Worker compatibility evidence before any CSP/CORS changes; Issue #196 needs owner-side publisher / Policy Center / Regulatory-TCF / CMP evidence before AdSense changes. Do not add `unsafe-eval`, alter global ACAO, enable or migrate optional trackers, edit protected EN/ZH disclosures, or make Cloudflare / account changes from source defaults alone.
+- Commercial model remains free/local-first features + organic search acquisition + AdSense only after property-specific approval and compliance; no paywall, subscriptions, paid API quota, paid downloads, checkout or affiliate fallback.
+- No traffic, GSC, GA4 event, Bing performance, rankings, ad-performance, earnings or revenue data accessed.
+
+---
+
+## Historical candidate overlay — 2026-12-17 (List Converter trim normalization; superseded by merged closeout above)
 
 **Main at PR start:** `87902724106123683d8b50464bf70ebf59e9a4b0`. **Current app / Production baseline:** `091167d688352aea7a1b7d8b5af9dcee62ab8708`.
 
