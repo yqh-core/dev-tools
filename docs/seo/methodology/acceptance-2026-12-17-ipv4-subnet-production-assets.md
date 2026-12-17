@@ -1,0 +1,32 @@
+# Production asset acceptance — IPv4 Subnet Calculator (2026-12-17)
+
+**Scope:** existing DigDevBox Main route `/ipv4-subnet-calculator/` only.  
+**Investigation baseline:** Main `9afef01cb8bcc0803a428f81919ef2ff628c07ed`.  
+**Tracking:** [Issue #617](https://github.com/yqh-core/dev-tools/issues/617).
+
+## Observed production defect
+
+The exact Main Production crawl [#50068905671](https://github.com/yqh-core/dev-tools/actions/runs/50068905671) completed the SiteOne crawl but its downstream quality gate failed on one first-party JavaScript resource:
+
+- 260 URLs visited; 259 HTTP 200 and one referenced-resource HTTP 404.
+- Missing asset: `/assets/index-5ff49051.js`.
+- Referring document: `/ipv4-subnet-calculator/`, which itself returned HTTP 200; the page and its guide are not page-level 404s.
+- The crawler's selected deployment identity and Crawl Main job succeeded. The failure was isolated to the enforced asset-status gate.
+
+The source route is a standard Vite lazy-loaded Vue tool. The existing route E2E suite already verifies subnet calculations, custom CIDR input, invalid-prefix handling, Next/Previous block navigation and the 320px viewport. The prior Production browser suite did not execute this route, so it did not observe the missing lazy-loaded asset.
+
+## Bounded regression change
+
+1. Install Playwright response and request-failure listeners before route navigation.
+2. Track every same-origin browser resource whose Playwright resource type is `script` or `stylesheet`; fail on any non-2xx response or request failure.
+3. Add a focused assertion that waits for the IPv4 calculator's live input and default network result, ensuring the lazy component has loaded.
+4. Add the existing IPv4 E2E spec to the post-deploy Production browser suite. That workflow has already passed the exact deployment-identity gate before it starts browser checks, and the same spec also exercises subnet calculation, navigation and 320px responsiveness.
+
+## Acceptance boundary
+
+- The crawl gate remains unchanged. No asset is whitelisted, ignored or redirected.
+- No route, title, H1, description, canonical, robots, sitemap, language, keyword-map record, internal link or protected S1–S12 / S1′ copy is changed.
+- No cache purge, DNS, Cloudflare, Pages, Worker or Production configuration change is made.
+- No traffic, Search Console, GA4, Bing performance, ranking, advertisement or revenue data is queried.
+- A successful PR CI / Verify or Pages Preview is not Production acceptance. Close Issue #617 only after the exact deployed Main SHA passes the new Production browser check and a fresh Main Production crawl plus its downstream quality gate both complete successfully with no untriaged first-party asset failures.
+- The underlying cause of the historical missing hash remains UNKNOWN until a live HTML/asset-graph/deployment trace proves it. This change adds detection and regression coverage; it does not claim to have repaired or attributed the already-observed missing file.
