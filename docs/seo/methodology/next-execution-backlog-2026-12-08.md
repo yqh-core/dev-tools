@@ -6,7 +6,9 @@
 
 ### Current production issue — Issue #617
 - Main Production crawl #50068905671 against the PR #615 release found one first-party JS asset 404: `/assets/index-5ff49051.js`, discovered from the HTTP-200 `/ipv4-subnet-calculator/` page. The route and guide HTML themselves returned HTTP 200. The 260-URL crawl had 259 HTTP 200 / 1 HTTP 404 / zero redirects / zero crawler transport errors; its downstream enforced quality gate failed.
-- Root cause remains UNKNOWN; the artifact did not include the exact served HTML, complete dynamic-import asset graph or Cloudflare deployment asset manifest. Do not infer cache staleness or hash mismatch cause. Do not whitelist, redirect, robots-block, purge cache or weaken the crawl gate.
+- Artifact comparison narrowed the finding: failed crawl artifact #17124855503 names `/assets/index-5ff49051.js`; PR #615 Verify `dist` artifact #17122947223 has the IPv4 prerendered page referencing `/assets/index-bd483786.js`, and the referenced `bd483786` bundle exists while `5ff49051` does not. PR head `de27a7e...` and Main merge `9afef01...` have identical Git tree `3d0e3f...`; Cloudflare Pages CoderKit check on Main succeeded. This shows the Production crawl's page response differs from the exact verified build output.
+- The precise edge / Pages layer and reason that served the alternate HTML are still UNKNOWN because the crawl artifact lacks response headers and raw served HTML. Do not infer cache staleness or a deployment race. Do not whitelist, redirect, robots-block, purge cache or weaken the crawl gate.
+- PR #619 additionally compares per-route Googlebot + browser build markers to the accepted Production homepage marker before SEO metadata / asset checks. This should fail with a route-level version mismatch when HTML differs from the accepted build; the new exact PR head still requires CI / Verify.
 - Earlier duplicate [PR #618](https://github.com/yqh-core/dev-tools/pull/618) is CLOSED / NOT MERGED. The only active implementation is [PR #619](https://github.com/yqh-core/dev-tools/pull/619).
 
 ### PR #619 — production asset guard + follow-up crawl wiring
