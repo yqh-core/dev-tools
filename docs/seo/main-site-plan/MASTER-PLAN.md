@@ -1,0 +1,282 @@
+# DigDevBox 主站 SEO 完整建设总计划（执行版）
+
+> 版本：v1.0 · 建立日期：2026-12-18  
+> 唯一范围：`yqh-core/dev-tools` / `https://www.digdevbox.com/`  
+> 计划用途：由站点维护者按本计划持续执行；本计划不授权扩展到站群或其他产品。
+
+## 0. 总目标与边界
+
+### 总目标
+
+把 DigDevBox 主站建设成一个可信、可用、可持续维护的英文优先开发者工具站：搜索引擎能够准确发现和理解现有工具页；真实用户可以快速完成具体任务；页面内容、产品能力、数据流和隐私承诺一致；工具之间有合理的任务型内链；重要产品改动能通过自动化与生产验收。
+
+目标不是追求页面数量、关键词数量、爬虫评分或短期流量数字。SEO 的主线是 **真实任务价值 → 清晰意图匹配 → 技术可发现性 → 用户完成任务 → 可维护的信任与转化**。
+
+### 本计划只包含
+
+- digdevbox.com 主站现有 121 个工具路由、现有双语工具指南、主站静态页面、内部链接、canonical、robots、Sitemap、预渲染和页面体验。
+- 121 个现有工具逐个进行意图、竞品、产品差异、错误边界、移动端、无障碍、隐私和说明质量研究。
+- 主站 SEO 工程、内容质量、产品功能优化、主站信任与商业化准备。
+- 主站 GitHub 仓库中的计划、证据、任务状态、决策和验收记录。
+
+### 明确不在范围内
+
+- 不建设或优化 notes.digdevbox.com、img.digdevbox.com、metrics.digdevbox.com、blueprint.digdevbox.com 或其他新网站；不做站群扩张。
+- 不新增目录站、薄工具页、近重复页、城市/地区门页、翻译型复制页，不追求工具数或指南数增长。
+- 不新增 /zh/ URL 家族或改变英文优先、单 URL canonical 策略；不擅自扩展 hreflang。
+- 不查看或使用 Google Search Console、GA4、Bing、流量、排名、搜索量、广告展示、收入或收益数据作为本阶段决策输入。
+- 不发起 AdSense 审核，不调整广告投放、Auto ads、CMP、同意管理、Publisher 设置或账户。
+- 不调整 DNS、Cloudflare、Pages、Worker、缓存、生产变量、计费或密钥。
+- 不修改受保护的 S1–S12 / S1′ 公共文案、标题、H1、描述、FAQ、About、Privacy、Terms，除非先完成正式解冻与内容审批。
+- 不引入付费墙、订阅、付费 API quota、checkout、云存储付费 upsell 或联盟链接替代免费产品模式。
+
+## 1. 当前已核实基线
+
+**本轮文档基线：** Main 文档头 `97a686552098e9fff44c4dffa1aa5d4e95ca09e9`（PR #625 合并）。  
+**最近的生产诊断代码基线：** `8dc48a414775af9d033cbe4f6205743c05ba465`（PR #623 合并）。  
+**生产验收：** 仍未关闭，见 [Issue #622](https://github.com/yqh-core/dev-tools/issues/622)。
+
+| 项目 | 当前可核实状态 | 对后续工作的意义 |
+|---|---|---|
+| 工具路由 | 121 个真实工具路由 | 本计划要覆盖全部现有工具，不增加新路由 |
+| 工具指南 | EN 121 条、ZH 121 条记录 | 记录存在不等于每条内容已达到独特、有用、充分的质量标准 |
+| 关键词地图 | 116 条主记录 + 5 个 `alsoPaths` 配套路由，覆盖 121 路由 | 继续使用 `src/seo/keyword-map.ts`，不平行建表 |
+| 优先级 | P0 13、P1 63、P2 37、P3 3 | 作为工程排期标签，不是搜索量、排名或收益预测 |
+| Title 落地锁 | 88 条已落地并锁定；28 条 `landed:false` 待落地 | 不可直接批量修改；所有标题调整要受 S1′ 和 title lock 管控 |
+| 任务内链 | 26 个工具簇 | 保持用户任务型链接，不回退为按分类随意推荐 |
+| 静态路由 | 7 条静态主站路由 | 按现有静态路由单一来源管理 |
+| APP shell | `/api-studio` 是 `noindex,follow` 应用壳 | 不进工具页 Sitemap，不加 canonical，不以空壳争取索引 |
+| Sitemap | 最近核实基线为 206 个 URL（7 static + 121 tools + 78 eligible guides） | 不以“全部指南必须进 Sitemap”为目标；保留现有 novelty threshold |
+| 指南质量门 | 现行 30% novelty floor | 不降低门槛，不为填数扩写模板内容 |
+| 搜索量数据 | 关键词地图明确为 N/A | 不把 P0/P1 或 competition 标签解读为流量预测 |
+
+### 现有核心来源文件（禁止平行维护）
+
+- `src/seo/routes.ts`：静态路由 / APP shell 路由。
+- `src/seo/keyword-map.ts` 与 `src/seo/keyword-map.types.ts`：主关键词、意图、优先级、竞争烈度、title 锁和候选落地状态。
+- `src/seo/clusters.ts`：用户任务型内链簇、簇顺序和相关工具关系。
+- `src/seo/tool-page.ts`：工具页 SEO 数据组装、双语指南校验、相关工具/工作流与孤儿页检查。
+- `src/tools/guides.en.ts` / `src/tools/guides.zh.ts`：双语工具指南数据。
+- `scripts/build-seo.mjs` 及现有 SEO audit/build/crawl scripts：预渲染、Sitemap 和质量门。
+- `locales/en.yml`：现有英文标题与描述，已落地标题由 keyword map 保护。
+
+## 2. 主站最终交付状态定义
+
+SEO 不是一个“做完再也不动”的项目。要区分一次性工程基础验收与长期产品竞争力优化。
+
+### A. Main SEO Foundation v1.0 结束条件
+
+全部满足后，才允许标记基础工程阶段完成：
+
+1. 当前应用提交身份清楚：Cloudflare Pages 部署 SHA、首页 build marker、重点工具路由的 Googlebot / 普通浏览器返回 marker 一致。
+2. Issue #622 的混合版本问题有证据闭环；不是只合并诊断脚本，而是有合并后 Production Smoke 通过记录。
+3. Production 浏览器验收通过；包含 Phone Parser spreadsheet-safe/raw CSV 的真实下载回归和重点页面移动端任务路径。
+4. 新版本 Main-only Production crawl 与下游 quality gate 成功；所有第一方 404、重定向、crawler transport error 和被接受的 false positive 都有明确处置。
+5. 121 工具路由、静态路由、canonical、robots、Sitemap、预渲染输出、初始 HTML 内链、客户端水合后的 canonical 保持一致。
+6. 无未分诊的阻断级页面或资产错误；爬虫工具的泛化建议必须先核实，不得把 SiteOne/Screaming Frog 启发式警告当作 Google 排名规则。
+7. README、总计划、唯一 backlog 和验收证据已回到 GitHub Main。
+
+### B. Foundation 完成后的持续工作
+
+- 继续逐个提升现有工具的任务完成率、差异化和可信度。
+- 继续更新竞品观察、工具说明和指南，但按证据更新，不定期批量重写。
+- 只有有独立搜索意图和真实产品价值时才调整页面定位；持续维护页面，不以流量数据驱动本阶段排期。
+- 每次产品变更都保留用户任务、代码测试和生产验收证据。
+
+## 3. 完整分阶段路线图
+
+### Phase 0 — 生产版本一致性与 Foundation 验收（P0）
+
+**唯一追踪：** [Issue #622](https://github.com/yqh-core/dev-tools/issues/622)。  
+**已完成：** PR #623 合入后，Smoke 可以在不一致时记录状态、最终 URL、响应大小、build marker、缓存/边缘响应头，并做有超时边界的重复探测；marker gate 保持 fail-closed。Phone Parser 的生产浏览器测试已接入流程定义。  
+**未完成：** 当前尚无这次变更的合并后 Production Smoke + 浏览器回归 + 新 crawl/quality gate 完整证据；历史 `/json-diff/` UA marker 不一致没有被归因或证明修复。
+
+执行顺序：
+1. 到 GitHub Actions 核实 PR #623 合并后 Main 的 `verify` 是否完成，记录精确 commit SHA 与结论。
+2. 核实 `Post-deploy SEO smoke` 是否由 Main Verify 成功事件触发；如果没有触发，先诊断 workflow event / scope / run，而不是盲目重跑。
+3. Smoke 必须在 `/json-diff/` 和优先路由对比 Googlebot / browser marker。若不一致，保存全部响应证据并按 #623 的有限探测继续定位；不准关闭门禁。
+4. Smoke 通过后确认生产浏览器工作流真正执行，特别是 Phone Parser spreadsheet-safe 和 raw CSV 导出两条路径。
+5. 使用这次部署 SHA 执行一次 Main-only crawl 和 downstream quality gate。只执行一次有意义的全量验收，不重跑旧 crawl，也不拿旧 artifact 充当新版本结果。
+6. 若证据指向应用构建、Pages 发布或缓存层，分别归因；未能证明时就写 UNKNOWN，不做 Cloudflare 配置猜测。
+
+**通过标准：** Smoke、生产浏览器任务、Main-only crawl 和 quality gate 均是同一已接受主线的证据。任何一个缺失都不能关闭 #622。
+
+### Phase 1 — 全站 121 工具页逐页产品 / SEO 盘点（P0→P2）
+
+对矩阵内每个 URL 执行同一套证据审查，不用一次性改动全部页面：
+
+1. 读当前工具实际实现和双语指南，列出可验证功能、输入输出、运行方式、限制和已知风险。
+2. 确认搜索意图是否和页面当前功能一致；查是否有多个现有 URL 抢同一用户任务。
+3. 用真实任务样例测试成功、空输入、格式错误、边界、超大输入、批量输入、导入导出。
+4. 审查用户是否能在首屏识别“这个工具能解决什么问题”和“下一步怎么做”。
+5. 检查键盘、焦点、标签、错误提示、复制/下载、320px / 360px / 390px / 桌面视口。
+6. 检查性能与资产：初始 JS/CSS、第三方资源、图片/worker、下载结果、首屏布局。
+7. 检查真实数据流：local-only、localStorage、同源 Pages Function/relay、外部 API、CDN 依赖分别标记。
+8. 记录竞品差距和建议：`keep`、`fix`、`differentiate`、`not-applicable`、`do-not-build`。
+9. 只有有充分证据时才提出 title、H1、meta、FAQ、guide、canonical 或页面结构调整；受保护文案须先经过解冻流程。
+
+排期：
+- 第一批：13 个 P0 主意图工具；同时把 #622 生产验收置于最高优先级。
+- 第二批：63 个 P1 工具，按任务簇成组，每个 PR 尽量完成同一工作流中的相关页面。
+- 第三批：37 个 P2 工具，作为长尾覆盖、内链节点和产品完整性任务。
+- 第四批：3 个 P3 工具，先判断是否值得独立投入，不为“覆盖率 100%”做低价值扩写。
+
+**P0 主关键词页清单**
+`/jwt-parser` — jwt decoder
+`/json-prettify` — json formatter
+`/password-generator` — password generator
+`/uuid-generator` — uuid generator
+`/ulid-generator` — ulid generator online
+`/date-converter` — date converter
+`/unix-timestamp-converter` — unix timestamp converter
+`/numeronym-generator` — numeronym
+`/regex-tester` — regular expression tester
+`/regex-memo` — regex cheat sheet
+`/basic-auth-generator` — basic auth generator
+`/safelink-decoder` — outlook safelink decoder
+`/percentage-calculator` — percentage calculator
+
+**P3 低投入观察清单**
+`/http-status-codes` — http status codes
+`/http-status-checker` — http status checker website down
+`/today-in-history` — today in history
+
+P1/P2 全量 URL、查询和竞品研究队列见 [121 工具竞品矩阵](TOOL-COMPETITOR-MATRIX.md)。
+
+### Phase 2 — 每个工具的竞品与 SERP 意图研究（P0→P2）
+
+目标不是抄竞品，也不是写“竞品排名报告”，而是搞清楚同一查询下用户为什么选择现有产品、DigDevBox 的产品差异在哪里。
+
+每个工具至少记录：
+- 目标查询、用户任务、语言/地区和采样日期。
+- 3–5 个直接工具竞品；另加 1–2 个替代工作流（如本地命令行、浏览器开发工具、开源库或系统内置能力）。
+- 竞品真实功能证据与官方页面链接；注明访问日期。
+- 支持格式/方言、边界、批量、导出、无障碍、移动端、数据处理方式、价格/注册门槛（只记录页面明示事实）。
+- 当前 DigDevBox 能力：相同点、已领先点、缺失点、真实差异化。
+- 优化决定和验证方式。
+
+竞品候选不是已经完成的逐页实测，不是 Google 排名或流量数据。矩阵中的候选只作为研究起点；每一个都必须重新打开竞品当前页面确认。
+
+### Phase 3 — 工具产品质量与差异化（持续，高于纯文案改动）
+
+优先修复会影响真实任务完成的差距：
+- 准确性：RFC / 标准 / 数学公式 / 编码处理 / Unicode / 时区 / 文件格式语义。
+- 安全性：随机数来源、密码/密钥处理、CSV 公式注入、危险命令说明、脚本执行和网络请求。
+- 可靠性：大输入、worker 取消、超时、异常输入、文件大小、内存限制、错误恢复。
+- 体验：输入输出、预设示例、批量、结果解释、复制/下载、对比、撤销/重做。
+- 无障碍：可见和程序化标签、键盘操作、焦点次序、对比度、状态播报。
+- 移动端：小屏布局、横向溢出、按钮可达、结果可读、触控目标。
+- 隐私：准确表达本地处理和服务端 relay 的区别；不以“privacy-friendly”替代逐页数据流说明。
+
+一次只解决有证据的产品问题。避免为了竞品 feature parity 把产品做成 1:1 仿制品。
+
+### Phase 4 — 工具页 SEO / 内容质量（受保护文案先审批）
+
+每个页面的检查顺序：
+1. Title 与 H1 是否准确描述当前工具功能，不承诺不存在的算法/格式/输出。
+2. 首屏描述是否让目标用户理解输入、结果和典型任务。
+3. 指南步骤是否与真实 UI 一致，示例是否可以复现，限制是否讲清楚。
+4. FAQ 是否来自真实用户困惑 / 产品限制，而不是关键词拼接或假装来自 PAA。
+5. 是否有独特的实现细节、标准边界、对比示例、错误解析和适用场景。
+6. 说明是否过时、重复、模板化；是否与另一工具或指南重复。
+7. 内容是否与页面产品、英文/中文语言版本、结构化数据一致。
+
+当前标题锁：88 条已经落地锁定；28 条 `landed:false` 是尚未落地的候选，**不是公开发布授权**。受保护文案若要调整，必须有逐页 brief、实际竞品和任务证据、双语影响分析、正式解冻、title-lock 同步与验收。
+
+### Phase 5 — 任务型信息架构与内部链接
+
+- 继续维护 26 个现有任务簇。簇内顺序是工作流语义，不得随意重排。
+- related tools 上限和 workflow 上限沿用现有系统；小簇宁可少链接，也不要用不相关工具填满页面。
+- 检查每个工具是否至少被一个真实任务页面、分类导航或合理工作流发现；修复真实 orphan。
+- 保持初始 HTML 中存在可爬取的真实链接，不把发现路径只依赖 JS 点击或隐藏菜单。
+- 首页、/tools/、工具页、指南之间建立清楚的导航关系。
+- 不将站内链接变成关键词堆砌；锚文本必须描述真实目标。
+
+### Phase 6 — 技术 SEO 与索引质量
+
+每次影响产物的改动要覆盖：
+- canonical：初始 HTML、预渲染 HTML 和浏览器水合后的值一致；一页只保留正确 canonical。
+- robots：索引页初始 HTML 不出现误导性 noindex；APP shell 和 legacy noindex 继续保持现有边界。
+- Sitemap：只收录符合现有政策的 canonical URL；不把 noindex、redirect source、工具壳或重复 URL 放进去；lastmod 不能伪造。
+- HTTP：重点 URL 返回正确状态码，canonical URL 不依赖二次跳转。
+- 预渲染：HTML 中有真实标题、描述、H1、主要工具说明和内链，不依赖浏览器 JS 才能显示关键 SEO 内容。
+- URL：保持现有单 URL、尾斜杠与 redirect 规范；不随意改变已上线 URL。
+- Structured data：只标记页面实际可见且符合类型要求的内容；不做虚假评分/评论/FAQ，不把 Schema 当作排名捷径。
+- 资产：每条重要 route 的 JS/CSS/worker/字体资源都要可用；不能只有 HTTP 200 的 HTML 空壳。
+- crawl：Main only；检查第一方错误、重复、重定向、超时和 Sitemap/页面清单一致性。
+
+### Phase 7 — 用户信任、隐私披露与安全边界
+
+- 为 121 工具维护数据流分类：browser-only、browser local storage、first-party Function/relay、third-party API/CDN、permissioned device access。
+- 明确用户输入是否会发出请求、请求到哪个类型的服务、是否存在本地持久化、文件处理是否上传。
+- About / FAQ / Privacy 的通用表述必须和逐页代码现实一致；“不存储”“不上传”“完全本地”这些词没有覆盖全站数据流前不得使用。
+- Issue #195 继续作为有效 CSP/CORS 研究边界。禁止基于通用扫描建议做全局 CSP/CORS 大改。
+- 不将 analytics consent 描述为 advertising consent；不新增不必要的 tracker 或 consent script。
+- 安全相关页面须写明验证能力边界，不声称法律认证、钱包集成、账号存在性或生产密钥安全，除非产品确实具备并已验证。
+
+### Phase 8 — 商业化准备（不改变免费本地优先模式）
+
+- 免费本地优先是产品定位的一部分；Organic discovery 帮助用户找到工具，工具内的相关工作流帮助完成任务。
+- 先确保产品质量、隐私披露、用户信任和站点政策准备度，再讨论广告状态。
+- AdSense Issue #196 维持 BLOCKED / UNKNOWN，直到发布者本人提供 Sites 审批状态、ads.txt crawler 状态、Policy Center（包括 Regulatory/TCF）、Privacy & Messaging 与 Google-certified CMP 证据。
+- 不发起审核，不更改 Auto ads / ad placement / CMP / consent / publisher settings；本阶段不看广告表现或收益数据。
+- 不将用户锁在付费墙中，也不把基本工具能力转成付费 API。
+
+## 4. 当前阻塞与责任边界
+
+| 事项 | 追踪位置 | 状态 | 需要什么证据才能关闭 |
+|---|---|---|---|
+| 生产 HTML marker 混合版本 | [#622](https://github.com/yqh-core/dev-tools/issues/622) | OPEN / 根因未知 | 合并后 Smoke、浏览器回归、Main-only crawl + gate 全通过 |
+| SEO 主线计划 | 本文件 + [总入口](README.md) | 本次新建 | PR 合入 Main，并保持内容与代码状态同步 |
+| 全部工具竞品实测 | [矩阵](TOOL-COMPETITOR-MATRIX.md) | 逐工具待做 | 121 条均有日期、直接竞品链接、比较表和优化决定 |
+| CSP/CORS 与真实生产头 | [#195](https://github.com/yqh-core/dev-tools/issues/195) | OPEN / 边界未知 | 有效生产响应头证据、消费者矩阵和安全兼容测试 |
+| AdSense 发布者状态 | [#196](https://github.com/yqh-core/dev-tools/issues/196) | BLOCKED / UNKNOWN | 账户本人提供的完整站点、ads.txt、Policy Center 和 CMP 证据 |
+| 受保护公共文案 | S1–S12 / S1′ | FROZEN | 正式解冻、内容审批、双语检查和独立发布验收 |
+
+用户最终负责任何需要登录 Google 账户、AdSense 账户、Cloudflare 控制台、DNS、账单或其他 owner-side 权限的操作。本计划不假定自动化工具能访问这些个人账户，也不要求向 GitHub 提交密钥或账户截图中的敏感字段。
+
+## 5. 每个阶段必须留下的 GitHub 交付物
+
+- 一份任务 Issue：明确 URL / path、目标意图、问题证据、影响范围、完成判据。
+- 一份工具研究记录：竞品链接、实测日期、功能对照、差距和不做什么。
+- 一份变更 PR：一个连贯批次，源代码 + 回归测试 + 更新后的方法/检查点。
+- 一份验证记录：本地检查、CI、Verify、Preview 和 Production 分开标记；禁止用一个 PASS 替代全部验收。
+- 一份主线更新：当前 Main SHA、生产部署 SHA、最近 Production Smoke、crawl artifact、未关闭事项和下一批工作。
+
+统一状态标签：
+- `NOT_RESEARCHED`：还没做逐页竞品/任务研究。
+- `RESEARCHED`：已有竞品页面和产品行为证据，尚未决定修改。
+- `DECIDED`：已形成 keep/fix/differentiate/not-applicable 决策。
+- `IN_PROGRESS`：实现中。
+- `READY_FOR_VALIDATION`：代码和文档批次已完成，等待指定门禁。
+- `PRODUCTION_ACCEPTED`：准确的生产 SHA、真实用户任务与相关 crawl/quality gate 均验收。
+- `BLOCKED_OWNER_EVIDENCE`：必须由站点/账户所有者提供证据或权限。
+
+## 6. Google 官方指导对本计划的直接约束
+
+以下是本计划采用的搜索规则，不是猜测算法：
+
+1. **2026-12-15：JavaScript / noindex。** Google 说明，初始 HTML 中的 noindex 可能使渲染被跳过；想让页面被索引的页面不能依赖 JS 后续移除初始 noindex。检查所有 indexable 路由的原始 HTML。
+2. **2026-12-17：JavaScript / canonical。** 原始 HTML 与渲染后 canonical 应一致；如果不能确保一致，Google 的文档建议不要在原始 HTML 先给出一个冲突 canonical。
+3. **People-first 内容。** Google 明确强调真实、独特、清楚、对读者有用的内容；不要只重写现有排名页面，不要用模板填充长尾。
+4. **Scaled content / doorway。** 不以自动生成大量近似页面来操纵搜索；多域名复制、相似地区页、只为关键词存在的中间页均不是目标。
+5. **Sitemap 是发现机制，不是索引保证。** URL 在 Sitemap 中不等于 Google 已抓取或收录；内部链接依然重要。
+6. **Page experience。** 没有一个单一“页面体验排名分数”；Core Web Vitals 值得改善，但完美分数不保证排名，也不应代替实际用户任务体验。
+7. **Structured data。** 正确标记不保证 rich result；标记必须与可见真实内容一致，错误可能失去富媒体结果展示资格。
+
+官方参考：
+- [Latest Search Central documentation updates](https://developers.google.com/search/updates)
+- [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+- [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
+- [Canonicalization and duplicate URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+- [Spam policies](https://developers.google.com/search/docs/essentials/spam-policies)
+- [Sitemap overview](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview)
+- [Page experience](https://developers.google.com/search/docs/appearance/page-experience)
+- [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals)
+- [Structured data guidelines](https://developers.google.com/search/docs/appearance/structured-data/sd-policies)
+
+## 7. 执行顺序（一句话版）
+
+**先把 #622 生产验收闭环 → 再按矩阵做 13 个 P0 工具 → 逐簇完成 63 个 P1 → 做 P2 长尾和 3 个 P3 的投入裁定 → 维护 121 页的产品、指南、内链、技术 SEO 和隐私证据 → 单独等待 owner-side AdSense 证据。**
+
+本计划不会因低流量而暂停产品建设，也不会把流量、排名或收入指标作为当前是否继续优化的门槛。
