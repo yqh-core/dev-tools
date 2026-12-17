@@ -15,6 +15,22 @@ The exact Main Production crawl [#50068905671](https://github.com/yqh-core/dev-t
 
 The source route is a standard Vite page whose tool component is lazy-loaded. The failed URL is named `index-5ff49051.js`; without the exact served HTML and asset graph, do not infer whether that resource is the initial app entry or a route-specific chunk. The existing route E2E suite already verifies subnet calculations, custom CIDR input, invalid-prefix handling, Next/Previous block navigation and the 320px viewport. The prior Production browser suite did not execute this route, so it did not observe the failed first-party script request.
 
+## Artifact comparison — verified build vs. failed Production crawl
+
+The two original GitHub Actions artifacts were downloaded and inspected; their provenance was checked against Git commit/tree identities.
+
+| Evidence | Exact result |
+|---|---|
+| Failed Production crawl report | Run #50068905671, artifact #17124855503: the single 404 row is `/assets/index-5ff49051.js`, with `Found at URL` `/ipv4-subnet-calculator/`. The HTML page itself returned HTTP 200. |
+| PR #615 Main Verify build | Run #50065301468, artifact #17122947223 (`dist`): `dist/ipv4-subnet-calculator/index.html` references `/assets/index-bd483786.js`; that file exists in the same archive (1,145,587 bytes). `/assets/index-5ff49051.js` is absent from that archive. |
+| Source/build identity | PR head `de27a7e22ad9d52218454fd29d53e8f2c5b7f87e` and Main squash merge `9afef01cb8bcc0803a428f81919ef2ff628c07ed` have the same Git tree SHA `3d0e3f26777104ea3f5093dde94e6e359ded4bd8`. Main's Cloudflare Pages `coderkit` check for `9afef01` completed SUCCESS. |
+
+**What this establishes:** the verified PR #615 build output is internally consistent for this route, and the 404 hash seen by SiteOne does not belong to that verified `dist` archive. The Production crawler therefore received an IPv4 route document referencing a different entry bundle from the verified deployment artifact. This narrows the issue to a live HTML/build-version mismatch (or an equivalent edge/deployment response inconsistency) rather than a demonstrated missing file in the verified Vite build.
+
+**What it does not establish:** the artifacts do not include the exact response headers or full served Production HTML body for the failed request. They do not prove Cloudflare cache staleness, a Pages race, or the precise layer that served the mismatched HTML. Keep the root cause UNKNOWN until live Production evidence attributes it. No cache purge, cache-rule change, asset allowlist or Pages configuration change is justified by this comparison alone.
+
+The Verify `dist` artifact was built outside the Cloudflare Pages build environment and does not carry the production `CF_PAGES_COMMIT_SHA` marker. The current PR adds a stronger **live Production** check instead: every priority page must return the same Cloudflare build marker as the already accepted homepage for both Googlebot and browser requests. Since the Vite marker plugin injects the Pages commit SHA before `build-seo.mjs` copies the base template to prerendered pages, that comparison detects route-level HTML from another build before relying on the asset request result.
+
 ## Bounded regression change
 
 1. Install Playwright response and request-failure listeners before route navigation.
