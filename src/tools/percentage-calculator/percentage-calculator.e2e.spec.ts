@@ -279,6 +279,34 @@ test.describe('Tool - Percentage calculator', () => {
     await expect(page.getByTestId('percentagePointChange').locator('input')).toHaveValue('-2');
   });
 
+  test('keeps representable results when extreme percentage inputs overflow intermediate arithmetic', async ({ page }) => {
+    await page.getByRole('button', { name: 'Percentage change from old to new', exact: true }).click();
+    await page.getByTestId('numberFrom').locator('input').fill('1e308');
+    await page.getByTestId('numberTo').locator('input').fill('-1e308');
+    await expect(page.getByTestId('percentageIncreaseDecrease').locator('input')).toHaveValue('-200');
+    await expect(page.getByTestId('percentage-details-change')).toContainText('-200%');
+
+    await page.getByRole('button', { name: 'Symmetric percentage difference', exact: true }).click();
+    await page.getByTestId('differenceA').locator('input').fill('1.7e308');
+    await page.getByTestId('differenceB').locator('input').fill('-1.7e308');
+    await expect(page.getByTestId('percentageDifference').locator('input')).toHaveValue('200');
+    await expect(page.getByTestId('percentage-details-difference')).toContainText('200%');
+
+    const batchPanel = page.getByTestId('percentage-batch-panel');
+    await batchPanel.locator('summary').click();
+    await page.getByTestId('percentage-batch-mode').selectOption('percentage-change');
+    await page.getByTestId('percentage-batch-input').fill('Extreme change\t1e308\t-1e308');
+    await page.getByTestId('percentage-batch-run').click();
+    await expect(page.getByTestId('percentage-batch-result-1')).toContainText('-200%');
+    await expect(page.getByTestId('percentage-batch-result-1')).not.toContainText(/Infinity|NaN/);
+
+    await page.getByTestId('percentage-batch-mode').selectOption('percentage-difference');
+    await page.getByTestId('percentage-batch-input').fill('Extreme difference\t1.7e308\t-1.7e308');
+    await page.getByTestId('percentage-batch-run').click();
+    await expect(page.getByTestId('percentage-batch-result-1')).toContainText('200%');
+    await expect(page.getByTestId('percentage-batch-result-1')).not.toContainText(/Infinity|NaN/);
+  });
+
   test('Handles incomplete input and mathematically undefined cases safely', async ({ page }) => {
     await page.getByTestId('percentageX').locator('input').fill('123');
     await expect(page.getByTestId('percentageResult').locator('input')).toHaveValue('');

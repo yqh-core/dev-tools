@@ -16,6 +16,13 @@ import {
   percentageBatchToTsv,
   runPercentageBatch,
 } from './percentage-calculator.batch';
+import {
+  calculatePartToWhole,
+  calculatePercentOf,
+  calculatePercentageAdjustment,
+  calculatePercentageChange,
+  calculatePercentageDifference,
+} from './percentage-calculator.math';
 import { PERCENTAGE_CALCULATION_MODES } from './percentage-calculator.modes';
 
 const { t } = useI18n();
@@ -34,7 +41,7 @@ const percentageResult = computed(() => {
   if (!isFiniteNumber(percentageX.value) || !isFiniteNumber(percentageY.value)) {
     return '';
   }
-  return resultText(percentageX.value / 100 * percentageY.value);
+  return resultText(calculatePercentOf(percentageX.value, percentageY.value));
 });
 
 const numberX = ref();
@@ -43,7 +50,7 @@ const numberResult = computed(() => {
   if (!isFiniteNumber(numberX.value) || !isFiniteNumber(numberY.value) || numberY.value === 0) {
     return '';
   }
-  return resultText(100 * numberX.value / numberY.value);
+  return resultText(calculatePartToWhole(numberX.value, numberY.value));
 });
 
 const numberFrom = ref();
@@ -52,7 +59,7 @@ const percentageIncreaseDecrease = computed(() => {
   if (!isFiniteNumber(numberFrom.value) || !isFiniteNumber(numberTo.value) || numberFrom.value === 0) {
     return '';
   }
-  return resultText((numberTo.value - numberFrom.value) / numberFrom.value * 100);
+  return resultText(calculatePercentageChange(numberFrom.value, numberTo.value));
 });
 
 const adjustmentValue = ref();
@@ -61,13 +68,13 @@ const increasedValue = computed(() => {
   if (!isFiniteNumber(adjustmentValue.value) || !isFiniteNumber(adjustmentPercent.value)) {
     return '';
   }
-  return resultText(adjustmentValue.value * (1 + adjustmentPercent.value / 100));
+  return resultText(calculatePercentageAdjustment(adjustmentValue.value, adjustmentPercent.value).increase);
 });
 const decreasedValue = computed(() => {
   if (!isFiniteNumber(adjustmentValue.value) || !isFiniteNumber(adjustmentPercent.value)) {
     return '';
   }
-  return resultText(adjustmentValue.value * (1 - adjustmentPercent.value / 100));
+  return resultText(calculatePercentageAdjustment(adjustmentValue.value, adjustmentPercent.value).decrease);
 });
 
 const reverseFinalValue = ref();
@@ -99,11 +106,8 @@ const percentageDifference = computed(() => {
   if (!isFiniteNumber(differenceA.value) || !isFiniteNumber(differenceB.value)) {
     return '';
   }
-  const averageMagnitude = (Math.abs(differenceA.value) + Math.abs(differenceB.value)) / 2;
-  if (averageMagnitude === 0) {
-    return '';
-  }
-  return resultText(Math.abs(differenceA.value - differenceB.value) / averageMagnitude * 100);
+  const result = calculatePercentageDifference(differenceA.value, differenceB.value);
+  return result === null ? '' : resultText(result);
 });
 
 const rateFrom = ref();
