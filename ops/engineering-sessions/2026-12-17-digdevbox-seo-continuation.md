@@ -141,3 +141,12 @@ Complete exact-head PR CI/Verify on the final PR head, merge only if both pass a
 - Commercialization: the free/local-first model remains in force. AdSense Issue #196 is BLOCKED / UNKNOWN pending owner-side Sites, Policy Center including Regulatory/TCF, and Privacy & Messaging / certified CMP evidence. Public Google guidance was checked: Sites `Ready` and ads.txt `Authorized` are separate states; personalized ads in EEA / UK / Switzerland require a Google-certified CMP integrated with IAB TCF. No review, ad, CMP/consent, account or Production setting changed.
 - No traffic, GSC, GA4, Bing performance, ranking, ad-performance, earnings or revenue data accessed; no DNS, Cloudflare, Pages, Worker or billing changes.
 
+
+
+## Production verification progression after PR #615 — 2026-12-17 (13:58 UTC)
+
+- Cloudflare Git deployment identity for Main `9afef01cb8bcc0803a428f81919ef2ff628c07ed` was confirmed by the successful `wait-for-deploy` job in Production crawl audit #50068905671.
+- Post-deploy SEO smoke #50068905880: the dedicated `production-smoke` job completed SUCCESS, covering deployed crawler-facing pages, Unit Converter SI/IEC storage notation, Crontab Generator five-field Unix contract and enforcing-only Production CSP. The separate `production-homepage-visual` job remained IN PROGRESS while capturing the live homepage across 320 / 360 / 390 / 1440px; therefore the overall workflow is not yet terminal.
+- SEO Production crawl #50068905671: deployment wait, edge Brotli negotiation, hashed-asset cache / revalidation and legacy noindex checks passed. The polite Main-site crawl remained IN PROGRESS; report upload and downstream quality-gate result were not yet available.
+- Do not claim aggregate Production Smoke or fresh SEO crawl acceptance until the remaining visual and crawl-quality gates are terminal SUCCESS.
+- No Cloudflare configuration, DNS, response policy, CSP/CORS, ad, CMP, consent or publisher-account setting was changed.
