@@ -1,36 +1,37 @@
 # DigDevBox main-site SEO execution checkpoint — 2026-12-17
 
 **Repository:** `yqh-core/dev-tools`  
-**Checkpoint Main:** `6402c7ad68a5304666ea5aab504cfe4f92d836c0` (PR #613 merged; application-source / Production baseline remains `091167d688352aea7a1b7d8b5af9dcee62ab8708`).  
-**Scope:** DigDevBox main site only. No traffic, GSC, GA4, Bing performance, rankings, ad-performance, earnings or revenue data accessed.
+**Main at active PR #615 base:** `87902724106123683d8b50464bf70ebf59e9a4b0` (PR #614 Skill v1.0.4 merged).  
+**Application / Production baseline:** `091167d688352aea7a1b7d8b5af9dcee62ab8708` (PR #610, exact Production smoke and crawl accepted).  
+**Scope:** DigDevBox Main only. No traffic, GSC, GA4, Bing performance, ranking, ad-performance, earnings or revenue data accessed.
 
-## Latest continuation — PR #613 merged and PR #610 Production verified (2026-12-17)
+## Latest continuation — PR #615 List Converter correctness (2026-12-17)
 
-### Current Main / Production identity
-- Main is `6402c7ad68a5304666ea5aab504cfe4f92d836c0`, which adds the PR #613 test/acceptance merge on top of the deployable application baseline `091167d688352aea7a1b7d8b5af9dcee62ab8708`.
-- The exact application revision `091167d` is confirmed on Production by Smoke [#50054003254](https://github.com/yqh-core/dev-tools/actions/runs/50054003254) and the fresh Production SEO crawl / quality gate [#50054002956](https://github.com/yqh-core/dev-tools/actions/runs/50054002956); both workflows reached terminal **SUCCESS** on that exact SHA.
-- The crawl quality gate verified 260 URLs, 260 HTTP 200, zero 404, zero redirect hops, zero crawler transport errors, zero accepted false positives and 29 out-of-scope links skipped. This is technical crawl/deployment evidence only; it does not establish indexation, rankings, traffic, ads, earnings or revenue.
+### Source finding
+- Existing route: `/list-converter/`; current model applies optional trim after duplicate removal and sorting.
+- When trimming is enabled, inputs such as `" alpha"` and `"alpha"` are visibly identical after output normalization but were compared as different strings during deduplication. Leading whitespace could also affect alphabetical ordering despite Trim being enabled.
+- This is an existing-route task-correctness issue, not a Search Console or traffic finding. The route, task intent and public metadata remain unchanged.
 
-### PR #613 — canonical parity after hydration
-- PR [#613](https://github.com/yqh-core/dev-tools/pull/613) merged as `6402c7ad68a5304666ea5aab504cfe4f92d836c0`; exact tested head was `ad8e7e873f8ae19e9b89fc1e293595bad74f4a00`.
-- Exact-head CI [#50055606645](https://github.com/yqh-core/dev-tools/actions/runs/50055606645) and independent Verify [#50055606686](https://github.com/yqh-core/dev-tools/actions/runs/50055606686) completed **SUCCESS**. Both CoderKit and API Studio Pages Preview checks completed **SUCCESS**; Main Verify's targeted Chromium E2E job and all responsive artifact checks passed.
-- The new browser regression compares the canonical from the original HTTP response with the canonical after `/json-workspace/` hydrates into the real tool UI. It requires exactly one link in both states and an identical absolute URL. Existing SSR/hydrated implementation already uses the shared normalizer; no product defect or metadata change was found.
-- The merge changes a test and acceptance documentation only. It does not change application runtime, public copy, routes, keyword map, canonical policy, robots, Sitemap, locale, production deployment or external settings.
+### Candidate implementation
+- Move optional trim immediately after line splitting.
+- Remove empty normalized lines before deduplication, reverse and sorting.
+- Keep whitespace significant when Trim is disabled.
+- Add unit coverage for whitespace-variant deduplication, whitespace-insensitive sorting when trimming is enabled, and unchanged whitespace distinction when trimming is disabled.
+- Strengthen the existing browser regression with mixed-whitespace duplicates and add a sort test with leading spaces. The current E2E file is already part of the existing Main Chromium Verify lane; no workflow/job/runner/Playwright project is added.
+- Add acceptance record: `docs/seo/methodology/acceptance-2026-12-17-list-converter-trim-normalization.md`.
 
-### PR #610 — Percentage Calculator release closeout
-- PR [#610](https://github.com/yqh-core/dev-tools/pull/610) is merged as application-source Main `091167d688352aea7a1b7d8b5af9dcee62ab8708`. Exact-head CI/Verify, Main Chromium, build/artifact validation, CoderKit / API Studio Preview, and post-merge Main CI/Verify completed **SUCCESS**.
-- Production Main Smoke [#50054003254](https://github.com/yqh-core/dev-tools/actions/runs/50054003254) and Production SEO crawl [#50054002956](https://github.com/yqh-core/dev-tools/actions/runs/50054002956) subsequently completed **SUCCESS** on the exact `091167d` deployed revision; the previous pending wording in the historical section below is superseded by this result.
+### SEO / commercialization boundaries
+- Existing canonical URL only. No title, H1, description, page copy, keyword map, guide, FAQ, canonical, robots, Sitemap, locale or internal-link graph changes.
+- Preserve 121 tool routes, 30% guide novelty floor, the last verified 206-URL Sitemap baseline and S1–S12 / S1′ protected-copy freeze.
+- All products remain free/local-first. AdSense Issue #196 remains BLOCKED / UNKNOWN pending current owner-side Sites/ads.txt, Site detail / Policy Center Regulatory-TCF and Privacy & Messaging / certified CMP evidence. No ad, account, CMP, consent or payment change.
+- No traffic, GSC, GA4, Bing, rankings, ad-performance or revenue data accessed; no DNS, Cloudflare, Pages, Worker, billing/runner or Production setting changed.
 
-### SEO and commercialization boundaries
-- Preserve 121 tool routes, existing keyword/cluster/guide source-of-truths, 30% guide novelty safeguard, the 206-URL last-verified Sitemap baseline, English-first single-URL indexation, and S1–S12 / S1′ copy freeze. No new URLs or protected public-copy edits.
-- All products remain free/local-first. AdSense Issue [#196](https://github.com/yqh-core/dev-tools/issues/196) remains **BLOCKED / UNKNOWN** pending current owner-side Sites/ads.txt, site-detail and Policy Center Regulatory/TCF, and Privacy & Messaging / certified CMP evidence. Do not infer approval from source markup, ads.txt, old screenshots or empty reporting rows. GA4 analytics consent is not advertising consent.
-- No account, ads, CMP, consent, DNS, Cloudflare, Pages, Worker, billing/runner or other Production settings changed. No traffic/performance data was accessed.
+### Validation / merge gate
+- Branch: `fix/list-converter-trim-normalization-2026-12-17`, based on Main `87902724106123683d8b50464bf70ebf59e9a4b0`.
+- Exact PR-head CI, independent Verify and applicable CoderKit Preview must be terminal SUCCESS before merge. Re-fetch current head, compare-to-Main and mergeability immediately before integration.
+- Production deployment and post-deploy smoke/crawl are separate evidence; do not claim a Production fix from CI/Preview alone.
 
-### PR #612 documentation synchronization
-- PR [#612](https://github.com/yqh-core/dev-tools/pull/612) is the remaining continuity-document batch. It is limited to the SEO README, this checkpoint and the dated engineering-session record. It is being synchronized with Main `6402c7a` using a non-force, two-parent merge commit; the malformed opening line and stale pre-Production status are being corrected.
-- Only the branch's new exact-head CI, independent Verify and mergeability may be used for acceptance. Results from the earlier PR #612 head are not reused.
-
-This latest continuation supersedes pending Production wording in the older #610 section below.
+---
 
 ## Continuation — Mainline after PR #610 (2026-12-17)
 
