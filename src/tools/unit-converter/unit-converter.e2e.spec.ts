@@ -156,7 +156,7 @@ test('preserves representable linear conversions near the numeric limit', async 
   const category = page.getByTestId('unit-converter-category');
   await chooseOption(category, 'Length');
   const source = page.getByTestId('unit-converter-source-unit');
-  await chooseOption(source, 'km — kilometer');
+  await chooseOption(source, 'km — kilometre');
 
   const valueInput = page.getByLabel('Value');
   await valueInput.fill(Number.MAX_VALUE.toString());
