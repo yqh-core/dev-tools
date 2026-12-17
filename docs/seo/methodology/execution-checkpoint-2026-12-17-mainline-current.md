@@ -1,8 +1,50 @@
 # DigDevBox main-site SEO execution checkpoint — 2026-12-17
 
 **Repository:** `yqh-core/dev-tools`  
-**Checkpoint Main:** `071336d9673b6f91d832ab9dd3ebb32323c4aeea`  
-**Scope:** DigDevBox main site only. No traffic, GSC, GA4, Bing performance, ranking, ad-performance or revenue data accessed.
+**Checkpoint Main:** `fed3a71df3fdce8c1ea011e0fe8797ae19075d33` (PR #609 merged; see the superseding continuation below).  
+**Scope:** DigDevBox main site only. No traffic, GSC, GA4, Bing perfor## Continuation — Mainline after PR #609 (2026-12-17)
+
+This addendum supersedes the earlier 071336d current-release snapshot above. Older acceptance records below remain historical evidence and are not reclassified.
+
+### Current Main / Production revision
+
+- **Application-source Main:** fed3a71df3fdce8c1ea011e0fe8797ae19075d33, merged by [PR #609](https://github.com/yqh-core/dev-tools/pull/609).
+- PR #609 addresses avoidable intermediate overflow in the existing Unit Converter's linear conversions by applying direct source/destination ratios. It changes no route, SEO metadata, guide, keyword record, canonical, robots, Sitemap, public copy or locale behavior.
+- Post-merge Main CI [#50045361097](https://github.com/yqh-core/dev-tools/actions/runs/50045361097) and independent Verify [#50045361055](https://github.com/yqh-core/dev-tools/actions/runs/50045361055) completed **SUCCESS**. Production Smoke [#50045420446](https://github.com/yqh-core/dev-tools/actions/runs/50045420446) completed **SUCCESS** for the exact fed3a71 deployed revision.
+- **Production crawl status is not a quality-gate pass:** [run #50045420387](https://github.com/yqh-core/dev-tools/actions/runs/50045420387) attempt 1 uploaded a 278-byte partial artifact after an intermittent hashed asset 404. The retried Main crawl then completed and generated a 167,653-byte report whose payload had 260 URLs, 260 HTTP 200, zero 404 rows and zero redirect rows. The quality-gate job nevertheless downloaded the stale first artifact and failed with missing reports/main.json. Do not call the overall workflow successful or infer a persistent production 404 from the first transient attempt.
+
+### Active exact-head work
+
+| PR | Scope | Exact current head | Base relation | Validation at this checkpoint | Disposition |
+|---|---|---|---|---|---|
+| [#611](https://github.com/yqh-core/dev-tools/pull/611) | Replace an incomplete same-run SEO crawl artifact after a rerun. | fa6b1f3f62d9591346e562e02694ff859c3bcb14 | fed3a71; 1 ahead / 0 behind | CI [#50048453002](https://github.com/yqh-core/dev-tools/actions/runs/50048453002) **SUCCESS**; Verify [#50048453104](https://github.com/yqh-core/dev-tools/actions/runs/50048453104) **IN PROGRESS**. | Open; do not merge until Verify is terminal SUCCESS and head/mergeability are rechecked. After merge, let the existing detector trigger a new Main-only Production crawl; require the rerun to consume the final artifact and the quality gate to pass. |
+| [#610](https://github.com/yqh-core/dev-tools/pull/610) | Preserve representable extreme/subnormal Percentage Calculator arithmetic on the existing route. | dbe032d2200b3655897e42d5d26a7e8c4c68e22d | fed3a71; 7 ahead / 0 behind | Prior head 9b990be CI failed Lint due to one unused calculatePartToWhole import in percentage-calculator.batch.ts. Commit dbe032d removed that import. New CI [#50050606448](https://github.com/yqh-core/dev-tools/actions/runs/50050606448) **IN PROGRESS**; Verify [#50050606454](https://github.com/yqh-core/dev-tools/actions/runs/50050606454) **PENDING**. | Open; prior-head results do not validate the fixed head. Wait for exact-head CI + Verify; do not bypass or reuse old results. |
+
+Both PR branches compare as 0 commits behind current Main. Their changed paths remain limited to the two existing route/workflow areas and acceptance notes; they do not alter the protected SEO surface.
+
+### SEO and product interpretation
+
+- Preserve the existing 121-route / 121 EN + 121 ZH guide registry, 116 primary keyword records + 5 intentional aliases, 206-URL dated Sitemap baseline, 30% guide novelty rule, English-first single-URL indexation and S1–S12/S1′ page-copy freeze.
+- The current useful work is task integrity and evidence reliability: numeric fidelity in existing tools and truthful Production crawl artifacts. This supports the actual utility promise and avoids manufacturing new indexable pages.
+- Google Search Central's current people-first guidance prioritizes original, trustworthy value and satisfying task outcomes. Its spam policy identifies large-scale low-value page generation and doorway-like near-duplicate pages as abuse patterns. Internal links should remain real crawlable anchors that help users move to a genuine next task.
+- The 2026-12-07 Sitemap documentation update says lastmod is only used when consistently/verifiably accurate and refers to a significant page update; if a time is included, the value must include a W3C Datetime timezone offset. Keep omission where the build lacks an authoritative per-page significant-change timestamp. Do not substitute build time.
+- The December 11 UGC Fresh Data / QAPage update concerns forum and Q&A platforms; the current tool catalog is not eligible merely by adopting that schema.
+
+### Commercialisation boundary
+
+- All products and user-facing capabilities remain free/local-first. No paid tier, checkout, paid API quota, account upgrade, cloud storage upsell, sponsored link or affiliate inventory is authorized.
+- AdSense remains **BLOCKED / UNKNOWN** under [Issue #196](https://github.com/yqh-core/dev-tools/issues/196) until fresh owner-side Sites/ads.txt status, exact site-detail and Policy Center issues (including Regulatory/TCF) and Privacy & Messaging / certified CMP evidence are available. Repository access does not establish the owner's current AdSense account state. No review request, ad placement, Auto ads setting, publisher-account, CMP or consent change was made.
+- This execution did not inspect GSC, GA4, Bing performance, rankings, traffic, ad performance or earnings. No DNS, Cloudflare, Pages, Worker, production configuration, billing or runner setting was changed.
+
+### Sources
+
+- Google people-first content guidance: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- Google Search spam policies: https://developers.google.com/search/docs/essentials/spam-policies
+- Google crawlable links guidance: https://developers.google.com/search/docs/crawling-indexing/links-crawlable
+- Search Central documentation update log (Dec 7 and Dec 11, 2026): https://developers.google.com/search/updates
+- Sitemap guidance last updated 2026-12-07: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+
+mance, ranking, ad-performance or revenue data accessed.
 
 ## Current release identity and evidence
 
