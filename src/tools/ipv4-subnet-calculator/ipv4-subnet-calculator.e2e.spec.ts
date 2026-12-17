@@ -1,3 +1,4 @@
+import process from 'node:process';
 import { type Page, type Request, expect, test } from '@playwright/test';
 
 async function expectNoHorizontalOverflow(page: Page) {
@@ -42,16 +43,16 @@ test.describe('P1 browser acceptance - IPv4 Subnet Calculator', () => {
     await page.goto('/ipv4-subnet-calculator/');
   });
 
+  const input = (page: Page) => page.getByPlaceholder('The ipv4 address...');
+
+  const row = (page: Page, label: string) =>
+    page.getByText(label, { exact: true }).locator('xpath=..');
+
   test('loads every first-party JavaScript and CSS resource successfully', async ({ page }) => {
     await expect(input(page)).toBeVisible();
     await expect(row(page, 'Network address')).toContainText('192.168.0.0');
     expect(failedFirstPartyAssets.get(page)).toEqual([]);
   });
-
-  const input = (page: Page) => page.getByPlaceholder('The ipv4 address...');
-
-  const row = (page: Page, label: string) =>
-    page.getByText(label, { exact: true }).locator('xpath=..');
 
   test('calculates the network, mask, usable range and broadcast address for the default subnet', async ({ page }) => {
     await expect(row(page, 'Network address')).toContainText('192.168.0.0');
