@@ -79,6 +79,21 @@ describe('SEO production crawl change classification', () => {
     expect(gateChange.siteMatrix.include).toHaveLength(9);
   });
 
+  it('runs the IPv4 follow-up crawl after production smoke workflow changes, Main only', () => {
+    const decision = classifyProductionCrawl({
+      eventName: 'workflow_run',
+      source: { conclusion: 'success', head_branch: 'main' },
+      changedFiles: ['.github/workflows/post-deploy-seo-smoke.yml'],
+    });
+
+    expect(decision.shouldRun).toBe(true);
+    expect(decision.waitForDeploy).toBe(false);
+    expect(decision.siteScope).toBe('main');
+    expect(decision.siteMatrix.include.map(site => site.slug)).toEqual(['main']);
+    expect(decision.crawlControlChanged).toBe(true);
+    expect(decision.deployableFiles).toEqual([]);
+  });
+
   it('runs the crawl against current Production without a deployment wait for crawler-only changes', () => {
     const decision = classifyProductionCrawl({
       eventName: 'workflow_run',
