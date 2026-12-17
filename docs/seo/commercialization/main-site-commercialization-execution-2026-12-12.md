@@ -357,3 +357,18 @@ A second, broader source audit is recorded in [privacy-data-handling-disclosure-
 - About's "we collect nothing" and the FAQ's blanket "not stored" statements need careful reconciliation with optional GA4 analytics, browser-local persistence and route-specific request behavior. Analytics consent is not AdSense advertising consent.
 
 This is source-level documentation only. No public About/FAQ/Privacy copy or storage/network behavior was changed. Preserve S1′ and keep all copy edits **PREPARED / NOT AUTHORIZED** until formal clearance. Do not claim the three known routes exhaust every network-capable tool; the full 121-tool request inventory is not complete. AdSense remains BLOCKED / UNKNOWN pending owner-side Sites, Policy Center (including Regulatory/TCF) and Privacy & Messaging/CMP evidence.
+
+
+---
+
+## Latest main-site continuation — 2026-12-17 (htpasswd trust correction and release boundary)
+
+- Mainline PR [#606](https://github.com/yqh-core/dev-tools/pull/606) was squash-merged as `071336d9673b6f91d832ab9dd3ebb32323c4aeea`. It removes the publicly visible default `admin / myPassword` credential from `/htpasswd-generator/`, starts with empty username/password fields, fails closed when omitted, masks both password-entry fields and reuses the shared unbiased rejection-sampling helper for APR1 salt characters.
+- Exact PR-head CI [#49854010117](https://github.com/yqh-core/dev-tools/actions/runs/49854010117) and independent Verify [#49854010094](https://github.com/yqh-core/dev-tools/actions/runs/49854010094) passed; Main Chromium completed 580 passed / 0 failed, and CoderKit / API Studio Preview deployments succeeded.
+- Post-merge CI [#49976263078](https://github.com/yqh-core/dev-tools/actions/runs/49976263078) and Verify [#49976263184](https://github.com/yqh-core/dev-tools/actions/runs/49976263184) completed SUCCESS. Production SEO smoke [#49976378270](https://github.com/yqh-core/dev-tools/actions/runs/49976378270) and crawl [#49976378328](https://github.com/yqh-core/dev-tools/actions/runs/49976378328) were still in progress at checkpoint time; the pre-merge Production marker `48c6a67` is not evidence that merged `071336d` is live.
+- All user-facing products remain free. No paid tier, account, checkout, hosted storage, paid API, affiliate or sponsorship work was introduced.
+- AdSense remains BLOCKED / UNKNOWN under Issue #196 pending current owner-side Sites/ads.txt, Policy Center (including Regulatory/TCF) and Privacy & Messaging / certified CMP evidence. No review request, ad placement, Auto ads, account, CMP or consent setting changed.
+- Public About / FAQ / Privacy copy remains held by S1′. The 121-route data-flow inventory is a source review, not a complete transitive dependency or Cloudflare/provider retention attestation; do not publish universal “nothing is stored” or “all tools are local-only” statements.
+- No traffic, GSC, GA4, Bing performance, ranking, ad-performance or revenue data accessed. No manual Production deployment, DNS, Cloudflare, Pages, Worker, billing or runner setting changed.
+- Detailed release identity, Google Search Central review and next execution order: [2026-12-17 main-site SEO checkpoint](../methodology/execution-checkpoint-2026-12-17-mainline-current.md).
+
