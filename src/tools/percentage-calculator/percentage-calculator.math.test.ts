@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  calculateBatchPartToWhole,
   calculateBatchPercentageAdjustment,
   calculatePartToWhole,
   calculatePercentOf,
@@ -14,6 +15,7 @@ describe('stable percentage arithmetic', () => {
     expect(calculatePercentOf(123, 456)).toBe(560.88);
     expect(calculatePartToWhole(30, 120)).toBe(25);
     expect(calculatePartToWhole(123, 456)).toBe(26.973684210526315);
+    expect(calculateBatchPartToWhole(123, 456)).toBe(26.973684210526315);
     expect(calculatePercentageChange(80, 92)).toBe(15);
     expect(calculatePercentageDifference(100, 150)).toBe(40);
     expect(calculatePercentageDifference(0, 0)).toBeNull();

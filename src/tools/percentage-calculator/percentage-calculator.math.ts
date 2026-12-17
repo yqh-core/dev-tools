@@ -14,17 +14,32 @@ export function calculatePercentOf(percent: number, whole: number): number {
     : fraction * whole;
 }
 
+function calculatePartToWholeRatioFirst(part: number, whole: number): number {
+  const ratio = part / whole;
+  return ratio === 0
+    ? part / (whole / 100)
+    : ratio * 100;
+}
+
+/** Preserve the primary UI's existing (100 * part) / whole order when safe. */
 export function calculatePartToWhole(part: number, whole: number): number {
   if (whole === 0) {
     return Number.NaN;
   }
 
-  // Preserve the established ratio-first result for ordinary inputs.
-  // If that ratio underflows to zero, scale the denominator before dividing.
-  const ratio = part / whole;
-  return ratio === 0
-    ? part / (whole / 100)
-    : ratio * 100;
+  const numerator = 100 * part;
+  return numerator !== 0 && Number.isFinite(numerator)
+    ? numerator / whole
+    : calculatePartToWholeRatioFirst(part, whole);
+}
+
+/** Preserve the batch converter's existing (part / whole) * 100 order when safe. */
+export function calculateBatchPartToWhole(part: number, whole: number): number {
+  if (whole === 0) {
+    return Number.NaN;
+  }
+
+  return calculatePartToWholeRatioFirst(part, whole);
 }
 
 export function calculatePercentageChange(previous: number, current: number): number {

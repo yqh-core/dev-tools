@@ -18,7 +18,7 @@ The previous expressions could overflow or underflow before the final operation:
 
 - Add one shared arithmetic module for the existing primary UI and batch converter.
 - Preserve the existing percent-of operation order whenever its intermediate fraction is non-zero; use a scale-first equivalent only when division by 100 underflows.
-- Preserve the existing part-to-whole ratio-first operation order whenever the ratio is non-zero; scale the denominator only when the ratio underflows to zero.
+- Preserve the primary UI's existing (100 × part) ÷ whole order when the numerator stays finite and non-zero; preserve the batch converter's (part ÷ whole) × 100 order when its ratio stays non-zero. Both use an equivalent scaled fallback only when their own intermediate underflows or overflows.
 - Preserve the direct percentage-change formula for ordinary inputs and use a ratio fallback only when the subtraction overflows.
 - Preserve the direct symmetric-difference formula for ordinary inputs and normalize both operands by their maximum magnitude when the direct numerator/denominator is non-finite or underflows.
 - Keep the primary UI's original direct final-value formula unchanged. In batch mode, preserve its established shared-delta result for ordinary finite products and fall back to direct final-value formulas only when the delta multiplication overflows.

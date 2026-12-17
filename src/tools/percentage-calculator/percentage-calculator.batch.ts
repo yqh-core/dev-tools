@@ -1,4 +1,5 @@
 import {
+  calculateBatchPartToWhole,
   calculateBatchPercentageAdjustment,
   calculatePartToWhole,
   calculatePercentOf,
@@ -106,7 +107,7 @@ export function runPercentageBatch(
           error = 'The whole value cannot be zero.';
           break;
         }
-        const value = calculatePartToWhole(a, b);
+        const value = calculateBatchPartToWhole(a, b);
         formula = `(${numberText(a)} ÷ ${numberText(b)}) × 100 = ${numberText(value)}%`;
         result = `${numberText(value)}%`;
         break;
