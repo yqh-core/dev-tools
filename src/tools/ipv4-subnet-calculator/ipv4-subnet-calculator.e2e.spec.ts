@@ -1,4 +1,5 @@
 import { type Page, expect, test } from '@playwright/test';
+import { env } from 'node:process';
 
 async function expectNoHorizontalOverflow(page: Page) {
   const dimensions = await page.evaluate(() => ({
@@ -13,7 +14,7 @@ const failedFirstPartyAssets = new WeakMap<Page, string[]>();
 test.describe('P1 browser acceptance - IPv4 Subnet Calculator', () => {
   test.beforeEach(async ({ page }) => {
     const failures: string[] = [];
-    const appOrigin = new URL(process.env.BASE_URL || 'http://localhost:5050').origin;
+    const appOrigin = new URL(env.BASE_URL || 'http://localhost:5050').origin;
     failedFirstPartyAssets.set(page, failures);
     page.on('response', (response) => {
       const url = new URL(response.url());
