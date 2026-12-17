@@ -26,7 +26,7 @@ This addendum supersedes the earlier 071336d current-release snapshot above. Old
 |---|---|---|---|---|---|
 | [#611](https://github.com/yqh-core/dev-tools/pull/611) | Replace an incomplete same-run SEO crawl artifact after a rerun. | fa6b1f3f62d9591346e562e02694ff859c3bcb14 → merged as ffb47f3c213882c72f37a914d84140f238a735ea | Merged to Main | Exact-head CI #50048453002 + Verify #50048453104 **SUCCESS**; post-merge Main CI #50051252884 + Verify #50051252767 **SUCCESS**. Post-deploy SEO smoke #50051342644 SUCCESS; API Studio smoke #50051342612 SUCCESS. | Merged. Automatic Production crawl #50051342636 passed deployment identity / edge preflights; full SiteOne crawl and quality gate still running at this checkpoint. |
 | [#610](https://github.com/yqh-core/dev-tools/pull/610) | Preserve representable extreme/subnormal Percentage Calculator arithmetic on the existing route. | 19d913d63c83f999ab42eabba1cb50ee1f8cf01d | ffb47f3; 8 ahead / 0 behind | The original unused-import lint error was fixed in dbe032d. The branch was synchronized with latest Main using a non-force merge commit. New exact-head CI #50051484016 **IN PROGRESS**; Verify #50051484067 **PENDING**. Previous head CI result does not validate this synchronized head. | Open / Draft; keep integration blocked until exact current-head CI + Verify and mergeability pass. |
-| [#612](https://github.com/yqh-core/dev-tools/pull/612) | Reconcile SEO continuity README, mainline checkpoint and engineering-session record. | c3dd9466e09a2929f873f0b2bff7166add306203 | ffb47f3; 4 ahead / 0 behind | New exact-head CI #50051509169 and Verify #50051509062 were **QUEUED** at this checkpoint. | Open; docs-only, exact-head CI + Verify required before merge. |
+| [#612](https://github.com/yqh-core/dev-tools/pull/612) | Reconcile SEO continuity README, mainline checkpoint and engineering-session record. | Live head on PR #612 (branch synchronized to ffb47f3; 0 commits behind at last comparison). | Current Main | Documentation commits advanced this branch after the earlier c3dd946 head; its CI/Verify runs were cancelled and restarted on newer heads. Use the live PR for exact current head and terminal check results. | Open; docs-only, exact-head CI + Verify required before merge. |
 
 Both PR branches compare as 0 commits behind current Main. Their changed paths remain limited to the two existing route/workflow areas and acceptance notes; they do not alter the protected SEO surface.
 
@@ -42,6 +42,9 @@ Both PR branches compare as 0 commits behind current Main. Their changed paths r
 
 - All products and user-facing capabilities remain free/local-first. No paid tier, checkout, paid API quota, account upgrade, cloud storage upsell, sponsored link or affiliate inventory is authorized.
 - AdSense remains **BLOCKED / UNKNOWN** under [Issue #196](https://github.com/yqh-core/dev-tools/issues/196) until fresh owner-side Sites/ads.txt status, exact site-detail and Policy Center issues (including Regulatory/TCF) and Privacy & Messaging / certified CMP evidence are available. Repository access does not establish the owner's current AdSense account state. No review request, ad placement, Auto ads setting, publisher-account, CMP or consent change was made.
+- Current Google AdSense public eligibility guidance expects a publisher to have its own original, high-quality and useful content, with clear site navigation and a good visitor experience. This supports the existing product-first / no-thin-pages approach; it does not make approval predictable or replace the actual Sites status. Sources: https://support.google.com/adsense/answer/9724 and https://support.google.com/adsense/answer/7299563.
+- For personalized ads served to users in the EEA, UK or Switzerland, Google requires a Google-certified CMP integrated with IAB TCF. The certified-CMP list is updated by Google; the exact site configuration remains owner-side evidence. The current GA4 analytics consent code is not an advertising CMP. Source: https://support.google.com/adsense/answer/13554116.
+
 - This execution did not inspect GSC, GA4, Bing performance, rankings, traffic, ad performance or earnings. No DNS, Cloudflare, Pages, Worker, production configuration, billing or runner setting was changed.
 
 ### Sources
@@ -49,6 +52,9 @@ Both PR branches compare as 0 commits behind current Main. Their changed paths r
 - Google people-first content guidance: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
 - Google Search spam policies: https://developers.google.com/search/docs/essentials/spam-policies
 - Google crawlable links guidance: https://developers.google.com/search/docs/crawling-indexing/links-crawlable
+- Google AdSense eligibility requirements: https://support.google.com/adsense/answer/9724
+- Google AdSense page-readiness guidance: https://support.google.com/adsense/answer/7299563
+- Google publisher CMP / IAB TCF requirements: https://support.google.com/adsense/answer/13554116
 - Search Central documentation update log (Dec 7 and Dec 11, 2026): https://developers.google.com/search/updates
 - Sitemap guidance last updated 2026-12-07: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
 
