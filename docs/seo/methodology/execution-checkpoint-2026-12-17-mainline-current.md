@@ -22,8 +22,9 @@
 - Post-merge Main exact-tree reuse: CI classifier success; Verify classifier success; aggregate Build **SUCCESS**. Main application validation was safely reused from the exact successful PR-head check; API Studio validation was skipped because no API Studio paths changed.
 
 ### Production release verification — pending, not inferred
-- Post-deploy SEO smoke [#50068905880](https://github.com/yqh-core/dev-tools/actions/runs/50068905880): **IN PROGRESS** at the deployment-identity wait step.
-- SEO Production crawl audit [#50068905671](https://github.com/yqh-core/dev-tools/actions/runs/50068905671): **IN PROGRESS** at its exact Cloudflare Git deployment wait step.
+- Exact Cloudflare Git deployment identity is now confirmed by the deployment-wait job in the Production crawl workflow.
+- Post-deploy SEO smoke [#50068905880](https://github.com/yqh-core/dev-tools/actions/runs/50068905880): the route/CSP `production-smoke` job completed **SUCCESS** for crawler-facing page/build identity, Unit Converter SI/IEC notation, Crontab five-field behavior and enforcing-only Production CSP. The separate `production-homepage-visual` job is still capturing the live homepage at 320 / 360 / 390 / 1440px; the overall workflow remains **IN PROGRESS**.
+- SEO Production crawl audit [#50068905671](https://github.com/yqh-core/dev-tools/actions/runs/50068905671): deployment wait, direct Brotli negotiation, hashed-asset cache / revalidation and legacy noindex checks all completed **SUCCESS**. The polite Main-site crawl is **IN PROGRESS**; report upload and downstream crawl quality gate remain pending.
 - Last confirmed Production application revision remains `091167d` from PR #610, with Smoke #50054003254 and Production crawl / quality gate #50054002956 successful (260 URLs; HTTP 200 = 260; zero 404, redirect hops, crawler transport errors and accepted false positives; 29 out-of-scope links skipped).
 - Do not call PR #615 deployed or Production-verified until the exact new Cloudflare deployment identity is confirmed and the post-deploy smoke plus crawl quality gate reach terminal SUCCESS.
 
