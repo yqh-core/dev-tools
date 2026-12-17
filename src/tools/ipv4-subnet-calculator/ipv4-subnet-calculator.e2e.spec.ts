@@ -1,5 +1,5 @@
-import { type Page, expect, test } from '@playwright/test';
 import { env } from 'node:process';
+import { type Page, expect, test } from '@playwright/test';
 
 async function expectNoHorizontalOverflow(page: Page) {
   const dimensions = await page.evaluate(() => ({
