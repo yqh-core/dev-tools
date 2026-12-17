@@ -1016,9 +1016,12 @@ jobs:
       BASE_URL: https://www.digdevbox.com
       NO_WEB_SERVER: 'true'
     steps:
+      # This checkout supplies the Playwright test harness. The Production site SHA
+      # has already been independently accepted by production-smoke. Test-only E2E
+      # changes may not exist in deploy_sha, so use the exact classified Main source.
       - uses: actions/checkout@v7.0.1
         with:
-          ref: ${{ needs.detect-site-changes.outputs.deploy_sha }}
+          ref: ${{ needs.detect-site-changes.outputs.current_main_sha }}
 
       - uses: pnpm/action-setup@v6.1.0
         with:
