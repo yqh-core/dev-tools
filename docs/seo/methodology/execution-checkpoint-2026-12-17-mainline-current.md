@@ -1,8 +1,118 @@
 # DigDevBox main-site SEO execution checkpoint — 2026-12-17
 
 **Repository:** `yqh-core/dev-tools`  
-**Checkpoint Main:** `071336d9673b6f91d832ab9dd3ebb32323c4aeea`  
-**Scope:** DigDevBox main site only. No traffic, GSC, GA4, Bing performance, ranking, ad-performance or revenue data accessed.
+**Checkpoint Main:** `091167d688352aea7a1b7d8b5af9dcee62ab8708` (PR #610 merged; see the newest continuation below).  
+**Scope:** DigDevBox main site only. No traffic, GSC, GA4, Bing perfor## Continuation — Mainline after PR #610 (2026-12-17)
+
+This is the newest Mainline state and supersedes the earlier #609 release pointer below.
+
+### PR #610 merge and exact validation
+
+- **Current Main:** `091167d688352aea7a1b7d8b5af9dcee62ab8708`, squash-merged from [PR #610](https://github.com/yqh-core/dev-tools/pull/610).
+- The existing Percentage Calculator now preserves mathematically representable outputs across subnormal and extreme finite inputs, avoiding intermediate underflow/overflow while maintaining ordinary-range operation order and formatting. The shared helper is used by the primary UI and batch flow. Genuinely out-of-range final results remain rejected.
+- Exact-head CI [#50051484016](https://github.com/yqh-core/dev-tools/actions/runs/50051484016) and independent Verify [#50051484067](https://github.com/yqh-core/dev-tools/actions/runs/50051484067) completed **SUCCESS** on exact PR head `19d913d63c83f999ab42eabba1cb50ee1f8cf01d`. Main Chromium validation, typecheck/build, artifact checks and both CoderKit / API Studio Pages Previews succeeded.
+- Post-merge Main CI [#50053929528](https://github.com/yqh-core/dev-tools/actions/runs/50053929528) and Verify [#50053929865](https://github.com/yqh-core/dev-tools/actions/runs/50053929865) completed **SUCCESS**.
+- Production Main smoke [#50054003254](https://github.com/yqh-core/dev-tools/actions/runs/50054003254) and the fresh SEO production crawl [#50054002956](https://github.com/yqh-core/dev-tools/actions/runs/50054002956) were still waiting for the exact Cloudflare deployment at this checkpoint. No Production deployment, live app behavior or new crawl quality-gate pass is claimed yet. API Studio Production smoke run #50054002849 completed, with its product smoke skipped because API Studio was outside the change scope.
+
+### Google Search Central — December 15 JavaScript / noindex clarification
+
+Google's December 15, 2026 documentation update clarifies that Google may skip page rendering and JavaScript execution after it encounters a `noindex` directive. The behavior of attempting to remove the source-level directive with JavaScript is not well-defined and may change. For pages that should be indexed, do not emit `noindex` in the original HTML and expect hydration to reverse it.
+
+**DigDevBox source audit — VERIFIED on current Main:**
+
+- `src/seo/routes.ts` registers `/api-studio` as an `APP_ROUTE` with `robots: 'noindex,follow'`. It is an application workspace, not an SEO landing page, and is deliberately omitted from the Sitemap.
+- `scripts/build-seo.mjs` generates the app-shell initial HTML with `<meta name="robots" content="noindex,follow" />` in the head.
+- The same build script checks the emitted HTML string for that exact robots tag, rejects any canonical or hreflang tag on the app shell, and rejects it if its canonical URL appears in Sitemap entries.
+- Normal public static/tool/guide routes follow the separate prerender path; their content, metadata and canonical are emitted in the initial HTML rather than relying on JavaScript to reverse an initial noindex.
+- No application change was required: the existing noindex distinction is intentional and matches Google's updated guidance. The next production smoke/crawl on Main `091167d` remains pending, so source-level correctness is not being represented as live Production verification.
+
+Official sources:
+- https://developers.google.com/search/updates (December 15, 2026 change log)
+- https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+- https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag
+
+### Google Search Central — December 17 JavaScript canonicalization best practices
+
+Google's December 17, 2026 documentation update says canonicalization happens before and after rendering. The recommended pattern is to set the same canonical URL in the original HTML and rendered HTML. If the canonical cannot be provided in the original HTML, omit it there rather than initially declaring a different canonical and changing it after JavaScript runs. Google warns that multiple/conflicting canonical annotations can lead to unexpected results.
+
+**DigDevBox source audit — VERIFIED against current Main `091167d`:**
+
+- `src/seo/use-page-seo.ts` derives canonical with the shared `canonicalUrl(path)` helper and declares it through `useHead`. This is used by static pages and guide articles; the tool SEO skeleton uses the same helper.
+- `src/entry-server.ts` renders these page components with Vue SSR and collects head output with `renderHeadToString`, so the canonical is part of the pre-rendered head.
+- `scripts/build-seo.mjs` injects that SSR head into the original HTML template, requires exactly one canonical element, and checks that it self-references the registered route's canonical URL.
+- The hydrated tool layout `src/layouts/tool.layout.vue` derives its canonical from the current normalized route through the same `canonicalUrl(toolPath.value)` helper. The helper applies the existing trailing-slash convention. This keeps the client-rendered canonical consistent with the SSR value instead of switching to another URL.
+- The `/api-studio/` application shell remains a separate intentional non-indexable surface: source-level `noindex,follow`, no canonical/hreflang, and no Sitemap membership. It is not an indexable landing page and is excluded from this canonical self-reference rule.
+
+**Disposition:** current implementation already follows the clarified guidance. No route registry, canonical policy, rendering path or public page copy was changed. The source audit is not a substitute for the still-pending exact Main Production smoke/crawl on `091167d`.
+
+Official sources:
+- https://developers.google.com/search/updates (December 17, 2026)
+- https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+- https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
+
+### Active documentation PR #612
+
+- [PR #612](https://github.com/yqh-core/dev-tools/pull/612) remains documentation-only and changes only the SEO README, this execution checkpoint and the dated engineering-session log.
+- Its branch has been synchronized with current Main `091167d` using a non-force merge commit; no application source or public page copy is included.
+- The synchronization and final Google-guidance update trigger fresh exact-head CI / Verify. Earlier results for superseded branch heads are not reusable. Merge only after the current head's CI and independent Verify are terminal SUCCESS and mergeability is rechecked.
+
+## Continuation — Mainline after PR #609 (2026-12-17)
+
+This addendum supersedes the earlier 071336d current-release snapshot above. Older acceptance records below remain historical evidence and are not reclassified.
+
+### Current Main / Production revision
+
+- **Application-source Main:** fed3a71df3fdce8c1ea011e0fe8797ae19075d33, merged by [PR #609](https://github.com/yqh-core/dev-tools/pull/609).
+- PR #609 addresses avoidable intermediate overflow in the existing Unit Converter's linear conversions by applying direct source/destination ratios. It changes no route, SEO metadata, guide, keyword record, canonical, robots, Sitemap, public copy or locale behavior.
+- Post-merge Main CI [#50045361097](https://github.com/yqh-core/dev-tools/actions/runs/50045361097) and independent Verify [#50045361055](https://github.com/yqh-core/dev-tools/actions/runs/50045361055) completed **SUCCESS**. Production Smoke [#50045420446](https://github.com/yqh-core/dev-tools/actions/runs/50045420446) completed **SUCCESS** for the exact fed3a71 deployed revision.
+- **Production crawl status is not a quality-gate pass:** [run #50045420387](https://github.com/yqh-core/dev-tools/actions/runs/50045420387) attempt 1 uploaded a 278-byte partial artifact after an intermittent hashed asset 404. The retried Main crawl then completed and generated a 167,653-byte report whose payload had 260 URLs, 260 HTTP 200, zero 404 rows and zero redirect rows. The quality-gate job nevertheless downloaded the stale first artifact and failed with missing reports/main.json. Do not call the overall workflow successful or infer a persistent production 404 from the first transient attempt.
+
+### PR #611 post-merge release follow-through
+
+- Main is now `ffb47f3c213882c72f37a914d84140f238a735ea`; the merge is workflow-control + acceptance documentation only, not an application-source change.
+- Post-merge Main CI [#50051252884](https://github.com/yqh-core/dev-tools/actions/runs/50051252884) and independent Verify [#50051252767](https://github.com/yqh-core/dev-tools/actions/runs/50051252767) completed **SUCCESS**.
+- Post-deploy SEO smoke [#50051342644](https://github.com/yqh-core/dev-tools/actions/runs/50051342644) and API Studio smoke [#50051342612](https://github.com/yqh-core/dev-tools/actions/runs/50051342612) completed **SUCCESS**.
+- Automatic Production SEO crawl [#50051342636](https://github.com/yqh-core/dev-tools/actions/runs/50051342636), including the downstream quality-gate job, completed **SUCCESS** after the gate downloaded the final overwritten artifact (168,856 bytes). Exact gate output: 260 URLs; HTTP 200 = 260; 404 = 0; redirect hops = 0; crawler transport errors = 0; accepted false positives = 0; 41 out-of-scope links skipped. Direct Brotli probes, hashed-asset cache checks and legacy archive noindex checks all passed. This is production technical crawl evidence only, not Google indexation/ranking/traffic evidence.
+
+### Active exact-head work
+
+| PR | Scope | Exact current head / merge | Base relation | Validation at this checkpoint | Disposition |
+|---|---|---|---|---|---|
+| [#611](https://github.com/yqh-core/dev-tools/pull/611) | Replace an incomplete same-run SEO crawl artifact after a rerun. | fa6b1f3f62d9591346e562e02694ff859c3bcb14 → merged as ffb47f3c213882c72f37a914d84140f238a735ea | Merged to Main | Exact-head CI + Verify and post-merge Main CI + Verify **SUCCESS**; post-deploy SEO smoke #50051342644 and API Studio smoke #50051342612 **SUCCESS**. | Merged; Production crawl #50051342636 and quality gate **SUCCESS**: 260/260 HTTP 200; zero 404, redirects, crawl transport errors and accepted false positives; 41 out-of-scope links skipped. Final artifact 168,856 bytes. |
+| [#610](https://github.com/yqh-core/dev-tools/pull/610) | Preserve representable extreme/subnormal Percentage Calculator arithmetic on the existing route. | 19d913d63c83f999ab42eabba1cb50ee1f8cf01d → merged as 091167d688352aea7a1b7d8b5af9dcee62ab8708 | Merged to Main | Exact-head CI #50051484016 + Verify #50051484067, Main Chromium, artifact checks and both Pages Previews **SUCCESS**; post-merge CI #50053929528 + Verify #50053929865 **SUCCESS**. | Merged; Production Main smoke #50054003254 and SEO crawl #50054002956 were awaiting exact deployment at latest checkpoint. |
+| [#612](https://github.com/yqh-core/dev-tools/pull/612) | Reconcile SEO continuity README, mainline checkpoint and engineering-session record. | Current PR head after sync to 091167d | Current Main | Branch was synchronized after PR #610; final Dec 15 noindex/JS guidance and PR #610 merge status added. Fresh exact-head CI / Verify are required; superseded runs are not reused. | Open; docs-only, exact-head CI + Verify required before merge. |
+
+Both PR branches compare as 0 commits behind current Main. Their changed paths remain limited to the two existing route/workflow areas and acceptance notes; they do not alter the protected SEO surface.
+
+### SEO and product interpretation
+
+- Preserve the existing 121-route / 121 EN + 121 ZH guide registry, 116 primary keyword records + 5 intentional aliases, 206-URL dated Sitemap baseline, 30% guide novelty rule, English-first single-URL indexation and S1–S12/S1′ page-copy freeze.
+- The current useful work is task integrity and evidence reliability: numeric fidelity in existing tools and truthful Production crawl artifacts. This supports the actual utility promise and avoids manufacturing new indexable pages.
+- Google Search Central's current people-first guidance prioritizes original, trustworthy value and satisfying task outcomes. Its spam policy identifies large-scale low-value page generation and doorway-like near-duplicate pages as abuse patterns. Internal links should remain real crawlable anchors that help users move to a genuine next task.
+- The 2026-12-07 Sitemap documentation update says lastmod is only used when consistently/verifiably accurate and refers to a significant page update; if a time is included, the value must include a W3C Datetime timezone offset. Keep omission where the build lacks an authoritative per-page significant-change timestamp. Do not substitute build time.
+- The December 11 UGC Fresh Data / QAPage update concerns forum and Q&A platforms; the current tool catalog is not eligible merely by adopting that schema.
+
+### Commercialisation boundary
+
+- All products and user-facing capabilities remain free/local-first. No paid tier, checkout, paid API quota, account upgrade, cloud storage upsell, sponsored link or affiliate inventory is authorized.
+- AdSense remains **BLOCKED / UNKNOWN** under [Issue #196](https://github.com/yqh-core/dev-tools/issues/196) until fresh owner-side Sites/ads.txt status, exact site-detail and Policy Center issues (including Regulatory/TCF) and Privacy & Messaging / certified CMP evidence are available. Repository access does not establish the owner's current AdSense account state. No review request, ad placement, Auto ads setting, publisher-account, CMP or consent change was made.
+- Current Google AdSense public eligibility guidance expects a publisher to have its own original, high-quality and useful content, with clear site navigation and a good visitor experience. This supports the existing product-first / no-thin-pages approach; it does not make approval predictable or replace the actual Sites status. Sources: https://support.google.com/adsense/answer/9724 and https://support.google.com/adsense/answer/7299563.
+- For personalized ads served to users in the EEA, UK or Switzerland, Google requires a Google-certified CMP integrated with IAB TCF. The certified-CMP list is updated by Google; the exact site configuration remains owner-side evidence. The current GA4 analytics consent code is not an advertising CMP. Source: https://support.google.com/adsense/answer/13554116.
+
+- This execution did not inspect GSC, GA4, Bing performance, rankings, traffic, ad performance or earnings. No DNS, Cloudflare, Pages, Worker, production configuration, billing or runner setting was changed.
+
+### Sources
+
+- Google people-first content guidance: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- Google Search spam policies: https://developers.google.com/search/docs/essentials/spam-policies
+- Google crawlable links guidance: https://developers.google.com/search/docs/crawling-indexing/links-crawlable
+- Google AdSense eligibility requirements: https://support.google.com/adsense/answer/9724
+- Google AdSense page-readiness guidance: https://support.google.com/adsense/answer/7299563
+- Google publisher CMP / IAB TCF requirements: https://support.google.com/adsense/answer/13554116
+- Search Central documentation update log (Dec 7 and Dec 11, 2026): https://developers.google.com/search/updates
+- Sitemap guidance last updated 2026-12-07: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+
+mance, ranking, ad-performance or revenue data accessed.
 
 ## Current release identity and evidence
 
