@@ -1,7 +1,6 @@
 import {
   calculateBatchPartToWhole,
   calculateBatchPercentageAdjustment,
-  calculatePartToWhole,
   calculatePercentOf,
   calculatePercentageChange,
   calculatePercentageDifference,
