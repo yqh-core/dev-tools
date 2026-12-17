@@ -14,6 +14,7 @@ const releaseDetector = await readFile(new URL('./detect-post-deploy-release.mjs
 const unitConverterSmoke = await readFile(new URL('./lib/unit-converter-production-smoke.mjs', import.meta.url), 'utf8');
 const crontabSmoke = await readFile(new URL('./smoke-crontab-generator-production.mjs', import.meta.url), 'utf8');
 const randomPortE2E = await readFile(new URL('../src/tools/random-port-generator/random-port-generator.e2e.spec.ts', import.meta.url), 'utf8');
+const ipv4SubnetE2E = await readFile(new URL('../src/tools/ipv4-subnet-calculator/ipv4-subnet-calculator.e2e.spec.ts', import.meta.url), 'utf8');
 const aggregate = await readFile(new URL('./verify-gate-aggregation.mjs', import.meta.url), 'utf8');
 const classifier = await readFile(new URL('./classify-docs-only.mjs', import.meta.url), 'utf8');
 const ciWorkflow = await readFile(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8');
@@ -216,6 +217,30 @@ test('Main validation keeps its Cloudflare build and runs all Main browser specs
     assert.equal(mainValidation.split(spec).length - 1, 1, 'Main spec must appear exactly once: ' + spec);
     assert.ok(!apiStudioValidation.includes(spec), 'Main spec must not move to API Studio lane: ' + spec);
   }
+});
+
+test('Production browser regression uses current Main test harness after the Production deploy SHA is independently proven', () => {
+  const productionJob = postDeploySmoke.split('\n  production-smoke:\n')[1] ?? '';
+  const browserJob = postDeploySmoke.split('\n  production-homepage-visual:\n')[1] ?? '';
+
+  assert.match(
+    productionJob,
+    /TARGET_SHA: \$\{\{ needs\.detect-site-changes\.outputs\.deploy_sha \}\}/,
+    'Production smoke must independently validate the exact deployable site SHA',
+  );
+  assert.match(
+    browserJob,
+    /ref: \$\{\{ needs\.detect-site-changes\.outputs\.current_main_sha \}\}/,
+    'Production browser tests must check out the exact current Main test harness',
+  );
+  assert.doesNotMatch(
+    browserJob,
+    /ref: \$\{\{ needs\.detect-site-changes\.outputs\.deploy_sha \}\}/,
+    'Test-only E2E files may be newer than the last site-deployable SHA',
+  );
+  assert.ok(browserJob.includes('src/tools/ipv4-subnet-calculator/ipv4-subnet-calculator.e2e.spec.ts'));
+  assert.ok(ipv4SubnetE2E.includes('loads every first-party JavaScript and CSS resource successfully'));
+  assert.ok(ipv4SubnetE2E.includes('status !== 304'), 'Valid cache revalidation must not be treated as an asset failure');
 });
 
 test('Main route-asset regression is exercised against the explicit production-mode build', () => {
