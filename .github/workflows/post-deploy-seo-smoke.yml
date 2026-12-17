@@ -429,6 +429,9 @@ jobs:
               throw new Error('Docs/control-only Verify commit cannot prove the current Production marker: '
                 + lineage.failures.join('; '));
             }
+            // This route marker is now the accepted deployed app identity for all
+            // later page-level checks; a docs/control Main SHA is not a site build SHA.
+            acceptedProductionBuildSha = liveSha;
             console.log('PASS: current Main has no deployable site changes after the exact successful Production marker '
               + liveSha + '.');
           }
@@ -477,6 +480,10 @@ jobs:
               if (result.response.ok && result.body.includes(expectedTitle)
                   && /^[a-f0-9]{40}$/i.test(actualBuildSha) && exactBuildShaMatches
                   && actualH1 === expectedH1 && result.body.includes('rel="canonical"')) {
+                // Manual smoke may not have a current Main lineage input. In that
+                // path, the successfully validated live homepage becomes the
+                // comparison identity for the remaining live route documents.
+                acceptedProductionBuildSha = actualBuildSha;
                 home = result;
                 console.log(`Production homepage ready (attempt ${attempt})`);
                 break;
@@ -597,6 +604,22 @@ jobs:
                 throw new Error(path + ' ' + label + ' request did not resolve to the canonical URL (HTTP ' +
                   result.response.status + ', final ' + result.finalUrl + ')');
               }
+            }
+            // Cloudflare Pages injects one immutable CF_PAGES_COMMIT_SHA marker
+            // into the built HTML template; build-seo reuses that template for
+            // every prerendered route. A route with a different marker is stale
+            // or belongs to a different deployment, even when its SEO head still
+            // looks valid. Compare both crawler and browser responses to the
+            // already accepted Production homepage identity.
+            const botBuildSha = readBuildSha(bot.body);
+            const browserBuildSha = readBuildSha(browser.body);
+            if (botBuildSha !== acceptedProductionBuildSha || browserBuildSha !== botBuildSha) {
+              throw new Error(path + ' Production HTML build marker differs from the accepted homepage build: '
+                + JSON.stringify({
+                  acceptedProductionBuildSha,
+                  googlebotBuildSha: botBuildSha || 'missing',
+                  browserBuildSha: browserBuildSha || 'missing',
+                }));
             }
             const decodeHtmlEntities = (value) => {
               const named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0' };
@@ -1016,9 +1039,12 @@ jobs:
       BASE_URL: https://www.digdevbox.com
       NO_WEB_SERVER: 'true'
     steps:
+      # This checkout supplies the Playwright test harness. The Production site SHA
+      # has already been independently accepted by production-smoke. Test-only E2E
+      # changes may not exist in deploy_sha, so use the exact classified Main source.
       - uses: actions/checkout@v7.0.1
         with:
-          ref: ${{ needs.detect-site-changes.outputs.deploy_sha }}
+          ref: ${{ needs.detect-site-changes.outputs.current_main_sha }}
 
       - uses: pnpm/action-setup@v6.1.0
         with:
@@ -1097,6 +1123,9 @@ jobs:
       # Refresh, and the 320px layout after the release identity gate succeeds.
       - name: Verify Random Port Generator production assets and Generate/Refresh/Copy at desktop and 320px
         run: pnpm exec playwright test src/tools/random-port-generator/random-port-generator.e2e.spec.ts --project=chromium --reporter=line
+
+      - name: Verify IPv4 Subnet Calculator Production assets, calculations, block navigation and 320px layout
+        run: pnpm exec playwright test src/tools/ipv4-subnet-calculator/ipv4-subnet-calculator.e2e.spec.ts --project=chromium --reporter=line
 
       - name: Capture the live production homepage at 320px, 360px, 390px and 1440px
         run: pnpm exec playwright test src/pages/homepage-visual-baseline.e2e.spec.ts --project=chromium --reporter=line

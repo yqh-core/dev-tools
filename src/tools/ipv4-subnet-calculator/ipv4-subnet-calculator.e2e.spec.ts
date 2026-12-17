@@ -1,4 +1,5 @@
-import { type Page, expect, test } from '@playwright/test';
+import process from 'node:process';
+import { type Page, type Request, expect, test } from '@playwright/test';
 
 async function expectNoHorizontalOverflow(page: Page) {
   const dimensions = await page.evaluate(() => ({
@@ -9,7 +10,39 @@ async function expectNoHorizontalOverflow(page: Page) {
 }
 
 test.describe('P1 browser acceptance - IPv4 Subnet Calculator', () => {
+  const failedFirstPartyAssets = new WeakMap<Page, string[]>();
+  const firstPartyOrigin = new URL(process.env.BASE_URL ?? 'http://localhost:5050').origin;
+
+  const isFirstPartyAsset = (request: Request) => {
+    const resourceType = request.resourceType();
+    if (resourceType !== 'script' && resourceType !== 'stylesheet') {
+      return false;
+    }
+    return new URL(request.url()).origin === firstPartyOrigin;
+  };
+
   test.beforeEach(async ({ page }) => {
+    const failures: string[] = [];
+    failedFirstPartyAssets.set(page, failures);
+
+    // Install before navigation so the listener sees the initial app entry
+    // and any route-specific imports. The failed Production URL is confirmed to
+    // be a first-party script, but its exact position in the served asset graph
+    // is not yet attributed.
+    page.on('response', (response) => {
+      const request = response.request();
+      const status = response.status();
+      // A 304 is a valid cache revalidation response for an existing asset.
+      if (isFirstPartyAsset(request) && !response.ok() && status !== 304) {
+        failures.push(`${request.url()} → HTTP ${status}`);
+      }
+    });
+    page.on('requestfailed', (request) => {
+      if (isFirstPartyAsset(request)) {
+        failures.push(`${request.url()} → ${request.failure()?.errorText ?? 'request failed'}`);
+      }
+    });
+
     await page.goto('/ipv4-subnet-calculator/');
   });
 
@@ -17,6 +50,12 @@ test.describe('P1 browser acceptance - IPv4 Subnet Calculator', () => {
 
   const row = (page: Page, label: string) =>
     page.getByText(label, { exact: true }).locator('xpath=..');
+
+  test('loads every first-party JavaScript and CSS resource successfully', async ({ page }) => {
+    await expect(input(page)).toBeVisible();
+    await expect(row(page, 'Network address')).toContainText('192.168.0.0');
+    expect(failedFirstPartyAssets.get(page)).toEqual([]);
+  });
 
   test('calculates the network, mask, usable range and broadcast address for the default subnet', async ({ page }) => {
     await expect(row(page, 'Network address')).toContainText('192.168.0.0');

@@ -7,13 +7,30 @@ const workflow = readFileSync(workflowPath, 'utf8');
 const productionJob = workflow.split('\n  production-smoke:\n')[1] ?? '';
 
 describe('post-deploy production checkout contract', () => {
-  it('checks out the exact deployable SHA selected by the classifier, not the trigger commit', () => {
-    expect(productionJob).toMatch(/uses: actions\/checkout@v7.0.1[\s\S]*?ref: \$\{\{ needs\.detect-site-changes\.outputs\.deploy_sha \}\}/);
+  it('checks out the classifier-proven current Main source for the smoke harness', () => {
+    expect(productionJob).toMatch(/uses: actions\/checkout@v7.0.1[\s\S]*?ref: \$\{\{ needs\.detect-site-changes\.outputs\.current_main_sha \}\}/);
     expect(productionJob).not.toMatch(/workflow_run\.head_sha \|\| github\.sha/);
   });
 
-  it('uses the same classified deploy SHA for the Pages marker check', () => {
+  it('keeps the actual Production deployment identity separate from the test-harness checkout', () => {
     expect(productionJob).toMatch(/TARGET_SHA: \$\{\{ needs\.detect-site-changes\.outputs\.deploy_sha \}\}/);
+    expect(productionJob).toMatch(/CURRENT_MAIN_SHA: \$\{\{ needs\.detect-site-changes\.outputs\.current_main_sha \}\}/);
+  });
+});
+
+describe('post-deploy route build-marker parity contract', () => {
+  it('accepts the proven live marker for control-only and manual smoke paths', () => {
+    expect(productionJob).toContain('acceptedProductionBuildSha = liveSha;');
+    expect(productionJob).toContain('acceptedProductionBuildSha = actualBuildSha;');
+  });
+
+  it('requires Googlebot and browser HTML for every priority route to match the accepted homepage build', () => {
+    expect(productionJob).toContain('const botBuildSha = readBuildSha(bot.body);');
+    expect(productionJob).toContain('const browserBuildSha = readBuildSha(browser.body);');
+    expect(productionJob).toContain('botBuildSha !== acceptedProductionBuildSha');
+    expect(productionJob).toContain('browserBuildSha !== botBuildSha');
+    expect(productionJob).toContain('Production HTML build marker differs from the accepted homepage build');
+    expect(productionJob).toContain("'/ipv4-subnet-calculator/'");
   });
 });
 
