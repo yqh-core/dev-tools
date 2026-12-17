@@ -150,3 +150,11 @@ Complete exact-head PR CI/Verify on the final PR head, merge only if both pass a
 - SEO Production crawl #50068905671: deployment wait, edge Brotli negotiation, hashed-asset cache / revalidation and legacy noindex checks passed. The polite Main-site crawl remained IN PROGRESS; report upload and downstream quality-gate result were not yet available.
 - Do not claim aggregate Production Smoke or fresh SEO crawl acceptance until the remaining visual and crawl-quality gates are terminal SUCCESS.
 - No Cloudflare configuration, DNS, response policy, CSP/CORS, ad, CMP, consent or publisher-account setting was changed.
+
+
+## Post-deploy Main SEO smoke completed — 2026-12-17 (13:59 UTC)
+
+- The full Post-deploy SEO smoke workflow [#50068905880](https://github.com/yqh-core/dev-tools/actions/runs/50068905880) is terminal **SUCCESS** on Main `9afef01cb8bcc0803a428f81919ef2ff628c07ed`.
+- Both `production-smoke` and `production-homepage-visual` jobs passed. Coverage included exact deployment identity and crawler-facing pages, Unit Converter SI / IEC notation and EN/ZH interactions, Crontab five-field Unix behavior, HTTP Status Checker live route and mocked journeys, Random Port Generator production assets and Generate / Refresh / Copy journeys, enforcing-only Production CSP, and homepage artifacts at 320 / 360 / 390 / 1440px.
+- The separate Production SEO crawl [#50068905671](https://github.com/yqh-core/dev-tools/actions/runs/50068905671) is still active at the polite Main-site crawl step. Deployment identity, Brotli negotiation, hashed-asset cache / revalidation and legacy noindex probes have passed; report upload and downstream quality gate remain pending.
+- No traffic, GSC, GA4 event, Bing performance, rankings, ad metrics or revenue data was accessed. No Production setting was changed.
