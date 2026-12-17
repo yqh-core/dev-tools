@@ -6,10 +6,12 @@
  * or underflow even when the final percentage is representable.
  */
 export function calculatePercentOf(percent: number, whole: number): number {
-  // Divide the larger magnitude first so the intermediate product is bounded.
-  return Math.abs(percent) >= Math.abs(whole)
-    ? (percent / 100) * whole
-    : percent * (whole / 100);
+  // Keep the established operation order whenever the intermediate fraction
+  // remains non-zero; only fall back when division by 100 underflows to zero.
+  const fraction = percent / 100;
+  return fraction === 0
+    ? percent * (whole / 100)
+    : fraction * whole;
 }
 
 export function calculatePartToWhole(part: number, whole: number): number {
@@ -17,12 +19,12 @@ export function calculatePartToWhole(part: number, whole: number): number {
     return Number.NaN;
   }
 
-  // Scaling the denominator first avoids overflowing 100 * part. If the
-  // denominator is so small that /100 underflows to zero, use the ratio first.
-  const scaledWhole = whole / 100;
-  return scaledWhole === 0
-    ? (part / whole) * 100
-    : part / scaledWhole;
+  // Preserve the established ratio-first result for ordinary inputs.
+  // If that ratio underflows to zero, scale the denominator before dividing.
+  const ratio = part / whole;
+  return ratio === 0
+    ? part / (whole / 100)
+    : ratio * 100;
 }
 
 export function calculatePercentageChange(previous: number, current: number): number {

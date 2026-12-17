@@ -17,8 +17,8 @@ The previous expressions could overflow or underflow before the final operation:
 ## Implementation
 
 - Add one shared arithmetic module for the existing primary UI and batch converter.
-- Choose the division order by operand magnitude for percent-of.
-- Scale the whole value first for part-to-whole, with a ratio-first fallback if scaling underflows to zero.
+- Preserve the existing percent-of operation order whenever its intermediate fraction is non-zero; use a scale-first equivalent only when division by 100 underflows.
+- Preserve the existing part-to-whole ratio-first operation order whenever the ratio is non-zero; scale the denominator only when the ratio underflows to zero.
 - Preserve the direct percentage-change formula for ordinary inputs and use a ratio fallback only when the subtraction overflows.
 - Preserve the direct symmetric-difference formula for ordinary inputs and normalize both operands by their maximum magnitude when the direct numerator/denominator is non-finite or underflows.
 - Calculate batch increase/decrease results independently using `value * (1 ± percentage / 100)`, matching the existing primary UI.

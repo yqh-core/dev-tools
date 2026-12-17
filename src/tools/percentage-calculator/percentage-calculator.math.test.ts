@@ -10,7 +10,9 @@ import {
 describe('stable percentage arithmetic', () => {
   it('preserves ordinary results for the existing percentage operations', () => {
     expect(calculatePercentOf(15, 80)).toBe(12);
+    expect(calculatePercentOf(123, 456)).toBe(560.88);
     expect(calculatePartToWhole(30, 120)).toBe(25);
+    expect(calculatePartToWhole(123, 456)).toBe(26.973684210526315);
     expect(calculatePercentageChange(80, 92)).toBe(15);
     expect(calculatePercentageDifference(100, 150)).toBe(40);
     expect(calculatePercentageDifference(0, 0)).toBeNull();
