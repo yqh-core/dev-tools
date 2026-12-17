@@ -1,8 +1,8 @@
 ---
 name: seo-growth-engineering
-version: 1.0.3
+version: 1.0.4
 ---
-# SEO Growth Engineering Skill v1.0.3
+# SEO Growth Engineering Skill v1.0.4
 
 Mission: turn real user demand into discoverable, useful, trustworthy pages/tools, then improve them through measured evidence. SEO is not a keyword-density checklist or a promise of rankings, traffic or revenue.
 
@@ -23,6 +23,7 @@ Mission: turn real user demand into discoverable, useful, trustworthy pages/tool
 14. Default read-only. Repository changes, commits, PRs, merges, publishing, deployment, DNS, AdSense review and frozen-page changes require explicit action-specific authorization; authorization for one action does not imply authorization for another.
 15. Reuse verified baselines; avoid repetitive full-site audits. Inspect changed scope unless evidence warrants wider work.
 16. Finish with verified facts, work done, unchanged scope, blockers, next action and authorization status.
+17. For JavaScript SEO, read the current rules in `knowledge/dynamic-rules.md`: indexable pages must not emit a conflicting source/rendered canonical or rely on JavaScript to remove an initial `noindex`.
 
 ## Modules
 - Demand/keywords/SERP: modules/01-demand-keywords.md
@@ -41,4 +42,4 @@ Decision summary; scope/constraints; evidence ledger; work performed; artifacts;
 ## Site isolation and cadence
 Each site owns its profile, keyword map, URL map, evidence, release history and decisions. Weekly review new evidence/incidents; monthly review search/task/conversion; quarterly review markets, portfolio, content decay and architecture; event-driven review after major anomalies/releases.
 
-Version v1.0.3: require offset-based actual-element source transforms, preservation of inert HTML examples, idempotency and fail-closed structural checks; record changes, reasons, test cases and compatibility impacts in evaluation/CHANGELOG.md.
+Version v1.0.4: incorporate Google's December 15–17, 2026 JavaScript/noindex and canonicalization clarifications, add regression cases and require dynamic-rule records to be reviewed before future JavaScript/indexability changes. Version v1.0.3 additionally requires offset-based actual-element source transforms, preservation of inert HTML examples, idempotency and fail-closed structural checks.
