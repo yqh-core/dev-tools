@@ -429,6 +429,9 @@ jobs:
               throw new Error('Docs/control-only Verify commit cannot prove the current Production marker: '
                 + lineage.failures.join('; '));
             }
+            // This route marker is now the accepted deployed app identity for all
+            // later page-level checks; a docs/control Main SHA is not a site build SHA.
+            acceptedProductionBuildSha = liveSha;
             console.log('PASS: current Main has no deployable site changes after the exact successful Production marker '
               + liveSha + '.');
           }
@@ -477,6 +480,10 @@ jobs:
               if (result.response.ok && result.body.includes(expectedTitle)
                   && /^[a-f0-9]{40}$/i.test(actualBuildSha) && exactBuildShaMatches
                   && actualH1 === expectedH1 && result.body.includes('rel="canonical"')) {
+                // Manual smoke may not have a current Main lineage input. In that
+                // path, the successfully validated live homepage becomes the
+                // comparison identity for the remaining live route documents.
+                acceptedProductionBuildSha = actualBuildSha;
                 home = result;
                 console.log(`Production homepage ready (attempt ${attempt})`);
                 break;
@@ -597,6 +604,22 @@ jobs:
                 throw new Error(path + ' ' + label + ' request did not resolve to the canonical URL (HTTP ' +
                   result.response.status + ', final ' + result.finalUrl + ')');
               }
+            }
+            // Cloudflare Pages injects one immutable CF_PAGES_COMMIT_SHA marker
+            // into the built HTML template; build-seo reuses that template for
+            // every prerendered route. A route with a different marker is stale
+            // or belongs to a different deployment, even when its SEO head still
+            // looks valid. Compare both crawler and browser responses to the
+            // already accepted Production homepage identity.
+            const botBuildSha = readBuildSha(bot.body);
+            const browserBuildSha = readBuildSha(browser.body);
+            if (botBuildSha !== acceptedProductionBuildSha || browserBuildSha !== botBuildSha) {
+              throw new Error(path + ' Production HTML build marker differs from the accepted homepage build: '
+                + JSON.stringify({
+                  acceptedProductionBuildSha,
+                  googlebotBuildSha: botBuildSha || 'missing',
+                  browserBuildSha: browserBuildSha || 'missing',
+                }));
             }
             const decodeHtmlEntities = (value) => {
               const named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0' };
