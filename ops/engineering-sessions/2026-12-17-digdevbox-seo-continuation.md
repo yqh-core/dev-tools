@@ -130,3 +130,14 @@ Complete exact-head PR CI/Verify on the final PR head, merge only if both pass a
 - No route, public copy, title/H1/description, keyword map, canonical, robots, Sitemap, locale, ad/consent, account, DNS, Cloudflare, Pages, Worker or Production setting changed. S1–S12 and S1′ remain frozen; all features remain free/local-first.
 - Exact PR head validation and merge remain pending until GitHub CI, independent Verify and applicable Preview checks are terminal SUCCESS.
 - AdSense remains BLOCKED / UNKNOWN under Issue #196 pending current owner-side Sites, Policy Center / Regulatory-TCF and Privacy & Messaging / certified CMP evidence. No traffic/GSC/GA4/Bing/ranking/revenue data accessed.
+
+
+## Mainline closeout after PR #615 — 2026-12-17
+
+- PR [#615](https://github.com/yqh-core/dev-tools/pull/615) was squash-merged after exact-head CI #50065301500, independent Main Verify #50065301468 (Chromium E2E, responsive artifacts and Aggregate Build) and both CoderKit / API Studio Preview checks completed SUCCESS.
+- Main merge commit: `9afef01cb8bcc0803a428f81919ef2ff628c07ed`. The existing `/list-converter/` implementation now normalizes optional trim before empty-line removal, duplicate removal, reverse and sorting. Trim-disabled whitespace identity remains unchanged. No page, keyword, public metadata or protected copy changed.
+- Post-merge Main CI / Verify used the exact-tree safe reuse classifier; classifiers and Aggregate Build passed. API Studio validation remained out of scope and correctly skipped.
+- Post-deploy SEO smoke #50068905880 and SEO Production crawl audit #50068905671 are in progress at the exact Cloudflare Git deployment wait. Prior Production baseline remains `091167d` until exact new deployment identity and both terminal smoke/crawl gates are confirmed.
+- Commercialization: the free/local-first model remains in force. AdSense Issue #196 is BLOCKED / UNKNOWN pending owner-side Sites, Policy Center including Regulatory/TCF, and Privacy & Messaging / certified CMP evidence. Public Google guidance was checked: Sites `Ready` and ads.txt `Authorized` are separate states; personalized ads in EEA / UK / Switzerland require a Google-certified CMP integrated with IAB TCF. No review, ad, CMP/consent, account or Production setting changed.
+- No traffic, GSC, GA4, Bing performance, ranking, ad-performance, earnings or revenue data accessed; no DNS, Cloudflare, Pages, Worker or billing changes.
+
