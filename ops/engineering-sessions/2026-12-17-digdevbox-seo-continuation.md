@@ -80,3 +80,12 @@ Complete exact-head PR CI/Verify on the final PR head, merge only if both pass a
 - Issue #196 remains BLOCKED / UNKNOWN because public source, ads.txt and policy documentation do not expose current owner-side Sites approval, ads.txt status in the account UI, site detail issues, Policy Center/Regulatory, Auto ads state or Privacy & Messaging/CMP settings.
 - Official sources reviewed: https://support.google.com/adsense/answer/9724 ; https://support.google.com/adsense/answer/7299563 ; https://support.google.com/adsense/answer/13554116.
 - No AdSense review, ad placement, Auto ads, account, CMP/consent, analytics, Production or Cloudflare setting changed.
+
+
+## PR #611 Production crawl acceptance — 2026-12-17
+
+- The post-merge Production crawl [#50051342636](https://github.com/yqh-core/dev-tools/actions/runs/50051342636) reached terminal workflow **SUCCESS**; both Crawl Main and the downstream quality-gate job succeeded.
+- The crawler uploaded the final 168,856-byte `seo-crawl-main` artifact. The quality gate explicitly downloaded that artifact and printed: `crawled=260`, `HTTP 200=260`, `404=0`, `redirect hops=0`, `crawler transport errors=0`, `accepted false positives=0`, `out-of-scope links skipped=41`.
+- Edge Brotli negotiation, hashed asset/cache headers, stable-file revalidation and legacy archive noindex checks passed. Post-deploy SEO smoke #50051342644 and API Studio smoke #50051342612 also succeeded.
+- This validates the artifact-overwrite repair against a fresh Production crawl. It does not establish Google indexation, rankings, traffic, ad serving or revenue.
+
