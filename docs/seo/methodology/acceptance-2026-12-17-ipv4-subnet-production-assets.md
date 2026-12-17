@@ -22,6 +22,7 @@ The source route is a standard Vite page whose tool component is lazy-loaded. Th
 3. Add a focused assertion that waits for the IPv4 calculator's live input and default network result, ensuring the lazy component has loaded.
 4. Add the existing IPv4 E2E spec to the post-deploy Production browser suite. That workflow has already passed the exact deployment-identity gate before it starts browser checks, and the same spec also exercises subnet calculation, navigation and 320px responsiveness.
 5. Keep the Production site SHA and test-harness SHA distinct: `production-smoke` proves the exact deployable `deploy_sha`; the browser job checks out `current_main_sha` so test-only E2E/workflow changes are actually present even when they are excluded from the site build. The existing CI/Verify ownership check now asserts this split.
+6. Classify changes to `.github/workflows/post-deploy-seo-smoke.yml` as a **Main-only crawl-control change**. This makes the subsequent Main Verify completion trigger a real read-only Main Production crawl even when the PR contains only test/workflow files; it does not wait for a new app deployment or fan out to child sites. The classifier has a dedicated regression test for this path.
 
 ## Acceptance boundary
 
