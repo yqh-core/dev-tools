@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  calculateBatchPercentageAdjustment,
   calculatePartToWhole,
   calculatePercentOf,
-  calculateBatchPercentageAdjustment,
   calculatePercentageAdjustment,
   calculatePercentageChange,
   calculatePercentageDifference,

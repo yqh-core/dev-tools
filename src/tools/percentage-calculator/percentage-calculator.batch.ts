@@ -1,7 +1,7 @@
 import {
+  calculateBatchPercentageAdjustment,
   calculatePartToWhole,
   calculatePercentOf,
-  calculateBatchPercentageAdjustment,
   calculatePercentageChange,
   calculatePercentageDifference,
 } from './percentage-calculator.math';
