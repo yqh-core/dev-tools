@@ -4,6 +4,7 @@ import { compareSync } from 'bcryptjs';
 import CryptoJS from 'crypto-js';
 import { apr1Verify } from './apr1';
 import { type HtpasswdEntry, buildHtpasswdLines, hashHtpasswdPassword } from './htpasswd-generator.service';
+import { secureRandomInt } from '@/utils/secureRandom';
 
 type Fmt = 'bcrypt' | 'apr1' | 'sha1' | 'plain';
 const FORMATS: { label: string; value: Fmt; hint: string }[] = [
@@ -13,7 +14,8 @@ const FORMATS: { label: string; value: Fmt; hint: string }[] = [
   { label: 'Plain text (never for production)', value: 'plain', hint: 'Debugging only; never use in production' },
 ];
 const COSTS = [4, 6, 8, 10, 12];
-const entries = ref<HtpasswdEntry[]>([{ username: 'admin', password: 'myPassword' }]);
+// Never prefill a deployable credential: a user must supply their own username and password.
+const entries = ref<HtpasswdEntry[]>([{ username: '', password: '' }]);
 const fmt = ref<Fmt>('apr1');
 const salt = ref('');
 const cost = ref(10);
@@ -24,9 +26,8 @@ const activeHint = computed(() => FORMATS.find(f => f.value === fmt.value)?.hint
 const SALT_CHARS = './0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 
 function randomSalt(len = 8) {
-  const array = new Uint8Array(len);
-  crypto.getRandomValues(array);
-  return Array.from(array, b => SALT_CHARS[b % SALT_CHARS.length]).join('');
+  // Reuse rejection sampling so each salt character is uniform across the APR1 alphabet.
+  return Array.from({ length: len }, () => SALT_CHARS[secureRandomInt(SALT_CHARS.length)]).join('');
 }
 
 function addEntry() {
@@ -160,7 +161,7 @@ function useGenerated() {
           <c-button v-if="entries.length > 1" @click="removeEntry(index)">Remove</c-button>
         </div>
         <c-input-text v-model:value="entry.username" label="Username:" placeholder="admin" raw-text />
-        <c-input-text v-model:value="entry.password" label="Password:" placeholder="Password" raw-text />
+        <c-input-text v-model:value="entry.password" label="Password:" placeholder="Password" type="password" raw-text />
       </div>
       <div flex items-center gap-2>
         <c-button @click="addEntry">Add user</c-button>
@@ -195,7 +196,7 @@ function useGenerated() {
     <div flex flex-col gap-3>
       <div text-16px fw-600>Verify an existing .htpasswd line</div>
       <c-input-text v-model:value="line" label="Line content:" placeholder="admin:$apr1$xxxx$…" raw-text />
-      <c-input-text v-model:value="passwordToCheck" label="Password to check:" placeholder="Password to check" raw-text />
+      <c-input-text v-model:value="passwordToCheck" label="Password to check:" placeholder="Password to check" type="password" raw-text />
       <div flex items-center gap-2>
         <c-button type="primary" @click="verify">Verify</c-button>
         <span v-if="parsed" text-13px op-60>Detected format: {{ detected }}</span>
