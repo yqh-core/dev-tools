@@ -6,16 +6,16 @@
 **Latest observed Pages deployment:** exact `f90d9182ceab103b1d87ef25d4678f3400219694` accepted by the deployment check; the Production homepage served its exact marker. This does not yet establish whole-site Production acceptance.  
 **Last fully accepted Production application:** `9afef01cb8bcc0803a428f81919ef2ff628c07ed`; post-deploy Smoke #50085908665 and Main-only crawl #50085909772 + quality gate completed **SUCCESS** under PR #619.  
 **New Smoke:** [#50092137772](https://github.com/yqh-core/dev-tools/actions/runs/50092137772) **FAILURE** on `/json-diff/` Googlebot/browser marker divergence.  
-**New crawl:** [#50092136955](https://github.com/yqh-core/dev-tools/actions/runs/50092136955) SiteOne crawl and downstream quality gate **SUCCESS**; inspected artifact #17132764980: 260 HTTP 200, 0 404, 0 redirects, 0 crawler transport errors, 0 accepted false positives, 29 out-of-scope hosts skipped. The five previously observed guide timeouts did not recur. Nonblocking SiteOne warnings remain documented in [the acceptance record](acceptance-2026-12-17-production-html-ua-mismatch.md).
+**New crawl:** [#50092136955](https://github.com/yqh-core/dev-tools/actions/runs/50092136955) SiteOne crawl and downstream quality gate **SUCCESS**; inspected artifact #17132764980: 260 HTTP 200, 0 404, 0 redirects, 0 crawler transport errors, 0 accepted false positives, 29 out-of-scope hosts skipped. The five previously observed guide timeouts did not recur. Nonblocking SiteOne warnings remain documented in [the Main Production crawl closeout](acceptance-2026-12-17-main-production-crawl.md).
 
-### Production HTML user-agent mismatch — Issue #624
+### Production HTML user-agent mismatch — Issue #622 / PR #623
 
 - Exact deployed target: `f90d9182ceab103b1d87ef25d4678f3400219694`; homepage marker: `f90d9182ceab103b1d87ef25d4678f3400219694`.
 - `/json-diff/` smoke observation: Googlebot marker `f90d9182ceab103b1d87ef25d4678f3400219694`; normal browser marker `7c1a3a69b5b1d745d2f22cff33f371d7d4d12d94`.
 - The smoke sends both variants with `Cache-Control: no-cache`; no response headers or raw body hashes were saved, so the serving-layer cause is **UNKNOWN**.
 - Keep the fail-closed marker comparison. Next diagnostic acceptance must capture status, final URL, body SHA-256, marker and safe response headers for each UA, then repeat to establish reproducibility.
 - Do not purge cache, change Cloudflare / Pages configuration, whitelist assets, redirect, alter robots, change canonical metadata or manually dispatch duplicate Actions as a workaround.
-- Detailed evidence and acceptance criteria: [Issue #624](https://github.com/yqh-core/dev-tools/issues/624) and [the 2026-12-17 acceptance record](acceptance-2026-12-17-production-html-ua-mismatch.md).
+- Detailed evidence and acceptance criteria: [Issue #622](https://github.com/yqh-core/dev-tools/issues/622), [diagnostic PR #623](https://github.com/yqh-core/dev-tools/pull/623), and [the route-marker diagnostic record](acceptance-2026-12-17-production-route-build-marker-mismatch.md).
 
 ### PR #620 — Phone Parser CSV export merged; release not yet accepted
 
