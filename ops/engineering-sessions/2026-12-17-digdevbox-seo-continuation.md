@@ -36,3 +36,26 @@ All tools and capabilities remain free/local-first. Organic Search remains the a
 ## Next
 
 Complete exact-head PR CI/Verify on the final PR head, merge only if both pass and mergeability is confirmed, then verify post-merge CI/Verify. Keep Production release as a separate automated gate; no manual deployment.
+
+
+## Follow-on continuation after PR #609 — 2026-12-17
+
+### Mainline and Production
+
+- Reconciled application Main to fed3a71df3fdce8c1ea011e0fe8797ae19075d33 after PR #609 (Unit Converter linear-conversion overflow correction).
+- Post-merge Main CI #50045361097 and Verify #50045361055 succeeded. Production Smoke #50045420446 succeeded for the exact deployed revision.
+- Production crawl #50045420387 is **not accepted as a successful quality-gate run**: the first attempt uploaded an incomplete 278-byte artifact after an intermittent asset 404; the successful retry produced a full 167,653-byte report, but the downstream gate downloaded the stale first artifact and failed because reports/main.json was absent.
+- PR #611 isolates the workflow defect with overwrite: true on the existing slug-specific artifact. Exact-head CI #50048453002 passed; independent Verify #50048453104 was still in progress. The intended post-merge acceptance is a fresh Main-only Production crawl whose gate consumes the final per-slug artifact and reaches terminal success.
+
+### Percentage Calculator follow-up
+
+- Inspected PR #610's exact-head CI log. The only CI failure was ESLint's unused-imports/no-unused-imports error for an unused calculatePartToWhole import in src/tools/percentage-calculator/percentage-calculator.batch.ts; the rest of the lint output consisted of warnings.
+- Removed only that unused import in commit dbe032d2200b3655897e42d5d26a7e8c4c68e22d on the existing PR branch. New CI #50050606448 was in progress and Verify #50050606454 was pending. The previous head's failure is not evidence about this corrected candidate.
+- The numerical acceptance scope remains the existing Percentage Calculator only; no SEO page metadata or protected copy changed.
+
+### SEO and monetization boundaries
+
+- Reconfirmed the Google people-first, crawlable-link and spam-policy guidance against the current official Search Central pages. No new page, guide, keyword, locale URL, schema, internal-link filler, Sitemap or lastmod timestamp was added.
+- Reconciled the 2026-12-07 Sitemap lastmod change: only a significant and verifiably accurate page update is eligible; timestamps with a time component need the W3C Datetime timezone offset. Do not invent build-time dates.
+- All features remain free/local-first. AdSense is still BLOCKED / UNKNOWN under Issue #196 pending current owner-side Sites, Policy Center/TCF and certified CMP evidence. No ad, account, Auto ads, CMP, consent, DNS, Cloudflare, Pages, Worker or Production configuration changed.
+- No GSC, GA4, Bing performance, ranking, traffic, ad-performance or revenue data was inspected; no CI/Verify was manually rerun and no billing/runner change was attempted.
