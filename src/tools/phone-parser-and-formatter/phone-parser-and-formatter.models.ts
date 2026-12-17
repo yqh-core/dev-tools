@@ -12,7 +12,7 @@ export type PhoneCsvExportMode = 'raw' | 'spreadsheet-safe';
  */
 export function encodePhoneCsvCell(value: string | number, mode: PhoneCsvExportMode = 'raw'): string {
   const text = String(value);
-  const spreadsheetSafeText = mode === 'spreadsheet-safe' && /^[\s\uFEFF]*[=+\-@＝＋－＠]/u.test(text)
+  const spreadsheetSafeText = mode === 'spreadsheet-safe' && /^(?:[\s\uFEFF]*[=+\-@＝＋－＠]|[\s\uFEFF]*[\t\r\n])/u.test(text)
     ? `\t${text}`
     : text;
 

@@ -10,7 +10,7 @@ The batch Phone Parser preserves invalid input lines in the CSV `Input` column. 
 
 ## Bounded change
 
-- Add an explicitly labeled **spreadsheet-safe CSV** option that prefixes a tab to cells beginning (after optional whitespace/BOM) with common formula markers: `=`, `+`, `-`, `@` and full-width equivalents.
+- Add an explicitly labeled **spreadsheet-safe CSV** option that prefixes a tab to cells beginning (after optional whitespace/BOM) with common spreadsheet triggers: `=`, `+`, `-`, `@`, tab, carriage return, line feed and full-width formula markers.
 - Keep a separately labeled **raw CSV** option that preserves the original values for downstream tools and byte-sensitive workflows.
 - Keep CSV quoting and embedded-quote escaping in both modes.
 - Explain in the UI that the leading tab remains part of the exported cell value; the spreadsheet-safe format is a compatibility/safety trade-off, not a universal sanitizer for every spreadsheet product or downstream importer.
@@ -26,4 +26,4 @@ The batch Phone Parser preserves invalid input lines in the CSV `Input` column. 
 
 ## Security reference
 
-OWASP's CSV Injection guidance describes spreadsheet formula execution from untrusted cells and notes that quoting alone is insufficient. A leading tab inside a quoted cell is a mitigation observed to work for Excel, but it changes the underlying cell value and is not a universal strategy for every spreadsheet program or data consumer. Preserve raw export separately and tell users which format they are choosing.
+OWASP's CSV Injection guidance identifies `=`, `+`, `-`, `@`, tab, carriage return, line feed and some full-width characters as spreadsheet formula triggers. It also notes that quoting alone is insufficient and that separators/quotes must not be allowed to create a new cell. A leading tab inside a quoted cell is a mitigation observed to work for Excel, but it changes the underlying cell value and is not a universal strategy for every spreadsheet program or data consumer. Preserve raw export separately and tell users which format they are choosing.

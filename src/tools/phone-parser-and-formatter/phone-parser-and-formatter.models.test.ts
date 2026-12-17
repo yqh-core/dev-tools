@@ -24,6 +24,12 @@ describe('phone-parser-and-formatter CSV cell encoding', () => {
     expect(encodePhoneCsvCell('\t=1+1', 'spreadsheet-safe')).toBe('"\t\t=1+1"');
   });
 
+  it('prefixes cells that begin with tab, carriage return or line feed', () => {
+    for (const value of ['\tplain text', '\rplain text', '\nplain text', ' \tplain text']) {
+      expect(encodePhoneCsvCell(value, 'spreadsheet-safe')).toBe(`"\t${value}"`);
+    }
+  });
+
   it('leaves ordinary text and numbers unchanged in spreadsheet-safe mode', () => {
     expect(encodePhoneCsvCell('United Kingdom', 'spreadsheet-safe')).toBe('"United Kingdom"');
     expect(encodePhoneCsvCell(200, 'spreadsheet-safe')).toBe('"200"');
