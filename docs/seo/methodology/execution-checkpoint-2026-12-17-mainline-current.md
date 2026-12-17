@@ -1,12 +1,74 @@
 # DigDevBox main-site SEO execution checkpoint — 2026-12-17
 
+
+## Current execution overlay — 2026-12-18
+
+**Current Main:** `8dc48a414775af9d033cbe4f6205743c05ba465` (PR #623 merged).  
+**Merged scope:** Main Production Smoke now captures response status, final URL, body size, build marker and cache/edge/HTTP headers on a route marker mismatch; it performs four bounded sequential probes and preserves fail-closed behavior. The existing Phone Parser spreadsheet-safe/raw CSV browser regression is included in the Production browser lane and its route is included in priority marker parity.  
+**Production release acceptance:** still **BLOCKED / NOT ACCEPTED** based on the prior `/json-diff/` mixed-marker observation. The serving layer and root cause remain **UNKNOWN**. The post-merge Production Smoke/browser result has not yet been verified in this checkpoint. Do not infer a cache issue, purge or change Cloudflare/Pages configuration.  
+**Next acceptance:** observe the automatic Main post-merge workflow result once; if it runs, inspect the diagnostic snapshots. A successful marker-parity Smoke must be followed by the Production browser lane (including Phone Parser CSV) and a fresh Main-only crawl plus downstream quality gate. Do not rerun the prior crawl or query traffic data.
+
+**Google Search Central review:** December 15 clarified initial-HTML `noindex` behavior with JavaScript; December 17 clarified that original and rendered canonical URLs should match. The existing indexable-route and canonical-parity architecture remains the right implementation; details are in [Google Search guidance check](google-search-guidance-check-2026-12-18.md).
+
+**Commercialization:** free/local-first remains unchanged. AdSense Issue #196 is **BLOCKED / UNKNOWN** pending publisher-owner evidence for Sites approval, ads.txt crawler status, Policy Center including Regulatory/TCF issues, and Privacy & Messaging / certified CMP configuration. No ad-account action, consent/CMP change, public-copy change, traffic/analytics or revenue lookup.
+
+
 **Repository:** `yqh-core/dev-tools`  
-**Current Main:** `cbcec7d3765f1d8a13d86d250dbb90db3ef932d4` (PR #616 merged; documentation/control-plane reconciliation).  
-**Current Production-deployed application revision:** `9afef01cb8bcc0803a428f81919ef2ff628c07ed` (PR #615; exact deployment and full post-deploy Smoke SUCCESS).  
-**Last fully accepted whole-site Production SEO crawl:** `091167d688352aea7a1b7d8b5af9dcee62ab8708` (PR #610; Main crawl + quality gate SUCCESS).  
+**Current Main:** `f90d9182ceab103b1d87ef25d4678f3400219694` (PR #620 merged; Phone Parser spreadsheet-safe/raw CSV export).  
+**Latest observed Cloudflare Pages deployment:** exact commit `f90d9182ceab103b1d87ef25d4678f3400219694` reported deployed; Production homepage returned the exact build marker and expected H1.  
+**Production release acceptance:** **BLOCKED / NOT ACCEPTED**. Post-deploy Smoke #50092137772 failed on a route-level Googlebot/browser build-marker mismatch at `/json-diff/`; do not equate homepage deployment identity with whole-site acceptance.  
+**Last fully accepted Production application revision:** `9afef01cb8bcc0803a428f81919ef2ff628c07ed` (PR #615; full Smoke/browser acceptance and Main Production crawl #50085909772 + quality gate passed after PR #619).  
+**Latest Main Production crawl:** [#50092136955](https://github.com/yqh-core/dev-tools/actions/runs/50092136955), attempt 1, SiteOne crawl and downstream quality gate **SUCCESS**. The inspected artifact [#17132764980](https://github.com/yqh-core/dev-tools/actions/runs/50092136955/artifacts/17132764980) (168,944 bytes; SHA-256 `af7fd7f1f05108495c251792aee33c0ed4ad8b7842f51c29fa3d18b750e307c5`) records 260 requests, HTTP 200 = 260, 404 = 0, redirects = 0, crawler transport errors = 0, accepted false positives = 0, and 29 out-of-scope host URLs skipped. The five prior guide `-2:TIMEOUT` warnings did not recur. SiteOne still reports nonblocking/general audit warnings: one page without H1, one skipped heading level, form-label / main-landmark / phone-link findings, a 250-page Brotli-support warning, no WebP/AVIF detection, and security-header warnings. These are retained as diagnostics, not converted to a zero-issues claim.  
 **Scope:** DigDevBox Main only. No traffic, GSC, GA4, Bing performance, rankings, ad-performance, earnings or revenue data accessed.
 
-## Latest continuation — PR #616 Mainline docs reconciliation and IPv4 production asset follow-up
+## Latest Mainline continuation — PR #620 merged; route-level Production acceptance blocked (2026-12-17)
+
+- [PR #620](https://github.com/yqh-core/dev-tools/pull/620) merged by squash as Main `f90d9182ceab103b1d87ef25d4678f3400219694` from exact head `80c3ade3cb46c58b0bdc7060083d9f5df5c102ec`.
+- Product change is confined to existing `/phone-parser-and-formatter/`: batch CSV now has explicitly labeled spreadsheet-safe and raw export modes. Safe mode prefixes a tab for common spreadsheet formula-triggering cells after whitespace/BOM; raw mode preserves original cell values. The tab trade-off is disclosed. No route, guide, keyword, Sitemap, metadata or protected public copy changed.
+- Exact PR-head CI #50088266194 and independent Verify #50088266115: **SUCCESS**. Main Chromium E2E, CSV download regression, responsive screenshots, artifact integrity, aggregate Build and applicable CoderKit / API Studio Preview checks passed; API Studio-specific validation was path-skipped.
+- Post-merge Main CI #50092054087 and Verify #50092054282: **SUCCESS**.
+- Cloudflare Pages deployment check for exact `f90d9182ceab103b1d87ef25d4678f3400219694` succeeded. Production homepage returned marker `f90d9182ceab103b1d87ef25d4678f3400219694`; the initial legacy noindex smoke also passed.
+- [Post-deploy Production Smoke #50092137772](https://github.com/yqh-core/dev-tools/actions/runs/50092137772): **FAILURE** at the crawler-facing route build-marker check. For `/json-diff/`, Googlebot HTML marker was `f90d9182ceab103b1d87ef25d4678f3400219694`, while the ordinary-browser HTML marker was `7c1a3a69b5b1d745d2f22cff33f371d7d4d12d94`; the accepted homepage marker was `f90d9182ceab103b1d87ef25d4678f3400219694`. Subsequent Production browser and homepage visual jobs were skipped. Full evidence and the single diagnostic contract are in [Issue #622](https://github.com/yqh-core/dev-tools/issues/622), [PR #623](https://github.com/yqh-core/dev-tools/pull/623), and [the route-marker diagnostic record](acceptance-2026-12-17-production-route-build-marker-mismatch.md).
+- The Smoke helper sent both variants with `Cache-Control: no-cache`, but did not capture raw HTML hashes or response/cache headers. The observed divergence is **VERIFIED**; whether it is stable, UA-dependent, cache-related, or produced by a particular serving layer remains **UNKNOWN**. Do not weaken the guard or assume Cloudflare cache / deployment race as root cause.
+- [Production crawl #50092136955](https://github.com/yqh-core/dev-tools/actions/runs/50092136955) and its downstream quality gate: **SUCCESS**. Inspected artifact #17132764980: 260 / 260 HTTP 200; 0 404; 0 redirects; 0 crawler transport errors; 0 accepted false positives; 29 out-of-scope host URLs skipped. The five prior guide `-2:TIMEOUT` warnings did not recur. SiteOne emitted other audit warnings; see [the Main Production crawl closeout](acceptance-2026-12-17-main-production-crawl.md).
+
+## Immediate acceptance and investigation order
+
+1. Follow [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) and [PR #623](https://github.com/yqh-core/dev-tools/pull/623) as the single diagnostic workstream for the `/json-diff/` UA build-marker divergence. PR #623 adds status/final-URL/body-size/build-marker and response-header capture, four bounded sequential UA probes, Phone Parser route parity and its live Production CSV E2E. Preserve the fail-closed identity guard; do not duplicate the diagnostic implementation or speculate about cache causes.
+2. Complete the existing Main Production crawl #50092136955 and inspect its artifact plus downstream quality gate. Compare the five previously observed guide `-2:TIMEOUT` warnings against the new run; they are transport warnings, not HTTP 404s.
+3. Do not claim PR #620 Production acceptance until the exact deployment smoke, production browser lane, whole-site crawl and enforced quality gate all pass with no untriaged first-party resource failure or route build mismatch.
+4. After acceptance, resume source-backed existing-route correctness, accessibility, privacy/data-integrity and asset reliability work. No new route, guide or keyword-map promotion without distinct intent, implemented functionality and first-hand value.
+5. Preserve S1–S12 / S1′ freeze, existing route/keyword/cluster/guide/canonical/robots/Sitemap registries, 121 tool routes, 121 EN + 121 ZH guide records, 116 primary keyword records + 5 aliases, 30% novelty floor and English-first single-URL indexation. Do not use traffic or GSC as a current decision input.
+
+## SiteOne response-time comparison — classify as a single-crawl anomaly, not a confirmed application defect
+
+The previous accepted Production crawl #50054002956 and latest accepted crawl #50085909772 used the same SiteOne Crawler 2.5.1.20260627 version and same relevant settings (mobile UA, one worker, one request per second, 20-second timeout, 260 URL cap, Brotli enabled). Four unrelated documents returned HTTP 200 with exactly the same response byte sizes across both runs, while measured crawler elapsed time rose sharply only in the later run:
+
+| URL | Response bytes (both runs) | Prior elapsed | Latest elapsed | Status |
+|---|---:|---:|---:|---|
+| `/sql-prettify/` | 12,370 | 0.148 s | 18.620 s | 200 → 200 |
+| `/uuid-generator/` | 12,212 | 0.063 s | 4.948 s | 200 → 200 |
+| `/guides/chmod-calculator/` | 10,956 | 0.180 s | 6.476 s | 200 → 200 |
+| `/guides/ipv4-address-converter/` | 13,741 | 0.151 s | 4.583 s | 200 → 200 |
+
+The later scan also recorded five distinct `-2:TIMEOUT` guide requests. Same crawler configuration, identical response sizes, successful HTTP statuses and simultaneous timing spikes across unrelated page types do **not** establish a page-code regression or attribute the delay to the origin, Cloudflare edge, runner or crawler network. Treat this as a **single-crawl latency/transport anomaly with UNKNOWN cause**. No route code, cache, Cloudflare or Production setting was changed. Re-check on the fresh post-PR #620 Production crawl; only investigate an implementation defect if the same page(s) reproduce with route-specific evidence.
+
+## Current Production acceptance — PR #619 closeout (2026-12-17)
+
+**This block is authoritative and supersedes the pre-merge investigation snapshot below.** Historical evidence remains below for traceability.
+
+- [PR #619](https://github.com/yqh-core/dev-tools/pull/619) merged as Main `7c1a3a69b5b1d745d2f22cff33f371d7d4d12d94`.
+- PR #619 changed test/workflow/control/documentation files only; no new deployable application files were changed. The currently deployed application remains `9afef01cb8bcc0803a428f81919ef2ff628c07ed`. Do not describe Main's workflow-control merge as a new app deployment.
+- Post-merge Main CI #50081958241, Main Verify #50081960214 and aggregate Build completed **SUCCESS**.
+- [Production Smoke #50085908665](https://github.com/yqh-core/dev-tools/actions/runs/50085908665) completed **SUCCESS**. The live Production build marker was accepted as `9afef01...`; Googlebot and normal-browser HTML markers matched the accepted homepage marker on every priority route, including `/ipv4-subnet-calculator/`.
+- The Production homepage/browser lane completed **SUCCESS**. The IPv4 browser suite passed same-origin JavaScript/CSS resource loading, tool readiness, subnet calculations, block navigation and 320px layout. Other included route journeys, homepage visual checks and screenshot/geometry uploads passed.
+- Fresh Main-only [Production crawl #50085909772](https://github.com/yqh-core/dev-tools/actions/runs/50085909772), attempt 2, and its downstream quality gate completed **SUCCESS**. Exact artifact #17132905836 (`seo-crawl-main`, 168,794 bytes) was inspected: 260 results; 255 HTTP 200; 404 table empty; redirects table empty; 0 accepted false positives; 26 out-of-scope links skipped.
+- The same artifact contains five `-2:TIMEOUT` crawler transport warnings on guide documents only: `/guides/json-to-yaml-converter/`, `/guides/api-debugger/`, `/guides/yaml-to-json-converter/`, `/guides/text-statistics/`, and `/guides/password-generator/`. The quality gate surfaced these as warnings separately from HTTP status codes and passed. They must not be described as HTTP 404s or hidden; re-check these paths on the next deployed-site crawl before treating the timeout pattern as persistent.
+- The historical `/assets/index-5ff49051.js` Production 404 is no longer reproducible: the current route-level build-marker checks and IPv4 browser asset test passed, and the fresh SiteOne artifact has no 404 rows. The exact historical serving-layer cause remains **UNKNOWN** because the original failed crawl did not capture the raw served HTML and response headers. No cache purge, asset allowlist, redirect, robots change or speculative Cloudflare/Pages configuration mutation was made.
+- [Issue #617](https://github.com/yqh-core/dev-tools/issues/617) is now **CLOSED / COMPLETED** because its current-state production browser and fresh crawl acceptance criteria passed. Closure does not assert an unproven historical root cause.
+- Current product-quality candidate: [PR #620](https://github.com/yqh-core/dev-tools/pull/620), Phone Parser spreadsheet-safe CSV export. Latest exact head at this checkpoint: `80c3ade3cb46c58b0bdc7060083d9f5df5c102ec`; CI #50088266194 **SUCCESS**, independent Verify #50088266115 still in Main Chromium E2E at the checkpoint. CoderKit and API Studio previews are **SUCCESS**; API Studio-specific workflow validation is path-skipped. Do not merge until exact-head Verify, screenshot/artifact integrity and all applicable checks are terminal SUCCESS.
+
+## Historical investigation — PR #616 Mainline docs reconciliation and initial IPv4 production asset follow-up (superseded by current closeout above)
 
 ### Existing-route production finding
 - PR #615 merged the List Converter trim-normalization correction as application SHA `9afef01cb8bcc0803a428f81919ef2ff628c07ed`. Its exact Cloudflare deployment identity and full post-deploy Production Smoke [#50068905880](https://github.com/yqh-core/dev-tools/actions/runs/50068905880) both succeeded.
@@ -36,7 +98,7 @@
 
 ## Commercialization state
 - All user-facing features remain free/local-first. Organic Search is the acquisition channel; AdSense is the intended publisher-revenue path only after each property independently qualifies and account-side policy/consent readiness is verified.
-- Issue [#196](https://github.com/yqh-core/dev-tools/issues/196) remains **BLOCKED / UNKNOWN** pending owner-side Sites approval (separate from ads.txt status), Site details / Policy Center issues including Regulatory/TCF, and Privacy & Messaging / Google-certified CMP evidence.
+- Issue [#196](https://github.com/yqh-core/dev-tools/issues/196) remains **BLOCKED / UNKNOWN** pending owner-side Sites approval (separate from ads.txt status), Site details / Policy Center issues including Regulatory/TCF, and Privacy & Messaging / Google-certified CMP evidence. Google documents the separate Sites and ads.txt statuses [here](https://support.google.com/adsense/answer/12170222), the certified CMP / IAB TCF requirement [here](https://support.google.com/adsense/answer/13554116), CMP setup [here](https://support.google.com/adsense/answer/7670013), and current Regulatory / Policy Center states [here](https://support.google.com/adsense/answer/15689616).
 - Repository AdSense loader and ads.txt do not prove Sites approval or active ad serving. The existing GA4 analytics consent flow is not an advertising CMP. No review request, ad placement, Auto ads, publisher-account, CMP, consent, payment, DNS, Cloudflare, Pages, Worker or Production setting changed.
 - No paid tiers, paywalls, subscriptions, paid API quotas/downloads, checkout, account upgrades or affiliate fallback.
 
