@@ -1,4 +1,4 @@
-import { type Page, expect, test } from '@playwright/test';
+import { type Page, type Request, expect, test } from '@playwright/test';
 
 async function expectNoHorizontalOverflow(page: Page) {
   const dimensions = await page.evaluate(() => ({
@@ -9,8 +9,43 @@ async function expectNoHorizontalOverflow(page: Page) {
 }
 
 test.describe('P1 browser acceptance - IPv4 Subnet Calculator', () => {
+  const failedFirstPartyAssets = new WeakMap<Page, string[]>();
+  const firstPartyOrigin = new URL(process.env.BASE_URL ?? 'http://localhost:5050').origin;
+
+  const isFirstPartyAsset = (request: Request) => {
+    const resourceType = request.resourceType();
+    if (resourceType !== 'script' && resourceType !== 'stylesheet') {
+      return false;
+    }
+    return new URL(request.url()).origin === firstPartyOrigin;
+  };
+
   test.beforeEach(async ({ page }) => {
+    const failures: string[] = [];
+    failedFirstPartyAssets.set(page, failures);
+
+    // This listener is installed before navigation so it sees the initial bundle
+    // and the route's lazy-loaded Vue chunk, including the chunk that failed in
+    // the 2026-12-17 Production crawl.
+    page.on('response', (response) => {
+      const request = response.request();
+      if (isFirstPartyAsset(request) && !response.ok()) {
+        failures.push(`${request.url()} → HTTP ${response.status()}`);
+      }
+    });
+    page.on('requestfailed', (request) => {
+      if (isFirstPartyAsset(request)) {
+        failures.push(`${request.url()} → ${request.failure()?.errorText ?? 'request failed'}`);
+      }
+    });
+
     await page.goto('/ipv4-subnet-calculator/');
+  });
+
+  test('loads every first-party JavaScript and CSS resource successfully', async ({ page }) => {
+    await expect(input(page)).toBeVisible();
+    await expect(row(page, 'Network address')).toContainText('192.168.0.0');
+    expect(failedFirstPartyAssets.get(page)).toEqual([]);
   });
 
   const input = (page: Page) => page.getByPlaceholder('The ipv4 address...');
