@@ -6,7 +6,7 @@
 **Latest observed Pages deployment:** exact `f90d9182ceab103b1d87ef25d4678f3400219694` accepted by the deployment check; the Production homepage served its exact marker. This does not yet establish whole-site Production acceptance.  
 **Last fully accepted Production application:** `9afef01cb8bcc0803a428f81919ef2ff628c07ed`; post-deploy Smoke #50085908665 and Main-only crawl #50085909772 + quality gate completed **SUCCESS** under PR #619.  
 **New Smoke:** [#50092137772](https://github.com/yqh-core/dev-tools/actions/runs/50092137772) **FAILURE** on `/json-diff/` Googlebot/browser marker divergence.  
-**New crawl:** [#50092136955](https://github.com/yqh-core/dev-tools/actions/runs/50092136955) deployment wait **SUCCESS**; SiteOne crawl is **IN PROGRESS**; artifact and downstream gate not yet available.
+**New crawl:** [#50092136955](https://github.com/yqh-core/dev-tools/actions/runs/50092136955) SiteOne crawl and downstream quality gate **SUCCESS**; inspected artifact #17132764980: 260 HTTP 200, 0 404, 0 redirects, 0 crawler transport errors, 0 accepted false positives, 29 out-of-scope hosts skipped. The five previously observed guide timeouts did not recur. Nonblocking SiteOne warnings remain documented in [the acceptance record](acceptance-2026-12-17-production-html-ua-mismatch.md).
 
 ### Production HTML user-agent mismatch — Issue #624
 
@@ -26,7 +26,7 @@
 ### Next execution order
 
 1. Resolve the `/json-diff/` user-agent build-marker divergence with response headers and saved body evidence; keep the guard strict and do not speculate about root cause.
-2. Finish inspecting crawl #50092136955 after its SiteOne job and downstream quality gate become terminal. Review all 260-site-scope results, first-party asset status, redirects and recurrence of the five prior guide `-2:TIMEOUT` warnings from the final artifact; no success claim before inspection.
+2. Crawl #50092136955 and its downstream quality gate are now terminal **SUCCESS**. Artifact #17132764980 was inspected: all 260 requests returned HTTP 200, with zero 404 / redirects / crawler transport errors / accepted false positives; 29 links to out-of-scope hosts were skipped; the five prior guide timeouts did not recur. Retain the separate SiteOne warning list (notably generic Brotli/security/accessibility checks) as TO_VERIFY / nonblocking rather than changing global settings from this scan.
 3. Only after production smoke + browser + crawl + quality gate pass, select the next bounded existing-route product-quality task from current source, not a stale backlog candidate.
 4. Continue the no-copy-change technical/product construction path: route/rendering consistency, internal discovery, keyboard/mobile/accessibility, input/output integrity, privacy/data flow, first-party asset reliability and real user task completion.
 5. Reconcile the existing Issue #64 and the mainline checkpoint after each cohesive batch. Keep one authoritative backlog and avoid repeated full-site audits or unnecessary Actions runs.
