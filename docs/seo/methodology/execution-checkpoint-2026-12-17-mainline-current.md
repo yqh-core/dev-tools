@@ -2,7 +2,7 @@
 
 **Repository:** `yqh-core/dev-tools`  
 **Current Main:** `9afef01cb8bcc0803a428f81919ef2ff628c07ed` (PR #615 merged).  
-**Last Production-verified application baseline:** `091167d688352aea7a1b7d8b5af9dcee62ab8708` (PR #610; PR #615 deployment/crawl checks pending).  
+**Current Production-deployed application revision:** `9afef01cb8bcc0803a428f81919ef2ff628c07ed` (PR #615; exact deploy and post-deploy smoke SUCCESS). **Last fully accepted Production SEO crawl baseline:** `091167d688352aea7a1b7d8b5af9dcee62ab8708` (PR #610; full crawl + quality gate SUCCESS).  
 **Scope:** DigDevBox Main only. No traffic, GSC, GA4, Bing performance, rankings, ad-performance, earnings or revenue data accessed.
 
 ## Latest continuation — PR #615 merged (2026-12-17)
@@ -21,12 +21,15 @@
 - PR squash-merged to Main as [`9afef01cb8bcc0803a428f81919ef2ff628c07ed`](https://github.com/yqh-core/dev-tools/commit/9afef01cb8bcc0803a428f81919ef2ff628c07ed).
 - Post-merge Main exact-tree reuse: CI classifier success; Verify classifier success; aggregate Build **SUCCESS**. Main application validation was safely reused from the exact successful PR-head check; API Studio validation was skipped because no API Studio paths changed.
 
-### Production release verification — pending, not inferred
+### Production release verification — deployed + Smoke SUCCESS; fresh crawl gate FAILED on one asset 404
 - Exact Cloudflare Git deployment identity is now confirmed by the deployment-wait job in the Production crawl workflow.
 - Post-deploy SEO smoke [#50068905880](https://github.com/yqh-core/dev-tools/actions/runs/50068905880): terminal **SUCCESS**. Both `production-smoke` and `production-homepage-visual` jobs passed. The checks covered the deployed crawler-facing pages / build identity, Unit Converter SI/IEC notation and EN/ZH interactions, Crontab five-field behavior, HTTP Status Checker route and mocked journeys, Random Port Generator production assets and Generate/Refresh/Copy journeys, enforcing-only Production CSP, plus live homepage screenshots at 320 / 360 / 390 / 1440px.
-- SEO Production crawl audit [#50068905671](https://github.com/yqh-core/dev-tools/actions/runs/50068905671): deployment wait, direct Brotli negotiation, hashed-asset cache / revalidation and legacy noindex checks all completed **SUCCESS**. The polite Main-site crawl is **IN PROGRESS**; report upload and downstream crawl quality gate remain pending.
-- Last confirmed Production application revision remains `091167d` from PR #610, with Smoke #50054003254 and Production crawl / quality gate #50054002956 successful (260 URLs; HTTP 200 = 260; zero 404, redirect hops, crawler transport errors and accepted false positives; 29 out-of-scope links skipped).
-- Do not call PR #615 deployed or Production-verified until the exact new Cloudflare deployment identity is confirmed and the post-deploy smoke plus crawl quality gate reach terminal SUCCESS.
+- Post-deploy SEO smoke [#50068905880](https://github.com/yqh-core/dev-tools/actions/runs/50068905880): terminal **SUCCESS** on Main `9afef01`; both the crawler-facing / build-identity / route / CSP job and live homepage visual/browser job passed. Coverage includes Unit Converter SI/IEC and EN/ZH, Crontab five-field behavior, HTTP Status Checker, Random Port Generator production assets and Generate/Refresh/Copy, enforcing-only Production CSP, and homepage artifacts at 320 / 360 / 390 / 1440px.
+- Production SEO crawl [#50068905671](https://github.com/yqh-core/dev-tools/actions/runs/50068905671): deployment wait and Main crawl job **SUCCESS**; artifact `seo-crawl-main` ID `17124855503` (168,292 bytes). The downstream Main growth-site quality gate [job #154364420312](https://github.com/yqh-core/dev-tools/actions/runs/50068905671/job/154364420312) completed **FAILURE**.
+- Exact crawler evidence: 260 URLs, HTTP 200 = 259, HTTP 404 = 1; zero redirect hops, zero crawler transport errors, zero accepted false positives, 26 out-of-scope skipped. The 404 is the first-party JS asset `/assets/index-5ff49051.js`, discovered from the HTTP-200 document `/ipv4-subnet-calculator/`. The route guide also returned HTTP 200. This is not evidence that the page URL itself is 404 or that Google classifies it as a soft 404.
+- Track the finding in [Issue #617](https://github.com/yqh-core/dev-tools/issues/617). Focused [PR #618](https://github.com/yqh-core/dev-tools/pull/618) adds response-level same-origin JS/CSS failure capture and the existing IPv4 calculations / invalid-input / next-previous / 320px journeys to the exact Production browser suite. Root cause remains **UNKNOWN**; the crawl gate is not weakened and no cache/Cloudflare change is justified by the present evidence.
+- **Last fully accepted Production SEO crawl baseline:** `091167d688352aea7a1b7d8b5af9dcee62ab8708` (PR #610; crawl/quality gate #50054002956 SUCCESS: 260/260 HTTP 200, zero 404, redirect hops and crawler transport errors; 29 out-of-scope links skipped). This is the last accepted whole-site crawl, not the current deployed application revision.
+- Do not claim fresh Main Production SEO acceptance until PR #618's exact-head gates pass, the Production IPv4 browser asset/task suite passes on the exact deployed Main SHA, and a fresh Main Production crawl + downstream quality gate completes SUCCESS with no untriaged first-party asset 404.
 
 ## SEO architecture and release boundaries
 - Preserve 121 tool routes, 121 EN + 121 ZH guide records, 116 primary keyword records + 5 intentional aliases, the 30% guide-novelty floor and the last verified 206-URL Sitemap baseline.
