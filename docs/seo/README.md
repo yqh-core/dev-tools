@@ -17,8 +17,6 @@
 This pointer supersedes older dated Mainline snapshots below. Historical evidence remains available. No traffic, Search Console, analytics, ranking, advertising-performance or revenue data is included.
 ---
 
----
-
 ## Historical Mainline status — 2026-12-15 (superseded by the 2026-12-16 checkpoint)
 
 **Application Main at this historical snapshot:** `cf45630f15bdda820b1f5cb9f64a3653c77fb75d` (PR #584 squash merge; PR #583 is its parent).
