@@ -1,7 +1,7 @@
 import {
   calculatePartToWhole,
   calculatePercentOf,
-  calculatePercentageAdjustment,
+  calculateBatchPercentageAdjustment,
   calculatePercentageChange,
   calculatePercentageDifference,
 } from './percentage-calculator.math';
@@ -125,7 +125,7 @@ export function runPercentageBatch(
         break;
       }
       case 'adjustment': {
-        const { increase: increased, decrease: decreased } = calculatePercentageAdjustment(a, b);
+        const { increase: increased, decrease: decreased } = calculateBatchPercentageAdjustment(a, b);
         formula = `Increase: ${numberText(a)} × (1 + ${numberText(b)} ÷ 100) = ${numberText(increased)}; Decrease: ${numberText(a)} × (1 − ${numberText(b)} ÷ 100) = ${numberText(decreased)}`;
         result = `Increase: ${numberText(increased)} | Decrease: ${numberText(decreased)}`;
         break;

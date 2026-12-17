@@ -66,10 +66,22 @@ export function calculatePercentageAdjustment(
   value: number,
   percentage: number,
 ): { increase: number; decrease: number } {
-  // Preserve the original operation order for ordinary finite products so
-  // familiar results (for example 100 + 15%) do not gain a rounding artifact.
-  // If the shared delta multiplication overflows, calculate each final value
-  // directly: those results may still fit in the supported Number range.
+  // Match the existing primary UI formula and its established rounding.
+  return {
+    increase: value * (1 + percentage / 100),
+    decrease: value * (1 - percentage / 100),
+  };
+}
+
+/**
+ * Batch mode historically used one shared delta. Preserve that ordinary-range
+ * output, but fall back to direct final-value formulas if the delta product
+ * overflows even though the requested increase/decrease results are finite.
+ */
+export function calculateBatchPercentageAdjustment(
+  value: number,
+  percentage: number,
+): { increase: number; decrease: number } {
   const product = value * percentage;
   if (Number.isFinite(product)) {
     const delta = product / 100;
@@ -79,8 +91,5 @@ export function calculatePercentageAdjustment(
     };
   }
 
-  return {
-    increase: value * (1 + percentage / 100),
-    decrease: value * (1 - percentage / 100),
-  };
+  return calculatePercentageAdjustment(value, percentage);
 }

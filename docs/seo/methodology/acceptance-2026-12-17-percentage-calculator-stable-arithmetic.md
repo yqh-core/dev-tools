@@ -21,7 +21,7 @@ The previous expressions could overflow or underflow before the final operation:
 - Preserve the existing part-to-whole ratio-first operation order whenever the ratio is non-zero; scale the denominator only when the ratio underflows to zero.
 - Preserve the direct percentage-change formula for ordinary inputs and use a ratio fallback only when the subtraction overflows.
 - Preserve the direct symmetric-difference formula for ordinary inputs and normalize both operands by their maximum magnitude when the direct numerator/denominator is non-finite or underflows.
-- Calculate batch increase/decrease results independently using `value * (1 ± percentage / 100)`, matching the existing primary UI.
+- Keep the primary UI's original direct final-value formula unchanged. In batch mode, preserve its established shared-delta result for ordinary finite products and fall back to direct final-value formulas only when the delta multiplication overflows.
 - Keep genuine non-finite final results rejected by the current batch row error handling and blank primary result states.
 
 ## Acceptance tests

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   calculatePartToWhole,
   calculatePercentOf,
+  calculateBatchPercentageAdjustment,
   calculatePercentageAdjustment,
   calculatePercentageChange,
   calculatePercentageDifference,
@@ -32,8 +33,10 @@ describe('stable percentage arithmetic', () => {
     expect(calculatePercentageDifference(5e-324, 0)).toBe(200);
   });
 
-  it('calculates large increase/decrease outputs without overflowing a shared delta', () => {
-    expect(calculatePercentageAdjustment(1e155, 1e155)).toEqual({
+  it('preserves the primary UI adjustment formula and the batch adjustment output', () => {
+    expect(calculatePercentageAdjustment(80, 15)).toEqual({ increase: 92, decrease: 68 });
+    expect(calculateBatchPercentageAdjustment(100, 15)).toEqual({ increase: 115, decrease: 85 });
+    expect(calculateBatchPercentageAdjustment(1e155, 1e155)).toEqual({
       increase: 1e308,
       decrease: -1e308,
     });
