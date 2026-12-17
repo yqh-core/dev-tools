@@ -25,13 +25,16 @@ test.describe('P1 browser acceptance - IPv4 Subnet Calculator', () => {
     const failures: string[] = [];
     failedFirstPartyAssets.set(page, failures);
 
-    // This listener is installed before navigation so it sees the initial bundle
-    // and the route's lazy-loaded Vue chunk, including the chunk that failed in
-    // the 2026-12-17 Production crawl.
+    // Install before navigation so the listener sees the initial app entry
+    // and any route-specific imports. The failed Production URL is confirmed to
+    // be a first-party script, but its exact position in the served asset graph
+    // is not yet attributed.
     page.on('response', (response) => {
       const request = response.request();
-      if (isFirstPartyAsset(request) && !response.ok()) {
-        failures.push(`${request.url()} → HTTP ${response.status()}`);
+      const status = response.status();
+      // A 304 is a valid cache revalidation response for an existing asset.
+      if (isFirstPartyAsset(request) && !response.ok() && status !== 304) {
+        failures.push(`${request.url()} → HTTP ${status}`);
       }
     });
     page.on('requestfailed', (request) => {
