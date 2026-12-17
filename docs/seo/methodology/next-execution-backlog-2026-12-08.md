@@ -1,19 +1,33 @@
-## Current execution overlay — 2026-12-17 (PR #615 deployed; IPv4 asset crawl gate blocked)
+## Current execution overlay — 2026-12-17 (PR #619 consolidated; IPv4 asset follow-up)
 
-**Current Main:** `9afef01cb8bcc0803a428f81919ef2ff628c07ed`.  
-**Current Production-deployed app:** `9afef01cb8bcc0803a428f81919ef2ff628c07ed` (Smoke SUCCESS). **Last accepted whole-site Production crawl:** `091167d688352aea7a1b7d8b5af9dcee62ab8708`.
+**Current Main:** `cbcec7d3765f1d8a13d86d250dbb90db3ef932d4` (PR #616 merged).  
+**Current Production-deployed application:** `9afef01cb8bcc0803a428f81919ef2ff628c07ed` (PR #615; full post-deploy Smoke SUCCESS).  
+**Last accepted whole-site Production crawl:** `091167d688352aea7a1b7d8b5af9dcee62ab8708` (PR #610; full crawl + quality gate SUCCESS).
 
-- PR [#615](https://github.com/yqh-core/dev-tools/pull/615) is merged. The existing List Converter route now trims normalized items before empty-line removal, duplicate removal, reverse and sort; trim-disabled whitespace semantics are preserved.
-- Exact PR-head CI #50065301500, Main Verify #50065301468 (Chromium, responsive artifacts and Build) and CoderKit / API Studio Pages Previews all completed SUCCESS. Main squash merge: `9afef01cb8bcc0803a428f81919ef2ff628c07ed`.
-- Post-merge exact-tree classifier / Aggregate Build completed successfully; the existing successful PR-head Main validation was reused. This is not a new Production result.
-- Exact Cloudflare Git deployment identity and full Post-deploy Main SEO smoke [#50068905880](https://github.com/yqh-core/dev-tools/actions/runs/50068905880) are **SUCCESS**, including the Production browser journeys and homepage screenshots. Production crawl [#50068905671](https://github.com/yqh-core/dev-tools/actions/runs/50068905671) collected the 260-URL report, but its downstream quality gate **FAILED** on one first-party JS 404: `/assets/index-5ff49051.js` referenced by `/ipv4-subnet-calculator/` (page itself HTTP 200). Totals: 259 HTTP 200 / 1 HTTP 404 / 0 redirects / 0 crawler transport errors. Track [Issue #617](https://github.com/yqh-core/dev-tools/issues/617); [PR #618](https://github.com/yqh-core/dev-tools/pull/618) adds a route-specific Production asset + task regression. Root cause UNKNOWN; do not whitelist, alter cache settings or claim accepted crawl.
-- Preserve the existing 121-route source of truth, 121 EN + 121 ZH guide records, 116 primary keywords + 5 aliases, 30% guide novelty floor, English-first single-URL model, 206-URL last verified Sitemap baseline and S1–S12 / S1′ copy freeze.
-- Next Main-site engineering work remains existing-route and evidence-led: validate real task behavior, data integrity, privacy boundaries, permissions, accessibility and failure/retry states. Do not create a new page or guide without independently distinct user intent, implemented functionality and unique first-hand value.
-- Security / privacy gates remain separate: Issue #195 needs exact Production response-origin and Worker compatibility evidence before any CSP/CORS changes; Issue #196 needs owner-side publisher / Policy Center / Regulatory-TCF / CMP evidence before AdSense changes. Do not add `unsafe-eval`, alter global ACAO, enable or migrate optional trackers, edit protected EN/ZH disclosures, or make Cloudflare / account changes from source defaults alone.
-- Commercial model remains free/local-first features + organic search acquisition + AdSense only after property-specific approval and compliance; no paywall, subscriptions, paid API quota, paid downloads, checkout or affiliate fallback.
-- No traffic, GSC, GA4 event, Bing performance, rankings, ad-performance, earnings or revenue data accessed.
+### Current production issue — Issue #617
+- Main Production crawl #50068905671 against the PR #615 release found one first-party JS asset 404: `/assets/index-5ff49051.js`, discovered from the HTTP-200 `/ipv4-subnet-calculator/` page. The route and guide HTML themselves returned HTTP 200. The 260-URL crawl had 259 HTTP 200 / 1 HTTP 404 / zero redirects / zero crawler transport errors; its downstream enforced quality gate failed.
+- Root cause remains UNKNOWN; the artifact did not include the exact served HTML, complete dynamic-import asset graph or Cloudflare deployment asset manifest. Do not infer cache staleness or hash mismatch cause. Do not whitelist, redirect, robots-block, purge cache or weaken the crawl gate.
+- Earlier duplicate [PR #618](https://github.com/yqh-core/dev-tools/pull/618) is CLOSED / NOT MERGED. The only active implementation is [PR #619](https://github.com/yqh-core/dev-tools/pull/619).
 
----
+### PR #619 — production asset guard + follow-up crawl wiring
+- Existing IPv4 E2E now records same-origin JS/CSS response failures and request failures from before page navigation; rejects non-2xx while accepting valid HTTP 304 cache revalidation. Adds a focused loaded-tool assertion; retains existing calculations, invalid prefix, Next/Previous navigation and 320px layout checks.
+- Post-deploy Production browser job runs the IPv4 suite only after the separate deployed-app identity gate passes. Test harness checkout uses current Main; deploy identity remains a separately validated `deploy_sha`. The CI/Verify ownership contract now prevents regressions in this separation.
+- Added a Main-only crawl-control classification for edits to `.github/workflows/post-deploy-seo-smoke.yml`. This ensures the merged follow-up launches an actual Main Production crawl even though the PR only changes non-deployable test/workflow files. It does not wait for a new app deploy and does not fan out to DigImg or other child sites.
+- Acceptance details: [IPv4 production asset methodology](./acceptance-2026-12-17-ipv4-subnet-production-assets.md). Keep the issue OPEN until exact-head CI + Verify + applicable preview checks pass, the exact-deployed Production IPv4 browser suite passes, and a new Main Production crawl plus its downstream quality gate both actually execute and pass without untriaged first-party asset errors.
+
+### Production evidence classification
+- Docs/control-only workflow records #50072405732 (SEO crawl) and #50072405894 (post-deploy smoke) have overall SUCCESS but their actual crawl, enforcement, production-smoke and homepage-visual jobs were SKIPPED by scope classification. They are not new Production crawl/Smoke acceptance and do not close #617.
+- PR #615's deployment and post-deploy Smoke are accepted; its fresh SEO crawl's downstream quality gate failed. Keep those evidence layers separate.
+- Mainline status and acceptance details are maintained in [execution checkpoint 2026-12-17](./execution-checkpoint-2026-12-17-mainline-current.md).
+
+### Architecture and commercial boundaries
+- Preserve 121 tool routes, 121 EN + 121 ZH guide records, 116 primary keywords + 5 intentional aliases, 30% guide novelty floor, English-first single-URL model, last verified 206-URL Sitemap baseline, and S1–S12 / S1′ protected-copy freeze.
+- Use the existing route/keyword/cluster/guide/canonical/robots/sitemap/prerender sources of truth. Prioritize correctness, assets, initial/rendered canonical parity, privacy-safe processing, accessibility and failure/retry states. No new URL or guide without separate user intent, real functionality and original first-hand value.
+- Main docs confirm Google's 2026-12-17 guidance: initial HTML and rendered canonical should match; don't use JavaScript to remove a source-level noindex from a page intended for indexing. Current SSR/build/hydration canonical implementation already uses the same helper; no public copy or route change needed.
+- All products remain free/local-first. Google organic Search is discovery; AdSense is the intended revenue mechanism only after per-site Sites approval, Policy Center / Regulatory-TCF and certified CMP requirements are satisfied. Issue #196 remains BLOCKED / UNKNOWN. GA4 analytics consent is not an advertising CMP. No review request, ad placement, Auto ads, CMP/consent, publisher-account, Cloudflare/DNS or Production change.
+- No traffic, GSC, GA4, Bing performance, rankings, ad performance, earnings or revenue data accessed. No paid spend.
+
+------
 
 ## Historical candidate overlay — 2026-12-17 (List Converter trim normalization; superseded by merged closeout above)
 
