@@ -1,16 +1,22 @@
-# Current Mainline pointer — 2026-12-16
+# Current Mainline pointer — 2026-12-17
 
-**Main HEAD before this final acceptance documentation update:** `ffed00de78adfabac8b20880c56cbdf1e51ede0a` (PR #604 merged; post-merge CI [#49807858874](https://github.com/yqh-core/dev-tools/actions/runs/49807858874) and Verify [#49807858860](https://github.com/yqh-core/dev-tools/actions/runs/49807858860) both **SUCCESS**).  
-**Current application-source Main:** `9543792c4444ab3e7972369012db07ebea3dd672` (PR #597; no later application-source change is present in Main).  
-**Verified Production build marker:** `48c6a6780732d19478db77d46b1fb8301f4abf1e`, a proven descendant of application Main `9543792`. GitHub compare confirms the intervening commits changed only workflows, deployment/crawl validation scripts/tests and SEO documentation; no application route, `src/`, `public/` or built product source changed.  
-**Production SEO crawl:** [#49797518016](https://github.com/yqh-core/dev-tools/actions/runs/49797518016), exact Production target `48c6`; wait, crawl and quality gate **SUCCESS**. 260 URLs visited; 257 HTTP 200; zero 404; zero redirect hops; three crawler transport timeouts; zero accepted false positives; 26 out-of-scope links skipped. Random Port Generator route and guide returned HTTP 200.  
-**Random Port Generator live task acceptance:** post-deploy smoke [#49807162839](https://github.com/yqh-core/dev-tools/actions/runs/49807162839) targeted application `9543792`, accepted the proven Production marker `48c6`, then ran the browser lane: first-party JS/CSS assets, Generate, Refresh, exact clipboard Copy and 320px layout; **2 passed / 0 failed**.  
-**Incident:** [#590](https://github.com/yqh-core/dev-tools/issues/590) is **CLOSED / OPERATIONALLY RESOLVED** after the current Production crawl and browser acceptance. The historical cause of the Dec 15 hashed-asset mismatch remains UNKNOWN; do not invent a cache or publication explanation.  
-**Workflow/acceptance changes:** [PR #600](https://github.com/yqh-core/dev-tools/pull/600) safeguards proven docs-only Main advances; [PR #602](https://github.com/yqh-core/dev-tools/pull/602) adds the Production browser journey; [PR #603](https://github.com/yqh-core/dev-tools/pull/603) and [PR #604](https://github.com/yqh-core/dev-tools/pull/604) refresh and correct the checkpoint pointers.  
-**SEO safeguards:** retain the 121-route source-of-truth, 30% guide novelty threshold, English-first single-URL structure, and S1–S12/S1′ public-copy freeze. No bulk thin pages or parallel SEO registries.  
-**Commercialization:** all user-facing products remain free/local-first; Google organic Search is acquisition and AdSense is the intended revenue path only after owner-side approval. [#196](https://github.com/yqh-core/dev-tools/issues/196) remains **BLOCKED / UNKNOWN** pending current Sites, Policy Center and certified CMP/TCF evidence.
+**Current Main HEAD:** `071336d9673b6f91d832ab9dd3ebb32323c4aeea` (PR #606 merged). Exact-head CI [#49854010117](https://github.com/yqh-core/dev-tools/actions/runs/49854010117) and independent Verify [#49854010094](https://github.com/yqh-core/dev-tools/actions/runs/49854010094) both **SUCCESS**; the existing htpasswd Chromium spec ran in the 580-pass / 0-fail Main cohort. CoderKit and API Studio branch Previews succeeded.
 
-This pointer supersedes older dated Mainline snapshots below. Historical evidence is retained, but older active-candidate labels are not current status. No traffic, Search Console, analytics, ranking, advertising-performance or revenue data is included in this checkpoint.
+**Post-merge workflows:** CI [#49976263078](https://github.com/yqh-core/dev-tools/actions/runs/49976263078) and Verify [#49976263184](https://github.com/yqh-core/dev-tools/actions/runs/49976263184) completed **SUCCESS**. Verify aggregate Build succeeded; Main/API Studio validation were skipped by the exact-tree reuse classifier after exact PR-head validation. Main Production SEO smoke [#49976378270](https://github.com/yqh-core/dev-tools/actions/runs/49976378270) and Production crawl [#49976378328](https://github.com/yqh-core/dev-tools/actions/runs/49976378328) were still in progress at this checkpoint; do not describe `071336d` as Production-verified until they finish with the exact deployed application identity.
+
+**Last verified Production marker before PR #606:** `48c6a6780732d19478db77d46b1fb8301f4abf1e`, proven for application Main `9543792c4444ab3e7972369012db07ebea3dd672`. Previous crawl [#49797518016](https://github.com/yqh-core/dev-tools/actions/runs/49797518016): 260 URLs, 257 HTTP 200, zero 404, zero redirects, three crawler transport timeouts, zero accepted false positives, 26 out-of-scope links skipped. These timeout observations are not confirmed page failures.
+
+**PR #606:** [fix(htpasswd): remove preset credentials and balance APR1 salts](https://github.com/yqh-core/dev-tools/pull/606), merged as `071336d`. Removes the public `admin / myPassword` preset, requires user-entered credentials, masks both password fields, and uses the existing unbiased random helper for APR1 salt characters. Existing route and tests only; no URL, public SEO copy or SEO registry changes.
+
+**SEO safeguards:** 121 tool routes; 121 EN + 121 ZH guide records; 116 primary keyword records + 5 intentional aliases; 206 Sitemap URLs in the previously verified baseline; 30% guide novelty floor; English-first single-URL indexation; S1–S12/S1′ public-copy freeze. No bulk thin pages or parallel SEO registries.
+
+**Commercialisation:** all user-facing products remain free. Organic Search is acquisition; AdSense is the intended revenue path only after site-specific owner-side approval and policy/consent evidence. Issue [#196](https://github.com/yqh-core/dev-tools/issues/196) remains **BLOCKED / UNKNOWN** pending Sites/ads.txt, Policy Center Regulatory/TCF and Privacy & Messaging / certified CMP evidence. Analytics consent is not advertising consent. Public About/FAQ/Privacy copy remains held by S1′.
+
+**Google Search Central review (2026-12-17):** prioritize people-first, original, task-completing tools and guides; keep links crawlable as descriptive anchors with `href`; do not multiply near-duplicate pages or produce scaled low-value content. Official references and implementation notes are in [the 2026-12-17 execution checkpoint](./methodology/execution-checkpoint-2026-12-17-mainline-current.md).
+
+This pointer supersedes older dated Mainline snapshots below. Historical evidence remains available. No traffic, Search Console, analytics, ranking, advertising-performance or revenue data is included.
+---
+
 ---
 
 ## Historical Mainline status — 2026-12-15 (superseded by the 2026-12-16 checkpoint)
