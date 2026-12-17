@@ -357,3 +357,30 @@ A second, broader source audit is recorded in [privacy-data-handling-disclosure-
 - About's "we collect nothing" and the FAQ's blanket "not stored" statements need careful reconciliation with optional GA4 analytics, browser-local persistence and route-specific request behavior. Analytics consent is not AdSense advertising consent.
 
 This is source-level documentation only. No public About/FAQ/Privacy copy or storage/network behavior was changed. Preserve S1′ and keep all copy edits **PREPARED / NOT AUTHORIZED** until formal clearance. Do not claim the three known routes exhaust every network-capable tool; the full 121-tool request inventory is not complete. AdSense remains BLOCKED / UNKNOWN pending owner-side Sites, Policy Center (including Regulatory/TCF) and Privacy & Messaging/CMP evidence.
+
+
+---
+
+## Latest main-site continuation — 2026-12-17 (htpasswd trust correction and release boundary)
+
+- Mainline PR [#606](https://github.com/yqh-core/dev-tools/pull/606) was squash-merged as `071336d9673b6f91d832ab9dd3ebb32323c4aeea`. It removes the publicly visible default `admin / myPassword` credential from `/htpasswd-generator/`, starts with empty username/password fields, fails closed when omitted, masks both password-entry fields and reuses the shared unbiased rejection-sampling helper for APR1 salt characters.
+- Exact PR-head CI [#49854010117](https://github.com/yqh-core/dev-tools/actions/runs/49854010117) and independent Verify [#49854010094](https://github.com/yqh-core/dev-tools/actions/runs/49854010094) passed; Main Chromium completed 580 passed / 0 failed, and CoderKit / API Studio Preview deployments succeeded.
+- Post-merge CI [#49976263078](https://github.com/yqh-core/dev-tools/actions/runs/49976263078) and Verify [#49976263184](https://github.com/yqh-core/dev-tools/actions/runs/49976263184) completed SUCCESS. Production SEO smoke [#49976378270](https://github.com/yqh-core/dev-tools/actions/runs/49976378270) and crawl [#49976378328](https://github.com/yqh-core/dev-tools/actions/runs/49976378328) were still in progress at checkpoint time; the pre-merge Production marker `48c6a67` is not evidence that merged `071336d` is live.
+- All user-facing products remain free. No paid tier, account, checkout, hosted storage, paid API, affiliate or sponsorship work was introduced.
+- AdSense remains BLOCKED / UNKNOWN under Issue #196 pending current owner-side Sites/ads.txt, Policy Center (including Regulatory/TCF) and Privacy & Messaging / certified CMP evidence. No review request, ad placement, Auto ads, account, CMP or consent setting changed.
+- Public About / FAQ / Privacy copy remains held by S1′. The 121-route data-flow inventory is a source review, not a complete transitive dependency or Cloudflare/provider retention attestation; do not publish universal “nothing is stored” or “all tools are local-only” statements.
+- No traffic, GSC, GA4, Bing performance, ranking, ad-performance or revenue data accessed. No manual Production deployment, DNS, Cloudflare, Pages, Worker, billing or runner setting changed.
+- Detailed release identity, Google Search Central review and next execution order: [2026-12-17 main-site SEO checkpoint](../methodology/execution-checkpoint-2026-12-17-mainline-current.md).
+
+
+
+---
+
+## Production verification after PR #606 — 2026-12-17
+
+- Exact Main application commit `071336d9673b6f91d832ab9dd3ebb32323c4aeea` is now confirmed deployed to Cloudflare Pages. The wait job recorded the exact commit; the live homepage build marker returned that same SHA.
+- Production SEO smoke [#49976378270](https://github.com/yqh-core/dev-tools/actions/runs/49976378270) **SUCCESS**. It verified the production root and canonical host, robots, Sitemap, sampled legacy noindex directives, tool/guide routes, unique social-card files, Unit Converter, Crontab Generator, Production enforcing-only CSP and the responsive browser flows.
+- Production crawl [#49976378328](https://github.com/yqh-core/dev-tools/actions/runs/49976378328), crawl job [#154048315265](https://github.com/yqh-core/dev-tools/actions/runs/49976378328/job/154048315265), and quality gate [#154050316794](https://github.com/yqh-core/dev-tools/actions/runs/49976378328/job/154050316794) all **SUCCESS**: 260/260 HTTP 200, zero 404, zero redirect hops, zero crawler transport failures, zero false positives, 26 out-of-scope links skipped.
+- Tool-level diagnostics remain separately classified: five direct edge Brotli probes passed, while SiteOne's aggregate analyzer reported Brotli warnings for 251 HTML pages; its 502 security warning records are 251 wildcard ACAO and 251 generic CSP-strength warnings, not 502 HTTP responses. Existing Issue #195 is the source/security track; no CORS, CSP, Cloudflare or compression setting was changed.
+- No traffic, GSC, GA4, Bing performance, ranking, ad-performance or revenue data accessed. AdSense remains BLOCKED / UNKNOWN; all user-facing products remain free, and no account, CMP, consent or advertising setting changed.
+
