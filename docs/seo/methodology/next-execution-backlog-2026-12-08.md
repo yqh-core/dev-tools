@@ -1,38 +1,45 @@
 # DigDevBox SEO execution backlog — current Main overlay (2026-12-17)
 
-## Current execution overlay — PR #619 production acceptance complete
+## Current execution overlay — PR #620 merged; Production acceptance blocked on route HTML identity
 
 **Current Main:** `f90d9182ceab103b1d87ef25d4678f3400219694` (PR #620 merged).  
-**Last Production-deployed app accepted before PR #620:** `9afef01cb8bcc0803a428f81919ef2ff628c07ed`; PR #620 changes the existing Phone Parser app UI and the new deploy is currently being verified.  
-**Latest accepted Main Production crawl:** [#50085909772](https://github.com/yqh-core/dev-tools/actions/runs/50085909772), attempt 2; SiteOne crawl and downstream quality gate **SUCCESS**.
+**Latest observed Pages deployment:** exact `f90d9182ceab103b1d87ef25d4678f3400219694` accepted by the deployment check; the Production homepage served its exact marker. This does not yet establish whole-site Production acceptance.  
+**Last fully accepted Production application:** `9afef01cb8bcc0803a428f81919ef2ff628c07ed`; post-deploy Smoke #50085908665 and Main-only crawl #50085909772 + quality gate completed **SUCCESS** under PR #619.  
+**New Smoke:** [#50092137772](https://github.com/yqh-core/dev-tools/actions/runs/50092137772) **FAILURE** on `/json-diff/` Googlebot/browser marker divergence.  
+**New crawl:** [#50092136955](https://github.com/yqh-core/dev-tools/actions/runs/50092136955) deployment wait **SUCCESS**; SiteOne crawl is **IN PROGRESS**; artifact and downstream gate not yet available.
 
-### Closed production asset incident — Issue #617
-- Production Smoke #50085908665 and its full browser lane **SUCCESS**. The current Production homepage marker was accepted as `9afef01...`; homepage and priority-route Googlebot/browser markers matched, including the IPv4 route.
-- The IPv4 Production browser test passed first-party JS/CSS resource loading, calculator readiness, subnet calculations, block navigation and 320px layout.
-- Fresh Main-only crawl #50085909772 + its downstream quality gate **SUCCESS**. Inspected artifact #17132905836: 260 requests; HTTP 200 = 255; 404 = 0; redirects = 0; accepted false positives = 0; out-of-scope links skipped = 26.
-- Five separate crawler transport warnings remain: `-2:TIMEOUT` on `/guides/json-to-yaml-converter/`, `/guides/api-debugger/`, `/guides/yaml-to-json-converter/`, `/guides/text-statistics/`, and `/guides/password-generator/`. These are not HTTP 404s; the quality gate surfaced them separately as warnings and passed. Compare them against the next deployed-site crawl before diagnosing them as persistent page problems.
-- The old `index-5ff49051.js` failure has not reappeared in the fresh crawl. The historical serving layer remains UNKNOWN because the original crawl lacks raw served HTML and response headers. No cache purge, allowlist, redirect, robots or speculative Pages/Cloudflare configuration change.
-- Issue #617 is **CLOSED / COMPLETED** on current Production acceptance, not on an inferred historical root cause.
+### Production HTML user-agent mismatch — Issue #624
 
-### PR #620 — Phone Parser CSV safety improvement merged; Production verification pending
-- [PR #620](https://github.com/yqh-core/dev-tools/pull/620) merged by squash as Main `f90d9182ceab103b1d87ef25d4678f3400219694` from exact head `80c3ade3cb46c58b0bdc7060083d9f5df5c102ec`.
-- Existing Phone Parser batch CSV now offers explicit spreadsheet-safe and raw export formats. Safe mode prefixes a tab to cells beginning (after whitespace/BOM) with common spreadsheet formula triggers (`=`, `+`, `-`, `@`, tab/CR/LF and full-width equivalents); raw mode retains the original cell values. The UI states the leading-tab trade-off.
-- Unit and browser tests cover common triggers, quotes, whitespace/BOM, international phone numbers, formula-like unparseable input and both download formats.
-- Exact-head CI #50088266194 and independent Main Verify #50088266115: **SUCCESS**, including the full Main Chromium cohort, CSV download regression, responsive screenshot uploads, artifact integrity and aggregate Build. CoderKit and API Studio Preview checks: **SUCCESS**; API Studio-specific validation was path-skipped. Production acceptance is still pending for new Main.
+- Exact deployed target: `f90d9182ceab103b1d87ef25d4678f3400219694`; homepage marker: `f90d9182ceab103b1d87ef25d4678f3400219694`.
+- `/json-diff/` smoke observation: Googlebot marker `f90d9182ceab103b1d87ef25d4678f3400219694`; normal browser marker `7c1a3a69b5b1d745d2f22cff33f371d7d4d12d94`.
+- The smoke sends both variants with `Cache-Control: no-cache`; no response headers or raw body hashes were saved, so the serving-layer cause is **UNKNOWN**.
+- Keep the fail-closed marker comparison. Next diagnostic acceptance must capture status, final URL, body SHA-256, marker and safe response headers for each UA, then repeat to establish reproducibility.
+- Do not purge cache, change Cloudflare / Pages configuration, whitelist assets, redirect, alter robots, change canonical metadata or manually dispatch duplicate Actions as a workaround.
+- Detailed evidence and acceptance criteria: [Issue #624](https://github.com/yqh-core/dev-tools/issues/624) and [the 2026-12-17 acceptance record](acceptance-2026-12-17-production-html-ua-mismatch.md).
 
-### Next engineering focus
-1. Complete the new PR #620 Production deployment identity, browser smoke, fresh Main-only crawl and downstream quality gate. The pre-merge CI/Verify/Preview checks are complete but are not Production acceptance.
-2. Compare the five guide `-2:TIMEOUT` URLs with the fresh crawl. They are distinct crawler transport failures, not HTTP 404s. If the same URLs recur, capture route-level response evidence before any content, routing, cache or infrastructure edit.
-3. Re-check the four response-time outliers above. Their response sizes and HTTP 200 status were unchanged versus the prior scan, and crawler configuration was identical; do not modify source or edge settings from one anomalous scan.
-4. Continue existing-route correctness, accessibility, privacy/data-integrity and first-party asset reliability work. No new page, guide or keyword-map promotion without distinct intent, implemented functionality and first-hand value.
-5. Keep public S1–S12 / S1′ copy frozen; use existing route/keyword/cluster/guide/canonical/robots/sitemap/prerender sources of truth. Preserve 121 tool routes, 121 EN + 121 ZH guide records, 116 primary keyword records + 5 aliases, 30% novelty floor, English-first single-URL indexation and the last verified 206-URL Sitemap structure unless a formal plan update is justified.
+### PR #620 — Phone Parser CSV export merged; release not yet accepted
+
+- Existing route `/phone-parser-and-formatter/` now offers separate spreadsheet-safe and raw CSV downloads; safe mode documents its leading-tab value change and raw mode preserves original cells.
+- Exact PR-head CI #50088266194 / Verify #50088266115 and post-merge Main CI #50092054087 / Verify #50092054282: **SUCCESS**. This does not clear the Production Smoke failure.
+- Pages deployment exact SHA `f90d9182ceab103b1d87ef25d4678f3400219694` and homepage marker are verified, but the route identity smoke failed and follow-on browser/visual jobs were skipped. Do not describe the new CSV UI as fully Production-accepted until the whole release gate succeeds.
+
+### Next execution order
+
+1. Resolve the `/json-diff/` user-agent build-marker divergence with response headers and saved body evidence; keep the guard strict and do not speculate about root cause.
+2. Finish inspecting crawl #50092136955 after its SiteOne job and downstream quality gate become terminal. Review all 260-site-scope results, first-party asset status, redirects and recurrence of the five prior guide `-2:TIMEOUT` warnings from the final artifact; no success claim before inspection.
+3. Only after production smoke + browser + crawl + quality gate pass, select the next bounded existing-route product-quality task from current source, not a stale backlog candidate.
+4. Continue the no-copy-change technical/product construction path: route/rendering consistency, internal discovery, keyboard/mobile/accessibility, input/output integrity, privacy/data flow, first-party asset reliability and real user task completion.
+5. Reconcile the existing Issue #64 and the mainline checkpoint after each cohesive batch. Keep one authoritative backlog and avoid repeated full-site audits or unnecessary Actions runs.
 
 ### Commercialization
-- All products remain free/local-first. No paywall, subscription, paid API quota, checkout, paid download, account tier, cloud-storage monetization or affiliate fallback.
-- AdSense [Issue #196](https://github.com/yqh-core/dev-tools/issues/196) remains **BLOCKED / UNKNOWN** pending owner-side Sites “Ready” status, ads.txt crawler status, Policy Center / Regulatory-TCF review, and Privacy & Messaging / Google-certified CMP evidence. Google documents the distinct Sites/ads.txt statuses [here](https://support.google.com/adsense/answer/12170222); personalized ads in EEA/UK/Switzerland require a Google-certified CMP integrated with IAB TCF ([publisher requirements](https://support.google.com/adsense/answer/13554116), [CMP setup](https://support.google.com/adsense/answer/7670013)). Review the current Policy Center / Regulatory state [here](https://support.google.com/adsense/answer/15689616). No review request, Auto ads, placement, publisher setting, CMP or consent change.
-- GA4 analytics consent is not advertising consent. Keep the public About/FAQ/Privacy data-handling audits prepared only while S1′ copy remains frozen.
 
-No Search Console, GA4, traffic, ranking, ad-performance, earnings or revenue data was accessed.
+- **Product model:** all features stay free and local-first where verified. No paywall, subscription, account tier, paid API quota, paid download, checkout, cloud-storage upsell or affiliate fallback.
+- **Primary model:** Google organic Search is the acquisition/discovery path; AdSense is the intended publisher-revenue mechanism only after the property independently satisfies approval, policy and consent requirements. SEO/technical checks do not imply earnings or approval.
+- **AdSense:** Issue [#196](https://github.com/yqh-core/dev-tools/issues/196) remains **BLOCKED / UNKNOWN** pending owner-side Sites approval and ads.txt status, Site Details, Policy Center including Regulatory/TCF, and Privacy & Messaging / Google-certified CMP evidence. Repository ads.txt, loader presence and analytics consent do not prove approval or advertising consent. No review request, Auto ads, ad placement, account, CMP or consent change.
+- **Data disclosure:** the source-level About/FAQ/Privacy audits are prepared, but public copy remains frozen under S1′ pending formal clearance and a complete active data-flow inventory. Do not edit those pages in this batch.
+- No traffic, Search Console, GA4, Bing performance, rankings, ad-performance, earnings or revenue data accessed.
+
+No DNS, Cloudflare, Pages, Worker, Production, billing, publisher-account, analytics or consent configuration changed.
 
 ------
 

@@ -49,32 +49,48 @@ test.describe('Tool - Phone parser and formatter', () => {
     expect(new Set(labels).size).toBe(labels.length);
   });
 
-  test('formats international numbers and verifies the downloaded CSV content', async ({ page }, testInfo) => {
+  test('offers spreadsheet-safe and raw CSV exports without silently changing raw values', async ({ page }, testInfo) => {
     await page.getByTestId('batch-phone-numbers').fill([
       '+1 650-253-0000',
       '+44 20 7031 3000',
       'not-a-number',
+      '=HYPERLINK("https://example.com","Open")',
     ].join('\n'));
 
     const results = page.getByTestId('batch-results');
-    await expect(results).toContainText('3 numbers processed');
+    await expect(results).toContainText('4 numbers processed');
     await expect(results).toContainText('+16502530000');
     await expect(results).toContainText('+442070313000');
     await expect(results).toContainText('United States');
     await expect(results).toContainText('United Kingdom');
     await expect(results).toContainText('Could not parse this number');
 
-    const downloadPromise = page.waitForEvent('download');
-    await page.getByRole('button', { name: 'Download CSV' }).click();
-    const download = await downloadPromise;
-    expect(download.suggestedFilename()).toBe('phone-number-results.csv');
+    const safeDownloadPromise = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download spreadsheet-safe CSV' }).click();
+    const safeDownload = await safeDownloadPromise;
+    expect(safeDownload.suggestedFilename()).toBe('phone-number-results-spreadsheet-safe.csv');
 
-    const csvPath = testInfo.outputPath('phone-number-results.csv');
-    await download.saveAs(csvPath);
-    const csv = await readFile(csvPath, 'utf8');
-    expect(csv).toContain('"United States"');
-    expect(csv).toContain('"United Kingdom"');
-    expect(csv).toContain('"Could not parse this number"');
+    const safeCsvPath = testInfo.outputPath('phone-number-results-spreadsheet-safe.csv');
+    await safeDownload.saveAs(safeCsvPath);
+    const safeCsv = await readFile(safeCsvPath, 'utf8');
+    expect(safeCsv).toContain('"United States"');
+    expect(safeCsv).toContain('"United Kingdom"');
+    expect(safeCsv).toContain('"Could not parse this number"');
+    expect(safeCsv).toContain('"\t+1 650-253-0000"');
+    expect(safeCsv).toContain('"\t=HYPERLINK(""https://example.com"",""Open"")"');
+
+    const rawDownloadPromise = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download raw CSV' }).click();
+    const rawDownload = await rawDownloadPromise;
+    expect(rawDownload.suggestedFilename()).toBe('phone-number-results.csv');
+
+    const rawCsvPath = testInfo.outputPath('phone-number-results.csv');
+    await rawDownload.saveAs(rawCsvPath);
+    const rawCsv = await readFile(rawCsvPath, 'utf8');
+    expect(rawCsv).toContain('"United States"');
+    expect(rawCsv).toContain('"+1 650-253-0000"');
+    expect(rawCsv).toContain('"=HYPERLINK(""https://example.com"",""Open"")"');
+    expect(rawCsv).not.toContain('"\t=HYPERLINK');
   });
 
   test('rejects batches above the documented 200-number limit', async ({ page }) => {

@@ -3,6 +3,22 @@ import lookup from 'country-code-lookup';
 
 export { formatTypeToHumanReadable, getFullCountryName, getDefaultCountryCode };
 
+export type PhoneCsvExportMode = 'raw' | 'spreadsheet-safe';
+
+/**
+ * Encode one CSV cell. Spreadsheet-safe mode prefixes a tab when a value starts
+ * (after optional whitespace/BOM) with a common spreadsheet formula marker.
+ * The tab remains part of the cell value; raw mode preserves the original text.
+ */
+export function encodePhoneCsvCell(value: string | number, mode: PhoneCsvExportMode = 'raw'): string {
+  const text = String(value);
+  const spreadsheetSafeText = mode === 'spreadsheet-safe' && /^(?:[\s\uFEFF]*[=+\-@＝＋－＠]|[\s\uFEFF]*[\t\r\n])/u.test(text)
+    ? `\t${text}`
+    : text;
+
+  return `"${spreadsheetSafeText.replace(/"/g, '""')}"`;
+}
+
 const typeToLabel: Record<NonNullable<NumberType>, string> = {
   MOBILE: 'Mobile',
   FIXED_LINE: 'Fixed line',

@@ -2,6 +2,8 @@
 import { getCountries, getCountryCallingCode, parsePhoneNumber } from 'libphonenumber-js/max';
 import lookup from 'country-code-lookup';
 import {
+  type PhoneCsvExportMode,
+  encodePhoneCsvCell,
   formatTypeToHumanReadable,
   getDefaultCountryCode,
   getFullCountryName,
@@ -133,7 +135,7 @@ const parsedDetails = computed(() => {
   ];
 });
 
-function downloadBatchCsv() {
+function downloadBatchCsv(mode: PhoneCsvExportMode) {
   const columns = ['Line', 'Input', 'Country', 'Calling code', 'Valid', 'Possible', 'Type', 'E.164', 'International', 'National', 'RFC 3966', 'Error'];
   const rows = batchPhoneResults.value.map(result => [
     result.lineNumber,
@@ -149,12 +151,15 @@ function downloadBatchCsv() {
     result.rfc3966,
     result.error,
   ]);
-  const csvCell = (value: string | number) => `"${String(value).replace(/"/g, '""')}"`;
-  const csv = [columns, ...rows].map(row => row.map(value => csvCell(value)).join(',')).join('\r\n');
+  const csv = [columns, ...rows]
+    .map(row => row.map(value => encodePhoneCsvCell(value, mode)).join(','))
+    .join('\r\n');
   const url = URL.createObjectURL(new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8' }));
   const anchor = document.createElement('a');
   anchor.href = url;
-  anchor.download = 'phone-number-results.csv';
+  anchor.download = mode === 'spreadsheet-safe'
+    ? 'phone-number-results-spreadsheet-safe.csv'
+    : 'phone-number-results.csv';
   anchor.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
@@ -215,10 +220,18 @@ const countriesOptions = getCountries().map(code => ({
       <div v-else-if="batchPhoneResults.length > 0" data-test-id="batch-results">
         <div flex flex-wrap items-center justify-between gap-2 mb-3>
           <span text-sm>{{ batchPhoneResults.length }} numbers processed</span>
-          <c-button size="small" @click="downloadBatchCsv">
-            Download CSV
-          </c-button>
+          <div flex flex-wrap gap-2>
+            <c-button size="small" @click="downloadBatchCsv('spreadsheet-safe')">
+              Download spreadsheet-safe CSV
+            </c-button>
+            <c-button size="small" quaternary @click="downloadBatchCsv('raw')">
+              Download raw CSV
+            </c-button>
+          </div>
         </div>
+        <p mb-3 text-xs op-70>
+          Spreadsheet-safe CSV adds a leading tab to cells that may be treated as formulas (including phone numbers beginning with +). The tab remains in the exported value; use raw CSV when exact input values are required, and only open raw files from trusted sources in spreadsheet software.
+        </p>
         <div class="max-w-full overflow-x-auto">
           <table w-full text-sm>
             <thead>
