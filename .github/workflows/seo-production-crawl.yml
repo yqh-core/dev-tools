@@ -293,6 +293,9 @@ jobs:
           path: reports/
           if-no-files-found: warn
           retention-days: 30
+          # A rerun keeps the same run/slug name. Replace an incomplete artifact
+          # from an earlier failed attempt so the quality gate reads the final report.
+          overwrite: true
 
 
   crawl-quality-gate:
