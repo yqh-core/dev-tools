@@ -37,7 +37,7 @@ test.describe('SEO existing-route acceptance - List Converter', () => {
   });
 
   test('trims items before sorting so leading whitespace does not change alphabetical order', async ({ page }) => {
-    await input(page).fill(' bravo\\nalpha\\n charlie');
+    await input(page).fill(' bravo\nalpha\n charlie');
     await chooseSort(page, 'Sort ascending');
     await expect(output(page)).toContainText('alpha, bravo, charlie');
   });

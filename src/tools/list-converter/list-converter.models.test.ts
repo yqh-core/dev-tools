@@ -89,7 +89,7 @@ describe('list-converter', () => {
         keepLineBreaks: false,
       };
 
-      expect(convert(' alpha\\nalpha\\n beta \\nbeta', options)).toBe('alpha, beta');
+      expect(convert(' alpha\nalpha\n beta \nbeta', options)).toBe('alpha, beta');
     });
 
     it('sorts the normalized values when trimming is enabled', () => {
@@ -107,7 +107,7 @@ describe('list-converter', () => {
         keepLineBreaks: false,
       };
 
-      expect(convert(' bravo\\nalpha\\n charlie', options)).toBe('alpha, bravo, charlie');
+      expect(convert(' bravo\nalpha\n charlie', options)).toBe('alpha, bravo, charlie');
     });
 
     it('preserves distinct whitespace-bearing values when trimming is disabled', () => {
@@ -125,7 +125,7 @@ describe('list-converter', () => {
         keepLineBreaks: false,
       };
 
-      expect(convert(' alpha\\nalpha', options)).toBe(' alpha, alpha');
+      expect(convert(' alpha\nalpha', options)).toBe(' alpha, alpha');
     });
   });
 });
