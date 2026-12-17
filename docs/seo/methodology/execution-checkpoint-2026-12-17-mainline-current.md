@@ -51,7 +51,7 @@
 
 ## Commercialization state
 - All user-facing features remain free/local-first. Organic Search is the acquisition channel; AdSense is the intended publisher-revenue path only after each property independently qualifies and account-side policy/consent readiness is verified.
-- Issue [#196](https://github.com/yqh-core/dev-tools/issues/196) remains **BLOCKED / UNKNOWN** pending owner-side Sites approval (separate from ads.txt status), Site details / Policy Center issues including Regulatory/TCF, and Privacy & Messaging / Google-certified CMP evidence.
+- Issue [#196](https://github.com/yqh-core/dev-tools/issues/196) remains **BLOCKED / UNKNOWN** pending owner-side Sites approval (separate from ads.txt status), Site details / Policy Center issues including Regulatory/TCF, and Privacy & Messaging / Google-certified CMP evidence. Google documents the separate Sites and ads.txt statuses [here](https://support.google.com/adsense/answer/12170222), the certified CMP / IAB TCF requirement [here](https://support.google.com/adsense/answer/13554116), CMP setup [here](https://support.google.com/adsense/answer/7670013), and current Regulatory / Policy Center states [here](https://support.google.com/adsense/answer/15689616).
 - Repository AdSense loader and ads.txt do not prove Sites approval or active ad serving. The existing GA4 analytics consent flow is not an advertising CMP. No review request, ad placement, Auto ads, publisher-account, CMP, consent, payment, DNS, Cloudflare, Pages, Worker or Production setting changed.
 - No paid tiers, paywalls, subscriptions, paid API quotas/downloads, checkout, account upgrades or affiliate fallback.
 

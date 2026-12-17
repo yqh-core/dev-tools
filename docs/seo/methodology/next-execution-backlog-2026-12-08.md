@@ -28,7 +28,7 @@
 
 ### Commercialization
 - All products remain free/local-first. No paywall, subscription, paid API quota, checkout, paid download, account tier, cloud-storage monetization or affiliate fallback.
-- AdSense [Issue #196](https://github.com/yqh-core/dev-tools/issues/196) remains **BLOCKED / UNKNOWN** pending owner-side Sites “Ready” status, ads.txt crawler status, Policy Center / Regulatory-TCF review, and Privacy & Messaging / Google-certified CMP evidence. Google treats site approval and ads.txt status as separate states; personalized ads in EEA/UK/Switzerland require a Google-certified CMP integrated with IAB TCF. No review request, Auto ads, placement, publisher setting, CMP or consent change.
+- AdSense [Issue #196](https://github.com/yqh-core/dev-tools/issues/196) remains **BLOCKED / UNKNOWN** pending owner-side Sites “Ready” status, ads.txt crawler status, Policy Center / Regulatory-TCF review, and Privacy & Messaging / Google-certified CMP evidence. Google documents the distinct Sites/ads.txt statuses [here](https://support.google.com/adsense/answer/12170222); personalized ads in EEA/UK/Switzerland require a Google-certified CMP integrated with IAB TCF ([publisher requirements](https://support.google.com/adsense/answer/13554116), [CMP setup](https://support.google.com/adsense/answer/7670013)). Review the current Policy Center / Regulatory state [here](https://support.google.com/adsense/answer/15689616). No review request, Auto ads, placement, publisher setting, CMP or consent change.
 - GA4 analytics consent is not advertising consent. Keep the public About/FAQ/Privacy data-handling audits prepared only while S1′ copy remains frozen.
 
 No Search Console, GA4, traffic, ranking, ad-performance, earnings or revenue data was accessed.
