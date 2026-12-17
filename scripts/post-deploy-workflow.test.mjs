@@ -18,6 +18,22 @@ describe('post-deploy production checkout contract', () => {
   });
 });
 
+describe('post-deploy route build-marker parity contract', () => {
+  it('accepts the proven live marker for control-only and manual smoke paths', () => {
+    expect(productionJob).toContain('acceptedProductionBuildSha = liveSha;');
+    expect(productionJob).toContain('acceptedProductionBuildSha = actualBuildSha;');
+  });
+
+  it('requires Googlebot and browser HTML for every priority route to match the accepted homepage build', () => {
+    expect(productionJob).toContain('const botBuildSha = readBuildSha(bot.body);');
+    expect(productionJob).toContain('const browserBuildSha = readBuildSha(browser.body);');
+    expect(productionJob).toContain('botBuildSha !== acceptedProductionBuildSha');
+    expect(productionJob).toContain('browserBuildSha !== botBuildSha');
+    expect(productionJob).toContain('Production HTML build marker differs from the accepted homepage build');
+    expect(productionJob).toContain("'/ipv4-subnet-calculator/'");
+  });
+});
+
 describe('post-deploy superseded-trigger contract', () => {
   it('passes the classifier-proven current Main identity into Production smoke', () => {
     expect(workflow).toMatch(/current_main_sha: \$\{\{ steps\.detect\.outputs\.current_main_sha \}\}/);
