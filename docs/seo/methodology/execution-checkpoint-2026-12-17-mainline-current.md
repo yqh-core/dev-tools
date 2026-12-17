@@ -62,6 +62,39 @@ The older branch `seo/yaml-json-integer-integrity-2026-12-15` is stale and must 
 
 These are completed existing-route correctness batches, not new work. The remaining stale branch is 16 commits ahead and 18 behind current Main, so it is not a valid integration candidate. Source and merge records take precedence over an old backlog label. Do not duplicate these changes or re-run their route suites without a new, separately reproduced defect.
 
+
+## Current Google documentation deltas checked on 2026-12-17
+
+Official change log: https://developers.google.com/search/updates
+
+### Sitemap `lastmod` guidance (updated 2026-12-07)
+
+Google's current XML Sitemap documentation says:
+- `<lastmod>` is used only when consistently and verifiably accurate.
+- It should describe the last significant update to that specific page; meaningful main-content, structured-data or on-page-link changes can qualify, while a copyright-year change does not.
+- Date-only W3C Datetime values are allowed. When a time is present, a timezone offset is required.
+- Google ignores `<priority>` and `<changefreq>`.
+- A sitemap is a discovery hint, not a guarantee of crawl or indexing.
+
+Current source finding: `scripts/build-seo.mjs::buildSitemap` emits each entry's absolute canonical `<loc>` and a `<changefreq>` value, but does not emit `<lastmod>`. This is **not a defect**: current route registries do not provide a verified per-page significant-modification timestamp. Do not add the build timestamp, current date, file mtime, or one shared timestamp as a substitute. Keep `lastmod` omitted until each relevant page family has an authoritative update source and tests prove that only significant page changes advance it. Do not describe `changefreq` as a Google crawl-frequency control or tune it for rankings.
+
+Implementation reference: [Google Build and submit a sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), especially the XML sitemap notes.
+
+### Other December updates and applicability
+
+- **2026-12-11 UGC Fresh Data Program:** the changed eligibility examples concern forums and peer-to-peer Q&A platforms, including QAPage examples. DigDevBox is a task-focused utility site with no public forum/Q&A user-generated content in this scope. No program/application or QAPage structured data change is applicable; do not create a discussion layer merely to pursue a Search feature.
+- **2026-12-07 sitemap protocol and multilingual guidance:** retain the existing root-level XML sitemap and the English-first single-URL indexation boundary. No separate language URL set or alternate-language sitemap is created until the requirements in `CONSTRAINTS.md` are met.
+- **2026-12-01 ranking principles page:** Google's stated principles emphasize usefulness, relevance and trust across classic results and generative AI result surfaces. This supports the current product-first method; it does not justify adding AI-only copy, schema or pages, and it does not guarantee a ranking outcome.
+- **2026-11-27 404 guidance:** preserve deliberate 404 behavior for genuinely retired or absent routes; do not redirect unrelated missing URLs to the homepage. Existing retired-route/indexing rules remain governed by the legacy registry and their acceptance tests.
+
+Official references:
+- https://developers.google.com/search/updates
+- https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+- https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites
+- https://developers.google.com/search/docs/ranking/principles-for-ranking-results
+- https://developers.google.com/search/docs/crawling-indexing/http-network-errors
+
+
 ## Next execution order
 
 1. Close the post-merge Production identity, smoke and crawl evidence for `071336d`; update this checkpoint only with the exact reported SHA and terminal workflow outcomes. Do not manually deploy or alter Cloudflare/Pages settings.
