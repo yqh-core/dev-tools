@@ -44,6 +44,26 @@ test.describe('Static HTML internal-link discovery', () => {
     expect(relatedPaths).toContain('/json-diff/');
   });
 
+  test('keeps the canonical URL identical from initial HTML through tool-page hydration', async ({ page, request }) => {
+    const document = await fetchStaticDocument(request, '/json-workspace/');
+    const sourceCanonicalLinks = [...document.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]')];
+
+    expect(sourceCanonicalLinks, 'Initial HTML should contain exactly one canonical link').toHaveLength(1);
+    const sourceCanonical = sourceCanonicalLinks[0]?.getAttribute('href') ?? '';
+    expect(sourceCanonical).toBe(`${SITE_ORIGIN}/json-workspace/`);
+
+    await page.goto('/json-workspace/');
+
+    // The source-only SEO skeleton must be replaced by the working tool UI before
+    // comparing the hydrated head; this ensures the assertion covers real hydration.
+    await expect(page.locator('.dd-tool-seo')).toHaveCount(0);
+    await expect(page.locator('.tool-content')).toBeVisible();
+
+    const renderedCanonical = page.locator('head link[rel="canonical"]');
+    await expect(renderedCanonical, 'Hydrated HTML should still contain exactly one canonical link').toHaveCount(1);
+    await expect.poll(async () => renderedCanonical.getAttribute('href')).toBe(sourceCanonical);
+  });
+
   test('JSON Workspace guide links back to its canonical tool route in the initial HTML', async ({ request }) => {
     const document = await fetchStaticDocument(request, '/guides/json-workspace/');
     const breadcrumbPaths = hrefPaths(document, 'article > nav a[href]');
