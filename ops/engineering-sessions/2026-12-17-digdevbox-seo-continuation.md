@@ -70,3 +70,13 @@ Complete exact-head PR CI/Verify on the final PR head, merge only if both pass a
 - The #610 Percentage Calculator branch and #612 documentation branch were each synchronized with current Main by merge commits, preserving prior branch commits and using fast-forward ref updates (no force-push). Both branches are now 0 commits behind Main and have new exact-head CI/Verify workflows.
 - Current #610 synchronized head: `19d913d63c83f999ab42eabba1cb50ee1f8cf01d`; CI #50051484016 in progress, Verify #50051484067 pending.
 - Current #612 synchronized head: `c3dd9466e09a2929f873f0b2bff7166add306203`; CI #50051509169 and Verify #50051509062 queued.
+
+
+## AdSense public eligibility and CMP review — 2026-12-17
+
+- Re-checked current official Google AdSense Help Center pages: eligibility requires the publisher's own original, high-quality content that complies with program policies; page-readiness guidance emphasizes unique content relevant to visitors and clear, easy navigation.
+- For personalized ads served to users in the EEA, UK or Switzerland, Google requires a Google-certified CMP integrated with IAB TCF; the certified-CMP list is maintained/updated by Google.
+- This reinforces the current direction: keep the all-free tool product useful and original, preserve clear navigation, do not multiply low-value pages, and do not equate the GA4 analytics opt-in with AdSense advertising consent.
+- Issue #196 remains BLOCKED / UNKNOWN because public source, ads.txt and policy documentation do not expose current owner-side Sites approval, ads.txt status in the account UI, site detail issues, Policy Center/Regulatory, Auto ads state or Privacy & Messaging/CMP settings.
+- Official sources reviewed: https://support.google.com/adsense/answer/9724 ; https://support.google.com/adsense/answer/7299563 ; https://support.google.com/adsense/answer/13554116.
+- No AdSense review, ad placement, Auto ads, account, CMP/consent, analytics, Production or Cloudflare setting changed.
