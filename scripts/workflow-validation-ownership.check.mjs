@@ -15,6 +15,7 @@ const unitConverterSmoke = await readFile(new URL('./lib/unit-converter-producti
 const crontabSmoke = await readFile(new URL('./smoke-crontab-generator-production.mjs', import.meta.url), 'utf8');
 const randomPortE2E = await readFile(new URL('../src/tools/random-port-generator/random-port-generator.e2e.spec.ts', import.meta.url), 'utf8');
 const ipv4SubnetE2E = await readFile(new URL('../src/tools/ipv4-subnet-calculator/ipv4-subnet-calculator.e2e.spec.ts', import.meta.url), 'utf8');
+const phoneParserE2E = await readFile(new URL('../src/tools/phone-parser-and-formatter/phone-parser-and-formatter.e2e.spec.ts', import.meta.url), 'utf8');
 const aggregate = await readFile(new URL('./verify-gate-aggregation.mjs', import.meta.url), 'utf8');
 const classifier = await readFile(new URL('./classify-docs-only.mjs', import.meta.url), 'utf8');
 const ciWorkflow = await readFile(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8');
@@ -241,6 +242,8 @@ test('Production browser regression uses current Main test harness after the Pro
   assert.ok(browserJob.includes('src/tools/ipv4-subnet-calculator/ipv4-subnet-calculator.e2e.spec.ts'));
   assert.ok(ipv4SubnetE2E.includes('loads every first-party JavaScript and CSS resource successfully'));
   assert.ok(ipv4SubnetE2E.includes('status !== 304'), 'Valid cache revalidation must not be treated as an asset failure');
+  assert.ok(browserJob.includes('src/tools/phone-parser-and-formatter/phone-parser-and-formatter.e2e.spec.ts'));
+  assert.ok(phoneParserE2E.includes('offers spreadsheet-safe and raw CSV exports without silently changing raw values'));
 });
 
 test('Main route-asset regression is exercised against the explicit production-mode build', () => {

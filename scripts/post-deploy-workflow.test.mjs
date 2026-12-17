@@ -31,6 +31,26 @@ describe('post-deploy route build-marker parity contract', () => {
     expect(productionJob).toContain('browserBuildSha !== botBuildSha');
     expect(productionJob).toContain('Production HTML build marker differs from the accepted homepage build');
     expect(productionJob).toContain("'/ipv4-subnet-calculator/'");
+    expect(productionJob).toContain("'/phone-parser-and-formatter/'");
+  });
+
+  it('captures response-cache headers and bounded sequential probes before failing on mixed build markers', () => {
+    expect(productionJob).toContain("'cf-cache-status'");
+    expect(productionJob).toContain("'age'");
+    expect(productionJob).toContain("'etag'");
+    expect(productionJob).toContain("'last-modified'");
+    expect(productionJob).toContain("'vary'");
+    expect(productionJob).toContain("'cf-ray'");
+    expect(productionJob).toContain('const sequentialProbes = [];');
+    expect(productionJob).toContain("['normal-browser-repeat', browserUa]");
+    expect(productionJob).toContain('await get(path, probeUa, 10_000)');
+    expect(productionJob).toContain('Do not purge');
+  });
+
+  it('runs the existing Phone Parser CSV browser regression against deployed Production', () => {
+    const browserJob = workflow.split('production-homepage-visual:')[1] ?? '';
+    expect(browserJob).toContain('src/tools/phone-parser-and-formatter/phone-parser-and-formatter.e2e.spec.ts');
+    expect(browserJob).toContain('spreadsheet-safe and raw CSV exports');
   });
 });
 
