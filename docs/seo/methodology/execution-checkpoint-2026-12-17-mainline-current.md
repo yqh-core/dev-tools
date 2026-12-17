@@ -1,12 +1,27 @@
 # DigDevBox main-site SEO execution checkpoint — 2026-12-17
 
 **Repository:** `yqh-core/dev-tools`  
-**Current Main:** `cbcec7d3765f1d8a13d86d250dbb90db3ef932d4` (PR #616 merged; documentation/control-plane reconciliation).  
+**Current Main:** `7c1a3a69b5b1d745d2f22cff33f371d7d4d12d94` (PR #619 merged; production asset acceptance workflow and route-level build-marker guard).  
 **Current Production-deployed application revision:** `9afef01cb8bcc0803a428f81919ef2ff628c07ed` (PR #615; exact deployment and full post-deploy Smoke SUCCESS).  
-**Last fully accepted whole-site Production SEO crawl:** `091167d688352aea7a1b7d8b5af9dcee62ab8708` (PR #610; Main crawl + quality gate SUCCESS).  
+**Latest accepted Main Production crawl:** [#50085909772](https://github.com/yqh-core/dev-tools/actions/runs/50085909772), attempt 2, on Main `7c1a3a6`; SiteOne crawl + downstream quality gate SUCCESS (260 results: 255 HTTP 200, 0 HTTP 404, 0 redirects, 5 crawler transport timeouts on guide URLs).  
 **Scope:** DigDevBox Main only. No traffic, GSC, GA4, Bing performance, rankings, ad-performance, earnings or revenue data accessed.
 
-## Latest continuation — PR #616 Mainline docs reconciliation and IPv4 production asset follow-up
+## Current Production acceptance — PR #619 closeout (2026-12-17)
+
+**This block is authoritative and supersedes the pre-merge investigation snapshot below.** Historical evidence remains below for traceability.
+
+- [PR #619](https://github.com/yqh-core/dev-tools/pull/619) merged as Main `7c1a3a69b5b1d745d2f22cff33f371d7d4d12d94`.
+- PR #619 changed test/workflow/control/documentation files only; no new deployable application files were changed. The currently deployed application remains `9afef01cb8bcc0803a428f81919ef2ff628c07ed`. Do not describe Main's workflow-control merge as a new app deployment.
+- Post-merge Main CI #50081958241, Main Verify #50081960214 and aggregate Build completed **SUCCESS**.
+- [Production Smoke #50085908665](https://github.com/yqh-core/dev-tools/actions/runs/50085908665) completed **SUCCESS**. The live Production build marker was accepted as `9afef01...`; Googlebot and normal-browser HTML markers matched the accepted homepage marker on every priority route, including `/ipv4-subnet-calculator/`.
+- The Production homepage/browser lane completed **SUCCESS**. The IPv4 browser suite passed same-origin JavaScript/CSS resource loading, tool readiness, subnet calculations, block navigation and 320px layout. Other included route journeys, homepage visual checks and screenshot/geometry uploads passed.
+- Fresh Main-only [Production crawl #50085909772](https://github.com/yqh-core/dev-tools/actions/runs/50085909772), attempt 2, and its downstream quality gate completed **SUCCESS**. Exact artifact #17132905836 (`seo-crawl-main`, 168,794 bytes) was inspected: 260 results; 255 HTTP 200; 404 table empty; redirects table empty; 0 accepted false positives; 26 out-of-scope links skipped.
+- The same artifact contains five `-2:TIMEOUT` crawler transport warnings on guide documents only: `/guides/json-to-yaml-converter/`, `/guides/api-debugger/`, `/guides/yaml-to-json-converter/`, `/guides/text-statistics/`, and `/guides/password-generator/`. The quality gate surfaced these as warnings separately from HTTP status codes and passed. They must not be described as HTTP 404s or hidden; re-check these paths on the next deployed-site crawl before treating the timeout pattern as persistent.
+- The historical `/assets/index-5ff49051.js` Production 404 is no longer reproducible: the current route-level build-marker checks and IPv4 browser asset test passed, and the fresh SiteOne artifact has no 404 rows. The exact historical serving-layer cause remains **UNKNOWN** because the original failed crawl did not capture the raw served HTML and response headers. No cache purge, asset allowlist, redirect, robots change or speculative Cloudflare/Pages configuration mutation was made.
+- [Issue #617](https://github.com/yqh-core/dev-tools/issues/617) is now **CLOSED / COMPLETED** because its current-state production browser and fresh crawl acceptance criteria passed. Closure does not assert an unproven historical root cause.
+- Current product-quality candidate: [PR #620](https://github.com/yqh-core/dev-tools/pull/620), Phone Parser spreadsheet-safe CSV export. Latest exact head at this checkpoint: `80c3ade3cb46c58b0bdc7060083d9f5df5c102ec`; CI #50088266194 **SUCCESS**, independent Verify #50088266115 still in Main Chromium E2E at the checkpoint. CoderKit and API Studio previews are **SUCCESS**; API Studio-specific workflow validation is path-skipped. Do not merge until exact-head Verify, screenshot/artifact integrity and all applicable checks are terminal SUCCESS.
+
+## Historical investigation — PR #616 Mainline docs reconciliation and initial IPv4 production asset follow-up (superseded by current closeout above)
 
 ### Existing-route production finding
 - PR #615 merged the List Converter trim-normalization correction as application SHA `9afef01cb8bcc0803a428f81919ef2ff628c07ed`. Its exact Cloudflare deployment identity and full post-deploy Production Smoke [#50068905880](https://github.com/yqh-core/dev-tools/actions/runs/50068905880) both succeeded.

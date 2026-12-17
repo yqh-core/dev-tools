@@ -49,3 +49,18 @@ The Verify `dist` artifact was built outside the Cloudflare Pages build environm
 - No traffic, Search Console, GA4, Bing performance, ranking, advertisement or revenue data is queried.
 - A successful PR CI / Verify or Pages Preview is not Production acceptance. Close Issue #617 only after the exact deployed Main SHA passes the new Production browser check and a fresh Main Production crawl plus its downstream quality gate both complete successfully with no untriaged first-party asset failures.
 - The underlying cause of the historical missing hash remains UNKNOWN until a live HTML/asset-graph/deployment trace proves it. This change adds detection and regression coverage; it does not claim to have repaired or attributed the already-observed missing file.
+
+
+## Production closeout — 2026-12-17 (verified on current Main)
+
+The acceptance boundary above has now been satisfied by the merged PR #619 and fresh Production evidence:
+
+- [PR #619](https://github.com/yqh-core/dev-tools/pull/619) merged as Main `7c1a3a69b5b1d745d2f22cff33f371d7d4d12d94`.
+- Post-merge Main CI #50081958241, Verify #50081960214 and aggregate Build: **SUCCESS**.
+- [Post-deploy Production Smoke #50085908665](https://github.com/yqh-core/dev-tools/actions/runs/50085908665): **SUCCESS**. The live application marker was accepted as `9afef01cb8bcc0803a428f81919ef2ff628c07ed`; homepage and priority-page Googlebot/browser build markers matched, including `/ipv4-subnet-calculator/`.
+- Production browser lane: **SUCCESS**. The existing IPv4 E2E test passed first-party JavaScript/CSS loading, tool readiness, calculations, block navigation and 320px layout. Homepage responsive visuals and other included Production journeys passed.
+- Fresh Main-only SiteOne crawl #50085909772 attempt 2 and downstream quality gate: both **SUCCESS**. Exact artifact #17132905836 (168,794 bytes) contains 260 results; 255 HTTP 200; empty 404 table; empty redirects table; 0 accepted false positives; 26 out-of-scope links skipped.
+- Five crawler transport warnings (`-2:TIMEOUT`) occurred on guide documents only: `/guides/json-to-yaml-converter/`, `/guides/api-debugger/`, `/guides/yaml-to-json-converter/`, `/guides/text-statistics/`, `/guides/password-generator/`. They are not HTTP 404 responses and were surfaced separately by the quality gate, which passed. Check for recurrence on the next deployed-site crawl.
+- Issue #617 was closed as **COMPLETED** after these current-state production checks. The original serving-layer cause remains UNKNOWN because the failed historical crawl lacks raw served HTML and response headers. No cache purge, asset allowlist or Cloudflare/Pages/Production configuration change was made.
+
+This closeout establishes current Production acceptance; it does not assert that the precise historical mismatch mechanism was identified.
