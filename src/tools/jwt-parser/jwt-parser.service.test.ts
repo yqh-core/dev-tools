@@ -75,4 +75,17 @@ describe('JWT decode-only contract', () => {
       expect((error as JwtDecodeError).code).toBe('decode');
     }
   });
+
+  it('preserves null, empty strings, false and zero as distinct claim values', () => {
+    const result = decodeJwt({ jwt: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwib3B0aW9uYWwiOm51bGwsImVtcHR5IjoiIiwiYWN0aXZlIjpmYWxzZSwiemVybyI6MCwicHJvZmlsZSI6eyJuYW1lIjoiQWRhIn0sInJvbGVzIjpbImFkbWluIiwicmVhZGVyIl19.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c' });
+    const claimValue = (claim: string) => result.payload.find(item => item.claim === claim)?.value;
+
+    expect(claimValue('optional')).toBe('null');
+    expect(claimValue('empty')).toBe('');
+    expect(claimValue('active')).toBe('false');
+    expect(claimValue('zero')).toBe('0');
+    expect(claimValue('profile')).toContain('"name": "Ada"');
+    expect(claimValue('roles')).toContain('"admin"');
+    expect(result.signatureSegment).toBe('SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c');
+  });
 });
