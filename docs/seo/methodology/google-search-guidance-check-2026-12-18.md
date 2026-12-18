@@ -20,9 +20,18 @@ Google clarified that canonicalization happens before and after rendering. The c
 
 Source: [Google Search Central documentation updates](https://developers.google.com/search/updates) (December 17, 2026); [Consolidate duplicate URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls).
 
+### Sitemap `lastmod` accuracy — December 7, 2026
+
+Google clarified that sitemap `<lastmod>` must use W3C Datetime. If a time is included, include a timezone offset; otherwise the value is treated as invalid. More importantly, `<lastmod>` should reflect a significant page update, such as a change to main content, structured data or links — not a copyright-year or unrelated cosmetic edit.
+
+**DigDevBox disposition:** Keep generated sitemap dates tied to verified significant page changes. Do not bump dates for E2E-only changes, internal docs or cosmetic code changes that do not materially alter the page. Preserve absolute canonical URLs and avoid claiming that Sitemap submission guarantees crawling or indexing.
+
+Source: [Google Search Central documentation updates](https://developers.google.com/search/updates) (December 7, 2026); [Build and submit a sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
+
 ### Other December documentation changes assessed for relevance
 
 - The December 11 UGC Fresh Data Program eligibility update concerns forum and Q&A platforms. DigDevBox is a developer-tool site, not a creator/forum/Q&A platform; no program/schema action is applicable.
+- The December 9 explicit-video-file crawl update concerns sites hosting significant explicit video content; no DigDevBox tool-route action is applicable.
 - The December 2 consolidation of AI-features documentation into the AI optimization guide does not justify an AI-content rewrite or a new AI landing page.
 - Google's existing guidance that `llms.txt` is not needed for Google Search remains a reason not to create an SEO workstream around that file.
 
@@ -34,4 +43,4 @@ Source: [Google Search Central documentation updates](https://developers.google.
 4. Do not bulk-edit protected S1–S12 / S1′ public copy or add pages solely in response to documentation changes.
 5. Revisit only when a concrete source/build regression or a relevant Google policy/documentation change is verified.
 
-**Result:** Current implementation direction remains aligned with the two directly relevant December clarifications. This review identifies no new route, metadata or public-copy change to make.
+**Result:** The directly relevant December guidance remains canonical parity (Dec 17), source-level `noindex` handling (Dec 15), and accurate sitemap `<lastmod>` (Dec 7). These support existing architecture and release gates; no new route, bulk metadata rewrite or public-copy change is indicated.
