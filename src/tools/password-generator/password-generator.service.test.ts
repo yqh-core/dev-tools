@@ -100,5 +100,4 @@ describe('password generator service', () => {
       getRandomValues.mockRestore();
     }
   });
-
 });
