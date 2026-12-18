@@ -7,11 +7,11 @@
 ## 1. 当前准确状态
 
 - 总计划 PR #626 已合并，Main 文档合并提交：`9b8557431dcfd079d19da9f95e76f3545552f851`。
-- 当前 Main HEAD：`9d795ded99db3063387c5b74c55e23bb1a752114`（PR #630 merge；仅更新主页 E2E 导航等待，不修改产品运行时代码或公开内容）。
+- 当前 Main HEAD：`9f46e24f8bb0743f5719798ac7989d18e27dfa5d`（PR #631 merge；仅修正主页视觉生产验收触发分类，不修改产品运行时代码或公开内容）。
 - 最近用户可见应用发布：PR #620 / `f90d9182ceab103b1d87ef25d4678f3400219694`；生产诊断工作流代码：PR #623 / `8dc48a414775af9d033cbe4f6205743c05ba465`。
 - PR #630 精确 head CI #50249359561、Verify #50249359545 和 Cloudflare Pages Preview checks 均 SUCCESS；合并后的 Main CI #50251718097 / Verify #50251718044 也均 SUCCESS。
 - 合并后的 Post-deploy SEO smoke [#50251801558](https://github.com/yqh-core/dev-tools/actions/runs/50251801558) 虽 workflow SUCCESS，但 `production-smoke` / `production-homepage-visual` jobs 均 SKIPPED；SEO production crawl audit [#50251801470](https://github.com/yqh-core/dev-tools/actions/runs/50251801470) 的 wait/crawl/quality-gate jobs 也均 SKIPPED。它们不是生产验收 PASS。
-- [PR #631](https://github.com/yqh-core/dev-tools/pull/631) 已打开：把 homepage visual spec 与 Production release classifier 变更列为 browser acceptance control，使测试契约变更运行现有 Production smoke + browser journeys，不等待新部署、不触发全站 crawl；PR CI / Verify 尚在排队。
+- [PR #631](https://github.com/yqh-core/dev-tools/pull/631) 已于 2026-12-18 合并为 `9f46e24f8bb0743f5719798ac7989d18e27dfa5d`。精确 Head CI、Verify（含 Main Chromium E2E 截图 cohort）、Build 和 CoderKit / API Studio Pages Preview 均已 **SUCCESS**。合并后 Main push CI #50254998789 / Verify #50254998768 正在执行；待 Verify 终态后确认 Post-deploy smoke 的生产浏览器 job 是否实际执行。
 - 121 个真实工具路由；116 条关键词主记录 + 5 条 JSON `alsoPaths` 配套路由；EN / ZH 工具指南各 121 条。
 - 主关键词优先级：P0 13 / P1 63 / P2 37 / P3 3；88 条 title 已落地锁定，28 条 `landed:false` 待评估。
 - 另外 5 条 `alsoPaths` 是现有 JSON 工作流配套路由，不计入 63 条 P1 主关键词行。
@@ -36,11 +36,12 @@
 4. 同一 run 独立 homepage visual 截图步骤失败，因此另外建立 #627；不得将该失败混入 #622 的已完成范围。历史混合 marker 的根因仍 UNKNOWN，不做缓存或 Cloudflare 归因。
 
 **#627 的剩余验收：**
-1. 已确认 PR #630 合并后 Main CI #50251718097 / Verify #50251718044 均 SUCCESS；但 follow-up workflows #50251801558 / #50251801470 将 Production smoke、homepage visual 和 crawl jobs 全部 SKIPPED，原因是当前 release classifier 把 E2E-only 文件视为不可部署且不属于 browser-control 范围。
-2. 通过 [PR #631](https://github.com/yqh-core/dev-tools/pull/631) 增补明确的 browser-control 路径：homepage visual spec 或 release classifier 改动时，运行当前已接受 Production 版本的 smoke + browser journeys，`waitForDeploy=false`，不运行全站 crawl。等待 PR #631 的 CI / Verify 和合并后的正式 Production browser lane；不手动 dispatch 或重复工作流。
-3. Production visual 检查仍保留现有 hero、locale、consent、first-fold 和 320 / 360 / 390 / 1440px 截图断言。
-3. 若失败发生在页面断言或截图几何，而不是等待事件，再针对实际失败证据修复；不得删用例、弱化断言、改变 consent defaults、屏蔽第三方域或修改 AdSense loader。
-4. 只在产品 HTML / runtime 发生变化时，按既有主线流程做一次对应的 Production crawl + quality gate；纯 E2E 等待条件变更不得借口重跑无关的全站 SEO 审计。
+1. 已确认 PR #630 合并后 Main CI #50251718097 / Verify #50251718044 均 SUCCESS；但 follow-up workflows #50251801558 / #50251801470 将 Production smoke、homepage visual 和 crawl jobs 全部 SKIPPED，原因是 E2E-only 文件被分类为不可部署，且没有触发 browser-control 路径。
+2. [PR #631](https://github.com/yqh-core/dev-tools/pull/631) 已合并为 Main `9f46e24f8bb0743f5719798ac7989d18e27dfa5d`，新增 homepage visual spec / classifier 的 browser-control 触发条件。其精确 Head CI、Verify、Build 和两站 Preview 已 SUCCESS；Main push CI #50254998789 / Verify #50254998768 仍在执行。
+3. Main Verify 完成后，检查正常 Post-deploy Smoke 的 `production-smoke` 与 `production-homepage-visual` 是否实际执行；它们必须完成并通过，才能关闭 #627。纯 E2E/classifier 变更不应触发新站点部署或全站 crawl。
+4. Production visual 检查保留现有 hero、locale、consent、first-fold 和 320 / 360 / 390 / 1440px 截图断言。
+4. 若失败发生在页面断言或截图几何，而不是等待事件，再针对实际失败证据修复；不得删用例、弱化断言、改变 consent defaults、屏蔽第三方域或修改 AdSense loader。
+5. 只在产品 HTML / runtime 发生变化时，按既有主线流程做一次对应的 Production crawl + quality gate；纯 E2E 等待条件变更不得借口重跑无关的全站 SEO 审计。
 
 **关闭条件：** #627 的合并后 Production homepage visual lane 完整通过；若另有真实 UI 断言失败，须先解决再关闭。
 
@@ -59,6 +60,8 @@
 | P0-G | HTTP Basic Auth 生成 | `/basic-auth-generator` |
 | P0-H | Outlook Safe Links 解码 | `/safelink-decoder` |
 | P0-I | 百分比与比例计算 | `/percentage-calculator` |
+
+**P0-A 初审结果（2026-12-18）：** 已完成源代码 / 直接竞品 / 双语指南 / 持久化行为核对，详见 [P0-A JSON Formatter 审查](../methodology/p0-a-json-formatter-product-truth-and-competitor-audit-2026-12-18.md)。目前判定为 KEEP 现有单文档 formatter 路由；JSON5 支持与默认排序需要补齐测试；错误行列是差异化候选；JSONL 关键词不属于此页的已实现能力；标题 / EN-ZH guide / Privacy 文案存在事实差异，但 S1′ 未 clearance，暂不更改公开内容。P0-A 不是功能改完或 SEO 上线完成。
 
 每个子批先研究再决策；没有证据的页面允许 `KEEP`，不能为达成数量而机械改动。
 
