@@ -55,6 +55,30 @@ describe('groupByPrimaryCluster — 主簇去重（多归属工具只进定义�
     expect(groups.find(g => g.clusterId === 'json-convert')?.tools.map(x => x.path)).toContain('/xml-to-json');
     expect(groups.some(g => g.clusterId === 'xml')).toBe(false);
   });
+
+  it('groups Date Converter and Unix Timestamp Converter under Date while keeping JWT Parser under JWT', () => {
+    const groups = groupByPrimaryCluster([
+      t('/jwt-parser'),
+      t('/date-converter'),
+      t('/unix-timestamp-converter'),
+      t('/eta-calculator'),
+      t('/chronometer'),
+    ]);
+    const dateGroup = groups.find(group => group.clusterId === 'date');
+    const jwtGroup = groups.find(group => group.clusterId === 'jwt');
+
+    expect(groups[0].clusterId).toBe('date');
+    expect(dateGroup?.tools.map(tool => tool.path)).toEqual([
+      '/date-converter',
+      '/unix-timestamp-converter',
+      '/eta-calculator',
+      '/chronometer',
+    ]);
+    expect(jwtGroup?.tools.map(tool => tool.path)).toEqual(['/jwt-parser']);
+    const allPaths = groups.flatMap(group => group.tools.map(tool => tool.path));
+    expect(allPaths).toHaveLength(5);
+    expect(new Set(allPaths).size).toBe(5);
+  });
 });
 
 describe('groupByPrimaryCluster — 组内顺序 = 该簇 members 顺序', () => {
