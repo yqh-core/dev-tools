@@ -12,7 +12,7 @@
 - 121 个真实工具路由；116 条关键词主记录 + 5 条 JSON `alsoPaths` 配套路由；EN / ZH 工具指南各 121 条。
 - 主关键词优先级：P0 13 / P1 63 / P2 37 / P3 3；88 条 title 已落地锁定，28 条 `landed:false` 待评估。
 - 另外 5 条 `alsoPaths` 是现有 JSON 工作流配套路由，不计入 63 条 P1 主关键词行。
-- 26 个任务簇；6 条独立/allowlist 路由未进入任务簇，不应为了“覆盖率”强行归类。
+- 26 个任务簇；4 条 STANDALONE_ALLOWLIST + 2 条无簇但采用受控同分类兜底的路由，共 6 条未进入任务簇；两种情况不得混为一谈。
 - [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) 已恢复为 OPEN：PR #623 的诊断增强已经合入，但合并后完整 Production Smoke、Phone Parser 生产浏览器回归、fresh Main-only crawl + quality gate 仍缺少统一验收记录。
 
 ## 2. 执行批次与顺序
