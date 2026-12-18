@@ -202,6 +202,16 @@ describe('Production smoke scope classification', () => {
     expect(result.checkHomepageVisual).toBe(false);
   });
 
+  it('runs the live Production browser lane when the release classifier changes', () => {
+    const result = classifyProductionSmokeChanges({
+      files: ['scripts/detect-post-deploy-release.mjs'],
+    });
+    expect(result.shouldSmoke).toBe(true);
+    expect(result.waitForDeploy).toBe(false);
+    expect(result.checkHomepageVisual).toBe(true);
+    expect(result.deployableFiles).toEqual([]);
+  });
+
   it('runs the live Production browser regression when the smoke workflow contract changes', () => {
     const result = classifyProductionSmokeChanges({
       files: ['.github/workflows/post-deploy-seo-smoke.yml'],
@@ -209,6 +219,17 @@ describe('Production smoke scope classification', () => {
     expect(result.shouldSmoke).toBe(true);
     expect(result.waitForDeploy).toBe(false);
     expect(result.checkHomepageVisual).toBe(true);
+  });
+
+  it('runs the live Production homepage visual lane for homepage E2E spec changes without a site deploy', () => {
+    const result = classifyProductionSmokeChanges({
+      files: ['src/pages/homepage-visual-baseline.e2e.spec.ts'],
+    });
+    expect(result.shouldSmoke).toBe(true);
+    expect(result.waitForDeploy).toBe(false);
+    expect(result.checkHomepageVisual).toBe(true);
+    expect(result.deployableFiles).toEqual([]);
+    expect(result.controlFiles).toEqual(['src/pages/homepage-visual-baseline.e2e.spec.ts']);
   });
 
   it('runs exact release smoke and homepage visual checks for deployable Main changes', () => {
@@ -252,6 +273,27 @@ describe('current Main resolution scopes smoke to changes since Verify', () => {
     });
     expect(result.shouldSmoke).toBe(false);
     expect(result.waitForDeploy).toBe(false);
+  });
+
+  it('runs the live homepage visual lane for a test-only Main commit without waiting for a deployment', async () => {
+    const sha = '3'.repeat(40);
+    const result = await resolveCurrentMainRelease({
+      triggerSha: sha,
+      currentMainSha: sha,
+      fetchCommit: async () => ({
+        files: ['src/pages/homepage-visual-baseline.e2e.spec.ts'],
+        parents: [],
+      }),
+      compareCommits: async () => ({ status: 'identical' }),
+    });
+    expect(result).toMatchObject({
+      deploySha: sha,
+      waitForDeploy: false,
+      shouldSmoke: true,
+      checkHomepageVisual: true,
+      supersededTrigger: false,
+      compareStatus: 'identical',
+    });
   });
 
   it('still runs when a later Main commit contains deployable files', async () => {

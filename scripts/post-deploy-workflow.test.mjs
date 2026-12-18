@@ -148,7 +148,7 @@ describe('post-deploy workflow avoids unrelated Main production runs', () => {
     expect(productionJob).toContain("if: ${{ needs.detect-site-changes.outputs.should_smoke == 'true' }}");
   });
 
-  it('captures Production homepage visuals only after deployable Main changes', () => {
+  it('supports Production homepage visual checks selected by the release classifier', () => {
     expect(workflow).toMatch(/check_homepage_visual: \$\{\{ steps\.detect\.outputs\.check_homepage_visual \}\}/);
     expect(workflow).toContain("if: needs.detect-site-changes.outputs.check_homepage_visual == 'true' && needs.production-smoke.result == 'success'");
   });

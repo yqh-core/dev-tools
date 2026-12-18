@@ -10,6 +10,7 @@ const PRODUCTION_SMOKE_CONTROL_FILES = new Set([
   'scripts/lib/deployment-polling.mjs',
   'scripts/lib/crontab-generator-production-smoke.mjs',
   'scripts/smoke-crontab-generator-production.mjs',
+  'src/pages/homepage-visual-baseline.e2e.spec.ts',
 ]);
 
 export function classifyProductionSmokeChanges({ files, complete = true }) {
@@ -43,9 +44,14 @@ export function classifyProductionSmokeChanges({ files, complete = true }) {
   }
   const deployableFiles = paths.filter(isDeployableSiteFile);
   const controlFiles = paths.filter(path => PRODUCTION_SMOKE_CONTROL_FILES.has(path));
-  // Editing this workflow changes the release-acceptance contract itself. Run the live
-  // browser regression as well as crawler HTML checks, even without new site assets.
+  // Editing the homepage visual test contract must validate it against the live site,
+  // even though the spec itself does not produce a deployable asset or require a deploy.
+  // Workflow-contract edits also run the browser regression and crawler HTML checks.
+  const homepageVisualTestChanged = controlFiles.includes('src/pages/homepage-visual-baseline.e2e.spec.ts');
+  const releaseClassifierChanged = controlFiles.includes('scripts/detect-post-deploy-release.mjs');
   const checkProductionBrowserJourneys = deployableFiles.length > 0
+    || homepageVisualTestChanged
+    || releaseClassifierChanged
     || controlFiles.includes('.github/workflows/post-deploy-seo-smoke.yml');
   return {
     shouldSmoke: deployableFiles.length > 0 || controlFiles.length > 0,
@@ -56,8 +62,12 @@ export function classifyProductionSmokeChanges({ files, complete = true }) {
     controlFiles,
     reason: deployableFiles.length > 0
       ? 'A Main Production-deployable file changed; run the relevant Production smoke.'
-      : controlFiles.length > 0
-        ? 'Production smoke / deployment-identity controls changed; run the guard without a new site deployment.'
+      : homepageVisualTestChanged
+        ? 'The homepage visual test contract changed; validate it against the current Production release without waiting for a site deployment.'
+        : releaseClassifierChanged
+          ? 'The Production release classifier changed; exercise the existing live browser lane without waiting for a site deployment.'
+          : controlFiles.length > 0
+          ? 'Production smoke / deployment-identity controls changed; run the guard without a new site deployment.'
         : 'Only docs, API Studio-only or unrelated control-plane files changed; skip the Main Production smoke.',
   };
 }
