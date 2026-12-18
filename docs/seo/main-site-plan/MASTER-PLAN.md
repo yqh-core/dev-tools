@@ -32,9 +32,10 @@
 
 ## 1. 当前已核实基线
 
-**当前 Main 文档基线：** `9b8557431dcfd079d19da9f95e76f3545552f851`（PR #626，主站 SEO 总计划已合并）。  
-**最近应用/生产诊断代码基线：** `8dc48a414775af9d033cbe4f6205743c05ba465`（PR #623；其后 #625/#626 为 docs-only）。  
-**生产验收：** [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) 当前 OPEN；PR #623 只补强诊断，完整 Smoke + Phone Parser browser + fresh Main-only crawl/gate 尚未闭环。
+**当前 Main 文档基线（本 PR #629 的原始 base）：** `9b8557431dcfd079d19da9f95e76f3545552f851`（PR #626）。  
+**当前 Main HEAD：** `9d795ded99db3063387c5b74c55e23bb1a752114`（PR #630；只改 homepage E2E 导航等待，不改产品 runtime）。  
+**最近用户可见应用发布：** `f90d9182ceab103b1d87ef25d4678f3400219694`（PR #620）；**生产诊断工作流代码：** `8dc48a414775af9d033cbe4f6205743c05ba465`（PR #623）。  
+**生产验收：** [#622](https://github.com/yqh-core/dev-tools/issues/622) 已 CLOSED / completed（Smoke + Phone Parser 6/6 + crawl/gate 证据齐全）；[#627](https://github.com/yqh-core/dev-tools/issues/627) 仍 OPEN，只跟踪 homepage visual lane。
 
 | 项目 | 当前可核实状态 | 对后续工作的意义 |
 |---|---|---|
@@ -69,8 +70,8 @@ SEO 不是一个“做完再也不动”的项目。要区分一次性工程基�
 全部满足后，才允许标记基础工程阶段完成：
 
 1. 当前应用提交身份清楚：Cloudflare Pages 部署 SHA、首页 build marker、重点工具路由的 Googlebot / 普通浏览器返回 marker 一致。
-2. Issue #622 的混合版本问题有证据闭环；不是只合并诊断脚本，而是有合并后 Production Smoke 通过记录。
-3. Production 浏览器验收通过；包含 Phone Parser spreadsheet-safe/raw CSV 的真实下载回归和重点页面移动端任务路径。
+2. [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) 的 route-marker 混合版本验收已闭环：合并后 Production Smoke 未复现 marker mismatch，历史 serving-layer 根因保持 UNKNOWN。
+3. Phone Parser spreadsheet-safe/raw CSV 的真实生产浏览器回归 6/6 通过；主页 visual lane 的独立导航等待超时由 [#627](https://github.com/yqh-core/dev-tools/issues/627) 跟踪，须在 Main 合并 #630 后独立通过方可完成整个 Foundation visual acceptance。
 4. 新版本 Main-only Production crawl 与下游 quality gate 成功；所有第一方 404、重定向、crawler transport error 和被接受的 false positive 都有明确处置。
 5. 121 工具路由、静态路由、canonical、robots、Sitemap、预渲染输出、初始 HTML 内链、客户端水合后的 canonical 保持一致。
 6. 无未分诊的阻断级页面或资产错误；爬虫工具的泛化建议必须先核实，不得把 SiteOne/Screaming Frog 启发式警告当作 Google 排名规则。
@@ -87,19 +88,13 @@ SEO 不是一个“做完再也不动”的项目。要区分一次性工程基�
 
 ### Phase 0 — 生产版本一致性与 Foundation 验收（P0）
 
-**唯一追踪：** [Issue #622](https://github.com/yqh-core/dev-tools/issues/622)。  
-**已完成：** PR #623 合入后，Smoke 可以在不一致时记录状态、最终 URL、响应大小、build marker、缓存/边缘响应头，并做有超时边界的重复探测；marker gate 保持 fail-closed。Phone Parser 的生产浏览器测试已接入流程定义。  
-**未完成：** 当前尚无这次变更的合并后 Production Smoke + 浏览器回归 + 新 crawl/quality gate 完整证据；历史 `/json-diff/` UA marker 不一致没有被归因或证明修复。
+**已完成的路由身份验收：** [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) CLOSED / completed。PR #623 合入后，Production Smoke run #50097825268 的 route-marker gate SUCCESS，Phone Parser Production browser regression 6/6 passed；fresh Main-only crawl run #50097825249 与 downstream quality gate 均 SUCCESS。历史 json-diff 混合 marker 的 serving-layer 根因仍 UNKNOWN，不声称已归因。
 
-执行顺序：
-1. 到 GitHub Actions 核实 PR #623 合并后 Main 的 `verify` 是否完成，记录精确 commit SHA 与结论。
-2. 核实 `Post-deploy SEO smoke` 是否由 Main Verify 成功事件触发；如果没有触发，先诊断 workflow event / scope / run，而不是盲目重跑。
-3. Smoke 必须在 `/json-diff/` 和优先路由对比 Googlebot / browser marker。若不一致，保存全部响应证据并按 #623 的有限探测继续定位；不准关闭门禁。
-4. Smoke 通过后确认生产浏览器工作流真正执行，特别是 Phone Parser spreadsheet-safe 和 raw CSV 导出两条路径。
-5. 使用这次部署 SHA 执行一次 Main-only crawl 和 downstream quality gate。只执行一次有意义的全量验收，不重跑旧 crawl，也不拿旧 artifact 充当新版本结果。
-6. 若证据指向应用构建、Pages 发布或缓存层，分别归因；未能证明时就写 UNKNOWN，不做 Cloudflare 配置猜测。
+**当前唯一剩余项：** [Issue #627](https://github.com/yqh-core/dev-tools/issues/627) OPEN，homepage visual browser lane 在根路径默认 load 等待中超时。PR #630 已 squash merge 到 Main 9d795ded99db3063387c5b74c55e23bb1a752114；此 PR 仅更改测试等待条件，不更改生产页面、广告脚本、consent 或 Cloudflare 配置。
 
-**通过标准：** Smoke、生产浏览器任务、Main-only crawl 和 quality gate 均是同一已接受主线的证据。任何一个缺失都不能关闭 #622。
+**下一步：** 观察合并后正常 Main CI / Verify 和既有 Production homepage visual lane 的终态结果；不得手工 dispatch 或盲目重复 workflow。保留既有 hero、locale、consent、first-fold 和截图几何 assertions。如果 Main visual lane 仍失败，按新的真实 trace / error 定位；不屏蔽外部域、不跳过用例、不弱化断言。只在生产产品代码发生变化时运行相应的全站 Main-only crawl 和下游质量门，不因纯测试等待条件变更重复全站 SEO crawl。
+
+**Phase 0 通过标准：** 路由 marker / Phone Parser / crawl 三组 #622 证据保持通过，并且 #627 合并后 Production homepage visual lane 全部通过。
 
 ### Phase 1 — 全站 121 工具页逐页产品 / SEO 盘点（P0→P2）
 
@@ -226,7 +221,8 @@ P1/P2 全量 URL、查询和竞品研究队列见 [121 工具竞品矩阵](TOOL-
 
 | 事项 | 追踪位置 | 状态 | 需要什么证据才能关闭 |
 |---|---|---|---|
-| 生产 HTML marker 混合版本 | [#622](https://github.com/yqh-core/dev-tools/issues/622) | OPEN / 根因未知 | 合并后 Smoke、浏览器回归、Main-only crawl + gate 全通过 |
+| 生产 HTML marker 混合版本 | [#622](https://github.com/yqh-core/dev-tools/issues/622) | CLOSED / acceptance completed；历史根因 UNKNOWN | Smoke marker gate、Phone Parser 6/6、fresh Main-only crawl + gate 均通过 |
+| Homepage visual Production browser lane | [#627](https://github.com/yqh-core/dev-tools/issues/627) | OPEN / 等待 Main 合并后 Production visual lane | 保留 UI assertions 的 homepage visual suite 与多视口截图全部通过 |
 | SEO 主线计划 | 本文件 + [总入口](README.md) | 本次新建 | PR 合入 Main，并保持内容与代码状态同步 |
 | 全部工具竞品实测 | [矩阵](TOOL-COMPETITOR-MATRIX.md) | 逐工具待做 | 121 条均有日期、直接竞品链接、比较表和优化决定 |
 | CSP/CORS 与真实生产头 | [#195](https://github.com/yqh-core/dev-tools/issues/195) | OPEN / 边界未知 | 有效生产响应头证据、消费者矩阵和安全兼容测试 |
@@ -277,7 +273,7 @@ P1/P2 全量 URL、查询和竞品研究队列见 [121 工具竞品矩阵](TOOL-
 
 ## 7. 执行顺序（一句话版）
 
-**先把 #622 生产验收闭环 → 再按 BATCH-PLAN.md 做 13 个 P0 主关键词工具 → 逐簇完成 63 个 P1 主关键词工具和 5 个 JSON alsoPaths → 做 37 个 P2 长尾和 3 个 P3 投入裁定 → 维护 4 个独立 allowlist + 2 个同分类兜底路线 → 持续维护现有 121 页的产品、指南、内链、技术 SEO 和数据流证据 → 单独等待 owner-side AdSense 证据。**
+**先把 #627 homepage visual 生产验收闭环（#622 的 route marker / Phone Parser / crawl 门已通过）→ 再按 BATCH-PLAN.md 做 13 个 P0 主关键词工具 → 逐簇完成 63 个 P1 主关键词工具和 5 个 JSON alsoPaths → 做 37 个 P2 长尾和 3 个 P3 投入裁定 → 维护 4 个独立 allowlist + 2 个同分类兜底路线 → 持续维护现有 121 页的产品、指南、内链、技术 SEO 和数据流证据 → 单独等待 owner-side AdSense 证据。**
 
 本计划不会因低流量而暂停产品建设，也不会把流量、排名或收入指标作为当前是否继续优化的门槛。
 
