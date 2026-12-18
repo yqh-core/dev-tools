@@ -4,6 +4,11 @@
 > 数据来源：当前 Main 的 `src/seo/keyword-map.ts`、`src/seo/clusters.ts`、`src/tools/index.ts`。  
 > 按优先级和任务簇分批，不设虚假工期；每批必须留下研究、决策、实现与验收证据。
 
+## 执行口径补充（2026-12-18）
+
+- 本看板和竞品矩阵中若残留旧的 GSC / Bing impressions、clicks、CTR 或 position 记录，它们只属于历史研究归档；不是当前数据，不得刷新、用于排序或作为产品/内容决策依据。当前继续严格不查看流量、Search Console、GA4、Bing performance、排名、搜索量、广告表现或收益报告。
+- Google《Optimizing your website for generative AI features on Google Search》于 2026-12-02 更新。执行上继续以普通 SEO 为基础：提升现有工具任务的原创价值、准确性、边界说明、语义 HTML 和可访问体验；不增加 LLMS.txt、AI 专用 schema、人工分块、AI-only 改写或长尾查询变体页面。浏览器代理可能查看截图、DOM 与 accessibility tree，因此保留真实浏览器、响应式和可访问性验收，不添加专用代理标记。官方文档：https://developers.google.com/search/docs/fundamentals/ai-optimization-guide。
+
 ## 1. 当前准确状态
 
 - 总计划 PR #626 已合并，Main 文档合并提交：`9b8557431dcfd079d19da9f95e76f3545552f851`。
@@ -210,3 +215,9 @@ P1 是主站工具竞争力的主要工作量。先做支撑开发者日常任�
 - 回写矩阵、总入口、当前执行看板和唯一 backlog。
 
 不预设日历工期；以验收状态推进。研究完成不代表开发完成，PR 合并不代表生产验收。
+
+## 7. Google generative-AI Search guidance — current application
+
+Google 的《Optimizing your website for generative AI features on Google Search》最近更新于 2026-12-02。主站执行只吸收可落地的常规质量要求：真实可用的工具、原创且非同质化的信息、准确边界、清楚的标题层级、语义结构、可访问控件、可抓取的初始 HTML 和稳定渲染。Google 明确不要求为 AI Search 添加 LLMS.txt / 特殊标记、人工 chunking、AI-only rewrite 或专门的长尾查询页；AI 功能也没有额外专用 schema 要求。
+
+该指南提到浏览器代理可能观察渲染截图、DOM 和 accessibility tree，因此继续把真实浏览器交互、320px 移动布局、键盘可用性和语义 DOM 作为产品验收的一部分，而不是通过增加机器专用文本或 schema 取巧。来源：https://developers.google.com/search/docs/fundamentals/ai-optimization-guide。
