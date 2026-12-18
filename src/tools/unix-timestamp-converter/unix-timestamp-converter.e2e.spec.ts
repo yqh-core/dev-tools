@@ -2,7 +2,7 @@ import { type Page, expect, test } from '@playwright/test';
 
 async function selectFormat(page: Page, testId: string, format: string) {
   await page.getByTestId(testId).locator('.c-select-input').click();
-  await page.locator('.c-select-dropdown-option').filter({ hasText: format }).click();
+  await page.locator('.c-select-dropdown-option').getByText(format, { exact: true }).click();
 }
 
 async function expectNoHorizontalOverflow(page: Page) {
