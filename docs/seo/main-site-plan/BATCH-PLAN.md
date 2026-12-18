@@ -7,8 +7,12 @@
 ## 1. 当前准确状态
 
 - 总计划 PR #626 已合并，Main 文档合并提交：`9b8557431dcfd079d19da9f95e76f3545552f851`。
-- 当前 Main 文档 HEAD：`5073e8fb0e1d12bbff90fc5935627a2cc5a7d5f6`（PR #634，docs-only）；最新应用 / 浏览器验收代码 SHA：`9f46e24f8bb0743f5719798ac7989d18e27dfa5`（PR #631，测试分类器 / 回归测试）。
-- 最近用户可见应用发布：PR #620 / `f90d9182ceab103b1d87ef25d4678f3400219694`；生产诊断工作流代码：PR #623 / `8dc48a414775af9d033cbe4f6205743c05ba465`。
+- 当前 Main HEAD：`e29347322690e61011455b7fa41f6c5a0e41ea6b`（PR #637，P0-B JWT null-claim 显示修复）。
+- 最新用户可见 Production marker 的已确认基线仍是 PR #620 / `f90d9182ceab103b1d87ef25d4678f3400219694`；PR #637 的合并尚须独立 post-deploy smoke / crawl job 结果，不把 Git merge 或 Preview 当生产验收。
+- PR #636（P0-A JSON Formatter 行为回归）已合并：JSON5 输入、严格 JSON 输出、递归排序、sort-off 原始键序、数组顺序、false/空串/0/null 区分、localStorage 和输入不出请求的浏览器回归。
+- PR #637（P0-B JWT Parser）已合并：claim 中 JSON `null` 显示为字面量 `null`；保留三段式 decode-only、不验签提示、签名段原样显示及 token 不出请求 URL/body。精确 head CI / Verify / Build / Chromium / JWT 响应式截图和 Pages Preview 成功。
+- PR #638（P0-A JSON5 行列诊断）是唯一活动产品代码 WIP；最新 head `55358d2b5634eedad232d997377fc5c3fc6428ff` 的 CI #50271229795 / Verify #50271230122 正在重新验证，首轮 lint / 类型问题已在后续提交修正；不得在新 head 检查终态前合并。
+- PR #637 合并后的 Post-deploy Smoke #50270819322 与 SEO Production crawl audit #50270819368 已触发；Smoke 的生产部署 / route 验证仍在运行，crawl 已通过 deployment wait，Main crawl / quality gate 结果需按各 job 终态核实。
 - PR #630 精确 head CI #50249359561、Verify #50249359545 和 Cloudflare Pages Preview checks 均 SUCCESS；合并后的 Main CI #50251718097 / Verify #50251718044 也均 SUCCESS。
 - 合并后的 Post-deploy SEO smoke [#50251801558](https://github.com/yqh-core/dev-tools/actions/runs/50251801558) 虽 workflow SUCCESS，但 `production-smoke` / `production-homepage-visual` jobs 均 SKIPPED；SEO production crawl audit [#50251801470](https://github.com/yqh-core/dev-tools/actions/runs/50251801470) 的 wait/crawl/quality-gate jobs 也均 SKIPPED。它们不是生产验收 PASS。
 - [PR #631](https://github.com/yqh-core/dev-tools/pull/631) 已合并；精确 head CI / Verify / Build / CoderKit / API Studio Preview 均 SUCCESS，Main CI #50254998789 与 Verify #50254998768 均 SUCCESS；Post-deploy Production Smoke #50257338617 的 route smoke 与 homepage visual 均实际执行并 SUCCESS。
@@ -61,9 +65,11 @@
 | P0-H | Outlook Safe Links 解码 | `/safelink-decoder` |
 | P0-I | 百分比与比例计算 | `/percentage-calculator` |
 
-**P0-A 初审结果（2026-12-18）：** 已完成源代码 / 直接竞品 / 双语指南 / 持久化行为核对，详见 [P0-A JSON Formatter 审查](../methodology/p0-a-json-formatter-product-truth-and-competitor-audit-2026-12-18.md)。目前判定为 KEEP 现有单文档 formatter 路由；JSON5 支持与默认排序需要补齐测试；错误行列是差异化候选；JSONL 关键词不属于此页的已实现能力；标题 / EN-ZH guide / Privacy 文案存在事实差异，但 S1′ 未 clearance，暂不更改公开内容。P0-A 仍是 discovery complete，未进入产品实现。
+**P0-A 状态（2026-12-18）：** KEEP 现有单文档 formatter 路由。PR #636 已合并行为回归测试，锁定 JSON5 输入、严格 JSON 输出、默认递归排序、关闭排序时的原顺序、数组顺序、基本类型差异和 localStorage / no-network 行为。错误行列诊断由唯一活动产品代码 PR #638 实施；其新 head `55358d2b5634eedad232d997377fc5c3fc6428ff` 的 CI / Verify 尚在执行。JSONL 是独立逐行任务；EN/ZH guide 与现有实现有事实差异，锁定 EN title 也含组件未实现的 Diff，但受 S1′ 冻结约束，不直接改公开文案。详见 [P0-A 审查](../methodology/p0-a-json-formatter-product-truth-and-competitor-audit-2026-12-18.md)。
 
-**P0-B 预审结果（2026-12-18）：** [JWT Parser 预审记录](../methodology/p0-b-jwt-parser-inspection-and-claim-fidelity-audit-2026-12-18.md)。KEEP 现有三段式 decode-only 边界；不增加验签、签发、JWKS 或 JWE。发现一个需回归确认的 claim fidelity 候选：`null` 值经 Lodash `toString()` 显示为空；建议后续添加 null / empty string / false / 0 的 service + browser tests。P0-B 当前只是源码与竞品预审，尚未验证并修复。
+**P0-B 状态（2026-12-18）：** [JWT Parser 预审](../methodology/p0-b-jwt-parser-inspection-and-claim-fidelity-audit-2026-12-18.md) 的 decode-only 边界保持不变，不加入验签、签发、JWKS 或 JWE。PR #637 已合并 null-claim 显示修复及 service / browser 回归：`null`、空字符串、false、0 被区分；保留不验签警告和 token 不出请求 URL/body 的回归。PR 精确 head CI / Verify / Build / Preview 均成功；Production 以独立 post-deploy smoke / crawl 终态为准。
+
+**P0-C 预审完成（2026-12-18，代码尚未开启）：** 对 `/password-generator/`、`/uuid-generator/`、`/ulid-generator/` 完成源码、单测、浏览器用例、EN/ZH guide、锁定依赖和直接竞品初筛。结论：Password Generator 有有限字符多重集合抽样问题，需改为基于现有 Web Crypto rejection-sampling helper 的逐字符独立抽样，并去重字符池；UUID v1 当前显式传入 `Math.random` 生成的 node / nsecs，绕过 `uuid@9.0.0` 默认 CSPRNG 初始化及随机 node 位设置，建议调用库默认 `v1()` 并增加浏览器回归；ULID 保持现状，依赖 `ulid@2.3.0` 默认使用安全随机源，现有指南已注明标准 ULID 在同一毫秒不保证生成顺序。完整研究与边界见 [P0-C 审查记录](../methodology/p0-c-password-and-id-generators-audit-2026-12-18.md)。遵守一个产品代码 WIP 原则：先关闭 PR #638，再开一个涵盖 Password / UUID v1 的连贯代码批次；UUIDv7 是单独依赖兼容性决策，不在本批升级。
 
 每个子批先研究再决策；没有证据的页面允许 `KEEP`，不能为达成数量而机械改动。
 
