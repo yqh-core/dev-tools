@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatJson, sortObjectKeys } from './json.models';
+import { formatJson, getJsonParseErrorMessage, sortObjectKeys } from './json.models';
 import { JsonNumberPrecisionError } from '@/utils/json-number-precision';
 
 describe('json models', () => {
@@ -73,5 +73,23 @@ describe('formatJson JSON5 compatibility and deterministic output', () => {
       falseValue: false,
       zeroValue: 0,
     });
+  });
+});
+
+
+describe('JSON5 syntax diagnostics', () => {
+  it('reports the parser line and column for malformed multiline input', () => {
+    const diagnostic = getJsonParseErrorMessage('{
+  "name": "valid",
+  "broken": }
+}');
+
+    expect(diagnostic).toMatch(/JSON5:/);
+    expect(diagnostic).toMatch(/(?:at \\d+:\\d+|line \\d+, column \\d+)/);
+    expect(diagnostic).not.toBe('Provided JSON is not valid.');
+  });
+
+  it('keeps a safe fallback for unexpected parser failures', () => {
+    expect(getJsonParseErrorMessage('{"broken":}')).toMatch(/JSON5:.*(?:at \\d+:\\d+|line \\d+, column \\d+)/);
   });
 });
