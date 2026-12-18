@@ -7,29 +7,41 @@
 ## 1. 当前准确状态
 
 - 总计划 PR #626 已合并，Main 文档合并提交：`9b8557431dcfd079d19da9f95e76f3545552f851`。
-- 当前 Main HEAD（截至本计划核对）：`9b8557431dcfd079d19da9f95e76f3545552f851`。
-- 最近应用/诊断代码 SHA：`8dc48a414775af9d033cbe4f6205743c05ba465`；其后的 #625 / #626 是 docs-only 主线推进。
+- 当前 Main HEAD：`9d795ded99db3063387c5b74c55e23bb1a752114`（PR #630 merge；仅更新主页 E2E 导航等待，不修改产品运行时代码或公开内容）。
+- 最近用户可见应用发布：PR #620 / `f90d9182ceab103b1d87ef25d4678f3400219694`；生产诊断工作流代码：PR #623 / `8dc48a414775af9d033cbe4f6205743c05ba465`。
+- PR #630 精确 head CI #50249359561、Verify #50249359545 和 Cloudflare Preview checks 均 SUCCESS；合并后的 Main CI #50251718097 / Verify #50251718044 在本次记录时尚未全部结束。
 - 121 个真实工具路由；116 条关键词主记录 + 5 条 JSON `alsoPaths` 配套路由；EN / ZH 工具指南各 121 条。
 - 主关键词优先级：P0 13 / P1 63 / P2 37 / P3 3；88 条 title 已落地锁定，28 条 `landed:false` 待评估。
 - 另外 5 条 `alsoPaths` 是现有 JSON 工作流配套路由，不计入 63 条 P1 主关键词行。
 - 26 个任务簇；4 条 STANDALONE_ALLOWLIST + 2 条无簇但采用受控同分类兜底的路由，共 6 条未进入任务簇；两种情况不得混为一谈。
-- [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) 已恢复为 OPEN：PR #623 的诊断增强已经合入，但合并后完整 Production Smoke、Phone Parser 生产浏览器回归、fresh Main-only crawl + quality gate 仍缺少统一验收记录。
+- [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) 已于 2026-12-18 按完成条件关闭：合并后 route-marker Production Smoke、Phone Parser Production 浏览器 6/6、fresh Main-only crawl + quality gate 均通过。历史混合 marker 的 serving-layer 根因仍 UNKNOWN。
+- 当前唯一生产浏览器阻塞是 [Issue #627](https://github.com/yqh-core/dev-tools/issues/627)：同一生产浏览器 job 的 homepage visual 用例在默认 load 等待超时；Phone Parser 与其他生产任务已通过。
+- [PR #630](https://github.com/yqh-core/dev-tools/pull/630) 已合并为 Main `9d795ded99db3063387c5b74c55e23bb1a752114`，只调整 homepage E2E 的导航等待条件。必须等待合并后 Production homepage visual lane 通过才关闭 #627。
 
 ## 2. 执行批次与顺序
 
 ### Batch 0 — Production acceptance（Foundation v1.0 的 P0 阻塞项）
 
-**唯一 Issue：** [#622](https://github.com/yqh-core/dev-tools/issues/622)
+**状态拆分：**
+- **已完成：** [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) 已 CLOSED / completed。PR #623 后的 Production Smoke route-marker gate、Phone Parser 生产浏览器测试和 fresh Main-only crawl + quality gate 已有同一主线验收证据。
+- **当前阻塞：** [Issue #627](https://github.com/yqh-core/dev-tools/issues/627) OPEN，只跟踪 homepage visual lane 的根路径导航等待超时；这不是 #622 的混合 marker 缺陷复发。
+- **已合入修正：** [PR #630](https://github.com/yqh-core/dev-tools/pull/630) 已合并为 9d795ded99db3063387c5b74c55e23bb1a752114。它仅将 8 次 homepage root navigation 与 3 次 reload 的等待条件改为 domcontentloaded，保留现有 UI assertions、截图、consent 测试和 percentage-calculator 路由导航，不拦截第三方域名。
 
-完成顺序：
-1. 核对当前 Main Verify、部署身份和预期 workflow event；确认生产 Smoke 是否真正触发。
-2. 查看 Googlebot / 普通浏览器的 response snapshots：status、final URL、build marker、body bytes、CF/cache/edge headers。
-3. 如仍 mismatch，保持 fail-closed，按 PR #623 的有界探测获取证据；区分 app build、Pages 部署 lineage、Function/edge response 与 cache 行为。无证据则保持 UNKNOWN。
-4. Smoke 通过后确认生产 Chromium lane 实际运行；Phone Parser 必须检查 spreadsheet-safe CSV 和 raw CSV 的真实下载内容。
-5. 对同一被接受的应用版本做一次 fresh Main-only crawl + downstream quality gate；第一方 404、redirect、timeout、缺失 JS/CSS/Worker 逐项处置。
-6. 更新 #622 和 [MASTER-PLAN.md](MASTER-PLAN.md)。仅在 Smoke、browser task、crawl + gate 三组证据都通过时关闭。
+**#622 的完成证据（2026-12-17）：**
+1. Production Smoke [#50097825268](https://github.com/yqh-core/dev-tools/actions/runs/50097825268) 的 production-smoke job SUCCESS；fail-closed route marker parity gate 未发现不一致。
+2. 同一 run 的 Phone Parser Production 浏览器回归 6/6 passed，覆盖 spreadsheet-safe / raw CSV、批量边界、超长行恢复和 320px / 390px 布局。
+3. fresh Main-only crawl [#50097825249](https://github.com/yqh-core/dev-tools/actions/runs/50097825249) 的部署等待、Crawl Main 与 downstream quality gate 均 SUCCESS。
+4. 同一 run 独立 homepage visual 截图步骤失败，因此另外建立 #627；不得将该失败混入 #622 的已完成范围。历史混合 marker 的根因仍 UNKNOWN，不做缓存或 Cloudflare 归因。
 
-**禁止：** 盲目重跑工作流、重复旧 crawl、清缓存、猜测性 Cloudflare/DNS/Pages 改动、用旧 artifact 证明新版本。
+**#627 的剩余验收：**
+1. 先让 PR #630 合入后的 Main CI / Verify 达到 terminal SUCCESS，并确认实际 Main build / deployment identity；不手动重复触发工作流。
+2. 读取合并后由既有流程触发的 Production homepage visual lane；检查现有 hero、locale、consent、first-fold 和 320 / 360 / 390 / 1440px 截图断言。
+3. 若失败发生在页面断言或截图几何，而不是等待事件，再针对实际失败证据修复；不得删用例、弱化断言、改变 consent defaults、屏蔽第三方域或修改 AdSense loader。
+4. 只在产品 HTML / runtime 发生变化时，按既有主线流程做一次对应的 Production crawl + quality gate；纯 E2E 等待条件变更不得借口重跑无关的全站 SEO 审计。
+
+**关闭条件：** #627 的合并后 Production homepage visual lane 完整通过；若另有真实 UI 断言失败，须先解决再关闭。
+
+**禁止：** 盲目重跑工作流、重复旧 crawl、清缓存、猜测性 Cloudflare/DNS/Pages 改动、把 6/6 Phone Parser 测试或上一轮 crawl 充当 PR #630 合并后的 homepage visual PASS。
 
 ### Batch 1 — P0 主意图工具（13 条）
 
