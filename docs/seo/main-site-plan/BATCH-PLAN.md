@@ -82,7 +82,7 @@
 
 
 
-**P0-D 当前实施批次（2026-12-18）：** [Date / Epoch Converter 审查](../methodology/p0-d-date-and-epoch-converters-audit-2026-12-18.md) 已进入同一成组代码分支 `fix/p0-d-negative-epoch-date-workflow-20261218`（基于已验收 Main / Production SHA `ec43cb3...`）。实现边界：共享 Unix 秒和毫秒匹配器接受可选前导负号，继续保留 10 / 13 位整数上限，不接受小数、plus sign、微秒或纳秒；短负数如 `-86400000` 同时匹配两种格式，仍秒优先，并测试用户手动切换 Timestamp 的毫秒解释。SEO 内链将 Date cluster 放在 JWT 前作为两条日期路由主 workflow，保留 JWT 双重成员和相关链接；不加路由、不改关键词记录或 S1–S12 / S1′ 公共文案。当前分支已有 shared predicate、Date Converter / Unix Timestamp Converter 单测与 Playwright 回归、cluster 单测，以及两路实际 workflow/related 链接的浏览器断言；PR 尚待创建和精确 head 验收，不能视为已发布。
+**P0-D 当前实施批次（2026-12-18）：** [Date / Epoch Converter 审查](../methodology/p0-d-date-and-epoch-converters-audit-2026-12-18.md) 已进入同一成组代码分支 `fix/p0-d-negative-epoch-date-workflow-20261218`（基于已验收 Main / Production SHA `ec43cb3...`）。实现边界：共享 Unix 秒和毫秒匹配器接受可选前导负号，继续保留 10 / 13 位整数上限，不接受小数、plus sign、微秒或纳秒；短负数如 `-86400000` 同时匹配两种格式，仍秒优先，并测试用户手动切换 Timestamp 的毫秒解释。SEO 内链将 Date cluster 放在 JWT 前作为两条日期路由主 workflow，保留 JWT 双重成员和相关链接；不加路由、不改关键词记录或 S1–S12 / S1′ 公共文案。Draft PR [#643](https://github.com/yqh-core/dev-tools/pull/643) 已开启；分支已有 shared predicate、Date Converter / Unix Timestamp Converter 单测与 Playwright 回归、cluster 与导航分组单测，以及两路实际 workflow/related 链接的浏览器断言。精确 head CI / full Main Verify / Build / Pages Preview 和响应式产物仍待终态，不能视为已发布。
 
 每个子批先研究再决策；没有证据的页面允许 `KEEP`，不能为达成数量而机械改动。
 
