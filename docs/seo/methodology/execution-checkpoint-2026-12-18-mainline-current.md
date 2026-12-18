@@ -13,7 +13,7 @@
 
 ### Merged and active work
 - PR #636: P0-A JSON Formatter behavior-regression tests merged; test-only, not a runtime / Production change.
-- PR #637: P0-B JWT null-claim display correction merged. Exact-head CI / Verify / Build / Chromium acceptance and JWT responsive artifact passed; Cloudflare Pages Preview passed. Post-deploy Smoke #50270819322 and SEO crawl #50270819368 are separate production gates; record actual job outcomes only.
+- PR #637: P0-B JWT null-claim display correction merged. Exact-head CI / Verify / Build / Chromium acceptance and JWT responsive artifact passed; Cloudflare Pages Preview passed. Post-deploy Smoke #50270819322 `production-smoke` and `production-homepage-visual` both passed; its scope included crawler-facing checks, Unit Converter / Crontab / CSP, HTTP Status Checker, Unit Converter, Random Port, IPv4, Phone Parser and homepage visuals. It did **not** include a JWT-specific Production browser assertion. SEO crawl #50270819368 deployment wait, Main crawl and downstream quality gate all passed.
 - PR #638: P0-A JSON5 parser line/column diagnostics is the only active product-code WIP. Initial lint / type failures were corrected in subsequent commits. Latest head `55358d2b5634eedad232d997377fc5c3fc6428ff`; exact-head CI #50271229795 / Verify #50271230122 are still in progress. Do not open another product-code PR until this closes.
 - P0-C research is complete in Issue #64 / the audit document. Password and UUID v1 changes are deferred until #638 closes; ULID remains KEEP.
 
