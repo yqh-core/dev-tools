@@ -44,6 +44,28 @@ test.describe('SEO existing-route acceptance - Date Converter', () => {
     await expect(page.getByTestId('Excel date/time')).toHaveValue('45028.88222222222');
   });
 
+  test('detects negative seconds first and preserves manual millisecond selection', async ({ page }) => {
+    const input = page.getByTestId('date-time-converter-input');
+    const formatId = 'date-time-converter-format-select';
+
+    await input.fill('-86400000');
+
+    await expect(page.getByTestId(formatId)).toContainText('Unix timestamp');
+    await expect(page.getByTestId('Unix timestamp')).toHaveValue('-86400000');
+    await expect(page.getByTestId('Timestamp')).toHaveValue('-86400000000');
+    await expect(page.getByTestId('UTC format')).toHaveValue('Fri, 07 Apr 1967 00:00:00 GMT');
+
+    await selectFormat(page, formatId, 'Timestamp');
+    await expect(page.getByTestId(formatId)).toContainText('Timestamp');
+    await expect(page.getByTestId('Timestamp')).toHaveValue('-86400000');
+    await expect(page.getByTestId('UTC format')).toHaveValue('Wed, 31 Dec 1969 00:00:00 GMT');
+
+    await input.fill('-86400000000');
+    await expect(page.getByTestId(formatId)).toContainText('Timestamp');
+    await expect(page.getByTestId('Timestamp')).toHaveValue('-86400000000');
+    await expect(page.getByTestId('UTC format')).toHaveValue('Fri, 07 Apr 1967 00:00:00 GMT');
+  });
+
   test('keeps all date conversion controls inside a 320px viewport', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 320, height: 844 });
     await page.getByTestId('date-time-converter-input').fill('2023-04-12T23:10:24+02:00');
