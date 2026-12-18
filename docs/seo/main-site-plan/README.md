@@ -7,9 +7,11 @@
 - [执行方法 EXECUTION-PLAYBOOK.md](EXECUTION-PLAYBOOK.md)：单工具审查、竞品研究 SOP、SEO 与产品验收、PR 协作、研究模板。
 - [分批执行看板 BATCH-PLAN.md](BATCH-PLAN.md)：Batch 0 生产验收、13 个 P0 子批、63 个 P1、5 个 JSON 配套路由、37 个 P2、3 个 P3 与 6 个非任务簇路线（4 个独立 allowlist + 2 个受控分类兜底）。
 
-## 当前唯一最高优先级
+## 当前执行重点
 
-完成 [Issue #627 — homepage visual Production browser lane](https://github.com/yqh-core/dev-tools/issues/627)。[#622](https://github.com/yqh-core/dev-tools/issues/622) 的 route-marker Production Smoke、Phone Parser browser 6/6、fresh Main-only crawl + quality gate 已通过并按 completed 关闭。PR #630 已合并为 Main 9d795ded99db3063387c5b74c55e23bb1a752114，但 post-merge production visual job 因 E2E-only 路径分类而 SKIPPED，并非验收通过。[PR #631](https://github.com/yqh-core/dev-tools/pull/631) 正在补齐触发条件：homepage visual spec / release classifier 变更时运行当前 Production browser lane，不等待部署、不触发全站 crawl。待其 CI / Verify、合并后的真实 Production visual suite 通过后再关闭 #627。
+**Batch 0 已完成；当前唯一产品代码批次是 [PR #641 — P0-C Password / UUID v1 CSPRNG correction](https://github.com/yqh-core/dev-tools/pull/641)。** PR #638 的应用版本 2f4420b7c65a84c46e75adb1442facf451f11a61 已通过合并后 Main CI / Verify、Production Smoke、主页多视口视觉和 Main-only crawl / quality gate。生产爬取核验 260 个页面均返回 HTTP 200，未发现 404、重定向跳数或爬虫传输错误。
+
+本批只修正现有 Password Generator 的字符池去重与逐位安全随机抽样、UUID v1 的默认 CSPRNG 初始化；ULID 保持 KEEP。待 PR #641 最终 head 的 CI / Verify / Preview 终态后，再进行独立 Production 验收。P0-D 日期转换修复排在 P0-C 之后。
 
 ## 原有方法和架构继续有效
 

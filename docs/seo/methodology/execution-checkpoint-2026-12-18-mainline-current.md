@@ -2,20 +2,20 @@
 
 **Repository:** yqh-core/dev-tools  
 **Scope:** https://www.digdevbox.com/ only  
-**Current Main docs / application HEAD:** `2f4420b7c65a84c46e75adb1442facf451f11a61` (PR #638 merged)  
+**Current Main docs HEAD:** `b806d53a47f0f607709edae13992ca6c9854fce0` (PR #638 merged)  
 **Latest Main application / browser-test source:** `2f4420b7c65a84c46e75adb1442facf451f11a61` (PR #638 merged)  
-**Last user-visible Production application / exact accepted marker:** `e29347322690e61011455b7fa41f6c5a0e41ea6b` (PR #637; post-deploy smoke and Main crawl passed; PR #638 Production acceptance pending)
+**Last user-visible Production application / exact accepted marker:** `2f4420b7c65a84c46e75adb1442facf451f11a61` (PR #637; post-deploy smoke and Main crawl passed; PR #638 Production acceptance pending)
 
 
 ## Latest continuation — 2026-12-18 (P0-A/B merged; P0-C/D research)
 
-**Main HEAD:** `2f4420b7c65a84c46e75adb1442facf451f11a61` (PR #638 merge). Scope remains DigDevBox Main only.
+**Main docs HEAD:** `b806d53a47f0f607709edae13992ca6c9854fce0` (PR #640 merge); **application marker:** `2f4420b7c65a84c46e75adb1442facf451f11a61` (PR #638). Scope remains DigDevBox Main only.
 
 ### Merged and active work
 - PR #636: P0-A JSON Formatter behavior-regression tests merged; test-only, not a runtime / Production change.
 - PR #637: P0-B JWT null-claim display correction merged. Exact-head CI / Verify / Build / Chromium acceptance and JWT responsive artifact passed; Cloudflare Pages Preview passed. Post-deploy Smoke #50270819322 `production-smoke` and `production-homepage-visual` both passed; its scope included crawler-facing checks, Unit Converter / Crontab / CSP, HTTP Status Checker, Unit Converter, Random Port, IPv4, Phone Parser and homepage visuals. It did **not** include a JWT-specific Production browser assertion. SEO crawl #50270819368 deployment wait, Main crawl and downstream quality gate all passed.
-- PR #638: P0-A JSON5 parser line/column diagnostics merged as Main `2f4420b7c65a84c46e75adb1442facf451f11a61`. Exact PR head `55358d2b5634eedad232d997377fc5c3fc6428ff`: CI #50271229795 SUCCESS; Verify #50271230122 SUCCESS (Main Chromium 53/53 + Build SUCCESS); CoderKit Preview SUCCESS; responsive artifacts present. Post-merge Main CI #50274180771 is SUCCESS; Main Verify #50274180775 remains in full Chromium E2E (step 11/52, no failed step observed at latest check). Post-deploy Smoke / crawl for this merge has not yet reached a terminal result.
-- P0-C research is complete in the merged audit document. Password independent sampling and UUID v1 default CSPRNG correction are next after #638's merged-SHA Main and Production acceptance; ULID remains KEEP.
+- PR #638: P0-A JSON5 parser line/column diagnostics merged as Main `2f4420b7c65a84c46e75adb1442facf451f11a61`. Exact PR head `55358d2b5634eedad232d997377fc5c3fc6428ff`: CI #50271229795 SUCCESS; Verify #50271230122 SUCCESS (Main Chromium 53/53 + Build SUCCESS); CoderKit Preview SUCCESS; responsive artifacts present. Merge-SHA Main CI #50274180771 and full Verify #50274180775 both SUCCESS. Production Smoke #50276139928 confirms the exact deployed marker 2f4420b7; production-smoke and production-homepage-visual passed. Main-only crawl #50276140185 completed deployment wait, Crawl Main and quality gate: 260/260 HTTP 200, 0 404s, 0 redirect hops, 0 crawler transport errors, 0 accepted false positives (26 out-of-scope links skipped). No dedicated JSON Formatter Production interaction browser assertion was executed; the functional browser suite passed in Main Verify.
+- P0-C research is complete in the merged audit document; implementation is now active in [PR #641](https://github.com/yqh-core/dev-tools/pull/641): Password deduplicated alphabet + independent Web Crypto sampling; UUID v1 uuid@9 default CSPRNG / random-node bit; deterministic unit + browser assertions. ULID remains KEEP. Final PR head checks pending.
 - P0-D pre-screen is complete in `docs/seo/methodology/p0-d-date-and-epoch-converters-audit-2026-12-18.md`: add negative epoch recognition without guessing short ambiguous values; retain manual units; correct the date tools' JWT-primary workflow ordering while preserving JWT cross-links. Implementation is queued after P0-C.
 
 ### Current technical SEO boundaries
@@ -25,10 +25,10 @@
 - No traffic, GSC, GA4, Bing, ranking, search-volume, ad-performance or revenue data accessed. No protected copy, route, DNS, Cloudflare configuration, Worker, billing, AdSense or CMP setting changed.
 
 ### Next sequence
-1. Finish PR #638 merged-SHA Main Verify; exact-head CI / Verify / Preview are already green.
-2. Close PR #638 post-deploy smoke / Main-only crawl once exact-SHA jobs run and pass.
-3. Open one coherent P0-C code batch for password independent sampling and UUID-v1 default CSPRNG behavior; deterministic unit and focused browser acceptance; retain ULID unchanged.
-4. Continue P0-D negative-epoch / primary-date-workflow fixes, then the established P1 cluster sequence. Keep one product-code WIP.
+1. Complete PR #641 exact-head CI, full applicable Main Verify, responsive artifact review and Pages Preview; keep Draft / do not merge before terminal SUCCESS.
+2. After merge, inspect merge-SHA Main CI / Verify and separately prove exact Production marker, browser acceptance and Main-only crawl / quality gate.
+3. Then implement researched P0-D negative-epoch and Date-primary workflow corrections as one coherent batch, preserving ambiguous-unit control and JWT secondary links.
+4. Continue the approved P1 task-cluster order. Keep one product-code WIP.
 
 ## 1. Production acceptance — Batch 0 COMPLETE
 

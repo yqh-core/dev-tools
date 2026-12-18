@@ -4,7 +4,7 @@
 > Repository: `yqh-core/dev-tools`  
 > Scope: existing Main routes `/password-generator/`, `/uuid-generator/`, `/ulid-generator/` only  
 > Main reviewed: `e29347322690e61011455b7fa41f6c5a0e41ea6b` (the product source is unchanged from the read-only pre-screen at `4411a83`)  
-> Status: **research / product decisions complete; implementation deferred while PR #638 is the single active product-code WIP**
+> Status: **research / product decisions complete; implementation in progress under PR #641**
 
 ## 1. Executive decisions
 
@@ -91,3 +91,16 @@ Sources: [ULID JavaScript v2.3.0 implementation](https://github.com/ulid/javascr
 5. Keep UUIDv7 as a separate follow-up decision; no dependency upgrade in this batch.
 
 **No Production, Cloudflare, DNS, Worker, billing, AdSense, CMP, privacy or public SEO copy was changed during this audit. No traffic, Search Console, GA4, Bing, ranking, search-volume, ad-performance or revenue data was accessed.**
+
+
+## 6. Implementation handoff — PR #641 (2026-12-18)
+
+The single active P0-C product batch is [PR #641](https://github.com/yqh-core/dev-tools/pull/641), branch feat/p0-c-password-uuid-csprng-20261218.
+
+- Password Generator: the selected alphabet is deduplicated both at construction and at the final sampling boundary (including a supplied test alphabet). Each output position independently calls the existing secureRandomInt(alphabet.length); no shuffle / repeated multiset / truncation remains. The helper still uses Web Crypto and rejection sampling.
+- Password unit coverage: a deterministic Web Crypto test source proves that a duplicate alphabet aab is reduced to ab and that four independent draws may legitimately repeat the same glyph; another test proves duplicate symbol glyphs receive only one alphabet slot.
+- UUID Generator: v1 calls generateUuidV1() without custom node, clock sequence, timestamp or nsecs options. This delegates initialization to locked uuid@9.0.0 browser crypto behavior and its random node-bit rule. v4 default, v3/v5/NIL, quantity, Copy and Refresh remain unchanged.
+- UUID browser coverage: fails the task if Math.random is called, checks UUID v1 version / variant shape and asserts bit 0 of the first node octet is set.
+- ULID remains KEEP. No dependency update, URL, public title, H1, meta, guide, FAQ, privacy wording, route or network feature is included.
+
+**Validation state:** source and tests are committed; PR #641 remains Draft until exact-head CI / Verify / Build / Pages Preview reach terminal SUCCESS. Post-merge Production acceptance is a separate gate.
