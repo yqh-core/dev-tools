@@ -92,7 +92,11 @@ SEO 不是一个“做完再也不动”的项目。要区分一次性工程基�
 
 **当前唯一剩余项：** [Issue #627](https://github.com/yqh-core/dev-tools/issues/627) OPEN，homepage visual browser lane 在根路径默认 load 等待中超时。PR #630 已 squash merge 到 Main 9d795ded99db3063387c5b74c55e23bb1a752114；此 PR 仅更改测试等待条件，不更改生产页面、广告脚本、consent 或 Cloudflare 配置。
 
-**下一步：** 观察合并后正常 Main CI / Verify 和既有 Production homepage visual lane 的终态结果；不得手工 dispatch 或盲目重复 workflow。保留既有 hero、locale、consent、first-fold 和截图几何 assertions。如果 Main visual lane 仍失败，按新的真实 trace / error 定位；不屏蔽外部域、不跳过用例、不弱化断言。只在生产产品代码发生变化时运行相应的全站 Main-only crawl 和下游质量门，不因纯测试等待条件变更重复全站 SEO crawl。
+**PR #630 的合并后状态：** Main CI #50251718097 / Verify #50251718044 均 SUCCESS；但 Post-deploy SEO smoke #50251801558 的 `production-smoke` / `production-homepage-visual` jobs 均 SKIPPED，SEO production crawl audit #50251801470 的 wait/crawl/quality-gate jobs 也均 SKIPPED。根因是 release classifier 将 homepage E2E spec 视为 non-deployable test file，但没有把它纳入 browser-control path；故 #627 没有得到新的生产验收。
+
+**正在修正：** [PR #631](https://github.com/yqh-core/dev-tools/pull/631) 为 homepage visual spec 和 release classifier 本身增加 browser-control 触发条件。该路径会对当前已接受 Production build 运行现有 smoke + browser journeys，`waitForDeploy=false`，不会触发整站 crawl。PR #631 的 CI / Verify 仍在排队，合并后 Production 浏览器 lane 必须实际执行并通过，才允许关闭 #627。
+
+**验收保护：** 保留 hero、locale、consent、first-fold 和截图几何 assertions；若再次失败，按新 trace / error 定位，不屏蔽外部域、不跳过用例、不弱化断言。只有生产产品代码发生变化才运行对应 Main-only crawl 和质量门；不因纯 E2E / classifier 变更重复全站 crawl。
 
 **Phase 0 通过标准：** 路由 marker / Phone Parser / crawl 三组 #622 证据保持通过，并且 #627 合并后 Production homepage visual lane 全部通过。
 
@@ -111,7 +115,7 @@ SEO 不是一个“做完再也不动”的项目。要区分一次性工程基�
 9. 只有有充分证据时才提出 title、H1、meta、FAQ、guide、canonical 或页面结构调整；受保护文案须先经过解冻流程。
 
 排期：
-- 第一批：13 个 P0 主意图工具；同时把 #622 生产验收置于最高优先级。
+- 第一批：13 个 P0 主意图工具；先完成 #627 的真实 Production homepage visual browser 验收（#622 的 route-marker / Phone Parser / crawl gate 已完成）。
 - 第二批：63 个 P1 工具，按任务簇成组，每个 PR 尽量完成同一工作流中的相关页面。
 - 第三批：37 个 P2 工具，作为长尾覆盖、内链节点和产品完整性任务。
 - 第四批：3 个 P3 工具，先判断是否值得独立投入，不为“覆盖率 100%”做低价值扩写。
@@ -222,7 +226,7 @@ P1/P2 全量 URL、查询和竞品研究队列见 [121 工具竞品矩阵](TOOL-
 | 事项 | 追踪位置 | 状态 | 需要什么证据才能关闭 |
 |---|---|---|---|
 | 生产 HTML marker 混合版本 | [#622](https://github.com/yqh-core/dev-tools/issues/622) | CLOSED / acceptance completed；历史根因 UNKNOWN | Smoke marker gate、Phone Parser 6/6、fresh Main-only crawl + gate 均通过 |
-| Homepage visual Production browser lane | [#627](https://github.com/yqh-core/dev-tools/issues/627) | OPEN / 等待 Main 合并后 Production visual lane | 保留 UI assertions 的 homepage visual suite 与多视口截图全部通过 |
+| Homepage visual Production browser lane | [#627](https://github.com/yqh-core/dev-tools/issues/627) | OPEN / PR #631 修复触发分类；Production lane 尚未执行 | PR #631 合并后正常 Production smoke + browser journeys 实际执行，保留 UI assertions 与多视口截图全部通过 |
 | SEO 主线计划 | 本文件 + [总入口](README.md) | 本次新建 | PR 合入 Main，并保持内容与代码状态同步 |
 | 全部工具竞品实测 | [矩阵](TOOL-COMPETITOR-MATRIX.md) | 逐工具待做 | 121 条均有日期、直接竞品链接、比较表和优化决定 |
 | CSP/CORS 与真实生产头 | [#195](https://github.com/yqh-core/dev-tools/issues/195) | OPEN / 边界未知 | 有效生产响应头证据、消费者矩阵和安全兼容测试 |
