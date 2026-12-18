@@ -4,7 +4,7 @@
 > Repository: `yqh-core/dev-tools` / DigDevBox Main only  
 > Original audit source: `e29347322690e61011455b7fa41f6c5a0e41ea6b`; current implementation baseline: `ec43cb3ba1974d9e667da2140a5dbc7cc5505d87` (P0-C PR #641 merge; latest Production marker).  
 > Scope: existing `/date-converter/` and `/unix-timestamp-converter/` routes; no new URLs or keyword records.  
-> Status: **P0-D implementation candidate committed on `fix/p0-d-negative-epoch-date-workflow-20261218`; PR / exact-head validation pending**
+> Status: **Draft [PR #643](https://github.com/yqh-core/dev-tools/pull/643) opened from `fix/p0-d-negative-epoch-date-workflow-20261218`; exact-head validation pending**
 
 ## 1. Decisions
 
@@ -138,6 +138,7 @@ Branch: `fix/p0-d-negative-epoch-date-workflow-20261218`, based on Main / accept
 - Shared predicate and both tool model tests now cover positive / negative integer bounds, exceeded widths, plus signs, fractional inputs, whitespace and ambiguous short negative values.
 - Unix Timestamp Converter and broad Date Converter browser tests cover pre-epoch seconds, longer negative milliseconds and the explicit manual Timestamp choice for `-86400000`. The tests use stable UTC output expectations and retain the existing invalid-calendar / weekday regression suites and responsive checks.
 - `src/seo/clusters.ts` moves the existing `date` cluster ahead of `jwt`; it does not remove either date route from JWT membership. Date Converter and Unix Timestamp Converter now resolve to Date → Unix Timestamp → ETA → Chronometer as their primary workflow; JWT Parser remains JWT-primary and remains discoverable as a related tool.
+- `src/tools/nav-groups.test.ts` pins the homepage / sidebar primary-group consequence: the two date tools, ETA Calculator and Chronometer form the Date group; JWT Parser remains in the JWT group; each route appears exactly once. This checks the actual grouping source used by the homepage and sidebar, not just the tool-page workflow resolver.
 - Cluster unit tests pin date-primary precedence and preserve the cross-cluster related links. Each date route's browser tests also assert the rendered workflow and JWT related links, which validates both the runtime layout and the prerender-linked data source indirectly through the same cluster resolver.
 
 ### Remaining acceptance sequence
