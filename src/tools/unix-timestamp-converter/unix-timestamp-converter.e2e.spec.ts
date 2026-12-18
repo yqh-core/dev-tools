@@ -18,6 +18,15 @@ test.describe('Unix timestamp converter', () => {
     await page.goto('/unix-timestamp-converter');
   });
 
+  test('renders the Date & time workflow as primary', async ({ page }) => {
+    const workflow = page.locator('.workflow');
+    await expect(workflow.locator('.workflow-current')).toContainText('Unix Timestamp Converter');
+    await expect(workflow.locator('a.workflow-link[href*="/date-converter"]')).toBeVisible();
+    await expect(workflow.locator('a.workflow-link[href*="/eta-calculator"]')).toBeVisible();
+    await expect(workflow.locator('a.workflow-link[href*="/chronometer"]')).toBeVisible();
+    await expect(page.locator('.related a[href*="/jwt-parser"]')).toBeVisible();
+  });
+
   test('Format is auto detected from a unix timestamp and the date is correctly converted', async ({ page }) => {
     const initialFormat = await page.getByTestId('unix-timestamp-converter-format-select').innerText();
     expect(initialFormat.trim()).toEqual('Unix timestamp');
