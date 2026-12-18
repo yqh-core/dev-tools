@@ -7,11 +7,11 @@
 ## 1. 当前准确状态
 
 - 总计划 PR #626 已合并，Main 文档合并提交：`9b8557431dcfd079d19da9f95e76f3545552f851`。
-- 当前 Main HEAD：`9f46e24f8bb0743f5719798ac7989d18e27dfa5d`（PR #631 merge；仅修正主页视觉生产验收触发分类，不修改产品运行时代码或公开内容）。
+- 当前 Main 文档 HEAD：`6fe9d9b412f67319797e3e1863993af42dee8ffc`（PR #633 merge，docs-only）；最新应用 / 测试代码 SHA：`9f46e24f8bb0743f5719798ac7989d18e27dfa5`（PR #631 merge；仅修正主页视觉生产验收触发分类）。
 - 最近用户可见应用发布：PR #620 / `f90d9182ceab103b1d87ef25d4678f3400219694`；生产诊断工作流代码：PR #623 / `8dc48a414775af9d033cbe4f6205743c05ba465`。
 - PR #630 精确 head CI #50249359561、Verify #50249359545 和 Cloudflare Pages Preview checks 均 SUCCESS；合并后的 Main CI #50251718097 / Verify #50251718044 也均 SUCCESS。
 - 合并后的 Post-deploy SEO smoke [#50251801558](https://github.com/yqh-core/dev-tools/actions/runs/50251801558) 虽 workflow SUCCESS，但 `production-smoke` / `production-homepage-visual` jobs 均 SKIPPED；SEO production crawl audit [#50251801470](https://github.com/yqh-core/dev-tools/actions/runs/50251801470) 的 wait/crawl/quality-gate jobs 也均 SKIPPED。它们不是生产验收 PASS。
-- [PR #631](https://github.com/yqh-core/dev-tools/pull/631) 已于 2026-12-18 合并为 `9f46e24f8bb0743f5719798ac7989d18e27dfa5d`。精确 Head CI、Verify（含 Main Chromium E2E 截图 cohort）、Build 和 CoderKit / API Studio Pages Preview 均已 **SUCCESS**。合并后 Main push CI #50254998789 / Verify #50254998768 正在执行；待 Verify 终态后确认 Post-deploy smoke 的生产浏览器 job 是否实际执行。
+- [PR #631](https://github.com/yqh-core/dev-tools/pull/631) 已于 2026-12-18 合并为 `9f46e24f8bb0743f5719798ac7989d18e27dfa5`。精确 Head CI、Verify（含 Main Chromium E2E cohort）、Build 和 CoderKit / API Studio Pages Preview 均 SUCCESS；Main CI #50254998789 SUCCESS，Main Verify #50254998768 仍 IN_PROGRESS。PR #633 的 P0-A 文档批次已合并为 Main `6fe9d9b`；其 exact-head CI docs-only classification / Verify Build 均 SUCCESS，Main docs-tip Verify #50256008904 当时仍 pending。
 - 121 个真实工具路由；116 条关键词主记录 + 5 条 JSON `alsoPaths` 配套路由；EN / ZH 工具指南各 121 条。
 - 主关键词优先级：P0 13 / P1 63 / P2 37 / P3 3；88 条 title 已落地锁定，28 条 `landed:false` 待评估。
 - 另外 5 条 `alsoPaths` 是现有 JSON 工作流配套路由，不计入 63 条 P1 主关键词行。
@@ -61,7 +61,9 @@
 | P0-H | Outlook Safe Links 解码 | `/safelink-decoder` |
 | P0-I | 百分比与比例计算 | `/percentage-calculator` |
 
-**P0-A 初审结果（2026-12-18）：** 已完成源代码 / 直接竞品 / 双语指南 / 持久化行为核对，详见 [P0-A JSON Formatter 审查](../methodology/p0-a-json-formatter-product-truth-and-competitor-audit-2026-12-18.md)。目前判定为 KEEP 现有单文档 formatter 路由；JSON5 支持与默认排序需要补齐测试；错误行列是差异化候选；JSONL 关键词不属于此页的已实现能力；标题 / EN-ZH guide / Privacy 文案存在事实差异，但 S1′ 未 clearance，暂不更改公开内容。P0-A 不是功能改完或 SEO 上线完成。
+**P0-A 初审结果（2026-12-18）：** 已完成源代码 / 直接竞品 / 双语指南 / 持久化行为核对，详见 [P0-A JSON Formatter 审查](../methodology/p0-a-json-formatter-product-truth-and-competitor-audit-2026-12-18.md)。目前判定为 KEEP 现有单文档 formatter 路由；JSON5 支持与默认排序需要补齐测试；错误行列是差异化候选；JSONL 关键词不属于此页的已实现能力；标题 / EN-ZH guide / Privacy 文案存在事实差异，但 S1′ 未 clearance，暂不更改公开内容。P0-A 仍是 discovery complete，未进入产品实现。
+
+**P0-B 预审结果（2026-12-18）：** [JWT Parser 预审记录](../methodology/p0-b-jwt-parser-inspection-and-claim-fidelity-audit-2026-12-18.md)。KEEP 现有三段式 decode-only 边界；不增加验签、签发、JWKS 或 JWE。发现一个需回归确认的 claim fidelity 候选：`null` 值经 Lodash `toString()` 显示为空；建议后续添加 null / empty string / false / 0 的 service + browser tests。P0-B 当前只是源码与竞品预审，尚未验证并修复。
 
 每个子批先研究再决策；没有证据的页面允许 `KEEP`，不能为达成数量而机械改动。
 

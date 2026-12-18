@@ -24,7 +24,7 @@ Source: [Google Search Central documentation updates](https://developers.google.
 
 Google clarified that sitemap `<lastmod>` must use W3C Datetime. If a time is included, include a timezone offset; otherwise the value is treated as invalid. More importantly, `<lastmod>` should reflect a significant page update, such as a change to main content, structured data or links — not a copyright-year or unrelated cosmetic edit.
 
-**DigDevBox disposition:** Keep generated sitemap dates tied to verified significant page changes. Do not bump dates for E2E-only changes, internal docs or cosmetic code changes that do not materially alter the page. Preserve absolute canonical URLs and avoid claiming that Sitemap submission guarantees crawling or indexing.
+**DigDevBox disposition:** Source inspection of `scripts/build-seo.mjs` on Main `9f46e24` shows `buildSitemap()` currently emits `<loc>` and `<changefreq>` only; it does **not** emit `<lastmod>`. This is a safe omission because the build has no verified per-page significant-content modification timestamp. Do not add the current build date or a deployment timestamp as a proxy. Google also ignores `<changefreq>` and `<priority>`; the existing weekly/monthly values are not a crawl schedule or ranking signal, so removing them is not urgent. Add `<lastmod>` only if a reliable per-URL significant content update source can be generated and checked end-to-end. Preserve absolute canonical URLs and do not claim that a Sitemap submission guarantees crawling or indexing.
 
 Source: [Google Search Central documentation updates](https://developers.google.com/search/updates) (December 7, 2026); [Build and submit a sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
 
