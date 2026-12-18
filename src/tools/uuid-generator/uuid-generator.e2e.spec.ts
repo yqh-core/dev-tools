@@ -30,6 +30,25 @@ test.describe('P0 browser acceptance - UUID Generator', () => {
       .toBe(await output.inputValue());
   });
 
+
+  test('generates UUID v1 with the RFC 9562 random-node bit using a secure RNG', async ({ page }) => {
+    // The browser tool must not depend on Math.random for UUID v1 generation.
+    await page.evaluate(() => {
+      Math.random = () => {
+        throw new Error('UUID v1 must not use Math.random');
+      };
+    });
+
+    await page.getByRole('button', { name: 'v1', exact: true }).click();
+
+    const output = page.getByPlaceholder('Your uuids');
+    await expect(output).toHaveValue(/^[0-9a-f]{8}-[0-9a-f]{4}-1[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+
+    const node = (await output.inputValue()).split('-')[4];
+    const firstNodeOctet = Number.parseInt(node.slice(0, 2), 16);
+    expect(firstNodeOctet & 0x01).toBe(1);
+  });
+
   test('generates the standard DNS namespace v3 and v5 vectors', async ({ page }) => {
     const output = page.getByPlaceholder('Your uuids');
 

@@ -22,12 +22,14 @@ export function buildPasswordAlphabet({
   const ambiguous = 'Il1O0o';
   const strip = (set: string) => (withAmbiguous ? set : [...set].filter(c => !ambiguous.includes(c)).join(''));
 
-  return [
+  const alphabet = [
     withUppercase ? strip('ABCDEFGHIJKLMNOPQRSTUVWXYZ') : '',
     withLowercase ? strip('abcdefghijklmnopqrstuvwxyz') : '',
     withNumbers ? strip('0123456789') : '',
     withSymbols ? strip('.,;:!?./-"\'#{([-|\\@)]=}*+') : '',
   ].join('');
+
+  return [...new Set(alphabet)].join('');
 }
 
 export function createPassword({
@@ -42,27 +44,17 @@ export function createPassword({
   length?: number
   alphabet?: string
 }) {
-  const allAlphabet = alphabet ?? buildPasswordAlphabet({
+  const allAlphabet = [...new Set(alphabet ?? buildPasswordAlphabet({
     withUppercase,
     withLowercase,
     withNumbers,
     withSymbols,
     withAmbiguous,
-  });
+  }))];
 
   if (allAlphabet.length === 0) {
     return '';
   }
 
-  return shuffleStringSecure(allAlphabet.repeat(Math.ceil(length / allAlphabet.length) * 2)).substring(0, length);
-}
-
-/** 与 shuffleString 相同的洗牌逻辑，但用密码学安全随机源 */
-function shuffleStringSecure(input: string): string {
-  const chars = [...input];
-  for (let i = chars.length - 1; i > 0; i--) {
-    const j = secureRandomInt(i + 1);
-    [chars[i], chars[j]] = [chars[j], chars[i]];
-  }
-  return chars.join('');
+  return Array.from({ length }, () => allAlphabet[secureRandomInt(allAlphabet.length)]).join('');
 }
