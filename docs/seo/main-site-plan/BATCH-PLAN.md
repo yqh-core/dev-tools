@@ -21,8 +21,8 @@
 - 另外 5 条 `alsoPaths` 是现有 JSON 工作流配套路由，不计入 63 条 P1 主关键词行。
 - 26 个任务簇；4 条 STANDALONE_ALLOWLIST + 2 条无簇但采用受控同分类兜底的路由，共 6 条未进入任务簇；两种情况不得混为一谈。
 - [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) 已于 2026-12-18 按完成条件关闭：合并后 route-marker Production Smoke、Phone Parser Production 浏览器 6/6、fresh Main-only crawl + quality gate 均通过。历史混合 marker 的 serving-layer 根因仍 UNKNOWN。
-- 当前唯一生产浏览器阻塞是 [Issue #627](https://github.com/yqh-core/dev-tools/issues/627)：同一生产浏览器 job 的 homepage visual 用例在默认 load 等待超时；Phone Parser 与其他生产任务已通过。
-- [PR #630](https://github.com/yqh-core/dev-tools/pull/630) 已合并为 Main `9d795ded99db3063387c5b74c55e23bb1a752114`，只调整 homepage E2E 的导航等待条件。必须等待合并后 Production homepage visual lane 通过才关闭 #627。
+- [Issue #627](https://github.com/yqh-core/dev-tools/issues/627) 已在 PR #631 的真实 Production homepage visual lane 8/8 通过后关闭；320/360/390/1440px 几何验收、首屏和多视口截图均有记录。当前不再把 #627 标为开放生产阻塞。
+- [PR #630](https://github.com/yqh-core/dev-tools/pull/630) 曾调整 homepage E2E 导航等待条件；其后的 PR #631 修正 Production lane 触发分类并完成真实 Production homepage visual 验收，#627 已关闭。
 
 ## 2. 执行批次与顺序
 
