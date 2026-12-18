@@ -24,6 +24,15 @@ test.describe('SEO existing-route acceptance - Date Converter', () => {
     await expect(page).toHaveTitle('Date Converter — Formats, Time Zones and ISO 8601 - DigDevBox');
   });
 
+  test('renders the Date & time workflow as primary and keeps JWT as a related task', async ({ page }) => {
+    const workflow = page.locator('.workflow');
+    await expect(workflow.locator('.workflow-current')).toContainText('Date Converter');
+    await expect(workflow.locator('a.workflow-link[href*="/unix-timestamp-converter"]')).toBeVisible();
+    await expect(workflow.locator('a.workflow-link[href*="/eta-calculator"]')).toBeVisible();
+    await expect(workflow.locator('a.workflow-link[href*="/chronometer"]')).toBeVisible();
+    await expect(page.locator('.related a[href*="/jwt-parser"]')).toBeVisible();
+  });
+
   test('detects an ISO 8601 offset and produces stable date-format outputs', async ({ page }) => {
     const input = page.getByTestId('date-time-converter-input');
     const format = page.getByTestId('date-time-converter-format-select');
