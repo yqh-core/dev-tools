@@ -74,7 +74,8 @@ test.describe('P0 browser acceptance - Password Generator', () => {
 
     const heading = page.getByRole('heading', { name: 'Password Generator', exact: true });
     await expect(heading).toBeVisible();
-    await expect(page.locator('.password-display textarea')).toBeVisible();
+    const consent = page.locator('#digdevbox-analytics-consent');
+    await expect(consent).toBeVisible();
 
     const [dimensions, headingBounds] = await Promise.all([
       page.evaluate(() => ({
@@ -89,8 +90,58 @@ test.describe('P0 browser acceptance - Password Generator', () => {
     expect(headingBounds!.x + headingBounds!.width).toBeLessThanOrEqual(dimensions.viewportWidth);
 
     await page.screenshot({
+      path: testInfo.outputPath('p0-seo-password-generator-320-first-fold.png'),
+      fullPage: false,
+    });
+
+    // Make the user-facing privacy choice instead of asserting that an off-screen
+    // input is "visible". Rejecting optional analytics keeps this task fully usable.
+    await consent.getByRole('button', { name: 'Reject analytics', exact: true }).click();
+    await expect(consent).toHaveCount(0);
+
+    const password = page.locator('.password-display textarea');
+    const copyButton = page.getByRole('button', { name: 'Copy', exact: true });
+    const refreshButton = page.getByRole('button', { name: 'Refresh', exact: true });
+    await expect(password).toHaveValue(/^[A-HJ-NP-Zabcdefghjkmnpqrstuvwxyz23456789]{20}$/);
+    await copyButton.scrollIntoViewIfNeeded();
+    await expect(password).toBeVisible();
+    await expect(copyButton).toBeVisible();
+    await expect(refreshButton).toBeVisible();
+
+    const controls = await page.evaluate(() => {
+      const selectors = ['.password-display textarea', 'button'];
+      const input = document.querySelector<HTMLElement>(selectors[0]);
+      const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('button'))
+        .filter(button => ['Copy', 'Refresh'].includes(button.textContent?.trim() ?? ''));
+      const rect = (element: Element) => {
+        const box = element.getBoundingClientRect();
+        return { left: box.left, right: box.right, top: box.top, bottom: box.bottom };
+      };
+      return {
+        viewportWidth: document.documentElement.clientWidth,
+        viewportHeight: document.documentElement.clientHeight,
+        documentWidth: document.documentElement.scrollWidth,
+        input: input ? rect(input) : null,
+        buttons: buttons.map(rect),
+      };
+    });
+    expect(controls.documentWidth).toBeLessThanOrEqual(controls.viewportWidth);
+    expect(controls.input).not.toBeNull();
+    expect(controls.input!.left).toBeGreaterThanOrEqual(0);
+    expect(controls.input!.right).toBeLessThanOrEqual(controls.viewportWidth);
+    expect(controls.input!.top).toBeGreaterThanOrEqual(0);
+    expect(controls.input!.bottom).toBeLessThanOrEqual(controls.viewportHeight);
+    expect(controls.buttons).toHaveLength(2);
+    controls.buttons.forEach(box => {
+      expect(box.left).toBeGreaterThanOrEqual(0);
+      expect(box.right).toBeLessThanOrEqual(controls.viewportWidth);
+      expect(box.top).toBeGreaterThanOrEqual(0);
+      expect(box.bottom).toBeLessThanOrEqual(controls.viewportHeight);
+    });
+
+    await page.screenshot({
       path: testInfo.outputPath('p0-seo-password-generator-320.png'),
-      fullPage: true,
+      fullPage: false,
     });
   });
 });
