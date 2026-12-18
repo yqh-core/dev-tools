@@ -48,8 +48,10 @@ export function classifyProductionSmokeChanges({ files, complete = true }) {
   // even though the spec itself does not produce a deployable asset or require a deploy.
   // Workflow-contract edits also run the browser regression and crawler HTML checks.
   const homepageVisualTestChanged = controlFiles.includes('src/pages/homepage-visual-baseline.e2e.spec.ts');
+  const releaseClassifierChanged = controlFiles.includes('scripts/detect-post-deploy-release.mjs');
   const checkProductionBrowserJourneys = deployableFiles.length > 0
     || homepageVisualTestChanged
+    || releaseClassifierChanged
     || controlFiles.includes('.github/workflows/post-deploy-seo-smoke.yml');
   return {
     shouldSmoke: deployableFiles.length > 0 || controlFiles.length > 0,
@@ -62,7 +64,9 @@ export function classifyProductionSmokeChanges({ files, complete = true }) {
       ? 'A Main Production-deployable file changed; run the relevant Production smoke.'
       : homepageVisualTestChanged
         ? 'The homepage visual test contract changed; validate it against the current Production release without waiting for a site deployment.'
-        : controlFiles.length > 0
+        : releaseClassifierChanged
+          ? 'The Production release classifier changed; exercise the existing live browser lane without waiting for a site deployment.'
+          : controlFiles.length > 0
           ? 'Production smoke / deployment-identity controls changed; run the guard without a new site deployment.'
         : 'Only docs, API Studio-only or unrelated control-plane files changed; skip the Main Production smoke.',
   };
