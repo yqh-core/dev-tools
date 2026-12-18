@@ -196,3 +196,24 @@ Google 当前建议的 Core Web Vitals 良好目标是 LCP ≤ 2.5s、INP < 200m
 ## 9. 完成定义
 
 一个工具的竞品研究完成，不等于工具改造完成；一个代码 PR 合并，也不等于生产接受。每条路由分别管理 `RESEARCHED`、`DECIDED`、`IN_PROGRESS` 和 `PRODUCTION_ACCEPTED` 状态。不要把 121 条路由的研究进度汇总成虚假的“SEO 100% 完成率”。
+
+
+## 10. 最新 Google Search Central 规则核对（2026-12-18）
+
+本方法应按 Google Search Central 官方更新调整，不按第三方 SEO 传闻调整：
+
+- Dec 17 JavaScript canonicalization：原始 HTML canonical 与渲染后 canonical 应一致；无法保证时，不要在原始 HTML 先输出随后由 JS 改为其他地址的 canonical。
+- Dec 15 JavaScript noindex：若初始 HTML 含 noindex，Google 可能跳过 JS 渲染；需要索引的页面应在原始 HTML 可索引。
+- Dec 7 Sitemap lastmod：使用 W3C Datetime；若提供时间必须带时区。仅页面主内容、结构化数据或重要链接发生重大更新时改变 lastmod，不因 copyright 年份更新。
+- Dec 9 smaller core updates：Google 会持续做较小的核心系统更新，持续改进内容不需要等待一次大 Core Update；不对某项修改承诺排名变化。
+- Sitemap 帮助发现 URL 但不保证抓取或索引；正确内链仍是发现与信息架构基础。
+- 面向论坛/Q&A 的 UGC Fresh Data Program 不适用于 DigDevBox 工具站；Search Console AI reporting 更新也不是本阶段查看流量数据的理由。
+
+Official references:
+- https://developers.google.com/search/updates
+- https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+- https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
+- https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+- https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview
+- https://developers.google.com/search/docs/essentials/spam-policies
+- https://developers.google.com/search/docs/fundamentals/creating-helpful-content

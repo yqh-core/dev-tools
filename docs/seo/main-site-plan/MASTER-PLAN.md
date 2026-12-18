@@ -1,6 +1,6 @@
 # DigDevBox 主站 SEO 完整建设总计划（执行版）
 
-> 版本：v1.0 · 建立日期：2026-12-18  
+> 版本：v1.1 · 更新日期：2026-12-18  
 > 唯一范围：`yqh-core/dev-tools` / `https://www.digdevbox.com/`  
 > 计划用途：由站点维护者按本计划持续执行；本计划不授权扩展到站群或其他产品。
 
@@ -32,9 +32,10 @@
 
 ## 1. 当前已核实基线
 
-**本轮文档基线：** Main 文档头 `97a686552098e9fff44c4dffa1aa5d4e95ca09e9`（PR #625 合并）。  
-**最近的生产诊断代码基线：** `8dc48a414775af9d033cbe4f6205743c05ba465`（PR #623 合并）。  
-**生产验收：** 仍未关闭，见 [Issue #622](https://github.com/yqh-core/dev-tools/issues/622)。
+**当前 Main 文档基线（本 PR #629 的原始 base）：** `9b8557431dcfd079d19da9f95e76f3545552f851`（PR #626）。  
+**当前 Main HEAD：** `9d795ded99db3063387c5b74c55e23bb1a752114`（PR #630；只改 homepage E2E 导航等待，不改产品 runtime）。  
+**最近用户可见应用发布：** `f90d9182ceab103b1d87ef25d4678f3400219694`（PR #620）；**生产诊断工作流代码：** `8dc48a414775af9d033cbe4f6205743c05ba465`（PR #623）。  
+**生产验收：** [#622](https://github.com/yqh-core/dev-tools/issues/622) 已 CLOSED / completed（Smoke + Phone Parser 6/6 + crawl/gate 证据齐全）；[#627](https://github.com/yqh-core/dev-tools/issues/627) 仍 OPEN，只跟踪 homepage visual lane。
 
 | 项目 | 当前可核实状态 | 对后续工作的意义 |
 |---|---|---|
@@ -69,8 +70,8 @@ SEO 不是一个“做完再也不动”的项目。要区分一次性工程基�
 全部满足后，才允许标记基础工程阶段完成：
 
 1. 当前应用提交身份清楚：Cloudflare Pages 部署 SHA、首页 build marker、重点工具路由的 Googlebot / 普通浏览器返回 marker 一致。
-2. Issue #622 的混合版本问题有证据闭环；不是只合并诊断脚本，而是有合并后 Production Smoke 通过记录。
-3. Production 浏览器验收通过；包含 Phone Parser spreadsheet-safe/raw CSV 的真实下载回归和重点页面移动端任务路径。
+2. [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) 的 route-marker 混合版本验收已闭环：合并后 Production Smoke 未复现 marker mismatch，历史 serving-layer 根因保持 UNKNOWN。
+3. Phone Parser spreadsheet-safe/raw CSV 的真实生产浏览器回归 6/6 通过；主页 visual lane 的独立导航等待超时由 [#627](https://github.com/yqh-core/dev-tools/issues/627) 跟踪，须在 Main 合并 #630 后独立通过方可完成整个 Foundation visual acceptance。
 4. 新版本 Main-only Production crawl 与下游 quality gate 成功；所有第一方 404、重定向、crawler transport error 和被接受的 false positive 都有明确处置。
 5. 121 工具路由、静态路由、canonical、robots、Sitemap、预渲染输出、初始 HTML 内链、客户端水合后的 canonical 保持一致。
 6. 无未分诊的阻断级页面或资产错误；爬虫工具的泛化建议必须先核实，不得把 SiteOne/Screaming Frog 启发式警告当作 Google 排名规则。
@@ -87,19 +88,17 @@ SEO 不是一个“做完再也不动”的项目。要区分一次性工程基�
 
 ### Phase 0 — 生产版本一致性与 Foundation 验收（P0）
 
-**唯一追踪：** [Issue #622](https://github.com/yqh-core/dev-tools/issues/622)。  
-**已完成：** PR #623 合入后，Smoke 可以在不一致时记录状态、最终 URL、响应大小、build marker、缓存/边缘响应头，并做有超时边界的重复探测；marker gate 保持 fail-closed。Phone Parser 的生产浏览器测试已接入流程定义。  
-**未完成：** 当前尚无这次变更的合并后 Production Smoke + 浏览器回归 + 新 crawl/quality gate 完整证据；历史 `/json-diff/` UA marker 不一致没有被归因或证明修复。
+**已完成的路由身份验收：** [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) CLOSED / completed。PR #623 合入后，Production Smoke run #50097825268 的 route-marker gate SUCCESS，Phone Parser Production browser regression 6/6 passed；fresh Main-only crawl run #50097825249 与 downstream quality gate 均 SUCCESS。历史 json-diff 混合 marker 的 serving-layer 根因仍 UNKNOWN，不声称已归因。
 
-执行顺序：
-1. 到 GitHub Actions 核实 PR #623 合并后 Main 的 `verify` 是否完成，记录精确 commit SHA 与结论。
-2. 核实 `Post-deploy SEO smoke` 是否由 Main Verify 成功事件触发；如果没有触发，先诊断 workflow event / scope / run，而不是盲目重跑。
-3. Smoke 必须在 `/json-diff/` 和优先路由对比 Googlebot / browser marker。若不一致，保存全部响应证据并按 #623 的有限探测继续定位；不准关闭门禁。
-4. Smoke 通过后确认生产浏览器工作流真正执行，特别是 Phone Parser spreadsheet-safe 和 raw CSV 导出两条路径。
-5. 使用这次部署 SHA 执行一次 Main-only crawl 和 downstream quality gate。只执行一次有意义的全量验收，不重跑旧 crawl，也不拿旧 artifact 充当新版本结果。
-6. 若证据指向应用构建、Pages 发布或缓存层，分别归因；未能证明时就写 UNKNOWN，不做 Cloudflare 配置猜测。
+**当前唯一剩余项：** [Issue #627](https://github.com/yqh-core/dev-tools/issues/627) OPEN，homepage visual browser lane 在根路径默认 load 等待中超时。PR #630 已 squash merge 到 Main 9d795ded99db3063387c5b74c55e23bb1a752114；此 PR 仅更改测试等待条件，不更改生产页面、广告脚本、consent 或 Cloudflare 配置。
 
-**通过标准：** Smoke、生产浏览器任务、Main-only crawl 和 quality gate 均是同一已接受主线的证据。任何一个缺失都不能关闭 #622。
+**PR #630 的合并后状态：** Main CI #50251718097 / Verify #50251718044 均 SUCCESS；但 Post-deploy SEO smoke #50251801558 的 `production-smoke` / `production-homepage-visual` jobs 均 SKIPPED，SEO production crawl audit #50251801470 的 wait/crawl/quality-gate jobs 也均 SKIPPED。根因是 release classifier 将 homepage E2E spec 视为 non-deployable test file，但没有把它纳入 browser-control path；故 #627 没有得到新的生产验收。
+
+**正在修正：** [PR #631](https://github.com/yqh-core/dev-tools/pull/631) 为 homepage visual spec 和 release classifier 本身增加 browser-control 触发条件。该路径会对当前已接受 Production build 运行现有 smoke + browser journeys，`waitForDeploy=false`，不会触发整站 crawl。PR #631 的 CI / Verify 仍在排队，合并后 Production 浏览器 lane 必须实际执行并通过，才允许关闭 #627。
+
+**验收保护：** 保留 hero、locale、consent、first-fold 和截图几何 assertions；若再次失败，按新 trace / error 定位，不屏蔽外部域、不跳过用例、不弱化断言。只有生产产品代码发生变化才运行对应 Main-only crawl 和质量门；不因纯 E2E / classifier 变更重复全站 crawl。
+
+**Phase 0 通过标准：** 路由 marker / Phone Parser / crawl 三组 #622 证据保持通过，并且 #627 合并后 Production homepage visual lane 全部通过。
 
 ### Phase 1 — 全站 121 工具页逐页产品 / SEO 盘点（P0→P2）
 
@@ -116,7 +115,7 @@ SEO 不是一个“做完再也不动”的项目。要区分一次性工程基�
 9. 只有有充分证据时才提出 title、H1、meta、FAQ、guide、canonical 或页面结构调整；受保护文案须先经过解冻流程。
 
 排期：
-- 第一批：13 个 P0 主意图工具；同时把 #622 生产验收置于最高优先级。
+- 第一批：13 个 P0 主意图工具；先完成 #627 的真实 Production homepage visual browser 验收（#622 的 route-marker / Phone Parser / crawl gate 已完成）。
 - 第二批：63 个 P1 工具，按任务簇成组，每个 PR 尽量完成同一工作流中的相关页面。
 - 第三批：37 个 P2 工具，作为长尾覆盖、内链节点和产品完整性任务。
 - 第四批：3 个 P3 工具，先判断是否值得独立投入，不为“覆盖率 100%”做低价值扩写。
@@ -141,7 +140,7 @@ SEO 不是一个“做完再也不动”的项目。要区分一次性工程基�
 `/http-status-checker` — http status checker website down
 `/today-in-history` — today in history
 
-P1/P2 全量 URL、查询和竞品研究队列见 [121 工具竞品矩阵](TOOL-COMPETITOR-MATRIX.md)。
+P1/P2 全量 URL、查询和竞品研究队列见 [121 工具竞品矩阵](TOOL-COMPETITOR-MATRIX.md)。可执行子批、5 条 JSON alsoPaths 和 6 条独立路线见 [分批执行看板](BATCH-PLAN.md)。
 
 ### Phase 2 — 每个工具的竞品与 SERP 意图研究（P0→P2）
 
@@ -226,7 +225,8 @@ P1/P2 全量 URL、查询和竞品研究队列见 [121 工具竞品矩阵](TOOL-
 
 | 事项 | 追踪位置 | 状态 | 需要什么证据才能关闭 |
 |---|---|---|---|
-| 生产 HTML marker 混合版本 | [#622](https://github.com/yqh-core/dev-tools/issues/622) | OPEN / 根因未知 | 合并后 Smoke、浏览器回归、Main-only crawl + gate 全通过 |
+| 生产 HTML marker 混合版本 | [#622](https://github.com/yqh-core/dev-tools/issues/622) | CLOSED / acceptance completed；历史根因 UNKNOWN | Smoke marker gate、Phone Parser 6/6、fresh Main-only crawl + gate 均通过 |
+| Homepage visual Production browser lane | [#627](https://github.com/yqh-core/dev-tools/issues/627) | OPEN / PR #631 修复触发分类；Production lane 尚未执行 | PR #631 合并后正常 Production smoke + browser journeys 实际执行，保留 UI assertions 与多视口截图全部通过 |
 | SEO 主线计划 | 本文件 + [总入口](README.md) | 本次新建 | PR 合入 Main，并保持内容与代码状态同步 |
 | 全部工具竞品实测 | [矩阵](TOOL-COMPETITOR-MATRIX.md) | 逐工具待做 | 121 条均有日期、直接竞品链接、比较表和优化决定 |
 | CSP/CORS 与真实生产头 | [#195](https://github.com/yqh-core/dev-tools/issues/195) | OPEN / 边界未知 | 有效生产响应头证据、消费者矩阵和安全兼容测试 |
@@ -277,6 +277,27 @@ P1/P2 全量 URL、查询和竞品研究队列见 [121 工具竞品矩阵](TOOL-
 
 ## 7. 执行顺序（一句话版）
 
-**先把 #622 生产验收闭环 → 再按矩阵做 13 个 P0 工具 → 逐簇完成 63 个 P1 → 做 P2 长尾和 3 个 P3 的投入裁定 → 维护 121 页的产品、指南、内链、技术 SEO 和隐私证据 → 单独等待 owner-side AdSense 证据。**
+**先把 #627 homepage visual 生产验收闭环（#622 的 route marker / Phone Parser / crawl 门已通过）→ 再按 BATCH-PLAN.md 做 13 个 P0 主关键词工具 → 逐簇完成 63 个 P1 主关键词工具和 5 个 JSON alsoPaths → 做 37 个 P2 长尾和 3 个 P3 投入裁定 → 维护 4 个独立 allowlist + 2 个同分类兜底路线 → 持续维护现有 121 页的产品、指南、内链、技术 SEO 和数据流证据 → 单独等待 owner-side AdSense 证据。**
 
 本计划不会因低流量而暂停产品建设，也不会把流量、排名或收入指标作为当前是否继续优化的门槛。
+
+
+## Google Search Central 最新规则与执行更新 — 2026-12-18
+
+本次复核官方更新日志后补充以下可执行要求：
+
+- **Dec 17 JavaScript canonicalization：** 原始 HTML 与渲染后 canonical 应保持相同；若无法保证，不要在初始 HTML 给出会被 JavaScript 改为另一个地址的 canonical。维持现有 prerender / hydration parity checks。
+- **Dec 15 JavaScript noindex：** 初始 HTML 的 `noindex` 可能导致 Google 跳过渲染；所有计划索引的页面必须在原始 HTML 可索引。APP shell / legacy 的 intentional noindex 保持不变。
+- **Dec 7 Sitemap `lastmod`：** 值应符合 W3C Datetime；提供时间时必须带时区偏移；仅在主要内容、结构化数据或重要链接等实质更新时改变，不应因版权年份变动而改变。先对现有生成逻辑补测试/fixture，只有查到实际缺陷才改实现。
+- **Dec 9 smaller core updates：** Google 会持续做小型核心系统更新；持续做有价值的内容改进不必等待大型核心更新，也不能据此承诺某项改动会带来排名变化。
+
+**执行结论：** 保持当前主站的 indexability、canonical、Sitemap 和 prerender 方向；新增验证重点放在 lastmod 格式与更新语义。UGC Fresh Data Program 面向 forum/Q&A，不适用于普通开发者工具站。Search Console 的新报告功能不改变当前“不看流量与分析数据”的执行边界。
+
+官方依据：
+- https://developers.google.com/search/updates
+- https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+- https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
+- https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+- https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview
+- https://developers.google.com/search/docs/essentials/spam-policies
+- https://developers.google.com/search/docs/fundamentals/creating-helpful-content

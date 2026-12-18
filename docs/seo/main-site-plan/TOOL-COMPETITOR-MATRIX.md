@@ -15,6 +15,8 @@
 
 ## 工具矩阵
 
+**批次顺序：** 先 Batch 0 生产验收，再 P0 13 条、P1 63 条（另有 5 条 alsoPaths 单独裁定）、P2 37 条、P3 3 条；4 条独立 allowlist 与 2 条同分类兜底工具单独审查。详见 [BATCH-PLAN.md](BATCH-PLAN.md)。
+
 | # | 真实工具路由 | 现有主查询 / 研究查询 | 意图 | 当前优先级 / 竞争标签 | 主任务簇 | 初始竞品候选（须重新核实） | 竞品比较重点 | 现有研究备注 / 范围边界 | 状态 |
 |---:|---|---|---|---|---|---|---|---|---|
 | 1 | `/basic-auth-generator` | basic auth generator | generate | P0 / medium | http | Postman API Client；ReqBin；Hoppscotch；IANA / MDN HTTP 参考 | 验证随机/密码学来源、参数约束、批量行为、重复/唯一性、输出格式、复制/下载和明确的安全边界。 | Bing Webmaster 90d baseline showed the page near average position 5–6 with zero clicks. Existing generator and decoder flows are preserved; this iteration adds request-URL-driven cURL, Node.js fetch and Python | 待逐页竞品实测 |
