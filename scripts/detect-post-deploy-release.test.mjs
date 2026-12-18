@@ -202,6 +202,16 @@ describe('Production smoke scope classification', () => {
     expect(result.checkHomepageVisual).toBe(false);
   });
 
+  it('runs the live Production browser lane when the release classifier changes', () => {
+    const result = classifyProductionSmokeChanges({
+      files: ['scripts/detect-post-deploy-release.mjs'],
+    });
+    expect(result.shouldSmoke).toBe(true);
+    expect(result.waitForDeploy).toBe(false);
+    expect(result.checkHomepageVisual).toBe(true);
+    expect(result.deployableFiles).toEqual([]);
+  });
+
   it('runs the live Production browser regression when the smoke workflow contract changes', () => {
     const result = classifyProductionSmokeChanges({
       files: ['.github/workflows/post-deploy-seo-smoke.yml'],
