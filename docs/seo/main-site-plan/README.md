@@ -9,7 +9,7 @@
 
 ## 当前唯一最高优先级
 
-完成 [Issue #627 — homepage visual Production browser lane](https://github.com/yqh-core/dev-tools/issues/627)。[#622](https://github.com/yqh-core/dev-tools/issues/622) 的 route-marker Production Smoke、Phone Parser browser 6/6、fresh Main-only crawl + quality gate 已全部通过并按 completed 关闭。PR #630 已合并为 Main 9d795ded99db3063387c5b74c55e23bb1a752114；当前只需等待合并后的 homepage visual Production lane 验收，不应再次将 #622 作为未完成阻塞。
+完成 [Issue #627 — homepage visual Production browser lane](https://github.com/yqh-core/dev-tools/issues/627)。[#622](https://github.com/yqh-core/dev-tools/issues/622) 的 route-marker Production Smoke、Phone Parser browser 6/6、fresh Main-only crawl + quality gate 已通过并按 completed 关闭。PR #630 已合并为 Main 9d795ded99db3063387c5b74c55e23bb1a752114，但 post-merge production visual job 因 E2E-only 路径分类而 SKIPPED，并非验收通过。[PR #631](https://github.com/yqh-core/dev-tools/pull/631) 正在补齐触发条件：homepage visual spec / release classifier 变更时运行当前 Production browser lane，不等待部署、不触发全站 crawl。待其 CI / Verify、合并后的真实 Production visual suite 通过后再关闭 #627。
 
 ## 原有方法和架构继续有效
 
