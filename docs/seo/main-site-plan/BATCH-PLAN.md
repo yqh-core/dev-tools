@@ -12,7 +12,8 @@
 - PR #636（P0-A JSON Formatter 行为回归）已合并：JSON5 输入、严格 JSON 输出、递归排序、sort-off 原始键序、数组顺序、false/空串/0/null 区分、localStorage 和输入不出请求的浏览器回归。
 - PR #637（P0-B JWT Parser）已合并：claim 中 JSON `null` 显示为字面量 `null`；保留三段式 decode-only、不验签提示、签名段原样显示及 token 不出请求 URL/body。精确 head CI / Verify / Build / Chromium / JWT 响应式截图和 Pages Preview 成功。
 - PR #638（P0-A JSON5 行列诊断）是唯一活动产品代码 WIP；最新 head `55358d2b5634eedad232d997377fc5c3fc6428ff` 的 CI #50271229795 / Verify #50271230122 正在重新验证，首轮 lint / 类型问题已在后续提交修正；不得在新 head 检查终态前合并。
-- PR #637 合并后的 Post-deploy Smoke #50270819322 与 SEO Production crawl audit #50270819368 已触发；Smoke 的生产部署 / route 验证仍在运行，crawl 已通过 deployment wait，Main crawl / quality gate 结果需按各 job 终态核实。
+- PR #637 合并后的 Post-deploy Smoke #50270819322：`production-smoke` 与 `production-homepage-visual` 均 SUCCESS，实际完成 Git 部署等待、crawler-facing 页面、Unit Converter / Crontab / CSP、HTTP Status Checker、Unit Converter 多语言多视口、Random Port、IPv4、Phone Parser 和主页 320/360/390/1440px 视觉检查。该 run 未执行 JWT 专项 Production 浏览器用例。
+- SEO Production crawl audit #50270819368：部署等待、Main crawl 和下游 `Enforce production SEO crawl quality gates` 均 SUCCESS。此处仅为技术爬取与质量门禁，不包含 GSC、Analytics、流量或排名分析。
 - PR #630 精确 head CI #50249359561、Verify #50249359545 和 Cloudflare Pages Preview checks 均 SUCCESS；合并后的 Main CI #50251718097 / Verify #50251718044 也均 SUCCESS。
 - 合并后的 Post-deploy SEO smoke [#50251801558](https://github.com/yqh-core/dev-tools/actions/runs/50251801558) 虽 workflow SUCCESS，但 `production-smoke` / `production-homepage-visual` jobs 均 SKIPPED；SEO production crawl audit [#50251801470](https://github.com/yqh-core/dev-tools/actions/runs/50251801470) 的 wait/crawl/quality-gate jobs 也均 SKIPPED。它们不是生产验收 PASS。
 - [PR #631](https://github.com/yqh-core/dev-tools/pull/631) 已合并；精确 head CI / Verify / Build / CoderKit / API Studio Preview 均 SUCCESS，Main CI #50254998789 与 Verify #50254998768 均 SUCCESS；Post-deploy Production Smoke #50257338617 的 route smoke 与 homepage visual 均实际执行并 SUCCESS。
