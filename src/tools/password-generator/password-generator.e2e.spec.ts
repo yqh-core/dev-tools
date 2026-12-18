@@ -58,15 +58,35 @@ test.describe('P0 browser acceptance - Password Generator', () => {
       .toBe(await password.inputValue());
   });
 
-  test('remains within a 320px mobile viewport', async ({ page }, testInfo) => {
+  test('keeps the full tool content visible on a fresh 320px mobile load', async ({ page }, testInfo) => {
+    // Simulate a desktop preference that left the persistent sidebar expanded,
+    // then load at the actual mobile viewport. Resizing only after navigation can
+    // capture an intermediate responsive state rather than the user's first load.
+    await page.evaluate(() => localStorage.setItem('isMenuCollapsed', 'false'));
     await page.setViewportSize({ width: 320, height: 844 });
+    await page.reload();
+
+    const sider = page.locator('.n-layout-sider').first();
+    await expect.poll(async () => Math.round(await sider.evaluate(
+      element => element.getBoundingClientRect().width,
+    ))).toBe(0);
+    await expect(page.locator('.overlay')).toBeHidden();
+
+    const heading = page.getByRole('heading', { name: 'Password Generator', exact: true });
+    await expect(heading).toBeVisible();
     await expect(page.locator('.password-display textarea')).toBeVisible();
 
-    const dimensions = await page.evaluate(() => ({
-      documentWidth: document.documentElement.scrollWidth,
-      viewportWidth: document.documentElement.clientWidth,
-    }));
+    const [dimensions, headingBounds] = await Promise.all([
+      page.evaluate(() => ({
+        documentWidth: document.documentElement.scrollWidth,
+        viewportWidth: document.documentElement.clientWidth,
+      })),
+      heading.boundingBox(),
+    ]);
     expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+    expect(headingBounds).not.toBeNull();
+    expect(headingBounds!.x).toBeGreaterThanOrEqual(0);
+    expect(headingBounds!.x + headingBounds!.width).toBeLessThanOrEqual(dimensions.viewportWidth);
 
     await page.screenshot({
       path: testInfo.outputPath('p0-seo-password-generator-320.png'),
