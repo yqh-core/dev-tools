@@ -9,7 +9,6 @@ This date was rechecked against the live Search Central changelog on 2026-12-18:
 Official references:
 - https://developers.google.com/search/updates (canonicalization entry: December 17, 2025)
 - https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics (current guidance checked 2026-12-18)
-- https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
 - https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
 
 ## Source audit
