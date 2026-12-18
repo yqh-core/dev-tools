@@ -44,3 +44,21 @@ Source: [Google Search Central documentation updates](https://developers.google.
 5. Revisit only when a concrete source/build regression or a relevant Google policy/documentation change is verified.
 
 **Result:** The directly relevant December guidance remains canonical parity (Dec 17), source-level `noindex` handling (Dec 15), and accurate sitemap `<lastmod>` (Dec 7). These support existing architecture and release gates; no new route, bulk metadata rewrite or public-copy change is indicated.
+
+
+## Structured-data eligibility recheck — 2026-12-18
+
+Checked current Main `scripts/build-seo.mjs` at `e29347322690e61011455b7fa41f6c5a0e41ea6b` (implementation blob `f9e27a6f028290c6ec3cdfc2e3cb73a2592637dc`):
+
+- Tool pages emit `SoftwareApplication` and `BreadcrumbList` JSON-LD in initial HTML. The application object truthfully declares a free offer (`price: 0 USD`), existing application category, browser requirement and canonical URL. It does not emit `aggregateRating` or `review`.
+- Google's Software App rich-result requirements include `name`, `offers.price`, and either `aggregateRating` or `review`. A free app may declare price 0, but without real, visible, verifiable user review / rating data DigDevBox is **not eligible for that Google rich result**. Do not fabricate rating values, review bodies, authors, counts or aggregates. Keep truthful application description markup if useful to parsers; do not claim Google rich-result eligibility.
+- The generator emits `FAQPage` only where matching FAQ items are also visible in page content; the static FAQ page similarly uses source-of-truth questions. Google retired FAQ rich results from Search on May 7, 2026 and removed the feature documentation on June 17, 2026. Keep visible FAQs where they answer real tasks; do not build FAQ content or invest in markup solely for a rich result Google no longer shows. No urgent markup churn is justified solely by feature retirement.
+- BreadcrumbList remains grounded in existing route hierarchy and internal navigation; do not add fictitious category URLs.
+
+Sources: [Google Software App structured data](https://developers.google.com/search/docs/appearance/structured-data/software-app); [Google structured data general policies](https://developers.google.com/search/docs/appearance/structured-data/sd-policies); [Google documentation updates](https://developers.google.com/search/updates) (FAQ rich-result retirement / documentation removal).
+
+## AI-search documentation disposition
+
+Google consolidated its AI-features documentation into the AI features / AI optimization guide on December 2, 2026. That does not establish a need for an AI landing page, “AI-powered” marketing claim, mass AI-generated content, or a new structured-data type. The correct Main-site response remains source-grounded task utility, clear tool boundaries, accurate examples and ordinary crawl/index/canonical quality. Google continues to state that `llms.txt` is not needed for Google Search; no standalone SEO task is opened for it.
+
+No structured-data, visible FAQ, metadata or route change is included by this documentation review.
