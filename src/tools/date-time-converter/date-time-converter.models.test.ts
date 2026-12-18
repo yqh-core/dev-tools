@@ -94,11 +94,14 @@ describe('date-time-converter models', () => {
       expect(isUnixTimestamp('1649789394')).toBe(true);
       expect(isUnixTimestamp('1234567890')).toBe(true);
       expect(isUnixTimestamp('0')).toBe(true);
+      expect(isUnixTimestamp('-1649789394')).toBe(true);
+      expect(isUnixTimestamp('-9999999999')).toBe(true);
     });
 
     test('should return false for invalid Unix timestamps', () => {
       expect(isUnixTimestamp('foo')).toBe(false);
       expect(isUnixTimestamp('')).toBe(false);
+      expect(isUnixTimestamp('-10000000000')).toBe(false);
     });
   });
 
@@ -107,11 +110,14 @@ describe('date-time-converter models', () => {
       expect(isTimestamp('1649792026123')).toBe(true);
       expect(isTimestamp('1234567890000')).toBe(true);
       expect(isTimestamp('0')).toBe(true);
+      expect(isTimestamp('-1649792026123')).toBe(true);
+      expect(isTimestamp('-9999999999999')).toBe(true);
     });
 
     test('should return false for invalid Unix timestamps in milliseconds', () => {
       expect(isTimestamp('foo')).toBe(false);
       expect(isTimestamp('')).toBe(false);
+      expect(isTimestamp('-10000000000000')).toBe(false);
     });
   });
 
