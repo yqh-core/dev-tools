@@ -81,11 +81,11 @@ describe('JSON5 syntax diagnostics', () => {
     const diagnostic = getJsonParseErrorMessage('{\n  "name": "valid",\n  "broken": }\n}');
 
     expect(diagnostic).toMatch(/JSON5:/);
-    expect(diagnostic).toMatch(/(?:at \\d+:\\d+|line \\d+, column \\d+)/);
+    expect(diagnostic).toMatch(/(?:at \d+:\d+|line \d+, column \d+)/);
     expect(diagnostic).not.toBe('Provided JSON is not valid.');
   });
 
   it('reports the parser location for malformed single-line input', () => {
-    expect(getJsonParseErrorMessage('{"broken":}')).toMatch(/JSON5:.*(?:at \\d+:\\d+|line \\d+, column \\d+)/);
+    expect(getJsonParseErrorMessage('{"broken":}')).toMatch(/JSON5:.*(?:at \d+:\d+|line \d+, column \d+)/);
   });
 });
