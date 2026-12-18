@@ -11,7 +11,7 @@
 
 **Batch 0 和 P0-C 已完成 Production acceptance；当前唯一产品代码批次为 P0-D 日期 / Epoch 转换修复。** P0-C [PR #641](https://github.com/yqh-core/dev-tools/pull/641) 已合并为 `ec43cb3ba1974d9e667da2140a5dbc7cc5505d87`。合并 SHA 的 Main CI #50315823311 / Verify #50315823410 均 SUCCESS；精确 Production marker 通过 Smoke #50318523515 和 Main-only Crawl #50318523367（260/260 HTTP 200，0 个 404、重定向跳数、爬虫传输错误和 accepted false positives；26 个 out-of-scope links skipped）。
 
-当前 P0-D 分支 `fix/p0-d-negative-epoch-date-workflow-20261218` 基于该验收 SHA，只修改现有 Date Converter、Unix Timestamp Converter 及共享 datetime predicates / SEO workflow cluster：支持负秒与负毫秒、明确短负数的秒优先与手动毫秒选择，并让两路 Date workflow 成为主工作流，同时保留 JWT related links。当前代码与回归测试已提交至分支，PR 和 exact-head CI / Verify / Preview 尚待执行；不能视为已发布。
+当前 P0-D [Draft PR #643](https://github.com/yqh-core/dev-tools/pull/643) 基于该验收 SHA，只修改现有 Date Converter、Unix Timestamp Converter 及共享 datetime predicates / SEO workflow / navigation grouping：支持负秒与负毫秒、明确短负数的秒优先与手动毫秒选择，并让两路 Date workflow 与首页/侧栏任务主组成为 Date，同时保留 JWT related links。PR 精确 head CI / Verify / Preview 和人工截图复核尚待终态；不能视为已发布。
 
 ## 原有方法和架构继续有效
 
