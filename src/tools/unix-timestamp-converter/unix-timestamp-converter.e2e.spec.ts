@@ -41,6 +41,35 @@ test.describe('Unix timestamp converter', () => {
     await expect(page.getByTestId('UTC format')).toHaveValue('Wed, 12 Apr 2023 21:10:24 GMT');
   });
 
+  test('converts pre-epoch seconds and lets users choose milliseconds for an ambiguous value', async ({ page }) => {
+    const input = page.getByTestId('unix-timestamp-converter-input');
+    const formatId = 'unix-timestamp-converter-format-select';
+
+    await input.fill('-86400000');
+
+    // A short negative integer matches both widths; seconds remain the auto-detection default.
+    await expect(page.getByTestId(formatId)).toContainText('Unix timestamp');
+    await expect(page.getByTestId('Unix timestamp')).toHaveValue('-86400000');
+    await expect(page.getByTestId('Timestamp')).toHaveValue('-86400000000');
+    await expect(page.getByTestId('UTC format')).toHaveValue('Fri, 07 Apr 1967 00:00:00 GMT');
+
+    // Preserve manual unit choice: the same digits can mean milliseconds (one day before epoch).
+    await selectFormat(page, formatId, 'Timestamp');
+    await expect(page.getByTestId(formatId)).toContainText('Timestamp');
+    await expect(page.getByTestId('Timestamp')).toHaveValue('-86400000');
+    await expect(page.getByTestId('UTC format')).toHaveValue('Wed, 31 Dec 1969 00:00:00 GMT');
+  });
+
+  test('auto-detects a longer negative millisecond timestamp', async ({ page }) => {
+    const input = page.getByTestId('unix-timestamp-converter-input');
+    await input.fill('-86400000000');
+
+    await expect(page.getByTestId('unix-timestamp-converter-format-select')).toContainText('Timestamp');
+    await expect(page.getByTestId('Timestamp')).toHaveValue('-86400000000');
+    await expect(page.getByTestId('Unix timestamp')).toHaveValue('-86400000');
+    await expect(page.getByTestId('UTC format')).toHaveValue('Fri, 07 Apr 1967 00:00:00 GMT');
+  });
+
   test('keeps timestamp controls and converted values usable at 320px', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 320, height: 844 });
     await page.getByTestId('unix-timestamp-converter-input').fill('1681333824000');
