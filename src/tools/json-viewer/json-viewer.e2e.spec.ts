@@ -17,7 +17,7 @@ test.describe('P0 browser acceptance - JSON Prettify', () => {
     expect(initialOutput.indexOf('"a"')).toBeLessThan(initialOutput.indexOf('"z"'));
 
     await input.fill('{"a":}');
-    await expect(page.getByText(/JSON5:.*(?:at \\d+:\\d+|line \\d+, column \\d+)/)).toBeVisible();
+    await expect(page.getByText(/JSON5:.*(?:at \d+:\d+|line \d+, column \d+)/)).toBeVisible();
 
     await input.fill('{"recovered":true}');
     await expect(formatted).toContainText('"recovered": true');
