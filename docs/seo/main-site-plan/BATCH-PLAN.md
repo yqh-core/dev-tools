@@ -7,11 +7,11 @@
 ## 1. 当前准确状态
 
 - 总计划 PR #626 已合并，Main 文档合并提交：`9b8557431dcfd079d19da9f95e76f3545552f851`。
-- 当前 Main HEAD：`e29347322690e61011455b7fa41f6c5a0e41ea6b`（PR #637，P0-B JWT null-claim 显示修复）。
-- 最新用户可见 Production marker 的已确认基线仍是 PR #620 / `f90d9182ceab103b1d87ef25d4678f3400219694`；PR #637 的合并尚须独立 post-deploy smoke / crawl job 结果，不把 Git merge 或 Preview 当生产验收。
+- 当前 Main HEAD：`27c67d07fb5e918238ac42d391efbbf736d64413`（PR #639 docs-only SEO handoff reconciliation）；最新应用 / Production 已验收版本：`e29347322690e61011455b7fa41f6c5a0e41ea6b`（PR #637）。
+- 最新用户可见 Production marker 已由 Post-deploy Smoke #50270819322 确认是精确 `e29347322690e61011455b7fa41f6c5a0e41ea6b`；crawler-facing route smoke、homepage visual、Main-only crawl #50270819368 和下游 quality gate 均已完成 SUCCESS。
 - PR #636（P0-A JSON Formatter 行为回归）已合并：JSON5 输入、严格 JSON 输出、递归排序、sort-off 原始键序、数组顺序、false/空串/0/null 区分、localStorage 和输入不出请求的浏览器回归。
 - PR #637（P0-B JWT Parser）已合并：claim 中 JSON `null` 显示为字面量 `null`；保留三段式 decode-only、不验签提示、签名段原样显示及 token 不出请求 URL/body。精确 head CI / Verify / Build / Chromium / JWT 响应式截图和 Pages Preview 成功。
-- PR #638（P0-A JSON5 行列诊断）是唯一活动产品代码 WIP；最新 head `55358d2b5634eedad232d997377fc5c3fc6428ff` 的 CI #50271229795 / Verify #50271230122 正在重新验证，首轮 lint / 类型问题已在后续提交修正；不得在新 head 检查终态前合并。
+- PR #638（P0-A JSON5 行列诊断）是唯一活动产品代码 WIP；latest head `55358d2b5634eedad232d997377fc5c3fc6428ff` 的 CI #50271229795 SUCCESS、CoderKit Preview SUCCESS；Verify #50271230122 仍运行 Main Chromium E2E（step 11/52，当前无失败步骤），尚无截图 artifacts，未终态前不得合并。
 - PR #637 合并后的 Post-deploy Smoke #50270819322：`production-smoke` 与 `production-homepage-visual` 均 SUCCESS，实际完成 Git 部署等待、crawler-facing 页面、Unit Converter / Crontab / CSP、HTTP Status Checker、Unit Converter 多语言多视口、Random Port、IPv4、Phone Parser 和主页 320/360/390/1440px 视觉检查。该 run 未执行 JWT 专项 Production 浏览器用例。
 - SEO Production crawl audit #50270819368：部署等待、Main crawl 和下游 `Enforce production SEO crawl quality gates` 均 SUCCESS。此处仅为技术爬取与质量门禁，不包含 GSC、Analytics、流量或排名分析。
 - PR #630 精确 head CI #50249359561、Verify #50249359545 和 Cloudflare Pages Preview checks 均 SUCCESS；合并后的 Main CI #50251718097 / Verify #50251718044 也均 SUCCESS。
@@ -71,6 +71,10 @@
 **P0-B 状态（2026-12-18）：** [JWT Parser 预审](../methodology/p0-b-jwt-parser-inspection-and-claim-fidelity-audit-2026-12-18.md) 的 decode-only 边界保持不变，不加入验签、签发、JWKS 或 JWE。PR #637 已合并 null-claim 显示修复及 service / browser 回归：`null`、空字符串、false、0 被区分；保留不验签警告和 token 不出请求 URL/body 的回归。PR 精确 head CI / Verify / Build / Preview 均成功；Production 以独立 post-deploy smoke / crawl 终态为准。
 
 **P0-C 预审完成（2026-12-18，代码尚未开启）：** 对 `/password-generator/`、`/uuid-generator/`、`/ulid-generator/` 完成源码、单测、浏览器用例、EN/ZH guide、锁定依赖和直接竞品初筛。结论：Password Generator 有有限字符多重集合抽样问题，需改为基于现有 Web Crypto rejection-sampling helper 的逐字符独立抽样，并去重字符池；UUID v1 当前显式传入 `Math.random` 生成的 node / nsecs，绕过 `uuid@9.0.0` 默认 CSPRNG 初始化及随机 node 位设置，建议调用库默认 `v1()` 并增加浏览器回归；ULID 保持现状，依赖 `ulid@2.3.0` 默认使用安全随机源，现有指南已注明标准 ULID 在同一毫秒不保证生成顺序。完整研究与边界见 [P0-C 审查记录](../methodology/p0-c-password-and-id-generators-audit-2026-12-18.md)。遵守一个产品代码 WIP 原则：先关闭 PR #638，再开一个涵盖 Password / UUID v1 的连贯代码批次；UUIDv7 是单独依赖兼容性决策，不在本批升级。
+
+
+
+**P0-D 预审完成（2026-12-18，代码排队）：** [Date / Epoch Converter 审查](../methodology/p0-d-date-and-epoch-converters-audit-2026-12-18.md)。共享 `datetime.ts` 的 Unix 秒 / 毫秒 regex 不接受前导负号，导致 pre-1970 输入在自动识别时选错单位；窄修复应支持负秒与 11–13 位负毫秒，同时明确 `-86400000` 的秒 / 毫秒歧义、保留手动单位选择，不能猜单位。另发现 Date / Unix 两路同时属于 `jwt` 与 `date` 两簇，但 first-match `clusterOf()` 让其生成 JWT-primary workflow；建议保留 JWT related links、把 date cluster 设为这两个工具的主 workflow，并测试生成的 prerender 内链。P0-D code 仍排在 PR #638 与 P0-C 后面，未并行开新产品 PR。
 
 每个子批先研究再决策；没有证据的页面允许 `KEEP`，不能为达成数量而机械改动。
 
