@@ -23,7 +23,7 @@ test('renders the task-first hero headline in both supported locales', async ({ 
       viewport: { width: item.width, height: item.height },
     });
     const page = await context.newPage();
-    await page.goto(new URL('/', baseUrl).toString());
+    await page.goto(new URL('/', baseUrl).toString(), { waitUntil: 'domcontentloaded' });
 
     const heading = page.locator('h1.home-hero-title');
     await expect(heading).toHaveText(item.title);
@@ -91,9 +91,9 @@ test('restores a saved locale when the browser language prefers the other locale
         expect(documentWidth).toBeLessThanOrEqual(viewport.width);
       };
 
-      await page.goto(new URL('/', baseUrl).toString());
+      await page.goto(new URL('/', baseUrl).toString(), { waitUntil: 'domcontentloaded' });
       await assertSavedLocale();
-      await page.reload();
+      await page.reload({ waitUntil: 'domcontentloaded' });
       await assertSavedLocale();
       await page.evaluate(async () => {
         await document.fonts.ready;
@@ -137,7 +137,7 @@ test('captures a non-blocking homepage first fold at mobile and desktop viewport
 
   for (const viewport of cases) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
-    await page.goto('/');
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
     await page.evaluate(async () => {
       await document.fonts.ready;
     });
@@ -325,7 +325,7 @@ test('keeps analytics denied after Reject and allows users to reopen privacy set
   await page.route('https://www.googletagmanager.com/**', route => route.abort());
 
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   const consent = page.locator('#digdevbox-analytics-consent');
   await expect(consent).toHaveAttribute('data-placement', 'home-inline');
   await consent.getByRole('button', { name: 'Reject analytics' }).click();
@@ -342,7 +342,7 @@ test('keeps analytics denied after Reject and allows users to reopen privacy set
   await expect(dialog.getByRole('button', { name: 'Reject analytics' })).toBeVisible();
   await dialog.getByRole('button', { name: 'Close' }).click();
   await expect(dialog).toBeHidden();
-  await page.reload();
+  await page.reload({ waitUntil: 'domcontentloaded' });
 
   await expect(page.locator('#digdevbox-analytics-consent')).toHaveCount(0);
   const savedSettings = page.locator('[data-privacy-settings]');
@@ -363,7 +363,7 @@ test('loads analytics only after explicit Accept and persists the choice', async
   await page.route('https://www.googletagmanager.com/**', route => route.abort());
 
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   const consent = page.locator('#digdevbox-analytics-consent');
   await expect(consent).toHaveAttribute('data-placement', 'home-inline');
   await consent.getByRole('button', { name: 'Accept analytics' }).click();
@@ -372,7 +372,7 @@ test('loads analytics only after explicit Accept and persists the choice', async
   await expect.poll(() => page.locator('script[src*="googletagmanager.com/gtag/js"]').count()).toBe(1);
   await expect.poll(() => analyticsRequests.length).toBeGreaterThan(0);
 
-  await page.reload();
+  await page.reload({ waitUntil: 'domcontentloaded' });
   await expect(page.locator('#digdevbox-analytics-consent')).toHaveCount(0);
   const savedSettings = page.locator('[data-privacy-settings]');
   await savedSettings.click();
@@ -402,7 +402,7 @@ test('keeps the undecided consent prompt in the normal flow on tool routes', asy
 
 test('repositions the in-flow consent prompt during SPA navigation to a tool', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   const consent = page.locator('#digdevbox-analytics-consent');
   await expect(consent).toHaveAttribute('data-placement', 'home-inline');
   await page.locator('.hero-preview-link').click();
@@ -435,14 +435,14 @@ test('captures the violet palette in light and dark modes', async ({ page }, tes
   await mkdir(outputDirectory, { recursive: true });
 
   for (const themeCase of cases) {
-    await page.goto('/');
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
     await page.evaluate((theme) => {
       localStorage.setItem('vueuse-color-scheme', theme);
     }, themeCase.theme);
 
     for (const viewport of viewports) {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
-      await page.goto('/');
+      await page.goto('/', { waitUntil: 'domcontentloaded' });
       await expect.poll(() => page.evaluate(() => document.documentElement.classList.contains('dark')))
         .toBe(themeCase.dark);
 
