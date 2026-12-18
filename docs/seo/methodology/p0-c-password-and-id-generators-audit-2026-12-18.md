@@ -4,7 +4,7 @@
 > Repository: `yqh-core/dev-tools`  
 > Scope: existing Main routes `/password-generator/`, `/uuid-generator/`, `/ulid-generator/` only  
 > Main reviewed: `e29347322690e61011455b7fa41f6c5a0e41ea6b` (the product source is unchanged from the read-only pre-screen at `4411a83`)  
-> Status: **research / product decisions complete; implementation in progress under PR #641**
+> Status: **product implementation is in PR #641; exact-head verification is being refreshed after responsive-artifact review**
 
 ## 1. Executive decisions
 
@@ -82,16 +82,14 @@ Competitor product checks (feature comparison, **not Google ranking claims**):
 
 Sources: [ULID JavaScript v2.3.0 implementation](https://github.com/ulid/javascript/tree/v2.3.0), [ULID specification](https://github.com/ulid/spec).
 
-## 5. Execution / acceptance sequence
+## 5. P0-C execution / acceptance sequence
 
-1. PR #638 (P0-A parser diagnostics) is the only active product-code WIP. Finish its exact-head CI, Verify, Cloudflare Preview and independent Production classification before opening another code PR.
-2. Then create one coherent P0-C product PR for password independent sampling and UUID v1 default CSPRNG initialization. Add deterministic unit tests and focused Playwright coverage. Keep ULID untouched.
-3. Exact-head CI, full applicable Main Chromium Verify, responsive artifacts and Cloudflare Preview are separate acceptance facts. Do not equate Preview with Production.
-4. After merge, read the exact merge-SHA Main checks and post-deploy Production smoke / crawl jobs. Only mark runtime or Production acceptance if the corresponding jobs actually ran and passed.
-5. Keep UUIDv7 as a separate follow-up decision; no dependency upgrade in this batch.
-
-**No Production, Cloudflare, DNS, Worker, billing, AdSense, CMP, privacy or public SEO copy was changed during this audit. No traffic, Search Console, GA4, Bing, ranking, search-volume, ad-performance or revenue data was accessed.**
-
+1. PR #641 remains the only product-code WIP. Its exact head f7e689e6fcaadac1cfc76d79a11addc6eadcaea9 passed CI, Main Verify (53/53 steps), Build and both configured Cloudflare Pages Preview checks. The Verify artifact set was downloaded for manual review.
+2. Manual inspection of artifact #17230642159 found that the Password Generator 320px screenshot was captured with the sidebar still visibly occupying / covering the content's left edge. The related test had loaded the page at Desktop Chrome's default viewport and only resized afterward; this did not reliably wait for responsive state to settle and was not a strong first-load mobile assertion.
+3. The Password Generator E2E case is now hardened: it simulates a stored expanded desktop preference, sets the viewport to 320px, reloads at that viewport, waits for the sider width to reach zero and the overlay to hide, verifies the H1 and password input are visible and fully inside the viewport, and only then captures the screenshot.
+4. The code/test update is committed on the PR #641 branch. A fresh exact-head CI / Verify / Build / Preview result is required for that updated head; the earlier green result remains valid only for its earlier SHA. Until the new run and artifact review finish, keep PR #641 Draft and do not merge.
+5. After the product PR is merged, separately verify merge-SHA Main CI / Verify, the exact Production application marker, Production browser smoke and the Main-only crawl / quality gate. Preview or PR merge alone is not Production acceptance.
+6. P0-D remains next, not parallel: negative epoch recognition and Date-primary workflow correction while retaining JWT related links. UUIDv7 remains a separate dependency decision; no upgrade in P0-C.
 
 ## 6. Implementation handoff — PR #641 (2026-12-18)
 
@@ -103,4 +101,4 @@ The single active P0-C product batch is [PR #641](https://github.com/yqh-core/de
 - UUID browser coverage: fails the task if Math.random is called, checks UUID v1 version / variant shape and asserts bit 0 of the first node octet is set.
 - ULID remains KEEP. No dependency update, URL, public title, H1, meta, guide, FAQ, privacy wording, route or network feature is included.
 
-**Validation state:** source and tests are committed; PR #641 remains Draft until exact-head CI / Verify / Build / Pages Preview reach terminal SUCCESS. Post-merge Production acceptance is a separate gate.
+**Validation state at this document update:** the responsive E2E test has been strengthened on the PR #641 branch; exact-head CI / Verify / Build / Preview and review of the refreshed Password Generator screenshot are pending. Earlier head f7e689e passed all configured checks, but its old screenshot is not used as final responsive acceptance. Keep Draft until the revised head is green. Post-merge Production acceptance remains a separate gate.

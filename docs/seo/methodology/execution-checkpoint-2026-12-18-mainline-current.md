@@ -2,7 +2,7 @@
 
 **Repository:** yqh-core/dev-tools  
 **唯一范围：** https://www.digdevbox.com/  
-**Main docs HEAD (before PR #641 merge):** b806d53a47f0f607709edae13992ca6c9854fce0 (PR #640 merged)  
+**Main docs HEAD:** 205962e43384b419d77c38a7cc81bb3c2a80c485 (PR #642 merged; Google canonical guidance date correction)  
 **Latest Main application / browser-test source:** 2f4420b7c65a84c46e75adb1442facf451f11a61 (PR #638 merged)  
 **Last user-visible Production application marker:** 2f4420b7c65a84c46e75adb1442facf451f11a61 (PR #638; Production Smoke and Main-only crawl accepted)
 
@@ -19,9 +19,10 @@
 - Password character alphabet is de-duplicated at construction and sampling boundaries; every output position is independently sampled via the existing Web Crypto + rejection-sampling helper.
 - UUID v1 delegates to locked uuid@9.0.0 default browser RNG rather than injecting Math.random-derived node/timestamp values; browser tests assert no Math.random use, UUID version/variant and random-node bit.
 - ULID remains KEEP. No dependency upgrade, route, public copy or expanded product scope.
-- Exact head 8686135402d2d15385f229468a0e5e3cd19fb7bd: CI #50301301276 SUCCESS; Verify #50301301548 SUCCESS, including Main production-mode typecheck/build, broad Chromium E2E, screenshot artifact uploads and aggregate build gate. 37 responsive/visual artifacts were uploaded. Password and UUID 320px screenshots were manually reviewed; no visible page-level horizontal overflow was evident in those captures. The Unix Timestamp screenshot still shows the current JWT-primary workflow, which is a P0-D issue rather than a P0-C regression.
-- CoderKit Preview passed on commit 521944734abd370161b7063625fe8c31d7698284; the later 8686135 commit changed only a commercialization Markdown file, so the deployable app tree is identical. Preview is not Production acceptance.
-- **PR #641 remains Draft / unmerged** while current checkpoint documentation is reconciled and the resulting exact head is revalidated. Do not mark Production accepted.
+- Exact head f7e689e6fcaadac1cfc76d79a11addc6eadcaea9: CI #50304035345, Main Verify #50304036054 (53/53 steps), aggregate Build and configured CoderKit / API Studio Preview checks all SUCCESS. Verify uploaded 37 responsive / visual artifacts; artifact #17230642159 was downloaded and reviewed.
+- Manual screenshot review found that the Password Generator 320px capture still showed the sidebar over the page's left content edge. The underlying test resized after loading at Desktop Chrome's default viewport and did not wait for the sidebar's mobile collapse transition. No application layout change is claimed from this artifact; the test has been strengthened to simulate a stored expanded desktop preference, reload at 320px, assert sider width 0 / overlay hidden, and verify the H1 and input remain in the viewport.
+- The responsive-test change is committed on the PR #641 branch. Its revised exact-head verification and screenshot review are PENDING; keep the PR Draft / unmerged until terminal success. The earlier green run is not reused for the new head. The Unix Timestamp screenshot's JWT-primary workflow remains the already-audited P0-D item.
+- No Production acceptance is claimed. After merge, separately verify merge-SHA Main CI / Verify, exact deployed marker, Production browser smoke and Main-only crawl / quality gate.
 
 ## 2. Next product batch — P0-D, queued behind P0-C
 
@@ -69,9 +70,9 @@ No traffic, Search Console, GA4, Bing performance, rankings, search volume, ad p
 
 ## 7. Immediate execution order
 
-1. Reconcile the P0-D audit and current Batch Plan / competitor-matrix notes in PR #641.
-2. Run exact-new-head CI and Verify; review new artifacts. Keep Draft until terminal success.
-3. Mark ready / merge only when the PR acceptance contract and repository checks are satisfied.
+1. Finish the revised Password Generator 320px first-load responsive assertion already added to PR #641.
+2. Run fresh exact-head CI / Verify / Build / Preview and review the new screenshot. Keep Draft until every applicable check is terminal SUCCESS and the screenshot confirms the sidebar is collapsed and content is visible.
+3. Mark ready / merge PR #641 only after that exact-head acceptance; the earlier green run is not reused for the revised head.
 4. Independently validate merge-SHA Main CI / Verify, exact Production marker, browser smoke and Main-only crawl quality gates.
 5. Only then start the one coherent P0-D code batch. Continue P1 by existing task-cluster order after P0-D.
 6. Keep AdSense owner-side evidence and protected disclosure work separately gated.

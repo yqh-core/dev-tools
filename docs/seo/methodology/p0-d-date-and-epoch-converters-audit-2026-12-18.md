@@ -141,10 +141,7 @@ This is a visible information-architecture consequence of the already-audited cl
 
 ### Current execution order
 
-1. **Finish P0-C first.** PR #641 exact head `8686135402d2d15385f229468a0e5e3cd19fb7bd` has CI #50301301276 SUCCESS and Verify #50301301548 SUCCESS, including production-mode build, broad Chromium E2E and screenshot uploads. CoderKit Preview passed on commit `521944734abd370161b7063625fe8c31d7698284`; the later commit changed docs only. PR #641 remains Draft / unmerged while current checkpoint docs are reconciled. This is not Production acceptance.
-2. Revalidate the revised exact PR head after documentation synchronization; mark ready / merge only when the new head's checks pass.
-3. After merge, independently check merge-SHA Main CI / Verify, exact deployed Production marker, browser smoke and Main-only crawl / quality gate.
-4. **Then** open one coherent P0-D code PR: negative epoch recognition and Date-primary workflow correction. Do not open it in parallel with P0-C.
-5. Preserve S1–S12 / S1′ titles, H1, descriptions, guides, FAQ, About and Privacy. Do not add routes, keywords, locale families or adjacent format units.
+1. **Finish P0-C first.** PR #641 head f7e689e6fcaadac1cfc76d79a11addc6eadcaea9 passed its own CI, Main Verify (53/53 steps), Build and configured Pages Preview checks. Manual inspection of responsive artifact #17230642159 found that the Password Generator screenshot was taken while the test was transitioning from a desktop-loaded page to 320px, and the sidebar was not yet collapsed. This is treated as a test-quality gap, not proof of a Production layout defect.
+2. The PR #641 browser test now loads at a fresh 320px viewport with a simulated expanded desktop preference and explicitly checks collapsed sidebar geometry, hidden overlay, H1 visibility and viewport containment. The updated branch requires fresh exact-head CI / Verify / Build / Preview and refreshed screenshot review before merge. This remains separate from Production acceptance.
 
 **No P0-D code, tests, public SEO copy, route, canonical, Sitemap, Cloudflare / DNS / Worker / billing, AdSense or CMP setting was changed during this pre-screen.**
