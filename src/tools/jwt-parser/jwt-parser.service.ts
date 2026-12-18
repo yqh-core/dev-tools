@@ -66,7 +66,7 @@ function decodeJwt({ jwt }: { jwt: string }) {
 
 function parseClaims({ claim, value }: { claim: string; value: unknown }) {
   const claimDescription = CLAIM_DESCRIPTIONS[claim];
-  const formattedValue = isPlainObject(value) || isArray(value) ? JSON.stringify(value, null, 3) : toString(value);
+  const formattedValue = formatClaimValue(value);
   const friendlyValue = getFriendlyValue({ claim, value });
 
   return {
@@ -75,6 +75,18 @@ function parseClaims({ claim, value }: { claim: string; value: unknown }) {
     claim,
     claimDescription,
   };
+}
+
+function formatClaimValue(value: unknown) {
+  if (value === null) {
+    return 'null';
+  }
+
+  if (isPlainObject(value) || isArray(value)) {
+    return JSON.stringify(value, null, 3);
+  }
+
+  return toString(value);
 }
 
 function getFriendlyValue({ claim, value }: { claim: string; value: unknown }) {
