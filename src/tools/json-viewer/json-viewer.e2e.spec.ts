@@ -23,6 +23,47 @@ test.describe('P0 browser acceptance - JSON Prettify', () => {
     await expect(formatted).toContainText('"recovered": true');
   });
 
+  test('accepts JSON5 input and emits standards-compliant sorted JSON output', async ({ page }) => {
+    const input = page.getByPlaceholder('Paste your raw JSON here...');
+    const formatted = page.getByTestId('area-content');
+
+    await input.fill(`{
+      // JSON5 input syntax
+      unquoted: 'single-quoted value',
+      nested: { z: 1, a: 2, },
+      values: [3, 1, ],
+    }`);
+
+    await expect(page.getByText('Provided JSON is not valid.', { exact: true })).toHaveCount(0);
+    await expect(formatted).toContainText('"nested": {');
+    await expect(formatted).toContainText('"a": 2');
+    await expect(formatted).toContainText('"z": 1');
+    await expect(formatted).toContainText('"unquoted": "single-quoted value"');
+    await expect(formatted).toContainText('"values": [');
+    await expect(formatted).toContainText('3,');
+    await expect(formatted).toContainText('1');
+  });
+
+  test('persists raw input locally without sending the payload in a network request', async ({ page }) => {
+    const input = page.getByPlaceholder('Paste your raw JSON here...');
+    const formatted = page.getByTestId('area-content');
+    const sentinel = 'P0A_JSON_FORMATTER_LOCAL_ONLY_SENTINEL_20261218';
+    const payload = JSON.stringify({ ticket: sentinel, enabled: true });
+    const observedRequests: string[] = [];
+
+    page.on('request', (request) => {
+      observedRequests.push(`${request.url()}\n${request.postData() ?? ''}`);
+    });
+
+    await input.fill(payload);
+    await expect(formatted).toContainText(sentinel);
+    await expect.poll(async () => page.evaluate(
+      () => localStorage.getItem('json-prettify:raw-json'),
+    )).toContain(sentinel);
+
+    expect(observedRequests.join('\n')).not.toContain(sentinel);
+  });
+
   test('accepts falsey JSON values and refuses integers that would be rounded', async ({ page }) => {
     const input = page.getByPlaceholder('Paste your raw JSON here...');
     const formatted = page.getByTestId('area-content');
