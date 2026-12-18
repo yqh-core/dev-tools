@@ -34,7 +34,7 @@
 
 **当前 Main / 最新 docs 与应用 SHA：** `ec43cb3ba1974d9e667da2140a5dbc7cc5505d87`（PR #641 merge）。  
 **最近用户可见 Production build marker：** 精确 `ec43cb3ba1974d9e667da2140a5dbc7cc5505d87`；Post-deploy Smoke #50318523515 与 Main-only Crawl #50318523367 均 SUCCESS。  
-**当前唯一产品代码批次：** P0-D Date / Epoch Converter implementation，分支 `fix/p0-d-negative-epoch-date-workflow-20261218`，当前候选 head `8c2b088f8884ca2724c0f586bfbc95047a304471`。P0-C [PR #641](https://github.com/yqh-core/dev-tools/pull/641) 已完成 Main 和 Production 验收；P0-D PR 尚待创建和 exact-head 验证。  
+**当前唯一产品代码批次：** P0-D Date / Epoch Converter，Draft [PR #643](https://github.com/yqh-core/dev-tools/pull/643)，分支 `fix/p0-d-negative-epoch-date-workflow-20261218`；精确 head CI / full Main Verify / Build / Pages Preview 尚待终态。P0-C [PR #641](https://github.com/yqh-core/dev-tools/pull/641) 已完成 Main 和 Production 验收。  
 **Production acceptance：** #622 CLOSED；#627 也已 CLOSED，证据见 [Production homepage visual acceptance](../methodology/acceptance-2026-12-18-production-homepage-visual.md)。
 
 | 项目 | 当前可核实状态 | 对后续工作的意义 |
