@@ -156,7 +156,7 @@ Official sources re-checked on 2026-12-14:
 ### Next free-core quality batch — P0-D
 
 - The P0-C Password / UUID v1 release is now Main and Production accepted at `ec43cb3ba1974d9e667da2140a5dbc7cc5505d87`.
-- The only active candidate is P0-D for the existing Date Converter and Unix Timestamp Converter routes. It improves correct handling of negative pre-epoch integer timestamps and task discovery through a Date-primary workflow while retaining JWT related links. No feature becomes paid, no new URL is introduced, and no AdSense / consent behavior is changed.
+- The only active candidate is P0-D Draft [PR #643](https://github.com/yqh-core/dev-tools/pull/643) for the existing Date Converter and Unix Timestamp Converter routes. It improves correct handling of negative pre-epoch integer timestamps and task discovery through Date-primary workflow / navigation grouping while retaining JWT related links. No feature becomes paid, no new URL is introduced, and no AdSense / consent behavior is changed.
 
 ### Publisher gates remain owner-side
 - AdSense Issue [#196](https://github.com/yqh-core/dev-tools/issues/196) remains BLOCKED / UNKNOWN until the account owner supplies current, redacted evidence for Sites approval, ads.txt crawler status, Policy Center regulatory / TCF issues, Privacy & Messaging setup, certified CMP status / TCF ID where applicable, message publication and consent-signal behavior.
