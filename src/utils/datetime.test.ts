@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isTimestamp, isUnixTimestamp, isUTCDateString, parseStrictUTCDateString } from './datetime';
-
+import { isTimestamp, isUTCDateString, isUnixTimestamp, parseStrictUTCDateString } from './datetime';
 
 describe('signed Unix epoch predicates', () => {
   it('accepts negative and positive whole-second values within the 10-digit bound', () => {
