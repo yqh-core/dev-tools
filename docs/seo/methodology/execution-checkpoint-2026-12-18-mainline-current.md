@@ -1,5 +1,31 @@
 # DigDevBox Mainline execution checkpoint — 2026-12-18
 
+## Latest authoritative continuation — 2026-12-18 (P0-C Production accepted; P0-D active)
+
+**Repository / scope:** `yqh-core/dev-tools` / `https://www.digdevbox.com/` only.  
+**Current Main application + Production marker:** `ec43cb3ba1974d9e667da2140a5dbc7cc5505d87` (PR #641 merge).  
+**Latest Production evidence:** Main CI #50315823311 and Verify #50315823410 SUCCESS. Production Smoke #50318523515 SUCCESS with exact merge-SHA marker; both production-smoke and production-homepage-visual jobs succeeded. Main-only Crawl #50318523367 and downstream quality gate SUCCESS: 260/260 HTTP 200, zero 404, redirect hops, crawler transport errors and accepted false positives; 26 out-of-scope links skipped.
+
+### P0-C — closed / Production accepted
+- PR [#641](https://github.com/yqh-core/dev-tools/pull/641) merged as `ec43cb3...`. The reviewed exact PR head `d78b2abb...` passed CI #50312213292, Verify #50312210228 (53/53), aggregate Build and both configured Cloudflare Pages Preview checks.
+- Password Generator removes duplicate character slots and samples each output independently through the existing Web Crypto rejection-sampling helper. UUID v1 delegates to the locked `uuid@9.0.0` secure default initialization; ULID remains unchanged.
+- Responsive screenshots after the fresh-mobile E2E correction were manually inspected. No new routes, dependency upgrade, paywall or protected public-copy change.
+
+### P0-D — one active product-code batch
+- Branch: `fix/p0-d-negative-epoch-date-workflow-20261218`, based on accepted Main / Production SHA `ec43cb3...`; current working head `8c2b088f8884ca2724c0f586bfbc95047a304471`.
+- Existing signed-integer epoch predicates now accept a leading minus while retaining 10-digit seconds / 13-digit milliseconds limits. No fractional / microsecond / nanosecond formats are introduced.
+- Ambiguous short negative integers remain seconds-first. Browser tests prove manual selection of milliseconds remains available; Date / Unix Timestamp routes get a Date-primary workflow and retain JWT cross-task related links.
+- Branch contains shared predicate tests, broad Date Converter and Unix Timestamp Converter model/browser regressions, cluster precedence tests and rendered workflow-link assertions. PR creation and exact-head CI / Verify / Preview are still pending; no P0-D merge or Production claim.
+- Keep S1–S12 / S1′ public copy, canonical / sitemap / route inventory and all 121 existing URLs unchanged.
+
+### Commercialization
+- All user-facing products remain free. Organic Search → useful canonical task page → completed free task remains the acquisition model.
+- AdSense Issue [#196](https://github.com/yqh-core/dev-tools/issues/196) remains BLOCKED / UNKNOWN pending owner-side Sites approval, ads.txt crawler status, Policy Center (including Regulatory / TCF) and Privacy & Messaging / certified CMP / actual consent evidence. No review request, account change, ad placement, Auto ads, CMP or consent change was performed.
+- No traffic, GSC, GA4, Bing performance, rankings, search volume, ad performance or revenue reports were accessed. No DNS, Cloudflare, Worker, billing or Production settings were changed.
+
+---
+
+
 **Repository:** yqh-core/dev-tools  
 **唯一范围：** https://www.digdevbox.com/  
 **Main docs HEAD:** 205962e43384b419d77c38a7cc81bb3c2a80c485 (PR #642 merged; Google canonical guidance date correction)  
