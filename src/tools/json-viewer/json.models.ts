@@ -4,6 +4,30 @@ import { assertSafeJsonNumbers } from '@/utils/json-number-precision';
 
 export { sortObjectKeys, formatJson };
 
+export function getJsonParseErrorMessage(rawJson: string): string {
+  try {
+    JSON5.parse(rawJson);
+  }
+  catch (error) {
+    if (error instanceof Error) {
+      const syntaxError = error as Error & {
+        lineNumber?: unknown;
+        columnNumber?: unknown;
+      };
+      const hasLocation = Number.isInteger(syntaxError.lineNumber)
+        && Number.isInteger(syntaxError.columnNumber);
+      if (hasLocation && /\\bat\\s+\\d+:\\d+\\s*$/.test(error.message)) {
+        return error.message;
+      }
+      if (hasLocation) {
+        return `${error.message} (line ${syntaxError.lineNumber}, column ${syntaxError.columnNumber})`;
+      }
+      return error.message || 'Provided JSON is not valid.';
+    }
+  }
+  return 'Provided JSON is not valid.';
+}
+
 function sortObjectKeys<T>(obj: T): T {
   if (typeof obj !== 'object' || obj === null) {
     return obj;
