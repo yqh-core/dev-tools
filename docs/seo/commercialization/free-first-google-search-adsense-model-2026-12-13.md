@@ -153,6 +153,11 @@ Official sources re-checked on 2026-12-14:
 - P0-C product-trust work is complete in [PR #641](https://github.com/yqh-core/dev-tools/pull/641): Password Generator uses a deduplicated glyph pool with independent Web Crypto rejection sampling; UUID v1 uses the locked dependency's default CSPRNG / random-node initialization; ULID is unchanged. Exact PR-head CI / Verify / Build / both Pages Previews and merge-SHA Main CI / Verify passed; the revised 320px artifacts were manually reviewed. Exact-marker Production Smoke and Main-only crawl / quality gate also passed. This improves the free core and creates no paid boundary.
 - Current exact deployed main-site application marker is PR #641 merge / `ec43cb3ba1974d9e667da2140a5dbc7cc5505d87`. Main CI #50315823311 and Verify #50315823410 passed; Production Smoke #50318523515 verified the exact marker and passed both production-smoke and homepage-visual jobs. Main-only Crawl #50318523367 and its quality gate passed: 260/260 HTTP 200; zero 404s, redirect hops, crawler transport errors or accepted false positives; 26 out-of-scope links skipped. This is technical delivery / crawl evidence, not search performance or revenue evidence.
 
+### Next free-core quality batch — P0-D
+
+- The P0-C Password / UUID v1 release is now Main and Production accepted at `ec43cb3ba1974d9e667da2140a5dbc7cc5505d87`.
+- The only active candidate is P0-D for the existing Date Converter and Unix Timestamp Converter routes. It improves correct handling of negative pre-epoch integer timestamps and task discovery through a Date-primary workflow while retaining JWT related links. No feature becomes paid, no new URL is introduced, and no AdSense / consent behavior is changed.
+
 ### Publisher gates remain owner-side
 - AdSense Issue [#196](https://github.com/yqh-core/dev-tools/issues/196) remains BLOCKED / UNKNOWN until the account owner supplies current, redacted evidence for Sites approval, ads.txt crawler status, Policy Center regulatory / TCF issues, Privacy & Messaging setup, certified CMP status / TCF ID where applicable, message publication and consent-signal behavior.
 - Keep site approval separate from ads.txt authorization. Neither a repository seller declaration nor a globally included AdSense script proves approval, ad serving, Auto ads, or policy clearance.
