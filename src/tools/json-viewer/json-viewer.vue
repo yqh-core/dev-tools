@@ -20,6 +20,7 @@ const rawJsonValidation = useValidation({
   rules: [
     {
       validator: v => v === '' || isNotThrowing(() => JSON5.parse(v)),
+      message: '{0}',
       getErrorMessage: v => getJsonParseErrorMessage(v),
     },
     {
