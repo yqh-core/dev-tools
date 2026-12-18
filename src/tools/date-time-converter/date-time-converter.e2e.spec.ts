@@ -87,6 +87,27 @@ test.describe('SEO existing-route acceptance - Date Converter', () => {
   });
 });
 
+test.describe('Date Converter Chinese first-visit workflow', () => {
+  test.use({ locale: 'zh-CN' });
+
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/date-converter/');
+  });
+
+  test('localizes the Date-primary workflow and retains JWT related navigation', async ({ page }) => {
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+
+    const workflow = page.locator('.workflow');
+    await expect(workflow.locator('.workflow-head')).toContainText('日期与时间');
+    await expect(workflow.locator('.workflow-current')).toContainText('日期格式转换');
+    await expect(workflow.locator('a.workflow-link[href*="/unix-timestamp-converter"]'))
+      .toContainText('Unix 时间戳转换');
+    await expect(workflow.locator('a.workflow-link[href*="/eta-calculator"]')).toBeVisible();
+    await expect(workflow.locator('a.workflow-link[href*="/chronometer"]')).toBeVisible();
+    await expect(page.locator('.related a[href*="/jwt-parser"]')).toBeVisible();
+  });
+});
+
 test.describe('Date Converter strict calendar validation', () => {
   test.use({ locale: 'en-GB', timezoneId: 'Europe/Paris' });
 
