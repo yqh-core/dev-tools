@@ -280,3 +280,24 @@ P1/P2 全量 URL、查询和竞品研究队列见 [121 工具竞品矩阵](TOOL-
 **先把 #622 生产验收闭环 → 再按 BATCH-PLAN.md 做 13 个 P0 主关键词工具 → 逐簇完成 63 个 P1 主关键词工具和 5 个 JSON alsoPaths → 做 37 个 P2 长尾和 3 个 P3 投入裁定 → 维护 6 个独立/allowlist 路线 → 持续维护现有 121 页的产品、指南、内链、技术 SEO 和数据流证据 → 单独等待 owner-side AdSense 证据。**
 
 本计划不会因低流量而暂停产品建设，也不会把流量、排名或收入指标作为当前是否继续优化的门槛。
+
+
+## Google Search Central 最新规则与执行更新 — 2026-12-18
+
+本次复核官方更新日志后补充以下可执行要求：
+
+- **Dec 17 JavaScript canonicalization：** 原始 HTML 与渲染后 canonical 应保持相同；若无法保证，不要在初始 HTML 给出会被 JavaScript 改为另一个地址的 canonical。维持现有 prerender / hydration parity checks。
+- **Dec 15 JavaScript noindex：** 初始 HTML 的 `noindex` 可能导致 Google 跳过渲染；所有计划索引的页面必须在原始 HTML 可索引。APP shell / legacy 的 intentional noindex 保持不变。
+- **Dec 7 Sitemap `lastmod`：** 值应符合 W3C Datetime；提供时间时必须带时区偏移；仅在主要内容、结构化数据或重要链接等实质更新时改变，不应因版权年份变动而改变。先对现有生成逻辑补测试/fixture，只有查到实际缺陷才改实现。
+- **Dec 9 smaller core updates：** Google 会持续做小型核心系统更新；持续做有价值的内容改进不必等待大型核心更新，也不能据此承诺某项改动会带来排名变化。
+
+**执行结论：** 保持当前主站的 indexability、canonical、Sitemap 和 prerender 方向；新增验证重点放在 lastmod 格式与更新语义。UGC Fresh Data Program 面向 forum/Q&A，不适用于普通开发者工具站。Search Console 的新报告功能不改变当前“不看流量与分析数据”的执行边界。
+
+官方依据：
+- https://developers.google.com/search/updates
+- https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+- https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
+- https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+- https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview
+- https://developers.google.com/search/docs/essentials/spam-policies
+- https://developers.google.com/search/docs/fundamentals/creating-helpful-content
