@@ -300,7 +300,7 @@ P1/P2 全量 URL、查询和竞品研究队列见 [121 工具竞品矩阵](TOOL-
 - **Dec 17, 2025 JavaScript canonicalization：** 原始 HTML 与渲染后 canonical 应保持相同；若无法保证，不要在初始 HTML 给出会被 JavaScript 改为另一个地址的 canonical。维持现有 prerender / hydration parity checks。
 - **Dec 15, 2025 JavaScript noindex：** 初始 HTML 的 `noindex` 可能导致 Google 跳过渲染；所有计划索引的页面必须在原始 HTML 可索引。APP shell / legacy 的 intentional noindex 保持不变。
 - **Dec 7, 2026 Sitemap `lastmod`：** 值应符合 W3C Datetime；提供时间时必须带时区偏移；仅在主要内容、结构化数据或重要链接等实质更新时改变，不应因版权年份变动而改变。先对现有生成逻辑补测试/fixture，只有查到实际缺陷才改实现。
-- **Dec 9, 2026 smaller core updates：** Google 会持续做小型核心系统更新；持续做有价值的内容改进不必等待大型核心更新，也不能据此承诺某项改动会带来排名变化。
+- **Dec 9, 2025 smaller core updates：** Google 会持续做小型核心系统更新；持续做有价值的内容改进不必等待大型核心更新，也不能据此承诺某项改动会带来排名变化。
 
 **执行结论：** 保持当前主站的 indexability、canonical、Sitemap 和 prerender 方向；新增验证重点放在 lastmod 格式与更新语义。UGC Fresh Data Program 面向 forum/Q&A，不适用于普通开发者工具站。Search Console 的新报告功能不改变当前“不看流量与分析数据”的执行边界。
 
