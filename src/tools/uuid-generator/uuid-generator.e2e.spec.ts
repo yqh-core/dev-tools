@@ -30,7 +30,6 @@ test.describe('P0 browser acceptance - UUID Generator', () => {
       .toBe(await output.inputValue());
   });
 
-
   test('generates UUID v1 with the RFC 9562 random-node bit using a secure RNG', async ({ page }) => {
     // The browser tool must not depend on Math.random for UUID v1 generation.
     await page.evaluate(() => {
