@@ -2,9 +2,9 @@
 
 **Repository:** yqh-core/dev-tools  
 **Scope:** https://www.digdevbox.com/ only  
-**Current Main docs HEAD:** `b806d53a47f0f607709edae13992ca6c9854fce0` (PR #638 merged)  
+**Current Main docs HEAD:** `b806d53a47f0f607709edae13992ca6c9854fce0` (PR #640 docs merged)  
 **Latest Main application / browser-test source:** `2f4420b7c65a84c46e75adb1442facf451f11a61` (PR #638 merged)  
-**Last user-visible Production application / exact accepted marker:** `2f4420b7c65a84c46e75adb1442facf451f11a61` (PR #637; post-deploy smoke and Main crawl passed; PR #638 Production acceptance pending)
+**Last user-visible Production application / exact accepted marker:** `2f4420b7c65a84c46e75adb1442facf451f11a61` (PR #638; exact post-deploy smoke and Main-only crawl passed)
 
 
 ## Latest continuation — 2026-12-18 (P0-A/B merged; P0-C/D research)

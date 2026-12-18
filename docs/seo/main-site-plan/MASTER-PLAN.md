@@ -32,9 +32,9 @@
 
 ## 1. 当前已核实基线
 
-**当前 Main 文档 HEAD：** `b806d53a47f0f607709edae13992ca6c9854fce0`（PR #634，docs-only）。  
-**最新 Main 应用 / 浏览器验收代码：** `2f4420b7c65a84c46e75adb1442facf451f11a61`（PR #631，只改生产浏览器验收触发分类与回归测试，不改 app runtime / 公开文案）。  
-**最近用户可见应用发布 / 已知 Production build marker：** `2f4420b7c65a84c46e75adb1442facf451f11a61`（PR #620）。  
+**当前 Main 文档 HEAD：** `b806d53a47f0f607709edae13992ca6c9854fce0`（PR #640，P0-D audit documentation merge）。  
+**最新 Main 应用 / 浏览器验收代码：** `2f4420b7c65a84c46e75adb1442facf451f11a61`（PR #638，JSON5 parser line/column diagnostics）。  
+**最近用户可见应用发布 / 已知 Production build marker：** `2f4420b7c65a84c46e75adb1442facf451f11a61`（PR #638；Post-deploy Smoke #50276139928 与 Main-only crawl #50276140185 均成功）。  
 **当前执行批次：** P0-C Password / UUID v1 修正在 [PR #641](https://github.com/yqh-core/dev-tools/pull/641)；P0-D negative epoch / Date-primary workflow 修复排在 P0-C 之后。
 **Production acceptance：** #622 CLOSED；#627 也已 CLOSED，证据见 [Production homepage visual acceptance](../methodology/acceptance-2026-12-18-production-homepage-visual.md)。
 

@@ -7,7 +7,7 @@
 ## 1. 当前准确状态
 
 - 总计划 PR #626 已合并，Main 文档合并提交：`9b8557431dcfd079d19da9f95e76f3545552f851`。
-- 当前 Main docs HEAD：`b806d53a47f0f607709edae13992ca6c9854fce0`（PR #638，JSON5 parser line/column diagnostics merge）；最新 Production 已验收应用 marker 仍是 `2f4420b7c65a84c46e75adb1442facf451f11a61`（PR #637），PR #638 合并后的 Main CI #50274180771 / 完整 Verify #50274180775 均 SUCCESS；其应用 marker 已通过 #50276139928 Production Smoke 与 #50276140185 Main-only crawl / quality gate。
+- 当前 Main docs HEAD：`b806d53a47f0f607709edae13992ca6c9854fce0`（PR #640，P0-D audit documentation merge）；最新 Production 已验收应用 marker 仍是 `2f4420b7c65a84c46e75adb1442facf451f11a61`（PR #638），PR #638 合并后的 Main CI #50274180771 / 完整 Verify #50274180775 均 SUCCESS；其应用 marker 已通过 #50276139928 Production Smoke 与 #50276140185 Main-only crawl / quality gate。
 - 最新用户可见 Production marker 已由 Post-deploy Smoke #50276139928 精确确认是 2f4420b7c65a84c46e75adb1442facf451f11a61；production-smoke 与 production-homepage-visual 均 SUCCESS。Main-only crawl #50276140185 的部署等待、Crawl Main 与下游 quality gate 均 SUCCESS：260/260 HTTP 200、0 个 404、0 个 redirect hops、0 个 crawler transport errors、0 个 accepted false positives（26 个 out-of-scope links skipped）。该 smoke 没有执行 JSON Formatter 专项 Production 交互浏览器断言。
 - 文档主线 PR #639 已以 `27c67d07fb5e918238ac42d391efbbf736d64413` 合并；精确 CI #50272323239 / Verify #50272323268 成功，Verify 正确判定 docs-only 并跳过产品浏览器套件。
 - PR #636（P0-A JSON Formatter 行为回归）已合并：JSON5 输入、严格 JSON 输出、递归排序、sort-off 原始键序、数组顺序、false/空串/0/null 区分、localStorage 和输入不出请求的浏览器回归。
