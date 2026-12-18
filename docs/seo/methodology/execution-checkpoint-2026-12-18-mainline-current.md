@@ -7,17 +7,16 @@
 **Last user-visible Production application / exact accepted marker:** `e29347322690e61011455b7fa41f6c5a0e41ea6b` (PR #637; post-deploy smoke and Main crawl passed; PR #638 Production acceptance pending)
 
 
-## Latest continuation — 2026-12-18 (P0-B merged; P0-A diagnostics + P0-C research)
+## Latest continuation — 2026-12-18 (P0-A/B merged; P0-C/D research)
 
-**Main HEAD:** `e29347322690e61011455b7fa41f6c5a0e41ea6b` (PR #637 merge). Scope remains DigDevBox Main only.
+**Main HEAD:** `2f4420b7c65a84c46e75adb1442facf451f11a61` (PR #638 merge). Scope remains DigDevBox Main only.
 
 ### Merged and active work
 - PR #636: P0-A JSON Formatter behavior-regression tests merged; test-only, not a runtime / Production change.
 - PR #637: P0-B JWT null-claim display correction merged. Exact-head CI / Verify / Build / Chromium acceptance and JWT responsive artifact passed; Cloudflare Pages Preview passed. Post-deploy Smoke #50270819322 `production-smoke` and `production-homepage-visual` both passed; its scope included crawler-facing checks, Unit Converter / Crontab / CSP, HTTP Status Checker, Unit Converter, Random Port, IPv4, Phone Parser and homepage visuals. It did **not** include a JWT-specific Production browser assertion. SEO crawl #50270819368 deployment wait, Main crawl and downstream quality gate all passed.
-- PR #638: P0-A JSON5 parser line/column diagnostics merged as Main `2f4420b7c65a84c46e75adb1442facf451f11a61`. Exact PR head `55358d2b5634eedad232d997377fc5c3fc6428ff`: CI #50271229795 SUCCESS; Verify #50271230122 SUCCESS (Main validation 53/53 + Build SUCCESS); CoderKit Preview SUCCESS; P0 responsive artifacts present. Post-merge Main CI #50274180771 / Verify #50274180775 are in progress; P0-A Production smoke / crawl has not yet reached a terminal result at this checkpoint.
+- PR #638: P0-A JSON5 parser line/column diagnostics merged as Main `2f4420b7c65a84c46e75adb1442facf451f11a61`. Exact PR head `55358d2b5634eedad232d997377fc5c3fc6428ff`: CI #50271229795 SUCCESS; Verify #50271230122 SUCCESS (Main Chromium 53/53 + Build SUCCESS); CoderKit Preview SUCCESS; responsive artifacts present. Post-merge Main CI #50274180771 is SUCCESS; Main Verify #50274180775 remains in full Chromium E2E (step 11/52, no failed step observed at latest check). Post-deploy Smoke / crawl for this merge has not yet reached a terminal result.
 - P0-C research is complete in the merged audit document. Password independent sampling and UUID v1 default CSPRNG correction are next after #638's merged-SHA Main and Production acceptance; ULID remains KEEP.
 - P0-D pre-screen is complete in `docs/seo/methodology/p0-d-date-and-epoch-converters-audit-2026-12-18.md`: add negative epoch recognition without guessing short ambiguous values; retain manual units; correct the date tools' JWT-primary workflow ordering while preserving JWT cross-links. Implementation is queued after P0-C.
-- P0-D pre-screen: Date / Unix Timestamp Converter negative-epoch auto-detection defect plus dual-cluster primary-workflow precedence are documented in `docs/seo/methodology/p0-d-date-and-epoch-converters-audit-2026-12-18.md`. The ambiguous short-negative unit boundary is explicit; code is queued after P0-C.
 
 ### Current technical SEO boundaries
 - Preserve 121 routes, keyword/cluster/guide registries, prerender, canonical, robots, Sitemap and contextual internal-link sources of truth. No new route family or parallel registry.
@@ -26,10 +25,10 @@
 - No traffic, GSC, GA4, Bing, ranking, search-volume, ad-performance or revenue data accessed. No protected copy, route, DNS, Cloudflare configuration, Worker, billing, AdSense or CMP setting changed.
 
 ### Next sequence
-1. Finish PR #638 exact-head CI / Verify / Preview and review the diagnostic output; merge only when terminal green.
-2. Close corresponding post-deploy smoke / crawl acceptance as separate facts.
-3. Open one coherent P0-C code batch for independent password-character sampling and UUID-v1 default CSPRNG behavior; deterministic unit and focused browser tests; retain ULID unchanged.
-4. Continue P0-D then the established P1 cluster sequence. Keep one product-code WIP.
+1. Finish PR #638 merged-SHA Main Verify; exact-head CI / Verify / Preview are already green.
+2. Close PR #638 post-deploy smoke / Main-only crawl once exact-SHA jobs run and pass.
+3. Open one coherent P0-C code batch for password independent sampling and UUID-v1 default CSPRNG behavior; deterministic unit and focused browser acceptance; retain ULID unchanged.
+4. Continue P0-D negative-epoch / primary-date-workflow fixes, then the established P1 cluster sequence. Keep one product-code WIP.
 
 ## 1. Production acceptance — Batch 0 COMPLETE
 
