@@ -1,6 +1,6 @@
 # DigDevBox 主站 SEO 完整建设总计划（执行版）
 
-> 版本：v1.0 · 建立日期：2026-12-18  
+> 版本：v1.1 · 更新日期：2026-12-18  
 > 唯一范围：`yqh-core/dev-tools` / `https://www.digdevbox.com/`  
 > 计划用途：由站点维护者按本计划持续执行；本计划不授权扩展到站群或其他产品。
 
@@ -32,9 +32,9 @@
 
 ## 1. 当前已核实基线
 
-**本轮文档基线：** Main 文档头 `97a686552098e9fff44c4dffa1aa5d4e95ca09e9`（PR #625 合并）。  
-**最近的生产诊断代码基线：** `8dc48a414775af9d033cbe4f6205743c05ba465`（PR #623 合并）。  
-**生产验收：** 仍未关闭，见 [Issue #622](https://github.com/yqh-core/dev-tools/issues/622)。
+**当前 Main 文档基线：** `9b8557431dcfd079d19da9f95e76f3545552f851`（PR #626，主站 SEO 总计划已合并）。  
+**最近应用/生产诊断代码基线：** `8dc48a414775af9d033cbe4f6205743c05ba465`（PR #623；其后 #625/#626 为 docs-only）。  
+**生产验收：** [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) 当前 OPEN；PR #623 只补强诊断，完整 Smoke + Phone Parser browser + fresh Main-only crawl/gate 尚未闭环。
 
 | 项目 | 当前可核实状态 | 对后续工作的意义 |
 |---|---|---|
@@ -141,7 +141,7 @@ SEO 不是一个“做完再也不动”的项目。要区分一次性工程基�
 `/http-status-checker` — http status checker website down
 `/today-in-history` — today in history
 
-P1/P2 全量 URL、查询和竞品研究队列见 [121 工具竞品矩阵](TOOL-COMPETITOR-MATRIX.md)。
+P1/P2 全量 URL、查询和竞品研究队列见 [121 工具竞品矩阵](TOOL-COMPETITOR-MATRIX.md)。可执行子批、5 条 JSON alsoPaths 和 6 条独立路线见 [分批执行看板](BATCH-PLAN.md)。
 
 ### Phase 2 — 每个工具的竞品与 SERP 意图研究（P0→P2）
 
@@ -277,6 +277,6 @@ P1/P2 全量 URL、查询和竞品研究队列见 [121 工具竞品矩阵](TOOL-
 
 ## 7. 执行顺序（一句话版）
 
-**先把 #622 生产验收闭环 → 再按矩阵做 13 个 P0 工具 → 逐簇完成 63 个 P1 → 做 P2 长尾和 3 个 P3 的投入裁定 → 维护 121 页的产品、指南、内链、技术 SEO 和隐私证据 → 单独等待 owner-side AdSense 证据。**
+**先把 #622 生产验收闭环 → 再按 BATCH-PLAN.md 做 13 个 P0 主关键词工具 → 逐簇完成 63 个 P1 主关键词工具和 5 个 JSON alsoPaths → 做 37 个 P2 长尾和 3 个 P3 投入裁定 → 维护 6 个独立/allowlist 路线 → 持续维护现有 121 页的产品、指南、内链、技术 SEO 和数据流证据 → 单独等待 owner-side AdSense 证据。**
 
 本计划不会因低流量而暂停产品建设，也不会把流量、排名或收入指标作为当前是否继续优化的门槛。
