@@ -1,6 +1,11 @@
 import { expect, test } from '@playwright/test';
 
 const sampleToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c';
+const claimFidelityToken = [
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9',
+  'eyJzdWIiOiIxMjM0NTY3ODkwIiwib3B0aW9uYWwiOm51bGwsImVtcHR5IjoiIiwiYWN0aXZlIjpmYWxzZSwiemVybyI6MCwicHJvZmlsZSI6eyJuYW1lIjoiQWRhIn0sInJvbGVzIjpbImFkbWluIiwicmVhZGVyIl19',
+  'SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c',
+].join('.');
 const signatureSegment = 'SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c';
 
 test.describe('JWT Parser decode-only workflow', () => {
@@ -189,11 +194,11 @@ test.describe('JWT Parser decode-only workflow', () => {
   test('renders null claims distinctly from empty strings without sending the token', async ({ page }) => {
     const observedRequests: string[] = [];
     page.on('request', (request) => {
-      observedRequests.push(`${request.url()}\\n${request.postData() ?? ''}`);
+      observedRequests.push(`${request.url()}\n${request.postData() ?? ''}`);
     });
 
     await page.goto('/jwt-parser');
-    await page.getByTestId('jwt-input').fill('eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwib3B0aW9uYWwiOm51bGwsImVtcHR5IjoiIiwiYWN0aXZlIjpmYWxzZSwiemVybyI6MCwicHJvZmlsZSI6eyJuYW1lIjoiQWRhIn0sInJvbGVzIjpbImFkbWluIiwicmVhZGVyIl19.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c');
+    await page.getByTestId('jwt-input').fill(claimFidelityToken);
 
     await expect(page.getByTestId('jwt-unverified')).toContainText('signature is not verified');
 
@@ -208,6 +213,6 @@ test.describe('JWT Parser decode-only workflow', () => {
     await expect(claimValue('active')).toHaveText('false');
     await expect(claimValue('zero')).toHaveText('0');
 
-    expect(observedRequests.join('\\n')).not.toContain('eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwib3B0aW9uYWwiOm51bGwsImVtcHR5IjoiIiwiYWN0aXZlIjpmYWxzZSwiemVybyI6MCwicHJvZmlsZSI6eyJuYW1lIjoiQWRhIn0sInJvbGVzIjpbImFkbWluIiwicmVhZGVyIl19.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c');
+    expect(observedRequests.join('\n')).not.toContain(claimFidelityToken);
   });
 });
