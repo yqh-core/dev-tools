@@ -2,9 +2,9 @@
 
 **Repository:** yqh-core/dev-tools  
 **Scope:** https://www.digdevbox.com/ only  
-**Current Main docs base:** `27c67d07fb5e918238ac42d391efbbf736d64413` (PR #639 merged)  
-**Latest Main application / browser-test source:** `e29347322690e61011455b7fa41f6c5a0e41ea6b` (PR #637 merged)  
-**Last user-visible Production application / exact accepted marker:** `e29347322690e61011455b7fa41f6c5a0e41ea6b` (Post-deploy Smoke #50270819322 and Main crawl #50270819368 passed)
+**Current Main docs base:** `27c67d07fb5e918238ac42d391efbbf736d64413` (PR #639 merged; PR #640 docs follow-up pending)  
+**Latest Main application / browser-test source:** `2f4420b7c65a84c46e75adb1442facf451f11a61` (PR #638 merged)  
+**Last user-visible Production application / exact accepted marker:** `e29347322690e61011455b7fa41f6c5a0e41ea6b` (PR #637; post-deploy smoke and Main crawl passed; PR #638 Production acceptance pending)
 
 
 ## Latest continuation — 2026-12-18 (P0-B merged; P0-A diagnostics + P0-C research)
@@ -14,8 +14,8 @@
 ### Merged and active work
 - PR #636: P0-A JSON Formatter behavior-regression tests merged; test-only, not a runtime / Production change.
 - PR #637: P0-B JWT null-claim display correction merged. Exact-head CI / Verify / Build / Chromium acceptance and JWT responsive artifact passed; Cloudflare Pages Preview passed. Post-deploy Smoke #50270819322 `production-smoke` and `production-homepage-visual` both passed; its scope included crawler-facing checks, Unit Converter / Crontab / CSP, HTTP Status Checker, Unit Converter, Random Port, IPv4, Phone Parser and homepage visuals. It did **not** include a JWT-specific Production browser assertion. SEO crawl #50270819368 deployment wait, Main crawl and downstream quality gate all passed.
-- PR #638: P0-A JSON5 parser line/column diagnostics is the only active product-code WIP. Initial lint / type failures were corrected. Latest head `55358d2b5634eedad232d997377fc5c3fc6428ff`; exact-head CI #50271229795 SUCCESS and CoderKit Preview SUCCESS; Verify #50271230122 remains at Main Chromium E2E step 11/52, with no failed step observed and no responsive artifact produced yet. Do not open another product-code PR until terminal.
-- P0-C research is complete in the merged audit document. Password independent sampling and UUID v1 default CSPRNG correction are next after #638 closes; ULID remains KEEP.
+- PR #638: P0-A JSON5 parser line/column diagnostics merged as Main `2f4420b7c65a84c46e75adb1442facf451f11a61`. Exact PR head `55358d2b5634eedad232d997377fc5c3fc6428ff`: CI #50271229795 SUCCESS; Verify #50271230122 SUCCESS (Main validation 53/53 + Build SUCCESS); CoderKit Preview SUCCESS; P0 responsive artifacts present. Post-merge Main CI #50274180771 / Verify #50274180775 are in progress; P0-A Production smoke / crawl has not yet reached a terminal result at this checkpoint.
+- P0-C research is complete in the merged audit document. Password independent sampling and UUID v1 default CSPRNG correction are next after #638's merged-SHA Main and Production acceptance; ULID remains KEEP.
 - P0-D pre-screen is complete in `docs/seo/methodology/p0-d-date-and-epoch-converters-audit-2026-12-18.md`: add negative epoch recognition without guessing short ambiguous values; retain manual units; correct the date tools' JWT-primary workflow ordering while preserving JWT cross-links. Implementation is queued after P0-C.
 - P0-D pre-screen: Date / Unix Timestamp Converter negative-epoch auto-detection defect plus dual-cluster primary-workflow precedence are documented in `docs/seo/methodology/p0-d-date-and-epoch-converters-audit-2026-12-18.md`. The ambiguous short-negative unit boundary is explicit; code is queued after P0-C.
 
