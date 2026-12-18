@@ -32,9 +32,10 @@
 
 ## 1. 当前已核实基线
 
-**当前 Main 文档 HEAD：** `5073e8fb0e1d12bbff90fc5935627a2cc5a7d5f6`（PR #634，docs-only）。  
-**最新 Main 应用 / 浏览器验收代码：** `9f46e24f8bb0743f5719798ac7989d18e27dfa5`（PR #631，只改生产浏览器验收触发分类与回归测试，不改 app runtime / 公开文案）。  
-**最近用户可见应用发布 / 已知 Production build marker：** `f90d9182ceab103b1d87ef25d4678f3400219694`（PR #620）。  
+**当前 Main 文档 HEAD：** `205962e43384b419d77c38a7cc81bb3c2a80c485`（PR #642，Google canonical guidance date correction）。  
+**最新 Main 应用 / 浏览器验收代码：** `2f4420b7c65a84c46e75adb1442facf451f11a61`（PR #638，JSON5 parser line/column diagnostics）。  
+**最近用户可见应用发布 / 已知 Production build marker：** `2f4420b7c65a84c46e75adb1442facf451f11a61`（PR #638；Post-deploy Smoke #50276139928 与 Main-only crawl #50276140185 均成功）。  
+**当前执行批次：** P0-C Password / UUID v1 修正在 [PR #641](https://github.com/yqh-core/dev-tools/pull/641)。其原 head CI / Main Verify / Build / Pages Preview 已通过，但 Password Generator 320px 人工截图审查暴露了测试在桌面加载后改视口的测量时序问题；已加强为 320px fresh-load + sider collapsed / overlay hidden / H1 containment 断言，当前正在对修改后的 exact head 重新验收。P0-D negative epoch / Date-primary workflow 修复仍排在 P0-C 之后。
 **Production acceptance：** #622 CLOSED；#627 也已 CLOSED，证据见 [Production homepage visual acceptance](../methodology/acceptance-2026-12-18-production-homepage-visual.md)。
 
 | 项目 | 当前可核实状态 | 对后续工作的意义 |

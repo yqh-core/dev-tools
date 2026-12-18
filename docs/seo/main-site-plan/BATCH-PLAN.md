@@ -4,15 +4,21 @@
 > 数据来源：当前 Main 的 `src/seo/keyword-map.ts`、`src/seo/clusters.ts`、`src/tools/index.ts`。  
 > 按优先级和任务簇分批，不设虚假工期；每批必须留下研究、决策、实现与验收证据。
 
+## 执行口径补充（2026-12-18）
+
+- 本看板和竞品矩阵中若残留旧的 GSC / Bing impressions、clicks、CTR 或 position 记录，它们只属于历史研究归档；不是当前数据，不得刷新、用于排序或作为产品/内容决策依据。当前继续严格不查看流量、Search Console、GA4、Bing performance、排名、搜索量、广告表现或收益报告。
+- Google《Optimizing your website for generative AI features on Google Search》于 2026-12-02 更新。执行上继续以普通 SEO 为基础：提升现有工具任务的原创价值、准确性、边界说明、语义 HTML 和可访问体验；不增加 LLMS.txt、AI 专用 schema、人工分块、AI-only 改写或长尾查询变体页面。浏览器代理可能查看截图、DOM 与 accessibility tree，因此保留真实浏览器、响应式和可访问性验收，不添加专用代理标记。官方文档：https://developers.google.com/search/docs/fundamentals/ai-optimization-guide。
+
 ## 1. 当前准确状态
 
 - 总计划 PR #626 已合并，Main 文档合并提交：`9b8557431dcfd079d19da9f95e76f3545552f851`。
-- 当前 Main HEAD：`2f4420b7c65a84c46e75adb1442facf451f11a61`（PR #638，JSON5 parser line/column diagnostics merge）；最新 Production 已验收应用 marker 仍是 `e29347322690e61011455b7fa41f6c5a0e41ea6b`（PR #637），PR #638 的合并后 Main CI / Verify 正在执行，尚未宣布 Production 完成。
-- 最新用户可见 Production marker 已由 Post-deploy Smoke #50270819322 确认是精确 `e29347322690e61011455b7fa41f6c5a0e41ea6b`；crawler-facing route smoke、homepage visual、Main-only crawl #50270819368 和下游 quality gate 均已完成 SUCCESS。
+- 当前 Main docs HEAD：`205962e43384b419d77c38a7cc81bb3c2a80c485`（PR #642，Google canonical guidance publication date correction）；最新 Production 已验收应用 marker 仍是 `2f4420b7c65a84c46e75adb1442facf451f11a61`（PR #638），PR #638 合并后的 Main CI #50274180771 / 完整 Verify #50274180775 均 SUCCESS；其应用 marker 已通过 #50276139928 Production Smoke 与 #50276140185 Main-only crawl / quality gate。
+- 最新用户可见 Production marker 已由 Post-deploy Smoke #50276139928 精确确认是 2f4420b7c65a84c46e75adb1442facf451f11a61；production-smoke 与 production-homepage-visual 均 SUCCESS。Main-only crawl #50276140185 的部署等待、Crawl Main 与下游 quality gate 均 SUCCESS：260/260 HTTP 200、0 个 404、0 个 redirect hops、0 个 crawler transport errors、0 个 accepted false positives（26 个 out-of-scope links skipped）。该 smoke 没有执行 JSON Formatter 专项 Production 交互浏览器断言。
+- PR #642 已合并 Main `205962e43384b419d77c38a7cc81bb3c2a80c485`，修正 Search Central canonicalization clarification 的发布日期为 2025-12-17；为 docs-only，无应用运行时代码变化。
 - 文档主线 PR #639 已以 `27c67d07fb5e918238ac42d391efbbf736d64413` 合并；精确 CI #50272323239 / Verify #50272323268 成功，Verify 正确判定 docs-only 并跳过产品浏览器套件。
 - PR #636（P0-A JSON Formatter 行为回归）已合并：JSON5 输入、严格 JSON 输出、递归排序、sort-off 原始键序、数组顺序、false/空串/0/null 区分、localStorage 和输入不出请求的浏览器回归。
 - PR #637（P0-B JWT Parser）已合并：claim 中 JSON `null` 显示为字面量 `null`；保留三段式 decode-only、不验签提示、签名段原样显示及 token 不出请求 URL/body。精确 head CI / Verify / Build / Chromium / JWT 响应式截图和 Pages Preview 成功。
-- PR #638（P0-A JSON5 行列诊断）已合并 Main `2f4420b7c65a84c46e75adb1442facf451f11a61`。精确 head `55358d2b5634eedad232d997377fc5c3fc6428ff` 的 CI / Verify / Build / CoderKit Preview 均成功；Main Chromium Verify 53/53，响应式产物已生成。合并后的 Main CI #50274180771 / Verify #50274180775 正在运行；等待其终态及本次生产 smoke / crawl，再启动 P0-C 产品代码。
+- PR #638（P0-A JSON5 行列诊断）已合并 Main `2f4420b7c65a84c46e75adb1442facf451f11a61`。精确 head `55358d2b5634eedad232d997377fc5c3fc6428ff` 的 CI / Verify / Build / CoderKit Preview 均成功；Main Chromium Verify 53/53，响应式产物已生成。合并后的 Main CI #50274180771 / Verify #50274180775 均 SUCCESS；应用 marker `2f4420b` 已通过 #50276139928 Production Smoke 与 #50276140185 Main-only crawl / quality gate。
 - PR #637 合并后的 Post-deploy Smoke #50270819322：`production-smoke` 与 `production-homepage-visual` 均 SUCCESS，实际完成 Git 部署等待、crawler-facing 页面、Unit Converter / Crontab / CSP、HTTP Status Checker、Unit Converter 多语言多视口、Random Port、IPv4、Phone Parser 和主页 320/360/390/1440px 视觉检查。该 run 未执行 JWT 专项 Production 浏览器用例。
 - SEO Production crawl audit #50270819368：部署等待、Main crawl 和下游 `Enforce production SEO crawl quality gates` 均 SUCCESS。此处仅为技术爬取与质量门禁，不包含 GSC、Analytics、流量或排名分析。
 - PR #630 精确 head CI #50249359561、Verify #50249359545 和 Cloudflare Pages Preview checks 均 SUCCESS；合并后的 Main CI #50251718097 / Verify #50251718044 也均 SUCCESS。
@@ -71,11 +77,11 @@
 
 **P0-B 状态（2026-12-18）：** [JWT Parser 预审](../methodology/p0-b-jwt-parser-inspection-and-claim-fidelity-audit-2026-12-18.md) 的 decode-only 边界保持不变，不加入验签、签发、JWKS 或 JWE。PR #637 已合并 null-claim 显示修复及 service / browser 回归：`null`、空字符串、false、0 被区分；保留不验签警告和 token 不出请求 URL/body 的回归。PR 精确 head CI / Verify / Build / Preview 均成功；Production 以独立 post-deploy smoke / crawl 终态为准。
 
-**P0-C 预审完成（2026-12-18，代码尚未开启）：** 对 `/password-generator/`、`/uuid-generator/`、`/ulid-generator/` 完成源码、单测、浏览器用例、EN/ZH guide、锁定依赖和直接竞品初筛。结论：Password Generator 有有限字符多重集合抽样问题，需改为基于现有 Web Crypto rejection-sampling helper 的逐字符独立抽样，并去重字符池；UUID v1 当前显式传入 `Math.random` 生成的 node / nsecs，绕过 `uuid@9.0.0` 默认 CSPRNG 初始化及随机 node 位设置，建议调用库默认 `v1()` 并增加浏览器回归；ULID 保持现状，依赖 `ulid@2.3.0` 默认使用安全随机源，现有指南已注明标准 ULID 在同一毫秒不保证生成顺序。完整研究与边界见 [P0-C 审查记录](../methodology/p0-c-password-and-id-generators-audit-2026-12-18.md)。PR #638 已关闭并合并；待合并后的 Main CI / Verify 及 P0-A 生产验收完成后，下一代码批次为一个涵盖 Password 独立随机抽样和 UUID v1 默认 CSPRNG 初始化的连贯 PR。UUIDv7 是单独依赖兼容性决策，不在本批升级。
+**P0-C 研究与实现已完成；最终验收正在收口 [PR #641](https://github.com/yqh-core/dev-tools/pull/641)（仍为 Draft）：** 对 `/password-generator/`、`/uuid-generator/`、`/ulid-generator/` 已完成源码、单测、浏览器用例、EN/ZH guide、锁定依赖和竞品初筛。Password Generator 已改为去重字符池后逐位独立调用 Web Crypto rejection-sampling helper；UUID v1 已改用锁定 `uuid@9.0.0` 的默认 CSPRNG 初始化路径；ULID 保持 KEEP。PR #641 之前的精确 head `f7e689e` 的 CI、Main Verify（53/53）、Build 和 CoderKit / API Studio Preview 均已成功，37 组响应式 / 视觉产物上传。人工核对发现 Password Generator 320px 截图可能捕获了桌面加载后缩窄视口的中间状态：侧栏仍遮挡内容边缘。已在同一 PR 加强 E2E：模拟桌面端持久展开偏好、切到 320px 后重新加载，等待侧栏宽度为 0、遮罩隐藏，并验证 H1 与输入框都处于视口内。这个新测试头的完整 CI / Verify / Build / Preview 与刷新截图复核仍待终态，不复用旧 head 的 PASS。详见 [P0-C 审查记录](../methodology/p0-c-password-and-id-generators-audit-2026-12-18.md)。UUIDv7 仍是独立依赖兼容性决策，本批不升级。
 
 
 
-**P0-D 预审完成（2026-12-18，代码排队）：** [Date / Epoch Converter 审查](../methodology/p0-d-date-and-epoch-converters-audit-2026-12-18.md)。共享 `datetime.ts` 的 Unix 秒 / 毫秒 regex 不接受前导负号，导致 pre-1970 输入在自动识别时选错单位；窄修复应支持负秒与 11–13 位负毫秒，同时明确 `-86400000` 的秒 / 毫秒歧义、保留手动单位选择，不能猜单位。另发现 Date / Unix 两路同时属于 `jwt` 与 `date` 两簇，但 first-match `clusterOf()` 让其生成 JWT-primary workflow；建议保留 JWT related links、把 date cluster 设为这两个工具的主 workflow，并测试生成的 prerender 内链。P0-D code 仍排在 PR #638 与 P0-C 后面，未并行开新产品 PR。
+**P0-D 预审完成（2026-12-18，代码排队）：** [Date / Epoch Converter 审查](../methodology/p0-d-date-and-epoch-converters-audit-2026-12-18.md)。共享 `datetime.ts` 的 Unix 秒 / 毫秒 regex 不接受前导负号，导致 pre-1970 输入在自动识别时选错单位；窄修复应支持负秒与 11–13 位负毫秒，同时明确 `-86400000` 的秒 / 毫秒歧义、保留手动单位选择，不能猜单位。另发现 Date / Unix 两路同时属于 `jwt` 与 `date` 两簇，但 first-match `clusterOf()` 让其生成 JWT-primary workflow；建议保留 JWT related links、把 date cluster 设为这两个工具的主 workflow，并测试生成的 prerender 内链。P0-D code 排在 P0-C / PR #641 之后；当前保持一个产品代码 WIP。
 
 每个子批先研究再决策；没有证据的页面允许 `KEEP`，不能为达成数量而机械改动。
 
@@ -210,3 +216,9 @@ P1 是主站工具竞争力的主要工作量。先做支撑开发者日常任�
 - 回写矩阵、总入口、当前执行看板和唯一 backlog。
 
 不预设日历工期；以验收状态推进。研究完成不代表开发完成，PR 合并不代表生产验收。
+
+## 7. Google generative-AI Search guidance — current application
+
+Google 的《Optimizing your website for generative AI features on Google Search》最近更新于 2026-12-02。主站执行只吸收可落地的常规质量要求：真实可用的工具、原创且非同质化的信息、准确边界、清楚的标题层级、语义结构、可访问控件、可抓取的初始 HTML 和稳定渲染。Google 明确不要求为 AI Search 添加 LLMS.txt / 特殊标记、人工 chunking、AI-only rewrite 或专门的长尾查询页；AI 功能也没有额外专用 schema 要求。
+
+该指南提到浏览器代理可能观察渲染截图、DOM 和 accessibility tree，因此继续把真实浏览器交互、320px 移动布局、键盘可用性和语义 DOM 作为产品验收的一部分，而不是通过增加机器专用文本或 schema 取巧。来源：https://developers.google.com/search/docs/fundamentals/ai-optimization-guide。

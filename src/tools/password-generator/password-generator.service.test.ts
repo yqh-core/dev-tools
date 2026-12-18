@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { buildPasswordAlphabet, createPassword } from './password-generator.service';
 
 describe('password generator service', () => {
@@ -67,6 +67,37 @@ describe('password generator service', () => {
     const legal = /[A-Za-z0-9.,;:!?./\-"'#{(\[\-|\\@)\]=}*+]/;
     for (const ch of pwd) {
       expect(legal.test(ch)).toBe(true);
+    }
+  });
+  it('deduplicates the selected glyph pool so each symbol has one slot', () => {
+    const alphabet = buildPasswordAlphabet({
+      withUppercase: false,
+      withLowercase: false,
+      withNumbers: false,
+      withSymbols: true,
+      withAmbiguous: true,
+    });
+
+    expect([...alphabet]).toHaveLength(new Set(alphabet).size);
+    expect([...alphabet].filter(character => character === '.')).toHaveLength(1);
+  });
+
+  it('samples independently with replacement from the deduplicated alphabet', () => {
+    const words = [2, 2, 2, 2];
+    const getRandomValues = vi.spyOn(globalThis.crypto, 'getRandomValues');
+    getRandomValues.mockImplementation((array) => {
+      (array as Uint32Array)[0] = words.shift() ?? 2;
+      return array;
+    });
+
+    try {
+      // "aab" is reduced to "ab"; index 2 therefore cannot overweight "b".
+      const password = createPassword({ length: 4, alphabet: 'aab' });
+      expect(password).toBe('aaaa');
+      expect(getRandomValues).toHaveBeenCalledTimes(4);
+    }
+    finally {
+      getRandomValues.mockRestore();
     }
   });
 });

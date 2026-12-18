@@ -145,3 +145,38 @@ Official sources re-checked on 2026-12-14:
 - **HELD:** public privacy copy until complete data-flow inventory and S1′ clearance.
 - **UNCHANGED:** no new route, no SEO metadata rewrite, no locale expansion, no consent weakening, no Production setting or DNS change.
 - **NOT ACCESSED:** traffic, GSC, GA4, Bing performance, rankings, ad-performance and revenue reports.
+
+## 10A. Current implementation and publisher-readiness checkpoint — 2026-12-18
+
+### Free-first execution
+- The all-free product decision remains final. Organic Search → useful canonical tool page → completed free task is the acquisition path. AdSense is a separate possible revenue layer, only on a site that independently meets policy / consent requirements and receives approval.
+- P0-C product-trust work is active in [PR #641](https://github.com/yqh-core/dev-tools/pull/641): password glyph de-duplication and independent Web Crypto rejection sampling; UUID v1 default CSPRNG / random node initialization. Its prior head `f7e689e` passed CI / Main Verify / Build / configured Pages Preview. Manual artifact review found the Password Generator 320px capture could reflect a sidebar state transition because the test resized after desktop load; the test now reloads at 320px after simulating an expanded desktop preference and asserts the sidebar is fully collapsed and main content is visible. Fresh verification for the revised head is pending; no Production result is claimed. This improves the free core and creates no paid boundary.
+- Current exact deployed main-site application marker is PR #638 / `2f4420b7c65a84c46e75adb1442facf451f11a61`. Main merge-SHA CI / Verify passed; Production Smoke #50276139928 and Main-only crawl #50276140185 passed. Crawl evidence: 260/260 HTTP 200; zero 404s, redirect hops, crawler transport errors and accepted false positives; 26 out-of-scope links skipped. This is technical delivery / crawl evidence, not search performance or revenue evidence.
+
+### Publisher gates remain owner-side
+- AdSense Issue [#196](https://github.com/yqh-core/dev-tools/issues/196) remains BLOCKED / UNKNOWN until the account owner supplies current, redacted evidence for Sites approval, ads.txt crawler status, Policy Center regulatory / TCF issues, Privacy & Messaging setup, certified CMP status / TCF ID where applicable, message publication and consent-signal behavior.
+- Keep site approval separate from ads.txt authorization. Neither a repository seller declaration nor a globally included AdSense script proves approval, ad serving, Auto ads, or policy clearance.
+- GA4 analytics consent is not advertising consent. Do not change the analytics gate or infer a certified CMP from it.
+- The bilingual privacy / advertising disclosure drafts remain internal-only. S1–S12 / S1′ public-copy freeze, full route data-flow evidence and coordinated EN/ZH clearance remain release prerequisites.
+
+### Measurement and change boundaries
+- No traffic, Search Console, GA4, Bing performance, ranking, search volume, ad-performance or earnings reports are used as current decision inputs.
+- No AdSense review request, account mutation, ad placement, Auto ads, CMP / consent setting, public legal-copy edit, payment or paid feature was introduced.
+- No DNS, Cloudflare, Worker, billing, Production environment, or publisher setting was changed.
+
+
+## 11. Publisher-policy route eligibility guardrail — 2026-12-18
+
+The global AdSense loader and repository ads.txt line do not make every route automatically eligible for ads. Before any future ad-unit or Auto ads decision, assess the actual content and user-task context of the affected existing pages. Google Publisher Policies prohibit Google-served ads on screens without publisher content or with low-value content and on navigation / behavioral surfaces; ads must not imitate tool controls, navigation, result actions or downloads, and must not obstruct or overwhelm publisher content.
+
+For DigDevBox this means:
+- Do not infer ad eligibility from HTTP 200, indexability, a visible tool widget, a global script or the number of routes.
+- Keep any future placement clearly separate from inputs, outputs, copy/download actions and navigation; exclude no-content / low-value or navigation-only surfaces where required.
+- Do not add filler text or pages merely to create ad inventory. Improve real task value and original explanations instead.
+- No ad unit, Auto ads, publisher account, CMP, consent or Production change is authorized by this guardrail. Issue #196 remains BLOCKED / UNKNOWN pending owner-side Sites approval, ads.txt crawler status, Policy Center (including Regulatory / TCF) and Privacy & Messaging / certified CMP evidence.
+
+Official references:
+- https://support.google.com/publisherpolicies/answer/48182
+- https://support.google.com/adsense/answer/10502938
+- https://support.google.com/adsense/answer/7299563
+- https://support.google.com/adsense/answer/12170222

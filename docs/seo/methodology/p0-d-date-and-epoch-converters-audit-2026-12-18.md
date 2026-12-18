@@ -2,10 +2,11 @@
 
 > Date: 2026-12-18  
 > Repository: `yqh-core/dev-tools` / DigDevBox Main only  
-> Application source inspected: `e29347322690e61011455b7fa41f6c5a0e41ea6b` (PR #637 merge)  
+> Application source inspected: `e29347322690e61011455b7fa41f6c5a0e41ea6b` (PR #637 merge; original audit baseline)  
+> Current continuation: Main application / accepted Production marker is PR #638 `2f4420b7c65a84c46e75adb1442facf451f11a61`; PR #641 P0-C is the only active product-code batch. PR #638 and #641 did not modify the date/time converter implementation paths.  
 > Current documentation Main at audit time: `27c67d07fb5e918238ac42d391efbbf736d64413` (PR #639 merge)  
 > Scope: existing `/date-converter/` and `/unix-timestamp-converter/` routes; no new URLs or keyword records  
-> Status: **source / comparator pre-screen complete; fixes queued after P0-C and current PR #638**
+> Status: **source / comparator pre-screen complete; implementation queued behind the single active P0-C batch in PR #641**
 
 ## 1. Decisions
 
@@ -127,12 +128,20 @@ These are dated product-page feature checks, **not Google ranking, traffic, or S
 
 Competitor claims about browser-local processing or edge-case support remain vendor claims unless independently verified. No competitor ranking position, traffic or popularity claim is made.
 
-## 6. Execution sequence and boundaries
+## 6. Live homepage discovery evidence and execution sequence
 
-1. PR #638 (JSON5 parser diagnostics) remains the single product-code WIP. Finish exact-head Verify, review artifacts and merge only after terminal acceptance.
-2. Then execute the P0-C Password / UUID v1 code batch; ULID remains KEEP.
-3. Only after P0-C acceptance, open the P0-D code PR for negative epoch detection and primary workflow correction as one coherent date-task batch.
-4. Preserve all S1–S12 / S1′ public copy, titles, H1, description, guides and FAQ. Any editorial change requires a separate formal clearance.
-5. No new routes, no duplicate keyword records, no analytics, no traffic / GSC / GA4 / Bing / ranking checks, no sibling-site work.
+### Production information-architecture evidence — 2026-12-18
 
-**No code, tests, public SEO copy, route, canonical, Sitemap, Cloudflare / DNS / Worker / billing, AdSense or CMP settings were changed during this pre-screen.**
+A read-only inspection of the current public homepage found:
+- The **Date & time** category exposes ETA Calculator and Chronometer, but not the two dedicated date-conversion routes.
+- **Date Converter** is currently exposed in the **JWT tools** category.
+- The audited `date-time-converter` and `unix-timestamp-converter` routes belong to both `jwt` and `date` clusters; first-match workflow resolution makes `jwt` primary because that cluster is declared first.
+
+This is a visible information-architecture consequence of the already-audited cluster precedence defect, not a traffic or ranking observation. It is recorded in [Issue #64](https://github.com/yqh-core/dev-tools/issues/64). The correction should make Date primary for these two routes and retain JWT cross-links.
+
+### Current execution order
+
+1. **Finish P0-C first.** PR #641 head f7e689e6fcaadac1cfc76d79a11addc6eadcaea9 passed its own CI, Main Verify (53/53 steps), Build and configured Pages Preview checks. Manual inspection of responsive artifact #17230642159 found that the Password Generator screenshot was taken while the test was transitioning from a desktop-loaded page to 320px, and the sidebar was not yet collapsed. This is treated as a test-quality gap, not proof of a Production layout defect.
+2. The PR #641 browser test now loads at a fresh 320px viewport with a simulated expanded desktop preference and explicitly checks collapsed sidebar geometry, hidden overlay, H1 visibility and viewport containment. The updated branch requires fresh exact-head CI / Verify / Build / Preview and refreshed screenshot review before merge. This remains separate from Production acceptance.
+
+**No P0-D code, tests, public SEO copy, route, canonical, Sitemap, Cloudflare / DNS / Worker / billing, AdSense or CMP setting was changed during this pre-screen.**
