@@ -29,7 +29,6 @@ describe('formatJson numeric fidelity', () => {
   });
 });
 
-
 describe('formatJson JSON5 compatibility and deterministic output', () => {
   it('normalizes JSON5 comments, single quotes, unquoted keys and trailing commas to strict JSON', () => {
     const source = `{
