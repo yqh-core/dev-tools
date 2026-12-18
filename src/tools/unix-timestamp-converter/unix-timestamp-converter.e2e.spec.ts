@@ -132,6 +132,27 @@ test.describe('Unix timestamp converter', () => {
   });
 });
 
+test.describe('Unix Timestamp Converter Chinese first-visit workflow', () => {
+  test.use({ locale: 'zh-CN' });
+
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/unix-timestamp-converter/');
+  });
+
+  test('localizes the Date-primary workflow and retains JWT related navigation', async ({ page }) => {
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+
+    const workflow = page.locator('.workflow');
+    await expect(workflow.locator('.workflow-head')).toContainText('日期与时间');
+    await expect(workflow.locator('.workflow-current')).toContainText('Unix 时间戳转换');
+    await expect(workflow.locator('a.workflow-link[href*="/date-converter"]'))
+      .toContainText('日期格式转换');
+    await expect(workflow.locator('a.workflow-link[href*="/eta-calculator"]')).toBeVisible();
+    await expect(workflow.locator('a.workflow-link[href*="/chronometer"]')).toBeVisible();
+    await expect(page.locator('.related a[href*="/jwt-parser"]')).toBeVisible();
+  });
+});
+
 test.describe('Unix Timestamp Converter strict calendar validation', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/unix-timestamp-converter/');
