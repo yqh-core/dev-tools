@@ -132,7 +132,7 @@ test.describe('P0 browser acceptance - Password Generator', () => {
     expect(controls.input!.top).toBeGreaterThanOrEqual(0);
     expect(controls.input!.bottom).toBeLessThanOrEqual(controls.viewportHeight);
     expect(controls.buttons).toHaveLength(2);
-    controls.buttons.forEach(box => {
+    controls.buttons.forEach((box) => {
       expect(box.left).toBeGreaterThanOrEqual(0);
       expect(box.right).toBeLessThanOrEqual(controls.viewportWidth);
       expect(box.top).toBeGreaterThanOrEqual(0);
