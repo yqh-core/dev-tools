@@ -1,4 +1,4 @@
-# DigDevBox Mainline execution checkpoint — 2026-12-18
+# DigDevBox Mainline execution checkpoint — 2026-12-18 (latest authoritative continuation above; earlier section retained as historical snapshot)
 
 ## Latest authoritative continuation — 2026-12-18 (P0-C Production accepted; P0-D active)
 
@@ -28,9 +28,9 @@
 
 **Repository:** yqh-core/dev-tools  
 **唯一范围：** https://www.digdevbox.com/  
-**Main docs HEAD:** 205962e43384b419d77c38a7cc81bb3c2a80c485 (PR #642 merged; Google canonical guidance date correction)  
-**Latest Main application / browser-test source:** 2f4420b7c65a84c46e75adb1442facf451f11a61 (PR #638 merged)  
-**Last user-visible Production application marker:** 2f4420b7c65a84c46e75adb1442facf451f11a61 (PR #638; Production Smoke and Main-only crawl accepted)
+**Main docs / application HEAD:** ec43cb3ba1974d9e667da2140a5dbc7cc5505d87 (PR #641 merged)  
+**Latest Main application / browser-test source:** ec43cb3ba1974d9e667da2140a5dbc7cc5505d87 (PR #641 merged)  
+**Last user-visible Production application marker:** ec43cb3ba1974d9e667da2140a5dbc7cc5505d87 (PR #641; Production Smoke #50318523515 and Main-only Crawl #50318523367 accepted)
 
 ## 1. Current delivery state
 
