@@ -7,11 +7,11 @@
 ## 1. 当前准确状态
 
 - 总计划 PR #626 已合并，Main 文档合并提交：`9b8557431dcfd079d19da9f95e76f3545552f851`。
-- 当前 Main 文档 HEAD：`6fe9d9b412f67319797e3e1863993af42dee8ffc`（PR #633 merge，docs-only）；最新应用 / 测试代码 SHA：`9f46e24f8bb0743f5719798ac7989d18e27dfa5`（PR #631 merge；仅修正主页视觉生产验收触发分类）。
+- 当前 Main 文档 HEAD：`5073e8fb0e1d12bbff90fc5935627a2cc5a7d5f6`（PR #634，docs-only）；最新应用 / 浏览器验收代码 SHA：`9f46e24f8bb0743f5719798ac7989d18e27dfa5`（PR #631，测试分类器 / 回归测试）。
 - 最近用户可见应用发布：PR #620 / `f90d9182ceab103b1d87ef25d4678f3400219694`；生产诊断工作流代码：PR #623 / `8dc48a414775af9d033cbe4f6205743c05ba465`。
 - PR #630 精确 head CI #50249359561、Verify #50249359545 和 Cloudflare Pages Preview checks 均 SUCCESS；合并后的 Main CI #50251718097 / Verify #50251718044 也均 SUCCESS。
 - 合并后的 Post-deploy SEO smoke [#50251801558](https://github.com/yqh-core/dev-tools/actions/runs/50251801558) 虽 workflow SUCCESS，但 `production-smoke` / `production-homepage-visual` jobs 均 SKIPPED；SEO production crawl audit [#50251801470](https://github.com/yqh-core/dev-tools/actions/runs/50251801470) 的 wait/crawl/quality-gate jobs 也均 SKIPPED。它们不是生产验收 PASS。
-- [PR #631](https://github.com/yqh-core/dev-tools/pull/631) 已于 2026-12-18 合并为 `9f46e24f8bb0743f5719798ac7989d18e27dfa5`。精确 Head CI、Verify（含 Main Chromium E2E cohort）、Build 和 CoderKit / API Studio Pages Preview 均 SUCCESS；Main CI #50254998789 SUCCESS，Main Verify #50254998768 仍 IN_PROGRESS。PR #633 的 P0-A 文档批次已合并为 Main `6fe9d9b`；其 exact-head CI docs-only classification / Verify Build 均 SUCCESS，Main docs-tip Verify #50256008904 当时仍 pending。
+- [PR #631](https://github.com/yqh-core/dev-tools/pull/631) 已合并；精确 head CI / Verify / Build / CoderKit / API Studio Preview 均 SUCCESS，Main CI #50254998789 与 Verify #50254998768 均 SUCCESS；Post-deploy Production Smoke #50257338617 的 route smoke 与 homepage visual 均实际执行并 SUCCESS。
 - 121 个真实工具路由；116 条关键词主记录 + 5 条 JSON `alsoPaths` 配套路由；EN / ZH 工具指南各 121 条。
 - 主关键词优先级：P0 13 / P1 63 / P2 37 / P3 3；88 条 title 已落地锁定，28 条 `landed:false` 待评估。
 - 另外 5 条 `alsoPaths` 是现有 JSON 工作流配套路由，不计入 63 条 P1 主关键词行。
@@ -24,28 +24,28 @@
 
 ### Batch 0 — Production acceptance（Foundation v1.0 的 P0 阻塞项）
 
-**状态拆分：**
-- **已完成：** [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) 已 CLOSED / completed。PR #623 后的 Production Smoke route-marker gate、Phone Parser 生产浏览器测试和 fresh Main-only crawl + quality gate 已有同一主线验收证据。
-- **当前阻塞：** [Issue #627](https://github.com/yqh-core/dev-tools/issues/627) OPEN，只跟踪 homepage visual lane 的根路径导航等待超时；这不是 #622 的混合 marker 缺陷复发。
-- **已合入修正：** [PR #630](https://github.com/yqh-core/dev-tools/pull/630) 已合并为 9d795ded99db3063387c5b74c55e23bb1a752114。它仅将 8 次 homepage root navigation 与 3 次 reload 的等待条件改为 domcontentloaded，保留现有 UI assertions、截图、consent 测试和 percentage-calculator 路由导航，不拦截第三方域名。
+**状态：已完成（2026-12-18）。** #622 与 #627 均已按各自范围关闭，且没有将一个 job 的成功替代另一 job 的验收。
 
-**#622 的完成证据（2026-12-17）：**
-1. Production Smoke [#50097825268](https://github.com/yqh-core/dev-tools/actions/runs/50097825268) 的 production-smoke job SUCCESS；fail-closed route marker parity gate 未发现不一致。
-2. 同一 run 的 Phone Parser Production 浏览器回归 6/6 passed，覆盖 spreadsheet-safe / raw CSV、批量边界、超长行恢复和 320px / 390px 布局。
-3. fresh Main-only crawl [#50097825249](https://github.com/yqh-core/dev-tools/actions/runs/50097825249) 的部署等待、Crawl Main 与 downstream quality gate 均 SUCCESS。
-4. 同一 run 独立 homepage visual 截图步骤失败，因此另外建立 #627；不得将该失败混入 #622 的已完成范围。历史混合 marker 的根因仍 UNKNOWN，不做缓存或 Cloudflare 归因。
+**A. Route marker / Phone Parser / crawl — Issue #622**
+1. Production Smoke [#50097825268](https://github.com/yqh-core/dev-tools/actions/runs/50097825268)：fail-closed route marker parity gate SUCCESS。
+2. 同一 run 的 Phone Parser Production browser regression 6/6 passed，覆盖 spreadsheet-safe / raw CSV、批量边界、超长行恢复和 320px / 390px 布局。
+3. Fresh Main-only crawl [#50097825249](https://github.com/yqh-core/dev-tools/actions/runs/50097825249) 的部署等待、Crawl Main 和 downstream quality gate 均 SUCCESS。
+4. [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) CLOSED / completed。历史混合 marker 的 serving-layer 根因仍 UNKNOWN，不做缓存或 Cloudflare 归因。
 
-**#627 的剩余验收：**
-1. 已确认 PR #630 合并后 Main CI #50251718097 / Verify #50251718044 均 SUCCESS；但 follow-up workflows #50251801558 / #50251801470 将 Production smoke、homepage visual 和 crawl jobs 全部 SKIPPED，原因是 E2E-only 文件被分类为不可部署，且没有触发 browser-control 路径。
-2. [PR #631](https://github.com/yqh-core/dev-tools/pull/631) 已合并为 Main `9f46e24f8bb0743f5719798ac7989d18e27dfa5d`，新增 homepage visual spec / classifier 的 browser-control 触发条件。其精确 Head CI、Verify、Build 和两站 Preview 已 SUCCESS；Main push CI #50254998789 / Verify #50254998768 仍在执行。
-3. Main Verify 完成后，检查正常 Post-deploy Smoke 的 `production-smoke` 与 `production-homepage-visual` 是否实际执行；它们必须完成并通过，才能关闭 #627。纯 E2E/classifier 变更不应触发新站点部署或全站 crawl。
-4. Production visual 检查保留现有 hero、locale、consent、first-fold 和 320 / 360 / 390 / 1440px 截图断言。
-4. 若失败发生在页面断言或截图几何，而不是等待事件，再针对实际失败证据修复；不得删用例、弱化断言、改变 consent defaults、屏蔽第三方域或修改 AdSense loader。
-5. 只在产品 HTML / runtime 发生变化时，按既有主线流程做一次对应的 Production crawl + quality gate；纯 E2E 等待条件变更不得借口重跑无关的全站 SEO 审计。
+**B. Homepage Production visual — Issue #627**
+1. PR #630 只修正 E2E 导航等待条件；其最初 post-merge Production jobs 曾被 classifier 跳过，**不计作验收通过**。
+2. PR #631 修正触发分类，使 homepage visual spec / classifier-only 变更触发当前 Production 的 route smoke + browser journeys（`waitForDeploy=false`），且不触发全站 crawl。精确 head CI / Verify / Build / 两站 Pages Preview 全部 SUCCESS；合并后 Main CI #50254998789 / Verify #50254998768 均 SUCCESS。
+3. 真实 Production workflow [#50257338617](https://github.com/yqh-core/dev-tools/actions/runs/50257338617) 的 `detect-site-changes`、`production-smoke`、`production-homepage-visual` 三个 job 均实际执行并 SUCCESS。
+4. Homepage visual baseline 8/8 passed；Capture + upload steps 均 SUCCESS。Artifact `production-homepage-visual-50257338617.zip`（ID `17209595145`，2,670,105 bytes）包含 320×740、360×800、390×844、1440×900 截图和 geometry JSON，另含 dark/light 与保存语言 / 浏览器语言交叉测试。
+5. 额外同一 Production browser lane：Unit Converter 4/4、HTTP Status Checker 5/5、Random Port Generator 2/2、IPv4 Subnet Calculator 6/6、Phone Parser 6/6 均通过。
+6. Geometry 记录确认上述四个 baseline viewport 的 `documentWidth` 等于 viewport width；hero / title / primary search 保持在 viewport 内，consent 在正常文档流中，不遮挡 preview 或首个 featured card。对 320 / 360 / 390 / 1440px 截图作了人工抽查，没有发现首屏裁切或页面横向溢出。
+7. [Issue #627](https://github.com/yqh-core/dev-tools/issues/627) CLOSED / completed。
 
-**关闭条件：** #627 的合并后 Production homepage visual lane 完整通过；若另有真实 UI 断言失败，须先解决再关闭。
+**C. Full-site crawl disposition**
+- PR #631 / #634 仅改 classifier / 文档，没有部署内容变更。对应全站 crawl 的 deployment wait / crawl / quality-gate jobs 按设计 SKIPPED；这是正确的变更范围分类，不是失败，也不冒充 fresh crawl。
+- 最近实际完成的 Main-only crawl 仍为 #50097825249（见 A）；今后只有 deployable HTML / runtime 内容变化时才需要按主线触发新的全站 crawl + quality gate。
 
-**禁止：** 盲目重跑工作流、重复旧 crawl、清缓存、猜测性 Cloudflare/DNS/Pages 改动、把 6/6 Phone Parser 测试或上一轮 crawl 充当 PR #630 合并后的 homepage visual PASS。PR #631 尚未通过 CI / Verify 或合并时，也不得声称已完成 #627。
+**Batch 0 关闭条件均已满足。** 保留已通过的 hero、locale、consent、first-fold 和多视口截图断言；不得因后续 SEO 改进随意弱化回归覆盖。
 
 ### Batch 1 — P0 主意图工具（13 条）
 
