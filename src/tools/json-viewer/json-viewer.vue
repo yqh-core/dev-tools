@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import JSON5 from 'json5';
 import { useStorage } from '@vueuse/core';
-import { formatJson } from './json.models';
+import { formatJson, getJsonParseErrorMessage } from './json.models';
 import { withDefaultOnError } from '@/utils/defaults';
 import { isNotThrowing } from '@/utils/boolean';
 import { jsonNumberPrecisionError } from '@/utils/json-number-precision';
@@ -20,7 +20,7 @@ const rawJsonValidation = useValidation({
   rules: [
     {
       validator: v => v === '' || isNotThrowing(() => JSON5.parse(v)),
-      message: 'Provided JSON is not valid.',
+      getErrorMessage: v => getJsonParseErrorMessage(v),
     },
     {
       validator: v => v === '' || !isNotThrowing(() => JSON5.parse(v)) || jsonNumberPrecisionError(v) === '',
