@@ -9,9 +9,9 @@
 
 ## 当前执行重点
 
-**Batch 0 已完成；当前唯一产品代码批次是 [PR #641 — P0-C Password / UUID v1 CSPRNG correction](https://github.com/yqh-core/dev-tools/pull/641)。** PR #638 的应用版本 2f4420b7c65a84c46e75adb1442facf451f11a61 已通过合并后 Main CI / Verify、Production Smoke、主页多视口视觉和 Main-only crawl / quality gate。生产爬取核验 260 个页面均返回 HTTP 200，未发现 404、重定向跳数或爬虫传输错误。
+**Batch 0 和 P0-C 已完成 Production acceptance；当前唯一产品代码批次为 P0-D 日期 / Epoch 转换修复。** P0-C [PR #641](https://github.com/yqh-core/dev-tools/pull/641) 已合并为 `ec43cb3ba1974d9e667da2140a5dbc7cc5505d87`。合并 SHA 的 Main CI #50315823311 / Verify #50315823410 均 SUCCESS；精确 Production marker 通过 Smoke #50318523515 和 Main-only Crawl #50318523367（260/260 HTTP 200，0 个 404、重定向跳数、爬虫传输错误和 accepted false positives；26 个 out-of-scope links skipped）。
 
-本批只修正现有 Password Generator 的字符池去重与逐位安全随机抽样、UUID v1 的默认 CSPRNG 初始化；ULID 保持 KEEP。待 PR #641 最终 head 的 CI / Verify / Preview 终态后，再进行独立 Production 验收。P0-D 日期转换修复排在 P0-C 之后。
+当前 P0-D 分支 `fix/p0-d-negative-epoch-date-workflow-20261218` 基于该验收 SHA，只修改现有 Date Converter、Unix Timestamp Converter 及共享 datetime predicates / SEO workflow cluster：支持负秒与负毫秒、明确短负数的秒优先与手动毫秒选择，并让两路 Date workflow 成为主工作流，同时保留 JWT related links。当前代码与回归测试已提交至分支，PR 和 exact-head CI / Verify / Preview 尚待执行；不能视为已发布。
 
 ## 原有方法和架构继续有效
 
