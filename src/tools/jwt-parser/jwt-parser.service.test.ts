@@ -3,6 +3,12 @@ import { JwtDecodeError, decodeJwt } from './jwt-parser.service';
 
 const validToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c';
 
+const claimFidelityToken = [
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9',
+  'eyJzdWIiOiIxMjM0NTY3ODkwIiwib3B0aW9uYWwiOm51bGwsImVtcHR5IjoiIiwiYWN0aXZlIjpmYWxzZSwiemVybyI6MCwicHJvZmlsZSI6eyJuYW1lIjoiQWRhIn0sInJvbGVzIjpbImFkbWluIiwicmVhZGVyIl19',
+  'SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c',
+].join('.');
+
 describe('JWT decode-only contract', () => {
   it('decodes the JOSE Header and Claims Payload and preserves the signature segment unchanged', () => {
     const result = decodeJwt({ jwt: validToken });
@@ -77,7 +83,7 @@ describe('JWT decode-only contract', () => {
   });
 
   it('preserves null, empty strings, false and zero as distinct claim values', () => {
-    const result = decodeJwt({ jwt: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwib3B0aW9uYWwiOm51bGwsImVtcHR5IjoiIiwiYWN0aXZlIjpmYWxzZSwiemVybyI6MCwicHJvZmlsZSI6eyJuYW1lIjoiQWRhIn0sInJvbGVzIjpbImFkbWluIiwicmVhZGVyIl19.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c' });
+    const result = decodeJwt({ jwt: claimFidelityToken });
     const claimValue = (claim: string) => result.payload.find(item => item.claim === claim)?.value;
 
     expect(claimValue('optional')).toBe('null');
