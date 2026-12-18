@@ -32,7 +32,9 @@ test.describe('P1 browser acceptance - MAC Vendor Lookup', () => {
 
   test('shows a retry action after an OUI chunk failure and recovers on retry', async ({ page }) => {
     let failedOUIChunk = false;
-    await page.route('**/*.js*', async (route) => {
+    // Keep fault injection on first-party Vite chunks. A catch-all JavaScript
+    // route also intercepts third-party scripts that may outlive page teardown.
+    await page.route('**/assets/*.js*', async (route) => {
       const response = await route.fetch();
       const source = await response.text();
       const isOUIChunk = source.includes('203706') || source.includes('Cisco Systems, Inc');
