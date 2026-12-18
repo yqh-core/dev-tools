@@ -2,10 +2,11 @@
 
 > Date: 2026-12-18  
 > Repository: `yqh-core/dev-tools` / DigDevBox Main only  
-> Application source inspected: `e29347322690e61011455b7fa41f6c5a0e41ea6b` (PR #637 merge)  
+> Application source inspected: `e29347322690e61011455b7fa41f6c5a0e41ea6b` (PR #637 merge; original audit baseline)  
+> Current continuation: Main application / accepted Production marker is PR #638 `2f4420b7c65a84c46e75adb1442facf451f11a61`; PR #641 P0-C is the only active product-code batch. PR #638 and #641 did not modify the date/time converter implementation paths.  
 > Current documentation Main at audit time: `27c67d07fb5e918238ac42d391efbbf736d64413` (PR #639 merge)  
 > Scope: existing `/date-converter/` and `/unix-timestamp-converter/` routes; no new URLs or keyword records  
-> Status: **source / comparator pre-screen complete; fixes queued after P0-C and current PR #638**
+> Status: **source / comparator pre-screen complete; implementation queued behind the single active P0-C batch in PR #641**
 
 ## 1. Decisions
 
@@ -127,12 +128,23 @@ These are dated product-page feature checks, **not Google ranking, traffic, or S
 
 Competitor claims about browser-local processing or edge-case support remain vendor claims unless independently verified. No competitor ranking position, traffic or popularity claim is made.
 
-## 6. Execution sequence and boundaries
+## 6. Live homepage discovery evidence and execution sequence
 
-1. PR #638 (JSON5 parser diagnostics) remains the single product-code WIP. Finish exact-head Verify, review artifacts and merge only after terminal acceptance.
-2. Then execute the P0-C Password / UUID v1 code batch; ULID remains KEEP.
-3. Only after P0-C acceptance, open the P0-D code PR for negative epoch detection and primary workflow correction as one coherent date-task batch.
-4. Preserve all S1–S12 / S1′ public copy, titles, H1, description, guides and FAQ. Any editorial change requires a separate formal clearance.
-5. No new routes, no duplicate keyword records, no analytics, no traffic / GSC / GA4 / Bing / ranking checks, no sibling-site work.
+### Production information-architecture evidence — 2026-12-18
 
-**No code, tests, public SEO copy, route, canonical, Sitemap, Cloudflare / DNS / Worker / billing, AdSense or CMP settings were changed during this pre-screen.**
+A read-only inspection of the current public homepage found:
+- The **Date & time** category exposes ETA Calculator and Chronometer, but not the two dedicated date-conversion routes.
+- **Date Converter** is currently exposed in the **JWT tools** category.
+- The audited `date-time-converter` and `unix-timestamp-converter` routes belong to both `jwt` and `date` clusters; first-match workflow resolution makes `jwt` primary because that cluster is declared first.
+
+This is a visible information-architecture consequence of the already-audited cluster precedence defect, not a traffic or ranking observation. It is recorded in [Issue #64](https://github.com/yqh-core/dev-tools/issues/64). The correction should make Date primary for these two routes and retain JWT cross-links.
+
+### Current execution order
+
+1. **Finish P0-C first.** PR #641 exact head `8686135402d2d15385f229468a0e5e3cd19fb7bd` has CI #50301301276 SUCCESS and Verify #50301301548 SUCCESS, including production-mode build, broad Chromium E2E and screenshot uploads. CoderKit Preview passed on commit `521944734abd370161b7063625fe8c31d7698284`; the later commit changed docs only. PR #641 remains Draft / unmerged while current checkpoint docs are reconciled. This is not Production acceptance.
+2. Revalidate the revised exact PR head after documentation synchronization; mark ready / merge only when the new head's checks pass.
+3. After merge, independently check merge-SHA Main CI / Verify, exact deployed Production marker, browser smoke and Main-only crawl / quality gate.
+4. **Then** open one coherent P0-D code PR: negative epoch recognition and Date-primary workflow correction. Do not open it in parallel with P0-C.
+5. Preserve S1–S12 / S1′ titles, H1, descriptions, guides, FAQ, About and Privacy. Do not add routes, keywords, locale families or adjacent format units.
+
+**No P0-D code, tests, public SEO copy, route, canonical, Sitemap, Cloudflare / DNS / Worker / billing, AdSense or CMP setting was changed during this pre-screen.**
