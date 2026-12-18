@@ -11,12 +11,12 @@ export function getJsonParseErrorMessage(rawJson: string): string {
   catch (error) {
     if (error instanceof Error) {
       const syntaxError = error as Error & {
-        lineNumber?: unknown;
-        columnNumber?: unknown;
+        lineNumber?: unknown
+        columnNumber?: unknown
       };
       const hasLocation = Number.isInteger(syntaxError.lineNumber)
         && Number.isInteger(syntaxError.columnNumber);
-      if (hasLocation && /\\bat\\s+\\d+:\\d+\\s*$/.test(error.message)) {
+      if (hasLocation && /\bat\s+\d+:\d+\s*$/.test(error.message)) {
         return error.message;
       }
       if (hasLocation) {
