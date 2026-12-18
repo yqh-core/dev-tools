@@ -1,6 +1,6 @@
 # DigDevBox 主站 121 工具竞品研究与优化矩阵
 
-> 建立日期：2026-12-18 · 数据源：Main `97a686552098e9fff44c4dffa1aa5d4e95ca09e9` 的 `src/seo/keyword-map.ts` 与 `src/seo/clusters.ts`。  
+> 建立日期：2026-12-18 · 数据源：Main `e51ce2b82d1a0c3e1c15b099ffd5441c73b81bc4` 的 `src/seo/keyword-map.ts`、`src/seo/clusters.ts` 与现有工具源码。  
 > 范围：只覆盖 digdevbox.com 主站现有 121 个工具路由。  
 > 研究状态：本表是逐工具研究队列和比较框架，不宣称 121 条竞品实测已经完成。
 
@@ -21,7 +21,7 @@
 |---:|---|---|---|---|---|---|---|---|---|
 | 1 | `/basic-auth-generator` | basic auth generator | generate | P0 / medium | http | Postman API Client；ReqBin；Hoppscotch；IANA / MDN HTTP 参考 | 验证随机/密码学来源、参数约束、批量行为、重复/唯一性、输出格式、复制/下载和明确的安全边界。 | Bing Webmaster 90d baseline showed the page near average position 5–6 with zero clicks. Existing generator and decoder flows are preserved; this iteration adds request-URL-driven cURL, Node.js fetch and Python | 待逐页竞品实测 |
 | 2 | `/date-converter` | date converter | convert | P0 / medium | jwt | jwt.io；token.dev；jwt.ms | 验证转换方向、标准兼容、往返保真、编码/Unicode、文件边界、批量输入、错误与不可逆信息损失说明。 | 簇 4。本轮已裁定拆分：本页只接管 broad「date format converter」意图（ISO 8601 / RFC 3339 / UTC / locale / Excel / Mongo ObjectID / epoch 全部互转），「unix timestamp converter」意图已迁出到 /unix-timestamp-converter。 | 待逐页竞品实测 |
-| 3 | `/json-prettify` | json formatter | format | P0 / high | json | JSONLint；JSON Editor Online；JSON Crack；JSONFormatter.org；CodeBeautify | 比较语法/方言覆盖、格式选项、语法校验、错误位置、注释保留、深层/大文件体验和可读输出。 | 簇 2 承重墙。关键事实：`prettify` 一词在本次所有 top5 title 里一次都没出现，主流词汇是 formatter / validator / beautify。 | 待逐页竞品实测 |
+| 3 | `/json-prettify` | json formatter | format | P0 / high | json | [JSONLint Formatter](https://jsonlint.com/json-formatter)；[JSONLint Editor](https://jsonlint.com/json-editor)；JSON Crack；JSONFormatter.org；CodeBeautify | 对比格式 / 校验 / 排序 / 缩进 / 复制 / 错误行列；将单文档 formatter 与 code/tree editor、JSONL / NDJSON validator 分开评估。 | **2026-12-18 初审完成（非 SERP 排名结论）：** Main 代码以 JSON5 解析、默认递归排序，并将原始 JSON + 设置保存到 localStorage；EN/ZH 指南仍写严格 JSON / 保持键序。当前标题含 Diff，但组件没有 diff 操作。JSONL 是单独逐行任务；不应把该词当作本页支持能力。见 [P0-A 审查记录](../methodology/p0-a-json-formatter-product-truth-and-competitor-audit-2026-12-18.md)。 | 初审完成；产品 / 文案修正待 S1′ clearance |
 | 4 | `/jwt-parser` | jwt decoder | debug | P0 / low | jwt | jwt.io；token.dev；jwt.ms | 复现正确输入、畸形输入、边界输入与大输入；比较错误定位、差异语义、恢复路径、导出和输入数据处理方式。 | 簇 1。关键事实：jwt.io 两次查询均未进 top5；`decoder` 与 `parser` 是两套零重叠的排名域名，两个词都能拿。 | 待逐页竞品实测 |
 | 5 | `/numeronym-generator` | numeronym | generate | P0 / medium | text-encoding | CyberChef；Unicode/encoding 工具；Unicode 与 WHATWG 参考 | 验证随机/密码学来源、参数约束、批量行为、重复/唯一性、输出格式、复制/下载和明确的安全边界。 | One canonical tool route supports free-text batch input, Unicode letter clusters, case-preserving output, hyphen/apostrophe compounds, per-item counts and curated lookups. Search-volume metrics remain unclaimed | 待逐页竞品实测 |
 | 6 | `/password-generator` | password generator | generate | P0 / very-high | ids | uuid.tools；Nano ID 项目文档与 playground；独立 UUID/ULID 生成工具 | 验证随机/密码学来源、参数约束、批量行为、重复/唯一性、输出格式、复制/下载和明确的安全边界。 | 与 /token-generator 的分工：本页是 crypto.getRandomValues 密码学安全源（可作真实密码），token 页是普通随机源（占位符/邀请码）。OTH 与 NF 均有此工具，属双对手确认缺口。 | 待逐页竞品实测 |
