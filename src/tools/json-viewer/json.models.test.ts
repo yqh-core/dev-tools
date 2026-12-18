@@ -76,7 +76,6 @@ describe('formatJson JSON5 compatibility and deterministic output', () => {
   });
 });
 
-
 describe('JSON5 syntax diagnostics', () => {
   it('reports the parser line and column for malformed multiline input', () => {
     const diagnostic = getJsonParseErrorMessage('{\n  "name": "valid",\n  "broken": }\n}');
@@ -86,7 +85,7 @@ describe('JSON5 syntax diagnostics', () => {
     expect(diagnostic).not.toBe('Provided JSON is not valid.');
   });
 
-  it('keeps a safe fallback for unexpected parser failures', () => {
+  it('reports the parser location for malformed single-line input', () => {
     expect(getJsonParseErrorMessage('{"broken":}')).toMatch(/JSON5:.*(?:at \\d+:\\d+|line \\d+, column \\d+)/);
   });
 });
