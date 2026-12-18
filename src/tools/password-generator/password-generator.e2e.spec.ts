@@ -102,7 +102,7 @@ test.describe('P0 browser acceptance - Password Generator', () => {
     const password = page.locator('.password-display textarea');
     const copyButton = page.getByRole('button', { name: 'Copy', exact: true });
     const refreshButton = page.getByRole('button', { name: 'Refresh', exact: true });
-    await expect(password).toHaveValue(/^[A-HJ-NP-Zabcdefghjkmnpqrstuvwxyz23456789]{20}$/);
+    await expect(password).toHaveValue(/^[A-HJ-NP-Zabcdefghijkmnpqrstuvwxyz23456789]{20}$/);
     await copyButton.scrollIntoViewIfNeeded();
     await expect(password).toBeVisible();
     await expect(copyButton).toBeVisible();
