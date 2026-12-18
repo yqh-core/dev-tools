@@ -6,6 +6,29 @@
 **Latest Main application / browser-test source:** 9f46e24f8bb0743f5719798ac7989d18e27dfa5 (PR #631 merged; classifier / regression tests only)  
 **Last user-visible Production application / known marker:** f90d9182ceab103b1d87ef25d4678f3400219694 (PR #620)
 
+
+## Latest continuation — 2026-12-18 (P0-B merged; P0-A diagnostics + P0-C research)
+
+**Main HEAD:** `e29347322690e61011455b7fa41f6c5a0e41ea6b` (PR #637 merge). Scope remains DigDevBox Main only.
+
+### Merged and active work
+- PR #636: P0-A JSON Formatter behavior-regression tests merged; test-only, not a runtime / Production change.
+- PR #637: P0-B JWT null-claim display correction merged. Exact-head CI / Verify / Build / Chromium acceptance and JWT responsive artifact passed; Cloudflare Pages Preview passed. Post-deploy Smoke #50270819322 and SEO crawl #50270819368 are separate production gates; record actual job outcomes only.
+- PR #638: P0-A JSON5 parser line/column diagnostics is the only active product-code WIP. Initial lint / type failures were corrected in subsequent commits. Latest head `55358d2b5634eedad232d997377fc5c3fc6428ff`; exact-head CI #50271229795 / Verify #50271230122 are still in progress. Do not open another product-code PR until this closes.
+- P0-C research is complete in Issue #64 / the audit document. Password and UUID v1 changes are deferred until #638 closes; ULID remains KEEP.
+
+### Current technical SEO boundaries
+- Preserve 121 routes, keyword/cluster/guide registries, prerender, canonical, robots, Sitemap and contextual internal-link sources of truth. No new route family or parallel registry.
+- Keep initial-HTML indexability, original/rendered canonical parity and truthful structured data. `SoftwareApplication` has `offers.price=0` but no real review / aggregate rating; it is not eligible for Google's Software App rich result. Do not invent ratings. FAQ rich results have retired; keep visible FAQs for real user help, not rich-result chasing.
+- Sitemap `lastmod` remains omitted until per-URL significant-content modification timestamps can be generated and verified; never substitute build/deploy time.
+- No traffic, GSC, GA4, Bing, ranking, search-volume, ad-performance or revenue data accessed. No protected copy, route, DNS, Cloudflare configuration, Worker, billing, AdSense or CMP setting changed.
+
+### Next sequence
+1. Finish PR #638 exact-head CI / Verify / Preview and review the diagnostic output; merge only when terminal green.
+2. Close corresponding post-deploy smoke / crawl acceptance as separate facts.
+3. Open one coherent P0-C code batch for independent password-character sampling and UUID-v1 default CSPRNG behavior; deterministic unit and focused browser tests; retain ULID unchanged.
+4. Continue P0-D then the established P1 cluster sequence. Keep one product-code WIP.
+
 ## 1. Production acceptance — Batch 0 COMPLETE
 
 | Gate | Evidence | State |
