@@ -1,5 +1,7 @@
 # DigDevBox 主站 121 工具竞品研究与优化矩阵
 
+> 历史数据口径：如果下方旧研究记录含 GSC / Bing impressions、clicks、CTR 或 position，它们仅供追溯当时研究背景，不能作为当前数据或新决策输入；不刷新、不据此排序。当前执行严格不查看流量及搜索表现报告。
+
 > 建立日期：2026-12-18 · 当前 Main docs HEAD：`b806d53a47f0f607709edae13992ca6c9854fce0`；当前应用 / Production marker：`2f4420b7c65a84c46e75adb1442facf451f11a61`；路由 / 关键词 / 集群源数据仍来自 `src/seo/keyword-map.ts`、`src/seo/clusters.ts` 和 `src/tools/index.ts`。
 > 范围：只覆盖 digdevbox.com 主站现有 121 个工具路由。  
 > 研究状态：本表是逐工具研究队列和比较框架，不宣称 121 条竞品实测已经完成。
