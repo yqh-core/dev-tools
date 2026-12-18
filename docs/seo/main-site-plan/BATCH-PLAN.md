@@ -9,6 +9,7 @@
 - 总计划 PR #626 已合并，Main 文档合并提交：`9b8557431dcfd079d19da9f95e76f3545552f851`。
 - 当前 Main HEAD：`27c67d07fb5e918238ac42d391efbbf736d64413`（PR #639 docs-only SEO handoff reconciliation）；最新应用 / Production 已验收版本：`e29347322690e61011455b7fa41f6c5a0e41ea6b`（PR #637）。
 - 最新用户可见 Production marker 已由 Post-deploy Smoke #50270819322 确认是精确 `e29347322690e61011455b7fa41f6c5a0e41ea6b`；crawler-facing route smoke、homepage visual、Main-only crawl #50270819368 和下游 quality gate 均已完成 SUCCESS。
+- 文档主线 PR #639 已以 `27c67d07fb5e918238ac42d391efbbf736d64413` 合并；精确 CI #50272323239 / Verify #50272323268 成功，Verify 正确判定 docs-only 并跳过产品浏览器套件。
 - PR #636（P0-A JSON Formatter 行为回归）已合并：JSON5 输入、严格 JSON 输出、递归排序、sort-off 原始键序、数组顺序、false/空串/0/null 区分、localStorage 和输入不出请求的浏览器回归。
 - PR #637（P0-B JWT Parser）已合并：claim 中 JSON `null` 显示为字面量 `null`；保留三段式 decode-only、不验签提示、签名段原样显示及 token 不出请求 URL/body。精确 head CI / Verify / Build / Chromium / JWT 响应式截图和 Pages Preview 成功。
 - PR #638（P0-A JSON5 行列诊断）是唯一活动产品代码 WIP；latest head `55358d2b5634eedad232d997377fc5c3fc6428ff` 的 CI #50271229795 SUCCESS、CoderKit Preview SUCCESS；Verify #50271230122 仍运行 Main Chromium E2E（step 11/52，当前无失败步骤），尚无截图 artifacts，未终态前不得合并。
