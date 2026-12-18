@@ -145,3 +145,21 @@ Official sources re-checked on 2026-12-14:
 - **HELD:** public privacy copy until complete data-flow inventory and S1′ clearance.
 - **UNCHANGED:** no new route, no SEO metadata rewrite, no locale expansion, no consent weakening, no Production setting or DNS change.
 - **NOT ACCESSED:** traffic, GSC, GA4, Bing performance, rankings, ad-performance and revenue reports.
+
+## 10A. Current implementation and publisher-readiness checkpoint — 2026-12-18
+
+### Free-first execution
+- The all-free product decision remains final. Organic Search → useful canonical tool page → completed free task is the acquisition path. AdSense is a separate possible revenue layer, only on a site that independently meets policy / consent requirements and receives approval.
+- P0-C product-trust work is active in [PR #641](https://github.com/yqh-core/dev-tools/pull/641): password glyph de-duplication and independent Web Crypto rejection sampling; UUID v1 default CSPRNG / random node initialization. These changes improve correctness of the free core and do not create a paid boundary. Final-head CI / Verify / Preview remain pending.
+- Current exact deployed main-site application marker is PR #638 / `2f4420b7c65a84c46e75adb1442facf451f11a61`. Main merge-SHA CI / Verify passed; Production Smoke #50276139928 and Main-only crawl #50276140185 passed. Crawl evidence: 260/260 HTTP 200; zero 404s, redirect hops, crawler transport errors and accepted false positives; 26 out-of-scope links skipped. This is technical delivery / crawl evidence, not search performance or revenue evidence.
+
+### Publisher gates remain owner-side
+- AdSense Issue [#196](https://github.com/yqh-core/dev-tools/issues/196) remains BLOCKED / UNKNOWN until the account owner supplies current, redacted evidence for Sites approval, ads.txt crawler status, Policy Center regulatory / TCF issues, Privacy & Messaging setup, certified CMP status / TCF ID where applicable, message publication and consent-signal behavior.
+- Keep site approval separate from ads.txt authorization. Neither a repository seller declaration nor a globally included AdSense script proves approval, ad serving, Auto ads, or policy clearance.
+- GA4 analytics consent is not advertising consent. Do not change the analytics gate or infer a certified CMP from it.
+- The bilingual privacy / advertising disclosure drafts remain internal-only. S1–S12 / S1′ public-copy freeze, full route data-flow evidence and coordinated EN/ZH clearance remain release prerequisites.
+
+### Measurement and change boundaries
+- No traffic, Search Console, GA4, Bing performance, ranking, search volume, ad-performance or earnings reports are used as current decision inputs.
+- No AdSense review request, account mutation, ad placement, Auto ads, CMP / consent setting, public legal-copy edit, payment or paid feature was introduced.
+- No DNS, Cloudflare, Worker, billing, Production environment, or publisher setting was changed.
