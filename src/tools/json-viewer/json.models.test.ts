@@ -28,3 +28,51 @@ describe('formatJson numeric fidelity', () => {
     expect(formatted).toContain('"min": -9007199254740991');
   });
 });
+
+
+describe('formatJson JSON5 compatibility and deterministic output', () => {
+  it('normalizes JSON5 comments, single quotes, unquoted keys and trailing commas to strict JSON', () => {
+    const source = `{
+      // comments are accepted by the JSON5 input parser
+      unquoted: 'single-quoted value',
+      nested: { z: 1, a: 2, },
+      values: [3, 1, ],
+    }`;
+
+    const formatted = formatJson({ rawJson: source, indentSize: 2 });
+    expect(() => JSON.parse(formatted)).not.toThrow();
+    expect(formatted).toBe(`{
+  "nested": {
+    "a": 2,
+    "z": 1
+  },
+  "unquoted": "single-quoted value",
+  "values": [
+    3,
+    1
+  ]
+}`);
+  });
+
+  it('preserves object insertion order and array order when key sorting is disabled', () => {
+    const source = '{"z":1,"a":{"y":2,"x":3},"items":[{"b":2,"a":1},3,1]}';
+    const formatted = formatJson({ rawJson: source, sortKeys: false, indentSize: 2 });
+    const parsed = JSON.parse(formatted);
+
+    expect(Object.keys(parsed)).toEqual(['z', 'a', 'items']);
+    expect(Object.keys(parsed.a)).toEqual(['y', 'x']);
+    expect(parsed.items).toEqual([{ b: 2, a: 1 }, 3, 1]);
+  });
+
+  it('keeps null, empty string, false and zero as distinct JSON values', () => {
+    const source = '{"nullValue":null,"emptyValue":"","falseValue":false,"zeroValue":0}';
+    const formatted = formatJson({ rawJson: source, sortKeys: false, indentSize: 2 });
+
+    expect(JSON.parse(formatted)).toEqual({
+      nullValue: null,
+      emptyValue: '',
+      falseValue: false,
+      zeroValue: 0,
+    });
+  });
+});
