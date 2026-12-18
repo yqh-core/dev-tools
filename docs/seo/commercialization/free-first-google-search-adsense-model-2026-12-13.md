@@ -163,3 +163,20 @@ Official sources re-checked on 2026-12-14:
 - No traffic, Search Console, GA4, Bing performance, ranking, search volume, ad-performance or earnings reports are used as current decision inputs.
 - No AdSense review request, account mutation, ad placement, Auto ads, CMP / consent setting, public legal-copy edit, payment or paid feature was introduced.
 - No DNS, Cloudflare, Worker, billing, Production environment, or publisher setting was changed.
+
+
+## 11. Publisher-policy route eligibility guardrail — 2026-12-18
+
+The global AdSense loader and repository ads.txt line do not make every route automatically eligible for ads. Before any future ad-unit or Auto ads decision, assess the actual content and user-task context of the affected existing pages. Google Publisher Policies prohibit Google-served ads on screens without publisher content or with low-value content and on navigation / behavioral surfaces; ads must not imitate tool controls, navigation, result actions or downloads, and must not obstruct or overwhelm publisher content.
+
+For DigDevBox this means:
+- Do not infer ad eligibility from HTTP 200, indexability, a visible tool widget, a global script or the number of routes.
+- Keep any future placement clearly separate from inputs, outputs, copy/download actions and navigation; exclude no-content / low-value or navigation-only surfaces where required.
+- Do not add filler text or pages merely to create ad inventory. Improve real task value and original explanations instead.
+- No ad unit, Auto ads, publisher account, CMP, consent or Production change is authorized by this guardrail. Issue #196 remains BLOCKED / UNKNOWN pending owner-side Sites approval, ads.txt crawler status, Policy Center (including Regulatory / TCF) and Privacy & Messaging / certified CMP evidence.
+
+Official references:
+- https://support.google.com/publisherpolicies/answer/48182
+- https://support.google.com/adsense/answer/10502938
+- https://support.google.com/adsense/answer/7299563
+- https://support.google.com/adsense/answer/12170222
