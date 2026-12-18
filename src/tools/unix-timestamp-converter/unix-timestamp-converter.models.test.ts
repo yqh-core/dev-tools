@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest';
+import { describe, expect, it, test } from 'vitest';
 import { isTimestamp, isUnixTimestamp } from '@/utils/datetime';
 
 describe('unix-timestamp-converter shared datetime predicates', () => {
