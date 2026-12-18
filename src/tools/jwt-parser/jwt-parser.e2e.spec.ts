@@ -185,4 +185,29 @@ test.describe('JWT Parser decode-only workflow', () => {
     await expect(page.getByTestId('jwt-signature-value')).toHaveText(signatureSegment);
     expect(observedRequests).toEqual([]);
   });
+
+  test('renders null claims distinctly from empty strings without sending the token', async ({ page }) => {
+    const observedRequests: string[] = [];
+    page.on('request', (request) => {
+      observedRequests.push(`${request.url()}\\n${request.postData() ?? ''}`);
+    });
+
+    await page.goto('/jwt-parser');
+    await page.getByTestId('jwt-input').fill('eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwib3B0aW9uYWwiOm51bGwsImVtcHR5IjoiIiwiYWN0aXZlIjpmYWxzZSwiemVybyI6MCwicHJvZmlsZSI6eyJuYW1lIjoiQWRhIn0sInJvbGVzIjpbImFkbWluIiwicmVhZGVyIl19.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c');
+
+    await expect(page.getByTestId('jwt-unverified')).toContainText('signature is not verified');
+
+    const claimValue = (claim: string) => page.getByTestId('jwt-claims')
+      .locator('tr')
+      .filter({ has: page.getByText(claim, { exact: true }) })
+      .locator('td')
+      .nth(1);
+
+    await expect(claimValue('optional')).toHaveText('null');
+    await expect(claimValue('empty')).toHaveText('');
+    await expect(claimValue('active')).toHaveText('false');
+    await expect(claimValue('zero')).toHaveText('0');
+
+    expect(observedRequests.join('\\n')).not.toContain('eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwib3B0aW9uYWwiOm51bGwsImVtcHR5IjoiIiwiYWN0aXZlIjpmYWxzZSwiemVybyI6MCwicHJvZmlsZSI6eyJuYW1lIjoiQWRhIn0sInJvbGVzIjpbImFkbWluIiwicmVhZGVyIl19.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c');
+  });
 });
