@@ -12,10 +12,10 @@
 - Responsive screenshots after the fresh-mobile E2E correction were manually inspected. No new routes, dependency upgrade, paywall or protected public-copy change.
 
 ### P0-D — one active product-code batch
-- Branch: `fix/p0-d-negative-epoch-date-workflow-20261218`, based on accepted Main / Production SHA `ec43cb3...`; current working head `8c2b088f8884ca2724c0f586bfbc95047a304471`.
+- Draft PR [#643](https://github.com/yqh-core/dev-tools/pull/643), branch `fix/p0-d-negative-epoch-date-workflow-20261218`, based on accepted Main / Production SHA `ec43cb3...`; do not mark it shipped until exact-head CI / Verify / Build / Preview and screenshot review are complete.
 - Existing signed-integer epoch predicates now accept a leading minus while retaining 10-digit seconds / 13-digit milliseconds limits. No fractional / microsecond / nanosecond formats are introduced.
 - Ambiguous short negative integers remain seconds-first. Browser tests prove manual selection of milliseconds remains available; Date / Unix Timestamp routes get a Date-primary workflow and retain JWT cross-task related links.
-- Branch contains shared predicate tests, broad Date Converter and Unix Timestamp Converter model/browser regressions, cluster precedence tests and rendered workflow-link assertions. PR creation and exact-head CI / Verify / Preview are still pending; no P0-D merge or Production claim.
+- PR #643 contains shared predicate tests, broad Date Converter and Unix Timestamp Converter model/browser regressions, cluster precedence and homepage navigation-group tests, plus rendered workflow-link assertions. Exact-head CI / Verify / Build / Preview and visual artifact review are pending; no P0-D merge or Production claim.
 - Keep S1–S12 / S1′ public copy, canonical / sitemap / route inventory and all 121 existing URLs unchanged.
 
 ### Commercialization
