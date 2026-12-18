@@ -9,7 +9,7 @@
 
 ## 当前唯一最高优先级
 
-先闭环 [Issue #622 — Production mixed build markers](https://github.com/yqh-core/dev-tools/issues/622)。PR #623 已合并诊断增强，但合并后 Production Smoke / Phone Parser browser / fresh Main-only crawl 证据尚未构成完整验收；#622 当前 OPEN，未达到条件前不关闭 issue。
+完成 [Issue #627 — homepage visual Production browser lane](https://github.com/yqh-core/dev-tools/issues/627)。[#622](https://github.com/yqh-core/dev-tools/issues/622) 的 route-marker Production Smoke、Phone Parser browser 6/6、fresh Main-only crawl + quality gate 已全部通过并按 completed 关闭。PR #630 已合并为 Main 9d795ded99db3063387c5b74c55e23bb1a752114；当前只需等待合并后的 homepage visual Production lane 验收，不应再次将 #622 作为未完成阻塞。
 
 ## 原有方法和架构继续有效
 
