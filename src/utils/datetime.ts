@@ -30,8 +30,9 @@ export const isISO8601DateTimeString = createRegexMatcher(ISO8601_REGEX);
 export const isISO9075DateString = createRegexMatcher(ISO9075_REGEX);
 export const isRFC3339DateString = createRegexMatcher(RFC3339_REGEX);
 export const isRFC7231DateString = createRegexMatcher(RFC7231_REGEX);
-export const isUnixTimestamp = createRegexMatcher(/^[0-9]{1,10}$/);
-export const isTimestamp = createRegexMatcher(/^[0-9]{1,13}$/);
+// Signed values are valid pre-epoch instants; keep the existing seconds / milliseconds widths.
+export const isUnixTimestamp = createRegexMatcher(/^-?[0-9]{1,10}$/);
+export const isTimestamp = createRegexMatcher(/^-?[0-9]{1,13}$/);
 export const isMongoObjectId = createRegexMatcher(/^[0-9a-fA-F]{24}$/);
 
 export const isExcelFormat = createRegexMatcher(EXCEL_FORMAT_REGEX);

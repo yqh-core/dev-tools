@@ -2,7 +2,7 @@ import { type Page, expect, test } from '@playwright/test';
 
 async function selectFormat(page: Page, testId: string, format: string) {
   await page.getByTestId(testId).locator('.c-select-input').click();
-  await page.locator('.c-select-dropdown-option').filter({ hasText: format }).click();
+  await page.locator('.c-select-dropdown-option').getByText(format, { exact: true }).click();
 }
 
 async function expectNoHorizontalOverflow(page: Page) {
@@ -16,6 +16,15 @@ async function expectNoHorizontalOverflow(page: Page) {
 test.describe('Unix timestamp converter', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/unix-timestamp-converter');
+  });
+
+  test('renders the Date & time workflow as primary', async ({ page }) => {
+    const workflow = page.locator('.workflow');
+    await expect(workflow.locator('.workflow-current')).toContainText('Unix Timestamp Converter');
+    await expect(workflow.locator('a.workflow-link[href*="/date-converter"]')).toBeVisible();
+    await expect(workflow.locator('a.workflow-link[href*="/eta-calculator"]')).toBeVisible();
+    await expect(workflow.locator('a.workflow-link[href*="/chronometer"]')).toBeVisible();
+    await expect(page.locator('.related a[href*="/jwt-parser"]')).toBeVisible();
   });
 
   test('Format is auto detected from a unix timestamp and the date is correctly converted', async ({ page }) => {
@@ -39,6 +48,35 @@ test.describe('Unix timestamp converter', () => {
     await expect(page.getByTestId('Timestamp')).toHaveValue('1681333824000');
     await expect(page.getByTestId('Unix timestamp')).toHaveValue('1681333824');
     await expect(page.getByTestId('UTC format')).toHaveValue('Wed, 12 Apr 2023 21:10:24 GMT');
+  });
+
+  test('converts pre-epoch seconds and lets users choose milliseconds for an ambiguous value', async ({ page }) => {
+    const input = page.getByTestId('unix-timestamp-converter-input');
+    const formatId = 'unix-timestamp-converter-format-select';
+
+    await input.fill('-86400000');
+
+    // A short negative integer matches both widths; seconds remain the auto-detection default.
+    await expect(page.getByTestId(formatId)).toContainText('Unix timestamp');
+    await expect(page.getByTestId('Unix timestamp')).toHaveValue('-86400000');
+    await expect(page.getByTestId('Timestamp')).toHaveValue('-86400000000');
+    await expect(page.getByTestId('UTC format')).toHaveValue('Fri, 07 Apr 1967 00:00:00 GMT');
+
+    // Preserve manual unit choice: the same digits can mean milliseconds (one day before epoch).
+    await selectFormat(page, formatId, 'Timestamp');
+    await expect(page.getByTestId(formatId)).toContainText('Timestamp');
+    await expect(page.getByTestId('Timestamp')).toHaveValue('-86400000');
+    await expect(page.getByTestId('UTC format')).toHaveValue('Wed, 31 Dec 1969 00:00:00 GMT');
+  });
+
+  test('auto-detects a longer negative millisecond timestamp', async ({ page }) => {
+    const input = page.getByTestId('unix-timestamp-converter-input');
+    await input.fill('-86400000000');
+
+    await expect(page.getByTestId('unix-timestamp-converter-format-select')).toContainText('Timestamp');
+    await expect(page.getByTestId('Timestamp')).toHaveValue('-86400000000');
+    await expect(page.getByTestId('Unix timestamp')).toHaveValue('-86400000');
+    await expect(page.getByTestId('UTC format')).toHaveValue('Fri, 07 Apr 1967 00:00:00 GMT');
   });
 
   test('keeps timestamp controls and converted values usable at 320px', async ({ page }, testInfo) => {
@@ -91,6 +129,27 @@ test.describe('Unix timestamp converter', () => {
       `13-digit value width ${measurements.renderedTextWidth.toFixed(1)}px exceeds input text area ${measurements.availableTextWidth.toFixed(1)}px at ${measurements.fontSize}`,
     ).toBe(true);
     await expectNoHorizontalOverflow(page);
+  });
+});
+
+test.describe('Unix Timestamp Converter Chinese first-visit workflow', () => {
+  test.use({ locale: 'zh-CN' });
+
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/unix-timestamp-converter/');
+  });
+
+  test('localizes the Date-primary workflow and retains JWT related navigation', async ({ page }) => {
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+
+    const workflow = page.locator('.workflow');
+    await expect(workflow.locator('.workflow-head')).toContainText('日期与时间');
+    await expect(workflow.locator('.workflow-current')).toContainText('Unix 时间戳转换');
+    await expect(workflow.locator('a.workflow-link[href*="/date-converter"]'))
+      .toContainText('日期格式转换');
+    await expect(workflow.locator('a.workflow-link[href*="/eta-calculator"]')).toBeVisible();
+    await expect(workflow.locator('a.workflow-link[href*="/chronometer"]')).toBeVisible();
+    await expect(page.locator('.related a[href*="/jwt-parser"]')).toBeVisible();
   });
 });
 

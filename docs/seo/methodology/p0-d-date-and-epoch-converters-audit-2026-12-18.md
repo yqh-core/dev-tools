@@ -2,11 +2,9 @@
 
 > Date: 2026-12-18  
 > Repository: `yqh-core/dev-tools` / DigDevBox Main only  
-> Application source inspected: `e29347322690e61011455b7fa41f6c5a0e41ea6b` (PR #637 merge; original audit baseline)  
-> Current continuation: Main application / accepted Production marker is PR #638 `2f4420b7c65a84c46e75adb1442facf451f11a61`; PR #641 P0-C is the only active product-code batch. PR #638 and #641 did not modify the date/time converter implementation paths.  
-> Current documentation Main at audit time: `27c67d07fb5e918238ac42d391efbbf736d64413` (PR #639 merge)  
-> Scope: existing `/date-converter/` and `/unix-timestamp-converter/` routes; no new URLs or keyword records  
-> Status: **source / comparator pre-screen complete; implementation queued behind the single active P0-C batch in PR #641**
+> Original audit source: `e29347322690e61011455b7fa41f6c5a0e41ea6b`; current implementation baseline: `ec43cb3ba1974d9e667da2140a5dbc7cc5505d87` (P0-C PR #641 merge; latest Production marker).  
+> Scope: existing `/date-converter/` and `/unix-timestamp-converter/` routes; no new URLs or keyword records.  
+> Status: **Draft [PR #643](https://github.com/yqh-core/dev-tools/pull/643) opened from `fix/p0-d-negative-epoch-date-workflow-20261218`; exact-head validation pending**
 
 ## 1. Decisions
 
@@ -128,20 +126,25 @@ These are dated product-page feature checks, **not Google ranking, traffic, or S
 
 Competitor claims about browser-local processing or edge-case support remain vendor claims unless independently verified. No competitor ranking position, traffic or popularity claim is made.
 
-## 6. Live homepage discovery evidence and execution sequence
+## 6. Live discovery evidence and current implementation handoff
 
 ### Production information-architecture evidence — 2026-12-18
+A read-only homepage inspection found Date Converter exposed under JWT tools while Date & time category exposes ETA Calculator and Chronometer. Source confirms both date conversion routes are members of the `jwt` and `date` clusters, but first-match `clusterOf()` makes JWT primary while JWT is declared earlier. This is a visible navigation / workflow issue, not a traffic or ranking finding.
 
-A read-only inspection of the current public homepage found:
-- The **Date & time** category exposes ETA Calculator and Chronometer, but not the two dedicated date-conversion routes.
-- **Date Converter** is currently exposed in the **JWT tools** category.
-- The audited `date-time-converter` and `unix-timestamp-converter` routes belong to both `jwt` and `date` clusters; first-match workflow resolution makes `jwt` primary because that cluster is declared first.
+### Implemented candidate on the P0-D branch
+Branch: `fix/p0-d-negative-epoch-date-workflow-20261218`, based on Main / accepted Production SHA `ec43cb3ba1974d9e667da2140a5dbc7cc5505d87`.
 
-This is a visible information-architecture consequence of the already-audited cluster precedence defect, not a traffic or ranking observation. It is recorded in [Issue #64](https://github.com/yqh-core/dev-tools/issues/64). The correction should make Date primary for these two routes and retain JWT cross-links.
+- `src/utils/datetime.ts`: `isUnixTimestamp` accepts `^-?[0-9]{1,10}$`; `isTimestamp` accepts `^-?[0-9]{1,13}$`. The existing seconds-before-milliseconds format order is unchanged.
+- Shared predicate and both tool model tests now cover positive / negative integer bounds, exceeded widths, plus signs, fractional inputs, whitespace and ambiguous short negative values.
+- Unix Timestamp Converter and broad Date Converter browser tests cover pre-epoch seconds, longer negative milliseconds and the explicit manual Timestamp choice for `-86400000`. The tests use stable UTC output expectations and retain the existing invalid-calendar / weekday regression suites and responsive checks.
+- `src/seo/clusters.ts` moves the existing `date` cluster ahead of `jwt`; it does not remove either date route from JWT membership. Date Converter and Unix Timestamp Converter now resolve to Date → Unix Timestamp → ETA → Chronometer as their primary workflow; JWT Parser remains JWT-primary and remains discoverable as a related tool.
+- `src/tools/nav-groups.test.ts` pins the homepage / sidebar primary-group consequence: the two date tools, ETA Calculator and Chronometer form the Date group; JWT Parser remains in the JWT group; each route appears exactly once. This checks the actual grouping source used by the homepage and sidebar, not just the tool-page workflow resolver.
+- Cluster unit tests pin date-primary precedence and preserve the cross-cluster related links. Each date route's browser tests also assert the rendered workflow and JWT related links, which validates both the runtime layout and the prerender-linked data source indirectly through the same cluster resolver.
 
-### Current execution order
+### Remaining acceptance sequence
+1. Finish the exact candidate PR head with CI, full Main Verify / Chromium, aggregate Build, both configured Cloudflare Pages Preview checks and visual artifact review.
+2. Confirm EN / ZH tool workflow labels/links render from shared cluster data; verify canonical URLs, route inventory and prerender remain unchanged.
+3. Merge only after exact-head terminal acceptance. Then independently verify merge-SHA Main CI / Verify, exact deployed Production marker, Production browser smoke and Main-only crawl / quality gate.
+4. Keep UUIDv7, route expansion, locale URL expansion, public copy changes, sitemap / canonical changes and all monetization settings outside this P0-D scope.
 
-1. **Finish P0-C first.** PR #641 head f7e689e6fcaadac1cfc76d79a11addc6eadcaea9 passed its own CI, Main Verify (53/53 steps), Build and configured Pages Preview checks. Manual inspection of responsive artifact #17230642159 found that the Password Generator screenshot was taken while the test was transitioning from a desktop-loaded page to 320px, and the sidebar was not yet collapsed. This is treated as a test-quality gap, not proof of a Production layout defect.
-2. The PR #641 browser test now loads at a fresh 320px viewport with a simulated expanded desktop preference and explicitly checks collapsed sidebar geometry, hidden overlay, H1 visibility and viewport containment. The updated branch requires fresh exact-head CI / Verify / Build / Preview and refreshed screenshot review before merge. This remains separate from Production acceptance.
-
-**No P0-D code, tests, public SEO copy, route, canonical, Sitemap, Cloudflare / DNS / Worker / billing, AdSense or CMP setting was changed during this pre-screen.**
+**No new URL, keyword record, external request behavior, paid feature, public SEO copy, canonical, Sitemap, Cloudflare / DNS / Worker / billing, AdSense or CMP setting is introduced by this candidate.**

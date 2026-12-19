@@ -15,6 +15,8 @@ const tools: Tool[] = [
   { path: '/text-statistics', category: 'Text' },
   { path: '/date-converter', category: 'Converter' },
   { path: '/unix-timestamp-converter', category: 'Converter' },
+  { path: '/eta-calculator', category: 'Development' },
+  { path: '/chronometer', category: 'Development' },
   { path: '/jwt-parser', category: 'Development' },
   { path: '/base64-string-converter', category: 'Converter' },
   { path: '/base64-file-converter', category: 'Converter' },
@@ -128,6 +130,43 @@ describe('resolveRelated — cross-task cluster membership', () => {
       '/ascii-text-drawer',
       '/emoji-picker',
     ]);
+  });
+
+  it('makes Date the primary workflow for date tools while retaining JWT cross-links', () => {
+    expect(clusterOf('/date-converter')?.id).toBe('date');
+    expect(clusterOf('/unix-timestamp-converter')?.id).toBe('date');
+    expect(clusterOf('/jwt-parser')?.id).toBe('jwt');
+
+    const dateWorkflow = resolveWorkflow({ path: '/date-converter', tools });
+    expect(dateWorkflow.map(item => item.item.path)).toEqual([
+      '/date-converter',
+      '/unix-timestamp-converter',
+      '/eta-calculator',
+      '/chronometer',
+    ]);
+    expect(resolveWorkflow({ path: '/unix-timestamp-converter', tools })
+      .map(item => item.item.path)).toEqual([
+      '/date-converter',
+      '/unix-timestamp-converter',
+      '/eta-calculator',
+      '/chronometer',
+    ]);
+
+    const dateRelated = resolveRelated({
+      path: '/date-converter',
+      category: 'Converter',
+      tools,
+    }).map(tool => tool.path);
+    expect(dateRelated).toContain('/jwt-parser');
+    expect(dateRelated).toContain('/unix-timestamp-converter');
+
+    const jwtRelated = resolveRelated({
+      path: '/jwt-parser',
+      category: 'Development',
+      tools,
+    }).map(tool => tool.path);
+    expect(jwtRelated).toContain('/date-converter');
+    expect(jwtRelated).toContain('/unix-timestamp-converter');
   });
 
   it('does not manufacture same-category links for explicitly standalone tools', () => {

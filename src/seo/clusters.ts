@@ -105,6 +105,16 @@ export const TOOL_CLUSTERS: ToolCluster[] = [
       '/html-wysiwyg-editor',
     ],
   },
+  // Date / epoch conversion owns the primary workflow for both date routes.
+  {
+    id: 'date',
+    members: [
+      '/date-converter',
+      '/unix-timestamp-converter',
+      '/eta-calculator',
+      '/chronometer',
+    ],
+  },
   {
     id: 'jwt',
     members: [
@@ -320,15 +330,6 @@ export const TOOL_CLUSTERS: ToolCluster[] = [
     members: [
       '/text-diff',
       '/lorem-ipsum-generator',
-    ],
-  },
-  {
-    id: 'date',
-    members: [
-      '/date-converter',
-      '/unix-timestamp-converter',
-      '/eta-calculator',
-      '/chronometer',
     ],
   },
 ];
