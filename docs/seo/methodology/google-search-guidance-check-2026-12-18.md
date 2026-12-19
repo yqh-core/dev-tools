@@ -4,21 +4,23 @@
 
 ## Guidance verified against Google's current documentation
 
-### JavaScript `noindex` — December 15, 2026
+> Date correction recorded 2026-12-18: the JavaScript canonicalization and JavaScript `noindex` clarification entries are dated December 17 and December 15 **2025** in Google's update log, not 2026. The Sitemap `lastmod` update is December 7 **2026**. The technical recommendations remain valid; only the two publication-year labels were wrong.
+
+### JavaScript `noindex` — December 15, 2025
 
 Google clarified that when the original HTML contains `noindex`, Google may skip rendering the JavaScript page; the behavior is not a stable mechanism for later removing `noindex`. Pages intended to be indexed must not ship a source-level `noindex` directive in their initial HTML.
 
 **DigDevBox disposition:** Keep all intended indexable Main routes indexable in the initial HTML. Preserve intentional noindex on app shells and legacy archives. Do not use client-side hydration to turn an initially noindex page into an indexable page.
 
-Source: [Google Search Central documentation updates](https://developers.google.com/search/updates) (December 15, 2026); [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics).
+Source: [Google Search Central documentation updates](https://developers.google.com/search/updates) (December 15, 2025); [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics).
 
-### JavaScript canonicalization — December 17, 2026
+### JavaScript canonicalization — December 17, 2025
 
 Google clarified that canonicalization happens before and after rendering. The canonical URL in original HTML and rendered HTML should be the same. If that cannot be achieved, Google recommends leaving the canonical out of the original HTML rather than presenting conflicting signals.
 
 **DigDevBox disposition:** Keep the existing SSR / prerender and hydrated tool layout on the same `canonicalUrl()` source. Retain the existing browser regression that compares the initial canonical with the post-hydration canonical. Do not add duplicate canonical tags or create an alternate URL family.
 
-Source: [Google Search Central documentation updates](https://developers.google.com/search/updates) (December 17, 2026); [Consolidate duplicate URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls).
+Source: [Google Search Central documentation updates](https://developers.google.com/search/updates) (December 17, 2025); [Consolidate duplicate URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls).
 
 ### Sitemap `lastmod` accuracy — December 7, 2026
 
@@ -43,7 +45,7 @@ Source: [Google Search Central documentation updates](https://developers.google.
 4. Do not bulk-edit protected S1–S12 / S1′ public copy or add pages solely in response to documentation changes.
 5. Revisit only when a concrete source/build regression or a relevant Google policy/documentation change is verified.
 
-**Result:** The directly relevant December guidance remains canonical parity (Dec 17), source-level `noindex` handling (Dec 15), and accurate sitemap `<lastmod>` (Dec 7). These support existing architecture and release gates; no new route, bulk metadata rewrite or public-copy change is indicated.
+**Result:** The directly relevant December guidance remains canonical parity (Dec 17, 2025), source-level `noindex` handling (Dec 15, 2025), and accurate sitemap `<lastmod>` (Dec 7). These support existing architecture and release gates; no new route, bulk metadata rewrite or public-copy change is indicated.
 
 
 ## Structured-data eligibility recheck — 2026-12-18

@@ -266,8 +266,8 @@ P1/P2 全量 URL、查询和竞品研究队列见 [121 工具竞品矩阵](TOOL-
 
 以下是本计划采用的搜索规则，不是猜测算法：
 
-1. **2026-12-15：JavaScript / noindex。** Google 说明，初始 HTML 中的 noindex 可能使渲染被跳过；想让页面被索引的页面不能依赖 JS 后续移除初始 noindex。检查所有 indexable 路由的原始 HTML。
-2. **2026-12-17：JavaScript / canonical。** 原始 HTML 与渲染后 canonical 应一致；如果不能确保一致，Google 的文档建议不要在原始 HTML 先给出一个冲突 canonical。
+1. **2025-12-15：JavaScript / noindex。** Google 说明，初始 HTML 中的 noindex 可能使渲染被跳过；想让页面被索引的页面不能依赖 JS 后续移除初始 noindex。检查所有 indexable 路由的原始 HTML。
+2. **2025-12-17：JavaScript / canonical。** 原始 HTML 与渲染后 canonical 应一致；如果不能确保一致，Google 的文档建议不要在原始 HTML 先给出一个冲突 canonical。
 3. **People-first 内容。** Google 明确强调真实、独特、清楚、对读者有用的内容；不要只重写现有排名页面，不要用模板填充长尾。
 4. **Scaled content / doorway。** 不以自动生成大量近似页面来操纵搜索；多域名复制、相似地区页、只为关键词存在的中间页均不是目标。
 5. **Sitemap 是发现机制，不是索引保证。** URL 在 Sitemap 中不等于 Google 已抓取或收录；内部链接依然重要。
@@ -296,10 +296,10 @@ P1/P2 全量 URL、查询和竞品研究队列见 [121 工具竞品矩阵](TOOL-
 
 本次复核官方更新日志后补充以下可执行要求：
 
-- **Dec 17 JavaScript canonicalization：** 原始 HTML 与渲染后 canonical 应保持相同；若无法保证，不要在初始 HTML 给出会被 JavaScript 改为另一个地址的 canonical。维持现有 prerender / hydration parity checks。
-- **Dec 15 JavaScript noindex：** 初始 HTML 的 `noindex` 可能导致 Google 跳过渲染；所有计划索引的页面必须在原始 HTML 可索引。APP shell / legacy 的 intentional noindex 保持不变。
-- **Dec 7 Sitemap `lastmod`：** 值应符合 W3C Datetime；提供时间时必须带时区偏移；仅在主要内容、结构化数据或重要链接等实质更新时改变，不应因版权年份变动而改变。先对现有生成逻辑补测试/fixture，只有查到实际缺陷才改实现。
-- **Dec 9 smaller core updates：** Google 会持续做小型核心系统更新；持续做有价值的内容改进不必等待大型核心更新，也不能据此承诺某项改动会带来排名变化。
+- **Dec 17, 2025 JavaScript canonicalization：** 原始 HTML 与渲染后 canonical 应保持相同；若无法保证，不要在初始 HTML 给出会被 JavaScript 改为另一个地址的 canonical。维持现有 prerender / hydration parity checks。
+- **Dec 15, 2025 JavaScript noindex：** 初始 HTML 的 `noindex` 可能导致 Google 跳过渲染；所有计划索引的页面必须在原始 HTML 可索引。APP shell / legacy 的 intentional noindex 保持不变。
+- **Dec 7, 2026 Sitemap `lastmod`：** 值应符合 W3C Datetime；提供时间时必须带时区偏移；仅在主要内容、结构化数据或重要链接等实质更新时改变，不应因版权年份变动而改变。先对现有生成逻辑补测试/fixture，只有查到实际缺陷才改实现。
+- **Dec 9, 2025 smaller core updates：** Google 会持续做小型核心系统更新；持续做有价值的内容改进不必等待大型核心更新，也不能据此承诺某项改动会带来排名变化。
 
 **执行结论：** 保持当前主站的 indexability、canonical、Sitemap 和 prerender 方向；新增验证重点放在 lastmod 格式与更新语义。UGC Fresh Data Program 面向 forum/Q&A，不适用于普通开发者工具站。Search Console 的新报告功能不改变当前“不看流量与分析数据”的执行边界。
 
