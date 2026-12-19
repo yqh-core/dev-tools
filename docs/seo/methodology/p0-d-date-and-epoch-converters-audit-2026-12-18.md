@@ -4,7 +4,7 @@
 > Repository: `yqh-core/dev-tools` / DigDevBox Main only  
 > Original audit source: `e29347322690e61011455b7fa41f6c5a0e41ea6b`; current implementation baseline: `ec43cb3ba1974d9e667da2140a5dbc7cc5505d87` (P0-C PR #641 merge; latest Production marker).  
 > Scope: existing `/date-converter/` and `/unix-timestamp-converter/` routes; no new URLs or keyword records.  
-> Status: **Draft [PR #643](https://github.com/yqh-core/dev-tools/pull/643) opened from `fix/p0-d-negative-epoch-date-workflow-20261218`; exact-head validation pending**
+> Status: **Implemented and merged via [PR #643](https://github.com/yqh-core/dev-tools/pull/643) on 2026-12-19 as `a716a3a7e687e2920ea67bedecdf111cb28db634`; exact PR-head CI / Verify / Build / Preview accepted. Merge-SHA Main CI passed; merge-SHA Verify and Production smoke/crawl are still pending.**
 
 ## 1. Decisions
 
