@@ -1,3 +1,12 @@
+## Verification continuation — 2026-12-19 (merge-SHA CI/Verify closed; Production gate still open)
+
+- P0-D PR #643 remains merged at `a716a3a7e687e2920ea67bedecdf111cb28db634`.
+- Merge-SHA Main CI #50490728556: **SUCCESS**. Merge-SHA Verify #50490728559: **SUCCESS**. API Studio browser acceptance, product distribution artifact and responsive visual artifact upload all completed successfully. Artifacts: `api-studio-product-visual` (ID 17311725423) and `api-studio-product-dist` (ID 17310444854), both bound to the exact merge SHA.
+- PR #648 documentation merge SHA `5f116302848f15eaf2b25c00e9c0f8a58203365b`: CI #50490985136 and Verify #50490985194 both **SUCCESS**.
+- This closes the merge-SHA CI/Verify portion. It does **not** prove that the production app has deployed P0-D. Current Production app marker, post-deploy browser smoke and Main-only crawl/quality gate are not yet independently confirmed. Do not infer deployment from a green Verify or artifact upload.
+- P0-E Issue #645 remains queued until the production marker, browser smoke and Main-only crawl/quality gate are verified. No implementation or new workflow dispatch has been started.
+- No traffic, Search Console, GA4, Bing, ranking, search-volume, ad-performance or revenue data was accessed.
+
 # DigDevBox 主站 SEO 分批执行与接手看板
 
  > 更新日期：2026-12-19 · 唯一范围：`https://www.digdevbox.com/` / `yqh-core/dev-tools`  
