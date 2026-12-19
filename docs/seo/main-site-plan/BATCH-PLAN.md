@@ -1,6 +1,6 @@
 # DigDevBox 主站 SEO 分批执行与接手看板
 
-> 更新日期：2026-12-18 · 唯一范围：`https://www.digdevbox.com/` / `yqh-core/dev-tools`  
+ > 更新日期：2026-12-19 · 唯一范围：`https://www.digdevbox.com/` / `yqh-core/dev-tools`  
 > 数据来源：当前 Main 的 `src/seo/keyword-map.ts`、`src/seo/clusters.ts`、`src/tools/index.ts`。  
 > 按优先级和任务簇分批，不设虚假工期；每批必须留下研究、决策、实现与验收证据。
 
@@ -8,6 +8,37 @@
 
 - 本看板和竞品矩阵中若残留旧的 GSC / Bing impressions、clicks、CTR 或 position 记录，它们只属于历史研究归档；不是当前数据，不得刷新、用于排序或作为产品/内容决策依据。当前继续严格不查看流量、Search Console、GA4、Bing performance、排名、搜索量、广告表现或收益报告。
 - Google《Optimizing your website for generative AI features on Google Search》于 2026-12-02 更新。执行上继续以普通 SEO 为基础：提升现有工具任务的原创价值、准确性、边界说明、语义 HTML 和可访问体验；不增加 LLMS.txt、AI 专用 schema、人工分块、AI-only 改写或长尾查询变体页面。浏览器代理可能查看截图、DOM 与 accessibility tree，因此保留真实浏览器、响应式和可访问性验收，不添加专用代理标记。官方文档：https://developers.google.com/search/docs/fundamentals/ai-optimization-guide。
+
+## Latest authoritative continuation — 2026-12-19 (P0-D merged; Production verification pending)
+
+**Scope:** DigDevBox main site only — `yqh-core/dev-tools` / https://www.digdevbox.com/. No sibling site work and no traffic / Search Console / GA4 / Bing / ranking / search-volume / ad-performance / revenue reporting.
+
+### P0-D — implementation accepted; release verification pending
+- [PR #643](https://github.com/yqh-core/dev-tools/pull/643) merged 2026-12-19 as `a716a3a7e687e2920ea67bedecdf111cb28db634`.
+- Exact PR head `72c9b6836119e8c11189079d09d70df9be665cd6`: CI #50329172485 SUCCESS; full Main Verify #50329172461 SUCCESS; Main Chromium cohort **596 passed**; Build #503263106255 SUCCESS; configured Cloudflare Pages Preview successful. Independent UX evidence recorded in [PR #646](https://github.com/yqh-core/dev-tools/pull/646), including the negative epoch conversion journey and 320px assertion. Preview is not Production.
+- Existing Date Converter / Unix Timestamp Converter only: negative seconds/milliseconds supported within existing integer widths; ambiguous short negatives remain seconds-first with manual millisecond selection; Date is primary task workflow; JWT cross-links remain. No new routes, keyword records, public copy, title/H1/meta/guide/FAQ, canonical, sitemap, locale, or S1′ changes.
+- Main merge-SHA CI #50490728556 SUCCESS. Merge-SHA Verify #50490728559 is still IN_PROGRESS in API Studio validation; Main validation is correctly skipped for docs-only classification. **Do not claim Production release yet.** Wait for terminal Verify, exact Production marker, post-deploy browser smoke and Main-only crawl / quality gate.
+- PR #644 was closed as superseded after the P0-D merge changed Main. Its two-file date correction was rebased onto current Main as [PR #647](https://github.com/yqh-core/dev-tools/pull/647), exact head `4e75a24a525a4c5cc36733b226d71eff8ca9c0f6`; CI / Verify are queued. Do not reuse the old PR #644 checks.
+
+### Next SEO batch — P0-E
+- [Issue #645](https://github.com/yqh-core/dev-tools/issues/645) remains queued behind P0-D merge-SHA Production acceptance.
+- Once release gates close, update only the internal primary keyword for `/numeronym-generator/` from `numeronym` to `numeronym generator`, keep definition/meaning terms secondary, update keyword-map regression expectations and dated SERP evidence. No public copy, title, URL, feature, FAQ, canonical, sitemap or indexability changes. No second definition page.
+- Use existing `src/seo/keyword-map.ts`, `src/seo/clusters.ts`, `scripts/audit-keyword-map.mjs`, Vitest and Playwright; do not add a parallel SEO registry or paid crawler.
+
+### Google Search Central current guidance re-check — 2026-12-19
+- 2026-12-07: W3C Datetime timezone requirements for sitemap `lastmod`; update only for material page changes.
+- 2026-11-27: real 404 handling, update sitemaps for removed URLs, do not redirect removed pages to homepage, and do not block 404 pages in robots.txt. Crawl-budget advice is not a priority for this 121-route site; focus on real broken internal links and correct status semantics.
+- 2026-12-02: AI features documentation consolidated into the AI optimization guide. No special LLMS.txt, AI-only schema, or generated long-tail page strategy.
+- Preserve initial-HTML indexability, SSR/hydrated canonical parity, crawlable anchors, accurate sitemap membership, real 404s and exact asset lineage.
+
+Official references: https://developers.google.com/search/updates ; https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors ; https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap ; https://developers.google.com/search/docs/fundamentals/ai-optimization-guide .
+
+### Commercialization
+- Free-first remains unchanged: all user-facing features remain free; organic Search is the acquisition path; no paywall, paid API, subscription, affiliate or sponsorship path.
+- AdSense [Issue #196](https://github.com/yqh-core/dev-tools/issues/196) remains BLOCKED / UNKNOWN pending owner-side Sites approval, ads.txt crawler, Policy Center Regulatory/TCF, Privacy & Messaging / certified CMP and actual consent-flow evidence. No account, CMP, consent, ad placement, Auto ads, review request or Production setting changed.
+- No user action is required for the current code/documentation batches. If owner-side AdSense evidence becomes the only remaining blocker, request the exact account screenshots/exports at that time.
+
+---
 
 ## 1. 当前准确状态
 
