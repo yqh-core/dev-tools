@@ -12,9 +12,9 @@
 - PR #644 was closed as superseded after the P0-D merge changed Main. Its two-file date correction was rebased onto current Main as [PR #647](https://github.com/yqh-core/dev-tools/pull/647), exact head `4e75a24a525a4c5cc36733b226d71eff8ca9c0f6`; CI / Verify are queued. Do not reuse the old PR #644 checks.
 
 ### Next SEO batch — P0-E
-- [Issue #645](https://github.com/yqh-core/dev-tools/issues/645) remains queued behind P0-D merge-SHA Production acceptance.
-- Once release gates close, update only the internal primary keyword for `/numeronym-generator/` from `numeronym` to `numeronym generator`, keep definition/meaning terms secondary, update keyword-map regression expectations and dated SERP evidence. No public copy, title, URL, feature, FAQ, canonical, sitemap or indexability changes. No second definition page.
-- Use existing `src/seo/keyword-map.ts`, `src/seo/clusters.ts`, `scripts/audit-keyword-map.mjs`, Vitest and Playwright; do not add a parallel SEO registry or paid crawler.
+- [Issue #645](https://github.com/yqh-core/dev-tools/issues/645): P0-D PR #643 merged at `a716a3a7e687e2920ea67bedecdf111cb28db634`; exact Main merge-SHA CI/Verify succeeded and Dec 19 production smoke/crawl workflows completed successfully. P0-E implementation is in [PR #650](https://github.com/yqh-core/dev-tools/pull/650) (pending exact-head validation/review).
+- Internal primary keyword only: `/numeronym-generator/` → `numeronym generator`; `numeronym`, meaning and lookup terms remain secondary. The 2026-12-18 US-English desktop SERP evidence separates generator intent from definition/reference intent; the existing tool and explanatory guide already serve those tasks. No public copy, title, URL, feature, FAQ, canonical, sitemap or indexability changes; no second definition page.
+- Stop before merge/deploy. Require exact-head CI + Verify SUCCESS and inspect any generated artifacts; use the existing keyword map, regression tests and audit script, with no parallel registry or paid crawler.
 
 ### Google Search Central current guidance re-check — 2026-12-19
 - 2026-12-07: W3C Datetime timezone requirements for sitemap `lastmod`; update only for material page changes.
