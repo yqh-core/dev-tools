@@ -383,7 +383,7 @@ test('loads analytics only after explicit Accept and persists the choice', async
 
 test('keeps the undecided consent prompt in the normal flow on tool routes', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/percentage-calculator');
+  await page.goto('/percentage-calculator', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.home-hero')).toHaveCount(0);
 
   const consent = page.locator('#digdevbox-analytics-consent');
