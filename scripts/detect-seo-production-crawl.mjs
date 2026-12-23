@@ -64,15 +64,17 @@ export function classifyProductionCrawl({
     if (eventName === 'workflow_dispatch' && !['main', 'all'].includes(requestedScope)) {
       throw new Error('Unsupported manual crawl scope: ' + requestedScope);
     }
-    // DigDevBox main-site work defaults to Main only. A full portfolio crawl is
-    // available only through an explicit manual selection; schedules never fan out.
-    const siteScope = eventName === 'workflow_dispatch' && requestedScope === 'all'
+    // The weekly schedule is the portfolio-wide evidence run. Manual dispatch
+    // remains Main-only by default and requires an explicit "all" selection.
+    const siteScope = eventName === 'schedule'
       ? 'all'
-      : 'main';
-    const reason = siteScope === 'all'
-      ? 'Manual full-portfolio crawl explicitly selected; inspect the current Production portfolio read-only.'
-      : eventName === 'schedule'
-        ? 'Scheduled crawl: inspect the DigDevBox Main site only; use explicit manual dispatch for a full portfolio audit.'
+      : eventName === 'workflow_dispatch' && requestedScope === 'all'
+        ? 'all'
+        : 'main';
+    const reason = eventName === 'schedule'
+      ? 'Scheduled weekly full-portfolio crawl: inspect all nine Production sites read-only.'
+      : siteScope === 'all'
+        ? 'Manual full-portfolio crawl explicitly selected; inspect the current Production portfolio read-only.'
         : 'Manual/default crawl: inspect the DigDevBox Main site only.';
     return {
       shouldRun: true,

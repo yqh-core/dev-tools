@@ -271,8 +271,18 @@ describe('SEO production crawl change classification', () => {
     expect(preview.waitForDeploy).toBe(false);
   });
 
-  it('defaults scheduled and manual crawls to Main only', () => {
-    for (const eventName of ['workflow_dispatch', 'schedule', 'push']) {
+  it('runs the scheduled weekly crawl across all nine sites while manual defaults remain Main-only', () => {
+    const scheduled = classifyProductionCrawl({ eventName: 'schedule' });
+    expect(scheduled.shouldRun).toBe(true);
+    expect(scheduled.waitForDeploy).toBe(false);
+    expect(scheduled.siteScope).toBe('all');
+    expect(scheduled.siteMatrix.include).toHaveLength(9);
+    expect(scheduled.siteMatrix.include.map(site => site.slug)).toEqual([
+      'main', 'digimg', 'ip-locator', 'streamplay', 'tts-reader',
+      'imageforge', 'forge-notes', 'fangdai', 'geek-typing',
+    ]);
+
+    for (const eventName of ['workflow_dispatch', 'push']) {
       const decision = classifyProductionCrawl({ eventName });
       expect(decision.shouldRun).toBe(true);
       expect(decision.waitForDeploy).toBe(false);
