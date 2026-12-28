@@ -1,5 +1,41 @@
 # DigDevBox Mainline execution checkpoint — 2026-12-19
 
+## 最新权威执行续记 — 2026-12-28（P0-E 已合并；生产标记一致性门禁重新开放）
+
+**唯一实施范围：DigDevBox Main**（`yqh-core/dev-tools` / `https://www.digdevbox.com/`）。其他站点只盘点，不启动代码或 SEO 批次。
+
+### 当前 Main 与验收状态
+- 当前 Main HEAD：`b682438a83d03ab97f7ee9c9743ce983a74689f6`（PR #656，文档同步）。
+- 最新部署应用 revision：`6c43250d7fca1d8e32fd69d7a08ab0ea3e3fc64f`（PR #650 / P0-E）。
+- PR #650 已合并：`/numeronym-generator/` 内部主关键词调整为 `numeronym generator`，不变更公开文案、title、URL、功能、canonical、Sitemap 或 S1′；精确 PR CI / Verify、合并后 Main CI / Verify 均通过。
+- PR #652 已合并：主页视觉 E2E 的导航等待采用 `domcontentloaded`，保留内容、可见性、同意状态、主题、视口和截图断言。这是测试稳定性改进，不代表新的生产部署。
+- #627 保持 CLOSED：Production homepage visual #50257338617 实际运行 8/8 PASS，截图/几何证据已归档。
+- [Production Smoke #52322998482](https://github.com/yqh-core/dev-tools/actions/runs/52322998482) 在 `/http-headers/` 的跨 UA / 重复探测中返回旧、新两个 build marker，**失败且 fail-closed**；根因 UNKNOWN。Issue #622 已重新 OPEN。
+- [Main-only crawl #52322998438](https://github.com/yqh-core/dev-tools/actions/runs/52322998438) 及下游 quality gate 全部 SUCCESS：260/260 HTTP 200、0 404、0 redirects；SEO 表 198 个 indexable HTML rows 均有 title、description、H1，2 个 noindex 页面为预期壳/legacy 路由。Brotli/security/phone/legacy 报告中的工具启发式按证据分类，未据此改设置或内容。详情见 [P0-E Production 证据记录](methodology/p0-e-production-crawl-and-marker-mismatch-2026-12-28.md)。
+- Main CI #52324188468 SUCCESS；Main Verify #52324188544 在最后核实时仍 pending，不能宣称已通过。
+
+### 当前批次决策
+- P0-E 代码批次完成；**Production marker acceptance 尚未完成**，当前唯一优先阻塞为 Issue #622。
+- P0-F Regex Tester / Regex Memo 暂不进入代码实现；先闭环 marker gate，避免并行产品 WIP。#627 首页视觉验收已闭环，不是当前阻塞。
+- PR #654 九站 weekly crawl 扩展仍开放但暂缓，不据此开始姐妹站工作；PR #655 不计入主站 SEO 批次。旧 PR #649 过时 P0-D 记录由本续记替代。
+- 不重复触发昂贵的 Smoke / Crawl 来制造证据；只在有实质修复并进入可部署 Main 后，按现有门禁做一次验证。
+
+### 六视频方法论与 Google 最新规则
+严格继续使用已合并的六视频综合方法和 SKILL v1.0.4：先核实 SERP 任务意图，再看真实竞品产品页和用户反馈，核对本产品真实代码/数据流，作出 Keep / Fix / Differentiate / Do-not-build 决策，再实施和验收；不因关键词变体扩 URL 或生产薄页。
+- 2026-12-17：JS 初始 HTML 与渲染后 canonical 应一致；如无法在初始 HTML 正确提供则不要输出矛盾 canonical。
+- 2026-12-15：可索引页面不可在初始 HTML 先发 `noindex` 再依赖 JS 移除。
+- 2026-12-07：Sitemap `lastmod` 用带时区的 W3C Datetime，仅在重要正文/结构化数据/重要链接变化时更新，不能使用构建日期冒充。
+- 2026-12-02：AI 文档合并至 AI optimization guide，普通 SEO 基础仍适用；不做 `llms.txt`、AI-only schema、强制 chunking 或 query-fanout 页面。
+- Google Search Central Community 仅作为补充讨论；Sitemap 有助发现 URL，但不保证抓取或收录。不得因此访问 GSC 或流量报表。
+
+### 免费产品和后续商业化边界
+所有用户工具保持免费、浏览器本地优先。主站闭环后再逐项评估透明 affiliate / 第三方 lead referral。Lead 必须单独主动提交，明确披露接收方、用途和必要字段，并可撤回；严禁出售/转发用户粘贴进免费工具的代码、JSON、token、文件、密钥或其他输入。AdSense #196 仍 BLOCKED / UNKNOWN，不构成本次申请审核或广告/consent/CMP授权。
+
+### WSL 可见性
+当前连接可见 18 个 `yqh-core` 仓库，未识别出用户所述的新 WSL 项目。未操作 runner/token/secrets/workflow，也未声称本地 WSL 已接入。需在准确仓库 URL / 授权可见后，才能审查脚本、权限、生命周期、复现性与成本。
+
+---
+
 ## 最新权威执行续记 — 2026-12-28（覆盖下方较早快照）
 
 **唯一当前实施范围：DigDevBox Main**（`yqh-core/dev-tools` / `https://www.digdevbox.com/`）。其他网站暂不启动新 SEO 实施批次；待主站阶段闭环后再逐站启动。不得把九站巡检 PR 误当作已授权的九站改造。
