@@ -1,20 +1,20 @@
-# Current Mainline pointer — 2026-12-29 00:18 JST (PR #678 merged; #622 still open)
+# Current Mainline pointer — 2026-12-29 (PR #683 merged; Production marker gate closed)
 
 > **Authoritative SEO implementation scope:** DigDevBox Main only — `https://www.digdevbox.com/` / `yqh-core/dev-tools`. Sibling sites remain deferred. No GSC, GA4, Bing performance, visits, impressions, clicks, rankings, search volume, ad performance or revenue data was inspected.
 
-**Latest Main HEAD:** `5012b7fc9092cea031ebb9c9ce3da8c3f90f8fd3` (PR #678 merged; documentation-only).
-**Latest deployable application revision:** `6c43250d7fca1d8e32fd69d7a08ab0ea3e3fc64f` (PR #650 / P0-E). No new application deployment is implied by docs-only commits.
+**Latest Main HEAD:** `74ac77b88ec7acbc841a7ad031de5f67ba33f027` (PR #683 merged; documentation-only).
+**Latest accepted Production build marker:** `b682438a83d03ab97f7ee9c9743ce983a74689f6`. Historical serving-layer cause of the former marker mismatch remains UNKNOWN.
+**Latest deployable application revision:** remains the accepted P0-E application lineage; docs-only Main commits do not imply a new application deployment.
 
-## Current gates — checked 2026-12-29 00:18 JST
+## Current gates — checked 2026-12-29
 
-- PR [#678](https://github.com/yqh-core/dev-tools/pull/678) merged. Exact-head CI #52334274086 and Verify #52334274068: SUCCESS.
-- Latest Main CI #52334604392 on `5012b7fc`: SUCCESS. Latest Main Verify #52334604287: PENDING. Post-deploy SEO smoke #52334614662: SKIPPED because this was a docs-only change. SEO production crawl audit #52334614366: workflow completed with crawl/deploy/quality jobs SKIPPED; **not** a fresh production crawl or production acceptance.
-- PR [#672](https://github.com/yqh-core/dev-tools/pull/672) is merged as `2c74d12c17a987f21a1584ed36f4f838764b5440`. Its post-merge Main Verify #52332375728 remains IN_PROGRESS at this check. When that exact Verify reaches terminal state, inspect only the already-wired deployment-pinned Preview vs Production diagnostic. Do not manually dispatch or repeat Smoke/Crawl.
-- [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) remains OPEN / fail-closed. The `/http-headers/` Production old/new build-marker discrepancy and serving-layer root cause remain UNKNOWN. Preview evidence is diagnostic only and cannot turn Production into a pass. Do not mutate cache, DNS, Cloudflare, Pages, Worker, production variables, billing or Production settings.
-- P0-F Regex Tester / Regex Memo remains held in Draft [PR #662](https://github.com/yqh-core/dev-tools/pull/662) until #622 closes with exact Production evidence. Do not start another product-code batch or reuse stale checks.
-- [PR #674](https://github.com/yqh-core/dev-tools/pull/674) documents exact-SHA local validation for DigDevBox Main under WSL2. Its CI #52332625849 was SUCCESS; Verify #52332625766 remains IN_PROGRESS. Its base is the #672 merge SHA while Main has advanced through #678; reconcile it onto current Main and require fresh exact-head CI/Verify before merge. No local WSL execution is claimed.
-- The registered `digimg-wsl2-01` runner is scoped to private `yqh-core/digimg`, not `dev-tools`. The connected repository context has not identified a separate WSL environment repository. Do not route Main workflows to DigImg's runner or alter runner registration, tokens, secrets, workflows or billing. The WSL2 runbook is a local validation path, not a substitute for GitHub checks or Production acceptance.
-- PR [#679](https://github.com/yqh-core/dev-tools/pull/679) is this documentation-only pointer refresh. Require exact-head CI and Verify after its latest commit; do not merge while checks are pending or failing.
+- PR [#683](https://github.com/yqh-core/dev-tools/pull/683) merged. Main CI #52337426425 and Verify #52337426582 on `74ac77b`: SUCCESS.
+- [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) CLOSED for the scoped Production marker-parity acceptance. Post-deploy Smoke #52335555227 passed normal-browser / Googlebot marker checks across 32 priority pages, including `/http-headers/`; Production homepage visual passed 8/8. Do not claim the historical serving-layer root cause is known.
+- Main-only Production crawl #52335555095 and its downstream SEO quality gate completed SUCCESS: 260 URLs crawled, 260 HTTP 200, zero 404, redirects, crawler transport errors or accepted false positives; 26 out-of-scope links skipped. All indexable pages had Title, meta description and canonical; two expected noindex pages were excluded from on-page checks. This is technical crawl evidence, not Google indexing or ranking evidence.
+- PR [#682](https://github.com/yqh-core/dev-tools/pull/682) is the sole current P0-F Regex Tester implementation. Exact head `cc762bb03daea23291e45b1592a267f15ee74e2d`; CI #52337436220 SUCCESS; Verify #52337436121 IN_PROGRESS. Keep Draft until Verify and applicable Preview checks are terminal and reviewed. Duplicate PR #681 is closed; stale #662 is superseded.
+- PR [#680](https://github.com/yqh-core/dev-tools/pull/680) carries the WSL2 Main exact-SHA local validation runbook. CI #52336041991 SUCCESS; Verify #52336042000 IN_PROGRESS. Its branch was created from the prior Main base and is one documentation commit behind current Main after #683; reconcile before merge and require current-base exact-head checks. No local WSL execution is claimed.
+- WSL2 runner `digimg-wsl2-01` is registered to private `yqh-core/digimg`, not `dev-tools`. The WSL environment and runner evidence are documented in DigImg Issues #79 / #114 / #128; a separate standalone WSL repository was not identified. Do not route Main workflows to the DigImg runner or alter runner registration, tokens, secrets, workflows or billing.
+- PR [#674](https://github.com/yqh-core/dev-tools/pull/674) is superseded by #680. PR #681 and #662 are superseded by #682. Do not reuse checks from stale or duplicate branches.
 
 ## Commercialization and content boundaries
 
