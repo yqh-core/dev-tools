@@ -2,7 +2,7 @@
 
 > DigDevBox Main only. No GSC, GA4, traffic, impressions, clicks, rankings, search-volume, ad-performance or revenue data accessed.
 
-- Main HEAD: `f0fbf14838160225c07bdf046c437f9d893b08c7`; PR #727 merged; Issue #726 closed as completed.
+- Application merge SHA: `f0fbf14838160225c07bdf046c437f9d893b08c7`; PR #727 merged; Issue #726 closed as completed. The execution checkpoint and SEO pointers were then synced to Main in documentation-only commits.
 - PR #727 exact-head `92ed7c577f17b4d052f02be03dd1f1860551ae1a`: CI #52404204548 SUCCESS; independent Verify #52404204561 SUCCESS; CoderKit Cloudflare Preview deployed successfully for the same SHA; GitHub reported mergeable before merge.
 - Product change: existing Basic Auth Generator now shows the already-approved HTTPS sentence beside the URL field only for valid non-loopback HTTP targets. HTTPS, invalid URLs, embedded URL credentials, localhost, `*.localhost`, IPv4 127/8 and IPv6 ::1 do not show the contextual note. No fetch, URL rewrite/block, credential transmission, public copy/metadata, route, canonical, sitemap or keyword-map change.
 - Merged Main commit: `f0fbf14838160225c07bdf046c437f9d893b08c7`. Post-merge Main push CI #52406585656 and Verify #52406585395 are QUEUED at this checkpoint. Do not claim post-merge PASS, Production deployment or Production acceptance until those runs finish.
