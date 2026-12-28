@@ -9,14 +9,14 @@
 **唯一实施范围：DigDevBox Main**（`yqh-core/dev-tools` / `https://www.digdevbox.com/`）。其他站点只盘点，不启动代码或 SEO 批次。
 
 ### 当前 Main 与验收状态
-- 当前 Main HEAD：`c7a85a5c37d9f0fbee7061fdbe84aa606224a9ff`（PR #665，文档同步；本次无可部署应用变更）。
+- 本次文档同步基线：`8343a0a6d4d8e7dd60e44dfdb98e586b46a0d33c`（PR #666，文档同步；PR #666 合并后的 Main CI #52326779687 与 Verify #52326779848 均 SUCCESS；docs-only 分类正确跳过 Main 应用验证，本次无可部署应用变更）。
 - 最新部署应用 revision：`6c43250d7fca1d8e32fd69d7a08ab0ea3e3fc64f`（PR #650 / P0-E）。
 - PR #650 已合并：`/numeronym-generator/` 内部主关键词调整为 `numeronym generator`，不变更公开文案、title、URL、功能、canonical、Sitemap 或 S1′；精确 PR CI / Verify、合并后 Main CI / Verify 均通过。
 - PR #652 已合并：主页视觉 E2E 的导航等待采用 `domcontentloaded`，保留内容、可见性、同意状态、主题、视口和截图断言。这是测试稳定性改进，不代表新的生产部署。
 - #627 保持 CLOSED：Production homepage visual #50257338617 实际运行 8/8 PASS，截图/几何证据已归档。
 - [Production Smoke #52322998482](https://github.com/yqh-core/dev-tools/actions/runs/52322998482) 在 `/http-headers/` 的跨 UA / 重复探测中返回旧、新两个 build marker，**失败且 fail-closed**；根因 UNKNOWN。Issue #622 已重新 OPEN。
 - [Main-only crawl #52322998438](https://github.com/yqh-core/dev-tools/actions/runs/52322998438) 及下游 quality gate 全部 SUCCESS：260/260 HTTP 200、0 404、0 redirects；SEO 表 198 个 indexable HTML rows 均有 title、description、H1，2 个 noindex 页面为预期壳/legacy 路由。Brotli/security/phone/legacy 报告中的工具启发式按证据分类，未据此改设置或内容。详情见 [P0-E Production 证据记录](methodology/p0-e-production-crawl-and-marker-mismatch-2026-12-28.md)。
-- PR #665 合并后的 Main CI #52325846111 SUCCESS；Main Verify #52325845966 在最新核查时仍 PENDING（尚无 job 启动），不能宣称已通过。
+- PR #666 合并后的 Main CI #52326779687 与 Verify #52326779848 均 SUCCESS；Main 应用验证因 docs-only 分类按预期跳过，不代表新生产部署。
 
 ### 当前批次决策
 - P0-E 代码批次完成；**Production marker acceptance 尚未完成**，当前唯一优先阻塞为 Issue #622。
