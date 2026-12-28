@@ -1435,6 +1435,17 @@ tools:
       resultDetails: "Destination: {scheme} · {host} · {depth} wrapper layer(s)"
       copied: Successful URLs copied.
       copyFailed: Clipboard access failed. Select and copy the decoded URLs manually.
+    message:
+      title: Extract links from pasted email text
+      intro: Paste email text, forwarded messages or raw HTML source. Only Outlook Safe Links URLs are extracted; the source is treated as plain text.
+      placeholder: Paste an email or message containing Outlook Safe Links...
+      extract: Extract and decode links
+      copy: Copy decoded destinations
+      summary: "{success} of {total} extracted links decoded; {failed} failed."
+      position: "Line {line}, column {column}"
+      privacy: "Processed locally in this browser. No HTML is rendered, no links are opened or fetched, and no message content is sent anywhere."
+      copied: Decoded destinations copied.
+      copyFailed: Clipboard access failed. Select and copy the decoded destinations manually.
     guide:
       title: How to batch-decode Outlook Safe Links
       intro: The decoder accepts HTTPS Microsoft Outlook Safe Links wrappers and unwraps up to five nested layers. It parses URL text in your browser; it never requests or opens the wrapper or destination.
