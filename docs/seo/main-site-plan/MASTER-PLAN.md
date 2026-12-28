@@ -64,7 +64,7 @@
 - 不修改受保护的 S1–S12 / S1′ 公共文案、标题、H1、描述、FAQ、About、Privacy、Terms，除非先完成正式解冻与内容审批。
 - 不引入付费墙、订阅、付费 API quota、checkout、云存储付费 upsell 或联盟链接替代免费产品模式。
 
-## 1. 当前已核实基线
+## 1. 历史基线快照（2026-12-18；当前状态以顶部续记为准）
 
 **当前 Main / 最新 docs 与应用 SHA：** `ec43cb3ba1974d9e667da2140a5dbc7cc5505d87`（PR #641 merge）。  
 **最近用户可见 Production build marker：** 精确 `ec43cb3ba1974d9e667da2140a5dbc7cc5505d87`；Post-deploy Smoke #50318523515 与 Main-only Crawl #50318523367 均 SUCCESS。  
