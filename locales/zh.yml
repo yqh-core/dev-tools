@@ -1616,6 +1616,9 @@ tools:
       title: 批量解码 Outlook Safe Links
       intro: 每行粘贴一个 Microsoft Outlook Safe Links 地址，一次处理多条邮件链接。
       instructions: 空行会忽略；每条非空行独立解码并保留原始行号。复制时只包含成功提取的目标地址。
+      extractMessage: 从邮件正文提取链接
+      noLinksFound: 未找到 Outlook Safe Links 链接。
+      sourcePosition: "第 {line} 行，第 {column} 列"
       placeholder: 每行粘贴一个 Outlook Safe Links 地址...
       decode: 开始批量解码
       copy: 复制成功结果
