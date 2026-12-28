@@ -1,3 +1,41 @@
+# Current Mainline pointer — 2026-12-29 00:31 JST (PR #683 merged; Batch 0 closed; P0-F active)
+
+> **Authoritative implementation scope:** DigDevBox Main only — `https://www.digdevbox.com/` / `yqh-core/dev-tools`. Sibling sites remain deferred. No GSC, GA4, Bing performance, visits, impressions, clicks, rankings, search volume, ad performance or revenue data was inspected.
+
+**Latest Main HEAD:** `74ac77b88ec7acbc841a7ad031de5f67ba33f027` (PR #683 merged; documentation-only).
+**Accepted Production build marker:** `b682438a83d03ab97f7ee9c9743ce983a74689f6`. No new application deployment is implied by the docs-only Main commits.
+
+## Current gates — checked 2026-12-29 00:31 JST
+
+- PR [#683](https://github.com/yqh-core/dev-tools/pull/683) merged as `74ac77b88ec7acbc841a7ad031de5f67ba33f027`; it records the current Google Search Central guidance checkpoint.
+- Batch 0 Production marker acceptance [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) is CLOSED / completed. Post-deploy Smoke [#52335555227](https://github.com/yqh-core/dev-tools/actions/runs/52335555227) passed browser/Googlebot marker parity across 32 priority routes, including `/http-headers/`; Production homepage visual passed 8/8. Historical serving-layer cause remains UNKNOWN.
+- Independent Main-only Production crawl [#52335555095](https://github.com/yqh-core/dev-tools/actions/runs/52335555095) and downstream quality gate completed SUCCESS: 260/260 HTTP 200, zero 404s, zero redirects; 198/198 indexable HTML rows had Title, meta description and H1. This is technical crawl evidence, not Google indexing or ranking evidence.
+- P0-F is the sole active Main product-code batch: [PR #682](https://github.com/yqh-core/dev-tools/pull/682), exact head `cc762bb03daea23291e45b1592a267f15ee74e2d`. At 00:31 JST its exact-head CI #52337436220 was QUEUED and Verify #52337436121 was PENDING (only the docs-only classifier job had started). Do not merge or claim acceptance until all applicable exact-head checks and Preview are terminal and successful.
+- Duplicate candidate [PR #681](https://github.com/yqh-core/dev-tools/pull/681) is CLOSED / superseded by #682. Old PR #662 checks remain invalid and must not be reused.
+- WSL2 Main runbook is being transplanted from stale PR #680 into a current-Main docs PR. PR #680 is non-mergeable after Main advanced; do not merge it as-is. The runbook documents local exact-SHA validation only; no local WSL execution is claimed, and it does not register/reroute a GitHub Actions runner.
+- DigImg's `digimg-wsl2` runner remains repository-scoped to private `yqh-core/digimg`; do not reuse it for public `dev-tools`, change runner routing, tokens, secrets, billing or workflows. A standalone WSL-environment repository was not identified in the connected repository search; the current verifiable material is DigImg's WSL execution record plus the DigDevBox local runbook.
+
+## Commercialization and content boundaries
+
+- All user-facing tools remain free and local-first; Google organic Search is the primary acquisition channel.
+- Future affiliate/referral and qualified lead generation remain future-gated by partner fit, user intent, and privacy/consent readiness. Lead capture must be separate, optional, user-initiated, minimal, clearly disclose recipient/purpose/fields, and be revocable. Never sell, forward or monetize content pasted into free tools.
+- AdSense #196 remains BLOCKED / UNKNOWN. No account review, ad placement, lead form, affiliate link, CMP, consent, analytics, or public-copy change is part of this batch.
+- Preserve S1–S12 / S1′ frozen copy, six-video integrated methodology, SEO Growth Engineering Skill v1.0.5, existing route/keyword/cluster registries, 121 tool routes and the 30% guide-novelty floor. No thin URLs, parallel keyword maps, sibling-site SEO, traffic inspection or bulk rewrite.
+
+## SEO strategy and artifacts
+
+- [Main-site master plan](main-site-plan/MASTER-PLAN.md)
+- [121-tool competitor matrix](main-site-plan/TOOL-COMPETITOR-MATRIX.md)
+- [Execution playbook](main-site-plan/EXECUTION-PLAYBOOK.md)
+- [Batch plan](main-site-plan/BATCH-PLAN.md)
+- [Six-video integrated methodology](methodology/six-video-integrated-methodology-v1.0.md)
+- [SEO operating skill](skill/SKILL.md)
+- [Google Search guidance checkpoint](references/google-search-guidance-checkpoint-2026-12-29.md)
+- [Google Search Central Community field notes](references/google-search-community-notes-2026-12-29.md)
+- [Main WSL2 local validation runbook](../operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md)
+
+---
+
 # Current Mainline pointer — 2026-12-29 00:18 JST (PR #678 merged; #622 still open)
 
 > **Authoritative SEO implementation scope:** DigDevBox Main only — `https://www.digdevbox.com/` / `yqh-core/dev-tools`. Sibling sites remain deferred. No GSC, GA4, Bing performance, visits, impressions, clicks, rankings, search volume, ad performance or revenue data was inspected.
