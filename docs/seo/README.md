@@ -1,3 +1,22 @@
+# Current Mainline pointer — 2026-12-29 02:52 JST (PR #702 merged; P0-G #701 Verify queued)
+
+> **Authoritative implementation scope:** DigDevBox Main only — `https://www.digdevbox.com/` / `yqh-core/dev-tools`. Sibling-site implementation remains deferred. No GSC, GA4, traffic, rankings, search volume, ad performance or revenue data was accessed.
+
+**Latest Main HEAD:** `009b1c7e40952408edb6fae2b90c6634b148e0ce` (PR #702 merged; documentation-only).
+**Last accepted Production application marker:** `b682438a83d03ab97f7ee9c9743ce983a74689f6`. PR #702 does not imply a Production deployment.
+
+## Current gates
+- **Batch 0 / #622:** CLOSED. Preserve prior accepted production marker parity, homepage visual 8/8 and 260/260 technical crawl evidence as technical acceptance only, not Google indexation or ranking evidence.
+- **P0-F:** Regex Tester PR #682 merged; Issue #657 closed.
+- **P0-G:** Draft PR [#701](https://github.com/yqh-core/dev-tools/pull/701), exact head `fc2336db631511e4af1a5b9365e5e42538ff089d`, based on `bb28588a215aacfc68de1a194f35a33bd71ee991`. Exact-head CI #52359995251 SUCCESS; Verify #52359995261 QUEUED. Keep draft; do not treat as accepted until Verify is terminal-success and the diff is reviewed. PR #702 advanced Main after this branch point; after Verify completes, transplant to current Main and require fresh exact-head CI/Verify.
+- **P0-H:** Issue [#698](https://github.com/yqh-core/dev-tools/issues/698) research ready; implementation remains gated behind P0-G. Leading candidate is inert-text extraction of Outlook Safe Links from pasted email content, subject to strict no-fetch/no-render/privacy tests.
+- **WSL:** Separate open-source WSL repo remains unidentified in the connected 18-repository inventory. Do not conflate it with private DigImg WSL. Exact repository URL required before inspection or use.
+- **Commercialization:** all tools remain free/local-first. Future affiliate/referral/qualified-lead partnerships require fit, disclosure and privacy readiness; never sell or forward free-tool inputs. AdSense status remains separately tracked; no application or account change in this batch.
+
+See [dated execution checkpoint](methodology/execution-checkpoint-2026-12-29-0252.md) and [Google Search Central Community notes](../references/google-search-community-notes-2026-12-29.md).
+
+---
+
 # Current Mainline pointer — 2026-12-29 02:27 JST (Main 9ca692; P0-G #697 Verify running)
 
 > **Authoritative implementation scope:** DigDevBox Main only — `https://www.digdevbox.com/` / `yqh-core/dev-tools`. Sibling-site SEO implementation remains deferred. No GSC, GA4, traffic, rankings, search volume, ad performance or revenue data was accessed.
