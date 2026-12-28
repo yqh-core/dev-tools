@@ -25,13 +25,13 @@ describe('decodeBasicAuthHeader', () => {
   });
 
   it('rejects decoded credentials containing control characters', () => {
-    expect(() => decodeBasicAuthHeader(`Basic ${textToBase64('svc:pass\\r\\nX-Test: injected')}`))
+    expect(() => decodeBasicAuthHeader(`Basic ${textToBase64('svc:pass\r\nX-Test: injected')}`))
       .toThrow('cannot contain control characters');
   });
 
   it('detects control characters without rejecting ordinary UTF-8', () => {
     expect(hasBasicAuthControlCharacters('münchen:pässword')).toBe(false);
-    expect(hasBasicAuthControlCharacters('svc\\u0001admin')).toBe(true);
+    expect(hasBasicAuthControlCharacters('svc\u0001admin')).toBe(true);
   });
 
   it('rejects malformed Base64', () => {
@@ -51,9 +51,9 @@ describe('buildBasicAuthExamples', () => {
 
     expect(examples.url).toBe('https://api.example.com/v1/users?active=true');
     expect(examples.curl).toContain('--user "$BASIC_AUTH_USERNAME:$BASIC_AUTH_PASSWORD"');
-    expect(examples.curl).toContain('\\'https://api.example.com/v1/users?active=true\\'');
-    expect(examples.nodeFetch).toContain('Buffer.from(credentials, \\'utf8\\').toString(\\'base64\\')');
-    expect(examples.nodeFetch).toContain('headers: { Authorization: \\'Basic \\' + token }');
+    expect(examples.curl).toContain('\'https://api.example.com/v1/users?active=true\'');
+    expect(examples.nodeFetch).toContain('Buffer.from(credentials, \'utf8\').toString(\'base64\')');
+    expect(examples.nodeFetch).toContain('headers: { Authorization: \'Basic \' + token }');
     expect(examples.pythonRequests).toContain('import base64');
     expect(examples.pythonRequests).toContain('credentials.encode("utf-8")');
     expect(examples.pythonRequests).toContain('base64.b64encode(credentials.encode("utf-8")).decode("ascii")');
@@ -65,23 +65,21 @@ describe('buildBasicAuthExamples', () => {
   });
 
   it('uses UTF-8 bytes for ASCII and non-Latin-1 credential examples', () => {
-    const asciiCredentials = 'demo:example';
-    const unicodeCredentials = '東京:päss🔐';
-    const asciiToken = Buffer.from(asciiCredentials, 'utf8').toString('base64');
-    const unicodeToken = Buffer.from(unicodeCredentials, 'utf8').toString('base64');
+    const asciiToken = Buffer.from('demo:example', 'utf8').toString('base64');
+    const unicodeToken = Buffer.from('東京:päss🔐', 'utf8').toString('base64');
     const examples = buildBasicAuthExamples('https://api.example.com/v1/users');
 
     expect(asciiToken).toBe('ZGVtbzpleGFtcGxl');
     expect(unicodeToken).toBe('5p2x5LqsOnDDpHNz8J+UkA==');
-    expect(textToBase64(asciiCredentials)).toBe(asciiToken);
-    expect(textToBase64(unicodeCredentials)).toBe(unicodeToken);
+    expect(textToBase64('demo:example')).toBe(asciiToken);
+    expect(textToBase64('東京:päss🔐')).toBe(unicodeToken);
     expect(examples.pythonRequests).toContain('credentials.encode("utf-8")');
     expect(examples.pythonRequests).not.toContain('auth=(');
   });
 
   it('safely quotes a URL containing a single quote for a POSIX shell', () => {
-    const examples = buildBasicAuthExamples('https://api.example.com/a\\'b');
-    expect(examples.curl).toContain(String.raw`'https://api.example.com/a'\\''b'`);
+    const examples = buildBasicAuthExamples('https://api.example.com/a\'b');
+    expect(examples.curl).toContain(String.raw`'https://api.example.com/a'\''b'`);
   });
 
   it('rejects invalid URLs and non-HTTP schemes', () => {
