@@ -95,3 +95,13 @@ The existing EN/ZH Regex Tester guide says input length is limited. The reviewed
 ## 7. Evidence boundary
 
 No GSC, GA4, Bing performance, traffic, ranking, search-volume, ad-performance or revenue data was accessed. Competitor features were checked from public product pages/docs; Reddit comments are qualitative anecdotes. No sister-site work, production configuration, DNS, Cloudflare, Worker, billing, AdSense or consent changes were made.
+
+
+## 8. Implementation checkpoint — 2026-12-28
+
+- PR: [#662](https://github.com/yqh-core/dev-tools/pull/662), branch `fix/p0-f-regex-unicode-flag-validation-20261228`, latest head `b59e336ef407d07dce083df051820b10064a2d1f`.
+- The component validator now receives the active flags and watches flag changes; the `u` and `v` toggles now clear the opposite mode.
+- Browser regression coverage includes Unicode property escapes under `u`, valid Unicode property-set intersection under `v`, and toggling between the two. The service explanation fixture was changed to a valid `v`-mode expression.
+- Node 22.16.0 runtime smoke: `\\p{L}+` with `dgu` matched `abc` and `αβ`; `[\\p{Letter}&&\\p{ASCII}]+` with `dgv` matched only `abc` in `abc αβ 123`.
+- The first PR CI #52325291468 and Verify #52325291514 ran on the previous head `a8a3427c80b46d680ac59fb55123a983f2d56150` and were cancelled after the branch advanced. The latest head has no CI / Verify / Build / Preview result. Do not claim validation or merge readiness.
+- The WSL environment repository is not present in the 18 connected `yqh-core` repositories. Full local validation remains unavailable until its exact repository URL/access is supplied. Do not retry Actions or weaken gates merely to manufacture a green status.
