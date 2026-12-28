@@ -25,6 +25,25 @@ describe('matchRegex', () => {
     expect(results.map(result => result.index)).toEqual([0, 1, 2]);
   });
 
+  it('requires sticky matches at lastIndex and continues only when global is also enabled', () => {
+    expect(matchRegex('a', 'ba', 'dy')).toHaveLength(0);
+    expect(matchRegex('a', 'bba', 'dy', 1)).toHaveLength(0);
+    expect(matchRegex('a', 'bba', 'dy', 2).map(result => result.index)).toEqual([2]);
+    expect(matchRegex('a', 'a a', 'dy').map(result => result.index)).toEqual([0]);
+    expect(matchRegex('a', 'a a', 'dgy').map(result => result.index)).toEqual([0]);
+    expect(matchRegex('a', 'aa', 'dgy').map(result => result.index)).toEqual([0, 1]);
+  });
+
+  it('advances through zero-width global sticky matches without looping forever', () => {
+    const results = matchRegex('(?=a)', 'aaa', 'dgy');
+    expect(results.map(result => result.index)).toEqual([0, 1, 2]);
+  });
+
+  it('advances zero-width sticky matches by Unicode code point', () => {
+    const results = matchRegex('(?=.)', '😀a', 'dgyu');
+    expect(results.map(result => result.index)).toEqual([0, 2]);
+  });
+
   it('uses JavaScript UTF-16 source offsets while matching Unicode code points', () => {
     const results = matchRegex('.', '😀a', 'dgu');
     expect(results.map(result => ({ index: result.index, value: result.value }))).toEqual([
