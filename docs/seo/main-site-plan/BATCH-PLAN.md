@@ -1,13 +1,13 @@
-## Latest execution update — 2026-12-29 03:06 +08 (reconciled to Main c0033a9)
+## Latest execution update — 2026-12-29 03:21 +08 (reconciled to Main 7b3cf82)
 
-- Current Main HEAD: `c0033a9d65142a668de82f399420c5e2619f1f6e` (docs-only PR #703). Main push CI #52364381085 and Verify #52364381072 both SUCCESS. Post-deploy SEO smoke #52364462991, SEO production crawl #52364462931 and API Studio smoke #52364463012 also SUCCESS. These do not imply a new Production application deployment; accepted Production marker remains `b682438a83d03ab97f7ee9c9743ce983a74689f6`.
-- P0-F Regex Tester PR #682 is merged. Batch 0 remains closed within its recorded technical acceptance scope.
-- P0-G PR #704 remains Draft at head `6ae6dbaa7cba8c8cd1578c49876e4bcd09ced450`, based on `009b1c7e40952408edb6fae2b90c6634b148e0ce`; Main has advanced one docs-only commit to `c0033a9...`. Verify #52363225129 is IN_PROGRESS: classifier passed, typecheck/build passed, Chromium E2E is still running, API Studio is skipped. No exact-head CI run was found. Do not merge or reuse old checks; after terminal Verify, transplant the reviewed three-file patch to current Main and require fresh exact-head CI/Verify.
-- P0-H Issue #698 remains research-only and sequenced after P0-G.
-- Separate open-source WSL repository remains unidentified in the 18 connected `yqh-core` repositories and owner-scoped search. Require its exact URL before inspection/use; never reuse DigImg's private runner.
+- Current Main HEAD: `7b3cf8209a323920939b9ccf52e235439f770519` (PR #703 docs-only). Main push CI #52365451295 and Verify #52365451306 both SUCCESS. Accepted Production application marker remains `b682438a83d03ab97f7ee9c9743ce983a74689f6`; documentation-only changes do not imply a new deployment.
+- P0-F Regex Tester PR #682 is merged. Batch 0 / Issue #622 is closed within its recorded technical acceptance scope.
+- P0-G PR #704 remains Draft at exact head `b3b0e1e903d8043b7b9d4b8a7148384178baed50`, based directly on current Main: 1 commit ahead / 0 behind; only three intended Basic Auth Generator files changed. Exact-head CI #52366874811 SUCCESS; Verify #52366874850 IN_PROGRESS as of 03:21 +08. Do not merge or reuse stale-head checks; inspect terminal Verify and final diff first.
+- P0-H Issue #698 remains research/acceptance-only and gated behind P0-G.
+- Separate open-source WSL repository remains unidentified in the connected 18-repository inventory and owner-scoped WSL search. Require exact URL before inspection/use; never reuse DigImg's private runner.
 - No GSC/GA4/traffic/ranking/search-volume/ad/revenue data accessed. All tools remain free and local-first; preserve S1–S12 / S1′ freezes.
 
-See [03:06 execution checkpoint](../methodology/execution-checkpoint-2026-12-29-0306.md).
+See [03:21 execution checkpoint](../methodology/execution-checkpoint-2026-12-29-0321.md).
 
 ---
 
