@@ -84,6 +84,7 @@ jobs:
             inspectLiveDeploymentIdentity,
             inspectNonDeployableMainAdvance,
             inspectProvenDescendantDeploymentIdentity,
+            readCoderkitPreviewOrigin,
           } from './scripts/lib/deployment-identity.mjs';
           import { pollUntil } from './scripts/lib/deployment-polling.mjs';
           if (process.env.SOURCE_CONCLUSION !== 'success') {
@@ -662,6 +663,54 @@ jobs:
                   sequentialProbes.push({ label, error: error?.message || String(error) });
                 }
               }
+              // Compare the exact accepted Pages deployment preview with the same route and
+              // user agents. This is diagnostic only: Production still fails closed below.
+              const previewProbes = [];
+              let previewOrigin = '';
+              try {
+                const previewPayload = await githubJson('https://api.github.com/repos/'
+                  + process.env.GITHUB_REPOSITORY + '/commits/' + acceptedProductionBuildSha
+                  + '/check-runs?per_page=100');
+                const previewCheck = (previewPayload.check_runs || []).find((item) =>
+                  item.head_sha === acceptedProductionBuildSha
+                    && item.name === 'Cloudflare Pages: coderkit'
+                    && item.status === 'completed'
+                    && item.conclusion === 'success'
+                );
+                previewOrigin = readCoderkitPreviewOrigin(previewCheck?.output?.summary);
+                if (!previewOrigin) {
+                  previewProbes.push({
+                    error: 'No validated exact-deployment coderkit.pages.dev preview URL in the successful Pages check summary.',
+                  });
+                } else {
+                  for (const [label, probeUa] of [['Googlebot', ua], ['normal-browser', browserUa]]) {
+                    try {
+                      const response = await fetch(previewOrigin + path, {
+                        redirect: 'follow',
+                        headers: { 'user-agent': probeUa, 'cache-control': 'no-cache' },
+                        signal: AbortSignal.timeout(10_000),
+                      });
+                      const body = await response.text();
+                      previewProbes.push({
+                        label,
+                        ...describeBuildMarkerResponse({
+                          response,
+                          body,
+                          finalUrl: response.url,
+                          redirected: response.redirected,
+                        }),
+                      });
+                    } catch (error) {
+                      previewProbes.push({ label, error: error?.message || String(error) });
+                    }
+                  }
+                }
+              } catch (error) {
+                previewProbes.push({
+                  error: 'Unable to inspect exact-deployment Pages preview: ' + (error?.message || String(error)),
+                });
+              }
+
               throw new Error(path + ' Production HTML build marker differs from the accepted homepage build: '
                 + JSON.stringify({
                   acceptedProductionBuildSha,
@@ -670,6 +719,12 @@ jobs:
                     normalBrowser: describeBuildMarkerResponse(browser),
                   },
                   sequentialProbes,
+                  preview: {
+                    origin: previewOrigin || 'unavailable',
+                    expectedBuildSha: acceptedProductionBuildSha,
+                    diagnosticOnly: true,
+                    probes: previewProbes,
+                  },
                 }));
             }
             const decodeHtmlEntities = (value) => {

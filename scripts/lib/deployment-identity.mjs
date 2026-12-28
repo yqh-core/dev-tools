@@ -2,6 +2,30 @@ import { isDeployableSiteFile } from './site-file-classifier.mjs';
 
 const SHA_PATTERN = /^[a-f0-9]{40}$/i;
 
+/**
+ * Extract only the preview origin belonging to this Cloudflare Pages project.
+ * Check-run summaries are HTML; never trust arbitrary links as a probe base.
+ */
+export function readCoderkitPreviewOrigin(summary) {
+  if (typeof summary !== 'string') return '';
+  const links = [...summary.matchAll(/\\bhref\\s*=\\s*(['"])(https:\\/\\/[^'"]+)\\1/gi)];
+  for (const match of links) {
+    let url;
+    try {
+      url = new URL(match[2]);
+    } catch {
+      continue;
+    }
+    if (url.protocol !== 'https:' || url.username || url.password || url.port
+        || !/^[a-z0-9-]+\\.coderkit\\.pages\\.dev$/i.test(url.hostname)
+        || url.pathname !== '/' || url.search || url.hash) {
+      continue;
+    }
+    return url.origin;
+  }
+  return '';
+}
+
 export function inspectLiveDeploymentIdentity({
   expectedSha,
   liveSha,

@@ -6,9 +6,32 @@ import {
   inspectLiveDeploymentIdentity,
   inspectNonDeployableMainAdvance,
   inspectProvenDescendantDeploymentIdentity,
+  readCoderkitPreviewOrigin,
 } from './deployment-identity.mjs';
 import { waitForExactProductionDeployment } from '../wait-for-seo-production-deploy.mjs';
 
+
+describe('Cloudflare Pages preview URL extraction', () => {
+  it('accepts only an HTTPS preview origin for the coderkit Pages project', () => {
+    expect(readCoderkitPreviewOrigin(
+      "<table><a href='https://8f44c8f0.coderkit.pages.dev'>Preview</a></table>",
+    )).toBe('https://8f44c8f0.coderkit.pages.dev');
+  });
+
+  it('rejects unrelated hosts, deceptive suffixes, non-HTTPS URLs and path-bearing links', () => {
+    for (const summary of [
+      '<a href="https://evil.example/">Preview</a>',
+      '<a href="https://8f44c8f0.coderkit.pages.dev.attacker.example/">Preview</a>',
+      '<a href="http://8f44c8f0.coderkit.pages.dev/">Preview</a>',
+      '<a href="https://8f44c8f0.coderkit.pages.dev/other/">Preview</a>',
+      '<a href="https://coderkit.pages.dev/">Preview</a>',
+      null,
+      '',
+    ]) {
+      expect(readCoderkitPreviewOrigin(summary)).toBe('');
+    }
+  });
+});
 
 describe('post-deploy smoke harness source', () => {
   it('loads smoke helpers from current Main while validating the deployable marker SHA separately', () => {

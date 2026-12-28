@@ -47,6 +47,15 @@ describe('post-deploy route build-marker parity contract', () => {
     expect(productionJob).toContain('Do not purge');
   });
 
+  it('compares the exact accepted Pages preview on route mismatch without weakening the Production gate', () => {
+    expect(productionJob).toContain('readCoderkitPreviewOrigin(previewCheck?.output?.summary)');
+    expect(productionJob).toContain("item.head_sha === acceptedProductionBuildSha");
+    expect(productionJob).toContain('const previewProbes = [];');
+    expect(productionJob).toContain('fetch(previewOrigin + path');
+    expect(productionJob).toContain('diagnosticOnly: true');
+    expect(productionJob).toContain('Production still fails closed below');
+  });
+
   it('runs the existing Phone Parser CSV browser regression against deployed Production', () => {
     const browserJob = workflow.split('production-homepage-visual:')[1] ?? '';
     expect(browserJob).toContain('src/tools/phone-parser-and-formatter/phone-parser-and-formatter.e2e.spec.ts');
