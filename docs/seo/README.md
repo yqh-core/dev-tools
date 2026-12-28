@@ -1,16 +1,16 @@
-# Current Mainline pointer — 2026-12-29 00:31 JST (PR #683 merged; Batch 0 closed; P0-F active)
+# Current Mainline pointer — 2026-12-29 00:43 JST (Batch 0 closed; P0-F exact-head checks active)
 
 > **Authoritative implementation scope:** DigDevBox Main only — `https://www.digdevbox.com/` / `yqh-core/dev-tools`. Sibling sites remain deferred. No GSC, GA4, Bing performance, visits, impressions, clicks, rankings, search volume, ad performance or revenue data was inspected.
 
 **Latest Main HEAD:** `74ac77b88ec7acbc841a7ad031de5f67ba33f027` (PR #683 merged; documentation-only).
 **Accepted Production build marker:** `b682438a83d03ab97f7ee9c9743ce983a74689f6`. No new application deployment is implied by the docs-only Main commits.
 
-## Current gates — checked 2026-12-29 00:31 JST
+## Current gates — checked 2026-12-29 00:43 JST
 
 - PR [#683](https://github.com/yqh-core/dev-tools/pull/683) merged as `74ac77b88ec7acbc841a7ad031de5f67ba33f027`; it records the current Google Search Central guidance checkpoint.
 - Batch 0 Production marker acceptance [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) is CLOSED / completed. Post-deploy Smoke [#52335555227](https://github.com/yqh-core/dev-tools/actions/runs/52335555227) passed browser/Googlebot marker parity across 32 priority routes, including `/http-headers/`; Production homepage visual passed 8/8. Historical serving-layer cause remains UNKNOWN.
 - Independent Main-only Production crawl [#52335555095](https://github.com/yqh-core/dev-tools/actions/runs/52335555095) and downstream quality gate completed SUCCESS: 260/260 HTTP 200, zero 404s, zero redirects; 198/198 indexable HTML rows had Title, meta description and H1. This is technical crawl evidence, not Google indexing or ranking evidence.
-- P0-F is the sole active Main product-code batch: [PR #682](https://github.com/yqh-core/dev-tools/pull/682), exact head `cc762bb03daea23291e45b1592a267f15ee74e2d`. At 00:31 JST its exact-head CI #52337436220 was QUEUED and Verify #52337436121 was PENDING (only the docs-only classifier job had started). Do not merge or claim acceptance until all applicable exact-head checks and Preview are terminal and successful.
+- P0-F is the sole active Main product-code batch: [PR #682](https://github.com/yqh-core/dev-tools/pull/682), latest exact head `334d147a21d3422dbcf28140898cbe6b9e63daf5`. Fresh CI #52338327568 is IN_PROGRESS and Verify #52338327571 is QUEUED at this checkpoint. The preceding `cc762bb` checks are stale after the plan correction commit and must not be reused. Keep Draft until the latest exact-head CI, Verify, Build and applicable Preview are terminal and successful.
 - Duplicate candidate [PR #681](https://github.com/yqh-core/dev-tools/pull/681) is CLOSED / superseded by #682. Old PR #662 checks remain invalid and must not be reused.
 - WSL2 Main runbook is being transplanted from stale PR #680 into a current-Main docs PR. PR #680 is non-mergeable after Main advanced; do not merge it as-is. The runbook documents local exact-SHA validation only; no local WSL execution is claimed, and it does not register/reroute a GitHub Actions runner.
 - The recorded WSL2 environment is documented in private `yqh-core/digimg`: [Issue #114](https://github.com/yqh-core/digimg/issues/114) records Ubuntu 24.04.5 / WSL2, Node 22.16.0, npm 10.9.2 and Chromium; [Issue #79](https://github.com/yqh-core/digimg/issues/79) records the hosted-compute hard stop and a 2026-12-28 snapshot of 6 queued / 0 in-progress self-hosted jobs; [Issue #128](https://github.com/yqh-core/digimg/issues/128) records intermittent codeload/archive timeouts. [PR #143](https://github.com/yqh-core/digimg/pull/143) documents a dynamic NAT proxy, but full WSL restart / changed-gateway recovery is unverified; [PR #218](https://github.com/yqh-core/digimg/pull/218) remains Draft. The `digimg-wsl2` runner is repository-scoped and must not be reused for public `dev-tools`.
