@@ -32,7 +32,7 @@ The sticky flag closes a real JavaScript RegExp task-completeness gap without ad
 
 ## Google Search Central method checkpoint
 - Google documents JavaScript processing as crawl, render and index; server-side or pre-rendering remains useful for speed and crawlers that do not execute JavaScript.
-- December 2026 updates clarify JavaScript canonical consistency (Dec 17) and caution against relying on JavaScript-injected `noindex` when a page may need indexing (Dec 15). Preserve source/rendered canonical parity and initial-HTML indexing directives.
+- JavaScript canonical parity and `noindex` guidance were clarified on 2025-12-17 and 2025-12-15 respectively (not 2026). The latest December 2026 Search Central changelog includes 2026-12-07 sitemap guidance: `<lastmod>` must use W3C Datetime and include a timezone offset when a time is supplied; it also includes a 2026-12-11 UGC Fresh Data Program update that is not applicable to this tool site. Preserve source/rendered canonical parity and initial-HTML indexing directives.
 - Use crawlable anchor `href` links, accurate canonical URLs, Sitemap as discovery support, and `lastmod` only when the actual significant page modification time is known and accurate.
 - People-first task completion, original evidence and technical eligibility remain the basis; no crawler pass guarantees inclusion or ranking.
 - Six-video methodology remains: observe SERP and user jobs; map query clusters to one suitable URL; choose the right page format; create genuinely useful tools/content; pass on-page and technical QA; build trust/distribution; iterate with evidence. The user's no-traffic instruction overrides the measurement chapter for this execution cycle.
