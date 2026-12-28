@@ -1,3 +1,16 @@
+## Latest execution update — 2026-12-29 04:55 +08 (P0-H merged)
+
+- Main HEAD: `97407954a1c931e4ce309a97db806a9943548a5e`, PR #712 squash-merged.
+- Issue #698 / P0-H completed on the existing `/safelink-decoder/` route. Feature and safety contract are recorded in the merged implementation. Exact-head CI #52380914317 and Verify #52380914389 both SUCCESS.
+- Post-merge CI #52383491665 is IN_PROGRESS; post-merge Verify #52383491678 is QUEUED. Wait for terminal results; no duplicate dispatch.
+- No Production deployment or public SEO metadata/route change. Accepted Production marker remains `b682438a83d03ab97f7ee9c9743ce983a74689f6`.
+- Separate open-source WSL repo still unidentified in the 18-repo connected inventory; do not reuse DigImg's private runner. No local WSL run claimed.
+- No traffic/GSC/GA4/ranking/search-volume/ad/revenue data accessed.
+
+See [P0-H merged closeout checkpoint](../methodology/execution-checkpoint-2026-12-29-0455.md).
+
+---
+
 ## Latest execution update — 2026-12-29 03:54 +08 (P0-H implementation started)
 
 - Current implementation base: `0e2014299edb491dfbf8671306cca88ad58d6fb1`; accepted Production application marker remains `b682438a83d03ab97f7ee9c9743ce983a74689f6`.
