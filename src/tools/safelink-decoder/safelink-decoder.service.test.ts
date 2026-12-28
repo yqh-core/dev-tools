@@ -172,6 +172,12 @@ describe('extractSafeLinksFromMessage', () => {
     expect(results[0].decodedUrl).toBe('https://example.com/path?a=1');
   });
 
+  it('does not treat a suffix-like lookalike hostname as an Outlook candidate', () => {
+    const lookalike = 'https://nam01.safelinks.protection.outlook.com.attacker.example/?url=https%3A%2F%2Fexample.com';
+    const { results } = extractSafeLinksFromMessage('Message: ' + lookalike);
+    expect(results).toEqual([]);
+  });
+
   it('surfaces HTTP Outlook wrappers as invalid rather than silently skipping them', () => {
     const httpWrapper = 'http://nam01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.com';
     const { results } = extractSafeLinksFromMessage('Message: ' + httpWrapper);
