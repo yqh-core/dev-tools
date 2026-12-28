@@ -100,6 +100,10 @@
 - 近期 Search Central 社区案例讨论了博客页较快被发现、交互式考试工具页却未被索引的情况。社区回复建议区分“已发现未抓取”和“已抓取未收录”，检查工具页的独立服务端内容、与模板页的差异及上下文内链；这是个案和专家建议，不是 Google 对 DigDevBox 的诊断，也不构成索引保证。对主站的可迁移结论是：工具页必须在初始 HTML 中呈现具体任务价值，不能只依赖重复的交互组件。不要因此查看或刷新本项目的 Search Console 数据。
 - 社区案例：https://support.google.com/webmasters/thread/482333549/new-next-js-site-blog-pages-indexing-quickly-but-interactive-exams-tool-pages-are-not-indexed?hl=en
 
+- 2026-12-27 Search Central Community 讨论了 sitemap 状态仍 pending、URL live test 可访问和手动 Request indexing quota。Product Expert 的建议是不要把手动请求当作批量提交机制；优先维护 sitemap 与可发现的内部链接，并让常规抓取推进。此为社区建议，不替代 Google 官方文档，也不意味着本项目需要查看 GSC 或重复请求收录。
+- 社区案例：https://support.google.com/webmasters/thread/482916468/indexing-and-crawling?hl=en
+- Google JavaScript SEO 基础文档：https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+
 ## 7. 决策
 
 - 保留两个独立 URL、现有 P0 关键词映射、S1′ 标题和现有 SEO 注册架构。
