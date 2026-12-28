@@ -1,3 +1,19 @@
+## Latest execution update — 2026-12-29 03:34 +08 (Main 8d8bde0; P0-H decision completed)
+
+- Current Main HEAD: `8d8bde0edb730d03e424866c0b17846da24ae4c0`. The latest commit reconciles the P0-G product merge with SEO documentation; it is not a new application deployment.
+- P0-G Basic Auth Generator is integrated by PR #704 at product merge SHA `764aa41ef1290418c2751561dbf3d3df1b588a33`. Exact-head CI #52366874811 and Verify #52366874850 passed on `b3b0e1e903d8043b7b9d4b8a7148384178baed50`. PR #708 is closed/unmerged as a duplicate transplant; do not reopen or reuse its checks.
+- P0-H Issue #698 source review is complete. Decision: **DIFFERENTIATE** with a bounded whole-message Safe Links text-extraction workflow, retaining the existing line-based and single-link modes. Extract only actual Outlook Safe Links candidates from inert pasted text; preserve order, duplicates and source positions; no HTML execution, fetch, navigation, redirect following, telemetry, external API or safety verdict.
+- P0-H acceptance tests must cover plain text, pasted HTML source, quoted/forwarded messages, multiple links per line, punctuation/brackets, ampersand escaping, nested wrappers, duplicates, malformed/oversized input, exact source positions, mobile/keyboard/screen-reader behavior and network non-interaction. Keep the feature browser-local and free. No code merge or test success is claimed by this decision record.
+- P0-F and Batch 0 remain closed within their recorded technical acceptance scope. The accepted Production marker remains `b682438a83d03ab97f7ee9c9743ce983a74689f6`; neither documentation commits nor the P0-G code merge alone establish a new Production deployment.
+- Google Search Central updates were rechecked 2026-12-29. Keep accurate optional `lastmod` only for verified significant changes; retain current no-`lastmod` behavior. Preserve correct 404/410 semantics, canonical parity, initial-HTML discoverability and people-first task value. Community threads are anecdotal, not ranking rules. No frozen route, title, H1, metadata, FAQ, keyword map, canonical, sitemap or locale change is authorized.
+- The separate open-source WSL repository remains unidentified in the connected `yqh-core` inventory/search. Require its exact URL before inspection. Do not reuse DigImg's private runner or reroute workflows. WSL local checks cannot create hosted required checks or bypass GitHub API/service limits.
+- All user-facing tools remain free/local-first. Future affiliate/lead partnerships must be relevant, disclosed, optional and user-initiated; never sell or forward free-tool inputs. AdSense remains blocked/unknown under its existing gate.
+- No GSC, GA4, traffic, ranking, search-volume, ad-performance or revenue data accessed.
+
+See [2026-12-29 03:34 execution checkpoint](../methodology/execution-checkpoint-2026-12-29-0334.md).
+
+---
+
 ## Latest execution update — 2026-12-29 03:32 +08 (P0-G merged; P0-H unblocked)
 
 - P0-G product merge commit: `764aa41ef1290418c2751561dbf3d3df1b588a33` (PR #704 squash merge); subsequent documentation-only SEO sync commits are on top of this merge. PR #704 exact-head CI #52366874811 and Verify #52366874850 both SUCCESS on `b3b0e1e903d8043b7b9d4b8a7148384178baed50`; the three-file diff was reviewed before merge.
