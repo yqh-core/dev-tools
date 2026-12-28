@@ -1,3 +1,17 @@
+## Latest execution update — 2026-12-29 05:00 +08 (P0-H merged; release gates pending)
+
+- Current Main HEAD at checkpoint: `8f87ff86a1d410727ce64a23bfd9b7716f62875f` (PR #717, docs-only P0-I KEEP decision). Main CI #52383804015 and Verify #52383803942: SUCCESS.
+- P0-G Basic Auth: PR #704 merged.
+- P0-H / Issue #698: PR #712 merged at `97407954a1c931e4ce309a97db806a9943548a5e`; exact-head CI #52380914317 and Verify #52380914389: SUCCESS. Post-merge Main CI #52383491665 and Verify #52383491678: SUCCESS.
+- P0-H post-deploy gates remain IN_PROGRESS: Smoke #52383576549 (homepage visual capture still running) and Production Crawl #52383576636 (polite crawl still running). Do not duplicate-dispatch, claim Production acceptance or start another product-code batch until both are terminal-success and deployed marker parity is confirmed.
+- P0-I Percentage Calculator: KEEP; existing seven-mode, batch/sequential, explanation, privacy and responsive/keyboard implementation already covers reviewed user problems. No code or frozen-copy change justified.
+- Next after release gates: reassess separate Regex Tester sticky `y` flag issue #664 against current Main; preserve Worker timeout/recovery, `u/v` exclusivity, zero-width termination and S1–S12 / S1′ copy freeze.
+- Connected inventory: 18 `yqh-core` repositories; no standalone open-source WSL repository found by owner-scoped search. Exact WSL repository URL still required. DigImg private runner remains DigImg-only; no runner/workflow migration.
+- No GSC, GA4, traffic, ranking, search-volume, ad-performance or revenue data accessed. All tools remain free/local-first; never sell or forward free-tool inputs. Affiliate/lead partnerships remain future, separate and consent-based.
+- Current checkpoint: [execution-checkpoint-2026-12-29-0500.md](../methodology/execution-checkpoint-2026-12-29-0500.md).
+
+---
+
 ## Latest execution update — 2026-12-29 (P0-H merged; P0-I reviewed)
 
 - Current Main HEAD: `5aa2a0ca2befdb10b1e33734af0f4f3ee5f82c5c`. PR #716 merged a docs-only P0-H closeout and Mainline handoff.
