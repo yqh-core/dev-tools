@@ -21,6 +21,7 @@ const batchCopyStatus = ref('');
 const messageInput = ref('');
 const messageResults = ref<SafeLinksMessageResult[]>([]);
 const messageCopyStatus = ref('');
+const messageProcessed = ref(false);
 const messageSuccessCount = computed(() => messageResults.value.filter(result => result.decodedUrl).length);
 const messageFailureCount = computed(() => messageResults.value.filter(result => result.error).length);
 const messageSummary = computed(() => messageResults.value.length
@@ -50,15 +51,19 @@ watch(batchInput, () => {
 watch(messageInput, () => {
   messageResults.value = [];
   messageCopyStatus.value = '';
+  messageProcessed.value = false;
 });
 
 function extractMessageLinks(): void {
   messageResults.value = extractSafeLinksFromMessage(messageInput.value);
+  messageProcessed.value = true;
 }
 
 async function copyMessageResults(): Promise<void> {
   const urls = messageResults.value.map(result => result.decodedUrl).filter((url): url is string => Boolean(url));
-  if (!urls.length) return;
+  if (!urls.length) {
+    return;
+  }
   try {
     await navigator.clipboard.writeText(urls.join('\n'));
     messageCopyStatus.value = t('tools.safelink-decoder.message.copied');
@@ -195,6 +200,9 @@ async function copySuccessfulBatchResults(): Promise<void> {
         </div>
         <p v-if="messageSummary" class="mt-3 text-sm" role="status" data-test-id="safelink-message-summary">
           {{ messageSummary }}
+        </p>
+        <p v-if="messageProcessed && messageResults.length === 0" class="mt-3 text-sm" role="status">
+          {{ t('tools.safelink-decoder.message.noLinks') }}
         </p>
         <p v-if="messageCopyStatus" class="mt-1 text-sm" role="status">{{ messageCopyStatus }}</p>
         <div v-if="messageResults.length" class="mt-3 space-y-2" aria-live="polite">
