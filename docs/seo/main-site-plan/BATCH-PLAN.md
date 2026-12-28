@@ -33,8 +33,11 @@
 - Lead generation 仅能通过单独、明确、可撤回的用户主动提交与知情同意；必须披露接收方、用途和必要字段。严禁出售、转发用户粘贴到免费工具中的代码、JSON、token、文件、密钥或其他工具输入。
 - AdSense Issue #196 继续按现有状态 BLOCKED / UNKNOWN；本续记不构成审核授权，不修改广告、CMP、consent 或账户设置。
 
-### WSL 开源环境的可见性边界
-本次 GitHub 连接当前可列出的 `yqh-core` 仓库为 18 个，未发现可确认对应新 WSL 环境的仓库；按仓库名搜索 WSL 也没有返回匹配项。不得猜测仓库身份、替用户改其 runner / token / workflow，或声称已验证该环境。拿到准确仓库 URL 或完成 GitHub App 仓库授权后，再独立审查其 README、脚本、凭据处理、权限最小化、runner 生命周期、成本和可复现性；它不改变主站 SEO 范围。
+### WSL2 执行环境与 CI 成本边界（2026-12-28）
+- 已找到 DigImg 的 WSL2 执行环境记录：Issues #79 / #114 / #128 和 PR #143。Ubuntu 24.04.5、Node 22.16.0 / npm 10.9.2，Runner digimg-wsl2-01 / digimg-wsl2。
+- Issue #79 最新快照为 6 queued / 0 running；当前检查的 DigImg PR #254 / #249 / #229 jobs 仍 queued。不得重复派发、不得使用 Hosted Compute、不得复用隔离的 Windows Runner #65，也不得在 Runner 恢复前继续向 DigImg 推送触发 CI 的变更。
+- digdevbox-design-system/ops/runner-fleet/README.md 是另一套 Windows runner fleet，不是 WSL；该文档还记录 Administrator 账户运行的安全偏离。
+- dev-tools 是公开仓库；GitHub 官方文档说明公开仓库的标准 Hosted runners 免费。因此主站继续使用现有公共 Runner，不为节省私有仓库额度而强制迁移到 WSL；WSL 重点服务私有 DigImg 和本地验证。https://docs.github.com/en/billing/concepts/product-billing/github-actions
 
 ---
 
