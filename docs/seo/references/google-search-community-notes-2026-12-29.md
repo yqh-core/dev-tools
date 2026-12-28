@@ -45,6 +45,11 @@ The thread describes JavaScript-injected navigation and missing descriptive hub 
 
 **Safe takeaway:** retain regression tests for actual initial-HTML anchors and contextual links from useful hubs. Do not launch bulk indexing requests or infer a crawl-budget problem from forum anecdotes.
 
+
+## Sitemap freshness and `lastmod` — Search Central update 2026-12-07
+
+Google's current [sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) says `<lastmod>` is optional and should be included only when the value is consistently and verifiably accurate. It should describe the last significant page update, not a build or deployment timestamp. A date-only value is valid; if a time is included, include its timezone offset. Google ignores `<priority>` and `<changefreq>`. DigDevBox's current `scripts/build-seo.mjs` generator emits no `<lastmod>`; keep this behavior rather than fabricating freshness values. This is a deliberate accuracy choice, not a missing SEO requirement.
+
 ## DigDevBox execution checklist
 
 For each existing route batch, answer with source or browser evidence:
