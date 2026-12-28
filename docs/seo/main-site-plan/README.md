@@ -1,21 +1,20 @@
-# Current Mainline pointer — 2026-12-29 03:06 +08
+# Current Mainline pointer — 2026-12-29 03:40 +08
 
 > **Authoritative implementation scope:** DigDevBox Main only — `https://www.digdevbox.com/` / `yqh-core/dev-tools`. Sibling-site implementation remains deferred. No GSC, GA4, traffic, rankings, search volume, ad performance or revenue data was accessed.
 
-**Latest Main HEAD:** `c0033a9d65142a668de82f399420c5e2619f1f6e`. Main CI #52364381085 and Verify #52364381072 passed. Post-deploy SEO smoke #52364462991, SEO production crawl #52364462931 and API Studio smoke #52364463012 passed.
-**Last accepted Production application marker:** `b682438a83d03ab97f7ee9c9743ce983a74689f6`; docs-only PR #703 and workflow_run checks do not imply a new application deployment.
+**Latest Main application merge:** `764aa41ef1290418c2751561dbf3d3df1b588a33` (P0-G Basic Auth PR #704). Exact-head CI #52366874811 and Verify #52366874850 passed.
+**Main push CI #52369646047 and Verify #52369645743:** IN_PROGRESS. Verify docs-only classifier passed; Main Chromium validation is running; API Studio validation is correctly skipped. CI lint is running. No Main post-merge acceptance or Production deployment is claimed yet.
+**Last accepted Production application marker:** `b682438a83d03ab97f7ee9c9743ce983a74689f6`.
 
 ## Current gates
-- **Batch 0:** CLOSED within its previously recorded production technical acceptance.
+- **Batch 0:** CLOSED within its recorded production technical acceptance.
 - **P0-F:** Regex Tester PR #682 merged; Issue #657 closed.
-- **P0-G:** Draft PR [#704](https://github.com/yqh-core/dev-tools/pull/704), head `6ae6dbaa7cba8c8cd1578c49876e4bcd09ced450`, base `009b1c7e40952408edb6fae2b90c6634b148e0ce`. Main is now `c0033a9...`, so the PR is one docs-only commit behind. Verify #52363225129 is IN_PROGRESS: classifier, dependency setup, example audit, SEO crawl-gate self-check, typecheck/build and Chromium setup passed; broad Chromium E2E remains in progress; API Studio validation skipped. No exact-head CI run found. Keep Draft; after Verify is terminal, transplant the reviewed patch onto current Main and require fresh exact-head CI/Verify.
-- **P0-H:** Issue [#698](https://github.com/yqh-core/dev-tools/issues/698) remains research/acceptance only, gated behind P0-G. No fetch, redirect-following, active HTML rendering or security verdict is allowed.
-- **WSL:** separate open-source WSL repository not identified in the 18-repository inventory or owner-scoped search. Exact URL required; DigImg's private runner remains DigImg-only.
+- **P0-G:** Basic Auth Generator PR #704 merged. Existing route only; Python Requests example uses explicit UTF-8 Base64 header, environment variables, and RFC 7617 charset caveat. No live request, credential storage/transmission, cloud processing or telemetry.
+- **P0-H:** Issue #698 is next. Research supports a separate opt-in whole-message extraction path, but implementation waits for Main push CI/Verify terminal success and refreshed handoff. Treat email/HTML as inert text; no active HTML, fetch, redirects, navigation, reputation checks or safety verdict.
+- **WSL:** separate open-source WSL repository remains unidentified in the connected 18-repository inventory. Exact URL required; DigImg's private runner remains DigImg-only.
 - **Commercialization:** all tools free/local-first. Future affiliate/referral/qualified-lead partnerships require fit, disclosure and privacy readiness; never sell or forward free-tool inputs.
 
-See [03:06 execution checkpoint](methodology/execution-checkpoint-2026-12-29-0306.md), [six-video methodology](../methodology/six-video-integrated-methodology-v1.0.md) and [Google Search guidance](../references/google-search-guidance-checkpoint-2026-12-29.md).
-
----
+See [03:40 execution checkpoint](../methodology/execution-checkpoint-2026-12-29-0340.md), [six-video methodology](../methodology/six-video-integrated-methodology-v1.0.md) and [Google Search guidance](../references/google-search-guidance-checkpoint-2026-12-29.md).
 
 ---
 
