@@ -12,12 +12,21 @@
 - [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics): crawling, rendering and indexing are separate stages; keep important content and canonical signals clear in initial HTML.
 
 
-## Official Search Central updates — December 2026
+## Official Search Central updates — verified 2025 and 2026 dates
 
-- **December 17 — crawling documentation migration:** Google moved several crawling topics to its Crawling Infrastructure site. The update log says functionality did not change; the move and wording clarify that some guidance applies to multiple Google crawling products. Do not treat the URL migration itself as an SEO change. [Search documentation updates](https://developers.google.com/search/updates).
-- **December 15 — JavaScript canonicalization:** Google added explicit guidance that a JavaScript-injected canonical should match the canonical in the original HTML. If JavaScript cannot preserve that value, omit the original canonical rather than emit conflicting values; avoid multiple canonical tags. DigDevBox already relies on pre-rendered canonical output, so preserve initial/rendered parity and keep the current canonical regression checks. [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics).
-- **December 9 — `noindex` with JavaScript:** Google clarified that behavior around rendering pages containing an initial `noindex` may be undefined or change. If a page should be indexed, do not ship `noindex` in initial HTML and expect JavaScript to remove it later. Intentionally excluded routes should keep their static noindex policy stable; indexable routes must not transiently emit noindex. [Search documentation updates](https://developers.google.com/search/updates).
-- **December 7 — sitemap freshness:** see the `lastmod` section below; it is optional and must represent a verifiable significant page update.
+### December 2025: JavaScript and crawling documentation
+
+- **2025-12-18 — crawling documentation migration:** Google moved several crawling topics, including faceted-navigation URL guidance, to its Crawling Infrastructure site. Google explicitly says the functionality did not change; this is a documentation-location change, not a new ranking or crawling rule. [Search documentation updates](https://developers.google.com/search/updates).
+- **2025-12-17 — JavaScript canonicalization:** a JavaScript-injected canonical should match the canonical in the original HTML. If the correct canonical cannot be provided in the original HTML, omit it there rather than emit a conflicting value; avoid multiple canonical tags. DigDevBox already relies on pre-rendered canonical output, so preserve initial/rendered parity and keep the current canonical regression checks. [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics).
+- **2025-12-15 — `noindex` with JavaScript:** behavior around rendering pages containing an initial `noindex` may be undefined or change. If a page should be indexed, do not ship `noindex` in initial HTML and expect JavaScript to remove it later. Intentionally excluded routes should keep their static noindex policy stable; indexable routes must not transiently emit noindex. [Search documentation updates](https://developers.google.com/search/updates).
+- **2025-12-09 — smaller core updates:** Google clarified that smaller core updates can occur continuously. This is not a reason for reactive bulk changes or to attribute site outcomes to an update without evidence.
+
+### December 2026: current documentation updates
+
+- **2026-12-11 — UGC Fresh Data eligibility:** Google clarified eligibility criteria for forum and Q&A platforms. This does not apply to DigDevBox's current tool-page architecture.
+- **2026-12-09 — explicit video files:** Google clarified crawlability requirements for sites hosting significant explicit-video content. This is not applicable to DigDevBox.
+- **2026-12-07 — sitemap freshness and XML:** Google reiterated W3C Datetime requirements for `lastmod`, the need for accurate significant-change timestamps, and avoiding curly quotes in manually authored XML. See the section below; DigDevBox should keep its current no-`lastmod` generator unless a verified significant-change timestamp can be supplied.
+- **2026-12-02 — AI documentation consolidation:** Google consolidated its AI features documentation into the AI optimization guide. This reinforces the existing decision to follow ordinary SEO fundamentals rather than create a parallel AI-only SEO system.
 
 ## Recent community discussions reviewed
 
