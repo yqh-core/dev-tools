@@ -117,7 +117,8 @@ test.describe('Tool - Outlook Safe Links batch decoder', () => {
     }));
     expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
   });
-\n  test('extracts multiple Outlook links from pasted email text without network or navigation', async ({ page }) => {
+
+  test('extracts multiple Outlook links from pasted email text without network or navigation', async ({ page }) => {
     await page.goto('/safelink-decoder');
     const first = 'https://nam01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.com%2Fone';
     const second = 'https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.org%2Ftwo';
