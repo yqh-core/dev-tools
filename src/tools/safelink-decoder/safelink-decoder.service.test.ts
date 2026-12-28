@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { decodeSafeLinksBatch, decodeSafeLinksURL, extractSafeLinksFromMessage, inspectSafeLinksURL } from './safelink-decoder.service';
+import {
+  decodeSafeLinksBatch,
+  decodeSafeLinksURL,
+  extractSafeLinksFromMessage,
+  inspectSafeLinksURL,
+} from './safelink-decoder.service';
 
 describe('safelink-decoder', () => {
   describe('decodeSafeLinksURL', () => {
@@ -182,6 +187,14 @@ describe('extractSafeLinksFromMessage', () => {
     expect(extractSafeLinksFromMessage('x'.repeat(100_001)).error).toContain('Message is too large');
     const one = wrap('https://example.com/');
     expect(extractSafeLinksFromMessage(Array(101).fill(one).join('\n')).error).toContain('Too many Outlook Safe Links');
+  });
+
+  it('reports an overlong candidate without silently truncating it', () => {
+    const wrapped = wrap('https://example.com/' + 'a'.repeat(8_200));
+    const { results } = extractSafeLinksFromMessage(wrapped);
+    expect(results).toHaveLength(1);
+    expect(results[0].error).toContain('character limit');
+    expect(results[0].decodedUrl).toBeNull();
   });
 
   it('preserves balanced parentheses and trims sentence punctuation', () => {
