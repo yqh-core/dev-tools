@@ -2,7 +2,7 @@
 
 > **Authoritative Main-site SEO continuation:** only `https://www.digdevbox.com/` / `yqh-core/dev-tools` is in the current implementation phase. Portfolio-wide inventory does not authorize sibling-site work. No traffic, GSC, GA4, Bing, ranking, search-volume, ad-performance or revenue data was accessed.
 
-**Current Main HEAD:** `b682438a83d03ab97f7ee9c9743ce983a74689f6` (PR #656 docs-only continuation). **Latest deployable app revision:** `6c43250d7fca1d8e32fd69d7a08ab0ea3e3fc64f` (PR #650 / P0-E).
+**Current Main HEAD:** `c7a85a5c37d9f0fbee7061fdbe84aa606224a9ff` (PR #665 docs-only handoff merge). PR #665 post-merge Main CI #52325846111: SUCCESS; Main Verify #52325845966: PENDING at the latest check (no jobs started). **Latest deployable app revision:** `6c43250d7fca1d8e32fd69d7a08ab0ea3e3fc64f` (PR #650 / P0-E).
 
 - [PR #650](https://github.com/yqh-core/dev-tools/pull/650) merged: internal primary keyword intent for `/numeronym-generator/` aligned to `numeronym generator`; no public copy or route change.
 - [PR #652](https://github.com/yqh-core/dev-tools/pull/652) merged: homepage visual E2E navigation wait stabilization; assertions retained. [Issue #627](https://github.com/yqh-core/dev-tools/issues/627) remains closed after Production visual run #50257338617 passed 8/8.

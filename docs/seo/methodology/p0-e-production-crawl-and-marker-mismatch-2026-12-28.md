@@ -6,11 +6,11 @@
 
 ## Release and source lineage
 
-- Current repository Main after documentation PR #656: `b682438a83d03ab97f7ee9c9743ce983a74689f6` (docs-only handoff commit).
+- Current repository Main after documentation PR #665: `c7a85a5c37d9f0fbee7061fdbe84aa606224a9ff` (docs-only handoff commit; no deployable application files changed).
 - Latest deployable application revision for this sequence: PR #650 merge `6c43250d7fca1d8e32fd69d7a08ab0ea3e3fc64f`.
 - PR #650 exact-head CI and Verify passed; post-merge Main CI #52322905086 and Verify #52322905166 passed.
 - PR #652 merged homepage visual test-wait stabilization as `3459c6b568acff439d5ed90b0e2fbc93f00ba9cd`. This is a test-only change; its exact PR validation passed. It does not itself constitute a new Production deploy or Production acceptance.
-- Main CI for docs-only PR #656, run #52324188468, passed. Main Verify #52324188544 was pending at the time this record was written; no success is asserted for it.
+- PR #665 post-merge Main CI #52325846111 passed. Main Verify #52325845966 remained PENDING at the latest check on 2026-12-28 (no jobs had started); no success is asserted.
 
 ## P0-E — code batch complete
 
