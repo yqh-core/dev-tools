@@ -1,3 +1,35 @@
+# Current Mainline pointer — 2026-12-29 (P0-F merged; PR #690 documentation closeout in progress)
+
+> **Authoritative implementation scope:** DigDevBox Main only — `https://www.digdevbox.com/` / `yqh-core/dev-tools`. Sibling sites remain deferred. No GSC, GA4, Bing performance, visits, impressions, clicks, rankings, search volume, ad performance or revenue data was inspected.
+
+**Latest Main HEAD:** `7eeca57ebc2cebb669cdc998e755f723735c09eb` (PR #682 squash-merged).
+**Accepted Production build marker:** `b682438a83d03ab97f7ee9c9743ce983a74689f6`. The merge SHA contains product-code changes; a docs-only Main Verify result is not Production deployment evidence.
+
+## Current gates — checked 2026-12-29 01:35 JST
+
+- Batch 0 Production marker acceptance [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) is CLOSED. Smoke #52335555227 passed browser/Googlebot marker parity across 32 priority routes; homepage visual passed 8/8. Main-only Production crawl #52335555095 passed 260/260 HTTP 200, zero 404s, zero redirects and zero crawler transport errors. These are technical checks, not Google indexing or ranking evidence.
+- P0-F [PR #682](https://github.com/yqh-core/dev-tools/pull/682) is MERGED as `7eeca57ebc2cebb669cdc998e755f723735c09eb`. Merged exact head: `c211918a619da5dec9083f56394197f74116b59b`. Exact-head CI #52343309389 and Verify #52343309366 both SUCCESS; Verify `main-validation` and `build` SUCCESS; API Studio validation correctly SKIPPED. P0-F Issue #657 is CLOSED / completed.
+- Post-merge Main CI #52346854644 and Verify #52346854664 both completed SUCCESS. The Verify `build` job passed; `main-validation` and API Studio were SKIPPED by the workflow classifier. Do not interpret this as a new Production deployment or Production acceptance. The accepted Production marker remains `b682438a...` until separately verified.
+- P0-F implementation remains limited to the existing Regex Tester: active JavaScript flag validation, `u/v` mutual exclusion, empty-pattern preview correctness and focused service/Playwright regressions. No new route, regex engine selector, public title/H1/meta/copy, canonical, sitemap, locale, account, cloud sync or paid feature. The 300 ms Worker timeout/recovery and S1–S12 / S1′ freeze are preserved.
+- PR [#690](https://github.com/yqh-core/dev-tools/pull/690) carries the Main WSL2 exact-SHA runbook, December 2026 Search Central Community notes and Google guidance checkpoint on a clean branch based directly on current Main. Exact-head CI/Verify are required before merge. No Production deployment is requested.
+- WSL boundary: the registered `digimg-wsl2` runner belongs to private `yqh-core/digimg` and must not be reused by public `dev-tools`. The local Main runbook is not a self-hosted runner migration and no local WSL execution is claimed. The newly mentioned standalone open-source WSL environment is not identifiable in the connected repository inventory; do not infer its identity from DigImg.
+- GitHub's current billing guidance says standard hosted runners in public repositories are free. WSL remains useful for reproducible local exact-SHA validation and independent development, but does not bypass GitHub API/secondary rate limits or storage/service quotas.
+- Google Search Central guidance is date-separated: JavaScript canonical consistency (2025-12-17), JavaScript `noindex` behavior (2025-12-15), and the faceted-navigation documentation migration (2025-12-18) are 2025 updates. The 2026-12-07 Sitemap update clarifies accurate `lastmod` and XML authoring. Keep DigDevBox's current no-`lastmod` sitemap rather than inventing build timestamps. Community threads are anecdotal and not ranking rules.
+- Commercialization remains all-free/local-first. Future affiliate/referral/lead programs require relevant partner fit, clear disclosures and privacy readiness. Leads must be optional, user-initiated and separate from tool input; never sell or forward free-tool inputs. AdSense #196 remains BLOCKED / UNKNOWN.
+
+## Authoritative strategy and references
+
+- [Main-site master plan](main-site-plan/MASTER-PLAN.md)
+- [121-tool competitor matrix](main-site-plan/TOOL-COMPETITOR-MATRIX.md)
+- [Batch plan](main-site-plan/BATCH-PLAN.md)
+- [Six-video integrated methodology](methodology/six-video-integrated-methodology-v1.0.md)
+- [SEO operating skill](skill/SKILL.md)
+- [Google Search Community notes](references/google-search-community-notes-2026-12-29.md)
+- [Google Search guidance checkpoint](references/google-search-guidance-checkpoint-2026-12-29.md)
+- [Main WSL2 local validation runbook](../operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md)
+
+
+
 # Current Mainline pointer — 2026-12-29 00:18 JST (PR #678 merged; #622 still open)
 
 > **Authoritative SEO implementation scope:** DigDevBox Main only — `https://www.digdevbox.com/` / `yqh-core/dev-tools`. Sibling sites remain deferred. No GSC, GA4, Bing performance, visits, impressions, clicks, rankings, search volume, ad performance or revenue data was inspected.
@@ -217,7 +249,7 @@ The candidate:
 
 ### Google Search Central guidance checked — 2026-12-15
 
-- Google's December 15 JavaScript guidance warns that a crawler may stop rendering after encountering a `noindex` tag in the original HTML. DigDevBox's `/api-studio` is intentionally a non-indexable app shell; the generated first HTML contains `noindex,follow`, has no canonical/hreflang and is excluded from the Sitemap. The existing build checks these conditions, so this behavior is intentional and aligned; do not copy this directive onto indexable pages.
+- Google's 2025-12-15 JavaScript guidance warns that a crawler may stop rendering after encountering a `noindex` tag in the original HTML. DigDevBox's `/api-studio` is intentionally a non-indexable app shell; the generated first HTML contains `noindex,follow`, has no canonical/hreflang and is excluded from the Sitemap. The existing build checks these conditions, so this behavior is intentional and aligned; do not copy this directive onto indexable pages.
 - Google no longer displays FAQ rich results (effective May 7, 2026); the FAQ documentation was removed June 15. Keep visible FAQs where they help users, but do not promise or optimize for Google FAQ rich snippets. Existing FAQPage markup is not changed in this pass; the visible FAQ content remains useful, but no Google FAQ rich-result eligibility is claimed.
 - Google's SoftwareApplication rich-result requirements include the app name, offer price and a rating or review. DigDevBox currently emits the name and free offer but has no verified user rating/review source. Therefore the current markup must not be described as eligible for that Google rich result; do not fabricate ratings or reviews. Retain the descriptive markup for now and revisit only if authentic review evidence becomes available.
 - References: [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), [Google Search documentation updates](https://developers.google.com/search/updates), [SoftwareApplication structured data](https://developers.google.com/search/docs/appearance/structured-data/software-app).

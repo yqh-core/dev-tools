@@ -34,7 +34,7 @@ Google clarified that smaller core updates can happen continuously, not only dur
 
 ### Official sources reviewed
 
-- [Latest Search Central documentation updates](https://developers.google.com/search/updates) — entries dated December 9, 15 and 17, 2026.
+- [Latest Search Central documentation updates](https://developers.google.com/search/updates) — JavaScript canonicalization (2025-12-17), JavaScript `noindex` clarification (2025-12-15), crawling documentation migration (2025-12-18), and separate December 2026 updates including Sitemap guidance (2026-12-07).
 - [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) — canonicalization and `noindex` handling for JavaScript pages.
 - [Canonicalization best practices](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) — canonical signals, source/rendered HTML and URL consistency.
 
