@@ -108,3 +108,26 @@ For each existing route batch, answer with source or browser evidence:
 
 ---
 Checked 2026-12-29 (Asia/Tokyo).
+
+## Additional community evidence reviewed — 2026-12-25
+
+### 7. Commodity-tool differentiation and page presentation — 2026-12-25
+
+[Thread: My website's pages are not getting indexed after hosting downtime despite successful crawl](https://support.google.com/webmasters/thread/482677306/my-website-s-pages-are-not-getting-indexed-by-google-after-hosting-downtime-despite-successful-craw?hl=en-GB)
+
+A Diamond Product Expert reviewed a site with 135 tools and observed that basic technical signals (canonical, robots and sitemap) did not by themselves explain why many commodity tool pages were not selected. The reply questioned whether another implementation of common tools added a reason for users or Google to prefer it, and pointed to the presentation of the tool and its usefulness, not just written copy. This is an individual community response, not an official Google diagnosis or a universal rule.
+
+**Safe takeaway for DigDevBox:** do not expand the directory or add keyword-variant pages to chase coverage. For existing routes, make the task immediately understandable, demonstrate correct outputs with representative examples, expose meaningful edge cases and recovery behavior, and make the reason to choose DigDevBox visible through verified product utility. Preserve the current S1–S12 / S1′ freeze; product improvements must not silently become public-copy or metadata changes.
+
+### 8. Distinguish discovery from selection; don't solve both with the same change — 2026-12-22 to 2026-12-25
+
+[Thread: Many similar tool pages discovered but not indexed on a new site](https://support.google.com/webmasters/thread/482327575/many-similar-tool-pages-discovered-but-not-indexed-on-a-new-site-%E2%80%94-best-practices?hl=en)  
+[Thread: Relaunched in November: Google showed 16 pages, then dropped most of them in December](https://support.google.com/webmasters/thread/482646852/relaunched-in-november-google-showed-16-pages-then-dropped-most-of-them-in-december?hl=en-GB)
+
+The discussions and Product Expert replies distinguish URLs Google has discovered but not crawled from pages it has crawled but not selected for indexing. They caution against treating sitemap submission, HTTP 200, self-canonical or repeated indexing requests as proof that a page should be indexed. The replies also question large sets of templated/commodity pages that do not add distinct value. Community guidance is anecdotal and should not be promoted to a Google ranking rule.
+
+**Safe takeaway for DigDevBox:** keep the existing two-part acceptance model. First prove technical discoverability (correct canonical URL, meaningful crawlable inlinks, indexable initial HTML and correct HTTP semantics). Separately prove task-level value (distinct job, reliable result, helpful examples, useful failure states and privacy clarity). Do not use one as a substitute for the other, do not bulk-request indexing, and do not infer a sitewide penalty or crawl-budget cause from another site's report.
+
+## Resulting portfolio decision
+
+No new route, keyword-map entry, title, H1, meta description, canonical, sitemap, locale or public-copy change is justified by these community threads. The practical work remains bounded to the existing Main-site product queue and its source-backed correctness/UX acceptance. Community feedback is a prompt for product QA, not a reason to override the six-video method, Google Search Essentials or the frozen SEO decisions.
