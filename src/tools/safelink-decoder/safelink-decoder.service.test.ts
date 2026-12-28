@@ -142,7 +142,6 @@ describe('decodeSafeLinksBatch', () => {
   });
 });
 
-
 describe('extractSafeLinksFromMessage', () => {
   it('extracts links from plain text and preserves line, column and source offsets', async () => {
     const { extractSafeLinksFromMessage } = await import('./safelink-decoder.service');
