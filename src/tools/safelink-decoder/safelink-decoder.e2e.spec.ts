@@ -173,4 +173,51 @@ Forwarded: <a href="${second}">review</a><img src="https://tracker.example/pixel
     await section.getByTestId('safelink-message-extract').click();
     await expect(section.getByRole('status')).toContainText('No Outlook Safe Links URLs were found');
   });
+
+  test('supports the whole-message workflow with keyboard-only navigation and announced feedback', async ({ page }) => {
+    await page.goto('/safelink-decoder');
+
+    const section = page.getByTestId('safelink-message');
+    const summary = section.locator('summary');
+    const input = section.getByTestId('safelink-message-input').locator('textarea');
+    const extract = section.getByTestId('safelink-message-extract');
+    const copy = section.getByTestId('safelink-message-copy');
+
+    // Focus the disclosure, then perform every workflow action with the keyboard.
+    await summary.focus();
+    await page.keyboard.press('Enter');
+    await expect(input).toBeVisible();
+
+    await page.keyboard.press('Tab');
+    await expect(input).toBeFocused();
+    await page.keyboard.type('Review this link: https://nam01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.com%2Fkeyboard');
+
+    await page.keyboard.press('Tab');
+    await expect(extract).toBeFocused();
+    await page.keyboard.press('Enter');
+
+    await expect(section.getByTestId('safelink-message-summary')).toHaveText('1 of 1 extracted links decoded; 0 failed.');
+    await expect(section.getByTestId('safelink-message-decoded-url')).toHaveText('https://example.com/keyboard');
+
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: {
+          writeText: async (value: string) => {
+            document.documentElement.setAttribute('data-keyboard-copied-message', value);
+          },
+        },
+      });
+    });
+
+    await page.keyboard.press('Tab');
+    await expect(copy).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-keyboard-copied-message',
+      'https://example.com/keyboard',
+    );
+    await expect(section.getByText('Decoded destinations copied.')).toBeVisible();
+  });
+
 });
