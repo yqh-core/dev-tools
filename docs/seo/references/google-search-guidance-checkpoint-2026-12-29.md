@@ -83,4 +83,4 @@ Source: https://developers.google.com/search/updates (checked 2026-12-29, Asia/T
 - **NOT ACCESSED:** traffic, GSC, GA4, ranking, search volume, ad performance, and revenue.
 
 ---
-Last checked: 2026-12-29 (Asia/Tokyo). Main documentation HEAD: `6f762b12d3ce5104aaf35e0856f4d7b4532bcb83`. P0-G PR #691 exact-head CI and Verify were IN_PROGRESS at 01:50 JST; see current Mainline pointer for live status.
+Last checked: 2026-12-29 (Asia/Tokyo). Main documentation HEAD: `aa6afa563e174fcfdd279f835bdfe05a2be4586e`. P0-G current-Main PR #694 exact-head CI #52352587780 and Verify #52352587729 were QUEUED at 01:56 JST; see current Mainline pointer for live status.
