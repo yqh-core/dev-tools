@@ -1,4 +1,30 @@
-# Current Mainline pointer — 2026-12-18 (PR #631 / #633 / #634 merged; Batch 0 Production acceptance complete)
+# Current Mainline pointer — 2026-12-28 (P0-E merged; Production marker gate reopened)
+
+> **Authoritative Main-site SEO continuation:** only `https://www.digdevbox.com/` / `yqh-core/dev-tools` is in the current implementation phase. Portfolio-wide inventory does not authorize sibling-site work. No traffic, GSC, GA4, Bing, ranking, search-volume, ad-performance or revenue data was accessed.
+
+**Current Main HEAD:** `b682438a83d03ab97f7ee9c9743ce983a74689f6` (PR #656 docs-only continuation). **Latest deployable app revision:** `6c43250d7fca1d8e32fd69d7a08ab0ea3e3fc64f` (PR #650 / P0-E).
+
+- [PR #650](https://github.com/yqh-core/dev-tools/pull/650) merged: internal primary keyword intent for `/numeronym-generator/` aligned to `numeronym generator`; no public copy or route change.
+- [PR #652](https://github.com/yqh-core/dev-tools/pull/652) merged: homepage visual E2E navigation wait stabilization; assertions retained. [Issue #627](https://github.com/yqh-core/dev-tools/issues/627) remains closed after Production visual run #50257338617 passed 8/8.
+- [Production Smoke #52322998482](https://github.com/yqh-core/dev-tools/actions/runs/52322998482) **FAILED closed** on mixed build markers at `/http-headers/`; [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) is **OPEN**. Root cause is UNKNOWN; no Cloudflare/cache/DNS/billing attribution is made.
+- [Main-only crawl #52322998438](https://github.com/yqh-core/dev-tools/actions/runs/52322998438) and downstream quality gate **SUCCESS**: 260/260 HTTP 200, 0 404, 0 redirects; 198 indexable rows in the SEO report all have title, meta description and H1. See [P0-E crawl / marker evidence](methodology/p0-e-production-crawl-and-marker-mismatch-2026-12-28.md).
+- P0-F Regex Tester / Regex Memo remains on hold until #622 is closed with exact production evidence. PR #654's nine-site scheduled crawl expansion remains deferred; PR #655 is not a main-site SEO batch.
+- Free/local-first remains final. Future affiliate / third-party lead referral must be clearly disclosed and opt-in; never sell free-tool inputs. AdSense #196 remains BLOCKED / UNKNOWN; no review, ad, CMP or consent action.
+- WSL repository is not currently identifiable in the 18 connected `yqh-core` repositories. No WSL runner, token, workflow or local machine change has been made.
+
+## SEO strategy and artifacts
+The master plan, 121-tool competitor matrix, batch board, six-video methodology and SKILL v1.0.4 remain the sources of truth:
+- [Main-site master plan](main-site-plan/MASTER-PLAN.md)
+- [121-tool competitor matrix](main-site-plan/TOOL-COMPETITOR-MATRIX.md)
+- [Execution playbook](main-site-plan/EXECUTION-PLAYBOOK.md)
+- [Batch plan](main-site-plan/BATCH-PLAN.md)
+- [Six-video integrated methodology](methodology/six-video-integrated-methodology-v1.0.md)
+- [SEO operating skill](skill/SKILL.md)
+- [P0-E production crawl and marker mismatch evidence](methodology/p0-e-production-crawl-and-marker-mismatch-2026-12-28.md)
+
+---
+
+# Historical Mainline handoffs (preserved below)
 
 > **Main-site SEO master plan:** Scope remains limited to https://www.digdevbox.com/ / yqh-core/dev-tools. The current execution plan, 121-tool competitor matrix, batch board and SOP are maintained in [docs/seo/main-site-plan/](main-site-plan/README.md). Do not expand to sibling sites or inspect traffic, rankings or analytics during this phase.
 
