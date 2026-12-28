@@ -9,7 +9,7 @@
 
 - **Batch 0 / Issue #622:** CLOSED. Production Smoke #52335555227 passed browser/Googlebot marker parity on 32 priority routes and homepage visual 8/8. Main-only crawl #52335555095 passed 260/260 HTTP 200, zero 404s, redirects or crawler transport errors. Technical acceptance only, not Google indexation/ranking evidence.
 - **P0-F Regex Tester correctness:** PR #682 merged; Issue #657 closed. Separate sticky `y` flag enhancement remains open as Issue #664.
-- **P0-G Basic Auth Generator:** active Draft PR [#697](https://github.com/yqh-core/dev-tools/pull/697), exact head `e602095f30308e21570f5f3a025f0921adec0009`. Exact-head CI #52356728036 SUCCESS; Verify #52356728084 IN_PROGRESS as of 02:22 JST. Its base `e80abe` is behind current Main `9ca692` by docs-only PR #696. Do not merge or reuse old checks; after Verify is terminal, transplant the reviewed three-file patch onto current Main and require fresh exact-head CI/Verify.
+- **P0-G Basic Auth Generator:** active Draft PR [#697](https://github.com/yqh-core/dev-tools/pull/697), exact head `e602095f30308e21570f5f3a025f0921adec0009`. Exact-head CI #52356728036 SUCCESS; Verify #52356728084 IN_PROGRESS as of 02:29 JST; the exact-head typecheck/build steps have passed and the selected Chromium E2E cohort is still running. API Studio validation is correctly skipped. Its base `e80abe` is behind current Main `9ca692` by docs-only PR #696. Do not merge or reuse old checks; after Verify is terminal, transplant the reviewed three-file patch onto current Main and require fresh exact-head CI/Verify.
 - **P0-H Safe Links:** Issue #698 research complete. Candidate gap is extracting multiple validated Outlook Safe Links from pasted email text; no code batch until the extraction testability/privacy review records an explicit decision.
 - **Technical crawl:** OpenSEO audit `c6eb2429-14ce-4c54-acd8-6e82b4f7be3d` fetched 50/50 pages; 174 discovered URLs were outside that sample. Provider title/description-length flags are heuristics, not Google ranking rules. Do not bulk rewrite frozen metadata.
 - **WSL:** PR #690 added a Main exact-SHA local validation runbook. The separate open-source WSL repo is still not identified in the connected 18-repository inventory or public name search. The private `yqh-core/digimg` runner is DigImg-only; do not reuse it. Require the exact new repo URL before inspection or use. No local WSL execution or runner migration is claimed.
@@ -26,8 +26,8 @@
 - [SEO operating skill](skill/SKILL.md)
 - [Google Search Community notes](references/google-search-community-notes-2026-12-29.md)
 - [Google Search guidance checkpoint](references/google-search-guidance-checkpoint-2026-12-29.md)
-- [Main WSL2 local validation runbook](../operations/WSL2_MAIN_SITE_LO
-- [2026-12-29 02:27 JST execution checkpoint](methodology/execution-checkpoint-2026-12-29-0227.md)CAL_VALIDATION.md)
+- [Main WSL2 local validation runbook](../operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md)
+- [2026-12-29 02:27 JST execution checkpoint](methodology/execution-checkpoint-2026-12-29-0227.md)
 
 ---
 
