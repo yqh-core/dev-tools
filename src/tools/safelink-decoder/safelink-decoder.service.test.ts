@@ -148,12 +148,12 @@ describe('decodeSafeLinksBatch', () => {
 });
 
 describe('extractSafeLinksFromMessage', () => {
-  const wrap = (destination: string) => 'https://nam01.safelinks.protection.outlook.com/?url=' + encodeURIComponent(destination);
+  const wrap = (destination: string) => `https://nam01.safelinks.protection.outlook.com/?url=${encodeURIComponent(destination)}`;
 
   it('extracts multiple links from prose on one line and preserves UTF-16 source positions', () => {
     const first = wrap('https://example.com/one');
     const second = wrap('https://example.org/two');
-    const input = '前文 😀 First: ' + first + '; then ' + second + '.';
+    const input = `前文 😀 First: ${first}; then ${second}.`;
     const { results, error } = extractSafeLinksFromMessage(input);
     expect(error).toBeNull();
     expect(results).toHaveLength(2);
@@ -167,20 +167,20 @@ describe('extractSafeLinksFromMessage', () => {
 
   it('treats pasted HTML as inert text and handles ampersand entities inside a candidate', () => {
     const wrapped = 'https://nam01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.com%2Fpath%3Fa%3D1&amp;data=opaque';
-    const { results } = extractSafeLinksFromMessage('<html><body><a href="' + wrapped + '">link</a><script>not executed</script></body></html>');
+    const { results } = extractSafeLinksFromMessage(`<html><body><a href="${wrapped}">link</a><script>not executed</script></body></html>`);
     expect(results).toHaveLength(1);
     expect(results[0].decodedUrl).toBe('https://example.com/path?a=1');
   });
 
   it('does not treat a suffix-like lookalike hostname as an Outlook candidate', () => {
     const lookalike = 'https://nam01.safelinks.protection.outlook.com.attacker.example/?url=https%3A%2F%2Fexample.com';
-    const { results } = extractSafeLinksFromMessage('Message: ' + lookalike);
+    const { results } = extractSafeLinksFromMessage(`Message: ${lookalike}`);
     expect(results).toEqual([]);
   });
 
   it('surfaces HTTP Outlook wrappers as invalid rather than silently skipping them', () => {
     const httpWrapper = 'http://nam01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.com';
-    const { results } = extractSafeLinksFromMessage('Message: ' + httpWrapper);
+    const { results } = extractSafeLinksFromMessage(`Message: ${httpWrapper}`);
     expect(results).toHaveLength(1);
     expect(results[0].error).toBe('Invalid SafeLinks URL provided');
   });
@@ -188,7 +188,7 @@ describe('extractSafeLinksFromMessage', () => {
   it('preserves duplicate occurrences and isolates malformed Outlook wrappers', () => {
     const valid = wrap('https://example.com/');
     const invalid = 'https://nam01.safelinks.protection.outlook.com/?data=missing';
-    const results = extractSafeLinksFromMessage(valid + ' ' + valid + ' ' + invalid).results;
+    const results = extractSafeLinksFromMessage(`${valid} ${valid} ${invalid}`).results;
     expect(results).toHaveLength(3);
     expect(results[0].decodedUrl).toBe('https://example.com/');
     expect(results[1].decodedUrl).toBe('https://example.com/');
@@ -203,7 +203,7 @@ describe('extractSafeLinksFromMessage', () => {
   });
 
   it('reports an overlong candidate without silently truncating it', () => {
-    const wrapped = wrap('https://example.com/' + 'a'.repeat(8_200));
+    const wrapped = wrap(`https://example.com/${'a'.repeat(8_200)}`);
     const { results } = extractSafeLinksFromMessage(wrapped);
     expect(results).toHaveLength(1);
     expect(results[0].error).toContain('character limit');
@@ -230,7 +230,7 @@ describe('extractSafeLinksFromMessage', () => {
     expect(extractSafeLinksFromMessage('x'.repeat(100_000)).error).toBeNull();
 
     const prefix = 'https://nam01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.com%2F';
-    const exactLengthWrapper = prefix + 'a'.repeat(8_192 - prefix.length);
+    const exactLengthWrapper = `${prefix}${'a'.repeat(8_192 - prefix.length)}`;
     const exactLengthResult = extractSafeLinksFromMessage(exactLengthWrapper);
     expect(exactLengthResult.results).toHaveLength(1);
     expect(exactLengthResult.results[0].error).toBeNull();
@@ -242,7 +242,7 @@ describe('extractSafeLinksFromMessage', () => {
   it('preserves balanced parentheses and trims sentence punctuation', () => {
     const destination = 'https://example.com/path_(one)';
     const wrapped = wrap(destination);
-    const results = extractSafeLinksFromMessage('See (' + wrapped + ').').results;
+    const results = extractSafeLinksFromMessage(`See (${wrapped}).`).results;
     expect(results).toHaveLength(1);
     expect(results[0].decodedUrl).toBe(destination);
   });
