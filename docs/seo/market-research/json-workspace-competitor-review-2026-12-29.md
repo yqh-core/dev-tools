@@ -76,3 +76,47 @@ Potential gaps to validate before any code change:
 ## Method and limitations
 
 This review used repository source inspection and publicly available competitor product descriptions on 2026-12-29. Competitor feature descriptions are vendor-published claims, not independent validation. No Google SERP positions, keyword volumes, customer counts, conversion rates, or representative user feedback were established.
+
+
+## Public user-feedback signals — 2026-12-29
+
+This addendum distinguishes public issue reports and feature requests from vendor claims. These are anecdotal, self-selected reports, not representative satisfaction research or evidence of competitor-wide failure.
+
+### JSON Crack — stability, input fidelity and workflow requests
+
+- [Issue #566](https://github.com/AykutSarac/jsoncrack.com/issues/566): a reporter described a deeply nested JSON document making the browser unresponsive / crashing. The maintainer replied that JSON Crack runs client-side and that static node-count limits had been added. **Signal:** graph/tree renderers need explicit depth/node budgets and graceful fallback for adversarial or unusually deep inputs.
+- [Issue #513](https://github.com/AykutSarac/jsoncrack.com/issues/513): a reporter described a roughly 2,500-line document that rendered initially but failed during editing or theme changes with a maximum-call-stack error; the thread also raised a possible interaction with large Chinese-character payloads. The thread does not establish a general language-specific defect. **Signal:** test large/deep payloads, editing transitions, theme changes and CJK text as separate dimensions.
+- [Issue #463](https://github.com/AykutSarac/jsoncrack.com/issues/463): a reporter described pasted JSON being truncated at inconsistent positions; the maintainer attributed it to an upstream Monaco Editor issue at that time. **Signal:** input fidelity must be verified after paste, not inferred from editor appearance.
+- Open feature requests include [multi-tab editor workspace #613](https://github.com/AykutSarac/jsoncrack.com/issues/613), [anchoring graph edges to object/array rows #611](https://github.com/AykutSarac/jsoncrack.com/issues/611), and [3D data-flow view #615](https://github.com/AykutSarac/jsoncrack.com/issues/615). These show requests from individual contributors, not validated broad demand.
+
+### JSONLint — product strengths and evidence limits
+
+- The current [JSONLint repository](https://github.com/circlecell/jsonlint) describes multi-diagnostic validation with stable error codes, line/column positions, actionable hints, duplicate-key / precision warnings, schema support, datasets and browser-side document processing.
+- This is vendor/project documentation, not independent user satisfaction evidence. No sufficiently grounded, representative user-review sample was found in this pass; do not claim a satisfaction advantage or disadvantage.
+
+### Cross-tool community signal — large-input performance
+
+- [json-editor Issue #252](https://github.com/json-editor/json-editor/issues/252) describes slow large-document loading and excessive construction of hidden DOM nodes. The reporter later noted a browser-extension interaction may have contributed to their own crash, so this report is not proof of a library-wide root cause.
+- [react-json-editor-ajrm Issue #143](https://github.com/AndrewRedican/react-json-editor-ajrm/issues/143) describes browser lockup with multi-thousand-line JSON input. This is a separate project and an older report; use it only as evidence that large-input responsiveness is a recurring task concern across JSON editors.
+
+### DigDevBox source comparison and candidate
+
+Current Main source reviewed:
+- `src/tools/json-workspace/tree-model.ts`: traversal is iterative, which avoids recursive traversal in the model helpers. However, `initialJsonTreeExpandedPaths` currently walks the complete object graph to build its set, and `collectJsonTreeMatches` walks the complete graph when a non-empty search is performed while building ancestor arrays for matches.
+- `src/tools/json-workspace/JsonTree.vue`: the search result list is computed from the complete match collection. The tree component renders expanded descendants recursively, while the default expansion depth is shallow.
+- The documented 5 MiB import ceiling is a byte-size boundary, not a bound on node count, nesting depth, traversal work or rendered rows.
+
+**Candidate for post-Production-Smoke validation (not yet a confirmed defect / not authorized for implementation by this review alone):**
+1. Build deterministic synthetic fixtures that vary byte size, node count, nesting depth, wide arrays/objects and CJK key/value content independently.
+2. Measure first render, search latency, memory-sensitive behavior and interaction responsiveness on desktop and mobile; preserve the existing 5 MiB import contract.
+3. Determine whether full-tree expansion initialization and full-tree search create material latency or memory pressure at realistic inputs.
+4. If reproduced, implement one bounded improvement: traversal/result budgets with explicit, recoverable UI feedback and no silent truncation; retain correct JSONPath, tree navigation, keyboard access and current pipeline state.
+5. Add unit and browser regressions for both normal data and budget-exceeded cases.
+
+### Product decision
+
+- Keep the existing multi-step workspace as the differentiation direction; do not copy graph visualization, multi-tab editing or unrelated feature requests merely for parity.
+- Treat large/deep-input resilience, input fidelity and actionable errors as stronger candidates than decorative features.
+- Preserve the 5 MiB import boundary, local persistence, no-cloud-sync disclosure and explicit warning that exported/share-link state is reversible Base64URL rather than encryption.
+- Do not send user JSON to third parties, telemetry or lead partners. Any future lead submission must remain a separate, explicit, optional and revocable action with recipient, purpose and fields disclosed.
+- No route, public copy, title/H1/meta, keyword map, canonical, sitemap, indexability, monetization or Production setting is changed by this research.
