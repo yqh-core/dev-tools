@@ -106,16 +106,21 @@ test.describe('Tool - Outlook Safe Links batch decoder', () => {
   });
 
   test('keeps the batch workflow usable without horizontal page overflow on mobile', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/safelink-decoder');
-
+    const messageSection = page.getByTestId('safelink-message');
+    await messageSection.locator('summary').click();
     await expect(page.getByTestId('safelink-batch-input')).toBeVisible();
     await expect(page.getByTestId('safelink-batch-decode')).toBeVisible();
-    const dimensions = await page.evaluate(() => ({
-      viewport: document.documentElement.clientWidth,
-      content: document.documentElement.scrollWidth,
-    }));
-    expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
+    await expect(messageSection.getByTestId('safelink-message-input')).toBeVisible();
+    await expect(messageSection.getByTestId('safelink-message-extract')).toBeVisible();
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      const dimensions = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        content: document.documentElement.scrollWidth,
+      }));
+      expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
+    }
   });
 
   test('extracts Outlook Safe Links from pasted message text without fetching or rendering it', async ({ page }) => {
@@ -124,14 +129,14 @@ test.describe('Tool - Outlook Safe Links batch decoder', () => {
     const second = 'https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.org%2Fguide';
     const requests: string[] = [];
     page.on('request', request => {
-      if (request.url().includes('safelinks.protection.outlook.com') || request.url().includes('example.com/docs') || request.url().includes('example.org/guide')) {
+      if (request.url().includes('safelinks.protection.outlook.com') || request.url().includes('example.com/docs') || request.url().includes('example.org/guide') || request.url().includes('tracker.example')) {
         requests.push(request.url());
       }
     });
     const section = page.getByTestId('safelink-message');
     await section.locator('summary').click();
     await section.getByTestId('safelink-message-input').locator('textarea').fill(
-      `Hi team, see ${first}.\nForwarded: <a href="${second}">review</a>`,
+      `Hi team, see ${first}.\nForwarded: <a href="${second}">review</a><img src="https://tracker.example/pixel">`,
     );
     await section.getByTestId('safelink-message-extract').click();
     await expect(section.getByTestId('safelink-message-result')).toHaveCount(2);
