@@ -1,13 +1,16 @@
-## Latest execution update — 2026-12-29 05:04 +08 (P0-H Production smoke accepted; crawl remains active)
+## Latest execution update — 2026-12-29 (P0-H Production acceptance complete; P0-F sticky flag active)
 
-- Documentation base: latest Main commit `ba705553a1c3d7ea9cbf64101e8926397b175ce4`; PR #717's Mainline CI #52384496324 and Verify #52384496413 both SUCCESS.
+- Current Main at checkpoint: `ba705553a1c3d7ea9cbf64101e8926397b175ce4`. PR #719's Mainline CI #52384772762 and Verify #52384772976: SUCCESS.
 - P0-H / PR #712 application merge: `97407954a1c931e4ce309a97db806a9943548a5e`; exact-head CI #52380914317 and Verify #52380914389: SUCCESS. Post-merge Main CI #52383491665 and Verify #52383491678: SUCCESS.
-- Production Smoke #52383576549: SUCCESS. The production-smoke and production-homepage-visual jobs completed successfully; visual checks covered 320px, 360px, 390px and 1440px, and the smoke log confirms Production serves exact application SHA `97407954a1c931e4ce309a97db806a9943548a5e`. This supersedes the previous accepted marker `b682438a83d03ab97f7ee9c9743ce983a74689f6` for the Main release sequence.
-- SEO Production Crawl #52383576636 remains IN_PROGRESS. Deploy wait and pre-crawl technical checks passed; the full polite crawl has not reached terminal state. Do not duplicate-dispatch or claim the crawl/quality gate complete.
-- P0-I Percentage Calculator remains KEEP. Duplicate test PR #718 was closed unmerged because the 320px keyboard/overflow coverage already existed; no code or frozen-copy change is justified.
-- Next after crawl/quality gate closes: reassess existing-route Regex Tester sticky `y` flag issue #664 against current Main; preserve Worker timeout/recovery, `u/v` exclusivity, zero-width termination and S1–S12 / S1′ freeze. No new product-code batch before this gate closes.
+- Production Smoke #52383576549: SUCCESS. Production serves exact application SHA `97407954a1c931e4ce309a97db806a9943548a5e`; homepage visual coverage completed at 320px, 360px, 390px and 1440px.
+- SEO Production Crawl #52383576636 and its production quality-gate job: SUCCESS. 260 discovered URLs returned HTTP 200; no redirects or 404s; all indexable pages have titles, meta descriptions and canonical URLs; title/description duplication checks passed. No Google indexing or ranking outcome is implied.
+- Crawl warning disposition: five representative routes (home, tools, API debugger, JSON Workspace, Token Generator guide) all returned `Content-Encoding: br`. SiteOne's HTML-page analyzer still reported Brotli unsupported for 251 pages; this conflicts with the direct five-route edge probes and is treated as an analyzer false positive, not a reason to change Cloudflare policy. The missing-label warning is on noindex `/legacy/`; phone-number warnings are example values in the Phone Parser guide; the two main-landmark warnings have no affected-URL detail in the artifact. Do not change frozen copy or edge policy based on these heuristics.
+- Other SiteOne heuristics (title/description length, WebP/AVIF absence, CORS/CSP/security suggestions) are not Google requirements or confirmed SEO blockers. Existing enforcing CSP checks passed. No speculative image assets, title/meta edits or security-header changes.
+- P0-I Percentage Calculator: KEEP; no code or frozen-copy change justified. Review: `methodology/p0-i-percentage-calculator-review-2026-12-29.md`.
+- Next bounded product batch: Issue #664 / PR #722, existing Regex Tester sticky `y` flag. PR #722 is Draft at head `c1411d10c3f423bd90bf3b9deeac6f47e73ebb3f`; exact-head CI #52385342080 and Verify #52385342055 were IN_PROGRESS at checkpoint. Preserve Worker timeout/recovery, `u/v` mutual exclusion, zero-width global/sticky termination, mobile/keyboard behavior and S1–S12 / S1′ copy freeze.
 - Connected inventory: 18 `yqh-core` repositories; owner-scoped search did not identify a standalone open-source WSL repository. Require its exact URL before inspection/use. DigImg's private runner remains DigImg-only; no runner/workflow migration.
-- No GSC, GA4, traffic, ranking, search-volume, ad-performance or revenue data accessed. All tools remain free/local-first; never sell or forward free-tool inputs. Future affiliate/lead partnerships require a separate, explicit, optional and revocable user action with recipient, purpose and fields disclosed.
+- No GSC, GA4, traffic, rankings, search volume, ad performance or revenue data used. All tools remain free/local-first; never sell or forward free-tool inputs. Future affiliate/lead partnerships require a separate, explicit, optional and revocable user action with recipient, purpose and fields disclosed.
+
 
 ---
 
