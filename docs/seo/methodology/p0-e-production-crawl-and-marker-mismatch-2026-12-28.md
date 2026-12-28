@@ -72,3 +72,12 @@ Issue [#627](https://github.com/yqh-core/dev-tools/issues/627) remains CLOSED ba
 3. Then resume one tool batch at a time using the six-video method: observed intent, current SERP and direct competitor page review, actual source/product task audit, differentiator decision, targeted implementation, regression tests, exact-SHA CI/Verify/Preview and Production acceptance.
 4. Keep all user-facing tools free. Evaluate transparent affiliate partnerships and third-party lead referral only after site quality acceptance; lead capture must be separate, explicit and revocable. Never disclose or sell content pasted into free tools.
 5. The owner-described WSL environment is not currently identifiable among the 18 connected `yqh-core` repositories. No runner, credential, workflow or local machine has been modified or claimed tested. Review it only after its exact repository URL / authorized repository connection is available.
+
+
+## New diagnostic correction — deployment-pinned preview vs Production custom domain
+
+The failed run already proves that the Production custom-domain route can return both the previous and current build markers in the same bounded probe set. The previous source review did not identify a UA branch, route-specific marker source, or cache evidence. It therefore remains incorrect to label the root cause as a cache or propagation defect.
+
+A new diagnostic-only change is being prepared: read the deployment-specific preview URL from the exact successful Cloudflare Pages check summary (validated against the same live SHA and the coderkit.pages.dev host), then, only when a Production route marker mismatch occurs, request that same route from the pinned deployment preview using Googlebot and normal-browser user agents. Record status, final URL, marker, CF-Cache-Status, Cache-Control, CF-Ray and whether the preview stayed on its deployment-specific host. This distinguishes a stable deployment artifact from a Production custom-domain routing/serving discrepancy without changing the acceptance rule.
+
+The Production marker mismatch remains fail-closed. The preview comparison is evidence only; it cannot turn a failing Production response into a pass. No cache purge, DNS, Cloudflare, Pages, Worker, build-variable or production configuration change is included. The new post-deploy smoke will run only after this diagnostic change is merged and Main Verify succeeds; no manual Smoke/Crawl rerun is being requested.
