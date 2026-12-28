@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { decodeSafeLinksBatch, decodeSafeLinksURL } from './safelink-decoder.service';
+import { decodeSafeLinksBatch, decodeSafeLinksURL, extractSafeLinksFromMessage } from './safelink-decoder.service';
 import type { SafeLinksBatchResult } from './safelink-decoder.service';
 import TextareaCopyable from '@/components/TextareaCopyable.vue';
 
@@ -18,6 +18,7 @@ const outputDecodedUrl = computed(() => {
 const batchInput = ref('');
 const batchResults = ref<SafeLinksBatchResult[]>([]);
 const batchCopyStatus = ref('');
+const batchError = ref('');
 
 const batchSuccessCount = computed(() => batchResults.value.filter(result => result.decodedUrl).length);
 const batchFailureCount = computed(() => batchResults.value.filter(result => result.error).length);
@@ -33,10 +34,18 @@ watch(batchInput, () => {
   // A changed input invalidates prior results, so copied output can never look current.
   batchResults.value = [];
   batchCopyStatus.value = '';
+  batchError.value = '';
 });
 
 function decodeBatch(): void {
+  batchError.value = '';
   batchResults.value = decodeSafeLinksBatch(batchInput.value);
+}
+
+function extractMessageLinks(): void {
+  const extraction = extractSafeLinksFromMessage(batchInput.value);
+  batchResults.value = extraction.results;
+  batchError.value = extraction.error ?? (extraction.results.length ? '' : t('tools.safelink-decoder.batch.noLinksFound'));
 }
 
 async function copySuccessfulBatchResults(): Promise<void> {
@@ -81,6 +90,9 @@ async function copySuccessfulBatchResults(): Promise<void> {
       />
 
       <div class="mt-3 flex flex-wrap gap-2">
+        <c-button size="small" data-test-id="safelink-message-extract" :disabled="!batchInput.trim()" @click="extractMessageLinks">
+          {{ t('tools.safelink-decoder.batch.extractMessage') }}
+        </c-button>
         <c-button
           data-test-id="safelink-batch-decode"
           :disabled="!batchInput.trim()"
@@ -98,6 +110,9 @@ async function copySuccessfulBatchResults(): Promise<void> {
         </c-button>
       </div>
 
+      <p v-if="batchError" class="mt-3 text-sm text-red-700 dark:text-red-400" role="alert" data-test-id="safelink-message-error">
+        {{ batchError }}
+      </p>
       <p v-if="batchSummary" class="mt-3 text-sm" role="status" data-test-id="safelink-batch-summary">
         {{ batchSummary }}
       </p>
@@ -108,13 +123,13 @@ async function copySuccessfulBatchResults(): Promise<void> {
       <div v-if="batchResults.length" class="mt-3 space-y-2" aria-live="polite">
         <div
           v-for="result in batchResults"
-          :key="result.line"
+          :key="result.occurrenceId ?? result.line"
           class="rounded border border-gray-200 p-3 dark:border-gray-700"
           :data-test-line="result.line"
           :data-test-status="result.decodedUrl ? 'success' : 'error'"
           data-test-id="safelink-batch-result"
         >
-          <strong>{{ t('tools.safelink-decoder.batch.line', { line: result.line }) }}</strong>
+          <strong>{{ result.column ? t('tools.safelink-decoder.batch.sourcePosition', { line: result.line, column: result.column }) : t('tools.safelink-decoder.batch.line', { line: result.line }) }}</strong>
           <template v-if="result.decodedUrl">
             <p class="mt-1 text-xs text-green-700 dark:text-green-400">
               {{ t('tools.safelink-decoder.batch.success') }}
