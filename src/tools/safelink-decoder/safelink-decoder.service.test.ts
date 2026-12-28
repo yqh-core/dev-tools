@@ -214,7 +214,7 @@ describe('extractSafeLinksFromMessage', () => {
     const first = wrap('https://example.com/first');
     const second = wrap('https://example.org/second');
     const third = wrap('https://example.net/third');
-    const input = 'Intro\r\nA: ' + first + '\rB: ' + second + '\nC: ' + third;
+    const input = `Intro\r\nA: ${first}\rB: ${second}\nC: ${third}`;
     const { results } = extractSafeLinksFromMessage(input);
 
     expect(results.map(result => result.line)).toEqual([2, 3, 4]);
