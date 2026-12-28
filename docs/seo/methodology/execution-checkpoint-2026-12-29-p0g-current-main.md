@@ -1,0 +1,48 @@
+# DigDevBox Main SEO execution checkpoint — 2026-12-29
+
+## Scope and exclusions
+
+- Implementation scope: DigDevBox Main only, `yqh-core/dev-tools` / `https://www.digdevbox.com/`.
+- No GSC, GA4, traffic, clicks, impressions, rankings, search volume, ad performance or revenue data accessed.
+- All user-facing tools remain free and local-first. S1–S12 / S1′ and public URL/metadata/copy freezes remain intact.
+- No Production, Cloudflare, DNS, analytics, runner or workflow configuration changes.
+
+## Repository and plan reconciliation
+
+- Connected GitHub inventory: 18 repositories under `yqh-core`.
+- Main HEAD: `009b1c7e40952408edb6fae2b90c6634b148e0ce`, after docs-only PR #702. Accepted Production application marker remains `b682438a83d03ab97f7ee9c9743ce983a74689f6`; later documentation commits do not imply a deployment.
+- Six-video methodology v1.0 and SEO Growth Engineering Skill v1.0.5 remain the operating method: demand/task → SERP evidence → cluster/URL mapping → existing page decision → source-backed implementation → On-Page and technical QA → authorized release. No thin-page expansion, fabricated competitor feedback or keyword-density targets.
+- Google Search Central official documentation continues to emphasize people-first usefulness, crawlable anchors, JavaScript crawl/render/index separation, and consistent canonical signals. Community discussions remain qualitative hypotheses, not ranking rules or site diagnoses.
+
+## P0-G Basic Auth Generator
+
+- PR #701 exact head `fc2336db631511e4af1a5b9365e5e42538ff089d` had CI and Main Verify success; its API Studio validation was skipped as out of scope. The branch was based on stale Main `bb28588a215aacfc68de1a194f35a33bd71ee991`, so those checks were not used as acceptance for the current-Main change.
+- The bounded three-file patch was transplanted onto current Main `009b1c7e40952408edb6fae2b90c6634b148e0ce` as Draft PR #704, head `7a54aef38c3bd7c50da219b02577b0f801118c21`.
+- Scope remains existing `/basic-auth-generator`: explicit UTF-8 Base64 construction for Python Requests, environment-variable credentials, ASCII/non-Latin-1 regression fixtures and a matching browser assertion. No live requests, credential persistence/transmission, telemetry, new route, metadata or public copy changes.
+- PR #701 was closed as superseded by #704. Fresh exact-head validation for #704 has started; at checkpoint time the available checks were still queued/in progress. Keep #704 Draft and do not merge until required exact-head CI/Verify and final diff review succeed.
+- Preserve the RFC 7617 interoperability caveat: UTF-8 credentials require the server to support/advertise the UTF-8 charset; Basic authentication does not make credentials encrypted, so HTTPS remains required.
+
+## P0-H and following work
+
+- Issue #698 Safe Links remains research/acceptance only and stays behind P0-G. Pasted email/HTML must be treated as inert text; never render active HTML, fetch or follow destinations, or make a security verdict.
+- Once P0-G is accepted, complete P0-H design/privacy/testability review before any implementation. Then continue the existing BATCH-PLAN order; do not start overlapping product-code batches.
+
+## WSL environment boundary
+
+- The separately described open-source WSL repository was not found in the connected 18-repository inventory or an organization-scoped repository search.
+- `yqh-core/digimg` and its private `digimg-wsl2` runner are DigImg-specific and must not be reused for public `dev-tools`.
+- Do not inspect/use an assumed repository or alter runner/workflow routing. The exact WSL repository URL is required before verifying its license, scripts, reproducible setup, tests/Chromium, artifact/log handling and scope. WSL can provide local validation; it cannot bypass GitHub API/service limits or create GitHub required checks.
+
+## Commercialization boundary
+
+- Keep every user-facing tool free. Organic Search remains the primary acquisition channel.
+- Future affiliate/referral/qualified-lead partnerships require relevant partner fit, clear disclosures and privacy readiness. Lead capture must be separate, optional, explicit and user-initiated, with recipient/purpose/fields disclosed.
+- Never sell, transmit or reuse data entered into free tools. AdSense Issue #196 remains BLOCKED / UNKNOWN.
+
+## Evidence and next action
+
+- Current Main: `009b1c7e40952408edb6fae2b90c6634b148e0ce`.
+- P0-G current-Main candidate: [PR #704](https://github.com/yqh-core/dev-tools/pull/704).
+- P0-G superseded candidate: [PR #701](https://github.com/yqh-core/dev-tools/pull/701), closed without merge.
+- Main SEO handoff: [PR #703](https://github.com/yqh-core/dev-tools/pull/703).
+- Next action: monitor PR #704's exact-head CI/Verify to terminal state; if green, review its three-file diff and proceed through the existing P0-G acceptance. No duplicate workflow dispatch.
