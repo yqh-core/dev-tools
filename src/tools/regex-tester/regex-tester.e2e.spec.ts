@@ -29,7 +29,6 @@ test.describe('Tool - Regex Tester isolated execution', () => {
     await expect(panel.getByText('Review syntax')).toHaveCount(2);
   });
 
-
   test('supports sticky matching, explains the y flag and updates results reactively', async ({ page }) => {
     await page.getByTestId('regex-input').locator('textarea').fill('a');
     await page.getByLabel('Text to match:').fill('a a');
