@@ -204,13 +204,7 @@ export function extractSafeLinksFromMessage(input: string): SafeLinksMessageResu
   const matches: Array<{ input: string; offset: number }> = [];
   const urlPattern = /https:\/\/[^\s<>"']+/gi;
 
-  while (true) {
-    const match = urlPattern.exec(input);
-
-    if (!match) {
-      break;
-    }
-
+  for (const match of input.matchAll(urlPattern)) {
     const candidate = trimMessageURL(match[0]);
 
     if (!candidate || !isOutlookSafeLinksCandidate(candidate)) {
