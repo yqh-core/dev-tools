@@ -1,3 +1,16 @@
+## Latest execution update — 2026-12-29 05:04 +08 (P0-H Production smoke accepted; crawl remains active)
+
+- Documentation base: latest Main commit `ba705553a1c3d7ea9cbf64101e8926397b175ce4`; PR #717's Mainline CI #52384496324 and Verify #52384496413 both SUCCESS.
+- P0-H / PR #712 application merge: `97407954a1c931e4ce309a97db806a9943548a5e`; exact-head CI #52380914317 and Verify #52380914389: SUCCESS. Post-merge Main CI #52383491665 and Verify #52383491678: SUCCESS.
+- Production Smoke #52383576549: SUCCESS. The production-smoke and production-homepage-visual jobs completed successfully; visual checks covered 320px, 360px, 390px and 1440px, and the smoke log confirms Production serves exact application SHA `97407954a1c931e4ce309a97db806a9943548a5e`. This supersedes the previous accepted marker `b682438a83d03ab97f7ee9c9743ce983a74689f6` for the Main release sequence.
+- SEO Production Crawl #52383576636 remains IN_PROGRESS. Deploy wait and pre-crawl technical checks passed; the full polite crawl has not reached terminal state. Do not duplicate-dispatch or claim the crawl/quality gate complete.
+- P0-I Percentage Calculator remains KEEP. Duplicate test PR #718 was closed unmerged because the 320px keyboard/overflow coverage already existed; no code or frozen-copy change is justified.
+- Next after crawl/quality gate closes: reassess existing-route Regex Tester sticky `y` flag issue #664 against current Main; preserve Worker timeout/recovery, `u/v` exclusivity, zero-width termination and S1–S12 / S1′ freeze. No new product-code batch before this gate closes.
+- Connected inventory: 18 `yqh-core` repositories; owner-scoped search did not identify a standalone open-source WSL repository. Require its exact URL before inspection/use. DigImg's private runner remains DigImg-only; no runner/workflow migration.
+- No GSC, GA4, traffic, ranking, search-volume, ad-performance or revenue data accessed. All tools remain free/local-first; never sell or forward free-tool inputs. Future affiliate/lead partnerships require a separate, explicit, optional and revocable user action with recipient, purpose and fields disclosed.
+
+---
+
 ## Latest execution update — 2026-12-29 05:00 +08 (P0-H merged; release gates pending)
 
 - Current Main HEAD at checkpoint: `8f87ff86a1d410727ce64a23bfd9b7716f62875f` (PR #717, docs-only P0-I KEEP decision). Main CI #52383804015 and Verify #52383803942: SUCCESS.
