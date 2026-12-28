@@ -1,6 +1,6 @@
-# DigDevBox all-free product and Google Search / AdSense model
+# DigDevBox all-free product and SEO-led monetization model
 
-> **Owner decision — effective 2026-12-13.** All DigDevBox-branded products and user-facing features remain free. Google organic Search is the primary acquisition channel. AdSense is the intended advertising revenue mechanism on each eligible property, subject to separate site approval and policy/consent requirements. This is a portfolio/business-model decision, not a ranking or revenue forecast.
+> **Owner decision — effective 2026-12-13, updated 2026-12-28.** All DigDevBox-branded products and user-facing features remain free. Google organic Search is the primary acquisition channel. AdSense remains an intended publisher-revenue path on each eligible, separately approved property. The owner now also authorizes future affiliate/referral partnerships and qualified lead generation (including pay-per-lead and pay-per-sale) after real traffic/intent evidence, partner fit and privacy/consent readiness. This is a future-gated revenue layer, not a current implementation instruction, ranking or revenue forecast.
 
 ## 1. Definitive product decision
 
@@ -11,7 +11,7 @@ DigDevBox will not sell access to its tools, workspaces, blueprints or product f
 - No B2B/team edition, commercial licence checkout, one-time purchase or paid entitlement as a DigDevBox product strategy.
 - Existing and future user-facing product capabilities are free to use. Where a legal rights, security, privacy or release gate exists, the feature remains unavailable until that gate is satisfied; it does not become a paid tier.
 - Do not degrade, limit or intentionally inconvenience the free core to make advertising or another paid offer more attractive.
-- Do not introduce affiliate offers, sponsorships, paid listings, paid links, paid promotion or other revenue models without a new explicit owner decision.
+- Affiliate/referral partnerships and qualified lead generation are authorized only as future, gated paths under the 2026-12-28 owner update below; do not implement them now. Sponsorships, paid listings, paid links and paid promotion remain unapproved unless separately authorized.
 
 This decision supersedes prior price hypotheses and monetization candidates in the DigImg Pro research, Blueprint Atlas commercial strategy, API Studio B2B/team roadmap, JSON Workspace paid-continuity research, and earlier DigDevBox commercial execution notes. Those documents remain useful as historical research only; they are not authorization to build paid products.
 
@@ -25,7 +25,11 @@ Eligible page views may separately support advertising revenue through Google Ad
 
 Free product experience → policy-compliant AdSense inventory on an approved property → eligible ad serving and publisher revenue.
 
-Important distinction: Google organic Search does not pay a website for ranking or appearing in results. SEO is the acquisition/discovery channel; AdSense is the intended revenue mechanism. Search visibility, clicks, ad impressions, ad serving, earnings and profit are different outcomes. Never represent ranking, indexed pages, a successful crawl, or a visit as revenue.
+After readiness, a separate optional referral / lead flow may support partner revenue:
+
+Free task completed → clearly disclosed, optional partner referral or lead form → user knowingly submits minimum necessary details → qualified third-party lead or eligible commission.
+
+Important distinction: Google organic Search does not pay a website for ranking or appearing in results. SEO is the acquisition/discovery channel; AdSense, affiliate commissions and lead payments are separate revenue mechanisms with separate eligibility, privacy and consent requirements. Search visibility, clicks, tool use, lead submissions, ad serving, earnings and profit are different outcomes. Never represent ranking, indexed pages, a successful crawl, or a visit as revenue.
 
 Google says appearing in Search results does not cost money, but eligibility and best practices do not guarantee crawling, indexing or serving. The project must earn discovery through useful products, clear intent, crawlable architecture and original, helpful content rather than buying ranking or creating doorway pages.
 
@@ -52,6 +56,20 @@ AdSense is not automatically enabled or approved across these domains. Each prop
 - Do not ask users to click ads, reward ad clicks, or encourage invalid activity. Do not let ad placement obscure or interrupt the core task.
 - Do not add ad units, Auto ads changes, consent scripts or account settings solely because a revenue path is desired. Any such change must pass the property-specific publisher policy and owner authorization gates.
 - If AdSense is not approved or cannot be operated compliantly, keep the product free and continue improving useful site quality. Do not fall back to a paid tier.
+
+## 4A. Affiliate, partner referral and lead-generation principles (authorized, future-gated)
+
+The 2026-12-28 owner update authorizes research, partner evaluation and future application outreach only after actual traffic/intent evidence and partner readiness exist. It does **not** authorize immediate links, forms, ads, data transfer or public-copy changes.
+
+- Keep every DigDevBox tool and feature free. Never put the core task behind an affiliate click, lead form, account, payment or partner referral.
+- Never turn a user's tool inputs into leads. Do not sell, upload, forward or repurpose pasted text, files, code, API requests/responses, credentials, JSON Workspace state, regex samples or browser-local tool data.
+- Any future lead capture must be a separate, optional, user-initiated flow with minimum necessary fields. Before submission, clearly identify the third-party recipient, purpose, exact data fields, transfer, retention/processing boundary and any compensation relationship; obtain an explicit affirmative opt-in.
+- Keep lead consent separate from GA4 analytics consent and advertising/CMP consent. No prechecked boxes, bundled consent, forced gates, deceptive CTAs or interruption of the free task.
+- Clearly disclose affiliate commissions and lead-referral relationships near the relevant link or action. Recommend only products/services genuinely relevant to the user's task; do not fabricate endorsements or imply Google ranking preference.
+- Vet each partner's program terms, allowed geographies/traffic sources, qualification criteria, payout, rejection/chargeback rules, data controller/processor roles, retention, privacy notices and compliance obligations before applying or collecting data.
+- Prepare application emails only when a suitable partner and truthful eligibility evidence are identified. Sending an application or committing to commercial terms requires the owner's approval.
+- Evaluate each site/property independently. The portfolio-wide authorization does not bypass a property's security, privacy, legal, rights, policy or release gates.
+- S1′ public-copy freeze remains active. Any future public disclosure, privacy text or consent UX requires a separate copy-clearance record before publication.
 
 ## 5. Google SEO execution principles
 
@@ -140,7 +158,8 @@ Official sources re-checked on 2026-12-14:
 
 - **DECIDED:** all products and features free; no paid tiers or paid access.
 - **DECIDED:** Google organic Search is the primary acquisition strategy.
-- **TARGET:** AdSense is the intended revenue mechanism on properties that independently qualify and are approved.
+- **TARGET:** AdSense is an intended revenue path on properties that independently qualify and are approved.
+- **AUTHORIZED / FUTURE-GATED:** affiliate/referral partnerships and qualified lead generation after real traffic/intent evidence, partner fit, explicit disclosure and privacy/consent readiness; no implementation now.
 - **BLOCKED / UNKNOWN:** current AdSense owner-side approval, Policy Center and Privacy & messaging / CMP state.
 - **HELD:** public privacy copy until complete data-flow inventory and S1′ clearance.
 - **UNCHANGED:** no new route, no SEO metadata rewrite, no locale expansion, no consent weakening, no Production setting or DNS change.

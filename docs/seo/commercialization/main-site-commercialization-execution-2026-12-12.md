@@ -1,3 +1,15 @@
+## Latest commercialization status — 2026-12-28 (all-free / SEO-led / future partner channels authorized but gated)
+
+- **Owner decision update:** every DigDevBox-branded product and user-facing feature remains free. Google organic Search remains the primary acquisition channel. This does not authorize subscriptions, paywalls, paid APIs, paid downloads, accounts, checkout or feature gating.
+- **Future revenue channels authorized:** in addition to property-specific AdSense, the owner authorizes evaluating affiliate/referral programs and qualified lead generation (including pay-per-lead and pay-per-sale) after real traffic/intent evidence, partner fit and privacy/consent readiness. The previous 2026-12-13 affiliate/sponsorship deferral is superseded only for these future-gated channels.
+- **Current implementation state:** no affiliate links, partner CTAs, lead forms, ad placements, publisher review requests, CMP/consent changes or third-party data transfers are being added now. No traffic, GSC, GA4, Bing, ranking, ad-performance or revenue reports were accessed.
+- **Lead-data boundary:** never use, sell or forward user-entered tool data, localStorage contents, uploaded files, code, credentials, API request/response bodies or saved workspaces as leads. Any future lead form must be separate, optional and user-initiated; collect only minimum fields and disclose the exact recipient, purpose, data transfer and retention before explicit opt-in.
+- **Partner-quality boundary:** disclose affiliate/lead relationships clearly; verify partner program terms, allowed regions and traffic sources, lead qualification, payout/reversal rules, privacy roles and compliance before outreach or implementation. Application emails can be prepared once a suitable program is selected; sending and commercial commitments require owner approval.
+- **Site-specific gates remain:** each property must independently pass content, publisher, privacy, consent, legal, rights and release checks. S1′ public-copy freeze remains active; no public disclosure or landing-page copy is changed by this decision.
+- **AdSense remains BLOCKED / UNKNOWN** under Issue [#196](https://github.com/yqh-core/dev-tools/issues/196) until current owner-side Sites / ads.txt, Policy Center (including Regulatory / TCF) and Privacy & Messaging / certified CMP evidence is available.
+
+---
+
 ## Latest commercialization status — 2026-12-18 (all-free model / current Main readiness)
 
 - **Owner decision remains unchanged:** all DigDevBox user-facing products and features are free. Google organic Search is the primary acquisition channel; AdSense is the intended advertising revenue mechanism only for each property that independently qualifies and is approved. No subscription, paywall, paid API quota, paid download, team tier, checkout, affiliate or sponsorship route is authorized.
@@ -228,7 +240,8 @@ Source-backed capability details and the dated competitor source list are in [JS
 | AdSense on existing site | **BLOCKED — owner evidence needed** | Approval and Policy Center status are unknown. Do not request review, alter consent or add placements without the current account evidence and required site work. |
 | JSON Workspace paid continuity | **CANDIDATE — not validated** | Competitor products show persistent saved work, collections, version history and collaboration as possible paid-value patterns. DigDevBox has no such cloud features and no evidence that its users require or would pay for them. |
 | Paid access to today's local editor | **DO NOT BUILD** | A complete local editor alone does not justify a recurring subscription; gating existing free operations would weaken the product before a distinct paid job exists. |
-| Affiliate, sponsorship or paid listings | **DEFER** | No confirmed partner, product-fit evidence, disclosure workflow or commercial terms are recorded. |
+| Affiliate/referral and qualified lead generation | **AUTHORIZED — FUTURE-GATED** | Owner decision 2026-12-28; no implementation until real traffic/intent, partner fit, disclosure, data-minimization and privacy/consent gates are satisfied. |
+| Sponsorship, paid listings or paid promotion | **DEFER** | Not authorized by the 2026-12-28 decision; requires a separate owner decision and clear disclosure / partner fit. |
 | One-off template/download pack | **DEFER** | No source-backed evidence yet that templates are a repeated pain point or that a paid download is more valuable than the existing state export/import. |
 
 ## Candidate offer — JSON Workspace Continuity
@@ -320,7 +333,7 @@ This addendum supersedes stale workflow wording in the earlier immediate-executi
 
 3. **JSON Workspace — retain the free local-first workflow; continuity is only a hypothesis.** Keep all nine existing pipeline operations, local persistence and file import/export free. Durable cloud collections, cross-device sync, revocable shares and team collaboration remain unbuilt and unvalidated. Do not price or paywall current local functionality, and do not infer DigDevBox willingness to pay from competitor packaging.
 
-Affiliate/sponsorship and a paid template/download pack remain deferred: no confirmed partner, repeated template pain, distinct paid deliverable or commercial terms are recorded.
+The 2026-12-13 affiliate/sponsorship deferral is superseded only for future affiliate/referral and qualified lead-generation paths by the 2026-12-28 owner update above. Sponsorship, paid listings, paid promotion and paid template/download packs remain deferred; no implementation or user-data transfer is authorized now.
 
 ### Current release / evidence boundary
 

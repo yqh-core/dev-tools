@@ -2,14 +2,14 @@
 
 > **Authoritative Main-site SEO continuation:** only `https://www.digdevbox.com/` / `yqh-core/dev-tools` is in the current implementation phase. Portfolio-wide inventory does not authorize sibling-site work. No traffic, GSC, GA4, Bing, ranking, search-volume, ad-performance or revenue data was accessed.
 
-**Mainline baseline before this documentation refresh:** `8343a0a6d4d8e7dd60e44dfdb98e586b46a0d33c` (PR #666 docs-only handoff merge). PR #666 post-merge Main CI #52326779687 and Verify #52326779848: SUCCESS; Main validation was intentionally skipped by the docs-only classifier. This is not a new application deployment. **Latest deployable app revision:** `6c43250d7fca1d8e32fd69d7a08ab0ea3e3fc64f` (PR #650 / P0-E).
+**Documentation PR base for this refresh:** `aee54ed681b975d8cabb0dcbe5d85d3f9ba1e3f6` (PR #667 merge). PR #667 post-merge Main CI #52327329552 and Verify #52327329457: SUCCESS; Main validation was intentionally skipped by the docs-only classifier. This is not a new application deployment. **Latest deployable app revision:** `6c43250d7fca1d8e32fd69d7a08ab0ea3e3fc64f` (PR #650 / P0-E).
 
 - [PR #650](https://github.com/yqh-core/dev-tools/pull/650) merged: internal primary keyword intent for `/numeronym-generator/` aligned to `numeronym generator`; no public copy or route change.
 - [PR #652](https://github.com/yqh-core/dev-tools/pull/652) merged: homepage visual E2E navigation wait stabilization; assertions retained. [Issue #627](https://github.com/yqh-core/dev-tools/issues/627) remains closed after Production visual run #50257338617 passed 8/8.
 - [Production Smoke #52322998482](https://github.com/yqh-core/dev-tools/actions/runs/52322998482) **FAILED closed** on mixed build markers at `/http-headers/`; [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) is **OPEN**. Root cause is UNKNOWN; no Cloudflare/cache/DNS/billing attribution is made.
 - [Main-only crawl #52322998438](https://github.com/yqh-core/dev-tools/actions/runs/52322998438) and downstream quality gate **SUCCESS**: 260/260 HTTP 200, 0 404, 0 redirects; 198 indexable rows in the SEO report all have title, meta description and H1. See [P0-E crawl / marker evidence](methodology/p0-e-production-crawl-and-marker-mismatch-2026-12-28.md).
 - P0-F Regex Tester / Regex Memo remains on hold until #622 is closed with exact production evidence. PR #654's nine-site scheduled crawl expansion remains deferred; PR #655 is not a main-site SEO batch.
-- Free/local-first remains final. Future affiliate / third-party lead referral must be clearly disclosed and opt-in; never sell free-tool inputs. AdSense #196 remains BLOCKED / UNKNOWN; no review, ad, CMP or consent action.
+- Free/local-first remains final. Future affiliate/referral and qualified lead-generation (including pay-per-lead/pay-per-sale) are authorized only after real traffic/intent evidence, partner fit and privacy/consent readiness; no implementation now. Any lead flow must be optional, separate, clearly disclose the recipient/purpose/data and never use free-tool inputs. AdSense #196 remains BLOCKED / UNKNOWN; no review, ad, CMP or consent action.
 - WSL repository is not currently identifiable in the 18 connected `yqh-core` repositories. No WSL runner, token, workflow or local machine change has been made.
 
 ## SEO strategy and artifacts
