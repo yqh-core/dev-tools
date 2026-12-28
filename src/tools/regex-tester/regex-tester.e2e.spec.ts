@@ -5,6 +5,15 @@ test.describe('Tool - Regex Tester isolated execution', () => {
     await page.goto('/regex-tester');
   });
 
+  test('does not apply replacement when the pattern is empty', async ({ page }) => {
+    await page.getByTestId('regex-input').locator('textarea').fill('');
+    await page.getByLabel('Text to match:').fill('alpha beta');
+    await page.getByLabel('Replacement:').fill('#');
+
+    await expect(page.getByText('No match')).toBeVisible();
+    await expect(page.locator('pre').first()).toHaveText('alpha beta');
+  });
+
   test('explains common JavaScript tokens and flags, and flags syntax it cannot explain', async ({ page }) => {
     const panel = page.getByTestId('pattern-explanation');
     const slash = String.fromCharCode(92);
@@ -108,5 +117,36 @@ test.describe('Tool - Regex Tester isolated execution', () => {
     await page.getByLabel('Test case input').first().locator('textarea').fill('ORD-42');
     await expect(page.getByText('1 / 2 test cases passed')).toBeVisible({ timeout: 5000 });
     await expect(page.getByText('FAIL', { exact: true })).toHaveCount(1);
+  });
+  test('validates Unicode property escapes with the active u flag', async ({ page }) => {
+    await page.getByTestId('regex-input').locator('textarea').fill('\\p{L}+');
+    await page.getByLabel('Text to match:').fill('abc αβ 123');
+
+    const panel = page.getByTestId('pattern-explanation');
+    await expect(panel).toContainText('Unicode code-point mode');
+    await expect(page.getByText(/Invalid regex:/)).toHaveCount(0);
+    await expect(page.locator('tbody tr')).toHaveCount(2, { timeout: 5000 });
+  });
+
+  test('switches u and v flags mutually exclusively', async ({ page }) => {
+    const pattern = page.getByTestId('regex-input').locator('textarea');
+    const panel = page.getByTestId('pattern-explanation');
+
+    await pattern.fill('[\\p{Letter}--\\p{ASCII}]+');
+    await page.getByText('Unicode Sets (v)', { exact: true }).click();
+    await page.getByLabel('Text to match:').fill('abc αβ 123');
+
+    await expect(panel).toContainText('Unicode sets mode');
+    await expect(panel).not.toContainText('Unicode code-point mode');
+    await expect(page.getByText(/Invalid regex:/)).toHaveCount(0);
+    await expect(page.locator('tbody tr')).toHaveCount(1, { timeout: 5000 });
+    await expect(page.locator('tbody tr').first().locator('td').nth(2)).toHaveText('αβ');
+
+    await page.getByText('Unicode(u)', { exact: true }).click();
+    await expect(page.getByText(/Invalid regex:/)).toHaveCount(1);
+    await pattern.fill('\\p{L}+');
+    await expect(panel).toContainText('Unicode code-point mode');
+    await expect(panel).not.toContainText('Unicode sets mode');
+    await expect(page.getByText(/Invalid regex:/)).toHaveCount(0);
   });
 });
