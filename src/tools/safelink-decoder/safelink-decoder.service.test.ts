@@ -204,6 +204,35 @@ describe('extractSafeLinksFromMessage', () => {
     expect(results[0].decodedUrl).toBeNull();
   });
 
+  it('calculates source positions for LF, CRLF and CR-only messages', () => {
+    const first = wrap('https://example.com/first');
+    const second = wrap('https://example.org/second');
+    const third = wrap('https://example.net/third');
+    const input = 'Intro\r\nA: ' + first + '\rB: ' + second + '\nC: ' + third;
+    const { results } = extractSafeLinksFromMessage(input);
+
+    expect(results.map(result => result.line)).toEqual([2, 3, 4]);
+    expect(results.map(result => result.column)).toEqual([4, 4, 4]);
+    expect(results.map(result => result.sourceStart)).toEqual([
+      input.indexOf(first),
+      input.indexOf(second),
+      input.indexOf(third),
+    ]);
+  });
+
+  it('accepts exact configured input, candidate and result-count boundaries', () => {
+    expect(extractSafeLinksFromMessage('x'.repeat(100_000)).error).toBeNull();
+
+    const prefix = 'https://nam01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.com%2F';
+    const exactLengthWrapper = prefix + 'a'.repeat(8_192 - prefix.length);
+    const exactLengthResult = extractSafeLinksFromMessage(exactLengthWrapper);
+    expect(exactLengthResult.results).toHaveLength(1);
+    expect(exactLengthResult.results[0].error).toBeNull();
+
+    const one = wrap('https://example.com/');
+    expect(extractSafeLinksFromMessage(Array(100).fill(one).join('\n')).results).toHaveLength(100);
+  });
+
   it('preserves balanced parentheses and trims sentence punctuation', () => {
     const destination = 'https://example.com/path_(one)';
     const wrapped = wrap(destination);
