@@ -1,3 +1,18 @@
+## Latest execution update — 2026-12-29 (P0-H merged; P0-I reviewed)
+
+- Current Main HEAD: `5aa2a0ca2befdb10b1e33734af0f4f3ee5f82c5c`. PR #716 merged a docs-only P0-H closeout and Mainline handoff.
+- Main push CI #52383804015 and Verify #52383803942: SUCCESS. These are docs-only Mainline checks and do not imply a new application deployment.
+- P0-H / Issue #698: PR #712 merged at `97407954a1c931e4ce309a97db806a9943548a5e`; exact-head CI #52380914317 and Verify #52380914389: SUCCESS.
+- Post-deploy Smoke #52383576549 and SEO production crawl #52383576636 remain IN_PROGRESS at this checkpoint. Last accepted Production application marker: `b682438a83d03ab97f7ee9c9743ce983a74689f6`. Do not claim the P0-H change is Production-accepted until these gates and marker parity are confirmed.
+- P0-I Percentage Calculator source/UX/competitor review: KEEP. Existing seven-mode, batch, sequential, explanation, privacy and mobile/keyboard coverage are already substantial; no reproduced gap justifies code or frozen-copy changes. See `methodology/p0-i-percentage-calculator-review-2026-12-29.md`.
+- No GSC, GA4, traffic, ranking, search-volume, ad-performance or revenue data used. No new URL, public SEO copy, metadata, canonical, sitemap, locale, Production, DNS, Cloudflare, Worker, Runner, billing, AdSense or consent change.
+- Separate open-source WSL repository remains unidentified in the connected repository inventory. Do not reuse DigImg's private runner or reroute workflows; exact repository URL is required before inspection or use.
+- All user-facing tools remain free/local-first. Never sell or forward free-tool inputs. Any future lead referral must be a separate optional, explicit and revocable submission that discloses recipient, purpose and data fields.
+
+See [P0-I review](../methodology/p0-i-percentage-calculator-review-2026-12-29.md).
+
+---
+
 ## Latest execution update — 2026-12-29 04:55 +08 (P0-H merged)
 
 - Main HEAD: `97407954a1c931e4ce309a97db806a9943548a5e`, PR #712 squash-merged.
@@ -327,6 +342,9 @@ Official references: https://developers.google.com/search/updates ; https://deve
 | P0-G | HTTP Basic Auth 生成 | `/basic-auth-generator` |
 | P0-H | Outlook Safe Links 解码 | `/safelink-decoder` |
 | P0-I | 百分比与比例计算 | `/percentage-calculator` |
+
+**P0-I review — 2026-12-29: KEEP; research preflight complete, no product-code change justified.** The existing route already covers seven percentage tasks, live worked formulas, baseline and percentage-point explanations, batch CSV/TSV, browser-local batch history, sequential adjustments and tested 320px keyboard use. Competitor review found broader variable-solving, feedback and editorial features at Omni and focused examples/FAQ patterns at Calkoo, but no reproduced DigDevBox task failure that warrants copying those models. Preserve the existing task-oriented seven-mode design and privacy boundary. No route, title/H1/meta/public-copy, keyword-map, canonical, Sitemap, locale or S1–S12 / S1′ change. See [P0-I review](../methodology/p0-i-percentage-calculator-review-2026-12-29.md).
+
 
 **P0-A 状态（2026-12-18）：** KEEP 现有单文档 formatter 路由。PR #636 已合并行为回归测试，锁定 JSON5 输入、严格 JSON 输出、默认递归排序、关闭排序时的原顺序、数组顺序、基本类型差异和 localStorage / no-network 行为。PR #638 已合并 JSON5 parser 的行列诊断及 service/browser 回归；精确 head CI / Verify / Build / Preview 成功，Main Verify 53/53。Production 以 #638 合并后的独立 post-deploy smoke / crawl 终态为准。JSONL 是独立逐行任务；EN/ZH guide 与现有实现有事实差异，锁定 EN title 也含组件未实现的 Diff，但受 S1′ 冻结约束，不直接改公开文案。详见 [P0-A 审查](../methodology/p0-a-json-formatter-product-truth-and-competitor-audit-2026-12-18.md)。
 
