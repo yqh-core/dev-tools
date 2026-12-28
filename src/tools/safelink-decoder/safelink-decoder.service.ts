@@ -114,10 +114,11 @@ export interface SafeLinksMessageExtraction {
 
 function sourcePosition(input: string, offset: number): { line: number; column: number } {
   const before = input.slice(0, offset);
-  const lastLineBreak = before.lastIndexOf('\n');
+  const lineBreaks = before.match(/\r\n|\r|\n/g) ?? [];
+  const lastLineBreak = Math.max(before.lastIndexOf('\n'), before.lastIndexOf('\r'));
 
   return {
-    line: (before.match(/\n/g)?.length ?? 0) + 1,
+    line: lineBreaks.length + 1,
     column: offset - lastLineBreak,
   };
 }
