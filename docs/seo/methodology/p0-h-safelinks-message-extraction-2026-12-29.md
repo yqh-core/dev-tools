@@ -29,7 +29,7 @@ Users commonly copy a complete email, forwarded message, or raw HTML source rath
 
 ## Validation and release state
 
-- Source implementation and regression tests are committed on the feature branch.
+- Source implementation and regression tests are committed on Draft PR [#712](https://github.com/yqh-core/dev-tools/pull/712), branch `feat/p0-h-safelinks-message-extraction-20261229`.
 - Exact-head CI, Verify, build, Chromium, responsive and accessibility validation: PENDING.
 - No local WSL validation is claimed. The owner's separate open-source WSL repository has not been identified; do not substitute DigImg's private runner.
 - No Production deployment, Google indexing, ranking, traffic or revenue impact is claimed.
