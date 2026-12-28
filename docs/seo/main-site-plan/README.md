@@ -1,16 +1,16 @@
-# Current Mainline pointer — 2026-12-29
+# Current Mainline pointer — 2026-12-29 05:15 +08
 
 > DigDevBox Main only. No traffic, GSC, GA4, rankings, search volume, ad performance or revenue data used.
 
-**Latest Main HEAD:** `5aa2a0ca2befdb10b1e33734af0f4f3ee5f82c5c` (PR #716 documentation-only closeout merged).
-**P0-H:** Issue #698 and PR #712 completed; whole-message extraction is merged on the existing `/safelink-decoder/` route. Exact-head CI #52380914317 and Verify #52380914389 SUCCESS.
-**Main push validation:** CI #52383804015 and Verify #52383803942 SUCCESS on the docs-only Main update.
-**Production:** Post-deploy Smoke #52383576549 and SEO crawl #52383576636 are still IN_PROGRESS; last accepted application marker remains `b682438a83d03ab97f7ee9c9743ce983a74689f6`. No new Production acceptance is claimed.
-**P0-I:** Percentage Calculator review completed with KEEP; no source-backed gap justifies a code or frozen-copy change. See [P0-I review](../methodology/p0-i-percentage-calculator-review-2026-12-29.md).
-**WSL:** the separate open-source WSL repository is not identified in the connected inventory. Do not reuse DigImg's private runner or reroute workflows; exact repository URL required.
-**Commercialization:** all tools remain free/local-first. Future referrals/leads must be separate, explicit, optional and revocable, with recipient, purpose and fields disclosed. Never transmit or sell free-tool inputs.
-
-
+**Latest Main HEAD:** `8f87ff86a1d410727ce64a23bfd9b7716f62875f` (P0-I review / handoff documentation update).
+**P0-H application:** PR #712 merged at `97407954a1c931e4ce309a97db806a9943548a5e`; exact-head CI/Verify and merge-SHA Main CI/Verify passed.
+**Production:** Post-deploy SEO smoke #52383576549 SUCCESS; Production homepage marker confirmed exact SHA `97407954a1c931e4ce309a97db806a9943548a5e`; homepage visual acceptance passed at 320/360/390/1440px. SEO crawl #52383576636 remains IN_PROGRESS; do not start the next product-code batch until terminal SUCCESS and evidence review.
+**P0-I:** Percentage Calculator KEEP; current Main already has 320px keyboard/all-seven-mode/overflow/expanded-panel coverage. Duplicate PR #718 closed unmerged. No code or frozen-copy change.
+**Scope:** PR #654 closed unmerged; Main-first scheduled/default crawl boundary retained.
+**Next candidate:** Issue #664 sticky `y` flag, after P0-H crawl closeout. Preserve Worker timeout/recovery, zero-width matching, Unicode and keyboard/mobile guarantees.
+**WSL:** separate open-source WSL repository URL still required; DigImg private runner remains isolated.
+**Commercialization:** all tools free/local-first. Future referrals/leads must be separate, explicit, optional and revocable, with recipient, purpose and fields disclosed. Never transmit or sell free-tool inputs.
+**Checkpoint:** [2026-12-29 05:15 execution checkpoint](../methodology/execution-checkpoint-2026-12-29-0515.md).
 ---
 
 # Current Mainline pointer — 2026-12-29 03:54 +08
