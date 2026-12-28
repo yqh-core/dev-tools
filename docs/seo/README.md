@@ -1,19 +1,16 @@
-# DigDevBox SEO operating pointer — 2026-12-29 03:21 +08
+# DigDevBox SEO operating pointer — 2026-12-29 03:40 +08
 
 **Current scope:** Main site only (`yqh-core/dev-tools` / `https://www.digdevbox.com/`). Sister-site SEO implementation is deferred. No traffic, GSC, GA4, ranking, search-volume, ad-performance or revenue data was accessed.
 
-- Current Main: `7b3cf8209a323920939b9ccf52e235439f770519`; Main push CI #52365451295 and Verify #52365451306 SUCCESS.
-- Accepted Production application marker: `b682438a83d03ab97f7ee9c9743ce983a74689f6`; documentation-only commits do not imply deployment.
-- P0-F Regex Tester PR #682 merged; Batch 0 / Issue #622 closed within technical acceptance scope.
-- P0-G PR #704 remains Draft at exact head `b3b0e1e903d8043b7b9d4b8a7148384178baed50`, exactly 1 commit ahead / 0 behind current Main. CI #52366874811 SUCCESS; Verify #52366874850 IN_PROGRESS. Do not merge until exact-head Verify is terminal-success and diff is reviewed.
-- P0-H Issue #698 remains gated behind P0-G. WSL repo remains unidentified; do not use DigImg's private runner.
-- All tools remain free/local-first; preserve S1–S12 / S1′ freezes and privacy constraints.
+- Current Main application merge: `764aa41ef1290418c2751561dbf3d3df1b588a33` (P0-G Basic Auth PR #704).
+- PR #704 exact-head CI #52366874811 and Verify #52366874850 both SUCCESS. Main push CI #52369646047 and Verify #52369645743 remain IN_PROGRESS; do not claim post-merge acceptance or Production deployment yet.
+- Accepted Production application marker remains `b682438a83d03ab97f7ee9c9743ce983a74689f6`.
+- Batch 0 / Issue #622 closed; P0-F Regex Tester PR #682 merged.
+- P0-H Issue #698 is the next research/acceptance candidate, gated on Main push CI/Verify terminal success and this handoff. Preserve the no-fetch/no-active-HTML privacy boundary.
+- Separate open-source WSL repo remains unidentified; do not use DigImg's private runner or change runner routing.
+- All tools remain free/local-first; preserve S1–S12 / S1′ freezes and never monetize user-entered tool inputs.
 
-See [03:21 current-Main checkpoint](methodology/execution-checkpoint-2026-12-29-0321.md).
-
----
-
----
+See [03:40 current-Main checkpoint](methodology/execution-checkpoint-2026-12-29-0340.md).
 
 ---
 
