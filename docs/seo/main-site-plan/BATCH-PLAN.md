@@ -1,3 +1,20 @@
+## Latest execution update — 2026-12-29 07:16 +08 (PR #727 merged; post-merge Main gates queued)
+
+> DigDevBox Main only. No GSC, GA4, traffic, impressions, clicks, rankings, search-volume, ad-performance or revenue data accessed.
+
+- Main HEAD: `f0fbf14838160225c07bdf046c437f9d893b08c7`; PR #727 merged; Issue #726 closed as completed.
+- PR #727 exact-head `92ed7c577f17b4d052f02be03dd1f1860551ae1a`: CI #52404204548 SUCCESS; independent Verify #52404204561 SUCCESS; CoderKit Cloudflare Preview deployed successfully for the same SHA; GitHub reported mergeable before merge.
+- Product change: existing Basic Auth Generator now shows the already-approved HTTPS sentence beside the URL field only for valid non-loopback HTTP targets. HTTPS, invalid URLs, embedded URL credentials, localhost, `*.localhost`, IPv4 127/8 and IPv6 ::1 do not show the contextual note. No fetch, URL rewrite/block, credential transmission, public copy/metadata, route, canonical, sitemap or keyword-map change.
+- Merged Main commit: `f0fbf14838160225c07bdf046c437f9d893b08c7`. Post-merge Main push CI #52406585656 and Verify #52406585395 are QUEUED at this checkpoint. Do not claim post-merge PASS, Production deployment or Production acceptance until those runs finish.
+- Production boundary unchanged: latest confirmed application marker remains P0-H `97407954a1c931e4ce309a97db806a9943548a5e`; P0-F and PR #727 are not claimed as Production-deployed/accepted.
+- Google Search Central updates reviewed: 2026-12-15 clarified JavaScript canonical consistency and the risk of an initial `noindex` on pages intended for indexing; 2026-12-07 refreshed sitemap `lastmod`/date-time guidance. Keep source HTML/rendered canonical aligned; don't put initial `noindex` on indexable pages. Official updates: https://developers.google.com/search/updates and https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics.
+- Competitor/community signals are anecdotal, not demand metrics: repeated pain points include heavyweight workflows for simple tasks, privacy concern around pasted JSON/JWT/API data, ads/popups, and extra clicks. Preserve DigDevBox's free, browser-local-first, lightweight task-completion positioning; do not turn forum posts into quantified market claims.
+- WSL: connected owner inventory still contains 18 repositories and no separately named new WSL-environment repo. DigImg Issue #114 documents an owner-authorized direct WSL2 local acceptance path; Issue #79 permits the repository-scoped `digimg-wsl2` runner while forbidding hosted compute during its billing block; PR #218 remains Draft / RELEASE HOLD and is not a reusable green-light. No WSL environment from a separate repository was inspected or used for this Main validation. Do not change Main runner routing based on assumption.
+- All tools remain free/browser-local-first. Never sell or forward free-tool inputs. Any future lead referral must be separate, optional, explicit and revocable, disclosing recipient, purpose and exact fields. AdSense remains BLOCKED / UNKNOWN.
+- Next action: wait for post-merge Main CI/Verify; then reconcile Production separately. Keep sister-site SEO queued until Main closure. Detailed checkpoint: [execution-checkpoint-2026-12-29-0716.md](methodology/execution-checkpoint-2026-12-29-0716.md).
+
+---
+
 ## Latest execution update — 2026-12-29 06:51 +08 (P0-F merged; P1 HTTPS guidance implementation in progress)
 
 > DigDevBox Main only. No GSC, GA4, traffic, impressions, clicks, rankings, search-volume, ad-performance or revenue data accessed.
