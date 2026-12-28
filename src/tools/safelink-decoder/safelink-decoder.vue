@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { decodeSafeLinksBatch, decodeSafeLinksURL, extractSafeLinksFromMessage } from './safelink-decoder.service';
+import {
+  decodeSafeLinksBatch,
+  decodeSafeLinksURL,
+  extractSafeLinksFromMessage,
+} from './safelink-decoder.service';
 import type { SafeLinksBatchResult } from './safelink-decoder.service';
 import TextareaCopyable from '@/components/TextareaCopyable.vue';
 
@@ -45,7 +49,9 @@ function decodeBatch(): void {
 function extractMessageLinks(): void {
   const extraction = extractSafeLinksFromMessage(batchInput.value);
   batchResults.value = extraction.results;
-  batchError.value = extraction.error ?? (extraction.results.length ? '' : t('tools.safelink-decoder.batch.noLinksFound'));
+  batchError.value = extraction.error ?? (extraction.results.length
+    ? ''
+    : t('tools.safelink-decoder.batch.noLinksFound'));
 }
 
 async function copySuccessfulBatchResults(): Promise<void> {
@@ -90,7 +96,12 @@ async function copySuccessfulBatchResults(): Promise<void> {
       />
 
       <div class="mt-3 flex flex-wrap gap-2">
-        <c-button size="small" data-test-id="safelink-message-extract" :disabled="!batchInput.trim()" @click="extractMessageLinks">
+        <c-button
+          size="small"
+          data-test-id="safelink-message-extract"
+          :disabled="!batchInput.trim()"
+          @click="extractMessageLinks"
+        >
           {{ t('tools.safelink-decoder.batch.extractMessage') }}
         </c-button>
         <c-button
@@ -129,7 +140,9 @@ async function copySuccessfulBatchResults(): Promise<void> {
           :data-test-status="result.decodedUrl ? 'success' : 'error'"
           data-test-id="safelink-batch-result"
         >
-          <strong>{{ result.column ? t('tools.safelink-decoder.batch.sourcePosition', { line: result.line, column: result.column }) : t('tools.safelink-decoder.batch.line', { line: result.line }) }}</strong>
+          <strong>{{ result.column
+            ? t('tools.safelink-decoder.batch.sourcePosition', { line: result.line, column: result.column })
+            : t('tools.safelink-decoder.batch.line', { line: result.line }) }}</strong>
           <template v-if="result.decodedUrl">
             <p class="mt-1 text-xs text-green-700 dark:text-green-400">
               {{ t('tools.safelink-decoder.batch.success') }}
