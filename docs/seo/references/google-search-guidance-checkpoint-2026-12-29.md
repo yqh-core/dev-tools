@@ -54,7 +54,7 @@ Google's current sitemap documentation says `<lastmod>` is optional and is used 
 ## Next execution order
 
 1. P0-F is merged and its exact-head CI/Verify/Build acceptance is complete; do not claim Production acceptance from the post-merge docs-only-classified Verify.
-2. Reconcile the WSL2 runbook, Google guidance checkpoint and Mainline pointer in PR #685 to the merged Main SHA; require fresh exact-head CI/Verify before merge.
+2. Reconcile the WSL2 runbook, Google guidance checkpoint and Mainline pointer in PR #690 to the merged Main SHA; require fresh exact-head CI/Verify before merge.
 3. After the handoff is reconciled, begin P0-G Basic Auth Generator as a separate existing-route batch with direct competitor and user-task evidence.
 4. Maintain one SEO plan and one evidence ledger. Reconcile Issue #64 and the existing operating model rather than opening parallel plans.
 5. Consider copy/guide changes only after formal S1′ clearance. Keep the existing route architecture and avoid low-value page expansion.
