@@ -35,8 +35,8 @@
 ### 免费产品和后续商业化边界
 所有用户工具保持免费、浏览器本地优先。主站闭环后再逐项评估透明 affiliate / 第三方 lead referral。Lead 必须单独主动提交，明确披露接收方、用途和必要字段，并可撤回；严禁出售/转发用户粘贴进免费工具的代码、JSON、token、文件、密钥或其他输入。AdSense #196 仍 BLOCKED / UNKNOWN，不构成本次申请审核或广告/consent/CMP授权。
 
-### WSL 可见性
-当前连接可见 18 个 `yqh-core` 仓库，未识别出用户所述的新 WSL 项目。未操作 runner/token/secrets/workflow，也未声称本地 WSL 已接入。需在准确仓库 URL / 授权可见后，才能审查脚本、权限、生命周期、复现性与成本。
+### WSL2 执行环境与仓库边界
+WSL2 环境已定位于私有仓库 `yqh-core/digimg`，并非独立 WSL 仓库。Issue #79 最近状态为 6 queued / 0 in progress，需 owner-side runner health check；Issue #128 的网络下载超时根因仍未闭环；PR #143 有代理服务级证据但完整 WSL 重启恢复未验证；PR #218 仍 Draft。该 Runner 专用于 DigImg，不跨仓库复用。公开仓库 `yqh-core/dev-tools` 的标准 GitHub-hosted runners 免费且不限量；WSL 只替代 Actions compute，不会取消 GitHub API / 仓库存储 / Artifact 配额。参见 [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) 与 [runner selection](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job)。本次只读审查，未修改 runner / token / secrets / workflow，也未声称已在用户本机 WSL 执行。
 
 ---
 
@@ -69,8 +69,8 @@
 - Lead generation 仅能通过单独、明确、可撤回的用户主动提交与知情同意；必须披露接收方、用途和必要字段。严禁出售、转发用户粘贴到免费工具中的代码、JSON、token、文件、密钥或其他工具输入。
 - AdSense Issue #196 继续按现有状态 BLOCKED / UNKNOWN；本续记不构成审核授权，不修改广告、CMP、consent 或账户设置。
 
-### WSL 开源环境的可见性边界
-本次 GitHub 连接当前可列出的 `yqh-core` 仓库为 18 个，未发现可确认对应新 WSL 环境的仓库；按仓库名搜索 WSL 也没有返回匹配项。不得猜测仓库身份、替用户改其 runner / token / workflow，或声称已验证该环境。拿到准确仓库 URL 或完成 GitHub App 仓库授权后，再独立审查其 README、脚本、凭据处理、权限最小化、runner 生命周期、成本和可复现性；它不改变主站 SEO 范围。
+### WSL2 执行环境与仓库边界（权威续记）
+WSL2 环境已定位于私有仓库 `yqh-core/digimg`，并非独立 WSL 仓库。Issue #79 最近状态为 6 queued / 0 in progress，需 owner-side runner health check；Issue #128 的网络下载超时根因仍未闭环；PR #143 有代理服务级证据但完整 WSL 重启恢复未验证；PR #218 仍 Draft。该 Runner 专用于 DigImg，不跨仓库复用。公开仓库 `yqh-core/dev-tools` 的标准 GitHub-hosted runners 免费且不限量；WSL 只替代 Actions compute，不会取消 GitHub API / 仓库存储 / Artifact 配额。参见 [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) 与 [runner selection](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job)。本次只读审查，未修改 runner / token / secrets / workflow，也未声称已在用户本机 WSL 执行。
 
 ---
 
