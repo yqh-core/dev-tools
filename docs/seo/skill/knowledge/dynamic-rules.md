@@ -39,3 +39,63 @@ Google clarified that smaller core updates can happen continuously, not only dur
 - [Canonicalization best practices](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) — canonical signals, source/rendered HTML and URL consistency.
 
 **Maintenance rule:** re-check these sources before future JavaScript rendering, canonical, robots/noindex, URL consolidation or Search update-sensitive work. This knowledge update does not authorize website, page-copy, canonical, robots, Sitemap or Production changes.
+
+## Google Search Central — Sitemap, 404 and AI-search guidance (checked 2026-12-28)
+
+**Scope:** official documentation updates relevant to existing DigDevBox routes, Sitemap generation, removed URLs and future AI-search discovery. These updates do not authorize traffic-report inspection, new URLs or automatic website changes.
+
+### 2026-12-07 — Sitemap lastmod and XML correctness
+
+Google's documentation now explicitly restates W3C Datetime requirements for the Sitemap lastmod value:
+
+- A date-only value is valid; if a time is included, include a timezone offset.
+- lastmod must reflect the last significant page update (main content, structured data or links), not a build timestamp, copyright-year change or routine deployment.
+- Manually maintained XML must use valid XML characters and quotes; do not paste typographic curly quotes into markup.
+- Keep sitemap index and child sitemap timestamps semantically accurate; do not touch generated Sitemap output merely to make it look newer.
+
+**DigDevBox application:** retain the existing generated Sitemap source of truth. Only change its date semantics if a source-level test proves a real mismatch; do not stamp every route with the latest deployment time.
+
+### 2026-11-27 — removed URLs and 404/410 handling
+
+Google consolidated its crawling-error guidance:
+
+- Remove permanently removed URLs from XML Sitemaps.
+- Let removed URLs return a real 404 or 410; Google treats them equivalently for indexing, while 410 may reduce repeat crawling sooner.
+- Do not block a removed URL with robots.txt, because Google must be able to fetch it and observe the status.
+- Do not redirect unrelated removed URLs to the homepage or serve fake placeholder content; these patterns can become soft 404s. Redirect only to a genuinely equivalent replacement.
+- Update internal links when a destination is removed or replaced.
+
+**DigDevBox application:** keep true 404/410 behavior, route inventory and Sitemap membership aligned. A successful 200 crawl of current routes does not justify catch-all redirects or retaining dead URLs in the Sitemap.
+
+### 2026-12-02 and 2026-12-01 — AI Search documentation consolidation
+
+Google consolidated its AI features documentation into the AI optimization guide and reiterated that generative AI features use core Search ranking and quality systems. Existing Search best practices remain relevant:
+
+- Build content around real user tasks, useful first-hand expertise and accurate answers.
+- Do not create separate pages for every query/fan-out variation or mass-generate pages without added value.
+- Fact-check assisted/generated material, including titles, descriptions, structured data and image text.
+- There is no separate AI-only schema, guaranteed AI citation technique or shortcut that replaces indexability and usefulness.
+
+**DigDevBox application:** no AI-generated route expansion, query-fanout guides or generic AI-powered positioning. Demonstrate tool behavior, supported inputs, edge cases, output correctness and meaningful limitations on the existing canonical page. Do not query Search Console AI reporting during the current no-traffic-inspection phase.
+
+## Google Search Central Community — qualitative field signals (checked 2026-12-28)
+
+Community responses are not official Google policy and may be incomplete or incorrect. Use them only to identify recurring questions and possible diagnostic dimensions, not as ranking evidence or a reason for bulk changes.
+
+- **2026-12-25 relaunch / tool-page discussion:** a Diamond Product Expert described Crawled — currently not indexed as an index-selection decision rather than a direct crawl error, and pointed to unique value and scaled/templated content as possible factors. The original poster discussed a tool-heavy site; anecdotal page counts are deliberately not repeated here.
+- **2026-06-28 tool/converter discussion:** a Gold Product Expert noted that similar converter/tool pages can be technically crawlable yet still offer insufficient distinct value, and that a Sitemap is only a discovery hint; natural internal links and genuinely useful page differences still matter.
+
+**Operational rule:** if a future, explicitly authorized indexation investigation is needed, compare a small representative set of existing pages by task completeness, unique functionality, outputs, examples, supported formats, failure handling, first-hand evidence, canonical consistency and meaningful internal links. Do not mass-rewrite pages, repeatedly request indexing, or infer the cause from a forum post. This is a future diagnostic rubric only; no GSC or traffic data was accessed in this update.
+
+### Official sources reviewed
+
+- [Latest Search Central documentation updates](https://developers.google.com/search/updates) — December 17/15/9, December 7, December 2 and November 27 entries.
+- [Build and submit a Sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) — W3C Datetime and significant-change semantics for lastmod.
+- [Troubleshoot crawling errors](https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors) — 404/410, robots.txt and removed URL handling.
+- [AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) — core SEO remains foundational; avoid scaled query-fanout content.
+- [How to be heard within the AI search conversation](https://developers.google.com/search/blog/2026/12/the-ai-search-conversation) — unique expertise and useful experiences.
+- [Google Search Central Community — relaunch / tool-page discussion, 2026-12-25](https://support.google.com/webmasters/thread/482646852/relaunched-in-november-google-showed-16-pages-then-dropped-most-of-them-in-december?hl=en).
+- [Google Search Central Community — tool/converter page discussion, 2026-06-28](https://support.google.com/webmasters/thread/445453192/google-is-not-crawling-my-website-completely-and-many-pages-are-not-indexed?hl=en).
+
+**Maintenance rule:** re-check official docs before changing Sitemap, 404/410, robots, canonical, JavaScript rendering or AI-search-sensitive work. Forum signals may guide questions but never override official docs or current source/test evidence.
+

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.5 — 2026-12-28
+- Recheck Google Search Central updates through December 28 and add current guidance on Sitemap lastmod W3C Datetime/timezone and significant-change semantics, 404/410 handling, removed URLs, and AI Search documentation consolidation.
+- Add a dated Search Central Community field-signal section, clearly labeling Product Expert/forum comments as qualitative and non-authoritative; do not repeat user traffic counts or treat anecdotes as policy.
+- Add DigDevBox-specific rules: preserve truthful generated Sitemap timestamps, keep removed URLs as real 404/410 without homepage redirects or robots blocking, and improve existing tool-page task value rather than query-fanout or scaled page expansion.
+- Add evaluation cases T17–T20 for 404/410, Sitemap lastmod, AI Search/scaled-content guidance and forum-evidence boundaries.
+- Documentation/knowledge-only revision. No GSC, analytics, traffic, rankings or revenue reports accessed; no site route, page copy, canonical, robots, Sitemap output, app code or Production setting changed.
+
 ## 1.0.4 — 2026-12-17
 - Add Google Search Central's December 15 JavaScript/noindex clarification: an indexable page must not rely on JavaScript to remove a source-level `noindex`; preserve intentional app-shell noindex as a separate indexation decision.
 - Add the December 17 JavaScript canonical rule: keep source and rendered canonical URLs identical, or omit the source canonical when it genuinely cannot be supplied before rendering; align redirects, internal links and Sitemap signals.

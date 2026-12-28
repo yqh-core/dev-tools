@@ -18,3 +18,9 @@ T13 JavaScript canonical parity → the original HTTP response and rendered/hydr
 T14 noindex and hydration → a page intended for indexing does not ship source-level `noindex` expecting JavaScript to remove it; a deliberately non-indexable app shell retains its intentional source-level noindex and remains excluded from canonical/Sitemap indexation.
 T15 canonical signal consistency → redirects, internal links, HTML canonical and Sitemap entries converge on the chosen preferred URL; do not use robots.txt or noindex as a canonical-selection substitute.
 T16 core-update timing → do not wait for named core updates to make useful improvements, and do not attribute ranking changes to update timing without supporting evidence.
+
+T17 removed URL handling → permanently removed routes return a real 404/410, are removed from XML Sitemaps and internal links, are not blocked by robots.txt, and are not redirected to an unrelated homepage.
+T18 Sitemap lastmod → use W3C Datetime; include a timezone when a time is present; update only for significant page changes, never merely because of a deployment/build.
+T19 AI Search / scaled content → apply core Search quality principles; no query-fanout pages, AI-only schema myths or mass-generated pages without unique user value; manually fact-check assisted content.
+T20 forum evidence boundary → treat Search Central Community / Product Expert replies as qualitative, non-authoritative signals; do not infer a site-specific cause or ranking outcome, mass-rewrite pages, or repeatedly request indexing from an anecdote.
+
