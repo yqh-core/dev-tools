@@ -1634,7 +1634,7 @@ tools:
       summary: "已解码 {success}/{total} 条提取链接，失败 {failed} 条。"
       noLinks: 粘贴的文本中没有找到 Outlook Safe Links 地址。
       position: "第 {line} 行，第 {column} 列"
-      privacy: "所有处理均在当前浏览器本地完成，不会渲染 HTML、打开或请求任何链接，也不会发送邮件内容。"
+      privacy: "所有处理均在当前浏览器本地完成，不会渲染 HTML、打开或请求任何链接，不会发送邮件内容，也不会提供安全结论。"
       copied: 已复制解码后的目标地址。
       copyFailed: 无法访问剪贴板，请手动选择并复制解码后的目标地址。
     guide:
