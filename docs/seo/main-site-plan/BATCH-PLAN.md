@@ -1,3 +1,14 @@
+## Latest execution update — 2026-12-29 03:32 +08 (P0-G merged; P0-H unblocked)
+
+- Current Main HEAD: `764aa41ef1290418c2751561dbf3d3df1b588a33` (PR #704 squash merge). PR #704 exact-head CI #52366874811 and Verify #52366874850 both SUCCESS on `b3b0e1e903d8043b7b9d4b8a7148384178baed50`; the three-file diff was reviewed before merge.
+- P0-G Basic Auth Generator is merged. Python Requests example now explicitly builds the Basic Authorization value from UTF-8 bytes/Base64, keeps credentials in environment variables, and documents RFC 7617's optional `charset="UTF-8"` interoperability condition. ASCII and non-Latin-1 regressions are included. This is a product-correctness improvement, not a ranking claim.
+- Production status is unchanged/unknown from this merge alone. Do not claim deployment or Google Search impact without a matching deployment-pinned production acceptance.
+- P0-H Issue #698 is now unblocked for the next bounded research/testability review. Before code, decide KEEP/FIX/DIFFERENTIATE/DO_NOT_BUILD based on whole-message extraction tests and privacy boundaries. Treat pasted email/HTML as inert text; no active HTML rendering, fetch, navigation, redirect following, external transmission or safety verdict. Preserve local-only processing and current disclosures.
+- Separate open-source WSL repository is still not identified; the Main WSL runbook is local-only. Require the exact repository URL before inspecting or using it; do not reuse DigImg's private runner. WSL local checks cannot create hosted required checks or bypass GitHub API/service limits.
+- No GSC, GA4, traffic, ranking, search-volume, ad-performance or revenue data accessed. Keep all tools free/local-first, preserve S1–S12 / S1′ freezes, and keep sibling-site implementation deferred.
+
+---
+
 ## Latest execution update — 2026-12-29 03:21 +08 (reconciled to Main 7b3cf82)
 
 - Current Main HEAD: `7b3cf8209a323920939b9ccf52e235439f770519` (PR #703 docs-only). Main push CI #52365451295 and Verify #52365451306 both SUCCESS. Accepted Production application marker remains `b682438a83d03ab97f7ee9c9743ce983a74689f6`; documentation-only changes do not imply a new deployment.
