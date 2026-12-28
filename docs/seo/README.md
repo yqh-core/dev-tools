@@ -1,4 +1,23 @@
-# Current Mainline pointer — 2026-12-18 (PR #631 / #633 / #634 merged; Batch 0 Production acceptance complete)
+# Current Mainline pointer — 2026-12-28 (P0-F active; Main-only scope)
+
+> **唯一当前 SEO 实施范围：** DigDevBox 主站 `https://www.digdevbox.com/` / `yqh-core/dev-tools`。其他网站暂缓新 SEO / 产品批次，主站闭环后再逐站推进。
+
+**Main baseline:** PR #656 merged as docs-only commit `b682438a83d03ab97f7ee9c9743ce983a74689f6`; latest application/test baseline remains PR #652 merge `3459c6b568acff439d5ed90b0e2fbc93f00ba9cd`. PR #650 and #652 are merged. Issues #622 and #627 are closed; #627's Production homepage visual lane passed 8/8 on 2026-12-18.
+
+**Current P0-F:** [Issue #657](https://github.com/yqh-core/dev-tools/issues/657) / [PR #662](https://github.com/yqh-core/dev-tools/pull/662) addresses active-flag validation and mutual exclusion for JavaScript `u/v`; [PR #658](https://github.com/yqh-core/dev-tools/pull/658) separately fixes the empty-pattern replacement preview mismatch. The sticky `y` UI gap is a follow-up candidate in [Issue #664](https://github.com/yqh-core/dev-tools/issues/664), not a reason to widen the current PRs.
+
+**Required methods:** [Six-video integrated methodology v1.0](methodology/six-video-integrated-methodology-v1.0.md), [DigDevBox SEO methodology](methodology/digdevbox-seo-methodology-commercialization-v1.0.md), [SEO Growth Engineering Skill](skill/SKILL.md), [Main-site master plan](main-site-plan/MASTER-PLAN.md), [batch plan](main-site-plan/BATCH-PLAN.md), [competitor matrix](main-site-plan/TOOL-COMPETITOR-MATRIX.md).
+
+**Commercialization — owner decision 2026-12-28:** all user-facing tools and core features remain free. Organic Search is the acquisition path. After Main quality closure, relevant ads, affiliate referrals and third-party lead generation may be evaluated with clear commercial disclosure. Lead sharing requires separate explicit, revocable opt-in and may never reuse or sell user-entered tool data. AdSense [Issue #196](https://github.com/yqh-core/dev-tools/issues/196) remains BLOCKED / UNKNOWN; no account, ad, CMP or consent settings changed.
+
+**WSL2 boundary:** the dedicated WSL2 environment is documented in private `yqh-core/digimg` (Issues [#79](https://github.com/yqh-core/digimg/issues/79), [#114](https://github.com/yqh-core/digimg/issues/114), [#128](https://github.com/yqh-core/digimg/issues/128); PRs [#143](https://github.com/yqh-core/digimg/pull/143), [#218](https://github.com/yqh-core/digimg/pull/218)). Latest Issue #79 reconciliation: 6 queued / 0 in progress; owner-side runner health check is required before further DigImg CI-triggering pushes. PR #143 has service-level proxy evidence, but full WSL reboot/gateway-change recovery remains unverified; PR #218 remains Draft. Do not reuse this repo-scoped runner for DigDevBox. `dev-tools` is public, and standard GitHub-hosted runners for public repositories are free and unlimited; self-hosted runner usage is also free. See [GitHub billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) and [runner selection](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job).
+
+**Measurement boundary:** do not inspect GSC, GA4, Bing, traffic, rankings, search volume, ad performance or revenue. Use product facts, public competitor features, qualitative user feedback, tests, production evidence and Google official documentation.
+
+---
+
+## Historical Mainline pointer — 2026-12-18 (superseded by this current pointer)
+
 
 > **Main-site SEO master plan:** Scope remains limited to https://www.digdevbox.com/ / yqh-core/dev-tools. The current execution plan, 121-tool competitor matrix, batch board and SOP are maintained in [docs/seo/main-site-plan/](main-site-plan/README.md). Do not expand to sibling sites or inspect traffic, rankings or analytics during this phase.
 
@@ -195,7 +214,7 @@ A corrected source inventory found 121 EN and 121 ZH route records but five rout
 These are documented source findings, not completed content fixes. The S1′ public-copy freeze remains controlling; no public guide copy was edited. Do not force equal step counts or add features to match inaccurate prose. After a separately recorded EN/ZH copy clearance, correct only proven statements and add behavior-backed regression checks. See [Issue #64](https://github.com/yqh-core/dev-tools/issues/64).
 
 ### Commercialization boundary
-All user-facing DigDevBox features remain free. Organic Search is the acquisition path. AdSense is the intended publisher-revenue route only after site-specific approval and policy/consent readiness. AdSense remains **BLOCKED / UNKNOWN** under [Issue #196](https://github.com/yqh-core/dev-tools/issues/196) pending current owner-side Sites approval + ads.txt state, site-detail issue text, Policy Center including Regulatory/TCF, and Privacy & Messaging / Google-certified CMP evidence. The GA4 analytics prompt is not an advertising CMP. No review request, ad placement, account, payment, consent/CMP, Cloudflare, DNS or Production setting changed. Do not add subscriptions, paid tiers, paywalls, checkout, paid API quotas, paid downloads, affiliate/sponsorship or hosted storage; the all-free decision remains controlling.
+All user-facing DigDevBox features remain free. Organic Search is the acquisition path. AdSense is the intended publisher-revenue route only after site-specific approval and policy/consent readiness. AdSense remains **BLOCKED / UNKNOWN** under [Issue #196](https://github.com/yqh-core/dev-tools/issues/196) pending current owner-side Sites approval + ads.txt state, site-detail issue text, Policy Center including Regulatory/TCF, and Privacy & Messaging / Google-certified CMP evidence. The GA4 analytics prompt is not an advertising CMP. No review request, ad placement, account, payment, consent/CMP, Cloudflare, DNS or Production setting changed. Do not add subscriptions, paid tiers, paywalls, checkout, paid API quotas, paid downloads or paid hosted storage. Under the 2026-12-28 owner decision, relevant affiliate / sponsored placements may be evaluated only after Main quality closure with clear disclosure; lead sharing requires separate explicit opt-in and must never use free-tool inputs.
 
 ### Active execution order
 1. [Issue #195](https://github.com/yqh-core/dev-tools/issues/195): continue only with exact Production response-origin/header evidence or a genuinely new source-backed compatibility defect. Do not repeat the failed resolver probe, blanket-remove ACAO/inline allowances, or introduce unsafe-eval. The #567 route-scoped Permissions-Policy rule is integrated, but its effective Cloudflare edge response remains unverified until a real deployed response is captured.
@@ -317,7 +336,7 @@ Both #548 and #549 changed existing routes only. Protected titles, H1s, meta des
 
 ### Commercialization and evidence boundary
 
-All DigDevBox products and user-facing features remain free. Google organic Search is acquisition; AdSense is the intended revenue mechanism only on independently approved, policy/consent-compliant properties. No paywall, subscription, paid API quota, paid download, account upsell, checkout, affiliate or sponsorship work is authorized.
+All DigDevBox products and user-facing features remain free. Google organic Search is acquisition; AdSense is the intended revenue mechanism only on independently approved, policy/consent-compliant properties. No paywall, subscription, paid API quota, paid download, account upsell or checkout is authorized. Relevant affiliate / sponsored placements and opt-in lead referrals are deferred until Main quality closure and require transparent disclosure.
 
 No traffic, GSC, GA4, Bing performance, ranking, ad-performance, earnings or revenue data was accessed. No paid spend. Technical CI/Verify evidence is not search-performance or revenue evidence.
 
