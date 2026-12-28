@@ -1,3 +1,18 @@
+## Latest authoritative continuation — 2026-12-29 02:24 JST (P0-G exact-head Verify cancelled; no retry)
+
+**Scope:** DigDevBox Main only — `https://www.digdevbox.com/` / `yqh-core/dev-tools`. No GSC, GA4, Bing performance, traffic, rankings, search volume, ad performance or revenue data was accessed.
+
+- **Main baseline:** current Main handoff remains `e80abe16950e93d476551e7f7ffebe642de433d9`; accepted Production application marker remains `b682438a83d03ab97f7ee9c9743ce983a74689f6`. Do not treat docs-only commits as production deployments.
+- **P0-G PR #697:** current-Main Draft candidate `3301429a9873b4e57385e8e10fa06709770ac9d5`, based on `e80abe16950e93d476551e7f7ffebe642de433d9`. Exact-head CI run #52356005230 completed SUCCESS. Exact-head Verify run #52356005252 ended CANCELLED: `classify-docs-only` SUCCESS, `main-validation` CANCELLED, `build` CANCELLED, API Studio validation SKIPPED. This is **not** an accepted PR and must remain Draft; no merge or Production claim.
+- **No validation retry:** do not rerun cancelled Verify or start another hosted validation while the account's Actions/budget usage is blocked. A cancellation is not a product failure and does not prove a green build. Resume only when an available, authorized validation path is confirmed; the user's separate open-source WSL repository remains unidentified and cannot yet be used.
+- **P0-G code boundary unchanged:** existing `/basic-auth-generator` only; generated Python Requests sample uses explicit UTF-8 Base64 Authorization header and environment-variable credentials. Preserve RFC 7617 server-charset caveat, local-only behavior, URL validation, password masking and existing security notes. No live requests, credential storage/transmission, cloud processing, telemetry, route, public copy, metadata, canonical, Sitemap or locale changes.
+- **P0-H Issue #698:** whole-message Safe Links extraction remains research/acceptance only and is blocked behind P0-G closure. Candidate must treat pasted email/HTML source as inert text; extract only validated Outlook Safe Links; never render active HTML, fetch destinations, follow redirects or issue a safety verdict. Preserve user-initiated local processing and existing warning.
+- **Google guidance rechecked 2026-12-29:** Google Search Essentials and people-first content guidance remain controlling. The current Search Central spam policy explicitly identifies scaled, unoriginal, low-value page generation as abuse. Continue one canonical page per genuine task; improve verified tool behavior, tested examples, privacy and internal discovery rather than bulk pages or keyword stuffing. Sitemap submission and HTTP 200 do not guarantee crawling/indexing/ranking. See the official sources in the dated Google guidance checkpoint.
+- **Portfolio/WSL:** 18 connected `yqh-core` repositories were inventoried; the separately described open-source WSL repo was not among them. Do not reuse the private DigImg runner or change runner/workflow routing. Require the exact WSL repository URL before inspection or local execution. Main remains the only active SEO implementation scope; other sites are queued, not started.
+- **Commercialization:** all user-facing tools stay free and local-first. Future affiliate/lead referrals must be relevant, separately disclosed, optional and explicitly user-initiated; never sell or forward free-tool inputs. AdSense #196 remains BLOCKED / UNKNOWN.
+
+---
+
 ## Latest authoritative continuation — 2026-12-29 02:12 JST (Main e80abe; P0-G exact-head Verify running)
 
 **Scope:** DigDevBox Main only — `https://www.digdevbox.com/` / `yqh-core/dev-tools`. No GSC, GA4, Bing performance, traffic, rankings, search volume, ad performance or revenue data was accessed.
