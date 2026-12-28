@@ -146,5 +146,9 @@ test.describe('Tool - Outlook Safe Links batch decoder', () => {
     await expect(section.getByTestId('safelink-message-decoded-url').nth(1)).toHaveText('https://example.org/guide');
     await expect(section.getByRole('link')).toHaveCount(0);
     expect(requests).toEqual([]);
+
+    await section.getByTestId('safelink-message-input').locator('textarea').fill('This message has no Outlook links.');
+    await section.getByTestId('safelink-message-extract').click();
+    await expect(section.getByRole('status')).toContainText('No Outlook Safe Links URLs were found');
   });
 });
