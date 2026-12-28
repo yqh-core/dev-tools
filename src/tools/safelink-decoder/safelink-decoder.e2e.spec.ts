@@ -128,7 +128,7 @@ test.describe('Tool - Outlook Safe Links batch decoder', () => {
     const first = 'https://nam01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.com%2Fdocs';
     const second = 'https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.org%2Fguide';
     const requests: string[] = [];
-    page.on('request', request => {
+    page.on('request', (request) => {
       if (request.url().includes('safelinks.protection.outlook.com') || request.url().includes('example.com/docs') || request.url().includes('example.org/guide') || request.url().includes('tracker.example')) {
         requests.push(request.url());
       }
