@@ -1,13 +1,16 @@
-## Latest execution reconciliation — 2026-12-29 07:35 +08
+## Latest execution reconciliation — 2026-12-29 07:42 +08
 
-- Main documentation HEAD: `799db9ad11236f9b08c4c65990aed83110049acf` after PR #729; post-merge Main CI #52408735959 and Verify #52408735956 both SUCCESS.
-- Production application marker remains `f0fbf14838160225c07bdf046c437f9d893b08c7`. Main-only Production Crawl #52406662096 passed 260/260 HTTP 200. Production Smoke #52406662093 remains unresolved after a transient concurrent Googlebot/browser marker mismatch; sequential probes agreed. Homepage visual was not freshly accepted.
-- The separately mentioned open-source WSL environment remains unidentified: 18 connected owner repositories, no WSL-named repository found, and no exact URL/entrypoint in prior context. Do not claim WSL execution or reuse DigImg's private runner.
-- Next gate: inspect the exact WSL repository and run only the documented read-only multi-round Production / separate Preview marker probes. No hosted reruns, cache purge, Cloudflare/Pages/DNS change or assertion weakening.
-- No traffic/GSC/GA4/ranking/search-volume/ad/revenue data accessed. Preserve all-free/local-first, privacy, S1–S12 / S1′ and Main-first boundaries.
-- Full evidence: [execution checkpoint](methodology/execution-checkpoint-2026-12-29-0735.md).
+- Current Main HEAD: `7fb4dde00f4228e8ead183343fa2895c1276f782` after merged PR #732 (JSON Workspace competitor and product-gap review). PR #732 exact-head CI #52410223004 and Verify #52410223063: SUCCESS; post-merge Main CI #52410345411 and Verify #52410345440: SUCCESS.
+- PR #727 Basic Auth contextual HTTPS guidance is merged as application SHA `f0fbf14838160225c07bdf046c437f9d893b08c7`; post-merge Main CI #52406585656 and Verify #52406585395: SUCCESS. The Production Crawl for this application SHA passed 260/260 URLs HTTP 200, with zero 404, redirect hops or crawler transport errors; 26 out-of-scope links skipped.
+- Production Smoke #52406662093 remains FAILED / unresolved under Issue #730: the first concurrent homepage pair returned different build markers for Googlebot and a normal browser, while four immediate sequential probes agreed. The Preview Googlebot 404 is Preview-only evidence. Homepage visual was skipped; no fresh Production visual acceptance is claimed. Root cause remains UNKNOWN.
+- Next gate is the owner's separate open-source WSL environment for read-only, repeated Production and separate Preview marker probes. Its exact repository URL / owner-name and entrypoint have not been identified in the connected 18-repository inventory. The in-repo runbook is `docs/operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md`; it is not proof that the separate environment was run. Do not reuse DigImg's private runner, rerun hosted Actions, purge cache, change Cloudflare/Pages/DNS or weaken assertions.
+- JSON Workspace competitor review is now recorded in [the 2026-12-29 review](../market-research/json-workspace-competitor-review-2026-12-29.md). It confirms the existing multi-step workflow and identifies bounded validation candidates (error recovery, tree node path, safe sample, special-character round-trip, near-limit UX and reversible/non-encrypted share clarity). Desk research alone does not authorize implementation; compare same-input flows and select at most one evidenced improvement after the Production Smoke gate closes.
+- Preserve six-video methodology / SEO Growth Engineering Skill, S1–S12 / S1′ freeze, existing route/keyword/cluster architecture, all-free and local-first boundaries. Keep sibling-site SEO queued until Main closure.
+- No GSC, GA4, traffic, impressions, clicks, rankings, search volume, ad performance or revenue data accessed. Never sell, transmit or forward free-tool inputs. Future lead referral must be separate, optional, explicit, user-initiated and revocable, disclosing recipient, purpose and exact fields. AdSense #196 remains BLOCKED / UNKNOWN pending owner-side evidence.
+- Full Production evidence: [Issue #730](https://github.com/yqh-core/dev-tools/issues/730). SEO handoff: [Issue #64](https://github.com/yqh-core/dev-tools/issues/64).
 
 ---
+
 
 
 ## Latest execution reconciliation — 2026-12-29 07:22 +08 (PR #727 Production deployment and crawl verified; smoke discrepancy isolated)
