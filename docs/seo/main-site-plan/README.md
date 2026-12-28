@@ -22,7 +22,7 @@
 - Production marker Issue [#622](https://github.com/yqh-core/dev-tools/issues/622) 已 CLOSED：Smoke [#52335555227](https://github.com/yqh-core/dev-tools/actions/runs/52335555227) 在 32 个 priority routes 上通过 browser/Googlebot marker parity，homepage visual 8/8。历史 serving-layer 根因仍 UNKNOWN。
 - P0-F 当前代码候选仍为 [PR #682](https://github.com/yqh-core/dev-tools/pull/682)。旧精确 head `cc762bb03daea23291e45b1592a267f15ee74e2d` 的 CI #52337436220 已 SUCCESS；Verify #52337436121 在本次校正前仍 IN_PROGRESS。**本校正会产生新 PR head；旧 head 的 CI/Verify 不得作为新 head 的最终验收**。保持 Draft，直到新精确 head 的 CI、Verify、Build 和适用 Preview 全部终态成功。
 - Main 已通过 docs-only PR #683 前进到 `74ac77b88ec7acbc841a7ad031de5f67ba33f027`；P0-F branch 基于其父提交 `0ffb3ea`，应用代码基线未被 #683 改动。合并前仍须核对 README 合并结果与最新 Google guidance pointer。
-- WSL2 Main runbook、最新 Main README 和 Search Central Community field notes 统一由 [PR #685](https://github.com/yqh-core/dev-tools/pull/685) 承载；旧 PR #680 / #684 已关闭为 superseded。DigImg 的 WSL 环境及 runner 仍限于 `yqh-core/digimg`，不与公开 `dev-tools` 共用；本轮没有实际执行 WSL，也没有改 runner 路由。
+- WSL2 Main runbook、最新 Main README 和 Search Central Community field notes 统一由 [PR #690](https://github.com/yqh-core/dev-tools/pull/690) 承载；旧 PR #680 / #684、#685、#688、#689 已关闭为 superseded。DigImg 的 WSL 环境及 runner 仍限于 `yqh-core/digimg`，不与公开 `dev-tools` 共用；本轮没有实际执行 WSL，也没有改 runner 路由。
 - 继续不访问 GSC、GA4、Bing、traffic、ranking、search volume、ad performance 或 revenue。保持 S1–S12 / S1′ 冻结、全免费与 local-first，不扩 URL、不动生产配置。
 
 ---
