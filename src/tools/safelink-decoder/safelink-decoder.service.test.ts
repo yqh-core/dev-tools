@@ -178,6 +178,14 @@ describe('extractSafeLinksFromMessage', () => {
     expect(results).toEqual([]);
   });
 
+  it('trims a normal prose-trailing period after a valid Safe Links URL', () => {
+    const wrapped = wrap('https://example.com/path');
+    const { results } = extractSafeLinksFromMessage(`Please review ${wrapped}.`);
+    expect(results).toHaveLength(1);
+    expect(results[0].input).toBe(wrapped);
+    expect(results[0].decodedUrl).toBe('https://example.com/path');
+  });
+
   it('surfaces HTTP Outlook wrappers as invalid rather than silently skipping them', () => {
     const httpWrapper = 'http://nam01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.com';
     const { results } = extractSafeLinksFromMessage(`Message: ${httpWrapper}`);
