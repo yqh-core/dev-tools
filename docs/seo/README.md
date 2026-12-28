@@ -1,16 +1,19 @@
-# DigDevBox SEO operating pointer — 2026-12-29 03:06 +08
+# DigDevBox SEO operating pointer — 2026-12-29 03:19 +08
 
-**Current scope:** Main site only (`yqh-core/dev-tools` / `https://www.digdevbox.com/`). Sister-site SEO implementation is deferred. No traffic, GSC, GA4, ranking, search-volume, ad-performance or revenue data was accessed.
+**Current scope:** DigDevBox Main only (`yqh-core/dev-tools` / `https://www.digdevbox.com/`). Sister-site SEO implementation remains deferred. No traffic, GSC, GA4, ranking, search-volume, ad-performance or revenue data was accessed.
 
-- Current Main: `c0033a9d65142a668de82f399420c5e2619f1f6e`; Main CI #52364381085 and Verify #52364381072 SUCCESS. Post-deploy SEO smoke #52364462991, production crawl #52364462931 and API Studio smoke #52364463012 SUCCESS.
-- Accepted Production application marker: `b682438a83d03ab97f7ee9c9743ce983a74689f6`; documentation-only commits do not imply deployment.
-- P0-F Regex Tester PR #682 merged. P0-G PR #704 remains Draft; Verify #52363225129 is still running its Chromium E2E cohort, with typecheck/build passed and API Studio skipped. No exact-head CI run found. Its base is one docs-only Main commit behind; do not merge until refreshed onto current Main and fresh exact-head checks pass.
-- P0-H Issue #698 remains gated behind P0-G. WSL repo still unidentified; do not use DigImg's private runner.
-- All tools remain free/local-first; preserve S1–S12 / S1′ freezes and privacy constraints.
+- Current Main: `7b3cf8209a323920939b9ccf52e235439f770519` (documentation-only); Main CI #52365451295 and Verify #52365451306 are not both terminal-success yet. The current exact Main Verify path still has an in-progress Cloudflare API Studio check.
+- Accepted Production application marker: `b682438a83d03ab97f7ee9c9743ce983a74689f6`; docs-only commits do not imply deployment.
+- Batch 0 / #622 closed; P0-F Regex Tester #682 merged.
+- P0-G PR #704 remains Draft at `b3b0e1e903d8043b7b9d4b8a7148384178baed50`, based exactly on current Main. Exact-head CI #52366874811 SUCCESS; Verify #52366874850 main-validation IN_PROGRESS; API Studio validation skipped by design. Do not merge until exact-head Verify passes and final diff is reviewed.
+- P0-H #698 remains gated behind P0-G. PR #654 multi-site scheduled crawl is not permission for sibling-site implementation and does not cover canonical/Sitemap parity.
+- Open-source WSL repository still unidentified in 18 connected repos and owner-scoped WSL search; do not use DigImg's private runner.
+- All tools remain free/local-first; preserve S1–S12 / S1′ and privacy constraints.
 
-See [03:06 current-Main checkpoint](methodology/execution-checkpoint-2026-12-29-0306.md).
+See [03:19 execution checkpoint](methodology/execution-checkpoint-2026-12-29-0319.md).
 
 ---
+
 
 ---
 
