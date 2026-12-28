@@ -10,7 +10,7 @@
 - [Main-only crawl #52322998438](https://github.com/yqh-core/dev-tools/actions/runs/52322998438) and downstream quality gate **SUCCESS**: 260/260 HTTP 200, 0 404, 0 redirects; 198 indexable rows in the SEO report all have title, meta description and H1. See [P0-E crawl / marker evidence](methodology/p0-e-production-crawl-and-marker-mismatch-2026-12-28.md).
 - P0-F Regex Tester / Regex Memo remains on hold until #622 is closed with exact production evidence. PR #654's nine-site scheduled crawl expansion remains deferred; PR #655 is not a main-site SEO batch.
 - Free/local-first remains final. Future affiliate / third-party lead referral must be clearly disclosed and opt-in; never sell free-tool inputs. AdSense #196 remains BLOCKED / UNKNOWN; no review, ad, CMP or consent action.
-- WSL repository is not currently identifiable in the 18 connected `yqh-core` repositories. No WSL runner, token, workflow or local machine change has been made.
+- WSL2 环境已定位于私有仓库 `yqh-core/digimg`，并非独立 WSL 仓库。Issue #79 最近为 6 queued / 0 in progress，需 owner-side health check；Issue #128 网络下载超时根因仍未闭环；PR #143 有代理服务级证据但完整 WSL 重启恢复未验证；PR #218 仍 Draft。该 Runner 专用于 DigImg，不跨仓库复用。公开仓库 `yqh-core/dev-tools` 的标准 GitHub-hosted runners 免费且不限量；WSL 只替代 compute，不会取消 GitHub API / 存储 / Artifact 配额。参见 [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)。本次只读审查，未修改 runner / secrets / workflow，也未声称已在用户本机 WSL 执行。
 
 ## SEO strategy and artifacts
 The master plan, 121-tool competitor matrix, batch board, six-video methodology and SKILL v1.0.4 remain the sources of truth:
