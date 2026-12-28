@@ -25,13 +25,13 @@ describe('decodeBasicAuthHeader', () => {
   });
 
   it('rejects decoded credentials containing control characters', () => {
-    expect(() => decodeBasicAuthHeader(`Basic ${textToBase64('svc:pass\\r\\nX-Test: injected')}`))
+    expect(() => decodeBasicAuthHeader(`Basic ${textToBase64('svc:pass\r\nX-Test: injected')}`))
       .toThrow('cannot contain control characters');
   });
 
   it('detects control characters without rejecting ordinary UTF-8', () => {
     expect(hasBasicAuthControlCharacters('münchen:pässword')).toBe(false);
-    expect(hasBasicAuthControlCharacters('svc\\u0001admin')).toBe(true);
+    expect(hasBasicAuthControlCharacters('svc\u0001admin')).toBe(true);
   });
 
   it('rejects malformed Base64', () => {
@@ -51,9 +51,9 @@ describe('buildBasicAuthExamples', () => {
 
     expect(examples.url).toBe('https://api.example.com/v1/users?active=true');
     expect(examples.curl).toContain('--user "$BASIC_AUTH_USERNAME:$BASIC_AUTH_PASSWORD"');
-    expect(examples.curl).toContain('\\'https://api.example.com/v1/users?active=true\\'');
-    expect(examples.nodeFetch).toContain('Buffer.from(credentials, \\'utf8\\').toString(\\'base64\\')');
-    expect(examples.nodeFetch).toContain('headers: { Authorization: \\'Basic \\' + token }');
+    expect(examples.curl).toContain('\'https://api.example.com/v1/users?active=true\'');
+    expect(examples.nodeFetch).toContain('Buffer.from(credentials, \'utf8\').toString(\'base64\')');
+    expect(examples.nodeFetch).toContain('headers: { Authorization: \'Basic \' + token }');
     expect(examples.pythonRequests).toContain('import base64');
     expect(examples.pythonRequests).toContain('charset="UTF-8" (RFC 7617)');
     expect(examples.pythonRequests).toContain('credentials.encode("utf-8")');
@@ -79,8 +79,8 @@ describe('buildBasicAuthExamples', () => {
   });
 
   it('safely quotes a URL containing a single quote for a POSIX shell', () => {
-    const examples = buildBasicAuthExamples('https://api.example.com/a\\'b');
-    expect(examples.curl).toContain(String.raw`'https://api.example.com/a'\\''b'`);
+    const examples = buildBasicAuthExamples('https://api.example.com/a\'b');
+    expect(examples.curl).toContain(String.raw`'https://api.example.com/a'\''b'`);
   });
 
   it('rejects invalid URLs and non-HTTP schemes', () => {
