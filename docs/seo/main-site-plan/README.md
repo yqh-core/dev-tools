@@ -1,3 +1,18 @@
+# Current Mainline pointer — 2026-12-29 04:55 +08
+
+> DigDevBox Main only. No traffic, GSC, GA4, rankings, search volume, ad performance or revenue data accessed.
+
+**Latest Main HEAD:** `97407954a1c931e4ce309a97db806a9943548a5e` (PR #712 squash merge).
+**P0-H:** Issue #698 completed; whole-message extraction is shipped on the existing `/safelink-decoder/` route. Exact-head CI #52380914317 and Verify #52380914389 SUCCESS.
+**Post-merge gates:** CI #52383491665 IN_PROGRESS; Verify #52383491678 QUEUED. Do not claim complete until terminal success.
+**Production:** accepted application marker remains `b682438a83d03ab97f7ee9c9743ce983a74689f6`; merge does not imply deployment.
+**WSL:** 18 connected `yqh-core` repositories inspected; separate open-source WSL repo not identified. Do not reuse DigImg private runner or reroute workflows; exact URL required.
+**Commercialization:** free/local-first tools; future affiliate or qualified-lead programs must use separate, explicit, optional user action and transparent purpose/recipient disclosure. Never transmit tool inputs or sell data.
+
+See [P0-H merged closeout checkpoint](../methodology/execution-checkpoint-2026-12-29-0455.md).
+
+---
+
 # Current Mainline pointer — 2026-12-29 03:54 +08
 
 > DigDevBox Main only. No traffic, GSC, GA4, rankings, search volume, ad performance or revenue data accessed.
