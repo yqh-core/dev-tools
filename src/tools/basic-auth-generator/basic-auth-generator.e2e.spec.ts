@@ -74,7 +74,6 @@ test.describe('Tool - Basic Auth generator', () => {
     await expect(page.getByTestId('basic-auth-curl-example')).toHaveCount(0);
   });
 
-
   test('shows HTTPS guidance only for valid non-loopback HTTP targets', async ({ page }) => {
     await page.goto('/basic-auth-generator');
 
