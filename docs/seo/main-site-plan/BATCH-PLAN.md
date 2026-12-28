@@ -1,8 +1,42 @@
 # DigDevBox 主站 SEO 分批执行与接手看板
 
- > 更新日期：2026-12-19 · 唯一范围：`https://www.digdevbox.com/` / `yqh-core/dev-tools`  
+ > 更新日期：2026-12-28 · 唯一范围：`https://www.digdevbox.com/` / `yqh-core/dev-tools`  
 > 数据来源：当前 Main 的 `src/seo/keyword-map.ts`、`src/seo/clusters.ts`、`src/tools/index.ts`。  
 > 按优先级和任务簇分批，不设虚假工期；每批必须留下研究、决策、实现与验收证据。
+
+## 最新权威执行续记 — 2026-12-28（覆盖下方较早快照）
+
+**唯一当前实施范围：DigDevBox Main**（`yqh-core/dev-tools` / `https://www.digdevbox.com/`）。其他网站暂不启动新 SEO 实施批次；待主站阶段闭环后再逐站启动。不得把九站巡检 PR 误当作已授权的九站改造。
+
+### Mainline 与已完成变更
+- 当前 Main HEAD：`3459c6b568acff439d5ed90b0e2fbc93f00ba9cd`（2026-12-28）。
+- [PR #629](https://github.com/yqh-core/dev-tools/pull/629) 已合并：SEO 分批计划 v1.1、121 个工具路由与 P0/P1/P2/P3 子批次、Google 2026-12 官方规则更新。
+- [PR #650](https://github.com/yqh-core/dev-tools/pull/650) 已于 2026-12-28 合并：`/numeronym-generator/` 内部主关键词映射改为 `numeronym generator`；定义/参考意图仍由既有指南承接。仅内部映射与回归测试，不改变公开文案、标题、URL、功能、canonical、Sitemap 或 S1′。
+- [PR #652](https://github.com/yqh-core/dev-tools/pull/652) 已于 2026-12-28 合并为当前 Main HEAD：主页视觉 E2E 的 9 处导航等待统一使用 Playwright `waitUntil: 'domcontentloaded'`；现有文本、可见性、同意状态、主题、视口和截图断言均保留。精确 PR HEAD 的 CI、Build、Main Verify、CoderKit / API Studio Pages Preview 均成功；API Studio validation 按变更范围正确跳过。
+- #627 已于 2026-12-18 CLOSED：Production Smoke #50257338617 的 `production-homepage-visual` 实际执行并 8/8 PASS，320×740、360×800、390×844、1440×900 截图与几何证据已留档。PR #652 是 2026-12-28 的后续测试稳定性加固（导航等待从 `load` 改为 `domcontentloaded`，保留原断言），不重新打开 #627，也不推翻既有生产验收。#652 本身为测试代码变更，不代表新的生产部署或新的生产验收。第三方资源导致旧 `load` 超时仍是推测，不得写成已证实根因。Issue #622 也已 CLOSED，范围为独立的 route-marker / Phone Parser / crawl 验收。
+
+### 当前待办与隔离
+- [PR #654](https://github.com/yqh-core/dev-tools/pull/654) 将 weekly schedule 改为九站只读爬取，精确检查虽成功，但 PR 未合并。按 2026-12-28 主站优先决定，暂缓合并和启用九站扩展；不得据此启动姐妹站内容、SEO 或部署改造。
+- [PR #655](https://github.com/yqh-core/dev-tools/pull/655) 是 API Studio UX 证据文档，不是 DigDevBox Main SEO 产品批次；不要把它计入主站 SEO 完成度。
+- [PR #649](https://github.com/yqh-core/dev-tools/pull/649) 的旧 P0-D 验收说明不得作为当前最新 handoff；后续以本续记和当前 Main 证据为准。
+- 不查看 GSC、GA4、Bing、流量、排名、搜索量、广告表现或收入数据。只使用代码、真实任务、生产页面、爬取技术证据、竞品公开功能与 Google 官方文档来决定本阶段工作。
+
+### 下一步执行顺序
+1. 将 #652 的 `domcontentloaded` 加固保留在 Main；下一次真正涉及可部署主站内容/运行时代码的发布，按现有 Post-deploy Smoke 运行 homepage visual lane。#627 已有 8/8 Production PASS，不为制造新证据重复触发昂贵验证，也不新增重复 workflow。
+2. 只有 #627 的真实生产视觉验收闭环后，才推进 BATCH-PLAN 中下一项尚未完成的主站工具任务；保持单一产品代码 WIP，逐批验证真实用户任务、竞品差距、移动端、键盘/无障碍、数据边界、初始 HTML 与 canonical/Sitemap。
+3. 每批记录精确 SHA、测试结果、生产验收阶段和未验证事项；不把 CI / Preview / 生产 HTTP 200 互相替代。
+
+### 免费产品与商业化方向（2026-12-28 owner decision）
+- 所有面向用户的工具和核心功能继续免费；不引入付费墙、订阅、付费 API 配额或付费 entitlement。
+- 获客仍以 Google 自然搜索和有真实价值的工具任务页为主。主站质量闭环后，再评估广告联盟、相关 SaaS / 服务 affiliate、第三方 lead referral / lead generation 等收入渠道。
+- 任何 affiliate / sponsored placement 必须清楚披露商业关系，推荐内容必须与用户任务相关，不能伪装成中立编辑推荐。
+- Lead generation 仅能通过单独、明确、可撤回的用户主动提交与知情同意；必须披露接收方、用途和必要字段。严禁出售、转发用户粘贴到免费工具中的代码、JSON、token、文件、密钥或其他工具输入。
+- AdSense Issue #196 继续按现有状态 BLOCKED / UNKNOWN；本续记不构成审核授权，不修改广告、CMP、consent 或账户设置。
+
+### WSL 开源环境的可见性边界
+本次 GitHub 连接当前可列出的 `yqh-core` 仓库为 18 个，未发现可确认对应新 WSL 环境的仓库；按仓库名搜索 WSL 也没有返回匹配项。不得猜测仓库身份、替用户改其 runner / token / workflow，或声称已验证该环境。拿到准确仓库 URL 或完成 GitHub App 仓库授权后，再独立审查其 README、脚本、凭据处理、权限最小化、runner 生命周期、成本和可复现性；它不改变主站 SEO 范围。
+
+---
 
 ## 执行口径补充（2026-12-18）
 
