@@ -57,9 +57,14 @@ test.describe('Tool - Basic Auth generator', () => {
     await expect(page.getByTestId('basic-auth-curl-example')).toContainText('https://api.example.com/v1/resource');
     await expect(page.getByTestId('basic-auth-node-fetch-example')).toContainText('Buffer.from(credentials, \'utf8\')');
     await expect(page.getByTestId('basic-auth-python-requests-example')).toContainText('requests.get');
+    await expect(page.getByTestId('basic-auth-python-requests-example')).toContainText(
+      'base64.b64encode(credentials.encode("utf-8")).decode("ascii")',
+    );
+    await expect(page.getByTestId('basic-auth-python-requests-example')).toContainText('headers=headers');
+    await expect(page.getByTestId('basic-auth-python-requests-example')).not.toContainText('auth=(');
 
     await requestUrl.fill('https://api.example.com/v2/users?q=1&role=admin');
-    await expect(page.getByTestId('basic-auth-curl-example')).toContainText('\'https://api.example.com/v2/users?q=1&role=admin\'');
+    await expect(page.getByTestId('basic-auth-curl-example')).toContainText("'https://api.example.com/v2/users?q=1&role=admin'");
     await expect(page.getByTestId('basic-auth-node-fetch-example')).toContainText('https://api.example.com/v2/users?q=1&role=admin');
     await expect(page.getByTestId('basic-auth-python-requests-example')).toContainText('https://api.example.com/v2/users?q=1&role=admin');
 
@@ -80,7 +85,7 @@ test.describe('Tool - Basic Auth generator', () => {
 
     const username = page.getByPlaceholder('Your username...');
     await username.evaluate((element: HTMLInputElement) => {
-      element.value = 'svc\u0001admin';
+      element.value = 'svc\\u0001admin';
       element.dispatchEvent(new Event('input', { bubbles: true }));
     });
     await page.getByPlaceholder('Your password...').fill('secret');
