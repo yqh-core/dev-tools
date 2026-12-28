@@ -19,7 +19,7 @@
 
 ### 下一步执行顺序
 1. 将 #652 的 `domcontentloaded` 加固保留在 Main；下一次真正涉及可部署主站内容/运行时代码的发布，按现有 Post-deploy Smoke 运行 homepage visual lane。#627 已有 8/8 Production PASS，不为制造新证据重复触发昂贵验证，也不新增重复 workflow。
-2. 只有 #627 的真实生产视觉验收闭环后，才推进 BATCH-PLAN 中下一项尚未完成的主站工具任务；保持单一产品代码 WIP，逐批验证真实用户任务、竞品差距、移动端、键盘/无障碍、数据边界、初始 HTML 与 canonical/Sitemap。
+2. #627 已完成生产验收，继续推进 BATCH-PLAN 中下一项尚未完成的主站工具任务；保持单一产品代码 WIP，逐批验证真实用户任务、竞品差距、移动端、键盘/无障碍、数据边界、初始 HTML 与 canonical/Sitemap。
 3. 每批记录精确 SHA、测试结果、生产验收阶段和未验证事项；不把 CI / Preview / 生产 HTTP 200 互相替代。
 
 ### 免费产品与商业化方向（2026-12-28 owner decision）
@@ -34,7 +34,7 @@
 
 ---
 
-## Latest authoritative continuation — 2026-12-19 (P0-D merged; Production verification pending)
+## Historical snapshot — 2026-12-19 (superseded by the 2026-12-28 authoritative continuation above)
 
 **Scope:** DigDevBox main site only — `yqh-core/dev-tools` / https://www.digdevbox.com/. No sibling site work and no traffic / Search Console / GA4 / Bing / ranking / search-volume / ad-performance / revenue reporting.
 
@@ -67,7 +67,7 @@ Official references: https://developers.google.com/search/updates ; https://deve
 
  (latest authoritative continuation above; earlier section retained as historical snapshot)
 
-## Latest authoritative continuation — 2026-12-18 (P0-C Production accepted; P0-D active)
+## Historical snapshot — 2026-12-18 (superseded by the 2026-12-28 authoritative continuation above)
 
 **Repository / scope:** `yqh-core/dev-tools` / `https://www.digdevbox.com/` only.  
 **Current Main application + Production marker:** `ec43cb3ba1974d9e667da2140a5dbc7cc5505d87` (PR #641 merge).  
