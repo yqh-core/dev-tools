@@ -68,13 +68,13 @@
 Official references: https://developers.google.com/search/updates ; https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors ; https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap ; https://developers.google.com/search/docs/fundamentals/ai-optimization-guide .
 
 ### Commercialization
-- Free-first remains unchanged: all user-facing features remain free; organic Search is the acquisition path; no paywall, paid API, subscription, affiliate or sponsorship path.
+- All user-facing tools and core features remain free; organic Search is the acquisition path. No paywall, paid API or subscription. After Main quality closure, relevant ads / affiliate / lead referral may be evaluated with clear commercial disclosure; lead capture requires separate explicit opt-in and must never reuse tool inputs.
 - AdSense [Issue #196](https://github.com/yqh-core/dev-tools/issues/196) remains BLOCKED / UNKNOWN pending owner-side Sites approval, ads.txt crawler, Policy Center Regulatory/TCF, Privacy & Messaging / certified CMP and actual consent-flow evidence. No account, CMP, consent, ad placement, Auto ads, review request or Production setting changed.
 - No user action is required for the current code/documentation batches. If owner-side AdSense evidence becomes the only remaining blocker, request the exact account screenshots/exports at that time.
 
 ---
 
-## 1. 当前准确状态
+## 1. 历史状态快照（截至 2026-12-19；当前状态以顶部续记为准）
 
 - 总计划 PR #626 已合并，Main 文档合并提交：`9b8557431dcfd079d19da9f95e76f3545552f851`。
 - 当前 Main HEAD / 本批 Production 应用 marker：`ec43cb3ba1974d9e667da2140a5dbc7cc5505d87`（PR #641，P0-C Password / UUID v1；Main CI #50315823311、完整 Verify #50315823410 SUCCESS）。
@@ -139,7 +139,7 @@ Official references: https://developers.google.com/search/updates ; https://deve
 | P0-H | Outlook Safe Links 解码 | `/safelink-decoder` |
 | P0-I | 百分比与比例计算 | `/percentage-calculator` |
 
-**P0-A 状态（2026-12-18）：** KEEP 现有单文档 formatter 路由。PR #636 已合并行为回归测试，锁定 JSON5 输入、严格 JSON 输出、默认递归排序、关闭排序时的原顺序、数组顺序、基本类型差异和 localStorage / no-network 行为。PR #638 已合并 JSON5 parser 的行列诊断及 service/browser 回归；精确 head CI / Verify / Build / Preview 成功，Main Verify 53/53。Production 以 #638 合并后的独立 post-deploy smoke / crawl 终态为准。JSONL 是独立逐行任务；EN/ZH guide 与现有实现有事实差异，锁定 EN title 也含组件未实现的 Diff，但受 S1′ 冻结约束，不直接改公开文案。详见 [P0-A 审查](../methodology/p0-a-json-formatter-product-truth-and-competitor-audit-2026-12-18.md)。
+**P0-F 研究状态（2026-12-28）：** 已完成源码、竞品和公开用户反馈研究；下一项是窄范围 Sticky `y` flag UI / service / E2E 修复。Regex Memo 内容缺口先留内部 brief，S1′ 未正式解冻前不改锁定公开文案。详见 [P0-F 研究记录](../methodology/p0-f-regex-tester-and-memo-research-2026-12-28.md)。\n\n**P0-A 状态（2026-12-18）：** KEEP 现有单文档 formatter 路由。PR #636 已合并行为回归测试，锁定 JSON5 输入、严格 JSON 输出、默认递归排序、关闭排序时的原顺序、数组顺序、基本类型差异和 localStorage / no-network 行为。PR #638 已合并 JSON5 parser 的行列诊断及 service/browser 回归；精确 head CI / Verify / Build / Preview 成功，Main Verify 53/53。Production 以 #638 合并后的独立 post-deploy smoke / crawl 终态为准。JSONL 是独立逐行任务；EN/ZH guide 与现有实现有事实差异，锁定 EN title 也含组件未实现的 Diff，但受 S1′ 冻结约束，不直接改公开文案。详见 [P0-A 审查](../methodology/p0-a-json-formatter-product-truth-and-competitor-audit-2026-12-18.md)。
 
 **P0-B 状态（2026-12-18）：** [JWT Parser 预审](../methodology/p0-b-jwt-parser-inspection-and-claim-fidelity-audit-2026-12-18.md) 的 decode-only 边界保持不变，不加入验签、签发、JWKS 或 JWE。PR #637 已合并 null-claim 显示修复及 service / browser 回归：`null`、空字符串、false、0 被区分；保留不验签警告和 token 不出请求 URL/body 的回归。PR 精确 head CI / Verify / Build / Preview 均成功；Production 以独立 post-deploy smoke / crawl 终态为准。
 
