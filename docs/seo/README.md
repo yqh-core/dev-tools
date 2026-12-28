@@ -1,3 +1,16 @@
+## Latest execution update — 2026-12-29 05:25 +08 (P0-F reconciled onto current Main; fresh checks queued)
+
+- Replacement implementation: Draft PR #723, branch feat/regex-sticky-y-mainline-20261229, based directly on current Main 3506a799babce83ec0b9f6fe2674063ff85a056c. PR #722 is stale/diverged and is superseded; its prior checks are historical only.
+- P0-F remains the single active product batch for Issue #664. Existing /regex-tester/ route only; sticky y state, computed flag, reactive evaluation and preset reset.
+- Added service regression coverage for sticky-only dy from a nonzero lastIndex (no scan-ahead), plus astral-Unicode zero-width dgyu progression. Added Playwright coverage for the UI explanation, reactive result update and preset reset.
+- Exact-head CI #52388804079 and Verify #52388804127 were QUEUED immediately after PR creation; keep Draft until the latest documentation-inclusive head has terminal-success CI/Verify and the diff is reviewed.
+- No public title/H1/meta/canonical/sitemap/keyword-map/guide copy changes; S1–S12 / S1′ remain frozen. No new route, dependency, API, telemetry, upload, account, ads or monetization changes. Worker isolation and 300 ms timeout/recovery remain unchanged.
+- P0-H Production acceptance remains complete at 97407954a1c931e4ce309a97db806a9943548a5e; its 260/260 HTTP 200 production crawl is technical acceptance, not Google indexation or ranking evidence.
+- Separate open-source WSL repository remains unidentified; do not reuse DigImg's private runner or change workflow routing. No local WSL validation is claimed.
+- No GSC, GA4, traffic, ranking, search-volume, ad-performance or revenue data accessed. All tools remain free/local-first; never sell or forward user-entered tool inputs.
+
+---
+
 ## Latest execution update — 2026-12-29 05:17 +08 (P0-F sticky flag Verify running; Main-only)
 
 - Current Main documentation HEAD: `d7d79f2abd15ec044e49d2939832509843c796d1`; PR #720 is merged (documentation-only).
