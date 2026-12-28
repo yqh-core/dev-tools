@@ -105,3 +105,36 @@ No GSC, GA4, Bing performance, traffic, ranking, search-volume, ad-performance o
 - Node 22.16.0 runtime smoke: `\\p{L}+` with `dgu` matched `abc` and `αβ`; `[\\p{Letter}&&\\p{ASCII}]+` with `dgv` matched only `abc` in `abc αβ 123`.
 - The first PR CI #52325291468 and Verify #52325291514 ran on the previous head `a8a3427c80b46d680ac59fb55123a983f2d56150` and were cancelled after the branch advanced. The latest head has no CI / Verify / Build / Preview result. Do not claim validation or merge readiness.
 - The WSL environment repository is not present in the 18 connected `yqh-core` repositories. Full local validation remains unavailable until its exact repository URL/access is supplied. Do not retry Actions or weaken gates merely to manufacture a green status.
+
+## 9. Follow-up review — empty-pattern semantics, competitor privacy and current Google guidance
+
+### Additional confirmed product findings
+- Empty pattern / replacement mismatch: matchRegex() treats an empty pattern as the UI's unset state and returns no matches, but evaluateRegex() previously still ran text.replace(new RegExp('', flags), replacement). With the default global flag, this inserts replacement text at every string boundary while the UI reports no match. The guard and service/browser regressions are now included in this P0-F PR: empty pattern returns no matches, the original input as replacement preview and an empty sample.
+- Regex Memo dot semantics: the current dot entry omits U+2028 LINE SEPARATOR and U+2029 PARAGRAPH SEPARATOR from ECMAScript line terminators. The s flag changes dotAll behavior; the Tester defaults to s. Record a correction brief only; public content remains frozen.
+- Input-length wording mismatch: the guide claims a length limit, but neither Regex Tester nor shared c-input-text exposes a max-length constraint; the 300ms Worker termination is a time limit, not an input-length cap. Do not invent a numeric cap. Measure in real browsers and seek editorial clearance before changing public text.
+- Responsive test gap: Regex Memo has 320px / 390px E2E checks; Regex Tester currently has 390px coverage but no dedicated 320px check. Add the 320px assertion in a later focused test slice.
+
+### Competitor correction — local execution is not unique
+- regex101's official privacy documentation says matching, replacement, unit tests, debugging, benchmarks and file extraction run locally in the browser; fields are sent only for explicit save/publish or API/MCP actions. The website remains free; unit tests are available in Free, while its desktop offline app / local workspaces and advanced debugger features are Pro. Do not claim that local browser execution alone differentiates DigDevBox.
+- Sources: https://support.regex101.com/application/privacy/ ; https://support.regex101.com/editor/unit-tests/ ; https://docs.regex101.com/application/desktop-tabs/ ; https://support.regex101.com/application/regex101-pro/regex-debugger/
+- The 2026-12-17 Reddit launch thread has long-time users praising the website's daily debugging value and offline/local workspace/Git support. One commenter explicitly prefers not to create an account just to use a local tool. Treat this as qualitative evidence, not representative research: https://www.reddit.com/r/SideProject/comments/1yn4wn5/i_built_regex101_as_a_side_project_over_a_decade/ ; https://www.reddit.com/r/regex/comments/1yn4ket/
+- DigDevBox's defensible difference is a smaller, fully free, no-account browser workflow with explicit JavaScript-only semantics, named positive/negative cases, captures/ranges, a hard Worker timeout and no cloud workspace requirement. Do not claim unverified no-upload guarantees without a separate network/privacy audit.
+
+### Google Search Central / community update references
+- 2026-12-07: Search Central refreshed older sitemap guidance, including W3C Datetime / timezone formatting for lastmod; only change lastmod for material page updates. https://developers.google.com/search/updates
+- 2026-12-02: the AI optimization guide consolidated guidance; continue applying normal SEO foundations and focus on unique useful content. No AI-only schema or LLMs.txt work. https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- Still-current 2025 guidance: 2025-12-17 JavaScript canonical consistency; 2025-12-15 avoid placing a potentially indexable page's noindex in initial HTML and expecting JS to remove it; 2025-12-09 smaller core updates. https://developers.google.com/search/updates
+- 2026-12-22 Search Central Community case: blog pages were discovered while interactive tool pages were not; replies discuss distinct server-rendered content, page-specific value and contextual internal links. This is an anecdote, not a diagnosis or ranking rule: https://support.google.com/webmasters/thread/482333549/new-next-js-site-blog-pages-indexing-quickly-but-interactive-exams-tool-pages-are-not-indexed?hl=en
+- 2026-12-27 Search Central Community case: sitemap pending and manual indexing-request quota; the discussion reinforces that manual requests are not a bulk submission strategy. Prefer valid sitemaps and discoverable internal links; this is community advice, not a substitute for official docs: https://support.google.com/webmasters/thread/482916468/indexing-and-crawling?hl=en
+- No GSC / GA4 / Bing / traffic / ranking / search-volume data for DigDevBox was queried or used.
+
+### WSL / CI boundary clarification
+- WSL2 runner details are recorded under yqh-core/digimg: Issues #79 / #114 / #128 and PR #143. The recorded environment is Ubuntu 24.04.5, Node 22.16.0 / npm 10.9.2, runner digimg-wsl2-01 / label digimg-wsl2. Latest Issue #79 snapshot: 6 queued, 0 running; inspected current PR #254 / #249 / #229 jobs remain queued. Do not create more DigImg CI jobs until the owner confirms WSL2 is online. Windows Runner #65 remains quarantined.
+- yqh-core/digdevbox-design-system/ops/runner-fleet/README.md is a separate Windows runner fleet, not WSL; it documents a known Administrator-account execution deviation and must not be described as least-privilege hardened.
+- yqh-core/dev-tools is public. GitHub's billing docs state standard hosted runners for public repositories are free; keep Main SEO CI on the existing public runner. Use WSL2 for private DigImg and local validation, not as a forced migration for the public Main repo. https://docs.github.com/en/billing/concepts/product-billing/github-actions
+
+### Next focused tasks
+1. Complete the active-flags / u-v mutual-exclusion and empty-pattern regression batch in this PR; exact-head CI / Verify / Build / Preview must be terminal and successful.
+2. Next independent product slice is sticky y flag support, already tracked in Issue #664; do not mix it into this PR.
+3. Add 320px Tester E2E and measure any input-size threshold in a separate, evidence-backed change.
+4. Regex Memo wording correction remains blocked by S1′; do not edit public title, H1, guide, FAQ or body until formal unfreeze.
