@@ -1197,3 +1197,8 @@ No new routes, public copy, search/traffic measurement, advertising or Productio
 - [Current Mainline execution checkpoint](methodology/execution-checkpoint-2026-12-15-mainline-current.md): exact Main SHA, accepted batches, validation state and current P1 queue.
 
 No new route, public SEO copy, traffic measurement, analytics, advertising or Production configuration is included.
+
+
+## Google Search guidance checkpoint — 2026-12-29
+
+- [Google Search guidance and DigDevBox implementation checkpoint](references/google-search-guidance-checkpoint-2026-12-29.md): refreshed official Search Central guidance, relevant Community context, current engineering evidence and the next Main-only execution order. This is not a traffic, ranking or indexing report.
