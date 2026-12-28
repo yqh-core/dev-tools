@@ -125,7 +125,9 @@ export function evaluateRegex(
   replacement: string,
 ): RegexEvaluation {
   const results = matchRegex(regex, text, flags);
-  const replacementPreview = text.replace(new RegExp(regex, flags), replacement);
+  // An empty pattern is the UI's "unset" state, not a zero-width expression.
+  // Keep replacement preview consistent with matchRegex(), which returns no matches for it.
+  const replacementPreview = regex ? text.replace(new RegExp(regex, flags), replacement) : text;
 
   let sample = '';
   try {
