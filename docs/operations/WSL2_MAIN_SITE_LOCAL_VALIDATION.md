@@ -15,6 +15,7 @@
 ## Toolchain pinned by the repository
 
 - Node.js: `.nvmrc` = `22.16.0`.
+- The runbook uses `nvm`; ensure nvm is installed and loaded in the current WSL shell before starting (`command -v nvm`). The procedure intentionally does not install shell managers or modify shell startup files automatically.
 - pnpm: `package.json` `packageManager` = `pnpm@9.11.0`.
 - Install dependencies with `pnpm install --frozen-lockfile`.
 - Playwright browser must match the version selected by this repository's lockfile. Use `pnpm exec playwright install --with-deps chromium`; do not substitute a floating global Playwright version.
@@ -29,7 +30,7 @@
 
 ## One-pass exact-SHA execution
 
-Choose the exact candidate SHA from the relevant PR or Main commit record and replace `<EXACT_SHA>` below. Example documentation baseline at this runbook's creation: `c7a85a5c37d9f0fbee7061fdbe84aa606224a9ff`; this is a docs-only commit, not the latest deployable application SHA.
+Choose the full 40-character candidate SHA from the current PR head or Main commit record and replace `<EXACT_SHA>` below. Do not reuse a SHA from an older runbook revision or a moving branch name. For a PR, copy the exact head SHA from the PR's current GitHub page.
 
 ```bash
 set -euo pipefail
