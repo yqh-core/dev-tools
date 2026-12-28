@@ -219,5 +219,4 @@ Forwarded: <a href="${second}">review</a><img src="https://tracker.example/pixel
     );
     await expect(section.getByText('Decoded destinations copied.')).toBeVisible();
   });
-
 });
