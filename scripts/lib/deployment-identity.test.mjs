@@ -6,6 +6,7 @@ import {
   inspectLiveDeploymentIdentity,
   inspectNonDeployableMainAdvance,
   inspectProvenDescendantDeploymentIdentity,
+  readCloudflareDeploymentPreviewUrl,
 } from './deployment-identity.mjs';
 import { waitForExactProductionDeployment } from '../wait-for-seo-production-deploy.mjs';
 
@@ -384,5 +385,42 @@ describe('SEO Production deployment wait accepts only proven non-deployable Main
     expect(result.deploymentCompleted).toBe(false);
     expect(result.reason).toContain('deployable');
     expect(checkRequests).toBe(0);
+  });
+});
+
+
+describe('Cloudflare deployment preview URL', () => {
+  const sha = 'a'.repeat(40);
+  const check = {
+    head_sha: sha,
+    name: 'Cloudflare Pages: coderkit',
+    status: 'completed',
+    conclusion: 'success',
+    output: {
+      summary: '<p><strong>Preview URL:</strong><br><a href=\'https://8f44c8f0.coderkit.pages.dev\'>8f44c8f0.coderkit.pages.dev</a></p>',
+    },
+  };
+
+  it('extracts the deployment-specific preview origin from the exact successful Pages check', () => {
+    expect(readCloudflareDeploymentPreviewUrl(check, sha)).toBe('https://8f44c8f0.coderkit.pages.dev');
+  });
+
+  it('rejects a check for another SHA, project, status or conclusion', () => {
+    expect(readCloudflareDeploymentPreviewUrl({ ...check, head_sha: 'b'.repeat(40) }, sha)).toBe('');
+    expect(readCloudflareDeploymentPreviewUrl({ ...check, name: 'Cloudflare Pages: apistudio' }, sha)).toBe('');
+    expect(readCloudflareDeploymentPreviewUrl({ ...check, status: 'in_progress' }, sha)).toBe('');
+    expect(readCloudflareDeploymentPreviewUrl({ ...check, conclusion: 'failure' }, sha)).toBe('');
+  });
+
+  it('rejects arbitrary hosts and lookalike pages.dev domains', () => {
+    for (const href of [
+      'https://evil.example/',
+      'https://8f44c8f0.coderkit.pages.dev.evil.example/',
+      'http://8f44c8f0.coderkit.pages.dev/',
+      'https://coderkit.pages.dev/',
+    ]) {
+      const unsafe = { ...check, output: { summary: '<a href=\'' + href + '\'>preview</a>' } };
+      expect(readCloudflareDeploymentPreviewUrl(unsafe, sha), href).toBe('');
+    }
   });
 });
