@@ -136,3 +136,131 @@ export function decodeSafeLinksBatch(input: string): SafeLinksBatchResult[] {
       }
     });
 }
+
+
+export interface SafeLinksMessageResult extends SafeLinksBatchResult {
+  occurrence: number
+  column: number
+  offset: number
+}
+
+const MAX_MESSAGE_TEXT_LENGTH = 1_000_000;
+const MAX_MESSAGE_LINKS = 200;
+const MAX_MESSAGE_URL_LENGTH = 8_192;
+
+function isOutlookSafeLinksCandidate(value: string): boolean {
+  try {
+    const parsed = new URL(value.replace(/&amp;/g, '&'));
+    const hostname = parsed.hostname.toLowerCase();
+
+    return hostname.length > SAFE_LINKS_HOST_SUFFIX.length
+      && hostname.endsWith(SAFE_LINKS_HOST_SUFFIX);
+  }
+  catch {
+    return false;
+  }
+}
+
+function trimMessageURL(value: string): string {
+  let candidate = value.replace(/[.,;!?]+$/, '');
+
+  for (const [opening, closing] of [['(', ')'], ['[', ']'], ['{', '}']]) {
+    while (candidate.endsWith(closing)) {
+      const openCount = candidate.split(opening).length - 1;
+      const closeCount = candidate.split(closing).length - 1;
+
+      if (closeCount <= openCount) {
+        break;
+      }
+
+      candidate = candidate.slice(0, -1);
+    }
+  }
+
+  return candidate;
+}
+
+/**
+ * Extract and decode Outlook Safe Links from pasted message text.
+ * Input is treated as inert text: this function never parses or renders HTML,
+ * performs network requests, follows redirects, or navigates to any URL.
+ * Duplicate occurrences are preserved with their original source positions.
+ */
+export function extractSafeLinksFromMessage(input: string): SafeLinksMessageResult[] {
+  if (input.length > MAX_MESSAGE_TEXT_LENGTH) {
+    return [{
+      line: 1,
+      column: 1,
+      offset: 0,
+      occurrence: 1,
+      input: '',
+      decodedUrl: null,
+      error: `Message text exceeds the maximum size of ${MAX_MESSAGE_TEXT_LENGTH.toLocaleString()} characters`,
+      scheme: null,
+      host: null,
+      depth: null,
+    }];
+  }
+
+  const matches: Array<{ input: string, offset: number }> = [];
+  const urlPattern = /https:\/\/[^\s<>"']+/gi;
+  let match: RegExpExecArray | null;
+
+  while ((match = urlPattern.exec(input)) !== null) {
+    const candidate = trimMessageURL(match[0]);
+    if (!candidate || !isOutlookSafeLinksCandidate(candidate)) {
+      continue;
+    }
+
+    matches.push({ input: candidate, offset: match.index });
+
+    if (matches.length > MAX_MESSAGE_LINKS) {
+      return [{
+        line: 1,
+        column: 1,
+        offset: 0,
+        occurrence: 1,
+        input: '',
+        decodedUrl: null,
+        error: `Message contains more than the maximum of ${MAX_MESSAGE_LINKS} Outlook Safe Links URLs`,
+        scheme: null,
+        host: null,
+        depth: null,
+      }];
+    }
+  }
+
+  return matches.map(({ input: value, offset }, index) => {
+    const before = input.slice(0, offset);
+    const line = (before.match(/\r\n|\r|\n/g) || []).length + 1;
+    const lastLineBreak = Math.max(before.lastIndexOf('\n'), before.lastIndexOf('\r'));
+    const column = offset - lastLineBreak;
+
+    if (value.length > MAX_MESSAGE_URL_LENGTH) {
+      return {
+        line, column, offset, occurrence: index + 1, input: value,
+        decodedUrl: null,
+        error: `Safe Links URL exceeds the maximum length of ${MAX_MESSAGE_URL_LENGTH.toLocaleString()} characters`,
+        scheme: null, host: null, depth: null,
+      };
+    }
+
+    try {
+      const result = inspectSafeLinksURL(value);
+
+      return {
+        line, column, offset, occurrence: index + 1, input: value,
+        decodedUrl: result.url, error: null,
+        scheme: result.scheme, host: result.host, depth: result.depth,
+      };
+    }
+    catch (error) {
+      return {
+        line, column, offset, occurrence: index + 1, input: value,
+        decodedUrl: null,
+        error: error instanceof Error ? error.message : String(error),
+        scheme: null, host: null, depth: null,
+      };
+    }
+  });
+}
