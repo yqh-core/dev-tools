@@ -8,7 +8,7 @@ export interface BasicAuthExamples {
 }
 
 function shellQuote(value: string): string {
-  const escapedQuote = String.raw`'\\''`;
+  const escapedQuote = String.raw`'\''`;
   return `'${value.replace(/'/g, escapedQuote)}'`;
 }
 
