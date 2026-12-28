@@ -19,8 +19,6 @@
 
 ## Authoritative strategy and references
 
-## Authoritative strategy and references
-
 - [Main-site master plan](main-site-plan/MASTER-PLAN.md)
 - [121-tool competitor matrix](main-site-plan/TOOL-COMPETITOR-MATRIX.md)
 - [Batch plan](main-site-plan/BATCH-PLAN.md)
