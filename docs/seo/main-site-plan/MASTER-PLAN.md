@@ -8,7 +8,7 @@
 
 **唯一当前实施范围：DigDevBox Main**（`yqh-core/dev-tools` / `https://www.digdevbox.com/`）。其他网站暂不启动新 SEO 实施批次；待主站阶段闭环后再逐站启动。不得把九站巡检 PR 误当作已授权的九站改造。
 
-### Mainline 与已完成变更
+### Mainline 与已完成变更\n\n执行方法论正本：[六视频整合方法论 v1.0](../methodology/six-video-integrated-methodology-v1.0.md)；工程化执行入口：[SEO Growth Engineering Skill](../skill/SKILL.md)。
 - 当前 Main HEAD：`3459c6b568acff439d5ed90b0e2fbc93f00ba9cd`（2026-12-28）。
 - [PR #629](https://github.com/yqh-core/dev-tools/pull/629) 已合并：SEO 分批计划 v1.1、121 个工具路由与 P0/P1/P2/P3 子批次、Google 2026-12 官方规则更新。
 - [PR #650](https://github.com/yqh-core/dev-tools/pull/650) 已于 2026-12-28 合并：`/numeronym-generator/` 内部主关键词映射改为 `numeronym generator`；定义/参考意图仍由既有指南承接。仅内部映射与回归测试，不改变公开文案、标题、URL、功能、canonical、Sitemap 或 S1′。
@@ -62,9 +62,9 @@
 - 不发起 AdSense 审核，不调整广告投放、Auto ads、CMP、同意管理、Publisher 设置或账户。
 - 不调整 DNS、Cloudflare、Pages、Worker、缓存、生产变量、计费或密钥。
 - 不修改受保护的 S1–S12 / S1′ 公共文案、标题、H1、描述、FAQ、About、Privacy、Terms，除非先完成正式解冻与内容审批。
-- 不引入付费墙、订阅、付费 API quota、checkout、云存储付费 upsell 或联盟链接替代免费产品模式。
+- 不引入付费墙、订阅、付费 API quota、checkout 或云存储付费 upsell。未来可在主站质量闭环后评估相关 affiliate / lead referral / ads，但必须透明披露商业关系；lead 仅限用户主动、明确 opt-in，严禁出售免费工具输入。
 
-## 1. 当前已核实基线
+## 1. 历史基线快照（2026-12-18；当前状态以顶部续记为准）
 
 **当前 Main / 最新 docs 与应用 SHA：** `ec43cb3ba1974d9e667da2140a5dbc7cc5505d87`（PR #641 merge）。  
 **最近用户可见 Production build marker：** 精确 `ec43cb3ba1974d9e667da2140a5dbc7cc5505d87`；Post-deploy Smoke #50318523515 与 Main-only Crawl #50318523367 均 SUCCESS。  
