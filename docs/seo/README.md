@@ -1,3 +1,18 @@
+## Latest execution update — 2026-12-29 05:23 +08 (P0-F sticky y rebased; fresh checks running)
+
+- Current Main at handoff: `3506a799babce83ec0b9f6fe2674063ff85a056c`.
+- P0-H / PR #712 remains Production-accepted at application marker `97407954a1c931e4ce309a97db806a9943548a5e`; Production Smoke #52383576549, SEO Production Crawl #52383576636 and quality gate #162035120592 passed. Technical acceptance only; no indexing/ranking claim.
+- P0-G / Basic Auth Generator PR #704 is merged. Python Requests example now uses explicit UTF-8 Base64 Authorization header; ASCII and non-Latin-1 parity regressions are included. Local-only handling and no credential transmission/storage remain required.
+- P0-F sticky `y` enhancement is now in Draft PR [#724](https://github.com/yqh-core/dev-tools/pull/724), exact head `6e61f7f0de4ab4c3c74d4bc505f58ad34c80de2a`, based directly on Main `3506a799babce83ec0b9f6fe2674063ff85a056c`. Fresh CI #52388871607 and Verify #52388871616 were IN_PROGRESS at this checkpoint. Only these exact-head checks count; old PR #722 checks are not transferable.
+- PR #722 is closed unmerged as superseded. Its exact-head CI #52385342080 and Verify #52385342055 both eventually reached SUCCESS, but the branch was behind Main and review identified stronger sticky-only `lastIndex` and Unicode zero-width regression coverage. Its history remains available.
+- PR #724 adds explicit native nonzero `lastIndex`, sticky-only no-scan-ahead, global+sticky progression, astral-Unicode zero-width advancement, UI reactivity and preset-reset browser coverage. It changes only the existing `/regex-tester/` route and three source/test files. Keep Draft until fresh exact-head CI/Verify are terminal-success and the diff is reviewed.
+- The latest Google Search Central documentation review is recorded in [Google Search guidance checkpoint](references/google-search-guidance-checkpoint-2026-12-29.md). No changes to frozen routes, public copy, title/H1/meta, keyword map, canonical, Sitemap, locale or robots are authorized by this checkpoint.
+- Separate open-source WSL repository identity is still unverified. The Main WSL2 runbook is local-only and exact-SHA scoped; no WSL execution or runner registration/rerouting is claimed. DigImg's private runner remains isolated.
+- No GSC, GA4, traffic, rankings, search volume, advertising performance or revenue data accessed. All user-facing tools remain free/local-first. Never sell or forward tool inputs, including credentials, code, JSON or files.
+- Full handoff: [execution checkpoint 2026-12-29 05:23](methodology/execution-checkpoint-2026-12-29-0523.md).
+
+---
+
 ## Latest execution update — 2026-12-29 05:17 +08 (P0-F sticky flag Verify running; Main-only)
 
 - Current Main documentation HEAD: `d7d79f2abd15ec044e49d2939832509843c796d1`; PR #720 is merged (documentation-only).
