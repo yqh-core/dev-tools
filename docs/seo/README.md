@@ -1,3 +1,19 @@
+## Latest execution update — 2026-12-29 06:51 +08 (P0-F merged; P1 HTTPS guidance implementation in progress)
+
+> DigDevBox Main only. No GSC, GA4, traffic, impressions, clicks, rankings, search-volume, ad-performance or revenue data accessed.
+
+- Main HEAD: `6ad7b38414231f6862b4b7c2c4c912179e83c77a`; P0-F / Issue #664 / PR #723 is merged. Post-merge Main CI #52402534836 and Verify #52402534835: SUCCESS.
+- Production remains separate: latest confirmed application marker is P0-H `97407954a1c931e4ce309a97db806a9943548a5e`; P0-F has not been claimed as Production-deployed or Production-accepted.
+- Issue #726 is now the single bounded implementation batch on branch `seo/p1-basic-auth-https-guidance-20261229`: show existing HTTPS guidance beside the request URL only for valid non-loopback HTTP targets. Localhost, `*.localhost`, IPv4 127/8 and IPv6 ::1 remain supported over HTTP; invalid URLs/embedded credentials suppress the guidance.
+- Service and browser regressions are added for protocol, local-target boundaries, invalid input, 320px mobile layout and focus. Exact-head CI/Verify/Preview are pending; keep the PR Draft until exact-head checks and diff review pass.
+- No public title/H1/meta/FAQ, route, canonical, sitemap, keyword map, URL rewrite, fetch, credential transmission, telemetry, ad, CMP or monetization change.
+- Reuse Issue #687 competitor/RFC 7617 research and merged PR #704; do not repeat them.
+- The separate open-source WSL repository is not identifiable in the connected 18-repository `yqh-core` inventory. No WSL validation or runner change is claimed; exact URL required.
+- All tools remain free/browser-local-first. Never sell or forward tool inputs. Any future lead referral must be a separate, optional, explicit and revocable workflow with recipient/purpose/fields disclosed. AdSense remains BLOCKED / UNKNOWN.
+- Detailed checkpoint: [execution-checkpoint-2026-12-29-0651.md](methodology/execution-checkpoint-2026-12-29-0651.md).
+
+---
+
 ## Latest execution update — 2026-12-29 06:35 +08 (docs checkpoint reconciled; exact-head release gate held)
 
 > DigDevBox Main only. No GSC, GA4, traffic, impressions, clicks, rankings, search-volume, ad-performance or revenue data accessed.
