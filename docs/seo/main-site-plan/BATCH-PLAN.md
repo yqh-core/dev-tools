@@ -74,7 +74,7 @@ Official references: https://developers.google.com/search/updates ; https://deve
 
 ---
 
-## 1. 当前准确状态
+## 1. 历史状态快照（截至 2026-12-19；当前状态以顶部续记为准）
 
 - 总计划 PR #626 已合并，Main 文档合并提交：`9b8557431dcfd079d19da9f95e76f3545552f851`。
 - 当前 Main HEAD / 本批 Production 应用 marker：`ec43cb3ba1974d9e667da2140a5dbc7cc5505d87`（PR #641，P0-C Password / UUID v1；Main CI #50315823311、完整 Verify #50315823410 SUCCESS）。
