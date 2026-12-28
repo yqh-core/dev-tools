@@ -34,24 +34,30 @@
 ## 3. 竞品与用户反馈
 
 ### regex101
-- 当前公开产品支持 PCRE2、JavaScript、Python、Go、Java、.NET、Rust、POSIX 等多种 flavor。
-- Match、Substitution、Extraction、Unit Tests；查看捕获组、命名组和替换；并提供解释、调试器、图示、转换、导出等扩展能力。
-- 官方页面还介绍桌面端离线使用、本地 workspace、恢复草稿和将 workspace 纳入 Git 的能力。
-- 来源：https://regex101.com/ ; https://support.regex101.com/application/
+- 当前公开产品支持 PCRE2、JavaScript、Python、Go、Java、.NET、Rust、POSIX 等多种 flavor；Match、Substitution、Extraction、Unit Tests、捕获组/命名组、替换、解释、调试器、图示、转换和导出等能力。
+- 官方隐私文档明确：匹配、替换、Unit Tests、debugging、benchmark 和 file extraction 在浏览器本地执行；只有保存/发布 workspace 或调用 API/MCP 等操作才会发送相应字段。**因此“浏览器本地执行”本身不是 DigDevBox 独有卖点。**
+- Unit Tests 属于 Free；桌面 App 与本地 workspace 属于 Pro。桌面端可离线打开本地文件、恢复多标签和草稿，workspace 可保存为文件并纳入 Git；AI、Library 和云保存需要连接。
+- Debugger 有 Free 的 50-event PCRE2 preview，完整 trace/captures/details 属于 Pro。网站本身仍可免费使用。
+- 来源：
+  - https://regex101.com/
+  - https://support.regex101.com/application/privacy/
+  - https://support.regex101.com/editor/unit-tests/
+  - https://docs.regex101.com/application/desktop-tabs/
+  - https://support.regex101.com/application/regex101-pro/regex-debugger/
 
 ### RegExr
 - 当前公开功能包括 JavaScript 与 PHP/PCRE、实时匹配、悬停解释、测试套件、Replace/List/Details/Explain、参考手册、撤销/重做及社区 pattern 保存/分享。
 - 来源：https://regexr.com/
 
 ### 社区反馈（定性，不代表总体用户调查）
-- 2026-12-17 regex101 作者发布桌面端/离线 workspace 后，Reddit 评论中有长期用户表示日常使用、依赖调试功能、重视本地草稿和可恢复工作区；这是具体用户反馈，不应外推为市场份额或普遍需求。
+- 2026-12-17 regex101 作者发布桌面端/离线 workspace 后，Reddit 评论中有长期用户表示多年持续使用、日常依赖调试功能；用户特别认可本地草稿、可恢复多标签和 Git workspace。也有评论者表示希望本地工具不必先创建账户，说明账户门槛仍是部分用户的摩擦点。该帖约 630 个赞，但点赞/评论不是代表性用户调查，不应外推为市场份额或普遍需求。
 - 其他开发者讨论反复提到 regex flavor 差异、语法学习曲线，以及测试样例/解释对排错的帮助。
 - 来源：
-  - https://www.reddit.com/r/SideProject/comments/1yn4wn5/i_built_regex101_as_a_side_project_over_a_decade/
+  - https://www.reddit.com/r/SideProject/comments/1yn4wn5/i_built_regex101_as_a_side_project_over_a_decade/ (Dec 17, 2026)
   - https://www.reddit.com/r/webdev/comments/18pkxy6
 
 ### 竞品结论
-不要复制 regex101 的付费 AI、跨引擎转换、社区云库或完整调试器，也不要为了功能数量追平 RegExr。DigDevBox 的合理差异是：免费、无账号、轻量、浏览器原生 JavaScript 语义、输入留在本地、明确的超时隔离，以及把正/负测试样例和捕获结果放在同一个工作流。
+不要复制 regex101 的付费 AI、跨引擎转换、社区云库或完整调试器，也不要为了功能数量追平 RegExr。regex101 已有本地执行、免费单测和强大的多 flavor 能力；DigDevBox 应聚焦更轻量的无账号浏览器工作流、JavaScript-only 语义准确性、清晰的安全超时、无需 workspace 账户的快速一次性任务，以及把正/负测试样例、捕获结果和 replacement preview 放在同一页面。不得宣称“独有本地处理”或未经 Network 验证的“绝不上传”。
 
 ## 4. 已发现的具体问题与证据
 
