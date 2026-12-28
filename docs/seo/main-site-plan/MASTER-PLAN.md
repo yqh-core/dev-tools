@@ -26,8 +26,8 @@
 
 ### 六视频方法论与 Google 最新规则
 严格继续使用已合并的六视频综合方法和 SKILL v1.0.4：先核实 SERP 任务意图，再看真实竞品产品页和用户反馈，核对本产品真实代码/数据流，作出 Keep / Fix / Differentiate / Do-not-build 决策，再实施和验收；不因关键词变体扩 URL 或生产薄页。
-- 2026-12-17：JS 初始 HTML 与渲染后 canonical 应一致；如无法在初始 HTML 正确提供则不要输出矛盾 canonical。
-- 2026-12-15：可索引页面不可在初始 HTML 先发 `noindex` 再依赖 JS 移除。
+- 2025-12-17：JS 初始 HTML 与渲染后 canonical 应一致；如无法在初始 HTML 正确提供则不要输出矛盾 canonical。
+- 2025-12-15：可索引页面不可在初始 HTML 先发 `noindex` 再依赖 JS 移除。
 - 2026-12-07：Sitemap `lastmod` 用带时区的 W3C Datetime，仅在重要正文/结构化数据/重要链接变化时更新，不能使用构建日期冒充。
 - 2026-12-02：AI 文档合并至 AI optimization guide，普通 SEO 基础仍适用；不做 `llms.txt`、AI-only schema、强制 chunking 或 query-fanout 页面。
 - Google Search Central Community 仅作为补充讨论；Sitemap 有助发现 URL，但不保证抓取或收录。不得因此访问 GSC 或流量报表。
@@ -36,7 +36,7 @@
 所有用户工具保持免费、浏览器本地优先。主站闭环后再逐项评估透明 affiliate / 第三方 lead referral。Lead 必须单独主动提交，明确披露接收方、用途和必要字段，并可撤回；严禁出售/转发用户粘贴进免费工具的代码、JSON、token、文件、密钥或其他输入。AdSense #196 仍 BLOCKED / UNKNOWN，不构成本次申请审核或广告/consent/CMP授权。
 
 ### WSL 可见性
-当前连接可见 18 个 `yqh-core` 仓库，未识别出用户所述的新 WSL 项目。未操作 runner/token/secrets/workflow，也未声称本地 WSL 已接入。需在准确仓库 URL / 授权可见后，才能审查脚本、权限、生命周期、复现性与成本。
+已确认 WSL2 执行环境记录位于 [DigImg Issue #114](https://github.com/yqh-core/digimg/issues/114)，owner 报告 Ubuntu 24.04.5 / WSL2、Node 22.16.0。Runner `digimg-wsl2-01` / `[self-hosted, linux, x64, digimg-wsl2]` 是 DigImg repository-scoped runner，不自动为 `dev-tools` 提供 jobs。DigImg Issue #79 最近记录 6 queued / 0 in progress，需 owner-side runner health check；Issue #128 记录的 GitHub / codeload 下载超时仍未闭环。PR #133 的下载失败发生在 authored steps 之前，不是产品测试失败。DigDevBox 本地 exact-SHA 检查见 [WSL2 runbook](../../operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md)。本次未改 runner、token、secret、workflow 或 owner workstation，也未声称本地 DevTools 测试已执行。
 
 ---
 
@@ -70,7 +70,7 @@
 - AdSense Issue #196 继续按现有状态 BLOCKED / UNKNOWN；本续记不构成审核授权，不修改广告、CMP、consent 或账户设置。
 
 ### WSL 开源环境的可见性边界
-本次 GitHub 连接当前可列出的 `yqh-core` 仓库为 18 个，未发现可确认对应新 WSL 环境的仓库；按仓库名搜索 WSL 也没有返回匹配项。不得猜测仓库身份、替用户改其 runner / token / workflow，或声称已验证该环境。拿到准确仓库 URL 或完成 GitHub App 仓库授权后，再独立审查其 README、脚本、凭据处理、权限最小化、runner 生命周期、成本和可复现性；它不改变主站 SEO 范围。
+已确认 owner-side WSL2 环境记录位于 [DigImg Issue #114](https://github.com/yqh-core/digimg/issues/114)，Ubuntu 24.04.5 / WSL2。DigImg 的 `digimg-wsl2-01` / `[self-hosted, linux, x64, digimg-wsl2]` 是 repository-scoped runner；DigImg Issue #79 最近记录 6 queued / 0 in progress，需 owner-side health check；Issue #128 的 GitHub / codeload 下载超时仍未完成根因修复。DigImg 过往 Run #1836 与 #1855 证明 runner 曾成功运行；PR #133 的后续下载失败发生在 authored steps 之前。该 runner 不自动服务于公开仓库 `dev-tools`。DigDevBox 的 WSL2 exact-SHA 本地验收步骤见 [runbook](../../operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md)。不改任何 runner / token / secret / workflow / billing / owner workstation；也不声称本轮已在 WSL 中运行 DevTools。
 
 ---
 
