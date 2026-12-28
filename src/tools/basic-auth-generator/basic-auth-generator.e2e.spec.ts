@@ -74,6 +74,56 @@ test.describe('Tool - Basic Auth generator', () => {
     await expect(page.getByTestId('basic-auth-curl-example')).toHaveCount(0);
   });
 
+  test('shows HTTPS guidance only for valid non-loopback HTTP targets', async ({ page }) => {
+    await page.goto('/basic-auth-generator');
+
+    const requestUrl = page.getByTestId('basic-auth-request-url').locator('input');
+    const guidance = page.getByTestId('basic-auth-https-guidance');
+
+    await expect(guidance).toHaveCount(0);
+
+    await requestUrl.fill('http://api.example.com/v1/resource');
+    await expect(guidance).toHaveText(
+      'Use HTTPS for every Basic Authentication request so credentials are protected in transit.',
+    );
+
+    for (const localUrl of [
+      'http://localhost:8080',
+      'http://api.localhost:8080',
+      'http://127.0.0.1:8080',
+      'http://[::1]:8080',
+    ]) {
+      await requestUrl.fill(localUrl);
+      await expect(guidance).toHaveCount(0);
+      await expect(page.getByTestId('basic-auth-curl-example')).toBeVisible();
+    }
+
+    await requestUrl.fill('https://api.example.com/v1/resource');
+    await expect(guidance).toHaveCount(0);
+
+    await requestUrl.fill('not a URL');
+    await expect(page.getByTestId('basic-auth-request-url-error')).toBeVisible();
+    await expect(guidance).toHaveCount(0);
+  });
+
+  test('keeps contextual HTTPS guidance readable at a narrow mobile viewport', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.goto('/basic-auth-generator');
+
+    const requestUrl = page.getByTestId('basic-auth-request-url').locator('input');
+    await requestUrl.focus();
+    await expect(requestUrl).toBeFocused();
+    await requestUrl.fill('');
+    await page.keyboard.type('http://api.example.com/resource');
+    await expect(page.getByTestId('basic-auth-https-guidance')).toBeVisible();
+
+    const dimensions = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: document.documentElement.clientWidth,
+    }));
+    expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+  });
+
   test('shows a useful error for an invalid Basic Auth token', async ({ page }) => {
     await page.goto('/basic-auth-generator');
 

@@ -1,3 +1,20 @@
+## Latest execution update — 2026-12-29 06:51 +08 (P0-F merged; P1 HTTPS guidance implementation in progress)
+
+> DigDevBox Main only. No GSC, GA4, traffic, impressions, clicks, rankings, search-volume, ad-performance or revenue data accessed.
+
+- Main HEAD: `6ad7b38414231f6862b4b7c2c4c912179e83c77a`.
+- P0-F / Issue #664 / PR #723 is merged at current Main. Post-merge Main CI #52402534836 and Verify #52402534835 both SUCCESS.
+- Production remains separately gated: latest confirmed application marker remains P0-H `97407954a1c931e4ce309a97db806a9943548a5e`; no P0-F Production deployment or acceptance is claimed.
+- Next bounded task is Issue #726. Implementation is underway on branch `seo/p1-basic-auth-https-guidance-20261229`: contextual HTTPS guidance for valid non-loopback HTTP URLs in the existing Basic Auth Generator only.
+- Scope preserves HTTP for localhost, `*.localhost`, IPv4 127/8 and IPv6 ::1; invalid URLs and embedded credentials do not trigger guidance. No URL rewrite/block, network request, credential transmission, public copy, metadata, route, canonical, sitemap or keyword-map changes.
+- Service boundary tests and Playwright checks cover HTTP/HTTPS, loopback classes, invalid input, narrow mobile width and focus. Exact-head CI/Verify/Preview remain pending; no acceptance or merge claim.
+- Existing Issue #687 competitor/RFC 7617 research and PR #704 UTF-8 correction are reused; neither is repeated.
+- Separate open-source WSL repository remains unidentified in the connected 18-repository `yqh-core` inventory. No WSL validation or runner changes claimed; exact URL required.
+- All tools remain free/local-first. Never sell or forward tool inputs. Lead referrals, if ever built, must be separate, optional, explicit and revocable. AdSense remains BLOCKED / UNKNOWN.
+- Detailed checkpoint: [execution checkpoint](../methodology/execution-checkpoint-2026-12-29-0651.md).
+
+---
+
 ## Latest execution update — 2026-12-29 06:35 +08 (docs checkpoint reconciled; exact-head release gate held)
 
 > DigDevBox Main only. No GSC, GA4, traffic, impressions, clicks, rankings, search-volume, ad-performance or revenue data accessed.

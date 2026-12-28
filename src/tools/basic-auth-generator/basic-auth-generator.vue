@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { buildBasicAuthExamples, decodeBasicAuthHeader, hasBasicAuthControlCharacters } from './basic-auth-generator.service';
+import {
+  buildBasicAuthExamples,
+  decodeBasicAuthHeader,
+  hasBasicAuthControlCharacters,
+  shouldShowBasicAuthHttpsGuidance,
+} from './basic-auth-generator.service';
 import { useCopy } from '@/composable/copy';
 import { textToBase64 } from '@/utils/base64';
 
@@ -24,6 +29,7 @@ const examplesState = computed(() => {
     return { examples: null, error: error.message };
   }
 });
+const showHttpsGuidance = computed(() => !!examplesState.value.examples && shouldShowBasicAuthHttpsGuidance(requestUrl.value));
 const curlExample = computed(() => examplesState.value.examples?.curl ?? '');
 const nodeFetchExample = computed(() => examplesState.value.examples?.nodeFetch ?? '');
 const pythonRequestsExample = computed(() => examplesState.value.examples?.pythonRequests ?? '');
@@ -141,6 +147,14 @@ const { copy: copyPythonRequests } = useCopy({ source: pythonRequestsExample, te
         mb-3
         data-test-id="basic-auth-request-url"
       />
+      <p
+        v-if="showHttpsGuidance"
+        role="note"
+        class="mb-3"
+        data-test-id="basic-auth-https-guidance"
+      >
+        Use HTTPS for every Basic Authentication request so credentials are protected in transit.
+      </p>
       <p
         v-if="examplesState.error"
         role="alert"
