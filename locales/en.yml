@@ -1439,6 +1439,7 @@ tools:
       title: Extract links from pasted email text
       intro: Paste email text, forwarded messages or raw HTML source. Only Outlook Safe Links URLs are extracted; the source is treated as plain text.
       placeholder: Paste an email or message containing Outlook Safe Links...
+      inputLabel: Pasted email or message text
       extract: Extract and decode links
       copy: Copy decoded destinations
       summary: "{success} of {total} extracted links decoded; {failed} failed."
