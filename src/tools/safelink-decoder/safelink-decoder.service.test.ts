@@ -153,7 +153,7 @@ describe('extractSafeLinksFromMessage', () => {
     const results = extractSafeLinksFromMessage(input);
 
     expect(results).toHaveLength(2);
-    expect(results[0]).toMatchObject({ line: 2, column: 12, offset: input.indexOf(first), occurrence: 1, decodedUrl: 'https://example.com', error: null });
+    expect(results[0]).toMatchObject({ line: 2, column: 11, offset: input.indexOf(first), occurrence: 1, decodedUrl: 'https://example.com', error: null });
     expect(results[1]).toMatchObject({ line: 3, column: 11, offset: input.indexOf(second), occurrence: 2, decodedUrl: 'https://example.org', error: null });
   });
 
@@ -175,6 +175,16 @@ describe('extractSafeLinksFromMessage', () => {
     expect(results.map(result => result.occurrence)).toEqual([1, 2]);
     expect(results[0].offset).toBe(0);
     expect(results[1].offset).toBeGreaterThan(0);
+  });
+
+  it('extracts nested Outlook wrappers from forwarded text', async () => {
+    const { extractSafeLinksFromMessage } = await import('./safelink-decoder.service');
+    const inner = 'https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.org%2Fdocs';
+    const outer = `https://nam01.safelinks.protection.outlook.com/?url=${encodeURIComponent(inner)}`;
+    const results = extractSafeLinksFromMessage(`Forwarded message:\\n${outer}`);
+
+    expect(results).toHaveLength(1);
+    expect(results[0]).toMatchObject({ line: 2, column: 1, decodedUrl: 'https://example.org/docs', depth: 2 });
   });
 
   it('does not extract non-Outlook links and isolates malformed Outlook wrappers', async () => {
