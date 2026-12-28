@@ -1,21 +1,23 @@
-# Current Mainline pointer — 2026-12-29 01:56 JST (P0-G current-Main PR #694; technical crawl recorded)
+# Current Mainline pointer — 2026-12-29 02:12 JST (Main e80abe; P0-G Verify running)
 
 > **Authoritative implementation scope:** DigDevBox Main only — `https://www.digdevbox.com/` / `yqh-core/dev-tools`. Sibling-site SEO implementation remains deferred. No GSC, GA4, Bing performance, traffic, rankings, search volume, ad performance or revenue data was accessed.
 
-**Latest Main HEAD:** `aa6afa563e174fcfdd279f835bdfe05a2be4586e` (PR #692 merged; docs-only).
-**Last accepted Production build marker:** `b682438a83d03ab97f7ee9c9743ce983a74689f6`. Main documentation merges do not imply a new application deployment.
+**Latest Main HEAD:** `e80abe16950e93d476551e7f7ffebe642de433d9` (PR #695 merged; documentation/crawl evidence only; Main push CI and Verify SUCCESS).
+**Last accepted Production build marker:** `b682438a83d03ab97f7ee9c9743ce983a74689f6`. Documentation-only Main commits do not imply a new application deployment.
 
 ## Current gates
 
 - **Batch 0 / Issue #622:** CLOSED. Production Smoke #52335555227 passed browser/Googlebot marker parity on 32 priority routes and homepage visual 8/8. Main-only Production crawl #52335555095 passed 260/260 HTTP 200, zero 404s, redirects or crawler transport errors. Technical acceptance only, not Google indexation/ranking evidence.
-- **Homepage visual / Issue #627:** CLOSED. PR #631 merged; homepage visual browser lane is independently covered.
-- **P0-F / Regex Tester:** PR #682 merged as `7eeca57ebc2cebb669cdc998e755f723735c09eb`; Issue #657 CLOSED. Exact-head CI/Verify passed. Production acceptance remains tied to the separately accepted marker above.
-- **P0-G / Basic Auth Generator:** current-Main draft [PR #694](https://github.com/yqh-core/dev-tools/pull/694), exact head `c03ebcd381bf5731baa1085efedd74f5f19eeea0`, based directly on Main `aa6afa563e174fcfdd279f835bdfe05a2be4586e`. Exact-head CI #52352587780 and Verify #52352587729 were QUEUED at 01:56 JST. Keep Draft until both reach terminal success and the final diff is reviewed. The change only aligns the generated Python Requests Basic Auth example with explicit UTF-8 Base64 and adds focused regressions.
-- **P0-G boundaries:** existing `/basic-auth-generator` only. No new route, title/H1/meta/public copy, keyword map, canonical, Sitemap, locale, credential storage, history, live HTTP request execution, cloud processing or telemetry. Preserve local-first behavior, S1–S12 / S1′ freeze and all-free product policy.
-- **OpenSEO technical crawl:** audit `c6eb2429-14ce-4c54-acd8-6e82b4f7be3d` completed 50/50 pages; 174 discovered URLs remained outside the sample. All returned pages were HTTP 200 with one H1. Provider heuristics flagged 17 long titles, 16 long descriptions and 2 short descriptions, all informational only. No bulk copy/metadata edits are justified; see [technical crawl evidence](methodology/main-site-technical-crawl-2026-12-29.md).
-- **WSL boundary:** PR #690 merged the Main exact-SHA local validation runbook. The separately reported open-source WSL repository is not identifiable in the connected 18-repository inventory. Do not infer it from private `yqh-core/digimg` or reuse its runner. Require the exact repository URL before inspecting or using the separate environment. No local WSL execution or runner migration is claimed.
-- **Google guidance:** keep accurate Sitemap membership and no fabricated `lastmod`; preserve original/rendered canonical agreement, initial-HTML indexability and explicit 404 semantics. The Dec 2026 UGC/video updates do not apply to this developer-tools site; do not add `llms.txt` as a Google ranking task.
-- **Commercialization:** all tools remain free/local-first. Organic Search remains the acquisition channel. Future affiliate/referral/qualified-lead programs require partner fit, transparent disclosure and privacy readiness. Lead capture must be optional, separate, user-initiated and disclose recipient/purpose/fields. Never sell or forward free-tool inputs. AdSense Issue #196 remains BLOCKED / UNKNOWN.
+- **P0-F / Regex Tester:** PR #682 merged; Issue #657 CLOSED. Exact-head CI/Verify passed. Production acceptance remains tied to the separately accepted marker above.
+- **P0-G / Basic Auth Generator:** Draft PR #694, exact head `c03ebcd381bf5731baa1085efedd74f5f19eeea0`. CI #52352587780 SUCCESS; Verify #52352587729 remains IN_PROGRESS in Main Chromium E2E. Its branch is one documentation-only Main commit behind current Main `e80abe`; do not merge the stale head. Once Verify is terminal, transplant the bounded three-file change to current Main and rerun exact-head CI/Verify.
+- **P0-G boundaries:** existing `/basic-auth-generator` only. Python snippet uses UTF-8 Base64 Authorization header; keep environment-variable credentials and the RFC 7617 charset caveat. No request execution, credential storage/transmission, cloud processing, telemetry, route, public copy, title/H1/meta, canonical, sitemap or locale changes.
+- **Technical crawl:** OpenSEO audit `c6eb2429-14ce-4c54-acd8-6e82b4f7be3d` fetched 50/50 pages; 174 discovered URLs were outside the sample. All returned pages were HTTP 200 with one H1. Provider title/description length findings are informational, not Google ranking rules; no bulk edits.
+- **PR #654:** scheduled weekly crawl change has exact-head CI/Verify SUCCESS but remains open on an older Main lineage (19 commits behind current Main relative to its merge base). It changes only scheduled read-only crawl scope to the existing nine-site matrix; manual default remains Main-only. Do not merge stale branch or infer authorization for sister-site SEO implementation.
+- **WSL:** PR #690 merged the Main exact-SHA local validation runbook. The separate open-source WSL repository remains unidentified in the connected 18-repository inventory; require its exact URL before inspection/use. Do not reuse DigImg's private runner. No local WSL execution or runner migration is claimed.
+- **Google guidance:** maintain canonical parity, initial-HTML indexability, truthful sitemap `lastmod`, explicit 404 handling and people-first usefulness. See [Google Search guidance checkpoint](references/google-search-guidance-checkpoint-2026-12-29.md); no frozen route/title/meta/public-copy change is justified.
+- **Commercialization:** all tools remain free/local-first. Future affiliate/referral/qualified-lead programs require partner fit, transparent disclosure and privacy readiness. Lead capture must be optional, separate, user-initiated and disclose recipient/purpose/fields. Never sell or forward free-tool inputs. AdSense Issue #196 remains BLOCKED / UNKNOWN.
+
+## Authoritative strategy and references
 
 ## Authoritative strategy and references
 
