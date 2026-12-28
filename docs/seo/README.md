@@ -1,49 +1,19 @@
-## Final branch status — 2026-12-29
+## Latest execution update — 2026-12-29 06:30 +08 (P0-F exact-head gates green; final review complete)
 
-- Latest documentation-inclusive branch head before this pointer update: `9a9334124b3266a9172782a3c9631691f4fc98c7`.
-- Exact-head check state at that SHA: documentation classifiers QUEUED; Cloudflare API Studio preview IN_PROGRESS. The earlier CI #52392831058 and Verify #52392831060 passed on `6101408...` only; they are not validation of later documentation commits.
-- PR #723 remains Draft and unmerged. Keep the release gate closed until the current documentation-inclusive head has appropriate terminal-success validation and review. No Production deployment is authorized or implied.
+> DigDevBox Main only. No GSC, GA4, traffic, impressions, clicks, rankings, search-volume, ad-performance or revenue data accessed.
 
----
-
-## Follow-up status — documentation reconciliation head
-
-- The previous code-inclusive head `6101408a3d6d3392d3d630c3e0e5619de8c7193b` passed exact-head CI #52392831058 and Verify #52392831060.
-- The SEO plan, batch plan and execution checkpoint have since been synchronized in documentation-only commits. The latest branch head at this point is `fc2f7de86cc89d271292df653fc436e763b8414f`; fresh exact-head CI #52396264834 and Verify #52396264882 are QUEUED and must reach terminal success before merge.
-- PR #723 remains Draft / unmerged. Do not reuse earlier green checks for this newer docs-inclusive head. No Production deployment is authorized or implied.
-
----
-
-## Authoritative execution update — 2026-12-29 06:09 +08
-
-- Current Main base remains `3506a799babce83ec0b9f6fe2674063ff85a056c`. Active PR #723 currently points to exact head `6101408a3d6d3392d3d630c3e0e5619de8c7193b` (not the earlier `ca8fe484...` documentation checkpoint).
-- Exact-head CI #52392831058: SUCCESS. Exact-head Main Verify #52392831060: SUCCESS; Main build/validation completed. Earlier runs on `ca8fe484...` are historical and are not the current head's evidence.
-- PR #723 remains Draft / unmerged. The current head is documentation-inclusive; this update reconciles the four plan/checkpoint pointers. After these edits, run a fresh exact-head CI + Verify and keep Draft until both are terminal-success and the resulting diff is reviewed. Do not merge or publish Production as part of this documentation sync.
-- P0-F implementation remains limited to the existing `/regex-tester/` route. Preserve Worker isolation, 300 ms timeout/recovery, `u/v` mutual exclusion, zero-width Unicode-safe progression, keyboard/mobile behavior, and S1–S12 / S1′ copy freeze. No new route, public copy, title/H1/meta, canonical, Sitemap, keyword-map, dependency, API, telemetry, upload, account, ads, consent or monetization changes.
-- P0-H Production technical acceptance remains at application marker `97407954a1c931e4ce309a97db806a9943548a5e`; 260/260 HTTP 200 is delivery/crawl acceptance only, not Google indexation or ranking evidence.
-- P0-G Basic Auth UTF-8 parity is already merged in PR #704. The next bounded candidate is existing Issue #726: show the already-approved HTTPS warning beside the URL only for valid non-loopback HTTP targets; keep loopback HTTP usable, do not rewrite/block URLs, and never fetch or transmit credentials. Start only after PR #723 is merged and Main/Production state is reconciled.
-- Separate open-source WSL repository is still not identified in the connected `yqh-core` repository inventory. Exact repository URL is required before inspection/use. Do not reuse DigImg's private runner or change runner routing; no WSL validation is claimed.
-- Commercialization remains all-free and browser-local-first. Organic search is the acquisition strategy; no paywall or paid SEO tool. Never sell or forward free-tool inputs. Any future lead referral must be a separate, optional, explicit, revocable workflow disclosing recipient, purpose and fields; do not collect credentials or sensitive tool inputs.
-- No GSC, GA4, traffic, impressions, clicks, rankings, search-volume, ad-performance or revenue data accessed.
-
----
-
-## Latest execution update — 2026-12-29 06:15 +08 (P0-F exact-head checks green; documentation reconciliation in progress)
-
-> DigDevBox Main only. No GSC, GA4, traffic, impressions, clicks, rankings, search volume, ad performance or revenue data accessed.
-
-- Main base: `3506a799babce83ec0b9f6fe2674063ff85a056c`.
-- P0-F / Issue #664 implementation: [PR #723](https://github.com/yqh-core/dev-tools/pull/723), branch `feat/regex-sticky-y-mainline-20261229`. Exact code/documentation head before this reconciliation: `6101408a3d6d3392d3d630c3e0e5619de8c7193b`.
-- Exact-head CI #52392831058: SUCCESS. Exact-head Verify #52392831060: SUCCESS. Both runs correspond to `6101408...`; they do not validate the documentation-only follow-up commit created by this checkpoint.
-- Cloudflare CoderKit Preview for commit `6101408`: deployment successful. Preview is not Production acceptance.
-- Reviewed scope: 8 files only; existing `/regex-tester/` route. Sticky-only `dy` anchoring/no-scan-ahead, global+sticky iteration, astral-Unicode zero-width advancement, reactive UI state, preset reset and 390px keyboard/overflow coverage. Worker isolation, 300 ms timeout/recovery and `u/v` exclusivity remain intact.
-- PR #722 is superseded; PR #724 is closed unmerged. Their checks are historical and do not transfer.
-- P0-H Production acceptance remains at application marker `97407954a1c931e4ce309a97db806a9943548a5e`; Smoke #52383576549 and Main-only SEO Crawl #52383576636 / quality gate #162035120592 passed (260/260 HTTP 200; zero 404, redirects or transport errors). Technical acceptance only, not Google indexation or ranking.
-- This docs-only reconciliation corrects the active checkpoint's exact-head/run references and next-task pointer. The resulting new PR head must receive its own exact-head CI/Verify before merge; keep PR #723 Draft until then.
-- Next bounded candidate after P0-F merge: Issue #726, contextual HTTPS guidance for non-loopback HTTP targets in the existing Basic Auth Generator. Preserve localhost/loopback HTTP and existing approved wording. P0-G UTF-8 fix is already merged in PR #704; do not repeat Issue #687 research or PR #704 work.
-- Keep S1–S12 / S1′ frozen; no title/H1/meta/canonical/Sitemap/keyword-map/guide-copy changes, new route, analytics, ads, CMP/consent, account, API or monetization changes.
-- All tools remain free and browser-local-first. Never sell or transmit free-tool inputs. Future lead referrals must be separate, optional, explicit and revocable, disclosing recipient, purpose and fields. AdSense remains BLOCKED / UNKNOWN.
-- The separate open-source WSL environment repository is not identifiable among the 18 repositories visible in the connected `yqh-core` inventory. No WSL execution or runner-routing change is claimed; DigImg's private runner remains isolated.
+- Main HEAD / PR base: `3506a799babce83ec0b9f6fe2674063ff85a056c` (confirmed from `refs/heads/main`).
+- P0-F / Issue #664: [PR #723](https://github.com/yqh-core/dev-tools/pull/723), branch `feat/regex-sticky-y-mainline-20261229`, exact current head `1be5904fa4e910dba8d2855034092587a945b9a3`; 22 commits ahead, 0 behind Main; eight changed paths.
+- Exact-head CI #52396379347: SUCCESS. Exact-head Verify #52396379317: SUCCESS. Verify Main validation and Build succeeded; API Studio validation was correctly SKIPPED as out of scope.
+- Final source review: sticky `y` is included in computed flags, explanation, reactive updates and preset reset. Service tests cover sticky anchoring at `lastIndex`, no scan-ahead, `gy` iteration and zero-width Unicode code-point advancement. Playwright covers the explanation, reactive result changes, preset reset and responsive/keyboard path.
+- Scope remains the existing `/regex-tester/` route. No public title/H1/meta, canonical, sitemap, keyword map, guide copy, new route, dependency, API, telemetry, upload, account, ads, consent or monetization changes. Existing Worker isolation, 300 ms timeout/recovery and `u/v` mutual exclusion remain intact.
+- PR #722 is superseded; PR #724 is closed unmerged. P0-G UTF-8 correction PR #704 is already merged. Do not repeat Issue #687 research.
+- PR #723 Cloudflare CoderKit Preview succeeded for exact head `1be5904`; this is Preview only, not Production acceptance. Do not claim a new Production deployment or Google indexing/ranking result.
+- Keep S1–S12 / S1′ frozen. Continue prioritizing task completion, privacy, original value and exact-head evidence over page-count expansion.
+- Next bounded candidate after PR #723 closeout: [Issue #726](https://github.com/yqh-core/dev-tools/issues/726), contextual HTTPS guidance only for valid non-loopback HTTP targets in the existing Basic Auth Generator. Preserve localhost/loopback HTTP, do not rewrite/block URLs, fetch destinations or transmit credentials.
+- Connected owner inventory: 18 `yqh-core` repositories; the separately mentioned open-source WSL environment is still not identifiable. Exact repository URL is required before inspection or claiming WSL validation. DigImg's private runner remains isolated.
+- All tools remain free and browser-local-first. Never sell or forward free-tool inputs. Any future lead referral must be a separate, optional, explicit and revocable user action that discloses recipient, purpose and fields. AdSense remains BLOCKED / UNKNOWN; no ad/CMP/consent/account changes.
+- Current detailed checkpoint: [execution-checkpoint-2026-12-29-0630.md](../methodology/execution-checkpoint-2026-12-29-0630.md).
 
 ---
 
