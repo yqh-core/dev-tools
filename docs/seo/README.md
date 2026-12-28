@@ -1,3 +1,27 @@
+
+## Latest execution reconciliation — 2026-12-29 07:22 +08 (PR #727 Production deployment and crawl verified; smoke discrepancy isolated)
+
+> DigDevBox Main only. No GSC, GA4, traffic, impressions, clicks, rankings, search-volume, ad-performance or revenue data accessed.
+
+- PR #727 / Issue #726 are merged/closed. Application merge SHA: `f0fbf14838160225c07bdf046c437f9d893b08c7`. P0-F PR #723 is also merged.
+- Production deployment is now verified for application SHA `f0fbf14838160225c07bdf046c437f9d893b08c7`: SEO Production Crawl run #52406662096 (run 2074) waited for the exact Cloudflare deployment and confirmed the deployed build. Its Main crawl and quality gate both succeeded.
+- Production crawl result: 260/260 URLs HTTP 200; zero 404s, redirect hops or crawler transport errors; 26 out-of-scope links skipped. Quality gate: PASS.
+- Direct Cloudflare edge probes returned HTTP 200 + `Content-Encoding: br` on all five representative URLs (homepage, /tools/, /api-debugger/, /json-workspace/, /guides/token-generator/). Hashed JS/CSS immutable cache checks passed; stable-file revalidation checks passed; sampled legacy archive routes returned the expected noindex,follow directive.
+- SiteOne still reported a heuristic warning that 251 pages did not support Brotli, despite the five direct edge probes all returning Brotli. Do not change Cloudflare compression policy from that warning alone. It also reported no WebP/AVIF images; investigate only if actual raster-image weight or user experience demonstrates a material issue.
+- Production Smoke run #52406662093 failed and remains a separate unresolved acceptance gate. Its initial concurrent homepage pair showed Googlebot SHA `f0fbf148...` but normal-browser SHA `6ad7b384...`; four sequential probes immediately afterward (Googlebot, normal browser, then repeats) all returned SHA `f0fbf148...`. Its deployment-preview probe returned HTTP 404 to Googlebot and HTTP 200 to a normal browser. The evidence is consistent with a transient mixed edge response and/or preview-only user-agent restriction, but the cause is not proven. Preserve the fail-closed check; do not purge cache or change Cloudflare/Pages settings from this single observation. No Production Smoke PASS is claimed.
+- Production visual job was skipped by the change detector; no fresh homepage visual acceptance is claimed.
+- SEO Production Crawl run #52406887826 (run 2079) is now COMPLETED, not pending. It correctly skipped wait/deploy, crawl and quality-gate jobs because its only changed file was project-control documentation (`docs/seo/main-site-plan/BATCH-PLAN.md`). Do not count it as a second production crawl or as a failure.
+- Current Main HEAD remains documentation-only `495b15b7ecdbd742b62d28363ddf49da2f2c78fc`; Main push CI #52406762740 and Verify #52406762789 succeeded for the documentation checkpoint. PR #728 is documentation-only; exact-head CI/Verify and Build succeeded, Main application checks were skipped under docs-only policy, and the unrelated API Studio Pages check was still in progress at the latest read.
+- Latest confirmed Production application marker is now `f0fbf14838160225c07bdf046c437f9d893b08c7`, superseding the earlier P0-H marker `97407954a1c931e4ce309a97db806a9943548a5e`. Production crawl acceptance is verified; Production Smoke and homepage visual acceptance remain separate.
+- Google guidance reviewed: JavaScript canonical parity and initial-`noindex` clarification (Dec 15), smaller core updates (Dec 9), and sitemap date/time guidance (Dec 7). Keep source/rendered canonical aligned; do not ship initial noindex on pages intended for indexing; crawl/render/index and technical eligibility do not guarantee indexing.
+- WSL: the connected owner inventory has 18 repositories and repository-name search found no separately named WSL environment. The in-repo WSL2 validation guide is not evidence that the separate environment was identified or used. Do not change runner routing or claim WSL acceptance without its exact repository/environment and runner contract.
+- All tools remain free and browser-local-first. Never sell, transmit or forward user-entered tool inputs. Future lead referrals must be separate, optional, explicit and revocable, disclosing recipient, purpose and exact fields. AdSense remains BLOCKED / UNKNOWN; no review request, ads, CMP, consent or account settings changed.
+- Next bounded action: preserve the Production Smoke mismatch evidence and establish whether the mixed first response / preview user-agent discrepancy is reproducible through an owner-controlled read-only WSL probe. Do not rerun hosted Actions, purge cache, or modify Cloudflare settings without new evidence. After that release gate is closed, select the next source-backed improvement to an existing Main route. Keep sister-site SEO queued.
+
+See [full 07:22 execution checkpoint](../methodology/execution-checkpoint-2026-12-29-0722.md).
+
+---
+
 ## Latest execution update — 2026-12-29 07:16 +08 (PR #727 merged; post-merge Main gates queued)
 
 > DigDevBox Main only. No GSC, GA4, traffic, impressions, clicks, rankings, search-volume, ad-performance or revenue data accessed.
