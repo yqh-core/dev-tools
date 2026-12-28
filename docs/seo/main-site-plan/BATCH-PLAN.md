@@ -1,24 +1,19 @@
-## Latest execution update — 2026-12-29 05:45 +08 (P0-F exact-head validation passed; review complete)
+## Latest execution update — 2026-12-29 06:15 +08 (P0-F exact-head checks green; documentation reconciliation in progress)
 
-- Current Main base: `3506a799babce83ec0b9f6fe2674063ff85a056c`; active implementation is PR #723, head `ca8fe4840aada7f70580e28b4b22968c9c540083`. PR #722 is superseded; PR #724 is closed unmerged.
-- Exact-head CI #52389080124: SUCCESS. Exact-head Verify #52389080181: SUCCESS; Main validation and build passed; API Studio validation was correctly skipped as out of scope.
-- Reviewed all 8 changed files. Runtime scope is the existing `/regex-tester/` route only; service tests cover sticky anchoring at nonzero `lastIndex`, no scan-ahead, global+sticky progression and Unicode code-point-safe zero-width progression. Playwright covers explanation, reactive result changes and preset reset.
-- Preserve Worker isolation, 300 ms timeout/recovery, `u/v` mutual exclusion, existing route, keyboard/mobile coverage and S1–S12 / S1′ public-copy freeze. No title/H1/meta/canonical/Sitemap/keyword-map/guide-copy, dependency, API, telemetry, upload, account, ad, consent or monetization changes.
-- P0-H Production acceptance remains complete at application marker `97407954a1c931e4ce309a97db806a9943548a5e`; 260/260 HTTP 200 is technical delivery evidence, not Google indexation or ranking evidence.
-- Separate open-source WSL repository is not identified in the connected `yqh-core` repository inventory. Do not reuse DigImg's private runner or change workflow routing. No WSL validation is claimed.
-- No GSC, GA4, traffic, ranking, search-volume, ad-performance or revenue data accessed. All tools remain free/local-first; never sell or forward user-entered tool inputs.
+> DigDevBox Main only. No GSC, GA4, traffic, impressions, clicks, rankings, search volume, ad performance or revenue data accessed.
 
----
-
-
-- Replacement implementation: Draft PR #723, branch feat/regex-sticky-y-mainline-20261229, based directly on current Main 3506a799babce83ec0b9f6fe2674063ff85a056c. PR #722 is stale/diverged and is superseded; its prior checks are historical only.
-- P0-F remains the single active product batch for Issue #664. Existing /regex-tester/ route only; sticky y state, computed flag, reactive evaluation and preset reset.
-- Added service regression coverage for sticky-only dy from a nonzero lastIndex (no scan-ahead), plus astral-Unicode zero-width dgyu progression. Added Playwright coverage for the UI explanation, reactive result update and preset reset.
-- Exact-head CI #52388804079 and Verify #52388804127 were QUEUED immediately after PR creation; keep Draft until the latest documentation-inclusive head has terminal-success CI/Verify and the diff is reviewed.
-- No public title/H1/meta/canonical/sitemap/keyword-map/guide copy changes; S1–S12 / S1′ remain frozen. No new route, dependency, API, telemetry, upload, account, ads or monetization changes. Worker isolation and 300 ms timeout/recovery remain unchanged.
-- P0-H Production acceptance remains complete at 97407954a1c931e4ce309a97db806a9943548a5e; its 260/260 HTTP 200 production crawl is technical acceptance, not Google indexation or ranking evidence.
-- Separate open-source WSL repository remains unidentified; do not reuse DigImg's private runner or change workflow routing. No local WSL validation is claimed.
-- No GSC, GA4, traffic, ranking, search-volume, ad-performance or revenue data accessed. All tools remain free/local-first; never sell or forward user-entered tool inputs.
+- Main base: `3506a799babce83ec0b9f6fe2674063ff85a056c`.
+- P0-F / Issue #664 implementation: [PR #723](https://github.com/yqh-core/dev-tools/pull/723), branch `feat/regex-sticky-y-mainline-20261229`. Exact code/documentation head before this reconciliation: `6101408a3d6d3392d3d630c3e0e5619de8c7193b`.
+- Exact-head CI #52392831058: SUCCESS. Exact-head Verify #52392831060: SUCCESS. Both runs correspond to `6101408...`; they do not validate the documentation-only follow-up commit created by this checkpoint.
+- Cloudflare CoderKit Preview for commit `6101408`: deployment successful. Preview is not Production acceptance.
+- Reviewed scope: 8 files only; existing `/regex-tester/` route. Sticky-only `dy` anchoring/no-scan-ahead, global+sticky iteration, astral-Unicode zero-width advancement, reactive UI state, preset reset and 390px keyboard/overflow coverage. Worker isolation, 300 ms timeout/recovery and `u/v` exclusivity remain intact.
+- PR #722 is superseded; PR #724 is closed unmerged. Their checks are historical and do not transfer.
+- P0-H Production acceptance remains at application marker `97407954a1c931e4ce309a97db806a9943548a5e`; Smoke #52383576549 and Main-only SEO Crawl #52383576636 / quality gate #162035120592 passed (260/260 HTTP 200; zero 404, redirects or transport errors). Technical acceptance only, not Google indexation or ranking.
+- This docs-only reconciliation corrects the active checkpoint's exact-head/run references and next-task pointer. The resulting new PR head must receive its own exact-head CI/Verify before merge; keep PR #723 Draft until then.
+- Next bounded candidate after P0-F merge: Issue #726, contextual HTTPS guidance for non-loopback HTTP targets in the existing Basic Auth Generator. Preserve localhost/loopback HTTP and existing approved wording. P0-G UTF-8 fix is already merged in PR #704; do not repeat Issue #687 research or PR #704 work.
+- Keep S1–S12 / S1′ frozen; no title/H1/meta/canonical/Sitemap/keyword-map/guide-copy changes, new route, analytics, ads, CMP/consent, account, API or monetization changes.
+- All tools remain free and browser-local-first. Never sell or transmit free-tool inputs. Future lead referrals must be separate, optional, explicit and revocable, disclosing recipient, purpose and fields. AdSense remains BLOCKED / UNKNOWN.
+- The separate open-source WSL environment repository is not identifiable among the 18 repositories visible in the connected `yqh-core` inventory. No WSL execution or runner-routing change is claimed; DigImg's private runner remains isolated.
 
 ---
 
