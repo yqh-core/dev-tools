@@ -1,17 +1,27 @@
-# Current Mainline pointer — 2026-12-29 00:15 JST (PR #678 merged; Issue #622 remains open)
+# Current Mainline pointer — 2026-12-29 00:18 JST (PR #678 merged; #622 still open)
 
-> **Authoritative Main-site SEO continuation:** only `https://www.digdevbox.com/` / `yqh-core/dev-tools` is in the current implementation phase. Sibling sites remain deferred. No GSC, GA4, Bing performance, visits, impressions, clicks, rankings, search volume, ad performance or revenue data was inspected.
+> **Authoritative SEO implementation scope:** DigDevBox Main only — `https://www.digdevbox.com/` / `yqh-core/dev-tools`. Sibling sites remain deferred. No GSC, GA4, Bing performance, visits, impressions, clicks, rankings, search volume, ad performance or revenue data was inspected.
 
-**Latest Main HEAD:** `5012b7fc9092cea031ebb9c9ce3da8c3f90f8fd3` (PR #678 merged; documentation-only). **Latest deployable application revision:** `6c43250d7fca1d8e32fd69d7a08ab0ea3e3fc64f` (PR #650 / P0-E).
+**Latest Main HEAD:** `5012b7fc9092cea031ebb9c9ce3da8c3f90f8fd3` (PR #678 merged; documentation-only).
+**Latest deployable application revision:** `6c43250d7fca1d8e32fd69d7a08ab0ea3e3fc64f` (PR #650 / P0-E). No new application deployment is implied by docs-only commits.
 
-- [PR #678](https://github.com/yqh-core/dev-tools/pull/678) merged as `5012b7fc`; exact-head CI #52334274086 and Verify #52334274068 both SUCCESS. The merged checkpoint is [execution-checkpoint-2026-12-29-mainline.md](methodology/execution-checkpoint-2026-12-29-mainline.md).
-- [PR #672](https://github.com/yqh-core/dev-tools/pull/672) remains merged as `2c74d12c17a987f21a1584ed36f4f838764b5440`. Its post-merge Main Verify #52332375728 was still IN_PROGRESS at 00:15 JST, with the Main validation E2E cohort running. Do not dispatch or rerun it.
-- [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) remains OPEN / fail-closed. The `/http-headers/` Production old/new build-marker discrepancy and serving-layer root cause remain UNKNOWN. The pinned Pages Preview comparison is diagnostic only; it cannot make Production pass. No cache purge, DNS, Cloudflare/Pages/Worker, production-variable, billing or Production-setting mutation.
-- Latest Main push after #678: CI #52334604392 IN_PROGRESS; Verify #52334604287 PENDING at inspection. The docs-only classifier/build path succeeded; application validation was skipped by scope. Post-deploy SEO smoke #52334614662 was SKIPPED; SEO production crawl audit #52334614366 was IN_PROGRESS. These workflow states are not Production acceptance.
-- P0-F Regex Tester / Regex Memo remains held in Draft [PR #662](https://github.com/yqh-core/dev-tools/pull/662) until #622 closes with exact Production evidence. Do not start another product-code batch or reuse stale PR checks.
-- [PR #674](https://github.com/yqh-core/dev-tools/pull/674) contains the Main WSL2 exact-SHA local-validation runbook. Its exact-head CI #52332625849 is SUCCESS; Verify #52332625766 remains IN_PROGRESS. Its base is the #672 merge SHA, while Main has advanced through #678; GitHub currently reports it not mergeable. Reconcile it onto current Main and require fresh exact-head checks before merge. No local Main WSL execution is claimed.
-- The registered `digimg-wsl2-01` runner belongs only to private `yqh-core/digimg`; it is not a shared `dev-tools` runner. DigImg Issues #79 / #114 / #128 record WSL2 and network constraints. A separate WSL repository was not found in the connected `yqh-core` repositories. Do not change runner routing, tokens, secrets, billing or workflows as part of this SEO batch.
-- All user-facing products remain free. Affiliate/referral and qualified lead generation are future-gated by partner fit, explicit user intent and privacy/consent readiness. Lead capture must be separate, optional, user-initiated and revocable; never sell or forward free-tool inputs. AdSense #196 remains BLOCKED / UNKNOWN.
+## Current gates — checked 2026-12-29 00:18 JST
+
+- PR [#678](https://github.com/yqh-core/dev-tools/pull/678) merged. Exact-head CI #52334274086 and Verify #52334274068: SUCCESS.
+- Latest Main CI #52334604392 on `5012b7fc`: SUCCESS. Latest Main Verify #52334604287: PENDING. Post-deploy SEO smoke #52334614662: SKIPPED because this was a docs-only change. SEO production crawl audit #52334614366: workflow completed with crawl/deploy/quality jobs SKIPPED; **not** a fresh production crawl or production acceptance.
+- PR [#672](https://github.com/yqh-core/dev-tools/pull/672) is merged as `2c74d12c17a987f21a1584ed36f4f838764b5440`. Its post-merge Main Verify #52332375728 remains IN_PROGRESS at this check. When that exact Verify reaches terminal state, inspect only the already-wired deployment-pinned Preview vs Production diagnostic. Do not manually dispatch or repeat Smoke/Crawl.
+- [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) remains OPEN / fail-closed. The `/http-headers/` Production old/new build-marker discrepancy and serving-layer root cause remain UNKNOWN. Preview evidence is diagnostic only and cannot turn Production into a pass. Do not mutate cache, DNS, Cloudflare, Pages, Worker, production variables, billing or Production settings.
+- P0-F Regex Tester / Regex Memo remains held in Draft [PR #662](https://github.com/yqh-core/dev-tools/pull/662) until #622 closes with exact Production evidence. Do not start another product-code batch or reuse stale checks.
+- [PR #674](https://github.com/yqh-core/dev-tools/pull/674) documents exact-SHA local validation for DigDevBox Main under WSL2. Its CI #52332625849 was SUCCESS; Verify #52332625766 remains IN_PROGRESS. Its base is the #672 merge SHA while Main has advanced through #678; reconcile it onto current Main and require fresh exact-head CI/Verify before merge. No local WSL execution is claimed.
+- The registered `digimg-wsl2-01` runner is scoped to private `yqh-core/digimg`, not `dev-tools`. The connected repository context has not identified a separate WSL environment repository. Do not route Main workflows to DigImg's runner or alter runner registration, tokens, secrets, workflows or billing. The WSL2 runbook is a local validation path, not a substitute for GitHub checks or Production acceptance.
+- PR [#679](https://github.com/yqh-core/dev-tools/pull/679) is this documentation-only pointer refresh. Require exact-head CI and Verify after its latest commit; do not merge while checks are pending or failing.
+
+## Commercialization and content boundaries
+
+- All user-facing tools remain free; Google organic search remains the primary acquisition channel.
+- Future affiliate/referral and qualified lead-generation (including pay-per-lead/pay-per-sale) are authorized for evaluation only after partner fit, user intent and privacy/consent readiness. Any future lead submission must be separate, optional, user-initiated, minimal, clearly disclose recipient/purpose/fields, and be revocable. Never sell, forward or monetize content pasted into free tools.
+- AdSense #196 remains BLOCKED / UNKNOWN. No account review, ad placement, lead form, affiliate link, CMP, consent, analytics or public-copy change is authorized in this SEO batch.
+- Preserve S1–S12 / S1′ frozen copy, six-video integrated methodology and SEO Growth Engineering Skill v1.0.5. No thin URLs, parallel keyword maps, sibling-site SEO, traffic inspection or bulk rewrite.
 
 ## SEO strategy and artifacts
 The master plan, 121-tool competitor matrix, batch board, six-video methodology and SKILL v1.0.5 remain the sources of truth:
