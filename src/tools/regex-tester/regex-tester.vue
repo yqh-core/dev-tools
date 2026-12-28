@@ -76,15 +76,17 @@ const flags = computed(() => {
   return value;
 });
 
+const createRegex = (value: string) => new RegExp(value, flags.value);
+
 const regexValidation = useValidation({
   source: regex,
   watch: [flags],
   rules: [
     {
       message: 'Invalid regex: {0}',
-      validator: value => new RegExp(value, flags.value),
-      getErrorMessage: (value) => {
-        new RegExp(value, flags.value);
+      validator: value => createRegex(value),
+      getErrorMessage: value => {
+        createRegex(value);
         return '';
       },
     },
