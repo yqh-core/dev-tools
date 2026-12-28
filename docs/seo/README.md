@@ -28,7 +28,6 @@
 - [Google Search guidance checkpoint](references/google-search-guidance-checkpoint-2026-12-29.md)
 - [Main WSL2 local validation runbook](../operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md)
 
- (PR #678 merged; #622 still open)
 
 > **Authoritative SEO implementation scope:** DigDevBox Main only — `https://www.digdevbox.com/` / `yqh-core/dev-tools`. Sibling sites remain deferred. No GSC, GA4, Bing performance, visits, impressions, clicks, rankings, search volume, ad performance or revenue data was inspected.
 
