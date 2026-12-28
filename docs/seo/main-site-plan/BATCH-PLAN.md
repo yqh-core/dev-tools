@@ -43,6 +43,7 @@
 ### WSL2 开源执行环境与仓库可见性（2026-12-28）
 - 当前连接可列出 18 个 `yqh-core` 仓库；没有发现独立命名的 WSL 仓库，但已找到 WSL2 执行环境记录：`yqh-core/digimg` 的 Issues [#79](https://github.com/yqh-core/digimg/issues/79)、[#114](https://github.com/yqh-core/digimg/issues/114)、[#128](https://github.com/yqh-core/digimg/issues/128) 和 [PR #143](https://github.com/yqh-core/digimg/pull/143)。
 - 已记录的环境为 Ubuntu 24.04.5、Node 22.16.0 / npm 10.9.2，专用自托管 Runner `digimg-wsl2-01` / `digimg-wsl2`。但 Issue #79 的最新记录显示 6 个任务排队、0 个正在执行；完整 WSL 重启后的动态网关/Runner 恢复仍未得到最终证明。旧 Windows Runner #65 仍隔离。不要重复排队、不要使用 Hosted Compute，也不要在 Runner 恢复前继续向 DigImg 推送会触发 CI 的变更。
+- `yqh-core/digdevbox-design-system/ops/runner-fleet/README.md` 描述的是另一套 Windows 自托管 Runner 车队（目录为 `D:\\actions-runner`），不是 WSL；其中还记录了日常 Administrator 账户运行这一安全偏离，不能当作已完成最小权限加固。
 - DigImg 是私有仓库，WSL2 自托管 Runner 对其额度隔离有价值。DigDevBox 主站仓库 `yqh-core/dev-tools` 是公开仓库；GitHub 官方文档明确标准 GitHub-hosted runners 在公开仓库免费且不限量，自托管 Runner 也不消耗 included compute。因此主站继续使用现有标准公共 Runner，不为“省额度”而迁移到 WSL；将 WSL 重点用于私有仓库和本地验证即可。参考：https://docs.github.com/en/billing/concepts/product-billing/github-actions
 - 如果用户新建了独立的 WSL 开源仓库，它尚未出现在当前连接可见的 18 个仓库中；取得准确 URL 或完成仓库授权后再审查 README、脚本、凭据处理、权限最小化、Runner 生命周期、成本和可复现性。
 
