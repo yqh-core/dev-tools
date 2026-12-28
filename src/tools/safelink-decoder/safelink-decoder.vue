@@ -173,7 +173,6 @@ async function copySuccessfulBatchResults(): Promise<void> {
       </div>
     </section>
 
-
     <section class="mx-auto mt-8 max-w-800px px-4" data-test-id="safelink-message" aria-labelledby="safelink-message-heading">
       <details>
         <summary id="safelink-message-heading" class="cursor-pointer text-lg font-semibold">
