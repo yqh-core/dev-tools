@@ -9,10 +9,10 @@
 **唯一当前实施范围：DigDevBox Main**（`yqh-core/dev-tools` / `https://www.digdevbox.com/`）。其他网站暂不启动新 SEO 实施批次；待主站阶段闭环后再逐站启动。不得把九站巡检 PR 误当作已授权的九站改造。
 
 ### Mainline 与已完成变更
-- 当前 Main HEAD：`3459c6b568acff439d5ed90b0e2fbc93f00ba9cd`（2026-12-28）。
+- 当前 Main HEAD：`b682438a83d03ab97f7ee9c9743ce983a74689f6`（PR #656 docs-only handoff merge，2026-12-28）；最新应用代码基线：`3459c6b568acff439d5ed90b0e2fbc93f00ba9cd`（PR #652 application commit）。
 - [PR #629](https://github.com/yqh-core/dev-tools/pull/629) 已合并：SEO 分批计划 v1.1、121 个工具路由与 P0/P1/P2/P3 子批次、Google 2026-12 官方规则更新。
 - [PR #650](https://github.com/yqh-core/dev-tools/pull/650) 已于 2026-12-28 合并：`/numeronym-generator/` 内部主关键词映射改为 `numeronym generator`；定义/参考意图仍由既有指南承接。仅内部映射与回归测试，不改变公开文案、标题、URL、功能、canonical、Sitemap 或 S1′。
-- [PR #652](https://github.com/yqh-core/dev-tools/pull/652) 已于 2026-12-28 合并为当前 Main HEAD：主页视觉 E2E 的 9 处导航等待统一使用 Playwright `waitUntil: 'domcontentloaded'`；现有文本、可见性、同意状态、主题、视口和截图断言均保留。精确 PR HEAD 的 CI、Build、Main Verify、CoderKit / API Studio Pages Preview 均成功；API Studio validation 按变更范围正确跳过。
+- [PR #652](https://github.com/yqh-core/dev-tools/pull/652) 已于 2026-12-28 合并为最新应用代码基线：主页视觉 E2E 的 9 处导航等待统一使用 Playwright `waitUntil: 'domcontentloaded'`；现有文本、可见性、同意状态、主题、视口和截图断言均保留。精确 PR HEAD 的 CI、Build、Main Verify、CoderKit / API Studio Pages Preview 均成功；API Studio validation 按变更范围正确跳过。
 - #627 已于 2026-12-18 CLOSED：Production Smoke #50257338617 的 `production-homepage-visual` 实际执行并 8/8 PASS，320×740、360×800、390×844、1440×900 截图与几何证据已留档。PR #652 是 2026-12-28 的后续测试稳定性加固（导航等待从 `load` 改为 `domcontentloaded`，保留原断言），不重新打开 #627，也不推翻既有生产验收。#652 本身为测试代码变更，不代表新的生产部署或新的生产验收。第三方资源导致旧 `load` 超时仍是推测，不得写成已证实根因。Issue #622 也已 CLOSED，范围为独立的 route-marker / Phone Parser / crawl 验收。
 
 ### 当前待办与隔离
@@ -56,7 +56,7 @@
 
 ### Latest SEO batch — P0-E closed; P0-F active (2026-12-28)
 - **P0-E complete:** [Issue #645](https://github.com/yqh-core/dev-tools/issues/645) closed after [PR #650](https://github.com/yqh-core/dev-tools/pull/650) merged as `6c43250d7fca1d8e32fd69d7a08ab0ea3e3fc64f`. The internal primary mapping for `/numeronym-generator/` is now `numeronym generator`; exact-head CI #50496860146 and Verify #50496860149 succeeded. No public copy or product behavior changed.
-- **P0-F active / validation blocked:** [Issue #657](https://github.com/yqh-core/dev-tools/issues/657) / [PR #662](https://github.com/yqh-core/dev-tools/pull/662). Latest PR head `b59e336ef407d07dce083df051820b10064a2d1f`; no CI / Verify / Build / Preview run exists for this exact SHA. CI #52325291468 and Verify #52325291514 were tied to the prior head `a8a3427c80b46d680ac59fb55123a983f2d56150` and both ended `CANCELLED` after the branch advanced; do not reuse them. Node 22.16.0 syntax smoke passed for Unicode property matching under `u` and ASCII/Letter set intersection under `v`, but this is not app E2E/typecheck/build evidence. No retry or gate bypass.
+- **P0-F active / validation blocked:** [Issue #657](https://github.com/yqh-core/dev-tools/issues/657) / [PR #662](https://github.com/yqh-core/dev-tools/pull/662). Latest PR head `b59e336ef407d07dce083df051820b10064a2d1f`; no CI / Verify / Build / Preview run exists for this exact SHA. CI #52325291468 and Verify #52325291514 were tied to prior head `a8a3427c80b46d680ac59fb55123a983f2d56150` and both ended `CANCELLED` after the branch advanced; do not reuse them. Node 22.16.0 syntax smoke passed for Unicode property matching under `u` and ASCII/Letter set intersection under `v`, but this is not app E2E/typecheck/build evidence. No retry or gate bypass.
 - Audit: [P0-F source and competitor review](../methodology/p0-f-regex-tools-audit-2026-12-28.md).
 - P0-F keeps `/regex-tester` (debug) and `/regex-memo` (lookup) as separate intents in the existing `regex` workflow cluster. No new engine, route or public-copy change is authorized.
 - Internal primary keyword only: `/numeronym-generator/` → `numeronym generator`; `numeronym`, meaning and lookup terms remain secondary. The live US-English desktop SERP snapshot dated 2026-12-18 distinguishes tool-first `numeronym generator` from definition/reference-first `numeronym`; the existing generator and explanatory guide already serve those respective tasks. No public copy, title, URL, feature, FAQ, canonical, sitemap or indexability change; no second definition page.
