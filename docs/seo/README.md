@@ -1,3 +1,30 @@
+# Current Mainline pointer — 2026-12-29 (PR #672 merged; Production diagnostic pending)
+
+> **Authoritative Main-site SEO continuation:** only `https://www.digdevbox.com/` / `yqh-core/dev-tools` is in the current implementation phase. Other sites remain deferred. No traffic, GSC, GA4, Bing performance, rankings, search volume, ad-performance or revenue data was accessed.
+
+**Latest observed Main commit:** `da3b1692c820cd2c5e606a4d96d10d98ae10a77c` (PR #677, documentation-only). **Latest deployable application revision:** `6c43250d7fca1d8e32fd69d7a08ab0ea3e3fc64f` (PR #650 / P0-E).
+
+- [PR #672](https://github.com/yqh-core/dev-tools/pull/672) merged as `2c74d12c17a987f21a1584ed36f4f838764b5440`. Post-merge CI #52332375754 SUCCESS; Main Verify #52332375728 was IN_PROGRESS at the 2026-12-29 checkpoint. Its deployment-pinned Preview comparison is diagnostic only and does not weaken Production acceptance.
+- [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) remains OPEN / fail-closed. The `/http-headers/` old/new marker mismatch has no confirmed root cause. Await the one already-wired diagnostic; do not manually rerun Smoke/Crawl or mutate Cloudflare, cache, DNS, Pages, Worker, billing or Production settings.
+- P0-F Regex Tester / Regex Memo remains held in Draft [PR #662](https://github.com/yqh-core/dev-tools/pull/662) until #622 closes with exact Production evidence. Do not reuse its stale branch/checks; consolidate on current Main when the hold is lifted.
+- [PR #674](https://github.com/yqh-core/dev-tools/pull/674) documents a safe exact-SHA WSL2 local-validation route for Main. Exact head `506d2d9e`: CI #52332625849 SUCCESS; Verify #52332625766 IN_PROGRESS. No local WSL execution is claimed.
+- DigImg's `digimg-wsl2` runner is repository-scoped to private `yqh-core/digimg`; it is not a shared Main runner. See DigImg Issues #79 and #128. Main remains on its existing public-repository runner policy.
+- [PR #678](https://github.com/yqh-core/dev-tools/pull/678) adds the [2026-12-29 execution checkpoint](methodology/execution-checkpoint-2026-12-29-mainline.md), including current gates, WSL boundaries, Google official guidance and recent community signals. Documentation-only; exact-head CI/Verify required.
+- All user-facing products remain free. Affiliate/referral and qualified lead generation are future-gated by partner fit and privacy/consent readiness; lead submission must be separate, optional, user-initiated and explicit. Never sell or forward free-tool inputs. AdSense #196 remains BLOCKED / UNKNOWN.
+
+## SEO strategy and artifacts
+The master plan, 121-tool competitor matrix, batch board, six-video methodology and SKILL v1.0.5 remain the sources of truth:
+- [Main-site master plan](main-site-plan/MASTER-PLAN.md)
+- [121-tool competitor matrix](main-site-plan/TOOL-COMPETITOR-MATRIX.md)
+- [Execution playbook](main-site-plan/EXECUTION-PLAYBOOK.md)
+- [Batch plan](main-site-plan/BATCH-PLAN.md)
+- [Six-video integrated methodology](methodology/six-video-integrated-methodology-v1.0.md)
+- [SEO operating skill](skill/SKILL.md)
+- [2026-12-29 Mainline execution checkpoint](methodology/execution-checkpoint-2026-12-29-mainline.md)
+- [P0-E Production crawl and marker mismatch evidence](methodology/p0-e-production-crawl-and-marker-mismatch-2026-12-28.md)
+
+---
+
 # Current Mainline pointer — 2026-12-28 (P0-E merged; Production marker gate reopened)
 
 > **Authoritative Main-site SEO continuation:** only `https://www.digdevbox.com/` / `yqh-core/dev-tools` is in the current implementation phase. Portfolio-wide inventory does not authorize sibling-site work. No traffic, GSC, GA4, Bing, ranking, search-volume, ad-performance or revenue data was accessed.
