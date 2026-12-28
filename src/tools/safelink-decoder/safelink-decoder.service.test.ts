@@ -207,5 +207,10 @@ describe('extractSafeLinksFromMessage', () => {
     expect(tooLarge[0].error).toContain('maximum size');
     expect(tooMany).toHaveLength(1);
     expect(tooMany[0].error).toContain('maximum of 200');
+
+    const longWrapper = `https://nam01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.com%2F${'a'.repeat(8_200)}`;
+    const tooLong = extractSafeLinksFromMessage(longWrapper);
+    expect(tooLong).toHaveLength(1);
+    expect(tooLong[0].error).toContain('maximum length');
   });
 });
