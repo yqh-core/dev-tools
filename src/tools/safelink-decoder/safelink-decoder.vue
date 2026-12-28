@@ -192,7 +192,7 @@ async function copyMessageResults(): Promise<void> {
         <summary id="safelink-message-heading" class="cursor-pointer text-lg font-semibold">
           {{ t('tools.safelink-decoder.message.title') }}
         </summary>
-        <p class="mb-3 mt-2 text-sm text-gray-500">
+        <p id="safelink-message-intro" class="mb-3 mt-2 text-sm text-gray-500">
           {{ t('tools.safelink-decoder.message.intro') }}
         </p>
         <n-input
@@ -201,7 +201,8 @@ async function copyMessageResults(): Promise<void> {
           :autosize="{ minRows: 6, maxRows: 14 }"
           :placeholder="t('tools.safelink-decoder.message.placeholder')"
           data-test-id="safelink-message-input"
-          aria-label="Pasted email or message text"
+          :aria-label="t('tools.safelink-decoder.message.inputLabel')"
+          aria-describedby="safelink-message-intro safelink-message-privacy"
         />
         <div class="mt-3 flex flex-wrap gap-2">
           <c-button
@@ -251,7 +252,7 @@ async function copyMessageResults(): Promise<void> {
             </p>
           </div>
         </div>
-        <p class="mt-3 text-xs text-gray-500">
+        <p id="safelink-message-privacy" class="mt-3 text-xs text-gray-500">
           {{ t('tools.safelink-decoder.message.privacy') }}
         </p>
       </details>
