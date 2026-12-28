@@ -1,3 +1,17 @@
+## Latest execution update — 2026-12-29 05:17 +08 (P0-F sticky flag Verify running; Main-only)
+
+- Current Main documentation HEAD: `d7d79f2abd15ec044e49d2939832509843c796d1`; PR #720 is merged (documentation-only).
+- P0-H / PR #712 is Production-accepted at application marker `97407954a1c931e4ce309a97db806a9943548a5e`. Production Smoke #52383576549, SEO Production Crawl #52383576636 and quality gate #162035120592 passed. Crawl: 260/260 HTTP 200, zero 404/redirect/transport errors, 26 out-of-scope links skipped. Technical acceptance only; no Google indexing/ranking claim.
+- P0-I Percentage Calculator remains KEEP; existing seven-mode and 320px keyboard/overflow/workflow coverage makes duplicate work unjustified.
+- P0-F sticky `y` is already in Draft PR #722, exact head `c1411d10c3f423bd90bf3b9deeac6f47e73ebb3f`. CI #52385342080 SUCCESS (170 test files / 1,963 tests); Verify #52385342055 IN_PROGRESS. Keep Draft and do not mutate or duplicate the active batch. After terminal Verify, review the diff, add the identified sticky-only `dy` first-match regression, transplant onto then-current Main (the PR base predates current Main), and require fresh exact-head checks.
+- Next bounded product candidate: Issue #687 Basic Auth Generator. Confirmed Python Requests 2.x tuple-auth encoding differs from the tool's UTF-8 output; after #722 closes, align the generated Python Authorization header with explicit UTF-8 Base64 and add ASCII/non-Latin-1 parity tests. Preserve local-only generation, environment-variable credentials, URL validation and no request execution.
+- Issue #195 remains read-only pending effective Production CSP/CORS consumer evidence. No broad header or infrastructure changes.
+- Separate open-source WSL repository remains unidentified; exact URL required before inspection/use. DigImg private runner remains isolated; no local WSL execution or runner routing change claimed.
+- No GSC, GA4, traffic, rankings, search volume, ad performance or revenue data accessed. All tools remain free/local-first; never sell or forward free-tool inputs.
+- Full evidence and next sequence: [execution checkpoint](../methodology/execution-checkpoint-2026-12-29-0517.md).
+
+---
+
 ## Latest execution update — 2026-12-29 05:25 +08 (P0-H Production release gates passed; P0-F next)
 
 - Documentation base: Main commit `ba705553a1c3d7ea9cbf64101e8926397b175ce4`; PR #717's Mainline CI #52384496324 and Verify #52384496413: SUCCESS.
