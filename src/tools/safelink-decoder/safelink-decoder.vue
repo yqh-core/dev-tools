@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { decodeSafeLinksBatch, decodeSafeLinksURL } from './safelink-decoder.service';
-import type { SafeLinksBatchResult } from './safelink-decoder.service';
+import { decodeSafeLinksBatch, decodeSafeLinksURL, extractSafeLinksFromMessage } from './safelink-decoder.service';
+import type { SafeLinksBatchResult, SafeLinksMessageResult } from './safelink-decoder.service';
 import TextareaCopyable from '@/components/TextareaCopyable.vue';
 
 const { t } = useI18n();
@@ -18,6 +18,18 @@ const outputDecodedUrl = computed(() => {
 const batchInput = ref('');
 const batchResults = ref<SafeLinksBatchResult[]>([]);
 const batchCopyStatus = ref('');
+const messageInput = ref('');
+const messageResults = ref<SafeLinksMessageResult[]>([]);
+const messageCopyStatus = ref('');
+const messageSuccessCount = computed(() => messageResults.value.filter(result => result.decodedUrl).length);
+const messageFailureCount = computed(() => messageResults.value.filter(result => result.error).length);
+const messageSummary = computed(() => messageResults.value.length
+  ? t('tools.safelink-decoder.message.summary', {
+    success: messageSuccessCount.value,
+    total: messageResults.value.length,
+    failed: messageFailureCount.value,
+  })
+  : '');
 
 const batchSuccessCount = computed(() => batchResults.value.filter(result => result.decodedUrl).length);
 const batchFailureCount = computed(() => batchResults.value.filter(result => result.error).length);
@@ -34,6 +46,27 @@ watch(batchInput, () => {
   batchResults.value = [];
   batchCopyStatus.value = '';
 });
+
+watch(messageInput, () => {
+  messageResults.value = [];
+  messageCopyStatus.value = '';
+});
+
+function extractMessageLinks(): void {
+  messageResults.value = extractSafeLinksFromMessage(messageInput.value);
+}
+
+async function copyMessageResults(): Promise<void> {
+  const urls = messageResults.value.map(result => result.decodedUrl).filter((url): url is string => Boolean(url));
+  if (!urls.length) return;
+  try {
+    await navigator.clipboard.writeText(urls.join('\\n'));
+    messageCopyStatus.value = t('tools.safelink-decoder.message.copied');
+  }
+  catch {
+    messageCopyStatus.value = t('tools.safelink-decoder.message.copyFailed');
+  }
+}
 
 function decodeBatch(): void {
   batchResults.value = decodeSafeLinksBatch(batchInput.value);
@@ -133,6 +166,49 @@ async function copySuccessfulBatchResults(): Promise<void> {
           </p>
         </div>
       </div>
+    </section>
+
+
+    <section class="mx-auto mt-8 max-w-800px px-4" data-test-id="safelink-message" aria-labelledby="safelink-message-heading">
+      <details>
+        <summary id="safelink-message-heading" class="cursor-pointer text-lg font-semibold">
+          {{ t('tools.safelink-decoder.message.title') }}
+        </summary>
+        <p class="mb-3 mt-2 text-sm text-gray-500">
+          {{ t('tools.safelink-decoder.message.intro') }}
+        </p>
+        <n-input
+          v-model:value="messageInput"
+          type="textarea"
+          :autosize="{ minRows: 6, maxRows: 14 }"
+          :placeholder="t('tools.safelink-decoder.message.placeholder')"
+          data-test-id="safelink-message-input"
+          aria-label="Pasted email or message text"
+        />
+        <div class="mt-3 flex flex-wrap gap-2">
+          <c-button data-test-id="safelink-message-extract" :disabled="!messageInput.trim()" @click="extractMessageLinks">
+            {{ t('tools.safelink-decoder.message.extract') }}
+          </c-button>
+          <c-button size="small" data-test-id="safelink-message-copy" :disabled="messageSuccessCount === 0" @click="copyMessageResults">
+            {{ t('tools.safelink-decoder.message.copy') }}
+          </c-button>
+        </div>
+        <p v-if="messageSummary" class="mt-3 text-sm" role="status" data-test-id="safelink-message-summary">
+          {{ messageSummary }}
+        </p>
+        <p v-if="messageCopyStatus" class="mt-1 text-sm" role="status">{{ messageCopyStatus }}</p>
+        <div v-if="messageResults.length" class="mt-3 space-y-2" aria-live="polite">
+          <div v-for="result in messageResults" :key="result.occurrence" class="rounded border border-gray-200 p-3 dark:border-gray-700" data-test-id="safelink-message-result">
+            <strong>{{ t('tools.safelink-decoder.message.position', { line: result.line, column: result.column }) }}</strong>
+            <template v-if="result.decodedUrl">
+              <p class="mt-1 text-xs text-green-700 dark:text-green-400">{{ t('tools.safelink-decoder.batch.success') }}</p>
+              <code class="mt-1 block break-all" data-test-id="safelink-message-decoded-url">{{ result.decodedUrl }}</code>
+            </template>
+            <p v-else class="mt-1 text-sm text-red-700 dark:text-red-400" role="alert">{{ result.error }}</p>
+          </div>
+        </div>
+        <p class="mt-3 text-xs text-gray-500">{{ t('tools.safelink-decoder.message.privacy') }}</p>
+      </details>
     </section>
 
     <section class="mx-auto mt-8 max-w-800px px-4" data-test-id="safelink-guide">
