@@ -147,7 +147,7 @@ Official references: https://developers.google.com/search/updates ; https://deve
 1. Production Smoke [#50097825268](https://github.com/yqh-core/dev-tools/actions/runs/50097825268)：fail-closed route marker parity gate SUCCESS。
 2. 同一 run 的 Phone Parser Production browser regression 6/6 passed，覆盖 spreadsheet-safe / raw CSV、批量边界、超长行恢复和 320px / 390px 布局。
 3. Fresh Main-only crawl [#50097825249](https://github.com/yqh-core/dev-tools/actions/runs/50097825249) 的部署等待、Crawl Main 和 downstream quality gate 均 SUCCESS。
-4. [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) CLOSED / completed。历史混合 marker 的 serving-layer 根因仍 UNKNOWN，不做缓存或 Cloudflare 归因。
+4. [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) 于 2026-12-18 曾 CLOSED，2026-12-28 因新 Production Smoke 混合 marker 重新 OPEN；当前 gate 未闭环，历史 serving-layer 根因仍 UNKNOWN，不做缓存或 Cloudflare 归因。
 
 **B. Homepage Production visual — Issue #627**
 1. PR #630 只修正 E2E 导航等待条件；其最初 post-merge Production jobs 曾被 classifier 跳过，**不计作验收通过**。
