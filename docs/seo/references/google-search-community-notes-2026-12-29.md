@@ -11,6 +11,14 @@
 - [Canonical guidance](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls): align redirects, canonical annotations, internal links and sitemap entries; canonical is a signal, not a command.
 - [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics): crawling, rendering and indexing are separate stages; keep important content and canonical signals clear in initial HTML.
 
+
+## Official Search Central updates — December 2026
+
+- **December 17 — crawling documentation migration:** Google moved several crawling topics to its Crawling Infrastructure site. The update log says functionality did not change; the move and wording clarify that some guidance applies to multiple Google crawling products. Do not treat the URL migration itself as an SEO change. [Search documentation updates](https://developers.google.com/search/updates).
+- **December 15 — JavaScript canonicalization:** Google added explicit guidance that a JavaScript-injected canonical should match the canonical in the original HTML. If JavaScript cannot preserve that value, omit the original canonical rather than emit conflicting values; avoid multiple canonical tags. DigDevBox already relies on pre-rendered canonical output, so preserve initial/rendered parity and keep the current canonical regression checks. [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics).
+- **December 9 — `noindex` with JavaScript:** Google clarified that behavior around rendering pages containing an initial `noindex` may be undefined or change. If a page should be indexed, do not ship `noindex` in initial HTML and expect JavaScript to remove it later. Intentionally excluded routes should keep their static noindex policy stable; indexable routes must not transiently emit noindex. [Search documentation updates](https://developers.google.com/search/updates).
+- **December 7 — sitemap freshness:** see the `lastmod` section below; it is optional and must represent a verifiable significant page update.
+
 ## Recent community discussions reviewed
 
 ### 1. Similar tool pages on a new site — 2026-12-22
