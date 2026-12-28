@@ -60,7 +60,7 @@ async function copyMessageResults(): Promise<void> {
   const urls = messageResults.value.map(result => result.decodedUrl).filter((url): url is string => Boolean(url));
   if (!urls.length) return;
   try {
-    await navigator.clipboard.writeText(urls.join('\\n'));
+    await navigator.clipboard.writeText(urls.join('\n'));
     messageCopyStatus.value = t('tools.safelink-decoder.message.copied');
   }
   catch {
