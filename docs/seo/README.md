@@ -1,19 +1,16 @@
-# Current Mainline pointer — 2026-12-29 (P0-G transplanted to current Main in PR #704)
+# DigDevBox SEO operating pointer — 2026-12-29 03:06 +08
 
-> **Authoritative implementation scope:** DigDevBox Main only — `https://www.digdevbox.com/` / `yqh-core/dev-tools`. Sibling-site implementation remains deferred. No GSC, GA4, traffic, rankings, search volume, ad performance or revenue data was accessed.
+**Current scope:** Main site only (`yqh-core/dev-tools` / `https://www.digdevbox.com/`). Sister-site SEO implementation is deferred. No traffic, GSC, GA4, ranking, search-volume, ad-performance or revenue data was accessed.
 
-**Latest Main HEAD:** `009b1c7e40952408edb6fae2b90c6634b148e0ce` (PR #702 merged; documentation-only).
-**Last accepted Production application marker:** `b682438a83d03ab97f7ee9c9743ce983a74689f6`. PR #702 does not imply a Production deployment.
+- Current Main: `c0033a9d65142a668de82f399420c5e2619f1f6e`; Main CI #52364381085 and Verify #52364381072 SUCCESS. Post-deploy SEO smoke #52364462991, production crawl #52364462931 and API Studio smoke #52364463012 SUCCESS.
+- Accepted Production application marker: `b682438a83d03ab97f7ee9c9743ce983a74689f6`; documentation-only commits do not imply deployment.
+- P0-F Regex Tester PR #682 merged. P0-G PR #704 remains Draft; Verify #52363225129 is still running its Chromium E2E cohort, with typecheck/build passed and API Studio skipped. No exact-head CI run found. Its base is one docs-only Main commit behind; do not merge until refreshed onto current Main and fresh exact-head checks pass.
+- P0-H Issue #698 remains gated behind P0-G. WSL repo still unidentified; do not use DigImg's private runner.
+- All tools remain free/local-first; preserve S1–S12 / S1′ freezes and privacy constraints.
 
-## Current gates
-- **Batch 0 / #622:** CLOSED. Preserve prior accepted production marker parity, homepage visual 8/8 and 260/260 technical crawl evidence as technical acceptance only, not Google indexation or ranking evidence.
-- **P0-F:** Regex Tester PR #682 merged; Issue #657 closed.
-- **P0-G:** Draft PR [#704](https://github.com/yqh-core/dev-tools/pull/704), exact head `6ae6dbaa7cba8c8cd1578c49876e4bcd09ced450`, based directly on current Main `009b1c7e40952408edb6fae2b90c6634b148e0ce`. The reviewed three-file Python UTF-8 Basic Auth patch was transplanted from PR #701. Fresh exact-head validation has started; current visible checks are still classifying/queued and the unrelated Cloudflare `apistudio` check is not a DigDevBox Main preview. Keep Draft; merge only after exact-head CI/Verify and final diff review. PR #701 is closed as superseded, not merged.
-- **P0-H:** Issue [#698](https://github.com/yqh-core/dev-tools/issues/698) research ready; implementation remains gated behind P0-G. Leading candidate is inert-text extraction of Outlook Safe Links from pasted email content, subject to strict no-fetch/no-render/privacy tests.
-- **WSL:** Separate open-source WSL repo remains unidentified in the connected 18-repository inventory. Do not conflate it with private DigImg WSL. Exact repository URL required before inspection or use.
-- **Commercialization:** all tools remain free/local-first. Future affiliate/referral/qualified-lead partnerships require fit, disclosure and privacy readiness; never sell or forward free-tool inputs. AdSense status remains separately tracked; no application or account change in this batch.
+See [03:06 current-Main checkpoint](methodology/execution-checkpoint-2026-12-29-0306.md).
 
-See [dated execution checkpoint](methodology/execution-checkpoint-2026-12-29-0252.md) and [Google Search Central Community notes](../references/google-search-community-notes-2026-12-29.md).
+---
 
 ---
 
