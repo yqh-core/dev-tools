@@ -1,11 +1,15 @@
-## Latest execution update — 2026-12-29 03:32 +08 (P0-G merged; P0-H unblocked)
+## Latest execution update — 2026-12-29 03:45 +08 (P0-G merged; Main Verify running)
 
-- P0-G product merge commit: `764aa41ef1290418c2751561dbf3d3df1b588a33` (PR #704 squash merge); subsequent documentation-only SEO sync commits are on top of this merge. PR #704 exact-head CI #52366874811 and Verify #52366874850 both SUCCESS on `b3b0e1e903d8043b7b9d4b8a7148384178baed50`; the three-file diff was reviewed before merge.
-- P0-G Basic Auth Generator is merged. Python Requests example now explicitly builds the Basic Authorization value from UTF-8 bytes/Base64, keeps credentials in environment variables, and documents RFC 7617's optional `charset="UTF-8"` interoperability condition. ASCII and non-Latin-1 regressions are included. This is a product-correctness improvement, not a ranking claim.
-- Production status is unchanged/unknown from this merge alone. Do not claim deployment or Google Search impact without a matching deployment-pinned production acceptance.
-- P0-H Issue #698 is now unblocked for the next bounded research/testability review. Before code, decide KEEP/FIX/DIFFERENTIATE/DO_NOT_BUILD based on whole-message extraction tests and privacy boundaries. Treat pasted email/HTML as inert text; no active HTML rendering, fetch, navigation, redirect following, external transmission or safety verdict. Preserve local-only processing and current disclosures.
-- Separate open-source WSL repository is still not identified; the Main WSL runbook is local-only. Require the exact repository URL before inspecting or using it; do not reuse DigImg's private runner. WSL local checks cannot create hosted required checks or bypass GitHub API/service limits.
-- No GSC, GA4, traffic, ranking, search-volume, ad-performance or revenue data accessed. Keep all tools free/local-first, preserve S1–S12 / S1′ freezes, and keep sibling-site implementation deferred.
+- Latest Main HEAD: `8d8bde0edb730d03e424866c0b17846da24ae4c0` (documentation-only SEO synchronization). P0-G application merge remains `764aa41ef1290418c2751561dbf3d3df1b588a33`.
+- PR #704 exact-head CI #52366874811 and Verify #52366874850 both SUCCESS before merge. Main push CI #52369646047 on the product merge is SUCCESS; Main push Verify #52369645743 remains IN_PROGRESS in the curated Chromium cohort.
+- Latest docs-only Main push CI #52369859453 and Verify #52369859573 are PENDING. No duplicate runs dispatched.
+- Accepted Production application marker remains `b682438a83d03ab97f7ee9c9743ce983a74689f6`; no new Production deployment or Google Search impact is claimed.
+- Batch 0 / Issue #622 closed; P0-F Regex Tester PR #682 merged.
+- P0-H Issue #698 is the next bounded research/testability task. Existing Safe Links validation and no-fetch guarantees must be reused; whole-message input stays inert text, with source positions, strict URL validation, no external requests and no safety verdict.
+- Separate open-source WSL repository remains unidentified; do not reuse DigImg's private runner or change runner routing. All products stay free/local-first; preserve S1–S12 / S1′ and never monetize free-tool inputs.
+- No GSC, GA4, traffic, ranking, search-volume, ad-performance or revenue data accessed.
+
+See [03:45 current-Main checkpoint](methodology/execution-checkpoint-2026-12-29-0345.md).
 
 ---
 
