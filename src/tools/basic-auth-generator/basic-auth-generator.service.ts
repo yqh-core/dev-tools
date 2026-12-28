@@ -52,15 +52,19 @@ export function buildBasicAuthExamples(requestUrl: string): BasicAuthExamples {
   ].join('\n');
 
   const pythonRequests = [
+    'import base64',
     'import os',
     'import requests',
     '',
+    'username = os.environ["BASIC_AUTH_USERNAME"]',
+    'password = os.environ["BASIC_AUTH_PASSWORD"]',
+    '# Use UTF-8 only when the server advertises charset="UTF-8" (RFC 7617).',
+    'credentials = f"{username}:{password}"',
+    'token = base64.b64encode(credentials.encode("utf-8")).decode("ascii")',
+    'headers = {"Authorization": f"Basic {token}"}',
     'response = requests.get(',
     `    ${JSON.stringify(url)},`,
-    '    auth=(',
-    '        os.environ["BASIC_AUTH_USERNAME"],',
-    '        os.environ["BASIC_AUTH_PASSWORD"],',
-    '    ),',
+    '    headers=headers,',
     '    timeout=30,',
     ')',
     'print(response.status_code)',
