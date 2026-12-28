@@ -1444,7 +1444,7 @@ tools:
       summary: "{success} of {total} extracted links decoded; {failed} failed."
       noLinks: No Outlook Safe Links URLs were found in the pasted text.
       position: "Line {line}, column {column}"
-      privacy: "Processed locally in this browser. No HTML is rendered, no links are opened or fetched, and no message content is sent anywhere."
+      privacy: "Processed locally in this browser. No HTML is rendered, no links are opened or fetched, no message content is sent anywhere, and no safety verdict is provided."
       copied: Decoded destinations copied.
       copyFailed: Clipboard access failed. Select and copy the decoded destinations manually.
     guide:
