@@ -20,6 +20,13 @@
 - Playwright browser must match the version selected by this repository's lockfile. Use `pnpm exec playwright install --with-deps chromium`; do not substitute a floating global Playwright version.
 - Main production registry mode must be set with `VITE_VERCEL_ENV=production` before the production-style build.
 
+## GitHub Actions billing and quota semantics
+
+- This repository `yqh-core/dev-tools` is public. GitHub's current [Actions billing documentation](https://docs.github.com/en/billing/concepts/product-billing/github-actions) says standard GitHub-hosted runners in public repositories are free, as are self-hosted runners. Therefore, do not migrate the Main workflow to WSL solely to save included Actions compute.
+- A local WSL run bypasses the GitHub Actions runner for that local execution and can be useful when hosted execution is unavailable or a local reproduction is needed. It does not create a GitHub status check and does not bypass GitHub REST / GraphQL API rate limits, secondary rate limits, repository restrictions, or artifact/cache storage limits.
+- The private `yqh-core/digimg` self-hosted runner is repository-scoped. Its private-repository use avoids GitHub-hosted compute charges but still depends on the owner's machine, network, maintenance and artifact/storage constraints. Never reuse it for `dev-tools`.
+- GitHub's [REST API rate-limit documentation](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api?apiVersion=2026-03-10) describes separate request limits. WSL changes where code executes; it does not grant extra GitHub API requests or remove GitHub website/service quotas.
+
 ## One-pass exact-SHA execution
 
 Choose the exact candidate SHA from the relevant PR or Main commit record and replace `<EXACT_SHA>` below. Example documentation baseline at this runbook's creation: `c7a85a5c37d9f0fbee7061fdbe84aa606224a9ff`; this is a docs-only commit, not the latest deployable application SHA.
