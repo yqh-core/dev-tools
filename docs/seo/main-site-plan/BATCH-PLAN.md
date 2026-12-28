@@ -1,3 +1,16 @@
+## Latest execution update — 2026-12-29 (P0-G moved to current-Main PR #704)
+
+- Current Main HEAD: `009b1c7e40952408edb6fae2b90c6634b148e0ce` (PR #702 docs-only merge); accepted Production marker remains `b682438a83d03ab97f7ee9c9743ce983a74689f6`.
+- PR #702 adds current official Google AI Search guidance and dated Search Central Community field notes. No application code, routes, metadata, keyword map, canonical, sitemap, locale or deployment changes.
+- P0-G PR #704 is Draft at exact head `6ae6dbaa7cba8c8cd1578c49876e4bcd09ced450`, based on current Main `009b1c7e40952408edb6fae2b90c6634b148e0ce`. The three-file Python UTF-8 fix was transplanted from PR #701; PR #701 is closed as superseded. Fresh exact-head checks have started but are not yet terminal; do not reuse PR #701 checks.
+- P0-H Issue #698 remains research-only and sequenced after P0-G.
+- Separate open-source WSL repository remains unidentified after checking all 18 connected `yqh-core` repositories and an org-scoped repository search. Require exact URL before inspection/use; never reuse DigImg's private runner.
+- No GSC/GA4/traffic/ranking/search-volume/ad/revenue data accessed. All tools remain free and local-first; preserve S1–S12 / S1′ freezes.
+
+See [execution checkpoint](../methodology/execution-checkpoint-2026-12-29-p0g-current-main.md).
+
+---
+
 ## Latest authoritative continuation — 2026-12-29 02:26 JST (P0-G exact-head Verify in progress; no duplicate run)
 
 **Scope:** DigDevBox Main only — `https://www.digdevbox.com/` / `yqh-core/dev-tools`. No GSC, GA4, Bing performance, traffic, rankings, search volume, ad performance or revenue data was accessed.
