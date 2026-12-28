@@ -99,7 +99,7 @@ No GSC, GA4, Bing performance, traffic, ranking, search-volume, ad-performance o
 
 ## 8. Implementation checkpoint — 2026-12-28
 
-- PR: [#662](https://github.com/yqh-core/dev-tools/pull/662), branch `fix/p0-f-regex-unicode-flag-validation-20261228`, latest head `b59e336ef407d07dce083df051820b10064a2d1f`.
+- PR: [#662](https://github.com/yqh-core/dev-tools/pull/662), branch `fix/p0-f-regex-unicode-flag-validation-20261228`; consult the PR for its current head SHA.
 - The component validator now receives the active flags and watches flag changes; the `u` and `v` toggles now clear the opposite mode.
 - Browser regression coverage includes Unicode property escapes under `u`, valid Unicode property-set intersection under `v`, and toggling between the two. The service explanation fixture was changed to a valid `v`-mode expression.
 - Node 22.16.0 runtime smoke: `\\p{L}+` with `dgu` matched `abc` and `αβ`; `[\\p{Letter}&&\\p{ASCII}]+` with `dgv` matched only `abc` in `abc αβ 123`.
