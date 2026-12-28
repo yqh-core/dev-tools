@@ -166,7 +166,7 @@ Forwarded: <a href="${second}">review</a><img src="https://tracker.example/pixel
     await section.getByTestId('safelink-message-copy').click();
     await expect(page.locator('html')).toHaveAttribute(
       'data-copied-message-results',
-      'https://example.com/docs\\nhttps://example.org/guide',
+      'https://example.com/docs\nhttps://example.org/guide',
     );
 
     await section.getByTestId('safelink-message-input').locator('textarea').fill('This message has no Outlook links.');
