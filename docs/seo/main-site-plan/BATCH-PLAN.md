@@ -1,13 +1,15 @@
-## Latest execution update — 2026-12-29 (P0-G moved to current-Main PR #704)
+## Latest execution update — 2026-12-29 03:06 +08 (reconciled to Main c0033a9)
 
-- Current Main HEAD: `009b1c7e40952408edb6fae2b90c6634b148e0ce` (PR #702 docs-only merge); accepted Production marker remains `b682438a83d03ab97f7ee9c9743ce983a74689f6`.
-- PR #702 adds current official Google AI Search guidance and dated Search Central Community field notes. No application code, routes, metadata, keyword map, canonical, sitemap, locale or deployment changes.
-- P0-G PR #704 is Draft at exact head `6ae6dbaa7cba8c8cd1578c49876e4bcd09ced450`, based on current Main `009b1c7e40952408edb6fae2b90c6634b148e0ce`. The three-file Python UTF-8 fix was transplanted from PR #701; PR #701 is closed as superseded. Fresh exact-head checks have started but are not yet terminal; do not reuse PR #701 checks.
+- Current Main HEAD: `c0033a9d65142a668de82f399420c5e2619f1f6e` (docs-only PR #703). Main push CI #52364381085 and Verify #52364381072 both SUCCESS. Post-deploy SEO smoke #52364462991, SEO production crawl #52364462931 and API Studio smoke #52364463012 also SUCCESS. These do not imply a new Production application deployment; accepted Production marker remains `b682438a83d03ab97f7ee9c9743ce983a74689f6`.
+- P0-F Regex Tester PR #682 is merged. Batch 0 remains closed within its recorded technical acceptance scope.
+- P0-G PR #704 remains Draft at head `6ae6dbaa7cba8c8cd1578c49876e4bcd09ced450`, based on `009b1c7e40952408edb6fae2b90c6634b148e0ce`; Main has advanced one docs-only commit to `c0033a9...`. Verify #52363225129 is IN_PROGRESS: classifier passed, typecheck/build passed, Chromium E2E is still running, API Studio is skipped. No exact-head CI run was found. Do not merge or reuse old checks; after terminal Verify, transplant the reviewed three-file patch to current Main and require fresh exact-head CI/Verify.
 - P0-H Issue #698 remains research-only and sequenced after P0-G.
-- Separate open-source WSL repository remains unidentified after checking all 18 connected `yqh-core` repositories and an org-scoped repository search. Require exact URL before inspection/use; never reuse DigImg's private runner.
+- Separate open-source WSL repository remains unidentified in the 18 connected `yqh-core` repositories and owner-scoped search. Require its exact URL before inspection/use; never reuse DigImg's private runner.
 - No GSC/GA4/traffic/ranking/search-volume/ad/revenue data accessed. All tools remain free and local-first; preserve S1–S12 / S1′ freezes.
 
-See [execution checkpoint](../methodology/execution-checkpoint-2026-12-29-p0g-current-main.md).
+See [03:06 execution checkpoint](../methodology/execution-checkpoint-2026-12-29-0306.md).
+
+---
 
 ---
 
