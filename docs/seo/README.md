@@ -1,15 +1,15 @@
-## Latest execution update — 2026-12-29 (P0-H closeout; P0-I KEEP)
+## Latest execution update — 2026-12-29 05:15 +08 (P0-H Production smoke passed; crawl pending)
 
-- Current Main HEAD: `5aa2a0ca2befdb10b1e33734af0f4f3ee5f82c5c`; PR #716 merged a docs-only closeout.
-- P0-H / Issue #698: PR #712 merged on the existing `/safelink-decoder/` route; exact-head CI #52380914317 and Verify #52380914389 passed.
-- Main push CI #52383804015 and Verify #52383803942 passed for the docs-only update.
-- Post-deploy Smoke #52383576549 and SEO production crawl #52383576636 remain IN_PROGRESS; last accepted Production application marker is `b682438a83d03ab97f7ee9c9743ce983a74689f6`. No new Production acceptance is claimed.
-- P0-I Percentage Calculator review: KEEP. Existing seven task modes, explanations, batch and sequential workflows, and 320px keyboard coverage already address the observed user problems; no new code or public-copy change is justified. [Review](methodology/p0-i-percentage-calculator-review-2026-12-29.md).
-- No traffic/GSC/GA4/ranking/search-volume/ad/revenue data used. No sister-site implementation or infrastructure/monetization changes.
-- WSL repository identity remains unresolved; require the exact open-source WSL repository URL before inspecting or using it. DigImg's private runner remains isolated.
-- All tools remain free/local-first. Never sell or forward free-tool inputs; future lead referrals require a separate, disclosed, optional, revocable user action.
-
-
+- Current Main HEAD: `8f87ff86a1d410727ce64a23bfd9b7716f62875f` (P0-I review / handoff documentation update).
+- P0-H PR #712 is merged at `97407954a1c931e4ce309a97db806a9943548a5e`; exact-head CI #52380914317 / Verify #52380914389 and merge-SHA Main CI #52383491665 / Verify #52383491678 all SUCCESS.
+- Post-deploy SEO smoke #52383576549: SUCCESS; Production homepage marker confirmed exact SHA `97407954a1c931e4ce309a97db806a9943548a5e`. Production homepage visual acceptance passed at 320/360/390/1440px.
+- SEO production crawl #52383576636 remains IN_PROGRESS. Initial edge/cache/noindex checks passed; full polite crawl and artifact upload are pending. Do not duplicate or start the next product-code batch before terminal SUCCESS.
+- P0-I Percentage Calculator: KEEP; existing 320px keyboard/all-seven-mode/overflow/expanded-panel E2E coverage was already present. Duplicate test PR #718 closed unmerged. No code or frozen-copy change.
+- PR #654 closed unmerged; scheduled/default crawl remains Main-only.
+- Next candidate after release gates: Issue #664 sticky `y` flag, with competitor and acceptance research recorded in #664.
+- No traffic/GSC/GA4/ranking/search-volume/ad/revenue data accessed. All tools remain free/local-first; never sell or forward tool inputs.
+- Separate open-source WSL repository URL remains required; no DigImg runner reuse or workflow migration.
+- [Latest execution checkpoint](methodology/execution-checkpoint-2026-12-29-0515.md).
 ---
 
 ## Latest execution update — 2026-12-29 03:54 +08 (P0-H implementation branch opened)
