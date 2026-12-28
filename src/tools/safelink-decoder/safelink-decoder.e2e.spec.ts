@@ -117,4 +117,29 @@ test.describe('Tool - Outlook Safe Links batch decoder', () => {
     }));
     expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
   });
+
+  test('extracts Outlook Safe Links from pasted message text without fetching or rendering it', async ({ page }) => {
+    await page.goto('/safelink-decoder');
+    const first = 'https://nam01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.com%2Fdocs';
+    const second = 'https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.org%2Fguide';
+    const requests: string[] = [];
+    page.on('request', request => {
+      if (request.url().includes('safelinks.protection.outlook.com') || request.url().includes('example.com/docs') || request.url().includes('example.org/guide')) {
+        requests.push(request.url());
+      }
+    });
+    const section = page.getByTestId('safelink-message');
+    await section.locator('summary').click();
+    await section.getByTestId('safelink-message-input').locator('textarea').fill(
+      `Hi team, see ${first}.\nForwarded: <a href="${second}">review</a>`,
+    );
+    await section.getByTestId('safelink-message-extract').click();
+    await expect(section.getByTestId('safelink-message-result')).toHaveCount(2);
+    await expect(section.getByTestId('safelink-message-result').nth(0)).toContainText('Line 1');
+    await expect(section.getByTestId('safelink-message-result').nth(1)).toContainText('Line 2');
+    await expect(section.getByTestId('safelink-message-decoded-url').nth(0)).toHaveText('https://example.com/docs');
+    await expect(section.getByTestId('safelink-message-decoded-url').nth(1)).toHaveText('https://example.org/guide');
+    await expect(section.getByRole('link')).toHaveCount(0);
+    expect(requests).toEqual([]);
+  });
 });
