@@ -1,3 +1,11 @@
+## Follow-up status — documentation reconciliation head
+
+- The previous code-inclusive head `6101408a3d6d3392d3d630c3e0e5619de8c7193b` passed exact-head CI #52392831058 and Verify #52392831060.
+- The SEO plan, batch plan and execution checkpoint have since been synchronized in documentation-only commits. The latest branch head at this point is `fc2f7de86cc89d271292df653fc436e763b8414f`; fresh exact-head CI #52396264834 and Verify #52396264882 are QUEUED and must reach terminal success before merge.
+- PR #723 remains Draft / unmerged. Do not reuse earlier green checks for this newer docs-inclusive head. No Production deployment is authorized or implied.
+
+---
+
 ## Authoritative execution update — 2026-12-29 06:09 +08
 
 - Current Main base remains `3506a799babce83ec0b9f6fe2674063ff85a056c`. Active PR #723 currently points to exact head `6101408a3d6d3392d3d630c3e0e5619de8c7193b` (not the earlier `ca8fe484...` documentation checkpoint).
