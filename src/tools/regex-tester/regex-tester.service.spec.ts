@@ -81,6 +81,13 @@ describe('evaluateRegex replacement preview', () => {
       .toBe('hello! world');
   });
 
+  it('leaves the source unchanged when the pattern is empty (unset)', () => {
+    expect(evaluateRegex('', 'hello world', 'dg', 'x')).toMatchObject({
+      results: [],
+      replacementPreview: 'hello world',
+    });
+  });
+
   it('reports invalid expressions to the caller', () => {
     expect(() => evaluateRegex('(', 'text', 'dg', 'x')).toThrow();
   });
