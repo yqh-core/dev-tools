@@ -156,7 +156,7 @@ export function extractSafeLinksFromMessage(input: string): SafeLinksMessageExtr
     };
   }
 
-  const starts = [...input.matchAll(/https?:\\/\\/[a-z0-9.-]+\\.safelinks\\.protection\\.outlook\\.com(?=[:/?#\\s<>\"'&;,.!?)]|$)/gi)];
+  const starts = [...input.matchAll(/https?:\/\/[a-z0-9.-]+\.safelinks\.protection\.outlook\.com(?=[:/?#\s<>"'&;,.!?)]|$)/gi)];
 
   if (starts.length > MAX_MESSAGE_CANDIDATES) {
     return {
