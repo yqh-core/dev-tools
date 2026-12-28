@@ -1,3 +1,16 @@
+## Latest execution update — 2026-12-29 03:54 +08 (P0-H implementation started)
+
+- Current implementation base: `0e2014299edb491dfbf8671306cca88ad58d6fb1`; accepted Production application marker remains `b682438a83d03ab97f7ee9c9743ce983a74689f6`.
+- P0-G #704 and docs sync #711 are merged; post-merge Main CI and Verify are SUCCESS.
+- P0-H #698: implementing a distinct, user-invoked whole-message extraction path on existing `/safelink-decoder/`; no new URL or public SEO metadata/copy change.
+- Existing URL-per-line and single-link modes remain unchanged. Candidate extraction is inert text only, uses existing URL validator, preserves source order/duplicates/UTF-16 source positions, and has explicit input/candidate/result bounds. No network, navigation, active HTML, telemetry or safety verdict.
+- Feature branch: `feat/p0-h-safelinks-message-extraction-20261229`; exact-head CI/Verify and browser acceptance pending. No local WSL or Production deployment claimed.
+- Separate open-source WSL repository is still unidentified; require exact URL and do not reuse DigImg private runner. No traffic/GSC/GA4/ranking/search-volume/ad/revenue data accessed.
+
+See [P0-H implementation record](../methodology/p0-h-safelinks-message-extraction-2026-12-29.md).
+
+---
+
 ## Latest execution update — 2026-12-29 03:45 +08 (P0-G merged; Main Verify running)
 
 - Latest Main HEAD: `8d8bde0edb730d03e424866c0b17846da24ae4c0` (documentation-only SEO synchronization). P0-G application merge remains `764aa41ef1290418c2751561dbf3d3df1b588a33`.
