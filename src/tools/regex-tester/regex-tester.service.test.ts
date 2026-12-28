@@ -81,6 +81,29 @@ describe('regex-tester', () => {
   }
 });
 
+describe('regex-tester sticky flag', () => {
+  it('requires a match at the current lastIndex and does not scan ahead', () => {
+    const sticky = new RegExp('a', 'dy');
+    sticky.lastIndex = 1;
+    expect(sticky.exec('ba')?.index).toBe(1);
+    sticky.lastIndex = 0;
+    expect(sticky.exec('ba')).toBeNull();
+
+    expect(matchRegex('a', 'ba', 'dy')).toHaveLength(0);
+    expect(matchRegex('a', 'a a', 'dy').map(result => result.index)).toEqual([0]);
+  });
+
+  it('continues sticky matches only when global is also enabled', () => {
+    expect(matchRegex('a', 'a a', 'dgy').map(result => result.index)).toEqual([0]);
+    expect(matchRegex('a', 'aa', 'dgy').map(result => result.index)).toEqual([0, 1]);
+  });
+
+  it('advances zero-width sticky matches by Unicode code point', () => {
+    const results = matchRegex('(?=.)', '😀a', 'dgyu');
+    expect(results.map(result => result.index)).toEqual([0, 2]);
+  });
+});
+
 describe('regex-tester named test cases', () => {
   it('reports positive and negative expectations independently', () => {
     const result = evaluateRegexTestCases('^ORD-[0-9]{4}$', 'd', [
