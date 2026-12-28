@@ -4,7 +4,7 @@
 - P0-G #704 and docs sync #711 are merged; post-merge Main CI and Verify are SUCCESS.
 - P0-H #698: implementing a distinct, user-invoked whole-message extraction path on existing `/safelink-decoder/`; no new URL or public SEO metadata/copy change.
 - Existing URL-per-line and single-link modes remain unchanged. Candidate extraction is inert text only, uses existing URL validator, preserves source order/duplicates/UTF-16 source positions, and has explicit input/candidate/result bounds. No network, navigation, active HTML, telemetry or safety verdict.
-- Feature branch: `feat/p0-h-safelinks-message-extraction-20261229`; exact-head CI/Verify and browser acceptance pending. No local WSL or Production deployment claimed.
+- Draft PR [#712](https://github.com/yqh-core/dev-tools/pull/712), branch `feat/p0-h-safelinks-message-extraction-20261229`; exact-head CI/Verify and browser acceptance pending. No local WSL or Production deployment claimed.
 - Separate open-source WSL repository is still unidentified; require exact URL and do not reuse DigImg private runner. No traffic/GSC/GA4/ranking/search-volume/ad/revenue data accessed.
 
 See [P0-H implementation record](../methodology/p0-h-safelinks-message-extraction-2026-12-29.md).
