@@ -132,8 +132,21 @@ test.describe('Tool - Outlook Safe Links batch decoder', () => {
     const second = 'https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.org%2Fguide';
     const message = `Hi team, see ${first}.
 Forwarded: <a href="${second}">review</a><img src="https://tracker.example/pixel">`;
-    const requests: string[] = [];
+    const requestedTargets = new Set([
+      first,
+      second,
+      'https://example.com/docs',
+      'https://example.org/guide',
+      'https://tracker.example/pixel',
+    ]);
+    const requestedLinks: string[] = [];
     const section = page.getByTestId('safelink-message');
+
+    page.on('request', (request) => {
+      if (requestedTargets.has(request.url())) {
+        requestedLinks.push(request.url());
+      }
+    });
 
     await section.locator('summary').click();
     await expect(section).toContainText('Processed locally in this browser');
@@ -151,7 +164,7 @@ Forwarded: <a href="${second}">review</a><img src="https://tracker.example/pixel
     await expect(section.getByTestId('safelink-message-summary')).toHaveText('2 of 2 extracted links decoded; 0 failed.');
     await expect(section.getByRole('link')).toHaveCount(0);
     expect(page.url()).toContain('/safelink-decoder');
-    expect(requests).toEqual([]);
+    expect(requestedLinks).toEqual([]);
 
     await page.evaluate(() => {
       Object.defineProperty(navigator, 'clipboard', {
