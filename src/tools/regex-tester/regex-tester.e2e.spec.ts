@@ -5,6 +5,15 @@ test.describe('Tool - Regex Tester isolated execution', () => {
     await page.goto('/regex-tester');
   });
 
+  test('does not apply replacement when the pattern is empty', async ({ page }) => {
+    await page.getByTestId('regex-input').locator('textarea').fill('');
+    await page.getByLabel('Text to match:').fill('alpha beta');
+    await page.getByLabel('Replacement:').fill('#');
+
+    await expect(page.getByText('No match')).toBeVisible();
+    await expect(page.locator('pre').first()).toHaveText('alpha beta');
+  });
+
   test('explains common JavaScript tokens and flags, and flags syntax it cannot explain', async ({ page }) => {
     const panel = page.getByTestId('pattern-explanation');
     const slash = String.fromCharCode(92);
