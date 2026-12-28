@@ -97,14 +97,14 @@ The existing EN/ZH Regex Tester guide says input length is limited. The reviewed
 No GSC, GA4, Bing performance, traffic, ranking, search-volume, ad-performance or revenue data was accessed. Competitor features were checked from public product pages/docs; Reddit comments are qualitative anecdotes. No sister-site work, production configuration, DNS, Cloudflare, Worker, billing, AdSense or consent changes were made.
 
 
-## 8. Implementation checkpoint — 2026-12-28
+## 8. Implementation history and current exact-head status — 2026-12-29
 
-- PR: [#662](https://github.com/yqh-core/dev-tools/pull/662), branch `fix/p0-f-regex-unicode-flag-validation-20261228`; consult the PR for its current head SHA.
-- The component validator now receives the active flags and watches flag changes; the `u` and `v` toggles now clear the opposite mode.
-- Browser regression coverage includes Unicode property escapes under `u`, valid Unicode property-set intersection under `v`, and toggling between the two. The service explanation fixture was changed to a valid `v`-mode expression.
-- Node 22.16.0 runtime smoke: `\\p{L}+` with `dgu` matched `abc` and `αβ`; `[\\p{Letter}&&\\p{ASCII}]+` with `dgv` matched only `abc` in `abc αβ 123`.
-- The first PR CI #52325291468 and Verify #52325291514 ran on the previous head `a8a3427c80b46d680ac59fb55123a983f2d56150` and were cancelled after the branch advanced. The latest head has no CI / Verify / Build / Preview result. Do not claim validation or merge readiness.
-- The WSL environment repository is not present in the 18 connected `yqh-core` repositories. Full local validation remains unavailable until its exact repository URL/access is supplied. Do not retry Actions or weaken gates merely to manufacture a green status.
+- The initial code-only candidate was tracked in stale PR #662 and subsequently consolidated into the current-Main PR #682. PR #662 and duplicate PR #681 are superseded; do not merge or reuse their checks.
+- Current candidate branch: `fix/p0-f-regex-current-main-20261229`, PR [#682](https://github.com/yqh-core/dev-tools/pull/682). Its code-only head `319f5a59cac7fa132ab6d9fb5aee02a4e84685a0` was reconciled onto Main `74ac77b`; compare was 17 ahead / 0 behind.
+- On that code-only head, exact CI #52339585901 and Verify #52339585869 completed SUCCESS. Verify Main validation and build passed; API Studio validation was correctly skipped. The separate CI product-build step is manual-only and skipped; the successful Verify build is the relevant build evidence.
+- The implementation is limited to active-flag validation, mutual exclusion of `u` / `v`, empty-pattern replacement consistency and service/Playwright regressions. No public copy, route, keyword map, title/H1/meta, canonical, Sitemap, locale or Production configuration changes.
+- The current PR's documentation reconciliation creates a new head, so the above checks are historical code-only evidence, not final acceptance of the updated combined head. Require fresh exact-head CI and Verify after documentation edits; keep Draft until those checks are terminal and successful and the diff is reviewed.
+- No local WSL run is claimed. The connected `yqh-core` inventory does not expose the newly mentioned standalone WSL repository; DigImg's private runner is not a shared DevTools runner.
 
 ## 9. Follow-up review — empty-pattern semantics, competitor privacy and current Google guidance
 
@@ -134,10 +134,10 @@ No GSC, GA4, Bing performance, traffic, ranking, search-volume, ad-performance o
 - yqh-core/dev-tools is public. GitHub's billing docs state standard hosted runners for public repositories are free; keep Main SEO CI on the existing public runner. Use WSL2 for private DigImg and local validation, not as a forced migration for the public Main repo. https://docs.github.com/en/billing/concepts/product-billing/github-actions
 
 ### Next focused tasks
-1. Complete the active-flags / u-v mutual-exclusion and empty-pattern regression batch in this PR; exact-head CI / Verify / Build / Preview must be terminal and successful.
-2. Next independent product slice is sticky y flag support, already tracked in Issue #664; do not mix it into this PR.
-3. Add 320px Tester E2E and measure any input-size threshold in a separate, evidence-backed change.
-4. Regex Memo wording correction remains blocked by S1′; do not edit public title, H1, guide, FAQ or body until formal unfreeze.
+1. Complete the final documentation reconciliation in PR #682, then require fresh exact-head CI / Verify and review before merge; the earlier code-only pass is not reusable for the new combined head.
+2. After P0-F closes, proceed to P0-G Basic Auth Generator using its existing source/competitor review; keep it a separate single-batch change.
+3. Reassess sticky y flag support under Issue #664 separately; do not combine it with P0-F or P0-G without a new decision.
+4. Add 320px Regex Tester E2E and measure any input-size threshold only as separate evidence-backed tasks. Regex Memo wording remains blocked by S1′.
 
 ## Current-main reconciliation — 2026-12-29 00:25 JST
 
