@@ -123,14 +123,15 @@ test.describe('Tool - Regex Tester isolated execution', () => {
     const pattern = page.getByTestId('regex-input').locator('textarea');
     const panel = page.getByTestId('pattern-explanation');
 
-    await pattern.fill('[a-z&&[^aeiou]]+');
+    await pattern.fill('[\\p{Letter}&&\\p{ASCII}]+');
     await page.getByText('Unicode Sets (v)', { exact: true }).click();
-    await page.getByLabel('Text to match:').fill('rhythm aeio');
+    await page.getByLabel('Text to match:').fill('abc αβ 123');
 
     await expect(panel).toContainText('Unicode sets mode');
     await expect(panel).not.toContainText('Unicode code-point mode');
     await expect(page.getByText(/Invalid regex:/)).toHaveCount(0);
-    await expect(page.locator('tbody tr').first().locator('td').nth(2)).toHaveText('rhythm');
+    await expect(page.locator('tbody tr')).toHaveCount(1, { timeout: 5000 });
+    await expect(page.locator('tbody tr').first().locator('td').nth(2)).toHaveText('abc');
 
     await page.getByText('Unicode(u)', { exact: true }).click();
     await pattern.fill('\\p{L}+');
