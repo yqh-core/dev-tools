@@ -1,8 +1,8 @@
 ---
 name: seo-growth-engineering
-version: 1.0.4
+version: 1.0.5
 ---
-# SEO Growth Engineering Skill v1.0.4
+# SEO Growth Engineering Skill v1.0.5
 
 Mission: turn real user demand into discoverable, useful, trustworthy pages/tools, then improve them through measured evidence. SEO is not a keyword-density checklist or a promise of rankings, traffic or revenue.
 
@@ -22,6 +22,7 @@ Mission: turn real user demand into discoverable, useful, trustworthy pages/tool
 13. No scaled low-value pages, doorway pages, fake reviews, link schemes, hidden text or fake mentions.
 14. Default read-only. Repository changes, commits, PRs, merges, publishing, deployment, DNS, AdSense review and frozen-page changes require explicit action-specific authorization; authorization for one action does not imply authorization for another.
 15. Reuse verified baselines; avoid repetitive full-site audits. Inspect changed scope unless evidence warrants wider work.
+16. Recheck current Google Search Central updates for policy-sensitive work. Treat official documentation as policy guidance; treat Search Central Community and forum responses as qualitative, non-authoritative signals. Record dates, separate anecdote from verified source facts, and never convert forum examples into ranking guarantees.
 16. Finish with verified facts, work done, unchanged scope, blockers, next action and authorization status.
 17. For JavaScript SEO, read the current rules in `knowledge/dynamic-rules.md`: indexable pages must not emit a conflicting source/rendered canonical or rely on JavaScript to remove an initial `noindex`.
 
