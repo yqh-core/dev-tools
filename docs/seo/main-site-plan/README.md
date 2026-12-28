@@ -1,3 +1,46 @@
+## Latest authoritative continuation — 2026-12-29 01:40 JST (P0-F merged; P0-G next after docs closeout)
+
+**Scope:** DigDevBox Main only — `https://www.digdevbox.com/` / `yqh-core/dev-tools`. No GSC, GA4, Bing performance, visits, impressions, clicks, rankings, search volume, ad performance or revenue data was accessed.
+
+- **Main HEAD:** `7eeca57ebc2cebb669cdc998e755f723735c09eb` (P0-F PR #682 squash-merged). Exact merged head `c211918a619da5dec9083f56394197f74116b59b`.
+- **P0-F closed:** exact-head CI #52343309389 and Verify #52343309366 passed; Verify Main validation and build passed; API Studio validation correctly skipped. Main push CI #52346854644 and Verify #52346854664 passed; post-merge Verify build passed, while Main validation and API Studio were skipped by classifier. Issue #657 is CLOSED / completed. This does not establish a new Production deployment.
+- **Batch 0 closed:** Issue #622 is CLOSED. Production Smoke #52335555227 passed browser/Googlebot marker parity on 32 priority routes and homepage visual 8/8. Main-only Production crawl #52335555095 passed 260/260 HTTP 200, zero 404s, redirects or crawler transport errors. These are technical checks, not Google indexation/ranking evidence. Historical serving-layer cause remains UNKNOWN.
+- **Accepted Production marker:** `b682438a83d03ab97f7ee9c9743ce983a74689f6`; do not replace this with the Main merge SHA without independent deployment evidence.
+- **Documentation closeout:** PR #685 carries the WSL2 local exact-SHA runbook, Google Search Central Community notes and official guidance checkpoint. Its first exact head became stale after P0-F merged; the branch is being reconciled to current Main. Require fresh exact-head CI/Verify and review before merge. No local WSL execution or Production deployment is claimed.
+- **WSL boundary:** DigImg's `digimg-wsl2` runner belongs to private `yqh-core/digimg`; never reuse it for public `dev-tools`. The Main WSL runbook is local validation only. The independent open-source WSL repository mentioned by the owner is not yet identifiable in the connected repository inventory.
+- **Google guidance:** December 15 JavaScript canonical clarification requires original/rendered canonical agreement; December 9 noindex clarification means indexable pages must not ship initial `noindex`; December 7 sitemap guidance makes truthful significant-change `lastmod` optional. Keep the current no-`lastmod` generator rather than inventing build timestamps. Community threads are anecdotal, not ranking rules.
+- **Commercialization:** all tools remain free/local-first. Future affiliate/referral/lead programs require relevant partner fit, clear disclosure and privacy readiness. Lead capture must be separate, optional, user-initiated and minimal; never sell or forward free-tool inputs. AdSense #196 remains BLOCKED / UNKNOWN.
+- **Next batch:** P0-G Basic Auth Generator (`/basic-auth-generator`) is the next existing-route candidate. Begin with source truth, direct competitor product/feedback evidence, security and usability gaps, then a bounded Keep/Fix/Differentiate decision. No new route, paid tier, public-copy/title/H1/meta changes or S1–S12/S1′ unfreeze.
+
+---
+
+## 最新权威续记 — 2026-12-29 00:25 JST（#622 已闭环，P0-F 恢复）
+
+## 最新状态校正 — 2026-12-29 00:39 JST（Production crawl 已终态；旧检查不复用）
+
+- 独立 Main-only Production crawl [#52335555095](https://github.com/yqh-core/dev-tools/actions/runs/52335555095) 已完成 SUCCESS：260/260 HTTP 200、0 个 404、0 个重定向、0 个 crawler transport errors、0 个 accepted false positives；26 个 out-of-scope links 按策略跳过。所有 indexable pages 具备 title、meta description 和 canonical；两条 noindex 页面按预期排除。该证据只证明技术爬取与质量门通过，不代表 Google 已收录或排名。
+- Production marker Issue [#622](https://github.com/yqh-core/dev-tools/issues/622) 已 CLOSED：Smoke [#52335555227](https://github.com/yqh-core/dev-tools/actions/runs/52335555227) 在 32 个 priority routes 上通过 browser/Googlebot marker parity，homepage visual 8/8。历史 serving-layer 根因仍 UNKNOWN。
+- P0-F 当前代码候选仍为 [PR #682](https://github.com/yqh-core/dev-tools/pull/682)。旧精确 head `cc762bb03daea23291e45b1592a267f15ee74e2d` 的 CI #52337436220 已 SUCCESS；Verify #52337436121 在本次校正前仍 IN_PROGRESS。**本校正会产生新 PR head；旧 head 的 CI/Verify 不得作为新 head 的最终验收**。保持 Draft，直到新精确 head 的 CI、Verify、Build 和适用 Preview 全部终态成功。
+- Main 已通过 docs-only PR #683 前进到 `74ac77b88ec7acbc841a7ad031de5f67ba33f027`；P0-F branch 基于其父提交 `0ffb3ea`，应用代码基线未被 #683 改动。合并前仍须核对 README 合并结果与最新 Google guidance pointer。
+- WSL2 Main runbook、最新 Main README 和 Search Central Community field notes 统一由 [PR #685](https://github.com/yqh-core/dev-tools/pull/685) 承载；旧 PR #680 / #684 已关闭为 superseded。DigImg 的 WSL 环境及 runner 仍限于 `yqh-core/digimg`，不与公开 `dev-tools` 共用；本轮没有实际执行 WSL，也没有改 runner 路由。
+- 继续不访问 GSC、GA4、Bing、traffic、ranking、search volume、ad performance 或 revenue。保持 S1–S12 / S1′ 冻结、全免费与 local-first，不扩 URL、不动生产配置。
+
+---
+
+
+**唯一实施范围：DigDevBox Main**（yqh-core/dev-tools / https://www.digdevbox.com/）。其他网站继续暂缓；不查看 GSC、GA4、Bing、流量、排名、搜索量、广告表现或收益。
+
+- Main HEAD 基线：0ffb3ea03267e23f57f14808f2b56432704b8f81（PR #679 docs-only 合并；PR 精确 CI #52335420357 / Verify #52335420368 均 SUCCESS）。最新部署应用 revision 仍是 6c43250d7fca1d8e32fd69d7a08ab0ea3e3fc64f。
+- Batch 0 marker gate [#622](https://github.com/yqh-core/dev-tools/issues/622) 已 CLOSED：单次 post-merge Production Smoke [#52335555227](https://github.com/yqh-core/dev-tools/actions/runs/52335555227) 的 fail-closed marker 检查在 32 个优先页面上对比 Googlebot 与普通浏览器，均与已接受的 Production homepage build 一致；接受 build marker 为 b682438a83d03ab97f7ee9c9743ce983a74689f6。Production homepage visual 8/8 PASS。历史 serving-layer 根因仍 UNKNOWN，不归因于缓存/DNS/Cloudflare。
+- 独立 Main-only crawl [#52335555095](https://github.com/yqh-core/dev-tools/actions/runs/52335555095) 在 00:25 JST 仍运行中；不得提前写成 PASS。它是单独的 crawl/quality gate。
+- P0-F [Issue #657](https://github.com/yqh-core/dev-tools/issues/657) 已解除 #622 阻塞。旧 Draft PR #662 的 head 0ca87ba44e99791b0c23a439143a6309cd293a5a 相对当前 Main 为 32 ahead / 11 behind，禁止合并或复用旧检查。当前候选代码已逐文件移植到新分支 fix/p0-f-regex-current-main-20261229，以当前 Main 为精确基线；变更只涉及 Regex Tester 的 active flags、u/v 互斥、empty-pattern preview 与对应 service/E2E tests。
+- 保持 /regex-tester（JS RegExp 调试）与 /regex-memo（语法查询）独立；不增加路由、引擎选择器或付费功能；不改 S1′ 保护文案；sticky y 仍单独由 #664 跟踪。
+- WSL2 边界：DigImg #79 最新快照为 6 queued / 0 running；#143 的动态 NAT proxy 有服务级证据，但 PR 未合并、完整 WSL 重启验证缺失。DigImg runner 是私有仓库专属，不能转给公开的 dev-tools；主站继续用现有公共仓库 runner。PR #674 本地 runbook 基于旧 Main，需另行重整后才能使用；本次未声称执行本机 WSL。
+
+当前详细证据：[2026-12-29 00:25 execution checkpoint](../methodology/execution-checkpoint-2026-12-29-0025.md)；[P0-F Regex audit](../methodology/p0-f-regex-tools-audit-2026-12-29.md)。
+
+---
+
 # DigDevBox 主站 SEO 计划目录
 
 本目录是 **DigDevBox 主站唯一总计划和工具研究工作区**，只覆盖 `yqh-core/dev-tools` / `https://www.digdevbox.com/`。
