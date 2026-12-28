@@ -60,7 +60,7 @@ Issue [#627](https://github.com/yqh-core/dev-tools/issues/627) remains CLOSED ba
 
 ## Google guidance checked on 2026-12-28
 
-- [Search Central documentation updates](https://developers.google.com/search/updates): Dec 17 clarified JavaScript canonical parity; Dec 15 clarified that indexable pages should not start with `noindex` in initial HTML; Dec 7 clarified W3C Datetime and timezone formatting for Sitemap `lastmod`; Dec 2 consolidated AI feature documentation into the AI optimization guide.
+- [Search Central documentation updates](https://developers.google.com/search/updates): 2025-12-17 clarified JavaScript canonical parity; 2025-12-15 clarified that indexable pages should not start with `noindex` in initial HTML; Dec 7 clarified W3C Datetime and timezone formatting for Sitemap `lastmod`; Dec 2 consolidated AI feature documentation into the AI optimization guide.
 - [AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide): ordinary SEO foundations remain relevant; prioritize helpful and original content, crawlability, semantic structure and real page experience. No AI-only markup, `llms.txt`, forced chunking or query-fanout pages are introduced.
 - [Crawling and indexing FAQ](https://developers.google.com/search/help/crawling-index-faq): a Sitemap helps Google discover URLs but does not guarantee crawling or indexing. Treat forum/community answers as supplementary discussion, not overrides to Search Central documentation.
 - Google’s Dec 11 UGC forum/Q&A data eligibility clarification is not applicable to a browser-based developer tools product; do not add `QAPage` markup to tool pages.
