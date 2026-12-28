@@ -142,7 +142,6 @@ describe('regex-tester pattern explanation', () => {
   });
 });
 
-
 describe('regex-tester empty pattern evaluation', () => {
   it('keeps the replacement preview unchanged when the pattern is unset', () => {
     expect(evaluateRegex('', 'alpha beta', 'dgimsu', '#')).toEqual({
