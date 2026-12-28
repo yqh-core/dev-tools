@@ -1,3 +1,20 @@
+## Latest execution reconciliation — 2026-12-29 07:20 +08 (post-merge Main docs gates complete; Production still unverified)
+
+> DigDevBox Main only. No GSC, GA4, traffic, impressions, clicks, rankings, search-volume, ad-performance or revenue data accessed.
+
+- PR #727 / Issue #726 are merged/closed. Application merge SHA: `f0fbf14838160225c07bdf046c437f9d893b08c7`.
+- Current documentation checkpoint base: `495b15b7ecdbd742b62d28363ddf49da2f2c78fc`.
+- Main push CI #52406762740: SUCCESS. Main Verify #52406762789: SUCCESS. Both validate the documentation-only checkpoint commit; code/browser/API Studio lanes were correctly skipped and are not application acceptance for PR #727.
+- Post-deploy SEO smoke #52406887833 completed as a workflow, but Production Smoke and homepage visual jobs were SKIPPED by the change detector. This is not a fresh Production acceptance result.
+- Main-only Production Crawl #52406887826 (run 2079) remains PENDING. Its jobs endpoint returned zero jobs at 07:19 +08. Do not infer success, cancel, or rerun without a new diagnostic.
+- Latest confirmed Production application marker remains P0-H `97407954a1c931e4ce309a97db806a9943548a5e`. Exact current Production marker parity and fresh crawl acceptance remain UNVERIFIED; PR #723 (Regex Tester sticky-y) and PR #727 are not claimed as Production-deployed/accepted.
+- Google Search Central guidance: Dec 15 JavaScript canonical parity and initial-`noindex` clarification; ongoing smaller core updates can reflect helpful content improvements. Preserve initial/rendered canonical consistency, do not rely on JS to remove an initial noindex, and improve useful pages without waiting for a major update.
+- WSL: connected owner inventory contains 18 repositories and no repository matching WSL. `docs/operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md` documents an owner-run local WSL2 validation route for this repository; it is not evidence that the separately mentioned open-source WSL project was identified or executed. Local WSL can run tests/builds but does not create GitHub checks or bypass GitHub API/site quotas. Do not alter runner routing or reuse DigImg's private runner.
+- Keep all tools free and browser-local-first. Never sell or forward free-tool inputs. Future lead referrals must be separate, optional, explicit and revocable, disclosing recipient, purpose and exact fields. AdSense remains BLOCKED / UNKNOWN. No ad/CMP/consent/Production setting changed.
+- Next bounded action: reconcile the exact live Production marker and let run 2079 reach a terminal result; then select one source-backed existing-route improvement. Keep sister-site SEO queued.
+
+---
+
 ## Latest execution update — 2026-12-29 07:16 +08 (PR #727 merged; post-merge Main gates queued)
 
 > DigDevBox Main only. No GSC, GA4, traffic, impressions, clicks, rankings, search-volume, ad-performance or revenue data accessed.
