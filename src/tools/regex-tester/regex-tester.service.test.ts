@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { evaluateRegexTestCases, explainRegexFlags, explainRegexPattern, matchRegex } from './regex-tester.service';
+import { evaluateRegex, evaluateRegexTestCases, explainRegexFlags, explainRegexPattern, matchRegex } from './regex-tester.service';
 
 const regexesData = [
   {
@@ -79,6 +79,16 @@ describe('regex-tester', () => {
       expect(result).to.deep.equal(expectedResult);
     });
   }
+});
+
+describe('regex-tester evaluation', () => {
+  it('leaves the input unchanged when no pattern is entered', () => {
+    expect(evaluateRegex('', 'alpha beta', 'dgimsu', '#')).toEqual({
+      results: [],
+      replacementPreview: 'alpha beta',
+      sample: '',
+    });
+  });
 });
 
 describe('regex-tester named test cases', () => {
