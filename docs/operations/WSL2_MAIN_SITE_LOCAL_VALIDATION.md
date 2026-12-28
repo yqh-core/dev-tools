@@ -41,6 +41,19 @@ if [ ! -d "$REPO_DIR/.git" ]; then
 fi
 
 cd "$REPO_DIR"
+ORIGIN_URL="$(git remote get-url origin)"
+case "$ORIGIN_URL" in
+  https://github.com/yqh-core/dev-tools.git|git@github.com:yqh-core/dev-tools.git) ;;
+  *)
+    echo "Refusing to use unexpected origin: $ORIGIN_URL" >&2
+    exit 1
+    ;;
+esac
+
+if ! [[ "$TARGET_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+  echo "TARGET_SHA must be a full 40-character commit SHA." >&2
+  exit 1
+fi
 
 # Never overwrite or clean owner data. Refuse to proceed if an existing clone is dirty.
 # This protects tracked edits and untracked files before fetch/checkout.
@@ -95,17 +108,14 @@ node scripts/seo-crawl-gate.mjs --self-test 2>&1 | tee "$RUN_DIR/seo-crawl-gate-
 
 pnpm run build 2>&1 | tee "$RUN_DIR/build.log"
 
-# Reproduce the Main Verify browser environment before running its curated E2E cohort.
-# This mirrors the workflow's handling of a nonessential Microsoft apt feed that may return 403.
-for source in /etc/apt/sources.list.d/*; do
-  [ -f "$source" ] || continue
-  if grep -q "packages.microsoft.com" "$source"; then
-    sudo mv "$source" "$source.disabled"
-  fi
-done
-sudo apt-get update
-sudo apt-get install -y --no-install-recommends fonts-noto-cjk
-fc-cache -f
+# Verify needs a CJK font for readable multilingual screenshots.
+# Do not disable, move or rewrite the owner's OS package sources.
+if ! command -v fc-match >/dev/null 2>&1 || ! fc-match :lang=zh | grep -qi 'Noto Sans CJK'; then
+  echo "Noto CJK is missing; install fonts-noto-cjk with the existing Ubuntu package sources." >&2
+  sudo apt-get update
+  sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+  fc-cache -f
+fi
 fc-match :lang=zh
 
 pnpm exec playwright install chromium
@@ -120,18 +130,15 @@ mapfile -t VERIFY_E2E_ARGS < <(
     in_run { exit }
   ' .github/workflows/verify.yml | tail -n +2
 )
-test "\${#VERIFY_E2E_ARGS[@]}" -gt 100
-printf 'Verify E2E spec arguments: %s\n' "\${#VERIFY_E2E_ARGS[@]}"
-pnpm exec playwright test "\${VERIFY_E2E_ARGS[@]}" 2>&1 | tee "$RUN_DIR/verify-playwright-chromium.log"
-
-# Optional broader smoke suite. This is intentionally not called an exact Verify reproduction.
-pnpm exec playwright test --project=chromium --workers=2 2>&1 | tee "$RUN_DIR/playwright-broad-smoke.log"
+test "${#VERIFY_E2E_ARGS[@]}" -gt 100
+printf 'Verify E2E spec arguments: %s\n' "${#VERIFY_E2E_ARGS[@]}"
+pnpm exec playwright test "${VERIFY_E2E_ARGS[@]}" 2>&1 | tee "$RUN_DIR/verify-playwright-chromium.log"
 
 git status --short | tee "$RUN_DIR/git-status-after.txt"
 git rev-parse HEAD | tee "$RUN_DIR/final-sha.txt"
 ```
 
-The curated `verify-playwright-chromium.log` command extracts the exact spec list from `.github/workflows/verify.yml` at the checked-out SHA and is the local reproduction of the Main Verify browser cohort. The separate `playwright-broad-smoke.log` command runs the repository complete default E2E directory; it is an additional broad smoke suite, not a reproduction of Verify, and may include API Studio or out-of-scope tests. If either suite finds an environment-only failure, preserve the exact error and do not silently skip the affected test.
+The `verify-playwright-chromium.log` command extracts the exact Main Verify spec list from `.github/workflows/verify.yml` at the checked-out SHA. It runs the repository's curated Main-site browser cohort only. If it finds an environment-only failure, preserve the exact error and do not silently skip the affected test.
 
 ## Evidence required for a local acceptance claim
 
