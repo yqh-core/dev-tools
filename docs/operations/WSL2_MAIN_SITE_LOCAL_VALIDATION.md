@@ -79,14 +79,43 @@ node scripts/seo-crawl-gate.mjs --self-test 2>&1 | tee "$RUN_DIR/seo-crawl-gate-
 
 pnpm run build 2>&1 | tee "$RUN_DIR/build.log"
 
+# Reproduce the Main Verify browser environment before running its curated E2E cohort.
+# This mirrors the workflow's handling of a nonessential Microsoft apt feed that may return 403.
+for source in /etc/apt/sources.list.d/*; do
+  [ -f "$source" ] || continue
+  if grep -q "packages.microsoft.com" "$source"; then
+    sudo mv "$source" "$source.disabled"
+  fi
+done
+sudo apt-get update
+sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+fc-cache -f
+fc-match :lang=zh
+
 pnpm exec playwright install chromium
-pnpm exec playwright test --project=chromium --workers=2 2>&1 | tee "$RUN_DIR/playwright-chromium.log"
+
+# Extract the exact curated spec arguments from this checkout's Verify workflow.
+# This avoids a copied test list silently drifting from .github/workflows/verify.yml.
+mapfile -t VERIFY_E2E_ARGS < <(
+  awk '
+    /^      - name: E2E — / { in_e2e=1; next }
+    in_e2e && /^        run: >-/ { in_run=1; next }
+    in_run && /^          / { sub(/^          /, ""); sub(/[[:space:]]+$/, ""); print; next }
+    in_run { exit }
+  ' .github/workflows/verify.yml | tail -n +2
+)
+test "\${#VERIFY_E2E_ARGS[@]}" -gt 100
+printf 'Verify E2E spec arguments: %s\n' "\${#VERIFY_E2E_ARGS[@]}"
+pnpm exec playwright test "\${VERIFY_E2E_ARGS[@]}" 2>&1 | tee "$RUN_DIR/verify-playwright-chromium.log"
+
+# Optional broader smoke suite. This is intentionally not called an exact Verify reproduction.
+pnpm exec playwright test --project=chromium --workers=2 2>&1 | tee "$RUN_DIR/playwright-broad-smoke.log"
 
 git status --short | tee "$RUN_DIR/git-status-after.txt"
 git rev-parse HEAD | tee "$RUN_DIR/final-sha.txt"
 ```
 
-The Playwright command above runs the repository's complete default E2E test directory in Chromium, which is broader than the focused file list in `.github/workflows/verify.yml`. If it finds an environment-only failure, preserve the exact error and do not silently skip the affected test. For a close reproduction of hosted Verify, use the exact Playwright file list from that workflow at the candidate SHA.
+The curated `verify-playwright-chromium.log` command extracts the exact spec list from `.github/workflows/verify.yml` at the checked-out SHA and is the local reproduction of the Main Verify browser cohort. The separate `playwright-broad-smoke.log` command runs the repository complete default E2E directory; it is an additional broad smoke suite, not a reproduction of Verify, and may include API Studio or out-of-scope tests. If either suite finds an environment-only failure, preserve the exact error and do not silently skip the affected test.
 
 ## Evidence required for a local acceptance claim
 
