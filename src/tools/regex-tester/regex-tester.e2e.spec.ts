@@ -1,6 +1,15 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('Tool - Regex Tester isolated execution', () => {
+  test('does not apply replacement when the pattern is empty', async ({ page }) => {
+    await page.getByTestId('regex-input').locator('textarea').fill('');
+    await page.getByLabel('Text to match:').fill('alpha beta');
+    await page.getByLabel('Replacement:').fill('#');
+
+    await expect(page.getByText('No match')).toBeVisible();
+    await expect(page.locator('pre').first()).toHaveText('alpha beta');
+  });
+
   test.beforeEach(async ({ page }) => {
     await page.goto('/regex-tester');
   });
