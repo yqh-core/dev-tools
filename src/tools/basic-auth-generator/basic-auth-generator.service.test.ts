@@ -1,6 +1,11 @@
 import { Buffer } from 'node:buffer';
 import { describe, expect, it } from 'vitest';
-import { buildBasicAuthExamples, decodeBasicAuthHeader, hasBasicAuthControlCharacters, shouldShowBasicAuthHttpsGuidance } from './basic-auth-generator.service';
+import {
+  buildBasicAuthExamples,
+  decodeBasicAuthHeader,
+  hasBasicAuthControlCharacters,
+  shouldShowBasicAuthHttpsGuidance,
+} from './basic-auth-generator.service';
 import { textToBase64 } from '@/utils/base64';
 
 describe('decodeBasicAuthHeader', () => {
