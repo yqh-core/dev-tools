@@ -84,7 +84,7 @@ const regexValidation = useValidation({
   rules: [
     {
       message: 'Invalid regex: {0}',
-      validator: value => createRegex(value),
+      validator: (value) => createRegex(value),
       getErrorMessage: value => {
         createRegex(value);
         return '';
