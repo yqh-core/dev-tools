@@ -51,7 +51,7 @@ describe('buildBasicAuthExamples', () => {
 
     expect(examples.url).toBe('https://api.example.com/v1/users?active=true');
     expect(examples.curl).toContain('--user "$BASIC_AUTH_USERNAME:$BASIC_AUTH_PASSWORD"');
-    expect(examples.curl).toContain('\'https://api.example.com/v1/users?active=true\'');
+    expect(examples.curl).toContain(String.fromCharCode(39) + 'https://api.example.com/v1/users?active=true' + String.fromCharCode(39));
     expect(examples.nodeFetch).toContain('Buffer.from(credentials, \'utf8\').toString(\'base64\')');
     expect(examples.nodeFetch).toContain('headers: { Authorization: \'Basic \' + token }');
     expect(examples.pythonRequests).toContain('import base64');
@@ -76,7 +76,7 @@ describe('buildBasicAuthExamples', () => {
   });
 
   it('safely quotes a URL containing a single quote for a POSIX shell', () => {
-    const examples = buildBasicAuthExamples('https://api.example.com/a\'b');
+    const examples = buildBasicAuthExamples('https://api.example.com/a' + String.fromCharCode(39) + 'b');
     expect(examples.curl).toContain(String.raw`'https://api.example.com/a'\''b'`);
   });
 
