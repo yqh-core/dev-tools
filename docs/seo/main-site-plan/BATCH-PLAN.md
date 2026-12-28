@@ -15,7 +15,7 @@
 - [PR #652](https://github.com/yqh-core/dev-tools/pull/652) 已于 2026-12-28 合并为最新应用代码基线：主页视觉 E2E 的 9 处导航等待统一使用 Playwright `waitUntil: 'domcontentloaded'`；现有文本、可见性、同意状态、主题、视口和截图断言均保留。精确 PR HEAD 的 CI、Build、Main Verify、CoderKit / API Studio Pages Preview 均成功；API Studio validation 按变更范围正确跳过。
 - #627 已于 2026-12-18 CLOSED：Production Smoke #50257338617 的 `production-homepage-visual` 实际执行并 8/8 PASS，320×740、360×800、390×844、1440×900 截图与几何证据已留档。PR #652 是 2026-12-28 的后续测试稳定性加固（导航等待从 `load` 改为 `domcontentloaded`，保留原断言），不重新打开 #627，也不推翻既有生产验收。#652 本身为测试代码变更，不代表新的生产部署或新的生产验收。第三方资源导致旧 `load` 超时仍是推测，不得写成已证实根因。Issue #622 也已 CLOSED，范围为独立的 route-marker / Phone Parser / crawl 验收。
 
-### 当前待办与隔离
+- Follow-up candidate: sticky JavaScript `y` flag UI is tracked separately in [Issue #664](https://github.com/yqh-core/dev-tools/issues/664); defer until the current P0-F correctness fixes (#658 / #662) are validated and closed.\n\n### 当前待办与隔离
 - [PR #654](https://github.com/yqh-core/dev-tools/pull/654) 将 weekly schedule 改为九站只读爬取，精确检查虽成功，但 PR 未合并。按 2026-12-28 主站优先决定，暂缓合并和启用九站扩展；不得据此启动姐妹站内容、SEO 或部署改造。
 - [PR #655](https://github.com/yqh-core/dev-tools/pull/655) 是 API Studio UX 证据文档，不是 DigDevBox Main SEO 产品批次；不要把它计入主站 SEO 完成度。
 - [PR #649](https://github.com/yqh-core/dev-tools/pull/649) 的旧 P0-D 验收说明不得作为当前最新 handoff；后续以本续记和当前 Main 证据为准。
@@ -71,7 +71,7 @@
 Official references: https://developers.google.com/search/updates ; https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors ; https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap ; https://developers.google.com/search/docs/fundamentals/ai-optimization-guide .
 
 ### Commercialization
-- Free-first remains unchanged: all user-facing features remain free; organic Search is the acquisition path; no paywall, paid API, subscription, affiliate or sponsorship path.
+- All user-facing tools and core features remain free; organic Search is the acquisition path. No paywall, paid API or subscription. After Main quality closure, relevant ads / affiliate referrals / third-party lead generation may be evaluated with transparent disclosure; lead capture requires separate explicit opt-in and must never reuse or sell free-tool inputs.
 - AdSense [Issue #196](https://github.com/yqh-core/dev-tools/issues/196) remains BLOCKED / UNKNOWN pending owner-side Sites approval, ads.txt crawler, Policy Center Regulatory/TCF, Privacy & Messaging / certified CMP and actual consent-flow evidence. No account, CMP, consent, ad placement, Auto ads, review request or Production setting changed.
 - No user action is required for the current code/documentation batches. If owner-side AdSense evidence becomes the only remaining blocker, request the exact account screenshots/exports at that time.
 
