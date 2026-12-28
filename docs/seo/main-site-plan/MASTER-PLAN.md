@@ -1,6 +1,19 @@
+## Current authoritative continuation — 2026-12-29 03:06 +08
+
+- Current Main: `c0033a9d65142a668de82f399420c5e2619f1f6e`; Main CI #52364381085 and Verify #52364381072 SUCCESS. Post-deploy SEO smoke #52364462991, production crawl #52364462931 and API Studio smoke #52364463012 SUCCESS. These workflow results do not establish a new product deployment; accepted Production application marker remains `b682438a83d03ab97f7ee9c9743ce983a74689f6`.
+- Batch 0 closed; P0-F Regex Tester PR #682 merged.
+- P0-G Basic Auth PR #704 remains Draft at `6ae6dbaa7cba8c8cd1578c49876e4bcd09ced450`, based on prior Main `009b1c7e...`. Verify #52363225129 remains IN_PROGRESS in its Chromium E2E cohort; typecheck/build passed, API Studio validation skipped; no exact-head CI run found. Refresh to current Main and require fresh exact-head CI/Verify before merge.
+- P0-H Issue #698 remains research-only behind P0-G. Main-only execution; no traffic or Search Console performance data accessed.
+- Separate open-source WSL repository is not present in the connected 18-repository inventory or owner-scoped search. Do not use DigImg's private runner.
+- Preserve six-video methodology, SEO Growth Engineering Skill, S1–S12 / S1′ freezes, all-free/local-first product and privacy boundaries.
+
+See [03:06 execution checkpoint](../methodology/execution-checkpoint-2026-12-29-0306.md).
+
+---
+
 # DigDevBox 主站 SEO 完整建设总计划（执行版）
 
-## Latest authoritative continuation — 2026-12-29 (P0-F exact-head validation)
+## Historical checkpoint — 2026-12-29 (P0-F exact-head validation)
 
 **Scope:** DigDevBox Main only — `https://www.digdevbox.com/` / `yqh-core/dev-tools`. No GSC, GA4, Bing performance, visits, impressions, clicks, rankings, search-volume, ad-performance or revenue data was accessed.
 
