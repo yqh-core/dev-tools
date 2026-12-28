@@ -1426,6 +1426,9 @@ tools:
       title: Decode Outlook Safe Links in batches
       intro: Paste one Microsoft Outlook Safe Links URL per line to decode a list of email links in one pass.
       instructions: Blank lines are ignored. Each non-empty row is decoded independently, original line numbers are preserved, and only successful destinations are included when you copy results.
+      extractMessage: Extract links from email text
+      noLinksFound: No Outlook Safe Links URLs were found in the pasted text.
+      sourcePosition: "Line {line}, column {column}"
       placeholder: Paste one Outlook Safe Links URL per line...
       decode: Decode links
       copy: Copy successful URLs
