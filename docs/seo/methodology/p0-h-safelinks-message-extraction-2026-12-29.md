@@ -13,8 +13,8 @@ Users commonly copy a complete email, forwarded message, or raw HTML source rath
 
 - Treat pasted plain text and pasted HTML source as inert text. Never parse or render active HTML, use DOMParser/innerHTML, load resources, fetch wrappers or destinations, navigate, follow redirects, or transmit pasted content.
 - Discover Outlook Safe Links wrapper candidates only. Reuse `inspectSafeLinksURL` as the sole final URL validator/decoder; do not duplicate or weaken exact-host, HTTPS-wrapper, HTTP(S)-destination or five-layer nesting rules.
-- Preserve source order, duplicate occurrences, 1-based line/column and zero-based JavaScript UTF-16 code-unit offsets. Use an occurrence identity because multiple wrappers may occur on one line.
-- Keep existing one-URL-per-line and single-link workflows unchanged.
+- Preserve source order, duplicate occurrences, 1-based line/column and zero-based JavaScript UTF-16 code-unit offsets. Handle LF, CRLF and CR-only line breaks. Use an occurrence identity because multiple wrappers may occur on one line.
+- Keep existing one-URL-per-line and single-link workflows unchanged. The message workflow has its own collapsed input area, explicit extract/copy controls, empty/limit states and an adjacent local-only/no-fetch/no-safety-verdict notice.
 - Bound message input to 100,000 UTF-16 code units, candidates to 100, and each candidate to 8,192 code units. Show explicit errors rather than silently truncating.
 - Decode only `&amp;` inside the extracted candidate URL; do not HTML-decode or interpret the pasted document.
 - Keep decoded destinations inert, non-clickable text. A decode is not a reputation check, safety scan, or safety verdict; users should retain Microsoft Safe Links protection.
@@ -24,7 +24,7 @@ Users commonly copy a complete email, forwarded message, or raw HTML source rath
 - `src/tools/safelink-decoder/safelink-decoder.service.ts`: bounded inert-text extraction and source-position metadata.
 - `src/tools/safelink-decoder/safelink-decoder.service.test.ts`: multiple links, UTF-16 positions, inert HTML source, entity handling, duplicate occurrences, malformed rows, size/count bounds and punctuation cases.
 - `src/tools/safelink-decoder/safelink-decoder.vue`: explicit extraction action, occurrence-safe rendering and visible extraction errors.
-- `src/tools/safelink-decoder/safelink-decoder.e2e.spec.ts`: browser-level no-network/no-navigation assertion.
+- `src/tools/safelink-decoder/safelink-decoder.e2e.spec.ts`: browser-level no-network/no-navigation assertion plus 320px/390px overflow checks for the dedicated message UI.
 - `locales/en.yml`, `locales/zh.yml`: English and Chinese UI labels.
 
 ## Validation and release state
