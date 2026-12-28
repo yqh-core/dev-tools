@@ -1,4 +1,20 @@
-# Current Mainline pointer — 2026-12-18 (PR #631 / #633 / #634 merged; Batch 0 Production acceptance complete)
+# Current Mainline pointer — 2026-12-28 (PR #656 merged; Main-only scope)
+
+> **Main-site SEO master plan:** Scope remains limited to https://www.digdevbox.com/ / yqh-core/dev-tools. The current execution plan, 121-tool competitor matrix, batch board and SOP are maintained in [docs/seo/main-site-plan/](main-site-plan/README.md). The six-video method and execution skill remain the required operating baseline.
+
+**Main HEAD before this follow-up:** `b682438a83d03ab97f7ee9c9743ce983a74689f6` (PR #656 merged). PR #650 and #652 are also merged. #622 and #627 remain closed; #627's Production homepage visual lane passed 8/8 on 2026-12-18.
+
+**Next Main task:** P0-F Regex Tester / Regex Memo. Research: [P0-F record](methodology/p0-f-regex-tester-and-memo-research-2026-12-28.md). The narrow next code candidate is the existing JavaScript sticky `y` flag UI and regression tests; do not alter locked public copy without S1′ unfreeze.
+
+**Required method sources:** [Six-video integrated methodology](methodology/six-video-integrated-methodology-v1.0.md), [SEO Growth Engineering Skill](skill/SKILL.md), [Main-site master plan](main-site-plan/MASTER-PLAN.md), [batch plan](main-site-plan/BATCH-PLAN.md), [121-tool competitor matrix](main-site-plan/TOOL-COMPETITOR-MATRIX.md).
+
+**Commercialization:** All user-facing tools remain free. Organic Search is the acquisition path. After Main quality closure, relevant advertising, affiliate referrals and third-party lead generation may be evaluated with clear commercial disclosure; lead sharing requires separate explicit opt-in and may never reuse user-entered tool data. AdSense Issue #196 remains BLOCKED / UNKNOWN; no account or consent settings changed.
+
+**WSL boundary:** The current GitHub connection exposes 18 `yqh-core` repositories and does not expose a confirmed WSL environment repository. No WSL runner, token or workflow was changed or claimed as tested.
+
+---
+
+## Historical pointer — 2026-12-18 (superseded by the current Mainline pointer above)
 
 > **Main-site SEO master plan:** Scope remains limited to https://www.digdevbox.com/ / yqh-core/dev-tools. The current execution plan, 121-tool competitor matrix, batch board and SOP are maintained in [docs/seo/main-site-plan/](main-site-plan/README.md). Do not expand to sibling sites or inspect traffic, rankings or analytics during this phase.
 
