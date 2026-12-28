@@ -4,7 +4,7 @@
 
 **Main HEAD before this follow-up:** `b682438a83d03ab97f7ee9c9743ce983a74689f6` (PR #656 merged). PR #650 and #652 are also merged. #622 and #627 remain closed; #627's Production homepage visual lane passed 8/8 on 2026-12-18.
 
-**Next Main task:** P0-F Regex Tester / Regex Memo. Research: [P0-F record](methodology/p0-f-regex-tester-and-memo-research-2026-12-28.md). The narrow next code candidate is the existing JavaScript sticky `y` flag UI and regression tests; do not alter locked public copy without S1′ unfreeze.
+**Next Main task:** P0-F Regex Tester / Regex Memo, implementation tracked in [Issue #664](https://github.com/yqh-core/dev-tools/issues/664). Research: [P0-F record](methodology/p0-f-regex-tester-and-memo-research-2026-12-28.md). The narrow next code candidate is the existing JavaScript sticky `y` flag UI and regression tests; do not alter locked public copy without S1′ unfreeze.
 
 **Required method sources:** [Six-video integrated methodology](methodology/six-video-integrated-methodology-v1.0.md), [SEO Growth Engineering Skill](skill/SKILL.md), [Main-site master plan](main-site-plan/MASTER-PLAN.md), [batch plan](main-site-plan/BATCH-PLAN.md), [121-tool competitor matrix](main-site-plan/TOOL-COMPETITOR-MATRIX.md).
 
