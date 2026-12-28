@@ -1,4 +1,4 @@
-# Current Mainline pointer — 2026-12-29 01:35 JST (P0-F merged; WSL2 and Google guidance refresh under review)
+# Current Mainline pointer — 2026-12-29 (P0-F merged; PR #690 documentation closeout in progress)
 
 > **Authoritative implementation scope:** DigDevBox Main only — `https://www.digdevbox.com/` / `yqh-core/dev-tools`. Sibling sites remain deferred. No GSC, GA4, Bing performance, visits, impressions, clicks, rankings, search volume, ad performance or revenue data was inspected.
 
