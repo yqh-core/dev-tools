@@ -1197,3 +1197,8 @@ No new routes, public copy, search/traffic measurement, advertising or Productio
 - [Current Mainline execution checkpoint](methodology/execution-checkpoint-2026-12-15-mainline-current.md): exact Main SHA, accepted batches, validation state and current P1 queue.
 
 No new route, public SEO copy, traffic measurement, analytics, advertising or Production configuration is included.
+
+
+## WSL2 local validation runbook
+
+The DigDevBox Main WSL2 exact-SHA local validation procedure is maintained at [`docs/operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md`](../operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md). It runs the existing Main quality gates locally without registering or rerouting a GitHub Actions runner. Local results must be recorded separately from GitHub CI/Verify, Preview, Production acceptance and Google indexing. The DigImg `digimg-wsl2` runner remains repository-scoped to `yqh-core/digimg` and must not be reused for this repository.
