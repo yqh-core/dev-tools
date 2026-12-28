@@ -26,7 +26,7 @@
 
 **Bounded decision:**
 - **Keep:** current route, encode/decode behavior, local-first processing, existing code snippets, input validation and current security explanations.
-- **Candidate Fix (verify during implementation):** when the request URL field uses `http:`, show an adjacent, contextual warning that Basic Auth credentials are not encrypted in transit and HTTPS is required outside local testing. Keep HTTP available for localhost/test endpoints; do not silently rewrite URLs or block a valid development workflow.
+- **Candidate Fix (verify during implementation):** when the request URL field uses `http:`, surface the existing approved HTTPS security guidance next to the URL field so the risk is contextual. Keep HTTP available for localhost/test endpoints; do not silently rewrite URLs or block a valid development workflow. Reuse approved wording; if genuinely new public copy is required, obtain the existing S1′ clearance before changing it.
 - **Do not build:** no new auth route, no speculative server-config generator, no language-snippet expansion without direct evidence, no new SEO page, and no title/H1/meta/copy changes under the current freeze.
 - **Acceptance:** test HTTP warning visibility and recovery to HTTPS; preserve local-only behavior (the URL is never fetched); rerun the existing unit/E2E suite at an exact SHA; verify keyboard/screen-reader announcement and 320px layout. Any product change requires the normal exact-head CI/Verify and applicable Main/Production gates.
 
