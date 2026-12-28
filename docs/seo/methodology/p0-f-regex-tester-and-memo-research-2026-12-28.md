@@ -77,7 +77,7 @@ Regex Memo 的内容是有价值的速查表，但当前并非完整的现代 Ja
 - [x] 直接竞品功能核查（Regex101 / RegExr）
 - [x] 替代方案与社区反馈样本核查
 - [x] JavaScript flag 语义与 MDN 核验
-- [ ] Sticky `y` UI + service + E2E implementation
+- [ ] Sticky `y` UI + service + E2E implementation — tracked in [Issue #664](https://github.com/yqh-core/dev-tools/issues/664)
 - [ ] 本地完整测试 / CI / Verify
 - [ ] Production validation（仅当变更影响可部署页面时，按既有 release gate 执行）
 
