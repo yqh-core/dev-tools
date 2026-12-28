@@ -59,6 +59,22 @@ Google's current sitemap documentation says `<lastmod>` is optional and is used 
 4. Maintain one SEO plan and one evidence ledger. Reconcile Issue #64 and the existing operating model rather than opening parallel plans.
 5. Consider copy/guide changes only after formal S1′ clearance. Keep the existing route architecture and avoid low-value page expansion.
 
+## Current official-update review — 2026-12-29
+
+The live [Google Search documentation updates](https://developers.google.com/search/updates) page was checked on 2026-12-29. Its current dated entries include:
+
+- **2026-12-11 — UGC Fresh Data Program eligibility:** clarifies eligibility for public forum and Q&A platforms, creator attribution and QAPage examples. DigDevBox is a developer-tools site, not a forum/Q&A platform; no UGC/Fresh Data implementation is warranted.
+- **2026-12-09 — explicit video files:** clarifies crawl access to explicit video files for sites hosting significant explicit-video content. This is not applicable to DigDevBox's current product scope.
+- **2026-12-07 — sitemap guidance migration:** ports still-relevant guidance including W3C Datetime timezone requirements for `<lastmod>`, redirects to robots-blocked URLs and avoiding curly quotes in manually authored XML. Keep the current sitemap generator's no-`lastmod` behavior until a verifiably accurate significant-content timestamp exists; if timestamps are ever added, validate W3C Datetime and timezone semantics.
+- **2026-11-27 — 404 troubleshooting:** Google's updated guide covers when to ignore 404s, sitemap removal for deleted URLs and avoiding blanket redirects to the homepage. Preserve explicit 404 semantics; do not redirect unrelated missing routes to the homepage.
+- **2026-11-24 — ranking documentation:** Google consolidated principles for ranking results, communicating ranking updates and feedback. This reinforces that no single SEO trick guarantees rankings; continue with helpful, reliable content and technical eligibility.
+- **2026-06-15 — `llms.txt`:** Google states it is not needed for Google Search and does not improve or harm Search visibility/rankings. Do not add it as an SEO deliverable.
+- **2026-05-15 — AI optimization guide:** Google emphasizes non-commodity content and reiterates ordinary SEO fundamentals. For DigDevBox, translate this into demonstrably useful task execution, correct edge-case handling, transparent privacy/limitations and original tested examples—not AI-only schema, prompt bait or bulk pages.
+
+**Decision:** these updates do not justify changing DigDevBox's frozen routes, titles, metadata, canonical, locale, sitemap policy or public copy. The actionable maintenance is limited to existing 404/canonical/sitemap regression gates and product-level evidence of distinct utility. Community discussions remain anecdotal and are not ranking rules.
+
+Source: https://developers.google.com/search/updates (checked 2026-12-29, Asia/Tokyo).
+
 ## Evidence labels
 
 - **VERIFIED:** GitHub issue/PR/workflow evidence explicitly listed above.
@@ -67,4 +83,4 @@ Google's current sitemap documentation says `<lastmod>` is optional and is used 
 - **NOT ACCESSED:** traffic, GSC, GA4, ranking, search volume, ad performance, and revenue.
 
 ---
-Last checked: 2026-12-29 (Asia/Tokyo). Current Main: `7eeca57ebc2cebb669cdc998e755f723735c09eb`. Main CI #52346854644 and Verify #52346854664: SUCCESS; post-merge Verify `main-validation` was skipped.
+Last checked: 2026-12-29 (Asia/Tokyo). Main documentation HEAD: `6f762b12d3ce5104aaf35e0856f4d7b4532bcb83`. P0-G PR #691 exact-head CI and Verify were IN_PROGRESS at 01:50 JST; see current Mainline pointer for live status.
