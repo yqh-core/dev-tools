@@ -23,8 +23,8 @@ Mission: turn real user demand into discoverable, useful, trustworthy pages/tool
 14. Default read-only. Repository changes, commits, PRs, merges, publishing, deployment, DNS, AdSense review and frozen-page changes require explicit action-specific authorization; authorization for one action does not imply authorization for another.
 15. Reuse verified baselines; avoid repetitive full-site audits. Inspect changed scope unless evidence warrants wider work.
 16. Recheck current Google Search Central updates for policy-sensitive work. Treat official documentation as policy guidance; treat Search Central Community and forum responses as qualitative, non-authoritative signals. Record dates, separate anecdote from verified source facts, and never convert forum examples into ranking guarantees.
-16. Finish with verified facts, work done, unchanged scope, blockers, next action and authorization status.
-17. For JavaScript SEO, read the current rules in `knowledge/dynamic-rules.md`: indexable pages must not emit a conflicting source/rendered canonical or rely on JavaScript to remove an initial `noindex`.
+17. Finish with verified facts, work done, unchanged scope, blockers, next action and authorization status.
+18. For JavaScript SEO, read the current rules in `knowledge/dynamic-rules.md`: indexable pages must not emit a conflicting source/rendered canonical or rely on JavaScript to remove an initial `noindex`.
 
 ## Modules
 - Demand/keywords/SERP: modules/01-demand-keywords.md
