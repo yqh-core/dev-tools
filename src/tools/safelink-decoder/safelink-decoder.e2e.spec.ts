@@ -123,16 +123,8 @@ test.describe('Tool - Outlook Safe Links batch decoder', () => {
     const first = 'https://nam01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.com%2Fone';
     const second = 'https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.org%2Ftwo';
     const message = 'Hello 😀, please review: ' + first + '; and also ' + second + '. Regards';
-    const requested: string[] = [];
-    page.on('request', request => {
-      if (
-        request.url().includes('safelinks.protection.outlook.com')
-        || request.url().startsWith('https://example.com/')
-        || request.url().startsWith('https://example.org/')
-      ) {
-        requested.push(request.url());
-      }
-    });
+    const requestsAfterInput = [] as string[];
+    page.on('request', request => requestsAfterInput.push(request.url()));
     await page.getByTestId('safelink-batch-input').locator('textarea').fill(message);
     await page.getByTestId('safelink-message-extract').click();
     const results = page.getByTestId('safelink-batch-result');
@@ -143,7 +135,7 @@ test.describe('Tool - Outlook Safe Links batch decoder', () => {
     await expect(page.getByTestId('safelink-batch-summary')).toHaveText('2 of 2 links decoded; 0 failed.');
     await expect(results.getByRole('link')).toHaveCount(0);
     expect(page.url()).toContain('/safelink-decoder');
-    expect(requested).toEqual([]);
+    expect(requestsAfterInput).toEqual([]);
   });
 
 });
