@@ -83,7 +83,7 @@ describe('regex-tester', () => {
 
 describe('regex-tester sticky flag', () => {
   it('requires a match at the current lastIndex and does not scan ahead', () => {
-    const sticky = new RegExp('a', 'dy');
+    const sticky = /a/dy;
     sticky.lastIndex = 1;
     expect(sticky.exec('ba')?.index).toBe(1);
     sticky.lastIndex = 0;
