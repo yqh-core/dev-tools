@@ -1,3 +1,17 @@
+## Latest operating pointer — 2026-12-29 03:34 +08
+
+**Scope:** DigDevBox Main only — `yqh-core/dev-tools` / `https://www.digdevbox.com/`. Other-site SEO implementation remains deferred.
+
+- Main HEAD: `8d8bde0edb730d03e424866c0b17846da24ae4c0`.
+- P0-G Basic Auth Generator is integrated by PR #704 (product merge `764aa41ef1290418c2751561dbf3d3df1b588a33`); exact-head CI and Verify both passed. PR #708 is a closed duplicate.
+- P0-H Issue #698 source review is complete. Decision: DIFFERENTIATE with bounded, browser-local whole-message text extraction of Outlook Safe Links. Preserve existing workflows; pasted email/HTML remains inert; no fetch, render, navigation, redirects, telemetry or safety verdict. Acceptance matrix and limits are in [the execution checkpoint](methodology/execution-checkpoint-2026-12-29-0334.md).
+- Google Search Central update log checked 2026-12-29: retain truthful sitemap freshness, correct 404/410 behavior, canonical parity and people-first distinct task utility. No frozen SEO copy/routes/metadata changed.
+- The separately described open-source WSL repository is still not identified. Exact URL required; do not reuse the private DigImg runner or migrate workflows.
+- All tools remain free/local-first; future affiliate/lead partnerships must be disclosed and user-initiated. Never sell or forward free-tool inputs.
+- No traffic, GSC, GA4, rankings, search volume, ad performance or revenue data accessed. Documentation updates do not imply a Production deployment.
+
+---
+
 ## Latest execution update — 2026-12-29 03:32 +08 (P0-G merged; P0-H unblocked)
 
 - P0-G product merge commit: `764aa41ef1290418c2751561dbf3d3df1b588a33` (PR #704 squash merge); subsequent documentation-only SEO sync commits are on top of this merge. PR #704 exact-head CI #52366874811 and Verify #52366874850 both SUCCESS on `b3b0e1e903d8043b7b9d4b8a7148384178baed50`; the three-file diff was reviewed before merge.
