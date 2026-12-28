@@ -114,7 +114,8 @@ test.describe('Tool - Basic Auth generator', () => {
     const requestUrl = page.getByTestId('basic-auth-request-url').locator('input');
     await requestUrl.focus();
     await expect(requestUrl).toBeFocused();
-    await requestUrl.fill('http://api.example.com/resource');
+    await requestUrl.fill('');
+    await page.keyboard.type('http://api.example.com/resource');
     await expect(page.getByTestId('basic-auth-https-guidance')).toBeVisible();
 
     const dimensions = await page.evaluate(() => ({
