@@ -1,6 +1,6 @@
 import { Buffer } from 'node:buffer';
 import { describe, expect, it } from 'vitest';
-import { buildBasicAuthExamples, decodeBasicAuthHeader, hasBasicAuthControlCharacters } from './basic-auth-generator.service';
+import { buildBasicAuthExamples, decodeBasicAuthHeader, hasBasicAuthControlCharacters, shouldShowBasicAuthHttpsGuidance } from './basic-auth-generator.service';
 import { textToBase64 } from '@/utils/base64';
 
 describe('decodeBasicAuthHeader', () => {
@@ -92,5 +92,35 @@ describe('buildBasicAuthExamples', () => {
   it('rejects credentials embedded in the request URL', () => {
     expect(() => buildBasicAuthExamples('https://user:secret@example.com/'))
       .toThrow('Do not embed credentials');
+  });
+});
+
+describe('shouldShowBasicAuthHttpsGuidance', () => {
+  it('shows guidance for valid non-loopback HTTP targets', () => {
+    expect(shouldShowBasicAuthHttpsGuidance('http://api.example.com/v1/resource')).toBe(true);
+    expect(shouldShowBasicAuthHttpsGuidance('http://192.0.2.10/resource')).toBe(true);
+  });
+
+  it('does not show guidance for HTTPS targets', () => {
+    expect(shouldShowBasicAuthHttpsGuidance('https://api.example.com/v1/resource')).toBe(false);
+  });
+
+  it('keeps localhost and localhost subdomains usable without guidance', () => {
+    expect(shouldShowBasicAuthHttpsGuidance('http://localhost:8080')).toBe(false);
+    expect(shouldShowBasicAuthHttpsGuidance('http://localhost.:8080')).toBe(false);
+    expect(shouldShowBasicAuthHttpsGuidance('http://api.localhost:8080')).toBe(false);
+    expect(shouldShowBasicAuthHttpsGuidance('http://dev.api.localhost:8080')).toBe(false);
+  });
+
+  it('keeps IPv4 and IPv6 loopback targets usable without guidance', () => {
+    expect(shouldShowBasicAuthHttpsGuidance('http://127.0.0.1:8080')).toBe(false);
+    expect(shouldShowBasicAuthHttpsGuidance('http://127.255.255.255:8080')).toBe(false);
+    expect(shouldShowBasicAuthHttpsGuidance('http://[::1]:8080')).toBe(false);
+  });
+
+  it('does not show guidance for invalid URLs or embedded credentials', () => {
+    expect(shouldShowBasicAuthHttpsGuidance('not a URL')).toBe(false);
+    expect(shouldShowBasicAuthHttpsGuidance('ftp://api.example.com')).toBe(false);
+    expect(shouldShowBasicAuthHttpsGuidance('http://user:secret@api.example.com')).toBe(false);
   });
 });
