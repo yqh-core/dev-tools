@@ -1,3 +1,21 @@
+## Latest authoritative continuation — 2026-12-29 01:56 JST (P0-G current-Main PR #694; crawl evidence recorded)
+
+**Scope:** DigDevBox Main only — `https://www.digdevbox.com/` / `yqh-core/dev-tools`. No GSC, GA4, Bing performance, traffic, rankings, search volume, ad performance or revenue data was accessed.
+
+- **Main HEAD:** `aa6afa563e174fcfdd279f835bdfe05a2be4586e` (PR #692 docs-only merge). Accepted Production marker remains `b682438a83d03ab97f7ee9c9743ce983a74689f6`.
+- **Batch 0:** Issue #622 CLOSED; Smoke #52335555227 passed 32-route browser/Googlebot marker parity and homepage visual 8/8. Main-only Production crawl #52335555095 passed 260/260 HTTP 200, 0 404, 0 redirects and 0 crawler transport errors.
+- **P0-F:** PR #682 merged; Issue #657 CLOSED; exact-head CI/Verify passed.
+- **P0-G:** [PR #694](https://github.com/yqh-core/dev-tools/pull/694) is the current-Main implementation PR for the existing Basic Auth Generator. Exact head `c03ebcd381bf5731baa1085efedd74f5f19eeea0`; exact-head CI #52352587780 and Verify #52352587729 were QUEUED at 01:56 JST. Keep Draft until both checks are terminal-success and the diff is reviewed. Do not treat the earlier superseded PR #691 checks as acceptance.
+- **P0-G change:** Python Requests example now uses explicit UTF-8 Base64 Authorization header to match the tool's own generated header and Node sample. Keep the RFC 7617 charset interoperability caveat. No route, title, H1, meta, public copy, canonical, sitemap, locale, account, history, cloud, telemetry or paid feature change.
+- **Technical crawl:** OpenSEO audit `c6eb2429-14ce-4c54-acd8-6e82b4f7be3d` fetched 50/50 pages, with 174 discovered URLs outside the sample. All returned rows were HTTP 200 and had one H1. Only informational provider heuristics were reported: 17 long titles, 16 long descriptions, 2 short descriptions. These are not Google ranking rules. Keep S1–S12 / S1′ title/meta/public-copy freeze; no bulk edits. See [crawl evidence](../methodology/main-site-technical-crawl-2026-12-29.md).
+- **WSL:** PR #690 merged the Main exact-SHA local validation runbook; it is not a self-hosted runner migration. The independent open-source WSL repository remains unidentified in the connected inventory. Exact repository URL is required; DigImg's private runner must not be reused.
+- **Google Search Central:** preserve truthful Sitemap and 404 semantics, original/rendered canonical consistency, initial-HTML indexability and people-first utility. UGC/video updates do not apply; no `llms.txt` task.
+- **Commercialization:** all user-facing features remain free/local-first. Future partner, affiliate and lead referrals must be relevant, disclosed and privacy-safe; leads are separate, optional and user-initiated. Never forward free-tool inputs. AdSense #196 remains BLOCKED / UNKNOWN.
+
+---
+
+## Historical execution records
+
 ## Latest authoritative continuation — 2026-12-29 01:50 JST (P0-G Basic Auth implementation in progress)
 
 **Scope:** DigDevBox Main only — `https://www.digdevbox.com/` / `yqh-core/dev-tools`. No GSC, GA4, Bing performance, visits, impressions, clicks, rankings, search volume, ad performance or revenue data was accessed.
