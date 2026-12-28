@@ -15,6 +15,13 @@
 - [PR #652](https://github.com/yqh-core/dev-tools/pull/652) 已于 2026-12-28 合并为当前 Main HEAD：主页视觉 E2E 的 9 处导航等待统一使用 Playwright `waitUntil: 'domcontentloaded'`；现有文本、可见性、同意状态、主题、视口和截图断言均保留。精确 PR HEAD 的 CI、Build、Main Verify、CoderKit / API Studio Pages Preview 均成功；API Studio validation 按变更范围正确跳过。
 - #627 已于 2026-12-18 CLOSED：Production Smoke #50257338617 的 `production-homepage-visual` 实际执行并 8/8 PASS，320×740、360×800、390×844、1440×900 截图与几何证据已留档。PR #652 是 2026-12-28 的后续测试稳定性加固（导航等待从 `load` 改为 `domcontentloaded`，保留原断言），不重新打开 #627，也不推翻既有生产验收。#652 本身为测试代码变更，不代表新的生产部署或新的生产验收。第三方资源导致旧 `load` 超时仍是推测，不得写成已证实根因。Issue #622 也已 CLOSED，范围为独立的 route-marker / Phone Parser / crawl 验收。
 
+### P0-E 完成 / P0-F 下一批研究结论（2026-12-28）
+- P0-E [PR #650](https://github.com/yqh-core/dev-tools/pull/650) 已合并到当前 Main；内部关键词主意图已从 \`numeronym\` 调整为 \`numeronym generator\`，不改变公开文案/标题/URL/功能/索引信号。Issue #645 已 CLOSED / completed。
+- P0-F 是现有 Regex Tester 与 Regex Memo 两个路由：\`/regex-tester\`（debug）和 \`/regex-memo\`（lookup）。两者职责不同，保持独立 URL，不扩展引擎/语言页面。
+- 已完成源码和竞品审查：[P0-F Regex Tester / Regex Memo 审查](../methodology/p0-f-regex-tester-and-memo-audit-2026-12-28.md)。确认的优先问题：空 pattern 时匹配结果与 replacement preview 语义不一致（PR #658 已修复、待验证）；当前源码没有工具级输入长度上限但指南称长度受限；Regex Memo 的点号说明遗漏 U+2028/U+2029；Regex Tester 需要补 320px E2E。公开文案和标题仍受 S1′ 冻结约束。
+- 下一步先验收 PR #658；输入上限须先通过真实浏览器/移动端测量确定，不预设数字；Memo 文案修订等 S1′ 正式解冻后处理。
+- 竞品研究结论：regex101 与 RegExr 在多 flavor、解释、测试套件、社区保存/分享方面成熟；DigDevBox 不追逐其付费 AI/云社区功能，优先做轻量、免费、无账号、浏览器原生 JavaScript 语义、Worker 超时隔离与本地输入处理。
+
 ### 当前待办与隔离
 - [PR #654](https://github.com/yqh-core/dev-tools/pull/654) 将 weekly schedule 改为九站只读爬取，精确检查虽成功，但 PR 未合并。按 2026-12-28 主站优先决定，暂缓合并和启用九站扩展；不得据此启动姐妹站内容、SEO 或部署改造。
 - [PR #655](https://github.com/yqh-core/dev-tools/pull/655) 是 API Studio UX 证据文档，不是 DigDevBox Main SEO 产品批次；不要把它计入主站 SEO 完成度。
