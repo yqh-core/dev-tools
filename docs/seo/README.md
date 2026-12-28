@@ -2,7 +2,7 @@
 
 - Main base: `0e2014299edb491dfbf8671306cca88ad58d6fb1`; accepted Production application marker remains `b682438a83d03ab97f7ee9c9743ce983a74689f6`. No deployment is implied.
 - P0-G Basic Auth PR #704 and SEO documentation PR #711 are merged. Main push CI #52370395506 and Verify #52370395368 reached SUCCESS.
-- P0-H Issue #698 is now in implementation on `feat/p0-h-safelinks-message-extraction-20261229`. The feature adds an explicit whole-message extraction action to the existing Safe Links page; existing single-link and one-URL-per-line workflows remain intact.
+- P0-H Issue #698 is implemented in Draft PR [#712](https://github.com/yqh-core/dev-tools/pull/712) from `feat/p0-h-safelinks-message-extraction-20261229`. The feature adds an explicit whole-message extraction action to the existing Safe Links page; existing single-link and one-URL-per-line workflows remain intact.
 - Safety contract: inert pasted text only; exact existing decoder reused; preserve order, duplicates, line/column/UTF-16 offsets; explicit 100k input / 100 candidate / 8,192-character candidate limits; no fetch, navigation, active HTML, external API or telemetry; decoded destinations remain non-clickable and carry no safety verdict.
 - Exact-head CI/Verify and browser acceptance are pending PR creation/review. No local WSL run or Production deployment is claimed.
 - The separate open-source WSL repository remains unidentified among the 18 connected `yqh-core` repositories; exact URL is required. Do not reuse DigImg's private runner or reroute workflows.
