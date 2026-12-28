@@ -5,7 +5,7 @@
 **Implementation base:** `0e2014299edb491dfbf8671306cca88ad58d6fb1`.
 **P0-G:** PR #704 merged; post-merge Main CI/Verify SUCCESS.
 **SEO docs:** PR #711 merged; post-merge Main CI/Verify SUCCESS.
-**P0-H:** Issue #698 implementation started on `feat/p0-h-safelinks-message-extraction-20261229`. Existing `/safelink-decoder/` only; explicit inert-text whole-message extraction, preserve current modes, source positions and duplicates, bounded input/candidates, no network/navigation/active HTML/telemetry/safety verdict. Exact-head CI/Verify pending.
+**P0-H:** Issue #698 is implemented in Draft PR [#712](https://github.com/yqh-core/dev-tools/pull/712), branch `feat/p0-h-safelinks-message-extraction-20261229`. Existing `/safelink-decoder/` only; explicit inert-text whole-message extraction, preserve current modes, source positions and duplicates, bounded input/candidates, no network/navigation/active HTML/telemetry/safety verdict. Exact-head CI/Verify pending.
 **Production:** accepted application marker remains `b682438a83d03ab97f7ee9c9743ce983a74689f6`; no deployment is implied.
 **WSL:** separate open-source repository URL still required; do not reuse DigImg private runner or change workflow routing.
 
