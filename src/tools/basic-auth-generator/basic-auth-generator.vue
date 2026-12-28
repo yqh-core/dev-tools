@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { buildBasicAuthExamples, decodeBasicAuthHeader, hasBasicAuthControlCharacters, shouldShowBasicAuthHttpsGuidance } from './basic-auth-generator.service';
+import {
+  buildBasicAuthExamples,
+  decodeBasicAuthHeader,
+  hasBasicAuthControlCharacters,
+  shouldShowBasicAuthHttpsGuidance,
+} from './basic-auth-generator.service';
 import { useCopy } from '@/composable/copy';
 import { textToBase64 } from '@/utils/base64';
 
