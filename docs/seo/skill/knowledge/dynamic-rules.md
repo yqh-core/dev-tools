@@ -6,7 +6,7 @@ Search policies, Search Console reports, rich result eligibility and AI search i
 
 **Scope:** Google Search crawling, rendering, canonical selection and indexability for JavaScript-powered HTML pages. These rules are current platform guidance, not a ranking guarantee.
 
-### 2026-12-17 — canonical URL consistency before and after rendering
+### 2025-12-17 — canonical URL consistency before and after rendering
 
 Google's canonicalization guidance says to make the preferred URL clear in the original HTML and keep JavaScript from changing that canonical link. For indexable JavaScript pages:
 
@@ -18,7 +18,7 @@ Google's canonicalization guidance says to make the preferred URL clear in the o
 
 **DigDevBox application:** the Main SSR/prerender and hydrated tool layout share `canonicalUrl()`. PR #613 adds a browser regression for the existing `/json-workspace/` route that compares the original response and post-hydration canonical, requiring exactly one in both states and identical absolute URLs. This confirms the existing design; it does not authorize a canonical policy or route change.
 
-### 2026-12-15 — noindex and JavaScript rendering
+### 2025-12-15 — noindex and JavaScript rendering
 
 Google may skip rendering and JavaScript execution after it encounters an initial `noindex` directive; changing or removing that directive later with JavaScript is not a reliable indexability strategy. Therefore:
 
@@ -28,7 +28,7 @@ Google may skip rendering and JavaScript execution after it encounters an initia
 
 **DigDevBox application:** `/api-studio/` is deliberately an app-only, non-indexable shell. Its source `noindex,follow`, no-canonical and no-Sitemap treatment is intentional; do not copy that rule to public tool or guide pages.
 
-### 2026-12-09 — smaller core updates
+### 2025-12-09 — smaller core updates
 
 Google clarified that smaller core updates can happen continuously, not only during named broad core updates. Do not treat a named update as the only time content improvements can matter, and do not attribute a site's change to a particular update without evidence. Continue improving usefulness, task completion and technical integrity; do not make reactive bulk changes based only on update timing.
 
