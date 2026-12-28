@@ -1629,6 +1629,7 @@ tools:
       title: 从邮件正文提取链接
       intro: 可粘贴邮件正文、转发内容或原始 HTML 源码。仅提取 Outlook Safe Links 地址，输入内容始终作为普通文本处理。
       placeholder: 粘贴包含 Outlook Safe Links 的邮件或消息...
+      inputLabel: 邮件或消息正文
       extract: 提取并解码链接
       copy: 复制解码后的目标地址
       summary: "已解码 {success}/{total} 条提取链接，失败 {failed} 条。"
