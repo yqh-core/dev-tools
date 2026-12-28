@@ -46,3 +46,11 @@
 - P0-G superseded candidate: [PR #701](https://github.com/yqh-core/dev-tools/pull/701), closed without merge.
 - Main SEO handoff: [PR #703](https://github.com/yqh-core/dev-tools/pull/703).
 - Next action: monitor PR #704's exact-head CI/Verify to terminal state; if green, review its three-file diff and proceed through the existing P0-G acceptance. No duplicate workflow dispatch.
+
+
+## Basic Auth competitor workflow notes
+
+- Current competitor pages commonly expose copy-ready cURL / fetch / Python snippets and a decoder workflow; some also foreground local/browser-only processing, offline use or token-only copying. Examples reviewed: https://tools.msar.me/basic-auth, https://instantly.tools/tools/basic-auth-generator, https://dartbrowser.com/tools/basic-auth-generator/.
+- DigDevBox already provides local generation/decoding, masked decoded-password display, validated request URL input and cURL/Node/Python examples. The current P0-G change is a correctness fix, not a feature-count exercise.
+- Public competitor pages are feature evidence, not verified customer-review sentiment. Do not invent ratings, user quotes, market share or customer feedback. Token-only copy, downloads and offline readiness are future hypotheses only; require a real task/acceptance case before building.
+- A concrete compatibility signal exists in Requests issue #6094: Requests string credentials use Latin-1 in its Basic Auth helper, creating non-Latin-1 interoperability issues. See https://github.com/psf/requests/issues/6094 and RFC 7617 https://www.rfc-editor.org/rfc/rfc7617/. The current Python example uses explicit UTF-8 bytes with an inline server `charset="UTF-8"` caveat; do not imply all servers accept UTF-8.
