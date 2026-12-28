@@ -33,8 +33,11 @@
 - Lead generation 仅能通过单独、明确、可撤回的用户主动提交与知情同意；必须披露接收方、用途和必要字段。严禁出售、转发用户粘贴到免费工具中的代码、JSON、token、文件、密钥或其他工具输入。
 - AdSense Issue #196 继续按现有状态 BLOCKED / UNKNOWN；本续记不构成审核授权，不修改广告、CMP、consent 或账户设置。
 
-### WSL 开源环境的可见性边界
-本次 GitHub 连接当前可列出的 `yqh-core` 仓库为 18 个，未发现可确认对应新 WSL 环境的仓库；按仓库名搜索 WSL 也没有返回匹配项。不得猜测仓库身份、替用户改其 runner / token / workflow，或声称已验证该环境。拿到准确仓库 URL 或完成 GitHub App 仓库授权后，再独立审查其 README、脚本、凭据处理、权限最小化、runner 生命周期、成本和可复现性；它不改变主站 SEO 范围。
+### WSL2 开源执行环境与仓库可见性（2026-12-28）
+- 当前连接可列出 18 个 `yqh-core` 仓库；没有发现独立命名的 WSL 仓库，但已找到 WSL2 执行环境记录：`yqh-core/digimg` 的 Issues [#79](https://github.com/yqh-core/digimg/issues/79)、[#114](https://github.com/yqh-core/digimg/issues/114)、[#128](https://github.com/yqh-core/digimg/issues/128) 和 [PR #143](https://github.com/yqh-core/digimg/pull/143)。
+- 已记录的环境为 Ubuntu 24.04.5、Node 22.16.0 / npm 10.9.2，专用自托管 Runner `digimg-wsl2-01` / `digimg-wsl2`。但 Issue #79 的最新记录显示 6 个任务排队、0 个正在执行；完整 WSL 重启后的动态网关/Runner 恢复仍未得到最终证明。旧 Windows Runner #65 仍隔离。不要重复排队、不要使用 Hosted Compute，也不要在 Runner 恢复前继续向 DigImg 推送会触发 CI 的变更。
+- DigImg 是私有仓库，WSL2 自托管 Runner 对其额度隔离有价值。DigDevBox 主站仓库 `yqh-core/dev-tools` 是公开仓库；GitHub 官方文档明确标准 GitHub-hosted runners 在公开仓库免费且不限量，自托管 Runner 也不消耗 included compute。因此主站继续使用现有标准公共 Runner，不为“省额度”而迁移到 WSL；将 WSL 重点用于私有仓库和本地验证即可。参考：https://docs.github.com/en/billing/concepts/product-billing/github-actions
+- 如果用户新建了独立的 WSL 开源仓库，它尚未出现在当前连接可见的 18 个仓库中；取得准确 URL 或完成仓库授权后再审查 README、脚本、凭据处理、权限最小化、Runner 生命周期、成本和可复现性。
 
 ---
 
