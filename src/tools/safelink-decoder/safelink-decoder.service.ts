@@ -137,7 +137,6 @@ export function decodeSafeLinksBatch(input: string): SafeLinksBatchResult[] {
     });
 }
 
-
 export interface SafeLinksMessageResult extends SafeLinksBatchResult {
   occurrence: number
   column: number
@@ -202,12 +201,18 @@ export function extractSafeLinksFromMessage(input: string): SafeLinksMessageResu
     }];
   }
 
-  const matches: Array<{ input: string, offset: number }> = [];
+  const matches: Array<{ input: string; offset: number }> = [];
   const urlPattern = /https:\/\/[^\s<>"']+/gi;
-  let match: RegExpExecArray | null;
 
-  while ((match = urlPattern.exec(input)) !== null) {
+  while (true) {
+    const match = urlPattern.exec(input);
+
+    if (!match) {
+      break;
+    }
+
     const candidate = trimMessageURL(match[0]);
+
     if (!candidate || !isOutlookSafeLinksCandidate(candidate)) {
       continue;
     }
@@ -238,10 +243,16 @@ export function extractSafeLinksFromMessage(input: string): SafeLinksMessageResu
 
     if (value.length > MAX_MESSAGE_URL_LENGTH) {
       return {
-        line, column, offset, occurrence: index + 1, input: value,
+        line,
+        column,
+        offset,
+        occurrence: index + 1,
+        input: value,
         decodedUrl: null,
         error: `Safe Links URL exceeds the maximum length of ${MAX_MESSAGE_URL_LENGTH.toLocaleString()} characters`,
-        scheme: null, host: null, depth: null,
+        scheme: null,
+        host: null,
+        depth: null,
       };
     }
 
@@ -249,17 +260,30 @@ export function extractSafeLinksFromMessage(input: string): SafeLinksMessageResu
       const result = inspectSafeLinksURL(value);
 
       return {
-        line, column, offset, occurrence: index + 1, input: value,
-        decodedUrl: result.url, error: null,
-        scheme: result.scheme, host: result.host, depth: result.depth,
+        line,
+        column,
+        offset,
+        occurrence: index + 1,
+        input: value,
+        decodedUrl: result.url,
+        error: null,
+        scheme: result.scheme,
+        host: result.host,
+        depth: result.depth,
       };
     }
     catch (error) {
       return {
-        line, column, offset, occurrence: index + 1, input: value,
+        line,
+        column,
+        offset,
+        occurrence: index + 1,
+        input: value,
         decodedUrl: null,
         error: error instanceof Error ? error.message : String(error),
-        scheme: null, host: null, depth: null,
+        scheme: null,
+        host: null,
+        depth: null,
       };
     }
   });
