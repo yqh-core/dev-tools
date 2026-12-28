@@ -7,16 +7,15 @@
 - [执行方法 EXECUTION-PLAYBOOK.md](EXECUTION-PLAYBOOK.md)：单工具审查、竞品研究 SOP、SEO 与产品验收、PR 协作、研究模板。
 - [分批执行看板 BATCH-PLAN.md](BATCH-PLAN.md)：Batch 0 生产验收、13 个 P0 子批、63 个 P1、5 个 JSON 配套路由、37 个 P2、3 个 P3 与 6 个非任务簇路线（4 个独立 allowlist + 2 个受控分类兜底）。
 
-## 当前执行重点
+## 当前执行重点（2026-12-28）
 
-**2026-12-19 状态：** P0-D [PR #643](https://github.com/yqh-core/dev-tools/pull/643) 已以 `a716a3a7e687e2920ea67bedecdf111cb28db634` 合并；精确 PR head 的 CI、完整 Verify（596 个 Main Chromium 测试通过）、Build 和 Pages Preview 均通过。合并 SHA 的 Main CI 已通过，Main Verify 正在执行 API Studio validation；Production smoke / crawl 尚未验收，不能标记为生产完成。P0-E [Issue #645](https://github.com/yqh-core/dev-tools/issues/645) 继续等 P0-D 的 Production 门禁闭环。
-
-旧 P0-D 说明保留为历史记录，当前以 [最新执行 checkpoint](../methodology/execution-checkpoint-2026-12-18-mainline-current.md) 为准。
-
-**Batch 0 和 P0-C 已完成 Production acceptance；当前唯一产品代码批次为 P0-D 日期 / Epoch 转换修复。** P0-C [PR #641](https://github.com/yqh-core/dev-tools/pull/641) 已合并为 `ec43cb3ba1974d9e667da2140a5dbc7cc5505d87`。合并 SHA 的 Main CI #50315823311 / Verify #50315823410 均 SUCCESS；精确 Production marker 通过 Smoke #50318523515 和 Main-only Crawl #50318523367（260/260 HTTP 200，0 个 404、重定向跳数、爬虫传输错误和 accepted false positives；26 个 out-of-scope links skipped）。
-
-当前 P0-D [Draft PR #643](https://github.com/yqh-core/dev-tools/pull/643) 基于该验收 SHA，只修改现有 Date Converter、Unix Timestamp Converter 及共享 datetime predicates / SEO workflow / navigation grouping：支持负秒与负毫秒、明确短负数的秒优先与手动毫秒选择，并让两路 Date workflow 与首页/侧栏任务主组成为 Date，同时保留 JWT related links。PR 精确 head CI / Verify / Preview 和人工截图复核尚待终态；不能视为已发布。
-
+- 当前 Main baseline 为 f425ecffd43653f5941e82709ad6c772aae109e8（PR #671 商业化政策文档更新）。最新可部署应用 revision 仍为 6c43250d7fca1d8e32fd69d7a08ab0ea3e3fc64f（PR #650 / P0-E）。
+- #627 首页视觉 Production 验收保持 CLOSED；Issue #622 因 2026-12-28 Production Smoke #52322998482 在 /http-headers/ 返回旧、新 build marker 而重新 OPEN。Main-only crawl #52322998438 的 260/260 HTTP 200 不能替代 marker parity 验收。
+- 当前优先工作是诊断 PR #672：比较 exact successful Cloudflare Pages check 的 deployment-pinned preview 与 Production custom domain；保持 fail-closed，不修改 Cloudflare/DNS/Worker/生产设置，不手动重复 Smoke/Crawl。CI 已 SUCCESS，Main Verify / Build 和 Pages preview 正在执行。
+- P0-F Regex Tester / Regex Memo 暂停；合并后的审查和实现保存在 draft PR #662，待 #622 闭环后再刷新到最新 Main。Issue #664 sticky y flag 保持独立。
+- WSL2 环境已记录在 DigImg Issues #79/#114/#128 与 PR #143；当前 Runner 队列仍有任务等待。主站 dev-tools 是公开仓库，继续使用免费的标准 Hosted runner。
+- 所有产品继续免费；未来 affiliate/referral 和 lead generation 仅在流量/意图证据、合作方匹配、隐私与 consent 就绪后实施。Lead 必须单独主动提交并明确披露，严禁出售或转发免费工具输入。AdSense #196 仍 BLOCKED / UNKNOWN。
+- 不查看 GSC、GA4、Bing、流量、排名、搜索量、广告表现或收益数据。
 ## 原有方法和架构继续有效
 
 本目录不替代 `src/seo/routes.ts`、`src/seo/keyword-map.ts`、`src/seo/clusters.ts`、`src/seo/tool-page.ts`、双语 guide 数据和当前 build/crawl gates。若文档与当前源代码冲突，以当前 Main 源文件和最近已接受的验收记录为准，并在 PR 中修正文档。

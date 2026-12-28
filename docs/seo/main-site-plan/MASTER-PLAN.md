@@ -357,7 +357,7 @@ P1/P2 全量 URL、查询和竞品研究队列见 [121 工具竞品矩阵](TOOL-
 
 ## 7. 执行顺序（一句话版）
 
-**Batch 0 / Foundation Production acceptance 已于 2026-12-18 完成（#622 与 #627 均 CLOSED）→ 按 BATCH-PLAN.md 做 13 个 P0 主关键词工具 → 逐簇完成 63 个 P1 主关键词工具和 5 个 JSON alsoPaths → 做 37 个 P2 长尾和 3 个 P3 投入裁定 → 维护 4 个独立 allowlist + 2 个同分类兜底路线 → 持续维护现有 121 页的产品、指南、内链、技术 SEO 和数据流证据 → 单独等待 owner-side AdSense 证据。**
+**Batch 0 / Foundation 状态：#627 视觉验收已 CLOSED；#622 因 2026-12-28 Production Smoke #52322998482 的 `/http-headers/` 混合 build marker 重新 OPEN，根因 UNKNOWN。Main-only crawl #52322998438 的 260/260 HTTP 200 不关闭 marker gate。P0-F Regex Tester / Regex Memo 暂停，直到 #622 有精确 Production 证据闭环。其后按 BATCH-PLAN.md 继续 13 个 P0 主关键词工具 → 63 个 P1 → 37 个 P2 → 3 个 P3 裁定。**
 
 本计划不会因低流量而暂停产品建设，也不会把流量、排名或收入指标作为当前是否继续优化的门槛。
 

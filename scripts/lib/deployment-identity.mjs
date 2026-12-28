@@ -229,3 +229,38 @@ export function assertLiveDeploymentIdentity(input) {
   }
   return true;
 }
+
+/**
+ * Read the immutable, deployment-specific Cloudflare Pages preview origin
+ * from the successful check for the exact live SHA. This is diagnostic only:
+ * it never substitutes for the production custom-domain identity gate.
+ */
+export function readCloudflareDeploymentPreviewUrl(check, expectedSha) {
+  if (!check || check.name !== 'Cloudflare Pages: coderkit'
+      || check.head_sha !== expectedSha
+      || check.status !== 'completed'
+      || check.conclusion !== 'success') {
+    return '';
+  }
+
+  const summary = String(check.output?.summary ?? '');
+  const links = [...summary.matchAll(/href\s*=\s*(['"])(https:\/\/[^'"]+)\1/gi)]
+    .map(match => match[2]);
+
+  for (const candidate of links) {
+    try {
+      const url = new URL(candidate);
+      if (url.protocol !== 'https:' || url.username || url.password
+          || !/^[a-f0-9-]+\.coderkit\.pages\.dev$/i.test(url.hostname)
+          || (url.pathname !== '/' && url.pathname !== '')
+          || url.search || url.hash) {
+        continue;
+      }
+      return url.origin;
+    }
+    catch {
+      // Ignore malformed or non-Cloudflare links in the check summary.
+    }
+  }
+  return '';
+}
