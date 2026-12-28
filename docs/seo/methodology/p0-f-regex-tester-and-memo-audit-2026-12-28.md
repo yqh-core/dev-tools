@@ -90,15 +90,15 @@
 
 ## 6. Google Search Central 方法约束（2026-12-28 复核）
 
-- 2026-12-17：JavaScript canonical 必须与原始 HTML canonical 保持一致；若无法在原始 HTML 正确设置，应避免先输出冲突 canonical。
-- 2026-12-15：如果页面可能需要被索引，不要在原始 HTML 放置可能被 JavaScript 移除的 noindex；Google 对这种行为不作稳定保证。
-- 2026-12-09：Google 会持续推出较小的核心算法更新；内容质量改进不需要等下一次大型核心更新。
+- 2025-12-17：JavaScript canonical 必须与原始 HTML canonical 保持一致；若无法在原始 HTML 正确设置，应避免先输出冲突 canonical。
+- 2025-12-15：如果页面可能需要被索引，不要在原始 HTML 放置可能被 JavaScript 移除的 noindex；Google 对这种行为不作稳定保证。
+- 2025-12-09：Google 会持续推出较小的核心算法更新；内容质量改进不需要等下一次大型核心更新。
 - 2026-12-07：Sitemap \`lastmod\` 使用有效 W3C Datetime，且只在页面有实质更新时更新。
 - 2026-12-02：AI 功能指导已整合进 AI optimization guide；继续以普通 SEO、真实产品价值和清晰内容为基础，不新增 AI-only schema、LLMs.txt 或模板化长尾页。
 - 官方更新日志：https://developers.google.com/search/updates
 - 官方 AI optimization guide：https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
-- 近期 Search Central 社区讨论中，有站点报告 SSR/FAQ/schema/200/canonical 完整的交互页仍未被索引；论坛案例是个案，不构成 Google 规则，但提醒我们不能把技术可抓取等同于必然收录。应继续证明页面的独立用户价值、初始 HTML 内容和可发现性。
-- 社区案例：https://support.google.com/webmasters/thread/482333549/new-next-js-site-blog-pages-indexing-quickly-but-interactive-exams-tool-pages-are-not-indexed
+- 近期 Search Central 社区案例讨论了博客页较快被发现、交互式考试工具页却未被索引的情况。社区回复建议区分“已发现未抓取”和“已抓取未收录”，检查工具页的独立服务端内容、与模板页的差异及上下文内链；这是个案和专家建议，不是 Google 对 DigDevBox 的诊断，也不构成索引保证。对主站的可迁移结论是：工具页必须在初始 HTML 中呈现具体任务价值，不能只依赖重复的交互组件。不要因此查看或刷新本项目的 Search Console 数据。
+- 社区案例：https://support.google.com/webmasters/thread/482333549/new-next-js-site-blog-pages-indexing-quickly-but-interactive-exams-tool-pages-are-not-indexed?hl=en
 
 ## 7. 决策
 
