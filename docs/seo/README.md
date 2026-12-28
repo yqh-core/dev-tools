@@ -1,3 +1,11 @@
+## Final branch status — 2026-12-29
+
+- Latest documentation-inclusive branch head before this pointer update: `9a9334124b3266a9172782a3c9631691f4fc98c7`.
+- Exact-head check state at that SHA: documentation classifiers QUEUED; Cloudflare API Studio preview IN_PROGRESS. The earlier CI #52392831058 and Verify #52392831060 passed on `6101408...` only; they are not validation of later documentation commits.
+- PR #723 remains Draft and unmerged. Keep the release gate closed until the current documentation-inclusive head has appropriate terminal-success validation and review. No Production deployment is authorized or implied.
+
+---
+
 ## Follow-up status — documentation reconciliation head
 
 - The previous code-inclusive head `6101408a3d6d3392d3d630c3e0e5619de8c7193b` passed exact-head CI #52392831058 and Verify #52392831060.
