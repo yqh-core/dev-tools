@@ -1,15 +1,14 @@
-## Latest execution update — 2026-12-29 03:21 +08 (reconciled to Main 7b3cf82)
+## Latest execution update — 2026-12-29 03:40 +08 (P0-G merged; Main validation running)
 
-- Current Main HEAD: `7b3cf8209a323920939b9ccf52e235439f770519` (PR #703 docs-only). Main push CI #52365451295 and Verify #52365451306 both SUCCESS. Accepted Production application marker remains `b682438a83d03ab97f7ee9c9743ce983a74689f6`; documentation-only changes do not imply a new deployment.
-- P0-F Regex Tester PR #682 is merged. Batch 0 / Issue #622 is closed within its recorded technical acceptance scope.
-- P0-G PR #704 remains Draft at exact head `b3b0e1e903d8043b7b9d4b8a7148384178baed50`, based directly on current Main: 1 commit ahead / 0 behind; only three intended Basic Auth Generator files changed. Exact-head CI #52366874811 SUCCESS; Verify #52366874850 IN_PROGRESS as of 03:21 +08. Do not merge or reuse stale-head checks; inspect terminal Verify and final diff first.
-- P0-H Issue #698 remains research/acceptance-only and gated behind P0-G.
-- Separate open-source WSL repository remains unidentified in the connected 18-repository inventory and owner-scoped WSL search. Require exact URL before inspection/use; never reuse DigImg's private runner.
-- No GSC/GA4/traffic/ranking/search-volume/ad/revenue data accessed. All tools remain free and local-first; preserve S1–S12 / S1′ freezes.
+- Current Main application merge: `764aa41ef1290418c2751561dbf3d3df1b588a33` (P0-G Basic Auth PR #704). Exact-head CI #52366874811 and Verify #52366874850 both SUCCESS.
+- Main push CI #52369646047 and Verify #52369645743 are IN_PROGRESS. Verify's docs-only classifier passed; Main validation is running the curated Chromium cohort; API Studio validation is correctly skipped. CI is running lint. No post-merge acceptance or Production deployment is claimed yet.
+- Accepted Production application marker remains `b682438a83d03ab97f7ee9c9743ce983a74689f6`. Batch 0 / Issue #622 is closed within its scoped technical acceptance; P0-F Regex Tester PR #682 is merged.
+- P0-G changes only the existing Basic Auth service/unit-test/E2E files. Python Requests now explicitly creates UTF-8 Base64 Authorization headers, keeps credentials in environment variables and retains the RFC 7617 server charset caveat.
+- P0-H Issue #698 is next, but product-code work waits for Main push CI/Verify terminal success and refreshed handoff. Existing Safe Links decoder capabilities must be reused; evaluate opt-in whole-message extraction as inert text only, with source offsets, strict URL validation and zero outbound requests.
+- Separate open-source WSL repository remains unidentified among the 18 connected repositories. Do not reuse DigImg's private runner or change runner routing. All tools remain free/local-first; preserve S1–S12 / S1′ freezes.
+- No GSC/GA4/traffic/ranking/search-volume/ad/revenue data accessed. No Production, DNS, Cloudflare, billing, runner, secret or workflow configuration changed.
 
-See [03:21 execution checkpoint](../methodology/execution-checkpoint-2026-12-29-0321.md).
-
----
+See [03:40 execution checkpoint](../methodology/execution-checkpoint-2026-12-29-0340.md).
 
 ---
 
