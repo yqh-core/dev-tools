@@ -130,7 +130,8 @@ test.describe('Tool - Outlook Safe Links batch decoder', () => {
 
     const first = 'https://nam01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.com%2Fdocs';
     const second = 'https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.org%2Fguide';
-    const message = 'Hi team, see ' + first + '.\\nForwarded: <a href="' + second + '">review</a><img src="https://tracker.example/pixel">';
+    const message = `Hi team, see ${first}.
+Forwarded: <a href="${second}">review</a><img src="https://tracker.example/pixel">`;
     const requests: string[] = [];
     const section = page.getByTestId('safelink-message');
 
