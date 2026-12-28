@@ -25,7 +25,6 @@ describe('matchRegex', () => {
     expect(results.map(result => result.index)).toEqual([0, 1, 2]);
   });
 
-
   it('requires sticky matches at lastIndex and continues only when global is also enabled', () => {
     expect(matchRegex('a', 'ba', 'dy')).toHaveLength(0);
     expect(matchRegex('a', 'a a', 'dgy').map(result => result.index)).toEqual([0]);
