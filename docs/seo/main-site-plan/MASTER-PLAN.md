@@ -26,8 +26,8 @@
 
 ### 六视频方法论与 Google 最新规则
 严格继续使用已合并的六视频综合方法和 SKILL v1.0.4：先核实 SERP 任务意图，再看真实竞品产品页和用户反馈，核对本产品真实代码/数据流，作出 Keep / Fix / Differentiate / Do-not-build 决策，再实施和验收；不因关键词变体扩 URL 或生产薄页。
-- 2026-12-17：JS 初始 HTML 与渲染后 canonical 应一致；如无法在初始 HTML 正确提供则不要输出矛盾 canonical。
-- 2026-12-15：可索引页面不可在初始 HTML 先发 `noindex` 再依赖 JS 移除。
+- 2025-12-17：JS 初始 HTML 与渲染后 canonical 应一致；如无法在初始 HTML 正确提供则不要输出矛盾 canonical。
+- 2025-12-15：可索引页面不可在初始 HTML 先发 `noindex` 再依赖 JS 移除。
 - 2026-12-07：Sitemap `lastmod` 用带时区的 W3C Datetime，仅在重要正文/结构化数据/重要链接变化时更新，不能使用构建日期冒充。
 - 2026-12-02：AI 文档合并至 AI optimization guide，普通 SEO 基础仍适用；不做 `llms.txt`、AI-only schema、强制 chunking 或 query-fanout 页面。
 - Google Search Central Community 仅作为补充讨论；Sitemap 有助发现 URL，但不保证抓取或收录。不得因此访问 GSC 或流量报表。
