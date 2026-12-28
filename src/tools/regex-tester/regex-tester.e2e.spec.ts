@@ -139,5 +139,4 @@ test.describe('Tool - Regex Tester isolated execution', () => {
     await expect(panel).not.toContainText('Unicode sets mode');
     await expect(page.getByText(/Invalid regex:/)).toHaveCount(0);
   });
-
 });
