@@ -133,7 +133,7 @@ describe('regex-tester pattern explanation', () => {
   });
 
   it('supports nested Unicode sets and explains active flags', () => {
-    const items = explainRegexPattern('[a-z&&[^aeiou]]', 'v');
+    const items = explainRegexPattern('[\\p{Letter}&&\\p{ASCII}]', 'v');
     expect(items).toHaveLength(1);
     expect(items[0].recognized).toBe(true);
     expect(items[0].explanation).toContain('nested sets');
