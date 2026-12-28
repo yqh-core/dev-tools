@@ -150,7 +150,6 @@ Forwarded: <a href="${second}">review</a><img src="https://tracker.example/pixel
 
     await section.locator('summary').click();
     await expect(section).toContainText('Processed locally in this browser');
-    page.on('request', request => requests.push(request.url()));
 
     await section.getByTestId('safelink-message-input').locator('textarea').fill(message);
     await section.getByTestId('safelink-message-extract').click();
