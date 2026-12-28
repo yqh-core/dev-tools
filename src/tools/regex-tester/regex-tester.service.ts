@@ -124,6 +124,12 @@ export function evaluateRegex(
   flags: string,
   replacement: string,
 ): RegexEvaluation {
+  // An empty pattern means the tester is idle, not a request to insert the
+  // replacement at every string boundary.
+  if (!regex) {
+    return { results: [], replacementPreview: text, sample: '' };
+  }
+
   const results = matchRegex(regex, text, flags);
   const replacementPreview = text.replace(new RegExp(regex, flags), replacement);
 
