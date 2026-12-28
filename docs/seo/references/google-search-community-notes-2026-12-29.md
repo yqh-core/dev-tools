@@ -54,6 +54,23 @@ The thread describes JavaScript-injected navigation and missing descriptive hub 
 **Safe takeaway:** retain regression tests for actual initial-HTML anchors and contextual links from useful hubs. Do not launch bulk indexing requests or infer a crawl-budget problem from forum anecdotes.
 
 
+### 5. Sitemap status can lag actual processing — 2026-12-23 to 2026-12-24
+
+[Thread: Sitemap "could not be read" despite HTTP 200 and valid XML](https://support.google.com/webmasters/thread/482462745/sitemap-could-not-be-read-despite-http-200-and-valid-xml?hl=en)
+
+A Product Expert explained that the Search Console wording can mean Google has not fetched/processed the sitemap yet; a successful HTTP response from a site owner's own logs does not by itself prove that Google's sitemap-processing pipeline has completed. The follow-up discussion also distinguishes URL Inspection fetches from ordinary Googlebot sitemap fetches.
+
+**Safe takeaway:** validate the sitemap directly for XML syntax, response status, robots access, canonical URL membership and truthful metadata. Do not treat a pending Search Console label as proof of a site defect, and do not infer successful Google processing from an unrelated inspection fetch. This is general diagnostic guidance, not a DigDevBox diagnosis.
+
+### 6. Indexing requests and discovered URLs — 2026-12-26 to 2026-12-27
+
+[Thread: Two URLs remain discovered with no recorded crawl despite successful sitemap processing](https://support.google.com/webmasters/thread/482827204/two-urls-remain-discovered-with-no-recorded-crawl-despite-successful-sitemap-processing?hl=en)  
+[Thread: Indexing and crawling](https://support.google.com/webmasters/thread/482916468/indexing-and-crawling?hl=en)
+
+The discussions distinguish a successful live URL test from Google's stored crawl/indexing state. Replies recommend checking whether important pages have meaningful internal referring links, keeping sitemap `lastmod` truthful, and avoiding repeated manual indexing requests. The Dec 27 discussion also notes that a pending sitemap status and a manual-request quota message are not reasons to keep resubmitting.
+
+**Safe takeaway:** preserve strong, relevant contextual links between existing task pages and hubs; keep the current sitemap output truthful; use manual indexing requests sparingly for exceptional URL-level checks. Do not manufacture links, bulk-submit URLs, or interpret community replies as ranking rules.
+ 
 ## Sitemap freshness and `lastmod` — Search Central update 2026-12-07
 
 Google's current [sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) says `<lastmod>` is optional and should be included only when the value is consistently and verifiably accurate. It should describe the last significant page update, not a build or deployment timestamp. A date-only value is valid; if a time is included, include its timezone offset. Google ignores `<priority>` and `<changefreq>`. DigDevBox's current `scripts/build-seo.mjs` generator emits no `<lastmod>`; keep this behavior rather than fabricating freshness values. This is a deliberate accuracy choice, not a missing SEO requirement.
