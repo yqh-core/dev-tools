@@ -84,6 +84,7 @@ jobs:
             inspectLiveDeploymentIdentity,
             inspectNonDeployableMainAdvance,
             inspectProvenDescendantDeploymentIdentity,
+            readCloudflareDeploymentPreviewUrl,
           } from './scripts/lib/deployment-identity.mjs';
           import { pollUntil } from './scripts/lib/deployment-polling.mjs';
           if (process.env.SOURCE_CONCLUSION !== 'success') {
@@ -101,6 +102,7 @@ jobs:
           // or via complete target → live → Main ancestry proof. The final homepage
           // probe must reuse this accepted SHA, not blindly demand the older target.
           let acceptedProductionBuildSha = targetSha;
+          let acceptedCloudflarePreviewUrl = '';
           const checksUrl = 'https://api.github.com/repos/' + process.env.GITHUB_REPOSITORY +
             '/commits/' + targetSha + '/check-runs';
           let cloudflareReady = process.env.WAIT_FOR_DEPLOY !== 'true';
@@ -213,6 +215,7 @@ jobs:
             const cloudflareCheck = matchingCloudflareChecks.find((item) =>
               item.status === 'completed' && item.conclusion === 'success'
             ) ?? matchingCloudflareChecks[0];
+            acceptedCloudflarePreviewUrl = readCloudflareDeploymentPreviewUrl(cloudflareCheck, liveSha);
             return inspectProvenDescendantDeploymentIdentity({
               targetSha,
               liveSha,
@@ -439,13 +442,13 @@ jobs:
           // Revalidate once more at the boundary before any crawler-facing checks.
           await assertMainIsStillCurrent();
 
-          async function get(path, userAgent = ua, timeoutMs = 0) {
+          async function get(path, userAgent = ua, timeoutMs = 0, requestOrigin = origin) {
             const request = {
               redirect: 'follow',
               headers: { 'user-agent': userAgent, 'cache-control': 'no-cache' },
             };
             if (timeoutMs > 0) request.signal = AbortSignal.timeout(timeoutMs);
-            const response = await fetch(origin + path, request);
+            const response = await fetch(requestOrigin + path, request);
             return { response, body: await response.text(), finalUrl: response.url, redirected: response.redirected };
           }
 
@@ -662,6 +665,39 @@ jobs:
                   sequentialProbes.push({ label, error: error?.message || String(error) });
                 }
               }
+              let deploymentPreviewEvidence = {
+                status: 'unavailable',
+                reason: acceptedCloudflarePreviewUrl
+                  ? 'deployment preview comparison was not completed'
+                  : 'exact successful Cloudflare check did not expose a valid deployment-specific preview URL',
+              };
+              if (acceptedCloudflarePreviewUrl) {
+                try {
+                  const [previewBot, previewBrowser] = await Promise.all([
+                    get(path, ua, 10000, acceptedCloudflarePreviewUrl),
+                    get(path, browserUa, 10000, acceptedCloudflarePreviewUrl),
+                  ]);
+                  const expectedPreviewUrl = new URL(path, acceptedCloudflarePreviewUrl).toString();
+                  deploymentPreviewEvidence = {
+                    status: 'probed',
+                    previewOrigin: acceptedCloudflarePreviewUrl,
+                    expectedPreviewUrl,
+                    googlebot: describeBuildMarkerResponse(previewBot),
+                    normalBrowser: describeBuildMarkerResponse(previewBrowser),
+                    stayedOnDeploymentPreview: previewBot.finalUrl === expectedPreviewUrl
+                      && previewBrowser.finalUrl === expectedPreviewUrl,
+                    markersMatchAcceptedProductionBuild: readBuildSha(previewBot.body) === acceptedProductionBuildSha
+                      && readBuildSha(previewBrowser.body) === acceptedProductionBuildSha,
+                    previewUserAgentsAgree: readBuildSha(previewBot.body) === readBuildSha(previewBrowser.body),
+                  };
+                } catch (error) {
+                  deploymentPreviewEvidence = {
+                    status: 'probe-error',
+                    previewOrigin: acceptedCloudflarePreviewUrl,
+                    error: error?.message || String(error),
+                  };
+                }
+              }
               throw new Error(path + ' Production HTML build marker differs from the accepted homepage build: '
                 + JSON.stringify({
                   acceptedProductionBuildSha,
@@ -670,6 +706,7 @@ jobs:
                     normalBrowser: describeBuildMarkerResponse(browser),
                   },
                   sequentialProbes,
+                  deploymentPreviewEvidence,
                 }));
             }
             const decodeHtmlEntities = (value) => {
