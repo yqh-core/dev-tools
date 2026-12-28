@@ -131,3 +131,14 @@ The discussions and Product Expert replies distinguish URLs Google has discovere
 ## Resulting portfolio decision
 
 No new route, keyword-map entry, title, H1, meta description, canonical, sitemap, locale or public-copy change is justified by these community threads. The practical work remains bounded to the existing Main-site product queue and its source-backed correctness/UX acceptance. Community feedback is a prompt for product QA, not a reason to override the six-video method, Google Search Essentials or the frozen SEO decisions.
+
+
+## Supplemental official guidance — 2026-12-01: AI Search and non-commodity value
+
+Google Search Central's [How to be heard within the AI search conversation](https://developers.google.com/search/blog/2026/12/the-ai-search-conversation) (2026-12-01) states that AI Overviews and AI Mode are built on Google's core Search ranking and quality systems, so foundational SEO remains relevant. It recommends content that demonstrates unique expertise or experience and is not commodity material; it also cautions that participation in external discussions should be appropriate and authentic.
+
+Google's [AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) similarly emphasizes useful, reliable, people-first, non-commodity content rather than rephrased common knowledge.
+
+**DigDevBox application:** this does not justify a parallel AEO/GEO system, AI-only schema, prompt-bait pages, or a change to the frozen route/copy/metadata architecture. The practical response is to make existing tools demonstrably better at real developer tasks: verified cross-language output parity, precise validation, representative edge cases, useful error/recovery behavior, clear local-versus-remote processing boundaries, and reproducible examples based on actual implementation. Original engineering explanations should be published only when they add first-hand evidence and pass the existing editorial clearance process.
+
+**Evidence classification:** official Google guidance for the broad principle; the specific product-quality checklist above is an implementation decision for DigDevBox, not a Google ranking factor or guarantee. This supplement does not change the six-video methodology baseline or the S1–S12 / S1′ freeze.
