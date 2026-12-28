@@ -1,0 +1,101 @@
+# Google Search Central Community field notes — 2026-12-29
+
+**Purpose:** translate recent public Search Central Community discussions into cautious product-quality checks for DigDevBox Main. Community replies are anecdotal and non-authoritative; they are not Google ranking rules or a diagnosis of DigDevBox. No GSC, traffic, ranking, search-volume, ad-performance or revenue data was accessed.
+
+## Official baseline
+
+- [Google Search Essentials](https://developers.google.com/search/docs/essentials): helpful, reliable, people-first content, crawlable links and clear page language remain core practices; technical eligibility does not guarantee crawling, indexing or serving.
+- [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content): evaluate original information, effort, accuracy, first-hand experience, trust and whether visitors complete their goal; avoid scaled, repetitive pages made primarily for search engines.
+- [Crawling and indexing FAQ](https://developers.google.com/search/help/crawling-index-faq): sitemap submission helps discovery but does not guarantee crawling or indexing.
+- [Page indexing report guidance](https://support.google.com/webmasters/answer/7440203): distinguish discovered-but-not-crawled from crawled-but-not-indexed; non-indexed URLs can be intentional or low-value, and 100% indexing is not a goal.
+- [Canonical guidance](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls): align redirects, canonical annotations, internal links and sitemap entries; canonical is a signal, not a command.
+- [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics): crawling, rendering and indexing are separate stages; keep important content and canonical signals clear in initial HTML.
+
+
+## Official Search Central updates — December 2026
+
+- **December 17 — crawling documentation migration:** Google moved several crawling topics to its Crawling Infrastructure site. The update log says functionality did not change; the move and wording clarify that some guidance applies to multiple Google crawling products. Do not treat the URL migration itself as an SEO change. [Search documentation updates](https://developers.google.com/search/updates).
+- **December 15 — JavaScript canonicalization:** Google added explicit guidance that a JavaScript-injected canonical should match the canonical in the original HTML. If JavaScript cannot preserve that value, omit the original canonical rather than emit conflicting values; avoid multiple canonical tags. DigDevBox already relies on pre-rendered canonical output, so preserve initial/rendered parity and keep the current canonical regression checks. [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics).
+- **December 9 — `noindex` with JavaScript:** Google clarified that behavior around rendering pages containing an initial `noindex` may be undefined or change. If a page should be indexed, do not ship `noindex` in initial HTML and expect JavaScript to remove it later. Intentionally excluded routes should keep their static noindex policy stable; indexable routes must not transiently emit noindex. [Search documentation updates](https://developers.google.com/search/updates).
+- **December 7 — sitemap freshness:** see the `lastmod` section below; it is optional and must represent a verifiable significant page update.
+
+## Recent community discussions reviewed
+
+### 1. Similar tool pages on a new site — 2026-12-22
+
+[Thread: Many similar tool pages discovered but not indexed](https://support.google.com/webmasters/thread/482327575/many-similar-tool-pages-discovered-but-not-indexed-on-a-new-site-%E2%80%94-best-practices?hl=en)
+
+A site owner described roughly 250 similarly structured tool pages. A Product Expert reply emphasized reassessing whether each page provides meaningful distinct value, rather than treating sitemap submission or a minimum word count as a solution.
+
+**Safe takeaway:** shared UI components are not inherently a problem; interchangeable task value is. For every existing DigDevBox route, the useful review question is whether its task, examples, output, edge cases, explanation and workflow are meaningfully distinct. Do not manufacture paragraphs or pages to satisfy a word-count target.
+
+### 2. Interactive tool pages versus informational pages — 2026-12-22
+
+[Thread: Next.js informational pages indexed faster than interactive exam tools](https://support.google.com/webmasters/thread/482333549/new-next-js-site-blog-pages-indexing-quickly-but-interactive-exams-tool-pages-are-not-indexed?hl=en)
+
+The discussion distinguishes URLs not yet crawled from pages crawled but not selected for indexing. Replies recommend checking representative pages, canonical consistency, crawlable hub links and whether task-specific instructions/results are visible in server-rendered content.
+
+**Safe takeaway:** keep DigDevBox's pre-rendered task descriptions, meaningful initial HTML, crawlable internal anchors and route-specific tool purpose. A successful HTTP 200 or a sitemap entry is not evidence that Google rendered or indexed the page.
+
+### 3. Why should another tool page be indexed? — 2026-12-25
+
+[Thread: Relaunched tool directory with many pages not indexed](https://support.google.com/webmasters/thread/482646852/relaunched-in-november-google-showed-16-pages-then-dropped-most-of-them-in-december?hl=en-AU)
+
+A Product Expert response questioned whether another site provides enough unique value in a crowded tool category and pointed to Google's scaled-content policy. This is an expert's qualitative opinion in a particular discussion, not a Google statement about every tool site.
+
+**Safe takeaway:** use the question as a product-design test: why would a developer choose DigDevBox for this task? The answer must be a verifiable advantage in correctness, workflow, privacy, speed, usability, transparent limitations or useful combinations—not keyword repetition.
+
+### 4. Static discovery paths for utility tools — 2026-12-19
+
+[Thread: Blogger tool pages discovered but not crawled](https://support.google.com/webmasters/thread/481941977/blogger-tool-pages-discovered-not-indexed-never-crawled-despite-sitemap-links?hl=en)
+
+The thread describes JavaScript-injected navigation and missing descriptive hub content; community replies discuss crawl prioritization and repeated indexing requests. The case is platform-specific and does not prove the same defect exists on DigDevBox.
+
+**Safe takeaway:** retain regression tests for actual initial-HTML anchors and contextual links from useful hubs. Do not launch bulk indexing requests or infer a crawl-budget problem from forum anecdotes.
+
+
+### 5. Sitemap status can lag actual processing — 2026-12-23 to 2026-12-24
+
+[Thread: Sitemap "could not be read" despite HTTP 200 and valid XML](https://support.google.com/webmasters/thread/482462745/sitemap-could-not-be-read-despite-http-200-and-valid-xml?hl=en)
+
+A Product Expert explained that the Search Console wording can mean Google has not fetched/processed the sitemap yet; a successful HTTP response from a site owner's own logs does not by itself prove that Google's sitemap-processing pipeline has completed. The follow-up discussion also distinguishes URL Inspection fetches from ordinary Googlebot sitemap fetches.
+
+**Safe takeaway:** validate the sitemap directly for XML syntax, response status, robots access, canonical URL membership and truthful metadata. Do not treat a pending Search Console label as proof of a site defect, and do not infer successful Google processing from an unrelated inspection fetch. This is general diagnostic guidance, not a DigDevBox diagnosis.
+
+### 6. Indexing requests and discovered URLs — 2026-12-26 to 2026-12-27
+
+[Thread: Two URLs remain discovered with no recorded crawl despite successful sitemap processing](https://support.google.com/webmasters/thread/482827204/two-urls-remain-discovered-with-no-recorded-crawl-despite-successful-sitemap-processing?hl=en)  
+[Thread: Indexing and crawling](https://support.google.com/webmasters/thread/482916468/indexing-and-crawling?hl=en)
+
+The discussions distinguish a successful live URL test from Google's stored crawl/indexing state. Replies recommend checking whether important pages have meaningful internal referring links, keeping sitemap `lastmod` truthful, and avoiding repeated manual indexing requests. The Dec 27 discussion also notes that a pending sitemap status and a manual-request quota message are not reasons to keep resubmitting.
+
+**Safe takeaway:** preserve strong, relevant contextual links between existing task pages and hubs; keep the current sitemap output truthful; use manual indexing requests sparingly for exceptional URL-level checks. Do not manufacture links, bulk-submit URLs, or interpret community replies as ranking rules.
+ 
+## Sitemap freshness and `lastmod` — Search Central update 2026-12-07
+
+Google's current [sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) says `<lastmod>` is optional and should be included only when the value is consistently and verifiably accurate. It should describe the last significant page update, not a build or deployment timestamp. A date-only value is valid; if a time is included, include its timezone offset. Google ignores `<priority>` and `<changefreq>`. DigDevBox's current `scripts/build-seo.mjs` generator emits no `<lastmod>`; keep this behavior rather than fabricating freshness values. This is a deliberate accuracy choice, not a missing SEO requirement.
+
+## DigDevBox execution checklist
+
+For each existing route batch, answer with source or browser evidence:
+
+1. **Task uniqueness:** what concrete job does this page solve, and where does it differ from the closest alternatives?
+2. **Competitor feedback:** what repeated user complaints or workflow gaps are documented in public competitor feedback? Separate direct evidence from assumptions.
+3. **Product proof:** do examples, validation, outputs, edge cases and failure/recovery behavior prove the claimed benefit?
+4. **Initial HTML:** can a visitor and crawler understand the page purpose without waiting for client-side interaction?
+5. **Discovery:** are useful static anchors present from relevant tool clusters and guides, without arbitrary sitewide link stuffing?
+6. **Canonical integrity:** do final URL, redirect, initial/rendered canonical, internal links and sitemap agree?
+7. **Accessibility and mobile:** can the core task be completed with keyboard and at narrow viewports?
+8. **Privacy and trust:** are data processing, local/remote boundaries, storage, retention and limitations accurately described?
+9. **Decision:** Keep / Fix / Differentiate / Do not build. Do not create a new route merely because a keyword variation exists.
+
+## Boundaries
+
+- These discussions do not establish DigDevBox's indexing status, Google evaluation, crawl demand or ranking prospects.
+- Do not use Search Console, analytics or traffic data in this phase.
+- Do not change frozen S1–S12 / S1′ copy, URLs, titles, H1, metadata, FAQs, canonical, sitemap or locales without the existing formal clearance.
+- Do not add thin pages, word-count padding, AI-only schema, `llms.txt`, query-fanout pages or repeated indexing-request workflows.
+- Keep all tools free and local-first.
+
+---
+Checked 2026-12-29 (Asia/Tokyo).
