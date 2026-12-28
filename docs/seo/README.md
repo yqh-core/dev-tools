@@ -1,21 +1,21 @@
-# Current Mainline pointer — 2026-12-29 (P0-F merged; PR #690 documentation closeout in progress)
+# Current Mainline pointer — 2026-12-29 01:50 JST (P0-G Basic Auth fix in progress)
 
-> **Authoritative implementation scope:** DigDevBox Main only — `https://www.digdevbox.com/` / `yqh-core/dev-tools`. Sibling sites remain deferred. No GSC, GA4, Bing performance, visits, impressions, clicks, rankings, search volume, ad performance or revenue data was inspected.
+> **Authoritative implementation scope:** DigDevBox Main only — `https://www.digdevbox.com/` / `yqh-core/dev-tools`. Sibling-site implementation remains deferred. No GSC, GA4, Bing performance, traffic, rankings, search-volume, ad-performance or revenue data was accessed.
 
-**Latest Main HEAD:** `7eeca57ebc2cebb669cdc998e755f723735c09eb` (PR #682 squash-merged).
-**Accepted Production build marker:** `b682438a83d03ab97f7ee9c9743ce983a74689f6`. The merge SHA contains product-code changes; a docs-only Main Verify result is not Production deployment evidence.
+**Latest Main HEAD:** `6f762b12d3ce5104aaf35e0856f4d7b4532bcb83` (PR #690 documentation-only merge).
+**Last accepted Production build marker:** `b682438a83d03ab97f7ee9c9743ce983a74689f6`; do not substitute a later docs-only Main SHA or an unverified product merge SHA.
 
-## Current gates — checked 2026-12-29 01:35 JST
+## Current gates — checked 2026-12-29 01:50 JST
 
-- Batch 0 Production marker acceptance [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) is CLOSED. Smoke #52335555227 passed browser/Googlebot marker parity across 32 priority routes; homepage visual passed 8/8. Main-only Production crawl #52335555095 passed 260/260 HTTP 200, zero 404s, zero redirects and zero crawler transport errors. These are technical checks, not Google indexing or ranking evidence.
-- P0-F [PR #682](https://github.com/yqh-core/dev-tools/pull/682) is MERGED as `7eeca57ebc2cebb669cdc998e755f723735c09eb`. Merged exact head: `c211918a619da5dec9083f56394197f74116b59b`. Exact-head CI #52343309389 and Verify #52343309366 both SUCCESS; Verify `main-validation` and `build` SUCCESS; API Studio validation correctly SKIPPED. P0-F Issue #657 is CLOSED / completed.
-- Post-merge Main CI #52346854644 and Verify #52346854664 both completed SUCCESS. The Verify `build` job passed; `main-validation` and API Studio were SKIPPED by the workflow classifier. Do not interpret this as a new Production deployment or Production acceptance. The accepted Production marker remains `b682438a...` until separately verified.
-- P0-F implementation remains limited to the existing Regex Tester: active JavaScript flag validation, `u/v` mutual exclusion, empty-pattern preview correctness and focused service/Playwright regressions. No new route, regex engine selector, public title/H1/meta/copy, canonical, sitemap, locale, account, cloud sync or paid feature. The 300 ms Worker timeout/recovery and S1–S12 / S1′ freeze are preserved.
-- PR [#690](https://github.com/yqh-core/dev-tools/pull/690) carries the Main WSL2 exact-SHA runbook, December 2026 Search Central Community notes and Google guidance checkpoint on a clean branch based directly on current Main. Exact-head CI/Verify are required before merge. No Production deployment is requested.
-- WSL boundary: the registered `digimg-wsl2` runner belongs to private `yqh-core/digimg` and must not be reused by public `dev-tools`. The local Main runbook is not a self-hosted runner migration and no local WSL execution is claimed. The newly mentioned standalone open-source WSL environment is not identifiable in the connected repository inventory; do not infer its identity from DigImg.
-- GitHub's current billing guidance says standard hosted runners in public repositories are free. WSL remains useful for reproducible local exact-SHA validation and independent development, but does not bypass GitHub API/secondary rate limits or storage/service quotas.
-- Google Search Central guidance is date-separated: JavaScript canonical consistency (2025-12-17), JavaScript `noindex` behavior (2025-12-15), and the faceted-navigation documentation migration (2025-12-18) are 2025 updates. The 2026-12-07 Sitemap update clarifies accurate `lastmod` and XML authoring. Keep DigDevBox's current no-`lastmod` sitemap rather than inventing build timestamps. Community threads are anecdotal and not ranking rules.
-- Commercialization remains all-free/local-first. Future affiliate/referral/lead programs require relevant partner fit, clear disclosures and privacy readiness. Leads must be optional, user-initiated and separate from tool input; never sell or forward free-tool inputs. AdSense #196 remains BLOCKED / UNKNOWN.
+- **Batch 0 / Issue #622:** CLOSED for scoped Production marker parity and homepage visual acceptance. Smoke #52335555227 passed 32 priority routes and homepage visual 8/8. Main-only crawl #52335555095 passed 260/260 HTTP 200, zero 404s, redirects or crawler transport errors. These are technical acceptance results, not Google indexation or ranking evidence.
+- **Homepage visual / Issue #627:** CLOSED. PR #631 is merged; the homepage visual test contract now triggers the existing Production browser lane without requiring a new site deployment. Keep future UI regressions subject to the same real browser evidence.
+- **P0-F / Regex Tester:** PR #682 merged as `7eeca57ebc2cebb669cdc998e755f723735c09eb`; Issue #657 closed. Exact-head CI/Verify passed. Do not infer Production deployment from docs-only Main validation; the accepted Production marker remains separately tracked above.
+- **P0-G / Basic Auth Generator:** active single product-code WIP is [PR #691](https://github.com/yqh-core/dev-tools/pull/691), exact head `063efe0f157fd3256e9951151eb450698133f02d`, based on Main `6f762b12d3ce5104aaf35e0856f4d7b4532bcb83`. At 01:50 JST both exact-head CI and Verify were IN_PROGRESS. Keep Draft; do not merge or start another product-code batch until both checks are terminal-success and the final diff is reviewed. The change is limited to UTF-8 Basic Auth example generation and focused regressions.
+- **P0-G scope:** existing `/basic-auth-generator` only. Preserve browser-local generation/decode, no live request execution, no credential storage/transmission, existing security boundaries, and S1–S12 / S1′ protected-copy freeze. All user-facing tools remain free.
+- **PR #690:** merged as this Main HEAD. It adds the exact-SHA WSL2 local-validation runbook and dated Google Search Central / community notes. No local WSL run is claimed; the runbook does not register or reroute a GitHub runner.
+- **Separate open-source WSL environment:** not identified in the connected 18-repository `yqh-core` inventory. Do not infer its identity from private `yqh-core/digimg` or its `digimg-wsl2` runner. Obtain the exact repository URL before inspection or use. WSL can support local reproducibility; it does not bypass GitHub API/secondary rate limits or service/storage quotas. Standard hosted Actions on this public repository are not a compute-billing reason to migrate.
+- **Google guidance:** canonical and JavaScript `noindex` clarifications are dated 2025-12-17 and 2025-12-15 respectively; the 2026-12-07 sitemap update requires truthful `lastmod` values and timezone offsets when time is supplied. Keep the current no-`lastmod` generator rather than inventing build timestamps. The latest Dec 2026 official updates on UGC forums and explicit video files are not applicable to this developer-tools site; see the current guidance checkpoint.
+- **Commercialization:** all tools stay free/local-first. Organic Search remains the acquisition channel. Future affiliate/referral/qualified-lead programs require partner fit, clear disclosures, privacy readiness and an optional, separate, user-initiated lead action. Never sell or forward data entered into free tools. AdSense Issue #196 remains BLOCKED / UNKNOWN.
 
 ## Authoritative strategy and references
 
@@ -28,9 +28,7 @@
 - [Google Search guidance checkpoint](references/google-search-guidance-checkpoint-2026-12-29.md)
 - [Main WSL2 local validation runbook](../operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md)
 
-
-
-# Current Mainline pointer — 2026-12-29 00:18 JST (PR #678 merged; #622 still open)
+ (PR #678 merged; #622 still open)
 
 > **Authoritative SEO implementation scope:** DigDevBox Main only — `https://www.digdevbox.com/` / `yqh-core/dev-tools`. Sibling sites remain deferred. No GSC, GA4, Bing performance, visits, impressions, clicks, rankings, search volume, ad performance or revenue data was inspected.
 
