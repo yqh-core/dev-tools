@@ -18,7 +18,7 @@
 - All tools remain free and browser-local-first. Never sell, transmit or forward user-entered tool inputs. Future lead referrals must be separate, optional, explicit and revocable, disclosing recipient, purpose and exact fields. AdSense remains BLOCKED / UNKNOWN; no review request, ads, CMP, consent or account settings changed.
 - Next bounded action: preserve the Production Smoke mismatch evidence and establish whether the mixed first response / preview user-agent discrepancy is reproducible through an owner-controlled read-only WSL probe. Do not rerun hosted Actions, purge cache, or modify Cloudflare settings without new evidence. After that release gate is closed, select the next source-backed improvement to an existing Main route. Keep sister-site SEO queued.
 
-See [full 07:22 execution checkpoint](../methodology/execution-checkpoint-2026-12-29-0722.md).
+See [full 07:22 execution checkpoint](methodology/execution-checkpoint-2026-12-29-0722.md).
 
 ---
 
