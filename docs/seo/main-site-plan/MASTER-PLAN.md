@@ -13,7 +13,7 @@
 - [PR #629](https://github.com/yqh-core/dev-tools/pull/629) 已合并：SEO 分批计划 v1.1、121 个工具路由与 P0/P1/P2/P3 子批次、Google 2026-12 官方规则更新。
 - [PR #650](https://github.com/yqh-core/dev-tools/pull/650) 已于 2026-12-28 合并：`/numeronym-generator/` 内部主关键词映射改为 `numeronym generator`；定义/参考意图仍由既有指南承接。仅内部映射与回归测试，不改变公开文案、标题、URL、功能、canonical、Sitemap 或 S1′。
 - [PR #652](https://github.com/yqh-core/dev-tools/pull/652) 已于 2026-12-28 合并为当前 Main HEAD：主页视觉 E2E 的 9 处导航等待统一使用 Playwright `waitUntil: 'domcontentloaded'`；现有文本、可见性、同意状态、主题、视口和截图断言均保留。精确 PR HEAD 的 CI、Build、Main Verify、CoderKit / API Studio Pages Preview 均成功；API Studio validation 按变更范围正确跳过。
-- #652 是测试等待条件修复，不是生产验收结果。主页生产视觉问题 [Issue #627](https://github.com/yqh-core/dev-tools/issues/627) 继续 OPEN，直到合并后版本的 Production homepage visual lane 实际执行并 PASS。第三方资源导致 `load` 超时仍是待验证假设，不得写成已证实根因。Issue #622 仅保留其独立的 route-marker / Phone Parser / crawl 已完成范围。
+- #627 已于 2026-12-18 CLOSED：Production Smoke #50257338617 的 `production-homepage-visual` 实际执行并 8/8 PASS，320×740、360×800、390×844、1440×900 截图与几何证据已留档。PR #652 是 2026-12-28 的后续测试稳定性加固（导航等待从 `load` 改为 `domcontentloaded`，保留原断言），不重新打开 #627，也不推翻既有生产验收。#652 本身为测试代码变更，不代表新的生产部署或新的生产验收。第三方资源导致旧 `load` 超时仍是推测，不得写成已证实根因。Issue #622 也已 CLOSED，范围为独立的 route-marker / Phone Parser / crawl 验收。
 
 ### 当前待办与隔离
 - [PR #654](https://github.com/yqh-core/dev-tools/pull/654) 将 weekly schedule 改为九站只读爬取，精确检查虽成功，但 PR 未合并。按 2026-12-28 主站优先决定，暂缓合并和启用九站扩展；不得据此启动姐妹站内容、SEO 或部署改造。
@@ -22,7 +22,7 @@
 - 不查看 GSC、GA4、Bing、流量、排名、搜索量、广告表现或收入数据。只使用代码、真实任务、生产页面、爬取技术证据、竞品公开功能与 Google 官方文档来决定本阶段工作。
 
 ### 下一步执行顺序
-1. 在不部署应用代码的前提下，确认合并后的主页视觉 Production lane 是否能够安全、可重复地执行；若无自动触发路径，检查现有 workflow 的手动触发契约，不新增重复 workflow、不放宽测试、不改生产配置。
+1. 将 #652 的 `domcontentloaded` 加固保留在 Main；下一次真正涉及可部署主站内容/运行时代码的发布，按现有 Post-deploy Smoke 运行 homepage visual lane。#627 已有 8/8 Production PASS，不为制造新证据重复触发昂贵验证，也不新增重复 workflow。
 2. 只有 #627 的真实生产视觉验收闭环后，才推进 BATCH-PLAN 中下一项尚未完成的主站工具任务；保持单一产品代码 WIP，逐批验证真实用户任务、竞品差距、移动端、键盘/无障碍、数据边界、初始 HTML 与 canonical/Sitemap。
 3. 每批记录精确 SHA、测试结果、生产验收阶段和未验证事项；不把 CI / Preview / 生产 HTTP 200 互相替代。
 
