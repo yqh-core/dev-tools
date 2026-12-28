@@ -1,14 +1,14 @@
-## Latest execution update — 2026-12-29 04:55 +08 (P0-H merged; post-merge gates running)
+## Latest execution update — 2026-12-29 (P0-H closeout; P0-I KEEP)
 
-- DigDevBox Main repository: `yqh-core/dev-tools`; merged Main HEAD: `97407954a1c931e4ce309a97db806a9943548a5e` (PR #712 squash merge).
-- P0-H / Issue #698: whole-message Outlook Safe Links extraction is merged into the existing `/safelink-decoder/` route. Existing single-link and URL-per-line workflows remain intact. No new route, public title/H1/meta copy, keyword map, canonical, sitemap, locale route or S1–S12 / S1′ unfreeze.
-- Exact-head CI #52380914317 and Verify #52380914389 both SUCCESS on `0393e60f4e544a330f8d7daa6c5ebfefba79cde3`. Coverage includes unit/service boundaries, browser no-network/no-navigation, source order/duplicates/UTF-16 offsets, LF/CRLF/CR positions, limits, keyboard flow, clipboard and 320px/390px layouts.
-- Post-merge Main CI #52383491665 is IN_PROGRESS and Verify #52383491678 is QUEUED on merge SHA `9740795`. Do not claim post-merge gates complete until terminal SUCCESS; do not dispatch duplicate runs.
-- Accepted Production application marker remains `b682438a83d03ab97f7ee9c9743ce983a74689f6`. This merge is not a Production deployment; no Cloudflare, DNS, Worker, production setting, Runner, billing or secrets change.
-- WSL: current connected inventory lists 18 `yqh-core` repositories; no standalone WSL repository is identified by name/search. DigImg's private runner remains isolated. Do not reroute workflows or claim local WSL validation. Exact repository URL is still needed to inspect and use the user's separate open-source WSL environment.
-- No traffic, GSC, GA4, ranking, search-volume, ad-performance or revenue data accessed. All user-facing tools remain free/local-first; never sell or forward free-tool inputs.
+- Current Main HEAD: `5aa2a0ca2befdb10b1e33734af0f4f3ee5f82c5c`; PR #716 merged a docs-only closeout.
+- P0-H / Issue #698: PR #712 merged on the existing `/safelink-decoder/` route; exact-head CI #52380914317 and Verify #52380914389 passed.
+- Main push CI #52383804015 and Verify #52383803942 passed for the docs-only update.
+- Post-deploy Smoke #52383576549 and SEO production crawl #52383576636 remain IN_PROGRESS; last accepted Production application marker is `b682438a83d03ab97f7ee9c9743ce983a74689f6`. No new Production acceptance is claimed.
+- P0-I Percentage Calculator review: KEEP. Existing seven task modes, explanations, batch and sequential workflows, and 320px keyboard coverage already address the observed user problems; no new code or public-copy change is justified. [Review](methodology/p0-i-percentage-calculator-review-2026-12-29.md).
+- No traffic/GSC/GA4/ranking/search-volume/ad/revenue data used. No sister-site implementation or infrastructure/monetization changes.
+- WSL repository identity remains unresolved; require the exact open-source WSL repository URL before inspecting or using it. DigImg's private runner remains isolated.
+- All tools remain free/local-first. Never sell or forward free-tool inputs; future lead referrals require a separate, disclosed, optional, revocable user action.
 
-See [P0-H merged closeout checkpoint](../methodology/execution-checkpoint-2026-12-29-0455.md).
 
 ---
 
