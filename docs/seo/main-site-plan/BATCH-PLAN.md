@@ -10,7 +10,25 @@
 - **WSL boundary:** DigImg's `digimg-wsl2` runner belongs to private `yqh-core/digimg`; never reuse it for public `dev-tools`. The Main WSL runbook is local validation only. The independent open-source WSL repository mentioned by the owner is not yet identifiable in the connected repository inventory.
 - **Google guidance:** JavaScript canonical consistency (2025-12-17) requires original/rendered canonical agreement; JavaScript `noindex` guidance (2025-12-15) means indexable pages must not ship initial `noindex`; the 2026-12-07 Sitemap update makes truthful significant-change `lastmod` optional. Keep the current no-`lastmod` generator rather than inventing build timestamps. Community threads are anecdotal, not ranking rules.
 - **Commercialization:** all tools remain free/local-first. Future affiliate/referral/lead programs require relevant partner fit, clear disclosure and privacy readiness. Lead capture must be separate, optional, user-initiated and minimal; never sell or forward free-tool inputs. AdSense #196 remains BLOCKED / UNKNOWN.
-- **Next batch:** P0-G Basic Auth Generator (`/basic-auth-generator`) is the next existing-route candidate. Begin with source truth, direct competitor product/feedback evidence, security and usability gaps, then a bounded Keep/Fix/Differentiate decision. No new route, paid tier, public-copy/title/H1/meta changes or S1–S12/S1′ unfreeze.
+- **Next batch:** P0-G Basic Auth Generator (`/basic-auth-generator`) is the next existing-route candidate. Its preflight research is recorded below; implementation remains sequenced after PR #690 documentation closeout. No new route, paid tier, public-copy/title/H1/meta changes or S1–S12/S1′ unfreeze.
+
+### P0-G preflight — Basic Auth Generator (research only; 2026-12-29)
+
+**Current source truth (Main `7eeca57`):**
+- The route already generates an `Authorization: Basic` header, decodes a full header or Base64 token locally, masks decoded passwords by default, and supports an explicit reveal toggle.
+- It already produces copy-ready cURL, Node.js fetch and Python requests examples; keeps credentials in environment variables in snippets; validates absolute HTTP(S) URLs; rejects credentials embedded in URLs; strips fragments; shell-quotes cURL URLs; and blocks username colons/control characters.
+- Unit/E2E coverage already exercises UTF-8, colons in passwords, malformed Base64, control characters, unsafe URL schemes, URL credentials, and the decoded-password reveal/reset behavior. Do not duplicate these features or tests without a demonstrated gap.
+
+**Competitor and standards evidence:**
+- [W3Schools Basic Auth Header Generator](https://www.w3schools.com/tools/tool_basic_auth.php) provides in-browser encode/decode and explains Base64, HTTPS and the username-colon constraint. DigDevBox already has comparable core tasks and a stronger developer handoff with three client snippets, environment-variable placeholders and password masking. Treat this as a product benchmark, not a verified review or user-rating source.
+- [RFC 7617](https://www.rfc-editor.org/rfc/rfc7617) defines the Basic scheme as Base64-encoded user-id/password and says it is not secure without TLS. [MDN HTTP authentication](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication) also explains that credentials accompany requests and that HTTPS/TLS is needed to prevent interception.
+- Public developer discussions repeatedly surface confusion that Base64 is reversible rather than encryption and the need for HTTPS; for example [r/webdev](https://www.reddit.com/r/webdev/comments/1b1d7e8/how_is_this_type_of_authentication_created/) and [r/AskProgramming](https://www.reddit.com/r/AskProgramming/comments/1bn7af8/is_basic_auth_enough_for_personal_application/). These are anecdotal questions, not evidence of DigDevBox user complaints or market demand. No reliable direct review set for the W3Schools tool was found; do not invent feedback.
+
+**Bounded decision:**
+- **Keep:** current route, encode/decode behavior, local-first processing, existing code snippets, input validation and current security explanations.
+- **Candidate Fix (verify during implementation):** when the request URL field uses `http:`, show an adjacent, contextual warning that Basic Auth credentials are not encrypted in transit and HTTPS is required outside local testing. Keep HTTP available for localhost/test endpoints; do not silently rewrite URLs or block a valid development workflow.
+- **Do not build:** no new auth route, no speculative server-config generator, no language-snippet expansion without direct evidence, no new SEO page, and no title/H1/meta/copy changes under the current freeze.
+- **Acceptance:** test HTTP warning visibility and recovery to HTTPS; preserve local-only behavior (the URL is never fetched); rerun the existing unit/E2E suite at an exact SHA; verify keyboard/screen-reader announcement and 320px layout. Any product change requires the normal exact-head CI/Verify and applicable Main/Production gates.
 
 ---
 
