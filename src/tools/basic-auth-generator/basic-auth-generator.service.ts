@@ -112,3 +112,32 @@ export function decodeBasicAuthHeader(input: string) {
     password: decodedCredentials.slice(separatorIndex + 1),
   };
 }
+
+/**
+ * Show transport guidance only for valid, non-loopback HTTP targets.
+ * Local development endpoints intentionally remain usable over HTTP.
+ */
+export function shouldShowBasicAuthHttpsGuidance(requestUrl: string): boolean {
+  let parsed: URL;
+
+  try {
+    parsed = new URL(requestUrl.trim());
+  }
+  catch {
+    return false;
+  }
+
+  if (parsed.protocol !== 'http:' || parsed.username || parsed.password) {
+    return false;
+  }
+
+  const hostname = parsed.hostname.toLowerCase().replace(/\.$/, '');
+  const normalizedHostname = hostname.startsWith('[') && hostname.endsWith(']')
+    ? hostname.slice(1, -1)
+    : hostname;
+  const isLocalhost = normalizedHostname === 'localhost' || normalizedHostname.endsWith('.localhost');
+  const isIpv4Loopback = /^127(?:\.\d{1,3}){3}$/.test(normalizedHostname);
+  const isIpv6Loopback = normalizedHostname === '::1';
+
+  return !isLocalhost && !isIpv4Loopback && !isIpv6Loopback;
+}
