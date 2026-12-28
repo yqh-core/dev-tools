@@ -64,7 +64,7 @@ test.describe('Tool - Basic Auth generator', () => {
     await expect(page.getByTestId('basic-auth-python-requests-example')).not.toContainText('auth=(');
 
     await requestUrl.fill('https://api.example.com/v2/users?q=1&role=admin');
-    await expect(page.getByTestId('basic-auth-curl-example')).toContainText("'https://api.example.com/v2/users?q=1&role=admin'");
+    await expect(page.getByTestId('basic-auth-curl-example')).toContainText(`'https://api.example.com/v2/users?q=1&role=admin'`);
     await expect(page.getByTestId('basic-auth-curl-example')).toContainText(`'https://api.example.com/v2/users?q=1&role=admin'`);
     await expect(page.getByTestId('basic-auth-python-requests-example')).toContainText('https://api.example.com/v2/users?q=1&role=admin');
 
