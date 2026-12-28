@@ -11,7 +11,11 @@
 - The previously recorded active Basic Auth candidate, Issue #726 / PR #727, is now reported by GitHub as **closed / merged** (PR #727 merged at 2026-12-28 23:15:48Z; Issue #726 closed as completed). This supersedes the stale 2026-12-29 07:08 handoff text in Issue #64 that still described PR #727 as Draft/open.
 - PR #727's documented change is limited to the existing `/basic-auth-generator/` route: contextual display of the already-approved HTTPS warning for valid non-loopback HTTP targets; loopback HTTP remains supported; invalid or credential-embedded URLs do not trigger the warning; no URL fetch, rewrite, blocking or credential transmission.
 - P0-F Regex Tester sticky `y` support, PR #723, is also recorded as merged. P0-G Python UTF-8 Authorization-header correction, PR #704, was already merged and must not be repeated.
-- **Not yet re-verified in this checkpoint:** current Main HEAD after PR #727, post-merge Main CI/Verify, exact production deployment marker, and post-deploy Production smoke/crawl. Do not infer these from the PR merge state or predecessor checks. The next release gate is to reconcile these exact states before opening another product-code batch.
+- Main HEAD at PR #728 creation: `495b15b7ecdbd742b62d28363ddf49da2f2c78fc`.
+- Post-merge Main push CI #52406762740: SUCCESS; docs-only classifier passed and code CI was correctly SKIPPED. Main Verify #52406762789: SUCCESS; docs-only classifier and aggregate Build passed; Main browser validation and API Studio validation were correctly SKIPPED by the docs-only policy. These runs validate the documentation-only Main push, not the PR #727 application code.
+- Post-deploy SEO smoke #52406887833: SUCCESS as a workflow, but its `production-smoke` and homepage visual jobs were SKIPPED by the change detector. Do not describe this as a fresh Production smoke pass.
+- SEO Production Crawl audit #52406887826 (run 2079): PENDING at this checkpoint; no job results were available yet. Previous crawl run #2078 was CANCELLED. Exact Production marker and fresh crawl acceptance therefore remain unverified.
+- PR #727 exact-head CI #52404204548 and Verify #52404204561 are both SUCCESS, and GitHub reports PR #727 merged. This does not replace the separate Production acceptance gate.
 - Historical Issue #64 note for PR #727 is stale on merge state and should be corrected in the next issue handoff; retain its no-traffic and scope boundaries.
 
 ## WSL environment
@@ -51,9 +55,8 @@ No fixed keyword density, word-count, heading-count or internal-link-count targe
 - Do not invent traffic, conversion or revenue claims in partner applications. Use only verified, permitted business facts.
 
 ## Next bounded work
-1. Reconcile current Main HEAD and the merge commit for PR #727.
-2. Read exact-head post-merge CI and Verify results; do not transfer predecessor checks.
-3. Confirm the exact Production marker and production smoke/crawl result. Treat technical crawl acceptance as distinct from Google indexation or ranking.
-4. Review the Main-only SEO batch plan against the reconciled tree and choose one evidence-backed existing-route improvement. Keep Issue #197's historical GSC/CTR work out of scope while traffic/GSC data remains disallowed.
-5. Only after Main is closed and stable should sister-site SEO execution be scheduled.
+1. Let Production Crawl run 2079 reach a terminal state and inspect its exact jobs/artifacts; do not repeat the cancelled run without a new diagnostic.
+2. Reconcile the exact Production application marker and whether PR #727's application change is actually deployed; the docs-only post-deploy smoke did not test it.
+3. Review the Main-only SEO batch plan against the reconciled tree and choose one evidence-backed existing-route improvement. Keep Issue #197's historical GSC/CTR work out of scope while traffic/GSC data remains disallowed.
+4. Only after Main is closed and stable should sister-site SEO execution be scheduled.
 
