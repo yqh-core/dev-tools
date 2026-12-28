@@ -1616,9 +1616,6 @@ tools:
       title: 批量解码 Outlook Safe Links
       intro: 每行粘贴一个 Microsoft Outlook Safe Links 地址，一次处理多条邮件链接。
       instructions: 空行会忽略；每条非空行独立解码并保留原始行号。复制时只包含成功提取的目标地址。
-      extractMessage: 从邮件正文提取链接
-      noLinksFound: 未找到 Outlook Safe Links 链接。
-      sourcePosition: "第 {line} 行，第 {column} 列"
       placeholder: 每行粘贴一个 Outlook Safe Links 地址...
       decode: 开始批量解码
       copy: 复制成功结果
@@ -1628,6 +1625,18 @@ tools:
       resultDetails: "目标地址：{scheme} · {host} · 包装层数 {depth}"
       copied: 已复制成功解码的地址。
       copyFailed: 无法访问剪贴板，请手动选择并复制解码结果。
+    message:
+      title: 从邮件正文提取链接
+      intro: 可粘贴邮件正文、转发内容或原始 HTML 源码。仅提取 Outlook Safe Links 地址，输入内容始终作为普通文本处理。
+      placeholder: 粘贴包含 Outlook Safe Links 的邮件或消息...
+      extract: 提取并解码链接
+      copy: 复制解码后的目标地址
+      summary: "已解码 {success}/{total} 条提取链接，失败 {failed} 条。"
+      noLinks: 粘贴的文本中没有找到 Outlook Safe Links 地址。
+      position: "第 {line} 行，第 {column} 列"
+      privacy: "所有处理均在当前浏览器本地完成，不会渲染 HTML、打开或请求任何链接，也不会发送邮件内容。"
+      copied: 已复制解码后的目标地址。
+      copyFailed: 无法访问剪贴板，请手动选择并复制解码后的目标地址。
     guide:
       title: 如何批量解码 Outlook Safe Links
       intro: 本工具只接受 Microsoft Outlook Safe Links 域名下的 HTTPS 包装链接，最多解开五层嵌套。所有操作只解析浏览器中的 URL 文本，不会请求或打开包装链接及目标网站。
