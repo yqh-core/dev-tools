@@ -124,6 +124,10 @@ export function evaluateRegex(
   flags: string,
   replacement: string,
 ): RegexEvaluation {
+  if (!regex) {
+    return { results: [], replacementPreview: text, sample: '' };
+  }
+
   const results = matchRegex(regex, text, flags);
   const replacementPreview = text.replace(new RegExp(regex, flags), replacement);
 
