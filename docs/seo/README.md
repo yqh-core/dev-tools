@@ -1,3 +1,17 @@
+## Authoritative execution update — 2026-12-29 06:09 +08
+
+- Current Main base remains `3506a799babce83ec0b9f6fe2674063ff85a056c`. Active PR #723 currently points to exact head `6101408a3d6d3392d3d630c3e0e5619de8c7193b` (not the earlier `ca8fe484...` documentation checkpoint).
+- Exact-head CI #52392831058: SUCCESS. Exact-head Main Verify #52392831060: SUCCESS; Main build/validation completed. Earlier runs on `ca8fe484...` are historical and are not the current head's evidence.
+- PR #723 remains Draft / unmerged. The current head is documentation-inclusive; this update reconciles the four plan/checkpoint pointers. After these edits, run a fresh exact-head CI + Verify and keep Draft until both are terminal-success and the resulting diff is reviewed. Do not merge or publish Production as part of this documentation sync.
+- P0-F implementation remains limited to the existing `/regex-tester/` route. Preserve Worker isolation, 300 ms timeout/recovery, `u/v` mutual exclusion, zero-width Unicode-safe progression, keyboard/mobile behavior, and S1–S12 / S1′ copy freeze. No new route, public copy, title/H1/meta, canonical, Sitemap, keyword-map, dependency, API, telemetry, upload, account, ads, consent or monetization changes.
+- P0-H Production technical acceptance remains at application marker `97407954a1c931e4ce309a97db806a9943548a5e`; 260/260 HTTP 200 is delivery/crawl acceptance only, not Google indexation or ranking evidence.
+- P0-G Basic Auth UTF-8 parity is already merged in PR #704. The next bounded candidate is existing Issue #726: show the already-approved HTTPS warning beside the URL only for valid non-loopback HTTP targets; keep loopback HTTP usable, do not rewrite/block URLs, and never fetch or transmit credentials. Start only after PR #723 is merged and Main/Production state is reconciled.
+- Separate open-source WSL repository is still not identified in the connected `yqh-core` repository inventory. Exact repository URL is required before inspection/use. Do not reuse DigImg's private runner or change runner routing; no WSL validation is claimed.
+- Commercialization remains all-free and browser-local-first. Organic search is the acquisition strategy; no paywall or paid SEO tool. Never sell or forward free-tool inputs. Any future lead referral must be a separate, optional, explicit, revocable workflow disclosing recipient, purpose and fields; do not collect credentials or sensitive tool inputs.
+- No GSC, GA4, traffic, impressions, clicks, rankings, search-volume, ad-performance or revenue data accessed.
+
+---
+
 ## Latest execution update — 2026-12-29 06:15 +08 (P0-F exact-head checks green; documentation reconciliation in progress)
 
 > DigDevBox Main only. No GSC, GA4, traffic, impressions, clicks, rankings, search volume, ad performance or revenue data accessed.
