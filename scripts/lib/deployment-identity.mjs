@@ -10,18 +10,8 @@ export function readCoderkitPreviewOrigin(summary) {
   if (typeof summary !== 'string') return '';
   const links = [...summary.matchAll(/\bhref\s*=\s*(['"])(https:\/\/[^'"]+)\1/gi)];
   for (const match of links) {
-    let url;
-    try {
-      url = new URL(match[2]);
-    } catch {
-      continue;
-    }
-    if (url.protocol !== 'https:' || url.username || url.password || url.port
-        || !/^[a-z0-9-]+\.coderkit\.pages\.dev$/i.test(url.hostname)
-        || url.pathname !== '/' || url.search || url.hash) {
-      continue;
-    }
-    return url.origin;
+    const validOrigin = match[2].match(/^https:\/\/([a-z0-9-]+\.coderkit\.pages\.dev)\/?$/i);
+    if (validOrigin) return 'https://' + validOrigin[1].toLowerCase();
   }
   return '';
 }
