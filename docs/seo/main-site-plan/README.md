@@ -1,3 +1,14 @@
+## Latest execution reconciliation — 2026-12-29 07:35 +08
+
+- Main documentation HEAD: `799db9ad11236f9b08c4c65990aed83110049acf` after PR #729; post-merge Main CI #52408735959 and Verify #52408735956 both SUCCESS.
+- Production application marker remains `f0fbf14838160225c07bdf046c437f9d893b08c7`. Main-only Production Crawl #52406662096 passed 260/260 HTTP 200. Production Smoke #52406662093 remains unresolved after a transient concurrent Googlebot/browser marker mismatch; sequential probes agreed. Homepage visual was not freshly accepted.
+- The separately mentioned open-source WSL environment remains unidentified: 18 connected owner repositories, no WSL-named repository found, and no exact URL/entrypoint in prior context. Do not claim WSL execution or reuse DigImg's private runner.
+- Next gate: inspect the exact WSL repository and run only the documented read-only multi-round Production / separate Preview marker probes. No hosted reruns, cache purge, Cloudflare/Pages/DNS change or assertion weakening.
+- No traffic/GSC/GA4/ranking/search-volume/ad/revenue data accessed. Preserve all-free/local-first, privacy, S1–S12 / S1′ and Main-first boundaries.
+- Full evidence: [execution checkpoint](methodology/execution-checkpoint-2026-12-29-0735.md).
+
+---
+
 
 ## Latest execution reconciliation — 2026-12-29 07:22 +08 (PR #727 Production deployment and crawl verified; smoke discrepancy isolated)
 
