@@ -29,6 +29,30 @@ test.describe('Tool - Regex Tester isolated execution', () => {
     await expect(panel.getByText('Review syntax')).toHaveCount(2);
   });
 
+
+  test('supports sticky matching, explains the y flag and updates results reactively', async ({ page }) => {
+    await page.getByTestId('regex-input').locator('textarea').fill('a');
+    await page.getByLabel('Text to match:').fill('a a');
+    const panel = page.getByTestId('pattern-explanation');
+    await page.getByText('Sticky (y)', { exact: true }).click();
+    await expect(panel).toContainText('Sticky mode');
+    await expect(page.locator('tbody tr')).toHaveCount(1, { timeout: 5000 });
+
+    await page.getByText('Sticky (y)', { exact: true }).click();
+    await expect(panel).not.toContainText('Sticky mode');
+    await expect(page.locator('tbody tr')).toHaveCount(2, { timeout: 5000 });
+  });
+
+  test('clears sticky mode when a preset without y is selected', async ({ page }) => {
+    await page.getByText('Sticky (y)', { exact: true }).click();
+    const presetField = page.getByText('Verified presets:').locator('..');
+    await presetField.locator('.c-select-input').click();
+    await presetField.locator('.c-select-dropdown-option').filter({ hasText: 'IPv4 address' }).click();
+    await page.getByLabel('Text to match:').fill('Server: 192.168.1.42');
+    await expect(page.getByTestId('pattern-explanation')).not.toContainText('Sticky mode');
+    await expect(page.locator('tbody tr').first().locator('td').nth(2)).toContainText('192.168.1.42', { timeout: 5000 });
+  });
+
   test('supports named groups and JavaScript replacement tokens', async ({ page }) => {
     await page.getByTestId('regex-input').locator('textarea').fill('(?<word>hello)');
     await page.getByLabel('Text to match:').fill('hello world');
