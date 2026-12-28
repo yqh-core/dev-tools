@@ -1,3 +1,17 @@
+## Latest authoritative continuation — 2026-12-29 02:26 JST (P0-G exact-head Verify in progress; no duplicate run)
+
+**Scope:** DigDevBox Main only — `https://www.digdevbox.com/` / `yqh-core/dev-tools`. No GSC, GA4, Bing performance, traffic, rankings, search volume, ad performance or revenue data was accessed.
+
+- **Main baseline:** latest Main `9ca692a0108cb19457b910e3af752e62aa2cb2f0`; Main push CI #52357144109 and Verify #52357144104 completed SUCCESS. The intervening Main change is documentation-only; accepted Production application marker remains `b682438a83d03ab97f7ee9c9743ce983a74689f6`. No new deployment is implied.
+- **P0-G latest code head:** PR #697 is still Draft, head `e602095f30308e21570f5f3a025f0921adec0009`, based on `e80abe16950e93d476551e7f7ffebe642de433d9`. Exact-head CI #52356728036 is SUCCESS. Exact-head Verify #52356728084 is currently IN_PROGRESS; `classify-docs-only` passed, `main-validation` is running the Chromium E2E cohort, and API Studio validation is correctly SKIPPED. This supersedes the older `3301429` attempt recorded below, whose Verify was CANCELLED; do not apply that cancelled result to `e602095`.
+- **Freshness gate:** Main advanced one docs-only commit to `9ca692a...` after PR #697's base. Do not merge or reuse checks across heads. After the current exact-head Verify reaches a terminal state, review the three-file diff and transplant it onto the current Main only if the change remains warranted; then require fresh exact-head CI/Verify. Do not start another product-code batch meanwhile.
+- **Validation restraint:** do not dispatch duplicate CI/Verify runs. Hosted usage/budget restrictions remain a known constraint; a WSL/local run can supplement validation only after the exact open-source WSL repository and its scope are verified. It cannot create GitHub required checks or bypass GitHub API/service limits.
+- **P0-G scope:** existing `/basic-auth-generator` only; generated Python Requests sample uses explicit UTF-8 Base64 Authorization header and environment-variable credentials. Preserve RFC 7617 server-charset caveat, local-only behavior, URL validation, password masking and existing security notes. No live requests, credential storage/transmission, cloud processing, telemetry, route, public copy, metadata, canonical, Sitemap or locale changes.
+- **P0-H Issue #698:** whole-message Safe Links extraction remains research/acceptance only and blocked behind P0-G closure. Pasted email/HTML source must remain inert text; extract only validated Outlook Safe Links; never render active HTML, fetch destinations, follow redirects or issue a safety verdict.
+- **Other boundaries:** Batch 0 and P0-F remain closed/accepted within their recorded technical scope. Main-only SEO implementation remains the priority; other sites are not started. The separate open-source WSL repository is still not identified among the 18 connected `yqh-core` repositories; do not reuse DigImg's private runner. All user-facing tools remain free/local-first; future affiliate/lead referrals must be relevant, disclosed, optional and explicitly user-initiated. Never sell or forward free-tool inputs. AdSense #196 remains BLOCKED / UNKNOWN.
+
+---
+
 ## Latest authoritative continuation — 2026-12-29 02:24 JST (P0-G exact-head Verify cancelled; no retry)
 
 **Scope:** DigDevBox Main only — `https://www.digdevbox.com/` / `yqh-core/dev-tools`. No GSC, GA4, Bing performance, traffic, rankings, search volume, ad performance or revenue data was accessed.
