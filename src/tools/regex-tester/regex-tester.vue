@@ -24,6 +24,7 @@ const multiline = ref(false);
 const dotAll = ref(true);
 const unicode = ref(true);
 const unicodeSets = ref(false);
+const sticky = ref(false);
 const visualizerSVG = ref<ShadowRootExpose>();
 
 watch(unicode, (enabled) => {
@@ -50,6 +51,7 @@ watch(selectedPreset, (value) => {
   dotAll.value = preset.flags.includes('s');
   unicode.value = preset.flags.includes('u');
   unicodeSets.value = preset.flags.includes('v');
+  sticky.value = preset.flags.includes('y');
   selectedPreset.value = '';
 });
 
@@ -72,6 +74,9 @@ const flags = computed(() => {
   }
   else if (unicodeSets.value) {
     value += 'v';
+  }
+  if (sticky.value) {
+    value += 'y';
   }
   return value;
 });
@@ -229,7 +234,7 @@ function scheduleEvaluation() {
 }
 
 watch(
-  [regex, text, replacement, global, ignoreCase, multiline, dotAll, unicode, unicodeSets],
+  [regex, text, replacement, global, ignoreCase, multiline, dotAll, unicode, unicodeSets, sticky],
   scheduleEvaluation,
   { immediate: true },
 );
@@ -283,6 +288,9 @@ watchEffect(
       <n-space>
         <n-checkbox v-model:checked="global">
           <span title="Global search">Global search. (<code>g</code>)</span>
+        </n-checkbox>
+        <n-checkbox v-model:checked="sticky">
+          <span title="Require each match to start at the current lastIndex.">Sticky (<code>y</code>)</span>
         </n-checkbox>
         <n-checkbox v-model:checked="ignoreCase">
           <span title="Case-insensitive search">Case-insensitive search. (<code>i</code>)</span>

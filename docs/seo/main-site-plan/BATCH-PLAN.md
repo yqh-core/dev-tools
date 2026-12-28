@@ -1,3 +1,22 @@
+## Latest execution update — 2026-12-29 06:35 +08 (docs checkpoint reconciled; exact-head release gate held)
+
+> DigDevBox Main only. No GSC, GA4, traffic, impressions, clicks, rankings, search-volume, ad-performance or revenue data accessed.
+
+- Main HEAD / PR base: `3506a799babce83ec0b9f6fe2674063ff85a056c` (live ref checked).
+- P0-F / Issue #664: [PR #723](https://github.com/yqh-core/dev-tools/pull/723), branch `feat/regex-sticky-y-mainline-20261229`, current exact head `ea9301b33c1a159bdddada4b9c016e538e310a81`; 23 commits ahead, 0 behind Main; eight changed paths.
+- Code-inclusive predecessor `1be5904fa4e910dba8d2855034092587a945b9a3`: exact-head CI #52396379347 SUCCESS; exact-head Verify #52396379317 SUCCESS (Main validation and Build SUCCESS; API Studio validation SKIPPED as out of scope).
+- The current `ea9301b` commit changes only four SEO documentation pointers plus one new execution checkpoint. GitHub returned no new PR/push workflow runs for this docs-only SHA at 06:35. The predecessor's green checks do not formally validate this new SHA; keep PR #723 Draft and do not merge until exact-head release evidence is available or the repository's documented docs-only policy explicitly permits a verified equivalent.
+- Product source review on `1be5904`: sticky `y` is included in computed flags, explanation, reactive updates and preset reset. Service tests cover sticky anchoring at `lastIndex`, no scan-ahead, `gy` iteration and zero-width Unicode code-point advancement. Playwright covers explanation, reactive results, preset reset and responsive/keyboard behavior.
+- Scope remains existing `/regex-tester/` only. No public title/H1/meta, canonical, sitemap, keyword map, guide copy, new route, dependency, API, telemetry, upload, account, ads, consent or monetization changes. Worker isolation, 300 ms timeout/recovery and `u/v` mutual exclusion remain intact.
+- PR #723 Preview succeeded for code head `1be5904`; Preview is not Production acceptance. No new Production deployment or Google indexing/ranking claim.
+- Next bounded candidate after P0-F closeout: [Issue #726](https://github.com/yqh-core/dev-tools/issues/726), contextual HTTPS guidance only for valid non-loopback HTTP targets in the existing Basic Auth Generator. Preserve loopback HTTP; no URL rewrite/block, network fetch or credential transmission.
+- P0-G UTF-8 correction PR #704 is already merged. PR #722 superseded; PR #724 closed unmerged. Do not repeat Issue #687 research.
+- Connected owner inventory: 18 `yqh-core` repositories; the separately mentioned open-source WSL environment remains unidentified. Exact repository URL is required before inspection or WSL validation. DigImg's private runner remains isolated.
+- All tools remain free and browser-local-first. Never sell or forward free-tool inputs. Any future lead referral must be separate, optional, explicit and revocable, disclosing recipient, purpose and fields. AdSense remains BLOCKED / UNKNOWN; no ad/CMP/consent/account changes.
+- Detailed checkpoint: [execution-checkpoint-2026-12-29-0630.md](../methodology/execution-checkpoint-2026-12-29-0630.md).
+
+---
+
 ## Latest execution update — 2026-12-29 05:17 +08 (P0-F sticky flag Verify running; Main-only)
 
 - Current Main documentation HEAD: `d7d79f2abd15ec044e49d2939832509843c796d1`; PR #720 is merged (documentation-only).

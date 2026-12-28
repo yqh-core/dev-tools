@@ -63,13 +63,14 @@ type RegExpExecArrayWithIndices = RegExpExecArray & {
 };
 
 /** Evaluate a JavaScript RegExp. This function is called inside a dedicated Worker. */
-export function matchRegex(regex: string, text: string, flags: string): RegexMatch[] {
+export function matchRegex(regex: string, text: string, flags: string, initialLastIndex = 0): RegexMatch[] {
   // An empty pattern is treated as unset, but a non-empty pattern may validly match an empty input.
   if (!regex) {
     return [];
   }
 
   const re = new RegExp(regex, flags);
+  re.lastIndex = initialLastIndex;
   const results: RegexMatch[] = [];
   let match = re.exec(text) as RegExpExecArrayWithIndices | null;
 
