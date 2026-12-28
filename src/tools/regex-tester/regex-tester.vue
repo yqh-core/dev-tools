@@ -26,18 +26,16 @@ const unicode = ref(true);
 const unicodeSets = ref(false);
 const visualizerSVG = ref<ShadowRootExpose>();
 
-const regexValidation = useValidation({
-  source: regex,
-  rules: [
-    {
-      message: 'Invalid regex: {0}',
-      validator: value => new RegExp(value),
-      getErrorMessage: (value) => {
-        const _ = new RegExp(value);
-        return '';
-      },
-    },
-  ],
+watch(unicode, (enabled) => {
+  if (enabled && unicodeSets.value) {
+    unicodeSets.value = false;
+  }
+});
+
+watch(unicodeSets, (enabled) => {
+  if (enabled && unicode.value) {
+    unicode.value = false;
+  }
 });
 
 watch(selectedPreset, (value) => {
@@ -76,6 +74,23 @@ const flags = computed(() => {
     value += 'v';
   }
   return value;
+});
+
+const createRegex = (value: string) => new RegExp(value, flags.value);
+
+const regexValidation = useValidation({
+  source: regex,
+  watch: [flags],
+  rules: [
+    {
+      message: 'Invalid regex: {0}',
+      validator: (value) => createRegex(value),
+      getErrorMessage: value => {
+        createRegex(value);
+        return '';
+      },
+    },
+  ],
 });
 
 const patternExplanation = computed(() => explainRegexPattern(regex.value, flags.value));

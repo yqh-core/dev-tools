@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { evaluateRegexTestCases, explainRegexFlags, explainRegexPattern, matchRegex } from './regex-tester.service';
+import { evaluateRegex, evaluateRegexTestCases, explainRegexFlags, explainRegexPattern, matchRegex } from './regex-tester.service';
 
 const regexesData = [
   {
@@ -133,11 +133,21 @@ describe('regex-tester pattern explanation', () => {
   });
 
   it('supports nested Unicode sets and explains active flags', () => {
-    const items = explainRegexPattern('[a-z&&[^aeiou]]', 'v');
+    const items = explainRegexPattern('[\\p{Letter}&&\\p{ASCII}]', 'v');
     expect(items).toHaveLength(1);
     expect(items[0].recognized).toBe(true);
     expect(items[0].explanation).toContain('nested sets');
     expect(explainRegexFlags('dgimsu').map(item => item.flag)).toEqual(['d', 'g', 'i', 'm', 's', 'u']);
     expect(explainRegexFlags('gimsu').find(item => item.flag === 's')?.explanation).toContain('line terminators');
+  });
+});
+
+describe('regex-tester empty pattern evaluation', () => {
+  it('keeps the replacement preview unchanged when the pattern is unset', () => {
+    expect(evaluateRegex('', 'alpha beta', 'dgimsu', '#')).toEqual({
+      results: [],
+      replacementPreview: 'alpha beta',
+      sample: '',
+    });
   });
 });
