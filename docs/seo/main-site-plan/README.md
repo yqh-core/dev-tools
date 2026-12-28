@@ -1,3 +1,19 @@
+# Current Mainline pointer — 2026-12-29 05:25 +08
+
+> DigDevBox Main only. No traffic, GSC, GA4, rankings, search volume, ad performance or revenue data used.
+
+**Latest Main base:** `ba705553a1c3d7ea9cbf64101e8926397b175ce4`; documentation PR #720 carries the verified closeout.
+**P0-H application:** PR #712 merged at `97407954a1c931e4ce309a97db806a9943548a5e`; exact-head CI/Verify and merge-SHA Main CI/Verify passed.
+**Production:** Smoke #52383576549 SUCCESS; homepage marker confirmed exact SHA `97407954a1c931e4ce309a97db806a9943548a5e`; homepage visual acceptance passed at 320/360/390/1440px. SEO production crawl #52383576636 and quality gate #162035120592 both SUCCESS: 260/260 HTTP 200, zero 404, redirects or crawler transport errors; 26 out-of-scope links skipped.
+**Crawl triage:** indexable-page title/meta/canonical, uniqueness, H1/headings and HTML checks passed. Brotli warning is contradicted by direct edge checks (5/5 representative URLs returned br). Security warnings are existing global CORS/CSP headers; preserve Issue #195 read-only until consumer mapping. Phone-number warnings are examples, not contacts; no tel links. Missing form label is in noindex legacy archive. Do not broaden crawl to sibling hosts.
+**P0-I:** Percentage Calculator KEEP; current Main already has 320px keyboard/all-seven-mode/overflow/expanded-panel coverage. Duplicate PR #718 closed unmerged. No code or frozen-copy change.
+**Scope:** PR #654 closed unmerged; Main-first scheduled/default crawl boundary retained.
+**Next implementation:** Issue #664 sticky `y` flag, now that release gates are closed. Preserve Worker timeout/recovery, zero-width matching, Unicode and keyboard/mobile guarantees.
+**WSL:** separate open-source WSL repository URL still required; DigImg private runner remains isolated.
+**Commercialization:** all tools free/local-first. Future referrals/leads must be separate, explicit, optional and revocable, with recipient, purpose and fields disclosed. Never transmit or sell free-tool inputs.
+**Full checkpoint:** [Main SEO batch plan](BATCH-PLAN.md); [Issue #664](https://github.com/yqh-core/dev-tools/issues/664).
+---
+
 # Current Mainline pointer — 2026-12-29
 
 > DigDevBox Main only. No traffic, GSC, GA4, rankings, search volume, ad performance or revenue data used.

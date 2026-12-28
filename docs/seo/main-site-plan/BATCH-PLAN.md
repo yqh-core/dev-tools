@@ -1,3 +1,18 @@
+## Latest execution update — 2026-12-29 05:25 +08 (P0-H Production release gates passed; P0-F next)
+
+- Documentation base: Main commit `ba705553a1c3d7ea9cbf64101e8926397b175ce4`; PR #717's Mainline CI #52384496324 and Verify #52384496413: SUCCESS.
+- P0-H / PR #712 application merge: `97407954a1c931e4ce309a97db806a9943548a5e`; exact-head CI #52380914317, Verify #52380914389, merge-SHA Main CI #52383491665 and Verify #52383491678: SUCCESS.
+- Production Smoke #52383576549: SUCCESS; production homepage marker confirmed exact application SHA `97407954a1c931e4ce309a97db806a9943548a5e`. Homepage visual checks passed at 320/360/390/1440px.
+- SEO Production Crawl #52383576636: SUCCESS; the separate production SEO crawl quality gate #162035120592: SUCCESS. Main scope: 260 URLs crawled, 260 HTTP 200, 0 404, 0 redirect hops, 0 crawler transport errors, 26 out-of-scope external/sibling-host links skipped. The gate explicitly reports PASS.
+- Crawl findings: all indexable pages have title, meta description and canonical; title/description uniqueness, H1 presence, heading structure, HTML structure, alt text and accessible link/button names passed. Do not infer indexing or ranking from this technical crawl.
+- Non-blocking crawler warnings were triaged: (1) SiteOne's 251-page Brotli warning conflicts with the separate live Cloudflare-edge check, which returned `Content-Encoding: br` on all five representative URLs; no CDN change. (2) 502 security warnings are driven by existing `Access-Control-Allow-Origin: *` and CSP `unsafe-inline` across 251 pages; retain read-only review in Issue #195 and do not make a blanket header change without consumer mapping. (3) phone-number warnings are example values on the phone parser route/guide, not contact numbers; do not turn them into `tel:` links. (4) the missing form-label warning is on the intentionally noindex `/legacy/` archive; the two main-landmark warnings are not mapped to indexable pages in the summary. (5) 26 skipped URLs are outside Main host scope; no sister-site crawl expansion. Title/meta length notices are advisory and do not authorize frozen-copy churn.
+- P0-I Percentage Calculator remains KEEP. Existing Main E2E already covers 320px keyboard use, all seven modes, overflow and expanded batch/sequential panels; duplicate PR #718 closed unmerged.
+- PR #654 closed unmerged; scheduled/default crawl remains Main-only.
+- **Next implementation:** P0-F sticky `y` flag, Issue #664. Production release gates are now closed; implement as one bounded existing-route batch with service and browser tests, preserving Worker isolation, 300 ms timeout/recovery, zero-width handling, Unicode code-point advancement, `u/v` exclusivity, keyboard/mobile behavior and S1–S12 / S1′ freeze.
+- No GSC, GA4, traffic, ranking, search-volume, ad-performance or revenue data accessed. All tools remain free/local-first; never sell or forward tool inputs.
+- Separate open-source WSL repository URL remains required; DigImg private runner remains isolated.
+---
+
 ## Latest execution update — 2026-12-29 05:00 +08 (P0-H merged; release gates pending)
 
 - Current Main HEAD at checkpoint: `8f87ff86a1d410727ce64a23bfd9b7716f62875f` (PR #717, docs-only P0-I KEEP decision). Main CI #52383804015 and Verify #52383803942: SUCCESS.
