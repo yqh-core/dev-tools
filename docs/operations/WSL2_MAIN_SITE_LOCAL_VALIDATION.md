@@ -41,9 +41,25 @@ if [ ! -d "$REPO_DIR/.git" ]; then
 fi
 
 cd "$REPO_DIR"
+
+# Never overwrite or clean owner data. Refuse to proceed if an existing clone is dirty.
+# This protects tracked edits and untracked files before fetch/checkout.
+if [ -n "$(git status --porcelain)" ]; then
+  echo "Refusing to switch commits: $REPO_DIR is not clean." >&2
+  git status --short >&2
+  exit 1
+fi
+
 git fetch origin
 git checkout --detach "$TARGET_SHA"
 test "$(git rev-parse HEAD)" = "$TARGET_SHA"
+
+# Exact SHA is insufficient if checkout left any untracked or modified files.
+if [ -n "$(git status --porcelain)" ]; then
+  echo "Refusing validation: worktree is not clean at $TARGET_SHA." >&2
+  git status --short >&2
+  exit 1
+fi
 git status --short | tee "$RUN_DIR/git-status-before.txt"
 
 nvm install 22.16.0
