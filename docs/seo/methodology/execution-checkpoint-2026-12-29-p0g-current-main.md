@@ -17,9 +17,9 @@
 ## P0-G Basic Auth Generator
 
 - PR #701 exact head `fc2336db631511e4af1a5b9365e5e42538ff089d` had CI and Main Verify success; its API Studio validation was skipped as out of scope. The branch was based on stale Main `bb28588a215aacfc68de1a194f35a33bd71ee991`, so those checks were not used as acceptance for the current-Main change.
-- The bounded three-file patch was transplanted onto current Main `009b1c7e40952408edb6fae2b90c6634b148e0ce` as Draft PR #704, head `7a54aef38c3bd7c50da219b02577b0f801118c21`.
-- Scope remains existing `/basic-auth-generator`: explicit UTF-8 Base64 construction for Python Requests, environment-variable credentials, ASCII/non-Latin-1 regression fixtures and a matching browser assertion. No live requests, credential persistence/transmission, telemetry, new route, metadata or public copy changes.
-- PR #701 was closed as superseded by #704. Fresh exact-head validation for #704 has started; at checkpoint time the available checks were still queued/in progress. Keep #704 Draft and do not merge until required exact-head CI/Verify and final diff review succeed.
+- The bounded three-file patch was transplanted onto current Main `009b1c7e40952408edb6fae2b90c6634b148e0ce` as Draft PR #704, head `6ae6dbaa7cba8c8cd1578c49876e4bcd09ced450`.
+- Scope remains existing `/basic-auth-generator`: explicit UTF-8 Base64 construction for Python Requests, environment-variable credentials, ASCII/non-Latin-1 regression fixtures, matching browser assertions, and an inline RFC 7617 `charset="UTF-8"` server-support caveat. No live requests, credential persistence/transmission, telemetry, new route, metadata or public copy changes.
+- PR #701 was closed as superseded by #704. The #704 head was refined to add the RFC 7617 charset caveat, creating a new exact head; its prior checks do not validate this latest SHA. Keep #704 Draft and do not merge until fresh exact-head CI/Verify and final diff review succeed.
 - Preserve the RFC 7617 interoperability caveat: UTF-8 credentials require the server to support/advertise the UTF-8 charset; Basic authentication does not make credentials encrypted, so HTTPS remains required.
 
 ## P0-H and following work
