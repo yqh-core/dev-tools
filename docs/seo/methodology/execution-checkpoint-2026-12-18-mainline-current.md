@@ -5,7 +5,7 @@
 **唯一当前实施范围：DigDevBox Main**（`yqh-core/dev-tools` / `https://www.digdevbox.com/`）。其他网站暂不启动新 SEO 实施批次；待主站阶段闭环后再逐站启动。不得把九站巡检 PR 误当作已授权的九站改造。
 
 ### Mainline 与已完成变更
-- 当前 Main HEAD：`3459c6b568acff439d5ed90b0e2fbc93f00ba9cd`（2026-12-28）。
+- 当前 Main HEAD：`b682438a83d03ab97f7ee9c9743ce983a74689f6`（PR #656 docs-only handoff merge，2026-12-28）；最新应用代码基线：`3459c6b568acff439d5ed90b0e2fbc93f00ba9cd`（PR #652 application commit）。
 - [PR #629](https://github.com/yqh-core/dev-tools/pull/629) 已合并：SEO 分批计划 v1.1、121 个工具路由与 P0/P1/P2/P3 子批次、Google 2026-12 官方规则更新。
 - [PR #650](https://github.com/yqh-core/dev-tools/pull/650) 已于 2026-12-28 合并：`/numeronym-generator/` 内部主关键词映射改为 `numeronym generator`；定义/参考意图仍由既有指南承接。仅内部映射与回归测试，不改变公开文案、标题、URL、功能、canonical、Sitemap 或 S1′。
 - [PR #652](https://github.com/yqh-core/dev-tools/pull/652) 已于 2026-12-28 合并为当前 Main HEAD：主页视觉 E2E 的 9 处导航等待统一使用 Playwright `waitUntil: 'domcontentloaded'`；现有文本、可见性、同意状态、主题、视口和截图断言均保留。精确 PR HEAD 的 CI、Build、Main Verify、CoderKit / API Studio Pages Preview 均成功；API Studio validation 按变更范围正确跳过。
@@ -45,8 +45,10 @@
 - Main merge-SHA CI #50490728556 SUCCESS. Merge-SHA Verify #50490728559 is still IN_PROGRESS in API Studio validation; Main validation is correctly skipped for docs-only classification. **Do not claim Production release yet.** Wait for terminal Verify, exact Production marker, post-deploy browser smoke and Main-only crawl / quality gate.
 - PR #644 was closed as superseded after the P0-D merge changed Main. Its two-file date correction was rebased onto current Main as [PR #647](https://github.com/yqh-core/dev-tools/pull/647), exact head `4e75a24a525a4c5cc36733b226d71eff8ca9c0f6`; CI / Verify are queued. Do not reuse the old PR #644 checks.
 
-### Next SEO batch — P0-E
-- [Issue #645](https://github.com/yqh-core/dev-tools/issues/645): P0-D PR #643 merged at `a716a3a7e687e2920ea67bedecdf111cb28db634`; exact Main merge-SHA CI/Verify succeeded and Dec 19 production smoke/crawl workflows completed successfully. P0-E implementation is in [PR #650](https://github.com/yqh-core/dev-tools/pull/650) (pending exact-head validation/review).
+### Latest SEO batch — P0-E closed; P0-F active (2026-12-28)
+- P0-E [Issue #645](https://github.com/yqh-core/dev-tools/issues/645) is closed after [PR #650](https://github.com/yqh-core/dev-tools/pull/650) merged as `6c43250d7fca1d8e32fd69d7a08ab0ea3e3fc64f`; exact-head CI #50496860146 and Verify #50496860149 succeeded.
+- **P0-F active:** [Issue #657](https://github.com/yqh-core/dev-tools/issues/657) / [PR #662](https://github.com/yqh-core/dev-tools/pull/662). Exact PR head `a8a3427c80b46d680ac59fb55123a983f2d56150`; CI #52325291468 and Verify #52325291514 are pending. Node 22.16.0 syntax smoke confirms `\\p{L}+` under `u` matches `abc` and `αβ`, and `[\\p{Letter}&&\\p{ASCII}]+` under `v` matches only ASCII letters. This is not a substitute for application E2E, typecheck or Build. No retry or gate bypass.
+- Research, product findings and exclusions: [P0-F audit](../methodology/p0-f-regex-tools-audit-2026-12-28.md).
 - Internal primary keyword only: `/numeronym-generator/` → `numeronym generator`; `numeronym`, meaning and lookup terms remain secondary. The 2026-12-18 US-English desktop SERP evidence separates generator intent from definition/reference intent; the existing tool and explanatory guide already serve those tasks. No public copy, title, URL, feature, FAQ, canonical, sitemap or indexability changes; no second definition page.
 - Stop before merge/deploy. Require exact-head CI + Verify SUCCESS and inspect any generated artifacts; use the existing keyword map, regression tests and audit script, with no parallel registry or paid crawler.
 
