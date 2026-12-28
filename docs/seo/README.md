@@ -1,3 +1,13 @@
+## Google Search Central AI optimization guidance — 2026-12-29
+
+- Reviewed Google's current AI optimization guide: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide.
+- Foundational SEO remains relevant to AI Overviews / AI Mode. Prioritize original, non-commodity, accurate and useful content; keep pages crawlable and technically clear.
+- Do not create pages for every query/fan-out variation or chase unsupported `llms.txt`, mandatory chunking, special AI schema or inauthentic mention tactics. Structured data remains for normal rich-result eligibility, not as an AI ranking shortcut.
+- DigDevBox application notes and existing-route priorities: [Google Search Central AI optimization addendum](methodology/google-search-central-ai-optimization-2026-12-29.md).
+- This is an addendum to the six-video methodology, not a parallel SEO system. No GSC/traffic data accessed; all existing S1–S12 / S1′ freeze and Main-first boundaries remain unchanged.
+
+---
+
 
 ## Latest execution reconciliation — 2026-12-29 07:22 +08 (PR #727 Production deployment and crawl verified; smoke discrepancy isolated)
 
