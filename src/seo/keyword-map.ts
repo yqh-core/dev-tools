@@ -211,15 +211,15 @@ export const CLUSTER_KEYWORD_ENTRIES: KeywordMapEntry[] = [
   },
   {
     path: '/numeronym-generator',
-    keyword: 'numeronym',
-    keywords: ['numeronym generator', 'bulk numeronym generator', 'numeronym meaning', 'unicode numeronym', 'numeronym lookup', 'i18n meaning', 'a11y meaning', 'k8s meaning', 'm17n meaning', 'p13n meaning', 'o11y meaning', 'numeronym for compound words'],
+    keyword: 'numeronym generator',
+    keywords: ['numeronym', 'bulk numeronym generator', 'numeronym meaning', 'unicode numeronym', 'numeronym lookup', 'i18n meaning', 'a11y meaning', 'k8s meaning', 'm17n meaning', 'p13n meaning', 'o11y meaning', 'numeronym for compound words'],
     intent: 'generate',
     priority: 'P0',
     competition: 'medium',
     article: 'what-is-a-numeronym',
     landed: true,
     lockedTitle: 'Numeronym Generator — i18n, a11y & k8s',
-    note: 'One canonical tool route supports free-text batch input, Unicode letter clusters, case-preserving output, hyphen/apostrophe compounds, per-item counts and curated lookups. Search-volume metrics remain unclaimed; do not create separate pages for delimiter or language variants.',
+    note: 'Primary task is generating numeronyms; `numeronym` remains a secondary variant and the existing guide owns definition/learning intent. One canonical route supports free-text batch input, Unicode letter clusters, case-preserving output, hyphen/apostrophe compounds, per-item counts and curated lookups. Search-volume metrics remain unclaimed; do not create separate pages for delimiter or language variants.',
   },
   {
     path: '/eta-calculator',
