@@ -181,7 +181,7 @@ describe('extractSafeLinksFromMessage', () => {
     const { extractSafeLinksFromMessage } = await import('./safelink-decoder.service');
     const inner = 'https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.org%2Fdocs';
     const outer = `https://nam01.safelinks.protection.outlook.com/?url=${encodeURIComponent(inner)}`;
-    const results = extractSafeLinksFromMessage(`Forwarded message:\\n${outer}`);
+    const results = extractSafeLinksFromMessage(`Forwarded message:\n${outer}`);
 
     expect(results).toHaveLength(1);
     expect(results[0]).toMatchObject({ line: 2, column: 1, decodedUrl: 'https://example.org/docs', depth: 2 });
