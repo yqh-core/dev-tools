@@ -1,3 +1,28 @@
+## Google Search Central source refresh — 2026-12-29 15:00 +08
+
+Checked the official [Search Central documentation changelog](https://developers.google.com/search/updates) on 2026-12-29. The current 2026 entries relevant to this site include:
+
+- **2026-12-07:** clarified Sitemap `<lastmod>` W3C Datetime timezone requirements, manual XML Sitemap curly-quote pitfalls, and how redirects to robots.txt-blocked URLs appear in crawl troubleshooting.
+- **2026-11-27:** clarified that nested Sitemap index files are unsupported, HTML sitemaps cannot be submitted in Search Console, and expanded 404 troubleshooting (including removing obsolete URLs from Sitemaps and avoiding redirect-to-homepage / robots-blocking mistakes).
+- **2026-12-02:** consolidated AI-feature documentation into the AI optimization guide and added guidance on attribution/factuality and controlling use in generative AI features.
+- **2026-12-11:** updated UGC Fresh Data Program eligibility and supported Q&A structured-data examples. This program is not relevant to DigDevBox's static utility pages and is not a reason to add forum/Q&A features.
+
+The JavaScript-specific clarifications already cited in the existing plan—canonical parity between original and rendered HTML (2025-12-17) and avoiding an initial `noindex` for pages intended to be indexable (2025-12-15)—are **2025** entries, not 2026 entries. Keep the dates accurate.
+
+## Implementation interpretation for DigDevBox
+
+1. Keep server-rendered/prerendered primary content and links discoverable in initial HTML; use real crawlable `<a href>` anchors with descriptive, task-specific text.
+2. Keep canonical signals consistent between original HTML and rendered DOM. Do not inject a conflicting canonical after hydration.
+3. Do not emit initial `noindex` on any route intended to be indexed; do not rely on JavaScript to remove it later.
+4. Keep XML Sitemap membership restricted to canonical, indexable URLs. Update `lastmod` only for meaningful, verifiable page changes and use a timezone-aware W3C Datetime value when time is provided.
+5. For removed routes, use a genuine 404/410 or a relevant redirect; do not blanket-redirect retired paths to the homepage or block 404 URLs in robots.txt as a substitute for proper status handling.
+6. Treat HTTP 200, successful crawl, sitemap membership and a passing build as technical evidence only—not guarantees of Google indexation or ranking.
+7. AI-search visibility uses the same people-first and technical SEO fundamentals. No AI-only pages, bulk query fan-out, special schema invented for AI, or `llms.txt` ranking tactic.
+
+**Primary source:** [Google Search Central — Latest documentation updates](https://developers.google.com/search/updates). Also retain the existing official references to [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), [crawlable links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable), and [sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
+
+---
+
 ## Authoritative continuation — 2026-12-29 12:30 +08
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). This checkpoint supersedes older current-status snapshots; preserve them as historical evidence.
