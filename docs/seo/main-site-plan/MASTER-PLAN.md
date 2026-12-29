@@ -1,3 +1,17 @@
+## Authoritative continuation — 2026-12-29 19:50 +08 (post-PR #821 Main checkpoint)
+
+**Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). This entry supersedes older current-state snapshots below; historical evidence is retained.
+
+- **Current Main HEAD:** `e0e3102d5ad7c7d575ca4beff488bf9847c599ea`, merged documentation-only PR [#821](https://github.com/yqh-core/dev-tools/pull/821). PR-head CI #52513344912 and Verify #52513344869 both SUCCESS; post-merge Main push CI #52513435289 and Verify #52513435377 both SUCCESS. See [the 19:42 current-state checkpoint](checkpoints/2026-12-29-1942-current-state.md).
+- **Production acceptance:** Production Crawl #52406662096 remains 260/260 in-scope URLs HTTP 200; homepage visual Issue #627 is CLOSED (8/8); Production Googlebot/browser deployment-transition marker parity Issue #730 remains OPEN / fail-closed. No new transition evidence is implied.
+- **Privacy/trust and free model:** Issue #787 remains OPEN pending source-confirmed persistence/network/relay/logging/retention/clear-reset inventory and formal EN/ZH S1–S12 / S1′ review. Keep all tools free/local-first. No partner outreach or lead data transfer before #730 and #787/policy gates close. Never sell or forward tool inputs, credentials, files, API payloads, browser storage or saved workspaces. AdSense Issue #196 remains BLOCKED / UNKNOWN pending owner-side Sites, Policy Center and certified-CMP/privacy evidence.
+- **WSL:** current connected inventory has 18 repositories and no separately named WSL repo was identified by name search; a differently named or locally maintained environment may still exist. The known Main runbook is `docs/operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md`; this connector cannot execute local WSL. Do not treat DigImg's scoped runner as shared.
+- **Google / methodology:** preserve six-video methodology v1.0, SEO Growth Engineering Skill v1.0.6, S1–S12 / S1′ freeze, existing route/keyword/cluster architecture, English-first single-URL model and no-thin-page policy. Google Search Central's latest December 2026 changelog entry checked on Dec 29 is Dec 11; apply only site-relevant guidance, especially truthful Sitemap metadata, crawlable links, canonical consistency and original task-complete content. Competitor/community feedback is qualitative only.
+- **Sequencing:** no P1 product-code batch or sister-site SEO before #730 closes on qualifying evidence. Then complete #787 and formal privacy review, ship one source-verified existing-route product/UX/content/test batch, and only after trust/policy clearance prepare partner-specific affiliate/lead outreach.
+- **Data boundary:** no GSC, GA4, traffic, clicks, impressions, rankings, search volume, ad-performance or revenue data accessed. No application source, public copy, Production, infrastructure, analytics, ads, CMP, consent, billing or runner settings changed.
+
+---
+
 ## Authoritative continuation — 2026-12-29 19:20 +08 (exact Main merge checks reconciled)
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). This entry supersedes earlier current-state snapshots; historical evidence remains intact.

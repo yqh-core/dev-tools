@@ -1,3 +1,11 @@
+## Current Main checkpoint — 2026-12-29 19:50 +08
+
+DigDevBox Main remains the sole active SEO implementation scope. Current Main HEAD is `e0e3102d5ad7c7d575ca4beff488bf9847c599ea` after documentation-only PR [#821](https://github.com/yqh-core/dev-tools/pull/821); PR-head CI/Verify and post-merge push CI/Verify all completed SUCCESS. See [the dated Main checkpoint](main-site-plan/checkpoints/2026-12-29-1942-current-state.md), [Batch Plan](main-site-plan/BATCH-PLAN.md) and [Master Plan](main-site-plan/MASTER-PLAN.md).
+
+Production Crawl (260/260 HTTP 200), homepage visual (8/8, Issue #627 closed) and deployment-transition marker parity (Issue #730 open/fail-closed) remain separate gates. Privacy/trust Issue #787 remains open; AdSense #196 remains blocked/unknown. All tools remain free/local-first; partner outreach is not sent. No traffic/GSC/GA4/search-performance or revenue data is used. No sister-site SEO is started before Main gates close.
+
+---
+
 ## Authoritative continuation — 2026-12-29 19:20 +08 (exact Main merge checks reconciled)
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). This entry supersedes earlier current-state snapshots; historical evidence remains intact.

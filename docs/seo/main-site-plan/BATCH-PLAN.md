@@ -1,3 +1,17 @@
+## Authoritative continuation — 2026-12-29 19:50 +08 (post-PR #821 Main checkpoint)
+
+**Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). This entry supersedes older current-state snapshots below; historical evidence is retained.
+
+- **Current Main HEAD:** `e0e3102d5ad7c7d575ca4beff488bf9847c599ea`, merged documentation-only PR [#821](https://github.com/yqh-core/dev-tools/pull/821). PR-head CI #52513344912 and Verify #52513344869 both SUCCESS; post-merge Main push CI #52513435289 and Verify #52513435377 both SUCCESS. PR #821 adds [the 19:42 current-state checkpoint](checkpoints/2026-12-29-1942-current-state.md); no application or public-copy changes.
+- **Production gates:** last recorded Production Crawl #52406662096 remains 260/260 in-scope URLs HTTP 200, zero 404 / redirect-hop / crawler transport errors (26 out-of-scope skipped); homepage visual Issue #627 remains CLOSED at 8/8; independent Production Googlebot/browser deployment-transition marker parity Issue #730 remains OPEN / fail-closed. Do not conflate these gates.
+- **Privacy and monetization:** Issue #787 remains OPEN; finish the source-backed persistence/network/relay/logging/retention/clear-reset inventory and formal EN/ZH S1–S12 / S1′ review before public policy changes or partner outreach. All tools remain free/local-first. Affiliate/qualified-lead outreach remains preparation-only / NOT SENT. AdSense Issue #196 remains BLOCKED / UNKNOWN pending owner-side evidence. Never sell or forward tool inputs, credentials, files, API payloads, browser storage or saved workspaces.
+- **WSL boundary:** 18 connected owner repositories were inventoried; name searches did not identify a separately named WSL repository, which does not disprove an independently named or locally maintained environment. The Main WSL2 Ubuntu 24.04 runbook remains `docs/operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md`; the GitHub connector cannot execute the owner's local shell. No new local WSL run or Production probe is claimed; do not reuse DigImg's scoped runner.
+- **Google evidence:** official Search Central changelog checked 2026-12-29; latest December entry is Dec 11. Apply the Dec 7 Sitemap lastmod timezone/valid XML clarification where relevant; Dec 11 forum/Q&A UGC criteria and Dec 9 explicit-video guidance are not applicable to the current tool site. Preserve crawlable links, task-complete original content, canonical consistency and truthful significant-change-only Sitemap metadata. Community/competitor signals remain qualitative, not policy or representative research.
+- **Sequencing:** retain six-video methodology v1.0, SEO Growth Engineering Skill v1.0.6, S1–S12 / S1′ freeze, existing route/keyword/cluster architecture, English-first single-URL model and no-thin-page policy. No P1 product-code batch or sister-site SEO before #730 closes on qualifying evidence; complete #787 and formal review before partner outreach.
+- **Data boundary:** no GSC, GA4, traffic, clicks, impressions, rankings, search volume, ad-performance or revenue data accessed. No application source, public copy, Production, infrastructure, analytics, ads, CMP, consent, billing or runner settings changed.
+
+---
+
 ## Authoritative continuation — 2026-12-29 19:20 +08 (exact Main merge checks reconciled)
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). This entry supersedes earlier current-state snapshots; historical evidence remains intact.
