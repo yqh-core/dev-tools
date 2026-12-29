@@ -4,9 +4,9 @@
 
 ### Exact current repository and acceptance state
 
-- Repository Main HEAD: `2cd415d55c419aa1d3152be2ca28f038fefc50aa` (documentation-only PR #829, correcting Google Search Central update chronology).
-- Exact merge-SHA push CI #52518305334 and Verify #52518305318: terminal SUCCESS. These validate the documentation/build path only.
-- Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`; do not conflate documentation HEAD with deployed application identity.
+- Parent Main HEAD when this checkpoint was drafted: `2cd415d55c419aa1d3152be2ca28f038fefc50aa` (documentation-only PR #829).
+- This checkpoint was subsequently carried into Main at `48feb6ec1236b9d08c296a8284e0d9ef599b58b7`. Exact merge-SHA push CI #52518996660 and Verify #52518996510 both reached terminal SUCCESS; PR #830's merge-SHA CI #52518831587 and Verify #52518831649 also reached terminal SUCCESS. These are documentation/build checks only.
+- Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`; do not conflate documentation HEAD with deployed application identity or claim a new deployment/Production acceptance.
 - Last recorded Production Crawl #52406662096: 260/260 in-scope URLs HTTP 200, zero 404, redirect hops or crawler transport errors; 26 out-of-scope URLs skipped.
 - Homepage Production visual #627: CLOSED, 8/8.
 - Production Googlebot/browser deployment-transition marker parity #730: OPEN / fail-closed; qualifying evidence can only be collected at the next naturally occurring Main application deployment.
