@@ -1,3 +1,16 @@
+## Official guidance delta — 2026-12-29 11:58 +08
+
+The live [Search documentation updates](https://developers.google.com/search/updates) page was rechecked after the 11:55 checkpoint. Two December 15 clarifications are explicitly confirmed:
+
+- **JavaScript canonicalization (2026-12-15):** canonicalization happens before and after rendering. Keep the canonical in initial HTML and rendered HTML identical; if that cannot be guaranteed, omit it from initial HTML rather than emitting a conflicting value. This reinforces the existing source/rendered canonical parity gate; no new canonical system or broad URL rewrite is warranted.
+- **JavaScript and `noindex` (2026-12-15):** Google says behavior is not well-defined if JavaScript removes an initial-HTML `noindex`. Keep indexable pages free of contradictory initial `noindex`; preserve existing initial-HTML robots regression checks.
+
+The current AI optimization guide (last updated 2026-12-02) reiterates that ordinary SEO fundamentals remain relevant to AI Search, and that unique, useful, non-commodity content and crawlable technical structure matter. It does not justify AI-only pages, bulk query-fan-out content, or an additional parallel SEO system. These updates do not authorize edits to frozen S1–S12 / S1′ copy.
+
+No application code, page copy, routes, metadata, canonical, robots, sitemap, production, analytics, GSC, GA4, ads, consent or partner settings changed in this guidance refresh.
+
+---
+
 ## Authoritative continuation — 2026-12-29 11:55 +08
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). This checkpoint supersedes earlier status snapshots; retain prior entries as historical evidence.
@@ -41,7 +54,7 @@ Primary sources:
 
 ### Material updates and DigDevBox decisions
 
-1. **2025-12-17 — JavaScript canonicalization.** Original HTML and rendered canonical should identify the same preferred URL. If that cannot be guaranteed, omit the original-HTML canonical rather than emitting conflicting signals. Keep existing source/rendered canonical parity regression checks; do not create a new canonical system.
+1. **2026-12-15 — JavaScript canonicalization.** Original HTML and rendered canonical should identify the same preferred URL. If that cannot be guaranteed, omit the original-HTML canonical rather than emitting conflicting signals. Keep existing source/rendered canonical parity regression checks; do not create a new canonical system.
 2. **2025-12-15 — JavaScript and noindex.** Google clarified that relying on JavaScript to remove an initial-HTML `noindex` is not a well-defined indexing strategy. Pages intended to be indexable must not begin with a contradictory `noindex` directive. Keep the existing initial-HTML robots checks.
 3. **2025-12-09 — smaller core updates.** Google notes that ranking systems are updated continuously, not only during named core updates. This is not a reason to chase volatility or repeatedly rewrite pages; continue evidence-based product and content improvements.
 4. **2026-12-07 — sitemap guidance.** `<lastmod>` is optional and should be emitted only when consistently accurate for significant page changes. If a time is included, use W3C Datetime with a timezone offset. The current sitemap generator intentionally omits `lastmod`; preserve this until a reliable significant-change timestamp exists. Google ignores `priority` and `changefreq`.
