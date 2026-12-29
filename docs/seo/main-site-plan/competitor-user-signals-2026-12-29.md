@@ -78,3 +78,26 @@ The Google Search Central Community discussion about many similar tool pages bei
 - Community comments are self-selected and anecdotal; do not turn them into prevalence claims.
 - No GSC, GA4, traffic, impressions, clicks, rankings, search volume, ad performance or revenue data was accessed.
 - No application source, public copy, route, metadata, canonical, sitemap, robots, production, Cloudflare, DNS, Worker, billing, analytics, AdSense, CMP, consent or partner setting was changed.
+
+
+## Additional competitor and community evidence — 2026-12-29
+
+This is a source refresh, not a representative customer survey. Public claims and self-selected comments are kept separate from independently verified behavior.
+
+| Source | Observable signal | Practical implication |
+|---|---|---|
+| [Regex101 privacy documentation](https://support.regex101.com/application/privacy/) | Matching, replacements, tests, debugging, benchmarks and file extraction run locally; saving/publishing a workspace and API/MCP requests transmit the submitted fields | Explain data boundaries per action, not just per product. Local processing and optional hosted features must be distinguished. |
+| [Regex101 desktop launch discussion](https://www.reddit.com/r/regex/comments/1yn4ket/im_the_creator_of_regex101_i_finally_built_a/) | Users/builders highlight offline operation, local workspace files, multiple tabs, local file input, debugging/visualization and engine conversion | The next competitive bar is workflow depth and persistence users control, not another list of basic regex flags. |
+| [Bracely](https://bracely.saurabhpagrut.in/) | Publicly positions 108 free browser-side JSON utilities, no account, no limits and no ads, including masking/PII, repair, query and test-data tasks | "Free + private + many tools" is already crowded positioning. DigDevBox needs correctness, explainability and reliable task completion to differentiate. |
+| [JSON Drift](https://jsondrift.com/) | Publicly emphasizes local/offline JSON formatting, repair, conversion, diff, schema and code-generation workflows | Related transformations and round-trip accuracy are stronger than raw formatter parity. |
+| [r/webdev Toolpod discussion](https://www.reddit.com/r/webdev/comments/1pg0yvx) and [r/SoftwareandApps MultiTool discussion](https://www.reddit.com/r/SoftwareandApps/comments/1xgmfj3/i_built_a_free_chrome_extension_with_20_developer/) | Self-reported motivations include avoiding ad-heavy pages, uncertainty about pasting production JWT/configuration into websites, no-account access and reducing tool switching | Keep the privacy promise concrete and make explicit, user-controlled handoff between existing tools a candidate only after local-data-flow review. |
+| [Regex101 Trustpilot sample](https://www.trustpilot.com/review/regex101.com) | Very small public review sample includes praise for reliable regex testing and a complaint about login/payment friction | Treat individual reviews as anecdotes; do not infer overall satisfaction or prevalence from the sample. |
+
+### Competitive decision
+
+1. Do not add generic JSON/regex tool clones or publish more near-identical SEO pages.
+2. Audit the existing Main routes for exact failure locations, safe large-input behavior, round-trip fidelity, keyboard accessibility, and clear recovery/copy/export paths once the production gate permits a product batch.
+3. Where adjacent tools already exist, consider explicit user-triggered "open output in…" handoff only if tests prove the data stays local and the user can see exactly what is passed.
+4. Avoid broad "100% private/offline" wording unless every path, persistence mechanism and exception is verified. Describe the exact behavior for each tool/action.
+5. Keep any product claim measurable and bounded; do not claim multi-gigabyte support or offline capability without tested limits and evidence.
+
