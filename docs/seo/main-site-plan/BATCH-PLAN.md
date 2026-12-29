@@ -1,3 +1,58 @@
+## Authoritative continuation — 2026-12-29 20:15 +08 (Search Central + community quality checkpoint)
+
+**Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). Documentation-only; no product source, public copy, route, canonical, robots, Sitemap generator, Production, analytics, advertising, consent, infrastructure, billing or runner changes.
+
+### Exact current repository and acceptance state
+
+- Repository Main HEAD: `2cd415d55c419aa1d3152be2ca28f038fefc50aa` (documentation-only PR #829, correcting Google Search Central update chronology).
+- Exact merge-SHA push CI #52518305334 and Verify #52518305318: terminal SUCCESS. These validate the documentation/build path only.
+- Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`; do not conflate documentation HEAD with deployed application identity.
+- Last recorded Production Crawl #52406662096: 260/260 in-scope URLs HTTP 200, zero 404, redirect hops or crawler transport errors; 26 out-of-scope URLs skipped.
+- Homepage Production visual #627: CLOSED, 8/8.
+- Production Googlebot/browser deployment-transition marker parity #730: OPEN / fail-closed; qualifying evidence can only be collected at the next naturally occurring Main application deployment.
+- Privacy/trust #787: OPEN. Source-confirmed browser-local persistence and network disclosures still require full inventory, EN/ZH policy reconciliation, point-of-use disclosure, clear/reset review, regression coverage and formal S1–S12 / S1′ approval.
+- AdSense #196: BLOCKED / UNKNOWN pending owner-side Sites, ads.txt, Policy Center and certified CMP evidence.
+- No GSC, GA4, traffic, clicks, impressions, rankings, search-volume, ad-performance or revenue data accessed.
+
+### Six-video methodology application
+
+Continue the existing six-video integrated method: research the actual task and SERP intent; cluster needs and map them to existing URLs; validate the page/product format; make the tool and guide genuinely complete; protect crawl/render/index and on-page quality; then run a continuous evidence-based improvement loop. Do not treat keyword inclusion, page count, sitemap presence, or HTTP success as a substitute for task completion or independent page value.
+
+Keep the existing 121-tool route system, 26 task clusters, keyword/URL map, English-first single-URL architecture, S1–S12 / S1′ public-copy freeze, and 30% guide novelty safeguard. No parallel keyword system, new thin URLs, doorway pages, copied competitor UI, or AI-only content expansion.
+
+### Fresh Google Search Central and community cross-check
+
+Official guidance:
+- SEO Starter Guide: useful, unique, readable, up-to-date people-first content; descriptive titles/headings and meaningful crawlable links. https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+- Search Essentials: helpful people-first content, words users naturally search for, crawlable links, and appropriate JavaScript/structured-data practices. https://developers.google.com/search/docs/essentials
+- JavaScript SEO: crawling, rendering and indexing are separate phases; prerendering remains useful; original and rendered canonical signals should not conflict. https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+- Helpful content: avoid scaled, repetitive, search-engine-first content; demonstrate original information, expertise, accuracy and a satisfying task outcome. https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- Search Central documentation updates: https://developers.google.com/search/updates
+
+Recent Search Central Community discussions are anecdotal and are not ranking rules. The Dec 25 tool-directory discussion highlighted weak value in templated category pages; the Dec 26 service-page discussion highlighted the importance of meaningful contextual internal links and the limits of uniform sitemap lastmod; the Dec 28 rendering discussion highlighted that very short task screens may offer little standalone value compared with substantive guides. References:
+- https://support.google.com/webmasters/thread/482646852/relaunched-in-november-google-showed-16-pages-then-dropped-most-of-them-in-december
+- https://support.google.com/webmasters/thread/482827204/two-urls-remain-discovered-with-no-recorded-crawl-despite-successful-sitemap-processing
+- https://support.google.com/webmasters/thread/482930712/googlebot-fetches-sitemaps-but-no-html-seen-for-a-week-what-should-i-check-next
+
+Application to DigDevBox:
+1. Preserve the 121 existing tool URLs; improve a page only when its real task, feature gap, accuracy, UX or unique explanatory value justifies it.
+2. Ensure important tool/guide discovery uses ordinary crawlable HTML anchors with descriptive, truthful anchor text; verify the rendered HTML rather than assuming a visible JavaScript control is crawlable.
+3. Keep Sitemap limited to approved canonical/indexable routes. Sitemap processing and HTTP 200 are discovery/transport evidence, not indexing acceptance. Continue omitting `lastmod` until reliable per-route significant-change timestamps exist; never stamp build dates across every URL.
+4. For each product batch, compare the actual task and edge cases against direct competitors; record the observed capability, limitation, data handling and user pain before choosing KEEP / FIX / DIFFERENTIATE / NOT_APPLICABLE / DO_NOT_BUILD.
+5. Improve trust and task completion before monetization. All tools remain free/local-first. No partner outreach, lead form, tracking, or data transfer until privacy and policy gates close. Never sell or forward tool inputs, credentials, files, API payloads or saved workspaces.
+
+### Execution order and WSL boundary
+
+- Keep #730 fail-closed; do not create a dummy deployment, rerun hosted Actions solely to reproduce, purge cache, alter Cloudflare/Pages/DNS, or weaken assertions.
+- Continue source-only completion of #787 and prepare one integrated, reviewed remediation batch; do not change frozen public legal copy before the formal approval gate.
+- After the release/privacy gates are satisfied, select one evidence-backed existing-route product improvement and complete it as a coherent source + tests + guide + docs batch.
+- Current connected GitHub inventory contains 18 `yqh-core` repositories; repository search for a separate WSL project returned no match. The in-repo Main WSL2 Ubuntu 24.04 runbook and the DigImg-scoped runner are not evidence of the separately described new open-source WSL environment. The GitHub connector cannot execute the owner's local shell. No WSL command or local acceptance is claimed. Identify the new environment only from its exact repository URL or execution entrypoint; never substitute another project's runner.
+- Avoid hosted Actions dispatch/reruns while the previously recorded billing/runner block remains in force. Local validation may supplement but never replace required exact-SHA GitHub checks or Production acceptance.
+
+**Decision:** no new URL expansion and no speculative infrastructure/SEO changes. Continue the Main-only closeout sequence: #730 natural-deployment evidence, #787 complete trust/privacy remediation readiness, then one evidence-backed product batch. Sister-site SEO remains out of scope until the Main closeout is complete.
+
+---
+
 ## Authoritative continuation — 2026-12-29 20:07 +08 (post-PR #827 merge verification)
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). Documentation-only.
