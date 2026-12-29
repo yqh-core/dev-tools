@@ -1,3 +1,38 @@
+## Google Search Central clarification — 2025-12-17 / 2025-12-15 (reviewed 2026-12-29)
+
+Documentation-only applicability update for DigDevBox Main. This records Google-published guidance; it does not authorize a route, public-copy, metadata, robots, canonical, sitemap, application-code, or deployment change, and it does not imply an indexing or ranking outcome.
+
+### JavaScript canonicalization — 2025-12-17
+
+Google clarified that canonicalization occurs before and after rendering. For JavaScript pages:
+- If the canonical is present in the initial HTML, the rendered JavaScript output must preserve the same canonical URL.
+- If the page cannot provide a stable canonical in the initial HTML, leave the canonical out of the initial HTML rather than emitting one value and changing it after rendering.
+- Keep redirects, canonical declarations, sitemap membership, and crawlable internal links aligned around the intended canonical URL.
+- Validate both the raw response HTML and rendered DOM. A browser-visible final state alone is not sufficient evidence of the initial HTML signal.
+
+### JavaScript and `noindex` — 2025-12-15
+
+Google clarified that the handling of `noindex` in JavaScript-rendered pages is not well-defined and may change. If a page may need to be indexed, do not put `noindex` in the original HTML and rely on JavaScript to remove it later. Keep indexability directives deliberate, stable, and present in the initial document head; verify response headers and rendered output separately.
+
+### DigDevBox application
+
+- Keep the existing frozen route/canonical/keyword architecture unchanged. This clarification is a regression-review rule, not permission to rename routes or change current public metadata.
+- Extend existing source/SSR/SEO checks only when an actual mismatch or unstable directive is found. Do not add a parallel SEO subsystem or duplicate checks that already exist.
+- For any future approved route or rendering change, assert initial HTML canonical equals rendered canonical; if canonical is intentionally omitted initially, assert it is not introduced as a conflicting value after render.
+- Assert that an indexable route does not ship an initial `noindex` meta or `X-Robots-Tag: noindex` that is later removed only by client JavaScript.
+- Keep intentional noindex routes explicit and consistent across response headers, source HTML, rendered output, sitemap exclusion, and internal-link policy.
+
+### Source
+
+- Google Search documentation changelog: https://developers.google.com/search/updates (December 2025 entries, December 17 and December 15).
+- JavaScript SEO basics: https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+- Consolidate duplicate URLs: https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
+
+**Decision:** documentation alignment only. No evidence from this clarification alone justifies a production code change. Preserve the open production marker-parity gate in Issue #730 and the existing sequencing rules.
+
+
+---
+
 ## Focused Google Search Central delta review — 2026-12-29 14:51 +08
 
 Documentation-only applicability review for DigDevBox Main. It does not authorize product-code changes, unfreeze S1–S12 / S1′, change public copy or URLs, or imply indexing/ranking outcomes.
