@@ -1,8 +1,8 @@
-## Google Search Central date correction — 2026-12-29 09:16 +08
+## Google Search Central date correction — 2026-12-29
 
-The current official Search Central update log dates the JavaScript canonicalization clarification to **2026-11-24**, the JavaScript `noindex` clarification to **2026-12-15**, sitemap `lastmod` / timezone / XML guidance to **2026-12-07**, and the consolidated generative-AI optimization guide to **2026-12-02**. Earlier combined shorthand such as “Dec 15/17 canonical/noindex updates” is corrected: do not attribute the canonicalization clarification to Dec 17. The implementation rules remain unchanged: original and rendered canonical signals must agree (or omit the original-HTML canonical when it cannot be kept consistent); never ship an initial `noindex` on a page intended for indexing; update sitemap `lastmod` only for significant, verifiable content changes with valid date-time formatting.
+The official Search Central update log dates the JavaScript canonicalization clarification to **2025-12-17** and the JavaScript `noindex` clarification to **2025-12-15**. Both entries appear under **2025 updates**. The **2026-11-24** entry is a separate addition of the Search Central ranking documentation section, not a JavaScript canonicalization update. The sitemap `lastmod` / timezone / XML guidance is dated **2026-12-07**, and the generative-AI documentation consolidation is dated **2026-12-02**. The implementation rules remain unchanged: original and rendered canonical signals must agree (or omit the original-HTML canonical when it cannot be kept consistent); never ship an initial `noindex` on a page intended for indexing; update sitemap `lastmod` only for significant, verifiable content changes with valid date-time formatting.
 
-Official source: https://developers.google.com/search/updates
+Official source: https://developers.google.com/search/updates (December 17 and 15 under 2025 updates; November 24 under 2026 updates).
 
 This is a documentation accuracy correction only. It does not authorize route expansion, bulk canonical/noindex changes, application changes, Production changes, or traffic/GSC inspection.
 
