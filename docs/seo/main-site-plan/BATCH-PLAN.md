@@ -1,3 +1,13 @@
+## Google Search Central date correction — 2026-12-29 09:16 +08
+
+The current official Search Central update log dates the JavaScript canonicalization clarification to **2026-11-24**, the JavaScript `noindex` clarification to **2026-12-15**, sitemap `lastmod` / timezone / XML guidance to **2026-12-07**, and the consolidated generative-AI optimization guide to **2026-12-02**. Earlier combined shorthand such as “Dec 15/17 canonical/noindex updates” is corrected: do not attribute the canonicalization clarification to Dec 17. The implementation rules remain unchanged: original and rendered canonical signals must agree (or omit the original-HTML canonical when it cannot be kept consistent); never ship an initial `noindex` on a page intended for indexing; update sitemap `lastmod` only for significant, verifiable content changes with valid date-time formatting.
+
+Official source: https://developers.google.com/search/updates
+
+This is a documentation accuracy correction only. It does not authorize route expansion, bulk canonical/noindex changes, application changes, Production changes, or traffic/GSC inspection.
+
+---
+
 ## Latest execution reconciliation — 2026-12-29 08:20 +08
 
 - Scope remains DigDevBox Main only: `yqh-core/dev-tools` / https://www.digdevbox.com/. Sister-site SEO stays queued until Main is closed.
