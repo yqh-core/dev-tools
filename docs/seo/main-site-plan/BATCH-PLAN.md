@@ -1,3 +1,16 @@
+## Current continuation — 2026-12-29 (Main HEAD d35c54e; PR #799 pending)
+
+**Scope: DigDevBox Main only** (`yqh-core/dev-tools`). This entry supersedes the older 0fbf1bf checkpoint below; historical notes are retained.
+
+- **Main HEAD:** `d35c54ecca184a68a20197d923055d3c01fdbdf3`, after documentation-only PR #798 merged. Main CI #52488157787 and Verify #52488158100 completed SUCCESS. These validate the docs-only merge/build; they do not imply a new application deployment, Production crawl, or visual acceptance.
+- **Current documentation batch:** PR [#799](https://github.com/yqh-core/dev-tools/pull/799) is open from `docs/seo-dec15-js-indexing-guidance-20261229`. It updates the post-PR #791 Google evidence note and the SEO Growth Engineering Skill's mandatory `knowledge/dynamic-rules.md`, adding the current JavaScript canonical/noindex rules and late-December community examples. Do not treat it as merged until its final exact-head checks and scope review are complete.
+- **Production gates:** Production Crawl #52406662096 remains the last recorded PASS (260/260 in-scope URLs HTTP 200); homepage visual Issue #627 remains CLOSED (8/8); deployment-transition marker parity Issue #730 remains OPEN / fail-closed. No dummy deployment, cache purge, hosted rerun solely for reproduction, infrastructure mutation, or weakened assertion.
+- **Privacy/trust gate:** Issue #787 remains OPEN. The source-backed inventory still needs verified collector/platform logging and retention details, final key-by-key data-flow/reset coverage, point-of-use disclosure and formal EN/ZH policy review before public privacy claims or partner outreach.
+- **WSL:** Main's owner-local WSL2 Ubuntu 24.04 runbook remains `docs/operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md`. The connected 18-repository inventory did not identify a separate WSL-named repository; this session cannot execute the owner's local shell. No new WSL run is claimed.
+- **Commercialization:** all tools remain free. Affiliate/qualified-lead templates are preparation-only / NOT SENT. DigitalOcean is the first candidate to verify and Zoho Catalyst the second; no partner application, public CTA, lead form, tracking or data transfer is implemented. Never sell or transfer tool inputs, files, credentials, API payloads, browser storage or saved workspaces. AdSense #196 remains BLOCKED / UNKNOWN pending owner-side policy/privacy/CMP evidence.
+- **Data boundary:** no GSC, GA4 reports, traffic, clicks, impressions, rankings, search volume, ad performance or revenue data accessed. No sister-site SEO, application source, public policy, analytics/consent, ads, Cloudflare production settings, DNS, billing or runner settings changed.
+
+---
 ## Current continuation — 2026-12-29 (Main HEAD 0fbf1bf)
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools`). This is a documentation/research checkpoint; no application or Production change is implied.
