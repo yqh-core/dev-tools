@@ -1,3 +1,19 @@
+## Authoritative continuation — 2026-12-29 17:39 +08 (documentation follow-up)
+
+**Scope remains DigDevBox Main only** (`yqh-core/dev-tools`). This entry records a focused Google Search Central documentation correction on top of Main HEAD `8006e2cf96fe6fcbd0aa375d74e6f9a03c885ab8`; the change is documentation-only and does not claim a new application deployment or Production acceptance.
+
+- Added a dated applicability note for Google's **2025-12-17 JavaScript canonicalization** and **2025-12-15 JavaScript/noindex** clarifications to `docs/seo/main-site-plan/README.md`.
+- Correct rule: initial HTML and rendered JavaScript canonical values must agree; if the canonical cannot be supplied consistently in initial HTML, omit it there rather than replacing it after render. If a page may be indexed, do not ship an initial `noindex` and rely on JavaScript to remove it.
+- This is a regression-review rule only. It does not unfreeze S1–S12 / S1′, authorize public-copy/URL/metadata/robots/sitemap changes, or justify a code change without a demonstrated source defect.
+- Existing production gates remain unchanged: Production Crawl 260/260 PASS; homepage visual #627 CLOSED (8/8); production Googlebot/browser deployment-transition marker parity #730 OPEN / fail-closed.
+- WSL remains owner-local WSL2 Ubuntu 24.04. The GitHub connector cannot execute the local shell; local evidence is not a GitHub check or Production acceptance.
+- Privacy/trust Issue #787 remains OPEN. Partner applications/outreach remain NOT SENT until the source inventory and formal EN/ZH policy review close. All tools remain free/local-first; never sell or forward tool inputs.
+- No GSC, GA4 reports, traffic, clicks, impressions, rankings, search volume, ad performance or revenue data accessed. No application, public policy, production, Cloudflare, DNS, analytics, ads, consent, billing or runner settings changed.
+
+Google source: https://developers.google.com/search/updates (December 2025 entries, December 17 and December 15).
+
+---
+
 ## Authoritative continuation — 2026-12-29 17:25 +08 (Main HEAD c6dd0a4)
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools`). This entry supersedes older status snapshots above; historical evidence remains intact.
