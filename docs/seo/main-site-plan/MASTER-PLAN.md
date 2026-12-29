@@ -1,3 +1,20 @@
+## Authoritative continuation — 2026-12-29 15:55 +08
+
+**Scope: DigDevBox Main only** (`yqh-core/dev-tools` / `https://www.digdevbox.com/`). This is a live GitHub state and documentation reconciliation; no application, public-copy, Production, infrastructure, analytics, advertising, consent, billing or sister-site changes.
+
+- **Latest pre-checkpoint Main documentation HEAD:** PR #781 merge commit `050d272635ef63228298e2d5b31863c35cc0ef6e`. Exact merge-SHA GitHub Actions CI run #52475888059 and Verify run #52475887971 both completed SUCCESS. PR #781 changed only `docs/seo/README.md`, `docs/seo/main-site-plan/BATCH-PLAN.md` and `docs/seo/main-site-plan/MASTER-PLAN.md`. These checks validate the docs/build path only; they do not imply an application deployment or fresh Production acceptance.
+- **Production gates remain separate:** Production Crawl #52406662096 PASS (260/260 in-scope URLs HTTP 200; zero 404, redirect hops or crawler transport errors; 26 out-of-scope skipped); homepage Production visual Issue #627 CLOSED (8/8 at 320×740, 360×800, 390×844 and 1440×900); independent deployment-transition marker parity Issue #730 remains OPEN / fail-closed.
+- **Marker incident separation:** Issue #622 tracks route-specific mixed-marker observations on `/http-headers/`; Issue #730 tracks the independent homepage Googlebot/browser deployment-transition gate. No shared Cloudflare, cache, DNS or application cause is established.
+- **Next valid diagnostic:** paired before/during/after requests at the next naturally occurring Main application deployment from Windows system-proxy and WSL2-direct paths. Record UTC time, user agent, status, final URL, build SHA, body length/hash, CF-Ray, cache headers and response time; report deployment-specific Preview separately. No dummy deployment, hosted rerun solely for reproduction, cache purge, infrastructure mutation or weakened assertion.
+- **WSL boundary:** local WSL2 Ubuntu 24.04 is the execution environment; the Main exact-SHA read-only procedure is `docs/operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md`. The owner-supplied 64/64 steady-state sample is not deployment-transition evidence. This GitHub session cannot execute the owner's local shell and claims no new local run.
+- **SEO sequencing:** keep P0-F/P1 product-code work and sister-site SEO deferred until #730 closes with qualifying evidence. Do not repeat merged work, expand URLs, alter frozen S1′ public copy or create a parallel SEO system. After closure, take one source-verified user-task gap on an existing Main route and finish product behavior, task-specific guidance, crawlable contextual discovery, keyboard/mobile/privacy and exact-SHA acceptance together.
+- **Commercialization/privacy:** all tools remain free and local-first. Never sell, transmit or forward tool inputs. Any later affiliate/lead referral must be separate, optional, user-initiated, minimal, explicitly disclose recipient/purpose/fields and be revocable. AdSense #196 remains BLOCKED / UNKNOWN pending owner-side policy/privacy/CMP evidence. No partner application or outreach was sent.
+- **Data boundary:** no GSC, GA4, traffic, clicks, impressions, rankings, search volume, ad-performance or revenue data accessed.
+
+**References:** [Issue #730](https://github.com/yqh-core/dev-tools/issues/730) · [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) · [Issue #64](https://github.com/yqh-core/dev-tools/issues/64) · [Google Search Central updates](https://developers.google.com/search/updates).
+
+---
+
 ## Authoritative continuation — 2026-12-29 15:50 +08
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools` / `https://www.digdevbox.com/`). This is a documentation and incident-tracking reconciliation; no application, Production, infrastructure, analytics, advertising or consent changes.
