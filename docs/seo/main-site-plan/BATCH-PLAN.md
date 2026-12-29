@@ -11,7 +11,6 @@
 - **Data boundary:** no GSC, GA4 reports, traffic, clicks, impressions, rankings, search volume, ad performance or revenue data accessed. No sister-site SEO, application source, public policy, analytics/consent, ads, Cloudflare production settings, DNS, billing or runner settings changed.
 
 ---
----
 ## Current continuation — 2026-12-29 (Main HEAD 0fbf1bf)
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools`). This is a documentation/research checkpoint; no application or Production change is implied.
