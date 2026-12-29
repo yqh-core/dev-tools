@@ -4,7 +4,7 @@
 
 ## Current authoritative engineering state
 
-- Main HEAD before this documentation follow-up: `ce7055da4c2b00baf0ba1e2b0d1f26b964a89677` (PR #749 merge). PRs #747–#749 are docs-only; post-merge CI #52440051078 and Verify #52440050993 both succeeded. These checks validate documentation/build scope only, not a new application deployment.
+- Current Main HEAD: `54101912078ba65aee02fede062075083ffae3f3` (documentation-only sync commit #750). Post-merge Main CI #52440639864 and Verify #52440639813 both completed SUCCESS. PRs #747–#750 are documentation-only; these checks validate documentation/build scope only, not a new application deployment or fresh Production marker observation.
 - Production Crawl [#52406662096](https://github.com/yqh-core/dev-tools/actions/runs/52406662096): PASS, 260/260 URLs HTTP 200, zero 404, redirect hops or crawler transport errors; 26 out-of-scope URLs skipped.
 - Homepage visual acceptance [#627](https://github.com/yqh-core/dev-tools/issues/627): CLOSED. Production run [#50257338617](https://github.com/yqh-core/dev-tools/actions/runs/50257338617) passed production smoke and homepage visual; visual baseline 8/8 with screenshots/geometry at 320×740, 360×800, 390×844 and 1440×900.
 - Production marker-parity [#730](https://github.com/yqh-core/dev-tools/issues/730): OPEN / fail-closed. Historical concurrent Googlebot/browser pair briefly returned different build markers; four immediate sequential probes agreed. Root cause and deployment-transition parity remain UNKNOWN.
@@ -72,4 +72,4 @@ Existing examples:
 - **NOT ACCESSED:** GSC, GA4, traffic, rankings, search volume, ad performance and revenue.
 
 ---
-Last checked: 2026-12-29 11:22 +08. PR #749 merged at `ce7055da4c2b00baf0ba1e2b0d1f26b964a89677`; post-merge CI #52440051078 and Verify #52440050993 both SUCCESS. This guidance file is current as of this checkpoint; it makes no claim of application deployment, Production acceptance, indexing or ranking improvement.
+Last checked: 2026-12-29 11:28 +08. Main HEAD `54101912078ba65aee02fede062075083ffae3f3` includes documentation-only PR #750; post-merge CI #52440639864 and Verify #52440639813 both SUCCESS. This guidance file is current as of this checkpoint; it makes no claim of application deployment, Production acceptance, indexing or ranking improvement.
