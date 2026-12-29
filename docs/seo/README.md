@@ -1,8 +1,10 @@
-## Current Main checkpoint — 2026-12-29 19:50 +08
+## Current repository checkpoint — 2026-12-29 19:47 +08
 
-DigDevBox Main remains the sole active SEO implementation scope. Current Main HEAD is `e0e3102d5ad7c7d575ca4beff488bf9847c599ea` after documentation-only PR [#821](https://github.com/yqh-core/dev-tools/pull/821); PR-head CI/Verify and post-merge push CI/Verify all completed SUCCESS. See [the dated Main checkpoint](main-site-plan/checkpoints/2026-12-29-1942-current-state.md), [Batch Plan](main-site-plan/BATCH-PLAN.md) and [Master Plan](main-site-plan/MASTER-PLAN.md).
+DigDevBox Main remains the sole active SEO implementation scope. The current repository `main` tip is `e472693051259e6bc588d9335d2a8df77d00f296`, merged through documentation-only PR [#822](https://github.com/yqh-core/dev-tools/pull/822). Its parent/application baseline is `e0e3102d5ad7c7d575ca4beff488bf9847c599ea` from PR #821; PR #822 changes only the SEO README, Batch Plan and Master Plan. Post-merge Main push CI [#52513715813](https://github.com/yqh-core/dev-tools/actions/runs/52513715813) and Verify [#52513715732](https://github.com/yqh-core/dev-tools/actions/runs/52513715732) both completed SUCCESS. These validate documentation/build integrity only, not a new application deployment or Production acceptance.
 
-Production Crawl (260/260 HTTP 200), homepage visual (8/8, Issue #627 closed) and deployment-transition marker parity (Issue #730 open/fail-closed) remain separate gates. Privacy/trust Issue #787 remains open; AdSense #196 remains blocked/unknown. All tools remain free/local-first; partner outreach is not sent. No traffic/GSC/GA4/search-performance or revenue data is used. No sister-site SEO is started before Main gates close.
+Production Crawl remains last recorded 260/260 in-scope HTTP 200; homepage visual Issue #627 remains CLOSED (8/8); deployment-transition marker parity Issue #730 remains OPEN / fail-closed. Privacy/trust Issue #787 remains OPEN; AdSense #196 remains BLOCKED / UNKNOWN. All tools remain free/local-first; partner outreach is not sent. No GSC, GA4, traffic, search-performance, ad-performance or revenue data is used. No sister-site SEO starts before Main gates close.
+
+**Skill version reconciliation:** the repository-pinned files `docs/seo/skill/SKILL.md` and `docs/seo/skill/README.md` both identify version **1.0.5**. Earlier plan text referring to v1.0.6 is not backed by a v1.0.6 artifact in the current `docs/seo/skill` tree; treat that reference as TO_VERIFY rather than silently upgrading the claimed version.
 
 ---
 
