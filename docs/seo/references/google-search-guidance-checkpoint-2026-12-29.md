@@ -1,6 +1,6 @@
 ## Official Search Central changelog recheck — 2026-12-29 18:14 +08
 
-The live [Google Search Central documentation updates](https://developers.google.com/search/updates) page was checked on 2026-12-29. The latest December 2026 entries currently listed are dated through **December 11, 2026**. This current applicability summary supersedes older paragraphs in this file that incorrectly labeled the JavaScript clarifications as 2025 updates.
+The live [Google Search Central documentation updates](https://developers.google.com/search/updates) page was checked on 2026-12-29. The latest December 2026 entries currently listed are dated through **December 11, 2026**. This current applicability summary supersedes older paragraphs in this file that incorrectly labeled the JavaScript clarifications as 2026 updates.
 
 ### December 2026 changes and applicability
 
@@ -16,7 +16,7 @@ The live [Google Search Central documentation updates](https://developers.google
 - **2025-12-17 — JavaScript canonicalization:** keep the original HTML and rendered canonical aligned; if a stable canonical cannot be supplied initially, do not emit a conflicting original-HTML canonical.
 - **2025-12-15 — JavaScript and `noindex`:** do not rely on JavaScript to remove an initial `noindex` from a page intended to be indexed.
 
-These two JavaScript clarifications are December **2026** updates, not December 2025 updates. Existing source/rendered HTML regression expectations remain valid; this date correction does not authorize a broad canonical, route, robots or public-copy change.
+These two JavaScript clarifications are December **2025** updates, not December 2026 updates. Existing source/rendered HTML regression expectations remain valid; this date correction does not authorize a broad canonical, route, robots or public-copy change.
 
 **Evidence boundary:** official documentation applicability only. No GSC, GA4, traffic, rankings, search-volume, advertising or revenue data accessed; no application, public-copy, deployment or Production configuration changed.
 
