@@ -1,3 +1,22 @@
+## Authoritative continuation — 2026-12-29 15:29 +08
+
+**Scope: DigDevBox Main only** (`yqh-core/dev-tools` / `https://www.digdevbox.com/`). Documentation synchronization only; no application or Production change.
+
+- **Latest Main documentation commit:** PR #778 merged at `33682a67d1d61dcad0a81e52c625f607fb49d511`. PR #778 exact-head CI #52472683546 and Verify #52472683616 succeeded. Its merge-SHA post-merge push workflows were not observed in the latest lookup; do not claim post-merge validation from the PR checks.
+- **Application-source baseline:** `08f6e9c8cce8a3ee1255dc0ad0dd506180e4779a`. **Last recorded Production marker:** `f0fbf14838160225c07bdf046c437f9d893b08c7`. Keep documentation, application and deployed identities separate.
+- **Production acceptance:** Crawl #52406662096 remains PASS (260/260 in-scope URLs HTTP 200; zero 404, redirect-hop or crawler transport errors; 26 out-of-scope skipped). Homepage visual #627 remains CLOSED (8/8 across 320×740, 360×800, 390×844 and 1440×900). These do not establish independent deployment-transition marker parity.
+- **Issue #730 state correction:** GitHub metadata was found `closed` while the issue body and latest 15:27 checkpoint still recorded marker parity `OPEN / fail-closed` and no qualifying deployment-transition sample. The issue was reopened and a reconciliation comment added. Technical status remains unresolved/UNKNOWN, not fixed.
+- **Next valid diagnostic:** paired before/during/after marker probes at the next naturally occurring Main application deployment, from Windows system-proxy and local WSL2-direct paths; keep deployment-specific Preview separate. No dummy deployment, hosted rerun, cache purge, infrastructure mutation or weakened assertion.
+- **WSL:** owner-confirmed local open-source WSL2 Ubuntu 24.04 is the execution environment; no separate GitHub repository URL is required. The GitHub connector cannot execute the local shell. Use `docs/operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md` for exact-SHA read-only validation. The owner-supplied 64/64 steady-state sample is not transition evidence; do not claim new local execution.
+- **SEO sequencing:** Batch 0 / further P1 product-code work remains gated by #730; sister-site SEO remains deferred. After the gate is resolved, choose one source-verified task gap on an existing Main route and complete product behavior, useful task-specific guidance, crawlable contextual discovery, keyboard/mobile/privacy and exact-SHA acceptance together. Do not repeat merged #650, #682, #712, #723 or #727. Preserve six-video methodology v1.0, SEO Growth Engineering Skill v1.0, S1–S12 / S1′ freeze, existing route/keyword/cluster architecture, English-first single-URL design, no-thin-page policy and no parallel SEO system.
+- **Google guidance:** the 2026-12-29 Search Central changelog review confirms relevant 2026 updates for sitemap `lastmod` timezone/XML correctness, 404 handling, sitemap structure and AI-guide consolidation. JavaScript canonicalization and initial-`noindex` clarifications are dated December 2025, not 2026. Keep canonical parity, canonical-only sitemap entries, real/material timezone-aware `lastmod`, crawlable `<a href>` links and useful original task content. Do not create AI-only markup, `llms.txt` ranking tactics or bulk near-duplicate tool pages.
+- **Commercialization/privacy:** all tools remain free and local-first. Never sell, transmit or forward tool inputs. Future affiliate/lead referrals must be separate, optional, user-initiated, minimal, explicitly disclose recipient/purpose/fields and be revocable. AdSense #196 remains BLOCKED / UNKNOWN pending owner-side Sites, Policy Center and certified CMP/privacy evidence. No partner application or outreach sent.
+- **Data boundary:** no GSC, GA4, traffic, clicks, impressions, rankings, search volume, ad-performance or revenue data accessed.
+
+**References:** https://developers.google.com/search/updates · https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics · https://developers.google.com/search/docs/crawling-indexing/links-crawlable · https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+
+---
+
 ## Authoritative continuation — 2026-12-29 15:18 +08
 
 **Current execution boundary — DigDevBox Main only.**
