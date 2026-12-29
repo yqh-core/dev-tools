@@ -1,5 +1,20 @@
 ## Post-commit validation refresh — 2026-12-29
 
+**Application-source baseline:** `08f6e9c8cce8a3ee1255dc0ad0dd506180e4779a`. Its exact Main push CI #52454549962 and Verify #52454549782 completed SUCCESS. The follow-on commits `e0f80a4` and `417cc0e` are documentation-only status synchronization; they do not change application source, and no additional product validation or Production acceptance is claimed for them.
+
+All independent acceptance boundaries remain unchanged:
+- Production Crawl #52406662096: PASS, 260/260 in-scope URLs HTTP 200; zero 404, redirect hops or crawler transport errors; 26 out-of-scope URLs skipped.
+- Homepage Production visual #627: CLOSED, 8/8 at 320×740, 360×800, 390×844 and 1440×900.
+- Production Googlebot/browser build-marker parity #730: OPEN / fail-closed. The next valid evidence remains paired before/during/after observations at the next naturally occurring Main application deployment only, using Windows system-proxy and WSL2 direct paths, with Preview separate. No dummy deployment, hosted Actions rerun, cache purge, infrastructure mutation or weakened assertion.
+
+The WSL2 Main runbook is present at `docs/operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md`, but the connected owner repository inventory has not identified a separately named open-source WSL environment project. This connector cannot execute the owner's local WSL shell. Do not claim that the separate project was inspected or that its environment ran the Main checks; its exact repository URL/name is needed to inspect its source and entrypoint. Do not reuse DigImg's repository-scoped runner.
+
+Keep Batch 0 / further P1 product-code work and sister-site SEO gated by #730. Preserve the six-video methodology v1.0, SEO Growth Engineering Skill v1.0, S1–S12 / S1′ freeze, existing SEO architecture, English-first single-URL design, no thin pages, all-free/local-first product model and tool-input privacy boundary. No traffic, GSC, GA4, rankings, search-volume, ad-performance or revenue data accessed; no partner applications or outreach sent.
+
+---
+
+## Post-commit validation refresh — 2026-12-29
+
 **Current Main HEAD:** `08f6e9c8cce8a3ee1255dc0ad0dd506180e4779a`. This is a documentation-only continuation sync; exact Main push CI #52454549962 and Verify #52454549782 both completed SUCCESS. These checks validate the docs/build path only and do not imply an application deployment, a fresh Production crawl, or new Production UX acceptance.
 
 All independent acceptance boundaries remain unchanged:
