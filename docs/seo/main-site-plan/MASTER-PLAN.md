@@ -1,3 +1,16 @@
+## Authoritative continuation — 2026-12-29 15:05 +08
+
+**Current execution boundary — DigDevBox Main only.**
+
+- Mainline base: `8577768878470ebe6fd13d9b8c4a1fdd9d090df9`; application-source baseline: `08f6e9c8cce8a3ee1255dc0ad0dd506180e4779a`; deployed Production marker: `f0fbf14838160225c07bdf046c437f9d893b08c7`.
+- Production Crawl #52406662096 remains PASS (260/260 in-scope URLs HTTP 200, no 404/redirect/transport errors, 26 out-of-scope skipped); homepage visual #627 remains CLOSED (8/8 at four viewports). Production Googlebot/browser marker-parity Issue #730 remains OPEN / fail-closed.
+- Owner's 14:54 correction: locally installed open-source WSL, Ubuntu 24.04; no separate GitHub repo URL required. The 64/64 steady-state sample is not deployment-transition evidence. Raw TSV was not independently parsed. GitHub connector cannot execute local WSL shell.
+- Next permitted diagnostic: exact-SHA, read-only paired before/during/after probes at the next naturally occurring Main application deployment, Windows system-proxy and WSL2-direct, Preview kept separate. Use `docs/operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md`. No dummy deploy, hosted Actions rerun, cache purge, Cloudflare/Pages/DNS mutation, DigImg runner reuse or weakened assertion.
+- Batch 0 / P1 product-code queue remains gated by #730. After closure, work one source-verified gap on an existing Main route, with task completion and full acceptance; no new thin pages, no parallel SEO architecture, no S1–S12/S1′ copy changes absent formal clearance. Sister-site SEO remains deferred.
+- Preserve all-free/local-first product. No sale/transmission/forwarding of tool inputs. Affiliate/lead referral is a later, separate, optional, user-initiated and explicitly disclosed path. AdSense #196 remains BLOCKED / UNKNOWN; no applications/outreach sent.
+
+---
+
 ## Authoritative continuation — 2026-12-29 14:34 +08
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). This checkpoint supersedes earlier current-status snapshots; retain them as historical evidence.
