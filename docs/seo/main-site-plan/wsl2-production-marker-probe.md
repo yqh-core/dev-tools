@@ -140,7 +140,7 @@ result = {
     "final_url": meta[1] if len(meta) > 1 else None,
     "body_bytes": int(meta[2]) if len(meta) > 2 and meta[2].isdigit() else None,
     "body_sha256": hashlib.sha256(body_raw).hexdigest() if body_raw is not None else None,
-    "response_time_seconds": float(meta[3]) if len(meta) > 3 else None,
+    "response_time_seconds": (float(meta[3]) if len(meta) > 3 and meta[3] else None),
     "curl_exit_code": int(curl_rc),
     "build_sha": marker.group(1) if marker else None,
     "cf_ray": header("cf-ray"),
