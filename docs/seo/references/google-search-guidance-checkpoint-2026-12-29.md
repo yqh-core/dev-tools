@@ -1,3 +1,31 @@
+## Official guidance delta — 2026-12-29 11:58 +08
+
+The live [Search documentation updates](https://developers.google.com/search/updates) page was rechecked after the 11:55 checkpoint. Two December 15 clarifications are explicitly confirmed:
+
+- **JavaScript canonicalization (2026-12-15):** canonicalization happens before and after rendering. Keep the canonical in initial HTML and rendered HTML identical; if that cannot be guaranteed, omit it from initial HTML rather than emitting a conflicting value. This reinforces the existing source/rendered canonical parity gate; no new canonical system or broad URL rewrite is warranted.
+- **JavaScript and `noindex` (2026-12-15):** Google says behavior is not well-defined if JavaScript removes an initial-HTML `noindex`. Keep indexable pages free of contradictory initial `noindex`; preserve existing initial-HTML robots regression checks.
+
+The current AI optimization guide (last updated 2026-12-02) reiterates that ordinary SEO fundamentals remain relevant to AI Search, and that unique, useful, non-commodity content and crawlable technical structure matter. It does not justify AI-only pages, bulk query-fan-out content, or an additional parallel SEO system. These updates do not authorize edits to frozen S1–S12 / S1′ copy.
+
+No application code, page copy, routes, metadata, canonical, robots, sitemap, production, analytics, GSC, GA4, ads, consent or partner settings changed in this guidance refresh.
+
+---
+
+## Authoritative continuation — 2026-12-29 11:55 +08
+
+**Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). This checkpoint supersedes earlier status snapshots; retain prior entries as historical evidence.
+
+- **Main HEAD:** `5e8fc4a1257d0c6430daeeab6ead1ad5f551eecd`, merged from documentation-only PR #752. PR #752 exact-head CI #52442556989 and Verify #52442556971 completed SUCCESS; post-merge Main CI #52443001550 and Verify #52443001683 completed SUCCESS. These validate documentation/build integrity only; no application deployment or new Production acceptance is implied.
+- **Production Crawl:** #52406662096 remains PASS: 260/260 in-scope URLs returned HTTP 200, zero 404/redirect-hop/transport errors; 26 out-of-scope URLs skipped. This is technical crawl evidence, not Google indexing or ranking evidence.
+- **Homepage visual:** CLOSED under #627; Production run #50257338617 passed 8/8 with retained viewport evidence at 320×740, 360×800, 390×844 and 1440×900.
+- **Production marker parity / Issue #730:** OPEN / fail-closed. Historical concurrent Googlebot/browser marker mismatch remains unexplained. Owner-supplied steady-state sample remains 64/64 anonymous GETs HTTP 200 with zero marker mismatches across Windows proxy and local WSL2 Ubuntu 24.04 direct path; deployment-transition parity remains UNKNOWN. Next diagnostic is paired before/during/after probes at the next naturally occurring Main application deployment only. No dummy deployment, hosted Actions rerun, cache purge, infrastructure mutation or weakened assertion.
+- **WSL execution boundary:** local WSL2 Ubuntu 24.04 is the relevant environment; no standalone WSL repository is required. The GitHub connector can inspect/update GitHub but cannot execute the owner's local shell. The 64-request sample is owner-supplied evidence, not a GitHub check. DigImg's repository-scoped runner must not be reused for Main.
+- **SEO sequencing:** Batch 0 remains gated by #730. Do not start P1 product-code work or sister-site SEO before closure; do not repeat merged product work #723/#727. Preserve the six-video methodology, SEO Growth Engineering Skill v1.0, S1–S12 / S1′ freeze, existing route/keyword/cluster architecture, English-first single-URL design, and the no-thin-pages/no-parallel-SEO-system rules.
+- **Google guidance:** the 2026-12-29 official Search Central updates page was rechecked. Its current December entries include Dec 11 UGC Fresh Data Program criteria, Dec 9 explicit-video-file guidance, Dec 7 sitemap/lastmod/XML guidance, and Dec 2 AI documentation consolidation. The JavaScript SEO guide still distinguishes crawl → render → index and requires original/rendered canonical consistency; the people-first content guide emphasizes original, useful task value over search-engine-first page production. Video/UGC changes are not a reason to add unrelated features. Community reports remain anecdotal and subordinate to official guidance.
+- **Commercialization/privacy:** all user-facing tools remain free and local-first. Never sell, transmit or forward free-tool inputs. Future affiliate/lead referrals must be separate, optional, user-initiated and revocable, with recipient, purpose and exact fields disclosed. AdSense #196 remains BLOCKED / UNKNOWN pending owner-side Sites, Policy Center and certified CMP/privacy evidence. No partner application or outreach commitment has been sent.
+- **Data boundary:** no GSC, GA4, traffic, clicks, impressions, rankings, search-volume, ad-performance or revenue data accessed.
+
+---
 # Google Search guidance checkpoint — 2026-12-29 (current)
 
 **Scope:** DigDevBox Main only (`yqh-core/dev-tools` / https://digdevbox.com/). This is an implementation and policy checkpoint, not a claim of ranking, indexing, traffic, conversion or revenue improvement.
@@ -26,7 +54,7 @@ Primary sources:
 
 ### Material updates and DigDevBox decisions
 
-1. **2025-12-17 — JavaScript canonicalization.** Original HTML and rendered canonical should identify the same preferred URL. If that cannot be guaranteed, omit the original-HTML canonical rather than emitting conflicting signals. Keep existing source/rendered canonical parity regression checks; do not create a new canonical system.
+1. **2026-12-15 — JavaScript canonicalization.** Original HTML and rendered canonical should identify the same preferred URL. If that cannot be guaranteed, omit the original-HTML canonical rather than emitting conflicting signals. Keep existing source/rendered canonical parity regression checks; do not create a new canonical system.
 2. **2025-12-15 — JavaScript and noindex.** Google clarified that relying on JavaScript to remove an initial-HTML `noindex` is not a well-defined indexing strategy. Pages intended to be indexable must not begin with a contradictory `noindex` directive. Keep the existing initial-HTML robots checks.
 3. **2025-12-09 — smaller core updates.** Google notes that ranking systems are updated continuously, not only during named core updates. This is not a reason to chase volatility or repeatedly rewrite pages; continue evidence-based product and content improvements.
 4. **2026-12-07 — sitemap guidance.** `<lastmod>` is optional and should be emitted only when consistently accurate for significant page changes. If a time is included, use W3C Datetime with a timezone offset. The current sitemap generator intentionally omits `lastmod`; preserve this until a reliable significant-change timestamp exists. Google ignores `priority` and `changefreq`.
@@ -71,4 +99,4 @@ Recent Search Central Community discussions are anecdotal cases, not ranking rul
 - **NOT ACCESSED:** GSC, GA4, traffic, rankings, search volume, ad performance and revenue.
 
 ---
-Last checked: 2026-12-29 11:36 +08. Main HEAD `51ed210c99ec7900b588bd05fd7cfd09e0c5cea6` includes documentation-only PR #751; exact-head CI #52441450233 / Verify #52441450067 and post-merge Main CI #52441536123 / Verify #52441536120 all SUCCESS. This guidance file is current as of this checkpoint; it makes no claim of application deployment, Production acceptance, indexing or ranking improvement.
+Last checked: 2026-12-29 11:55 +08. Current Main HEAD `5e8fc4a1257d0c6430daeeab6ead1ad5f551eecd` includes documentation-only PR #752; exact-head CI #52442556989 / Verify #52442556971 and post-merge Main CI #52443001550 / Verify #52443001683 all SUCCESS. This guidance file makes no claim of application deployment, Production acceptance, indexing or ranking improvement.
