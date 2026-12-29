@@ -101,3 +101,14 @@ This is a source refresh, not a representative customer survey. Public claims an
 4. Avoid broad "100% private/offline" wording unless every path, persistence mechanism and exception is verified. Describe the exact behavior for each tool/action.
 5. Keep any product claim measurable and bounded; do not claim multi-gigabyte support or offline capability without tested limits and evidence.
 
+## Supplemental API-client feedback signals — 2026-12-29
+
+These sources add a narrower API-client workflow perspective to the earlier privacy, ad-friction, workflow-fragmentation and offline-use signals. They are individual public discussions, not representative user research or verified product audits.
+
+1. **Lightweight API work versus a full platform.** In an Aug 2026 discussion, a developer described the common task as sending a request, keeping a few environments, testing authentication and saving a collection, without needing a larger enterprise-style platform. The discussion mentions Hoppscotch as a lightweight alternative. Source: https://www.reddit.com/r/DeveloperToolsHub/comments/1vf9zbw/what_api_testing_tool_are_you_using_instead_of/
+2. **Setup and workflow friction.** A Jan 2026 self-hosting discussion reports that a user selected Hoppscotch for a web-based client, while another reply recommends Bruno as a Postman-like local-first option. The thread also contains a failed setup experience, so it is not evidence of a universal Hoppscotch defect. Source: https://www.reddit.com/r/selfhosted/comments/1qqpidw/postman_alternative/
+3. **Specific missing API-client behaviors matter.** A Jul 2025 self-hosting discussion reports setup friction and calls out missing bearer-auth handling and environment-variable scope behavior in one candidate. Replies mention Bruno, Yaade and curl as alternatives. These are individual experiences and may reflect older versions. Source: https://www.reddit.com/r/selfhosted/comments/1m1ib5s/self_hosted_alternative_to_postman/
+
+**DigDevBox implication:** keep API Debugger's quick one-request path simple; make environment/auth/collection behavior predictable and transparent; test import/export and scope boundaries rather than attempting to clone an entire API platform. Preserve the distinction between browser-local saved work and the explicit Cloudflare edge relay used when the user sends/runs a request. Do not claim all request data remains local. These signals do not authorize feature work while Issue #730 remains open, and they do not override the Issue #787 privacy gate.
+
+**Evidence limits:** no hands-on competitor testing, representative survey, current version verification, or traffic/market-share analysis was performed. No GSC, GA4 or analytics records were accessed.
