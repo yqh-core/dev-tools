@@ -2,7 +2,7 @@
 
 Search policies, Search Console reports, rich result eligibility and AI search interfaces change. For policy-sensitive work, verify current Google Search Central/Search Console official docs and change logs. Record URL, title, check date, scope, summary and site impact. Do not rely on old tutorials, forum claims or AI memory. Update this file and CHANGELOG; never modify a website automatically.
 
-## Google Search Central — JavaScript canonicalization and noindex (checked 2026-12-17)
+## Google Search Central — JavaScript canonicalization and noindex (checked 2026-12-29)
 
 **Scope:** Google Search crawling, rendering, canonical selection and indexability for JavaScript-powered HTML pages. These rules are current platform guidance, not a ranking guarantee.
 
@@ -18,6 +18,16 @@ Google's canonicalization guidance says to make the preferred URL clear in the o
 
 **DigDevBox application:** the Main SSR/prerender and hydrated tool layout share `canonicalUrl()`. PR #613 adds a browser regression for the existing `/json-workspace/` route that compares the original response and post-hydration canonical, requiring exactly one in both states and identical absolute URLs. This confirms the existing design; it does not authorize a canonical policy or route change.
 
+### Reconciled operational acceptance — Google updates dated 2025-12-17 and 2025-12-15 (reviewed 2026-12-29)
+
+Google's documentation update history dates the canonicalization clarification to 2025-12-17 and the JavaScript `noindex` clarification to 2025-12-15. This 2026-12-29 entry records a current re-check and translates those existing rules into Main acceptance checks; it is not a new December 2026 Google policy update:
+
+- **Canonical:** Prefer one canonical in the original HTML. If JavaScript also sets a canonical, it must match the original HTML URL. If the canonical cannot be emitted in the original HTML, omit it there and inject it during rendering. Do not emit multiple or conflicting canonical elements. Keep redirects, internal links and Sitemap aligned with the chosen canonical.
+- **Initial noindex:** Google may skip rendering and JavaScript execution after it sees `noindex`. An indexable page must not ship initial-HTML `noindex` expecting hydration to remove it. For a genuinely non-indexable error state in an SPA, a client-injected `noindex` can be used as documented; prefer a meaningful HTTP status when the server can return one.
+- **Acceptance evidence:** inspect raw HTTP HTML, response headers, rendered DOM and Sitemap membership as separate surfaces. Assert the intended canonical is singular and consistent, and the initial robots directive matches the route's explicit indexability policy. Do not treat a successful render as permission to reverse a source-level `noindex`.
+
+**DigDevBox application:** keep the existing canonical registry and app-shell exceptions. Public tool/guide pages intended for indexing must not inherit `/api-studio/`'s intentional app-shell noindex policy. This is a QA clarification only; no canonical, robots, route or Sitemap behavior is changed by this note.
+
 ### 2025-12-15 — noindex and JavaScript rendering
 
 Google may skip rendering and JavaScript execution after it encounters an initial `noindex` directive; changing or removing that directive later with JavaScript is not a reliable indexability strategy. Therefore:
@@ -32,10 +42,13 @@ Google may skip rendering and JavaScript execution after it encounters an initia
 
 Google clarified that smaller core updates can happen continuously, not only during named broad core updates. Do not treat a named update as the only time content improvements can matter, and do not attribute a site's change to a particular update without evidence. Continue improving usefulness, task completion and technical integrity; do not make reactive bulk changes based only on update timing.
 
+- **2026-12-27 discovered-not-indexed discussion:** [Only homepage indexed; most pages discovered but currently not indexed](https://support.google.com/webmasters/thread/482788433/only-homepage-indexed-most-pages-discovered-currently-not-indexed?hl=en) contains a Product Expert's site-specific checklist covering old/new URL references, sitemap/internal links, low-value archive/parameter URLs and original content. It is a WordPress example, not a diagnosis for DigDevBox.
+- **2026-12-28 crawled-not-indexed discussion:** [Previously visible pages now crawled but not indexed](https://support.google.com/webmasters/thread/482974269/why-did-previously-visible-cast-and-drama-pages-become-%E2%80%9Ccrawled-%E2%80%93-currently-not-indexed%E2%80%9D) reports successful fetches and self-canonicals alongside sitemap processing errors for some URLs. It is unresolved and does not prove a Google defect or a cause for another site.
+
 ### Official sources reviewed
 
 - [Latest Search Central documentation updates](https://developers.google.com/search/updates) — JavaScript canonicalization (2025-12-17), JavaScript `noindex` clarification (2025-12-15), crawling documentation migration (2025-12-18), and separate December 2026 updates including Sitemap guidance (2026-12-07).
-- [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) — canonicalization and `noindex` handling for JavaScript pages.
+- [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) — canonicalization and `noindex` handling for JavaScript pages; the relevant update dates are 2025-12-17 and 2025-12-15.
 - [Canonicalization best practices](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) — canonical signals, source/rendered HTML and URL consistency.
 
 **Maintenance rule:** re-check these sources before future JavaScript rendering, canonical, robots/noindex, URL consolidation or Search update-sensitive work. This knowledge update does not authorize website, page-copy, canonical, robots, Sitemap or Production changes.
@@ -78,7 +91,7 @@ Google consolidated its AI features documentation into the AI optimization guide
 
 **DigDevBox application:** no AI-generated route expansion, query-fanout guides or generic AI-powered positioning. Demonstrate tool behavior, supported inputs, edge cases, output correctness and meaningful limitations on the existing canonical page. Do not query Search Console AI reporting during the current no-traffic-inspection phase.
 
-## Google Search Central Community — qualitative field signals (checked 2026-12-28)
+## Google Search Central Community — qualitative field signals (checked 2026-12-29)
 
 Community responses are not official Google policy and may be incomplete or incorrect. Use them only to identify recurring questions and possible diagnostic dimensions, not as ranking evidence or a reason for bulk changes.
 
