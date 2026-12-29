@@ -1,0 +1,80 @@
+# Competitor and user-problem signals — 2026-12-29
+
+**Scope:** DigDevBox Main only (yqh-core/dev-tools, https://www.digdevbox.com/). This is qualitative research, not a ranking, traffic, market-share, or statistically representative review study.
+
+## Executive decision
+
+Do not expand tool URLs to respond to competitor page counts. Strengthen existing products around reliable task completion, explicit data handling, and connected developer workflows. Keep all tools free and local-first where the current product contract says so. No product-code batch is authorized by this note; the current Main Production marker-parity gate in [Issue #730](https://github.com/yqh-core/dev-tools/issues/730) remains open and fail-closed.
+
+## What competing products publicly emphasize
+
+The following are claims/features visible in competitor product descriptions on 2026-12-29. They are not independent verification of implementation quality or customer satisfaction.
+
+| Product | Publicly emphasized capability | Product lesson for DigDevBox |
+|---|---|---|
+| [ToolMono](https://toolmono.com/) | Broad utility coverage, free/no-account access, browser-side processing for most tools, explicit disclosure that selected network tools use a server | Make per-tool data paths explicit; do not imply every tool is offline/local if some require a request |
+| [DevToolsForYou](https://www.devtoolsforyou.com/) | 55 focused utilities, local processing for text tools, clear exceptions for network/API-backed tools | Explain the exception as clearly as the privacy promise |
+| [DevToolKit](https://devtool-kit.com/) | Offline after initial load, PWA installation, JSON Schema support, multi-format conversion and list parsing | Offline resilience and completing a multi-step data task are stronger differentiators than raw tool count |
+| [Execute.Online](https://execute.online/) | Command palette, task-oriented workflow examples, CSV/JSON/YAML conversion and HTTP request helpers | Reduce navigation and repeated copy/paste across related tasks |
+| [MyDevTools](https://mydevtools.app/en/) | Large local-file explorers, large diffs, WASM processing and optional Windows/Linux companion | Large-input reliability and power-user workflows are meaningful differentiation opportunities |
+| [DevPop](https://devpop.io/) | Terminal-inspired interface, live regex matches/capture groups, exact JSON error locations, workflow examples | Show precise feedback and real task examples, not generic feature claims |
+
+## Community/user pain points observed
+
+These are self-reported comments and product-builder discussions, mostly from Reddit/DEV Community. They are useful qualitative signals only; they are not representative surveys or verified customer reviews of every named competitor.
+
+1. **Ad clutter and uncertainty about data handling.** A developer described repeatedly landing on online tools covered by ads/popups and being unsure whether pasted data was logged. Other builders describe choosing local-first tools because they do not want to upload production JSON, JWTs or configuration. Sources: [r/webdev — 500+ tools and ad friction](https://www.reddit.com/r/webdev/comments/1oxow0w/), [r/webdev — Toolpod local-first rationale](https://www.reddit.com/r/webdev/comments/1pg0yvx), [DEV — browser-only tools](https://dev.to/krishbusiness/13-browser-only-developer-tools-i-use-daily-no-upload-no-sign-up-1bpb).
+2. **Fragmented workflows and repeated copy/paste.** A reply to the Toolpod discussion specifically described decoding a JWT, formatting its JSON payload, then testing a regex against a field as a workflow that currently requires switching tools and copying data between them. Source: [r/webdev — Toolpod workflow discussion](https://www.reddit.com/r/webdev/comments/1pg0yvx).
+3. **Large or complex data is a differentiator.** Competitor product pages now call out multi-gigabyte JSON/CSV/log/Parquet/SQLite handling, large-file diffing and WASM. This is a competitor capability signal, not evidence that DigDevBox should promise the same limits before testing. Source: [MyDevTools](https://mydevtools.app/en/).
+4. **Offline and low-friction access are valued.** Builder discussions repeatedly present no account, no upload, offline/PWA and no installation as reasons for building or choosing utilities. Sources: [r/webdev — BetterPaste](https://www.reddit.com/r/webdev/comments/1t2ypqe), [r/prettyusefulwebsites — Convertze](https://www.reddit.com/r/prettyusefulwebsites/comments/1x6bcxj/i_built_64_free_browser_based_tools_json_jwt/), [r/SoftwareandApps — MultiTool](https://www.reddit.com/r/SoftwareandApps/comments/1xgmfj3/i_built_a_free_chrome_extension_with_20_developer/).
+5. **Specific utility requests appear in feedback.** In one thread, a commenter requested JSON-to-TypeScript; the author clarified an existing route already covered that job. This illustrates the value of discovering and linking existing capabilities before adding a duplicate tool. Source: [r/developersIndia — qtoolkit feedback](https://www.reddit.com/r/developersIndia/comments/1r3y5hl/).
+
+## Product implications and recommended order (not implementation authorization)
+
+### A. Trust and data-handling clarity
+- Keep claims scoped to the actual execution path of each tool.
+- Clearly distinguish browser-only processing, browser-local persistence, first-party Worker/API requests, and external network requests.
+- State whether input is retained in memory or local storage, whether the browser sends it to a first-party endpoint, and whether any external destination is contacted.
+- Never sell, transmit or forward free-tool inputs. Any future lead referral must be a separate, optional, user-initiated, minimal, explicit and revocable action that discloses recipient, purpose and exact fields.
+
+### B. Complete related tasks without creating a cloud data pipeline
+- Evaluate safe, user-controlled handoff between existing tools (for example, an explicit “open output in…” action) only where source and privacy review prove the data path remains local.
+- Avoid automatic cross-tool transmission, shared clipboard history, cloud history or account sync as defaults.
+- Prefer clear copy/export and visible input/output provenance over hidden background transfers.
+
+### C. Reliability as the differentiator
+- Prioritize exact error locations, format-specific validation, round-trip fidelity, boundary cases, large-input behavior, recoverable failures and deterministic outputs.
+- Treat large-file capability as a measured engineering property with explicit tested limits, not a marketing claim.
+- Keep mobile, keyboard and screen-reader task completion in acceptance criteria.
+
+### D. Make existing routes easier to discover
+- Use task-oriented navigation and relevant contextual links between existing tools.
+- Explain when a neighboring tool is the correct next step, without creating near-duplicate landing pages.
+- Provide concise, real examples and error/recovery guidance where they materially help complete the task.
+- Keep public-copy changes subject to the existing S1–S12 / S1′ freeze and formal clearance.
+
+## Google Search guidance cross-check
+
+Google's current guidance reinforces the same direction:
+
+- Search Essentials prioritizes helpful, reliable, people-first content, useful terminology and crawlable links: https://developers.google.com/search/docs/essentials
+- The AI optimization guide says foundational SEO remains relevant and emphasizes valuable, non-commodity content: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- Crawlable internal links should use actual anchor elements with hrefs: https://developers.google.com/search/docs/crawling-indexing/links-crawlable
+- Spam policies prohibit doorway abuse and scaled unoriginal content: https://developers.google.com/search/docs/essentials/spam-policies
+- December 2026 documentation updates: https://developers.google.com/search/updates
+
+The Google Search Central Community discussion about many similar tool pages being discovered but not indexed is anecdotal, not a ranking rule. It reinforces the decision not to increase page count without distinct task value: https://support.google.com/webmasters/thread/482327575/many-similar-tool-pages-discovered-but-not-indexed-on-a-new-site
+
+## Sequencing and gates
+
+1. Keep the current production marker-parity gate [Issue #730](https://github.com/yqh-core/dev-tools/issues/730) fail-closed. Use the next naturally occurring Main application deployment for the prescribed before/during/after Windows proxy and WSL2 direct observations; do not create a dummy deployment or rerun hosted Actions for reproduction.
+2. Do not start another P1 product-code batch or sister-site SEO work before the Main gate is resolved.
+3. Once unblocked, select one existing route using a source-backed correctness, privacy, accessibility, data-integrity or task-completion defect. Reuse existing shared test ownership; a missing per-folder E2E file alone is not a defect.
+4. Keep all tools free. Monetization readiness is a separate later track; no ad-network or lead-partner application/outreach is authorized by this research.
+
+## Research limitations
+
+- Competitor feature descriptions were inspected as public product claims; no paid user research, customer interviews, controlled product testing or competitor traffic data was used.
+- Community comments are self-selected and anecdotal; do not turn them into prevalence claims.
+- No GSC, GA4, traffic, impressions, clicks, rankings, search volume, ad performance or revenue data was accessed.
+- No application source, public copy, route, metadata, canonical, sitemap, robots, production, Cloudflare, DNS, Worker, billing, analytics, AdSense, CMP, consent or partner setting was changed.
