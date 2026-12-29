@@ -71,4 +71,4 @@ Recent Search Central Community discussions are anecdotal cases, not ranking rul
 - **NOT ACCESSED:** GSC, GA4, traffic, rankings, search volume, ad performance and revenue.
 
 ---
-Last checked: 2026-12-29 11:28 +08. Main HEAD `54101912078ba65aee02fede062075083ffae3f3` includes documentation-only PR #750; post-merge CI #52440639864 and Verify #52440639813 both SUCCESS. This guidance file is current as of this checkpoint; it makes no claim of application deployment, Production acceptance, indexing or ranking improvement.
+Last checked: 2026-12-29 11:36 +08. Main HEAD `51ed210c99ec7900b588bd05fd7cfd09e0c5cea6` includes documentation-only PR #751; exact-head CI #52441450233 / Verify #52441450067 and post-merge Main CI #52441536123 / Verify #52441536120 all SUCCESS. This guidance file is current as of this checkpoint; it makes no claim of application deployment, Production acceptance, indexing or ranking improvement.
