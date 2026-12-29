@@ -1,3 +1,12 @@
+## Supplemental continuation — 2026-12-29 17:05 +08
+
+- PR [#796](https://github.com/yqh-core/dev-tools/pull/796) is now MERGED as `743db58b1c92f977648f89eb5d8e2c17a9b69909`. It consolidates the supplemental API-client workflow signals into the existing competitor research note and removes the duplicate standalone note.
+- Exact-head validation: docs-only classifiers SUCCESS; Build SUCCESS; CI/Main application validation/API Studio validation SKIPPED by docs-only classification. The unrelated API Studio Pages check was IN_PROGRESS at merge review and is not Main acceptance. No application or Production validation is implied.
+- Issue #64 was updated with this checkpoint. Current Main HEAD: `743db58b1c92f977648f89eb5d8e2c17a9b69909`.
+- Continue to hold application/public-copy work behind #730 and privacy/policy/partner outreach behind #787. Keep all tools free/local-first; no user tool inputs are transferred. No GSC, GA4, traffic, ranking, search-volume, ad-performance or revenue data accessed.
+
+---
+
 ## Current continuation — 2026-12-29 17:03 +08
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools`). This checkpoint supersedes the 16:58 supplemental status line below; historical records remain intact.
