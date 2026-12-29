@@ -1,3 +1,21 @@
+## Authoritative Main continuation — 2026-12-29 10:28 +08
+
+This block supersedes the 10:21 snapshot below. Scope remains DigDevBox Main only.
+
+- Main HEAD is `01bec4d917331419f0dc49da9ac5a05a561cf29d` after docs-only PR #742. Current documentation follow-ups: PR #743 (local WSL2 marker-probe runbook) and PR #744 (SEO README / Batch Plan reconciliation); exact-head checks are running after the latest documentation edits.
+- Production application marker last confirmed by repository evidence: `f0fbf14838160225c07bdf046c437f9d893b08c7`; do not assume it is the current live marker without a fresh capture.
+- Production Crawl #52406662096: 260/260 HTTP 200, zero 404/redirect-hop/crawler-transport errors; 26 out-of-scope URLs skipped. Technical crawl PASS only.
+- Production Smoke #52406662093 remains OPEN under Issue #730. Owner-run steady-state sample (10:02–10:05 +08) covered 64 requests across Windows 11/system proxy and WSL2 Ubuntu 24.04/direct path: 64/64 HTTP 200, zero marker mismatches, all carried `3b37ec5f261b4d6a30c0996877c76225bc3958c8` at that historical probe time. One 85-byte compressed-transfer delta decompressed to identical 103,206-byte HTML. Raw TSVs remain owner-local and were not independently re-parsed.
+- Assessment: bounded steady-state cross-UA consistency PASS; deployment-transition parity UNKNOWN/OPEN. The historical marker mismatch is compatible with overlapping deployment generations, but this remains a hypothesis. Next diagnostic is a bounded before/during/after time-series at the next naturally occurring Main deployment from both network paths; no dummy deployment. Preserve fail-closed marker assertions.
+- No standalone open-source WSL GitHub repository exists or is required; actual environment is local WSL2 Ubuntu 24.04. Do not ask for a WSL repository URL. The connector cannot execute the local shell; owner-run evidence is attributed.
+- No fresh 390×844 / 1440×900 homepage screenshot set; visual acceptance is not claimed. Batch 0 remains gated; no P1 product batch until #730 closes. Do not duplicate merged #723/#727.
+- All tools remain free/local-first; never transmit or sell free-tool inputs. Lead referrals must be separate, optional, explicit, user-initiated and revocable, disclosing recipient/purpose/exact fields. AdSense #196 remains BLOCKED/UNKNOWN pending owner-side policy/privacy/CMP evidence.
+- No GSC, GA4, traffic, impressions, clicks, rankings, search volume, ad-performance or revenue data accessed.
+
+Google references: [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), [crawlable links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable), [crawl troubleshooting](https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors), [crawling/indexing FAQ](https://developers.google.com/search/help/crawling-index-faq).
+
+---
+
 ## Authoritative execution reconciliation — 2026-12-29 10:21 +08
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). This checkpoint supersedes earlier status snapshots below; retain them as historical evidence.
