@@ -1,3 +1,9 @@
+## Authoritative continuation — 2026-12-29 21:50 +08
+
+Main HEAD at this checkpoint is `26f79c430ac64b947df46005b00b1ad7725e3088` after documentation-only PR #846; exact merge-SHA CI #52533592476 and Verify #52533592693 passed. Follow-up Production crawl/smoke/visual jobs were skipped by docs-only classification, so no new Production acceptance is implied. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Production Crawl remains last recorded 260/260 HTTP 200, homepage visual #627 CLOSED 8/8, marker-parity #730 OPEN / fail-closed, privacy/trust #787 OPEN, partner outreach NOT SENT, AdSense #196 BLOCKED / UNKNOWN. No GSC/GA4/traffic/search-performance data accessed. Full evidence and next steps are in [the 21:50 checkpoint](checkpoints/2026-12-29-2150-current-state.md) and [BATCH-PLAN.md](BATCH-PLAN.md).
+
+---
+
 ## Authoritative continuation — 2026-12-29 21:40 +08
 
 Main HEAD is `76ab9286c19d878e89c6eb17860fa12a243475d6` after documentation-only PR [#845](https://github.com/yqh-core/dev-tools/pull/845); exact merge-SHA CI [#52531658355](https://github.com/yqh-core/dev-tools/actions/runs/52531658355) and Verify [#52531658272](https://github.com/yqh-core/dev-tools/actions/runs/52531658272) are terminal SUCCESS. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`; no application deployment is implied. Production crawl remains last recorded 260/260 HTTP 200, homepage visual #627 CLOSED 8/8, and deployment-transition parity #730 OPEN / fail-closed. Privacy/trust #787 remains OPEN; partner outreach NOT SENT; AdSense #196 BLOCKED / UNKNOWN. The connected 18-repository inventory still does not identify the new standalone WSL environment, and no local shell execution is available. Full evidence, Google guidance, commercial safeguards and next execution order are in [the 21:40 continuation checkpoint](checkpoints/2026-12-29-2140-current-state.md) and [BATCH-PLAN.md](BATCH-PLAN.md).
