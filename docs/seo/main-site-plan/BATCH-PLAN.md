@@ -1,8 +1,8 @@
-## Authoritative continuation — 2026-12-29 13:40 +08
+## Authoritative continuation — 2026-12-29 13:47 +08
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). This entry supersedes older status snapshots; preserve historical records below. No traffic or search-performance data was accessed.
 
-- **Current Main HEAD:** `799ece7cdb1431d29ad1beab47afb041fbfa0fe1`, docs-only merge of PR #765. PR #765 exact-head CI #52456775363 / Verify #52456775218 completed SUCCESS. Post-merge Main CI #52456926808 / Verify #52456926666 also completed SUCCESS. These validate documentation/build integrity only; they do not constitute application deployment or fresh Production acceptance.
+- **Current Main HEAD:** `c9357a8bd8b68c1bbeec7aa24a7f0a6cb7e6c461`, docs-only merge of PR #766 (squash commit `c9357a8bd8b68c1bbeec7aa24a7f0a6cb7e6c461`). PR #766 exact-head Verify #52458455108 and CI #52458455137 completed SUCCESS before merge. This validates documentation/build integrity only; it does not constitute application deployment or fresh Production acceptance.
 - **Application-source baseline:** `08f6e9c8cce8a3ee1255dc0ad0dd506180e4779a`; exact Main CI #52454549962 and Verify #52454549782 passed. Do not conflate the docs-only Main HEAD with the deployed application marker.
 - **Production acceptance split:** Production Crawl #52406662096 PASS (260/260 in-scope URLs HTTP 200, zero 404/redirect-hop/transport errors; 26 out-of-scope skipped); homepage visual #627 CLOSED (8/8 at 320×740, 360×800, 390×844 and 1440×900); independent Googlebot/browser build-marker parity #730 remains OPEN / fail-closed.
 - **Only valid #730 next diagnostic:** paired before/during/after Production marker observations at the next naturally occurring Main application deployment, using Windows system-proxy and WSL2 direct paths; keep Preview separate. Owner-supplied steady-state 64/64 HTTP 200 does not prove deployment-transition parity. No dummy deployment, hosted Actions rerun, cache purge, infrastructure mutation or weakened assertion.
