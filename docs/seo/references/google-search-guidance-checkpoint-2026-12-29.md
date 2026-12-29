@@ -58,7 +58,7 @@ Checked the official [Search Central documentation changelog](https://developers
 - **2026-12-02:** consolidated AI-feature documentation into the AI optimization guide and added guidance on attribution/factuality and controlling use in generative AI features.
 - **2026-12-11:** updated UGC Fresh Data Program eligibility and supported Q&A structured-data examples. This program is not relevant to DigDevBox's static utility pages and is not a reason to add forum/Q&A features.
 
-The JavaScript-specific clarifications cited in the existing plan are **2026** entries: canonical parity between original and rendered HTML (2025-12-17), and the warning against relying on JavaScript to remove an initial `noindex` from pages intended to be indexable (2025-12-15). Keep the dates accurate.
+The JavaScript-specific clarifications cited in the existing plan are **2025** entries: canonical parity between original and rendered HTML (2025-12-17), and the warning against relying on JavaScript to remove an initial `noindex` from pages intended to be indexable (2025-12-15). Keep the dates accurate.
 
 ## Implementation interpretation for DigDevBox
 
@@ -244,7 +244,7 @@ Google's documentation changelog now records two additional clarifications relev
 
 ## Latest Search Central changelog applicability — checked 2026-12-29
 
-The official [Search Central documentation updates](https://developers.google.com/search/updates) page was rechecked through its latest December 17, 2026 entries. Applicability to DigDevBox Main:
+The official [Search Central documentation updates](https://developers.google.com/search/updates) page was rechecked through its latest December 11, 2026 entries. Applicability to DigDevBox Main:
 
 - **2025-12-17 — JavaScript canonicalization:** Google clarified that canonicalization happens before and after rendering. Keep the original-HTML and rendered canonical values identical; if that cannot be guaranteed, omit the original-HTML canonical rather than emitting conflicting signals.
 - **2025-12-15 — JavaScript and `noindex`:** Google clarified that relying on JavaScript to remove an initial-HTML `noindex` is not well-defined. Do not put initial `noindex` on a page intended to be indexed.
