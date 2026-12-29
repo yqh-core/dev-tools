@@ -1,3 +1,21 @@
+## Authoritative execution reconciliation — 2026-12-29 10:21 +08
+
+**Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). This checkpoint supersedes earlier status snapshots below; retain them as historical evidence.
+
+- **Current Main HEAD:** `01bec4d917331419f0dc49da9ac5a05a561cf29d`, after documentation-only PR #742. Post-merge CI #52431181899 and Verify #52431181889 completed SUCCESS; Build succeeded. These checks do not represent a new application deployment.
+- **Production application marker:** `f0fbf14838160225c07bdf046c437f9d893b08c7` (PR #727).
+- **Latest actual Production Crawl:** #52406662096 passed 260/260 URLs HTTP 200, zero 404, redirect hops or crawler transport errors; 26 out-of-scope links skipped. This is technical crawl evidence, not Google indexing or ranking evidence.
+- **Production Smoke remains OPEN / blocked** under [Issue #730](https://github.com/yqh-core/dev-tools/issues/730): the first concurrent homepage browser/Googlebot pair returned different build markers; four immediate sequential probes then agreed on the accepted marker. The deployment-specific Preview Googlebot 404 is Preview-only, not evidence of a Production 404. Root cause remains UNKNOWN. Homepage visual validation was skipped; no fresh visual acceptance is claimed. Keep marker parity fail-closed.
+- **Batch 0 sequencing:** do not start another P1 product-code batch until the Production Smoke gate is resolved with exact evidence. Do not repeat merged PRs #723 or #727. Do not rerun hosted Actions just to reproduce the issue; do not purge cache, alter Cloudflare/Pages/DNS, or weaken assertions without new reproducible evidence.
+- **Open-source WSL environment:** the connected GitHub inventory currently exposes 18 `yqh-core` repositories; owner-scoped repository search for WSL returned no matching repository. The separately described WSL project is therefore not yet identified in this GitHub connection. No WSL command/probe has been run or claimed. To execute the already-authorized read-only probe, the remaining locator is the exact repository URL (or `owner/repository`) plus its entrypoint/command. Inspect bootstrap, pinned dependencies, execution modes and safety before execution. Do not substitute the in-repo WSL2 runbook or DigImg's private runner.
+- **Google guidance:** continue the six-video methodology and SEO Growth Engineering Skill v1.0. Preserve the existing route/keyword/cluster architecture, S1–S12 / S1′ freeze, crawl/render/index distinction, original task value, meaningful crawlable links, consistent canonicals and accurate sitemap metadata. Google Search Central's current documentation updates are tracked at https://developers.google.com/search/updates; sitemap inclusion and HTTP 200 do not guarantee indexation.
+- **Commercialization/privacy:** all tools remain free and local-first. Never sell, transmit or forward user-entered tool inputs. Any future lead referral must be separate, optional, explicit, user-initiated and revocable, disclosing recipient, purpose and exact fields. No partner application or unsupported traffic/conversion claim is authorized by this checkpoint. AdSense #196 remains BLOCKED / UNKNOWN pending owner-side Sites, Policy Center and certified CMP/privacy evidence.
+- No GSC, GA4, traffic, impressions, clicks, rankings, search volume, ad-performance or revenue data accessed. No application source, public copy, Production, Cloudflare/Pages/DNS, analytics, ads/CMP, consent, billing or runner settings changed.
+
+**Evidence:** [SEO handoff #64](https://github.com/yqh-core/dev-tools/issues/64) · [Production gate #730](https://github.com/yqh-core/dev-tools/issues/730) · [PR #742](https://github.com/yqh-core/dev-tools/pull/742) · [Google Search Central updates](https://developers.google.com/search/updates) · [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics).
+
+---
+
 ## Latest execution reconciliation — 2026-12-29 07:35 +08
 
 - Main documentation HEAD: `799db9ad11236f9b08c4c65990aed83110049acf` after PR #729; post-merge Main CI #52408735959 and Verify #52408735956 both SUCCESS.
