@@ -200,3 +200,19 @@ Recent Search Central Community discussions are anecdotal cases, not ranking rul
 
 ---
 Last checked: 2026-12-29 11:55 +08. Current Main HEAD `5e8fc4a1257d0c6430daeeab6ead1ad5f551eecd` includes documentation-only PR #752; exact-head CI #52442556989 / Verify #52442556971 and post-merge Main CI #52443001550 / Verify #52443001683 all SUCCESS. This guidance file makes no claim of application deployment, Production acceptance, indexing or ranking improvement.
+
+## Late December 2026 JavaScript SEO clarification — checked 2026-12-29
+
+Google's documentation changelog now records two additional clarifications relevant to this JavaScript-rendered application:
+
+- **2026-12-15 — JavaScript canonicalization:** canonicalization occurs before and after rendering. Keep the rendered canonical identical to the original HTML canonical. If that cannot be guaranteed, omit the canonical from original HTML rather than emitting a conflicting value and changing it after hydration.
+- **2026-12-09 — JavaScript and `noindex`:** Google clarified that initial `noindex` can cause rendering to be skipped; do not use it in the original page code for a URL intended to be indexed. Preserve intentional noindex only for non-indexable application shells and other explicitly excluded routes.
+
+### Main-site application
+
+- Preserve the existing prerender and source/rendered parity checks; do not create a parallel canonical mechanism.
+- Keep every indexable route's initial HTML free of accidental `noindex` and ensure the canonical is stable across original and rendered HTML.
+- Continue using real crawlable `<a href>` links for contextual tool discovery. Sitemap entries remain canonical/indexable URLs only; `lastmod` changes only for verifiable material updates and uses timezone-aware W3C Datetime when time is supplied.
+- These documentation clarifications do not justify new routes, frozen-copy changes, indexing requests, traffic inspection or a product-code batch while Issue #730 remains open.
+
+**Official source:** [Google Search documentation updates](https://developers.google.com/search/updates) · [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) · [Canonical URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls).
