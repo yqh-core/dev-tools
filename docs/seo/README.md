@@ -1,3 +1,11 @@
+
+
+## Authoritative continuation — 2026-12-29 21:05 +08
+
+The Search Central changelog, recent community guidance, Main gate status and exact PR #839 merge-SHA CI/Verify results were rechecked. Both merge-SHA workflows are terminal SUCCESS (documentation/build only; no Production acceptance). See [the 21:05 checkpoint](main-site-plan/checkpoints/2026-12-29-2105-post-pr839-google-recheck.md). Main application baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`; #627 is closed at 8/8, #730 remains open/fail-closed, #787 remains open, and AdSense #196 remains blocked/unknown. No traffic or Search Console performance data was accessed. No application, public policy, infrastructure, Production or sister-site changes were made.
+
+---
+
 ## Authoritative continuation — 2026-12-29 20:55 +08 (post-PR #838 and privacy source review)
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). Documentation-only synchronization.
