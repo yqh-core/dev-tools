@@ -1,3 +1,20 @@
+## Addendum — 2026-12-29 16:29 +08
+
+### Additional Community and AI Search interpretation
+
+- **2026-12-22 Search Central Community — similar tool pages:** a Diamond Product Expert response to a new-site question about many similar interactive tool pages recommends reassessing whether templated pages offer distinct user value and points to Google's scaled-content-abuse policy. This is community advice, not a ranking rule or evidence about DigDevBox. Main-site implication: do not expand routes or create keyword-swapped variants; improve an existing route only when it serves a distinct task and offers demonstrable task-specific value.
+- **2026-12-27 Search Central Community — indexing and crawling:** an accepted Product Expert response distinguishes a sitemap still pending from a confirmed fetch failure and discourages repeatedly requesting indexing as a way to force crawling. This is practitioner guidance, not a guarantee. Main-site implication: retain accurate canonical-only sitemap membership, real crawlable internal links and evidence-based HTTP/canonical/robots checks; do not infer an indexing defect from a pending status or HTTP 200 alone.
+- **2026-12-02 AI optimization guide:** Google's current guide says normal SEO fundamentals remain relevant to AI Search and explicitly says `llms.txt`, special AI-only schema, forced content chunking, and rewriting solely for AI are not Google ranking requirements. Continue to publish original, helpful, task-completing information and maintain crawlable/indexable pages. Do not create a parallel AEO/GEO system.
+- **12/18 December 2026 core update completion:** this is general ecosystem context only. No site-specific impact is inferred, and no performance/traffic data is accessed or required for this engineering checkpoint.
+
+### DigDevBox decision
+
+No new route, content expansion, public-copy rewrite, indexing request, tracking, or product-code batch is authorized by these observations. Keep Issue #730 as the current Main sequencing gate. Once it closes, choose one existing route based on a source-verified user-task gap, then validate product behavior, unique guidance, contextual internal links, accessibility, privacy and exact-SHA acceptance together.
+
+**Sources:** [Search Central documentation updates](https://developers.google.com/search/updates) · [AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) · [Sitemap `lastmod` guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) · [Dec 22 similar tool pages discussion](https://support.google.com/webmasters/thread/482327575/many-similar-tool-pages-discovered-but-not-indexed-on-a-new-site-%E2%80%94-best-practices?hl=en) · [Dec 27 indexing and crawling discussion](https://support.google.com/webmasters/thread/482916468/indexing-and-crawling?hl=en).
+
+---
+
 ## Google Search Central source refresh — 2026-12-29 15:05 +08
 
 Checked the official [Search Central documentation changelog](https://developers.google.com/search/updates) on 2026-12-29. The current 2026 entries relevant to this site include:
