@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.6 — 2026-12-29
+- Recheck the Google Search Central December 2026 changelog through Dec 11 and record applicability: Dec 7 Sitemap lastmod timezone/valid XML is relevant; Dec 11 forum/Q&A UGC eligibility and Dec 9 explicit-video-file guidance do not apply to the current DigDevBox product; Dec 2 AI documentation consolidation reinforces ordinary people-first SEO.
+- Add Dec 25–27 Search Central Community examples about sitemap discovery, referring-page links, live-test vs stored-inspection differences and crawled-not-indexed selection, explicitly classifying them as anecdotal rather than Google policy or site-specific diagnosis.
+- Preserve the six-video integrated methodology, evidence hierarchy, Main-only scope, no-thin-page rule, existing route/keyword/cluster architecture and no-traffic-inspection constraint.
+- Documentation/knowledge-only revision. No GSC, analytics, traffic, rankings or revenue reports accessed; no site route, page copy, canonical, robots, Sitemap output, app code or Production setting changed.
+
 ## 1.0.5 — 2026-12-28
 - Recheck Google Search Central updates through December 28 and add current guidance on Sitemap lastmod W3C Datetime/timezone and significant-change semantics, 404/410 handling, removed URLs, and AI Search documentation consolidation.
 - Add a dated Search Central Community field-signal section, clearly labeling Product Expert/forum comments as qualitative and non-authoritative; do not repeat user traffic counts or treat anecdotes as policy.
