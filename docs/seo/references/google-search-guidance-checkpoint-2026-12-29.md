@@ -216,3 +216,16 @@ Google's documentation changelog now records two additional clarifications relev
 - These documentation clarifications do not justify new routes, frozen-copy changes, indexing requests, traffic inspection or a product-code batch while Issue #730 remains open.
 
 **Official source:** [Google Search documentation updates](https://developers.google.com/search/updates) · [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) · [Canonical URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls).
+
+
+## Latest Search Central changelog applicability — checked 2026-12-29
+
+The official [Search Central documentation updates](https://developers.google.com/search/updates) page was rechecked through its latest December 11, 2026 entries. Applicability to DigDevBox Main:
+
+- **2026-12-11 — UGC Fresh Data Program:** eligibility clarification is for forum and Q&A platforms (including creator attribution and QAPage examples). DigDevBox is a developer-tool site, not a forum/Q&A platform; no program/schema work is applicable.
+- **2026-12-09 — explicit video files:** guidance concerns sites hosting significant amounts of explicit video content and crawlable video files. This is outside DigDevBox's current product/content scope; no video-file policy change is required.
+- **2026-12-07 — Sitemap XML:** if `lastmod` includes a time, use W3C Datetime with a timezone offset; only reflect significant page changes. Avoid typographic curly quotes in manually authored XML. Keep the existing generated Sitemap source of truth and do not stamp deployment time as content freshness.
+- **2026-11-27 — Sitemap and removed URLs:** nested Sitemap index files are unsupported and HTML sitemaps are not XML Sitemap submissions. Keep genuine removed URLs out of XML Sitemaps, return real 404/410 when appropriate, and avoid unrelated homepage redirects or robots.txt blocks that hide removal status.
+- **2026-12-02 — AI documentation consolidation:** Google's AI features documentation was consolidated into the AI optimization guide. Continue applying ordinary Search fundamentals and the current guide; this does not justify a parallel AI-only SEO system, special schema or `llms.txt` ranking tactic.
+
+**Decision:** only the Sitemap/XML and people-first content principles materially apply to current Main work. The UGC and explicit-video changes are recorded as reviewed / not applicable. No product code, routes, public copy, structured data, robots, Sitemap, analytics, consent, ads or Production settings are changed by this note. No GSC, GA4, traffic, rankings, search volume, ad-performance or revenue data was accessed.
