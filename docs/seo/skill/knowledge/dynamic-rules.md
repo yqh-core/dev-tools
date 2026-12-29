@@ -2,6 +2,24 @@
 
 Search policies, Search Console reports, rich result eligibility and AI search interfaces change. For policy-sensitive work, verify current Google Search Central/Search Console official docs and change logs. Record URL, title, check date, scope, summary and site impact. Do not rely on old tutorials, forum claims or AI memory. Update this file and CHANGELOG; never modify a website automatically.
 
+## Google Search Central — December 2026 applicability and community cross-check (checked 2026-12-29)
+
+**Official changelog reviewed:** https://developers.google.com/search/updates
+
+- **2026-12-11 — UGC Fresh Data Program:** Google clarified eligibility for public forum and Q&A platforms, including creator attribution and QAPage examples. This does not apply to DigDevBox's developer-tool product; do not add forum/Q&A features or structured data merely to pursue this program.
+- **2026-12-09 — explicit video file crawling:** the update concerns sites hosting significant amounts of explicit video content. It is not relevant to DigDevBox's current product or content; no video SEO implementation is indicated.
+- **2026-12-07 — Sitemap correctness:** preserve valid XML and W3C Datetime semantics; when a time is included in `lastmod`, include its timezone. Update `lastmod` only for significant, verifiable page changes, not routine deployments.
+- **2026-12-02 — AI documentation consolidation:** Google consolidated AI feature guidance into its AI optimization guide. Continue ordinary people-first SEO; do not create AI-only schema, query-fanout pages, generic AI claims or a separate SEO subsystem.
+
+### Recent Search Central Community cases (qualitative only)
+
+- **2026-12-27 — discovered URLs without a recorded crawl despite sitemap processing:** https://support.google.com/webmasters/thread/482827204/two-urls-remain-discovered-with-no-recorded-crawl-despite-successful-sitemap-processing?hl=en-CA . The discussion distinguishes a current live test from a stored inspection snapshot and highlights referring-page discovery. Treat this as an example of diagnostic questions, not a Google rule or diagnosis of DigDevBox.
+- **2026-12-25 — relaunched site with crawled-not-indexed pages:** https://support.google.com/webmasters/thread/482646852/relaunched-in-november-google-showed-16-pages-then-dropped-most-of-them-in-december?hl=en-GB . The accepted answer discusses unique page value and avoiding templated/scaled content. It is anecdotal and does not establish the cause for another site.
+
+**DigDevBox operational decision:** keep important existing pages linked through descriptive crawlable HTML anchors; maintain canonical/indexable/useful Sitemap entries; preserve one canonical page per real task; improve an existing tool only when it materially improves task completion or unique explanation. Do not repeatedly resubmit Sitemap, bulk-request indexing, create near-duplicate routes or infer a site-specific cause from community cases. No GSC, traffic, ranking or indexing data is required for this rule update.
+
+**Maintenance boundary:** official documentation determines policy; Community answers are qualitative user-language and diagnostic context only. This update changes knowledge documentation only and authorizes no site, route, metadata, Sitemap, public-copy or Production change.
+
 ## Google Search Central — JavaScript canonicalization and noindex (checked 2026-12-29)
 
 **Scope:** Google Search crawling, rendering, canonical selection and indexability for JavaScript-powered HTML pages. These rules are current platform guidance, not a ranking guarantee.
