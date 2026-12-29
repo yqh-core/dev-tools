@@ -4,13 +4,13 @@
 
 ## Current authoritative engineering state
 
-- Current Main HEAD: `54101912078ba65aee02fede062075083ffae3f3` (documentation-only sync commit #750). Post-merge Main CI #52440639864 and Verify #52440639813 both completed SUCCESS. PRs #747–#750 are documentation-only; these checks validate documentation/build scope only, not a new application deployment or fresh Production marker observation.
-- Production Crawl [#52406662096](https://github.com/yqh-core/dev-tools/actions/runs/52406662096): PASS, 260/260 URLs HTTP 200, zero 404, redirect hops or crawler transport errors; 26 out-of-scope URLs skipped.
-- Homepage visual acceptance [#627](https://github.com/yqh-core/dev-tools/issues/627): CLOSED. Production run [#50257338617](https://github.com/yqh-core/dev-tools/actions/runs/50257338617) passed production smoke and homepage visual; visual baseline 8/8 with screenshots/geometry at 320×740, 360×800, 390×844 and 1440×900.
-- Production marker-parity [#730](https://github.com/yqh-core/dev-tools/issues/730): OPEN / fail-closed. Historical concurrent Googlebot/browser pair briefly returned different build markers; four immediate sequential probes agreed. Root cause and deployment-transition parity remain UNKNOWN.
-- Owner-supplied WSL steady-state sample: 64/64 anonymous GET requests returned HTTP 200 with zero marker mismatches across Windows proxy and local WSL2 Ubuntu 24.04 direct path. Raw TSVs remain owner-local and were not independently re-parsed here. This is bounded steady-state evidence, not deployment-transition acceptance or a GitHub check.
-- The connected owner inventory exposes 18 `yqh-core` repositories; owner-scoped WSL search did not identify a separate WSL repository. The documented environment is local WSL2 Ubuntu 24.04. This connector cannot execute the owner's local shell. Do not substitute the DigImg-scoped private runner for Main.
+- Current Main HEAD: `51ed210c99ec7900b588bd05fd7cfd09e0c5cea6` (documentation-only merge of PR #751). PR #751 exact-head CI #52441450233 and Verify #52441450067 passed; post-merge Main CI #52441536123 and Verify #52441536120 also completed SUCCESS. Documentation/build validation only; no application deployment or fresh Production marker observation.
+- Production Crawl #52406662096 remains PASS: 260/260 URLs HTTP 200, zero 404, redirect hops or crawler transport errors; 26 out-of-scope URLs skipped.
+- Homepage visual acceptance #627 remains CLOSED; Production run #50257338617 passed 8/8 with screenshots/geometry at 320×740, 360×800, 390×844 and 1440×900.
+- Production marker-parity Issue #730 remains OPEN / fail-closed. Historical concurrent Googlebot/browser build-marker mismatch remains unexplained. Owner-supplied steady-state sample passed 64/64 anonymous GET requests with zero mismatches across Windows proxy and WSL2 Ubuntu 24.04 direct path; deployment-transition parity remains UNKNOWN.
+- WSL is local WSL2 Ubuntu 24.04; no separate WSL repository exists or is required. The GitHub connector cannot execute the owner's local shell. Do not claim the owner-run sample as a GitHub check.
 - Next #730 diagnostic: paired before/during/after marker probes at the next naturally occurring Main application deployment only. No dummy deployment, hosted Actions rerun, cache purge, infrastructure mutation or weakened assertion.
+- Batch 0 remains gated by #730. Do not start P1 product-code work or sister-site SEO before closure; do not repeat merged #723/#727. Preserve Main-only sequencing, six-video methodology, SEO Growth Engineering Skill v1.0, S1–S12 / S1′ freeze and the free/local-first model.
 
 ## Google Search Central updates checked 2026-12-29
 
@@ -46,13 +46,12 @@ Primary sources:
 
 ## Community evidence — diagnostic only
 
-Recent Search Central Community discussions in the existing research record cover delayed sitemap processing, live-test versus stored indexing state, and templated/overlapping content. These are anecdotal cases, not ranking rules or diagnoses of DigDevBox. Use them to form questions for page-level investigation, never as a reason for blanket noindex, canonical, sitemap or URL changes.
+Recent Search Central Community discussions are anecdotal cases, not ranking rules or diagnoses of DigDevBox. Use them to form questions for page-level investigation, never as a reason for blanket noindex, canonical, sitemap or URL changes.
 
-Existing examples:
-- https://support.google.com/webmasters/thread/481090923/persistent-indexing-issues-despite-correct-sitemap-robots-txt-canonical-and-http-200-responses
-- https://support.google.com/webmasters/thread/482646852/relaunched-in-november-google-showed-16-pages-then-dropped-most-of-them-in-december
-- https://support.google.com/webmasters/thread/482462745/sitemap-could-not-be-read-despite-http-200-and-valid-xml
-- https://support.google.com/webmasters/thread/482827204/two-urls-remain-discovered-with-no-recorded-crawl-despite-successful-sitemap-processing
+- **2026-12-27 — sitemap pending / indexing quota:** a Cloudflare Pages site owner reported sitemap “couldn't fetch” while live URL inspection returned 200; community experts explained that sitemap processing may still be pending and that manual indexing requests are not a scalable crawl mechanism. Do not repeatedly resubmit sitemaps or attempt to work around request quotas. Keep valid XML, sitemap discovery and crawlable internal links; wait for normal processing unless a reproducible site-side defect is established. [Discussion](https://support.google.com/webmasters/thread/482916468/indexing-and-crawling?hl=en)
+- **2026-12-27 to 2026-12-29 — discovered but not crawled:** a discussion distinguished live URL testing from the stored inspection snapshot and recommended checking whether a referring page is recorded, rather than assuming a successful sitemap fetch guarantees crawling. Another answer warned that generic service-page patterns can be low-value; treat this as a content-quality prompt, not a categorical rule about service pages or developer tools. [Discussion](https://support.google.com/webmasters/thread/482827204/two-urls-remain-discovered-with-no-recorded-crawl-despite-successful-sitemap-processing?hl=en-CA)
+- **Earlier examples:** delayed sitemap processing, live-test versus stored indexing state, and templated/overlapping content. These remain anecdotal and do not establish a cause on DigDevBox.
+- **Official interpretation takes precedence:** Google's Page indexing report documentation says “Discovered - currently not indexed” means the URL was found but not yet crawled; not every URL should be indexed, and only intended canonical pages need to be eligible. A successful live test is not a stored-index result. [Page indexing report](https://support.google.com/webmasters/answer/7440203?hl=en)
 
 ## DigDevBox implementation boundaries
 
