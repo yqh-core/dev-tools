@@ -1,3 +1,17 @@
+## Post-merge continuation — 2026-12-29 16:35 +08
+
+**Scope: DigDevBox Main only** (`yqh-core/dev-tools` / `https://www.digdevbox.com/`). This is a documentation and validation reconciliation after PR #786; no application release or Production change.
+
+- **Current Main HEAD:** `363e4c145408659b47da0a06057a8b6e3af59c85` (PR #786 merged). Exact merge-SHA post-merge CI #52482648695 and Verify #52482648536 both completed SUCCESS. These are documentation/build checks only; application validation and Production acceptance are not implied.
+- **Production acceptance remains split:** Crawl #52406662096 PASS (260/260 in-scope HTTP 200; zero 404, redirect hops or transport errors; 26 out-of-scope skipped); homepage visual Issue #627 CLOSED (8/8 across 320×740, 360×800, 390×844 and 1440×900); independent Googlebot/browser deployment-transition marker parity Issue #730 remains OPEN / fail-closed.
+- **Next valid diagnostic:** paired before/during/after probes at the next naturally occurring Main application deployment from Windows system-proxy and WSL2-direct paths. Record UTC time, user agent, status, final URL, build SHA, body length/hash, CF-Ray, cache headers and response time; report deployment-specific Preview separately. No dummy deployment, hosted rerun solely for reproduction, cache purge, infrastructure mutation or weakened assertion.
+- **WSL boundary:** owner-local WSL2 Ubuntu 24.04 remains available; use the exact-SHA read-only procedure `docs/operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md`. The 64/64 steady-state sample is owner-supplied and does not prove deployment-transition parity. This connector cannot execute the local shell and claims no new WSL run. Do not reuse the DigImg-scoped runner.
+- **SEO sequencing:** keep further P0-F/P1 product-code work and sister-site SEO deferred until #730 closes with qualifying evidence. After closure, select one source-verified user-task gap on an existing Main route and complete product behavior, task-specific original guidance, crawlable contextual discovery, keyboard/mobile/privacy and exact-SHA acceptance together. Preserve the six-video methodology, SEO Growth Engineering Skill v1.0, S1–S12 / S1′ freeze, existing route/keyword/cluster architecture and no-thin-page rule.
+- **Commercialization:** all tools remain free/local-first. PR #784 partner templates and fit/privacy checklist are preparation only; no partner selected or contacted, no affiliate CTA/link, lead form, tracking or data transfer implemented. Never sell or transmit tool inputs, files, credentials, API payloads or saved workspaces. Future referrals must be separate, optional, user-initiated, minimal, disclose recipient/purpose/fields and be revocable. AdSense #196 remains BLOCKED / UNKNOWN pending owner-side policy/privacy/CMP evidence.
+- **Data boundary:** no GSC, GA4, traffic, clicks, impressions, rankings, search volume, ad performance or revenue data accessed.
+
+---
+
 ## Authoritative continuation — 2026-12-29 16:29 +08
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools` / `https://www.digdevbox.com/`). Documentation reconciliation only; no application, public-copy, deployment, infrastructure, analytics, advertising, consent, billing or sister-site changes.
