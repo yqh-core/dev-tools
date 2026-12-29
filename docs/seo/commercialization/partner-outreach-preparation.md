@@ -20,6 +20,10 @@ Do not apply indiscriminately or imply traffic/revenue that has not been verifie
 
 Do not send a traffic screenshot or performance claim unless the owner later supplies a verified, current figure and explicitly approves its disclosure. Do not invent audience size, monthly visits, conversion rate, ranking, revenue, customer count or geographic reach.
 
+
+
+**Privacy-review hold (2026-12-29):** Do not send either template until the Main persistence/network inventory in Issue #787 is complete, EN/ZH policy wording has been formally reviewed under S1–S12 / S1′, and all claims in the selected application are verified. Do not claim that all inputs remain only in-browser or that no data is stored.
+
 ## 2. Affiliate network application email
 
 Use only after choosing a real network and confirming its official contact path. Replace every bracketed field and remove any statement that is not verifiably true.
@@ -30,7 +34,7 @@ Hello [Partner Team],
 
 I'm reaching out on behalf of DigDevBox (https://www.digdevbox.com/), an independent, open-source collection of free developer tools for everyday software engineering and DevOps workflows.
 
-Our product approach is free-first and privacy-conscious: most tools process data in the user's browser, and each network-dependent tool explains when an external request is required. We publish task-focused utilities and practical technical guidance for developers.
+DigDevBox is free-first and focused on practical developer and DevOps workflows. We are completing a tool-by-tool review of browser-local persistence and network behavior before selecting any referral placement. We will only consider offers that can be presented with accurate, task-specific privacy disclosures and without interrupting the free tool experience.
 
 We are evaluating affiliate partnerships only where a product is directly relevant to a visitor's current task and can be presented transparently without interrupting the free tool experience.
 
