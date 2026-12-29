@@ -1633,3 +1633,30 @@ Google 的《Optimizing your website for generative AI features on Google Search
 5. All tools remain free/local-first. AdSense #196 remains BLOCKED / UNKNOWN pending owner-side evidence. Future affiliate/referral or lead capture remains gated by partner fit, disclosure and privacy readiness; never sell or forward tool inputs. Any future lead must be separate, optional, user-initiated, minimal, revocable and explicit about recipient and purpose.
 
 **Superseded WSL prerequisite:** the 2026-12-29 11:22 repository inventory and owner-scope search established that no separate WSL repository exists or is required. The execution environment is local WSL2 Ubuntu 24.04, and this GitHub connector cannot run its shell. At the next naturally occurring Main application deployment, use the existing local read-only probe runbook from the owner's WSL2 environment; keep Production and exact-Preview evidence separate. Do not substitute the DigImg-scoped runner.
+
+
+---
+
+## Authoritative continuation — 2026-12-29 20:24 +08 (Search Central correction + execution handoff)
+
+**Scope:** DigDevBox Main only. No traffic/GSC/GA4/ranking/search-volume/ad-performance/revenue data accessed.
+
+### Documentation integrity and exact validation boundary
+- Residual Search Central chronology corrections in PR [#833](https://github.com/yqh-core/dev-tools/pull/833) merged as `95cbd2eae556a501e076c65c0d486ba34672a6b1`. Exact PR-head CI #52519294210 and Verify #52519289095 both completed SUCCESS before merge.
+- Post-merge push CI #52519432594 and Verify #52519432562 were queued at this checkpoint. Keep merge-SHA validation PENDING until both are terminal SUCCESS; PR-head success is not a substitute.
+- The correction establishes that JavaScript canonicalization (Dec 17) and JavaScript `noindex` (Dec 15) clarifications are **2025** entries; separate 2026 updates must not be conflated with them.
+- Google Search Central's current AI optimization guide says to apply ordinary Search fundamentals: accurate, useful, people-first content, clear structure, useful media where appropriate, page experience and JavaScript SEO basics. It does not justify AI-only page expansion, machine-only content, or adding special markup without a supported use case. Sources: https://developers.google.com/search/updates ; https://developers.google.com/search/docs/fundamentals/ai-optimization-guide ; https://developers.google.com/search/docs/fundamentals/using-gen-ai-content .
+
+### Current Main closeout gates — unchanged
+- Production Crawl: last recorded PASS #52406662096 (260/260 in-scope URLs HTTP 200; 26 out-of-scope skipped).
+- Homepage Production visual: Issue #627 CLOSED (8/8).
+- Production Googlebot/browser deployment-transition marker parity: Issue #730 OPEN / fail-closed. Only collect qualifying before/during/after evidence at the next naturally occurring Main application deployment; no dummy deployment, hosted rerun solely to reproduce, cache purge, infrastructure mutation or assertion weakening.
+- Privacy/trust: Issue #787 OPEN. Complete whole-site storage/network inventory, deployed configuration/log-retention evidence, EN/ZH policy reconciliation, point-of-use disclosures, clear/reset behavior, regression coverage and formal S1–S12 / S1′ review. Do not change frozen public legal copy ahead of approval.
+- AdSense #196 remains BLOCKED / UNKNOWN pending owner-side Sites, ads.txt, Policy Center and certified-CMP evidence.
+- Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`; documentation merges do not imply application deployment or Production acceptance.
+
+### Execution decision
+- Continue the existing 121-route / 26-cluster architecture, six-video method, S1–S12 / S1′ freeze and 30% guide-novelty safeguard. No new thin URLs, duplicate keyword system, doorway pages or AI-generated page batches.
+- Main stays first. Do not begin DigImg or Blueprint Atlas SEO/commercial rollout until Main release/privacy gates close.
+- All tools remain free/local-first. Affiliate/lead partner outreach, CTAs, forms, tracking and data transfer remain gated. Never sell or forward tool inputs, credentials, files, API payloads, browser storage or saved workspaces. A future referral must be separate, optional, user-initiated, minimal, explicit about recipient/purpose/fields and revocable.
+- The new open-source WSL environment is still not identifiable from the connected GitHub repository inventory. The connector cannot execute the owner's local shell. Do not claim WSL execution or substitute the DigImg-scoped runner; exact repository URL/entrypoint is required to identify the environment.
