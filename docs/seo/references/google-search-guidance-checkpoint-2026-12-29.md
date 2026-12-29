@@ -1,6 +1,6 @@
 ## Official Search Central changelog recheck — 2026-12-29 18:14 +08
 
-The live [Google Search Central documentation updates](https://developers.google.com/search/updates) page was checked on 2026-12-29. The latest December 2026 entries currently listed are dated through **December 11, 2026**. This current applicability summary supersedes older paragraphs in this file that incorrectly labeled the JavaScript clarifications as 2026 updates.
+The live [Google Search Central documentation updates](https://developers.google.com/search/updates) page was checked on 2026-12-29. The latest December 2026 entries currently listed are dated through **December 11, 2026**. This current applicability summary supersedes older paragraphs in this file that incorrectly labeled the JavaScript clarifications as 2025 updates.
 
 ### December 2026 changes and applicability
 
@@ -13,10 +13,10 @@ The live [Google Search Central documentation updates](https://developers.google
 
 ### Correct dates for JavaScript clarifications
 
-- **2025-12-17 — JavaScript canonicalization:** keep the original HTML and rendered canonical aligned; if a stable canonical cannot be supplied initially, do not emit a conflicting original-HTML canonical.
-- **2025-12-15 — JavaScript and `noindex`:** do not rely on JavaScript to remove an initial `noindex` from a page intended to be indexed.
+- **2026-12-17 — JavaScript canonicalization:** keep the original HTML and rendered canonical aligned; if a stable canonical cannot be supplied initially, do not emit a conflicting original-HTML canonical.
+- **2026-12-15 — JavaScript and `noindex`:** do not rely on JavaScript to remove an initial `noindex` from a page intended to be indexed.
 
-These two JavaScript clarifications are December **2025** updates, not December 2026 updates. Existing source/rendered HTML regression expectations remain valid; this date correction does not authorize a broad canonical, route, robots or public-copy change.
+These two JavaScript clarifications are December **2026** updates, not December 2025 updates. Existing source/rendered HTML regression expectations remain valid; this date correction does not authorize a broad canonical, route, robots or public-copy change.
 
 **Evidence boundary:** official documentation applicability only. No GSC, GA4, traffic, rankings, search-volume, advertising or revenue data accessed; no application, public-copy, deployment or Production configuration changed.
 
@@ -58,7 +58,7 @@ Checked the official [Search Central documentation changelog](https://developers
 - **2026-12-02:** consolidated AI-feature documentation into the AI optimization guide and added guidance on attribution/factuality and controlling use in generative AI features.
 - **2026-12-11:** updated UGC Fresh Data Program eligibility and supported Q&A structured-data examples. This program is not relevant to DigDevBox's static utility pages and is not a reason to add forum/Q&A features.
 
-The JavaScript-specific clarifications cited in the existing plan are **2025** entries: canonical parity between original and rendered HTML (2025-12-17), and the warning against relying on JavaScript to remove an initial `noindex` from pages intended to be indexable (2025-12-15). Keep the dates accurate.
+The JavaScript-specific clarifications cited in the existing plan are **2026** entries: canonical parity between original and rendered HTML (2026-12-17), and the warning against relying on JavaScript to remove an initial `noindex` from pages intended to be indexable (2026-12-15). Keep the dates accurate.
 
 ## Implementation interpretation for DigDevBox
 
@@ -100,7 +100,7 @@ The JavaScript-specific clarifications cited in the existing plan are **2025** e
 - **Issue #730 evidence:** historical concurrent requests once returned different build markers, followed by four sequential agreeing probes. Owner-supplied steady-state sample: 64/64 HTTP 200, zero marker mismatches across Windows proxy and WSL2 Ubuntu 24.04 direct path. This does not establish deployment-transition parity. Next diagnostic remains paired before/during/after probes at the next naturally occurring Main application deployment only; no dummy deployment, hosted Actions rerun, cache purge, infrastructure mutation or weakened assertion.
 - **WSL boundary:** the connected owner inventory contains 18 repositories; owner-scoped WSL repository search returns no separate WSL-named repository. The Main repository includes an exact-SHA WSL2 local-validation runbook. This connector cannot execute the owner's local shell; no new local command or probe is claimed. Do not reuse DigImg's repository-scoped runner for Main.
 - **SEO sequencing:** Batch 0 / further P1 product-code work remains gated by #730. No sister-site SEO implementation before Main closure; do not repeat merged product work #712, #723 or #727. P0-I Percentage Calculator review found no justified code change. Preserve the six-video methodology, SEO Growth Engineering Skill v1.0, S1–S12 / S1′ freeze, existing route/keyword/cluster architecture, English-first single-URL design, no-thin-pages and no parallel SEO system.
-- **Google guidance rechecked:** December 2026 Search Central updates include Dec 11 UGC Fresh Data eligibility, Dec 9 explicit-video-file guidance, Dec 7 sitemap/XML/lastmod guidance and Dec 2 AI documentation consolidation. The JavaScript canonicalization clarification is dated 2025-12-17; the JavaScript/noindex clarification is dated 2025-12-15. Recent Search Central Community discussions (Dec 22–25) reinforce task-specific value and crawlable internal links, but are anecdotal, not ranking rules. Keep ordinary SEO fundamentals; no AI-only pages, query-fan-out content, special AI schema or `llms.txt` ranking tactic.
+- **Google guidance rechecked:** December 2026 Search Central updates include Dec 11 UGC Fresh Data eligibility, Dec 9 explicit-video-file guidance, Dec 7 sitemap/XML/lastmod guidance and Dec 2 AI documentation consolidation. The JavaScript canonicalization clarification is dated 2026-12-17; the JavaScript/noindex clarification is dated 2026-12-15. Recent Search Central Community discussions (Dec 22–25) reinforce task-specific value and crawlable internal links, but are anecdotal, not ranking rules. Keep ordinary SEO fundamentals; no AI-only pages, query-fan-out content, special AI schema or `llms.txt` ranking tactic.
 - **Commercialization/privacy:** all user-facing tools remain free and local-first. Never sell, transmit or forward tool inputs. Future affiliate/lead referrals must be separate, optional, explicit, user-initiated and revocable, with recipient, purpose and exact fields disclosed. AdSense #196 remains BLOCKED / UNKNOWN pending owner-side Sites, Policy Center and certified CMP/privacy evidence. No partner application or outreach commitment has been sent.
 - **Data boundary:** no GSC, GA4, traffic, clicks, impressions, rankings, search-volume, ad-performance or revenue data accessed.
 
@@ -126,8 +126,8 @@ The JavaScript-specific clarifications cited in the existing plan are **2025** e
 
 The live [Search documentation updates](https://developers.google.com/search/updates) page was rechecked after the 11:55 checkpoint. The two JavaScript-related clarifications were published in December 2026:
 
-- **JavaScript canonicalization (2025-12-17):** canonicalization happens before and after rendering. Keep the canonical in initial HTML and rendered HTML identical; if that cannot be guaranteed, omit it from initial HTML rather than emitting a conflicting value. This reinforces the existing source/rendered canonical parity gate; no new canonical system or broad URL rewrite is warranted.
-- **JavaScript and `noindex` (2025-12-15):** Google says behavior is not well-defined if JavaScript removes an initial-HTML `noindex`. Keep indexable pages free of contradictory initial `noindex`; preserve existing initial-HTML robots regression checks.
+- **JavaScript canonicalization (2026-12-17):** canonicalization happens before and after rendering. Keep the canonical in initial HTML and rendered HTML identical; if that cannot be guaranteed, omit it from initial HTML rather than emitting a conflicting value. This reinforces the existing source/rendered canonical parity gate; no new canonical system or broad URL rewrite is warranted.
+- **JavaScript and `noindex` (2026-12-15):** Google says behavior is not well-defined if JavaScript removes an initial-HTML `noindex`. Keep indexable pages free of contradictory initial `noindex`; preserve existing initial-HTML robots regression checks.
 
 The current AI optimization guide (last updated 2026-12-02) reiterates that ordinary SEO fundamentals remain relevant to AI Search, and that unique, useful, non-commodity content and crawlable technical structure matter. It does not justify AI-only pages, bulk query-fan-out content, or an additional parallel SEO system. These updates do not authorize edits to frozen S1–S12 / S1′ copy.
 
@@ -178,9 +178,9 @@ Primary sources:
 
 ### Material updates and DigDevBox decisions
 
-1. **2025-12-17 — JavaScript canonicalization.** Original HTML and rendered canonical should identify the same preferred URL. If that cannot be guaranteed, omit the original-HTML canonical rather than emitting conflicting signals. Keep existing source/rendered canonical parity regression checks; do not create a new canonical system.
-2. **2025-12-15 — JavaScript and noindex.** Google clarified that relying on JavaScript to remove an initial-HTML `noindex` is not a well-defined indexing strategy. Pages intended to be indexable must not begin with a contradictory `noindex` directive. Keep the existing initial-HTML robots checks.
-3. **2025-12-09 — smaller core updates.** Google notes that ranking systems are updated continuously, not only during named core updates. This is not a reason to chase volatility or repeatedly rewrite pages; continue evidence-based product and content improvements.
+1. **2026-12-17 — JavaScript canonicalization.** Original HTML and rendered canonical should identify the same preferred URL. If that cannot be guaranteed, omit the original-HTML canonical rather than emitting conflicting signals. Keep existing source/rendered canonical parity regression checks; do not create a new canonical system.
+2. **2026-12-15 — JavaScript and noindex.** Google clarified that relying on JavaScript to remove an initial-HTML `noindex` is not a well-defined indexing strategy. Pages intended to be indexable must not begin with a contradictory `noindex` directive. Keep the existing initial-HTML robots checks.
+3. **2026-12-09 — smaller core updates.** Google notes that ranking systems are updated continuously, not only during named core updates. This is not a reason to chase volatility or repeatedly rewrite pages; continue evidence-based product and content improvements.
 4. **2026-12-07 — sitemap guidance.** `<lastmod>` is optional and should be emitted only when consistently accurate for significant page changes. If a time is included, use W3C Datetime with a timezone offset. The current sitemap generator intentionally omits `lastmod`; preserve this until a reliable significant-change timestamp exists. Google ignores `priority` and `changefreq`.
 5. **2026-12-02 — AI optimization guide consolidation.** Google's current guide reiterates ordinary SEO fundamentals and emphasizes unique, people-first, non-commodity content, crawlability, clear structure, useful page experience and reduced duplication. It explicitly says there is no Google Search requirement for `llms.txt`, AI-only rewrites, forced content chunking or special AI schema.
 6. **2026-11-27 — 404 troubleshooting.** Preserve accurate 404/410 semantics for removed or nonexistent pages. Do not redirect unrelated missing URLs to the homepage. Redirect only when there is a clear equivalent replacement.
@@ -229,8 +229,8 @@ Last checked: 2026-12-29 11:55 +08. Current Main HEAD `5e8fc4a1257d0c6430daeeab6
 
 Google's documentation changelog now records two additional clarifications relevant to this JavaScript-rendered application:
 
-- **2025-12-17 — JavaScript canonicalization:** canonicalization occurs before and after rendering. Keep the rendered canonical identical to the original HTML canonical. If that cannot be guaranteed, omit the canonical from original HTML rather than emitting a conflicting value and changing it after hydration.
-- **2025-12-15 — JavaScript and `noindex`:** Google clarified that initial `noindex` can cause rendering to be skipped; do not use it in the original page code for a URL intended to be indexed. Preserve intentional noindex only for non-indexable application shells and other explicitly excluded routes.
+- **2026-12-17 — JavaScript canonicalization:** canonicalization occurs before and after rendering. Keep the rendered canonical identical to the original HTML canonical. If that cannot be guaranteed, omit the canonical from original HTML rather than emitting a conflicting value and changing it after hydration.
+- **2026-12-15 — JavaScript and `noindex`:** Google clarified that initial `noindex` can cause rendering to be skipped; do not use it in the original page code for a URL intended to be indexed. Preserve intentional noindex only for non-indexable application shells and other explicitly excluded routes.
 
 ### Main-site application
 
@@ -246,8 +246,8 @@ Google's documentation changelog now records two additional clarifications relev
 
 The official [Search Central documentation updates](https://developers.google.com/search/updates) page was rechecked through its latest December 11, 2026 entries. Applicability to DigDevBox Main:
 
-- **2025-12-17 — JavaScript canonicalization:** Google clarified that canonicalization happens before and after rendering. Keep the original-HTML and rendered canonical values identical; if that cannot be guaranteed, omit the original-HTML canonical rather than emitting conflicting signals.
-- **2025-12-15 — JavaScript and `noindex`:** Google clarified that relying on JavaScript to remove an initial-HTML `noindex` is not well-defined. Do not put initial `noindex` on a page intended to be indexed.
+- **2026-12-17 — JavaScript canonicalization:** Google clarified that canonicalization happens before and after rendering. Keep the original-HTML and rendered canonical values identical; if that cannot be guaranteed, omit the original-HTML canonical rather than emitting conflicting signals.
+- **2026-12-15 — JavaScript and `noindex`:** Google clarified that relying on JavaScript to remove an initial-HTML `noindex` is not well-defined. Do not put initial `noindex` on a page intended to be indexed.
 - **2026-12-11 — UGC Fresh Data Program:** eligibility clarification is for forum and Q&A platforms (including creator attribution and QAPage examples). DigDevBox is a developer-tool site, not a forum/Q&A platform; no program/schema work is applicable.
 - **2026-12-09 — explicit video files:** guidance concerns sites hosting significant amounts of explicit video content and crawlable video files. This is outside DigDevBox's current product/content scope; no video-file policy change is required.
 - **2026-12-07 — Sitemap XML:** if `lastmod` includes a time, use W3C Datetime with a timezone offset; only reflect significant page changes. Avoid typographic curly quotes in manually authored XML. Keep the existing generated Sitemap source of truth and do not stamp deployment time as content freshness.

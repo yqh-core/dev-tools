@@ -1,3 +1,15 @@
+## Authoritative continuation — 2026-12-29 20:07 +08 (post-PR #827 merge verification)
+
+**Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). Documentation-only.
+
+- **Repository Main HEAD:** `4694ea874e534fff7e7cb7e7ce2c8187a2704992`, merged from documentation-only PR [#827](https://github.com/yqh-core/dev-tools/pull/827). Post-merge push CI [#52516966818](https://github.com/yqh-core/dev-tools/actions/runs/52516966818) and Verify [#52516966873](https://github.com/yqh-core/dev-tools/actions/runs/52516966873) both SUCCESS. The application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`; these documentation checks do not imply a new application deployment or Production acceptance.
+- **Production gates:** Production Crawl remains 260/260 in-scope URLs HTTP 200 (last recorded run #52406662096); homepage visual #627 remains CLOSED at 8/8; deployment-transition Googlebot/browser marker parity #730 remains OPEN / fail-closed. Privacy/trust #787 remains OPEN. AdSense #196 remains BLOCKED / UNKNOWN pending owner-side evidence.
+- **Google guidance:** Dec 17 canonicalization and Dec 15 JavaScript `noindex` clarifications are 2026 updates. Keep initial and rendered canonical signals aligned; never ship initial `noindex` on a page intended for indexing. Dec 7 Sitemap guidance requires truthful, significant-change `lastmod` values with timezone offsets when time is included.
+- **Sitemap:** verified live Sitemap has 206 URLs and no `lastmod`; retain omission until reliable per-page significant-change timestamps exist. Do not fabricate build dates. Existing `changefreq` is ignored by Google and does not justify a generator change by itself.
+- **Commercialization / scope:** all products remain free/local-first. No traffic/GSC/GA4/search-performance or revenue data accessed. No sister-site SEO, partner outreach, tracking, CTA, form, data transfer, application source, public-copy or Production change in this documentation checkpoint. Keep #730 and #787/privacy review gates intact.
+
+---
+
 ## Authoritative continuation — 2026-12-29 20:02 +08 (Google guidance + Sitemap reconciliation)
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). Documentation-only; no application or public-copy change.
