@@ -1,8 +1,8 @@
 ---
 name: seo-growth-engineering
-version: 1.0.5
+version: 1.0.6
 ---
-# SEO Growth Engineering Skill v1.0.5
+# SEO Growth Engineering Skill v1.0.6
 
 Mission: turn real user demand into discoverable, useful, trustworthy pages/tools, then improve them through measured evidence. SEO is not a keyword-density checklist or a promise of rankings, traffic or revenue.
 
