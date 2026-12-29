@@ -56,7 +56,7 @@ Issue #787 remains an investigation/preparation item. No application source, pub
 Google's December 7 documentation update ported still-relevant guidance into current docs:
 
 - Redirects to URLs blocked by robots.txt are covered in crawl-error troubleshooting. A robots.txt block prevents fetching; it should not be used as a substitute for a redirect/indexing policy.
-- Sitemap `<lastmod>` values should use W3C Datetime format with a time zone.
+- Sitemap `<lastmod>` values should use W3C Datetime format with a time zone when a time is included; Google uses the value only when it is consistently and verifiably accurate and it reflects a significant page update.
 - Avoid curly quotes in manually authored XML sitemaps.
 - Multilingual guidance clarifies accented-character matching.
 
@@ -72,9 +72,14 @@ Google consolidated its AI features documentation into the AI optimization guide
 - Maintain crawlable content, stable internal links, technical accessibility, good page experience and useful media where it genuinely helps users.
 - Continue the existing DigDevBox positioning and route architecture. Do not add thin tool pages, AI-generated filler, generic "AI-powered" claims or parallel AEO/GEO systems.
 
-### Community evidence handling
+### Recent Search Central Community evidence (anecdotal, not policy)
 
-Recent Search Central Community discussions continue to illustrate that HTTP 200, successful sitemap fetches, canonical declarations and a successful live test do not by themselves guarantee indexing. Community answers are diagnostic examples, not universal ranking rules. For DigDevBox, use them to reinforce page-level usefulness, clear differentiation and crawlable discovery—not to justify traffic inspection, mass URL creation or speculative technical changes.
+Two recent discussions are especially close to DigDevBox's page family:
+
+- [Many similar tool pages discovered but not indexed on a new site (Dec 22, 2026)](https://support.google.com/webmasters/thread/482327575/many-similar-tool-pages-discovered-but-not-indexed-on-a-new-site-%E2%80%94-best-practices?hl=en): the Product Expert response advises reassessing templated pages that provide little unique value and points to Google's scaled-content spam policy. Treat this as a practitioner warning, not proof that any specific DigDevBox URL is excluded for that reason.
+- [Blogger tool pages discovered, not indexed, never crawled despite sitemap/links (Dec 19, 2026)](https://support.google.com/webmasters/thread/481941977/blogger-tool-pages-discovered-not-indexed-never-crawled-despite-sitemap-links?hl=en): the response explains that discovery does not guarantee crawl scheduling and notes that Google may prioritize fewer utility pages after recognizing a repeated pattern. Again, this is an individual case, not a universal crawl rule.
+
+The actionable synthesis for DigDevBox is unchanged but now better evidenced: do not increase route count or publish near-identical guides to chase indexing. Make each existing tool materially useful for its own task, with visible task-specific instructions/examples, reliable output and error recovery, actual crawlable internal links, and evidence-backed boundaries. A 200 response, sitemap entry or live URL test is not an indexing guarantee. Community answers are diagnostic examples, not universal ranking rules; do not use them to justify traffic inspection, mass URL creation or repeated indexing requests.
 
 ## 4. Immediate execution order
 
@@ -88,9 +93,10 @@ Recent Search Central Community discussions continue to illustrate that HTTP 200
 
 - Google Search documentation updates: https://developers.google.com/search/updates
 - Google AI optimization guide: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- Sitemap guidance, including W3C Datetime and significant-change semantics: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
 - JavaScript SEO basics: https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
 - Fix Search-related JavaScript problems: https://developers.google.com/search/docs/crawling-indexing/javascript/fix-search-javascript
-- Google Search Central Community (recent indexing/discovery discussion): https://support.google.com/webmasters/thread/482930712/googlebot-fetches-sitemaps-but-no-html-seen-for-a-week-what-should-i-check-next
+- Search Central Community: https://support.google.com/webmasters/thread/482327575/many-similar-tool-pages-discovered-but-not-indexed-on-a-new-site-%E2%80%94-best-practices?hl=en and https://support.google.com/webmasters/thread/481941977/blogger-tool-pages-discovered-not-indexed-never-crawled-despite-sitemap-links?hl=en
 - Internal source of truth: Issues #730 and #787; `docs/seo/README.md`, `docs/seo/main-site-plan/BATCH-PLAN.md`, `docs/seo/main-site-plan/MASTER-PLAN.md`, and `docs/operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md`.
 
 ---
