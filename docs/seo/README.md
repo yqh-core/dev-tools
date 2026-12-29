@@ -1,3 +1,11 @@
+## Latest authoritative continuation — 2026-12-29 22:03 +08
+
+- [DigDevBox Main current-state checkpoint](main-site-plan/checkpoints/2026-12-29-2203-current-state.md): reconciles PR #847 merge-SHA CI/Verify and post-merge workflow job skips; records latest #787 source-inventory delta, current WSL repository/access boundary, Google Search Central and Community updates, competitor direction and all-free commercialization gates.
+- Main HEAD: `bbf151b0f5a4d183e8488e2a5d4118b8d78fd18b`; application-source baseline: `63719cfc0c1caad17798a47f0c0edf954ee92c13`. No new application deployment or Production acceptance is implied.
+- #730 remains OPEN / fail-closed; #787 remains OPEN; partner outreach remains NOT SENT; AdSense #196 remains BLOCKED / UNKNOWN. No GSC/GA4/traffic/search-performance data accessed.
+
+---
+
 ## Latest authoritative continuation — 2026-12-29 21:50 +08
 
 - [DigDevBox Main current-state checkpoint](main-site-plan/checkpoints/2026-12-29-2150-current-state.md): reconciles PR #846 and exact-SHA CI/Verify, distinguishes skipped Production jobs from acceptance, preserves #730/#787 gates, documents the WSL access boundary and current Google guidance. No traffic or search-performance data used.
