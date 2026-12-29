@@ -1,9 +1,16 @@
-## Supplemental continuation — 2026-12-29 16:58 +08
+## Current continuation — 2026-12-29 17:03 +08
 
-- Post-PR #791 source delta and current Google Search Central December guidance are recorded in [POST-PR-791-GOOGLE-PRIVACY-DELTA-2026-12-29.md](./POST-PR-791-GOOGLE-PRIVACY-DELTA-2026-12-29.md) (for the README, link path is `main-site-plan/POST-PR-791-GOOGLE-PRIVACY-DELTA-2026-12-29.md`).
-- The latest Issue #787 source review additionally confirms optional GA4 loading only after explicit consent, persisted analytics-consent choice, and a mismatch in the current EN/ZH policy's statement that Google Analytics is not deployed. This is not always-on analytics and no analytics data was accessed.
-- PR #792 is open for documentation-only review; no application, public policy, analytics, consent, ads, partner outreach, deployment or Production changes are included.
-- Issue #730 remains OPEN / fail-closed; Issue #787 remains investigation/preparation only. No GSC/GA4/traffic/ranking/ad/revenue data or local WSL execution is claimed.
+**Scope: DigDevBox Main only** (`yqh-core/dev-tools`). This checkpoint supersedes the 16:58 supplemental status line below; historical records remain intact.
+
+- **Competitor/user-feedback research closed:** PR [#793](https://github.com/yqh-core/dev-tools/pull/793) merged as `2cc4ac005eb1f962bfe24f599a0ce76382f401c4`. The source-linked qualitative findings are recorded in [COMPETITOR-USER-FEEDBACK-2026-12-29.md](./COMPETITOR-USER-FEEDBACK-2026-12-29.md). Exact-head CI #52486705380 / Verify #52486705331 and post-merge Main CI #52487066622 / Verify #52487066486 all completed SUCCESS. Docs-only checks; no application deployment or Production acceptance implied.
+- **Product direction:** maintain free, low-friction task completion; improve existing routes with accurate data-flow/persistence disclosures, examples, precise errors, clear/reset/recovery, keyboard/mobile usability and crawlable contextual discovery. Public community posts remain anecdotal, not representative research or verified competitor audits. Do not create thin near-duplicate pages or expand route count for its own sake.
+- **Production gates:** Production Crawl #52406662096 remains PASS (260/260 in-scope URLs HTTP 200); homepage visual Issue #627 remains CLOSED (8/8); independent Googlebot/browser deployment-transition marker parity Issue #730 remains OPEN / fail-closed. No dummy deployment, hosted rerun solely for reproduction, cache purge, infrastructure mutation or weakened assertion.
+- **Privacy/trust gate:** Issue #787 remains open. Complete source-backed persistence/network/server-log/retention/clear-reset inventory, point-of-use disclosure and regression coverage; then complete the required EN/ZH formal review under S1–S12 / S1′ before changing public policy or initiating partner outreach. Never transfer tool inputs, files, credentials, API payloads or saved workspaces.
+- **WSL:** Main local validation uses owner-local WSL2 Ubuntu 24.04 and `docs/operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md`. No local shell execution is claimed by the GitHub connector; local WSL results are not GitHub checks or Production acceptance. Do not reuse the DigImg-scoped runner.
+- **Commercialization:** all tools remain free/local-first. Affiliate/qualified-lead outreach remains NOT SENT until #787 and formal policy review close. Any future referral must be separate, optional, user-initiated, minimal, explicitly disclose recipient/purpose/fields and be revocable. AdSense #196 remains BLOCKED / UNKNOWN pending owner-side policy/privacy/CMP evidence.
+- **Google guidance:** preserve people-first, original, task-complete content; crawlable links; consistent initial/rendered canonical; canonical-only sitemap URLs and accurate significant-change `lastmod`. A 200 response or sitemap entry is not an indexing guarantee. No AI-only pages, special AI schema or scaled query-fanout. Paid links must be qualified with `rel="sponsored"`; thin affiliate pages add no value and are not an acceptable strategy.
+- **Data boundary:** no GSC, GA4, traffic, clicks, impressions, rankings, search volume, ad performance or revenue data accessed. No sister-site SEO or application/public-policy/Production/Cloudflare/ads/consent/billing/runner changes in this documentation sync.
+
 
 ---
 
