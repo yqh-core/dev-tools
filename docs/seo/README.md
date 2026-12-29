@@ -1,3 +1,16 @@
+## Authoritative continuation — 2026-12-29 16:50 +08
+
+**Scope: DigDevBox Main only** (`yqh-core/dev-tools`). This checkpoint supersedes the 16:52 snapshot below; historical records remain intact.
+
+- **Main documentation baseline:** PR #790 merged as `9e729027a8e52a4c27843bf6ebcc367b41bfda4e`. PR #790 exact-head CI #52484875069 and Verify #52484875071 both SUCCESS; post-merge Main CI #52484986216 and Verify #52484986183 both SUCCESS. Verify classified the change as docs-only, Build passed, and Main/API Studio product-validation lanes were correctly SKIPPED. This is documentation/build validation, not application deployment or Production acceptance.
+- **Production acceptance remains split:** Production Crawl #52406662096 PASS (260/260 in-scope URLs HTTP 200); homepage visual #627 CLOSED (8/8 across the recorded mobile/desktop viewports); independent Googlebot/browser deployment-transition marker parity #730 remains OPEN / fail-closed. Issue #622 is separately CLOSED and is not the active release gate. Do not start P0-F/P1 product-code batches or sister-site SEO before #730 closes on qualifying evidence.
+- **Privacy/trust prerequisite:** Issue #787 now tracks the expanded read-only inventory across all 134 Main tool Vue components plus shared stores/modules/composables/plugins, including browser-local persistence in multiple tools and site preferences; API Studio's separate page also persists collections/history/environment data. This is not evidence of server-side leakage. Complete key-by-key local persistence, relay/external-request, server logging/storage, clear/reset, origin and retention mapping; then complete EN/ZH policy review, point-of-use disclosure and reset UX with regression coverage. Preserve S1–S12 / S1′ and formal review; do not make isolated public-policy edits.
+- **Commercialization:** all tools remain free/local-first. PR #784 partner outreach preparation is NOT SENT. PR #790 corrected unverified blanket privacy claims and added an explicit NOT-SEND hold until #787 and formal EN/ZH policy review are complete. No partner selected/contacted, CTA, lead form, tracking or data transfer exists. Never sell or transmit tool inputs, files, credentials, API payloads or saved workspaces. AdSense #196 remains BLOCKED / UNKNOWN pending owner-side policy/privacy/CMP evidence.
+- **WSL:** owner-local WSL2 Ubuntu 24.04 remains the Main local-validation environment; use `docs/operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md` with detached exact-SHA checks. No new local shell execution is claimed by this GitHub session; the prior 64/64 steady-state sample does not prove deployment-transition parity. No standalone WSL repository is required; do not reuse DigImg's scoped runner.
+- **Data boundary:** no GSC, GA4, traffic, clicks, impressions, rankings, search volume, ad performance or revenue data accessed. No sister-site SEO, application source, public policy, deployment, Cloudflare/Pages/DNS, runner, billing, analytics, ads or consent settings changed in this docs-only reconciliation.
+
+---
+
 ## Authoritative continuation — 2026-12-29 16:52 +08
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools`). This checkpoint supersedes the 16:42 privacy summary; earlier dated evidence is retained.
