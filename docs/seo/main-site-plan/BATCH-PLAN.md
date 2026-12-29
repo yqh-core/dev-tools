@@ -1,3 +1,20 @@
+## Exact Main reconciliation — 2026-12-29 10:03 +08
+
+**Scope remains DigDevBox Main only.** Current Main is `3b37ec5f261b4d6a30c0996877c76225bc3958c8` (merged documentation PR #740). Post-merge CI #52426677109 and Verify #52426677148 are SUCCESS. This is documentation/build validation only, not a new application deployment.
+
+- Production application marker remains `f0fbf14838160225c07bdf046c437f9d893b08c7` (PR #727).
+- Production Crawl #52406662096 remains the last executed Main crawl evidence: 260/260 HTTP 200, zero 404, redirect-hop or crawler-transport errors; 26 out-of-scope links skipped. This is technical crawl evidence only.
+- Production Smoke #52406662093 remains unresolved under Issue #730. A later docs-only post-deploy SEO smoke run #52426737531 classified the exact SHA as docs-only; its production-smoke and homepage-visual jobs were SKIPPED. Likewise, crawl audit #52426737389 skipped its crawl jobs, and API Studio smoke #52426737169 skipped its production-smoke job. These runs do not refresh Production acceptance or close #730.
+- Preserve fail-closed marker parity and the distinct Production/Preview evidence boundary. The separately created open-source WSL project remains unidentified in the 18-repository owner inventory/search; no WSL command or probe is claimed. The only missing locator for the already-authorized read-only probe is the exact repository URL (or owner/name) and entrypoint/command. Inspect its bootstrap, pinned dependencies, execution modes and safety model before use; do not substitute the in-repo WSL2 runbook or DigImg's private runner.
+- Google Search Central documentation updates reviewed: Dec 17 JavaScript canonicalization guidance (initial and rendered canonical must agree, or omit the initial canonical if consistency cannot be guaranteed); Dec 15 JavaScript/noindex clarification (do not place initial-HTML noindex on a page that may need indexing); Dec 9 smaller core updates; Dec 7 sitemap XML guidance including timezone-aware `lastmod`. Keep crawl, render and index as separate stages; sitemap inclusion and HTTP 200 are not indexing guarantees. Keep real `<a href>` links, canonical-only sitemap entries and meaningful `lastmod` values. Community answers are anecdotal diagnostic context, not ranking rules or proof of site-level causes.
+- Continue six-video methodology and SEO Growth Engineering Skill: solve real user tasks, verify the implementation and data flow, compare direct alternatives, improve a small number of existing routes, and validate exact-head behavior. Do not expand URLs, create templated pages, alter S1–S12 / S1′ frozen copy, or build a parallel SEO system.
+- All tools remain free and local-first. No free-tool inputs may be sold, transmitted or forwarded. Affiliate/lead referrals remain future-gated and must be a separate optional, explicit, user-initiated, revocable submission with recipient, purpose and exact fields disclosed. AdSense #196 remains BLOCKED / UNKNOWN pending owner-side approval/privacy evidence.
+- No GSC, GA4, traffic, impressions, clicks, rankings, search volume, ad-performance or revenue data accessed. No application code, public copy, Production, Cloudflare/Pages/DNS, analytics, ads/CMP, consent, billing or runner settings changed.
+
+**Evidence:** [Main #64](https://github.com/yqh-core/dev-tools/issues/64) · [Production gate #730](https://github.com/yqh-core/dev-tools/issues/730) · [PR #740](https://github.com/yqh-core/dev-tools/pull/740) · [Google Search documentation updates](https://developers.google.com/search/updates) · [JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) · [Crawlable links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable).
+
+---
+
 ## Main SEO continuation checkpoint — 2026-12-29 09:35 +08
 
 **Scope:** DigDevBox Main only (`yqh-core/dev-tools` / `https://www.digdevbox.com/`). No GSC, GA4, traffic, impressions, clicks, rankings, search-volume, ad-performance or revenue data accessed.
