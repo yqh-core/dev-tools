@@ -1,3 +1,18 @@
+## Authoritative continuation — 2026-12-29 16:42 +08
+
+**Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). This checkpoint supersedes earlier active-state snapshots below; dated historical evidence is retained.
+
+- **Main documentation baseline:** `cd0e262c87bfc3aaa3e711a9813ee0339aea407e` (PR #788 merged). PR #788 exact-head CI #52483219079 and Verify #52483219308 completed SUCCESS; docs-only validation, not application or Production acceptance.
+- **Production gates:** Main-only Production Crawl #52406662096 PASS (260/260 in-scope URLs HTTP 200; zero 404, redirect hops or transport errors; 26 out-of-scope skipped). Homepage visual Issue #627 CLOSED (8/8). Independent Googlebot/browser deployment-transition marker parity Issue #730 remains OPEN / fail-closed. Issue #622 is separately CLOSED for its `/http-headers/` route-specific acceptance and is not the current gate.
+- **WSL2 evidence:** owner-local WSL2 Ubuntu 24.04 is available; the exact-SHA read-only procedure is `docs/operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md`. Owner-supplied steady-state sample is 64/64 HTTP 200 but does not prove deployment-transition parity. This GitHub connector cannot execute the local shell; no new WSL run is claimed. Do not reuse the DigImg-scoped runner.
+- **Next valid #730 diagnostic:** at the next naturally occurring Main application deployment only, capture paired before/during/after probes from Windows system-proxy and WSL2-direct paths; record UTC, user agent, status, final URL, build SHA, body length/hash, CF-Ray, cache headers and response time. Keep Preview separate. No dummy deployment, hosted rerun solely for reproduction, cache purge, infrastructure mutation or weakened assertion.
+- **New independent privacy issue #787:** source review confirms JSON Formatter persists raw JSON and formatting preferences in browser localStorage; JSON Workspace persists workflow nodes and pinned inputs. The published privacy wording does not fully describe this. Required work is a complete Main-tool persistence/network inventory, accurate EN/ZH policy, point-of-use disclosures, clear/reset UX and source-backed regression coverage. This does not imply server-side data leakage and does not authorize a public-policy edit: preserve S1–S12 / S1′ and obtain formal review. Never transmit tool inputs, files, credentials, API payloads or saved workspaces to partners.
+- **SEO sequencing:** keep P0-F/P1 product-code batches and sister-site SEO deferred until #730 closes with qualifying evidence. Then select one source-verified user-task gap on an existing route and deliver product behavior, original task-specific guidance, crawlable contextual discovery, keyboard/mobile/privacy and exact-SHA acceptance together. Preserve the six-video methodology, SEO Growth Engineering Skill v1.0, frozen copy, existing route/keyword/cluster architecture and no-thin-page rule.
+- **Commercialization:** all tools remain free/local-first. PR #784 partner email templates and fit/privacy checklist are preparation only; no partner has been selected or contacted, and no affiliate CTA, lead form, tracking or data transfer exists. AdSense #196 remains BLOCKED / UNKNOWN pending owner-side policy/privacy/CMP evidence.
+- **Data boundary:** no GSC, GA4, traffic, clicks, impressions, rankings, search volume, ad performance or revenue data accessed.
+
+---
+
 ## Post-merge continuation — 2026-12-29 16:35 +08
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools` / `https://www.digdevbox.com/`). This is a documentation and validation reconciliation after PR #786; no application release or Production change.
@@ -619,7 +634,7 @@ P1/P2 全量 URL、查询和竞品研究队列见 [121 工具竞品矩阵](TOOL-
 
 ## 7. 执行顺序（一句话版）
 
-**Batch 0 / Foundation 状态：#627 视觉验收已 CLOSED；#622 因 2026-12-28 Production Smoke #52322998482 的 `/http-headers/` 混合 build marker 重新 OPEN，根因 UNKNOWN。Main-only crawl #52322998438 的 260/260 HTTP 200 不关闭 marker gate。P0-F Regex Tester / Regex Memo 暂停，直到 #622 有精确 Production 证据闭环。其后按 BATCH-PLAN.md 继续 13 个 P0 主关键词工具 → 63 个 P1 → 37 个 P2 → 3 个 P3 裁定。**
+**Batch 0 / Foundation 状态（2026-12-29 最新）：#627 首页视觉验收 CLOSED；#622 的 `/http-headers/` 路由级验收已单独 CLOSED；当前独立 Production Googlebot/browser deployment-transition marker parity gate 为 Issue #730，仍 OPEN / fail-closed。Production Crawl #52406662096 的 260/260 HTTP 200 与首页视觉验收均不能替代 #730。P0-F Regex Tester / Regex Memo 及后续 P1 产品代码批次暂停，直到 #730 取得合格的自然部署前/中/后证据并关闭。之后按 BATCH-PLAN.md 重新核定现有路线的任务优先级，不以旧批次数量自动扩页。**
 
 本计划不会因低流量而暂停产品建设，也不会把流量、排名或收入指标作为当前是否继续优化的门槛。
 
