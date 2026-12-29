@@ -1,3 +1,19 @@
+## Authoritative continuation — 2026-12-29 11:22 +08
+
+**Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). This checkpoint supersedes the 11:13 status below; retain earlier entries as historical evidence.
+
+- **Main HEAD:** `ce7055da4c2b00baf0ba1e2b0d1f26b964a89677`, docs-only PR #749. Post-merge Main CI #52440051078 and Verify #52440050993 both completed SUCCESS. Documentation/build validation only; no application deployment or fresh Production marker observation.
+- **Production Crawl:** #52406662096 remains PASS, 260/260 URLs HTTP 200 with zero 404, redirect-hop or crawler transport errors; 26 out-of-scope URLs skipped. This is not Google indexing/ranking evidence.
+- **Homepage visual acceptance:** CLOSED under #627; Production run #50257338617 passed 8/8 with retained screenshots/geometry at 320×740, 360×800, 390×844 and 1440×900.
+- **Production marker parity / Issue #730:** OPEN / fail-closed. Historical concurrent Googlebot/browser marker mismatch remains unexplained. Owner-supplied steady-state sample passed 64/64 HTTP 200 with zero mismatches across Windows proxy and WSL2 Ubuntu 24.04 direct path, but deployment-transition parity remains UNKNOWN. Next diagnostic: paired before/during/after probes at the next naturally occurring Main application deployment only; no dummy deployment, hosted Actions rerun, cache purge, infrastructure mutation or weakened assertion.
+- **WSL:** verified local WSL2 Ubuntu 24.04; connected owner inventory has 18 repositories and no separate WSL repository. The GitHub connector cannot execute the owner's local shell. The 64-request sample is owner-supplied, not a GitHub check.
+- **SEO sequencing:** Batch 0 remains gated by #730. Do not start P1 product-code work or sister-site SEO before closure; do not repeat merged #723/#727. Preserve the six-video methodology, SEO Growth Engineering Skill v1.0, existing route/keyword/cluster architecture, S1–S12 / S1′ freeze, and all-free/local-first product model.
+- **Google guidance:** current Search Central updates are recorded in [the Dec 29 guidance checkpoint](references/google-search-guidance-checkpoint-2026-12-29.md), refreshed by PR #749. Preserve crawl → render → index separation, source/rendered canonical consistency, no initial-HTML `noindex` on indexable pages, accurate sitemap metadata, people-first unique task value, and crawlable internal links. Do not add speculative AI markup, `llms.txt`, forced chunking or query-fan-out pages.
+- **Commercialization/privacy:** all tools remain free and local-first. Never sell, transmit or forward free-tool inputs. Future affiliate/lead referrals must be separate, optional, user-initiated and revocable, with recipient, purpose and exact fields disclosed. AdSense #196 remains BLOCKED / UNKNOWN pending owner-side Sites, Policy Center and certified CMP/privacy evidence. No partner application or outreach commitment has been sent.
+- **Data boundary:** no GSC, GA4, traffic, clicks, impressions, rankings, search-volume, ad-performance or revenue data accessed.
+
+---
+
 ## Authoritative continuation — 2026-12-29 11:13 +08
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). This checkpoint corrects the stale 10:51 visual-acceptance wording and supersedes older status snapshots below; retain them as historical evidence.

@@ -4,7 +4,7 @@
 
 ## Current authoritative engineering state
 
-- Main documentation HEAD before this documentation correction: `98cc4ab5c093f465d06260611127c97b473287c9` (PR #748 merge). PRs #747 and #748 are docs-only and merged; their CI/Verify evidence validates documentation/build scope, not a new application deployment.
+- Main HEAD before this documentation follow-up: `ce7055da4c2b00baf0ba1e2b0d1f26b964a89677` (PR #749 merge). PRs #747–#749 are docs-only; post-merge CI #52440051078 and Verify #52440050993 both succeeded. These checks validate documentation/build scope only, not a new application deployment.
 - Production Crawl [#52406662096](https://github.com/yqh-core/dev-tools/actions/runs/52406662096): PASS, 260/260 URLs HTTP 200, zero 404, redirect hops or crawler transport errors; 26 out-of-scope URLs skipped.
 - Homepage visual acceptance [#627](https://github.com/yqh-core/dev-tools/issues/627): CLOSED. Production run [#50257338617](https://github.com/yqh-core/dev-tools/actions/runs/50257338617) passed production smoke and homepage visual; visual baseline 8/8 with screenshots/geometry at 320×740, 360×800, 390×844 and 1440×900.
 - Production marker-parity [#730](https://github.com/yqh-core/dev-tools/issues/730): OPEN / fail-closed. Historical concurrent Googlebot/browser pair briefly returned different build markers; four immediate sequential probes agreed. Root cause and deployment-transition parity remain UNKNOWN.
@@ -72,4 +72,4 @@ Existing examples:
 - **NOT ACCESSED:** GSC, GA4, traffic, rankings, search volume, ad performance and revenue.
 
 ---
-Last checked: 2026-12-29 11:20 +08. Main HEAD at preparation: `98cc4ab5c093f465d06260611127c97b473287c9`. Documentation-only change; exact-head CI/Verify and review are required before merge.
+Last checked: 2026-12-29 11:22 +08. PR #749 merged at `ce7055da4c2b00baf0ba1e2b0d1f26b964a89677`; post-merge CI #52440051078 and Verify #52440050993 both SUCCESS. This guidance file is current as of this checkpoint; it makes no claim of application deployment, Production acceptance, indexing or ranking improvement.
