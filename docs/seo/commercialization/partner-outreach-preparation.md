@@ -139,3 +139,68 @@ Score each candidate 0–2 for each item (0 = fails/unknown, 1 = partial, 2 = ve
 - AdSense readiness remains separately tracked under [Issue #196](https://github.com/yqh-core/dev-tools/issues/196).
 - Main Production marker parity remains separately tracked under [Issue #730](https://github.com/yqh-core/dev-tools/issues/730).
 - Public disclosure copy remains subject to the existing S1–S12 / S1′ freeze and formal review.
+
+
+## 8. Official affiliate-program screening — 2026-12-29
+
+**Status: preliminary research only; no partner selected, application submitted, account created, link generated or outreach sent.** Official public program pages were checked on 2026-12-29. Terms can change; re-check the live agreement immediately before any application.
+
+### Candidate A — DigitalOcean Affiliate Program
+
+Official pages:
+- Program overview: https://www.digitalocean.com/affiliates
+- Affiliate Program Agreement: https://www.digitalocean.com/legal/affiliate-program-agreement
+
+What the official pages currently state:
+- The program is administered through CJ (Commission Junction); the public page says anyone can apply.
+- Commission is 10% of a referred new paying customer's monthly spend for 12 months.
+- The agreement requires affiliates to identify all owned websites/domains where links will be used and to disclose the affiliate relationship.
+- The agreement prohibits misleading links, cookie stuffing, pop-ups, masking referrers, self-referrals, incentivized signups, and lead-generation mechanisms other than genuine intended consumers. It explicitly rejects compiling personal data or using fake redirects/automation to create leads.
+
+Fit assessment:
+- Strong topical adjacency to developer/DevOps workflows, hosting, Kubernetes, databases and deployment.
+- This is a referral/affiliate program, not permission to sell DigDevBox users' information or tool inputs.
+- CJ tracking, cookie behavior, supported countries, payout terms, approval criteria and applicable consent requirements must be checked in the current application flow and agreement before proceeding.
+
+### Candidate B — Zoho Catalyst Affiliate Program
+
+Official pages:
+- Program overview: https://catalyst.zoho.com/affiliate-program.html
+- Affiliate Program Agreement: https://catalyst.zoho.com/affiliate-program-agreement.html
+
+What the official pages currently state:
+- The program is free to join; the published overview says it is open to developers, cloud architects, system integrators, tech educators, IT managers, tech writers and website owners.
+- Published commission is 15% of the referred customer's Catalyst invoice value for two years, subject to qualification; a project must reach production and generate billable usage.
+- Attribution uses a 90-day cookie. The agreement requires the customer to sign up in the same data center in which the affiliate is registered.
+- The published payout threshold is USD 100. The agreement defines an “Invoiceable Amount” as the customer's net monthly usage-based amount paid only after the project has been deployed to production for 90 continuous days. Separately, the referral fee accrues only after a further 90 days have elapsed from the date of that Invoiceable Amount. These are two distinct timing conditions; the first qualifies the monthly amount, and the second delays when the related referral fee accrues. Re-check the agreement before applying because the terms may change.
+- Zoho reviews applications and retains discretion to approve or reject them. Affiliate links/cookies and a clear paid-partnership disclosure are required.
+
+Fit assessment:
+- Stronger fit for content about serverless application deployment and backend workflows than for generic utility pages.
+- The same-data-center restriction and billable-production qualification narrow the eligible referral pool.
+- Cookie attribution and consent requirements need review before use. The published affiliate program does not authorize collection or transfer of DigDevBox tool inputs.
+
+### Current decision
+
+| Candidate | Relevance | Publicly stated economics | Main unresolved checks | Status |
+|---|---|---|---|---|
+| DigitalOcean | Broad DevOps/hosting relevance | 10% monthly spend for 12 months | CJ onboarding, supported countries, cookie/consent, payout and final agreement | Research candidate |
+| Zoho Catalyst | Serverless/backend workflow relevance | 15% invoice value for up to 2 years, subject to production/billing qualification | Same-data-center registration, attribution, consent, payout and approval | Research candidate |
+
+Neither candidate is selected or approved. Do not submit applications until Issue #730 is closed, Issue #787's complete data-flow and privacy-policy review is closed, and the owner explicitly approves the exact program and disclosure model.
+
+### Affiliate referrals versus selling qualified leads
+
+These are different business models and must not be conflated:
+- **Affiliate referral:** a visitor voluntarily clicks a clearly disclosed partner link; the partner attributes a later signup or purchase under its published terms.
+- **Qualified-lead sale:** a visitor separately submits specific contact/qualification fields to a named recipient after seeing the purpose, fields, retention, onward-sharing and deletion terms and giving explicit consent. This requires a separate partner contract and a separate privacy/security review.
+
+No user input, code, JSON, tokens, credentials, files, API requests/responses, browser storage, saved workspace, or tool-derived profile may be repurposed as a lead. No automatic prefill, hidden transfer, third-party script or background tracking is authorized.
+
+### Search-policy implementation note
+
+If an affiliate link is eventually published, disclose the commercial relationship near the link and qualify the paid link with `rel="sponsored"` (or `nofollow` where appropriate), consistent with Google's spam-policy guidance: https://developers.google.com/search/docs/essentials/spam-policies. A plain contextual link is preferable to a third-party script only if the partner's attribution terms and applicable privacy/consent obligations can still be met transparently.
+
+### Evidence boundary
+
+This screening used only official public program pages and agreements. It did not use traffic, Search Console, analytics, ranking, audience, conversion, ad-performance or revenue data. No application, account, tracking link, integration, CTA, form, public copy or data transfer was created.
