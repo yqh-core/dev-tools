@@ -15,8 +15,6 @@
 
 ---
 
----
-
 ## Authoritative Main continuation — 2026-12-29 10:28 +08
 
 This block supersedes the 10:21 snapshot below. Scope remains DigDevBox Main only.
@@ -234,8 +232,6 @@ See [03:45 current-Main checkpoint](methodology/execution-checkpoint-2026-12-29-
 - All tools remain free/local-first; preserve S1–S12 / S1′ freezes and privacy constraints.
 
 See [03:21 current-Main checkpoint](methodology/execution-checkpoint-2026-12-29-0321.md).
-
----
 
 ---
 
@@ -1046,8 +1042,6 @@ Current Main: `41612f5b95a7bde797c317a689590aec9afc32d3`.
 - Preserve current canonical routes, S1′ editorial freeze, no-new-URL policy, English-first single-URL indexation and no-cost implementation.
 - No traffic, Search Console, GA4, ranking, search-performance or analytics-landing data was queried. No protected page copy/title/H1/meta, route/keyword map, canonical, robots, Sitemap, locale, consent/analytics, DNS/Cloudflare setting, AdSense action or paid spend changed.
 - PR #491 and #492 contain runtime changes and remain distinct from Production publication. Do not describe Preview/CI as a Production release.
-
----
 
 ---
 
