@@ -16,7 +16,7 @@
 ## 1.0.4 — 2026-12-17
 - Add Google Search Central's December 15 JavaScript/noindex clarification: an indexable page must not rely on JavaScript to remove a source-level `noindex`; preserve intentional app-shell noindex as a separate indexation decision.
 - Add the December 17 JavaScript canonical rule: keep source and rendered canonical URLs identical, or omit the source canonical when it genuinely cannot be supplied before rendering; align redirects, internal links and Sitemap signals.
-- Record Google's December 9 clarification that smaller core updates can occur continuously; do not wait for named updates or attribute changes to update timing without evidence.
+- Record Google's 2025-12-09 clarification that smaller core updates can occur continuously; do not wait for named updates or attribute changes to update timing without evidence.
 - Add test cases for source/rendered canonical parity, exactly-one canonical, noindex source behavior and cross-signal consistency. Link the DigDevBox regression added in PR #613.
 - Validation scope: knowledge/evaluation documentation only. No site route, page copy, canonical, robots, Sitemap, app code, account, consent or Production setting is changed by this Skill revision.
 
