@@ -1,3 +1,21 @@
+## Authoritative continuation — 2026-12-29 15:18 +08
+
+**Current execution boundary — DigDevBox Main only.**
+
+- **Current documentation Main HEAD:** `3d6c49ca127d90cf6c63a6f8af0452ff35dfd281`, merged documentation-only PR #776. PR #776 synchronized the SEO README, MASTER-PLAN, BATCH-PLAN and Google Search guidance checkpoint. Its merge-SHA Main push CI #52469941486 and Verify #52469941560 completed SUCCESS. Keep this documentation HEAD distinct from application source and deployed Production identity.
+- **Application-source baseline:** `08f6e9c8cce8a3ee1255dc0ad0dd506180e4779a`. **Deployed Production marker:** `f0fbf14838160225c07bdf046c437f9d893b08c7`.
+- **Production acceptance remains split:** Crawl #52406662096 PASS (260/260 in-scope URLs HTTP 200; zero 404, redirect-hop or crawler transport errors; 26 out-of-scope skipped); homepage visual Issue #627 CLOSED (8/8 across 320×740, 360×800, 390×844 and 1440×900); Production Googlebot/browser build-marker parity Issue #730 OPEN / fail-closed.
+- **Issue #730 latest recorded evidence (15:07 +08):** no new natural deployment-transition evidence. Owner-supplied 64/64 steady-state WSL2/Windows sample does not close the transition gate. Next permitted diagnostic remains paired before/during/after probes at the next naturally occurring Main application deployment, Windows system-proxy and WSL2-direct, with Preview separate. No dummy deployment, hosted rerun, cache purge, infrastructure mutation or weakened assertion.
+- **WSL boundary:** locally installed WSL2 Ubuntu 24.04 is the owner's execution environment. The GitHub connector can inspect/update repository records but cannot execute that local shell. Use the exact-SHA read-only runbook `docs/operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md`; do not claim local execution or acceptance from GitHub-only checks.
+- **SEO sequencing:** Batch 0 / further P1 product-code work remains gated by #730. After closure, take one source-verified task gap on an existing Main route and finish product behavior, guidance, internal discovery, mobile/keyboard, privacy and exact-SHA acceptance together. Sister-site SEO implementation remains deferred until Main closes. Preserve six-video methodology v1.0, SEO Growth Engineering Skill v1.0, S1–S12 / S1′ freeze, existing route/keyword/cluster architecture, English-first single-URL design, no-thin-pages and no parallel SEO system.
+- **Google guidance recheck (2026-12-29 15:15 +08):** the official Search Central changelog confirms 2026-12-11 UGC Fresh Data eligibility guidance; 2026-12-09 explicit-video-file crawlability guidance; 2026-12-07 Sitemap `lastmod` W3C Datetime timezone and XML quoting clarifications; 2026-12-02 AI documentation consolidation; and 2026-11-27 sitemap-index/HTML-sitemap and 404 handling clarifications. The JavaScript canonicalization and initial-`noindex` clarifications remain correctly dated 2025-12-17 and 2025-12-15. These updates do not justify new Main routes or changes to frozen public copy. Continue to require original/rendered canonical consistency, no initial `noindex` on intended indexable pages, canonical-only sitemap URLs, meaningful timezone-aware `lastmod`, crawlable anchors, and real 404/410 or relevant redirects.
+- **Commercialization/privacy:** all tools remain free and local-first. Never sell, transmit or forward free-tool inputs. Affiliate/lead referrals remain a later, separate, optional, user-initiated, minimal, explicitly disclosed and revocable flow. AdSense #196 remains BLOCKED / UNKNOWN pending owner-side policy/privacy/CMP evidence; no partner applications or outreach sent.
+- **Data boundary:** no GSC, GA4, traffic, clicks, impressions, rankings, search volume, ad-performance or revenue data accessed.
+
+**Official source:** https://developers.google.com/search/updates
+
+---
+
 ## Authoritative continuation — 2026-12-29 15:05 +08
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). This checkpoint supersedes earlier current-status snapshots; preserve historical entries as evidence.
