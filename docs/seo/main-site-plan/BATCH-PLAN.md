@@ -1,3 +1,38 @@
+## Authoritative continuation — 2026-12-29 13:24 +08
+
+**Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). This section supersedes older current-status snapshots below; retain them as historical evidence. No traffic, GSC, GA4, rankings, search volume, ad performance or revenue data was accessed.
+
+### Current GitHub state
+- Main documentation HEAD at this checkpoint: `6a02404b12d1ded7728de39fdfce9fcc112fd566` (PR #762 merge). The authoritative SEO README was reconciled in PR #762; its merge-SHA Main CI #52455841898 and Verify #52455841959 completed SUCCESS. These are documentation/build checks, not application validation or a new Production deployment.
+- Current application-source baseline: `08f6e9c8cce8a3ee1255dc0ad0dd506180e4779a`; exact Main CI #52454549962 and Verify #52454549782 passed. Do not conflate documentation-only Main commits with an application release.
+- Shipped product slices: P0-E Numeronym intent mapping (#650), P0-F Regex Tester correctness (#682), P0-H Safe Links whole-message extraction (#712). Do not repeat these slices or reuse old candidate checks.
+- Competitor/user-friction research is already recorded in `docs/seo/main-site-plan/competitor-user-signals-2026-12-29.md` (PR #761). Its qualitative themes are per-tool data-path clarity, task-first discovery, offline/local resilience, user-controlled workflows, large-input reliability, precise errors, and accessible copy/export/recovery. These are hypotheses, not representative research or permission to bypass release gates.
+
+### Independent Production acceptance
+- Production Crawl #52406662096: PASS, 260/260 in-scope URLs HTTP 200; zero 404, redirect-hop or crawler transport errors; 26 out-of-scope URLs skipped.
+- Homepage visual Issue #627: CLOSED, 8/8 at 320×740, 360×800, 390×844 and 1440×900.
+- Production Googlebot/browser build-marker parity Issue #730: OPEN / fail-closed. Historical concurrent mismatch remains unexplained. Owner-supplied steady-state sample (64/64 HTTP 200 across Windows proxy and WSL2 direct paths) does not establish deployment-transition parity.
+- Only valid next diagnostic: paired before/during/after observations at the next naturally occurring Main application deployment, from Windows system-proxy and WSL2 direct paths, with deployment-specific Preview kept separate. Record UTC, user agent, status, final URL, build marker, body length/hash, CF-Ray, cache headers and response time. No dummy deployment, hosted Actions rerun, cache purge, infrastructure mutation or weakened assertion. Keep Batch 0 / further P1 product-code work and sister-site SEO gated by #730; do not invent a deployment event to force progress.
+
+### WSL environment clarification
+- The recorded local execution environment is WSL2 Ubuntu 24.04. The Main read-only runbook is `docs/operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md`.
+- The connected GitHub inventory exposes 18 `yqh-core` repositories; owner-scoped repository searches did not find a separate WSL-named repository. This only describes the currently connected repository visibility; it does not prove that a repository in another owner/account or an unconnected installation does not exist.
+- This GitHub connector can inspect/update GitHub but cannot execute the owner's local WSL shell. Do not claim a local command/probe was run here. Do not reuse DigImg's repository-scoped runner for Main. If the separately created WSL project is in another owner or not connected, its exact repository URL/name is required before source/entrypoint inspection; the existing Main WSL2 runbook remains usable without that separate project.
+
+### Google Search Central guidance rechecked — 2026-12-29
+- Keep crawl → render → index as distinct stages. Initial and rendered canonical signals must agree; do not rely on JavaScript to reverse an initial `noindex` on a page that may be indexed.
+- Use crawlable contextual `<a href>` internal links. Sitemaps are discovery hints, not indexing or ranking guarantees; submit canonical URLs and update `lastmod` only for material changes, with timezone offsets on timestamps.
+- The Dec 7, 2026 Search Central update consolidated older sitemap details, including W3C Datetime timezone requirements and valid manual XML; the Dec 2 update consolidated AI features documentation into the AI optimization guide. Continue ordinary SEO fundamentals and useful original task value; no special AI-only markup, `llms.txt`, forced chunking or query-fanout pages.
+- Recent Search Central Community discussions about templated pages and live URL inspection are anecdotal diagnostics, not ranking rules. Use them to prompt page-level review of unique task value, internal discovery and observation freshness; do not bulk-change canonical/noindex or remove pages from forum anecdotes.
+- Official update log: https://developers.google.com/search/updates ; JavaScript SEO: https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics ; crawlable links: https://developers.google.com/search/docs/crawling-indexing/links-crawlable ; AI optimization: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide ; sitemap FAQ: https://developers.google.com/search/help/crawling-index-faq .
+
+### Commercialization and privacy
+- All user-facing tools remain free and local-first. Never sell, transmit or forward tool inputs.
+- Future affiliate/lead referrals must be separate, optional, user-initiated, minimal, explicit about recipient/purpose/fields and revocable. No partner application or outreach is sent before readiness; do not invent traffic, conversion or audience claims.
+- AdSense Issue #196 remains BLOCKED / UNKNOWN pending owner-side Sites, Policy Center and certified CMP/privacy evidence. No ads, CMP, consent, Production or account settings changed.
+
+---
+
 ## Post-commit validation refresh — 2026-12-29
 
 **Application-source baseline:** `08f6e9c8cce8a3ee1255dc0ad0dd506180e4779a`. Its exact Main push CI #52454549962 and Verify #52454549782 completed SUCCESS. The follow-on commits `e0f80a4` and `417cc0e` are documentation-only status synchronization; they do not change application source, and no additional product validation or Production acceptance is claimed for them.
