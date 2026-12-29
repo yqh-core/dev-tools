@@ -81,15 +81,15 @@ Two recent discussions are especially close to DigDevBox's page family:
 
 The actionable synthesis for DigDevBox is unchanged but now better evidenced: do not increase route count or publish near-identical guides to chase indexing. Make each existing tool materially useful for its own task, with visible task-specific instructions/examples, reliable output and error recovery, actual crawlable internal links, and evidence-backed boundaries. A 200 response, sitemap entry or live URL test is not an indexing guarantee. Community answers are diagnostic examples, not universal ranking rules; do not use them to justify traffic inspection, mass URL creation or repeated indexing requests.
 
-### December 15 JavaScript indexing clarification (newly reconciled)
+### Reconciled JavaScript indexing guidance (Google updates dated 2025-12-17 and 2025-12-15; reviewed 2026-12-29)
 
-Google's December 15 documentation update clarified two JavaScript-specific indexing rules that should be part of the existing pre-render and route acceptance checks:
+Google's Search Central update history dates the JavaScript canonicalization clarification to December 17, 2025, and the JavaScript `noindex` clarification to December 15, 2025. Rechecked on December 29, 2026, these rules should remain part of the existing pre-render and route acceptance checks:
 
 - **Canonical consistency:** Prefer a canonical declared in the original HTML. If JavaScript also sets or changes the canonical, it must resolve to the same URL as the original HTML. If a canonical cannot be emitted in the original HTML, Google documents injecting it during rendering and leaving it out of the original HTML. Avoid duplicate or conflicting canonical elements. This is a direct extension of the existing initial-HTML/rendered-HTML parity gate, not a new canonical architecture.
 - **Noindex is not a temporary rendering switch:** Google may skip rendering and JavaScript execution after encountering an initial `noindex`. If a route may need indexing, do not emit `noindex` in the original HTML expecting JavaScript to remove it later. For genuinely non-indexable error states, use a correct HTTP status where possible; the documented SPA fallback of injecting `noindex` applies to the error state, not as a blanket initial directive for indexable routes.
 - **Practical Main acceptance:** for each existing indexable route, inspect raw response HTML and rendered HTML separately; confirm the intended canonical is singular and consistent, no initial `noindex` is present, and status/robots behavior matches the route's intended indexability. For intentionally excluded routes, preserve their explicit policy and verify it does not leak to indexable siblings. Do not change the frozen route/canonical/noindex policy without source evidence and the existing S1–S12 / S1′ process.
 
-Google's December 9 documentation also notes that smaller ranking-system updates happen continuously. This does not justify chasing unverified ranking volatility or waiting for a named core update before making a proven quality improvement.
+Google's December 9, 2025 documentation update also notes that smaller ranking-system updates happen continuously. This does not justify chasing unverified ranking volatility or waiting for a named core update before making a proven quality improvement.
 
 ### New Search Central Community examples (anecdotal only)
 
