@@ -172,7 +172,7 @@ What the official pages currently state:
 - The program is free to join; the published overview says it is open to developers, cloud architects, system integrators, tech educators, IT managers, tech writers and website owners.
 - Published commission is 15% of the referred customer's Catalyst invoice value for two years, subject to qualification; a project must reach production and generate billable usage.
 - Attribution uses a 90-day cookie. The agreement requires the customer to sign up in the same data center in which the affiliate is registered.
-- The published payout threshold is USD 100. The agreement describes commission accrual after the customer's deployed project has generated 90 continuous days of invoiceable usage; review the current agreement for the exact payment mechanics.
+- The published payout threshold is USD 100. The agreement defines an “Invoiceable Amount” as the customer's net monthly usage-based amount paid only after the project has been deployed to production for 90 continuous days. Separately, the referral fee accrues only after a further 90 days have elapsed from the date of that Invoiceable Amount. These are two distinct timing conditions; the first qualifies the monthly amount, and the second delays when the related referral fee accrues. Re-check the agreement before applying because the terms may change.
 - Zoho reviews applications and retains discretion to approve or reject them. Affiliate links/cookies and a clear paid-partnership disclosure are required.
 
 Fit assessment:
