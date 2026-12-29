@@ -1,3 +1,32 @@
+## Focused Google Search Central delta review — 2026-12-29 14:51 +08
+
+Documentation-only applicability review for DigDevBox Main. It does not authorize product-code changes, unfreeze S1–S12 / S1′, change public copy or URLs, or imply indexing/ranking outcomes.
+
+### Official changes with direct Main implications
+
+- **2025-12-18 — JavaScript on non-200 responses:** Google clarified that a 200 response is sent to rendering, while a non-200 response may not be. Keep HTTP status, rendered-content and canonical checks distinct; a successful browser navigation is not proof that Google rendered an error response.
+- **2026-03-24 — robots meta outside `<head>`:** Google documented processing behavior for robots meta tags outside the HTML head. Keep indexability directives in the document head and validate source and rendered output; do not rely on undocumented placement behavior.
+- **2026-05-07 — FAQ rich results removed:** do not chase FAQ rich-result eligibility or add FAQ markup solely for a SERP enhancement. Retain visible, genuinely useful FAQs where they help task completion; structured data must match visible content and is not a ranking shortcut.
+- **2026-06-15 — `llms.txt`:** Google explicitly says `llms.txt` is not needed for Google Search and does not improve or harm Search visibility. Do not create or maintain it as a Google SEO deliverable.
+- **2026-07-10 — canonicalization re-evaluation:** canonical changes can take time to be re-evaluated. Keep canonical, redirects, sitemap membership and internal links aligned; do not repeatedly alter signals or force recrawls based on short observation windows.
+- **2026-10-23 — URL word separators:** use hyphens rather than underscores for readable URL word separation. Existing route freeze remains; this is a rule for any formally approved future route, not permission to rename routes.
+- **2026-11-24 — 404 handling:** do not redirect unrelated missing URLs to the homepage; keep genuine missing routes as 404/410 as appropriate, remove obsolete URLs from sitemaps, and avoid blocking 404 responses in robots.txt. Investigate newly observed route-level failures precisely.
+- **2026-11-27 — sitemap structure:** nested sitemap index files are unsupported; an HTML sitemap is not a substitute for a submitted XML sitemap. Keep current sitemap architecture unchanged unless source inspection proves a structural violation.
+- **2026-12-07 — sitemap `lastmod` and XML:** use a valid W3C Datetime value with an explicit timezone for `lastmod`; avoid curly quotes in manually authored XML. Change `lastmod` only when the page's material modification date is real and verifiable.
+
+### Explicitly out of scope for this site
+
+December 2026 updates about UGC Fresh Data eligibility, explicit-video crawling, favorites buttons, aggregator/supplier units, and Search Console generative-AI reporting do not create a relevant DigDevBox implementation task. Do not add UGC, video, merchant or AI-feature markup merely because the documentation changed.
+
+### Implementation decision
+
+No immediate code change is justified by this changelog review alone. Preserve the current route/canonical/keyword architecture and no-thin-page rule. The open Production marker-parity gate in Issue #730 remains the release gate; do not bypass it with a docs-only merge, dummy deployment, hosted rerun, cache purge or weakened assertion.
+
+**Primary source:** https://developers.google.com/search/updates  
+**Supporting official guidance:** https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics · https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls · https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap · https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
+
+---
+
 ## Authoritative continuation — 2026-12-29 14:17 +08
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). This checkpoint supersedes earlier current-status snapshots; retain them as historical evidence.
