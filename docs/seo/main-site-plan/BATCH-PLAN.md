@@ -688,3 +688,37 @@ P1 是主站工具竞争力的主要工作量。先做支撑开发者日常任�
 Google 的《Optimizing your website for generative AI features on Google Search》最近更新于 2026-12-02。主站执行只吸收可落地的常规质量要求：真实可用的工具、原创且非同质化的信息、准确边界、清楚的标题层级、语义结构、可访问控件、可抓取的初始 HTML 和稳定渲染。Google 明确不要求为 AI Search 添加 LLMS.txt / 特殊标记、人工 chunking、AI-only rewrite 或专门的长尾查询页；AI 功能也没有额外专用 schema 要求。
 
 该指南提到浏览器代理可能观察渲染截图、DOM 和 accessibility tree，因此继续把真实浏览器交互、320px 移动布局、键盘可用性和语义 DOM 作为产品验收的一部分，而不是通过增加机器专用文本或 schema 取巧。来源：https://developers.google.com/search/docs/fundamentals/ai-optimization-guide。
+
+
+---
+
+## 2026-12-29 08:01 +08 — continuation checkpoint
+
+**Scope:** DigDevBox Main only (yqh-core/dev-tools / https://www.digdevbox.com/). No GSC, GA4, traffic, impressions, clicks, rankings, search-volume, ad-performance or revenue data was accessed.
+
+### Source-of-truth state
+
+- Latest Main commit at checkpoint: c4087907975a2cf6a6e21425ef219b039f87f8ed (PR #734 documentation handoff merge; latest commit search confirms this is the current repository tip).
+- Latest commit combined-status query returned no status records. Do not infer CI/Verify success from an empty status response.
+- Accepted Production application marker remains f0fbf14838160225c07bdf046c437f9d893b08c7; documentation-only Main commits do not change that application marker.
+- Production Crawl #52406662096: PASS for the accepted application SHA, 260/260 HTTP 200, zero 404, redirect hops or crawler transport errors.
+- Production Smoke #52406662093: unresolved under Issue #730 after a transient concurrent browser/Googlebot build-marker mismatch. Four immediate sequential probes agreed; root cause remains UNKNOWN. Homepage visual is not freshly accepted. Keep the gate fail-closed.
+- PR #650 remains open for human review; prior exact-head CI/Verify success does not authorize automatic merge. PR #655's latest documentation head must not inherit validation from an earlier head.
+
+### Google guidance reconciliation
+
+- Search Central's 2026-12-17 JavaScript canonical update: original HTML and rendered canonical should agree; if canonical cannot be set in original HTML, leave it out there rather than emitting conflicting signals.
+- Search Central's 2026-12-15 JavaScript/noindex clarification: do not put an initial noindex on a page that may need indexing and rely on JavaScript to remove it.
+- The AI optimization guide prioritizes normal SEO fundamentals, crawlability and unique, non-commodity usefulness. No Google requirement exists for llms.txt, forced content chunking, AI-only rewrites or special AI schema.
+- Official references: https://developers.google.com/search/updates ; https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics ; https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- Recent Search Central Community discussions are anecdotal corroboration only: sitemap processing does not guarantee indexing; review crawlable internal links, canonical consistency and distinct page value. They are not ranking rules.
+
+### Execution decision
+
+1. Keep the existing route/keyword/cluster registry, English-first single-URL architecture, S1–S12 / S1′ freeze, and 30% guide-novelty safeguard. No thin-page expansion, duplicate keyword system, AI-only content or URL additions.
+2. Do not dispatch hosted Actions merely to reproduce #730, and do not purge cache or alter Cloudflare/Pages/DNS/Production configuration or weaken marker assertions.
+3. Continue the next product batch only after the current Production Smoke evidence gate is reconciled; use source-backed task pain, direct competitor evidence and reproducible tests, not page-count targets.
+4. The separate owner-created open-source WSL environment is still not identifiable in the connected 18-repository yqh-core inventory or repository search. The in-repo Main WSL2 runbook is not that project; private digimg-wsl2-01 remains DigImg-scoped and is not reused. No WSL execution or probe is claimed.
+5. All tools remain free/local-first. AdSense #196 remains BLOCKED / UNKNOWN pending owner-side evidence. Future affiliate/referral or lead capture remains gated by partner fit, disclosure and privacy readiness; never sell or forward tool inputs. Any future lead must be separate, optional, user-initiated, minimal, revocable and explicit about recipient and purpose.
+
+**Next evidence required for the already-authorized diagnostic:** exact repository URL (or owner/name) and entrypoint for the separate open-source WSL environment. Inspect its README/bootstrap, pinned dependencies, runner modes and safety model before running the read-only multi-round Production and separate Preview probes. Do not substitute the DigImg runner.
