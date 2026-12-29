@@ -51,3 +51,11 @@ Issue #221 remains owner-gated for account usage/spend/alerts/cost ceilings, ind
 ## One next action
 
 Obtain a runnable checkout at current Main `a4d48baf9ab5113200b9534926879fc1afcae8f2` (or its verified application-source baseline), then implement and test the complete Collection-ID-scoped variables vertical slice as the sole product-code WIP. Do not start a second code PR and do not merge stale docs PR #655 as-is.
+
+
+## Exact checkpoint after the session commit
+
+- Session commit `b03ea6064ab7c0acc0655fe044fbca36116690d0` is the current PR #655 head at the follow-up check.
+- PR #655 compare against Main: **diverged**, 7 commits ahead / 175 behind; merge base remains `5f116302848f15eaf2b25c00e9c0f8a58203365b`, while current Main is `a4d48baf9ab5113200b9534926879fc1afcae8f2`. Do not merge this stale docs branch as-is; it requires a fresh Main-based reconciliation, not a blind merge.
+- Exact commit checks observed: two `classify-docs-only` check runs queued (IDs `162548363899`, `162548363506`); Cloudflare Pages `apistudio` check run `162548326099` in progress; commit status pending. No terminal CI/Verify/Preview success is claimed for this new commit.
+- The source code WIP slot is clear because #650 merged, but this run cannot execute implementation: GitHub API/source retrieval is available; a runnable repository checkout and local Node/browser runtime are not exposed in this execution environment.
