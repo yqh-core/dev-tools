@@ -1,3 +1,19 @@
+## Authoritative continuation — 2026-12-29 17:39 +08 (documentation follow-up)
+
+**Scope remains DigDevBox Main only** (`yqh-core/dev-tools`). This entry records a focused Google Search Central documentation correction on top of Main HEAD `c6dd0a4f371a42a81b9c78f3f99be2d2707304c9`; the change is documentation-only and does not claim a new application deployment or Production acceptance.
+
+- Added a dated applicability note for Google's **2025-12-17 JavaScript canonicalization** and **2025-12-15 JavaScript/noindex** clarifications to `docs/seo/main-site-plan/README.md`.
+- Correct rule: initial HTML and rendered JavaScript canonical values must agree; if the canonical cannot be supplied consistently in initial HTML, omit it there rather than replacing it after render. If a page may be indexed, do not ship an initial `noindex` and rely on JavaScript to remove it.
+- This is a regression-review rule only. It does not unfreeze S1–S12 / S1′, authorize public-copy/URL/metadata/robots/sitemap changes, or justify a code change without a demonstrated source defect.
+- Existing production gates remain unchanged: Production Crawl 260/260 PASS; homepage visual #627 CLOSED (8/8); production Googlebot/browser deployment-transition marker parity #730 OPEN / fail-closed.
+- WSL remains owner-local WSL2 Ubuntu 24.04. The GitHub connector cannot execute the local shell; local evidence is not a GitHub check or Production acceptance.
+- Privacy/trust Issue #787 remains OPEN. Partner applications/outreach remain NOT SENT until the source inventory and formal EN/ZH policy review close. All tools remain free/local-first; never sell or forward tool inputs.
+- No GSC, GA4 reports, traffic, clicks, impressions, rankings, search volume, ad performance or revenue data accessed. No application, public policy, production, Cloudflare, DNS, analytics, ads, consent, billing or runner settings changed.
+
+Google source: https://developers.google.com/search/updates (December 2025 entries, December 17 and December 15).
+
+---
+
 ## Current continuation — 2026-12-29 (Main HEAD 0fbf1bf)
 
 DigDevBox Main only. The latest Main checkpoint is `0fbf1bf2df7feb424f37c2d261236eb1e20b32aa`; CI #52487713280 and Verify #52487713350 passed. Docs-only post-merge production-smoke/crawl lanes were skipped, so no new deployment or Production acceptance is claimed.
