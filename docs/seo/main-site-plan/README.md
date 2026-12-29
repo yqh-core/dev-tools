@@ -1,3 +1,20 @@
+## Authoritative continuation — 2026-12-29 10:51 +08
+
+**Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). This checkpoint supersedes older status snapshots below; retain them as historical evidence.
+
+- **Current Main HEAD:** `c9f7c2896d0978a85f3ec9422a7aff420b28b808`, merged from docs-only PR #746. PR #746 exact-head CI #52435754310 and Verify #52435754357 both SUCCESS. Post-merge Main push CI #52436089553 and Verify #52436089506 both completed SUCCESS. These are documentation/build validations only; they do not constitute an application deployment, fresh Production marker observation, or Production acceptance.
+- **Production Crawl:** #52406662096 remains PASS: 260/260 URLs HTTP 200, zero 404, redirect-hop or crawler transport errors; 26 out-of-scope URLs skipped. This is technical crawl evidence, not Google indexing or ranking evidence.
+- **Production Smoke / Issue #730:** remains OPEN / fail-closed. The historical concurrent build-marker mismatch remains valid. Owner-supplied 64-request Windows proxy + WSL2 Ubuntu 24.04 direct-path steady-state sample passed (64/64 HTTP 200, zero marker mismatches), but deployment-transition parity remains UNKNOWN. Overlapping deployment generations are a hypothesis, not a proven root cause. No fresh 390×844 / 1440×900 homepage visual acceptance is claimed.
+- **Next diagnostic:** at the next naturally occurring Main application deployment only, capture paired before/during/after probes from Windows proxy and WSL2 direct paths; record UTC, UA, status, final URL, build SHA, body length/hash, CF-Ray, cache headers and response time; establish convergence over a defined stable interval. No dummy deployment, hosted Actions rerun, cache purge, infrastructure mutation or assertion weakening.
+- **WSL clarification:** the actual environment is local WSL2 Ubuntu 24.04; no separate open-source WSL GitHub repository exists or is required. The GitHub connector cannot execute the owner's local shell. The 64-request sample remains owner-supplied evidence, not a GitHub check.
+- **SEO sequencing:** Batch 0 remains gated by #730. Do not start P1 product-code work or sister-site SEO before #730 closes; do not duplicate merged #723/#727. Preserve the six-video methodology, SEO Growth Engineering Skill v1.0, existing route/keyword/cluster architecture, S1–S12 / S1′ freeze, meaningful unique task value, crawlable links, consistent canonicals and accurate sitemap metadata.
+- **Google guidance:** continue ordinary SEO fundamentals for AI Search visibility. Prioritize original, non-commodity, people-first task value; do not manufacture query-fanout pages, add llms.txt as a supposed Google ranking requirement, or create special AI markup/chunking. Keep crawl, render and index distinct; HTTP 200 and sitemap presence do not guarantee indexing.
+- **Competitor/user feedback:** qualitative notes in Issue #64 identify privacy/local processing, less copy/paste friction, clear task completion, useful error/output states and avoiding overwhelming feature breadth. These are product-design signals, not traffic or ranking evidence, and do not bypass #730.
+- **Commercialization/privacy:** all tools remain free and local-first. Never sell, transmit or forward free-tool inputs. Future affiliate/lead referrals must be separate, optional, explicit, user-initiated and revocable, with recipient, purpose and exact fields disclosed. AdSense #196 remains BLOCKED / UNKNOWN pending owner-side Sites, Policy Center and certified CMP/privacy evidence. No partner email, application or commitment has been sent.
+- **Data boundary:** no GSC, GA4, traffic, clicks, impressions, rankings, search-volume, ad-performance or revenue data accessed.
+
+---
+
 ## Authoritative continuation — 2026-12-29 10:45 +08
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). This checkpoint supersedes older status snapshots below; retain them as historical evidence.
