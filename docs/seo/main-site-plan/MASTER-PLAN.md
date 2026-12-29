@@ -1,3 +1,14 @@
+## Supplemental continuation — 2026-12-29 (Main HEAD 0fbf1bf)
+
+- PR #792, #793, #794 and #796 are merged; exact-head and post-merge Main CI/Verify passed for each documentation batch. Latest Main checkpoint `0fbf1bf2df7feb424f37c2d261236eb1e20b32aa` has CI #52487713280 / Verify #52487713350 SUCCESS. Follow-on production smoke/crawl jobs were skipped by docs-only classification; no deployment or fresh Production crawl is claimed.
+- Competitor/user-feedback research is consolidated in `main-site-plan/competitor-user-signals-2026-12-29.md`; the temporary duplicate file was removed by PR #796.
+- PR #794 added `main-site-plan/PRIVACY-NETWORK-INVENTORY-DELTA-2026-12-29.md`. Issue #787 remains OPEN: Image Compress funnel events are sent through `sendBeacon` independently of the GA4 consent key, making the current page-view-only consent wording incomplete. Metrics collector deployment/retention and production Plausible flag remain UNKNOWN. WHOIS/RDAP, HTTP Status Checker and explicit API relay paths are also recorded.
+- Issue #730 remains OPEN / fail-closed. Production Crawl #52406662096 is PASS (260/260); homepage visual #627 is CLOSED (8/8); deployment-transition marker parity remains unproven. The owner-supplied 64/64 WSL2/Windows steady-state sample does not close it.
+- The connected `yqh-core` inventory exposes 18 repositories and no separate WSL-named repository. The Main WSL2 runbook exists, but this connector cannot execute the owner's local shell. No sister-site SEO or traffic/GSC/GA4 inspection occurred.
+- All tools remain free. Affiliate/lead outreach remains NOT SENT until #787 and formal EN/ZH policy review close; current research shortlist is DigitalOcean first and Zoho Catalyst second.
+
+---
+
 ## Supplemental continuation — 2026-12-29 16:58 +08
 
 - Post-PR #791 source delta and current Google Search Central December guidance are recorded in [POST-PR-791-GOOGLE-PRIVACY-DELTA-2026-12-29.md](./POST-PR-791-GOOGLE-PRIVACY-DELTA-2026-12-29.md) (for the README, link path is `main-site-plan/POST-PR-791-GOOGLE-PRIVACY-DELTA-2026-12-29.md`).

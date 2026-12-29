@@ -1,8 +1,18 @@
+## Current continuation — 2026-12-29 (Main HEAD 0fbf1bf)
+
+DigDevBox Main only. The latest Main checkpoint is `0fbf1bf2df7feb424f37c2d261236eb1e20b32aa`; CI #52487713280 and Verify #52487713350 passed. Docs-only post-merge production-smoke/crawl lanes were skipped, so no new deployment or Production acceptance is claimed.
+
+- PRs #792, #793, #794 and #796 are merged with exact-head and post-merge Main CI/Verify success.
+- Competitor/user feedback is consolidated in [competitor-user-signals-2026-12-29.md](main-site-plan/competitor-user-signals-2026-12-29.md). The duplicate standalone note was removed.
+- Privacy/network findings are recorded in [PRIVACY-NETWORK-INVENTORY-DELTA-2026-12-29.md](main-site-plan/PRIVACY-NETWORK-INVENTORY-DELTA-2026-12-29.md) and Issue #787. Image Compress sends funnel events independently of the GA4 consent key; production collector/Plausible state remains UNKNOWN. No analytics records or traffic data were accessed.
+- Issue #730 remains OPEN / fail-closed; Production Crawl #52406662096 is PASS (260/260) and homepage visual #627 is CLOSED (8/8).
+- All tools remain free. Affiliate/lead outreach remains NOT SENT until privacy inventory and formal EN/ZH policy review close. No sister-site work or local WSL execution is claimed.
+
 ## Current continuation — 2026-12-29 17:03 +08
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools`). This checkpoint supersedes the 16:58 supplemental status line below; historical records remain intact.
 
-- **Competitor/user-feedback research closed:** PR [#793](https://github.com/yqh-core/dev-tools/pull/793) merged as `2cc4ac005eb1f962bfe24f599a0ce76382f401c4`. The source-linked qualitative findings are recorded in [COMPETITOR-USER-FEEDBACK-2026-12-29.md](main-site-plan/COMPETITOR-USER-FEEDBACK-2026-12-29.md). Exact-head CI #52486705380 / Verify #52486705331 and post-merge Main CI #52487066622 / Verify #52487066486 all completed SUCCESS. Docs-only checks; no application deployment or Production acceptance implied.
+- **Competitor/user-feedback research closed:** PR [#793](https://github.com/yqh-core/dev-tools/pull/793) merged as `2cc4ac005eb1f962bfe24f599a0ce76382f401c4`. The source-linked qualitative findings are recorded in [competitor-user-signals-2026-12-29.md](main-site-plan/competitor-user-signals-2026-12-29.md). Exact-head CI #52486705380 / Verify #52486705331 and post-merge Main CI #52487066622 / Verify #52487066486 all completed SUCCESS. Docs-only checks; no application deployment or Production acceptance implied.
 - **Product direction:** maintain free, low-friction task completion; improve existing routes with accurate data-flow/persistence disclosures, examples, precise errors, clear/reset/recovery, keyboard/mobile usability and crawlable contextual discovery. Public community posts remain anecdotal, not representative research or verified competitor audits. Do not create thin near-duplicate pages or expand route count for its own sake.
 - **Production gates:** Production Crawl #52406662096 remains PASS (260/260 in-scope URLs HTTP 200); homepage visual Issue #627 remains CLOSED (8/8); independent Googlebot/browser deployment-transition marker parity Issue #730 remains OPEN / fail-closed. No dummy deployment, hosted rerun solely for reproduction, cache purge, infrastructure mutation or weakened assertion.
 - **Privacy/trust gate:** Issue #787 remains open. Complete source-backed persistence/network/server-log/retention/clear-reset inventory, point-of-use disclosure and regression coverage; then complete the required EN/ZH formal review under S1–S12 / S1′ before changing public policy or initiating partner outreach. Never transfer tool inputs, files, credentials, API payloads or saved workspaces.
