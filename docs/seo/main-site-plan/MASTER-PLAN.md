@@ -945,3 +945,12 @@ P1/P2 全量 URL、查询和竞品研究队列见 [121 工具竞品矩阵](TOOL-
 - https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview
 - https://developers.google.com/search/docs/essentials/spam-policies
 - https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+
+
+## Authoritative status sync — 2026-12-29 21:30 +08
+
+The detailed live status and evidence are maintained in [BATCH-PLAN.md](BATCH-PLAN.md). At this checkpoint Main HEAD is `f39a3b823d5b9692d2622d21f435a873033886c5`; exact merge-SHA CI [#52524491742](https://github.com/yqh-core/dev-tools/actions/runs/52524491742) and Verify [#52524491738](https://github.com/yqh-core/dev-tools/actions/runs/52524491738) both succeeded for documentation-only PR #838. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
+
+Production Crawl remains last recorded PASS (260/260 in-scope HTTP 200), homepage visual #627 remains CLOSED (8/8), and independent deployment-transition marker parity #730 remains OPEN / fail-closed. Privacy/trust #787 remains OPEN pending complete route-wide storage/network/retention/clear-reset evidence and formal EN/ZH S1–S12 / S1′ review. Keep all tools free/local-first, partner outreach unsent, and AdSense #196 BLOCKED / UNKNOWN. No GSC/GA4/traffic/search-performance data was accessed. No application, public-copy, Production, infrastructure, analytics, advertising, consent, billing or runner setting changed.
+
+The connected GitHub inventory exposes 18 owner repositories but does not identify the separately described open-source WSL environment. The existing Main WSL2 Ubuntu 24.04 runbook is not proof of that separate environment, and this connector cannot execute the owner's local shell. Do not claim local execution or substitute the DigImg-scoped runner.
