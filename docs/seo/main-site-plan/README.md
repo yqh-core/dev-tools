@@ -1,3 +1,18 @@
+## Latest execution reconciliation — 2026-12-29 08:06 +08
+
+- Current Main documentation HEAD: `fb4cff483ab9cc6107be97e8a87cfaacd8dc3979`, merged docs-only SEO checkpoint PR #735. PR #735 exact-head CI #52413470892 and Verify #52413470821 both SUCCESS; post-merge Main CI #52413729095 and Verify #52413729015 both SUCCESS. The post-merge checks validate documentation/build classification only; they do not imply a new application deployment.
+- Latest confirmed application-source SHA remains PR #727 merge `f0fbf14838160225c07bdf046c437f9d893b08c7`. Production Crawl #52406662096 remains PASS (260/260 HTTP 200, zero 404/redirect hops/crawler transport errors; 26 out-of-scope links skipped).
+- Production Smoke #52406662093 remains unresolved under Issue #730. The first concurrent Production homepage pair showed differing build markers once; four immediate sequential Production probes agreed. The Googlebot 404 was on the deployment-specific Preview only. Root cause remains UNKNOWN; homepage visual acceptance is not freshly established. Keep the marker-parity gate fail-closed.
+- PR #727 is confirmed MERGED, not pending: Basic Auth Generator's contextual HTTPS guidance shipped in application SHA `f0fbf148...`; exact-head CI #52404204548, Verify #52404204561, post-merge Main CI #52406585656 and Verify #52406585395 passed. No duplicate implementation is needed.
+- The separate open-source WSL environment is still not identifiable in the connected 18-repository owner inventory or public repository-name search. The Main WSL2 runbook is not proof of using the separate environment; DigImg's private runner remains repository-scoped and is not reused. No WSL command/probe is claimed. To run the already-authorized read-only multi-round Production and separate Preview probe, the exact repository URL (or owner/name) and entrypoint are required; inspect its bootstrap, dependencies, runner modes and safety model first.
+- Preserve the six-video methodology, SEO Growth Engineering Skill, S1–S12 / S1′ freeze, existing route/keyword/cluster architecture, all-free/local-first model and Main-first scope. No sister-site SEO implementation or new thin routes.
+- Commercialization remains future-gated: AdSense #196 BLOCKED / UNKNOWN pending owner-side evidence; affiliate/referral and qualified lead generation require a suitable partner, truthful eligibility claims, privacy/consent readiness and separate optional, explicit, user-initiated, revocable submission. Never sell or forward tool inputs. No partner email or commitment is sent before program selection and owner approval.
+- No GSC, GA4, traffic, impressions, clicks, rankings, search volume, ad performance or revenue data accessed. No application code, public copy, Production, analytics, ads/CMP, consent, Cloudflare/Pages/DNS, billing or Runner settings changed.
+
+Evidence: [Production Smoke investigation #730](https://github.com/yqh-core/dev-tools/issues/730) · [SEO handoff #64](https://github.com/yqh-core/dev-tools/issues/64).
+
+---
+
 ## Latest execution reconciliation — 2026-12-29 07:42 +08
 
 - Current Main HEAD: `7fb4dde00f4228e8ead183343fa2895c1276f782` after merged PR #732 (JSON Workspace competitor and product-gap review). PR #732 exact-head CI #52410223004 and Verify #52410223063: SUCCESS; post-merge Main CI #52410345411 and Verify #52410345440: SUCCESS.
