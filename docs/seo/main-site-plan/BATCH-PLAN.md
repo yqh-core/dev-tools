@@ -1,3 +1,17 @@
+## Authoritative continuation — 2026-12-29 15:05 +08
+
+**Scope: DigDevBox Main only.** This entry supersedes the earlier 14:34 status block; preserve it as historical evidence.
+
+- Mainline base: `8577768878470ebe6fd13d9b8c4a1fdd9d090df9`. Application-source baseline: `08f6e9c8cce8a3ee1255dc0ad0dd506180e4779a`. Production marker: `f0fbf14838160225c07bdf046c437f9d893b08c7`.
+- #730 remains OPEN / fail-closed. Production Crawl #52406662096 PASS (260/260 in-scope HTTP 200, no 404/redirect/transport errors; 26 out-of-scope skipped); homepage visual #627 CLOSED (8/8 at four recorded viewports). These do not close independent deployment-transition marker parity.
+- WSL clarification from owner / Issue #730 at 14:54: local open-source WSL installation, Ubuntu 24.04; no separate GitHub repo URL required. Owner-supplied steady-state 64/64 sample is not deployment-transition proof; raw TSV not independently parsed in this session. The connector cannot execute local shell. Use `docs/operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md` at the next natural Main application deployment only, paired before/during/after, Windows system-proxy + WSL2-direct; Preview separate. No dummy deployment, hosted rerun, cache purge, infrastructure mutation, DigImg runner reuse or assertion weakening.
+- Batch 0 / further P1 product code stays gated by #730. Do not duplicate merged #650, #682, #712, #723 or #727. On closure, choose one source-verified existing-route task gap; do not expand URLs or change S1–S12 / S1′ frozen copy. Sister-site SEO remains deferred.
+- Candidate value areas from existing qualitative competitor/product research: task completion, verified privacy/data-flow, robust local processing, useful error/recovery, boundary correctness, keyboard/mobile accessibility, copy/export and genuine contextual discovery. These are not representative customer findings and authorize no frozen-copy change.
+- All tools free/local-first; no tool inputs sold/transmitted/forwarded. AdSense #196 remains BLOCKED / UNKNOWN pending owner-side evidence; no affiliate/lead applications or outreach commitments before a separate readiness and privacy gate.
+- No traffic/GSC/GA4/ranking/search-volume/ad-performance/revenue data accessed.
+
+---
+
 ## Authoritative continuation — 2026-12-29 14:34 +08
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). This checkpoint supersedes earlier current-status snapshots; retain them as historical evidence.
