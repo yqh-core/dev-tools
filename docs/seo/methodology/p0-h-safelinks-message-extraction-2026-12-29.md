@@ -29,11 +29,12 @@ Users commonly copy a complete email, forwarded message, or raw HTML source rath
 
 ## Validation and release state
 
-- Source implementation and regression tests are committed on Draft PR [#712](https://github.com/yqh-core/dev-tools/pull/712), branch `feat/p0-h-safelinks-message-extraction-20261229`.
-- Exact-head CI, Verify, build, Chromium, responsive and accessibility validation: PENDING.
-- No local WSL validation is claimed. The owner's separate open-source WSL repository has not been identified; do not substitute DigImg's private runner.
-- No Production deployment, Google indexing, ranking, traffic or revenue impact is claimed.
-- No route, title, H1, description, public guide copy, keyword map, canonical, Sitemap, locale URL scheme, consent, analytics, ad or infrastructure changes.
+- **Merged:** PR [#712](https://github.com/yqh-core/dev-tools/pull/712) merged as `97407954a1c931e4ce309a97db806a9943548a5e`; Issue #698 is CLOSED.
+- **Exact-head acceptance:** CI #52380914317 and Verify #52380914389 both completed SUCCESS on the final PR head `0393e60f4e544a330f8d7daa6c5ebfefba79cde3`.
+- **Preview / Production checks:** Cloudflare Pages CoderKit Preview completed SUCCESS on the final PR head. The merge commit's Production Smoke and homepage visual checks completed SUCCESS; homepage visual passed 8/8. The latest independent Production Crawl #52406662096 also passed 260/260 in-scope URLs, but the separate Production marker-parity Issue #730 remains OPEN / fail-closed.
+- **Local WSL:** no WSL command is claimed by this ChatGPT session; the GitHub connector cannot execute the owner's local shell. Do not substitute DigImg's private runner.
+- **Search outcome:** no Google indexing, ranking, traffic or revenue impact is claimed.
+- **SEO and privacy boundary:** existing `/safelink-decoder/` only. No route, title, H1, description, public guide copy, keyword map, canonical, Sitemap, locale URL scheme, consent, analytics, ad or infrastructure changes. Pasted content remains local/inert and is never sold, transmitted or forwarded.
 
 ## SEO rationale
 
