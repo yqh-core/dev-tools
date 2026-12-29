@@ -1,3 +1,11 @@
+## Current Main checkpoint — 2026-12-29 20:02 +08
+
+DigDevBox Main remains the sole active SEO implementation scope. Latest repository Main HEAD is `130cbd85731b332cedf10eaf046b044881023d28` (docs-only PR #825); the last application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. See [Batch Plan](main-site-plan/BATCH-PLAN.md), [Master Plan](main-site-plan/MASTER-PLAN.md) and [Issue #64](https://github.com/yqh-core/dev-tools/issues/64).
+
+Production Crawl (260/260 HTTP 200) and homepage visual (8/8, #627 closed) remain separate from deployment-transition marker parity (#730 open/fail-closed). Privacy/trust #787 remains open; AdSense #196 remains blocked/unknown. Latest Google Search Central Dec 17/15 JavaScript canonical/noindex clarifications and the Dec 7 Sitemap lastmod guidance are reconciled in the Batch Plan. The verified sitemap decision is to keep lastmod omitted until truthful significant-change timestamps exist. No traffic/GSC/GA4/search-performance or revenue data is used. No sister-site SEO or partner outreach before Main gates close.
+
+---
+
 ## Current Main checkpoint — 2026-12-29 19:50 +08
 
 DigDevBox Main remains the sole active SEO implementation scope. Current Main HEAD is `e0e3102d5ad7c7d575ca4beff488bf9847c599ea` after documentation-only PR [#821](https://github.com/yqh-core/dev-tools/pull/821); PR-head CI/Verify and post-merge push CI/Verify all completed SUCCESS. See [the dated Main checkpoint](main-site-plan/checkpoints/2026-12-29-1942-current-state.md), [Batch Plan](main-site-plan/BATCH-PLAN.md) and [Master Plan](main-site-plan/MASTER-PLAN.md).
