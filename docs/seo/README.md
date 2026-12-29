@@ -1787,3 +1787,10 @@ No new route, public SEO copy, traffic measurement, analytics, advertising or Pr
 ## Google Search guidance checkpoint — 2026-12-29
 
 - [Google Search guidance and DigDevBox implementation checkpoint](references/google-search-guidance-checkpoint-2026-12-29.md): refreshed official Search Central guidance, relevant Community context, current engineering evidence and the next Main-only execution order. This is not a traffic, ranking or indexing report.
+
+
+## Commercialization and latest execution checkpoint — 2026-12-29
+
+- [Affiliate and qualified-lead partner outreach preparation](commercialization/partner-outreach-preparation.md): eligibility checks, fact-safe application emails, lead privacy safeguards and rollout gates. Preparation only; no partner has been selected or contacted.
+- [Main-site Batch Plan](main-site-plan/BATCH-PLAN.md): latest Production acceptance split, WSL2 local-validation boundary, SEO sequencing gate and Google Search guidance.
+
