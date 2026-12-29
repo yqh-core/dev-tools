@@ -1407,8 +1407,8 @@ Google 的《Optimizing your website for generative AI features on Google Search
 
 ### Google guidance reconciliation
 
-- Search Central's 2026-12-17 JavaScript canonical update: original HTML and rendered canonical should agree; if canonical cannot be set in original HTML, leave it out there rather than emitting conflicting signals.
-- Search Central's 2026-12-15 JavaScript/noindex clarification: do not put an initial noindex on a page that may need indexing and rely on JavaScript to remove it.
+- Search Central's 2025-12-17 JavaScript canonical update: original HTML and rendered canonical should agree; if canonical cannot be set in original HTML, leave it out there rather than emitting conflicting signals.
+- Search Central's 2025-12-15 JavaScript/noindex clarification: do not put an initial noindex on a page that may need indexing and rely on JavaScript to remove it.
 - The AI optimization guide prioritizes normal SEO fundamentals, crawlability and unique, non-commodity usefulness. No Google requirement exists for llms.txt, forced content chunking, AI-only rewrites or special AI schema.
 - Official references: https://developers.google.com/search/updates ; https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics ; https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
 - Recent Search Central Community discussions are anecdotal corroboration only: sitemap processing does not guarantee indexing; review crawlable internal links, canonical consistency and distinct page value. They are not ranking rules.
