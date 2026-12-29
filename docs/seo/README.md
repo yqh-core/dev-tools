@@ -1,3 +1,12 @@
+## Supplemental continuation — 2026-12-29 16:58 +08
+
+- Post-PR #791 source delta and current Google Search Central December guidance are recorded in [POST-PR-791-GOOGLE-PRIVACY-DELTA-2026-12-29.md](main-site-plan/POST-PR-791-GOOGLE-PRIVACY-DELTA-2026-12-29.md) (for the README, link path is `main-site-plan/POST-PR-791-GOOGLE-PRIVACY-DELTA-2026-12-29.md`).
+- The latest Issue #787 source review additionally confirms optional GA4 loading only after explicit consent, persisted analytics-consent choice, and a mismatch in the current EN/ZH policy's statement that Google Analytics is not deployed. This is not always-on analytics and no analytics data was accessed.
+- PR #792 is open for documentation-only review; no application, public policy, analytics, consent, ads, partner outreach, deployment or Production changes are included.
+- Issue #730 remains OPEN / fail-closed; Issue #787 remains investigation/preparation only. No GSC/GA4/traffic/ranking/ad/revenue data or local WSL execution is claimed.
+
+---
+
 ## Authoritative continuation — 2026-12-29 16:50 +08
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools`). This checkpoint supersedes the 16:52 snapshot below; historical records remain intact.
