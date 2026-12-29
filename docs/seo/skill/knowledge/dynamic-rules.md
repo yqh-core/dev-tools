@@ -18,9 +18,9 @@ Google's canonicalization guidance says to make the preferred URL clear in the o
 
 **DigDevBox application:** the Main SSR/prerender and hydrated tool layout share `canonicalUrl()`. PR #613 adds a browser regression for the existing `/json-workspace/` route that compares the original response and post-hydration canonical, requiring exactly one in both states and identical absolute URLs. This confirms the existing design; it does not authorize a canonical policy or route change.
 
-### 2026-12-15 — current JavaScript canonicalization and initial noindex clarification
+### Reconciled operational acceptance — Google updates dated 2025-12-17 and 2025-12-15 (reviewed 2026-12-29)
 
-The current JavaScript SEO documentation reiterates and clarifies the source/rendered HTML rules. Preserve the older 2025 notes above as historical context; apply this current guidance to present-day Main acceptance:
+Google's documentation update history dates the canonicalization clarification to 2025-12-17 and the JavaScript `noindex` clarification to 2025-12-15. This 2026-12-29 entry records a current re-check and translates those existing rules into Main acceptance checks; it is not a new December 2026 Google policy update:
 
 - **Canonical:** Prefer one canonical in the original HTML. If JavaScript also sets a canonical, it must match the original HTML URL. If the canonical cannot be emitted in the original HTML, omit it there and inject it during rendering. Do not emit multiple or conflicting canonical elements. Keep redirects, internal links and Sitemap aligned with the chosen canonical.
 - **Initial noindex:** Google may skip rendering and JavaScript execution after it sees `noindex`. An indexable page must not ship initial-HTML `noindex` expecting hydration to remove it. For a genuinely non-indexable error state in an SPA, a client-injected `noindex` can be used as documented; prefer a meaningful HTTP status when the server can return one.
@@ -48,7 +48,7 @@ Google clarified that smaller core updates can happen continuously, not only dur
 ### Official sources reviewed
 
 - [Latest Search Central documentation updates](https://developers.google.com/search/updates) — JavaScript canonicalization (2025-12-17), JavaScript `noindex` clarification (2025-12-15), crawling documentation migration (2025-12-18), and separate December 2026 updates including Sitemap guidance (2026-12-07).
-- [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) — current canonicalization and `noindex` handling for JavaScript pages (including the December 2026 clarification).
+- [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) — canonicalization and `noindex` handling for JavaScript pages; the relevant update dates are 2025-12-17 and 2025-12-15.
 - [Canonicalization best practices](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) — canonical signals, source/rendered HTML and URL consistency.
 
 **Maintenance rule:** re-check these sources before future JavaScript rendering, canonical, robots/noindex, URL consolidation or Search update-sensitive work. This knowledge update does not authorize website, page-copy, canonical, robots, Sitemap or Production changes.
