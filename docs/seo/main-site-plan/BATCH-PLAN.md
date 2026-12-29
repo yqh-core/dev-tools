@@ -1,3 +1,19 @@
+## Authoritative continuation — 2026-12-29 20:57 +08 (PR #838 merge-SHA validation reconciliation)
+
+**Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). Documentation-only status correction.
+
+- **Repository Main HEAD:** `f39a3b823d5b9692d2622d21f435a873033886c5`, from documentation-only PR #838.
+- **Post-merge validation is terminal:** exact merge-SHA push CI run #3640 and Verify run #3639 both completed SUCCESS. This closes the prior post-merge validation pending note. These are docs/build checks only; no application deployment or Production acceptance is implied.
+- **Application baseline remains:** `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
+- **Production gates remain split:** last recorded Production Crawl PASS 260/260 in-scope URLs HTTP 200; homepage visual Issue #627 CLOSED at 8/8; deployment-transition Googlebot/browser marker parity Issue #730 OPEN / fail-closed. No natural deployment-transition evidence has been added. Only collect paired before/during/after probes at the next naturally occurring Main application deployment, Windows system-proxy and WSL2-direct, with Preview separate. No dummy deployment, hosted rerun solely to reproduce, cache purge, infrastructure mutation or weakened assertion.
+- **Privacy/trust:** Issue #787 remains OPEN. Source review confirms browser-local persistence and distinct first-party request paths, including API Debugger retaining potentially credential-bearing headers in plaintext localStorage. Complete the repository-wide storage/network/URL/download/retention inventory and clear/reset UX review; preserve formal S1–S12 / S1′ review before changing protected EN/ZH legal copy. Do not infer partner transfer or absence of provider logs.
+- **Commercialization:** all tools remain free/local-first. AdSense #196 remains BLOCKED / UNKNOWN pending owner-side Sites, Policy Center and certified-CMP evidence. Affiliate/qualified-lead outreach remains NOT SENT until privacy and policy gates close. Never transfer tool inputs, credentials, files, API payloads, browser storage or saved workspaces. Any later referral must be separate, optional, user-initiated, minimal, explicit about recipient/purpose/fields and revocable.
+- **SEO scope:** retain the six-video methodology, SEO Growth Engineering Skill v1.0.6, 121 existing tool routes / 26 task clusters, English-first single-URL architecture, 30% guide novelty safeguard and S1–S12 / S1′ public-copy freeze. No thin URL expansion, duplicate keyword system, P1 product-code batch or sister-site SEO before #730 closes. Prioritize task correctness, edge cases, precise errors/recovery, tested limits, privacy clarity, keyboard/mobile usability and crawlable contextual discovery.
+- **Google guidance rechecked 2026-12-29:** Google's JavaScript guidance separates crawling, rendering and indexing and requires consistent original/rendered canonical signals. December guidance clarifies not to rely on JavaScript to remove an initial `noindex`; sitemap `lastmod` must be meaningful and timezone-aware when a time is supplied. Keep `lastmod` omitted until reliable per-route significant-change timestamps exist. Sitemap submission and HTTP 200 do not guarantee indexing.
+- **Data boundary:** no GSC, GA4, traffic, clicks, impressions, rankings, search-volume, ad-performance or revenue data accessed. No application source, public copy, routes, canonical, robots, Sitemap generator, Production, Cloudflare, DNS, runner, billing, analytics, ads, CMP, consent or sister-site setting changed.
+
+---
+
 ## Authoritative continuation — 2026-12-29 20:55 +08 (post-PR #838 and privacy source review)
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). Documentation-only synchronization.
