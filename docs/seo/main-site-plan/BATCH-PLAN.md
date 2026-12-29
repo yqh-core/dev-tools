@@ -17,9 +17,6 @@
 ---
 
 
-
----
-
 ## Authoritative continuation — 2026-12-29 (Main HEAD 8006e2c)
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). This checkpoint supersedes older current-state snapshots below; historical evidence is retained.
