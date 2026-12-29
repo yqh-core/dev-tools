@@ -1,3 +1,17 @@
+## Authoritative continuation — 2026-12-29 10:24 +08
+
+- **Main scope:** DigDevBox Main only. No traffic/GSC/GA4 or search-performance data inspected.
+- **Main documentation HEAD:** `01bec4d917331419f0dc49da9ac5a05a561cf29d` after PR #742. PRs #743/#744 are based on this revision; their previous exact-head CI/Verify passed, but any subsequent edits require checks on the new exact head.
+- **Production Crawl:** #52406662096 PASS, 260/260 HTTP 200, zero 404/redirect-hop/crawler-transport errors; 26 out-of-scope links skipped.
+- **Production Smoke:** #52406662093 remains OPEN under Issue #730. Historical concurrent marker mismatch remains valid evidence. Owner-run steady-state cross-UA sample (2026-12-29 10:02–10:05 +08): 64 requests total across Windows proxy and WSL2 Ubuntu 24.04 direct path; 64/64 HTTP 200, 0 marker mismatches, all 64 returned `3b37ec5f261b4d6a30c0996877c76225bc3958c8` during that probe window. One 85-byte compressed-transfer difference decompressed to identical 103,206-byte HTML. Raw TSVs are owner-local, not independently re-parsed. Steady-state sample PASS; deployment-transition parity UNKNOWN/OPEN. Deployment overlap is plausible, not proven.
+- **WSL:** no standalone WSL repository exists or is required. Actual execution environment is local WSL2 Ubuntu 24.04. Do not ask for a repository URL. The connector cannot run local shell commands; owner-run evidence is explicitly attributed.
+- **Next:** at the next naturally occurring Main deployment, run before/during/after time-series paired probes from Windows proxy and WSL2 direct path; record UTC, status, final URL, build SHA, body length/hash, CF-Ray, cache headers and response time; confirm convergence over a defined stable interval. No dummy deployment, hosted rerun, cache purge, infrastructure change or assertion weakening. Keep Issue #730 open until transition evidence closes the contract.
+- **Visual gate:** no fresh 390×844 / 1440×900 screenshot set; homepage visual acceptance remains unclaimed.
+- **Batch 0:** no P1 product-code work until #730 is resolved; do not duplicate merged #723/#727.
+- **Constraints:** all tools free/local-first; never transmit or sell tool inputs; lead referral must be a separate optional, explicit, user-initiated, revocable submission with recipient/purpose/fields disclosed. AdSense #196 remains BLOCKED/UNKNOWN pending owner-side policy/privacy/CMP evidence. Preserve six-video methodology, SEO Growth Engineering Skill v1.0, S1–S12/S1′ freeze, existing SEO architecture; no traffic inspection.
+
+---
+
 ## Authoritative execution reconciliation — 2026-12-29 10:21 +08
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). This checkpoint supersedes earlier status snapshots below; retain them as historical evidence.
