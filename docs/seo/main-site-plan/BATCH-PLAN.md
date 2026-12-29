@@ -1,3 +1,22 @@
+## Exact Main reconciliation — 2026-12-29 10:12 +08
+
+**Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). This checkpoint supersedes earlier status snapshots below; older entries remain historical evidence.
+
+- **Current Main documentation HEAD:** `56fee7d1af3a8ee2a31ea238696f9d1e85b2eec1` (PR #741). Post-merge push CI #52430630931 and Verify #52430630994 both completed SUCCESS. These are documentation/build checks only; they do not deploy application code or refresh Production acceptance.
+- **Application / Production marker:** `f0fbf14838160225c07bdf046c437f9d893b08c7` (PR #727, Basic Auth contextual HTTPS guidance).
+- **Latest executed Production crawl:** #52406662096 passed 260/260 URLs with HTTP 200, zero 404, redirect hops or crawler transport errors; 26 out-of-scope links skipped. This is technical crawl evidence, not Google indexing or ranking evidence.
+- **Current Production Smoke gate:** #52406662093 remains unresolved under [Issue #730](https://github.com/yqh-core/dev-tools/issues/730). One initial concurrent homepage pair returned different Googlebot/browser build markers; four subsequent sequential probes agreed on the accepted marker. The deployment-specific Preview Googlebot 404 is Preview-only and is not evidence of a Production 404. Root cause remains UNKNOWN. No fresh homepage visual acceptance is claimed. Keep marker parity fail-closed; do not rerun hosted Actions, purge cache, change Cloudflare/Pages/DNS, or weaken assertions from this evidence.
+- **Completed product batches:** P0-F Regex Tester sticky-flag support is merged (#723); contextual HTTPS guidance for the existing Basic Auth Generator is merged (#727). Do not repeat either. Batch 0 Production release acceptance remains the gate before starting the next P1 product-code batch.
+- **WSL environment:** the connected owner inventory contains 18 `yqh-core` repositories; owner-scoped WSL repository search and the public search performed in this continuation did not identify the separately described open-source WSL project. No WSL command or probe is claimed. The in-repo runbook and DigImg's private runner are not substitutes. Required locator remains the exact repository URL (or `owner/repository`) and entrypoint/command; inspect bootstrap, pinned dependencies, execution modes and safety model before running the already-authorized read-only Production/Preview probes.
+- **Google Search Central:** retain the Dec 17 JavaScript canonical clarification (initial and rendered canonical values must agree, or omit the initial canonical when consistency cannot be guaranteed), Dec 15 JavaScript/noindex clarification (do not put initial-HTML `noindex` on pages that may need indexing), Dec 7 sitemap guidance (accurate significant-change `lastmod`, timezone when a time is included), and Dec 2 consolidation to the current AI optimization guide. Keep crawl, render and index separate; HTTP 200, sitemap inclusion and live tests are not indexation guarantees.
+- **Community field notes (anecdotal, not ranking rules):** recent Search Central Community threads on templated-page index selection and live-test/sitemap delays reinforce that pages need distinct task value and crawlable internal discovery. Do not apply blanket `noindex`, bulk sitemap changes or canonical changes based on forum anecdotes. Sources: [templated pages and index selection](https://support.google.com/webmasters/thread/482646852), [large-scale templated content](https://support.google.com/webmasters/thread/482698543), [sitemap/live-test timing](https://support.google.com/webmasters/thread/482827204).
+- **Commercialization:** all tools remain free and local-first. Never sell, transmit or forward free-tool inputs. Future affiliate/lead referrals must be a separate optional, explicit, user-initiated and revocable submission disclosing the recipient, purpose and exact fields; no partner email or traffic/conversion claim is authorized by this checkpoint. AdSense #196 remains BLOCKED / UNKNOWN pending owner-side Sites, Policy Center and certified CMP/privacy evidence.
+- No GSC, GA4, traffic, impressions, clicks, rankings, search volume, ad-performance or revenue data accessed. No application source, public copy, Production, Cloudflare/Pages/DNS, analytics, ads/CMP, consent, billing or runner settings changed.
+
+**Evidence:** [SEO handoff #64](https://github.com/yqh-core/dev-tools/issues/64) · [Production gate #730](https://github.com/yqh-core/dev-tools/issues/730) · [PR #723](https://github.com/yqh-core/dev-tools/pull/723) · [PR #727](https://github.com/yqh-core/dev-tools/pull/727) · [PR #741](https://github.com/yqh-core/dev-tools/pull/741) · [Google Search Central updates](https://developers.google.com/search/updates) · [JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics).
+
+---
+
 ## Exact Main reconciliation — 2026-12-29 10:03 +08
 
 **Scope remains DigDevBox Main only.** Current Main is `3b37ec5f261b4d6a30c0996877c76225bc3958c8` (merged documentation PR #740). Post-merge CI #52426677109 and Verify #52426677148 are SUCCESS. This is documentation/build validation only, not a new application deployment.
@@ -594,13 +613,15 @@ Official references: https://developers.google.com/search/updates ; https://deve
 
 ### Batch 0 — Production acceptance（Foundation v1.0 的 P0 阻塞项）
 
-**历史状态：2026-12-18 曾完成。当前状态：部分重开。** #627 视觉验收仍 CLOSED；#622 于 2026-12-28 因新的 Production Smoke 混合 marker 重新 OPEN，route-marker gate 未闭环。
+**当前状态（2026-12-29 10:12 +08）：Batch 0 OPEN / fail-closed，由 Issue #730 跟踪。** Issue #622 已在 2026-12-29 的后续 Production acceptance 后 CLOSED；Issue #627 的 homepage visual acceptance 仍 CLOSED。PR #741 的文档检查通过不等于 Production Smoke 通过。
 
-**A. Route marker / Phone Parser / crawl — Issue #622**
-1. Production Smoke [#50097825268](https://github.com/yqh-core/dev-tools/actions/runs/50097825268)：fail-closed route marker parity gate SUCCESS。
-2. 同一 run 的 Phone Parser Production browser regression 6/6 passed，覆盖 spreadsheet-safe / raw CSV、批量边界、超长行恢复和 320px / 390px 布局。
-3. Fresh Main-only crawl [#50097825249](https://github.com/yqh-core/dev-tools/actions/runs/50097825249) 的部署等待、Crawl Main 和 downstream quality gate 均 SUCCESS。
-4. [Issue #622](https://github.com/yqh-core/dev-tools/issues/622) 于 2026-12-18 曾 CLOSED，2026-12-28 因新 Production Smoke 混合 marker 重新 OPEN；当前 gate 未闭环，历史 serving-layer 根因仍 UNKNOWN，不做缓存或 Cloudflare 归因。
+**A. Current route-marker / crawl release gate — Issue #730**
+1. Deployed application marker: `f0fbf14838160225c07bdf046c437f9d893b08c7` (PR #727).
+2. Latest executed Main-only Production crawl [#52406662096](https://github.com/yqh-core/dev-tools/actions/runs/52406662096): 260/260 HTTP 200, zero 404, redirect hops or crawler transport errors; 26 out-of-scope links skipped. This is crawl acceptance only.
+3. Production Smoke [#52406662093](https://github.com/yqh-core/dev-tools/actions/runs/52406662093) failed closed on one concurrent homepage pair: Googlebot returned the accepted marker while the normal browser briefly returned the prior marker. Four immediate sequential probes then agreed on the accepted marker.
+4. The deployment-specific Preview comparison returned Googlebot HTTP 404 and normal-browser HTTP 200; this is Preview-only and does not prove a Production Googlebot 404.
+5. The latest smoke did not freshly accept the homepage visual lane. Issue #627 remains CLOSED on its earlier 8/8 Production visual evidence; do not conflate that historical pass with a fresh run for the current application marker.
+6. Root cause remains UNKNOWN. Preserve fail-closed parity; no cache purge, Cloudflare/Pages/DNS mutation, user-agent blocking or assertion weakening is justified. [Issue #730](https://github.com/yqh-core/dev-tools/issues/730) remains OPEN.
 
 **B. Homepage Production visual — Issue #627**
 1. PR #630 只修正 E2E 导航等待条件；其最初 post-merge Production jobs 曾被 classifier 跳过，**不计作验收通过**。
@@ -615,7 +636,7 @@ Official references: https://developers.google.com/search/updates ; https://deve
 - PR #631 / #634 仅改 classifier / 文档，没有部署内容变更。对应全站 crawl 的 deployment wait / crawl / quality-gate jobs 按设计 SKIPPED；这是正确的变更范围分类，不是失败，也不冒充 fresh crawl。
 - 最近实际完成的 Main-only crawl 仍为 #50097825249（见 A）；今后只有 deployable HTML / runtime 内容变化时才需要按主线触发新的全站 crawl + quality gate。
 
-**Batch 0 关闭条件均已满足。** 保留已通过的 hero、locale、consent、first-fold 和多视口截图断言；不得因后续 SEO 改进随意弱化回归覆盖。
+**Batch 0 尚未关闭。** 在 #730 的真实 Production marker-parity smoke 终态通过前，不能把 Batch 0 标为完成，也不能把 docs-only CI/Verify 或被 SKIPPED 的 Production jobs 当作验收。保留已通过的 hero、locale、consent、first-fold 和多视口截图断言；不得因后续 SEO 改进弱化回归覆盖。
 
 ### Batch 1 — P0 主意图工具（13 条）
 
