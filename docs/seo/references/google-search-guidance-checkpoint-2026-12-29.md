@@ -16,10 +16,10 @@
 
 ## Official guidance delta — 2026-12-29 11:58 +08
 
-The live [Search documentation updates](https://developers.google.com/search/updates) page was rechecked after the 11:55 checkpoint. Two December 15 clarifications are explicitly confirmed:
+The live [Search documentation updates](https://developers.google.com/search/updates) page was rechecked after the 11:55 checkpoint. The two JavaScript-related clarifications were published in December 2025, not December 2026:
 
-- **JavaScript canonicalization (2026-12-15):** canonicalization happens before and after rendering. Keep the canonical in initial HTML and rendered HTML identical; if that cannot be guaranteed, omit it from initial HTML rather than emitting a conflicting value. This reinforces the existing source/rendered canonical parity gate; no new canonical system or broad URL rewrite is warranted.
-- **JavaScript and `noindex` (2026-12-15):** Google says behavior is not well-defined if JavaScript removes an initial-HTML `noindex`. Keep indexable pages free of contradictory initial `noindex`; preserve existing initial-HTML robots regression checks.
+- **JavaScript canonicalization (2025-12-17):** canonicalization happens before and after rendering. Keep the canonical in initial HTML and rendered HTML identical; if that cannot be guaranteed, omit it from initial HTML rather than emitting a conflicting value. This reinforces the existing source/rendered canonical parity gate; no new canonical system or broad URL rewrite is warranted.
+- **JavaScript and `noindex` (2025-12-15):** Google says behavior is not well-defined if JavaScript removes an initial-HTML `noindex`. Keep indexable pages free of contradictory initial `noindex`; preserve existing initial-HTML robots regression checks.
 
 The current AI optimization guide (last updated 2026-12-02) reiterates that ordinary SEO fundamentals remain relevant to AI Search, and that unique, useful, non-commodity content and crawlable technical structure matter. It does not justify AI-only pages, bulk query-fan-out content, or an additional parallel SEO system. These updates do not authorize edits to frozen S1–S12 / S1′ copy.
 
