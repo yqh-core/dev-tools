@@ -2,7 +2,7 @@
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools` / `https://www.digdevbox.com/`). Documentation synchronization only; no application or Production change.
 
-- **Latest Main documentation commit:** PR #778 merged at `33682a67d1d61dcad0a81e52c625f607fb49d511`. PR #778 exact-head CI #52472683546 and Verify #52472683616 succeeded. Its merge-SHA post-merge push workflows were not observed in the latest lookup; do not claim post-merge validation from the PR checks.
+- **Latest Main documentation commit:** PR #779 merged at `67547c77c7eda103869699ebd63a0f3dfee83130`. Exact merge-SHA Main push Verify run #3515 and CI run #3516 both completed SUCCESS. These post-merge results validate the documentation/build workflow path only; they do not imply a new application deployment or fresh Production acceptance.
 - **Application-source baseline:** `08f6e9c8cce8a3ee1255dc0ad0dd506180e4779a`. **Last recorded Production marker:** `f0fbf14838160225c07bdf046c437f9d893b08c7`. Keep documentation, application and deployed identities separate.
 - **Production acceptance:** Crawl #52406662096 remains PASS (260/260 in-scope URLs HTTP 200; zero 404, redirect-hop or crawler transport errors; 26 out-of-scope skipped). Homepage visual #627 remains CLOSED (8/8 across 320×740, 360×800, 390×844 and 1440×900). These do not establish independent deployment-transition marker parity.
 - **Issue #730 state correction:** GitHub metadata was found `closed` while the issue body and latest 15:27 checkpoint still recorded marker parity `OPEN / fail-closed` and no qualifying deployment-transition sample. The issue was reopened and a reconciliation comment added. Technical status remains unresolved/UNKNOWN, not fixed.
