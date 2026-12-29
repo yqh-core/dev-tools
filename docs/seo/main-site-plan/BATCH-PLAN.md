@@ -1,3 +1,18 @@
+## Latest execution reconciliation — 2026-12-29 07:58 +08
+
+- Current Main HEAD: `9a01520f00e4b0e881f02b975e74a93e0ee85c8b`, merged docs-only PR #733 (public JSON competitor feedback and source comparison). PR #733 exact-head Build and docs-only classification passed; application CI / Main validation were correctly skipped. Post-merge Main docs classification checks were QUEUED at this checkpoint; the unrelated `Cloudflare Pages: apistudio` check is outside DigDevBox Main. No new application build, deployment or Production acceptance is implied.
+- Latest confirmed application-source merge remains PR #727 at `f0fbf14838160225c07bdf046c437f9d893b08c7`. Production Crawl #52406662096 remains PASS: 260/260 HTTP 200, zero 404, redirect hops or crawler transport errors; 26 out-of-scope links skipped.
+- Production Smoke #52406662093 remains unresolved under Issue #730. The initial concurrent Googlebot/browser pair returned different markers once; four immediate sequential probes agreed. Preview Googlebot 404 remains Preview-only. Root cause UNKNOWN; homepage visual acceptance is not freshly established.
+- Competitor feedback research is merged in `docs/seo/market-research/json-workspace-competitor-review-2026-12-29.md`. Public JSON Crack / JSON Editor issue reports are anecdotal, not representative satisfaction evidence. DigDevBox's tree-model full traversal is a validation candidate, not a confirmed defect. Same-input large/deep/CJK fixtures and performance checks are queued after the Production Smoke gate; no product change is authorized by desk research alone.
+- The separately mentioned open-source WSL environment remains unidentified in the connected 18-repository owner inventory and `user:yqh-core WSL` repository search. The Main WSL2 runbook is not evidence that the separate environment was used; DigImg's private runner is not reused. No WSL execution is claimed. Exact repository URL / owner-name and entrypoint are required to run the read-only multi-round Production / separate Preview probe.
+- Preserve the six-video methodology, SEO Growth Engineering Skill, S1–S12 / S1′ freeze, existing route/keyword/cluster architecture, all-free/local-first model and Main-first scope. No sibling-site SEO implementation.
+- Commercialization remains future-gated: AdSense #196 BLOCKED / UNKNOWN pending owner-side evidence; affiliate/referral and qualified lead generation are authorized only after actual traffic/intent evidence, partner fit and privacy/consent readiness. Never sell or forward tool inputs; any lead form must be separate, optional, user-initiated and revocable with recipient/purpose/fields disclosed. No application email or partner commitment is sent before a suitable program is identified and owner approval is obtained.
+- No GSC, GA4, traffic, impressions, clicks, rankings, search volume, ad performance or revenue data accessed. No application code, public copy, Production, analytics, ads/CMP, consent, Cloudflare/Pages/DNS, billing or Runner settings changed.
+
+Full Production evidence: [Issue #730](https://github.com/yqh-core/dev-tools/issues/730). SEO handoff: [Issue #64](https://github.com/yqh-core/dev-tools/issues/64).
+
+---
+
 ## Latest execution reconciliation — 2026-12-29 07:52 +08
 
 - This is a documentation-only Main refresh. The preceding documentation corrections did not change application source or Production; no Main CI/Verify check run was attached to the immediately preceding correction at the latest inspection. The only reported check was `Cloudflare Pages: apistudio` in progress, outside DigDevBox Main scope. Do not infer application validation or a Production deployment.
