@@ -1,6 +1,27 @@
 # Local WSL2 read-only Production marker probe
 
-**Status:** prepared for owner-side execution; not yet run.  
+## Owner-run steady-state evidence (2026-12-29)
+
+**Status:** the initial bounded cross-UA probe has already been run by the owner; this script is retained as a one-shot diagnostic, not as proof of deployment-transition behavior.
+
+- Time window: 10:02–10:05 +08.
+- Windows 11/system-proxy path: 32 requests; WSL2 Ubuntu 24.04/direct path: 32 requests.
+- Each path: 8 sequential rounds (Googlebot + normal Chrome UA) and 8 concurrently started UA pairs.
+- Result: 64/64 HTTP 200; 0 build-marker mismatches; all observed `cf-cache-status: DYNAMIC`.
+- All responses reported `3b37ec5f261b4d6a30c0996877c76225bc3958c8`, which was Main HEAD during the probe window. This is a historical probe marker, not a current live-marker assertion.
+- One WSL concurrent pair differed by 85 bytes at compressed-transfer level; after decompression the bodies were byte-identical at 103,206 bytes.
+- Owner reports raw TSVs retained locally as `win_probe_all.tsv` (32 rows) and `wsl_probe.tsv` (32 rows) under `outputs/2026-12-29-主站跨UA构建标记探测/`. They were not attached/committed and have not been independently re-parsed here.
+
+**Assessment:** steady-state cross-UA consistency PASS for this bounded owner-run sample; deployment-transition parity remains UNKNOWN / OPEN. The historical mismatch (Googlebot `f0fbf148...`, browser ancestor `6ad7b384...`) is compatible with overlapping deployment generations, but overlap is a hypothesis, not a proven root cause. The sample ran outside a deployment window and does not establish convergence duration.
+
+**Next diagnostic:** at the next naturally occurring Main push/deployment only, run a bounded time-series from both existing network paths before, during and after deployment. Capture paired UA responses with UTC timestamps, status, final URL, build SHA, body length/hash, CF-Ray, cache headers and response time; repeat until both paths converge on one marker for a defined stable interval. Do not create a dummy deployment solely for this test. Keep marker-parity assertions fail-closed until evidence supports a narrowly scoped correction.
+
+No fresh 390×844 and 1440×900 screenshot set is claimed. Owner-reported lightweight real-Chrome render and zero console errors do not constitute visual acceptance.
+
+---
+
+
+**Status:** initial owner-run steady-state sample completed; deployment-transition time-series pending.  
 **Scope:** DigDevBox Main homepage only. This is a diagnostic for Issue [#730](https://github.com/yqh-core/dev-tools/issues/730), not a release acceptance by itself.
 
 ## Why this exists
