@@ -2,7 +2,7 @@
 
 DigDevBox Main remains the sole active SEO implementation scope. Latest repository Main HEAD is `4694ea874e534fff7e7cb7e7ce2c8187a2704992` after documentation-only PR [#827](https://github.com/yqh-core/dev-tools/pull/827). Exact post-merge push CI [#52516966818](https://github.com/yqh-core/dev-tools/actions/runs/52516966818) and Verify [#52516966873](https://github.com/yqh-core/dev-tools/actions/runs/52516966873) both completed SUCCESS. The last application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
 
-Production Crawl (260/260 HTTP 200) and homepage visual (8/8, #627 closed) remain separate from deployment-transition marker parity (#730 open/fail-closed). Privacy/trust #787 remains open; AdSense #196 remains blocked/unknown. Google Search Central chronology and the verified Sitemap decision are recorded in the Batch Plan and dated guidance checkpoint. No traffic/GSC/GA4/search-performance or revenue data is used. No sister-site SEO or partner outreach before Main gates close.
+Production Crawl (260/260 HTTP 200) and homepage visual (8/8, #627 closed) remain separate from deployment-transition marker parity (#730 open/fail-closed). Privacy/trust #787 remains open; AdSense #196 remains blocked/unknown. The Batch Plan records the verified Google chronology: JavaScript canonicalization (Dec 17, 2025), JavaScript `noindex` (Dec 15, 2025), and Sitemap `lastmod` / timezone guidance (Dec 7, 2026). No traffic/GSC/GA4/search-performance or revenue data is used. No sister-site SEO or partner outreach before Main gates close.
 
 ---
 
