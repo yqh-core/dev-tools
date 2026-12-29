@@ -1,3 +1,13 @@
+## Current Main checkpoint — 2026-12-29 (post-PR #824 and live sitemap check)
+
+DigDevBox Main remains the sole active SEO implementation scope. Current Main HEAD at this checkpoint is `a436bbd8096c9fbe148fe7dd09fe667b5e6e432c`, a documentation-only continuation after PR [#824](https://github.com/yqh-core/dev-tools/pull/824) merged as `fb2f1b468b1f6ed3c9d308e856b907b73ab6404a`. PR #824 synchronizes the repository-pinned SEO Growth Engineering Skill to v1.0.6. Exact PR-head CI #52514477353 / Verify #52514477404 and merge-SHA Main push CI #52514661285 / Verify #52514661346 all completed SUCCESS. The follow-up checkpoint commit `a436bbd8096c9fbe148fe7dd09fe667b5e6e432c` has push CI #52514821912 and Verify #52514821941 SUCCESS. These are documentation/build checks only; the application baseline remains `e0e3102d5ad7c7d575ca4beff488bf9847c599ea` and no new application deployment or Production acceptance is implied.
+
+Live technical spot check on 2026-12-29: `robots.txt` allows crawling and declares the canonical Sitemap; the public Sitemap extraction returned 206 URL entries and the independent website map returned 206 URLs. This is count-level parity only, not proof of exact URL-set equality, Google crawling or indexation. No Sitemap implementation change is indicated by this check.
+
+Production Crawl remains last recorded 260/260 in-scope HTTP 200; homepage visual Issue #627 is CLOSED (8/8); independent Production deployment-transition marker parity Issue #730 remains OPEN / fail-closed. Privacy/trust Issue #787 remains OPEN; AdSense #196 remains BLOCKED / UNKNOWN. All tools remain free/local-first; affiliate/qualified-lead outreach remains NOT SENT. No GSC, GA4, traffic, clicks, impressions, rankings, search volume, ad-performance or revenue data is used. No sister-site SEO begins before Main closure.
+
+---
+
 ## Current Main checkpoint — 2026-12-29 19:50 +08
 
 DigDevBox Main remains the sole active SEO implementation scope. Current Main HEAD is `e0e3102d5ad7c7d575ca4beff488bf9847c599ea` after documentation-only PR [#821](https://github.com/yqh-core/dev-tools/pull/821); PR-head CI/Verify and post-merge push CI/Verify all completed SUCCESS. See [the dated Main checkpoint](main-site-plan/checkpoints/2026-12-29-1942-current-state.md), [Batch Plan](main-site-plan/BATCH-PLAN.md) and [Master Plan](main-site-plan/MASTER-PLAN.md).
