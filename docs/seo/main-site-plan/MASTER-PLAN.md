@@ -1,3 +1,17 @@
+## Authoritative continuation — 2026-12-29 16:52 +08
+
+**Scope: DigDevBox Main only** (`yqh-core/dev-tools`). This checkpoint supersedes the 16:42 privacy summary; earlier dated evidence is retained.
+
+- **Main baseline:** `58775662241e8e2debb444848cd1e992a8bc2966` (PR #789 merged). Exact-head CI #52483965521 / Verify #52483965504 and post-merge Main CI #52484175019 / Verify #52484175050 all SUCCESS. Docs-only classification/build checks; Main/API Studio product validation lanes were SKIPPED as intended. No application release or Production acceptance is implied.
+- **Release gate unchanged:** Production Crawl #52406662096 PASS (260/260 in-scope HTTP 200); homepage visual #627 CLOSED (8/8); independent Googlebot/browser deployment-transition marker parity #730 remains OPEN / fail-closed. Issue #622 is separately CLOSED and is not the active blocker. No P0-F/P1 product-code batch or sister-site SEO before #730 closes with qualifying natural-deployment evidence.
+- **Privacy inventory expanded:** a read-only scan of all 134 Main tool Vue components plus shared store/module/composable/plugin sources found browser persistence across API Debugger, JSON Formatter, JSON Workspace, Regex Tester, CSV-to-JSON, HTML editor, YAML Viewer, text/IP/network utilities, calculation history and other tools. Site preferences also persist favorites, recents and menu state. The in-repo API Studio page separately stores collections, histories and environment data; its UI explicitly warns that credentials are unencrypted at rest. Full source list and key-by-key evidence are tracked in Issue #787.
+- **Privacy conclusion:** current EN/ZH policy language describing only one UI preference and broadly saying tool inputs are not stored is incomplete. The next audit must distinguish browser-local persistence, transient network relay/external provider requests and server-side logging/storage; record exact keys, data categories, clear/reset behavior, origin and retention. Issue #787 remains investigation/preparation only: no product or public-policy source changed. Preserve S1–S12 / S1′ and formal review; never transfer tool inputs, files, credentials, API payloads or saved workspaces to partners.
+- **WSL:** owner-local WSL2 Ubuntu 24.04 and the exact-SHA read-only runbook remain the valid Main path. No standalone WSL repository was found among the 18 connected repositories, and no new local shell execution is claimed. The 64/64 steady-state sample does not prove deployment-transition parity. Do not reuse DigImg's scoped runner.
+- **Commercialization:** all tools remain free/local-first. PR #784 partner outreach templates remain NOT SENT; no partner selected/contacted, no CTA, lead form, tracking or data transfer. AdSense #196 remains BLOCKED / UNKNOWN pending owner-side policy/privacy/CMP evidence.
+- **Data boundary:** no GSC, GA4, traffic, clicks, impressions, rankings, search volume, ad performance or revenue data accessed.
+
+---
+
 ## Authoritative continuation — 2026-12-29 16:42 +08
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). This checkpoint supersedes earlier active-state snapshots below; dated historical evidence is retained.
