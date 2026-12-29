@@ -1,3 +1,13 @@
+## Affiliate policy addendum — 2026-12-29 16:31 +08
+
+### Affiliate and paid-link policy detail
+
+Google's current spam policies explicitly allow affiliate links and third-party ad units when used appropriately, while defining thin affiliation as copied merchant descriptions/reviews without original value. Paid links or sponsored placements must be qualified with `rel="sponsored"` or `rel="nofollow"`; avoid link exchanges and partner pages created only to manipulate ranking signals. For DigDevBox, any later affiliate placement must be contextually relevant to an existing user task, clearly disclosed, and accompanied by original evaluation or practical comparison value. No copied catalog pages or monetization-first content batches.
+
+Source: [Google Search spam policies](https://developers.google.com/search/docs/essentials/spam-policies).
+
+---
+
 ## Addendum — 2026-12-29 16:29 +08
 
 ### Additional Community and AI Search interpretation
