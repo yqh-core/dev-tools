@@ -1,3 +1,35 @@
+## Authoritative continuation — 2026-12-29 10:24 +08
+
+- **Main scope:** DigDevBox Main only. No traffic/GSC/GA4 or search-performance data inspected.
+- **Main documentation HEAD:** `01bec4d917331419f0dc49da9ac5a05a561cf29d` after PR #742. PRs #743/#744 are based on this revision; their previous exact-head CI/Verify passed, but any subsequent edits require checks on the new exact head.
+- **Production Crawl:** #52406662096 PASS, 260/260 HTTP 200, zero 404/redirect-hop/crawler-transport errors; 26 out-of-scope links skipped.
+- **Production Smoke:** #52406662093 remains OPEN under Issue #730. Historical concurrent marker mismatch remains valid evidence. Owner-run steady-state cross-UA sample (2026-12-29 10:02–10:05 +08): 64 requests total across Windows proxy and WSL2 Ubuntu 24.04 direct path; 64/64 HTTP 200, 0 marker mismatches, all 64 returned `3b37ec5f261b4d6a30c0996877c76225bc3958c8` during that probe window. One 85-byte compressed-transfer difference decompressed to identical 103,206-byte HTML. Raw TSVs are owner-local, not independently re-parsed. Steady-state sample PASS; deployment-transition parity UNKNOWN/OPEN. Deployment overlap is plausible, not proven.
+- **WSL:** no standalone WSL repository exists or is required. Actual execution environment is local WSL2 Ubuntu 24.04. Do not ask for a repository URL. The connector cannot run local shell commands; owner-run evidence is explicitly attributed.
+- **Next:** at the next naturally occurring Main deployment, run before/during/after time-series paired probes from Windows proxy and WSL2 direct path; record UTC, status, final URL, build SHA, body length/hash, CF-Ray, cache headers and response time; confirm convergence over a defined stable interval. No dummy deployment, hosted rerun, cache purge, infrastructure change or assertion weakening. Keep Issue #730 open until transition evidence closes the contract.
+- **Visual gate:** no fresh 390×844 / 1440×900 screenshot set; homepage visual acceptance remains unclaimed.
+- **Batch 0:** no P1 product-code work until #730 is resolved; do not duplicate merged #723/#727.
+- **Constraints:** all tools free/local-first; never transmit or sell tool inputs; lead referral must be a separate optional, explicit, user-initiated, revocable submission with recipient/purpose/fields disclosed. AdSense #196 remains BLOCKED/UNKNOWN pending owner-side policy/privacy/CMP evidence. Preserve six-video methodology, SEO Growth Engineering Skill v1.0, S1–S12/S1′ freeze, existing SEO architecture; no traffic inspection.
+
+---
+
+## Authoritative execution reconciliation — 2026-12-29 10:21 +08
+
+**Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). This checkpoint supersedes earlier status snapshots below; retain them as historical evidence.
+
+- **Current Main HEAD:** `01bec4d917331419f0dc49da9ac5a05a561cf29d`, after documentation-only PR #742. Post-merge CI #52431181899 and Verify #52431181889 completed SUCCESS; Build succeeded. These checks do not represent a new application deployment.
+- **Production application marker:** `f0fbf14838160225c07bdf046c437f9d893b08c7` (PR #727).
+- **Latest actual Production Crawl:** #52406662096 passed 260/260 URLs HTTP 200, zero 404, redirect hops or crawler transport errors; 26 out-of-scope links skipped. This is technical crawl evidence, not Google indexing or ranking evidence.
+- **Production Smoke remains OPEN / blocked** under [Issue #730](https://github.com/yqh-core/dev-tools/issues/730): the first concurrent homepage browser/Googlebot pair returned different build markers; four immediate sequential probes then agreed on the accepted marker. The deployment-specific Preview Googlebot 404 is Preview-only, not evidence of a Production 404. Root cause remains UNKNOWN. Homepage visual validation was skipped; no fresh visual acceptance is claimed. Keep marker parity fail-closed.
+- **Batch 0 sequencing:** do not start another P1 product-code batch until the Production Smoke gate is resolved with exact evidence. Do not repeat merged PRs #723 or #727. Do not rerun hosted Actions just to reproduce the issue; do not purge cache, alter Cloudflare/Pages/DNS, or weaken assertions without new reproducible evidence.
+- **Open-source WSL environment:** the connected GitHub inventory currently exposes 18 `yqh-core` repositories; owner-scoped repository search for WSL returned no matching repository. The separately described WSL project is therefore not yet identified in this GitHub connection. No WSL command/probe has been run or claimed. To execute the already-authorized read-only probe, the remaining locator is the exact repository URL (or `owner/repository`) plus its entrypoint/command. Inspect bootstrap, pinned dependencies, execution modes and safety before execution. Do not substitute the in-repo WSL2 runbook or DigImg's private runner.
+- **Google guidance:** continue the six-video methodology and SEO Growth Engineering Skill v1.0. Preserve the existing route/keyword/cluster architecture, S1–S12 / S1′ freeze, crawl/render/index distinction, original task value, meaningful crawlable links, consistent canonicals and accurate sitemap metadata. Google Search Central's current documentation updates are tracked at https://developers.google.com/search/updates; sitemap inclusion and HTTP 200 do not guarantee indexation.
+- **Commercialization/privacy:** all tools remain free and local-first. Never sell, transmit or forward user-entered tool inputs. Any future lead referral must be separate, optional, explicit, user-initiated and revocable, disclosing recipient, purpose and exact fields. No partner application or unsupported traffic/conversion claim is authorized by this checkpoint. AdSense #196 remains BLOCKED / UNKNOWN pending owner-side Sites, Policy Center and certified CMP/privacy evidence.
+- No GSC, GA4, traffic, impressions, clicks, rankings, search volume, ad-performance or revenue data accessed. No application source, public copy, Production, Cloudflare/Pages/DNS, analytics, ads/CMP, consent, billing or runner settings changed.
+
+**Evidence:** [SEO handoff #64](https://github.com/yqh-core/dev-tools/issues/64) · [Production gate #730](https://github.com/yqh-core/dev-tools/issues/730) · [PR #742](https://github.com/yqh-core/dev-tools/pull/742) · [Google Search Central updates](https://developers.google.com/search/updates) · [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics).
+
+---
+
 ## Exact Main reconciliation — 2026-12-29 10:12 +08
 
 **Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). This checkpoint supersedes earlier status snapshots below; older entries remain historical evidence.

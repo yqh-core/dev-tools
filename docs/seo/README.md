@@ -1,3 +1,39 @@
+## Authoritative Main continuation — 2026-12-29 10:28 +08
+
+This block supersedes the 10:21 snapshot below. Scope remains DigDevBox Main only.
+
+- Main HEAD is `01bec4d917331419f0dc49da9ac5a05a561cf29d` after docs-only PR #742. Current documentation follow-ups: PR #743 (local WSL2 marker-probe runbook) and PR #744 (SEO README / Batch Plan reconciliation); exact-head checks are running after the latest documentation edits.
+- Production application marker last confirmed by repository evidence: `f0fbf14838160225c07bdf046c437f9d893b08c7`; do not assume it is the current live marker without a fresh capture.
+- Production Crawl #52406662096: 260/260 HTTP 200, zero 404/redirect-hop/crawler-transport errors; 26 out-of-scope URLs skipped. Technical crawl PASS only.
+- Production Smoke #52406662093 remains OPEN under Issue #730. Owner-run steady-state sample (10:02–10:05 +08) covered 64 requests across Windows 11/system proxy and WSL2 Ubuntu 24.04/direct path: 64/64 HTTP 200, zero marker mismatches, all carried `3b37ec5f261b4d6a30c0996877c76225bc3958c8` at that historical probe time. One 85-byte compressed-transfer delta decompressed to identical 103,206-byte HTML. Raw TSVs remain owner-local and were not independently re-parsed.
+- Assessment: bounded steady-state cross-UA consistency PASS; deployment-transition parity UNKNOWN/OPEN. The historical marker mismatch is compatible with overlapping deployment generations, but this remains a hypothesis. Next diagnostic is a bounded before/during/after time-series at the next naturally occurring Main deployment from both network paths; no dummy deployment. Preserve fail-closed marker assertions.
+- No standalone open-source WSL GitHub repository exists or is required; actual environment is local WSL2 Ubuntu 24.04. Do not ask for a WSL repository URL. The connector cannot execute the local shell; owner-run evidence is attributed.
+- No fresh 390×844 / 1440×900 homepage screenshot set; visual acceptance is not claimed. Batch 0 remains gated; no P1 product batch until #730 closes. Do not duplicate merged #723/#727.
+- All tools remain free/local-first; never transmit or sell free-tool inputs. Lead referrals must be separate, optional, explicit, user-initiated and revocable, disclosing recipient/purpose/exact fields. AdSense #196 remains BLOCKED/UNKNOWN pending owner-side policy/privacy/CMP evidence.
+- No GSC, GA4, traffic, impressions, clicks, rankings, search volume, ad-performance or revenue data accessed.
+
+Google references: [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), [crawlable links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable), [crawl troubleshooting](https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors), [crawling/indexing FAQ](https://developers.google.com/search/help/crawling-index-faq).
+
+---
+
+## Authoritative execution reconciliation — 2026-12-29 10:21 +08
+
+**Scope: DigDevBox Main only** (`yqh-core/dev-tools` / https://www.digdevbox.com/). This checkpoint supersedes earlier status snapshots below; retain them as historical evidence.
+
+- **Current Main HEAD:** `01bec4d917331419f0dc49da9ac5a05a561cf29d`, after documentation-only PR #742. Post-merge CI #52431181899 and Verify #52431181889 completed SUCCESS; Build succeeded. These checks do not represent a new application deployment.
+- **Production application marker:** `f0fbf14838160225c07bdf046c437f9d893b08c7` (PR #727).
+- **Latest actual Production Crawl:** #52406662096 passed 260/260 URLs HTTP 200, zero 404, redirect hops or crawler transport errors; 26 out-of-scope links skipped. This is technical crawl evidence, not Google indexing or ranking evidence.
+- **Production Smoke remains OPEN / blocked** under [Issue #730](https://github.com/yqh-core/dev-tools/issues/730): the first concurrent homepage browser/Googlebot pair returned different build markers; four immediate sequential probes then agreed on the accepted marker. The deployment-specific Preview Googlebot 404 is Preview-only, not evidence of a Production 404. Root cause remains UNKNOWN. Homepage visual validation was skipped; no fresh visual acceptance is claimed. Keep marker parity fail-closed.
+- **Batch 0 sequencing:** do not start another P1 product-code batch until the Production Smoke gate is resolved with exact evidence. Do not repeat merged PRs #723 or #727. Do not rerun hosted Actions just to reproduce the issue; do not purge cache, alter Cloudflare/Pages/DNS, or weaken assertions without new reproducible evidence.
+- **Open-source WSL environment:** the connected GitHub inventory currently exposes 18 `yqh-core` repositories; owner-scoped repository search for WSL returned no matching repository. The separately described WSL project is therefore not yet identified in this GitHub connection. No WSL command/probe has been run or claimed. To execute the already-authorized read-only probe, the remaining locator is the exact repository URL (or `owner/repository`) plus its entrypoint/command. Inspect bootstrap, pinned dependencies, execution modes and safety before execution. Do not substitute the in-repo WSL2 runbook or DigImg's private runner.
+- **Google guidance:** continue the six-video methodology and SEO Growth Engineering Skill v1.0. Preserve the existing route/keyword/cluster architecture, S1–S12 / S1′ freeze, crawl/render/index distinction, original task value, meaningful crawlable links, consistent canonicals and accurate sitemap metadata. Google Search Central's current documentation updates are tracked at https://developers.google.com/search/updates; sitemap inclusion and HTTP 200 do not guarantee indexation.
+- **Commercialization/privacy:** all tools remain free and local-first. Never sell, transmit or forward user-entered tool inputs. Any future lead referral must be separate, optional, explicit, user-initiated and revocable, disclosing recipient, purpose and exact fields. No partner application or unsupported traffic/conversion claim is authorized by this checkpoint. AdSense #196 remains BLOCKED / UNKNOWN pending owner-side Sites, Policy Center and certified CMP/privacy evidence.
+- No GSC, GA4, traffic, impressions, clicks, rankings, search volume, ad-performance or revenue data accessed. No application source, public copy, Production, Cloudflare/Pages/DNS, analytics, ads/CMP, consent, billing or runner settings changed.
+
+**Evidence:** [SEO handoff #64](https://github.com/yqh-core/dev-tools/issues/64) · [Production gate #730](https://github.com/yqh-core/dev-tools/issues/730) · [PR #742](https://github.com/yqh-core/dev-tools/pull/742) · [Google Search Central updates](https://developers.google.com/search/updates) · [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics).
+
+---
+
 ## Latest execution reconciliation — 2026-12-29 07:35 +08
 
 - Main documentation HEAD: `799db9ad11236f9b08c4c65990aed83110049acf` after PR #729; post-merge Main CI #52408735959 and Verify #52408735956 both SUCCESS.
