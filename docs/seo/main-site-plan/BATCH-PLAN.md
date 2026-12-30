@@ -1,3 +1,11 @@
+## Latest authoritative continuation — 2026-12-31 04:18 +08
+
+See [the 04:18 Google and route reconciliation checkpoint](checkpoints/2026-12-31-0418-google-and-route-reconciliation.md). Main HEAD at inspection: `c5b87052f6619a5ea47772fa775adcaac9ae7505` (PR #956). Exact Main push CI #52830599463 and Verify #52830599335 are SUCCESS. Post-merge SEO crawl, production smoke, homepage visual and API Studio smoke wrappers completed with substantive jobs SKIPPED by docs-only change classification; do not treat them as new Production acceptance.
+
+The current sitemap generator emits canonical `<loc>` and `<changefreq>` but no `<lastmod>`; keep `lastmod` omitted until trustworthy per-route significant-change dates exist. `/c-lib/` is absent from Main route registries, Git tree and redirects, so its 404 is correct for an unknown path; classification recorded on #787. Current Google changelog rechecked: Dec 11 UGC forum/Q&A and Dec 9 explicit-video changes do not apply; Dec 7 sitemap timezone and robots-blocked redirect guidance remains relevant. No source, route, sitemap, public copy or Production changes. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN; affiliate/lead outreach NOT SENT. No traffic/GSC/GA4 or revenue data accessed; no local WSL execution claimed.
+
+---
+
 ## Latest authoritative continuation — 2026-12-31 04:05 +08
 
 PR [#955](https://github.com/yqh-core/dev-tools/pull/955) is MERGED. Its exact head `6dc2b5bd0d324ef351c2eed37c2485516f3f7d95` passed CI run #52827829679 and Verify run #52827829530 (both terminal SUCCESS). This is documentation-only validation; it does not validate application source, deployment or Production. The merged checkpoint records Google's 2 MB initial-document and per-resource fetch boundaries and a measurement-first validation proposal. No current DigDevBox byte-limit breach is asserted. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
