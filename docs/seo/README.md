@@ -1,3 +1,11 @@
+## Latest authoritative continuation — 2026-12-30 09:57 +08
+
+- [Current-Main source-review checkpoint](main-site-plan/checkpoints/2026-12-30-0957-current-main-source-review.md): reconciles Main HEAD `0e57708`, records two additional shared-layout localStorage preferences under #787, confirms the 115-commit documentation-only delta from the application-source baseline, and preserves unsent affiliate/lead email drafts.
+- The unique partner email drafts from stale PR #859 are preserved in [partner outreach preparation](commercialization/partner-outreach-preparation.md), still NOT SENT. PR #859 is dirty against current Main; PR #861's older 09:53 checkpoint is superseded.
+- Main only; six-video method, SEO Growth Engineering Skill v1.0.6, 121 routes / 26 clusters, English-first architecture, 30% guide novelty and S1–S12 / S1′ freeze remain. No GSC/GA4/traffic/search-performance data accessed; no application or Production change claimed.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 09:55 +08
 
 - [Current Main refresh checkpoint](main-site-plan/checkpoints/2026-12-30-0955-main-refresh.md): verified Main `a5422169`, extends #787 static source review to API Studio, shared application state, analytics and explicit network paths; corrects Google Search Central changelog chronology (latest Dec 11); preserves #730/#787/#196 gates and all-free Main-first scope.
