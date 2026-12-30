@@ -1,3 +1,9 @@
+## Latest authoritative continuation — 2026-12-30 10:33 +08
+
+See [the 10:33 Main source-review checkpoint](main-site-plan/checkpoints/2026-12-30-1033-source-review.md). Main HEAD at review: `8d249e99f848d4e612633b05cf2af94173ff985e`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #787 now records the stale EN/ZH GA4 disclosure, the separate consent-independent Image Compress measurement path and the bounded API Debug relay / Durable Object source review; runtime/platform/provider retention remains UNKNOWN. #730 OPEN/fail-closed; #196 BLOCKED/UNKNOWN. Main-only, all-free/local-first; partner drafts NOT SENT; no traffic/search-performance data accessed.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 10:24 +08
 
 Current Main SEO continuation: [10:24 source-review checkpoint](checkpoints/2026-12-30-1024-source-review.md). Preserve Main-first sequencing, 121 existing routes / 26 task clusters, six-video methodology, SEO Growth Engineering Skill v1.0.6, 30% guide novelty safeguard, English-first architecture and S1–S12 / S1′ freeze. #730 and #787 remain OPEN; #196 BLOCKED/UNKNOWN. No traffic/GSC/GA4/search-performance work; all tools free/local-first; partner drafts NOT SENT.
