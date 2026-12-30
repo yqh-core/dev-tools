@@ -83,3 +83,42 @@ What this suggests for DigDevBox:
 ## Next review
 
 After #730's prescribed natural-deployment evidence closes the Main release gate, re-rank these hypotheses against the existing P0/P1 backlog and existing product acceptance tests. Avoid duplicate routes, duplicate keyword systems or content expansion that does not solve a demonstrated task.
+
+
+## 2026-12-30 12:23 +08 — fresh community signals and live Main UX spot-check
+
+### New public user signals (qualitative, not representative)
+
+- The Regex101 creator's Dec 17 launch post describes a desktop/offline workflow with local workspaces, multiple tabs, capture inspection, flame-graph debugging, multiple independent test strings, benchmarking, unit tests and text pipelines. Replies include long-term repeat-use testimonials. This is maker-authored product information plus self-selected comments, not independent usage research: https://www.reddit.com/r/regex/comments/1yn4ket/im_the_creator_of_regex101_i_finally_built_a/
+- A JSON formatter discussion describes users struggling with large browser inputs and a preference for established local CLI workflows such as jq. The comments are a useful counter-signal: a generic online formatter is not automatically valuable when a local tool already solves the job. Do not generalize the thread into market demand: https://www.reddit.com/r/json/comments/1v4zyig/
+- A maker-authored JSON formatter post claims a 10 MB client-side workflow and virtualized rendering, while also listing diff, code generation and repair features. Treat the size claim as an unverified competitor claim, not a benchmark or promise for DigDevBox: https://www.reddit.com/r/json/comments/1tjmhal/i_got_tired_of_online_json_formatters_sending_my/
+- A developer-tools directory feedback thread asks for category-based organization. This is one low-volume comment, not proof of a site-wide navigation problem: https://www.reddit.com/r/devtools/comments/1s1g89l
+
+### Current DigDevBox live-page observations
+
+Read-only public-page inspection on 2026-12-30:
+- Homepage currently exposes 121 tools, a task search field, direct task shortcuts, task-first workflow groups, category browsing, a full directory link, related-tool chains, guide links and a privacy explanation.
+- `/tools/` currently groups the 121 tools into named categories and describes the supported task for each entry. Therefore the category-discovery request is already substantially addressed; do not create another directory or add a parallel category system.
+- The JSON Formatter page already explains consequential parse/print behavior (duplicate-key collapse, large-integer precision limits, key ordering and common syntax errors) and links into the JSON workflow. This is stronger than a generic formatter description and should be preserved unless a reproducible task test finds a gap.
+- The live JSON Formatter page says processing is local and input is not uploaded, but does not disclose raw-input persistence in localStorage. The homepage privacy section names API Debugger and API Studio persistence but omits this formatter key. This independently corroborates the already-open Issue #787; do not edit the frozen public/legal copy piecemeal.
+
+Live pages inspected:
+- https://www.digdevbox.com/
+- https://www.digdevbox.com/tools/
+- https://www.digdevbox.com/json-prettify/
+
+### Decision and next product hypotheses
+
+1. **No directory expansion.** Existing task search, task-first homepage and category directory already address the basic category-discovery request. Validate the mobile interaction and keyboard behavior only when the Main product gate permits implementation.
+2. **Trust before stronger privacy positioning.** Close the exact local-persistence disclosure/clear-reset mismatch through Issue #787 as one source + UX + EN/ZH policy + regression batch after the release and formal-copy gates. Do not strengthen “private/local” claims before the data-flow facts are reconciled.
+3. **Regex workflow depth, not feature-count imitation.** After the release gate, inspect the existing Regex Tester against multiple independent test cases, capture-group visibility, flavor labeling and actionable errors. Do not copy advanced profiling, AI, desktop or paid competitor features without a separate demonstrated need.
+4. **Measure large-input behavior before claiming it.** Add deterministic synthetic JSON fixtures at bounded sizes (for example 1 MB, 5 MB and 10 MB) only to the future acceptance plan; record browser/device, parse/render time, memory or responsiveness where measurable, cancellation and recovery. Do not publish “large-file” claims from competitor marketing or a single local run.
+5. **Keep the product differentiated by completed jobs.** A feature is worth adding only when it removes a concrete context switch or failure mode beyond what a local CLI already does, and it must preserve source data, explain limitations and provide predictable copy/export.
+
+### Evidence boundaries
+
+- Reddit threads are self-selected, often maker-authored qualitative signals; they are not ranking factors, representative surveys or proof of conversion.
+- Live-page inspection does not prove Google rendering/indexing or user behavior.
+- No GSC, GA4, traffic, rankings, impressions, clicks, search volume, ad performance or revenue data was accessed.
+- No user inputs were submitted; no competitor service was used to process user data.
+- No application source, public copy, routes, canonical, robots, sitemap, Production, Cloudflare, DNS, analytics, ads, consent, billing, runner or partner settings changed.
