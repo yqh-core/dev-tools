@@ -255,3 +255,23 @@ The official [Search Central documentation updates](https://developers.google.co
 - **2026-12-02 — AI documentation consolidation:** Google's AI features documentation was consolidated into the AI optimization guide. Continue applying ordinary Search fundamentals and the current guide; this does not justify a parallel AI-only SEO system, special schema or `llms.txt` ranking tactic.
 
 **Decision:** only the Sitemap/XML and people-first content principles materially apply to current Main work. The UGC and explicit-video changes are recorded as reviewed / not applicable. No product code, routes, public copy, structured data, robots, Sitemap, analytics, consent, ads or Production settings are changed by this note. No GSC, GA4, traffic, rankings, search volume, ad-performance or revenue data was accessed.
+
+
+## Google Search Central year-end recap — 2026-12-29
+
+Google's Dec 29, 2026 year-end recap summarizes the December refresh to the AI optimization guide, new crawling documentation, Google-Agent and experimental Web Bot Auth guidance, CDN migration guidance, and official Search fundamentals / Technical SEO fundamentals learning playlists. This is a documentation and learning recap, not a new ranking factor or a reason to create a separate AEO/GEO system.
+
+**DigDevBox applicability:** continue people-first task value, crawlable HTML links, accurate initial and rendered HTML, canonical consistency, useful page experience, and the existing 30% guide-novelty safeguard. Do not add AI-only schema, llms.txt, query-fanout pages, or rewrite content solely for AI systems. The live Search Central changelog checked on Dec 30 still lists Dec 11 as its latest December documentation entry; the UGC Fresh Data/Q&A update is not applicable to this developer-tools site.
+
+Dec 28 Search Central Community discussions about templated pages and crawl/index diagnostics are practitioner context, not ranking rules or representative user research. Apply them only as a reminder to verify distinct task value and technical evidence; do not infer site impact or inspect performance data.
+
+Sources:
+- https://developers.google.com/search/blog/2026/12/thank-you-2026
+- https://developers.google.com/search/updates
+- https://developers.google.com/search/docs/essentials
+- https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+- https://developers.google.com/search/docs/essentials/spam-policies
+- https://support.google.com/webmasters/thread/482982261/site-wide-drop-after-the-december-2026-core-update-pages-still-indexed-impressions-down-98?hl=en
+- https://support.google.com/webmasters/thread/482949913?hl=en
+
+**Non-actions:** no GSC, GA4, traffic, clicks, impressions, rankings, search volume, ad performance or revenue data accessed; no route, schema, public copy, canonical, robots, sitemap, analytics, partner integration, Production or infrastructure setting changed.
