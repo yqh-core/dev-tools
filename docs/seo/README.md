@@ -1,3 +1,11 @@
+## Latest authoritative continuation — 2026-12-30 (post-PR #855)
+
+- [Main source inventory and privacy/trust checkpoint](main-site-plan/checkpoints/2026-12-30-main-source-inventory-checkpoint.md): bounded static scan of all 134 Main tool Vue components plus 15 composables; distinguishes browser persistence, user-triggered network, local files and unresolved provider retention.
+- PR #855 GitHub-first operating discipline merged as `c028467b239352f6d0156b67f8b2b949fb91bf08`; exact-head CI #52656558183 and Verify #52656558088 SUCCESS. Post-merge push workflows were not yet visible at checkpoint.
+- Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Production Crawl last recorded PASS 260/260 HTTP 200; homepage visual #627 CLOSED 8/8; marker parity #730 OPEN / fail-closed; privacy/trust #787 OPEN. Partner outreach NOT SENT; AdSense #196 BLOCKED / UNKNOWN. No GSC/GA4/traffic/search-performance data accessed.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 09:45 +08
 
 - [Competitor and Google Search evidence delta](main-site-plan/competitor-google-search-evidence-delta-2026-12-30.md): merged via PR #854 at `c50f842ea30801d71ff70e829353acd1a49b68ed`; includes people-first/crawlability/title/AI-search guidance, public competitor feedback signals and affiliate/lead policy guardrails. No traffic or search-performance data used.
