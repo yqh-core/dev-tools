@@ -1,3 +1,9 @@
+## Latest execution checkpoint — 2026-12-30 19:46 +08
+
+See [the JSON task and competitor evidence delta](checkpoints/2026-12-30-1946-json-competitor-delta.md). This is research-only: JSON Formatter and JSON Workspace role separation, competitor feature comparisons, and qualitative developer pain points are recorded without changing public copy or product code. #730 remains OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. Preserve 121 routes / 26 clusters, six-video method, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. No traffic/Search Console data or local WSL execution; all-free/local-first; partner outreach NOT SENT.
+
+---
+
 ## Latest execution checkpoint — 2026-12-30 19:38 +08
 
 See [the 19:38 JavaScript canonical/noindex follow-up](checkpoints/2026-12-30-1938-js-canonical-noindex-followup.md). Official Dec 15/17 guidance: do not rely on JavaScript to reverse initial-HTML `noindex`; keep initial/rendered canonical signals consistent. Main sitemap currently has no `lastmod`, so do not fabricate timestamps. Community cases are qualitative diagnostics only. Main-only; #730 OPEN/fail-closed, #787 OPEN, #196 BLOCKED/UNKNOWN; 121 routes / 26 clusters; all-free/local-first. No traffic/GSC/GA4 data, local WSL execution, product/Production changes or partner outreach.
