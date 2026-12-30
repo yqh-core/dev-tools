@@ -1,3 +1,9 @@
+## Portfolio commercialization guardrails — 2026-12-31 04:40 +08
+
+See [the 04:40 portfolio commercialization checkpoint](checkpoints/2026-12-31-0440-portfolio-commercialization.md). This sync records the existing all-free model, the separation between affiliate referrals and qualified-lead transfers, Google outbound-link/disclosure rules, and the current portfolio order. It does not authorize partner applications, lead capture, data transfer, ad/CMP changes, public-copy edits or sister-site SEO execution. Main remains active; #730/#787 remain open and #196 remains BLOCKED / UNKNOWN.
+
+---
+
 ## Competitor feedback delta — 2026-12-31 04:22 +08
 
 A bounded qualitative review of public API-tool discussions highlights recurring user pain points: mandatory accounts/cloud sync, concern about where credentials and collections are stored, import/export reliability, WebSocket/SSE coverage, self-signed certificate workflows, performance with large environments, and feature/workspace limits. A JSON-formatter comparison thread is authored by a competing product builder and is explicitly treated as biased anecdotal evidence. No market-size or popularity claim is made.

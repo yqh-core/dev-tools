@@ -1,3 +1,9 @@
+## Portfolio commercialization guardrails — 2026-12-31 04:40 +08
+
+See [the 04:40 portfolio commercialization checkpoint](checkpoints/2026-12-31-0440-portfolio-commercialization.md). DigDevBox Main remains the active SEO priority. Affiliate referrals and qualified-lead transfers are separate models; neither may use tool inputs or saved workspaces. Keep all products free, require clear nearby affiliate disclosure and `rel="sponsored"` for future paid links, and defer any lead flow until a named recipient, purpose, minimal fields, explicit optional consent, retention/deletion and downstream-sharing controls are verified. No partner outreach or application has been sent. DigImg and Blueprint Atlas remain separately gated and are not opened for parallel SEO work.
+
+---
+
 ## Competitor feedback delta — 2026-12-31 04:22 +08
 
 Recent community discussions point to recurring API-tool frustrations around forced accounts/cloud sync, credential/collection privacy, import/export reliability, protocol coverage, performance and feature limits. Apply these as qualitative task-discovery signals only. DigDevBox should retain free/no-forced-account access, accurately disclose storage/network boundaries, and improve reliability/portability before adding feature breadth. See the [04:18 checkpoint](checkpoints/2026-12-31-0418-google-and-route-reconciliation.md#competitor-and-user-pain-point-evidence).
