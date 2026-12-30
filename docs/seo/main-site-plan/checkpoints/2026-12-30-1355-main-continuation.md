@@ -117,3 +117,34 @@ This checkpoint is documentation/research only. No app source, public copy, rout
 - Commercialization remains staged: (1) keep every tool free and useful; (2) after Main privacy/release gates, consider a small number of contextual affiliate links on existing relevant pages with program approval, real product evaluation and disclosure; (3) only consider qualified-lead referrals as a separate opt-in flow with named recipient, purpose, precise fields, retention/deletion terms and a revocation route. Never derive leads from tool inputs, code, JSON, credentials, files, API payloads, local storage or saved workspaces.
 - No affiliate application, partner email, lead form, tracking, paid placement or data transfer was initiated. Outreach stays NOT SENT until eligibility, page fit, privacy, disclosure and contractual handling are verified.
 - Sources: https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links ; https://developers.google.com/search/docs/essentials/spam-policies ; https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking .
+
+
+---
+
+## Latest authoritative continuation — 2026-12-30 19:17 +08
+
+### Live GitHub state and execution boundary
+- Rechecked all 18 connected `yqh-core` repositories, open PRs and open issues. PR [#914](https://github.com/yqh-core/dev-tools/pull/914) remains the current Draft documentation continuation on `docs/seo-main-continuation-2026-12-30-1355`, with three changed files. The PR records documentation-only scope; exact-head docs checks are distinct from application/Production acceptance.
+- The user reports a newly assembled open-source WSL environment. The current connected owner inventory does not identify a WSL-named repository; this is not proof that a differently named or externally owned repository does not exist. Do not repeat the prior categorical "no separate repo exists" claim. To integrate it, the exact repository URL/owner and entrypoint are needed. The GitHub connector cannot run the local shell; no WSL command, test, benchmark or probe is claimed.
+- Main documentation checkpoint HEAD recorded by the latest PR ancestry remains `221f0f98d51f50fb8418f207a568e254f06b4b91`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Docs-only changes do not imply a new deployment.
+
+### Current gates (do not reopen resolved work)
+- #730 OPEN/fail-closed: wait for the next natural application deployment and collect paired before/during/after Windows-proxy and WSL2-direct build-marker evidence. No dummy deployment, hosted-runner rerun, cache purge or infrastructure mutation.
+- #787 OPEN: only remaining bounded persistence/write-remove-expiry semantics, owner/provider retention/deletion evidence, accurate clear/reset UX, point-of-use disclosure, EN/ZH policy reconciliation and regression coverage. Do not repeat the completed route/key inventories.
+- #196 BLOCKED/UNKNOWN: owner-side AdSense Sites, Policy Center and certified CMP evidence is still required. Do not submit review requests or change ad/CMP settings.
+- #627 CLOSED with Production visual 8/8; Production Crawl last recorded 260/260 HTTP 200. Neither closes #730.
+
+### Official Google update reviewed at 19:17
+- Current Search Central changelog: https://developers.google.com/search/updates. Dec 7, 2026 clarified timezone-bearing W3C Datetime for sitemap `lastmod`, manual XML curly quotes and multilingual accented-character matching. The previously source-reviewed Main sitemap emits `loc` and `changefreq`, not `lastmod`; therefore this is not a current defect. Do not fabricate timestamps or stamp every URL at build time.
+- Dec 2, 2026 consolidated AI-feature guidance into the AI optimization guide; Dec 1 added reporting guidance. The latter is not permission to inspect Search Console reporting under the user's no-traffic constraint.
+- Google Search Central's Dec 29, 2026 year-end blog post is contextual, not a new DigDevBox technical requirement: https://developers.google.com/search/blog.
+- Continue ordinary SEO foundations: crawlable descriptive anchors, meaningful prerendered content, initial/rendered canonical parity, canonical sitemap URLs, and separate crawl/render/index/serve states. No AI-only SEO layer, `llms.txt` dependency, query-fanout pages or thin affiliate pages.
+
+### Product and commercialization direction
+- Maintain all-free/local-first. Differentiate on trustworthy task completion rather than raw tool count. Previously recorded user-pain themes (clutter/ads, privacy uncertainty, large/nested JSON, actionable errors, semantic diffs, keyboard flow) remain hypotheses to verify against current source and reproducible task tests, not representative market evidence.
+- After #730 and #787/formal-copy gates close, select one source-confirmed improvement on an existing route. Do not expand route count or rewrite frozen public copy.
+- Affiliate and lead referral remain separate. Any future affiliate placement needs genuine original evaluation, clear disclosure and `rel="sponsored"`. A future lead submission must be separate, optional, user-initiated, revocable, and identify recipient, purpose, exact fields and retention/deletion terms. Never transfer tool inputs, code/JSON, credentials, files, API payloads, browser storage or saved workspaces as leads.
+- No affiliate application, partner email, lead form, tracking, data transfer or monetization code is active. No partner outreach sent.
+
+### Validation boundary
+This continuation is documentation/research only. No GSC/GA4/traffic/search-performance data accessed; no application source, public copy, routes, canonical, robots, sitemap, Production, Cloudflare, DNS, analytics, consent, ads, billing, runner or partner settings changed. No local WSL execution claimed.
