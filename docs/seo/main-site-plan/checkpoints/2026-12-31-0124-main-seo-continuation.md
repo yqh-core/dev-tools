@@ -1,10 +1,20 @@
+## Latest authoritative continuation — 2026-12-31 01:34 +08
+
+PR [#945](https://github.com/yqh-core/dev-tools/pull/945) was merged after exact-head documentation validation. Merge commit / current Main HEAD: `58266c082b61d721c97789abe18d8767ab641814`. PR head `aec8bec1e34eef5d3d867539db64c552f3c7d0a5`: CI docs-only classifier passed; application CI skipped by scope. Verify docs-only classifier and documentation build passed; Main application and API Studio validation skipped by scope. This is documentation validation only, not application or Production acceptance. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
+
+Main-only; preserve 121 canonical routes / 26 keyword clusters, six-video methodology v1.0, Skill v1.0.6, 30% guide-novelty safeguard, English-first architecture and S1–S12 / S1′ freeze. #627 is CLOSED after recorded 8/8 Production homepage visual acceptance. #730 remains OPEN / fail-closed for deployment-transition build-marker parity; next evidence only at the next natural Main application deployment, no dummy deployment. #787 remains OPEN for complete browser-local persistence inventory, EN/ZH policy alignment, point-of-use disclosure and clear/reset regression; plaintext API Debugger credential persistence is a material risk. #196 remains BLOCKED / UNKNOWN pending owner-side AdSense Sites, Policy Center and certified CMP evidence.
+
+WSL remains owner-local WSL2 Ubuntu 24.04; GitHub connector cannot execute its local shell. Affiliate/qualified-lead outreach remains NOT SENT pending #787 and formal EN/ZH policy clearance. Never transfer tool inputs, credentials, API payloads or saved workspaces to partners. All tools remain free/local-first. No GSC/GA4/traffic/ranking/search-volume/ad-performance/revenue data accessed; no application source, public copy, Production, Cloudflare, DNS, ads/CMP, consent, billing or partner settings changed.
+
+---
+
 # Main SEO continuation — 2026-12-31 01:24 +08
 
 ## Verified GitHub state
 
 - Scope remains DigDevBox Main only: `yqh-core/dev-tools` / https://www.digdevbox.com/. Sister-site SEO remains queued until Main release and privacy gates close.
 - Main HEAD at the latest PR base inspection: `753aed541540a4db4a64173dcbb8db337b87c62f`; application-source baseline: `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
-- Documentation candidate: PR [#945](https://github.com/yqh-core/dev-tools/pull/945), OPEN / Draft / documentation-only, branch `docs/seo-main-continuation-20261231-0056`, head observed before this checkpoint: `d3d6a118a9fa1bdf66a3cd27cde1ee83a5eb3e12`. Its prior checks #52800820512 (Verify) and #52800820536 (CI) were on an earlier head and are not validation for any later commit. No new Actions were dispatched and no current-head pass is claimed.
+- Documentation PR [#945](https://github.com/yqh-core/dev-tools/pull/945) was merged as `58266c082b61d721c97789abe18d8767ab641814`; exact head `aec8bec1e34eef5d3d867539db64c552f3c7d0a5` had docs-only classifier and documentation build PASS. Application CI, Main application validation and API Studio validation were skipped by docs-only scope; this is not application or Production acceptance.
 - Preserve 121 canonical routes / 26 keyword clusters, six-video integrated methodology v1.0, SEO Growth Engineering Skill v1.0.6, 30% guide-novelty safeguard, English-first architecture and S1–S12 / S1′ public-copy freeze.
 - No GSC, GA4, traffic, clicks, impressions, rankings, search volume, ad performance or revenue data was accessed.
 

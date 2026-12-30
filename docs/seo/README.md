@@ -1,3 +1,13 @@
+## Latest authoritative continuation — 2026-12-31 01:34 +08
+
+PR [#945](https://github.com/yqh-core/dev-tools/pull/945) was merged after exact-head documentation validation. Merge commit / current Main HEAD: `58266c082b61d721c97789abe18d8767ab641814`. PR head `aec8bec1e34eef5d3d867539db64c552f3c7d0a5`: CI docs-only classifier passed; application CI skipped by scope. Verify docs-only classifier and documentation build passed; Main application and API Studio validation skipped by scope. This is documentation validation only, not application or Production acceptance. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
+
+Main-only; preserve 121 canonical routes / 26 keyword clusters, six-video methodology v1.0, Skill v1.0.6, 30% guide-novelty safeguard, English-first architecture and S1–S12 / S1′ freeze. #627 is CLOSED after recorded 8/8 Production homepage visual acceptance. #730 remains OPEN / fail-closed for deployment-transition build-marker parity; next evidence only at the next natural Main application deployment, no dummy deployment. #787 remains OPEN for complete browser-local persistence inventory, EN/ZH policy alignment, point-of-use disclosure and clear/reset regression; plaintext API Debugger credential persistence is a material risk. #196 remains BLOCKED / UNKNOWN pending owner-side AdSense Sites, Policy Center and certified CMP evidence.
+
+WSL remains owner-local WSL2 Ubuntu 24.04; GitHub connector cannot execute its local shell. Affiliate/qualified-lead outreach remains NOT SENT pending #787 and formal EN/ZH policy clearance. Never transfer tool inputs, credentials, API payloads or saved workspaces to partners. All tools remain free/local-first. No GSC/GA4/traffic/ranking/search-volume/ad-performance/revenue data accessed; no application source, public copy, Production, Cloudflare, DNS, ads/CMP, consent, billing or partner settings changed.
+
+---
+
 ## Latest authoritative continuation — 2026-12-31 01:24 +08
 
 Continue from [the 01:24 Main SEO continuation checkpoint](main-site-plan/checkpoints/2026-12-31-0124-main-seo-continuation.md) and [Main BATCH-PLAN](main-site-plan/BATCH-PLAN.md). Main-only; Main HEAD last confirmed at PR #945 base is `753aed541540a4db4a64173dcbb8db337b87c62f`; application-source baseline `63719cfc0c1caad17798a47f0c0edf954ee92c13`. PR #945 remains OPEN / Draft / documentation-only; this checkpoint advances its branch, so its prior CI/Verify results do not validate the new head. #730 OPEN/fail-closed; #787 OPEN with browser-local persistence and plaintext API Debugger credential risk; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. Preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, Skill v1.0.6, 30% guide-novelty safeguard, English-first architecture and S1–S12 / S1′ freeze. WSL is owner-local WSL2 Ubuntu 24.04; the connector cannot execute its local shell. Google Search Central's Dec 7 sitemap, Dec 2 AI-guide and Nov 27 404 guidance plus Dec 29 year-end recap were checked; no speculative route expansion, mass noindexing or AI-only SEO layer is justified. Affiliate/qualified-lead outreach remains NOT SENT pending #787 and formal EN/ZH clearance. Never transfer tool inputs or stored workspaces. No traffic/GSC/GA4/ranking/search-volume/ad-performance/revenue data accessed; no application, public-copy or Production change.
@@ -2389,3 +2399,9 @@ Official source: https://developers.google.com/search/updates (checked 2026-12-3
 - [Google year-end guidance and execution-gates checkpoint](main-site-plan/checkpoints/2026-12-30-2146-google-year-end-continuation.md): reconciles the live December Search Central changelog, Dec 29 year-end recap, JavaScript SEO guidance, Community context, WSL access boundary and current Main gates.
 - No new ranking factor or AI-only implementation requirement was identified. Preserve the existing 121-route / 26-cluster architecture, six-video methodology, SEO Growth Engineering Skill v1.0.6, 30% guide-novelty safeguard and S1–S12 / S1′ freeze.
 - Current gates remain #730 OPEN/fail-closed, #787 OPEN, #196 BLOCKED/UNKNOWN; no traffic/Search Console data, local WSL execution, production change or partner outreach.
+
+
+## Latest continuation — 2026-12-31 01:38
+
+- [Google Search Central recheck and Main execution closure](main-site-plan/checkpoints/2026-12-31-0138-google-search-and-execution-closure.md): official Search Essentials, JavaScript SEO, developer SEO, helpful-content and spam-policy applicability; live #64/#730/#787/#196 gate reconciliation; all-free commercialization and owner-local WSL boundaries.
+- This is documentation-only. No traffic/Search Console data, application/public-copy changes, Production acceptance or partner outreach.
