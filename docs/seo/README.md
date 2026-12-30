@@ -1,3 +1,13 @@
+## Latest authoritative Main SEO continuation — 2026-12-30 20:29 +08
+
+Continue from [the current Main BATCH-PLAN](main-site-plan/BATCH-PLAN.md) and its 2026-12-30 checkpoints. Latest documented guidance refresh includes Google's Dec 29 2026 year-end Search Central recap, the Dec 7 sitemap/lastmod guidance, and the Dec 29 Search Central Community sitemap-fetch discussion. These do not justify new routes, an AI-only SEO layer, bulk copy rewrites, or sitemap changes.
+
+Current release boundaries: Main only; 121 existing canonical routes / 26 clusters; six-video methodology; SEO Growth Engineering Skill v1.0.6; 30% guide novelty safeguard; S1–S12 / S1′ public-copy freeze. Production Crawl last recorded 260/260 HTTP 200; homepage visual #627 CLOSED 8/8; deployment-transition marker parity #730 OPEN/fail-closed; privacy/data-flow #787 OPEN; AdSense #196 BLOCKED/UNKNOWN. All tools remain free/local-first. No traffic/Search Console data, local WSL execution, partner outreach, or tool-input transfer.
+
+See the detailed current evidence and next gates in [BATCH-PLAN.md](main-site-plan/BATCH-PLAN.md). This README pointer is documentation-only and does not imply new application or Production acceptance.
+
+---
+
 ## Latest continuation — 2026-12-30 20:02 +08
 
 See [the Cloudflare retention evidence boundary](main-site-plan/checkpoints/2026-12-30-2002-cloudflare-retention-evidence.md). Cloudflare Pages Functions live logs, persistent Workers Logs and HTTP Logpull retention are separate products; provider documentation does not prove the account's current configuration. Keep #787 owner/provider retention UNKNOWN until owner-side evidence is available. Main-only; #730 OPEN/fail-closed; #196 BLOCKED/UNKNOWN; no traffic/Search Console data, local WSL execution, public-copy/product/Production changes or partner outreach.
