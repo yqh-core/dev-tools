@@ -75,3 +75,33 @@ Source: https://github.com/hoppscotch/hoppscotch/releases
 - Do not persist generated Authorization headers or API-key query parameters as ordinary request fields.
 - Preserve literal credentials only in auth-profile storage; keep safe export/backup redaction explicit and warn that browser localStorage is not encrypted at rest.
 - Keep OpenAPI sync's value-preserving behavior as a separate acceptance slice.
+
+
+## 2026-12-31 Reddit community feedback addendum
+
+This section records self-selected public discussion signals, not representative user research, product benchmarks or proof of a competitor-wide defect. Vote counts and comments are snapshots of individual threads and must not be treated as market size or satisfaction scores.
+
+### Local-first and account/cloud concerns
+
+- In [r/devops: offline-first alternatives to Postman](https://www.reddit.com/r/devops/comments/1mzksbo/), the original poster described wanting a local tool rather than one that pushes cloud sync/accounts; a highly upvoted reply preferred Bruno because collections are plain files that can be versioned with Git. **Signal:** users value ownership, inspectable files and predictable portability. Do not interpret this as evidence that every Postman user rejects cloud collaboration.
+- In [r/webdev: API tools better than Postman](https://www.reddit.com/r/webdev/comments/1oel5ab/), many replies recommended Bruno and some explicitly valued it as a more generous/free option; other replies asked about GraphQL and WebSocket coverage. **Signal:** free personal workflows and importability are meaningful differentiators, while protocol breadth can become a migration concern.
+- In [r/webdev: saving API collections to a local server](https://www.reddit.com/r/webdev/comments/1bc4jjp/), the request emphasized local collection storage, team access and import/export; a reply recommended Bruno's file-based collections and Git sharing. **Signal:** collection portability and recoverability matter, not just request execution.
+
+### Free-tier limits and migration friction
+
+- In [r/webdev: Postman alternative for batch processing](https://www.reddit.com/r/webdev/comments/1rrsvkd/), a user reported that local CSV-based collection runs were no longer available on their free plan and wanted an open-source, no-forced-cloud alternative. This is an individual account/plan report, not a universal statement about current Postman terms. **Signal:** retain free local-data iteration where technically and safely supported; verify competitor plan terms before making comparative claims.
+- In [r/postman_api: migrating existing collections](https://www.reddit.com/r/postman_api/comments/1rjicno/), a user described account access being blocked and export/import conversion losing folder structure. The thread contains a small number of replies and is anecdotal. **Signal:** test backup/restore, folder hierarchy, environment mapping and lossless import/export with reproducible fixtures.
+
+### Security and data-handling concerns
+
+- In [r/devops: using Postman without sharing data](https://www.reddit.com/r/devops/comments/1ggicrp/), the original poster raised concern about credentials and internal API details being stored by an external service; replies described limitations when signed out. **Signal:** security-sensitive users need a clear answer about where credentials live and what functionality is unavailable without an account.
+
+### Product implications for DigDevBox API Studio
+
+1. Preserve the free, no-account individual workflow and avoid cloud-sync or team gates. These are grounded differentiators, not a reason to promise offline operation.
+2. Prioritize portable, recoverable collections: preserve folders, environments, scripts and request data across export/import and backup/restore; add regression fixtures for round-trip fidelity.
+3. Keep the localStorage disclosure precise: browser-local is not encrypted or equivalent to a desktop file vault. Secret masking is not encryption, and requests still traverse the disclosed first-party relay.
+4. Keep CSV/JSON data-driven collection runs available in the free personal workflow where current implementation and resource limits permit; do not claim feature parity with Postman.
+5. Defer protocol breadth (GraphQL/WebSocket/gRPC/MQTT), cloud sync and team collaboration until a distinct user-task need and secure support model are evidenced. The existing support matrix remains authoritative.
+
+No product change, public comparison claim, new route, partner integration or traffic analysis is authorized by these community signals.
