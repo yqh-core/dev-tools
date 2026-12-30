@@ -84,3 +84,12 @@ The live Search Central changelog was opened directly after the initial search-r
 **Chronology correction:** the JavaScript canonicalization clarification dated December 17 and the JavaScript noindex clarification dated December 15 are under **December 2025**, not December 2026. Their technical guidance remains relevant: keep original and rendered canonical signals consistent, and avoid an initial noindex when the page may need indexing. Official changelog: https://developers.google.com/search/updates (2025 section).
 
 This direct review does not create a new DigDevBox implementation task by itself. No forum/video-specific markup or route expansion is justified.
+
+
+## 2026-12-30 affiliate and lead-generation guardrails
+Official Google and FTC guidance was rechecked before recording any commercialization path:
+- Google permits affiliate monetization when links are qualified appropriately; use rel=sponsored for paid/affiliate placements. Sources: https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links and https://developers.google.com/search/blog/2021/07/link-tagging-and-link-spam-update.
+- Google's spam policy distinguishes useful affiliate content from thin affiliation. Do not publish copied merchant descriptions or templated partner pages; any future recommendation page must add original testing, comparisons, practical selection criteria or a genuinely useful workflow. Source: https://developers.google.com/search/docs/essentials/spam-policies.
+- FTC endorsement guidance expects a clear, conspicuous commission/material-connection disclosure close to the recommendation; the phrase "affiliate link" alone may not communicate the commission. Source: https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking.
+
+**Main decision:** preserve all tools free. Affiliate links, ads and lead referrals are separate commercial mechanisms. Do not add a partner link, ad placement, lead form, tracking or data transfer during this checkpoint. A future lead flow must be independent of tool inputs and explicitly show the named recipient, purpose and exact fields before a user deliberately submits; no pasted code/JSON, tokens, credentials, files, API payloads, browser storage or saved workspace may be repurposed as leads. Review destination-market privacy/marketing law before launch. Any application email remains partner-specific and unsent until a real program fit and eligibility are verified.
