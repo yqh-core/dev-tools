@@ -1,3 +1,11 @@
+## Latest authoritative continuation — 2026-12-31 01:47 +08
+
+See [the 01:47 Main SEO persistence source audit and Google guidance checkpoint](main-site-plan/checkpoints/2026-12-31-0147-persistence-source-audit.md). Main documentation base: `0f7b099ef516ecc3cadcb086ea8008a2589b5369` (PR #947 merged); exact push CI #52805866780 and Verify #52805866695 passed documentation-only classification/build; application validation lanes were skipped. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
+
+Main-only; preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN with current-source persistence/clear-reset gaps recorded; #196 BLOCKED/UNKNOWN; #64 remains source of truth. WSL owner-local WSL2 Ubuntu 24.04; no local shell execution claimed. All tools free/local-first. Affiliate/lead outreach NOT SENT pending privacy/release clearance. No traffic/Search Console data accessed; no application, public-copy or Production change.
+
+---
+
 ## Latest authoritative continuation — 2026-12-31 01:44 +08
 
 See [the 01:44 live GitHub and Google Search Central checkpoint](main-site-plan/checkpoints/2026-12-31-0144-live-github-google-recheck.md). Main HEAD observed: `80c8603e5df3c250aaef36c5f84bd8d6326e1064`; PR #946 is merged at this SHA. Exact-head Verify #52804653371 passed docs-only classification/build; Main application and API Studio validation were skipped. Exact-head CI #52804653041 passed docs-only classification; application CI was skipped. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
