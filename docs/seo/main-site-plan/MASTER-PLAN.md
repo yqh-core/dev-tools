@@ -1,3 +1,9 @@
+## Latest authoritative Main SEO continuation — 2026-12-31 04:51 +08
+
+Continue from [the 04:51 Main SEO reconciliation checkpoint](checkpoints/2026-12-31-0451-main-seo-reconciliation.md). Documentation HEAD before this checkpoint was `d2334b7a374c4902f3e9fd03d6045995207fd119`; checkpoint commit is `aa3e1e3311d29e237e43b6a6b5eaf24aa4ff645e`. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Main-only; preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, SEO Growth Engineering Skill v1.0.6, 30% guide-novelty safeguard, English-first architecture, free/local-first and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. No traffic/GSC/GA4/search-performance/revenue data, local WSL execution, partner outreach or tool-input transfer. Docs-only; no application or Production acceptance.
+
+---
+
 ## Latest authoritative Main SEO continuation — 2026-12-30 23:24 +08
 
 Continue from [the 23:24 Main SEO continuation checkpoint](checkpoints/2026-12-30-2324-main-seo-continuation.md) and [Main BATCH-PLAN](BATCH-PLAN.md). Main-only; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`; SEO documentation includes merged PR #935. Preserve 121 canonical routes / 26 clusters, six-video methodology, SEO Growth Engineering Skill v1.0.6, 30% novelty safeguard, English-first architecture and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN pending the integrated source/clear-reset/point-of-use UX/EN-ZH policy/regression batch after formal copy clearance; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. All tools free/local-first. No traffic/Search Console data, local WSL execution, partner outreach or tool-input transfer. Documentation-only; no application or Production acceptance.
