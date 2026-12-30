@@ -1,3 +1,11 @@
+## Competitor feedback delta — 2026-12-31 04:22 +08
+
+A bounded qualitative review of public API-tool discussions highlights recurring user pain points: mandatory accounts/cloud sync, concern about where credentials and collections are stored, import/export reliability, WebSocket/SSE coverage, self-signed certificate workflows, performance with large environments, and feature/workspace limits. A JSON-formatter comparison thread is authored by a competing product builder and is explicitly treated as biased anecdotal evidence. No market-size or popularity claim is made.
+
+DigDevBox response: protect free/no-forced-account access; close #787's exact persistence/network disclosure and clear/reset gaps before using broad privacy claims; improve import/export portability, actionable errors and explicit network boundaries on existing API tools. Do not claim the API tools are fully offline/local-only or add feature scope solely to match a competitor. Full sources and caveats: [04:18 checkpoint](checkpoints/2026-12-31-0418-google-and-route-reconciliation.md#competitor-and-user-pain-point-evidence).
+
+---
+
 ## Latest authoritative continuation — 2026-12-31 04:18 +08
 
 See [the 04:18 Google and route reconciliation checkpoint](checkpoints/2026-12-31-0418-google-and-route-reconciliation.md). Main HEAD at inspection: `c5b87052f6619a5ea47772fa775adcaac9ae7505` (PR #956). Exact Main push CI #52830599463 and Verify #52830599335 are SUCCESS. Post-merge SEO crawl, production smoke, homepage visual and API Studio smoke wrappers completed with substantive jobs SKIPPED by docs-only change classification; do not treat them as new Production acceptance.
