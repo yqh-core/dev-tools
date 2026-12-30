@@ -1,3 +1,23 @@
+## Latest Main continuation — 2026-12-31
+
+- [Main persistence and commercialization checkpoint](main-site-plan/checkpoints/2026-12-31-main-persistence-and-commercial-guardrails.md).
+- PR #963 MERGED as `06d059f8dd08443043f3e8d573f0823b2d1fe039` (docs-only; not application or Production acceptance).
+- PR #964 remains Draft/open. Its initial one-file head passed CI/Verify, but later commits added the persistence inventory and checkpoint; those earlier checks do not validate the current head. Re-run exact-head CI/Verify and require the DigDevBox Main `coderkit` Preview before merge. An `apistudio` Preview is out of scope.
+- Application-source baseline `63719cfc0c1caad17798a47f0c0edf954ee92c13`; #730 OPEN/fail-closed, #787 OPEN with expanded source persistence inventory, #196 BLOCKED/UNKNOWN; #64 remains source of truth.
+- Preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, SEO Growth Engineering Skill v1.0.6, 30% novelty safeguard, English-first single-URL, all-free/local-first and S1–S12 / S1′ freeze.
+- No traffic/GSC/GA4/ranking/revenue data accessed. WSL2 is owner-local; no local shell execution claimed. Affiliate and lead outreach drafts remain NOT SENT; no tool-input transfer.
+
+---
+## Latest Main continuation — 2026-12-31
+
+- [Main persistence and commercialization checkpoint](main-site-plan/checkpoints/2026-12-31-main-persistence-and-commercial-guardrails.md).
+- PR #963 MERGED as `06d059f8dd08443043f3e8d573f0823b2d1fe039` (docs-only; not application or Production acceptance).
+- PR #964 Draft/open on `aee6dbe7e72b17d57facbdee9b82936185ae1c1c`; exact-head CI #52849902639 and Verify #52849902631 SUCCESS. Correct DigDevBox Main `coderkit` Preview is not yet evidenced; do not merge.
+- Application-source baseline `63719cfc0c1caad17798a47f0c0edf954ee92c13`; #730 OPEN/fail-closed, #787 OPEN with expanded source persistence inventory, #196 BLOCKED/UNKNOWN; #64 remains source of truth.
+- Preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, SEO Growth Engineering Skill v1.0.6, 30% novelty safeguard, English-first single-URL, all-free/local-first and S1–S12 / S1′ freeze.
+- No traffic/GSC/GA4/ranking/revenue data accessed. WSL2 is owner-local; no local shell execution claimed. Affiliate and lead outreach drafts remain NOT SENT; no tool-input transfer.
+
+---
 ## Latest Main continuation — 2026-12-31 05:53 +08
 
 - [05:53 GitHub merge and execution reconciliation](main-site-plan/checkpoints/2026-12-31-0553-reconcile-merge-and-next-gates.md).

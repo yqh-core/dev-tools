@@ -1,3 +1,21 @@
+## Latest authoritative Main SEO continuation — 2026-12-31
+
+Continue from the [Main persistence and commercialization checkpoint](checkpoints/2026-12-31-main-persistence-and-commercial-guardrails.md). PR #963 is MERGED as `06d059f8dd08443043f3e8d573f0823b2d1fe039`; its docs-only CI/Verify passed and does not imply application or Production acceptance. PR #964 carries affiliate/lead quality guardrails and the expanded browser-persistence inventory. It remains Draft/open: the earlier one-file head passed CI/Verify, but later commits added the inventory/checkpoint and invalidate that earlier exact-head evidence. Re-run CI/Verify on the latest head and require the DigDevBox Main `coderkit` Preview; an `apistudio` Preview is out of scope. Do not merge until exact-head validation and diff review are complete.
+
+Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Main-only. Preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, SEO Growth Engineering Skill v1.0.6, 30% guide-novelty safeguard, English-first architecture, all-free/local-first and S1–S12 / S1′ freeze. #622 CLOSED; #730 OPEN/fail-closed; #787 OPEN with 58 tool storage keys across 31 modules plus shared app/API Studio/consent paths; #196 BLOCKED/UNKNOWN; #64 remains source of truth. No GSC/GA4/traffic/search-performance/revenue data accessed. WSL2 is owner-local; no local shell execution claimed. Partner emails remain NOT SENT; no tool-input transfer, public-copy edit, application code change or Production change.
+
+Next: (1) exact-head CI/Verify and correct Main Preview for #964; (2) paired before/during/after marker evidence at the next natural Main deployment for #730; (3) one integrated #787 data-flow/clear-reset/disclosure/regression/bilingual-policy batch after release and copy gates; (4) only then one bounded existing-route product-quality batch. Sister sites remain queued.
+
+---
+## Latest authoritative Main SEO continuation — 2026-12-31
+
+Continue from the [Main persistence and commercialization checkpoint](checkpoints/2026-12-31-main-persistence-and-commercial-guardrails.md). PR #963 is MERGED as `06d059f8dd08443043f3e8d573f0823b2d1fe039`; its docs-only CI/Verify passed and does not imply application or Production acceptance. PR #964 carries affiliate/lead quality guardrails and the expanded browser-persistence inventory. It remains Draft/open on exact head `aee6dbe7e72b17d57facbdee9b82936185ae1c1c`: CI #52849902639 and Verify #52849902631 are SUCCESS, but only an out-of-scope `apistudio` Cloudflare check is visible; the correct Main `coderkit` Preview is not evidenced. Do not merge until it is independently visible and the exact diff/head is reviewed.
+
+Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Main-only. Preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, SEO Growth Engineering Skill v1.0.6, 30% guide-novelty safeguard, English-first architecture, all-free/local-first and S1–S12 / S1′ freeze. #622 CLOSED; #730 OPEN/fail-closed; #787 OPEN with 58 tool storage keys across 31 modules plus shared app/API Studio/consent paths; #196 BLOCKED/UNKNOWN; #64 remains source of truth. No GSC/GA4/traffic/search-performance/revenue data accessed. WSL2 is owner-local; no local shell execution claimed. Partner emails remain NOT SENT; no tool-input transfer, public-copy edit, application code change or Production change.
+
+Next: (1) exact Main Preview and post-merge docs checks for #964; (2) paired before/during/after marker evidence at the next natural Main deployment for #730; (3) one integrated #787 data-flow/clear-reset/disclosure/regression/bilingual-policy batch after release and copy gates; (4) only then one bounded existing-route product-quality batch. Sister sites remain queued.
+
+---
 ## Latest authoritative Main SEO continuation — 2026-12-31 05:53 +08
 
 Continue from the [05:53 GitHub merge and execution reconciliation](checkpoints/2026-12-31-0553-reconcile-merge-and-next-gates.md). PR #961 is MERGED as `dc524471f25d97e984e7b50046e3b8cc49d12ee1`; exact merge-SHA push CI #52846115269 and Verify #52846115360 both completed SUCCESS. This was documentation-only validation, not application-source, deployment or Production acceptance. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
