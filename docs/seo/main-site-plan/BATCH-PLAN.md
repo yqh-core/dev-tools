@@ -1,3 +1,9 @@
+## Authoritative continuation — 2026-12-30 09:53 +08
+
+See [the post-merge reconciliation](checkpoints/2026-12-30-0953-post-merge-reconciliation.md). Main HEAD `8a1209d80d134aecb213f425a6301ec40cd8e576`; PR #860 exact-head CI #52658178818 / Verify #52658178866 SUCCESS; Main push CI #52658305315 / Verify #52658305244 SUCCESS. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Documentation-only; no new deployment or Production acceptance. Preserve #730/#787/#196 gates, all-free/local-first, no-traffic boundary and Main-only scope.
+
+---
+
 ## Authoritative continuation — 2026-12-30 09:55 +08
 
 See [the current Main refresh checkpoint](checkpoints/2026-12-30-0955-main-refresh.md). Main HEAD verified as `a5422169df65b55940c19686e053ec4965ea99db`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. The checkpoint extends #787 source-only inventory beyond the earlier tool-component scan, corrects current Google Search Central chronology, and preserves #730 fail-closed, #787 open, #196 blocked/unknown, all-free/local-first and no-traffic boundaries. No application source, public copy, Production, infrastructure, ads or consent settings changed.
