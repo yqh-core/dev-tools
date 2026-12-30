@@ -1,3 +1,11 @@
+## Latest authoritative continuation — 2026-12-30 10:16 +08
+
+- [10:16 source-review checkpoint](checkpoints/2026-12-30-1016-source-review.md): revalidates analytics/consent separation, image-compress beacon payload, URL/localStorage helper, API relay storage boundary, JSON clear/reset gap and legacy setJS static scan.
+- Main base: `f0b390e8da245b6284277865ad989b40614a636c`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Documentation-only; no application, public-copy or Production change.
+- #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. Preserve six-video methodology, 121 routes / 26 clusters, free/local-first, S1–S12 / S1′ and no-traffic boundary. Affiliate/lead drafts remain NOT SENT.
+
+---
+
 ## Latest authoritative continuation — post-PR #865, 2026-12-30
 
 See [the post-PR #865 checkpoint](main-site-plan/checkpoints/2026-12-30-post-pr865-reconciliation.md). Main HEAD is f2b17704557eb2da9524a3158f018c4bfdff61ca; application-source baseline remains 63719cfc0c1caad17798a47f0c0edf954ee92c13; the 119-commit delta is documentation-only. PR #865 exact-head CI #52659825514 and Verify #52659825508 passed. Post-merge CI #52660229607 passed via docs-only classification; post-merge Verify #52660229609 later completed SUCCESS; Main/API Studio validations were skipped by docs-only classification. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. All tools free/local-first; affiliate/lead outreach NOT SENT; no traffic/search-performance data accessed.
