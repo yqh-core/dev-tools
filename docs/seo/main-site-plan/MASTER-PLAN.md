@@ -1,3 +1,15 @@
+## Latest authoritative Main SEO continuation — 2026-12-31 06:55 +08
+
+Continue from the [PR #964 Main closeout and portfolio snapshot](checkpoints/2026-12-31-post-964-main-closeout.md) and the latest [Main BATCH-PLAN](BATCH-PLAN.md). Documentation Main HEAD at this checkpoint: `3225d366ba38ef5e0098d41ff331a9efeb932a3f` (PR #965). PR #963 and #964 are merged; PR #964 exact-head CI/Verify and post-merge Main CI/Verify succeeded for documentation/build only. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`; do not conflate documentation HEAD with application or live Production identity.
+
+Main-only. Preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, SEO Growth Engineering Skill v1.0.6, 30% guide-novelty safeguard, English-first single-URL architecture, all-free/local-first and S1–S12 / S1′ freeze. #622 CLOSED; #627 CLOSED (Production homepage visual 8/8); #730 OPEN / fail-closed for deployment-transition marker parity; #787 OPEN for integrated browser-persistence, network-boundary, clear/reset, point-of-use disclosure, regression and EN/ZH policy remediation; #196 BLOCKED / UNKNOWN pending owner-side AdSense Sites, Policy Center and certified-CMP evidence. #64 remains the SEO source of truth.
+
+WSL2 is owner-local Ubuntu 24.04. The GitHub connector cannot execute the local shell; no local commands, tests or probes are claimed. No GSC, GA4, traffic, impressions, clicks, rankings, search-volume, ad-performance or revenue data accessed. No application source, public copy, routes, indexability, Production, Cloudflare, DNS, billing, analytics, consent/CMP, advertising settings, partner outreach or user-data transfer changed.
+
+Next sequence: (1) #730 paired before/during/after marker evidence at the next natural Main application deployment only; no dummy deployment, hosted rerun, cache purge or weakened assertion. (2) #787 one integrated source-to-UX-to-EN/ZH policy and regression batch only after release and formal copy-clearance gates. (3) #196 owner-side evidence only. (4) only then one bounded existing-route product-quality batch based on source-backed user pain. Sister-site SEO remains queued until Main closeout.
+
+---
+
 ## Latest authoritative Main SEO continuation — 2026-12-31 04:51 +08
 
 Continue from [the 04:51 Main SEO reconciliation checkpoint](checkpoints/2026-12-31-0451-main-seo-reconciliation.md). Documentation HEAD before this checkpoint was `d2334b7a374c4902f3e9fd03d6045995207fd119`; checkpoint commit is `aa3e1e3311d29e237e43b6a6b5eaf24aa4ff645e`. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Main-only; preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, SEO Growth Engineering Skill v1.0.6, 30% guide-novelty safeguard, English-first architecture, free/local-first and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. No traffic/GSC/GA4/search-performance/revenue data, local WSL execution, partner outreach or tool-input transfer. Docs-only; no application or Production acceptance.
