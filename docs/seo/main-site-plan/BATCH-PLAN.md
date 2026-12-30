@@ -1972,3 +1972,10 @@ Follow [WORK-DISCIPLINE-FIRST-PRINCIPLE.md](../WORK-DISCIPLINE-FIRST-PRINCIPLE.m
 ## 11:05 Google Search Central changelog check
 
 Reopened the official changelog on 2026-12-30 and recorded the additional Dec 4, Dec 3 and Dec 1 updates in the 11:00 checkpoint. None requires a DigDevBox route or markup change; the new Search Console AI reporting guidance does not override the no-traffic/no-reporting boundary. See the checkpoint for the relevance assessment and official source.
+
+
+---
+
+## 2026-12-30 competitor research and product opportunity
+
+See [competitor pain-point research checkpoint](checkpoints/2026-12-30-competitor-pain-points.md). Directional priorities: privacy clarity and real deletion semantics (#787), JSON large-input/search/diff workflow quality, API Debugger continuity without cloud lock-in, and mobile/accessibility acceptance. Do not create generic comparison/keyword pages from anecdotal community posts; retain existing routes/clusters and novelty safeguard.
