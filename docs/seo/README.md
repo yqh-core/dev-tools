@@ -1,12 +1,11 @@
-## Latest authoritative continuation — 2026-12-31 01:34 +08
+## Latest authoritative continuation — 2026-12-31 01:44 +08
 
-PR [#945](https://github.com/yqh-core/dev-tools/pull/945) was merged after exact-head documentation validation. Merge commit / current Main HEAD: `58266c082b61d721c97789abe18d8767ab641814`. PR head `aec8bec1e34eef5d3d867539db64c552f3c7d0a5`: CI docs-only classifier passed; application CI skipped by scope. Verify docs-only classifier and documentation build passed; Main application and API Studio validation skipped by scope. This is documentation validation only, not application or Production acceptance. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
+See [the 01:44 live GitHub and Google Search Central checkpoint](main-site-plan/checkpoints/2026-12-31-0144-live-github-google-recheck.md). Main HEAD observed: `80c8603e5df3c250aaef36c5f84bd8d6326e1064`; PR #946 is merged at this SHA. Exact-head Verify #52804653371 passed docs-only classification/build; Main application and API Studio validation were skipped. Exact-head CI #52804653041 passed docs-only classification; application CI was skipped. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
 
-Main-only; preserve 121 canonical routes / 26 keyword clusters, six-video methodology v1.0, Skill v1.0.6, 30% guide-novelty safeguard, English-first architecture and S1–S12 / S1′ freeze. #627 is CLOSED after recorded 8/8 Production homepage visual acceptance. #730 remains OPEN / fail-closed for deployment-transition build-marker parity; next evidence only at the next natural Main application deployment, no dummy deployment. #787 remains OPEN for complete browser-local persistence inventory, EN/ZH policy alignment, point-of-use disclosure and clear/reset regression; plaintext API Debugger credential persistence is a material risk. #196 remains BLOCKED / UNKNOWN pending owner-side AdSense Sites, Policy Center and certified CMP evidence.
-
-WSL remains owner-local WSL2 Ubuntu 24.04; GitHub connector cannot execute its local shell. Affiliate/qualified-lead outreach remains NOT SENT pending #787 and formal EN/ZH policy clearance. Never transfer tool inputs, credentials, API payloads or saved workspaces to partners. All tools remain free/local-first. No GSC/GA4/traffic/ranking/search-volume/ad-performance/revenue data accessed; no application source, public copy, Production, Cloudflare, DNS, ads/CMP, consent, billing or partner settings changed.
+Main-only; preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN for integrated browser-persistence/privacy/clear-reset/EN-ZH policy/regression remediation; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence; #64 remains the SEO growth source of truth. WSL is owner-local WSL2 Ubuntu 24.04; this connector cannot execute its shell. All tools remain free/local-first. Affiliate/lead outreach remains NOT SENT pending privacy/release clearance and a named partner. No traffic/GSC/GA4/ranking/search-volume/ad-performance/revenue data accessed; no application, public-copy or Production changes.
 
 ---
+
 
 ## Latest authoritative continuation — 2026-12-31 01:24 +08
 

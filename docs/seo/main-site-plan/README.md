@@ -1,10 +1,11 @@
-## Latest authoritative continuation — 2026-12-31 01:38 +08
+## Latest authoritative continuation — 2026-12-31 01:44 +08
 
-See [the 01:38 Google Search Central and Main execution-closure checkpoint](checkpoints/2026-12-31-0138-google-search-and-execution-closure.md). PR #945 merged as `58266c082b61d721c97789abe18d8767ab641814`; PR #946 remains the current docs-only follow-up. Its pre-checkpoint exact-head Verify #52804080586 and CI #52804081022 passed the docs classifier/build only; application validation lanes were skipped. Recheck exact-head results after the latest documentation commit; do not retry quota-blocked workflows. Main application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
+See [the 01:44 live GitHub and Google Search Central checkpoint](checkpoints/2026-12-31-0144-live-github-google-recheck.md). PR #946 is MERGED at Main HEAD `80c8603e5df3c250aaef36c5f84bd8d6326e1064`. Exact-head Verify #52804653371 and CI #52804653041 passed docs-only classification/build; Main application, API Studio and application CI lanes were skipped. Application-source baseline: `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
 
-Preserve Main-only scope, 121 canonical routes / 26 clusters, six-video methodology, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. Affiliate/lead outreach remains NOT SENT pending privacy and release clearance. WSL remains owner-local WSL2 Ubuntu 24.04; no local shell execution claimed. All tools free/local-first; no traffic/Search Console data or tool-input transfer. Documentation-only; no application or Production acceptance.
+Preserve Main-only scope, 121 canonical routes / 26 clusters, six-video methodology, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN; #64 remains source of truth. Affiliate/lead outreach NOT SENT pending privacy and release clearance. WSL remains owner-local WSL2 Ubuntu 24.04; no local shell execution claimed. All tools free/local-first; no traffic/Search Console data or tool-input transfer. Documentation-only; no application or Production acceptance.
 
 ---
+
 
 ## Latest authoritative continuation — 2026-12-31 01:34 +08
 
