@@ -49,3 +49,19 @@ Sources reopened directly:
 
 ## Evidence boundary
 Documentation and official-source review only. No GSC, GA4, traffic, clicks, impressions, rankings, search volume, ad performance or revenue data accessed. No local WSL commands run. No application code, public copy, Production, Cloudflare, DNS, analytics, consent, ads, billing, runner or partner settings changed.
+
+
+## Additional official guidance reviewed in this continuation — 2026-12-30
+
+Newly checked Google Search Central's Dec 29 year-end recap and Danny Sullivan's Dec 2026 post, "How to be heard within the AI search conversation":
+- Google says relevant discussions on forums, blog comments and reviews can inform AI responses, and site owners may participate in conversations about their products/services. The explicit guardrail is authenticity: do not hire undisclosed people to post praise; follow the host community's rules. Practical DigDevBox decision: earn trust by answering real developer questions with reproducible examples and transparent affiliation; reject astroturfing, paid praise and irrelevant link drops. This is an authentic brand/distribution activity, not a ranking guarantee.
+- Google's Favorites feature is a possible audience-retention/discovery surface, not a direct ranking shortcut. The current official publisher guide says the site must appear in Google's Favorites tool; domain/subdomain properties are eligible (not subdirectories); AI Mode/AI Overviews display requires the property to be included in Search generative AI features. A publisher can add Google's localized button or a deeplink, but this introduces a third-party integration and user-facing UI. Decision: CANDIDATE / NOT IMPLEMENTED. First verify eligibility and product fit, then separately review privacy, performance, placement and consent; do not inject the external script into every page by default.
+- Google Search Profiles are not a near-term DigDevBox task: current eligibility requires at least 10,000 followers/subscribers on one of YouTube, Instagram, X or TikTok, age 18+ and policy compliance. No account eligibility is established here. No profile was created or claimed.
+- The official AI conversation post describes platform properties and new Search Console reporting, but the no-traffic/no-GSC boundary remains unchanged; none of those reports were opened.
+
+Sources:
+- https://developers.google.com/search/blog/2026/12/the-ai-search-conversation
+- https://developers.google.com/search/docs/appearance/favorites (last updated 2026-12-04)
+- https://support.google.com/websearch/answer/16904498 (Search Profile eligibility)
+- https://developers.google.com/search/blog/2026/12/thank-you-2026
+
