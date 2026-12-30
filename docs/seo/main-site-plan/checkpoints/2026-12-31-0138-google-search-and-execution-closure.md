@@ -81,3 +81,22 @@ Implications for DigDevBox (recommendations, not claims of shipped features):
 5. Do not clone Smart Detection, extensions, CLI or CyberChef recipes simply because competitors have them. Each addition needs a demonstrated user task, a supportable maintenance cost and a fit with the existing 121-route / 26-cluster architecture.
 
 Evidence quality: competitor feature descriptions are first-party sources; Reddit comments are anecdotal and sometimes old. They identify product hypotheses and UX risks, not market size, search demand, conversion or DigDevBox user preference. No traffic or analytics data was accessed.
+
+
+## 2026-12-31 01:54 +08 — Search Central and Community follow-up
+
+### Official documentation recheck
+- Reopened the live [Search Central documentation updates](https://developers.google.com/search/updates), [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), and [link best practices](https://developers.google.com/search/docs/crawling-indexing/links-crawlable).
+- No new DigDevBox-specific ranking factor or implementation requirement was found. Keep the existing distinction between crawl, render and index; preserve initial/rendered canonical consistency; important internal navigation must resolve to ordinary crawlable `<a href>` links. Sitemap inclusion and HTTP 200 remain discovery/technical signals, not indexation guarantees.
+- The documentation changelog currently surfaces 2026 updates including the Oct 26 UGC-spam guidance and Oct 23 URL-structure clarification; neither warrants new Main routes or schema. Do not invent a date-sensitive SEO change from a page's crawl timestamp.
+
+### Recent Community evidence — qualitative only
+- [Many similar tool pages discovered but not indexed (Dec 22, 2026)](https://support.google.com/webmasters/thread/482327575/many-similar-tool-pages-discovered-but-not-indexed-%E2%80%94-best-practices): the accepted Product Expert response cautions against large sets of templated tool pages with little unique value and points to Google's scaled-content spam policy.
+- [Main pages stay Crawled - currently not indexed (Dec 27–28, 2026)](https://support.google.com/webmasters/thread/482949913): the accepted response again distinguishes technical eligibility from useful, original content and flags copied/templated page sets as a quality risk.
+- These are third-party site anecdotes, not evidence about DigDevBox or a Google ranking rule. They reinforce, but do not change, the existing decision: retain 121 canonical routes / 26 clusters, do not expand commodity pages, and improve the actual job each existing tool completes. No bulk noindex/canonical/sitemap change follows from these threads.
+
+### Main execution decision
+- #730 remains OPEN / fail-closed; #787 remains OPEN; #196 remains BLOCKED / UNKNOWN. The only #730 diagnostic is still the next natural application deployment's paired before/during/after Windows-proxy and WSL2-direct marker capture, with Preview separate. No dummy deployment, hosted retry, cache purge or infrastructure mutation.
+- The 01:38 checkpoint's application/public-copy hold remains in force. Do not start P1 product code, alter protected SEO copy, launch partner outreach or add monetization until the recorded gates and formal review permit it.
+- All tools remain free and local-first. No tool inputs, credentials, files, API payloads or browser workspaces may be transferred to advertisers or lead partners. No GSC, GA4, traffic, clicks, impressions, rankings, query volume, ad performance or revenue data was accessed.
+- This follow-up is research/documentation only. No application source, public copy, route, canonical, robots, sitemap, Production, Cloudflare, DNS, consent, ads, billing, runner or partner settings changed. No local WSL command or test is claimed.
