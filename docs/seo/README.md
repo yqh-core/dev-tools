@@ -1,3 +1,11 @@
+## Latest authoritative continuation — 2026-12-30 09:32 +08
+
+- [DigDevBox Main post-merge reconciliation](main-site-plan/checkpoints/2026-12-30-0932-postmerge-reconciliation.md): PR #850 merge-SHA CI/Verify PASS; docs-only post-merge Production jobs SKIPPED; current #730 / #787 gates; refreshed Google Search Central and community review; JSON competitor feedback signals; all-free commercial boundaries and WSL access boundary.
+- Main HEAD: `794ed16b98575d7e3c0b070bbd7299f6cbee197a` (PR #850, documentation-only). Exact push CI #52655227845 and Verify #52655227871 SUCCESS. Post-merge SEO crawl / smoke / API Studio workflows completed successfully at wrapper level, but their Production crawl, smoke and homepage visual jobs were SKIPPED by docs-only classification. No new application deployment or Production acceptance is implied.
+- Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`; Production Crawl remains last recorded 260/260 HTTP 200; homepage visual #627 CLOSED 8/8; deployment-transition marker parity #730 OPEN / fail-closed; privacy/trust #787 OPEN. Partner outreach NOT SENT; AdSense #196 BLOCKED / UNKNOWN. No GSC/GA4/traffic/search-performance data accessed.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 09:27 +08
 
 - [DigDevBox Main current-state checkpoint](main-site-plan/checkpoints/2026-12-30-0927-current-state.md): live homepage / Basic Auth page review, latest Google Search Central update, current Main and application baselines, Production acceptance split, #730 / #787 gates, WSL identity boundary and free-only commercialization status.
