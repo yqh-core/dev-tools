@@ -1979,3 +1979,10 @@ Reopened the official changelog on 2026-12-30 and recorded the additional Dec 4,
 ## 2026-12-30 competitor research and product opportunity
 
 See [competitor pain-point research checkpoint](checkpoints/2026-12-30-competitor-pain-points.md). Directional priorities: privacy clarity and real deletion semantics (#787), JSON large-input/search/diff workflow quality, API Debugger continuity without cloud lock-in, and mobile/accessibility acceptance. Do not create generic comparison/keyword pages from anecdotal community posts; retain existing routes/clusters and novelty safeguard.
+
+
+---
+
+## WSL / runner inventory clarification — 2026-12-30
+
+See [WSL and runner inventory clarification](checkpoints/2026-12-30-wsl-inventory-clarification.md). The 18 accessible repositories include a Windows-only runner fleet in `digdevbox-design-system` and a DigImg-scoped `digimg-wsl2` runner; neither is a shared Main WSL runner. `netparse-ops-lab` uses GitHub-native remote workflow. The user's Main WSL2 Ubuntu 24.04 environment remains local-only from this session's perspective, documented by the Main WSL2 runbook; no local execution is claimed.
