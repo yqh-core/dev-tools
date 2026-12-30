@@ -1,3 +1,7 @@
+## Latest authoritative continuation — 2026-12-30 12:54 +08
+
+Continue from [the 12:54 Google and WSL execution checkpoint](main-site-plan/checkpoints/2026-12-30-1254-google-wsl-quota-clarification.md). Main-only; 121 routes / 26 clusters, six-video method, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. Google guidance supports standard SEO fundamentals, not an AI-only layer. WSL2 is local exact-SHA validation, not a GitHub API quota bypass; public-repository Actions compute is free. #730/#787 OPEN; #196 BLOCKED/UNKNOWN. All tools free/local-first; no traffic/search-performance data or local shell execution claimed.
+---
 ## Latest authoritative continuation — 2026-12-30 12:39 +08
 
 Continue from [the 12:39 Google AI Search guidance and execution checkpoint](main-site-plan/checkpoints/2026-12-30-1239-google-ai-guidance-and-execution.md). Google’s current AI Search guidance reinforces existing SEO fundamentals and explicitly does not require `llms.txt`, AI-only schema, chunking or AI-specific rewrites. Main-only; 121 routes / 26 clusters, six-video method, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730/#787 remain open; #196 blocked/unknown. All tools free/local-first; no traffic/search-performance data, WSL shell execution or application/Production change claimed.
