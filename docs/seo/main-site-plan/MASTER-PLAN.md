@@ -1,6 +1,6 @@
-## Latest authoritative continuation — 2026-12-30 12:54 +08
+## Latest authoritative continuation — 2026-12-30 13:04 +08
 
-Continue from [the 12:54 Google and WSL execution checkpoint](checkpoints/2026-12-30-1254-google-wsl-quota-clarification.md) and the [Main BATCH-PLAN](BATCH-PLAN.md). Google Search Central's Dec 29 year-end recap adds no DigDevBox-specific ranking shortcut; preserve standard SEO fundamentals and do not add AI-only markup/files. The WSL2 runbook clarifies that public-repository GitHub-hosted Actions compute is free; local WSL is useful for exact-SHA reproduction but does not bypass API quotas or produce GitHub checks. Main-only; latest application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. No traffic/search-performance data or local shell execution claimed.
+Continue from the [13:00 community / competitor / WSL checkpoint](checkpoints/2026-12-30-1300-community-competitor-wsl-checkpoint.md) and the [Main BATCH-PLAN](BATCH-PLAN.md). Current Main documentation HEAD is `cefcd919f18b16f5cbae38e8ad48545386eefbb2`; latest application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. PR #905 merged as `93572caca568e9abf9fa863e9b9ae18a36c44f45`; PR #906 and #907 are also merged. Main-only; preserve 121 routes / 26 clusters, six-video methodology, SEO Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. No traffic/search-performance data or local WSL execution claimed.
 ---
 ## Latest authoritative continuation — 2026-12-30 12:39 +08
 
