@@ -1,3 +1,13 @@
+# Google Search Central chronology correction — 2026-12-30 12:10 +08
+
+- Rechecked the live official [Search Central documentation update log](https://developers.google.com/search/updates), [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), [crawlable link best practices](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) and [crawling/indexing FAQ](https://developers.google.com/search/help/crawling-index-faq).
+- Date correction: JavaScript canonicalization (Dec 17) and JavaScript/noindex (Dec 15) are **December 2025** clarifications, not 2026 updates. Smaller core updates (Dec 9) are also a 2025 entry. The 2026 Dec 7 update covers W3C Datetime timezone requirements for sitemap `lastmod`, plus manual XML curly-quote and multilingual-accent guidance.
+- Latest 2026 updates include Dec 11 UGC Fresh Data Program eligibility (forum/Q&A-specific; not applicable to the current tool site), Dec 9 explicit-video crawling (not applicable), and Dec 2 consolidation into the AI optimization guide. No new DigDevBox route, schema layer, AEO/GEO system or content expansion follows from these unrelated updates.
+- Operational implications remain: keep initial/rendered canonical consistent; do not put initial-HTML `noindex` on a page that may need indexing; use genuine crawlable `<a href>` links with descriptive anchor text; sitemap is a discovery hint, not an indexing or ranking guarantee. A 200 response is not indexing acceptance.
+- This is a documentation correction only. Preserve Main-only scope, 121 routes / 26 clusters, six-video method, SEO Growth Engineering Skill v1.0.6, S1–S12 / S1′ freeze, #730 fail-closed, #787 privacy gate, #196 AdSense BLOCKED/UNKNOWN, free/local-first, no-traffic and no-partner-transfer boundaries. No application/public-copy/Production/account setting changed; no local WSL execution claimed.
+
+---
+
 # DigDevBox Main SEO continuation — 2026-12-30 12:07 +08
 
 ## Latest authoritative correction and continuation
