@@ -63,3 +63,21 @@ No newly checked official guidance justifies a new AI-only SEO layer, bulk sitem
 5. Only after privacy/release gates close, select a relevant affiliate or qualified-lead program, verify its terms and prepare a fact-safe application email. No outreach in this checkpoint.
 
 **Decision:** preserve Main-only, all-free/local-first, people-first SEO. Close the gates before optimizing throughput. No application or Production acceptance is claimed.
+
+
+## Competitor product signals — qualitative review, not demand measurement
+
+Public competitor/product evidence checked:
+- DevToys official repository describes a free, open-source developer utility with Smart Detection, extensions, a CLI and compact mode: https://github.com/DevToys-app/DevToys
+- A DevToys launch discussion contains positive comments about its UI and daily usefulness, plus a concrete report of a YAML/JSON converter crash. These are individual user reports, not representative satisfaction data: https://www.reddit.com/r/csharp/comments/1ddezim/i_just_updated_my_c_app_devtoys_a_swiss_army/
+- A self-hosted tools discussion praises IT-Tools for quickly solving small, one-off tasks and contrasts CyberChef's deeper operation chaining with a less immediate one-click workflow: https://www.reddit.com/r/selfhosted/comments/1fb3ori
+- The UK Government's CyberChef case study describes its client-side recipe pipeline and privacy rationale; the current app documentation also describes standalone/offline use and the trade-off that standalone copies do not auto-update: https://www.gov.uk/government/case-studies/how-gchq-made-its-cyberchef-app-open-source and https://claws.illixion.com/faq
+
+Implications for DigDevBox (recommendations, not claims of shipped features):
+1. Keep the quick single-task path obvious. Do not make common transformations require users to understand a pipeline or configure a workspace.
+2. Make correctness visible: precise validation errors, preserved numeric/date/encoding semantics, bounded batch behavior, safe export and recoverable failures. Competitor breadth does not excuse fragile core tasks.
+3. Make privacy a verifiable product feature, not a slogan. Clearly distinguish in-memory processing, browser-local persistence and explicit network requests; provide understandable clear/reset controls. Issue #787 must close before partner data-sharing plans.
+4. Preserve web-native zero-install access and mobile task completion as a distinct advantage versus desktop/offline-first competitors. Consider compact layouts, keyboard flows, copy/export affordances and transparent compatibility limits only where route-specific tests demonstrate a real user benefit.
+5. Do not clone Smart Detection, extensions, CLI or CyberChef recipes simply because competitors have them. Each addition needs a demonstrated user task, a supportable maintenance cost and a fit with the existing 121-route / 26-cluster architecture.
+
+Evidence quality: competitor feature descriptions are first-party sources; Reddit comments are anecdotal and sometimes old. They identify product hypotheses and UX risks, not market size, search demand, conversion or DigDevBox user preference. No traffic or analytics data was accessed.
