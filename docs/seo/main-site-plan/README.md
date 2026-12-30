@@ -1,3 +1,8 @@
+## Latest authoritative continuation — post-PR #865, 2026-12-30
+
+See [the post-PR #865 checkpoint](main-site-plan/checkpoints/2026-12-30-post-pr865-reconciliation.md). Main HEAD is f2b17704557eb2da9524a3158f018c4bfdff61ca; application-source baseline remains 63719cfc0c1caad17798a47f0c0edf954ee92c13; the 119-commit delta is documentation-only. PR #865 exact-head CI #52659825514 and Verify #52659825508 passed. Post-merge CI #52660229607 passed via docs-only classification; post-merge Verify #52660229609 was still in progress at the checkpoint. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. All tools free/local-first; affiliate/lead outreach NOT SENT; no traffic/search-performance data accessed.
+
+---
 ## Current authoritative continuation — post-PR #864, 2026-12-30
 
 - Current Main HEAD: `532505ab5ae3490dfd0c29c80bb547c259ec549a`; current source/privacy/release state: [post-PR #864 checkpoint](checkpoints/2026-12-30-post-pr864-reconciliation.md).
