@@ -1,3 +1,13 @@
+## Latest authoritative continuation — 2026-12-31 02:23 +08
+
+Continue from [the 02:23 Main SEO continuation checkpoint](checkpoints/2026-12-31-0223-main-seo-continuation.md). Current Main HEAD at review: `48901d408f9a426fcf3ffaf0a0ccff6d4af98cba` (PR #950 merged); exact merged-SHA Verify #52811653831 and CI #52811653938 SUCCESS, documentation/build only. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Rechecked current Google Search Central Dec 2026 guidance and two public developer-tool/privacy discussions; only qualitative product signals, no traffic or ranking data.
+
+Main-only. Preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, Skill v1.0.6, 30% novelty safeguard, English-first architecture and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN with source-confirmed browser-local persistence and clear/reset gaps across JSON Formatter, JSON Workspace and API Debugger; #196 BLOCKED/UNKNOWN; #64 remains source of truth; #197 excluded because it requires traffic/GSC data. WSL remains owner-local WSL2 Ubuntu 24.04; this connector cannot execute its shell. All tools free/local-first; no tool-input transfer. Affiliate/lead outreach NOT SENT pending #787, formal EN/ZH clearance and partner vetting. No traffic/GSC/GA4/ranking/search-volume/ad-performance/revenue data accessed. No application, public-copy or Production change.
+
+Google decisions: initial and rendered canonical must agree; do not rely on JavaScript to reverse an initial noindex; use truthful W3C Datetime sitemap `lastmod` with timezone offset when a time is present and update only for significant changes; preserve crawlable real `<a href>` links; no AI-only SEO layer or speculative route/schema expansion. Community signals reinforce precise error locations and demonstrable separation of local processing, browser persistence, third-party requests and explicit network actions. Full evidence and sources are in the checkpoint.
+
+---
+
 ## Latest authoritative continuation — 2026-12-31 02:12 +08
 
 Continue from [the 02:12 Main SEO continuation checkpoint](checkpoints/2026-12-31-0212-main-seo-continuation.md). Reconciled Issue #64's 02:11 status, latest merged SEO documentation PR #949 (`f54ede7b104700710f560b2f9e964d5ba9ee69ea`; exact merge-SHA CI #52807678663 and Verify #52807678618 SUCCESS, docs/build only), the six-video methodology, current Google Search Central guidance, competitor/user-friction notes, and the WSL2 local validation runbook.
