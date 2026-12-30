@@ -1,3 +1,9 @@
+## Latest authoritative Main SEO continuation — 2026-12-31 00:09 +08
+
+Continue from [the 00:09 Google guidance and Main gates checkpoint](main-site-plan/checkpoints/2026-12-31-0009-google-guidance-and-main-gates.md) and [Main BATCH-PLAN](main-site-plan/BATCH-PLAN.md). Main-only, documentation/research sync; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`; prior SEO documentation HEAD `c0ebfedb6f7073ab4b6d06a2ff8261e8edfa4e64` (PR #937). Preserve 121 routes / 26 clusters, six-video methodology, Skill v1.0.6, 30% novelty safeguard, English-first architecture and S1–S12 / S1′ freeze. Google guidance reinforces people-first originality, accurate 404/410 handling and no doorway/near-duplicate expansion; community discussions are qualitative only. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. P1 product and sister-site SEO remain gated by #730. WSL is owner-local Ubuntu 24.04; no local shell execution claimed. All tools free/local-first; no traffic/Search Console/GA4 data or partner outreach. Documentation-only; no application, public-copy or Production acceptance.
+
+---
+
 ## Latest authoritative Main SEO continuation — 2026-12-31 00:02 +08
 
 Continue from [the 00:02 Main SEO continuation checkpoint](main-site-plan/checkpoints/2026-12-31-0002-main-seo-continuation.md) and [Main BATCH-PLAN](main-site-plan/BATCH-PLAN.md). Main-only; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`; documentation HEAD before this continuation was `c0ebfedb6f7073ab4b6d06a2ff8261e8edfa4e64`. Preserve 121 routes / 26 clusters, six-video methodology, Skill v1.0.6, 30% novelty safeguard, English-first architecture and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. WSL remains owner-local WSL2 Ubuntu 24.04; no local shell execution claimed. All tools free/local-first; no traffic/Search Console/GA4 data or partner outreach. Docs-only; no app or Production acceptance.
