@@ -3,7 +3,6 @@
 PR #930 merged into `main` as `895da25e1fd81c3d3f1e4144465f0088bb6cfef7`. Exact PR-head CI #52770961728 and Verify #52770961700 both SUCCESS. The merge is documentation-only (7 SEO paths, 217 additions, no deletions); application source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. No post-merge push workflow run was exposed at the 22:38 inspection, so post-merge CI is not claimed and quota-blocked workflows must not be retried. The independent `apistudio` Pages check was formally reconciled as NOT APPLICABLE to this `docs/seo/**`-only Main PR. Continue Main-only; preserve 121 routes / 26 clusters, six-video methodology, SEO Growth Engineering Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN pending integrated persistence/UX/EN-ZH policy/clear-reset/regression batch and formal copy clearance; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. All tools free/local-first; no traffic/Search Console data, local WSL execution, partner outreach or tool-input transfer.
 
 ---
----
 
 ## Latest authoritative Main SEO continuation — 2026-12-30 22:20 +08
 
