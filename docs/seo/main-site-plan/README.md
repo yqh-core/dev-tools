@@ -1,3 +1,9 @@
+## Latest continuation — 2026-12-30 19:38 +08
+
+Continue from [the 19:38 JavaScript canonical/noindex follow-up](checkpoints/2026-12-30-1938-js-canonical-noindex-followup.md). This supplements merged PR #917: the live Search Central changelog includes Dec 15/17 JavaScript noindex/canonical clarifications, correcting the earlier 19:20 checkpoint's Dec 11 freshness snapshot. PR #917 merge: db83f9a; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #730 OPEN/fail-closed; #787 OPEN (19:31 API Studio request-history semantics recorded); #196 BLOCKED/UNKNOWN. Main-only, 121 routes / 26 clusters, all-free/local-first; no traffic/Search Console data, no local WSL execution, no partner outreach.
+
+---
+
 ## Latest continuation — 2026-12-30 19:20 +08
 
 Continue from [the 19:20 Google Search and Community checkpoint](checkpoints/2026-12-30-1920-google-community-continuation.md). PR #915 merged as `e082aeb058ea1ec5f9a61437b403c5aff522d331` (documentation-only); application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. The current Google review adds authentic community participation, unique experience and relevant multimodal evidence as quality opportunities—not an AI-only SEO system. No traffic/search-performance data or local WSL execution. Partner outreach NOT SENT.
