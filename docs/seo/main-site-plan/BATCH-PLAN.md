@@ -1,3 +1,9 @@
+## Latest execution checkpoint — 2026-12-30 20:02 +08
+
+Continue from [the Cloudflare retention evidence boundary](checkpoints/2026-12-30-2002-cloudflare-retention-evidence.md). Official Cloudflare documentation distinguishes non-persistent Pages Functions live logs, persistent Workers Logs (maximum 7 days), and opt-in HTTP Logpull retention (3–7 day availability); these product defaults do not establish DigDevBox account configuration. #787 remains OPEN; owner/provider retention stays UNKNOWN pending read-only account evidence. #730 remains OPEN/fail-closed; #196 BLOCKED/UNKNOWN. Main-only, 121 routes / 26 clusters, six-video method, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. No traffic/Search Console data, local WSL execution, public-copy/product/Production changes or partner outreach.
+
+---
+
 ## Latest execution checkpoint — 2026-12-30 19:58 +08
 
 Continue from [the 19:58 Main SEO continuation](checkpoints/2026-12-30-1958-main-continuation.md). This syncs the Dec 30 Google JS canonical/noindex guidance, the 50-page non-rendering crawl disposition, JSON/API competitor evidence and current release/privacy/monetization gates. Main-only; 121 routes / 26 clusters; preserve six-video methodology, SEO Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. No traffic/Search Console data, local WSL execution, public-copy/product/Production changes or partner outreach.
