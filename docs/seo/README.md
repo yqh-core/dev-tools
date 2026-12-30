@@ -1,3 +1,8 @@
+## Latest authoritative continuation — 2026-12-30 12:39 +08
+
+Continue from [the 12:39 Google AI Search guidance and execution checkpoint](main-site-plan/checkpoints/2026-12-30-1239-google-ai-guidance-and-execution.md). Google’s current AI Search guidance reinforces existing SEO fundamentals and explicitly does not require `llms.txt`, AI-only schema, chunking or AI-specific rewrites. Main-only; 121 routes / 26 clusters, six-video method, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730/#787 remain open; #196 blocked/unknown. All tools free/local-first; no traffic/search-performance data, WSL shell execution or application/Production change claimed.
+---
+
 ## Latest authoritative continuation — 2026-12-30 12:30 +08
 
 Continue from [the 12:30 Google and Search Central Community closeout](main-site-plan/checkpoints/2026-12-30-1230-google-community-closeout.md). PR #900 merged as `5533a19a966a4747227c746e9b41a4d195c6c1eb`; exact merge-SHA CI #52678975241 and Verify #52678975311 both SUCCESS. Documentation-only; no application deployment or Production acceptance. Preserve 121 routes / 26 clusters, six-video method, SEO Growth Engineering Skill v1.0.6, 30% guide novelty threshold, English-first architecture and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. No directory expansion; JSON Formatter persistence disclosure stays in #787. All tools free/local-first; affiliate/lead outreach NOT SENT; no traffic/search-performance data accessed. WSL2 Ubuntu 24.04 remains owner-local; no shell execution claimed.

@@ -1,3 +1,8 @@
+# Latest Main SEO continuation — 2026-12-30 12:39 +08
+
+Continue from [the 12:39 Google AI Search guidance and execution checkpoint](checkpoints/2026-12-30-1239-google-ai-guidance-and-execution.md). Documentation-only research update based on Main after PR #904 merge `161b76caa12b9b14c8431143fedc916b102a291c`; latest application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Google confirms standard SEO foundations remain applicable to AI Search; no `llms.txt`, AI-only schema, content chunking or AI-specific rewrite is required. Preserve 121 routes / 26 clusters, six-video methodology, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. Main-only, all-free/local-first, no traffic/GSC/GA4/search-performance use, partner outreach NOT SENT, and no local WSL execution claimed.
+---
+
 # Latest Main SEO continuation — 2026-12-30 12:30 +08
 
 See [the 12:30 Google and Search Central Community closeout](checkpoints/2026-12-30-1230-google-community-closeout.md). PR #900 merged as `5533a19a966a4747227c746e9b41a4d195c6c1eb`; exact merge-SHA CI #52678975241 / Verify #52678975311 both SUCCESS. Documentation-only; no application or Production acceptance. Keep 121 existing routes / 26 clusters, six-video methodology, SEO Growth Engineering Skill v1.0.6, 30% guide novelty threshold, English-first architecture and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. No directory expansion; JSON Formatter persistence disclosure remains under #787. All tools free/local-first; partner outreach NOT SENT; no traffic/search-performance data accessed. WSL2 Ubuntu 24.04 remains local; no shell execution claimed.

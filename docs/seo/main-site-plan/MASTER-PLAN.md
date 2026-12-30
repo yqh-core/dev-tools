@@ -1,3 +1,8 @@
+## Latest authoritative continuation — 2026-12-30 12:39 +08
+
+Continue from [the 12:39 Google AI Search guidance and execution checkpoint](checkpoints/2026-12-30-1239-google-ai-guidance-and-execution.md). Main documentation base is PR #904 merge `161b76caa12b9b14c8431143fedc916b102a291c`; latest application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. The new official Google guide confirms no special `llms.txt`, AI-only schema, chunking or AI-specific rewrite is needed; retain standard SEO and unique task-complete value. All existing route, privacy, release, free/local-first, no-traffic and partner-data boundaries remain unchanged.
+---
+
 ## Latest authoritative continuation — 2026-12-30 12:30 +08
 
 The current execution pointer is [BATCH-PLAN.md](BATCH-PLAN.md) and the [12:30 Google and Search Central Community closeout](checkpoints/2026-12-30-1230-google-community-closeout.md). PR #900 merged as `5533a19a966a4747227c746e9b41a4d195c6c1eb`; exact merge-SHA CI #52678975241 and Verify #52678975311 both SUCCESS. Documentation-only; no application deployment or Production acceptance. Preserve 121 routes / 26 clusters, six-video method, SEO Growth Engineering Skill v1.0.6, 30% guide novelty safeguard, English-first architecture and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. All tools free/local-first; affiliate/lead outreach NOT SENT; no traffic/search-performance data accessed. WSL2 Ubuntu 24.04 remains owner-local; no local execution claimed.
