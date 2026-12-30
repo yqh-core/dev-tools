@@ -2152,3 +2152,16 @@ No new route, public SEO copy, traffic measurement, analytics, advertising or Pr
 
 - [First-principle GitHub-first autonomous work discipline](WORK-DISCIPLINE-FIRST-PRINCIPLE.md): all durable SEO research, methods, decisions, evidence, progress and cross-conversation handoffs live in GitHub. Human-dependent tasks are skipped and recorded; safety, privacy and release gates are never bypassed.
 - [Latest continuation checkpoint](main-site-plan/checkpoints/2026-12-30-0945-continuation.md): reconciles PR #852 merge, #853 stale-base conflict, current release/privacy gates, Google Search Central guidance and WSL access boundary.
+
+
+## 11:05 official Search Central changelog completeness check
+
+The live official changelog was reopened on 2026-12-30. The December 2026 section includes additional entries not enumerated in the 10:56 summary:
+- Dec 4: Favorites button label/attribute documentation, aggregator/supplier availability in AI Mode and AI Overviews.
+- Dec 3: Ecosystem carousel availability in AI Mode.
+- Dec 1: generative-AI reporting guidance in Search Console, unified Favorites branding, and the `googsrc=ai-uk` attribution parameter.
+- Dec 2: AI optimization guide consolidation, including generative-AI controls and attribution/factuality.
+
+Applicability: no site implementation change follows from the Favorites, aggregator/supplier, ecosystem-carousel or video/UGC-specific entries. The Dec 1 Search Console reporting update is not a reason to inspect user traffic or reporting data; the user's no-traffic boundary remains binding. Retain the relevant general principles already in the plan: useful non-commodity content, accurate attribution, crawlable pages and no AI-only markup or query-fanout pages.
+
+Official source: https://developers.google.com/search/updates (checked 2026-12-30; December 2026 entries at page lines 40–102).
