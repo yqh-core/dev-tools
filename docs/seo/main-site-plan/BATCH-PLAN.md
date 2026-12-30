@@ -2198,3 +2198,12 @@ Evidence boundary: documentation and source-research only. No application source
 ## 2026-12-30 13:55 +08 — Main continuation / Google guidance and gate reconciliation
 
 See [the 13:55 Main continuation checkpoint](checkpoints/2026-12-30-1355-main-continuation.md). Main branch HEAD is `221f0f98d51f50fb8418f207a568e254f06b4b91`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #730 remains OPEN/fail-closed, #787 OPEN with only bounded persistence/provider-retention and coordinated disclosure/regression work remaining, and #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. Reconfirmed Google Search Central guidance: foundational SEO, useful non-commodity content, crawlable links, canonical parity and accurate sitemap metadata; no AI-only SEO layer, query-fanout pages or thin affiliate expansion. All tools remain free/local-first; no traffic/Search Console data accessed. Affiliate/lead outreach remains NOT SENT and tool inputs/workspaces are never lead data. No local WSL execution, application change or Production acceptance is claimed.
+
+
+---
+
+## Latest Main SEO continuation — 2026-12-30 13:57 +08
+
+Continue from [the 13:55 Main continuation checkpoint with 13:57 evidence addendum](checkpoints/2026-12-30-1355-main-continuation.md). PR #914 remains OPEN/Draft pending exact-head review; its current check snapshot is docs-only: build and docs classifier succeeded, while Main validation, API Studio validation and CI were skipped; an API Studio Pages job was still in progress at inspection. These are not product or Production acceptance. Current Main base at checkpoint creation remains `221f0f98d51f50fb8418f207a568e254f06b4b91`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
+
+New source-level finding: Main's sitemap builder currently emits `loc` and `changefreq`, but no `lastmod`; therefore Google's Dec 7, 2026 `lastmod` timezone clarification is not a current defect. Do not fabricate timestamps. Competitor and Search Central Community evidence supports quality review of existing routes, not directory expansion. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. Main-only, 121 routes / 26 clusters, six-video method, SEO Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze remain. No traffic/Search Console data, local WSL execution, app/Production change, partner outreach or data transfer claimed.
