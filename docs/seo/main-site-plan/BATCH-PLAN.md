@@ -1,3 +1,9 @@
+## Authoritative continuation — 2026-12-30 09:50 +08
+
+See [the reconciled 09:50 Main continuation checkpoint](checkpoints/2026-12-30-0950-followup-reconciliation.md). It supersedes the stale PR #857 snapshot after PR #858 advanced Main to `a5422169df65b55940c19686e053ec4965ea99db`. Keep #730 OPEN / fail-closed, #787 OPEN for remaining source/runtime/privacy evidence, and AdSense #196 BLOCKED / UNKNOWN. Preserve six-video methodology, 121-route/26-cluster scope, S1–S12 / S1′ freeze, free/local-first model and no-traffic boundary. No application or Production change is implied.
+
+---
+
 ## Authoritative continuation — 2026-12-30 (post-PR #855)
 
 See [the Main source inventory and privacy/trust checkpoint](checkpoints/2026-12-30-main-source-inventory-checkpoint.md). PR #855 merged as `c028467b239352f6d0156b67f8b2b949fb91bf08`; exact-head CI #52656558183 and Verify #52656558088 SUCCESS. Main application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. A bounded read-only scan covered all 134 tool Vue components and 15 composables, surfacing additional browser-local input/config persistence. Issue #787 remains OPEN; no protected EN/ZH privacy copy changed. Production Crawl last recorded PASS 260/260 HTTP 200; homepage visual #627 CLOSED 8/8; deployment-transition marker parity #730 OPEN / fail-closed. All tools remain free/local-first; affiliate/lead outreach NOT SENT; AdSense #196 BLOCKED / UNKNOWN. No GSC/GA4/traffic/search-performance data accessed.
