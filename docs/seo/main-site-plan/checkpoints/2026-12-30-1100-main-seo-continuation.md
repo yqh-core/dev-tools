@@ -86,3 +86,9 @@ Documentation-only checkpoint and plan synchronization. No application source, p
 - The original documentation PR #881 had exact-head CI and Verify SUCCESS, but its branch became one commit behind Main after #876 merged and GitHub rejected the merge for conflicts. Its four docs-only changes were reapplied on a fresh branch from current Main; no source or protected public copy was changed.
 - The fresh branch must pass its own exact-head CI/Verify before merge. No evidence from the original #881 head transfers to the new head.
 - Immediate next work remains the privacy/trust source-to-policy closure in #787, not traffic measurement. Keep the release gates and owner-only consent/AdSense evidence boundaries intact.
+
+
+## 11:05 official changelog completeness check
+Reopened https://developers.google.com/search/updates on 2026-12-30. The Dec 2026 entries include Dec 4 Favorites button documentation and aggregator/supplier availability in AI Mode/AI Overviews; Dec 3 ecosystem carousel availability in AI Mode; and Dec 1 Search Console generative-AI reporting guidance, unified Favorites branding and the `googsrc=ai-uk` attribution parameter. The Dec 2 AI optimization guide consolidation remains relevant as general content/attribution guidance. The Favorites, aggregator/supplier, ecosystem-carousel and video/UGC-specific updates do not apply to DigDevBox's current tool-site architecture. The Search Console reporting additions do not authorize or require traffic/report inspection; the user's no-traffic boundary remains binding. No application or public-copy change follows from this changelog review.
+
+Source: https://developers.google.com/search/updates (official Google Search Central changelog, checked 2026-12-30).
