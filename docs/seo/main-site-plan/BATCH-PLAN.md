@@ -1,3 +1,9 @@
+## Latest privacy / trust documentation follow-up — 2026-12-30
+
+Draft PR [#912](https://github.com/yqh-core/dev-tools/pull/912) records a bounded source review of API Debugger persistence, exports and runner reports, extending the existing inventory without repeating the 121-route / 30-route scans. New checkpoint: [API Debugger export boundaries](checkpoints/2026-12-30-api-debugger-export-boundaries.md). Related to Issue #787; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Documentation only; no app/public-copy/EN-ZH policy/Production/infrastructure changes, no local WSL execution, no traffic data. Keep #730 fail-closed and S1–S12 / S1′ review boundaries.
+
+---
+
 ## Latest Main SEO continuation — 2026-12-30 13:32 +08
 
 Continue from [the 13:32 Main continuation checkpoint](main-site-plan/checkpoints/2026-12-30-1332-main-continuation.md). Parent Main documentation HEAD: 74cb54c72ee1919e756c3d48835d9864bf115423; documentation-only checkpoint. Application-source baseline remains 63719cfc0c1caad17798a47f0c0edf954ee92c13. PR #910 exact-head CI/Verify and scoped post-merge SEO Smoke, Production Crawl and API Studio Production Smoke succeeded; they do not close #730 marker parity. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. Preserve 121 routes / 26 clusters, six-video method, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. No traffic/search-performance data; no local WSL execution; all-free/local-first; partner outreach NOT SENT.
