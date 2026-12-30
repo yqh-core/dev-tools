@@ -30,3 +30,13 @@ Maintain the existing brand promise: **Fast, privacy-friendly developer tools fo
 
 ## Source limitations
 Reddit posts can be self-promotional and are not independently verified. GitHub README feature claims describe project-maintained documentation, not comparative performance benchmarks. No competitor code was copied; no third-party asset/license or product behavior was adopted.
+
+
+## Existing DigDevBox capability check (source baseline 63719cfc0c1caad17798a47f0c0edf954ee92c13)
+Before proposing new features, inspected the existing JSON Diff implementation and tests:
+- `src/tools/json-diff/json-diff.vue`: large comparisons move to a cancellable Web Worker at a 150,000-character combined-input threshold; worker timeout is 15 seconds; local file input limit is 5 MB; the UI supports change navigation, a capped 500-row initial change list, export and error handling.
+- `src/tools/json-diff/json-diff.models.ts`: nested changes flatten into JSONPath-like locations; array comparison supports index, ignore-order and stable-ID modes (with safe fallback to index when IDs are invalid); JSON Pointer ignore paths are supported.
+- `src/tools/json-diff/json-diff.models.test.ts`: existing tests cover nested paths, ignore-path validation, array-order behavior, duplicate multiplicity, stable-ID matching and invalid-ID fallback.
+- Object-key order is not used as a semantic difference because object comparison builds a union of keys and compares values by key. Do not add a redundant “ignore object key order” feature or claim a gap here.
+
+**Decision:** DigDevBox already has meaningful JSON comparison differentiation. The next step is to verify edge cases and user-facing explanation (including worker threshold, file-size limit, array semantics and fallback) against the actual UI/tests, not rebuild the feature. The 150k threshold and 5 MB limit are implementation facts, not performance claims. Any change to limits requires measured local benchmarks and memory-safety regression tests.
