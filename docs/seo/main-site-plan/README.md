@@ -1,5 +1,10 @@
 ## Latest Main SEO continuation — 2026-12-31
 
+See the [Main persistence and commercialization checkpoint](checkpoints/2026-12-31-main-persistence-and-commercial-guardrails.md). Main-only; preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, SEO Skill v1.0.6, 30% novelty safeguard, English-first architecture, all-free/local-first and S1–S12 / S1′ freeze. PR #963 merged as `06d059f8dd08443043f3e8d573f0823b2d1fe039` (docs-only). PR #964 remains Draft/open: earlier CI/Verify success predates its added inventory/checkpoint commits and does not validate the current head; exact-head CI/Verify and the DigDevBox Main `coderkit` Preview are required. An `apistudio` Preview is not Main acceptance. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #730 OPEN/fail-closed; #787 OPEN with expanded persistence inventory; #196 BLOCKED/UNKNOWN; #64 remains source of truth. No traffic/Search Console data, local WSL execution, partner outreach, application/public-copy/Production changes or tool-input transfer.
+
+---
+## Latest Main SEO continuation — 2026-12-31
+
 See the [Main persistence and commercialization checkpoint](checkpoints/2026-12-31-main-persistence-and-commercial-guardrails.md). Main-only; preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, SEO Skill v1.0.6, 30% novelty safeguard, English-first architecture, all-free/local-first and S1–S12 / S1′ freeze. PR #963 merged as `06d059f8dd08443043f3e8d573f0823b2d1fe039` (docs-only). PR #964 remains Draft/open; exact-head CI/Verify passed, but the correct DigDevBox Main `coderkit` Preview is not yet evidenced. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #730 OPEN/fail-closed; #787 OPEN with expanded persistence inventory; #196 BLOCKED/UNKNOWN; #64 remains source of truth. No traffic/Search Console data, local WSL execution, partner outreach, application/public-copy/Production changes or tool-input transfer.
 
 ---
