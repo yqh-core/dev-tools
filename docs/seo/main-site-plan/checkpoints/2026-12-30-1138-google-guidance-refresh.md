@@ -7,6 +7,9 @@
 - No GSC, GA4, traffic, clicks, impressions, rankings, search volume, ad-performance or revenue data was accessed.
 
 ## Google Search Central recheck — 2026-12-30
+Reviewed the December 2–3, 2026 entries at the top of the live update log as well as the October and earlier entries:
+- 2026-12-03: ecosystem carousel documentation updated for availability in AI Mode.
+- 2026-12-02: AI features documentation consolidated into the AI optimization guide, including controls for generative-AI feature display and attribution/factuality references. The old separate AI features page redirects to the consolidated guide.
 Reviewed the current official documentation and update chronology:
 - Search documentation update log: https://developers.google.com/search/updates
   - 2026-10-26: updated user-generated spam prevention guidance, including blocking indexing of link-shared content and monitoring abuse.
