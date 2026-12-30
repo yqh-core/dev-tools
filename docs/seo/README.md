@@ -1,3 +1,12 @@
+## Latest Main continuation — 2026-12-31 05:41 +08
+
+- [05:41 Google Search and execution checkpoint](main-site-plan/checkpoints/2026-12-31-0541-google-search-and-execution.md).
+- PR #960 merged as `e1aa4025abeb3313be56d94c6babd7d1dbf9e581`; its post-merge Main CI #52843592259 and Verify #52843592455 succeeded (docs/build only).
+- PR #961 remains open; inspected head `62767701b7d2e14de50b81cfe8e59741e54b59c5` had CI #52844259645 and Verify #52844259650 SUCCESS. New commits require new exact-head validation.
+- Application-source baseline `63719cfc0c1caad17798a47f0c0edf954ee92c13`; #730 OPEN/fail-closed, #787 OPEN, #196 BLOCKED/UNKNOWN, #64 source of truth.
+- Preserve 121 routes / 26 clusters, six-video methodology v1.0, Skill v1.0.6, 30% novelty safeguard, English-first single-URL, free/local-first and S1–S12 / S1′ freeze.
+- WSL is owner-local WSL2 Ubuntu 24.04; no local command/test claimed. No traffic/GSC/GA4/ranking/revenue data accessed; no partner outreach or tool-input transfer.
+---
 ## Latest Main continuation — 2026-12-31 05:30 +08
 
 - [05:30 Main continuation checkpoint](main-site-plan/checkpoints/2026-12-31-0530-main-continuation.md).
