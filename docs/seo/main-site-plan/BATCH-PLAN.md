@@ -1,3 +1,9 @@
+## Post-PR #891 verification correction — 2026-12-30
+
+See [the post-PR #891 verification correction](checkpoints/2026-12-30-post-pr891-verification-correction.md). Main HEAD `b6f3d2841d1d8beaf1182836dc51f74e07afd4d9` has exact merge-SHA CI #52675573958 and Verify #52675574040 SUCCESS. PR #890 merge SHA `e9cea7721dc49f84040ce5ac8363168c3e0085cc` also has post-merge CI #52675370809 and Verify #52675370761 SUCCESS. These are documentation-only checks; application validation and Production crawl/smoke/visual jobs were skipped by path classification. No new application or Production acceptance is claimed. The Dec 29 Search Central year-end recap and Dec 28 community discussion reinforce non-commodity, people-first task completion; the community discussion is qualitative only. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. Main-only, 121 routes / 26 clusters, six-video, S1–S12 / S1′, all-free/local-first and no-traffic boundaries remain unchanged.
+
+---
+
 # DigDevBox Main SEO continuation — 2026-12-30 12:05 +08
 
 ## Latest authoritative continuation (supersedes earlier snapshots below)
