@@ -1,7 +1,10 @@
-## Portfolio commercialization guardrails — 2026-12-31 04:40 +08
+## Latest Main SEO continuation — 2026-12-31 05:41 +08
 
-See [the 04:40 portfolio commercialization checkpoint](checkpoints/2026-12-31-0440-portfolio-commercialization.md). DigDevBox Main remains the active SEO priority. Affiliate referrals and qualified-lead transfers are separate models; neither may use tool inputs or saved workspaces. Keep all products free, require clear nearby affiliate disclosure and `rel="sponsored"` for future paid links, and defer any lead flow until a named recipient, purpose, minimal fields, explicit optional consent, retention/deletion and downstream-sharing controls are verified. No partner outreach or application has been sent. DigImg and Blueprint Atlas remain separately gated and are not opened for parallel SEO work.
+See the [05:41 Google Search and execution checkpoint](checkpoints/2026-12-31-0541-google-search-and-execution.md). Main-only; preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, SEO Skill v1.0.6, 30% novelty safeguard, English-first architecture, all-free/local-first and S1–S12 / S1′ freeze. PR #960 merged; PR #961 remains open and its previously inspected exact-head CI/Verify succeeded; any new commit needs fresh checks. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN; #64 remains source of truth. No traffic/Search Console data, local WSL execution, partner outreach, application/public-copy/Production changes or tool-input transfer.
+---
+## Latest Main SEO continuation — 2026-12-31 05:30 +08
 
+See the [05:30 Main continuation checkpoint](checkpoints/2026-12-31-0530-main-continuation.md). DigDevBox Main remains the only active SEO scope. PR #960 is merged; exact merge-SHA Main CI and Verify both succeeded for documentation/build only. Application-source and Production evidence remain separate. #730 is OPEN/fail-closed, #787 is OPEN, and #196 is BLOCKED/UNKNOWN. Preserve the all-free/local-first model, privacy boundary, formal S1–S12 / S1′ copy freeze and no-traffic-data constraint. No partner outreach or tool-input transfer.
 ---
 
 ## Competitor feedback delta — 2026-12-31 04:22 +08
