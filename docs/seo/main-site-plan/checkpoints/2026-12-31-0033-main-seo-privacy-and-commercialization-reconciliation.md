@@ -10,10 +10,10 @@
 
 ## Fresh Google Search Central cross-check
 
-The current official Search Central changelog was checked again on 2026-12-31:
+The official Search Central changelog was checked again on 2026-12-31. Correction: the JavaScript canonical and `noindex` clarifications were published on December 17 and December 15, **2025**, not 2026. The relevant current-year entries include the Dec 7, 2026 sitemap/multilingual guidance and Dec 2, 2026 AI optimization-guide consolidation.
 
-- The Dec 15 JavaScript `noindex` clarification: do not rely on JavaScript to remove an initial-HTML `noindex` from a route that may be indexed.
-- The Dec 17 JavaScript canonical clarification: keep the canonical consistent between original HTML and rendered output; if consistency cannot be guaranteed, omit the canonical from original HTML rather than output conflicting values.
+- The December 15, 2025 JavaScript `noindex` clarification: do not rely on JavaScript to remove an initial-HTML `noindex` from a route that may be indexed.
+- The December 17, 2025 JavaScript canonical clarification: keep the canonical consistent between original HTML and rendered output; if consistency cannot be guaranteed, omit the canonical from original HTML rather than output conflicting values.
 - Dec 7 sitemap guidance reinforces valid XML, timezone offsets for `lastmod`, and only meaningful modification dates.
 - Dec 2 AI documentation consolidation reinforces normal SEO fundamentals and useful original content; it does not create a need for a separate AI-only SEO system or query-fanout pages.
 
