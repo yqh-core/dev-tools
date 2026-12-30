@@ -1,3 +1,15 @@
+## Latest Main continuation — 2026-12-31 04:25 +08
+
+- [04:18 Google and route reconciliation checkpoint](main-site-plan/checkpoints/2026-12-31-0418-google-and-route-reconciliation.md), with a 04:25 addendum for Google's official 2026 year-end Search Central recap.
+- Main baseline at the checkpoint: `c5b87052f6619a5ea47772fa775adcaac9ae7505` (PR #956 merged). Documentation-only post-merge wrappers skipped substantive Production/application jobs; no new Production acceptance is claimed.
+- The current sitemap generator deliberately omits `lastmod` because reliable per-route significant-change timestamps are not available. Keep omission; do not fabricate build dates. `/c-lib/` is an unknown path with expected 404, not a reason to add a route or redirect.
+- Preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, SEO Growth Engineering Skill v1.0.6, 30% novelty safeguard, English-first architecture and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN; #64 remains the SEO source of truth.
+- The official Dec 29 Search Central year-end recap reinforces core Search Essentials, crawling/rendering and useful-content foundations; it does not justify an AI-only SEO layer or speculative route expansion. The 2 MB document/resource check remains measurement-first.
+- Competitor/user pain-point evidence is qualitative only: account-free/local-first use, privacy clarity, collection portability, import/export reliability and actionable errors. No popularity, market-share, traffic or conversion claims.
+- Owner-local WSL2 Ubuntu 24.04 cannot be executed by this connector. No traffic/GSC/GA4/ranking/query-volume/ad-performance/revenue data accessed. Affiliate/lead outreach remains NOT SENT; no tool inputs, credentials, files or API payloads may be shared with partners.
+
+---
+
 ## Latest authoritative continuation — 2026-12-31 04:05 +08
 
 PR [#955](https://github.com/yqh-core/dev-tools/pull/955) is MERGED. Its exact head `6dc2b5bd0d324ef351c2eed37c2485516f3f7d95` passed CI run #52827829679 and Verify run #52827829530 (both terminal SUCCESS). This is documentation-only validation; it does not validate application source, deployment or Production. The merged checkpoint records Google's 2 MB initial-document and per-resource fetch boundaries and a measurement-first validation proposal. No current DigDevBox byte-limit breach is asserted. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
