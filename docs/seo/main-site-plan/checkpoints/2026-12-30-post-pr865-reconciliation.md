@@ -3,7 +3,7 @@
 ## Current Main and acceptance
 - Main HEAD: f2b17704557eb2da9524a3158f018c4bfdff61ca (PR #865 squash merge).
 - Application-source baseline remains 63719cfc0c1caad17798a47f0c0edf954ee92c13; compare reports 119 commits ahead and only docs/seo/** paths changed. This is documentation/source-review work, not an application deployment.
-- PR #865 merged as f2b17704557eb2da9524a3158f018c4bfdff61ca. Exact-head CI #52659825514 and Verify #52659825508 both SUCCESS. Post-merge CI #52660229607 completed SUCCESS via docs-only classifier; application CI was skipped. Post-merge Verify #52660229609 was IN PROGRESS at checkpoint creation; do not claim post-merge Verify completion until terminal status is checked.
+- PR #865 merged as f2b17704557eb2da9524a3158f018c4bfdff61ca. Exact-head CI #52659825514 and Verify #52659825508 both SUCCESS. Post-merge CI #52660229607 completed SUCCESS via docs-only classifier; application CI was skipped. Post-merge Verify #52660229609 later completed SUCCESS; Main/API Studio validations were skipped by docs-only classification.
 - PR #866 is represented in Main at c375530516fada6722e0f3432ee90c4fb11f2eb7; it reconciled the post-#864 SEO README, batch plan, master plan and index. This checkpoint supersedes the older 09:57 / post-#864 snapshot.
 - No application source, public copy, routes, canonicals, robots, sitemap generation, Production, Cloudflare, DNS, analytics, ads, CMP, consent, billing or runner settings changed.
 
