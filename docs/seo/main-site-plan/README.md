@@ -1,3 +1,13 @@
+## Latest authoritative continuation — 2026-12-31 03:51 +08
+
+See [the Googlebot byte and rendering boundary checkpoint](checkpoints/2026-12-31-0351-googlebot-byte-boundary.md). Documentation base: `e0d22ebaf422302bba396b84dd34b34641c09650` (PR #954 merge). Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. This is a documentation-only proposal; no HTML size or resource-size measurement, application validation, deployment or Production acceptance is claimed.
+
+Google Search Central's March 2026 crawler explanation (corrected Oct 29) specifies a 2 MB initial HTML fetch boundary including response headers, a separate 2 MB boundary for each fetched resource, and stateless WRS rendering that clears localStorage/session data between requests. Critical metadata and canonical signals should appear early in lean HTML. Apply this as a measurement-first validation proposal; do not assume DigDevBox currently breaches any limit. Keep visitor browser persistence distinct from Google's stateless renderer.
+
+Preserve Main-only scope, 121 canonical routes / 26 clusters, six-video methodology v1.0, Skill v1.0.6, 30% novelty safeguard, English-first architecture and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN; #64 remains source of truth. WSL owner-local Ubuntu 24.04; no local shell execution claimed. Affiliate/lead outreach NOT SENT pending privacy/legal/release clearance and named-partner vetting. No traffic/GSC/GA4/ranking/query-volume/ad-performance/revenue data accessed; no application, public-copy or Production changes.
+
+---
+
 ## Latest authoritative continuation — 2026-12-31 03:10 +08
 
 See [the 03:10 Main SEO continuation checkpoint](checkpoints/2026-12-31-0310-main-seo-continuation.md) and [Main BATCH-PLAN](BATCH-PLAN.md). PR #953 merged at documentation Main baseline `2ca20854b34f29392da1ca51649a740aa05e8cbd`; exact merge-SHA CI #52819508012 and Verify #52819507899 SUCCESS (docs/build only). Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. This checkpoint is documentation-only; no application or Production acceptance is implied.
