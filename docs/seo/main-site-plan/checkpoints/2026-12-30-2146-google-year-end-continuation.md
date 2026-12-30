@@ -13,12 +13,12 @@
 
 ### Official documentation and blog
 
-1. The live Search Central documentation changelog was re-opened. December 2026 entries include:
-   - Dec 17: JavaScript canonicalization guidance. Canonical signals should be consistent between initial HTML and rendered HTML; if the initial HTML cannot provide the canonical, omit it there rather than emit a conflicting value.
-   - Dec 15: JavaScript `noindex` guidance. Do not put an initial-HTML `noindex` on a page that may need indexing and expect JavaScript rendering to reliably reverse it.
-   - Dec 11: UGC Fresh Data Program eligibility clarifications. Not applicable to the current DigDevBox product because no public UGC/forum platform is in scope.
-   - Dec 7: sitemap `lastmod` W3C Datetime/time-zone requirements, manual XML sitemap character guidance, and redirect/robots troubleshooting details.
-   - Dec 4 / 3 / 2 / 1: Favorites, AI Mode feature availability, AI documentation consolidation, and Search Console AI-reporting documentation. None creates a new implementation requirement for this developer-tools site; reporting changes do not override the no-measurement boundary.
+1. The live Search Central documentation changelog was re-opened and checked against its dated year headings. December 2026 entries include:
+   - Dec 11, 2026: UGC Fresh Data Program eligibility clarification for forum/Q&A platforms; not applicable because DigDevBox is not a public UGC/forum platform.
+   - Dec 9, 2026: explicit-video-file fetch guidance; not applicable to the current developer-tools product.
+   - Dec 7, 2026: migrated guidance on redirects to robots.txt-blocked URLs, sitemap `<lastmod>` W3C Datetime/time-zone requirements, manual XML curly quotes and accented-character matching in multilingual guidance.
+   - Dec 4 / 3 / 2 / 1, 2026: Favorites button labels/attributes, aggregator/supplier and ecosystem-carousel availability in AI Search, AI documentation consolidation, and Search Console generative-AI reporting / Favorites branding / `googsrc=ai-uk`. None creates a new implementation requirement for this developer-tools site; reporting changes do not override the no-measurement boundary.
+   - **Date correction:** the JavaScript canonicalization clarification (Dec 17) and JavaScript `noindex` clarification (Dec 15) are in the official changelog's **December 2025** section, not December 2026. They remain applicable guidance: keep initial/rendered canonicals consistent (or omit the initial canonical if it cannot be made consistent), and do not use initial-HTML `noindex` on a page that may need indexing expecting JavaScript to reverse it. The prior year attribution was incorrect and is corrected here.
 2. Google's Dec 29 year-end Search Central post is a recap of 2026 documentation, tools, community work and events. It does not announce a new ranking factor, a special AI-only ranking markup, or a new DigDevBox implementation requirement. Do not infer that a new SEO acronym or `cats.txt` is a ranking signal.
 3. Google's JavaScript SEO guide continues to define crawl, render and index as distinct phases; crawlable `<a href>` links, meaningful status codes, server/pre-rendered HTML where practical, unique titles/snippets, and consistent canonicals remain applicable. An HTTP 200 or successful rendering alone is not proof of indexation.
 4. Google's 2026 December core update rollout was reported complete on Dec 18. This does not justify speculative rewrites or traffic/ranking inspection; preserve the user's explicit no-measurement boundary.
