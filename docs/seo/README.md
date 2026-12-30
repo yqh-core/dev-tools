@@ -1,5 +1,15 @@
 ## Latest Main continuation — 2026-12-31
 
+- [PR #964 Main closeout and portfolio snapshot](main-site-plan/checkpoints/2026-12-31-post-964-main-closeout.md).
+- PR #963 merged as `06d059f8dd08443043f3e8d573f0823b2d1fe039`; PR #964 merged as `1725c41aa078f551009474b01e125a6eed67f19a`.
+- PR #964 exact-head CI #52851271676 / Verify #52851271649 and post-merge Main CI #52851544271 / Verify #52851544353 all SUCCESS. Documentation/build only; application and Production acceptance are not implied.
+- Main HEAD at checkpoint: `1725c41aa078f551009474b01e125a6eed67f19a`; #730 OPEN/fail-closed, #787 OPEN with expanded source persistence inventory, #196 BLOCKED/UNKNOWN; #64 remains source of truth.
+- Preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, SEO Growth Engineering Skill v1.0.6, 30% novelty safeguard, English-first single-URL, all-free/local-first and S1–S12 / S1′ freeze.
+- No traffic/GSC/GA4/ranking/revenue data accessed. WSL2 remains owner-local; no local shell execution claimed. Affiliate/lead drafts remain NOT SENT; no tool-input transfer. Sister-site work remains queued.
+
+---
+## Latest Main continuation — 2026-12-31
+
 - [Main persistence and commercialization checkpoint](main-site-plan/checkpoints/2026-12-31-main-persistence-and-commercial-guardrails.md).
 - PR #963 MERGED as `06d059f8dd08443043f3e8d573f0823b2d1fe039` (docs-only; not application or Production acceptance).
 - PR #964 remains Draft/open. Its initial one-file head passed CI/Verify, but later commits added the persistence inventory and checkpoint; those earlier checks do not validate the current head. Re-run exact-head CI/Verify and require the DigDevBox Main `coderkit` Preview before merge. An `apistudio` Preview is out of scope.
