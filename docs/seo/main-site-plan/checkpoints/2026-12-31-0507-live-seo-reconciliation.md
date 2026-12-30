@@ -3,7 +3,7 @@
 ## 05:14 reconciliation addendum — 2026-12-31 +08
 
 ### Exact GitHub state
-- PR #960 remains Draft/open at head `85e2e8c18dd5a9c0d7ef7ca9b2364c5f8899c183`. Exact-head Build and docs-only classifiers succeeded; CI, Main Validation and API Studio validation were skipped by the documented docs-only classifier; the Cloudflare Pages apistudio check was still IN_PROGRESS at the latest check read. The aggregate commit status is pending. Keep Draft; do not call skipped application checks a product pass.
+- At the initial 05:14 observation, PR #960 was Draft/open at head `85e2e8c18dd5a9c0d7ef7ca9b2364c5f8899c183`. The subsequent documentation-only corrections advanced its branch; use the live PR page for the current head. At the initial observation, Build/docs classifiers succeeded, application validations were skipped by the docs-only classifier, Cloudflare Pages apistudio was IN_PROGRESS and aggregate status pending. Recheck exact-head status before any merge; skipped application checks are not product acceptance.
 - The repository's latest observed main commit remains `c67c4759b7a0eabb9005337ff26859fb21b9b984`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. These are different evidence identities.
 
 ### Corrected WSL handoff
@@ -84,7 +84,6 @@ Community examples:
 
 ## WSL access and work boundary
 
-- The known execution environment is owner-local WSL2 Ubuntu 24.04. The connected GitHub repository inventory has not exposed a separate WSL environment repository; this GitHub connector cannot execute the owner's local shell.
 - No WSL command, local test, build, browser probe or deployment-transition sample is claimed in this checkpoint.
 - The authoritative Main handoff in Issue #64 and #730 identifies the available execution environment as the owner's local WSL2 Ubuntu 24.04. A separate WSL GitHub repository URL is not required and must not be requested as a prerequisite. This GitHub connector cannot invoke the owner's local shell; no local WSL command or test is claimed. Do not substitute the DigImg-only runner or another project's runner.
 - Do not dispatch duplicate Actions or consume known blocked hosted capacity. Use the owner-local WSL2 path for quota-sensitive local validation when the owner executes or supplies its output; use hosted GitHub checks only where the repository's acceptance rules require them.
