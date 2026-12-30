@@ -1,3 +1,11 @@
+## Latest authoritative continuation — 2026-12-30 10:24 +08
+
+- [10:24 source-review checkpoint](checkpoints/2026-12-30-1024-source-review.md): records the latest bounded source classification for WHOIS, HTTP Status Checker and Today in History, including local persistence, explicit user-triggered requests, first-party Pages Function and upstream boundaries.
+- Parent Main: `1e036024b143d24fbb211bda10bc6a7613accd0e`; application-source baseline: `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Documentation-only; no application or Production acceptance implied.
+- #730 remains OPEN/fail-closed; #787 remains OPEN; #196 remains BLOCKED/UNKNOWN. All tools free/local-first; partner drafts NOT SENT; no traffic/GSC/GA4/search-performance data accessed.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 10:16 +08
 
 - [10:16 source-review checkpoint](checkpoints/2026-12-30-1016-source-review.md): revalidates analytics/consent separation, image-compress beacon payload, URL/localStorage helper, API relay storage boundary, JSON clear/reset gap and legacy setJS static scan.
