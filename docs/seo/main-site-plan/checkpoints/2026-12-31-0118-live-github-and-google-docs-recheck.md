@@ -3,10 +3,7 @@
 ## Verified GitHub state
 
 - Main repository: `yqh-core/dev-tools`; current Main HEAD `753aed541540a4db4a64173dcbb8db337b87c62f`; application-source baseline `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
-- PR [#945](https://github.com/yqh-core/dev-tools/pull/945) remains OPEN / Draft / documentation-only. Current head: `b4e164f8021e307686893e370d54265bf30347ac`; base: Main HEAD above.
-- Exact-head workflow run [Verify #52800820512](https://github.com/yqh-core/dev-tools/actions/runs/52800820512) completed SUCCESS and [CI #52800820536](https://github.com/yqh-core/dev-tools/actions/runs/52800820536) completed SUCCESS. Interpret the jobs, not only the aggregate conclusion: docs-only classifier and build passed; Main application validation, API Studio validation and CI job were SKIPPED by the docs-only path. A separate Cloudflare Pages: apistudio check was still IN_PROGRESS at the last check. No Main application/Production acceptance is established by these results.
-- Open main-repo work remains #730 (Production deployment-transition marker parity), #787 (browser persistence / privacy accuracy), #196 (AdSense/CMP account evidence), and #64 (SEO growth backlog). #622 is closed and #629 merged; do not repeat.
-- Preserve 121 canonical routes / 26 keyword clusters, six-video methodology v1.0, SEO Growth Engineering Skill v1.0.6, 30% guide-novelty safeguard, English-first architecture and S1–S12 / S1′ public-copy freeze.
+- PR [#945](https://github.com/yqh-core/dev-tools/pull/945) remains OPEN / Draft / documentation-only. The latest observed pre-checkpoint PR head had Verify #52800820512 and CI #52800820536; both workflow-level conclusions were SUCCESS. Docs-only classification and build passed; Main application validation, API Studio validation and the CI job were SKIPPED. Cloudflare Pages: apistudio was still IN_PROGRESS at last observation. This checkpoint commit advances the PR branch, so read the live head/checks for the current commit; do not transfer prior results. No Main application or Production acceptance is established.
 
 ## Main closure gates
 
