@@ -1,3 +1,25 @@
+## Latest Main continuation — 2026-12-31 05:14 +08
+
+- [05:14 GitHub, WSL and Google Search reconciliation addendum](main-site-plan/checkpoints/2026-12-31-0507-live-seo-reconciliation.md#0514-reconciliation-addendum--2026-12-31-08).
+- PR #960 remains Draft/open; see the live PR page for current head and exact-head checks. The checkpoint records the initial 05:14 observation; subsequent docs-only corrections advanced the branch.
+- WSL is owner-local WSL2 Ubuntu 24.04; no separate repository URL is required. This connector cannot execute the local shell; no WSL test is claimed.
+- No traffic/GSC/GA4/ranking/query-volume/ad-performance/revenue data accessed. Main-only; no application, public-copy, Production, consent, ad or partner changes.
+
+---
+
+## Latest Main continuation — 2026-12-31 05:07 +08
+
+- [05:07 live GitHub and Google Search reconciliation checkpoint](main-site-plan/checkpoints/2026-12-31-0507-live-seo-reconciliation.md).
+- Documentation Main HEAD: `c67c4759b7a0eabb9005337ff26859fb21b9b984`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
+- SEO production crawl wrapper #52839931648 passed change detection; substantive crawl, deployment wait and quality gates were skipped due docs-only classification. No new Production acceptance.
+- Preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, SEO Skill v1.0.6, 30% novelty safeguard, English-first architecture, all-free/local-first and S1–S12 / S1′ freeze.
+- #622 CLOSED; #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN; #64 remains source of truth.
+- Official Dec 2026 Search Central updates were rechecked. No UGC/video-specific feature work, new routes, AI-only SEO layer, query-fanout pages or sitemap timestamp churn applies. Improve task completion and trust on existing pages.
+- WSL remains owner-local Ubuntu 24.04; no local execution claimed. Exact WSL repository/handoff is still needed to integrate the user's newly prepared open-source environment.
+- No traffic/GSC/GA4/ranking/query-volume/ad-performance/revenue data accessed. Affiliate/lead outreach NOT SENT pending privacy/legal/release clearance and partner vetting. No application/public-copy/Production changes.
+
+---
+
 ## Latest Main continuation — 2026-12-31 04:25 +08
 
 - [04:18 Google and route reconciliation checkpoint](main-site-plan/checkpoints/2026-12-31-0418-google-and-route-reconciliation.md), with a 04:25 addendum for Google's official 2026 year-end Search Central recap.
