@@ -1,3 +1,9 @@
+## Latest authoritative continuation — 2026-12-30 10:56 +08
+
+See [the 10:56 Google chronology correction and Main closeout](main-site-plan/checkpoints/2026-12-30-1056-google-chronology-and-main-closeout.md). Parent Main HEAD: `ec8154fe31ad9263bb68a43180b39aa2fb98b972`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Corrects the 10:39 note: JavaScript noindex (Dec 15) and JS canonicalization (Dec 17) are **December 2025** changelog items, not 2026. Current 2026 Search Central changelog checked through Dec 11. PR #876/#878 merged documentation-only; #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. JSON Formatter live-copy/source mismatch recorded for post-freeze correction. Main-only, all-free, partner outreach NOT SENT; no traffic/search-performance data accessed.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 10:39 +08
 
 See [the 10:39 Google JavaScript SEO guidance refresh](main-site-plan/checkpoints/2026-12-30-1039-google-js-guidance-refresh.md). Parent Main HEAD: 3b20fdc687eeb1345926fc13c549c26e84c2d666; application-source baseline remains 63719cfc0c1caad17798a47f0c0edf954ee92c13. Adds the official Dec 15 JavaScript noindex clarification and Dec 17 canonicalization clarification as explicit original-HTML/rendered-DOM regression criteria. No source defect or application change is claimed. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN; partner outreach NOT SENT. Main-only, all-free, no traffic/search-performance data accessed.
