@@ -1,5 +1,36 @@
 # DigDevBox Main SEO live reconciliation — 2026-12-31 05:07 +08
 
+## 05:14 reconciliation addendum — 2026-12-31 +08
+
+### Exact GitHub state
+- PR #960 remains Draft/open at head `85e2e8c18dd5a9c0d7ef7ca9b2364c5f8899c183`. Exact-head Build and docs-only classifiers succeeded; CI, Main Validation and API Studio validation were skipped by the documented docs-only classifier; the Cloudflare Pages apistudio check was still IN_PROGRESS at the latest check read. The aggregate commit status is pending. Keep Draft; do not call skipped application checks a product pass.
+- The repository's latest observed main commit remains `c67c4759b7a0eabb9005337ff26859fb21b9b984`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. These are different evidence identities.
+
+### Corrected WSL handoff
+- The authoritative Main handoff in Issue #64 and #730 identifies the available execution environment as the owner's local WSL2 Ubuntu 24.04. A separate WSL GitHub repository URL is **not required** and must not be requested as a prerequisite.
+- This GitHub connector can read and write GitHub but cannot invoke the owner's local shell. Therefore no local WSL command, build, browser test or deployment-transition probe is claimed here. The owner-supplied 2026-12-29 64/64 steady-state sample remains bounded evidence, not independently re-executed acceptance.
+- Continue to use the owner-local WSL2 path for quota-sensitive local validation when the owner executes or supplies its output; do not substitute DigImg's scoped runner, dispatch duplicate hosted Actions, or consume known blocked hosted capacity.
+
+### Google Search Central and community recheck
+- The live official December 2026 Search Central documentation changelog currently lists Dec 7 sitemap/robots-blocked-redirect/multilingual guidance, Dec 4 favorites documentation, and Dec 2 AI-feature documentation consolidation and related updates. Do not repeat the previously listed Dec 11 UGC/Q&A and Dec 9 video items as confirmed entries in this changelog without a separate official source.
+- Google's JavaScript SEO guidance confirms crawl → render → index; Google parses crawlable href links from the initial response and rendered HTML, queues 200 pages for rendering subject to indexing directives, and recommends server-side/pre-rendering for user and crawler performance. Keep source and rendered canonical aligned; do not use JavaScript to remove an initial noindex.
+- Search Central Community threads from Dec 19 and Dec 22 show other tool sites discussing discovered-not-indexed states, static link discovery, templated interactive pages and crawl prioritization. These are anecdotes, not diagnosis or ranking rules for DigDevBox. No DigDevBox traffic, GSC, indexing, ranking or query-volume data was accessed.
+- Practical implication remains unchanged: no route expansion or mass-generated copy. Strengthen the existing tool's actual task completion, correctness, error recovery, input/output handling, accessibility, mobile usability, static discoverability and contextual internal links.
+
+Sources checked 2026-12-31:
+- https://developers.google.com/search/updates
+- https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+- https://developers.google.com/search/docs/essentials/spam-policies
+- https://support.google.com/webmasters/thread/482327575/many-similar-tool-pages-discovered-but-not-indexed-on-a-new-site-%E2%80%94-best-practices
+- https://support.google.com/webmasters/thread/481941977/blogger-tool-pages-discovered-not-indexed-never-crawled-despite-sitemap-links
+
+### Scope and sequencing
+- #730 remains OPEN/fail-closed; #787 remains OPEN for one integrated source + UX + tests + EN/ZH policy remediation after the release and formal copy-clearance gates; #196 remains BLOCKED/UNKNOWN. #64 remains the SEO source of truth.
+- No product source, public copy, route, metadata, sitemap, robots, Production, Cloudflare, DNS, consent, ads/CMP, billing or partner settings changed. No outreach or lead-data transfer occurred.
+- Next action: keep PR #960 Draft until the exact-head Cloudflare check reaches a terminal state and its scope is understood; correct this WSL handoff in the canonical plan; preserve the #730 natural-deployment diagnostic and #787 integrated privacy batch. No traffic inspection.
+
+---
+
 **Scope:** DigDevBox Main only — `yqh-core/dev-tools` / https://www.digdevbox.com/. Sister-site SEO remains deferred. This is a documentation/evidence checkpoint, not application or Production acceptance.
 
 ## Live GitHub state — VERIFIED 2026-12-31 05:07 +08
@@ -36,7 +67,7 @@
 
 Checked the live official documentation on 2026-12-31:
 
-- December 2026 Search Central changelog: Dec 11 UGC forum/Q&A eligibility; Dec 9 explicit-video crawling; Dec 7 sitemap `lastmod` W3C Datetime/time-zone and XML guidance; Dec 4 Favorites button documentation; Dec 2 AI-feature documentation consolidation and feature availability changes. UGC/forum and explicit-video updates do not apply to DigDevBox's current developer-tool product.
+- December 2026 Search Central changelog entries verified in the live changelog include Dec 7 sitemap/robots-blocked-redirect/multilingual guidance, Dec 4 favorites documentation, and Dec 2 AI-feature documentation consolidation and related updates. Do not treat Dec 11 UGC/Q&A and Dec 9 video items as confirmed entries in this changelog without a separate official source.
 - JavaScript SEO remains a crawl → render → index pipeline. Keep meaningful initial HTML, crawlable real `<a href>` links, meaningful HTTP status codes and source/rendered canonical agreement. A 200 response is not proof of index selection.
 - Sitemap `lastmod` must be consistently verifiable and represent a significant page update; when a time is included it needs a timezone offset. Current Main intentionally omits `lastmod` until trustworthy per-route significant-change timestamps exist. Do not insert build timestamps.
 - Spam policies explicitly prohibit doorway pages and substantially similar pages created primarily to target similar queries. Keep the existing 121 routes / 26 clusters; no commodity route expansion, keyword-fanout pages, bulk paraphrasing, AI-only SEO layer or speculative schema.
@@ -55,8 +86,8 @@ Community examples:
 
 - The known execution environment is owner-local WSL2 Ubuntu 24.04. The connected GitHub repository inventory has not exposed a separate WSL environment repository; this GitHub connector cannot execute the owner's local shell.
 - No WSL command, local test, build, browser probe or deployment-transition sample is claimed in this checkpoint.
-- The user reports having prepared an open-source WSL environment to reduce dependence on GitHub-hosted quotas. To integrate it into this workflow, its exact repository URL or accessible handoff is still required. Do not substitute the DigImg-only runner or another project's runner.
-- Do not dispatch duplicate Actions or consume known blocked hosted capacity. Use local WSL for builds/tests when its actual repository and execution handoff are available; use hosted GitHub checks only where the repository's acceptance rules require them.
+- The authoritative Main handoff in Issue #64 and #730 identifies the available execution environment as the owner's local WSL2 Ubuntu 24.04. A separate WSL GitHub repository URL is not required and must not be requested as a prerequisite. This GitHub connector cannot invoke the owner's local shell; no local WSL command or test is claimed. Do not substitute the DigImg-only runner or another project's runner.
+- Do not dispatch duplicate Actions or consume known blocked hosted capacity. Use the owner-local WSL2 path for quota-sensitive local validation when the owner executes or supplies its output; use hosted GitHub checks only where the repository's acceptance rules require them.
 
 ## Commercialization — preserve the free-first model
 
@@ -71,4 +102,4 @@ Community examples:
 - No GSC, GA4, traffic, clicks, impressions, rankings, search volume, ad performance or revenue data accessed.
 - No application source, public copy, routes, canonical, sitemap, robots, Production, Cloudflare, DNS, analytics, consent, ads/CMP, billing, runner or partner settings changed.
 - No Production deployment or Google indexing claim made.
-- **Next:** keep #730 fail-closed until the next natural Main application deployment provides paired transition evidence; prepare #787's integrated source/UX/test remediation without editing protected legal copy; request the exact WSL environment repository/handoff to enable local execution. Continue existing-route quality work only within the current release and copy gates.
+- **Next:** keep PR #960 Draft until the exact-head Cloudflare check reaches a terminal state and its scope is understood; keep #730 fail-closed until the next natural Main application deployment provides paired transition evidence; prepare #787's integrated source/UX/test remediation without editing protected legal copy. Continue existing-route quality work only within the current release and copy gates.
