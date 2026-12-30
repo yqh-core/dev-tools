@@ -75,3 +75,26 @@ This checkpoint is documentation/research only. No app source, public copy, rout
 - Google Search Central Community, tool-site differentiation discussion: https://support.google.com/webmasters/thread/482677306/my-website-s-pages-are-not-getting-indexed-by-google-after-hosting-downtime-despite-successful-craw
 - Google Search Central Community, relaunched site and thin/templated pages: https://support.google.com/webmasters/thread/482646852/relaunched-in-november-google-showed-16-pages-then-dropped-most-of-them-in-december
 - Competitor feature surfaces: https://jsonfmt.dev/about ; https://jsonwiz.com/json-diff
+
+
+## 2026-12-30 14:03 +08 — connected GitHub inventory and current PR gate
+
+### Repository / WSL discovery
+- Enumerated the connected `yqh-core` owner repository inventory: 18 repositories were returned. A repository search for `wsl` under this owner returned no results; a connected-installed-repository search for `wsl` also returned no results.
+- This is a bounded inventory result, not proof that a differently named repository or an external repository does not exist. No separate WSL environment repository or entrypoint is currently identified from connected GitHub evidence.
+- The known Main execution environment remains owner-local WSL2 Ubuntu 24.04 with `docs/operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md`. The GitHub connector cannot execute that local shell. Do not claim WSL tests, benchmarks or probes; do not confuse it with the DigImg-scoped runner.
+
+### Current repository and PR state
+- Reconfirmed Main HEAD: `221f0f98d51f50fb8418f207a568e254f06b4b91`; the documented application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
+- PR #914 remains OPEN / Draft at head `a6899f7ee6f50691c6d2b8e17b2013a6c99fd57c`. Exact-head docs checks: build SUCCESS and docs classifiers SUCCESS; Main validation, API Studio validation and CI SKIPPED by docs-only classification; Cloudflare Pages API Studio check was IN_PROGRESS at inspection. No application or Production acceptance is implied. Do not dispatch or repeat Actions merely to seek green statuses.
+- Main SEO remains gated by #730 deployment-transition marker parity (OPEN/fail-closed), #787 privacy/persistence accuracy (OPEN), and #196 owner-side AdSense/CMP evidence (BLOCKED/UNKNOWN). Homepage visual #627 is CLOSED 8/8; Production crawl last recorded 260/260 HTTP 200. These independent states must not be conflated.
+
+### Fresh Google Search Central delta
+- Rechecked the official documentation updates and AI optimization guide. The guide's latest revision is 2026-12-02 and reiterates foundational SEO, non-commodity usefulness and crawlable technical structure; it explicitly rejects query/fan-out page proliferation as a ranking tactic and says no special llms.txt, AI-only schema or content chunking is required.
+- The December changelog also records the Dec 7 sitemap XML / W3C Datetime timezone clarification for timed `lastmod` values and Dec 1 generative-AI Search Console reporting updates. No reporting data was accessed. Existing source inspection says Main currently emits no `lastmod`; do not fabricate timestamps or alter sitemap output just to adopt an optional field.
+- Sources: https://developers.google.com/search/updates ; https://developers.google.com/search/docs/fundamentals/ai-optimization-guide ; https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap .
+
+### Execution boundary
+- No traffic, GSC, GA4, ranking, search-volume, ad-performance or revenue data accessed.
+- No app source, public copy, routes, canonical, robots, sitemap, Production, Cloudflare, DNS, analytics, consent, ads, billing, runner or partner settings changed. No partner email, affiliate placement, lead capture or data transfer was initiated.
+- Next step remains: do not manufacture a deployment for #730; continue only source-evidenced, bounded #787 work under the release and S1–S12 / S1′ clearance gates; keep #196 blocked until exact owner-side evidence exists. All tools remain free/local-first; sister-site SEO stays sequenced after Main closeout.
