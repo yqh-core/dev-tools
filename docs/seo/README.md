@@ -1,3 +1,13 @@
+## Latest authoritative continuation — 2026-12-31 02:36 +08
+
+See [the 02:36 Google Search Central chronology correction](main-site-plan/checkpoints/2026-12-31-0236-google-guidance-date-correction.md). Documentation Main baseline: 6bf124312a5cac2601d616fa844ba7f67117d572 (PR #951 merged); application-source baseline remains 63719cfc0c1caad17798a47f0c0edf954ee92c13. This documentation-only correction does not validate application code or Production.
+
+Main-only; preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN; #64 remains the Main SEO source of truth; #197 excluded because it requires traffic/GSC data. WSL owner-local WSL2 Ubuntu 24.04; no local shell execution claimed. All tools free/local-first. Affiliate/lead outreach NOT SENT pending #787, formal EN/ZH clearance and named-partner vetting. No traffic/GSC/GA4/ranking/query-volume/ad-performance/revenue data accessed; no application, public-copy or Production change.
+
+Chronology correction: JavaScript canonicalization is Dec 17 **2025**, and JavaScript/noindex is Dec 15 **2025**; Dec 7 sitemap guidance and Dec 2 AI-guide consolidation are **2026** updates. Technical decisions remain unchanged.
+
+---
+
 ## Latest authoritative continuation — 2026-12-31 01:47 +08
 
 See [the 01:47 Main SEO persistence source audit and Google guidance checkpoint](main-site-plan/checkpoints/2026-12-31-0147-persistence-source-audit.md). Main documentation base: `0f7b099ef516ecc3cadcb086ea8008a2589b5369` (PR #947 merged); exact push CI #52805866780 and Verify #52805866695 passed documentation-only classification/build; application validation lanes were skipped. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
