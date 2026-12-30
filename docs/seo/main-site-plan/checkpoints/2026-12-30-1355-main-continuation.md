@@ -42,3 +42,36 @@
 
 ## Validation boundary
 This checkpoint is documentation/research only. No app source, public copy, routes, canonical, robots, sitemap, Production, Cloudflare, DNS, analytics, consent, ads, billing, runner or partner settings changed. No local WSL execution or browser/network runtime test is claimed.
+
+
+## 2026-12-30 13:57 +08 — targeted Google sitemap and competitor/community delta
+
+### Official Google guidance checked
+- Re-read the current Search Central documentation changelog: https://developers.google.com/search/updates
+- The December 7, 2026 clarification says a sitemap `<lastmod>` value containing a time must use W3C Datetime with a timezone; it also preserves XML syntax guidance. This is a format clarification, not a reason to invent timestamps.
+- Source inspection of current Main `scripts/build-seo.mjs` confirms the generated XML currently emits `<loc>` and `<changefreq>`, but no `<lastmod>`. The existing route registry is `src/seo/routes.ts`; sitemap generation is build-time and derived from the route registries. Therefore the new timezone clarification does not expose a current `lastmod` defect: there is no `lastmod` value to validate.
+- Google does not use the sitemap `changefreq` field as a crawl instruction. Do not change the production sitemap in this documentation-only batch. If a future application change considers `lastmod`, first add truthful per-page modification metadata and tests; never stamp every URL with build time or a fabricated date. Keep sitemap URLs canonical and parity-checked.
+- Google Search Central Community examples dated Dec 25, 2026 reinforce that a technically valid, crawlable tool directory can still fail to differentiate itself. The accepted advice emphasizes a small set of genuinely distinctive tools, user-visible task value and useful category pages rather than keyword lists or repeated indexing requests. These are qualitative community opinions, not Google policy or a diagnosis of DigDevBox.
+  - https://support.google.com/webmasters/thread/482677306/my-website-s-pages-are-not-getting-indexed-by-google-after-hosting-downtime-despite-successful-craw
+  - https://support.google.com/webmasters/thread/482646852/relaunched-in-november-google-showed-16-pages-then-dropped-most-of-them-in-december
+
+### Competitor product-surface observations
+- Public competitor descriptions reviewed: https://jsonfmt.dev/about and https://jsonwiz.com/json-diff
+- Their published feature sets emphasize precise line/column validation, repair of malformed JSON, lazy tree rendering, path-level structural diff, JSONPath/schema workflows, conversion and local processing claims. These are competitor-published claims, not independent end-to-end verification or proof of demand.
+- DigDevBox decision: use these as a checklist for source-confirmed evaluation of existing JSON routes only. The defensible differentiator is reliable task completion (correctness, large/nested input handling, actionable diagnostics, safe local data behavior, keyboard/mobile usability), not copying a feature checklist or expanding route count. Do not create new routes or change public copy under the current gates.
+- Reddit and forum comments remain self-selected anecdotes; do not convert them into representative user research, ranking factors or market-size claims.
+
+### Execution / gate update
+- PR #914 exact-head check snapshot: `build` SUCCESS and documentation classifier SUCCESS; `main-validation`, `api-studio-validation` and `ci` were SKIPPED by docs-only classification. Cloudflare Pages API Studio job was still IN_PROGRESS at inspection. These results do not establish application CI, production crawl, visual, API Studio product acceptance or deployment acceptance.
+- #730 remains OPEN/fail-closed. Its next diagnostic is explicitly tied to the next natural Main application deployment; do not force a deployment to manufacture evidence.
+- #787 remains OPEN. Do not repeat completed route/storage inventories; continue only the bounded source/provider-retention and coordinated disclosure/regression gaps.
+- #196 remains BLOCKED/UNKNOWN pending exact owner-side AdSense Sites, Policy Center and CMP evidence. No review request, ad placement or consent mutation.
+- The latest connected-repository search did not identify a separate WSL-named repository. The existing Main runbook still describes owner-local WSL2 Ubuntu 24.04. No local shell access, WSL command, benchmark or probe is claimed. A differently named new repository/entrypoint cannot be safely inferred.
+- No traffic, GSC, GA4, rankings, search volume, ad-performance or revenue data accessed. No application source, public copy, sitemap, canonical, robots, Production, Cloudflare, DNS, analytics, consent, ads, billing, runner or partner settings changed.
+
+### Sources reviewed
+- Google Search Central documentation updates: https://developers.google.com/search/updates
+- Google sitemap build guidance: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+- Google Search Central Community, tool-site differentiation discussion: https://support.google.com/webmasters/thread/482677306/my-website-s-pages-are-not-getting-indexed-by-google-after-hosting-downtime-despite-successful-craw
+- Google Search Central Community, relaunched site and thin/templated pages: https://support.google.com/webmasters/thread/482646852/relaunched-in-november-google-showed-16-pages-then-dropped-most-of-them-in-december
+- Competitor feature surfaces: https://jsonfmt.dev/about ; https://jsonwiz.com/json-diff
