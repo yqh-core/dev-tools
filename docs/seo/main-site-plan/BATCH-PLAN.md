@@ -1992,3 +1992,8 @@ See [competitor pain-point research checkpoint](checkpoints/2026-12-30-competito
 ## WSL / runner inventory clarification — 2026-12-30
 
 See [WSL and runner inventory clarification](checkpoints/2026-12-30-wsl-inventory-clarification.md). The 18 accessible repositories include a Windows-only runner fleet in `digdevbox-design-system` and a DigImg-scoped `digimg-wsl2` runner; neither is a shared Main WSL runner. `netparse-ops-lab` uses GitHub-native remote workflow. The user's Main WSL2 Ubuntu 24.04 environment remains local-only from this session's perspective, documented by the Main WSL2 runbook; no local execution is claimed.
+
+
+## 2026-12-30 11:52 +08 — Live Google changelog verification
+
+Opened the official Search Central documentation changelog directly. Confirmed current 2026 entries for Dec 11 (UGC Fresh Data Program forum/Q&A eligibility), Dec 9 (explicit video-file crawling), Dec 7 (sitemap lastmod timezone and XML guidance), and Dec 2 (AI documentation consolidation). The UGC and explicit-video changes do not apply to DigDevBox's current developer-tool site; do not add forum/video markup or routes. Keep sitemap lastmod omitted when no verifiable significant-change timestamp exists. Correct chronology: JavaScript canonicalization (Dec 17) and JavaScript noindex (Dec 15) clarifications are December **2025**, not 2026; preserve their technical guidance without misdating them. No new Main implementation change is justified. Source: https://developers.google.com/search/updates.
