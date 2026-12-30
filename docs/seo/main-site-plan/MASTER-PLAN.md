@@ -1,3 +1,9 @@
+## Authoritative continuation — 2026-12-30 09:50 +08
+
+Continue from [the reconciled 09:50 Main checkpoint](checkpoints/2026-12-30-0950-followup-reconciliation.md). PR #858 is merged on current Main; PR #857 is stale/dirty and must not be merged as-is. Keep Main-only sequencing, 121 existing routes / 26 clusters, six-video method, S1–S12 / S1′ freeze, free/local-first model and no-traffic boundary. #730, #787 and #196 remain gated as documented; no application/Production acceptance is claimed.
+
+---
+
 ## Authoritative continuation — 2026-12-30 (post-PR #855)
 
 Continue from [the Main source inventory and privacy/trust checkpoint](checkpoints/2026-12-30-main-source-inventory-checkpoint.md). PR #855 merged as `c028467b239352f6d0156b67f8b2b949fb91bf08`; exact-head CI #52656558183 and Verify #52656558088 SUCCESS. Preserve the 121-route scope, six-video methodology, SEO Growth Engineering Skill, English-first architecture, 30% guide novelty safeguard and S1–S12 / S1′ freeze. The bounded 134-component/15-composable source scan is evidence for continuing #787, not proof of a complete privacy audit. Keep #787 and #730 open/fail-closed, all tools free/local-first, partner outreach unsent and AdSense blocked/unknown. No traffic/GSC/GA4 data accessed; no application or Production changes.
