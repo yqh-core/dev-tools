@@ -2229,3 +2229,8 @@ Continue from [the 14:08 Main continuation checkpoint](checkpoints/2026-12-30-13
 ## Latest authoritative continuation — 2026-12-30 19:17 +08
 
 Continue from [the 19:17 Main continuation checkpoint](checkpoints/2026-12-30-1917-main-continuation.md). PR #914 remains Draft; exact-head CI and Verify succeeded and the docs preview deployed, while product validation is skipped by docs-only classification. #730 remains OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. Google Search Central's Dec 15/17 JavaScript noindex/canonical clarifications were reviewed. The user reports a new open-source WSL environment, but its repository/entrypoint is not yet verifiable; the previous 18-repository inventory is historical and a fresh API inventory was rate-limited. No local WSL execution, traffic/Search Console data, app/Production change, or partner outreach. Preserve Main-only, all-free/local-first, 121 routes / 26 clusters, six-video method, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze.
+
+
+### 19:17 +08 addendum — WSL / runner security
+
+See [the 19:17 Main continuation checkpoint](checkpoints/2026-12-30-1917-main-continuation.md). GitHub confirms standard hosted runners for public repositories are free; moving this public repo's CI to a persistent owner WSL self-hosted runner is not a compute-cost optimization and introduces untrusted-fork execution risk. Keep local WSL for owner-run exact-SHA tests only unless a separately reviewed ephemeral isolation design is proven. API rate limits, compute, artifacts and cache are distinct limits. No runner registration, workflow mutation or local execution.
