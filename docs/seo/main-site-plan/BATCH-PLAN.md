@@ -1800,3 +1800,8 @@ Google 的《Optimizing your website for generative AI features on Google Search
 - **Data boundary:** no GSC, GA4, traffic, clicks, impressions, rankings, search-volume, ad-performance or revenue data accessed. No application source, public copy, route, canonical, robots, Sitemap generator, Production, Cloudflare, DNS, runner, billing, analytics, ads, CMP, consent or sister-site setting changed.
 
 **Next action order:** keep #730 fail-closed; continue the bounded #787 source/owner-evidence review; after both release/privacy gates close, choose one evidence-backed existing-route product-quality batch and ship source + tests + guide + acceptance together. Do not turn documentation-only validation into Production acceptance.
+
+
+## Mandatory operating discipline and latest checkpoint — 2026-12-30
+
+Follow [WORK-DISCIPLINE-FIRST-PRINCIPLE.md](../WORK-DISCIPLINE-FIRST-PRINCIPLE.md) for GitHub-first records, mature-practice research, autonomous machine-executable work, explicit skip-and-continue for human-only tasks, and strict evidence/release boundaries. The latest authoritative handoff is [the 09:45 continuation checkpoint](checkpoints/2026-12-30-0945-continuation.md).
