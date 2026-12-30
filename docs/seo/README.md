@@ -1,3 +1,11 @@
+## Latest Main continuation — 2026-12-31 05:53 +08
+
+- [05:53 GitHub merge and execution reconciliation](main-site-plan/checkpoints/2026-12-31-0553-reconcile-merge-and-next-gates.md).
+- PR #961 MERGED as `dc524471f25d97e984e7b50046e3b8cc49d12ee1`; exact merge-SHA push CI #52846115269 and Verify #52846115360 both SUCCESS (docs-only; application/Production acceptance not implied).
+- Application-source baseline `63719cfc0c1caad17798a47f0c0edf954ee92c13`; #730 OPEN/fail-closed, #787 OPEN, #196 BLOCKED/UNKNOWN, #64 source of truth.
+- Preserve 121 routes / 26 clusters, six-video methodology v1.0, Skill v1.0.6, 30% novelty safeguard, English-first single-URL, free/local-first and S1–S12 / S1′ freeze.
+- WSL is owner-local WSL2 Ubuntu 24.04; no local command/test claimed. No traffic/GSC/GA4/ranking/revenue data accessed; no partner outreach or tool-input transfer.
+---
 ## Latest Main continuation — 2026-12-31 05:41 +08
 
 - [05:41 Google Search and execution checkpoint](main-site-plan/checkpoints/2026-12-31-0541-google-search-and-execution.md).
