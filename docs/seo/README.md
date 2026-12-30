@@ -1,3 +1,11 @@
+## Latest authoritative continuation — 2026-12-30 09:27 +08
+
+- [DigDevBox Main current-state checkpoint](main-site-plan/checkpoints/2026-12-30-0927-current-state.md): live homepage / Basic Auth page review, latest Google Search Central update, current Main and application baselines, Production acceptance split, #730 / #787 gates, WSL identity boundary and free-only commercialization status.
+- Parent Main HEAD: `a4d48baf9ab5113200b9534926879fc1afcae8f2` after documentation-only PR #848; exact push CI #52537521780 and Verify #52537521796 SUCCESS. Application-source baseline: `63719cfc0c1caad17798a47f0c0edf954ee92c13`; exact source-baseline CI #52433248412 and Verify #52433248361 SUCCESS. No new application deployment or Production acceptance is implied.
+- #730 remains OPEN / fail-closed; #787 remains OPEN; partner outreach NOT SENT; AdSense #196 BLOCKED / UNKNOWN. No traffic/GSC/GA4/search-performance data accessed.
+
+---
+
 ## Latest authoritative continuation — 2026-12-29 22:03 +08
 
 - [DigDevBox Main current-state checkpoint](main-site-plan/checkpoints/2026-12-29-2203-current-state.md): reconciles PR #847 merge-SHA CI/Verify and post-merge workflow job skips; records latest #787 source-inventory delta, current WSL repository/access boundary, Google Search Central and Community updates, competitor direction and all-free commercialization gates.
