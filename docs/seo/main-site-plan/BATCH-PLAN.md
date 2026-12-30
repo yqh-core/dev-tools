@@ -1,3 +1,9 @@
+## Authoritative continuation — 2026-12-30 09:50 +08
+
+See [the 09:50 Main SEO checkpoint](checkpoints/2026-12-30-0950-continuation.md), [the mandatory GitHub-first work discipline](../WORK-DISCIPLINE-FIRST-PRINCIPLE.md) and [the merged competitor / Google Search evidence delta](competitor-google-search-evidence-delta-2026-12-30.md). Main documentation HEAD is `c50f842ea30801d71ff70e829353acd1a49b68ed`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Production Crawl last recorded PASS 260/260 HTTP 200; homepage visual #627 CLOSED 8/8; marker parity #730 OPEN / fail-closed; privacy/trust #787 OPEN. All tools free/local-first; partner outreach NOT SENT; AdSense #196 BLOCKED / UNKNOWN. No GSC/GA4/traffic/search-performance data accessed.
+
+---
+
 ## Authoritative continuation — 2026-12-30 09:32 +08
 
 See [the 2026-12-30 post-merge reconciliation](checkpoints/2026-12-30-0932-postmerge-reconciliation.md). Main HEAD is `794ed16b98575d7e3c0b070bbd7299f6cbee197a` after documentation-only PR #850; exact push CI #52655227845 and Verify #52655227871 are terminal SUCCESS. Post-merge SEO crawl, API Studio smoke and post-deploy smoke wrappers completed SUCCESS, but their Production crawl / smoke / homepage visual jobs were SKIPPED because the change was documentation-only. No new application deployment or Production acceptance is implied. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Production Crawl remains last recorded 260/260 HTTP 200; homepage visual #627 CLOSED 8/8; marker parity #730 OPEN / fail-closed; privacy/trust #787 OPEN. All tools remain free/local-first; partner outreach NOT SENT; AdSense #196 BLOCKED / UNKNOWN. No GSC/GA4/traffic/search-performance data accessed.
