@@ -1,3 +1,9 @@
+## Authoritative continuation — post-PR #863, 2026-12-30
+
+Continue from [the post-PR #863 Main reconciliation](checkpoints/2026-12-30-post-pr863-reconciliation.md). Main HEAD is `f6ab111bf582e20dfcdc7b2ee55a2fc54aa0dd6b`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Preserve 121 existing routes / 26 clusters, six-video methodology, SEO Growth Engineering Skill v1.0.6, English-first architecture, 30% guide novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. All tools free/local-first; no traffic data or sister-site SEO until Main closeout.
+
+---
+
 ## Authoritative continuation — 2026-12-30 09:57 +08
 
 Continue from [the current-Main source-review checkpoint](checkpoints/2026-12-30-0957-current-main-source-review.md). Current Main HEAD at review is `0e57708eabda2b0d650932092fe8ddafe8b1482b`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Preserve 121 existing routes / 26 clusters, six-video methodology, SEO Growth Engineering Skill v1.0.6, English-first architecture, 30% guide novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. All tools free/local-first; no traffic data or sister-site SEO.

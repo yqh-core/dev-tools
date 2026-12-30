@@ -1,3 +1,11 @@
+## Latest authoritative continuation — post-PR #863, 2026-12-30
+
+- [Post-PR #863 Main reconciliation](main-site-plan/checkpoints/2026-12-30-post-pr863-reconciliation.md): Main HEAD `f6ab111`; application-source baseline `63719cfc`; 116 commits between them are documentation-only. PR #863 merged and exact-head docs-only Verify Build passed; application validations were skipped by docs-only classification.
+- Stale PRs #859 and #861 are closed. Their unique affiliate and qualified-lead email drafts are preserved in the canonical partner-preparation document and remain NOT SENT.
+- #730 remains OPEN/fail-closed; #787 remains OPEN; #196 remains BLOCKED/UNKNOWN. Preserve Main-only, six-video, free/local-first, S1–S12 / S1′ and no-traffic boundaries.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 09:57 +08
 
 - [Current-Main source-review checkpoint](main-site-plan/checkpoints/2026-12-30-0957-current-main-source-review.md): reconciles Main HEAD `0e57708`, records two additional shared-layout localStorage preferences under #787, confirms the 115-commit documentation-only delta from the application-source baseline, and preserves unsent affiliate/lead email drafts.

@@ -1,3 +1,9 @@
+## Authoritative continuation — post-PR #863, 2026-12-30
+
+See [the post-PR #863 Main reconciliation](checkpoints/2026-12-30-post-pr863-reconciliation.md). Current Main HEAD is `f6ab111bf582e20dfcdc7b2ee55a2fc54aa0dd6b`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`; the 116-commit delta is docs-only. PR #863 exact-head Verify Build passed; Main/API Studio validations were skipped by docs-only classification. #730 OPEN/fail-closed, #787 OPEN, #196 BLOCKED/UNKNOWN. Partner email drafts are in Main but NOT SENT. Keep all tools free/local-first and do not inspect traffic/search-performance data.
+
+---
+
 ## Authoritative continuation — 2026-12-30 09:57 +08
 
 See [the current-Main source-review checkpoint](checkpoints/2026-12-30-0957-current-main-source-review.md). Main HEAD at review: `0e57708eabda2b0d650932092fe8ddafe8b1482b`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. The 115 commits between them are documentation-only. #787 now includes two additional shared-layout preference keys; #730 remains OPEN/fail-closed; #196 remains BLOCKED/UNKNOWN. Partner email drafts are preserved but NOT SENT. Main-only, all-free/local-first and no-traffic boundaries remain.
