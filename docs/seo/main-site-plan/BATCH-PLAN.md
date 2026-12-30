@@ -1,3 +1,9 @@
+## Latest authoritative continuation — 2026-12-30 10:56 +08
+
+Continue from [the 10:56 Google chronology correction and Main closeout](checkpoints/2026-12-30-1056-google-chronology-and-main-closeout.md). Parent Main HEAD: `ec8154fe31ad9263bb68a43180b39aa2fb98b972`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. PR #876 competitor research and PR #878 affiliate-terms recheck are merged documentation-only. Corrects the prior changelog year attribution: Dec 15/17 JavaScript guidance is from **2025**; latest 2026 Search Central updates verified through Dec 11. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. JSON Formatter live/source copy mismatch queued behind S1–S12 / S1′ clearance. Main-only, all-free/local-first, partner outreach NOT SENT; no traffic/search-performance data accessed.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 10:46 +08
 
 Continue from [the 10:46 current-Main review checkpoint](checkpoints/2026-12-30-1046-current-main-review.md). Main HEAD at review: `6a0f2caf9cc454a1f1c2e477047f8782a01828ee`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Google Search Central Dec 7/9/11 updates were checked against the current sitemap, canonical and app-shell implementation; no new source defect or required production change was established. PR #876 competitor research remains OPEN / unmerged. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. Main-only, all-free/local-first; partner drafts NOT SENT; no traffic/search-performance data accessed.
