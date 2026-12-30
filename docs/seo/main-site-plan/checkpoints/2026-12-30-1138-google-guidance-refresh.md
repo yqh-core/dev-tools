@@ -52,3 +52,9 @@ Reviewed the current official documentation and update chronology:
 
 ## Evidence boundary
 This is a documentation and research checkpoint only. It does not prove a new application deployment, Production acceptance, Google indexing, ranking, traffic, affiliate approval or revenue.
+
+## December 29 Search Central year-end recap
+Google Search Central published its 2026 recap on 2026-12-29: https://developers.google.com/search/blog/2026/12/thank-you-2026
+The recap highlights the year's new generative-AI performance reports and query groups, expanded crawling documentation (including Google-Agent / agentic crawling and CDN migration), guidance on identifying Search traffic, and evaluation of third-party SEO tools. It also reinforces that foundational SEO remains relevant despite new AI surfaces.
+
+**Main-site application:** keep existing crawl/render/index and HTML pre-render checks; monitor bot-specific access only through safe, purpose-limited technical diagnostics (not traffic analytics); retain source-level and exact-SHA evidence; evaluate third-party SEO tooling critically; do not create an AI-only optimization architecture or add bot allow/deny rules without a documented product requirement. This recap does not authorize any analytics query or traffic review.
