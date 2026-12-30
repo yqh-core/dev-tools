@@ -274,3 +274,11 @@ DigDevBox
 [Contact email]
 
 **Sending checklist:** replace every placeholder; verify the exact recipient and official application channel; re-open current terms; remove any claim that cannot be proven; do not attach traffic or revenue figures; obtain explicit owner approval; keep status NOT SENT until the message is actually sent by the owner.
+
+## Google Search commercial-link quality guardrails — 2026-12-31
+
+- Google permits affiliate monetization, but affiliate links must be qualified with `rel="sponsored"` (preferred; `nofollow` remains acceptable). Apply this to every paid/commissioned outbound link, whether manually authored or dynamically generated.
+- Affiliate participation does not justify thin affiliate pages. Any future comparison or recommendation must add independent value such as original hands-on evaluation, meaningful criteria, task-specific pros/cons, current verified terms or a useful workflow integration. Do not copy merchant descriptions or create template pages solely to capture search variants.
+- Do not buy/sell links for ranking, run excessive link exchanges, or accept paid guest/sponsored posts that pass ranking credit. Commercial placements must be transparently disclosed to visitors and properly qualified for Search.
+- Keep affiliate referrals distinct from qualified-lead transfers. A lead flow requires a named recipient, exact purpose and minimum fields, an optional user-initiated submission, explicit revocable consent, retention/deletion and downstream-sharing terms. Tool inputs, credentials, files, API payloads and saved workspaces are never leads.
+- Official references: https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links ; https://developers.google.com/search/docs/essentials/spam-policies ; https://developers.google.com/search/blog/2021/07/link-tagging-and-link-spam-update .
