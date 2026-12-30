@@ -1,6 +1,6 @@
 ## Latest authoritative continuation — post-PR #868, 2026-12-30
 
-See [the post-PR #868 checkpoint](main-site-plan/checkpoints/2026-12-30-post-pr868-current-state.md). Main HEAD is `f0b390e8da245b6284277865ad989b40614a636c`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`; compare confirms 120 commits ahead, all changed paths under `docs/seo/**`. PR #868 exact merge-SHA CI #52661065185 and Verify #52661065246 passed under docs-only classification; Main/API Studio validation and Production crawl/smoke jobs were skipped as intended. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. All tools free/local-first; partner drafts NOT SENT; no traffic/search-performance data accessed.
+See [the post-PR #868 checkpoint](checkpoints/2026-12-30-post-pr868-current-state.md). Main HEAD is `f0b390e8da245b6284277865ad989b40614a636c`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`; compare confirms 120 commits ahead, all changed paths under `docs/seo/**`. PR #868 exact merge-SHA CI #52661065185 and Verify #52661065246 passed under docs-only classification; Main/API Studio validation and Production crawl/smoke jobs were skipped as intended. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. All tools free/local-first; partner drafts NOT SENT; no traffic/search-performance data accessed.
 
 ---
 
