@@ -1,3 +1,11 @@
+## Latest authoritative continuation — 2026-12-30 11:32 +08
+
+Continue from [the 11:28 persistence-key inventory checkpoint](main-site-plan/checkpoints/2026-12-30-1128-persistence-key-inventory.md), including its 11:32 Google Search Central and Search Central Community research addendum. Parent Main HEAD `a5213c60e47f4e5d806a5f3e129c4a8b73c52106`; application-source baseline `63719cfc0c1caad17798a47f0c0edf954ee92c13`. The addendum reinforces people-first, task-complete pages, real crawlable internal links, and the distinction between fetchability and indexing; community posts are qualitative evidence only, not ranking rules. It does not authorize route expansion or public-copy changes.
+
+Preserve Main-only scope, 121 routes / 26 clusters, six-video methodology, SEO Growth Engineering Skill v1.0.6, English-first architecture, 30% guide novelty safeguard and S1–S12 / S1′ freeze. Production Crawl last recorded PASS 260/260; homepage visual #627 CLOSED 8/8; marker parity #730 OPEN/fail-closed; privacy/data-flow #787 OPEN; AdSense #196 BLOCKED/UNKNOWN. All tools remain free/local-first; partner outreach NOT SENT; no GSC, GA4, traffic or search-performance data accessed. The separately described WSL repository remains unidentified; no local shell execution is claimed.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 11:28 +08
 
 Continue from [the 11:28 persistence-key inventory checkpoint](main-site-plan/checkpoints/2026-12-30-1128-persistence-key-inventory.md). This checkpoint follows parent Main HEAD `a5213c60e47f4e5d806a5f3e129c4a8b73c52106` and application-source baseline `63719cfc0c1caad17798a47f0c0edf954ee92c13`. It adds exact source evidence to Issue #787 for JSON Formatter, JSON Workspace, API Debugger's one-time localStorage handoff, and WHOIS input persistence / Clear semantics. Documentation-only; no application deployment or Production acceptance.
