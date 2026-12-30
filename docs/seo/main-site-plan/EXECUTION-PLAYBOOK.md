@@ -187,7 +187,7 @@ Google 当前建议的 Core Web Vitals 良好目标是 LCP ≤ 2.5s、INP < 200m
 
 ### 已确认的 Google 官方依据
 
-- [2026 Search Central docs updates](https://developers.google.com/search/updates)：2026-12-15 JavaScript/noindex、2026-12-17 JavaScript canonicalization。
+- [Search Central documentation updates](https://developers.google.com/search/updates)：2026-12-15 JavaScript/noindex 与 2026-12-17 JavaScript canonicalization 属于 **2025 年 12 月**，不是 2026 年；2026 年 12 月的适用更新包括 Dec 7 Sitemap `lastmod` 时区要求。Dec 11 的 UGC Fresh Data Program 与 Dec 9 的 explicit-video 抓取说明不适用于当前开发者工具站。
 - [Spam policies](https://developers.google.com/search/docs/essentials/spam-policies)：scaled content abuse、doorway abuse、misleading functionality。
 - [Sitemap overview](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview)：Sitemap 帮助发现，不保证爬取/索引。
 - [Page experience](https://developers.google.com/search/docs/appearance/page-experience)：没有单一页面体验排名信号；CWV 是体验指标之一。
@@ -198,15 +198,18 @@ Google 当前建议的 Core Web Vitals 良好目标是 LCP ≤ 2.5s、INP < 200m
 一个工具的竞品研究完成，不等于工具改造完成；一个代码 PR 合并，也不等于生产接受。每条路由分别管理 `RESEARCHED`、`DECIDED`、`IN_PROGRESS` 和 `PRODUCTION_ACCEPTED` 状态。不要把 121 条路由的研究进度汇总成虚假的“SEO 100% 完成率”。
 
 
-## 10. 最新 Google Search Central 规则核对（2026-12-18）
+## 10. 最新 Google Search Central 规则核对（截至 2026-12-30）
 
 本方法应按 Google Search Central 官方更新调整，不按第三方 SEO 传闻调整：
 
-- Dec 17 JavaScript canonicalization：原始 HTML canonical 与渲染后 canonical 应一致；无法保证时，不要在原始 HTML 先输出随后由 JS 改为其他地址的 canonical。
-- Dec 15 JavaScript noindex：若初始 HTML 含 noindex，Google 可能跳过 JS 渲染；需要索引的页面应在原始 HTML 可索引。
-- Dec 7 Sitemap lastmod：使用 W3C Datetime；若提供时间必须带时区。仅页面主内容、结构化数据或重要链接发生重大更新时改变 lastmod，不因 copyright 年份更新。
-- Dec 9 smaller core updates：Google 会持续做较小的核心系统更新，持续改进内容不需要等待一次大 Core Update；不对某项修改承诺排名变化。
-- Sitemap 帮助发现 URL 但不保证抓取或索引；正确内链仍是发现与信息架构基础。
+- **2025-12-17 JavaScript canonicalization**：原始 HTML canonical 与渲染后 canonical 应一致；无法保证时，不要在原始 HTML 先输出随后由 JS 改为其他地址的 canonical。
+- **2025-12-15 JavaScript noindex**：Google 遇到 `noindex` 时可能跳过渲染和 JavaScript 执行；若页面可能需要被索引，不要在原始 HTML 中预置 `noindex`。
+- **2026-12-07 Sitemap `lastmod`**：使用 W3C Datetime；若提供时间必须带时区。仅页面主内容、结构化数据或重要链接发生重大更新时改变 `lastmod`，不因 copyright 年份更新。
+- **2025-12-09 smaller core updates**：Google 会持续做较小的核心系统更新，持续改进内容不需要等待一次大 Core Update；不对某项修改承诺排名变化。
+- **2026-12-11 UGC Fresh Data Program**：更新针对论坛/Q&A 平台的资格说明，与 DigDevBox 当前工具站无直接适用关系，不因此新增论坛或 Q&A 页面。
+- **2026-12-09 explicit-video crawling**：针对托管大量 explicit video 的网站；DigDevBox 不属于该场景，不采取相关实现动作。
+- **2026-12-02 AI optimization guide consolidation**：以现行 AI optimization guide 为准，保持普通 SEO 基础与非同质化任务价值，不建立独立 AEO/GEO 技术体系。
+- Sitemap 帮助发现 URL 但不保证抓取或索引；重要内部链接使用可抓取的 `<a href>`，锚文本简洁且描述目标任务。
 - 面向论坛/Q&A 的 UGC Fresh Data Program 不适用于 DigDevBox 工具站；Search Console AI reporting 更新也不是本阶段查看流量数据的理由。
 
 Official references:
