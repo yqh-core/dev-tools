@@ -1,3 +1,8 @@
+## Latest authoritative continuation — 2026-12-30 12:39 +08
+
+Continue from [the 12:39 Google AI Search guidance and execution checkpoint](checkpoints/2026-12-30-1239-google-ai-guidance-and-execution.md). PR #904 merged as `161b76caa12b9b14c8431143fedc916b102a291c`; latest application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Main-only, 121 routes / 26 clusters, six-video methodology, Skill v1.0.6, 30% novelty safeguard, S1–S12 / S1′ freeze. #730/#787 remain open; #196 blocked/unknown. No traffic data, local WSL execution or product/Production changes claimed.
+---
+
 # DigDevBox Main SEO plan
 
 **Scope:** DigDevBox Main only — `yqh-core/dev-tools` / https://digdevbox.com/. Sister-site SEO remains deferred until the Main plan is closed out.
