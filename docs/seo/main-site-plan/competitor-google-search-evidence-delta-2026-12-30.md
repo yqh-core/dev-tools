@@ -146,3 +146,27 @@ Official sources:
 - https://developers.google.com/search/docs/essentials/spam-policies
 - https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links
 - https://developers.google.com/search/blog/2021/07/link-tagging-and-link-spam-update
+
+
+## 8. Google Search Central documentation recheck — 2026-12-30
+
+This is a dated official-documentation update, not a traffic or ranking audit.
+
+### December 2026 guidance incorporated
+
+- **AI optimization guide (updated 2026-12-02):** Google consolidated its AI-search guidance into one guide. It reiterates that ordinary SEO fundamentals remain the basis for AI Overviews and AI Mode; useful non-commodity content, crawlability, indexing eligibility, accurate attribution and good page experience matter. It explicitly says there is no need for special `llms.txt` files, query-fan-out page creation, artificial content chunking or AI-only rewrites to rank in Google Search. **Decision:** preserve the existing SEO architecture; do not create an AEO/GEO subsystem or add pages solely for query variants.
+- **Crawling and indexing FAQ (updated 2026-12-07):** a sitemap helps Google discover URLs but does not guarantee crawling, indexing or ranking. New URLs may take time to be discovered; crawlability, internal/external links, site availability and actual page value remain distinct considerations. **Decision:** continue to validate the real rendered HTML, canonical, index directives, links and sitemap membership per intended route; never equate HTTP 200 or sitemap presence with indexation.
+- **404 handling guidance (expanded 2026-11-27):** valid removed URLs should generally return 404/410, be removed from sitemaps, and should not be blocked by robots.txt; redirect only when a genuinely equivalent replacement exists. Known 404s do not meaningfully consume crawl budget. **Decision:** preserve Issue #58's per-URL evidence requirement for its remaining 124 rows; no blanket redirects, homepage redirects, or bulk canonical/noindex changes.
+- **Ranking principles (updated 2026-12-01):** Google's published principles emphasize user utility, helpful/reliable information and consistent standards across classic and generative results. The ranking guide describes page-level and site-wide signals. **Decision:** evaluate each tool page for task completion and trust while preserving site-wide coherence; do not use third-party authority scores as Google ranking signals.
+- **Site reputation abuse:** Google's policy clarification says third-party content placed to exploit a host site's ranking signals can violate policy regardless of first-party involvement. This does not prohibit all third-party content or properly qualified affiliate links. **Decision:** affiliate links may be considered only as relevant, clearly disclosed referrals; do not host white-label partner landing pages, thin lead-generation pages or third-party content whose purpose is to exploit DigDevBox's signals. Lead generation must remain a separate user-initiated, consent-first referral and must never repurpose tool inputs.
+
+### Official sources checked
+
+- AI optimization guide, updated 2026-12-02: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- Search Central documentation updates: https://developers.google.com/search/updates
+- Crawling and indexing FAQ, updated 2026-12-07: https://developers.google.com/search/help/crawling-index-faq
+- Troubleshoot Google Search crawling errors / 404 guidance: https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors/
+- Ranking principles, updated 2026-12-01: https://developers.google.com/search/docs/ranking/principles-for-ranking-results
+- Site reputation abuse policy clarification: https://developers.google.com/search/blog/2024/11/site-reputation-abuse
+
+**Non-actions:** no GSC, GA4, traffic, clicks, impressions, rankings, query volumes, ad performance or revenue accessed; no sitemap, robots, canonical, route, public copy, partner integration or Production setting changed.
