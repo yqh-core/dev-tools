@@ -1,3 +1,9 @@
+## Latest authoritative continuation — 2026-12-30 10:33 +08
+
+See [the 10:33 Main source-review checkpoint](main-site-plan/checkpoints/2026-12-30-1033-source-review.md). Main HEAD at review: `8d249e99f848d4e612633b05cf2af94173ff985e`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #787 now records the stale EN/ZH GA4 disclosure, the separate consent-independent Image Compress measurement path and the bounded API Debug relay / Durable Object source review; runtime/platform/provider retention remains UNKNOWN. #730 OPEN/fail-closed; #196 BLOCKED/UNKNOWN. Main-only, all-free/local-first; partner drafts NOT SENT; no traffic/search-performance data accessed.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 10:24 +08
 
 See [the 10:24 Main source-review checkpoint](main-site-plan/checkpoints/2026-12-30-1024-source-review.md). Parent Main: `1e036024b143d24fbb211bda10bc6a7613accd0e`; application-source baseline: `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #787 remains OPEN after the 10:24 source review; #730 remains OPEN/fail-closed; #196 remains BLOCKED/UNKNOWN. Main-only, all-free/local-first, partner outreach NOT SENT; no traffic/search-performance data accessed.
