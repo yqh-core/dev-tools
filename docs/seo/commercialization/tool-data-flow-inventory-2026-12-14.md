@@ -248,7 +248,7 @@ This addendum records the bounded source review of the existing 30 routes alread
 | MAC Address Generator | \`mac-address-generator-amount\`, \`mac-address-generator-prefix\`, \`mac-address-generator-separator\` |
 | MIME Types | \`mime-types-show-all-rows\` |
 | Morse Code Converter | \`morse-code-converter:input\` |
-| Nano ID Generator | \`nanoid-generator-size\`, \`:count\`, \`:preset\`, \`:custom\` |
+| Nano ID Generator | \`nanoid-generator-size\`, \`nanoid-generator-count\`, \`nanoid-generator-preset\`, \`nanoid-generator-custom\` |
 | Percentage Calculator | \`digdevbox.percentage-calculator.batch-history.v1\` |
 | PX to REM Converter | \`px-rem-converter:input\` |
 | RMB Uppercase | \`rmb-uppercase:input\` |
