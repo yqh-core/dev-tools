@@ -1,3 +1,9 @@
+## Authoritative continuation — 2026-12-30 09:50 +08
+
+See [the 09:50 Main SEO checkpoint](checkpoints/2026-12-30-0950-continuation.md), [the mandatory GitHub-first work discipline](../WORK-DISCIPLINE-FIRST-PRINCIPLE.md) and [the merged competitor / Google Search evidence delta](competitor-google-search-evidence-delta-2026-12-30.md). Main HEAD is `c028467b239352f6d0156b67f8b2b949fb91bf08`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Production Crawl last recorded PASS 260/260 HTTP 200; homepage visual #627 CLOSED 8/8; marker parity #730 OPEN / fail-closed; privacy/trust #787 OPEN. All tools free/local-first; partner outreach NOT SENT; AdSense #196 BLOCKED / UNKNOWN. No GSC/GA4/traffic/search-performance data accessed.
+
+---
+
 ## Authoritative continuation — 2026-12-30 09:45 +08
 
 See [the 09:45 continuation checkpoint](checkpoints/2026-12-30-0945-continuation.md) and [the merged competitor / Google Search evidence delta](competitor-google-search-evidence-delta-2026-12-30.md) (PR #854, merge `c50f842`). Main application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`; no application source changed. Production Crawl last recorded PASS 260/260 HTTP 200; homepage visual #627 CLOSED 8/8; marker parity #730 OPEN / fail-closed; privacy/trust #787 OPEN. All tools free/local-first; affiliate/lead outreach NOT SENT; AdSense #196 BLOCKED / UNKNOWN. No GSC/GA4/traffic/search-performance data accessed.
