@@ -2217,3 +2217,8 @@ New source-level finding: Main's sitemap builder currently emits `loc` and `chan
 ## Latest continuation — 2026-12-30 14:08 +08
 
 Continue from [the 14:08 Main continuation checkpoint](checkpoints/2026-12-30-1355-main-continuation.md), including the WSL compute/API-quota boundary and staged affiliate/qualified-lead privacy guardrails. Main-only; #730 remains OPEN/fail-closed, #787 OPEN, #196 BLOCKED/UNKNOWN. Keep all tools free/local-first, no traffic/Search Console data, no local WSL execution claim, no app/Production mutation, and no partner outreach or tool-input transfer.
+
+
+## Latest authoritative continuation — 2026-12-30 19:17 +08
+
+Continue from [the 19:17 Main continuation checkpoint](checkpoints/2026-12-30-1917-main-continuation.md). PR #914 remains Draft; exact-head CI and Verify succeeded and the docs preview deployed, while product validation is skipped by docs-only classification. #730 remains OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. Google Search Central's Dec 15/17 JavaScript noindex/canonical clarifications were reviewed. The user reports a new open-source WSL environment, but its repository/entrypoint is not yet verifiable; the previous 18-repository inventory is historical and a fresh API inventory was rate-limited. No local WSL execution, traffic/Search Console data, app/Production change, or partner outreach. Preserve Main-only, all-free/local-first, 121 routes / 26 clusters, six-video method, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze.
