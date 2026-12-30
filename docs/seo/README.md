@@ -1,3 +1,10 @@
+## Latest authoritative continuation — 2026-12-30 09:45 +08
+
+- [Competitor and Google Search evidence delta](main-site-plan/competitor-google-search-evidence-delta-2026-12-30.md): merged via PR #854 at `c50f842ea30801d71ff70e829353acd1a49b68ed`; includes people-first/crawlability/title/AI-search guidance, public competitor feedback signals and affiliate/lead policy guardrails. No traffic or search-performance data used.
+- [Main continuation checkpoint](main-site-plan/checkpoints/2026-12-30-0945-continuation.md): current release/privacy gates, WSL access boundary and free-first commercialization status.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 09:32 +08
 
 - [DigDevBox Main post-merge reconciliation](main-site-plan/checkpoints/2026-12-30-0932-postmerge-reconciliation.md): PR #850 merge-SHA CI/Verify PASS; docs-only post-merge Production jobs SKIPPED; current #730 / #787 gates; refreshed Google Search Central and community review; JSON competitor feedback signals; all-free commercial boundaries and WSL access boundary.
