@@ -40,6 +40,23 @@ Additional official references:
 
 The official JavaScript guide still describes crawl → render → index; HTTP 200 is not indexation confirmation. Pre-rendered/initial HTML remains a useful reliability and performance choice, but do not rewrite already-correct routes merely because they use JavaScript. Preserve consistent original/rendered canonical values and avoid an initial-HTML `noindex` that JavaScript later tries to remove. The Dec 15/17 JavaScript noindex/canonical clarifications are dated 2025, not 2026.
 
+## Competitor and developer-community signals
+
+The existing 2026-12-29 competitor/user-signal research was reread; it is qualitative and self-selected, not representative satisfaction research or independent hands-on testing.
+
+- Public competitor positioning emphasizes browser-local processing, offline/PWA resilience, focused task workflows, large-input handling and precise diagnostics. These are vendor claims, not independently verified quality scores.
+- Community complaints point to ad clutter and uncertainty about whether pasted data is logged; fragmented workflows and repeated copy/paste; and a preference for no-account/offline/local-first tools.
+- IT-Tools public issue requests include log obfuscation, API automation, Unicode handling and JSON/CSV correctness. These are feature-demand signals, not proof of a defect in DigDevBox.
+- JSON Crack differentiates with visual graph comprehension; JSONLint emphasizes actionable line/column errors and repair. DigDevBox's existing JSON Workspace opportunity remains its multi-step parse → inspect → query → transform → schema/type generation → diff workflow, not another formatter URL.
+- Product response: improve data-flow truthfulness and clear/reset controls; make related tasks discoverable with explicit user-controlled handoff; prioritize deterministic correctness, useful diagnostics, format round-trip fidelity, deep/large input resilience and keyboard/mobile accessibility. Do not copy features or promise competitor-sized limits without reproducible tests.
+
+Research references already archived in-repo:
+- `docs/seo/main-site-plan/competitor-user-signals-2026-12-29.md`
+- `docs/seo/main-site-plan/competitor-google-search-evidence-delta-2026-12-30.md`
+- `docs/seo/market-research/json-workspace-competitor-review-2026-12-29.md`
+
+No new product-code work is authorized before #730 closes. These findings inform the next bounded existing-route brief; they do not justify route expansion, broad metadata rewrites or third-party data transfer.
+
 ## Main closure gates — unchanged
 
 ### #730 — Production deployment-transition marker parity: OPEN / fail-closed
