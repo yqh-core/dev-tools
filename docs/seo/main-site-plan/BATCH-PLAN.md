@@ -1,3 +1,8 @@
+# Latest Main SEO continuation — 2026-12-30 12:46 +08
+
+Continue from [the 12:46 Search generative AI eligibility and Main gates checkpoint](checkpoints/2026-12-30-1246-ai-search-eligibility.md). Google documents that Search generative AI inclusion is controlled at the property level, defaults to inclusion absent a parent override, and does not alter ordinary Search ranking when excluded; ordinary Search index/snippet eligibility remains prerequisite. No Search Console settings or performance reports were accessed. Main-only; preserve 121 routes / 26 clusters, six-video method, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. All tools free/local-first; partner outreach NOT SENT; no traffic data or local WSL execution claimed.
+---
+
 # Latest Main SEO continuation — 2026-12-30 12:39 +08
 
 Continue from [the 12:39 Google AI Search guidance and execution checkpoint](checkpoints/2026-12-30-1239-google-ai-guidance-and-execution.md). Documentation-only research update based on Main after PR #904 merge `161b76caa12b9b14c8431143fedc916b102a291c`; latest application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Google confirms standard SEO foundations remain applicable to AI Search; no `llms.txt`, AI-only schema, content chunking or AI-specific rewrite is required. Preserve 121 routes / 26 clusters, six-video methodology, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. Main-only, all-free/local-first, no traffic/GSC/GA4/search-performance use, partner outreach NOT SENT, and no local WSL execution claimed.
