@@ -1888,3 +1888,8 @@ Google 的《Optimizing your website for generative AI features on Google Search
 ## Mandatory operating discipline and latest checkpoint — 2026-12-30
 
 Follow [WORK-DISCIPLINE-FIRST-PRINCIPLE.md](../WORK-DISCIPLINE-FIRST-PRINCIPLE.md) for GitHub-first records, mature-practice research, autonomous machine-executable work, explicit skip-and-continue for human-only tasks, and strict evidence/release boundaries. The latest authoritative handoff is [the 09:45 continuation checkpoint](checkpoints/2026-12-30-0945-continuation.md).
+
+
+## 11:05 Google Search Central changelog check
+
+Reopened the official changelog on 2026-12-30 and recorded the additional Dec 4, Dec 3 and Dec 1 updates in the 11:00 checkpoint. None requires a DigDevBox route or markup change; the new Search Console AI reporting guidance does not override the no-traffic/no-reporting boundary. See the checkpoint for the relevance assessment and official source.
