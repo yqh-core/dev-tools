@@ -1,3 +1,23 @@
+# DigDevBox Main SEO continuation — 2026-12-30 11:55 +08
+
+## Latest authoritative continuation
+- Scope remains DigDevBox Main only: `yqh-core/dev-tools` / https://www.digdevbox.com/. Other sites remain sequenced after Main closeout.
+- Latest documentation Main merge: `32e0c6364788877205267db540209033f90c3252` (PR #887, 2026-12-30). PR-head CI #52673394609 and Verify #52673394581 completed SUCCESS. Verify ran the documentation-only build; application Main validation and API Studio validation were correctly SKIPPED by path classification. No post-merge push runs were returned at this checkpoint; no application or Production acceptance is claimed.
+- Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`; the PR changed SEO documentation only.
+- Preserve 121 existing routes / 26 clusters, six-video methodology, SEO Growth Engineering Skill v1.0.6, English-first single-URL architecture, 30% guide novelty safeguard, existing route/keyword/cluster architecture, and frozen S1–S12 / S1′ public-copy rules.
+- Production Crawl last recorded PASS 260/260; homepage visual #627 CLOSED 8/8; deployment-transition marker parity #730 OPEN / fail-closed; privacy/data-flow #787 OPEN; AdSense #196 BLOCKED / UNKNOWN.
+- All tools remain free/local-first. Affiliate and lead partner outreach remains NOT SENT. No ads, forms, partner links, tracking, account settings or data transfers were added.
+- The separately described open-source WSL environment is still not identifiable in the 18 linked owner repositories. The in-repo Main WSL2 runbook and DigImg-scoped runner are not substitutes. No local WSL execution is claimed.
+- No GSC, GA4, traffic, clicks, impressions, rankings, search volume, ad-performance or revenue data was accessed.
+
+## Verified Google / commercialization decisions — 2026-12-30
+- Official Search Central changelog reviewed for the current December entries. Dec 11 forum/Q&A UGC eligibility and Dec 9 explicit-video crawling guidance do not apply to the present developer-tool site. Dec 7 sitemap guidance reinforces valid significant-change timestamps for `lastmod`; do not invent dates. The JavaScript canonicalization (Dec 17) and noindex (Dec 15) clarifications are December 2025, not 2026.
+- Affiliate links, if later approved, must use `rel="sponsored"`; partner pages must add original, useful evaluation rather than thin copied merchant copy. Affiliate referrals and lead sales are separate models.
+- No partner links, ads, forms, tracking or data transfers before Main privacy/release gates close. Never reuse tool inputs, pasted code/JSON, credentials, files, API payloads, browser storage or saved workspaces as leads. Any future lead must be optional, user-initiated, minimal, recipient/purpose/field-specific and revocable.
+- Sources: https://developers.google.com/search/updates ; https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links ; https://developers.google.com/search/docs/essentials/spam-policies ; https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking .
+
+---
+
 # DigDevBox Main SEO continuation — 2026-12-30 11:38 +08
 
 ## Scope and exact source state
