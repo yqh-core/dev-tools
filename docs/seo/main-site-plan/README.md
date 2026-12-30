@@ -72,3 +72,8 @@ Continue from [the latest Main continuation checkpoint](checkpoints/2026-12-30-1
 ## Latest authoritative continuation — 2026-12-30 19:17 +08
 
 Continue from [the 19:17 Main continuation checkpoint](checkpoints/2026-12-30-1917-main-continuation.md). The checkpoint records the latest GitHub gate state, the Dec 15/17 Google JavaScript SEO clarifications, the newly reported but not yet verifiable open-source WSL environment, and the no-traffic/no-local-execution evidence boundary. Main-only; all tools free/local-first; #730 OPEN/fail-closed, #787 OPEN, #196 BLOCKED/UNKNOWN; PR #914 remains Draft. No application or Production changes and no partner outreach.
+
+
+### 19:17 +08 addendum — WSL / Actions billing and security
+
+The latest checkpoint also records that standard GitHub-hosted runners for public repositories are free, while persistent self-hosted runners on public repositories carry untrusted-fork execution risk. Local WSL remains an owner-run exact-SHA validation path, not an automatic replacement for public CI or a remedy for GitHub API rate limits.
