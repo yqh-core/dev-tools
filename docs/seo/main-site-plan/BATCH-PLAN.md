@@ -1,3 +1,9 @@
+## Latest execution checkpoint — 2026-12-30 19:20 +08
+
+See [the current Google Search and Community continuation](checkpoints/2026-12-30-1920-google-community-continuation.md). Main-only; 121 canonical routes / 26 clusters; all tools free/local-first. #627 CLOSED (homepage visual 8/8); #730 OPEN/fail-closed (deployment-transition marker parity); #787 OPEN (bounded persistence/privacy work); #196 BLOCKED/UNKNOWN (owner-side AdSense/CMP evidence). Do not repeat completed route/persistence inventories, expand thin pages, inspect traffic/GSC/GA4, or claim local WSL execution. Google’s current guidance supports original task-complete content, crawlable structure, accurate sitemap metadata and authentic community participation; it does not require `llms.txt`, AI-only schema, forced chunking, query-fanout pages or fake mentions. Keep the next release/privacy gates intact.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 19:17 +08
 
 Continue from [the 19:17 Main SEO continuation checkpoint](checkpoints/2026-12-30-1917-main-continuation.md). Parent Main HEAD: `221f0f98d51f50fb8418f207a568e254f06b4b91`; checkpoint commit: `46734776c866cba86dfbfc85035ad6b2841d7763` (documentation-only, PR pending). Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #730 OPEN/fail-closed; #787 OPEN with the 13:52 API Studio history persistence follow-up recorded; #196 BLOCKED/UNKNOWN. Preserve Main-only scope, 121 routes / 26 clusters, six-video methodology, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. All tools free/local-first; no traffic/search-performance data; no local WSL execution; affiliate/lead outreach NOT SENT.
