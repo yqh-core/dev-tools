@@ -1,3 +1,9 @@
+## Latest authoritative continuation — 2026-12-30 10:39 +08
+
+See [the 10:39 Google JavaScript SEO guidance refresh](main-site-plan/checkpoints/2026-12-30-1039-google-js-guidance-refresh.md). Parent Main HEAD: 3b20fdc687eeb1345926fc13c549c26e84c2d666; application-source baseline remains 63719cfc0c1caad17798a47f0c0edf954ee92c13. Adds the official Dec 15 JavaScript noindex clarification and Dec 17 canonicalization clarification as explicit original-HTML/rendered-DOM regression criteria. No source defect or application change is claimed. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN; partner outreach NOT SENT. Main-only, all-free, no traffic/search-performance data accessed.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 10:33 +08
 
 See [the 10:33 consent and measurement source-review checkpoint](main-site-plan/checkpoints/2026-12-30-1033-consent-review.md). Parent Main HEAD: `8d249e99f848d4e612633b05cf2af94173ff985e`; application-source baseline: `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #730 remains OPEN/fail-closed; #787 remains OPEN; #196 remains BLOCKED/UNKNOWN. Main-only, all-free/local-first, partner outreach NOT SENT; no traffic/search-performance data accessed.
