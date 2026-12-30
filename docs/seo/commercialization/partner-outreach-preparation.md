@@ -274,3 +274,13 @@ DigDevBox
 [Contact email]
 
 **Sending checklist:** replace every placeholder; verify the exact recipient and official application channel; re-open current terms; remove any claim that cannot be proven; do not attach traffic or revenue figures; obtain explicit owner approval; keep status NOT SENT until the message is actually sent by the owner.
+
+
+## Google Search commercial-link quality guardrails — 2026-12-31
+
+- Google permits affiliate and other commercial links when the relationship is qualified. Mark paid or commission links with `rel="sponsored"` (preferred); `nofollow` remains acceptable. Apply the attribute to every relevant outbound anchor, including dynamically rendered links.
+- Affiliate participation does not justify thin affiliate pages. Any future comparison or recommendation must add independent value: original hands-on evaluation, meaningful criteria, task-specific pros and cons, verified current terms, or a useful workflow integration. Do not copy merchant descriptions or create near-duplicate pages for search variants.
+- Do not buy or sell links to manipulate rankings, run excessive link exchanges, or accept paid guest/sponsored links that pass ranking credit. Clearly disclose commercial relationships to visitors.
+- Keep affiliate referrals distinct from qualified-lead transfers. A lead flow requires a named recipient, exact purpose, minimum necessary fields, an optional user-initiated submission, explicit revocable consent, and clear retention/deletion and downstream-sharing terms. Tool inputs, credentials, files, API payloads and saved workspaces are never leads.
+- Keep all core DigDevBox tools free. A partner referral must never gate task completion or be represented as an endorsement without evidence.
+- Official references: https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links ; https://developers.google.com/search/docs/essentials/spam-policies .
