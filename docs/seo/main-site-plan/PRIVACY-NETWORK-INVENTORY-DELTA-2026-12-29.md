@@ -99,3 +99,41 @@ Do not collapse these into “data is transmitted” or “data is never stored.
 - `functions/api/today.js`
 
 **Evidence boundary:** this document records source-defined behavior only. It does not prove the production environment flags, metrics collector deployment, Cloudflare platform retention settings, actual request delivery, or any data collection volume.
+
+
+---
+
+## 8. Main-source persistence and control addendum — 2026-12-30
+
+**Source baseline:** Main commit `f6ab111bf582e20dfcdc7b2ee55a2fc54aa0dd6b`. These are source-level findings recorded in Issue #787; they do not authorize application or public-policy changes.
+
+### Additional browser-local preferences
+
+| Source | Key | Stored purpose | Clear/reset finding |
+|---|---|---|---|
+| `src/layouts/tool.layout.vue` | `digdevbox:guide-seen` | Whether the visitor has expanded a tool guide | No explicit clear/reset control in the component |
+| `src/components/CollapsibleToolMenu.vue` | `menu-tool-option:collapsed-categories` | JSON map of tool-category collapsed/expanded preferences | No reset-all control in the component |
+| `src/stores/style.store.ts` + locked VueUse 10.3.0 | `vueuse-color-scheme` | Dark/light theme preference via `useDark()` default storage | No explicit in-app clear/reset action in the style store |
+
+These are interface preferences, not tool inputs or evidence of server-side storage. The theme key was verified against the exact `@vueuse/core@10.3.0` source resolved by `pnpm-lock.yaml`.
+
+### JSON tool data: distinguish reset from erasure
+
+- `src/tools/json-viewer/json-viewer.vue` persists `json-prettify:raw-json`, `json-prettify:indent-size`, and `json-prettify:sort-keys` using VueUse `useStorage`. The inspected component has no explicit clear/reset action for the saved raw JSON.
+- `src/tools/json-workspace/json-workspace.vue` persists `json-workspace:pipeline-v1` and discloses browser-local, unencrypted persistence. Its **Reset** action calls `resetAll()` and restores `defaultPipeline()`; it does not remove the active storage key or constitute an explicit erase-saved-data action. Share fragments are reversible Base64URL, not encryption.
+- The eventual UI acceptance must distinguish **Reset to defaults** from **Clear saved local data**, explain the scope of each action, and test the persisted key after the action.
+
+### Image Compress event path and API relay state boundary
+
+- Image Compress's `FunnelTracker` path to `metrics.digdevbox.com/collect` does not consult `digdevbox.analytics-consent.v1`; this remains distinct from the GA4 consent gate. Collector deployment, receipt, retention, access and deletion remain UNKNOWN without owner/provider evidence.
+- API relay local rate-limit mode uses bounded isolate-memory state; optional shared mode derives an HMAC-SHA256 IP identity and stores short-lived timestamps/lease identifiers in the Durable Object. Source inspection found no tool request/response body in the limiter's stored state. Whether shared mode and the binding/secret are active in Production remains UNKNOWN; Cloudflare platform-level request metadata retention is also UNKNOWN.
+- Do not describe limiter state as an analytics or lead database, and do not infer provider logging/retention from application source.
+
+### Closure sequencing
+
+1. Carry these keys, purpose and reset gaps into the whole-site persistence/clear-reset matrix.
+2. Finish the remaining source inventory and owner-only deployment/retention checks before calling the inventory complete.
+3. Implement clear/reset controls, point-of-use disclosures and EN/ZH policy reconciliation as one reviewed batch, with regression tests for exact storage keys and post-clear state.
+4. Preserve the #730 Production marker gate and formal S1–S12 / S1′ public-copy review. No partial public-policy edit, consent change, analytics export, Production mutation or tool-input transfer is authorized.
+
+Evidence is also recorded in [Issue #787](https://github.com/yqh-core/dev-tools/issues/787), comments dated 2026-12-30. No GSC, GA4 reports, traffic, ranking, search-volume, ad-performance or revenue data was accessed.
