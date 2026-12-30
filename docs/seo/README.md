@@ -2045,3 +2045,8 @@ No new route, public SEO copy, traffic measurement, analytics, advertising or Pr
 - [Affiliate and qualified-lead partner outreach preparation](commercialization/partner-outreach-preparation.md): eligibility checks, fact-safe application emails, lead privacy safeguards and rollout gates. Preparation only; no partner has been selected or contacted.
 - [Main-site Batch Plan](main-site-plan/BATCH-PLAN.md): latest Production acceptance split, WSL2 local-validation boundary, SEO sequencing gate and Google Search guidance.
 
+
+
+## Mandatory operating discipline — 2026-12-30
+
+- [First-principle GitHub-first autonomous work discipline](WORK-DISCIPLINE-FIRST-PRINCIPLE.md): all SEO research, methods, decisions, evidence, progress and cross-conversation handoffs must be maintained in GitHub. Human-dependent tasks are skipped and documented rather than delegated to the user; safety and release gates are never bypassed.
