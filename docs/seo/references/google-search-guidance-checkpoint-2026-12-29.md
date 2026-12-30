@@ -1,4 +1,24 @@
-undefined## Official Search Central changelog recheck — 2026-12-29 18:14 +08
+## Official Search Central year-end recheck — 2026-12-30
+
+Google's December 29, 2026 year-end recap is now available. It summarizes the December refresh to the AI optimization guide, new crawling documentation, Google-Agent and experimental Web Bot Auth guidance, CDN migration guidance, and the official Search fundamentals / Technical SEO fundamentals learning playlists. This recap is not a new ranking factor or a reason to create a separate AEO/GEO system. DigDevBox should continue to prioritize people-first task value, crawlable links, accurate initial/rendered HTML, canonical consistency, meaningful page experience and the existing 30% novelty safeguard.
+
+The live Search Central changelog currently lists December 11, 2026 as its latest December documentation entry. The UGC Fresh Data / Q&A markup change is for forum and Q&A platforms and is not applicable to DigDevBox. December 7 Sitemap guidance remains applicable: timezone-aware W3C Datetime for timed `lastmod`, significant content changes only, and valid manual XML. JavaScript canonicalization and initial-`noindex` clarifications remain December 17 and 15, **2025**.
+
+December 28 Search Central Community threads include Product Expert advice about templated pages with little unique value and crawled-but-not-indexed pages. Treat these as diagnostic practitioner advice, not ranking rules; they reinforce the existing decision to improve the distinct usefulness of existing tool routes rather than expand page count.
+
+Sources:
+- https://developers.google.com/search/updates
+- https://developers.google.com/search/blog/2026/12/thank-you-2026
+- https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+- https://developers.google.com/search/docs/essentials/technical
+- https://support.google.com/webmasters/thread/482982261/site-wide-drop-after-the-december-2026-core-update-pages-still-indexed-impressions-down-98?hl=en
+- https://support.google.com/webmasters/thread/482949913?hl=en
+
+**Applicability:** no new route, schema, public copy, canonical, robots, sitemap, analytics or deployment change is warranted by this recheck. No GSC/GA4/traffic/search-performance data was accessed.
+
+---
+
+## Official Search Central changelog recheck — 2026-12-29 18:14 +08
 
 The live [Google Search Central documentation updates](https://developers.google.com/search/updates) page was checked on 2026-12-29. The latest December 2026 entries currently listed are dated through **December 11, 2026**. This current applicability summary supersedes older paragraphs in this file that incorrectly labeled the JavaScript clarifications as 2026 updates.
 
