@@ -3,7 +3,6 @@
 Main SEO documentation continuation PR #930 merged as `895da25e1fd81c3d3f1e4144465f0088bb6cfef7`; exact-head CI/Verify succeeded and the full seven-path documentation diff was reviewed. The unrelated `apistudio` Pages check was reconciled as not applicable to this Main-only documentation change. Post-merge push workflow runs were not exposed at 22:38 +08; no post-merge CI or application/Production acceptance is claimed. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Preserve Main-only scope, 121 canonical routes / 26 clusters, six-video methodology, SEO Growth Engineering Skill v1.0.6, 30% novelty safeguard, English-first architecture and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN pending coordinated persistence, clear/reset, point-of-use UX, EN/ZH policy and regression work after formal copy clearance; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. All tools free/local-first. No traffic/Search Console data, local WSL execution, partner outreach or tool-input transfer.
 
 ---
----
 
 ## Latest authoritative Main SEO continuation — 2026-12-30 22:20 +08
 
