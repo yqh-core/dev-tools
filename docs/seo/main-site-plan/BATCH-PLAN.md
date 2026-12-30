@@ -3,7 +3,6 @@
 PR #930 is MERGED as `895da25e1fd81c3d3f1e4144465f0088bb6cfef7`. Exact-head CI #52770961728 and Verify #52770961700 succeeded on `e3ef7e947e862f7b9e9627bbefc70979e734f2a8`; full seven-path diff reviewed. The independent Cloudflare Pages `apistudio` check was formally reconciled as NOT APPLICABLE to this `docs/seo/**`-only Main PR. No post-merge push workflow run was exposed at 22:38 +08; do not claim post-merge CI or rerun quota-blocked Actions. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`; no application code or Production changed. Continue Main-only: #730 OPEN/fail-closed (next evidence only at natural Main application deployment); #787 OPEN (complete source + point-of-use UX + EN/ZH policy + clear/reset + regression batch after formal copy clearance); #196 BLOCKED/UNKNOWN (owner-side AdSense Sites, Policy Center/Regulatory/TCF and Privacy & Messaging/CMP evidence). Preserve 121 routes / 26 clusters, six-video method, Skill v1.0.6, 30% novelty safeguard, S1–S12 / S1′ freeze and all-free/local-first model. WSL is owner-local WSL2 Ubuntu 24.04; no local shell execution claimed. No traffic/Search Console data, partner outreach or tool-input transfer.
 
 ---
----
 
 ## Latest live continuation — 2026-12-30 22:20 +08
 
