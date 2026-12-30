@@ -40,3 +40,28 @@ Before proposing new features, inspected the existing JSON Diff implementation a
 - Object-key order is not used as a semantic difference because object comparison builds a union of keys and compares values by key. Do not add a redundant “ignore object key order” feature or claim a gap here.
 
 **Decision:** DigDevBox already has meaningful JSON comparison differentiation. The next step is to verify edge cases and user-facing explanation (including worker threshold, file-size limit, array semantics and fallback) against the actual UI/tests, not rebuild the feature. The 150k threshold and 5 MB limit are implementation facts, not performance claims. Any change to limits requires measured local benchmarks and memory-safety regression tests.
+
+
+## 2026-12-30 — exact JSON Diff UI / algorithm source review
+
+Reviewed the implementation and tests at application-source baseline `63719cfc0c1caad17798a47f0c0edf954ee92c13`; the current Main HEAD `32e0c6364788877205267db540209033f90c3252` is documentation-only.
+
+### Confirmed UI and behavior
+- Two JSON/JSON5 inputs and two local file imports; 5 MiB maximum per file.
+- Combined input length at or above 150,000 characters is processed in a cancellable Web Worker with a 15-second timeout. Worker execution keeps parsing/comparison off the main UI thread; it is not a performance guarantee.
+- Array modes: index comparison by default; ignore-order comparison preserving duplicate multiplicity; and object matching by a selected ID property. ID mode accepts only unique, non-empty string or finite numeric IDs and falls back to index mode when invalid or duplicated.
+- Exact RFC 6901 JSON Pointer subtree exclusions; slash/tilde escaping; maximum 100 paths and 8 KiB; wildcards unsupported.
+- Change counts, first-500 change rows with expand control, clickable JSON-path navigation into the diff tree, and JSON change-report download.
+- The component keeps pasted inputs in in-memory refs; local file content is read in the current tab and the UI says it is not uploaded. This is distinct from the localStorage persistence routes tracked by #787.
+
+### Algorithmic risk to benchmark, not a confirmed user-facing defect
+The `ignore-order` implementation in `json-diff.models.ts` repeatedly scans the right-hand array with `findIndex` and recursive equality checks. Its worst-case matching cost can grow quadratically with array length and further with nested comparison work. The worker threshold does not remove this algorithmic cost; the 15-second timeout only bounds how long the UI waits before reporting failure. Default index mode and valid-ID mode have different matching behavior and should be benchmarked separately.
+
+Do not optimize or publish speed claims based on static inspection alone. After #730's release gate and the formal privacy/copy gates, use the owner WSL environment (once its exact repository/entrypoint is identifiable) to benchmark exact SHAs with reordered arrays, duplicate values, nested objects, missing/duplicate IDs and each array mode. Record runtime and peak-memory observations, then add regression tests before changing the algorithm.
+
+### SEO/product decision
+This existing route already has meaningful differentiation; improve its explanation and examples rather than creating a generic JSON comparison keyword page. Accurately explain array semantics, JSON Pointer limits, 5 MiB file cap, worker threshold, cancellation, timeout and report export. Do not claim arbitrary large-file support, encryption, full offline capability or performance superiority. Preserve the 121-route / 26-cluster architecture and S1–S12 / S1′ public-copy freeze.
+
+The source-review detail is also recorded in [Issue #64 comment](https://github.com/yqh-core/dev-tools/issues/64#issuecomment-8209109932).
+
+No application code, public copy, route, policy, analytics, consent, Production, Cloudflare, DNS, runner, billing or partner setting changed. No GSC, GA4, traffic, ranking, search-volume, ad-performance or revenue data accessed.
