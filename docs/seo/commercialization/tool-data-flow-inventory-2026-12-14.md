@@ -218,3 +218,63 @@ This is a targeted first-party source review, not a full direct/transitive depen
 - Free-first Search / AdSense decision: ./free-first-google-search-adsense-model-2026-12-13.md
 - Current execution checkpoint: ../methodology/execution-checkpoint-2026-12-14-follow-up.md
 - Execution register: GitHub Issue #64
+
+
+## 9B. Exact browser-persistence key reconciliation — 2026-12-30
+
+This addendum records the bounded source review of the existing 30 routes already classified as browser-persistent. It is not a new 121-route scan. The reviewed application-source baseline is \`63719cfc0c1caad17798a47f0c0edf954ee92c13\`; later Main changes through the documentation-only SEO commits do not change that application baseline.
+
+### Route-to-key map
+
+| Existing route | Confirmed browser-persistence keys |
+|---|---|
+| API Debugger | \`api-debugger:method\`, \`:url\`, \`:headers\`, \`:body\`, \`:env\`, \`:history\`, \`:saved\`, \`:assertions\`, \`:collection-scripts\` |
+| ASCII Text Drawer | \`ascii-text-drawer:font\`, \`:width\` |
+| Base64 String Converter | \`base64-string-converter--encode-url-safe\`, \`base64-string-converter--decode-url-safe\` |
+| Benchmark Builder | \`benchmark-builder:suites\`, \`:unit\` |
+| Color Contrast Checker | \`color-contrast-checker-fg\`, \`color-contrast-checker-bg\` |
+| CSV to JSON | \`csv-to-json:input\` |
+| Fullwidth Converter | \`fullwidth-converter:input\` |
+| HTML WYSIWYG Editor | \`html-wysiwyg-editor--html\` |
+| HTTP Status Checker | \`http-status-checker:url\` |
+| IPv4 Address Converter | \`ipv4-converter:ip\` |
+| IPv4 Range Expander | \`ipv4-range-expander:startAddress\`, \`:endAddress\` |
+| IPv4 Subnet Calculator | \`ipv4-subnet-calculator:ip\` |
+| JSON to Code | \`json-to-code:input\`, \`:rootName\` |
+| JSON to GET Params | \`json-to-get-params:input\` |
+| JSON Viewer / Formatter | \`json-prettify:raw-json\`, \`:indent-size\`, \`:sort-keys\` |
+| JSON Workspace | \`json-workspace:pipeline-v1\`; separately, one-time \`digdevbox:ws-handoff\` |
+| List Converter | \`list-converter:conversionConfig\` |
+| MAC Address Generator | \`mac-address-generator-amount\`, \`mac-address-generator-prefix\`, \`mac-address-generator-separator\` |
+| MIME Types | \`mime-types-show-all-rows\` |
+| Morse Code Converter | \`morse-code-converter:input\` |
+| Nano ID Generator | \`nanoid-generator-size\`, \`:count\`, \`:preset\`, \`:custom\` |
+| Percentage Calculator | \`digdevbox.percentage-calculator.batch-history.v1\` |
+| PX to REM Converter | \`px-rem-converter:input\` |
+| RMB Uppercase | \`rmb-uppercase:input\` |
+| Text Replacer | \`text-replacer:source\` |
+| ULID Generator | \`ulid-generator-amount\`, \`ulid-generator-format\` |
+| UUID Generator | \`uuid-generator:version\`, \`uuid-generator:quantity\` |
+| WHOIS Lookup | \`whois-lookup:domain\` |
+| XML Formatter | \`xml-formatter:indent-size\`, \`:collapse-content\`, \`:mode\` |
+| YAML Viewer | \`yaml-prettify:raw-yaml\`, \`:indent-size\`, \`:sort-keys\` |
+
+### Confirmed clear/reset semantics and priority
+
+- The shared text-input \`clearable\` control empties the bound value; it does not itself call \`localStorage.removeItem\`. For storage-backed inputs, clearing the visible field is not proof that the storage key is deleted.
+- API Debugger persists request headers, body, environment, history and saved requests in localStorage; some values may contain credentials or sensitive payloads and are stored in plaintext. Existing clear actions are fragmented; no single all-persistence clear action was found in the inspected route component.
+- JSON Formatter persists the raw JSON input. The reviewed Production page disclosure does not explain this local persistence.
+- JSON Workspace's Reset replaces the saved pipeline with defaults; it does not remove \`json-workspace:pipeline-v1\`. The one-time \`digdevbox:ws-handoff\` response-body handoff is removed on consumption.
+- WHOIS result Clear resets fetch state; it does not remove the persisted \`whois-lookup:domain\` value. The field's clearable affordance empties the field but does not prove key deletion.
+- Percentage Calculator's \`clearPercentageBatchHistory()\` explicitly removes \`digdevbox.percentage-calculator.batch-history.v1\`.
+- Benchmark Builder's Reset suites replaces the stored suites with defaults; this is not storage-key deletion.
+
+### Scope and evidence limits
+
+- The 30/121 figure is a route classification, not a visitor metric. This reconciliation records confirmed persistence keys, not uniform retention, expiry, encryption or deletion behavior.
+- The route-component spot checks do not establish every transitive shared-component or dependency behavior. Any unverified write/remove/expiry path remains UNKNOWN.
+- Owner-side Cloudflare Pages/Functions/Worker logging and retention, collector configuration, Plausible effective Production configuration, and external provider retention/deletion remain UNKNOWN without account/provider evidence.
+- Do not edit EN/ZH public privacy copy, legal pages, tool UX, analytics, consent or Production piecemeal. Preserve the #730 release gate and formal S1–S12 / S1′ review before one coordinated source + UX + bilingual policy + regression-test batch.
+- Never transmit tool inputs, code/JSON, credentials, files, API payloads or browser storage to advertisers or lead partners. Future referrals must be separate, optional, user-initiated, minimal, recipient/purpose/field-specific and revocable.
+
+This addendum is source-research documentation only. It does not claim local WSL execution, live network instrumentation, provider retention attestation, Production acceptance or Google indexing. No GSC, GA4, traffic, ranking, search-volume, ad-performance or revenue data was accessed.
