@@ -1,8 +1,9 @@
 ## Latest authoritative continuation — 2026-12-30 19:17 +08
 
-Continue from [the 19:17 Main continuation checkpoint](checkpoints/2026-12-30-1917-main-continuation.md). PR #914 remains OPEN / Draft and documentation-only; Preview deployment success is not Production acceptance. Main application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13` pending a fresh Main refetch before any source change. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN; #627 CLOSED 8/8; Production crawl last recorded 260/260. Preserve Main-only scope, 121 routes / 26 clusters, six-video method, Skill v1.0.6, 30% novelty safeguard, S1–S12 / S1′ freeze, all-free/local-first and no traffic/Search Console access. No local WSL execution claimed. Affiliate/lead outreach NOT SENT.
+Continue from [the 19:17 Main continuation checkpoint](checkpoints/2026-12-30-1917-main-continuation.md). PR #914 is Ready for review and remains OPEN/unmerged at head `9d7efd1b03570d53711d59dae45b9973cbbd3998`; exact-head CI #52738935181 and Verify #52738935206 are QUEUED. Prior `6a8601e` checks and Preview do not validate the new head. The latest GitHub inventory call hit HTTP 403 rate-limit exhaustion; do not retry in this session or infer the new WSL environment's identity. Main-only; #730 OPEN/fail-closed, #787 OPEN, #196 BLOCKED/UNKNOWN; #627 CLOSED 8/8 and Production crawl last recorded 260/260. No traffic/Search Console data or local WSL execution. Preserve all-free/local-first, 121 routes / 26 clusters, six-video method, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze.
 
 ---
+
 
 ## Latest authoritative continuation — 2026-12-30 14:08 +08
 
