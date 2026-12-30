@@ -1,3 +1,11 @@
+## Latest authoritative continuation — 2026-12-30 12:18 +08
+
+Continue from [the 12:18 Main SEO continuation checkpoint](main-site-plan/checkpoints/2026-12-30-1218-main-seo-checkpoint.md). Parent Main HEAD `61a4b75f8f3364a0e0a889632da73dbaec4a5323`; PR #898 exact-head CI/Verify both passed and its documentation-only inventory update is merged. Post-merge Main CI #52678062210 is QUEUED at this checkpoint; no post-merge Verify or application/Production acceptance is claimed. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
+
+Preserve Main-only scope, 121 routes / 26 clusters, six-video methodology, SEO Growth Engineering Skill v1.0.6, English-first architecture, 30% guide novelty safeguard, existing route/keyword/cluster architecture and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. All tools free/local-first; affiliate/lead outreach NOT SENT; no traffic/search-performance data accessed. Owner WSL2 Ubuntu 24.04 remains local; no shell execution claimed.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 11:32 +08
 
 Continue from [the 11:28 persistence-key inventory checkpoint](main-site-plan/checkpoints/2026-12-30-1128-persistence-key-inventory.md), including its 11:32 Google Search Central and Search Central Community research addendum. Parent Main HEAD `a5213c60e47f4e5d806a5f3e129c4a8b73c52106`; application-source baseline `63719cfc0c1caad17798a47f0c0edf954ee92c13`. The addendum reinforces people-first, task-complete pages, real crawlable internal links, and the distinction between fetchability and indexing; community posts are qualitative evidence only, not ranking rules. It does not authorize route expansion or public-copy changes.
