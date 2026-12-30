@@ -1,3 +1,12 @@
+## Current authoritative continuation — post-PR #863, 2026-12-30
+
+- Current Main HEAD: `f6ab111bf582e20dfcdc7b2ee55a2fc54aa0dd6b`; current post-merge evidence and gates: [post-PR #863 reconciliation](checkpoints/2026-12-30-post-pr863-reconciliation.md).
+- Google Search Central chronology: the latest December 2026 changelog entry is Dec 11 (UGC Fresh Data eligibility for forum/Q&A platforms; not applicable to DigDevBox). JavaScript canonicalization and initial-`noindex` clarifications are dated **2025-12-17** and **2025-12-15**, respectively. Older historical paragraphs in this file that label these as 2026-12-17 / 2026-12-15 are superseded and must not be reused as current facts.
+- Use [the current Google Search guidance checkpoint](../references/google-search-guidance-checkpoint-2026-12-29.md) for authoritative applicability and source chronology. Continue normal Search Essentials, people-first content, crawlable links, source/rendered canonical consistency and accurate sitemap signals; no AI-only schema or query-fanout content.
+- Main only; preserve six-video methodology, existing route/keyword/cluster architecture, free/local-first model, S1–S12 / S1′ freeze, #730/#787/#196 gates and no-traffic boundary.
+
+---
+
 ## Google Search Central clarification — 2025-12-17 / 2025-12-15 (reviewed 2026-12-29)
 
 Documentation-only applicability update for DigDevBox Main. This records Google-published guidance; it does not authorize a route, public-copy, metadata, robots, canonical, sitemap, application-code, or deployment change, and it does not imply an indexing or ranking outcome.
