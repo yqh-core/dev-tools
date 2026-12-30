@@ -1,3 +1,9 @@
+## Latest authoritative continuation — 2026-12-30 21:20 +08
+
+Continue from [the 21:20 people-first content and page-experience checkpoint](checkpoints/2026-12-30-2120-people-first-page-experience.md) and [BATCH-PLAN.md](BATCH-PLAN.md). Main-only; 121 existing routes / 26 clusters; preserve the six-video methodology, SEO Growth Engineering Skill v1.0.6, 30% guide-novelty safeguard, English-first architecture and S1–S12 / S1′ freeze. #730 remains OPEN/fail-closed; #787 remains OPEN pending the complete persistence/privacy/UX/regression batch and formal copy clearance; #196 remains BLOCKED/UNKNOWN pending owner-side AdSense / privacy / CMP evidence. Production Crawl last recorded 260/260 in-scope HTTP 200; homepage visual #627 CLOSED 8/8. All tools free/local-first; no traffic/Search Console data, local WSL execution, partner outreach or user-input transfer. Documentation pointer synchronization only; no application source, public copy, Production, account or monetization settings changed.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 19:17 +08
 
 Continue from [the 19:17 Main SEO continuation checkpoint](checkpoints/2026-12-30-1917-main-continuation.md). Parent Main HEAD: `221f0f98d51f50fb8418f207a568e254f06b4b91`; checkpoint commit: `46734776c866cba86dfbfc85035ad6b2841d7763` (documentation-only, PR pending). Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #730 OPEN/fail-closed; #787 OPEN with the 13:52 API Studio history persistence follow-up recorded; #196 BLOCKED/UNKNOWN. Preserve Main-only scope, 121 routes / 26 clusters, six-video methodology, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. All tools free/local-first; no traffic/search-performance data; no local WSL execution; affiliate/lead outreach NOT SENT.
