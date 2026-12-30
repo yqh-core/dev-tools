@@ -1,3 +1,57 @@
+# DigDevBox Main SEO continuation — 2026-12-30 11:38 +08
+
+## Scope and exact source state
+- Scope remains DigDevBox Main only: `yqh-core/dev-tools` / https://www.digdevbox.com/.
+- Documentation Main HEAD reviewed: `5d2481f625950de72404465bea064d5d296f751f` (2026-12-30 11:33 +08). Latest application-source baseline recorded in the authoritative plan remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`; the 5d2481f commit is documentation-only and does not constitute a new application deployment.
+- Preserve 121 existing routes / 26 clusters, six-video methodology, SEO Growth Engineering Skill v1.0.6, English-first single-URL architecture, 30% guide novelty safeguard, existing keyword/route/cluster architecture, and frozen S1–S12 / S1′ public-copy rules.
+- No GSC, GA4, traffic, clicks, impressions, rankings, search volume, ad-performance or revenue data was accessed.
+
+## Google Search Central recheck — 2026-12-30
+Reviewed the current official documentation and update chronology:
+- Search documentation update log: https://developers.google.com/search/updates
+  - 2026-10-26: updated user-generated spam prevention guidance, including blocking indexing of link-shared content and monitoring abuse.
+  - 2026-10-23: clarified crawlable URL structure and hyphen/underscore word separation.
+  - 2026-10-21: consolidated controls for what site owners share with Google Search, including robots meta, `data-nosnippet`, `X-Robots-Tag` and Search generative-AI controls.
+  - 2026-06-05: guidance on evaluating third-party SEO tools, services and advice.
+  - 2026-03-24: additional supported Discussion Forum and QA Page structured-data properties.
+  - 2026-03-04: clarified that Google has processed JavaScript for years; JS is not inherently an indexing blocker, while implementation still needs ordinary JS SEO hygiene.
+- Crawling/indexing FAQ (updated 2026-12-07): https://developers.google.com/search/help/crawling-index-faq — sitemap inclusion is a discovery hint, not an indexing or ranking guarantee; crawling/indexing timing is not guaranteed.
+- Crawl troubleshooting: https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors/ — keep crawlable links, accurate sitemap lastmod, fast and stable responses, avoid redirect chains and low-value/duplicate URL spaces.
+- JavaScript SEO basics: https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics — retain consistent canonical signals between initial HTML and rendered DOM; do not emit an initial noindex if the page may be indexable.
+- Helpful, people-first content: https://developers.google.com/search/docs/fundamentals/creating-helpful-content — create pages to satisfy real visitor tasks with original value, not word-count or publishing-volume targets.
+- Generative AI guidance: https://developers.google.com/search/docs/fundamentals/using-gen-ai-content and AI optimization guide: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide — AI features do not justify a separate SEO architecture; standard Search Essentials, useful content, crawlability and page experience remain the foundation.
+- Spam policies: https://developers.google.com/search/docs/essentials/spam-policies — avoid scaled low-value pages, keyword stuffing, link spam and deceptive tool/advertising behavior. Paid/sponsored links should be appropriately qualified.
+
+## Application impact / decisions
+- No newly discovered Google requirement justifies route expansion, a new schema layer, AI-only markup, bulk guide generation, forced locale URLs or a rewrite of the existing SEO system.
+- Continue using the existing route/keyword/cluster registries, prerendered HTML, canonical/sitemap checks, crawlable internal links and production crawl gates. Existing 121-route / 26-cluster architecture remains frozen.
+- Keep content work task-led: only improve an existing page when a specific user pain point, reproducible product behavior and meaningful original guidance are established. Competitor user feedback remains qualitative research, not proof of our own user demand.
+- No code, public copy, canonical, robots, sitemap, analytics, consent, advertising, Cloudflare, DNS, billing or runner setting changed in this review.
+
+## Current release, privacy and commercialization gates
+- Production Crawl last recorded PASS: 260/260 in-scope URLs HTTP 200; homepage visual #627 CLOSED 8/8.
+- Production deployment-transition marker parity #730 remains OPEN / fail-closed. The qualifying diagnostic is still paired before/during/after probes at the next naturally occurring Main application deployment from Windows system-proxy and WSL2-direct paths, with deployment-specific Preview separate. No dummy deployment, hosted rerun solely for reproduction, cache purge, infrastructure mutation or weakened assertion.
+- Privacy/data-flow #787 remains OPEN. Continue the exact source/persistence-key inventory and prepare one complete source + EN/ZH disclosure + clear/reset UX + regression batch only after the release and formal copy gates. Do not claim provider/platform retention when unknown.
+- AdSense #196 remains BLOCKED / UNKNOWN pending owner-side Sites, Policy Center and certified-CMP evidence. Do not request review or change ad/consent settings from repository evidence alone.
+- All user-facing tools remain free/local-first. Affiliate research candidates (DigitalOcean and Zoho Catalyst) are not approved partners; templates remain READY-TO-ADAPT / NOT SENT. No affiliate link, lead form, CTA, tracking or partner data transfer is authorized.
+- Never sell or transmit tool inputs, pasted code/JSON, tokens, credentials, files, API payloads, browser storage or saved workspaces. A future lead referral must be separate, optional, user-initiated, minimal, explicit about recipient/purpose/fields, revocable and covered by retention/deletion controls.
+
+## WSL execution boundary
+- Current GitHub inventory exposes 18 `yqh-core` repositories and no separately named WSL project. The Main WSL2 Ubuntu 24.04 runbook is `docs/operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md`; it is not evidence that this session can execute the owner's local shell. The DigImg `digimg-wsl2` runner is repository-scoped and must not be reused for Main.
+- Local WSL can run exact-SHA validation and reduce dependence on hosted compute when available, but does not create GitHub checks or bypass GitHub API/GraphQL limits, repository permissions, or artifact/storage quotas.
+- No local WSL command, test, build, benchmark, browser run or deployment is claimed in this session. Do not register a runner, modify workflow `runs-on`, or expose tokens.
+
+## Next execution order
+1. Keep #730 fail-closed and wait for the next natural application deployment to supply the required transition evidence; do not manufacture a deployment.
+2. Continue #787 with a bounded, source-linked inventory; keep unknowns explicit and preserve the S1–S12 / S1′ review gate.
+3. After release/privacy/content-quality gates close, resume one existing-route product-quality batch; sister-site SEO follows Main, one site at a time.
+4. Only after an existing page demonstrates a genuinely adjacent commercial need, choose at most one suitable affiliate partner for a plain contextual link and prepare a partner-specific application email. Lead generation remains a separate, opt-in workflow and must never use tool-submitted data.
+
+## Evidence boundary
+This is a documentation and research checkpoint only. It does not prove a new application deployment, Production acceptance, Google indexing, ranking, traffic, affiliate approval or revenue.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 11:32 +08
 
 Continue from [the 11:28 persistence-key inventory checkpoint](main-site-plan/checkpoints/2026-12-30-1128-persistence-key-inventory.md), including its 11:32 Google Search Central and Search Central Community research addendum. Parent Main HEAD `a5213c60e47f4e5d806a5f3e129c4a8b73c52106`; application-source baseline `63719cfc0c1caad17798a47f0c0edf954ee92c13`. The addendum reinforces people-first, task-complete pages, real crawlable internal links, and the distinction between fetchability and indexing; community posts are qualitative evidence only, not ranking rules. It does not authorize route expansion or public-copy changes.
