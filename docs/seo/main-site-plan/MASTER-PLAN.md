@@ -1,7 +1,10 @@
-## Latest authoritative continuation — 2026-12-30 11:12 +08
+## Latest authoritative continuation — 2026-12-30 11:18 +08
 
-Continue from [the 11:12 Main SEO continuation after PR #883](main-site-plan/checkpoints/2026-12-30-1112-pr883-closeout.md). PR #883 merged as `b1f74f5d590d96d41b031663d8bc3fc236e161f1`; exact-head CI #52668727510 and Verify #52668727495 succeeded. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Preserve Main-only scope, 121 routes / 26 clusters, six-video methodology, SEO Growth Engineering Skill v1.0.6, English-first architecture, 30% guide novelty safeguard and S1–S12 / S1′ freeze. #730 remains OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. All tools free/local-first; affiliate/lead outreach NOT SENT; no traffic/search-performance data accessed. The newly described open-source WSL environment is not yet identifiable in the linked 18-repository inventory; no local execution is claimed.
+Continue from [the 11:18 Main SEO continuation checkpoint](main-site-plan/checkpoints/2026-12-30-1118-continuation.md). This checkpoint reconciles Main documentation HEAD `ebb5c23fbd2c4882c6e2b07330ae046147bdd97f`, the latest 11:16 #787 source review, current Google Search Central guidance, WSL access boundaries and all-free commercialization safeguards. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`; this is documentation-only, not an application deployment or Production acceptance.
 
+Preserve Main-only scope, 121 existing routes / 26 clusters, six-video methodology, SEO Growth Engineering Skill v1.0.6, English-first single-URL architecture, 30% guide novelty safeguard, existing route/keyword/cluster system and S1–S12 / S1′ public-copy freeze. Production Crawl last recorded PASS 260/260 in-scope HTTP 200; homepage visual #627 CLOSED 8/8; deployment-transition marker parity #730 OPEN/fail-closed; privacy/data-flow #787 OPEN; AdSense #196 BLOCKED/UNKNOWN. All tools remain free/local-first; partner outreach NOT SENT; no GSC, GA4, traffic or search-performance data accessed. The separately described WSL environment is not identifiable in the linked 18-repository inventory, and this connector cannot execute the owner-local shell.
+
+---
 ---
 
 ## Latest authoritative continuation — 2026-12-30 11:00 +08

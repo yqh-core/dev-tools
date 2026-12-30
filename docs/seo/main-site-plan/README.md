@@ -1,3 +1,11 @@
+## Latest authoritative continuation — 2026-12-30 11:18 +08
+
+- [11:18 Main continuation checkpoint](checkpoints/2026-12-30-1118-continuation.md): reconciles Main HEAD `ebb5c23fbd2c4882c6e2b07330ae046147bdd97f`, PR #883 documentation closeout, latest 11:16 #787 shared-helper / Pages Function source evidence, Google Search Central guidance, WSL identity boundary and all-free commercialization gates.
+- Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`; this checkpoint is documentation-only. Production Crawl last recorded PASS 260/260; homepage visual #627 CLOSED 8/8; marker parity #730 OPEN/fail-closed; privacy/data-flow #787 OPEN; AdSense #196 BLOCKED/UNKNOWN.
+- Preserve Main-only scope, 121 routes / 26 clusters, six-video methodology, SEO Growth Engineering Skill v1.0.6, English-first architecture, 30% guide novelty safeguard and S1–S12 / S1′ freeze. No traffic/search-performance data accessed; partner outreach NOT SENT; new WSL repository remains unidentified.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 10:33 +08
 
 - [10:33 consent and measurement source-review checkpoint](checkpoints/2026-12-30-1033-consent-review.md): records the current EN/ZH privacy-policy mismatch, GA4 opt-in versus consent-independent Image Compress measurement, API relay and limiter boundaries, and UNKNOWN provider/platform retention.
