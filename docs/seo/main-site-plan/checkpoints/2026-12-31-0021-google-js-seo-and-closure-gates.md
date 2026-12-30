@@ -10,11 +10,13 @@
 
 ## Fresh Google Search Central review — 2026-12-31
 
-1. **JavaScript canonicalization (Google changelog, December 2026):** canonical in initial HTML should match the rendered canonical. If that cannot be guaranteed, omit canonical from initial HTML rather than emitting conflicting values. Preserve the existing pre-render/canonical regression gates; only change code if a reproducible source/output mismatch is found.
-2. **JavaScript noindex (Google changelog, 2026-12-15):** Google says relying on JavaScript to alter an initial `noindex` is not well-defined and may change. For any potentially indexable route, do not ship an initial-HTML `noindex` expecting client JavaScript to remove it. Keep intentional noindex routes explicit and regression-tested.
+1. **JavaScript canonicalization (Google changelog, December 17, 2025):** canonical in initial HTML should match the rendered canonical. If that cannot be guaranteed, omit canonical from initial HTML rather than emitting conflicting values. Preserve the existing pre-render/canonical regression gates; only change code if a reproducible source/output mismatch is found.
+2. **JavaScript noindex (Google changelog, December 15, 2025):** Google says relying on JavaScript to alter an initial `noindex` is not well-defined and may change. For any potentially indexable route, do not ship an initial-HTML `noindex` expecting client JavaScript to remove it. Keep intentional noindex routes explicit and regression-tested.
 3. **404 / 410 handling (Google changelog, 2026-11-27):** removed URLs should not remain in sitemaps; allow Googlebot to fetch true 404/410 responses; do not redirect unrelated retired URLs to the homepage. Redirect only to a genuinely equivalent replacement. Do not churn the established 121-route set without a source-backed defect.
 4. **People-first value and spam policies:** preserve the existing requirement that each tool/guide satisfy a distinct task, with accurate limits, original examples, real output, failure/recovery guidance and evidence of product behavior. Do not create doorway pages, near-duplicate keyword pages, or content-volume batches.
 5. **Community signal (qualitative, not policy):** recent Search Central Community threads illustrate that HTTP 200, sitemap presence and live inspection do not guarantee indexing; generic/commodity tool and guide content may lack standalone value. Treat forum replies as hypotheses only. For DigDevBox, the actionable product principle is task completion and genuine differentiation, not more URLs or manual indexing requests.
+
+Date correction: the JavaScript canonical/noindex clarifications above are dated December 17 and December 15, **2025**, respectively, not 2026. The current 2026 changelog's year-end entries include Dec 7 sitemap/multilingual guidance and Dec 2 AI optimization-guide consolidation; these are separate updates.
 
 Sources:
 - https://developers.google.com/search/updates
