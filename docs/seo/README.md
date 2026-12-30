@@ -1,3 +1,9 @@
+## Latest authoritative Main SEO continuation — 2026-12-30 22:12 +08
+
+Continue from [the 22:12 Main SEO continuation checkpoint](main-site-plan/checkpoints/2026-12-30-2212-main-continuation.md) and [Main BATCH-PLAN](main-site-plan/BATCH-PLAN.md). Correction: PR #927 is CLOSED, NOT MERGED (closed 21:56 +08); the 21:55 note calling it an open Draft is superseded. Parent Main HEAD at this checkpoint: `f7e3ef16082f49c71165e9e30cee418cdd9eaf36`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #730 OPEN/fail-closed; #787 OPEN pending integrated persistence/privacy/UX/clear-reset/regression work and formal copy clearance; #196 BLOCKED/UNKNOWN. Production Crawl last recorded 260/260 HTTP 200; homepage visual #627 CLOSED 8/8. Preserve Main-only, 121 routes / 26 clusters, six-video methodology, SEO Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. All tools free/local-first; no traffic/Search Console data, local WSL execution, partner outreach or user-input transfer. Documentation-only; no app or Production acceptance.
+
+---
+
 ## Latest authoritative Main SEO continuation — 2026-12-30 21:55 +08
 
 Continue from [the 21:55 Main SEO continuation checkpoint](main-site-plan/checkpoints/2026-12-30-2155-main-continuation.md) and [Main BATCH-PLAN](main-site-plan/BATCH-PLAN.md). PR #927 remains a stale open draft and must not be merged at its old head. Preserve 121 routes / 26 clusters, six-video methodology, SEO Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. All tools free/local-first; no traffic/GSC/GA4 data, local WSL execution, partner outreach or user-input transfer. Documentation-only; no app or Production acceptance.
