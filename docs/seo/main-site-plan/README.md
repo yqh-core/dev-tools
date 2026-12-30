@@ -56,3 +56,7 @@ Continue from [the 12:39 Google AI Search guidance and execution checkpoint](che
 ## Latest authoritative continuation — 2026-12-30 13:55 +08
 
 Continue from [the 13:55 Main continuation checkpoint](checkpoints/2026-12-30-1355-main-continuation.md). Current Main branch HEAD at checkpoint creation: `221f0f98d51f50fb8418f207a568e254f06b4b91`. #730/#787 remain open; #196 blocked/unknown. Main-only; no traffic/Search Console data accessed, no local WSL execution claimed, and no application or Production changes implied.
+
+## Latest authoritative continuation — 2026-12-30 14:08 +08
+
+Continue from [the latest Main continuation checkpoint](checkpoints/2026-12-30-1355-main-continuation.md). The checkpoint reconciles the current WSL quota boundary and the staged affiliate/qualified-lead privacy policy. Keep the Main release/privacy gates and all existing scope freezes intact.
