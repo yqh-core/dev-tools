@@ -53,4 +53,23 @@ Implementation implications for DigDevBox:
 3. After release/privacy gates close, choose one existing-route product-quality batch from reproducible user-task evidence and validate it on an actually available local execution surface with exact SHAs.
 4. Only after Main closeout, sequence sister-site SEO and partner activation separately.
 
+
+## Google Search Central Community — qualitative cross-check (2026-12-30)
+
+Additional recent public discussions reviewed:
+- https://support.google.com/webmasters/thread/482610475/persistent-indexing-issue-only-3-indexed-pages-despite-thousands-of-crawled-urls
+- https://support.google.com/webmasters/thread/483013120/pages-still-indexed-but-rarely-appearing-for-ordinary-searches-since-november-29
+- https://support.google.com/webmasters/thread/482982261/site-wide-drop-after-the-december-2026-core-update-pages-still-indexed-impressions-down-98
+
+Qualitative themes from the replies (community guidance, not official Google policy or a diagnosis of DigDevBox):
+- Product Experts repeatedly point site owners back to original, non-commodity usefulness and warn about large sets of templated or near-duplicate pages that add little beyond what is already available.
+- Similar guides should be differentiated by first-hand evidence, real workflows, supported edge cases or unique task outcomes; where pages genuinely overlap, evaluate consolidation only after checking their distinct user purpose and internal references.
+- A successful crawl, a sitemap being processed, or a page remaining indexed does not by itself establish that it is competitive for a particular query. Do not treat these community cases as proof of a site-wide issue or as a reason for bulk noindex, mass redirects or manual indexing requests.
+
+DigDevBox decision:
+- Preserve the current 121 canonical routes / 26 clusters and the 30% guide novelty safeguard; do not expand or prune URLs based on forum anecdotes.
+- For existing tool routes, require visible task-specific value: accurate outputs, useful validation and errors, meaningful edge-case handling, recovery/clear controls, mobile and keyboard usability, and precise privacy/data-handling explanations.
+- For existing guides, retain only content that adds tested examples, original reasoning, compatibility limits or task-specific instructions beyond generic summaries. Record the evidence and route-level decision before changing copy or indexability.
+- This review used no traffic, Search Console performance, analytics, ranking or revenue data and does not change any production or account setting.
+
 Evidence boundary: documentation/research only. No application source, public copy, routes, metadata, canonical, robots, sitemap, Production, Cloudflare, DNS, analytics, consent, ads, billing, runner or partner settings changed. No local WSL execution claimed.
