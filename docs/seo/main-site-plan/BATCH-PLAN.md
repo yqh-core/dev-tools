@@ -1,3 +1,9 @@
+## Latest live continuation — 2026-12-30 Google year-end guidance
+
+Continue from [the Google Search Central year-end guidance checkpoint](checkpoints/2026-12-30-google-year-end-guidance.md). Google's Dec 29 year-end recap and current AI optimization guide reaffirm people-first SEO; no Google-specific need for llms.txt, AI-only markup, artificial chunking or AI-only rewrites. No new routes/schema/sitemap churn. Preserve 121 routes / 26 clusters, six-video methodology, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. Main-only; no traffic/Search Console data, partner outreach or tool-input transfer. WSL remains owner-local WSL2 Ubuntu 24.04; no local shell execution claimed. Documentation-only; no application or Production acceptance.
+
+---
+
 ## Latest live continuation — 2026-12-30 23:01 +08
 
 Continue from [the post-merge verification closeout](checkpoints/2026-12-30-2301-post-merge-verification-closeout.md). PR #932 post-merge CI #52773810338 and Verify #52773810188 are SUCCESS; PR #933 post-merge CI #52774984548 and Verify #52774984601 are SUCCESS. These existing runs were inspected, not rerun. Both changes are documentation-only; application baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Connected GitHub inventory exposes 18 `yqh-core` repositories but no separately identifiable WSL environment repo; owner-local WSL2 Ubuntu 24.04 remains the only verified environment. Preserve 121 routes / 26 clusters, six-video methodology, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. All tools free/local-first; no traffic/Search Console data, partner outreach or tool-input transfer. No application or Production acceptance.
