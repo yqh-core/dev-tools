@@ -1,3 +1,9 @@
+## Latest execution checkpoint — 2026-12-30 19:38 +08
+
+See [the 19:38 JavaScript canonical/noindex follow-up](checkpoints/2026-12-30-1938-js-canonical-noindex-followup.md). Official Dec 15/17 guidance: do not rely on JavaScript to reverse initial-HTML `noindex`; keep initial/rendered canonical signals consistent. Main sitemap currently has no `lastmod`, so do not fabricate timestamps. Community cases are qualitative diagnostics only. Main-only; #730 OPEN/fail-closed, #787 OPEN, #196 BLOCKED/UNKNOWN; 121 routes / 26 clusters; all-free/local-first. No traffic/GSC/GA4 data, local WSL execution, product/Production changes or partner outreach.
+
+---
+
 ## Latest execution checkpoint — 2026-12-30 19:20 +08
 
 See [the current Google Search and Community continuation](checkpoints/2026-12-30-1920-google-community-continuation.md). Main-only; 121 canonical routes / 26 clusters; all tools free/local-first. #627 CLOSED (homepage visual 8/8); #730 OPEN/fail-closed (deployment-transition marker parity); #787 OPEN (bounded persistence/privacy work); #196 BLOCKED/UNKNOWN (owner-side AdSense/CMP evidence). Do not repeat completed route/persistence inventories, expand thin pages, inspect traffic/GSC/GA4, or claim local WSL execution. Google’s current guidance supports original task-complete content, crawlable structure, accurate sitemap metadata and authentic community participation; it does not require `llms.txt`, AI-only schema, forced chunking, query-fanout pages or fake mentions. Keep the next release/privacy gates intact.
