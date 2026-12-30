@@ -1,3 +1,9 @@
+## Authoritative continuation — 2026-12-30 (post-PR #855)
+
+See [the Main source inventory and privacy/trust checkpoint](checkpoints/2026-12-30-main-source-inventory-checkpoint.md). PR #855 merged as `c028467b239352f6d0156b67f8b2b949fb91bf08`; exact-head CI #52656558183 and Verify #52656558088 SUCCESS. Main application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. A bounded read-only scan covered all 134 tool Vue components and 15 composables, surfacing additional browser-local input/config persistence. Issue #787 remains OPEN; no protected EN/ZH privacy copy changed. Production Crawl last recorded PASS 260/260 HTTP 200; homepage visual #627 CLOSED 8/8; deployment-transition marker parity #730 OPEN / fail-closed. All tools remain free/local-first; affiliate/lead outreach NOT SENT; AdSense #196 BLOCKED / UNKNOWN. No GSC/GA4/traffic/search-performance data accessed.
+
+---
+
 ## Authoritative continuation — 2026-12-30 09:45 +08
 
 See [the 09:45 continuation checkpoint](checkpoints/2026-12-30-0945-continuation.md) and [the merged competitor / Google Search evidence delta](competitor-google-search-evidence-delta-2026-12-30.md) (PR #854, merge `c50f842`). Main application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`; no application source changed. Production Crawl last recorded PASS 260/260 HTTP 200; homepage visual #627 CLOSED 8/8; marker parity #730 OPEN / fail-closed; privacy/trust #787 OPEN. All tools free/local-first; affiliate/lead outreach NOT SENT; AdSense #196 BLOCKED / UNKNOWN. No GSC/GA4/traffic/search-performance data accessed.
