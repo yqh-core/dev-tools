@@ -69,3 +69,21 @@ This checkpoint records GitHub connector observations and public Google document
 - Cloudflare preview success is recorded only for the earlier `6a8601e` commit; latest-head Preview acceptance is UNKNOWN. The new checkpoint file is the fourth changed file in the PR.
 - The latest GitHub repository inventory call was rejected with HTTP 403 rate-limit exhaustion. Do not retry GitHub API inventory in this session; do not infer the new WSL project's URL or capabilities. No local WSL execution is claimed.
 - PR #914 remains open and unmerged pending exact-head checks, latest Preview evidence and final diff review. No application or Production acceptance is inferred.
+
+
+## Exact-head and PR-state reconciliation — 2026-12-30 19:17 +08
+
+A fresh read after the checkpoint's initial write supersedes the PR-state wording above:
+
+- PR #914 is **OPEN / Ready for review (draft=false)**, not Draft. Current head: `20b6370d8a44435e4c56f31d167b6263c356bb60`; base Main SHA: `221f0f98d51f50fb8418f207a568e254f06b4b91`.
+- GitHub compare reports 17 commits ahead / 0 behind. The PR metadata currently reports `mergeable=false`; do not merge. This flag is not itself proof of a content conflict, so inspect/reconcile the full diff and GitHub mergeability before any merge consideration.
+- Exact-head workflow lookup for `20b6370d8a44435e4c56f31d167b6263c356bb60` returned no `pull_request` or `push` runs. The previously observed CI and Verify SUCCESS runs belong to the older head `6a8601eee7ee63e4a2efe0efb960a7574060d632` and are not transferable to the current head.
+- The Cloudflare Pages bot comment reports a successful preview for the older `6a8601e` commit in a project named `coderkit`; this is neither a current-head preview result nor DigDevBox Production acceptance.
+- The PR's current changed-file inventory is limited to the Main SEO plan's BATCH-PLAN, README, 13:55 checkpoint and this 19:17 checkpoint. The compare is 17 ahead / 0 behind with exactly those four documentation paths. No application source or public site content is changed.
+
+## Current execution disposition
+
+- Keep PR #914 open and do not merge until the current exact head has its own normal CI/Verify, full diff review, and any repository-required mergeability checks. Do not manually dispatch/rerun Actions or consume blocked/paid compute.
+- Do not claim the older exact-head checks validate `20b6370`; do not claim the coderkit preview validates DigDevBox.
+- The fresh GitHub API inventory attempt was rate-limited with HTTP 403 secondary-rate-limit response. Do not retry the repository inventory in this session. The new open-source WSL environment's repository/entrypoint and access model remain unverified; no local WSL execution is claimed.
+- #730 remains OPEN/fail-closed; #787 remains OPEN; #196 remains BLOCKED/UNKNOWN. All-free/local-first, no-traffic, no-partner-data-transfer and S1–S12 / S1′ freeze remain unchanged.
