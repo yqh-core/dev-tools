@@ -98,3 +98,13 @@ This checkpoint is documentation/research only. No app source, public copy, rout
 - No traffic, GSC, GA4, ranking, search-volume, ad-performance or revenue data accessed.
 - No app source, public copy, routes, canonical, robots, sitemap, Production, Cloudflare, DNS, analytics, consent, ads, billing, runner or partner settings changed. No partner email, affiliate placement, lead capture or data transfer was initiated.
 - Next step remains: do not manufacture a deployment for #730; continue only source-evidenced, bounded #787 work under the release and S1–S12 / S1′ clearance gates; keep #196 blocked until exact owner-side evidence exists. All tools remain free/local-first; sister-site SEO stays sequenced after Main closeout.
+
+
+## 2026-12-30 14:06 +08 — WSL quota boundary clarification
+
+- Re-read the Main WSL2 runbook at `docs/operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md`. It explicitly describes WSL as an owner-local exact-SHA validation path, not a GitHub Actions status check or Production acceptance.
+- The runbook also records that `yqh-core/dev-tools` is public and standard GitHub-hosted Actions runners for public repositories are free under the documented GitHub Actions billing rules. Therefore, moving this public Main workflow to WSL solely to save included hosted-runner compute is not justified by the runbook. Local WSL remains useful for owner-side reproduction or local validation when available.
+- WSL does not remove GitHub REST/GraphQL API rate limits, secondary limits, repository restrictions, or artifact/cache storage limits. Do not conflate compute quota, API quota, artifact/cache quota, and account billing limits.
+- The current connected inventory did not expose a separate WSL repository/entrypoint. A public NetParse Ops Lab README describes its own GitHub-native remote workflow and Windows Preview; it is not evidence of a shared DigDevBox WSL runner. Do not repurpose the DigImg-scoped runner.
+- No local WSL shell execution occurred. A local validation can only be claimed after the owner runs the exact-SHA runbook and supplies its environment and logs; the current session cannot invoke that local shell.
+- Source: https://docs.github.com/en/billing/concepts/product-billing/github-actions ; repository runbook: `docs/operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md`.
