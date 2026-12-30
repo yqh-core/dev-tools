@@ -23,13 +23,13 @@ Current Main decisions remain consistent with the method:
 Official changelog: https://developers.google.com/search/updates
 
 Relevant current guidance:
-- Dec 11, 2026: UGC Fresh Data Program eligibility was clarified for forum/Q&A platforms. This does not create a relevant action for DigDevBox's utility-tool site; do not add forum/Q&A markup or manufacture UGC.
+- Oct 8, 2026: Google added documentation for the UGC Fresh Data Program, a specialized intake for high-volume, fresh UGC/social/forum/Q&A platforms. DigDevBox is a utility-tool site, so this creates no relevant eligibility or implementation task; do not add forum/Q&A markup or manufacture UGC.
 - Dec 7, 2026: sitemap guidance was refreshed, including W3C Datetime/time-zone requirements for `lastmod`, XML sitemap correctness and multilingual accented-character matching. Existing sitemap checks should preserve truthful modification dates; do not churn `lastmod` or resubmit unchanged sitemaps.
 - Dec 2, 2026: AI feature documentation was consolidated into the AI optimization guide, including AI controls, attribution/factuality and identifying Search traffic. This reinforces normal SEO and useful original content; it does not justify a separate AI-only SEO layer or query-fanout pages.
 - Dec 1, 2026: Google documented new generative-AI Search Console reporting. This was noted only as a documentation change; no Search Console data was accessed, consistent with the owner's current boundary.
 - Nov 27, 2026: 404 troubleshooting guidance warns against redirecting removed URLs indiscriminately to the homepage and clarifies when 404s can be ignored. Preserve intent-based 404/410/redirect decisions.
 - Nov 24, 2026: Search Central added consolidated ranking-principles and update-feedback documentation. No ranking-system speculation or reactive changes are warranted without a source-confirmed site defect.
-- Nov 19, 2026: site-reputation-abuse policy language was clarified. Keep third-party commercial content genuinely first-party reviewed and relevant; never rent DigDevBox ranking signals to unrelated third-party content.
+- Aug 28, 2026: Google announced an EEA-specific adjustment to site-reputation-abuse enforcement. This does not create a reason to host unrelated third-party pages; keep any commercial content genuinely first-party relevant and never publish it merely to exploit DigDevBox ranking signals.
 
 Additional official references:
 - JavaScript SEO basics: https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
