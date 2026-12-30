@@ -1,3 +1,9 @@
+## Latest execution checkpoint — 2026-12-30 20:15 +08
+
+Continue from [the Google December documentation and community evidence delta](checkpoints/2026-12-30-2015-google-docs-community-delta.md). Newly reconciled Google's Dec 7 sitemap/redirect/lastmod details, Nov 27 404/sitemap guidance, and recent Search Central Community cases as qualitative hypotheses only. Preserve current sitemap no-lastmod behavior; do not fabricate timestamps or make bulk 404/redirect changes. Main-only; 121 routes / 26 clusters; six-video method; Skill v1.0.6; 30% novelty safeguard; S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. No traffic/GSC/GA4 data, local WSL execution, public-copy/product/Production/account changes or partner outreach.
+
+---
+
 ## Latest execution checkpoint — 2026-12-30 20:02 +08
 
 Continue from [the Cloudflare retention evidence boundary](checkpoints/2026-12-30-2002-cloudflare-retention-evidence.md). Official Cloudflare documentation distinguishes non-persistent Pages Functions live logs, persistent Workers Logs (maximum 7 days), and opt-in HTTP Logpull retention (3–7 day availability); these product defaults do not establish DigDevBox account configuration. #787 remains OPEN; owner/provider retention stays UNKNOWN pending read-only account evidence. #730 remains OPEN/fail-closed; #196 BLOCKED/UNKNOWN. Main-only, 121 routes / 26 clusters, six-video method, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. No traffic/Search Console data, local WSL execution, public-copy/product/Production changes or partner outreach.
