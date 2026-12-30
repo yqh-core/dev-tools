@@ -1,3 +1,10 @@
+## Latest authoritative continuation — 2026-12-30 09:53 +08
+
+- [Post-merge reconciliation](main-site-plan/checkpoints/2026-12-30-0953-post-merge-reconciliation.md): PR #860 merged at `8a1209d`; exact-head CI/Verify and Main push CI/Verify all SUCCESS. Application-source baseline remains `63719cfc`; no new application deployment or Production acceptance.
+- Preserve #730 OPEN/fail-closed, #787 OPEN, #196 BLOCKED/UNKNOWN, free/local-first and Main-first scope. No traffic/GSC/GA4/search-performance data accessed; no owner-local WSL execution claimed.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 09:55 +08
 
 - [Current Main refresh checkpoint](main-site-plan/checkpoints/2026-12-30-0955-main-refresh.md): verified Main `a5422169`, extends #787 static source review to API Studio, shared application state, analytics and explicit network paths; corrects Google Search Central changelog chronology (latest Dec 11); preserves #730/#787/#196 gates and all-free Main-first scope.
