@@ -1,3 +1,9 @@
+## Latest authoritative continuation — 2026-12-30 11:28 +08
+
+See [the 11:28 persistence-key inventory checkpoint](checkpoints/2026-12-30-1128-persistence-key-inventory.md). Exact localStorage keys and clear/reset semantics were added to Issue #787 comment [#8208682935](https://github.com/yqh-core/dev-tools/issues/787#issuecomment-8208682935). Parent Main HEAD: `a5213c60e47f4e5d806a5f3e129c4a8b73c52106`; application-source baseline: `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Documentation-only; #730 OPEN/fail-closed, #787 OPEN, #196 BLOCKED/UNKNOWN. Preserve Main-only, all-free/local-first, six-video, S1–S12 / S1′ and no-traffic constraints.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 11:18 +08
 
 Continue from [the 11:18 Main SEO continuation checkpoint](main-site-plan/checkpoints/2026-12-30-1118-continuation.md). This checkpoint reconciles Main documentation HEAD `ebb5c23fbd2c4882c6e2b07330ae046147bdd97f`, the latest 11:16 #787 source review, current Google Search Central guidance, WSL access boundaries and all-free commercialization safeguards. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`; this is documentation-only, not an application deployment or Production acceptance.
