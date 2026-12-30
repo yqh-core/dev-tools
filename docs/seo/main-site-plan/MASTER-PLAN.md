@@ -978,3 +978,8 @@ The detailed live status and evidence are maintained in [BATCH-PLAN.md](BATCH-PL
 Production Crawl remains last recorded PASS (260/260 in-scope HTTP 200), homepage visual #627 remains CLOSED (8/8), and independent deployment-transition marker parity #730 remains OPEN / fail-closed. Privacy/trust #787 remains OPEN pending complete route-wide storage/network/retention/clear-reset evidence and formal EN/ZH S1–S12 / S1′ review. Keep all tools free/local-first, partner outreach unsent, and AdSense #196 BLOCKED / UNKNOWN. No GSC/GA4/traffic/search-performance data was accessed. No application, public-copy, Production, infrastructure, analytics, advertising, consent, billing or runner setting changed.
 
 The connected GitHub inventory exposes 18 owner repositories but does not identify the separately described open-source WSL environment. The existing Main WSL2 Ubuntu 24.04 runbook is not proof of that separate environment, and this connector cannot execute the owner's local shell. Do not claim local execution or substitute the DigImg-scoped runner.
+
+
+## First-principle execution discipline — 2026-12-30
+
+All future Main-site SEO execution must follow [the mandatory GitHub-first autonomous work discipline](../WORK-DISCIPLINE-FIRST-PRINCIPLE.md). GitHub is the durable source of truth for methods, research, decisions, code, evidence and handoffs. Human-dependent tasks are skipped and documented; do not assign manual work to the user. Preserve privacy, security, frozen scope and release gates, and continue independent machine-executable work.
