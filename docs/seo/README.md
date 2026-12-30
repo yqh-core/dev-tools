@@ -1,11 +1,13 @@
-## Latest Main continuation — 2026-12-31 05:41 +08
+## Latest Main SEO continuation — 2026-12-31 05:45 +08
 
-- [05:41 Google Search and execution checkpoint](main-site-plan/checkpoints/2026-12-31-0541-google-search-and-execution.md).
-- PR #960 merged as `e1aa4025abeb3313be56d94c6babd7d1dbf9e581`; its post-merge Main CI #52843592259 and Verify #52843592455 succeeded (docs/build only).
-- PR #961 remains open; inspected head `62767701b7d2e14de50b81cfe8e59741e54b59c5` had CI #52844259645 and Verify #52844259650 SUCCESS. New commits require new exact-head validation.
-- Application-source baseline `63719cfc0c1caad17798a47f0c0edf954ee92c13`; #730 OPEN/fail-closed, #787 OPEN, #196 BLOCKED/UNKNOWN, #64 source of truth.
-- Preserve 121 routes / 26 clusters, six-video methodology v1.0, Skill v1.0.6, 30% novelty safeguard, English-first single-URL, free/local-first and S1–S12 / S1′ freeze.
-- WSL is owner-local WSL2 Ubuntu 24.04; no local command/test claimed. No traffic/GSC/GA4/ranking/revenue data accessed; no partner outreach or tool-input transfer.
+- [05:45 GitHub state and commercial guardrails checkpoint](main-site-plan/checkpoints/2026-12-31-0545-state-and-commercial-guardrails.md).
+- PR #961 is MERGED as `dc524471f25d97e984e7b50046e3b8cc49d12ee1`; final PR head `b127f02238066a0dacea475c631cd8ec9decefc9` passed exact-head CI #52845991178 and Verify #52845991181. These are docs-only/build checks, not application or Production acceptance.
+- PR #960 remains merged as `e1aa4025abeb3313be56d94c6babd7d1dbf9e581`. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
+- #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN; #64 remains the SEO source of truth. #622 CLOSED for its scoped acceptance.
+- Preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, SEO Growth Engineering Skill v1.0.6, 30% novelty safeguard, English-first single-URL, all-free/local-first and S1–S12 / S1′ freeze.
+- WSL remains owner-local WSL2 Ubuntu 24.04; this connector cannot execute the local shell. No local WSL command/test is claimed. No traffic/GSC/GA4/ranking/revenue data accessed; no partner outreach or tool-input transfer.
+- Sister-site SEO remains queued behind Main closeout. No application, public-copy or Production changes.
+
 ---
 ## Latest Main continuation — 2026-12-31 05:30 +08
 
