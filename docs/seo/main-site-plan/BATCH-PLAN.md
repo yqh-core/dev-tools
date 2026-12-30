@@ -1,3 +1,22 @@
+# DigDevBox Main SEO continuation — 2026-12-30 12:00 +08
+
+## Latest authoritative continuation
+- Continue from [the 12:00 Main continuation checkpoint](checkpoints/2026-12-30-1200-main-continuation.md).
+- Main HEAD at this checkpoint: `e9cea7721dc49f84040ce5ac8363168c3e0085cc`, merged from PR #890. PR #890 exact-head CI #52675284586 / Verify #52675284566 and post-merge Main CI #52675370809 / Verify #52675370761 all completed SUCCESS.
+- PR #890 and the post-merge update are documentation-only. Main/API Studio application validation and post-merge Production crawl/smoke/visual jobs were skipped by change classification. Do not claim new application or Production acceptance.
+- Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
+- Preserve 121 existing routes / 26 clusters, six-video methodology, SEO Growth Engineering Skill v1.0.6, English-first single-URL architecture, 30% guide novelty safeguard, existing route/keyword/cluster architecture and S1–S12 / S1′ public-copy freeze.
+- Production Crawl last qualifying PASS 260/260; homepage visual #627 CLOSED 8/8; marker parity #730 OPEN/fail-closed; privacy/data-flow #787 OPEN; AdSense #196 BLOCKED/UNKNOWN.
+- All tools remain free/local-first. Affiliate candidates remain research only; partner outreach NOT SENT. No GSC, GA4, traffic, clicks, impressions, rankings, search volume, ad-performance or revenue data accessed.
+
+## Dec 30 official Google/community refresh
+- Reviewed Google's Dec 29 [2026 Search Central year-end recap](https://developers.google.com/search/blog/2026/12/thank-you-2026), Dec 2 [AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), current [documentation update log](https://developers.google.com/search/updates), and [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics).
+- The practical direction remains foundational SEO + non-commodity, people-first task completion; no special AI-only markup, separate AEO system, or bulk content expansion is justified.
+- The Dec 28 Search Central Community templated-content discussion is qualitative context only, not a ranking rule or site-specific diagnosis.
+- No route expansion, public-copy change, new schema, ads, partner links, forms, tracking or data transfer is authorized by this research.
+
+---
+
 # DigDevBox Main SEO continuation — 2026-12-30 11:55 +08
 
 ## Latest authoritative continuation
