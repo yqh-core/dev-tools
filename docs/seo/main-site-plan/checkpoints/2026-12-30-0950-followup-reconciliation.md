@@ -86,3 +86,15 @@ The connected GitHub inventory currently exposes 18 `yqh-core` repositories; rep
 5. Revisit portfolio SEO and partner outreach only after Main is demonstrably ready.
 
 **Non-actions:** no traffic inspection; no application/public-copy/route/canonical/robots/sitemap changes; no Production/Cloudflare/DNS/analytics/ads/CMP/consent/billing/runner mutation; no sister-site SEO batch; no partner outreach; no local WSL execution.
+
+
+## 8. Additional API Debugger / shared utility evidence — 2026-12-30
+
+A targeted source read adds the following limits to the #787 inventory:
+- API Debugger saved history/collections are browser-local plaintext. Its request export helper sanitizes credentials from auth/URL fields but preserves the request body.
+- API Debugger backup blanks literal auth credentials and redacts recognized marked secrets, but free-form body, query and script content may still contain unmarked secrets. Do not claim every secret is automatically removed from exports.
+- CSV/JSON data-file parsing is in-memory with explicit size/row/column limits; later user-triggered collection execution is a separate network action to the selected upstream through the first-party relay.
+- The shared query helper mirrors each caller's value to URL query state and localStorage; map callers individually rather than generalizing from the helper.
+- Shared text downloads use Blob/object URLs and explicit browser download actions; this is not evidence of server-side retention.
+
+Source files inspected: `src/tools/api-debugger/store.ts`, `src/tools/api-debugger/backup.ts`, `src/tools/api-debugger/datafiles.ts`, `src/composable/queryParams.ts`, `src/composable/downloadText.ts`. These are source-level findings only; no browser/runtime/provider/Production acceptance is claimed.
