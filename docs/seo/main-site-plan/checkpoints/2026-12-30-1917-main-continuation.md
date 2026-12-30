@@ -8,7 +8,7 @@
 
 ## Current GitHub state observed in this continuation
 - Main repository: `yqh-core/dev-tools`; latest documented application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Documentation-only changes do not imply a product deployment.
-- Existing documentation continuation PR #914 remains OPEN / Draft. Its head `6a8601eee7ee63e4a2efe0efb960a7574060d632` has exact-head `ci` and `verify` workflow runs SUCCESS, and the Cloudflare Pages documentation preview comment reports successful deployment. Main validation and API Studio product validation are skipped by docs-only classification; these checks do not establish application or Production acceptance. Keep Draft pending full diff/acceptance review; do not merge or deploy.
+- Existing documentation continuation PR #914 is OPEN and has been marked Ready for review (not Draft). The current head observed after that transition is `9d7efd1b03570d53711d59dae45b9973cbbd3998`. Exact-head `ci` #52738935181 and `verify` #52738935206 are QUEUED; do not reuse the earlier `6a8601e` success results as validation for this new head. The Cloudflare Pages preview success comment also refers to the earlier `6a8601e` head, so a preview tied to `9d7efd1` is not yet established. The latest diff is documentation-only (four files, 222 additions, zero deletions; 16 commits ahead and zero behind the recorded Main base). Keep PR open and do not merge until exact-head checks are terminal-success, the latest preview/diff are reconciled, and docs-only scope remains confirmed. Main/API Studio product validation is skipped by classification and does not establish application or Production acceptance.
 - #730 remains OPEN / fail-closed: the Production deployment-transition Googlebot/browser build-marker parity issue is separate from the accepted Production crawl and homepage visual checks. Wait for the next natural Main application deployment for paired before/during/after evidence; do not manufacture a deployment, rerun hosted Actions, purge cache or mutate infrastructure.
 - #787 remains OPEN: source-confirmed browser-local persistence and privacy-policy mismatch. Complete the remaining bounded source/provider-retention evidence and coordinated tool UX + EN/ZH policy + regression work only after release and formal-copy gates. Do not repeat completed route/storage inventories or claim server transmission from localStorage evidence.
 - #196 remains BLOCKED / UNKNOWN pending exact owner-side AdSense Sites, Policy Center and certified-CMP evidence. ads.txt alone is not approval. No review request, ad/CMP mutation or placement.
@@ -60,3 +60,12 @@
 
 ## Evidence boundary
 This checkpoint records GitHub connector observations and public Google documentation only. No traffic/Search Console data, local WSL execution, product-source mutation, public-copy mutation, route/canonical/robots/sitemap change, Production/Cloudflare/DNS change, analytics/consent/ad change, billing/runner mutation, partner outreach or lead-data transfer occurred.
+
+
+## 2026-12-30 19:17 +08 — exact-head correction after PR readiness transition
+
+- Marked PR #914 Ready for review after the prior full documentation diff, zero review threads/submissions, and prior-head validation were checked. This transition does not merge or deploy the PR.
+- The PR head moved to `9d7efd1b03570d53711d59dae45b9973cbbd3998` during the continuation. Exact-head CI #52738935181 and Verify #52738935206 are QUEUED at the latest read. Earlier successful checks for `6a8601e` are not transferable to this new head.
+- Cloudflare preview success is recorded only for the earlier `6a8601e` commit; latest-head Preview acceptance is UNKNOWN. The new checkpoint file is the fourth changed file in the PR.
+- The latest GitHub repository inventory call was rejected with HTTP 403 rate-limit exhaustion. Do not retry GitHub API inventory in this session; do not infer the new WSL project's URL or capabilities. No local WSL execution is claimed.
+- PR #914 remains open and unmerged pending exact-head checks, latest Preview evidence and final diff review. No application or Production acceptance is inferred.
