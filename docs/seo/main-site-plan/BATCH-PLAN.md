@@ -1,3 +1,9 @@
+## Authoritative continuation — 2026-12-30 09:57 +08
+
+See [the current-Main source-review checkpoint](checkpoints/2026-12-30-0957-current-main-source-review.md). Main HEAD at review: `0e57708eabda2b0d650932092fe8ddafe8b1482b`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. The 115 commits between them are documentation-only. #787 now includes two additional shared-layout preference keys; #730 remains OPEN/fail-closed; #196 remains BLOCKED/UNKNOWN. Partner email drafts are preserved but NOT SENT. Main-only, all-free/local-first and no-traffic boundaries remain.
+
+---
+
 ## Authoritative continuation — 2026-12-30 09:55 +08
 
 See [the current Main refresh checkpoint](checkpoints/2026-12-30-0955-main-refresh.md). Main HEAD verified as `a5422169df65b55940c19686e053ec4965ea99db`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. The checkpoint extends #787 source-only inventory beyond the earlier tool-component scan, corrects current Google Search Central chronology, and preserves #730 fail-closed, #787 open, #196 blocked/unknown, all-free/local-first and no-traffic boundaries. No application source, public copy, Production, infrastructure, ads or consent settings changed.
