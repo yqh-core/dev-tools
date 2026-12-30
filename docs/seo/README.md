@@ -1,7 +1,7 @@
 ## Latest Main continuation — 2026-12-31 05:14 +08
 
 - [05:14 GitHub, WSL and Google Search reconciliation addendum](main-site-plan/checkpoints/2026-12-31-0507-live-seo-reconciliation.md#0514-reconciliation-addendum--2026-12-31-08).
-- PR #960 remains Draft at exact head `85e2e8c18dd5a9c0d7ef7ca9b2364c5f8899c183`; Build/docs classifier succeeded, application checks skipped for docs-only scope, Cloudflare Pages apistudio still in progress at last check.
+- PR #960 remains Draft/open; see the live PR page for current head and exact-head checks. The checkpoint records the initial 05:14 observation; subsequent docs-only corrections advanced the branch.
 - WSL is owner-local WSL2 Ubuntu 24.04; no separate repository URL is required. This connector cannot execute the local shell; no WSL test is claimed.
 - No traffic/GSC/GA4/ranking/query-volume/ad-performance/revenue data accessed. Main-only; no application, public-copy, Production, consent, ad or partner changes.
 
