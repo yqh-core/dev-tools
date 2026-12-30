@@ -1,6 +1,6 @@
 ## Latest continuation — 2026-12-30 20:02 +08
 
-See [the Cloudflare retention evidence boundary](main-site-plan/checkpoints/2026-12-30-2005-cloudflare-retention-evidence.md). Cloudflare Pages Functions live logs, persistent Workers Logs and HTTP Logpull retention are separate products; provider documentation does not prove the account's current configuration. Keep #787 owner/provider retention UNKNOWN until owner-side evidence is available. Main-only; #730 OPEN/fail-closed; #196 BLOCKED/UNKNOWN; no traffic/Search Console data, local WSL execution, public-copy/product/Production changes or partner outreach.
+See [the Cloudflare retention evidence boundary](main-site-plan/checkpoints/2026-12-30-2002-cloudflare-retention-evidence.md). Cloudflare Pages Functions live logs, persistent Workers Logs and HTTP Logpull retention are separate products; provider documentation does not prove the account's current configuration. Keep #787 owner/provider retention UNKNOWN until owner-side evidence is available. Main-only; #730 OPEN/fail-closed; #196 BLOCKED/UNKNOWN; no traffic/Search Console data, local WSL execution, public-copy/product/Production changes or partner outreach.
 
 ---
 
