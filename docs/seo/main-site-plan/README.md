@@ -45,3 +45,8 @@ Continue from [the 12:39 Google AI Search guidance and execution checkpoint](che
 6. Keep commercial referrals contextual and genuinely useful. Paid links require visible disclosure and `rel="sponsored"`; qualified-lead transfer is a separate consent and contract workflow, never a repurposing of tool data.
 7. Keep the six-video methodology and Google Search Central official guidance as the research foundation. Update this index only when the authoritative plan pointer changes.
 
+
+
+## Latest authoritative continuation — 2026-12-30 13:55 +08
+
+Continue from [the 13:55 Main continuation checkpoint](checkpoints/2026-12-30-1355-main-continuation.md). Current Main branch HEAD at checkpoint creation: `221f0f98d51f50fb8418f207a568e254f06b4b91`. #730/#787 remain open; #196 blocked/unknown. Main-only; no traffic/Search Console data accessed, no local WSL execution claimed, and no application or Production changes implied.
