@@ -1,3 +1,13 @@
+## Latest authoritative continuation — 2026-12-30 12:00 +08
+
+Continue from [the 12:00 Main continuation checkpoint](checkpoints/2026-12-30-1200-main-continuation.md) and the authoritative [BATCH-PLAN](BATCH-PLAN.md). Main HEAD: `e9cea7721dc49f84040ce5ac8363168c3e0085cc`, PR #890 merged; exact-head CI/Verify and post-merge Main CI/Verify all SUCCESS. This was documentation-only; app validation and Production crawl/smoke/visual jobs were skipped by path classification, so no new application or Production acceptance is claimed. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
+
+Preserve Main-only sequencing, 121 routes / 26 clusters, six-video methodology, SEO Growth Engineering Skill v1.0.6, English-first architecture, 30% guide novelty safeguard and S1–S12 / S1′ freeze. Production Crawl last qualifying PASS 260/260; homepage visual #627 CLOSED 8/8; marker parity #730 OPEN/fail-closed; privacy/data-flow #787 OPEN; AdSense #196 BLOCKED/UNKNOWN. All tools free/local-first; affiliate/lead outreach NOT SENT; no GSC, GA4, traffic or search-performance data accessed. The WSL environment is owner-reported; no local shell execution is available or claimed in this session.
+
+Google's Dec 29 year-end recap and current AI optimization/JavaScript SEO guidance reinforce non-commodity people-first task completion and foundational SEO, not route multiplication or AI-only hacks. The Dec 28 Search Central Community thread is qualitative evidence only. No new route, public-copy, schema, monetization or infrastructure change is authorized.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 11:32 +08
 
 Continue from [the 11:28 persistence-key inventory checkpoint](main-site-plan/checkpoints/2026-12-30-1128-persistence-key-inventory.md), including its 11:32 Google Search Central and Search Central Community research addendum. Parent Main HEAD `a5213c60e47f4e5d806a5f3e129c4a8b73c52106`; application-source baseline `63719cfc0c1caad17798a47f0c0edf954ee92c13`. The addendum reinforces people-first, task-complete pages, real crawlable internal links, and the distinction between fetchability and indexing; community posts are qualitative evidence only, not ranking rules. It does not authorize route expansion or public-copy changes.
