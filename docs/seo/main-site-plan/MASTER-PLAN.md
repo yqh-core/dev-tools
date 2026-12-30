@@ -1219,3 +1219,8 @@ The connected GitHub inventory exposes 18 owner repositories but does not identi
 ## Mandatory operating discipline and latest checkpoint — 2026-12-30
 
 The [GitHub-first autonomous work discipline](../WORK-DISCIPLINE-FIRST-PRINCIPLE.md) is mandatory. Continue from [the 09:45 Main SEO checkpoint](checkpoints/2026-12-30-0945-continuation.md); preserve the application/Production evidence split and all open release/privacy gates.
+
+
+## Latest Main continuation — 2026-12-31 07:31
+
+See [07:31 Main trust-inventory checkpoint](checkpoints/2026-12-31-0731-main-trust-inventory.md) and the matching [BATCH-PLAN entry](BATCH-PLAN.md). The 58-key / 31-module browser-persistence inventory keeps #787 OPEN for one integrated trust remediation; #730 remains the independent Production deployment-transition fail-closed gate; #196 remains BLOCKED / UNKNOWN pending owner-side evidence. No traffic data accessed. Main-only, free/local-first, six-video methodology, 121 routes / 26 clusters and S1–S12 / S1′ freeze remain in force.
