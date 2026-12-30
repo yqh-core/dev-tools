@@ -1,3 +1,9 @@
+## Authoritative continuation — 2026-12-30 09:32 +08
+
+See [the 2026-12-30 post-merge reconciliation](checkpoints/2026-12-30-0932-postmerge-reconciliation.md). Main HEAD is `794ed16b98575d7e3c0b070bbd7299f6cbee197a` after documentation-only PR #850; exact push CI #52655227845 and Verify #52655227871 are terminal SUCCESS. Post-merge SEO crawl, API Studio smoke and post-deploy smoke wrappers completed SUCCESS, but their Production crawl / smoke / homepage visual jobs were SKIPPED because the change was documentation-only. No new application deployment or Production acceptance is implied. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Production Crawl remains last recorded 260/260 HTTP 200; homepage visual #627 CLOSED 8/8; marker parity #730 OPEN / fail-closed; privacy/trust #787 OPEN. All tools remain free/local-first; partner outreach NOT SENT; AdSense #196 BLOCKED / UNKNOWN. No GSC/GA4/traffic/search-performance data accessed.
+
+---
+
 ## Authoritative continuation — 2026-12-30 09:27 +08
 
 See [the 2026-12-30 Main SEO checkpoint](checkpoints/2026-12-30-0927-current-state.md). Parent Main HEAD is `a4d48baf9ab5113200b9534926879fc1afcae8f2` after documentation-only PR #848; exact merge-SHA push CI #52537521780 and Verify #52537521796 passed. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`; its exact push CI #52433248412 and Verify #52433248361 passed. Production Crawl remains last recorded 260/260 HTTP 200; homepage visual #627 remains CLOSED 8/8; deployment-transition marker parity #730 remains OPEN / fail-closed; privacy/trust #787 remains OPEN. All tools remain free/local-first; partner outreach remains NOT SENT; AdSense #196 remains BLOCKED / UNKNOWN. No GSC/GA4/traffic/search-performance data accessed. The new open-source WSL environment remains unidentified in the 18-repository owner inventory; no local execution is claimed.
