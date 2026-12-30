@@ -170,3 +170,78 @@ This is a dated official-documentation update, not a traffic or ranking audit.
 - Site reputation abuse policy clarification: https://developers.google.com/search/blog/2024/11/site-reputation-abuse
 
 **Non-actions:** no GSC, GA4, traffic, clicks, impressions, rankings, query volumes, ad performance or revenue accessed; no sitemap, robots, canonical, route, public copy, partner integration or Production setting changed.
+
+
+## 5. Additional competitor feedback signals — 2026-12-30
+
+**Evidence quality:** public GitHub feature requests, release notes and self-selected community posts. These show concrete user problems and product responses; they are not representative surveys, conversion evidence, or proof that a competitor's feature improved retention or revenue.
+
+### IT-Tools — breadth, self-hosting, and gaps users still report
+
+Sources:
+- Project overview and self-hosting: https://github.com/CorentinTh/it-tools
+- Log obfuscator request: https://github.com/CorentinTh/it-tools/issues/765
+- API access request: https://github.com/CorentinTh/it-tools/issues/1688
+- Chinese translation feedback: https://github.com/CorentinTh/it-tools/issues/1830
+- Docker Compose request: https://github.com/CorentinTh/it-tools/issues/1297
+- API automation discussion: https://github.com/CorentinTh/it-tools/discussions/1286
+
+Observed signals:
+- Its public positioning, broad catalog, open-source repository and self-hosting instructions make discovery and technical trust easier for developers who want to inspect or run the project themselves.
+- The log-obfuscator request describes a real safety workflow: redact domains, email addresses, public IPs, MAC addresses and user-defined identifiers before sharing logs.
+- API access requests show interest in reusing tools from scripts/automation, while maintainers explicitly describe the project as client-side only. This is demand evidence, not a mandate to add a public API.
+- A Chinese-language user reported that switching to Chinese still left substantial English UI text. This highlights translation completeness as a usability issue, not merely the presence of a language toggle.
+- Self-hosting / Docker Compose requests reinforce that deployment simplicity and control over execution environment matter to a subset of technically capable users.
+
+DigDevBox decisions:
+- **ADOPT:** maintain a coherent developer/DevOps audience; make each tool's task, execution boundary and local/network behavior easy to understand.
+- **ADOPT as a research candidate:** log redaction and safe sharing could solve a distinct workflow, but do not add a new route until Main release/privacy gates close and a threat model plus original implementation value are established.
+- **ADOPT as a quality criterion:** complete EN/ZH translation, including validation messages, empty states, errors, accessibility labels and secondary controls—not just navigation labels.
+- **DEFER:** public API/CLI and self-hosting expansion until a separate security and product-scope review. Do not broaden the current Main SEO batch.
+- **DO NOT CLAIM:** that source transparency alone proves privacy. The current #787 inventory must close before broad privacy claims are changed.
+
+### DevToys — task chaining, smart detection, and platform ergonomics
+
+Sources:
+- Project overview and DevToys 2.0 feature description: https://github.com/DevToys-app/DevToys
+- Release notes: https://github.com/DevToys-app/DevToys/releases
+- Base64URL feature request: https://github.com/DevToys-app/DevToys/issues/1040
+- Cross-platform UI request: https://github.com/DevToys-app/DevToys/issues/156
+- Layout feedback: https://github.com/DevToys-app/DevToys/issues/35
+
+Observed signals:
+- DevToys describes a focused collection of small task-specific tools, with Smart Detection, tool chaining, extensions and a separate CLI.
+- Its 2.0 release notes call out compact mode, reduced memory use when navigating between tools, chaining and additional developer-focused tools. These are explicit product responses to workflow and device constraints.
+- The Base64URL request ties a missing encoding variant to WebAuthn/passkey credential use, showing why standards-specific variants matter in developer workflows.
+- Historical cross-platform and layout requests show that platform reach and space efficiency have been recurring user concerns.
+
+DigDevBox decisions:
+- **ADOPT:** improve the existing JSON Workspace and contextual task transitions so multi-step jobs require fewer copy/paste hops. Do not create a parallel workflow engine.
+- **ADOPT:** validate existing tools at narrow mobile widths and keyboard-only interaction; compactness must not hide labels, errors or primary actions.
+- **ADOPT as correctness review:** verify URL-safe Base64 behavior against current standards and real use cases before deciding whether an existing route needs improvement. Do not add duplicate tools without a distinct task.
+- **DEFER:** native desktop, extension marketplace and public CLI/API work. They are not prerequisites for the free web-first Main strategy.
+
+### Community language — privacy and ad friction
+
+Sources:
+- https://www.reddit.com/r/SideProject/comments/1x758wo/i_was_tired_of_bloated_adheavy_utility_sites_so_i/
+- https://www.reddit.com/r/webdev/comments/1rnbx8v/
+
+The authors describe frustration with aggressive ads, sluggish popups, unclear uploads of sensitive material and slow/bloated utility pages. These are self-promotional project posts with low visible vote counts, so treat them as language and hypothesis signals only—not proof of broad market consensus.
+
+DigDevBox decisions:
+- Keep the free workflow usable without forced registration, ad gates or intrusive prompts.
+- Improve speed, task clarity and error recovery in existing tools.
+- Explain data paths accurately, including browser persistence and explicit external requests. Do not claim every tool is offline or never transmits data while #787 remains open.
+- Do not add hidden tracking or sell tool inputs to monetize the site.
+
+## 6. Competitive position to build
+
+The defensible near-term position is not “the largest number of tools.” It is a reliable, free developer workflow where a visitor can:
+1. find the right task quickly through accurate search/navigation and contextual links;
+2. complete it with correct edge-case handling and understandable diagnostics;
+3. understand whether data stays in memory, persists in browser storage, downloads locally or is sent to a named external service;
+4. recover, clear or export work intentionally;
+5. use the workflow on mobile and with a keyboard.
+
+Translate this position into existing-route acceptance criteria only after #730 and #787 sequencing gates permit implementation. No new routes, AI-only SEO system, public API, tracking, monetization UI or partner data transfer is authorized by this research.
