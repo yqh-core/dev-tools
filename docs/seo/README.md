@@ -1,3 +1,10 @@
+## Latest authoritative continuation — 2026-12-30 09:55 +08
+
+- [Current Main refresh checkpoint](main-site-plan/checkpoints/2026-12-30-0955-main-refresh.md): verified Main `a5422169`, extends #787 static source review to API Studio, shared application state, analytics and explicit network paths; corrects Google Search Central changelog chronology (latest Dec 11); preserves #730/#787/#196 gates and all-free Main-first scope.
+- This checkpoint is documentation/source-review only. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`; no Production acceptance, local WSL execution, traffic/GSC/GA4/search-performance access, public-copy change, infrastructure change, ad/consent change or partner outreach is claimed.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 (post-PR #855)
 
 - [Main source inventory and privacy/trust checkpoint](main-site-plan/checkpoints/2026-12-30-main-source-inventory-checkpoint.md): bounded static scan of all 134 Main tool Vue components plus 15 composables; distinguishes browser persistence, user-triggered network, local files and unresolved provider retention.
