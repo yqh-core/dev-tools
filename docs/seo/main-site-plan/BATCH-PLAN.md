@@ -1,3 +1,9 @@
+## Latest live continuation — 2026-12-30 22:20 +08
+
+Continue from [the 22:20 Main SEO continuation checkpoint](checkpoints/2026-12-30-2220-main-continuation.md). PR #929 was closed unmerged as superseded; PR #930 is the single canonical documentation candidate. Its 22:20 head has fresh CI/Verify queued or in progress; prior-head success does not validate this head. Preserve 121 routes / 26 clusters, six-video method, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. WSL remains owner-local WSL2 Ubuntu 24.04; no local execution claimed. All tools free/local-first; no traffic/Search Console data, partner outreach or tool-input transfer. Docs-only; no application or Production acceptance.
+
+---
+
 ## Latest live continuation — 2026-12-30 22:12 +08
 
 Continue from [the 22:12 Main SEO continuation checkpoint](checkpoints/2026-12-30-2212-main-continuation.md). **Correction:** PR #927 is CLOSED, NOT MERGED (closed 2026-12-30 21:56 +08); the 21:55 note describing it as an open stale Draft is superseded. Parent Main HEAD at this checkpoint: `f7e3ef16082f49c71165e9e30cee418cdd9eaf36`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #730 OPEN/fail-closed; #787 OPEN pending coordinated source + UX + EN/ZH policy + clear/reset + regression work and formal copy clearance; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. Production Crawl last recorded 260/260 in-scope HTTP 200; homepage visual #627 CLOSED 8/8. Preserve Main-only, 121 existing routes / 26 clusters, six-video methodology, SEO Growth Engineering Skill v1.0.6, 30% guide-novelty safeguard and S1–S12 / S1′ freeze. WSL is owner-local WSL2 Ubuntu 24.04; no local shell execution claimed. All tools free/local-first; no traffic/Search Console data, partner outreach or user-input transfer. This is documentation-only and does not imply application or Production acceptance.
