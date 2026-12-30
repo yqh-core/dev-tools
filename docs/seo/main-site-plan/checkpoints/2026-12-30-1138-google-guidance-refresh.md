@@ -58,3 +58,16 @@ Google Search Central published its 2026 recap on 2026-12-29: https://developers
 The recap highlights the year's new generative-AI performance reports and query groups, expanded crawling documentation (including Google-Agent / agentic crawling and CDN migration), guidance on identifying Search traffic, and evaluation of third-party SEO tools. It also reinforces that foundational SEO remains relevant despite new AI surfaces.
 
 **Main-site application:** keep existing crawl/render/index and HTML pre-render checks; monitor bot-specific access only through safe, purpose-limited technical diagnostics (not traffic analytics); retain source-level and exact-SHA evidence; evaluate third-party SEO tooling critically; do not create an AI-only optimization architecture or add bot allow/deny rules without a documented product requirement. This recap does not authorize any analytics query or traffic review.
+
+
+## 2026-12-30 live changelog verification correction
+The live Search Central changelog was opened directly after the initial search-result review. The current 2026 chronology includes:
+- **2026-12-11:** UGC Fresh Data Program eligibility clarifications for forum/Q&A platforms, including creator attribution and supported `QAPage` examples. Not applicable to DigDevBox's developer-tool site; do not add forum/Q&A markup to non-forum pages.
+- **2026-12-09:** guidance on allowing Googlebot to fetch explicit video files. Not applicable to DigDevBox's current product/content model.
+- **2026-12-07:** migrated historical guidance, including timezone requirements for W3C Datetime values in sitemap `<lastmod>` and XML authoring details. Continue omitting `lastmod` where a verifiable significant-change timestamp is unavailable.
+- **2026-12-02:** AI features documentation consolidated into the AI optimization guide. Continue foundational Search Essentials; no separate AI-only SEO architecture.
+- **2026-11-27:** clarified sitemap-index nesting and 404 troubleshooting; do not redirect removed URLs indiscriminately to the homepage.
+
+**Chronology correction:** the JavaScript canonicalization clarification dated December 17 and the JavaScript `noindex` clarification dated December 15 are under **December 2025**, not December 2026. Their technical guidance remains relevant: keep original and rendered canonical signals consistent, and avoid an initial `noindex` when the page may need indexing. Official changelog: https://developers.google.com/search/updates (2025 section).
+
+This direct review does not create a new DigDevBox implementation task by itself. No forum/video-specific markup or route expansion is justified.
