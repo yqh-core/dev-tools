@@ -40,3 +40,15 @@ Before proposing new features, inspected the existing JSON Diff implementation a
 - Object-key order is not used as a semantic difference because object comparison builds a union of keys and compares values by key. Do not add a redundant “ignore object key order” feature or claim a gap here.
 
 **Decision:** DigDevBox already has meaningful JSON comparison differentiation. The next step is to verify edge cases and user-facing explanation (including worker threshold, file-size limit, array semantics and fallback) against the actual UI/tests, not rebuild the feature. The 150k threshold and 5 MB limit are implementation facts, not performance claims. Any change to limits requires measured local benchmarks and memory-safety regression tests.
+
+## 2026-12-30 — owner-reported open-source WSL environment handoff
+
+The owner reports that a new open-source WSL environment has been assembled to reduce dependence on GitHub-hosted execution quotas. Treat this as an owner-reported local execution capability, not as a connected GitHub Actions runner or an environment that this chat session has already executed.
+
+- The currently connected GitHub repository inventory exposes 18 owner repositories; none is clearly identifiable as the newly reported general-purpose WSL environment.
+- The existing Main WSL2 Ubuntu 24.04 runbook remains a useful project-specific operating reference, but it is not proof of the new environment's repository, bootstrap entrypoint, toolchain, mounted workspace or execution results.
+- Do not substitute the DigImg-only WSL runner or the separate Windows runner fleet. Do not claim local test/benchmark success until a run's exact repository/commit, command, exit code and retained output are available.
+- Once connected through an explicit supported execution surface, prefer one consolidated local validation batch on a clean, exact Main/PR SHA. Keep local test evidence distinct from GitHub CI/Verify, Cloudflare Preview and Production acceptance.
+- Preserve credentials, API payloads, browser profiles and user data locally; never copy them into issue comments, logs or artifacts.
+
+This handoff records the owner's update without claiming repository discovery, local shell access or a completed WSL run.
