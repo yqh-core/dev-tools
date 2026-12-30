@@ -1,3 +1,11 @@
+## Latest authoritative continuation — post-PR #864, 2026-12-30
+
+- [Post-PR #864 source-inventory checkpoint](main-site-plan/checkpoints/2026-12-30-post-pr864-reconciliation.md): Main HEAD `532505a`; application-source baseline `63719cfc`; 117 commits between them are docs-only. Exact PR and post-merge docs-only Verify Build passed; application validations were skipped by classification.
+- #787 now records exact VueUse 10.3.0 `vueuse-color-scheme` persistence, shared preference clear/reset controls and the legacy archive script boundary. #730 remains OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN.
+- Affiliate and consent-first qualified-lead drafts are in Main but NOT SENT. Preserve Main-only, all-free/local-first, six-video, S1–S12 / S1′ and no-traffic boundaries.
+
+---
+
 ## Latest authoritative continuation — post-PR #863, 2026-12-30
 
 - [Post-PR #863 Main reconciliation](main-site-plan/checkpoints/2026-12-30-post-pr863-reconciliation.md): Main HEAD `f6ab111`; application-source baseline `63719cfc`; 116 commits between them are documentation-only. PR #863 merged and exact-head docs-only Verify Build passed; application validations were skipped by docs-only classification.
