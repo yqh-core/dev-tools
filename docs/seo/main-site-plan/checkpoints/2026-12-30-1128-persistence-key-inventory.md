@@ -57,3 +57,16 @@ Reviewed public threads dated Dec 12–26, 2026:
 - For existing tool pages, improve task completeness and visible evidence of actual utility: precise input/output behavior, supported formats, limits, edge cases, privacy/data-flow disclosures, recovery paths, and keyboard/mobile acceptance. Link related tasks with crawlable contextual anchors rather than generic keyword lists.
 - Preserve the route-level crawl/metadata/canonical regression system. A 200 response, valid sitemap entry or successful live test is a discovery/fetchability signal, not proof of index selection.
 - Do not inspect GSC or infer any site-specific indexing state from these community examples. No traffic or search-performance data was accessed.
+
+
+## 2026-12-30 11:36 +08 — live tool-page persistence disclosure comparison
+
+Read-only inspection of the live Main homepage, JSON Formatter and JSON Workspace found a concrete point-of-use disclosure difference, now recorded in [Issue #787 comment #8208744350](https://github.com/yqh-core/dev-tools/issues/787#issuecomment-8208744350):
+
+- The live [JSON Formatter page](https://www.digdevbox.com/json-prettify/) says processing is local and input is not uploaded to DigDevBox servers, but does not disclose that its raw input is persisted under `json-prettify:raw-json` in browser localStorage.
+- The live [JSON Workspace page](https://www.digdevbox.com/json-workspace/) explicitly states that workflow state is stored in browser localStorage, is not cloud-synced or encrypted, and explains that exported state/share links include inputs and use reversible Base64URL encoding rather than encryption.
+- The live [homepage privacy section](https://www.digdevbox.com/) explicitly identifies API Debugger history and API Studio collections/environment values as unencrypted localStorage data, but does not enumerate the JSON Formatter's persisted raw input.
+
+This is a user-visible disclosure consistency gap, not evidence that JSON Formatter uploads input to a third party. Local processing, local persistence and network transmission are distinct data-flow categories. Include the formatter's persistence key, retention/clear semantics and point-of-use disclosure in the single coordinated #787 remediation batch. Preserve the S1–S12 / S1′ public-copy freeze and #730 release gate; do not change live page or legal copy piecemeal.
+
+Evidence boundary: public page text only; no user inputs submitted, no traffic/GSC/GA4/search-performance data accessed, and no application, Production, analytics, consent, ads, Cloudflare or DNS settings changed.
