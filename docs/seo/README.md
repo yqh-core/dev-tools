@@ -2253,4 +2253,4 @@ Official source: https://developers.google.com/search/updates (checked 2026-12-3
 
 ## Latest continuation — 2026-12-30 19:17 +08
 
-- [Live Google Search Central continuation checkpoint](main-site-plan/checkpoints/2026-12-30-1917-google-search-continuation.md): official changelog / Starter Guide / AI optimization guide rechecked; current Main release, privacy, WSL and commercialization gates reconciled. No traffic/search-performance data or local WSL execution.
+- [Live Google Search Central continuation checkpoint](main-site-plan/checkpoints/2026-12-30-1917-google-search-continuation.md): official changelog / Starter Guide / AI optimization guide / Dec 29 community post / Favorites and Search Profile guidance rechecked; current Main release, privacy, WSL and commercialization gates reconciled. No traffic/search-performance data or local WSL execution.
