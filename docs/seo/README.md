@@ -2249,3 +2249,8 @@ The live official changelog was reopened on 2026-12-30. The December 2026 sectio
 Applicability: no site implementation change follows from the Favorites, aggregator/supplier, ecosystem-carousel or video/UGC-specific entries. The Dec 1 Search Console reporting update is not a reason to inspect user traffic or reporting data; the user's no-traffic boundary remains binding. Retain the relevant general principles already in the plan: useful non-commodity content, accurate attribution, crawlable pages and no AI-only markup or query-fanout pages.
 
 Official source: https://developers.google.com/search/updates (checked 2026-12-30; December 2026 entries at page lines 40–102).
+
+
+## Latest continuation — 2026-12-30 19:17 +08
+
+- [Live Google Search Central continuation checkpoint](main-site-plan/checkpoints/2026-12-30-1917-google-search-continuation.md): official changelog / Starter Guide / AI optimization guide rechecked; current Main release, privacy, WSL and commercialization gates reconciled. No traffic/search-performance data or local WSL execution.
