@@ -1,3 +1,9 @@
+## Latest authoritative Main SEO continuation — 2026-12-30 22:31 +08
+
+Continue from [the 22:31 Main SEO continuation checkpoint](checkpoints/2026-12-30-2231-main-continuation.md) and [Main BATCH-PLAN](BATCH-PLAN.md). PR #930 is the sole canonical documentation candidate, OPEN / Draft; exact-head docs-only CI/Verify succeeded, while application tests were skipped by docs-only classification. The separate Cloudflare Pages `apistudio` check was last observed IN_PROGRESS at 22:26 +08; do not treat it as Main acceptance. PR #929 is CLOSED / NOT MERGED. Preserve 121 routes / 26 clusters, six-video methodology, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. WSL remains owner-local; no local execution claimed. All tools free/local-first; no traffic/Search Console data, partner outreach or tool-input transfer. Docs-only; no application or Production acceptance.
+
+---
+
 ## Latest authoritative Main SEO continuation — 2026-12-30 22:20 +08
 
 Continue from [the 22:20 Main SEO continuation checkpoint](main-site-plan/checkpoints/2026-12-30-2220-main-continuation.md) and [Main BATCH-PLAN](main-site-plan/BATCH-PLAN.md). PR #929 is CLOSED, NOT MERGED, as superseded; PR #930 is the sole canonical documentation candidate. Its new exact-head CI/Verify are queued/in progress; the prior-head SUCCESS results do not transfer. Preserve Main-only scope, 121 routes / 26 clusters, six-video methodology, SEO Growth Engineering Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. All tools free/local-first; no traffic/Search Console data, local WSL execution, partner outreach or tool-input transfer. Documentation-only; no app or Production acceptance.
