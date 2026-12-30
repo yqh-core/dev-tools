@@ -1,3 +1,9 @@
+## Latest authoritative continuation — 2026-12-30 13:32 +08
+
+Continue from [the 13:32 Main continuation checkpoint](main-site-plan/checkpoints/2026-12-30-1332-main-continuation.md). Parent Main documentation HEAD: 74cb54c72ee1919e756c3d48835d9864bf115423; documentation-only checkpoint. Application-source baseline remains 63719cfc0c1caad17798a47f0c0edf954ee92c13. PR #910 exact-head CI/Verify and scoped post-merge SEO Smoke, Production Crawl and API Studio Production Smoke succeeded; they do not close #730 marker parity. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. Preserve 121 routes / 26 clusters, six-video method, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. No traffic/search-performance data; no local WSL execution; all-free/local-first; partner outreach NOT SENT.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 13:25 +08
 
 Continue from the [13:25 Main continuation checkpoint](checkpoints/2026-12-30-1325-main-continuation.md) and [BATCH-PLAN](BATCH-PLAN.md). Main documentation base: PR #910 merge SHA `888a02d0bcf160f23574d5e3b0e5ac42ea4866fe`; exact Main CI #52686198080 / Verify #52686198081 SUCCESS; post-merge Post-deploy SEO Smoke #52686278128, Production Crawl #52686278131 and API Studio Production Smoke #52686278127 SUCCESS. These scopes do not close #730 marker parity. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. Main-only, 121 routes / 26 clusters, six-video method, Skill v1.0.6, 30% novelty safeguard, S1–S12 / S1′ freeze; all-free/local-first; no traffic/search-performance data or local WSL execution claimed; partner outreach NOT SENT.
