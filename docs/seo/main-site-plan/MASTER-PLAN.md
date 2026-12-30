@@ -1,3 +1,11 @@
+## Latest authoritative continuation — post-PR #891, 2026-12-30
+
+The current execution pointer is the [Main BATCH-PLAN](BATCH-PLAN.md), including the exact post-merge verification correction for PR #891 and PR #890. Main HEAD `b6f3d2841d1d8beaf1182836dc51f74e07afd4d9`; exact merge-SHA Main CI #52675573958 and Verify #52675574040 both SUCCESS. PR #890 merge-SHA post-merge CI #52675370809 and Verify #52675370761 also SUCCESS. These are documentation-only checks; application validation and Production crawl/smoke/visual jobs were skipped by path classification. No new application or Production acceptance is claimed. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
+
+Preserve Main-only sequencing, 121 routes / 26 clusters, six-video methodology, SEO Growth Engineering Skill v1.0.6, English-first architecture, 30% guide novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. All tools free/local-first; affiliate/lead outreach NOT SENT; no GSC, GA4, traffic or search-performance data accessed. The owner-reported WSL environment is not executable from this session. Google's Dec 29 year-end recap reinforces foundational SEO and non-commodity value; the Dec 28 community discussion is qualitative context only.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 11:32 +08
 
 Continue from [the 11:28 persistence-key inventory checkpoint](main-site-plan/checkpoints/2026-12-30-1128-persistence-key-inventory.md), including its 11:32 Google Search Central and Search Central Community research addendum. Parent Main HEAD `a5213c60e47f4e5d806a5f3e129c4a8b73c52106`; application-source baseline `63719cfc0c1caad17798a47f0c0edf954ee92c13`. The addendum reinforces people-first, task-complete pages, real crawlable internal links, and the distinction between fetchability and indexing; community posts are qualitative evidence only, not ranking rules. It does not authorize route expansion or public-copy changes.
