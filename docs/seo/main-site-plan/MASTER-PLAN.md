@@ -1,3 +1,9 @@
+## Latest authoritative continuation — 2026-12-30 22:20 +08
+
+Continue from [the 22:12 Main SEO continuation checkpoint](checkpoints/2026-12-30-2212-main-continuation.md) and [BATCH-PLAN.md](BATCH-PLAN.md). PR #930 is the canonical documentation candidate; PR #929 is an overlapping older candidate and must not be merged separately. PR #930 exact-head CI #52767539520 and Verify #52767539637 are SUCCESS; the independent Cloudflare Pages `apistudio` check was still IN_PROGRESS at the 22:18 observation, so keep Draft until terminal and scope is understood. Main-only; 121 existing routes / 26 clusters; preserve six-video methodology, SEO Growth Engineering Skill v1.0.6, 30% guide-novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN pending complete storage/network/retention/clear-reset acceptance and formal EN/ZH copy clearance; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. No traffic/Search Console data, local WSL execution, partner outreach or tool-input transfer. Docs-only checks are not application or Production acceptance.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 21:55 +08
 
 Continue from [the 21:55 Main SEO continuation checkpoint](checkpoints/2026-12-30-2155-main-continuation.md) and [BATCH-PLAN.md](BATCH-PLAN.md). Main-only; 121 existing routes / 26 clusters; preserve the six-video methodology, SEO Growth Engineering Skill v1.0.6, 30% guide-novelty safeguard and S1–S12 / S1′ freeze. PR #927 remains a stale open draft (4 ahead / 3 behind at last compare); do not merge its old head. #730 OPEN/fail-closed, #787 OPEN, #196 BLOCKED/UNKNOWN. All tools free/local-first; no traffic/search-performance data, local WSL execution or partner outreach. Documentation-only; no application or Production acceptance.
