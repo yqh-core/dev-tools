@@ -1,3 +1,9 @@
+## Latest live continuation — 2026-12-30 20:38 +08
+
+See [the 20:38 live Main reconciliation](checkpoints/2026-12-30-2038-continuation.md). Current Main documentation HEAD `68c3d2569b448e6fc5c3c78a4d2d6252d49a885b`; exact push Verify #3859 and CI #3860 are SUCCESS (documentation-only). Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Production Crawl last recorded 260/260 HTTP 200; homepage visual #627 CLOSED 8/8; marker parity #730 OPEN/fail-closed; privacy #787 OPEN; AdSense #196 BLOCKED/UNKNOWN. WSL is owner-local WSL2 Ubuntu 24.04; this connector cannot execute the local shell. No traffic/Search Console data accessed. Keep Main-only, all-free/local-first, six-video methodology, 121 routes / 26 clusters, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze.
+
+---
+
 ## Latest execution checkpoint — 2026-12-30 20:31 +08
 
 Continue from [the Google year-end Search Central and sitemap-fetch community checkpoint](checkpoints/2026-12-30-year-end-search-central-community.md). Google's Dec 29 recap adds no new ranking-factor or AI-only implementation requirement; two Dec 29 Community sitemap cases reinforce that a "Couldn't fetch" status can precede actual processing and should not trigger repeated resubmissions. These are external examples, not DigDevBox account evidence. Preserve current XML sitemap, truthful no-`lastmod` policy, ordinary internal links, 121 canonical routes / 26 clusters, six-video method, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. No traffic/GSC/GA4 data, local WSL execution, code/public-copy/Production changes or partner outreach.
