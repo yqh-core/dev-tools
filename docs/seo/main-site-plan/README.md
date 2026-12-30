@@ -1,5 +1,11 @@
 ## Latest continuation — 2026-12-30 22:20 +08
 
+Continue from the [22:20 Main SEO continuation checkpoint](checkpoints/2026-12-30-2220-main-continuation.md) and [Main BATCH-PLAN](BATCH-PLAN.md). PR #929 is closed unmerged as superseded; PR #930 is the single canonical documentation candidate. Exact-head checks restarted after pointer consolidation; do not rely on earlier SHA results. Main-only; preserve 121 routes / 26 clusters, six-video methodology, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. All tools free/local-first; no traffic/Search Console data, local WSL execution, partner outreach or user-input transfer. Documentation-only; no application or Production acceptance.
+
+---
+
+## Latest continuation — 2026-12-30 22:20 +08
+
 Continue from the [22:12 Main SEO continuation checkpoint](checkpoints/2026-12-30-2212-main-continuation.md) and [BATCH-PLAN](BATCH-PLAN.md). PR #930 is the canonical documentation candidate; #929 overlaps the same BATCH-PLAN continuation area and is superseded for consolidation. Keep #930 Draft until the independent Cloudflare Pages `apistudio` check reaches a terminal state and its scope is understood, despite exact-head CI/Verify success. Main-only; preserve 121 routes / 26 clusters, six-video methodology, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. All tools free/local-first. No traffic/Search Console data, local WSL execution, partner outreach or user-input transfer. No app or Production acceptance implied.
 
 ---
