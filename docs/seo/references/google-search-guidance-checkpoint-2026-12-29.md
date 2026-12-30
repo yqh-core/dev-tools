@@ -1,4 +1,4 @@
-## Official Search Central changelog recheck — 2026-12-29 18:14 +08
+undefined## Official Search Central changelog recheck — 2026-12-29 18:14 +08
 
 The live [Google Search Central documentation updates](https://developers.google.com/search/updates) page was checked on 2026-12-29. The latest December 2026 entries currently listed are dated through **December 11, 2026**. This current applicability summary supersedes older paragraphs in this file that incorrectly labeled the JavaScript clarifications as 2026 updates.
 
