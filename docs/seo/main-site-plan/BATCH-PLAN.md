@@ -2191,3 +2191,10 @@ The initial 12:00 observation above was superseded by a later live lookup. PR #8
 - No GSC, GA4, traffic, clicks, impressions, rankings, search volume, ad-performance or revenue data accessed.
 
 Evidence boundary: documentation and source-research only. No application source, public copy, routes, canonical, robots, sitemap, Production, Cloudflare, DNS, analytics, consent, ads, billing, runner or partner settings changed. No local WSL execution or benchmark claimed.
+
+
+---
+
+## 2026-12-30 13:55 +08 — Main continuation / Google guidance and gate reconciliation
+
+See [the 13:55 Main continuation checkpoint](checkpoints/2026-12-30-1355-main-continuation.md). Main branch HEAD is `221f0f98d51f50fb8418f207a568e254f06b4b91`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #730 remains OPEN/fail-closed, #787 OPEN with only bounded persistence/provider-retention and coordinated disclosure/regression work remaining, and #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. Reconfirmed Google Search Central guidance: foundational SEO, useful non-commodity content, crawlable links, canonical parity and accurate sitemap metadata; no AI-only SEO layer, query-fanout pages or thin affiliate expansion. All tools remain free/local-first; no traffic/Search Console data accessed. Affiliate/lead outreach remains NOT SENT and tool inputs/workspaces are never lead data. No local WSL execution, application change or Production acceptance is claimed.
