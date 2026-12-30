@@ -1,3 +1,9 @@
+## Latest continuation — 2026-12-30 22:31 +08
+
+Continue from the [22:31 Main SEO continuation checkpoint](checkpoints/2026-12-30-2231-main-continuation.md) and [Main BATCH-PLAN](BATCH-PLAN.md). PR #930 remains the sole canonical Draft candidate; PR #929 is closed unmerged. Exact-head docs-only CI/Verify passed; the separate `apistudio` Pages check was last observed in progress at 22:26 and remains unverified terminal. Main-only; preserve 121 routes / 26 clusters, six-video method, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. All tools free/local-first; no traffic/Search Console data, local WSL execution, partner outreach or user-input transfer. Documentation-only; no application or Production acceptance.
+
+---
+
 ## Latest continuation — 2026-12-30 22:20 +08
 
 Continue from the [22:20 Main SEO continuation checkpoint](checkpoints/2026-12-30-2220-main-continuation.md) and [Main BATCH-PLAN](BATCH-PLAN.md). PR #929 is closed unmerged as superseded; PR #930 is the single canonical documentation candidate. Exact-head checks restarted after pointer consolidation; do not rely on earlier SHA results. Main-only; preserve 121 routes / 26 clusters, six-video methodology, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. All tools free/local-first; no traffic/Search Console data, local WSL execution, partner outreach or user-input transfer. Documentation-only; no application or Production acceptance.
