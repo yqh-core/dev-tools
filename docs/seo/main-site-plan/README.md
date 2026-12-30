@@ -1,3 +1,9 @@
+## Latest authoritative continuation — 2026-12-31 02:12 +08
+
+See [the 02:12 Main SEO continuation checkpoint](checkpoints/2026-12-31-0212-main-seo-continuation.md) and [Main BATCH-PLAN](BATCH-PLAN.md). Main-only; preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN with browser-local persistence/clear-reset gaps; #196 BLOCKED/UNKNOWN; #64 remains source of truth. WSL remains owner-local WSL2 Ubuntu 24.04; no local shell execution claimed. All tools free/local-first; no traffic/Search Console data or tool-input transfer. Affiliate/lead outreach NOT SENT pending privacy and release clearance. Documentation-only checkpoint; no application or Production acceptance.
+
+---
+
 ## Latest authoritative continuation — 2026-12-31 01:47 +08
 
 See [the 01:47 live Main SEO persistence audit checkpoint](checkpoints/2026-12-31-0147-persistence-source-audit.md). Documentation base: `0f7b099ef516ecc3cadcb086ea8008a2589b5369` (PR #947 merged); exact push CI #52805866780 and Verify #52805866695 passed docs-only classification/build; Main application and API Studio validation skipped. Application-source baseline: `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
