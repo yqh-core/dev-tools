@@ -1,3 +1,13 @@
+## Latest authoritative continuation — 2026-12-31 02:12 +08
+
+Continue from [the 02:12 Main SEO continuation checkpoint](checkpoints/2026-12-31-0212-main-seo-continuation.md). Reconciled Issue #64's 02:11 status, latest merged SEO documentation PR #949 (`f54ede7b104700710f560b2f9e964d5ba9ee69ea`; exact merge-SHA CI #52807678663 and Verify #52807678618 SUCCESS, docs/build only), the six-video methodology, current Google Search Central guidance, competitor/user-friction notes, and the WSL2 local validation runbook.
+
+Main-only. Preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, Skill v1.0.6, 30% novelty safeguard, English-first architecture and S1–S12 / S1′ freeze. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #730 OPEN/fail-closed; #787 OPEN with source-confirmed browser-local persistence and clear/reset gaps across JSON Formatter, JSON Workspace and API Debugger; #196 BLOCKED/UNKNOWN; #64 remains the SEO source of truth. #197 remains excluded because it requires traffic/GSC data. WSL is owner-local WSL2 Ubuntu 24.04; this connector cannot execute its shell. All tools free/local-first; no tool-input transfer. Affiliate/lead outreach NOT SENT pending #787, formal EN/ZH clearance and partner vetting. No traffic/GSC/GA4/ranking/search-volume/ad-performance/revenue data accessed. No application, public-copy or Production change.
+
+Google December 2026 guidance: align initial/rendered canonicals; do not rely on JavaScript to reverse initial noindex; use timezone-aware truthful sitemap `lastmod` only for significant changes; keep crawlable internal links as real `<a href>`; no AI-only SEO layer or speculative route/schema expansion. Competitor signals (JSONLint error clarity/privacy separation; Formaty local-first/offline/no-account positioning; API-client complaints about bloat, account restrictions and portability) remain qualitative and are not grounds for copying claims or bypassing the product/privacy gates.
+
+---
+
 ## Latest authoritative continuation — 2026-12-31 01:47 +08
 
 Continue from [the 01:47 persistence source audit and Google guidance checkpoint](checkpoints/2026-12-31-0147-persistence-source-audit.md). Documentation base: `0f7b099ef516ecc3cadcb086ea8008a2589b5369` (PR #947 merged); exact push CI #52805866780 and Verify #52805866695 passed docs-only classification/build, while application and API Studio validation lanes were skipped. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
