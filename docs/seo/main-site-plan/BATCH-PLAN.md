@@ -1794,3 +1794,8 @@ Google 的《Optimizing your website for generative AI features on Google Search
 - **Data boundary:** no GSC, GA4, traffic, clicks, impressions, rankings, search-volume, ad-performance or revenue data accessed. No application source, public copy, route, canonical, robots, Sitemap generator, Production, Cloudflare, DNS, runner, billing, analytics, ads, CMP, consent or sister-site setting changed.
 
 **Next action order:** keep #730 fail-closed; continue the bounded #787 source/owner-evidence review; after both release/privacy gates close, choose one evidence-backed existing-route product-quality batch and ship source + tests + guide + acceptance together. Do not turn documentation-only validation into Production acceptance.
+
+
+## First-principle work discipline — 2026-12-30
+
+The mandatory operating policy is [WORK-DISCIPLINE-FIRST-PRINCIPLE.md](../WORK-DISCIPLINE-FIRST-PRINCIPLE.md). It takes precedence over efficiency and expansion: all durable research, methods, decisions, evidence, progress and handoffs must live in GitHub; new conversations resume from the authoritative GitHub checkpoint; mature sources and competitor evidence must be researched and synthesized; routine execution is autonomous; any task requiring user time, manual action, owner login, credentials or owner-only evidence is skipped and recorded, never delegated to the user. Safety, privacy, project freezes and release gates remain mandatory: skipping a human-only dependency never authorizes fabricated evidence or bypassing a gate. Continue independent machine-executable work.
