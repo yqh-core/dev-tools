@@ -1,3 +1,24 @@
+# DigDevBox Main SEO continuation — 2026-12-30 12:05 +08
+
+## Latest authoritative continuation (supersedes earlier snapshots below)
+- Scope remains DigDevBox Main only: `yqh-core/dev-tools` / https://www.digdevbox.com/. Other sites remain sequenced after Main closeout.
+- PR #888 merged the continuation pointer as `22cac2885dfbc038e7ff5d20f37674375d8c90d8`. Exact merge-SHA Main CI #52675222189 and Verify #52675222325 both completed SUCCESS. This was documentation-only; no application deployment or Production acceptance is implied.
+- JSON Diff source/competitor checkpoint PR #890 merged as `e9cea7721dc49f84040ce5ac8363168c3e0085cc` after exact-head CI #52675284586 and Verify #52675284566 both completed SUCCESS. The old stale-base PR #889 was closed as superseded. Exact merge-SHA push CI/Verify were not yet returned at this checkpoint; do not claim post-merge validation.
+- The #890 checkpoint records source-verified JSON Diff capabilities/limits and an unbenchmarked `ignore-order` complexity question; no algorithm or public-copy change was made.
+- Owner reports a newly assembled open-source WSL environment intended to reduce dependence on hosted execution quotas. The connected GitHub inventory currently exposes 18 owner repositories but does not identify this environment's repository/entrypoint. This session has no local shell execution surface; no WSL execution or benchmark is claimed. Do not substitute the DigImg-only WSL runner or the separate Windows runner fleet.
+- Preserve 121 existing routes / 26 clusters, six-video methodology, SEO Growth Engineering Skill v1.0.6, English-first single-URL architecture, 30% guide novelty safeguard, existing route/keyword/cluster architecture and frozen S1–S12 / S1′ public-copy rules.
+- Production Crawl last recorded PASS 260/260 in-scope URLs HTTP 200; homepage visual #627 CLOSED 8/8; deployment-transition marker parity #730 OPEN / fail-closed; privacy/data-flow #787 OPEN; AdSense #196 BLOCKED / UNKNOWN.
+- No P1 product-code batch, public privacy-copy edit, AdSense review, partner outreach, ad/lead form, tracking or data transfer until the existing release/privacy/formal-copy gates close. All tools remain free/local-first. Never transfer tool inputs, pasted code/JSON, credentials, files, API payloads, browser storage or saved workspaces to partners.
+- No GSC, GA4, traffic, clicks, impressions, rankings, search volume, ad-performance or revenue data was accessed.
+
+## Next valid sequence
+1. Close #730 only with the required paired before/during/after Windows system-proxy and WSL2-direct probes at the next naturally occurring Main application deployment; keep Preview separate. No dummy deployment, forced hosted reproduction, cache purge, infrastructure mutation or weakened assertion.
+2. Continue the bounded #787 source review of exact write/remove/expiry semantics and owner-side platform retention evidence. Then prepare one integrated product + EN/ZH policy + point-of-use disclosure + clear/reset UX + regression batch, subject to formal S1–S12 / S1′ review.
+3. After the gates, select one existing-route product-quality batch from reproducible user-task evidence; benchmark JSON Diff only on an identifiable, explicitly available local WSL environment and exact SHAs before changing algorithms or publishing performance claims.
+4. Keep affiliate/lead commercialization preparation-only until privacy and release gates close. Future affiliate links require `rel="sponsored"` and meaningful original value; lead referrals must be separate, optional, user-initiated, minimal, recipient/purpose/field-specific and revocable.
+
+---
+
 # DigDevBox Main SEO continuation — 2026-12-30 11:55 +08
 
 ## Latest authoritative continuation
