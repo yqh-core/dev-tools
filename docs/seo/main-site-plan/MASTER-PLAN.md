@@ -1,3 +1,7 @@
+## Latest authoritative continuation — 2026-12-30 12:54 +08
+
+Continue from [the 12:54 Google and WSL execution checkpoint](checkpoints/2026-12-30-1254-google-wsl-quota-clarification.md) and the [Main BATCH-PLAN](BATCH-PLAN.md). Google Search Central's Dec 29 year-end recap adds no DigDevBox-specific ranking shortcut; preserve standard SEO fundamentals and do not add AI-only markup/files. The WSL2 runbook clarifies that public-repository GitHub-hosted Actions compute is free; local WSL is useful for exact-SHA reproduction but does not bypass API quotas or produce GitHub checks. Main-only; latest application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. No traffic/search-performance data or local shell execution claimed.
+---
 ## Latest authoritative continuation — 2026-12-30 12:39 +08
 
 Continue from [the 12:39 Google AI Search guidance and execution checkpoint](checkpoints/2026-12-30-1239-google-ai-guidance-and-execution.md). Main documentation base is PR #904 merge `161b76caa12b9b14c8431143fedc916b102a291c`; latest application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. The new official Google guide confirms no special `llms.txt`, AI-only schema, chunking or AI-specific rewrite is needed; retain standard SEO and unique task-complete value. All existing route, privacy, release, free/local-first, no-traffic and partner-data boundaries remain unchanged.
