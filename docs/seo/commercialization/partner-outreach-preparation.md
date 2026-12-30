@@ -204,3 +204,73 @@ If an affiliate link is eventually published, disclose the commercial relationsh
 ### Evidence boundary
 
 This screening used only official public program pages and agreements. It did not use traffic, Search Console, analytics, ranking, audience, conversion, ad-performance or revenue data. No application, account, tracking link, integration, CTA, form, public copy or data transfer was created.
+
+## 9. Ready-to-adapt partner emails — 2026-12-30 (NOT SENT)
+
+These are truthful, low-claim drafts based on the current public site and the official program summaries above. They are not evidence of eligibility or acceptance. Do not send until #730 and #787 close, the exact current terms are rechecked, and the owner approves the named program and final wording.
+
+### DigitalOcean / CJ publisher inquiry
+
+**Subject:** Publisher application inquiry — DigDevBox free developer tools
+
+Hello DigitalOcean Partnerships Team,
+
+I'm contacting you about the DigitalOcean Affiliate Program on behalf of DigDevBox (https://www.digdevbox.com/), a free developer-tools website for everyday software engineering and DevOps workflows.
+
+Our tools are available without a paid tier. We are evaluating a small number of relevant infrastructure referrals that could help a visitor who independently decides they need hosting, cloud infrastructure or deployment services. We would only place clearly disclosed, contextual links where the offer is relevant to the visitor's current task.
+
+Could you confirm whether a new, independent developer-tools publisher is eligible to apply through CJ, and clarify the current requirements for supported countries, traffic sources, attribution/cookies, payout, reversals and affiliate disclosures?
+
+We are completing a site-wide review of browser storage and network behavior before activating any referral placement. We do not offer tool inputs, source code pasted into tools, credentials, uploaded files, API payloads or saved workspaces to partners. Any future referral would be a separate optional link and would not affect access to our free tools.
+
+If the program is suitable for our current stage, please point me to the correct application and onboarding requirements.
+
+Best regards,
+
+[Your name]  
+DigDevBox  
+[Contact email]
+
+### Zoho Catalyst Affiliate Program inquiry
+
+**Subject:** Affiliate eligibility inquiry — DigDevBox developer tools
+
+Hello Zoho Catalyst Partnerships Team,
+
+I operate DigDevBox (https://www.digdevbox.com/), a free developer-tools website serving practical software engineering and DevOps workflows.
+
+I'm reviewing whether Zoho Catalyst could be a useful optional next step for visitors who are independently exploring serverless application development or backend deployment. We would only consider a clearly disclosed, task-relevant referral; all DigDevBox tools would remain free and usable without clicking a partner link.
+
+Could you confirm the current publisher eligibility requirements, supported countries/data centers, attribution and cookie conditions, production/billing qualification rules, payout terms, and any privacy or disclosure requirements for a small independent website?
+
+We are not sharing or selling tool inputs, code, credentials, files, API requests/responses or saved workspaces. Any future referral would be a separate user-initiated link, subject to our privacy review and your current program agreement.
+
+Thank you for clarifying the application process and whether a site at our current stage may apply.
+
+Best regards,
+
+[Your name]  
+DigDevBox  
+[Contact email]
+
+### Direct qualified-lead partner inquiry (named provider required)
+
+**Subject:** User-initiated referral partnership inquiry — DigDevBox
+
+Hello [Named Provider Partnerships Team],
+
+I operate DigDevBox (https://www.digdevbox.com/), a free developer-tools website. I'm exploring whether [specific provider service] could be a useful next step for visitors who independently request help with [specific, verified problem adjacent to an existing tool].
+
+Before considering any implementation, could you share your lead qualification definition, accepted countries/customer types, compensation model, required fields, consent evidence, retention/deletion rules, downstream recipients and contractual restrictions on onward use?
+
+Our model would not involve selling visitor lists or reusing tool activity. A visitor would have to choose a separate referral action, see the named recipient, purpose and exact fields, review the submission and explicitly consent before any contact details are transferred. Tool inputs, code, credentials, files, API payloads and saved workspaces would never be included.
+
+If your program supports that model, please send the current partner terms and onboarding requirements.
+
+Best regards,
+
+[Your name]  
+DigDevBox  
+[Contact email]
+
+**Sending checklist:** replace every placeholder; verify the exact recipient and official application channel; re-open current terms; remove any claim that cannot be proven; do not attach traffic or revenue figures; obtain explicit owner approval; keep status NOT SENT until the message is actually sent by the owner.
