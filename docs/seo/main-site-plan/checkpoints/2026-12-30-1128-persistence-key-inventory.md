@@ -37,3 +37,23 @@ A bounded direct source review was added to [Issue #787 comment #8208682935](htt
 
 ## Evidence boundary
 Documentation and issue-record work only. No application source, public copy, route, canonical, robots, sitemap, Production, Cloudflare, DNS, analytics, ads, consent, billing, runner, partner account or partner data-transfer setting changed. No local WSL execution or owner/provider account evidence is claimed.
+
+## 2026-12-30 11:32 +08 — Google Search Central and Community recheck
+
+### Official guidance
+- Search Essentials continues to prioritize helpful, reliable, people-first content, descriptive titles/headings, and crawlable links; eligibility does not guarantee crawl, indexing or serving. Source: https://developers.google.com/search/docs/essentials
+- Google's people-first guidance asks whether content provides original information or analysis, demonstrates first-hand expertise, satisfies the user's goal and avoids scaled search-first publishing. It explicitly rejects publishing volume, word-count targets and freshness edits as ranking shortcuts. Source: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- JavaScript SEO remains a crawl → render → index pipeline; initial HTML and rendered canonical signals must remain consistent. Server/pre-rendering remains useful for speed and non-JavaScript consumers. Source: https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+- The current Search Central update log is the source of truth for chronology and applicability; no new AI-only SEO architecture is justified for this tool site. Source: https://developers.google.com/search/updates
+
+### Recent Search Central Community threads — qualitative evidence only
+Reviewed public threads dated Dec 12–26, 2026:
+- Interactive tool pages can lag behind informational pages even when sitemap, HTTP 200 and self-canonical checks pass; forum replies recommend testing whether each tool page offers genuinely distinct, task-complete value and has crawlable links from relevant hubs. Example: https://support.google.com/webmasters/thread/482333549/new-next-js-site-blog-pages-indexing-quickly-but-interactive-tool-pages-are-not-indexed
+- Recent indexing discussions repeatedly distinguish “Discovered – currently not indexed” (known URL not yet crawled) from “Crawled – currently not indexed” (fetched but not selected for indexing). Replies caution that a successful sitemap/live test is not an indexing guarantee and repeated indexing requests do not force prioritization. Examples: https://support.google.com/webmasters/thread/482788433/only-homepage-indexed-most-pages-discovered-currently-not-indexed and https://support.google.com/webmasters/thread/482548005/new-site-since-nov-6-only-homepage-indexed-84-pages-not-indexed-%E2%80%94-just-wait
+- Community advice about trimming weak URL inventories, strengthening contextual internal links and adding original task-specific evidence is consistent with Google's official people-first guidance, but forum replies are not Google ranking rules and are not direct evidence about DigDevBox.
+
+### DigDevBox application
+- Keep the existing 121 routes / 26 clusters; do not add more utility pages or rewrite titles based on anecdotal forum posts.
+- For existing tool pages, improve task completeness and visible evidence of actual utility: precise input/output behavior, supported formats, limits, edge cases, privacy/data-flow disclosures, recovery paths, and keyboard/mobile acceptance. Link related tasks with crawlable contextual anchors rather than generic keyword lists.
+- Preserve the route-level crawl/metadata/canonical regression system. A 200 response, valid sitemap entry or successful live test is a discovery/fetchability signal, not proof of index selection.
+- Do not inspect GSC or infer any site-specific indexing state from these community examples. No traffic or search-performance data was accessed.
