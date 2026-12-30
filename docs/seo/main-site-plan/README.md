@@ -1,3 +1,9 @@
+## Competitor feedback delta — 2026-12-31 04:22 +08
+
+Recent community discussions point to recurring API-tool frustrations around forced accounts/cloud sync, credential/collection privacy, import/export reliability, protocol coverage, performance and feature limits. Apply these as qualitative task-discovery signals only. DigDevBox should retain free/no-forced-account access, accurately disclose storage/network boundaries, and improve reliability/portability before adding feature breadth. See the [04:18 checkpoint](checkpoints/2026-12-31-0418-google-and-route-reconciliation.md#competitor-and-user-pain-point-evidence).
+
+---
+
 ## Latest authoritative continuation — 2026-12-31 04:18 +08
 
 See [the 04:18 Google and route reconciliation checkpoint](checkpoints/2026-12-31-0418-google-and-route-reconciliation.md). Main HEAD at inspection: `c5b87052f6619a5ea47772fa775adcaac9ae7505` (PR #956). Exact Main push CI #52830599463 and Verify #52830599335 are SUCCESS. Post-merge SEO crawl / production smoke wrappers completed with substantive crawl and production jobs SKIPPED by docs-only classification; this is not new Production acceptance.
