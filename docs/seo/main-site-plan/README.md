@@ -1,3 +1,11 @@
+## Latest authoritative continuation — 2026-12-31 03:10 +08
+
+See [the 03:10 Main SEO continuation checkpoint](checkpoints/2026-12-31-0310-main-seo-continuation.md) and [Main BATCH-PLAN](BATCH-PLAN.md). PR #953 merged at documentation Main baseline `2ca20854b34f29392da1ca51649a740aa05e8cbd`; exact merge-SHA CI #52819508012 and Verify #52819507899 SUCCESS (docs/build only). Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. This checkpoint is documentation-only; no application or Production acceptance is implied.
+
+Preserve Main-only scope, 121 canonical routes / 26 clusters, six-video methodology v1.0, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN; #64 remains source of truth. WSL owner-local WSL2 Ubuntu 24.04; no local shell execution claimed. All tools free/local-first; no traffic/Search Console data or tool-input transfer. Affiliate/lead outreach NOT SENT pending privacy/release clearance. Sister-site SEO remains deferred until Main closure.
+
+---
+
 ## Latest authoritative continuation — 2026-12-31 02:23 +08
 
 See [the 02:23 Main SEO continuation checkpoint](checkpoints/2026-12-31-0223-main-seo-continuation.md) and [Main BATCH-PLAN](BATCH-PLAN.md). Current Main HEAD `48901d408f9a426fcf3ffaf0a0ccff6d4af98cba`; PR #950 merged with exact push Verify/CI SUCCESS (docs/build only). Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Preserve 121 routes / 26 clusters, six-video methodology v1.0, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN; #64 remains source of truth. WSL is owner-local WSL2 Ubuntu 24.04; no local shell execution claimed. All tools free/local-first; no traffic/Search Console data or tool-input transfer. Affiliate/lead outreach NOT SENT pending privacy/release clearance. Documentation-only checkpoint; no application or Production acceptance.

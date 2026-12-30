@@ -1,3 +1,13 @@
+## Latest authoritative continuation — 2026-12-31 03:10 +08
+
+See [the 03:10 Main SEO continuation checkpoint](main-site-plan/checkpoints/2026-12-31-0310-main-seo-continuation.md). PR #953 merged at documentation Main baseline `2ca20854b34f29392da1ca51649a740aa05e8cbd`; exact merge-SHA CI #52819508012 and Verify #52819507899 SUCCESS (documentation/build only). Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. No application or Production acceptance is implied.
+
+Main-only; preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN; #64 remains source of truth; #197 excluded because it requires traffic/GSC data. WSL owner-local WSL2 Ubuntu 24.04; no local shell execution claimed. All tools free/local-first. Affiliate/lead outreach NOT SENT pending #787, formal EN/ZH clearance and named-partner vetting. No traffic/GSC/GA4/ranking/query-volume/ad-performance/revenue data accessed; no application, public-copy or Production change.
+
+Google's current guidance reinforces tool task-completion quality as main content, people-first usefulness, crawl/render/index separation, crawlable links, consistent canonical signals and accurate sitemap timestamps. No speculative routes, schema or AI-only SEO layer. Details and sources are in the checkpoint.
+
+---
+
 ## Latest authoritative continuation — 2026-12-31 02:36 +08
 
 See [the 02:36 Google Search Central chronology correction](main-site-plan/checkpoints/2026-12-31-0236-google-guidance-date-correction.md). Documentation Main baseline: 6bf124312a5cac2601d616fa844ba7f67117d572 (PR #951 merged); application-source baseline remains 63719cfc0c1caad17798a47f0c0edf954ee92c13. This documentation-only correction does not validate application code or Production.

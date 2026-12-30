@@ -1,3 +1,13 @@
+## Latest authoritative continuation — 2026-12-31 03:10 +08
+
+See [the 03:10 Main SEO continuation checkpoint](checkpoints/2026-12-31-0310-main-seo-continuation.md). Documentation Main baseline: PR #953 merge `2ca20854b34f29392da1ca51649a740aa05e8cbd`; exact merge-SHA CI #52819508012 and Verify #52819507899 SUCCESS (documentation/build only). This branch adds the 03:10 checkpoint; it does not change application source or Production. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
+
+Main-only. Preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, Skill v1.0.6, 30% novelty safeguard, English-first architecture and S1–S12 / S1′ freeze. #622 CLOSED for scoped acceptance; #730 OPEN/fail-closed for deployment-transition parity; #787 OPEN for integrated browser-persistence/privacy remediation; #196 BLOCKED/UNKNOWN; #64 remains source of truth; #197 excluded because it requires traffic/GSC data. WSL is owner-local WSL2 Ubuntu 24.04; the connector cannot execute its shell. All tools free/local-first. Affiliate/lead outreach NOT SENT pending #787, formal EN/ZH clearance and named-partner vetting. No traffic/GSC/GA4/ranking/query-volume/ad-performance/revenue data accessed.
+
+Google Search Central's current people-first guidance treats interactive tools as potential main content and emphasizes effort, originality, skill, accuracy and satisfying task completion. Preserve crawl/render/index distinctions, consistent canonical signals, real crawlable `<a href>` links and truthful timezone-aware sitemap `lastmod`. No speculative route/schema/AI-only expansion. Competitor/community observations remain qualitative only. See the checkpoint for exact sources and product implications.
+
+---
+
 ## Latest authoritative continuation — 2026-12-31 02:50 +08
 
 See [the 02:50 live GitHub reconciliation checkpoint](checkpoints/2026-12-31-0250-live-github-reconciliation.md). Documentation Main HEAD: `6f9f1711c8ab1592bf93747f63fb63255663d185` (PR #952 merged; exact-head and post-merge CI/Verify SUCCESS, docs/build only). Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. This documentation update does not validate application code or Production.
