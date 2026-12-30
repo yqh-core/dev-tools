@@ -44,3 +44,8 @@
 - Googlebot fetching/rendering explanation (March 2026): https://developers.google.com/search/blog/2026/03/crawler-blog-post
 - JavaScript SEO basics: https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
 - Crawling error troubleshooting / 404 and 410: https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors/
+
+
+## Additional #787 source finding discovered during this continuation
+
+A read-only source pass on the unchanged application baseline identified API Debugger persistence that was not listed in the earlier issue snapshot. `src/tools/api-debugger/api-debugger.vue` persists request method, URL, headers, body, environment variables, request history, saved requests, assertions and collection scripts under nine `api-debugger:*` localStorage keys. `src/tools/api-debugger/store.ts` explicitly notes that raw credential headers remain in localStorage in plaintext; UI masking of Secret variables is not encryption. The page already discloses some boundaries (saved headers as entered; history headers as sent; exports strip auth headers / URL userinfo but not body; data-file rows are sent upstream only on explicit collection Run) and offers some per-item/history deletion, but no single clear-all control covers every persisted key. `src/tools/api-debugger/engine.ts` also defines the one-time `digdevbox:ws-handoff` localStorage handoff, consumed and removed by JSON Workspace. This new source-confirmed finding was appended to Issue #787; it expands the required integrated inventory and clear/reset acceptance. It is not evidence of server-side storage or a policy violation beyond the existing policy mismatch. No code, public copy or account setting changed.
