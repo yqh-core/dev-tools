@@ -1,3 +1,9 @@
+## Latest execution checkpoint — 2026-12-30 20:26 +08
+
+Continue from [the Google Search Central changelog applicability checkpoint](checkpoints/2026-12-30-2026-google-changelog-applicability.md). Reconciled Nov 27 sitemap/404 guidance, Oct 23 hyphen/underscore URL guidance, Oct 26 UGC spam guidance, Oct 21 Search content controls and Dec 2026 AI/Search documentation. No route/schema/public-copy/product change follows: retain the 121-route / 26-cluster architecture and frozen URLs; use hyphens only for future justified routes; handle any future 404 per URL; no UGC feature or AI-only SEO layer. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. All tools free/local-first; no traffic/GSC/GA4 data, local WSL execution, or partner outreach.
+
+---
+
 ## Latest execution checkpoint — 2026-12-30 20:17 +08
 
 Continue from [the cross-category competitor product-signal checkpoint](checkpoints/2026-12-30-2017-cross-category-competitor-signals.md). This adds bounded public issue/repository evidence from IT-Tools, DevToys and CyberChef without repeating the 19:46 JSON competitor review: data-integrity, clipboard, navigation, localization, accessibility and scope/maintenance lessons. Translate only into existing-route acceptance criteria; no catalogue expansion or public-copy change. Main-only; 121 routes / 26 clusters; six-video method; Skill v1.0.6; 30% novelty safeguard; S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. No traffic/GSC/GA4 data, local WSL execution, product/Production/account changes or partner outreach.
