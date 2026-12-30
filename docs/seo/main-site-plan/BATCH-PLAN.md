@@ -1,10 +1,10 @@
-## Latest authoritative continuation — 2026-12-31 02:36 +08
+## Latest authoritative continuation — 2026-12-31 02:50 +08
 
-See [the 02:36 Google Search Central chronology correction](checkpoints/2026-12-31-0236-google-guidance-date-correction.md). Documentation Main baseline: 6bf124312a5cac2601d616fa844ba7f67117d572 (PR #951 merged); application-source baseline remains 63719cfc0c1caad17798a47f0c0edf954ee92c13. This is a documentation-only correction; no application or Production validation is implied.
+See [the 02:50 live GitHub reconciliation checkpoint](checkpoints/2026-12-31-0250-live-github-reconciliation.md). Documentation Main HEAD: `6f9f1711c8ab1592bf93747f63fb63255663d185` (PR #952 merged; exact-head and post-merge CI/Verify SUCCESS, docs/build only). Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. This documentation update does not validate application code or Production.
 
-Main-only. Preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, Skill v1.0.6, 30% novelty safeguard, English-first architecture and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN with source-confirmed browser-local persistence and clear/reset gaps; #196 BLOCKED/UNKNOWN; #64 remains source of truth; #197 excluded because it requires traffic/GSC data. WSL is owner-local WSL2 Ubuntu 24.04; this connector cannot execute its shell. All tools free/local-first. Affiliate/lead outreach NOT SENT pending #787, formal EN/ZH clearance and partner vetting. No traffic/GSC/GA4/ranking/query-volume/ad-performance/revenue data accessed.
+Main-only. Preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, Skill v1.0.6, 30% novelty safeguard, English-first architecture and S1–S12 / S1′ freeze. #622 CLOSED for its scoped route acceptance; #730 OPEN/fail-closed for separate deployment-transition parity; #787 OPEN for integrated browser-persistence/privacy remediation; #196 BLOCKED/UNKNOWN; #64 remains source of truth; #197 excluded because it requires traffic/GSC data. WSL is owner-local WSL2 Ubuntu 24.04; this connector cannot execute its shell. All tools free/local-first. Affiliate/lead outreach NOT SENT pending #787, formal EN/ZH clearance and partner vetting. No traffic/GSC/GA4/ranking/query-volume/ad-performance/revenue data accessed.
 
-Google chronology correction: the JavaScript canonical clarification is Dec 17 **2025**, and the JavaScript/noindex clarification is Dec 15 **2025** (not 2026). The Dec 7 **2026** sitemap lastmod/time-zone guidance and Dec 2 **2026** AI-guide consolidation are correctly dated 2026. Technical decisions remain unchanged. No speculative route/schema/AI-only expansion.
+PR #952 corrected Google chronology: JavaScript canonical guidance is Dec 17, 2025; JavaScript/noindex clarification is Dec 15, 2025; sitemap W3C Datetime/time-zone guidance is Dec 7, 2026; AI-guide consolidation is Dec 2, 2026. Technical decisions remain unchanged. No speculative route/schema/AI-only expansion.
 
 ---
 
@@ -2454,3 +2454,8 @@ Continue from [the 23:37 Main SEO continuation checkpoint](checkpoints/2026-12-3
 - [Google Search Central and Community follow-up](checkpoints/2026-12-31-0138-google-search-and-execution-closure.md#2026-12-31-0154--search-central-and-community-follow-up): live official JavaScript SEO / crawlable-link recheck and two recent Search Central Community discussions on similar tool pages and fetched-but-not-selected pages.
 - No new Main implementation is justified. Community posts are anecdotal; preserve 121 canonical routes / 26 clusters, no commodity route expansion, no bulk index directives, and improve task completion, accuracy, limits, edge cases, recovery and user trust on existing routes.
 - #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. P1 product work, public-copy/legal changes and partner outreach remain gated. All tools free/local-first; no traffic/Search Console data accessed and no tool-input transfer.
+
+
+## 2026-12-31 02:50 live GitHub reconciliation
+
+See [02:50 live GitHub reconciliation checkpoint](checkpoints/2026-12-31-0250-live-github-reconciliation.md). PR #952 is merged at `6f9f1711c8ab1592bf93747f63fb63255663d185`; exact-head and post-merge CI/Verify passed documentation/build only. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #622 is CLOSED for its scoped route acceptance; #730 remains OPEN/fail-closed for the separate homepage deployment-transition parity gate. No application, Production, public-copy, privacy, AdSense, consent or partner change occurred.
