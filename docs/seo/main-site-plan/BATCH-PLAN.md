@@ -1,3 +1,9 @@
+## Latest execution checkpoint — 2026-12-30 19:58 +08
+
+Continue from [the 19:58 Main SEO continuation](checkpoints/2026-12-30-1958-main-continuation.md). This syncs the Dec 30 Google JS canonical/noindex guidance, the 50-page non-rendering crawl disposition, JSON/API competitor evidence and current release/privacy/monetization gates. Main-only; 121 routes / 26 clusters; preserve six-video methodology, SEO Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. No traffic/Search Console data, local WSL execution, public-copy/product/Production changes or partner outreach.
+
+---
+
 ## Latest execution checkpoint — 2026-12-30 19:46 +08
 
 See [the JSON task and competitor evidence delta](checkpoints/2026-12-30-1946-json-competitor-delta.md). This is research-only: JSON Formatter and JSON Workspace role separation, competitor feature comparisons, and qualitative developer pain points are recorded without changing public copy or product code. #730 remains OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. Preserve 121 routes / 26 clusters, six-video method, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. No traffic/Search Console data or local WSL execution; all-free/local-first; partner outreach NOT SENT.
