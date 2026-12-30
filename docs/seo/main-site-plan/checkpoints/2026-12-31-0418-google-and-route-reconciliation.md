@@ -44,3 +44,20 @@ Official changelog: https://developers.google.com/search/updates
 5. Kept the release, privacy, monetization and no-traffic boundaries intact.
 
 This is a documentation-only checkpoint. It does not represent application validation, deployment, Production acceptance, Google indexing or ranking evidence.
+
+
+## Competitor and user pain-point evidence — qualitative only
+
+Recent public community discussions reviewed for the existing API-tool category (not a representative survey and not a basis for popularity claims):
+
+- Developers repeatedly describe frustration with mandatory accounts, cloud sync, and externally stored API collections/credentials; alternatives praised include local-first workflows and plain-text/Git-friendly collections. See https://www.reddit.com/r/devops/comments/1mzksbo and https://www.reddit.com/r/sysadmin/comments/1nbgelb.
+- Users also mention practical gaps that matter more than feature-count marketing: reliable Postman collection import, support for specific connection types such as WebSocket/SSE, clear self-signed-certificate handling, performance with large environments, and avoiding workspace/feature limits. See https://www.reddit.com/r/selfhosted/comments/152ew7v and https://www.reddit.com/r/foss/comments/1slbic5.
+- A November 2026 Reddit post by a competing JSON-tool builder reported that the largest perceived privacy risks among online formatters were save/share features that upload content and extensive third-party hosts; the author disclosed their own product affiliation, so treat this as a biased anecdotal test, not independent market evidence: https://www.reddit.com/r/SideProject/comments/1xkr1qk.
+
+Product implications for DigDevBox (do not copy competitor claims):
+1. Make privacy distinctions precise at the point of use: in-memory processing, browser-local persistence, URL-fragment/share/export, and explicit API relay are separate behaviors. #787 must close before broad "local/private/not stored" positioning is used.
+2. Prioritize dependable core task completion and clear errors over adding protocol checkboxes or expanding tool count. For API tools, test import/export round-trips, environment portability, credential handling/clear-all, request diagnostics and visible network boundaries.
+3. Keep free access, no forced account, and no cloud-sync requirement as product principles, but do not claim API Studio/API Debugger are fully offline or that every feature is local-only where an explicit relay is used.
+4. Treat comments as problem-discovery evidence only; validate any feature request against the current product architecture, safety, privacy and actual user task before changing scope.
+
+No competitor usage metrics, conversion rates, market shares or traffic figures were inferred.
