@@ -1,3 +1,9 @@
+## Latest live continuation — 2026-12-30 22:31 +08
+
+Continue from [the 22:31 Main SEO continuation checkpoint](checkpoints/2026-12-30-2231-main-continuation.md). PR #930 remains the sole canonical documentation candidate, OPEN / Draft; exact head `dd177ddd43e51b6d849b26946b162834021becc5`. Exact-head docs-only CI/Verify are SUCCESS; application CI/Main validation/API Studio validation are intentionally SKIPPED. The separate Cloudflare Pages `apistudio` check was last observed IN_PROGRESS at 22:26 +08 and is not Main acceptance. PR #929 is CLOSED / NOT MERGED. Preserve 121 routes / 26 clusters, six-video method, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN pending integrated source/UX/EN-ZH policy/clear-reset/regression batch and formal copy clearance; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. WSL remains owner-local WSL2 Ubuntu 24.04; no local execution claimed. All tools free/local-first; no traffic/Search Console data, partner outreach or tool-input transfer. Docs-only; no application or Production acceptance.
+
+---
+
 ## Latest live continuation — 2026-12-30 22:20 +08
 
 Continue from [the 22:20 Main SEO continuation checkpoint](checkpoints/2026-12-30-2220-main-continuation.md). PR #929 was closed unmerged as superseded; PR #930 is the single canonical documentation candidate. Its 22:20 head has fresh CI/Verify queued or in progress; prior-head success does not validate this head. Preserve 121 routes / 26 clusters, six-video method, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. WSL remains owner-local WSL2 Ubuntu 24.04; no local execution claimed. All tools free/local-first; no traffic/Search Console data, partner outreach or tool-input transfer. Docs-only; no application or Production acceptance.
