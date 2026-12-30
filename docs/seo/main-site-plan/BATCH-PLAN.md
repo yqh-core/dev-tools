@@ -1,3 +1,9 @@
+# Latest Main SEO continuation — 2026-12-30 13:16 +08
+
+Continue from [the 13:16 Main continuation checkpoint](checkpoints/2026-12-30-1316-main-continuation.md). Main documentation merge PR #909: `4fc4112d9cced701bdd6ed068930647b05e02bf3`; exact merge-SHA CI #3805 / Verify #3804: SUCCESS (documentation/build only). Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Corrected WSL boundary: no separate WSL GitHub repository exists or is required; owner-local WSL2 Ubuntu 24.04; no local shell execution claimed. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. Preserve 121 routes / 26 clusters, six-video method, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. No traffic/search-performance data accessed. Main-only, all-free/local-first; partner outreach NOT SENT.
+
+---
+
 # Latest Main SEO continuation — 2026-12-30 13:10 +08
 
 Continue from the [13:10 Main continuation checkpoint](checkpoints/2026-12-30-1310-main-continuation.md). Main documentation HEAD at checkpoint: `ca802a5f5f3135515a885d36207e3cc68cff58d2` after PR #908; latest application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Exact push CI #52684232695 / Verify #52684232746: SUCCESS. Downstream Production Smoke, homepage visual, crawl and API Studio smoke jobs were SKIPPED by docs-only classification; do not call them fresh Production acceptance. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. Preserve 121 routes / 26 clusters, six-video methodology, Skill v1.0.6, 30% novelty safeguard, English-first architecture and S1–S12 / S1′ freeze. No traffic/search-performance data accessed; WSL repository identity remains unverified; no local shell execution claimed. All tools free/local-first; partner outreach NOT SENT.
