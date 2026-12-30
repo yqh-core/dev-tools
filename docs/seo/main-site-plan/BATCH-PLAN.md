@@ -2058,3 +2058,40 @@ All tools remain free. Google permits affiliate links when appropriately qualifi
 ### Exact merge-SHA validation correction — 2026-12-30 12:02 +08
 
 The initial 12:00 observation above was superseded by a later live lookup. PR #891 merge SHA `b6f3d2841d1d8beaf1182836dc51f74e07afd4d9` now has exact push-event CI #52675573958 **SUCCESS** and Verify #52675574040 **SUCCESS**. These are documentation/build checks only; application validation and Production deployment were not triggered by this docs-only merge. This closes the merge-SHA validation pending note for PR #891 without changing the separate #730 Production marker-parity gate.
+
+
+## 2026-12-30 — Google guidance and existing-page quality checkpoint
+
+### Official Google guidance rechecked
+- The current Search Central documentation changelog (checked 2026-12-30) lists December 2026 changes for UGC Fresh Data Program eligibility, explicit-video crawling, sitemap troubleshooting / valid `lastmod` guidance, and favorites / AI feature documentation. The UGC and explicit-video changes do not apply to DigDevBox's current developer-tool page families; do not add irrelevant schema or video work.
+- Search Essentials reiterates that eligibility requirements do not guarantee crawling, indexing or serving. Keep technical fetchability, rendering, canonicalization, index selection and ranking as separate states.
+- JavaScript SEO guidance confirms the crawl → render → index pipeline and recommends meaningful server/pre-rendered HTML for speed and non-JavaScript consumers. Preserve initial-HTML/rendered canonical consistency and crawlable anchors; do not infer index selection from HTTP 200 or sitemap inclusion.
+- People-first guidance remains the content-quality standard: original, useful task completion beats page count, word count, keyword variants or freshness-only edits.
+- Official sources:
+  - https://developers.google.com/search/updates
+  - https://developers.google.com/search/docs/essentials
+  - https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+  - https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+
+### Recent Search Central Community context — qualitative only
+- A Dec 22 discussion about interactive exam-tool pages versus blog pages highlights that sitemap inclusion and HTTP 200 do not ensure index selection; replies distinguish not-yet-crawled URLs from fetched-but-not-selected URLs and recommend genuine page-specific utility plus contextual internal links.
+- A Dec 12 discussion similarly distinguishes crawl prioritization from post-fetch selection. Community replies are anecdotal, not ranking rules and not evidence about DigDevBox.
+- Application: retain the current 121 routes / 26 clusters. Do not add templated utility variants or rewrite protected titles. Improve existing tool pages through task-complete functionality, explicit formats/limits/edge cases, privacy and persistence transparency, recovery/clear paths, keyboard/mobile behavior, and relevant crawlable links between related tasks.
+- Community references:
+  - https://support.google.com/webmasters/thread/482333549/new-next-js-site-blog-pages-indexing-quickly-but-interactive-exams-tool-pages-are-not-indexed
+  - https://support.google.com/webmasters/thread/481090923/persistent-indexing-issues-despite-correct-sitemap-robots-txt-canonical-and-http-200-responses
+
+### Issue #787 — next bounded privacy/product-quality work
+- The 2026-12-30 source review has reconciled all 30 previously classified persistence routes to concrete keys; it deliberately does not repeat the 121-route component scan.
+- High-priority confirmed semantics: API Debugger persists potentially credential-bearing request headers/body/environment/history in plaintext localStorage and lacks one all-data clear action; JSON Formatter persists raw JSON without a matching point-of-use persistence disclosure; JSON Workspace Reset replaces saved pipeline state with defaults rather than removing its key; WHOIS result Clear resets fetch state but does not remove the persisted domain; the one-time API Debugger response handoff is removed on consumption.
+- The shared input clear control empties a field; it does not itself prove that a localStorage key is removed. Do not describe Clear/Reset as storage deletion unless the key-removal behavior is implemented and regression-tested.
+- Remaining acceptance is not just copy: complete targeted write/remove/expiry semantics for sensitive routes, owner-side Cloudflare / collector / Plausible configuration and retention/deletion evidence, explicit point-of-use disclosures, usable per-tool clear/reset behavior, EN/ZH privacy-policy reconciliation, and source-linked regression coverage.
+- Keep all public-copy, legal-policy, analytics, consent and product changes held behind Issue #730's release gate and the formal S1–S12 / S1′ review. No piecemeal privacy copy edits.
+
+### Commercialization boundary
+- All tools remain free and local-first. No ads, affiliate links, lead forms, tracking, partner outreach or data transfer until release/privacy/copy gates close.
+- Affiliate links and lead referrals remain separate models. Future affiliate placements must be qualified with `rel="sponsored"` and include genuine original evaluation. Any future lead must be a separate, optional, user-initiated submission with named recipient, explicit purpose and fields, revocation and retention/deletion controls.
+- Never use tool inputs, code/JSON, credentials, files, API payloads, browser storage or saved workspaces as lead data.
+- No GSC, GA4, traffic, clicks, impressions, rankings, search volume, ad-performance or revenue data accessed.
+
+Evidence boundary: documentation and source-research only. No application source, public copy, routes, canonical, robots, sitemap, Production, Cloudflare, DNS, analytics, consent, ads, billing, runner or partner settings changed. No local WSL execution or benchmark claimed.
