@@ -1,3 +1,21 @@
+## Latest continuation — 2026-12-30 22:31 +08
+
+Continue from the [22:31 Main SEO continuation checkpoint](checkpoints/2026-12-30-2231-main-continuation.md) and [Main BATCH-PLAN](BATCH-PLAN.md). PR #930 remains the sole canonical Draft candidate; PR #929 is closed unmerged. Exact-head docs-only CI/Verify passed; the separate `apistudio` Pages check was last observed in progress at 22:26 and remains unverified terminal. Main-only; preserve 121 routes / 26 clusters, six-video method, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. All tools free/local-first; no traffic/Search Console data, local WSL execution, partner outreach or user-input transfer. Documentation-only; no application or Production acceptance.
+
+---
+
+## Latest continuation — 2026-12-30 22:20 +08
+
+Continue from the [22:20 Main SEO continuation checkpoint](checkpoints/2026-12-30-2220-main-continuation.md) and [Main BATCH-PLAN](BATCH-PLAN.md). PR #929 is closed unmerged as superseded; PR #930 is the single canonical documentation candidate. Exact-head checks restarted after pointer consolidation; do not rely on earlier SHA results. Main-only; preserve 121 routes / 26 clusters, six-video methodology, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. All tools free/local-first; no traffic/Search Console data, local WSL execution, partner outreach or user-input transfer. Documentation-only; no application or Production acceptance.
+
+---
+
+## Latest continuation — 2026-12-30 22:20 +08
+
+Continue from the [22:12 Main SEO continuation checkpoint](checkpoints/2026-12-30-2212-main-continuation.md) and [BATCH-PLAN](BATCH-PLAN.md). PR #930 is the canonical documentation candidate; #929 overlaps the same BATCH-PLAN continuation area and is superseded for consolidation. Keep #930 Draft until the independent Cloudflare Pages `apistudio` check reaches a terminal state and its scope is understood, despite exact-head CI/Verify success. Main-only; preserve 121 routes / 26 clusters, six-video methodology, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. All tools free/local-first. No traffic/Search Console data, local WSL execution, partner outreach or user-input transfer. No app or Production acceptance implied.
+
+---
+
 ## Latest continuation — 2026-12-30 21:20 +08
 
 Continue from the [21:20 people-first content and page-experience checkpoint](checkpoints/2026-12-30-2120-people-first-page-experience.md). Reconciled Google's current people-first content self-assessment, page-experience guidance and Dec 1 spam-updates documentation, plus an Oct 19 Search Central Community sitemap-processing example. Applied only to existing tool/guide acceptance and future ad placement; no route expansion, copy/source/Production change, or sitemap resubmission. Main-only; 121 routes / 26 clusters; six-video method; Skill v1.0.6; 30% novelty safeguard; S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. No traffic/GSC/GA4 data, local WSL execution, or partner outreach.

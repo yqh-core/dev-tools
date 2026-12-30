@@ -1,3 +1,21 @@
+## Latest live continuation — 2026-12-30 22:31 +08
+
+Continue from [the 22:31 Main SEO continuation checkpoint](checkpoints/2026-12-30-2231-main-continuation.md). PR #930 remains the sole canonical documentation candidate, OPEN / Draft; exact head `dd177ddd43e51b6d849b26946b162834021becc5`. Exact-head docs-only CI/Verify are SUCCESS; application CI/Main validation/API Studio validation are intentionally SKIPPED. The separate Cloudflare Pages `apistudio` check was last observed IN_PROGRESS at 22:26 +08 and is not Main acceptance. PR #929 is CLOSED / NOT MERGED. Preserve 121 routes / 26 clusters, six-video method, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN pending integrated source/UX/EN-ZH policy/clear-reset/regression batch and formal copy clearance; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. WSL remains owner-local WSL2 Ubuntu 24.04; no local execution claimed. All tools free/local-first; no traffic/Search Console data, partner outreach or tool-input transfer. Docs-only; no application or Production acceptance.
+
+---
+
+## Latest live continuation — 2026-12-30 22:20 +08
+
+Continue from [the 22:20 Main SEO continuation checkpoint](checkpoints/2026-12-30-2220-main-continuation.md). PR #929 was closed unmerged as superseded; PR #930 is the single canonical documentation candidate. Its 22:20 head has fresh CI/Verify queued or in progress; prior-head success does not validate this head. Preserve 121 routes / 26 clusters, six-video method, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. WSL remains owner-local WSL2 Ubuntu 24.04; no local execution claimed. All tools free/local-first; no traffic/Search Console data, partner outreach or tool-input transfer. Docs-only; no application or Production acceptance.
+
+---
+
+## Latest live continuation — 2026-12-30 22:12 +08
+
+Continue from [the 22:12 Main SEO continuation checkpoint](checkpoints/2026-12-30-2212-main-continuation.md). **Correction:** PR #927 is CLOSED, NOT MERGED (closed 2026-12-30 21:56 +08); the 21:55 note describing it as an open stale Draft is superseded. Parent Main HEAD at this checkpoint: `f7e3ef16082f49c71165e9e30cee418cdd9eaf36`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #730 OPEN/fail-closed; #787 OPEN pending coordinated source + UX + EN/ZH policy + clear/reset + regression work and formal copy clearance; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. Production Crawl last recorded 260/260 in-scope HTTP 200; homepage visual #627 CLOSED 8/8. Preserve Main-only, 121 existing routes / 26 clusters, six-video methodology, SEO Growth Engineering Skill v1.0.6, 30% guide-novelty safeguard and S1–S12 / S1′ freeze. WSL is owner-local WSL2 Ubuntu 24.04; no local shell execution claimed. All tools free/local-first; no traffic/Search Console data, partner outreach or user-input transfer. This is documentation-only and does not imply application or Production acceptance.
+
+---
+
 ## Latest live continuation — 2026-12-30 21:55 +08
 
 Continue from [the 21:55 Main SEO continuation checkpoint](checkpoints/2026-12-30-2155-main-continuation.md). PR #927 remains a stale open draft (4 ahead / 3 behind current Main at its last compare); do not merge its old head or treat prior checks as current validation. Main-only, 121 existing routes / 26 clusters, six-video methodology, SEO Growth Engineering Skill v1.0.6, 30% guide-novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed (next evidence only at natural Main deployment); #787 OPEN (complete persistence/network/clear-reset and EN/ZH policy/test batch; formal copy clearance); #196 BLOCKED/UNKNOWN (owner-side AdSense/CMP evidence). Production Crawl last recorded 260/260 in-scope HTTP 200; homepage visual #627 CLOSED 8/8. WSL is owner-local WSL2 Ubuntu 24.04; no local shell execution claimed and no separate WSL repo identified in the connected repository search. All tools free/local-first. No traffic/Search Console data, no partner outreach or user-input transfer. Documentation-only; no application or Production acceptance.
