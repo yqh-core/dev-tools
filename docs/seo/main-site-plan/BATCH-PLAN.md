@@ -1,3 +1,11 @@
+## Latest authoritative Main SEO continuation — 2026-12-31 05:41 +08
+
+Continue from the [05:41 Google Search and execution checkpoint](checkpoints/2026-12-31-0541-google-search-and-execution.md). PR #961 remains open; its previously inspected head `62767701b7d2e14de50b81cfe8e59741e54b59c5` passed exact-head CI #52844259645 and Verify #52844259650, but any subsequent documentation commit requires fresh exact-head checks. PR #960 remains merged as `e1aa4025abeb3313be56d94c6babd7d1dbf9e581`. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
+
+Main-only. Preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, SEO Growth Engineering Skill v1.0.6, 30% guide-novelty safeguard, English-first architecture, free/local-first model and S1–S12 / S1′ freeze. #622 CLOSED; #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN; #64 remains source of truth. No GSC/GA4/traffic/search-performance/revenue data accessed. WSL is owner-local WSL2 Ubuntu 24.04; no local command/test claimed. No partner outreach or tool-input transfer. No application, public-copy or Production changes.
+
+Google's current guidance confirms the existing direction: people-first useful pages, no query fan-out or AI-only SEO layer, crawlable links, consistent source/rendered canonical, truthful 404 handling and no fabricated sitemap `lastmod`. Keep `lastmod` omitted until reliable per-route significant-change timestamps exist. See checkpoint for source links and decisions.
+---
 ## Latest authoritative Main SEO continuation — 2026-12-31 05:30 +08
 
 Continue from the [05:30 Main continuation checkpoint](checkpoints/2026-12-31-0530-main-continuation.md). PR #960 is MERGED as `e1aa4025abeb3313be56d94c6babd7d1dbf9e581`; exact merge-SHA Main CI #52843592259 and Verify #52843592455 are terminal SUCCESS. These are docs-only/build checks, not application or Production acceptance. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
