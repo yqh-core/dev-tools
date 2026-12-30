@@ -1,3 +1,8 @@
+## Latest continuation — 2026-12-31 07:21 +08
+
+See [the 07:21 Google guidance and user-value checkpoint](checkpoints/2026-12-31-0721-google-guidance-and-user-value.md). PR #967 is merged at `36a1ad6e088f963c443f5b342ff5086dba99c54a` (documentation-only). Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Fresh official Search Central and Community research reinforces the existing plan: no AI-only SEO layer, no query-fanout or thin affiliate pages, preserve crawl/render/index distinctions and truthful sitemap timestamps, and improve user value on existing routes. No new app change is justified by this research alone. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN; #64 remains source of truth. Main-only; 121 routes / 26 clusters; six-video methodology v1.0; SEO Skill v1.0.6; 30% novelty safeguard; S1–S12 / S1′ freeze; all-free/local-first. No traffic/Search Console data, local WSL execution, partner outreach, tool-input transfer, app/public-copy/Production changes. Sister-site SEO remains queued.
+
+---
 ## Latest authoritative Main SEO continuation — 2026-12-31
 
 Continue from the [PR #964 Main closeout and portfolio snapshot](checkpoints/2026-12-31-post-964-main-closeout.md). PR #963 merged as `06d059f8dd08443043f3e8d573f0823b2d1fe039`; PR #964 merged as `1725c41aa078f551009474b01e125a6eed67f19a`. PR #964 exact-head CI #52851271676 and Verify #52851271649, plus post-merge Main CI #52851544271 and Verify #52851544353, all completed SUCCESS. This is documentation/build validation only; application validation was skipped by the docs-only classifier and no Production acceptance is implied.
