@@ -1,3 +1,10 @@
+## Latest authoritative continuation — 2026-12-30 09:50 +08
+
+- [Reconciled Main continuation checkpoint](main-site-plan/checkpoints/2026-12-30-0950-followup-reconciliation.md): reconciles PR #858 / current Main, refreshes Google Search Central guidance, records the expanded #787 inventory delta, #730/#196 gates, WSL boundary and free-first partner safeguards. No traffic or search-performance data accessed.
+- PR #857 is stale/dirty against current Main after #858; this checkpoint supersedes its old 09:50 snapshot. Do not merge the stale branch.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 (post-PR #855)
 
 - [Main source inventory and privacy/trust checkpoint](main-site-plan/checkpoints/2026-12-30-main-source-inventory-checkpoint.md): bounded static scan of all 134 Main tool Vue components plus 15 composables; distinguishes browser persistence, user-triggered network, local files and unresolved provider retention.
