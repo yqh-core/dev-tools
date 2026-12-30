@@ -1,3 +1,9 @@
+## Authoritative continuation — 2026-12-30 09:55 +08
+
+See [the current Main refresh checkpoint](checkpoints/2026-12-30-0955-main-refresh.md). Main HEAD verified as `a5422169df65b55940c19686e053ec4965ea99db`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. The checkpoint extends #787 source-only inventory beyond the earlier tool-component scan, corrects current Google Search Central chronology, and preserves #730 fail-closed, #787 open, #196 blocked/unknown, all-free/local-first and no-traffic boundaries. No application source, public copy, Production, infrastructure, ads or consent settings changed.
+
+---
+
 ## Authoritative continuation — 2026-12-30 (post-PR #855)
 
 See [the Main source inventory and privacy/trust checkpoint](checkpoints/2026-12-30-main-source-inventory-checkpoint.md). PR #855 merged as `c028467b239352f6d0156b67f8b2b949fb91bf08`; exact-head CI #52656558183 and Verify #52656558088 SUCCESS. Main application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. A bounded read-only scan covered all 134 tool Vue components and 15 composables, surfacing additional browser-local input/config persistence. Issue #787 remains OPEN; no protected EN/ZH privacy copy changed. Production Crawl last recorded PASS 260/260 HTTP 200; homepage visual #627 CLOSED 8/8; deployment-transition marker parity #730 OPEN / fail-closed. All tools remain free/local-first; affiliate/lead outreach NOT SENT; AdSense #196 BLOCKED / UNKNOWN. No GSC/GA4/traffic/search-performance data accessed.
