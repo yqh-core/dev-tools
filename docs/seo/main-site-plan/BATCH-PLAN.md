@@ -2054,3 +2054,7 @@ All tools remain free. Google permits affiliate links when appropriately qualifi
 - No GSC, GA4, traffic, clicks, impressions, rankings, search-volume, ad-performance or revenue data accessed. No application, public copy, route, canonical, robots, sitemap, Production, Cloudflare, DNS, analytics, consent, ads, billing, runner or partner settings changed.
 
 **Next:** preserve #730 fail-closed and #787 privacy/copy gates; keep the free/local-first product model. Continue only work that does not bypass those acceptance boundaries.
+
+### Exact merge-SHA validation correction — 2026-12-30 12:02 +08
+
+The initial 12:00 observation above was superseded by a later live lookup. PR #891 merge SHA `b6f3d2841d1d8beaf1182836dc51f74e07afd4d9` now has exact push-event CI #52675573958 **SUCCESS** and Verify #52675574040 **SUCCESS**. These are documentation/build checks only; application validation and Production deployment were not triggered by this docs-only merge. This closes the merge-SHA validation pending note for PR #891 without changing the separate #730 Production marker-parity gate.
