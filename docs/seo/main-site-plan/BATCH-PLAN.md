@@ -1,3 +1,9 @@
+## Latest authoritative continuation — 2026-12-30 10:33 +08
+
+Continue from [the 10:33 consent and measurement source-review checkpoint](checkpoints/2026-12-30-1033-consent-review.md). #787 now includes the GA4 opt-in versus consent-independent Image Compress measurement distinction and current EN/ZH policy mismatch; collector/provider/platform retention remains UNKNOWN. #730 remains OPEN/fail-closed; #196 BLOCKED/UNKNOWN. Main-only, all-free/local-first; partner drafts NOT SENT; no traffic/search-performance data accessed.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 10:24 +08
 
 Continue from [the 10:24 source-review checkpoint](checkpoints/2026-12-30-1024-source-review.md). #787 now includes source classification for WHOIS, HTTP Status Checker and Today in History; whole-site inventory, runtime/provider retention, point-of-use disclosure, clear/reset, EN/ZH policy review and regression coverage remain OPEN. #730 remains OPEN/fail-closed; #196 BLOCKED/UNKNOWN. Main-only, all-free/local-first; partner drafts NOT SENT; no traffic/search-performance data accessed.
