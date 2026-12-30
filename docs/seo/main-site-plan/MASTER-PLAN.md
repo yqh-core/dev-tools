@@ -1,3 +1,15 @@
+## Latest authoritative continuation — 2026-12-30 12:10 +08
+
+The current execution pointer is [BATCH-PLAN.md](BATCH-PLAN.md). Latest Main documentation merge before the current correction PR is `2f089495bcfa86c09a43cf77f095c3459567bb82` (PR #896). PR #897 is the current documentation-only follow-up, based on that exact Main SHA, correcting Google Search Central update chronology in `EXECUTION-PLAYBOOK.md` and recording the live official-source findings in `BATCH-PLAN.md`. PR #897 exact head is `fbd7b888dc7a9603b3a0b332119f67922415da10`; CI #52677038216 is QUEUED and Verify #52677038163 is IN_PROGRESS at the latest recorded checkpoint. Do not merge until both are terminal SUCCESS and the exact head is re-fetched. These are docs/build checks only, not application or Production acceptance.
+
+Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Production Crawl last recorded PASS at 260/260 in-scope HTTP 200; homepage visual #627 is CLOSED at 8/8; deployment-transition marker parity #730 remains OPEN/fail-closed; privacy/data-flow #787 remains OPEN; AdSense #196 remains BLOCKED/UNKNOWN. No fresh application deployment or Production acceptance is implied.
+
+Preserve Main-only scope, 121 existing routes / 26 clusters, six-video methodology, SEO Growth Engineering Skill v1.0.6, English-first single-URL architecture, 30% guide novelty safeguard, existing route/keyword/cluster architecture and S1–S12 / S1′ public-copy freeze. All tools remain free/local-first. Affiliate/lead partner outreach remains NOT SENT; no ads, lead forms, partner links, tracking or data transfer before the release/privacy/formal-copy gates close. Never use tool inputs, pasted code/JSON, credentials, files, API payloads, browser storage or saved workspaces as leads.
+
+No GSC, GA4, traffic, clicks, impressions, rankings, search-volume, ad-performance or revenue data accessed. The execution environment is the owner's local WSL2 Ubuntu 24.04; this GitHub connector cannot execute its shell, and no local WSL command/test/benchmark is claimed.
+
+---
+
 ## Latest authoritative continuation — post-PR #891, 2026-12-30
 
 The current execution pointer is the [Main BATCH-PLAN](BATCH-PLAN.md), including the exact post-merge verification correction for PR #891 and PR #890. Main HEAD `b6f3d2841d1d8beaf1182836dc51f74e07afd4d9`; exact merge-SHA Main CI #52675573958 and Verify #52675574040 both SUCCESS. PR #890 merge-SHA post-merge CI #52675370809 and Verify #52675370761 also SUCCESS. These are documentation-only checks; application validation and Production crawl/smoke/visual jobs were skipped by path classification. No new application or Production acceptance is claimed. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
