@@ -129,3 +129,20 @@ Treat this as anecdotal demand language, not a validated privacy guarantee for a
 - IT-Tools project/issues — accessed 2026-12-30: https://github.com/CorentinTh/it-tools
 - Developer community discussion — accessed 2026-12-30: https://www.reddit.com/r/prettyusefulwebsites/comments/1v9sos7
 - Privacy/local processing community discussion — accessed 2026-12-30: https://www.reddit.com/r/developersIndia/comments/1r3y5hl
+
+
+## 7. Monetization policy guardrails — affiliate, advertising and qualified leads
+
+Google's current spam policies explicitly allow appropriately qualified affiliate links and third-party ad units, but prohibit paid links that pass ranking credit and thin affiliate pages that add no original value. Google prefers `rel="sponsored"` for paid placements and affiliate links; `rel="nofollow"` remains acceptable. Paid links must not be used as a link-building or ranking tactic.
+
+**DigDevBox decisions:**
+- **ADOPT:** future affiliate links only where the offer is directly relevant to the existing tool task and the page contributes original, useful explanation or evaluation. Qualify commercial links with `rel="sponsored"`; label the commercial relationship clearly for people as well as search engines.
+- **REJECT:** generic affiliate link blocks, copied merchant descriptions, thin comparison pages, paid followed links, forced cross-link exchanges, and affiliate placements that obstruct the free tool task.
+- **ADOPT:** ads, if ever approved, must remain visually distinguishable from tool controls and must not obscure input/output, download, copy, keyboard navigation or mobile layout. No ad insertion or consent change is authorized by this research.
+- **LEAD MODEL:** never infer a lead from a tool session or transfer pasted inputs. A qualified-lead referral must be a separate, optional, user-initiated flow with the named recipient, exact purpose, required fields, retention/deletion handling and onward-sharing rules disclosed before an affirmative submission. The visitor must be able to use every tool without submitting a lead.
+- **CURRENT STATUS:** affiliate/lead outreach remains NOT SENT; AdSense #196 remains BLOCKED / UNKNOWN. No partner has been selected or approved, and no advertising/lead integration is implemented.
+
+Official sources:
+- https://developers.google.com/search/docs/essentials/spam-policies
+- https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links
+- https://developers.google.com/search/blog/2021/07/link-tagging-and-link-spam-update
