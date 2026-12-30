@@ -1,3 +1,11 @@
+# Latest Main SEO continuation — 2026-12-30 12:18 +08
+
+See [the 12:18 Main SEO continuation checkpoint](checkpoints/2026-12-30-1218-main-seo-checkpoint.md). Parent Main HEAD `61a4b75f8f3364a0e0a889632da73dbaec4a5323`; PR #898 merged as `61a4b75f8f3364a0e0a889632da73dbaec4a5323`. Its exact-head CI #52677779662 / Verify #52677779689 both SUCCESS. Post-merge Main CI #52678062210 is QUEUED at this checkpoint; post-merge Verify is not yet returned. Documentation-only; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`, with no new application deployment or Production acceptance.
+
+Preserve Main-only scope, 121 routes / 26 clusters, six-video method, SEO Growth Engineering Skill v1.0.6, English-first architecture, 30% guide novelty safeguard, existing SEO source-of-truth files and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. Free/local-first; affiliate/lead outreach NOT SENT; no partner data transfer; no GSC/GA4/traffic/search-performance access. Owner WSL2 Ubuntu 24.04 is local; no shell execution claimed.
+
+---
+
 # Google Search Central chronology correction — 2026-12-30 12:10 +08
 
 - Rechecked the live official [Search Central documentation update log](https://developers.google.com/search/updates), [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), [crawlable link best practices](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) and [crawling/indexing FAQ](https://developers.google.com/search/help/crawling-index-faq).
