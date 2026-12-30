@@ -1,3 +1,9 @@
+## Latest authoritative continuation — 2026-12-30 10:54 +08
+
+Continue from [the PR #876 competitor research closeout](checkpoints/2026-12-30-1054-pr876-competitor-closeout.md). PR #876 is merged as `29ca8c3c5ed3cd8e32a427e1cf669009a726d693`; exact-head CI/Verify and post-merge CI/Verify all SUCCESS. Competitor user-signal hypotheses are now documented in Main but do not authorize product changes. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. Keep P1 product work and sister-site SEO gated; all tools free/local-first; partner drafts NOT SENT; no traffic/search-performance data accessed.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 10:46 +08
 
 Continue from [the 10:46 current-Main review checkpoint](checkpoints/2026-12-30-1046-current-main-review.md). Main HEAD at review: `6a0f2caf9cc454a1f1c2e477047f8782a01828ee`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Google Search Central Dec 7/9/11 updates were checked against the current sitemap, canonical and app-shell implementation; no new source defect or required production change was established. PR #876 competitor research remains OPEN / unmerged. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. Main-only, all-free/local-first; partner drafts NOT SENT; no traffic/search-performance data accessed.

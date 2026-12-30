@@ -1,3 +1,9 @@
+## Latest authoritative continuation — 2026-12-30 10:54 +08
+
+See [the PR #876 competitor research closeout](main-site-plan/checkpoints/2026-12-30-1054-pr876-competitor-closeout.md). PR #876 merged as `29ca8c3c5ed3cd8e32a427e1cf669009a726d693`; exact-head CI #52665018645 / Verify #52665018621 and post-merge CI #52665948861 / Verify #52665948915 all SUCCESS. Documentation-only; no application or Production acceptance is implied. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. Main-only, all-free, partner drafts NOT SENT; no traffic/search-performance data accessed.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 10:39 +08
 
 See [the 10:39 Google JavaScript SEO guidance refresh](main-site-plan/checkpoints/2026-12-30-1039-google-js-guidance-refresh.md). Parent Main HEAD: 3b20fdc687eeb1345926fc13c549c26e84c2d666; application-source baseline remains 63719cfc0c1caad17798a47f0c0edf954ee92c13. Adds the official Dec 15 JavaScript noindex clarification and Dec 17 canonicalization clarification as explicit original-HTML/rendered-DOM regression criteria. No source defect or application change is claimed. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN; partner outreach NOT SENT. Main-only, all-free, no traffic/search-performance data accessed.
