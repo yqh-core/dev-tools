@@ -1,3 +1,13 @@
+## Latest authoritative continuation — 2026-12-31 02:36 +08
+
+See [the 02:36 Google Search Central chronology correction](checkpoints/2026-12-31-0236-google-guidance-date-correction.md). Documentation Main baseline: 6bf124312a5cac2601d616fa844ba7f67117d572 (PR #951 merged); application-source baseline remains 63719cfc0c1caad17798a47f0c0edf954ee92c13. This is a documentation-only correction; no application or Production validation is implied.
+
+Main-only. Preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, Skill v1.0.6, 30% novelty safeguard, English-first architecture and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN with source-confirmed browser-local persistence and clear/reset gaps; #196 BLOCKED/UNKNOWN; #64 remains source of truth; #197 excluded because it requires traffic/GSC data. WSL is owner-local WSL2 Ubuntu 24.04; this connector cannot execute its shell. All tools free/local-first. Affiliate/lead outreach NOT SENT pending #787, formal EN/ZH clearance and partner vetting. No traffic/GSC/GA4/ranking/query-volume/ad-performance/revenue data accessed.
+
+Google chronology correction: the JavaScript canonical clarification is Dec 17 **2025**, and the JavaScript/noindex clarification is Dec 15 **2025** (not 2026). The Dec 7 **2026** sitemap lastmod/time-zone guidance and Dec 2 **2026** AI-guide consolidation are correctly dated 2026. Technical decisions remain unchanged. No speculative route/schema/AI-only expansion.
+
+---
+
 ## Latest authoritative continuation — 2026-12-31 02:23 +08
 
 Continue from [the 02:23 Main SEO continuation checkpoint](checkpoints/2026-12-31-0223-main-seo-continuation.md). Current Main HEAD at review: `48901d408f9a426fcf3ffaf0a0ccff6d4af98cba` (PR #950 merged); exact merged-SHA Verify #52811653831 and CI #52811653938 SUCCESS, documentation/build only. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Rechecked current Google Search Central Dec 2026 guidance and two public developer-tool/privacy discussions; only qualitative product signals, no traffic or ranking data.
