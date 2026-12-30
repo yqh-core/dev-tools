@@ -1,3 +1,9 @@
+## Latest continuation — 2026-12-30 19:58 +08
+
+Continue from [the 19:58 Main SEO continuation](checkpoints/2026-12-30-1958-main-continuation.md). This is a documentation-only synchronization of current Google JavaScript canonical/noindex guidance, crawl limitations, competitor evidence and release/privacy/monetization gates. Main-only; 121 routes / 26 clusters; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. No traffic/Search Console data, local WSL execution, product/public-copy/Production changes or partner outreach.
+
+---
+
 ## Latest continuation — 2026-12-30 19:38 +08
 
 Continue from [the 19:38 JavaScript canonical/noindex follow-up](checkpoints/2026-12-30-1938-js-canonical-noindex-followup.md). This supplements merged PR #917: the live Search Central changelog includes Dec 15/17 JavaScript noindex/canonical clarifications, correcting the earlier 19:20 checkpoint's Dec 11 freshness snapshot. PR #917 merge: db83f9a; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #730 OPEN/fail-closed; #787 OPEN (19:31 API Studio request-history semantics recorded); #196 BLOCKED/UNKNOWN. Main-only, 121 routes / 26 clusters, all-free/local-first; no traffic/Search Console data, no local WSL execution, no partner outreach.
