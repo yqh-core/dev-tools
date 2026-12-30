@@ -79,3 +79,25 @@ The live `/json-prettify/` explanatory copy says key order is not sorted, while 
 
 ## Change classification
 Documentation-only checkpoint and plan synchronization. No application source, public copy, route, canonical, robots, sitemap, Production, Cloudflare, DNS, analytics, ads, CMP, consent, billing, runner settings or WSL host changed. No tests or deployments were run by this session.
+
+
+## Google Search Central Community signal review — 2026-12-30
+Recent public Google Search Central Community threads were reviewed as **anecdotal practitioner evidence**, not official ranking rules:
+- Dec 17 thread on live URLs with stale canonical / unknown URL reports: a Product Expert recommends inspecting the stored crawled HTML for actual crawlable `<a href>` links; if links are present, distinguish crawl scheduling from discovery failure. The thread also cautions that sitemap presence is a hint, not a guarantee.
+- Dec 22 thread on interactive tool pages versus blog pages: discussion reinforces comparing the actual rendered/crawled content and distinct page value rather than assuming a passing live test guarantees indexing.
+- Dec 25 thread on a 135-tool site: community responders challenge generic commodity pages and keyword-list copy, emphasizing a clear reason for a visitor to choose the site and a genuinely useful presentation of the tool.
+- Dec 27 thread on Cloudflare Pages and sitemap pending status: a Product Expert cautions against treating pending sitemap state or manual indexing quota messages as a technical failure and against repeated manual indexing requests.
+
+Practical application to DigDevBox (without accessing any traffic or Search Console data):
+1. Keep the current crawlable HTML links and contextual internal-link graph; do not replace anchor links with JavaScript-only navigation.
+2. When owner-authorized URL-level evidence is available, inspect Google's stored crawled HTML rather than repeatedly running live tests or requesting indexing. This checkpoint does not inspect GSC.
+3. Avoid expanding commodity tool pages or adding keyword-list text. Differentiate existing routes through verified edge cases, reliable limits, precise errors/recovery, privacy/data-flow clarity, mobile/keyboard usability and genuinely integrated workflows.
+4. Keep sitemap membership, HTTP status, robots, canonical, internal discovery, rendered content and indexing as separate states.
+
+Community sources:
+- https://support.google.com/webmasters/thread/481143345/two-live-urls-pass-inspection-but-remain-unindexed-old-canonical-vs-url-unknown
+- https://support.google.com/webmasters/thread/482333549/new-next-js-site-blog-pages-indexing-quickly-but-interactive-exams-tool-pages-are-not-indexed
+- https://support.google.com/webmasters/thread/482788433/only-homepage-indexed-most-pages-discovered-currently-not-indexed
+- https://support.google.com/webmasters/thread/482916468/indexing-and-crawling
+
+Community advice is not treated as a substitute for Google's published documentation or evidence from DigDevBox itself.
