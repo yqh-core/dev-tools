@@ -1,3 +1,11 @@
+## Latest authoritative continuation — 2026-12-30 12:18 +08
+
+The current execution pointer is [BATCH-PLAN.md](BATCH-PLAN.md) and the [12:18 continuation checkpoint](checkpoints/2026-12-30-1218-main-seo-checkpoint.md). Main documentation HEAD at checkpoint: `61a4b75f8f3364a0e0a889632da73dbaec4a5323` (PR #898 merged, documentation-only). Exact PR-head CI #52677779662 / Verify #52677779689 both SUCCESS. Post-merge Main CI #52678062210 is QUEUED; no post-merge Verify, application deployment or Production acceptance is claimed. Application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
+
+Preserve Main-only scope, 121 existing routes / 26 clusters, six-video methodology, SEO Growth Engineering Skill v1.0.6, English-first architecture, 30% guide novelty safeguard, existing route/keyword/cluster architecture and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. All tools free/local-first. Affiliate/lead outreach NOT SENT; no ads, forms, tracking or partner data transfer. No GSC, GA4, traffic or search-performance data accessed. WSL is owner-local Ubuntu 24.04; no local execution claimed.
+
+---
+
 ## Latest authoritative continuation — 2026-12-30 12:10 +08
 
 The current execution pointer is [BATCH-PLAN.md](BATCH-PLAN.md). Latest Main documentation merge before the current correction PR is `2f089495bcfa86c09a43cf77f095c3459567bb82` (PR #896). PR #897 is the current documentation-only follow-up, based on that exact Main SHA, correcting Google Search Central update chronology in `EXECUTION-PLAYBOOK.md` and recording the live official-source findings in `BATCH-PLAN.md`. PR #897 exact head is `fbd7b888dc7a9603b3a0b332119f67922415da10`; CI #52677038216 is QUEUED and Verify #52677038163 is IN_PROGRESS at the latest recorded checkpoint. Do not merge until both are terminal SUCCESS and the exact head is re-fetched. These are docs/build checks only, not application or Production acceptance.
