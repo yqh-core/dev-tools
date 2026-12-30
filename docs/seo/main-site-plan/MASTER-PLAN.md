@@ -1,3 +1,9 @@
+## Authoritative continuation — 2026-12-30 09:55 +08
+
+Continue from [the current Main refresh checkpoint](checkpoints/2026-12-30-0955-main-refresh.md). Current Main HEAD is `a5422169df65b55940c19686e053ec4965ea99db`; preserve the 121-route scope, six-video methodology, SEO Growth Engineering Skill, English-first architecture, 30% guide novelty safeguard and S1–S12 / S1′ freeze. #730 remains OPEN/fail-closed, #787 remains OPEN, #196 remains BLOCKED/UNKNOWN. All tools remain free/local-first; no traffic/GSC/GA4/search-performance data or sister-site SEO work.
+
+---
+
 ## Authoritative continuation — 2026-12-30 (post-PR #855)
 
 Continue from [the Main source inventory and privacy/trust checkpoint](checkpoints/2026-12-30-main-source-inventory-checkpoint.md). PR #855 merged as `c028467b239352f6d0156b67f8b2b949fb91bf08`; exact-head CI #52656558183 and Verify #52656558088 SUCCESS. Preserve the 121-route scope, six-video methodology, SEO Growth Engineering Skill, English-first architecture, 30% guide novelty safeguard and S1–S12 / S1′ freeze. The bounded 134-component/15-composable source scan is evidence for continuing #787, not proof of a complete privacy audit. Keep #787 and #730 open/fail-closed, all tools free/local-first, partner outreach unsent and AdSense blocked/unknown. No traffic/GSC/GA4 data accessed; no application or Production changes.
