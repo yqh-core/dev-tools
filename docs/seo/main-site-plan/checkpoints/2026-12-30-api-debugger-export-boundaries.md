@@ -1,7 +1,7 @@
 # API Debugger persistence, export and report boundary review — 2026-12-30
 
 ## Scope
-A bounded, read-only source review at the frozen Main application baseline \`63719cfc0c1caad17798a47f0c0edf954ee92c13\`, continuing Issue #787 without repeating the 121-route or 30-route inventory.
+A bounded, read-only source review at the frozen Main application baseline `63719cfc0c1caad17798a47f0c0edf954ee92c13`, continuing Issue #787 without repeating the 121-route or 30-route inventory.
 
 ## New source-backed distinctions
 - Send / Run snapshots request method, URL, headers and body into browser-local history; Save stores the request snapshot, assertions and optional script text. 50 / 100 caps are count limits, not TTLs.
