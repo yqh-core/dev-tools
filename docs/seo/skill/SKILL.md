@@ -14,7 +14,7 @@ Mission: turn real user demand into discoverable, useful, trustworthy pages/tool
 5. Map each cluster to existing URL / update / new URL / merge / NO_BUILD; check cannibalization first.
 6. Choose page type from user task and SERP: tool, product, collection, comparison, template, guide, etc.
 7. AI is not evidence. Never invent volume, rankings, prices, tests, quotes, reviews, credentials, feedback or first-hand experience.
-8. No fixed keyword density, word count, H1 count, internal-link count or schema ranking guarantee. E-E-A-T is not a single score.
+8. No fixed keyword density, word count, H1 count, internal-link count or schema ranking guarantee. Google's current SEO Starter Guide explicitly says E-E-A-T is not itself a ranking factor; do not invent an E-E-A-T score or treat it as a ranking checklist.
 9. Technical SEO is a gate, not a guarantee of crawling, indexing, ranking or display.
 10. Generated-HTML gates must inspect actual elements and exact attribute names. Do not let comments, raw-text, inert templates, or attribute lookalikes satisfy canonical, robots, link or structured-data checks; include negative fixtures for these cases.
 11. Source-HTML transformations must use actual element records and source offsets, not whole-document regex replacements. Preserve comments, raw-text examples and inert templates; test idempotency and fail closed on ambiguous document structure.
