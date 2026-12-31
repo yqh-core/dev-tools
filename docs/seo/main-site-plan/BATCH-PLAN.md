@@ -1,3 +1,9 @@
+## Latest competitor and user-value research — 2026-12-31
+
+See [API-tool competitor and user-value research](checkpoints/2026-12-31-api-tool-competitor-evidence.md). Official Bruno/Hoppscotch documentation and sampled developer-community discussions point to lightweight first-request execution, no forced login, local/Git portability, migration fidelity, large-response performance and actionable errors as recurring product-selection factors. These are qualitative signals, not market-share or demand metrics. DigDevBox's defensible angle is a free browser-based focused workflow, not full Postman/Bruno feature parity. Preserve accurate first-party relay and plaintext browser-persistence disclosures; no “local-only” claim. Candidate product work remains gated by #730 and #787. No traffic/GSC/GA4/revenue data or app/public-copy/Production changes.
+
+---
+
 ## Latest live continuation — 2026-12-31 09:54 +08
 
 See [09:54 Google and gate reconciliation](checkpoints/2026-12-31-0954-google-community-reconciliation.md). Correct WSL status using newer Issue #64: owner-local WSL2 Ubuntu 24.04, no standalone WSL repository required; GitHub connector cannot run the local shell. #730 remains OPEN/fail-closed pending natural-deployment transition evidence; #787 OPEN pending integrated source/data-flow/clear-reset/UX/EN-ZH policy/regression batch after release and formal copy clearance; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence; #64 remains source of truth. Preserve 121 routes / 26 clusters, six-video methodology, Skill v1.0.6, 30% novelty safeguard, S1–S12 / S1′ freeze and all-free/local-first. No traffic/Search Console data, local WSL execution, partner outreach, application/public-copy/Production change. Main-only.
