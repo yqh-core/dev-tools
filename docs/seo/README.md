@@ -1,3 +1,13 @@
+## Latest Main SEO continuation — 2026-12-31 17:27 +08
+
+- [17:27 Main follow-through](main-site-plan/checkpoints/2026-12-31-1727-main-followthrough.md): reconciles PR #999 merge, current documentation Main 5aad57c61aed4bdbdbbe8bdde7cc931870f6103a, distinct application/Production baseline 63719cfc0c1caad17798a47f0c0edf954ee92c13, and the #730 / #787 / #196 gates.
+- Corrects the interpretation of the 14:44 #787 heading: source-level progress only; Issue #787 remains OPEN and public copy remains frozen. #730 remains OPEN/fail-closed pending natural deployment-transition evidence; #196 remains BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence.
+- Reaffirms six-video methodology v1.0, SEO Skill v1.0.6, 121 canonical routes / 26 clusters, 116 primary keyword records + 5 aliases, 30% novelty safeguard, all-free/local-first, Main-only and no-traffic constraints.
+- Google Search Central's latest December 2026 documentation update is Dec 11 (UGC forum/Q&A eligibility, not applicable); the current AI guide confirms no special llms.txt, artificial chunking or AI-only schema requirement.
+- WSL2 is owner-local; no shell execution, Production acceptance, partner outreach or user-data transfer is claimed. No application/public-copy/Production changes.
+
+---
+
 ## Latest Main SEO continuation — 2026-12-31 17:09 +08
 
 - [17:09 live reconciliation](main-site-plan/checkpoints/2026-12-31-1709-live-reconciliation.md): verifies current Main documentation HEAD `03d391c45fb95dca0711105c78779bb570bd782a`, PR #1008 merge and subsequent docs-only check outcomes.
