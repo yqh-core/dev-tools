@@ -1,3 +1,9 @@
+## Latest Main SEO continuation — 2027-01-01 02:21 +08
+
+- [02:21 Google and Main continuation](main-site-plan/checkpoints/2027-01-01-0221-google-main-continuation.md): rechecks the active January 2027 core-update notice, current Search Central people-first/JS/sitemap guidance and recent Community sitemap evidence; reconciles live Main HEAD and #730/#787/#196, WSL and all-free commercialization boundaries. Main only; no traffic/GSC/GA4, app/public-copy/Production changes, partner outreach or WSL execution claim.
+
+---
+
 ## Latest Main SEO continuation — 2027-01-01 02:06 +08
 
 - [02:06 live Main SEO continuation](main-site-plan/checkpoints/2027-01-01-0206-live-seo-continuation.md): reconciles current documentation HEAD `ac2a3f255c3ba086e21188afe9aa9651c09aae97`, application/Production baseline `63719cfc0c1caad17798a47f0c0edf954ee92c13`, current Search Central guidance, #730/#787/#196, WSL2 execution boundaries and all-free commercialization. No traffic/GSC/GA4 data, WSL execution, application/public-copy/Production change, partner outreach or user-input transfer.
