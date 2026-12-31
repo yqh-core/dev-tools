@@ -1,3 +1,15 @@
+## Latest Main SEO continuation — 2026-12-31 10:58 +08
+
+See [JSON Formatter competitor and product-truth review](checkpoints/2026-12-31-json-formatter-competitor-research.md). A source-backed comparison of five JSON tool competitors and sampled developer feedback found a live production-copy mismatch against the current formatter implementation (JSON5 acceptance, default recursive sorting, unsafe-integer rejection and a non-existent in-component Diff action). Treat it as a protected-copy correction, not permission for a piecemeal edit. The raw-input clear/reset path remains within #787; product changes remain gated by #730 and formal S1–S12 / S1′ clearance. No new route or duplicate JSON workbench. Preserve 121 routes / 26 clusters, six-video methodology v1.0, SEO Skill v1.0.6, 30% novelty safeguard, English-first architecture and all-free/local-first. No traffic/Search Console data, app/public-copy/Production change, local WSL execution or partner outreach.
+
+---
+
+## Latest Main SEO continuation — 2026-12-31 10:53 +08
+
+See [10:53 people-first tool-value checkpoint](checkpoints/2026-12-31-1053-people-first-tool-value.md). Google explicitly treats interactive tools/calculators as main content when they fulfil the user's task; strengthen the existing product experience rather than padding guides or expanding routes. Prioritize correct outputs, original utility, edge cases, accessible recovery and accurate data-flow disclosure. No scaled page fan-out or AI-only SEO layer. Preserve Main-only scope, 121 routes / 26 clusters, six-video methodology, SEO Skill v1.0.6, 30% novelty safeguard, S1–S12 / S1′ freeze and all-free/local-first. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. No traffic/Search Console data, WSL execution, application/public-copy/Production change or partner outreach.
+
+---
+
 ## Latest Main SEO continuation — 2026-12-31 10:20 +08
 
 See [10:20 Google SEO Starter Guide delta](checkpoints/2026-12-31-1020-google-starter-guide.md). Current Main docs base: `1ffc103e58fd5b2ee1cf4c663d76648c2b5d6435`. Google Search Central Starter Guide last updated 2026-12-01; explicit no fixed word count, heading count/order, meta-keywords, URL-keyword optimization or E-E-A-T score. Apply people-first task value, accurate titles/snippets, contextual links and non-obstructive ads; preserve 121 canonical routes / 26 clusters, six-video methodology, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. No traffic/GSC/GA4 data, WSL execution, application/public-copy/Production change or partner outreach. Main-only; sister sites queued.

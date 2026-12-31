@@ -1,3 +1,15 @@
+## Latest Main continuation — 2026-12-31 10:58 +08
+
+See [JSON Formatter competitor and product-truth review](checkpoints/2026-12-31-json-formatter-competitor-research.md). Compared JSONLint, JSONFormatter.org, JSONfmt.dev, JSONSort and JSONFormat.co with the exact `/json-prettify` implementation and sampled developer feedback. Found a source-confirmed live-copy mismatch: production text says comments are rejected, keys are not sorted and large integers may lose precision, while Main source accepts JSON5, recursively sorts by default and rejects unsafe integer precision. The page also says “Diff” although the formatter component has no diff action. Record as a protected-copy correction; no public copy, app source or storage behavior changed. Clear/reset remains part of #787; product work remains gated by #730 and S1–S12 / S1′ clearance. Preserve 121 routes / 26 clusters, six-video methodology v1.0, SEO Skill v1.0.6, 30% novelty safeguard and all-free/local-first. No traffic/GSC/GA4 data or partner outreach.
+
+---
+
+## Latest Main continuation — 2026-12-31 10:53 +08
+
+See [10:53 people-first tool-value checkpoint](checkpoints/2026-12-31-1053-people-first-tool-value.md). Fresh Google Search Central review confirms interactive tools/calculators are main content when they fulfil the task; prioritize correct task completion, originality, edge cases, actionable errors, accessibility and accurate data-flow disclosure over guide length or page count. Spam policies reinforce no scaled thin-page/keyword fan-out. Preserve 121 routes / 26 clusters, six-video methodology v1.0, SEO Skill v1.0.6, 30% novelty safeguard, S1–S12 / S1′ freeze and all-free/local-first. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. No traffic/GSC/GA4 data, application/public-copy/Production change, WSL execution or partner outreach.
+
+---
+
 ## Latest Main continuation — 2026-12-31 10:50 +08
 
 See [10:50 shared-disclosure and execution-gate checkpoint](checkpoints/2026-12-31-1050-main-seo-continuation.md). Reconciled Issue #787's 10:46 source-mapped shared footer, site FAQ and EN/ZH Privacy Policy ownership. The mismatch is site-wide: blanket “never stored / never leaves the machine” claims conflict with the 58-key / 31-module persistence inventory and API Debugger's explicit first-party relay. Keep public/legal copy frozen until #730 and formal S1–S12 / S1′ clearance; then make one integrated clear/reset + point-of-use disclosure + EN/ZH policy/FAQ/About/footer + regression batch. #730 remains OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. Main-only, 121 routes / 26 clusters, six-video methodology v1.0, SEO Skill v1.0.6, 30% novelty safeguard, all-free/local-first. WSL2 remains owner-local Ubuntu 24.04 with exact-SHA runbook; this session did not execute local WSL. No traffic/GSC/GA4/ranking/revenue data, app/public-copy/Production changes, partner outreach or tool-input transfer.
