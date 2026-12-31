@@ -1,3 +1,9 @@
+## Latest Main continuation — 2027-01-01 02:21 +08
+
+See [02:21 Google and Main continuation](checkpoints/2027-01-01-0221-google-main-continuation.md). Reconciles live Main docs HEAD be89c23f13332ea8c5ad5b9d7d7b0313b130ca69, the active January 2027 core-update notice, Search Central people-first/JS/sitemap guidance and recent Community context. #730 remains OPEN/fail-closed; #787 remains OPEN behind integrated source/privacy/clear-reset/EN-ZH/formal-copy gates; #196 remains BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. Main only; preserve 121 canonical routes / 26 clusters, 116 primary keywords + 5 aliases, six-video methodology v1.0, Skill v1.0.6, 30% novelty safeguard, S1–S12 / S1′ freeze and all-free/local-first. No traffic/GSC/GA4, app/public-copy/Production changes, WSL execution/API quota bypass, partner outreach or user-input transfer.
+
+---
+
 ## Latest Main continuation — 2027-01-01 02:06 +08
 
 See [02:06 live Main SEO continuation](checkpoints/2027-01-01-0206-live-seo-continuation.md). Keep Main only, 121 canonical routes / 26 clusters, 116 primary keywords + 5 aliases, six-video v1.0, Skill v1.0.6, S1–S12 / S1′ freeze and all-free/local-first. #730 requires natural deployment-transition evidence; #787 requires one integrated privacy/persistence/product-truth batch after formal copy clearance; #196 requires owner-side AdSense/CMP evidence. No traffic/GSC/GA4, WSL execution/API quota bypass, application/public-copy/Production change, partner outreach or tool-input transfer. Sister-site SEO remains queued.
