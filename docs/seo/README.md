@@ -1,3 +1,13 @@
+## Latest Main SEO continuation — 2026-12-31 18:01 +08
+
+- [JSON Formatter competitive and content-truth review](main-site-plan/checkpoints/2026-12-31-1801-json-formatter-competitive-review.md): read-only live-page/source comparison found JSON5 and default-key-sort copy mismatches plus browser-local raw-input persistence; preserve the S1–S12 / S1′ freeze and coordinate persistence work with #787.
+- Competitor workflow review (JSONwiz, jsoneditor.io, json0) maps actionable error repair/diagnostics, large/deep JSON navigation, query/path extraction, diff, key sorting, size comparison and privacy/persistence controls. These are competitor product claims, not verified customer reviews or demand proof. Keep the Formatter focused and JSON Workspace as the advanced workflow destination.
+- Google Search Central FAQ: sitemap submission does not guarantee indexing or ranking; standard crawlable links and useful content remain foundational. Dec 11 2026 UGC forum/Q&A update does not apply to DigDevBox utility pages.
+- #730 OPEN/fail-closed; #787 OPEN behind integrated release/formal-copy gates; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. WSL2 is owner-local; no shell execution or quota bypass claimed. Main only, no traffic/GSC/GA4, no partner outreach or user-data transfer.
+- Application/Production baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`; this is documentation-only, not app validation, Production acceptance or Google indexing.
+
+---
+
 ## Latest Main SEO continuation — 2026-12-31 17:27 +08
 
 - [17:27 Main follow-through](main-site-plan/checkpoints/2026-12-31-1727-main-followthrough.md): reconciles PR #999 merge, current documentation Main 5aad57c61aed4bdbdbbe8bdde7cc931870f6103a, distinct application/Production baseline 63719cfc0c1caad17798a47f0c0edf954ee92c13, and the #730 / #787 / #196 gates.

@@ -1,3 +1,15 @@
+## Latest live continuation — 2026-12-31 18:01 +08
+
+See [JSON Formatter competitive and content-truth review](checkpoints/2026-12-31-1801-json-formatter-competitive-review.md). Read-only comparison of the live `/json-prettify/` page with current Main source confirms public-copy mismatches: the implementation accepts JSON5 and sorts keys by default, while the page says comments are rejected and key order is preserved without sorting. The tool also persists raw input and preferences in browser localStorage; this is local persistence, not evidence of server upload, and is already in #787's privacy inventory. Do not edit frozen public copy before S1–S12 / S1′ clearance.
+
+Competitor task review (JSONwiz, jsoneditor.io, json0) identifies useful task patterns: actionable parse diagnostics/repair, large/deep payload navigation, query/path extraction, diff, key sorting, size comparison and clear privacy/persistence distinctions. These are public product claims, not verified customer reviews or proof of DigDevBox demand. Keep the Formatter focused and JSON Workspace as the advanced tree/query/schema workflow; no thin routes or broad feature copying.
+
+Google Search Central FAQ confirms sitemap inclusion does not guarantee indexing/ranking; crawlable internal links and useful page value remain foundational. The Dec 11 2026 UGC update is not relevant to utility pages; no special AI-only SEO layer, synthetic `lastmod`, repeated sitemap submission or route expansion is warranted.
+
+Current gates unchanged: #730 OPEN/fail-closed; #787 OPEN behind integrated release/formal-copy gates; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. WSL2 remains owner-local; this connector cannot run the local shell or bypass GitHub API limits. Main only, all-free/local-first, no traffic/GSC/GA4, no partner outreach or user-data transfer. Application/Production baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`; this docs-only checkpoint is not app validation, Production acceptance or Google indexing.
+
+---
+
 ## Latest live continuation — 2026-12-31 17:50 +08
 
 See [17:50 Main / WSL / Google reconciliation](checkpoints/2026-12-31-1750-main-seo-wsl-google-reconcile.md). Documentation checkpoint commit: `7bb1fdfd56c5d71aadb29ced1b4cd190e1f1da31`; application/Production source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Main only; 121 routes / 26 clusters, 116 primary keyword records + 5 aliases, six-video method v1.0, SEO Skill v1.0.6, 30% guide novelty floor, English-first architecture and S1–S12 / S1′ freeze remain. #730 OPEN/fail-closed; #787 OPEN behind integrated release/formal-copy gates; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. Clarified WSL2: DigImg Issue #114 records a DigImg-scoped `digimg-wsl2` runner, not a shared Main runner; no local WSL execution or Main runner registration is claimed. Official Search Central changelog (Dec 11 latest) and current AI/JS guidance plus Dec 12–29 Community indexing discussions reviewed; no route/keyword architecture change is justified. No traffic/GSC/GA4 data, application/public-copy/Production change, partner outreach or user-data transfer.
