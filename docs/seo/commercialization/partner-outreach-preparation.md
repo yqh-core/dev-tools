@@ -1,3 +1,11 @@
+## 2026-12-31 publisher-network routing note
+
+The existing email templates in this file remain the single source of truth; no duplicate outreach template is needed. DigitalOcean's landing page text mentions CJ, but the live application button currently opens Awin's Digital Ocean Affiliate profile (merchant ID 123996), with a 30-day attribution period and published 10% recurring commission for the first 12 months. Awin and impact.com both describe support for lead-action / pay-per-lead programs at the network level; this does not prove that a relevant developer/DevOps advertiser offer is available. Apply to a specific advertiser only after confirming the current dashboard terms, approved domains, eligible countries, consent and privacy obligations. No application or email has been submitted.
+
+Sources: https://ui.awin.com/merchant-profile/123996 ; https://impact.com/partners/affiliate-partners/ ; https://success.awin.com/s/signup-page?language=en_US
+
+---
+
 # DigDevBox partner outreach preparation — affiliate and qualified leads
 
 **Status:** READY-TO-ADAPT / NOT SENT  

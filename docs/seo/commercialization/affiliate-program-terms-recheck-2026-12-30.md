@@ -1,3 +1,13 @@
+## 2026-12-31 live program-route / CPL recheck
+
+- DigitalOcean's public affiliate page says “via CJ” in its text, but the live “Become an affiliate” link currently resolves to Awin's **Digital Ocean Affiliate** profile (merchant ID 123996). Awin currently lists a 30-day attribution period and 10% recurring commission for the first 12 months. Treat Awin as the observed application path today; verify advertiser terms again inside the publisher dashboard before accepting. Sources: https://www.digitalocean.com/affiliates and https://ui.awin.com/merchant-profile/123996.
+- Awin's publisher documentation says its network supports action-based payouts including lead-form completions; impact.com describes pay-per-lead campaigns among its marketplace partnership models. These are network capabilities only, not evidence that a relevant developer/DevOps CPL advertiser is available or will approve DigDevBox.
+- Awin requires an approved promotional space and tax/bank information for payouts. Apply only with accurate legal/publisher details and no invented traffic metrics.
+- The existing candidate review and outreach templates remain the source of truth; see `affiliate-candidate-review-2026-12-29.md` and `partner-outreach-preparation.md`. Do not create duplicate shortlist or email documents.
+- No application, outreach, affiliate link, CTA, tracking or lead form is live. #730/#787 and S1–S12 / S1′ gates remain unchanged.
+
+---
+
 # DigDevBox Main — affiliate program terms recheck
 
 **Checked:** 2026-12-30  
