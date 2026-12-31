@@ -1,3 +1,9 @@
+## Latest live continuation — 2026-12-31 16:09 +08
+
+See [16:09 Google / WSL / commercialization reconciliation](checkpoints/2026-12-31-1609-google-commercialization-reconcile.md). Added [affiliate partner shortlist and qualified-lead guardrails](commercialization/affiliate-partner-shortlist-and-lead-guardrails-2026-12-31.md): Zoho Catalyst and DigitalOcean/CJ are initial contextual affiliate candidates; impact.com/Awin may expose CPL programs, subject to advertiser-specific acceptance and terms. No affiliate application or email submitted, no live link/form/tracking/CTA, and no tool-input data sharing. Current Search Central official update remains Dec 11 (UGC/forum eligibility, not applicable); Dec 7 sitemap/lastmod and crawl/indexing FAQ clarifications apply. Preserve no-traffic, no-WSL-execution-claim, #730 fail-closed, #787 release/copy gate, #196 owner-evidence gate, 121 routes / 26 clusters, S1–S12 / S1′ freeze and Main-only scope.
+
+---
+
 ## Latest live continuation — 2026-12-31 15:52 +08
 
 See [15:52 exact Main / WSL / release-gate reconciliation](checkpoints/2026-12-31-1552-live-reconcile.md). Documentation Main HEAD is `aa9de038e48a9e01423db4e654cc61d54a60b4fe` (PR #1001 merged); its Build passed, while Main validation and Production jobs were skipped by docs-only classification. Application/Production baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. WSL2 owner-local environment is recorded, but no Main shell execution is claimed. #730 OPEN/fail-closed; #787 OPEN behind integrated release/copy gates; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. No traffic/GSC/GA4 inspection, app/public-copy/Production change, partner outreach or user-input transfer. Main only; sister-site SEO queued.
