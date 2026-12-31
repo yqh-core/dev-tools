@@ -40,6 +40,26 @@ Community references:
 - https://support.google.com/webmasters/thread/482333549/new-next-js-site-blog-pages-indexing-quickly-but-interactive-exams-tool-pages-are-not-indexed
 - https://support.google.com/webmasters/thread/481110597/googlebot-reads-sitemaps-but-tzyzdl-com-remains-unindexed-with-no-crawl-date
 
+## Fresh JSON workflow community signals — 2027-01-01 (qualitative)
+
+This is a small, self-selected sample of public developer discussions, not representative research, verified customer reviews, or evidence about DigDevBox visitors. Several posts are project launches and therefore carry author-promotion bias.
+
+- In a JSON-workflow project thread, one developer said they avoid online tools for a Bitwarden database because of leakage concerns; another asked about handling 20–40 MB JSON; a commenter suggested a sample-data button to make first use easier. Later comments requested a JSON diff view and flat-JSON-to-CSV export. Source: https://www.reddit.com/r/webdev/comments/1mykwob
+- A separate discussion described concrete inspection friction: searching within a result tree, copying one nested value, and making large JSON blobs readable. This is an author’s product rationale, not independently verified competitor feedback. Source: https://www.reddit.com/r/ProductHunters/comments/1t20w57
+- A JSON-tool discussion showed mixed substitution behavior: some participants prefer VS Code or `jq`, while others still prefer deterministic tools for mechanical validation and because they do not want sensitive data sent to AI services. Do not infer broad market demand from the small thread. Source: https://www.reddit.com/r/json/comments/1s99jos
+- A formatter author’s self-reported comparison said six tested tools did not upload the entered JSON during formatting, while some loaded many third-party domains. The author disclosed a commercial interest; this is not an independent security audit and must not be used to claim anything about competitor or DigDevBox data handling. Source: https://www.reddit.com/r/SideProject/comments/1xkr1qk
+
+### DigDevBox implications (candidate work only; current release gates still apply)
+
+1. **First-use friction:** consider a clearly labelled sample JSON action only if the current formatter has a verified blank-state problem. It must never overwrite user input without an explicit action.
+2. **Nested inspection:** evaluate key/value search, path-aware error locations, and copy-current-node behavior against existing JSON Workspace/tree functionality before adding anything to the formatter. Reuse existing capabilities rather than create duplicate pages.
+3. **Large-input reliability:** do not claim multi-megabyte or 20–40 MB support from community anecdotes. Establish measured, reproducible browser-memory, latency, cancellation and recovery limits before making any performance claim.
+4. **Task completion:** JSON Diff Checker and CSV conversion already exist as separate routes. Prefer accurate contextual links between these existing tasks over embedding duplicate functionality or creating new routes, and keep public-copy changes frozen until clearance.
+5. **Trust:** local execution is not the same as “nothing is stored.” Browser-local persistence, explicit relay requests and external network paths must remain separately disclosed; #787 is the controlling integrated remediation.
+6. **AI boundary:** retain deterministic formatting, validation and conversion. The discussion does not justify an AI assistant, upload flow, cloud history or account requirement.
+
+No product-code or public-copy change is authorized by this research. Keep #730 fail-closed and #787 behind the existing release and formal S1–S12 / S1′ clearance gates.
+
 ## Live GitHub / execution reconciliation
 
 - Issue #64 remains the existing Main growth backlog; do not create a parallel SEO backlog.
