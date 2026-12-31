@@ -1,3 +1,17 @@
+## Latest Main SEO continuation — 2027-01-01 04:05 +08
+
+See [Main SEO continuation checkpoint](../checkpoints/2027-01-01-main-seo-continuation.md). PR #1039 was merged as `c65cd42b1a665452a00f61d8380753decdef334a`; the checkpoint is documentation-only and does not imply application/Production acceptance. Exact PR-head CI #53029951297 and Verify #53029951384 completed SUCCESS. Keep the application/Production source baseline `63719cfc0c1caad17798a47f0c0edf954ee92c13` separate from documentation HEAD.
+
+- Main only; sister-site SEO remains queued. Preserve 121 canonical routes / 26 clusters, 116 primary keywords + 5 aliases, six-video methodology v1.0, SEO Growth Engineering Skill v1.0.6, 30% guide-novelty safeguard, English-first single-URL architecture, S1–S12 / S1′ freeze and all-free/local-first.
+- #730 remains OPEN / fail-closed for deployment-transition marker parity; wait for the next natural Main application deployment.
+- #787 remains OPEN for one integrated source inventory + clear/reset UX + point-of-use disclosure + EN/ZH policy + regression batch; no piecemeal protected copy changes.
+- #196 remains BLOCKED / UNKNOWN pending owner-side AdSense Sites, Policy Center and Privacy & Messaging / certified-CMP evidence.
+- Current source review records 58 persistence keys across 31 tool modules; JSON Formatter, JSON Workspace and API Debugger are confirmed examples. Distinguish browser-local persistence, explicit first-party relay, and consent-gated analytics. Never transfer tool inputs or browser storage to partners.
+- WSL remains owner-local for Main validation. The connected inventory has 18 repositories and no separately identifiable WSL-named repository; no local shell execution or REST/GraphQL quota bypass is claimed.
+- No GSC, GA4 reports, traffic, clicks, impressions, rankings, search volume, ad performance or revenue data accessed. No partner outreach or user-data transfer.
+
+---
+
 ## Latest Main SEO post-merge validation — 2027-01-01 03:36 +08
 
 See [03:36 exact post-merge validation](checkpoints/2027-01-01-0336-post-merge-validation.md). Current documentation Main HEAD: `119e694a5e4a7f624aeb0fa16e3b72ca8f619538` (PR #1037 merged); exact merge-SHA push CI #4172 and Verify #4171 SUCCESS. Documentation-only; application/Production baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #730 OPEN/fail-closed; #787 OPEN behind integrated privacy/persistence/clear-reset/EN-ZH/formal-copy gates; #196 BLOCKED/UNKNOWN. Preserve Main-only, 121 routes / 26 clusters, 116 primary keywords + 5 aliases, six-video method, Skill v1.0.6, S1–S12 / S1′ freeze, all-free/local-first and no-traffic constraints.
