@@ -1,3 +1,9 @@
+## Latest Google Search Central clarification — 2027-01-01
+
+- [2027-01-01 Main SEO continuation](main-site-plan/checkpoints/2027-01-01-0110-google-js-seo-community-checkpoint.md): records Google's Dec 9 JavaScript `noindex` clarification and Dec 15 canonicalization clarification, recent Search Central Community context, and the live #730/#787/#196 gates. No traffic, analytics, app/public-copy/Production change or partner outreach.
+
+---
+
 ## Latest Main SEO continuation — 2026-12-31 19:24 +08
 
 - [19:24 Main SEO continuation](main-site-plan/checkpoints/2026-12-31-1924-main-seo-continuation.md): reconciles the connected 18-repository inventory, the owner-local WSL2 boundary, current Google Search Central guidance, and the #730 / #787 / #196 closeout gates.
