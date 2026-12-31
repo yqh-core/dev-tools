@@ -2800,3 +2800,10 @@ See [the 12:11 Google update and execution reconciliation](checkpoints/2026-12-3
 ## Latest Main continuation — 2026-12-31 13:22 +08
 
 See [13:22 Main SEO continuation](checkpoints/2026-12-31-1322-main-seo-continuation.md). PR #975/#976 are merged; exact Main push CI #52882952844 and Verify #52882952813 both SUCCESS (documentation/build only). Competitor research informs bounded UX principles, not full API-client parity or route expansion. #730 remains OPEN/fail-closed, #787 OPEN, #196 BLOCKED/UNKNOWN. Owner-local WSL2 Ubuntu 24.04 remains the execution environment; this connector cannot run its shell. Preserve 121 routes / 26 clusters, six-video methodology, Skill v1.0.6, S1–S12 / S1′ freeze, all-free/local-first, no-traffic and no-lead-data-transfer boundaries.
+
+
+## Latest Main SEO continuation — 2026-12-31 16:15 +08
+
+See [the 16:09 Google guidance and commercialization checkpoint](checkpoints/2026-12-31-1609-google-commercialization-reconcile.md) and [the affiliate / qualified-lead guardrails](commercialization/affiliate-partner-shortlist-and-lead-guardrails-2026-12-31.md). PR #1003 (`53aa2f57`) and PR #1004 (`1ebc6ff9`) are merged; exact merge-SHA push CI and Verify succeeded for documentation/build only. Application / Production source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
+
+#730 remains OPEN / fail-closed; #787 remains OPEN behind release and formal S1–S12 / S1′ copy clearance; #196 remains BLOCKED / UNKNOWN pending owner-side publisher/CMP evidence. Do not create new routes, edit protected legal copy, change Production, trigger hosted reruns, or contact partners while these gates remain closed. Preserve all-free/local-first, six-video method v1.0, Skill v1.0.6, 121 routes / 26 clusters, no-traffic boundary and strict lead-data protections. No WSL local execution is claimed.
