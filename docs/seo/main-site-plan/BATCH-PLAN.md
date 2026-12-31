@@ -1,3 +1,11 @@
+## Latest Main SEO continuation — 2026-12-31 18:48 +08
+
+- [18:48 Main SEO continuation](checkpoints/2026-12-31-1848-main-seo-continuation.md): records PR #1013 merge and post-merge checks, corrects Search Central changelog year attribution, reconciles #730/#787/#196 gates, JSON Formatter product-truth work, affiliate candidate terms and WSL execution boundary.
+- Documentation Main base: `273fe3afb71da32075cac2ebe033177f66c2d5b5`; application/Production baseline remains the last recorded `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Documentation checks are not application or Production acceptance.
+- Preserve 121 routes / 26 clusters, 116 primary keyword records + 5 aliases, six-video methodology v1.0, Skill v1.0.6, 30% novelty safeguard, English-first architecture, S1–S12 / S1′ freeze and all-free/local-first.
+- #730 OPEN/fail-closed; #787 OPEN pending integrated privacy/product-truth/clear-reset/EN-ZH/regression batch after release/copy clearance; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence.
+- WSL remains owner-local; separate open-source WSL repository URL not yet identified. No shell execution or API quota bypass claimed. No traffic/GSC/GA4 or partner outreach.
+
 ## Latest Main SEO continuation — 2026-12-31 18:22 +08
 
 - [18:22 Main SEO continuation](checkpoints/2026-12-31-1822-main-seo-continuation.md): reconciles latest Main commit/PR inventory, #64/#730/#787/#196 gates, WSL repository discovery boundary, current Search Central guidance and all-free commercialization controls.
