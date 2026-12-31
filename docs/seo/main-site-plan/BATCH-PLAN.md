@@ -1,3 +1,9 @@
+## Latest Main SEO post-merge validation — 2027-01-01 03:36 +08
+
+See [03:36 exact post-merge validation](checkpoints/2027-01-01-0336-post-merge-validation.md). PR #1037 merge SHA `119e694a5e4a7f624aeb0fa16e3b72ca8f619538`; exact push CI #4172 and Verify #4171 SUCCESS for documentation/build only. No app or Production acceptance. Preserve #730 natural-deployment gate, #787 integrated privacy/copy clearance gate, #196 owner-side AdSense/CMP evidence gate, Main-only sequencing, all-free/local-first, no traffic data and no WSL/API quota bypass claims.
+
+---
+
 ## Latest Main SEO live reconciliation — 2027-01-01 03:35 +08
 
 See [03:35 live Main SEO reconciliation](checkpoints/2027-01-01-0335-live-main-seo-reconciliation.md). Documentation Main HEAD observed: `630d48a71b0ea19c6fcd3e9d471193bb2b409299` (PR #1036 merged); exact PR-head CI/Verify succeeded, docs-only post-merge classification passed, Production app/visual/crawl jobs skipped, API Studio Pages build still running at inspection. Application/Production source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Keep #730 fail-closed, #787 integrated and formal-copy gated, #196 owner-evidence gated, Main-only, six-video methodology v1.0, Skill v1.0.6, S1–S12 / S1′ freeze, all-free/local-first and no-traffic constraints. WSL repo not identified in connected inventory; no local shell execution or GitHub API quota bypass claimed. Sister-site SEO remains queued.
