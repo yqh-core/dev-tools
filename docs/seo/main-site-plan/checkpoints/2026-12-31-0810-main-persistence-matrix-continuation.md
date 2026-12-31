@@ -17,6 +17,22 @@
 - Created [the source-backed 58-key browser-persistence matrix](../../../privacy/MAIN_BROWSER_PERSISTENCE_KEY_MATRIX_2026-12-31.md) from the application-source baseline. It lists all 58 keys across 31 tool modules, their data shapes/sensitivity, known retention caps, current clear/reset evidence, shared application/API Studio/consent paths, URL/export/handoff behavior and network boundaries. The matrix deliberately labels unverified deletion/retention semantics rather than inventing them.
 - Linked the matrix to Issue #787's next safe work. This is documentation/source inventory only; no application code, protected EN/ZH privacy copy, analytics, consent, Relay or Production configuration was changed.
 
+## Competitor/user pain-point review — qualitative only, 2026-12-31
+
+A focused review of public developer-community discussions was used to test the product-position hypotheses. These posts are anecdotes, not representative research, validated market demand, rankings or conversion evidence.
+
+- **Online JSON formatters:** a November 2026 Reddit post reports a small author-run test of eight formatters. The author says most tested formatting actions did not send the pasted JSON to the formatter service, while third-party scripts/ads and server-side save/share features were the main privacy concern. The author disclosed their own competing tool, so treat the experiment as biased and unverified. Useful implication: explain exactly which actions stay local, which third-party resources load, and whether share/save leaves the browser; do not claim universal “no upload” without action-level evidence. Source: https://www.reddit.com/r/SideProject/comments/1xkr1qk/i_tested_8_online_json_formatters_to_see_if_they/
+- **Offline/API clients:** a sysadmin discussion asks for fully local/offline use, Postman collection import, environments and OpenAPI support, citing account/cloud-sync concerns and restricted/air-gapped environments. Replies mention Bruno, Hoppscotch, Kreya and local-first alternatives; these are user suggestions, not audited parity claims. Source: https://www.reddit.com/r/sysadmin/comments/1odz605/looking_for_a_postman_alternative_that_works_fully_offline/
+- **Lightweight request workflow:** an August 2026 developer-tools discussion describes frustration with API tools that require accounts, workspaces, teams, sync and ancillary platform features before a simple request. Replies praise Git-friendly local files and minimal request-first clients. Source: https://www.reddit.com/r/DeveloperToolsHub/comments/1vleuo6/has_anyone_found_a_lightweight_postman/
+- **Portability and source control:** developers report friction moving collections into Git and maintaining import/export workflows; other threads mention collection reuse, test scenarios and Git-based collaboration. Source examples: https://www.reddit.com/r/softwaredevelopment/comments/w8b3vs/alternative_integration_api_testing_tool_to_postman/ and https://www.reddit.com/r/webdev/comments/1oel5ab/is_there_any_api_testing_tool_better_than_postman/
+
+**Product implications for DigDevBox Main (recommendations, not measured outcomes):**
+1. Make task-first utility and no-account access obvious, without adding generic marketing claims or fake counters.
+2. Be precise about local processing versus browser persistence versus explicit network/relay operations. The #787 inventory is a stronger differentiator opportunity than a blanket privacy slogan.
+3. Improve clear/reset semantics and recovery: users should understand what remains after closing/reopening a tool and how to remove it.
+4. Preserve useful import/export/portability and explain exact supported formats and limitations. For API Studio, keep request-first simplicity and local-first/no-account positioning; do not add feature parity promises unsupported by the source.
+5. Treat community complaints as hypothesis generators. Validate each proposed product change against current source, a concrete user task, competitor documentation and regression tests before implementation.
+
 ## Live gate reconciliation
 
 1. **#730 — OPEN / fail-closed.** Production Crawl last recorded 260/260 in-scope HTTP 200; homepage visual #627 is CLOSED at 8/8. Neither closes the separate deployment-transition build-marker parity gate. Next qualifying evidence remains paired before/during/after Windows-proxy and owner-local WSL2-direct probes at the next natural Main application deployment, with Preview separate. No dummy deployment, hosted retry, cache purge, infrastructure mutation or weakened assertion.
