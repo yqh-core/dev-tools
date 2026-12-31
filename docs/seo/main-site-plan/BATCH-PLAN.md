@@ -1,3 +1,11 @@
+## Latest Main SEO continuation — 2026-12-31 18:22 +08
+
+- [18:22 Main SEO continuation](checkpoints/2026-12-31-1822-main-seo-continuation.md): reconciles latest Main commit/PR inventory, #64/#730/#787/#196 gates, WSL repository discovery boundary, current Search Central guidance and all-free commercialization controls.
+- Main latest documentation commit at checkpoint base: `8a550b79526c0b524f605155f91f6f6919a010e1` (PR #1012 merged). Application / Production source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
+- Connected `yqh-core` inventory has 18 repositories and no distinct WSL environment repo found; DigImg `digimg-wsl2` remains repo-scoped. Main WSL2 runbook remains the exact-SHA local validation path; connector cannot run owner-local shell or bypass GitHub API quotas.
+- #730 OPEN/fail-closed; #787 OPEN pending one integrated persistence/network-flow, clear/reset, EN/ZH disclosure and regression batch after release/formal-copy clearance; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence.
+- Preserve 121 routes / 26 clusters, 116 primary keyword records + 5 aliases, six-video methodology v1.0, Skill v1.0.6, 30% guide novelty floor, English-first architecture, S1–S12 / S1′ freeze and all-free/local-first positioning. No traffic/GSC/GA4 data or partner outreach.
+
 ## Latest Main SEO continuation — 2026-12-31 18:09 +08
 
 - [18:09 Main SEO continuation](checkpoints/2026-12-31-1809-main-seo-continuation.md): reconciles the 18:01 JSON Formatter product-truth review, current #64/#730/#787/#196 gates, Main WSL2 runbook and Google Search Central applicability.
