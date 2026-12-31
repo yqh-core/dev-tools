@@ -1,3 +1,9 @@
+## Latest live continuation — 2026-12-31 15:30 +08
+
+See [15:30 live Main / WSL / Google reconciliation](checkpoints/2026-12-31-1530-live-reconciliation.md). Documentation Main at inspection: `ca716516f367c4e88a8f70ac8f973a4f3534b0ba` (PR #1000 merged); exact current Main push CI #52922711998 and Verify #52922712012 passed, but docs-only classification skipped application validation and Production smoke/deploy/crawl jobs. Application/Production baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. WSL2 remains owner-local Ubuntu 24.04; no shell execution is claimed. Google Search Central latest 2026 changelog item: Dec 11 UGC forum/Q&A guidance (not applicable); Dec 7 sitemap XML and timezone-qualified `lastmod` guidance applies. JS canonical/noindex clarifications are Dec 15/17 2025. Keep #730 OPEN/fail-closed, #787 OPEN behind integrated release/formal-copy gates, #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. Main only; no traffic/GSC/GA4 inspection, app/public-copy/Production change, partner outreach or user-input transfer. Sister-site SEO remains queued.
+
+---
+
 ## Latest live continuation — 2026-12-31 15:17 +08
 
 See [15:17 Main SEO continuation and Google changelog date correction](checkpoints/2026-12-31-1517-google-changelog-correction.md). PR #999 merged as `1d4656c41f74ab3384bc98248e1a01269d18e2e0`; post-merge docs-only CI #52920578983 and Verify #52920579035 passed. Application/Production baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Correct the 15:14 Google note: the latest 2026 Search Central documentation update is Dec 11; the JS canonical/noindex clarifications dated Dec 17/15 are from Dec 2025. No new application or Production change follows from this documentation review. Keep #730 fail-closed, #787 behind integrated release/copy gates, #196 owner-evidence blocked; no traffic/GSC/GA4 inspection, WSL shell claim, partner outreach or sister-site SEO.
