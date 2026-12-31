@@ -1,3 +1,11 @@
+## Latest Main SEO continuation — 2026-12-31 18:09 +08
+
+- [18:09 Main SEO continuation](checkpoints/2026-12-31-1809-main-seo-continuation.md): reconciles the 18:01 JSON Formatter product-truth review, current #64/#730/#787/#196 gates, Main WSL2 runbook and Google Search Central applicability.
+- Source-backed JSON Formatter discrepancies remain: JSON5 input is accepted, key sorting defaults on, and raw input/preferences persist in browser localStorage. Do not change frozen public/legal copy until the integrated #787 release/copy gates clear.
+- Preserve 121 routes / 26 clusters, 116 primary keyword records + 5 aliases, six-video methodology v1.0, SEO Skill v1.0.6, 30% novelty safeguard, English-first architecture, S1–S12 / S1′ freeze and all-free/local-first positioning.
+- #730 OPEN/fail-closed; #787 OPEN behind integrated release/formal-copy gates; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. #64 remains the existing SEO backlog.
+- WSL2 remains owner-local Ubuntu 24.04; DigImg's `digimg-wsl2` runner is repository-scoped. This connector did not execute local WSL commands. No traffic/GSC/GA4 data, application/public-copy/Production change, partner outreach or user-data transfer.
+
 ## Latest live continuation — 2026-12-31 18:01 +08
 
 See [JSON Formatter competitive and content-truth review](checkpoints/2026-12-31-1801-json-formatter-competitive-review.md). Read-only comparison of the live `/json-prettify/` page with current Main source confirms public-copy mismatches: the implementation accepts JSON5 and sorts keys by default, while the page says comments are rejected and key order is preserved without sorting. The tool also persists raw input and preferences in browser localStorage; this is local persistence, not evidence of server upload, and is already in #787's privacy inventory. Do not edit frozen public copy before S1–S12 / S1′ clearance.
