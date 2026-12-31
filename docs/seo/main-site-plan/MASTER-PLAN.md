@@ -1,3 +1,9 @@
+## Latest Main continuation — 2026-12-31 12:39 +08
+
+See [Google Search and monetization guardrails](checkpoints/2026-12-31-1239-google-search-monetization-guardrails.md). Verified the Search Central update RSS (latest December entry Dec 11) and current JS/canonical requirements; existing Main initial-HTML canonical/noindex source contract remains correct, so no code change is warranted. Added affiliate/lead monetization guardrails: qualify paid/affiliate links with `rel="sponsored"` (or acceptable `nofollow`), distinguish Google Ads lead-form restrictions from general publisher referrals, and never transfer tool inputs. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. Preserve Main-only, 121 routes / 26 clusters, six-video method v1.0, Skill v1.0.6, 30% novelty safeguard, S1–S12 / S1′ freeze and all-free/local-first. No traffic data, WSL execution, public-copy/Production change or partner outreach.
+
+---
+
 ## Latest Main SEO continuation — 2026-12-31 12:20 +08
 
 See [the JavaScript canonical / noindex source verification](checkpoints/2026-12-31-1220-js-canonical-source-verification.md). Current Main source/build paths were checked against Google's JavaScript SEO guidance: indexable prerendered routes receive a route-specific canonical in initial HTML; the intentionally non-indexable app shell receives a direct initial-HTML noindex directive. The source contract already matches guidance, so no code change is justified by this delta alone. Preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, SEO Skill v1.0.6, 30% guide-novelty safeguard, English-first architecture, all-free/local-first and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. No traffic/Search Console data, WSL execution, application/public-copy/Production change or partner outreach.
