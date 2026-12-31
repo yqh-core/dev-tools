@@ -1,3 +1,10 @@
+## Main SEO continuation — 2026-12-31 10:53 +08
+
+- [People-first tool-value checkpoint](main-site-plan/checkpoints/2026-12-31-1053-people-first-tool-value.md): current Google guidance explicitly treats interactive tools/calculators as main content when they fulfil the user's task; records product-quality acceptance criteria, anti-scaled-content guardrails, all-free lead/affiliate privacy boundaries and current Main release gates.
+- No traffic/Search Console data, application/public-copy/Production change, local WSL execution or partner outreach.
+
+---
+
 ## Main competitor research — 2026-12-31
 
 - [API-tool competitor and user-value research](main-site-plan/checkpoints/2026-12-31-api-tool-competitor-evidence.md): Bruno/Hoppscotch positioning, qualitative Reddit pain points, DigDevBox API Debugger differentiation and gated UX/SEO candidates.
