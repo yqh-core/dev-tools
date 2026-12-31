@@ -8,7 +8,7 @@ No GSC, GA4, traffic, clicks, impressions, rankings, search-volume, ad-performan
 
 ## Live repository reconciliation
 
-- Documentation Main HEAD: `509e2e89032a068a0f2df798de329a043ffaf8ad`.
+- Documentation Main HEAD at this reconciliation: `371b8833f6f5a8f93853fb813778d24407021065`.
 - PR #975 merged: Google Search Central / Community year-end reconciliation and corrected WSL identity.
 - PR #976 merged: source-linked Bruno / Hoppscotch competitor research and qualitative developer pain-point synthesis.
 - Exact merge-SHA push CI #52882952844 and Verify #52882952813: terminal SUCCESS. Docs-only validation; application validation was skipped by the docs-only classifier. No application deployment, Production acceptance, crawl, indexation or ranking result is implied.

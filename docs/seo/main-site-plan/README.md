@@ -2,7 +2,7 @@
 
 See [13:01 Main SEO continuation and execution reconciliation](checkpoints/2026-12-31-1301-main-seo-continuation.md). This checkpoint supersedes earlier continuation timestamps in this plan where they conflict.
 
-- **Documentation Main:** `509e2e89032a068a0f2df798de329a043ffaf8ad`. PR #975 and #976 are merged. Exact merge-SHA push CI #52882952844 and Verify #52882952813 are both terminal SUCCESS; these are documentation/build checks only. Application validation was skipped by docs-only classification.
+- **Documentation Main:** `371b8833f6f5a8f93853fb813778d24407021065` was the live base at reconciliation. PR #975 and #976 are merged. Exact merge-SHA push CI #52882952844 and Verify #52882952813 are terminal SUCCESS; these are documentation/build checks only. Application validation was skipped by docs-only classification.
 - **Application / Production identity:** keep the latest recorded application-source baseline `63719cfc0c1caad17798a47f0c0edf954ee92c13` distinct from the documentation HEAD. Do not infer a new application deployment from documentation merges.
 - **Acceptance split:** Production Crawl last recorded PASS is 260/260 in-scope HTTP 200; homepage visual #627 is CLOSED (8/8); deployment-transition Googlebot/browser marker parity #730 remains OPEN / fail-closed. Only paired before/during/after probes at the next naturally occurring Main application deployment qualify. No dummy deployment, forced hosted rerun, cache purge, infrastructure mutation or weakened assertion.
 - **WSL:** owner-local WSL2 Ubuntu 24.04. The exact-SHA runbook is `docs/operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md` (Node 22.16.0, pnpm 9.11.0, lockfile-matched Playwright). The GitHub connector cannot execute the local shell; no local WSL command or test is claimed. DigImg's repository-scoped runner is not a Main runner.
@@ -14,6 +14,42 @@ See [13:01 Main SEO continuation and execution reconciliation](checkpoints/2026-
 - **No-traffic boundary:** no GSC, GA4, traffic, clicks, impressions, rankings, search-volume, ad-performance or revenue data was accessed or used.
 
 **Next sequence:** (1) wait for the next natural Main application deployment and capture the #730 paired transition evidence; (2) preserve #787 as one integrated source-to-UX-to-EN/ZH remediation batch behind release/copy gates; (3) obtain owner-side #196 publisher/CMP evidence before any AdSense change; (4) only after those gates, select one bounded existing-route product improvement from the competitor pain-point evidence; (5) keep partner outreach prepared but unsent until eligibility, privacy, user intent and owner approval are established. Main only; sister-site SEO remains queued.
+
+---
+
+## Latest Main continuation — 2026-12-31 12:51 +08
+
+See [the 12:51 live Main status reconciliation](checkpoints/2026-12-31-1251-main-status-reconciliation.md). PR #988 and #984 are merged; merge-SHA CI/Verify checks validate documentation/build only. Main remains gated by #730 marker parity (OPEN/fail-closed), #787 integrated persistence/privacy remediation (OPEN) and #196 AdSense/CMP owner evidence (BLOCKED/UNKNOWN). Preserve 121 canonical routes / 26 clusters, six-video method v1.0, Skill v1.0.6, 30% novelty safeguard, English-first single-URL architecture, S1–S12 / S1′ freeze and all-free/local-first. No traffic/Search Console data, WSL execution, application/public-copy/Production change or partner outreach.
+
+---
+
+## Latest Main continuation — 2026-12-31 12:20 +08
+
+See the [JavaScript canonical / noindex source verification](checkpoints/2026-12-31-1220-js-canonical-source-verification.md). The inspected Main source/build contract already matches Google's current JavaScript SEO guidance: indexable prerendered routes receive one route-specific canonical in initial HTML; the intentionally non-indexable app shell receives a direct initial-HTML noindex directive. No code change is justified by this guidance delta alone. Main gates remain #730 OPEN/fail-closed, #787 OPEN, #196 BLOCKED/UNKNOWN. No traffic data, local WSL execution, app/public-copy/Production change or partner outreach.
+
+---
+
+## Latest Main continuation — 2026-12-31 11:25 +08
+
+See [the 11:25 shared-persistence source-map checkpoint](checkpoints/2026-12-31-1125-shared-persistence-source-map.md). Direct source review mapped the shared application, API Studio, one-time handoff and analytics-consent storage owners previously listed without exact paths. The matrix now records their stored shapes, bounded retention where source-defined, legacy migration boundaries and analytics-vs-advertising consent distinction. #730 remains OPEN/fail-closed; #787 remains OPEN for integrated clear/reset, point-of-use disclosure, EN/ZH policy and regression work; #196 remains BLOCKED/UNKNOWN pending owner-side evidence. This is documentation/source review only. Preserve 121 routes / 26 clusters, six-video method v1.0, SEO Skill v1.0.6, 30% novelty safeguard, S1–S12 / S1′ freeze and all-free/local-first. No traffic/GSC/GA4 data, local WSL execution, app/public-copy/Production change or partner outreach.
+
+---
+
+## Latest Main SEO continuation — 2026-12-31 11:10 +08
+
+See [Google ranking-principles reconciliation](checkpoints/2026-12-31-google-ranking-principles.md). Current Search Central ranking principles reinforce user-first usefulness across classic and generative AI result types; no AI-only ranking tactic or score is indicated. Continue improving existing tool task completion and preserve current Main gates. No traffic data, local WSL execution, app/public-copy/Production change or partner outreach.
+
+---
+
+## Latest Main SEO continuation — 2026-12-31 10:53 +08
+
+See the [people-first tool-value checkpoint](checkpoints/2026-12-31-1053-people-first-tool-value.md). Google identifies interactive tools as main content when they directly complete the page's purpose. Keep SEO work centered on correct task completion, original utility, edge cases, accessibility and trustworthy data-flow disclosure, not content padding or page-count expansion. Main-only; existing release/privacy gates unchanged; no traffic data, local WSL execution, app/public-copy/Production change or partner outreach.
+
+---
+
+## Latest Main SEO continuation — 2026-12-31 10:20 +08
+
+See the [Google SEO Starter Guide delta](checkpoints/2026-12-31-1020-google-starter-guide.md). Reconciled the 2026-12-01 Google Search Central Starter Guide with SEO Skill v1.0.6 and all six modules. No word-count, heading-count, meta-keyword, URL-keyword or E-E-A-T-score tactics; preserve people-first task value, existing 121 routes / 26 clusters, 30% guide-novelty safeguard and S1–S12 / S1′ freeze. #730/#787/#196 gates unchanged. Main-only; no traffic/Search Console data, local WSL execution, application/public-copy/Production change or partner outreach.
 
 ---
 
@@ -266,3 +302,8 @@ Continue from [the 12:39 Google AI Search guidance and execution checkpoint](che
 6. Keep commercial referrals contextual and genuinely useful. Paid links require visible disclosure and `rel="sponsored"`; qualified-lead transfer is a separate consent and contract workflow, never a repurposing of tool data.
 7. Keep the six-video methodology and Google Search Central official guidance as the research foundation. Update this index only when the authoritative plan pointer changes.
 
+
+
+## Latest Main continuation — 2026-12-31 12:11 +08
+
+See [the 12:11 Google update and execution reconciliation](checkpoints/2026-12-31-1211-google-update-reconciliation.md). Google's December 2026 core update is recorded complete on Dec 18; the Dec 29 year-end recap adds no DigDevBox-specific ranking requirement. No site-level impact inference is made and no traffic/GSC/GA4 data is accessed. #730 remains OPEN/fail-closed; #787 remains OPEN for integrated behavioral clear/reset, disclosure and EN/ZH policy regression after release/copy clearance; #196 remains BLOCKED/UNKNOWN. Preserve 121 routes / 26 clusters, six-video method v1.0, Skill v1.0.6, 30% guide-novelty safeguard, English-first architecture, all-free/local-first and S1–S12 / S1′ freeze. WSL project discovery did not identify a separate WSL repository in the current 18-repository yqh-core inventory; the owner-local WSL2 runbook remains the valid Main path, but no local shell execution is claimed. Documentation-only; no app/public-copy/Production changes, partner outreach or data transfer.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.6 knowledge addendum — 2026-12-31
+- Add the 2026-11-24 Search Central ranking-principles documentation and 2026-12-01 page revision to the dynamic rules.
+- Clarify that Google describes usefulness across classic Search and generative AI result experiences without a preferred result type; this is not a deterministic ranking formula or a new technical requirement.
+- Translate the principle into existing-route product acceptance: correct task completion, edge cases, actionable errors, recovery, accessibility and truthful data-flow disclosure. Reject invented E-E-A-T scores, word-count targets, AI-only SEO layers and route/query fan-out.
+- Knowledge/documentation-only update. No traffic/Search Console data, app source, page copy, route, metadata, indexability, Production or partner settings changed.
+
+
 ## 1.0.6 — 2026-12-29
 - Recheck the Google Search Central December 2026 changelog through Dec 11 and record applicability: Dec 7 Sitemap lastmod timezone/valid XML is relevant; Dec 11 forum/Q&A UGC eligibility and Dec 9 explicit-video-file guidance do not apply to the current DigDevBox product; Dec 2 AI documentation consolidation reinforces ordinary people-first SEO.
 - Add Dec 25–27 Search Central Community examples about sitemap discovery, referring-page links, live-test vs stored-inspection differences and crawled-not-indexed selection, explicitly classifying them as anecdotal rather than Google policy or site-specific diagnosis.

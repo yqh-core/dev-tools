@@ -2,7 +2,7 @@
 
 See [13:01 Main SEO continuation and execution reconciliation](checkpoints/2026-12-31-1301-main-seo-continuation.md). This checkpoint supersedes earlier continuation timestamps in this plan where they conflict.
 
-- **Documentation Main:** `509e2e89032a068a0f2df798de329a043ffaf8ad`. PR #975 and #976 are merged. Exact merge-SHA push CI #52882952844 and Verify #52882952813 are both terminal SUCCESS; these are documentation/build checks only. Application validation was skipped by docs-only classification.
+- **Documentation Main:** `371b8833f6f5a8f93853fb813778d24407021065` was the live base at reconciliation. PR #975 and #976 are merged. Exact merge-SHA push CI #52882952844 and Verify #52882952813 are terminal SUCCESS; these are documentation/build checks only. Application validation was skipped by docs-only classification.
 - **Application / Production identity:** keep the latest recorded application-source baseline `63719cfc0c1caad17798a47f0c0edf954ee92c13` distinct from the documentation HEAD. Do not infer a new application deployment from documentation merges.
 - **Acceptance split:** Production Crawl last recorded PASS is 260/260 in-scope HTTP 200; homepage visual #627 is CLOSED (8/8); deployment-transition Googlebot/browser marker parity #730 remains OPEN / fail-closed. Only paired before/during/after probes at the next naturally occurring Main application deployment qualify. No dummy deployment, forced hosted rerun, cache purge, infrastructure mutation or weakened assertion.
 - **WSL:** owner-local WSL2 Ubuntu 24.04. The exact-SHA runbook is `docs/operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md` (Node 22.16.0, pnpm 9.11.0, lockfile-matched Playwright). The GitHub connector cannot execute the local shell; no local WSL command or test is claimed. DigImg's repository-scoped runner is not a Main runner.
@@ -14,6 +14,50 @@ See [13:01 Main SEO continuation and execution reconciliation](checkpoints/2026-
 - **No-traffic boundary:** no GSC, GA4, traffic, clicks, impressions, rankings, search-volume, ad-performance or revenue data was accessed or used.
 
 **Next sequence:** (1) wait for the next natural Main application deployment and capture the #730 paired transition evidence; (2) preserve #787 as one integrated source-to-UX-to-EN/ZH remediation batch behind release/copy gates; (3) obtain owner-side #196 publisher/CMP evidence before any AdSense change; (4) only after those gates, select one bounded existing-route product improvement from the competitor pain-point evidence; (5) keep partner outreach prepared but unsent until eligibility, privacy, user intent and owner approval are established. Main only; sister-site SEO remains queued.
+
+---
+
+## Latest Main continuation — 2026-12-31 12:51 +08
+
+See [the 12:51 live Main status reconciliation](checkpoints/2026-12-31-1251-main-status-reconciliation.md). PR #988 and #984 are merged; merge-SHA CI/Verify checks validate documentation/build only. Main remains gated by #730 marker parity (OPEN/fail-closed), #787 integrated persistence/privacy remediation (OPEN) and #196 AdSense/CMP owner evidence (BLOCKED/UNKNOWN). Preserve 121 canonical routes / 26 clusters, six-video method v1.0, Skill v1.0.6, 30% novelty safeguard, English-first single-URL architecture, S1–S12 / S1′ freeze and all-free/local-first. No traffic/Search Console data, WSL execution, application/public-copy/Production change or partner outreach.
+
+---
+
+## Latest Main continuation — 2026-12-31 12:39 +08
+
+See [Google Search and monetization guardrails](main-site-plan/checkpoints/2026-12-31-1239-google-search-monetization-guardrails.md). Rechecked the official Search Central update RSS and current JavaScript/canonical guidance; no new code or route change is justified. Added explicit affiliate-link qualification, Google Ads lead-form eligibility and personal-data consent boundaries. Keep #730 OPEN/fail-closed, #787 OPEN, #196 BLOCKED/UNKNOWN; preserve Main-only, all-free/local-first and never-transfer-tool-inputs. No traffic data, WSL execution, public-copy/Production change or partner outreach.
+
+---
+
+## Latest Main continuation — 2026-12-31 12:20 +08
+
+See [the JavaScript canonical / noindex source verification](main-site-plan/checkpoints/2026-12-31-1220-js-canonical-source-verification.md). Current Google JavaScript SEO guidance was reconciled with the Main source/build contract: route-specific canonicals are emitted in prerendered initial HTML, while the intentionally non-indexable app shell receives an initial-HTML noindex directive. The source contract already matches the guidance; no code change is justified by this delta. Google Search Central's Dec 11 UGC update and Dec 9 explicit-video guidance do not apply; Dec 7 timezone-qualified sitemap lastmod / XML guidance remains relevant. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. Preserve 121 routes / 26 clusters, six-video method v1.0, Skill v1.0.6, 30% novelty safeguard, S1–S12 / S1′ freeze and all-free/local-first. No traffic/GSC/GA4 data, WSL execution, app/public-copy/Production change or partner outreach.
+
+---
+
+## Latest Main continuation — 2026-12-31 11:25 +08
+
+See [the 11:25 shared-persistence source-map checkpoint](checkpoints/2026-12-31-1125-shared-persistence-source-map.md). Direct source review mapped the shared application, API Studio, one-time handoff and analytics-consent storage owners previously listed without exact paths. The matrix now records their stored shapes, bounded retention where source-defined, legacy migration boundaries and analytics-vs-advertising consent distinction. #730 remains OPEN/fail-closed; #787 remains OPEN for integrated clear/reset, point-of-use disclosure, EN/ZH policy and regression work; #196 remains BLOCKED/UNKNOWN pending owner-side evidence. This is documentation/source review only. Preserve 121 routes / 26 clusters, six-video method v1.0, SEO Skill v1.0.6, 30% novelty safeguard, S1–S12 / S1′ freeze and all-free/local-first. No traffic/GSC/GA4 data, local WSL execution, app/public-copy/Production change or partner outreach.
+
+---
+
+## Main SEO continuation — 2026-12-31 11:10 +08
+
+- [Google ranking-principles reconciliation](main-site-plan/checkpoints/2026-12-31-google-ranking-principles.md): official Search Central ranking principles (added 2026-11-24; page updated 2026-12-01) reinforce usefulness across classic Search and generative AI result types without creating an AI-only ranking tactic. Existing Main gates and no-traffic boundary preserved.
+
+---
+
+## Main SEO continuation — 2026-12-31 10:58 +08
+
+- [JSON Formatter competitor and product-truth review](main-site-plan/checkpoints/2026-12-31-json-formatter-competitor-research.md): five competitor sites and qualitative community signals; source-confirmed live-copy mismatch for JSON5, key sorting, numeric precision and the “Diff” claim. Public copy remains frozen; no app change.
+- No traffic/Search Console data, application/public-copy/Production change, local WSL execution or partner outreach.
+
+---
+
+## Main SEO continuation — 2026-12-31 10:53 +08
+
+- [People-first tool-value checkpoint](main-site-plan/checkpoints/2026-12-31-1053-people-first-tool-value.md): current Google guidance explicitly treats interactive tools/calculators as main content when they fulfil the user's task; records product-quality acceptance criteria, anti-scaled-content guardrails, all-free lead/affiliate privacy boundaries and current Main release gates.
+- No traffic/Search Console data, application/public-copy/Production change, local WSL execution or partner outreach.
 
 ---
 
@@ -2606,3 +2650,15 @@ Official source: https://developers.google.com/search/updates (checked 2026-12-3
 ## Main SEO continuation — 2026-12-31 07:53
 
 - [07:53 live continuation checkpoint](main-site-plan/checkpoints/2026-12-31-0753-live-continuation.md): live #64/#730/#787/#196 and open-PR reconciliation; official Search Central changelog recheck; current gates, evidence boundaries and next execution order.
+
+
+## Latest Main execution reconciliation — 2026-12-31 11:19
+
+- [11:19 Main execution and release-gate reconciliation](main-site-plan/checkpoints/2026-12-31-1119-main-execution-reconciliation.md): reconciles PR #982 merge-SHA CI/Verify results, Production crawl and homepage visual evidence, #730/#787/#196 gates, current Google Search guidance, WSL2 execution boundary and all-free commercialization/privacy limits.
+- Documentation/build validation only; no application/Production acceptance, traffic/Search Console data, local WSL execution, public-copy change or partner outreach.
+
+
+## Main SEO continuation — 2026-12-31 12:11
+
+- [12:11 Google update and execution reconciliation](main-site-plan/checkpoints/2026-12-31-1211-google-update-reconciliation.md): verifies the December 2026 core-update completion date, current Search Central applicability, live #730/#787/#196 gates, exact-SHA WSL boundary and all-free commercialization/privacy controls.
+- No traffic/Search Console data, local WSL execution, application/public-copy/Production change or partner outreach.

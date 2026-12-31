@@ -130,3 +130,14 @@ Community responses are not official Google policy and may be incomplete or inco
 
 **Maintenance rule:** re-check official docs before changing Sitemap, 404/410, robots, canonical, JavaScript rendering or AI-search-sensitive work. Forum signals may guide questions but never override official docs or current source/test evidence.
 
+
+
+## Google Search Central — consolidated ranking principles (checked 2026-12-31)
+
+The official Search Central changelog records a **2026-11-24** addition of a consolidated ranking section, including [Our principles for ranking results](https://developers.google.com/search/docs/ranking/principles-for-ranking-results), [How to stay informed on Google Search ranking updates](https://developers.google.com/search/docs/ranking/updates) and [Submit feedback about ranking changes](https://developers.google.com/search/docs/ranking/feedback). The ranking-principles page is marked last updated 2026-12-01 UTC.
+
+The principles reinforce three points relevant to DigDevBox: users come first; ranking systems evaluate usefulness across classic Search and generative AI result experiences without a preferred result type; and Google evaluates changes through usefulness testing and quality evaluation. These are platform principles, not a deterministic ranking formula, site score or new technical requirement.
+
+**DigDevBox application:** continue measuring product quality through source-backed task completion, correct outputs, edge cases, actionable errors, recovery, accessibility and truthful data-flow disclosure. Do not invent an E-E-A-T score, target word count, AI-specific ranking tactic, special schema layer or query-fanout page set. Preserve the existing route/cluster architecture and six-video methodology. No route, content, metadata, canonical, robots, Sitemap or Production change is authorized by this knowledge update.
+
+**Sources checked 2026-12-31:** [Search Central documentation updates](https://developers.google.com/search/updates); [Our principles for ranking results](https://developers.google.com/search/docs/ranking/principles-for-ranking-results); [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide); [Helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content).
