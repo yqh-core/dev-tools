@@ -1,3 +1,9 @@
+## Latest Main continuation — 2027-01-01 02:06 +08
+
+See [02:06 live Main SEO continuation](checkpoints/2027-01-01-0206-live-seo-continuation.md). Keep Main only, 121 canonical routes / 26 clusters, 116 primary keywords + 5 aliases, six-video v1.0, Skill v1.0.6, S1–S12 / S1′ freeze and all-free/local-first. #730 requires natural deployment-transition evidence; #787 requires one integrated privacy/persistence/product-truth batch after formal copy clearance; #196 requires owner-side AdSense/CMP evidence. No traffic/GSC/GA4, WSL execution/API quota bypass, application/public-copy/Production change, partner outreach or tool-input transfer. Sister-site SEO remains queued.
+
+---
+
 ## Latest Main commercialization research — 2027-01-01
 
 See [Affiliate and lead commercialization readiness](checkpoints/2027-01-01-commercialization-affiliate-lead-readiness.md). Official partner-program terms checked; free-product model retained; affiliate links only where they help a real task; lead referrals remain separately consented and must never include tool inputs. No application, outreach, tracking link, lead form or user-data transfer. Research-only; Main closeout gates remain first.
