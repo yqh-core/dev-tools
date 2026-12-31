@@ -217,17 +217,17 @@ This screening used only official public program pages and agreements. It did no
 
 These are truthful, low-claim drafts based on the current public site and the official program summaries above. They are not evidence of eligibility or acceptance. Do not send until #730 and #787 close, the exact current terms are rechecked, and the owner approves the named program and final wording.
 
-### DigitalOcean / CJ publisher inquiry
+### DigitalOcean / Awin publisher inquiry
 
-**Subject:** Publisher application inquiry — DigDevBox free developer tools
+**Subject:** Publisher eligibility inquiry — DigitalOcean Affiliate profile on Awin
 
-Hello DigitalOcean Partnerships Team,
+Hello Awin Publisher Support Team,
 
-I'm contacting you about the DigitalOcean Affiliate Program on behalf of DigDevBox (https://www.digdevbox.com/), a free developer-tools website for everyday software engineering and DevOps workflows.
+I'm contacting you about the Digital Ocean Affiliate advertiser profile (merchant ID 123996) on behalf of DigDevBox (https://www.digdevbox.com/), a free developer-tools website for everyday software engineering and DevOps workflows.
 
-Our tools are available without a paid tier. We are evaluating a small number of relevant infrastructure referrals that could help a visitor who independently decides they need hosting, cloud infrastructure or deployment services. We would only place clearly disclosed, contextual links where the offer is relevant to the visitor's current task.
+We are evaluating a small number of relevant infrastructure referrals that could help a visitor who independently decides they need hosting, cloud infrastructure or deployment services. Our tools remain free, and any referral would be a clearly disclosed, contextual link that does not interrupt the visitor's task.
 
-Could you confirm whether a new, independent developer-tools publisher is eligible to apply through CJ, and clarify the current requirements for supported countries, traffic sources, attribution/cookies, payout, reversals and affiliate disclosures?
+Could you confirm whether a new, independent developer-tools publisher is eligible to apply to this advertiser, and clarify the current requirements for supported countries, accepted traffic sources, attribution/cookies, payout, reversals and affiliate disclosures? We saw the DigitalOcean public affiliate page's application link resolve to Awin's merchant profile, so we would also appreciate confirmation that Awin is the correct current onboarding route.
 
 We are completing a site-wide review of browser storage and network behavior before activating any referral placement. We do not offer tool inputs, source code pasted into tools, credentials, uploaded files, API payloads or saved workspaces to partners. Any future referral would be a separate optional link and would not affect access to our free tools.
 
