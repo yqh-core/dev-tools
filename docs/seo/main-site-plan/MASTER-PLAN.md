@@ -1,3 +1,9 @@
+## Latest Main commercialization research — 2027-01-01
+
+See [Affiliate and lead commercialization readiness](checkpoints/2027-01-01-commercialization-affiliate-lead-readiness.md). Official partner-program terms checked; free-product model retained; affiliate links only where they help a real task; lead referrals remain separately consented and must never include tool inputs. No application, outreach, tracking link, lead form or user-data transfer. Research-only; Main closeout gates remain first.
+
+---
+
 ## Latest Main closeout continuation — 2027-01-01 01:33 +08
 
 See [01:33 Google and Main continuation](checkpoints/2027-01-01-0133-google-and-main-continuation.md). Base docs Main SHA `282ea4bd6b47c8b97c95f01dce4bff0da89e7826`; app/Production source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Current Search Central review: Dec 7 sitemap `lastmod` timezone/XML guidance is relevant; Dec 2 AI optimization guide consolidation reinforces normal crawl/index fundamentals; JS canonical/noindex clarifications are dated Dec 17/15 **2025**; Dec 9 video and Dec 11 UGC updates are not applicable. Recent Community examples reiterate sitemap-as-hint and crawl/index separation, not ranking policy. #730 OPEN/fail-closed; #787 OPEN behind integrated persistence/data-flow/clear-reset/EN-ZH/formal-copy gates; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. Preserve 121 routes / 26 clusters, 116 primary keywords + 5 aliases, six-video v1.0, Skill v1.0.6, 30% novelty safeguard, English-first architecture, S1–S12 / S1′ freeze and all-free/local-first. Main only; no traffic/GSC/GA4, WSL execution, partner outreach or user-input transfer. Documentation-only.
