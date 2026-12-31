@@ -1,3 +1,9 @@
+## Latest Main commercialization research — 2027-01-01
+
+- [Affiliate and lead commercialization readiness](main-site-plan/checkpoints/2027-01-01-commercialization-affiliate-lead-readiness.md): official DigitalOcean/CJ, Zoho Catalyst and Zoho affiliate terms; free-product model; original-content/disclosure requirements; privacy-safe referral vs lead boundaries; prepared unsent application email. Research only; no partner outreach or data transfer.
+
+---
+
 ## Latest Main SEO continuation — 2027-01-01 01:33 +08
 
 - [01:33 Google and Main continuation](main-site-plan/checkpoints/2027-01-01-0133-google-and-main-continuation.md): refreshes live Search Central guidance and recent Community sitemap/indexing context; reconciles #730/#787/#196 and the owner-local WSL boundary.
