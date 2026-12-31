@@ -1,3 +1,9 @@
+## Latest Main SEO live reconciliation — 2027-01-01 04:19 +08
+
+See [04:19 live reconciliation](../checkpoints/2027-01-01-0419-main-seo-live-reconciliation.md). The latest observed Main commit before this documentation sync is PR #1041 merge `885b7ac9686d05083bb04732d1a5270e6d0456f0` (publisher inquiry corrected to Awin; documentation-only). Application/Production source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #730 OPEN/fail-closed; #787 OPEN behind integrated persistence/privacy/clear-reset/EN-ZH/formal-copy gates; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. Connected inventory has 18 repositories and no WSL environment repository identified; owner-local WSL execution is not available through this session. Preserve Main-only, all-free/local-first, six-video v1.0, Skill v1.0.6, 121 routes / 26 clusters, 116 primary keywords + 5 aliases, 30% novelty safeguard, S1–S12 / S1′ freeze and no-traffic constraints.
+
+---
+
 ## Latest Main SEO continuation — 2027-01-01 04:05 +08
 
 See [Main SEO continuation checkpoint](../checkpoints/2027-01-01-main-seo-continuation.md). PR #1039 was merged as `c65cd42b1a665452a00f61d8380753decdef334a`; the checkpoint is documentation-only and does not imply application/Production acceptance. Exact PR-head CI #53029951297 and Verify #53029951384 completed SUCCESS. Keep the application/Production source baseline `63719cfc0c1caad17798a47f0c0edf954ee92c13` separate from documentation HEAD.
