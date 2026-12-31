@@ -83,3 +83,14 @@ All products remain free. Keep affiliate recommendations contextual and clearly 
 ## Explicitly unchanged
 
 No application source, public copy, SEO metadata, routes, canonical, robots, sitemap, Production, DNS, Cloudflare, Pages, Worker, billing, consent, AdSense account, partner outreach, tracking or user-data transfer changed in this checkpoint.
+
+
+## Source-level sitemap generator check — 2027-01-01
+
+A targeted read of current Main source confirms that `scripts/build-seo.mjs` builds the XML sitemap from the shared route-derived entries and currently emits `<loc>` plus `<changefreq>`; it does not emit `<lastmod>`. `src/seo/routes.ts` is the static-route source registry, and the build script documents the sitemap/route list as a shared derivation rather than a manually maintained second list.
+
+- This is not a sitemap defect: Google treats sitemap submission as a hint and only uses `lastmod` when it is consistently and verifiably accurate. A `lastmod` value is optional; do not synthesize one from build time or cosmetic edits.
+- Google ignores `changefreq` (and `priority`). The current field is not a reason to expand scope or rewrite the generator. Removing it would be cosmetic unless it simplifies a separately justified contract/test change.
+- No sitemap, route registry, XML, or build code changed. The correct current action is to preserve the single-source route/sitemap architecture and avoid inventing timestamps.
+
+Source files inspected: `scripts/build-seo.mjs` (sitemap builder, lines 224–236) and `src/seo/routes.ts` (static route registry).
