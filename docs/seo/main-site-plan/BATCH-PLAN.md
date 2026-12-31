@@ -2646,3 +2646,8 @@ See the [07:53 live continuation checkpoint](checkpoints/2026-12-31-0753-live-co
 - Affiliate / qualified-lead outreach templates are prepared at [partner outreach preparation](../commercialization/partner-outreach-preparation.md), but no partner has been selected or contacted. No applications or lead transfer before Main privacy/release gates. Never use tool inputs, credentials, files, API payloads, browser storage or saved workspaces as leads.
 - The GitHub connector can inspect/update the repository but cannot execute the owner's local WSL2 Ubuntu 24.04 shell. Do not claim local commands or tests; owner-local WSL evidence remains separate from GitHub checks and Production acceptance.
 - No GSC, GA4, traffic, clicks, impressions, rankings, search-volume, ad-performance or revenue data accessed. No Production, Cloudflare, DNS, analytics, consent, ads, billing or runner settings changed.
+
+
+## Latest Main continuation — 2026-12-31 13:18 +08
+
+See [13:18 Main SEO continuation](checkpoints/2026-12-31-1318-main-seo-continuation.md). PR #975/#976 are merged; exact Main push CI #52882952844 and Verify #52882952813 both SUCCESS (documentation/build only). Competitor research identifies useful workflow principles but does not justify full API-client feature parity or new routes. #730 remains OPEN/fail-closed, #787 OPEN, #196 BLOCKED/UNKNOWN. Owner-local WSL2 Ubuntu 24.04 remains the execution environment; this connector cannot run its shell. Preserve 121 routes / 26 clusters, six-video methodology, Skill v1.0.6, S1–S12 / S1′ freeze, all-free/local-first, no-traffic and no-lead-data-transfer boundaries.
