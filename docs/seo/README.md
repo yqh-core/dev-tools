@@ -1,3 +1,10 @@
+## Main continuation — 2026-12-31 08:15 +08
+
+- The [08:10 Main persistence-matrix continuation](main-site-plan/checkpoints/2026-12-31-0810-main-persistence-matrix-continuation.md) now includes qualitative competitor/user pain-point evidence: local-first privacy, clear data-flow disclosures, lightweight request-first workflows and import/export/Git portability.
+- Community posts are anecdotal and do not establish market demand, rankings or conversion. Use them to generate hypotheses, then validate against source, official competitor docs and concrete task tests.
+- The [58-key browser-persistence matrix](../privacy/MAIN_BROWSER_PERSISTENCE_KEY_MATRIX_2026-12-31.md) remains the #787 source-backed remediation artifact.
+
+---
 ## Latest Main continuation — 2026-12-31 08:10 +08
 
 - [08:10 Main persistence-matrix continuation](main-site-plan/checkpoints/2026-12-31-0810-main-persistence-matrix-continuation.md).
