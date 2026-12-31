@@ -67,3 +67,20 @@ Applicability:
 - Rechecked official Search Central year-end recap, JavaScript SEO, crawlable links and technical SEO guidance.
 - Corrected repository identity: `netparse-ops-lab` is a separate network-analysis product, not established as the WSL environment; WSL-named repository search did not identify the separate environment.
 - This checkpoint is documentation/research only. No app source, public copy, route, canonical, robots, sitemap, Production, Cloudflare, DNS, runner, billing, analytics, consent, ads, or partner settings changed.
+
+
+## Community evidence addendum — 2026-12-31 09:40 +08
+
+Recent Google Search Central Community discussions were reviewed as qualitative troubleshooting context, not policy or proof about DigDevBox:
+
+- **Rendered-link visibility:** a Dec 17 discussion describes a page that returned 200 and had a sitemap entry, but important navigation was injected/hidden and did not appear as crawlable anchors in the stored/rendered HTML. The practical check is the actual HTML Google saw and whether important links are real `<a href>` elements. Source: https://support.google.com/webmasters/thread/481143345/two-live-urls-pass-inspection-but-remain-unindexed-old-canonical-vs-url-unknown?hl=en
+- **Discovery is not indexation:** a Dec 19 discussion reports tool URLs discovered but not crawled despite sitemap and link changes; the accepted response cautions that discovery can reflect crawl prioritization and that repeated utility-page patterns may not warrant crawling every near-identical page. Source: https://support.google.com/webmasters/thread/481941977/blogger-tool-pages-discovered-not-indexed-never-crawled-despite-sitemap-links?hl=en
+- **Avoid repetitive requests and thin expansion:** recent community replies recommend comparing a small number of important pages, ensuring distinct task value and contextual internal links, and not repeatedly requesting indexing without a material change. These are practitioner observations, not guaranteed ranking or indexing rules. Source: https://support.google.com/webmasters/thread/482457762/22-pages-crawled-currently-not-indexed-only-homepage-indexed-sitemap-2022?hl=en
+
+Main applicability:
+1. Existing initial-HTML internal-link regression coverage and the 121-route / 26-cluster architecture remain the right foundation; do not add duplicate links or new URLs merely because a forum thread suggests them.
+2. For any future task-page review, inspect the actual generated HTML, target URL, canonical, status, unique task value and contextual inbound links together. A 200 response, sitemap membership or self-canonical alone is not indexation evidence.
+3. Preserve the 30% guide-novelty safeguard and prioritize meaningful tool/task improvements over page-count expansion.
+4. No GSC, URL Inspection, traffic or ranking data was opened; no Search Console action or indexing request was made.
+
+The community pages are third-party user discussions and may be incomplete or incorrect. Their value here is limited to testable hypotheses already aligned with official crawlable-link and helpful-content guidance.
