@@ -1,3 +1,9 @@
+## Latest Main SEO live reconciliation — 2027-01-01 03:35 +08
+
+See [03:35 live Main SEO reconciliation](checkpoints/2027-01-01-0335-live-main-seo-reconciliation.md). Documentation Main HEAD observed: `630d48a71b0ea19c6fcd3e9d471193bb2b409299` (PR #1036 merged); exact PR-head CI/Verify succeeded, docs-only post-merge classification passed, Production app/visual/crawl jobs skipped, API Studio Pages build still running at inspection. Application/Production source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Keep #730 fail-closed, #787 integrated and formal-copy gated, #196 owner-evidence gated, Main-only, six-video methodology v1.0, Skill v1.0.6, S1–S12 / S1′ freeze, all-free/local-first and no-traffic constraints. WSL repo not identified in connected inventory; no local shell execution or GitHub API quota bypass claimed. Sister-site SEO remains queued.
+
+---
+
 ## Latest Main SEO post-merge reconciliation — 2027-01-01 03:16 +08
 
 See [03:16 post-merge reconciliation](checkpoints/2027-01-01-0316-post-merge-reconciliation.md). Documentation Main base `2ae5174d1a0cce3667420fefb1e0fa4c7370cf45`; PR #1034 and exact PR-head/post-merge CI + Verify all SUCCESS. PR #1033 closed as superseded; no stale branch remains in the active handoff. Application/Production source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Keep #730 fail-closed, #787 integrated and formal-copy gated, #196 owner-evidence gated, Main-only, six-video methodology v1.0, Skill v1.0.6, S1–S12 / S1′ freeze, all-free/local-first and no-traffic constraints. WSL repo not identified in the connected 18-repository inventory; no local shell execution or GitHub API quota bypass claimed. Sister-site SEO remains queued. Documentation-only.
