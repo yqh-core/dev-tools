@@ -7,12 +7,16 @@
 - All user-facing tools remain free and local-first. No traffic, GSC, GA4, ranking, search-volume, ad-performance or revenue data was accessed.
 - This checkpoint changes documentation only. No application source, route, public/legal copy, Production, Cloudflare, DNS, consent, ads/CMP, billing, runner, account or partner setting changed.
 
+## Chronology correction
+
+The live official Search Central updates page places both JavaScript clarifications under **December 2025**, not December 2026: `noindex` on 2025-12-15 and canonicalization on 2025-12-17. The December 2026 changelog is a separate section; its latest general documentation update is 2026-12-11 (UGC Fresh Data Program eligibility for forum and Q&A platforms). The previous checkpoint/PR date labels were incorrect and are corrected here.
+
 ## Fresh Google Search Central documentation check
 
 Checked the live official [Search Central documentation updates](https://developers.google.com/search/updates) and the current [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) on 2027-01-01.
 
-- **December 9 — JavaScript and `noindex`:** Google clarified that a `noindex` in the original HTML can cause Google to skip rendering. Do not ship an initial-HTML `noindex` on a route that may later be intended for indexing. If a page is intentionally excluded, keep the directive deliberate and consistent with its intended lifecycle.
-- **December 15 — JavaScript canonicalization:** Google clarified that canonicalization occurs before and after rendering. Keep the rendered canonical equal to the original-HTML canonical. If an initial-HTML canonical cannot be supplied, omit it rather than emitting a value that JavaScript later changes. This reinforces the existing static-HTML/canonical parity gates; it does not justify a new SEO subsystem.
+- **December 15, 2025 — JavaScript and `noindex`:** Google clarified that a `noindex` in the original HTML can cause Google to skip rendering. Do not ship an initial-HTML `noindex` on a route that may later be intended for indexing. If a page is intentionally excluded, keep the directive deliberate and consistent with its intended lifecycle.
+- **December 17, 2025 — JavaScript canonicalization:** Google clarified that canonicalization occurs before and after rendering. Keep the rendered canonical equal to the original-HTML canonical. If an initial-HTML canonical cannot be supplied, omit it rather than emitting a value that JavaScript later changes. This reinforces the existing static-HTML/canonical parity gates; it does not justify a new SEO subsystem.
 - The JavaScript processing stages remain crawl → render → index. Pre-rendered meaningful HTML remains useful for speed and consumers that do not execute JavaScript; HTTP 200, successful fetch, sitemap inclusion and successful rendering are not proof of index selection.
 - No DigDevBox-specific code change follows from these documentation clarifications without a source-level mismatch. Preserve the existing route inventory and do not alter protected page titles or copy.
 
