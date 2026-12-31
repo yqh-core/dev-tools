@@ -1,3 +1,9 @@
+## Latest live continuation — 2026-12-31 14:44 +08
+
+See [14:44 Main continuation and network-path map](checkpoints/2026-12-31-1444-network-flow-google-guidance.md). The 58-key / 31-module persistence matrix now has a source-confirmed request-path appendix: WHOIS calls RDAP/IANA/authoritative RDAP; HTTP Status makes server-side requests to the visitor's URL; On This Day uses its bundled dataset; API Debugger/API Studio explicit Send/Run use the first-party relay to the selected target. The existing FAQ and EN/ZH privacy policy contain source-confirmed trust-copy gaps; keep all public copy frozen and reconcile it only as one integrated #787 batch after #730 release and formal S1–S12 / S1′ clearance. Google Dec 29 year-end recap and current AI guide add no special AI-only implementation requirement; preserve existing route/keyword architecture and focus on useful task completion, crawlable links and accurate disclosures. No GSC/GA4/traffic/ranking/search-volume data; no WSL execution or partner outreach.
+
+---
+
 ## Latest live continuation — 2026-12-31 14:31 +08
 
 See [14:31 Main SEO continuation](checkpoints/2026-12-31-1431-main-seo-continuation.md). Documentation merge PR #997: `b1d17e988485a33096ea234763794d81abcb4d04`; exact PR-head CI/Verify passed. Keep the application/Production source baseline separate at `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Current sequence remains #730 natural-deployment marker evidence, #787 integrated privacy/product-truth batch after release and copy clearance, #196 owner-side AdSense/CMP evidence, then one bounded existing-route product-quality batch. Do not inspect traffic/GSC/GA4/rankings; do not change frozen copy, add routes, trigger dummy deployments or transfer tool inputs. Main only; all tools free/local-first; partner outreach remains unsent.
