@@ -1,3 +1,9 @@
+## Latest Main SEO post-merge validation — 2027-01-01 03:36 +08
+
+See [03:36 exact post-merge validation](checkpoints/2027-01-01-0336-post-merge-validation.md). Current documentation Main HEAD: `119e694a5e4a7f624aeb0fa16e3b72ca8f619538` (PR #1037 merged); exact merge-SHA push CI #4172 and Verify #4171 SUCCESS. Documentation-only; application/Production baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #730 OPEN/fail-closed; #787 OPEN behind integrated privacy/persistence/clear-reset/EN-ZH/formal-copy gates; #196 BLOCKED/UNKNOWN. Preserve Main-only, 121 routes / 26 clusters, 116 primary keywords + 5 aliases, six-video method, Skill v1.0.6, S1–S12 / S1′ freeze, all-free/local-first and no-traffic constraints.
+
+---
+
 ## Latest Main SEO live reconciliation — 2027-01-01 03:35 +08
 
 See [03:35 live Main SEO reconciliation](checkpoints/2027-01-01-0335-live-main-seo-reconciliation.md). Documentation Main HEAD observed: `630d48a71b0ea19c6fcd3e9d471193bb2b409299` (PR #1036 merged). Docs-only classification passed; Production visual/crawl/app checks were skipped and API Studio Pages was still building at inspection. Keep application/Production baseline `63719cfc0c1caad17798a47f0c0edf954ee92c13` separate. #730 OPEN/fail-closed; #787 OPEN behind one integrated privacy/persistence/clear-reset/EN-ZH/formal-copy batch; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. Preserve Main-only, 121 routes / 26 clusters, 116 primary keywords + 5 aliases, six-video v1.0, Skill v1.0.6, 30% novelty safeguard, English-first architecture, S1–S12 / S1′ freeze and all-free/local-first. No traffic/GSC/GA4/ranking data, WSL execution/quota bypass, app/public-copy/Production change, partner outreach or user-input transfer.
