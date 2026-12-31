@@ -65,3 +65,14 @@ Official sources:
 No application-source or public/legal-copy change is safe to ship in this pass: #730 is still fail-closed and #787 explicitly requires the release and formal-copy gates before the integrated batch. The next valid work is (a) preserve #730 until the next natural app deployment yields the paired transition evidence, (b) finish #787's source-to-UX acceptance map without publishing frozen copy, (c) obtain owner-side #196 evidence, and (d) then select one measured-by-task-quality existing-route improvement. Do not create an artificial deployment or a new URL merely to show activity.
 
 **Evidence boundary:** this is a documentation-only checkpoint. No app source, public/legal copy, route, canonical, robots, sitemap, Production, Cloudflare, DNS, billing, ads, CMP, consent, analytics, partner account or user data changed. No traffic/GSC/GA4 data, partner outreach, WSL shell execution or API quota bypass.
+
+
+## Search Central Community cross-check — anecdotal, not policy
+
+Recent public Community discussions reinforce the same conservative operating approach, but replies are peer/Expert opinions and must not be treated as Google ranking rules:
+
+- A Dec 30/31 thread about a sitemap remaining unprocessed despite successful live tests notes that the sitemap is a discovery hint, not a crawl/index guarantee; the useful distinction is whether ordinary pages are being crawled and whether important URLs have crawlable internal links. See https://support.google.com/webmasters/thread/483275989/sitemap-still-unprocessed-after-3-months-despite-successful-live-tests-and-verified-googlebot-logs
+- A Dec 29 thread about 41 service URLs distinguishes “unknown/discovered” from “crawled, currently not indexed” and recommends comparing canonical, last-crawl and referring-page evidence before changing anything. See https://support.google.com/webmasters/thread/483111703/29-pages-indexed-on-dec-18-now-0-of-41-why-are-9-sitemap-urls-unknown-to-google
+- A Dec 2026 service-page discussion describes how intermittent 404s or partial sitemap responses can complicate discovery; the correct response is to verify stable route responses and complete sitemap generation, not to repeatedly request indexing. See https://support.google.com/webmasters/thread/471780012/service-pages-in-sitemap-show-url-is-unknown-to-google-and-discovered-currently-not-indexed
+
+**Application to DigDevBox:** continue to protect stable HTTP/canonical/sitemap/internal-link behavior; prioritize genuinely distinct utility workflows and task-specific explanation on existing canonical routes; classify any route-level issue from direct source/HTTP evidence before changing indexability. Do not use community anecdotes to justify mass sitemap resubmission, bulk noindex/canonical edits, or content inflation.
