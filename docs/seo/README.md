@@ -1,3 +1,9 @@
+## Latest Main SEO continuation — 2026-12-31 14:44 +08
+
+See [14:44 Main continuation and network-path map](main-site-plan/checkpoints/2026-12-31-1444-network-flow-google-guidance.md). PR #998 is the latest merged documentation checkpoint before this work; application/Production baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. The persistence matrix now maps WHOIS → RDAP/IANA, HTTP Status → visitor-supplied target, On This Day → static dataset, and API Debugger/API Studio explicit Send/Run → first-party relay → target. Source-confirmed FAQ/EN-ZH privacy-copy discrepancies remain held under #787, #730 and formal S1–S12 / S1′ clearance. Rechecked Google's Dec 29 year-end recap, AI optimization guide and recent Community sitemap discussions. Main-only, 121 routes / 26 clusters, all-free/local-first, no-traffic and WSL no-claim boundaries remain unchanged.
+
+---
+
 ## Latest Main SEO continuation — 2026-12-31 14:31 +08
 
 See [14:31 Main SEO continuation](main-site-plan/checkpoints/2026-12-31-1431-main-seo-continuation.md). PR #997 merged as `b1d17e988485a33096ea234763794d81abcb4d04`; exact PR-head CI #52914991950 and Verify #52914991976 passed. This is documentation-only; application / Production source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #730 OPEN / fail-closed, #787 OPEN behind release and formal-copy gates, #196 BLOCKED / UNKNOWN pending owner-side publisher/CMP evidence. WSL2 is owner-local Ubuntu 24.04 with the Main exact-SHA runbook; no separate WSL repository or local execution is claimed. Google Search Central's latest 2026 changelog item is Dec 11; Dec 7 sitemap guidance applies, while JS canonical/noindex clarifications are Dec 15/17 2025. All-free/local-first, Main-only, no-traffic boundary and partner data restrictions remain in force.
