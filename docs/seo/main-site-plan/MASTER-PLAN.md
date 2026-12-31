@@ -1,3 +1,9 @@
+## Latest Main SEO reconciliation — 2027-01-01 02:40 +08
+
+See [02:40 Google and Main reconciliation](checkpoints/2027-01-01-0240-google-main-reconciliation.md). Exact `refs/heads/main` at inspection: `ef33b481b1db3aafa487c94b91e307487d75d73c`; application/Production source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Corrects the prior 02:21 parent-vs-HEAD wording, rechecks official Google Search Central guidance, and keeps #730 OPEN/fail-closed, #787 OPEN behind integrated source/privacy/clear-reset/EN-ZH/formal-copy gates, and #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. Preserve 121 routes / 26 clusters, 116 primary keywords + 5 aliases, six-video v1.0, Skill v1.0.6, 30% novelty safeguard, S1–S12 / S1′ freeze and all-free/local-first. No traffic/GSC/GA4, WSL execution/quota bypass, app/public-copy/Production change, partner outreach or user-input transfer. Documentation-only.
+
+---
+
 ## Latest Main closeout continuation — 2027-01-01 02:06 +08
 
 See [02:06 live Main SEO continuation](checkpoints/2027-01-01-0206-live-seo-continuation.md). Current documentation HEAD at inspection: `ac2a3f255c3ba086e21188afe9aa9651c09aae97`; last recorded application/Production source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Rechecked current Search Central changelog, AI optimization, JavaScript crawl/render/index, sitemap, indexing and spam guidance. The Search Status Dashboard lists a January 2027 core update as active; no ranking or traffic data was accessed and no impact is inferred. #730 OPEN/fail-closed; #787 OPEN behind integrated persistence/data-flow/clear-reset/EN-ZH/formal-copy gates; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. Main only; all-free/local-first; no WSL execution, partner outreach or user-input transfer.
