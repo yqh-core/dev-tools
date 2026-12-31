@@ -1,3 +1,9 @@
+## Latest live continuation — 2026-12-31 14:31 +08
+
+See [14:31 Main SEO continuation](checkpoints/2026-12-31-1431-main-seo-continuation.md). Documentation merge PR #997: `b1d17e988485a33096ea234763794d81abcb4d04`; exact PR-head CI/Verify passed. Keep the application/Production source baseline separate at `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Current sequence remains #730 natural-deployment marker evidence, #787 integrated privacy/product-truth batch after release and copy clearance, #196 owner-side AdSense/CMP evidence, then one bounded existing-route product-quality batch. Do not inspect traffic/GSC/GA4/rankings; do not change frozen copy, add routes, trigger dummy deployments or transfer tool inputs. Main only; all tools free/local-first; partner outreach remains unsent.
+
+---
+
 ## Latest live continuation — 2026-12-31 13:55 +08
 
 See [13:55 Main SEO continuation and exact GitHub / Google reconciliation](checkpoints/2026-12-31-1355-main-seo-continuation.md). Live documentation Main HEAD at inspection: `73c684694827f113e32e6ea890ee62fab090663f`; exact push CI `52909993511` and Verify `52909993452` completed SUCCESS for this documentation checkpoint. Application/Production source baseline remains distinct at `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Google Search Central's latest 2026 changelog entry is Dec 11; the JS canonical/noindex clarifications are Dec 17/15 **2025**, not 2026. Existing source contract remains correct; no application change is justified. #730 remains OPEN/fail-closed, #787 OPEN behind release/formal-copy gates, and #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. Preserve 121 routes / 26 clusters, six-video method v1.0, Skill v1.0.6, 30% novelty safeguard, English-first architecture, S1–S12 / S1′ freeze and all-free/local-first. No GSC/GA4/traffic data, WSL shell execution, app/public-copy/Production change or partner outreach.
