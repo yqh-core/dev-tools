@@ -9,8 +9,8 @@
 
 ## Current GitHub state reconciled
 
-- Documentation Main HEAD recorded by the 08:15 BATCH-PLAN continuation: `cdc97e3e211ba28b279ae1491e1e56bfa4dc7c9c`; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Keep documentation, application and live Production identities distinct.
-- PR #964 is MERGED as `1725c41aa078f551009474b01e125a6eed67f19a`; its exact-head CI/Verify and post-merge Main CI/Verify passed for documentation/build only. No application or Production acceptance is implied.
+- Documentation Main HEAD at this 08:35 +08 checkpoint: `2d12156e6963f5cf1608b3c63694044bbc0e99ad` (PR #970 merged at 08:34 +08); application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Keep documentation, application and live Production identities distinct.
+- PR #970 exact-head CI #52868587357 and Verify #52868587343 passed; Main E2E completed successfully and the exact-head `coderkit` Preview deployed successfully. These validate the documentation/source-inventory batch and its prescribed checks, not application-source or Production acceptance.
 - #622 and #627 CLOSED; #730 OPEN/fail-closed for deployment-transition marker parity; #787 OPEN for integrated persistence/privacy remediation; #196 BLOCKED/UNKNOWN pending owner-side AdSense Sites, Policy Center and certified-CMP evidence; #64 remains source of truth.
 - Production Crawl last recorded 260/260 in-scope HTTP 200. Homepage visual acceptance passed 8/8. Neither closes #730's independent deployment-transition marker-parity gate.
 - WSL is owner-local WSL2 Ubuntu 24.04, not a separate repository in the connected inventory. This GitHub connector cannot execute that local shell. Do not claim local commands/tests or substitute another project's runner. Avoid blocked hosted Actions retries.
