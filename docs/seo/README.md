@@ -1,3 +1,10 @@
+## Main competitor research — 2026-12-31
+
+- [API-tool competitor and user-value research](main-site-plan/checkpoints/2026-12-31-api-tool-competitor-evidence.md): Bruno/Hoppscotch positioning, qualitative Reddit pain points, DigDevBox API Debugger differentiation and gated UX/SEO candidates.
+- No traffic/GSC/GA4/revenue data, application/public-copy/Production changes or partner outreach.
+
+---
+
 ## Main continuation — 2026-12-31 09:54 +08
 
 - [09:54 Google and gate reconciliation](main-site-plan/checkpoints/2026-12-31-0954-google-community-reconciliation.md): corrects WSL status from newer Issue #64 (owner-local WSL2 Ubuntu 24.04; no standalone repo required), rechecks #730/#787/#196 gates, and adds Dec 29 Search Central year-end + recent Community evidence.
