@@ -1345,3 +1345,10 @@ See [07:31 Main trust-inventory checkpoint](checkpoints/2026-12-31-0731-main-tru
 ## Latest Main continuation — 2026-12-31 13:22 +08
 
 See [the 13:22 Main SEO continuation](checkpoints/2026-12-31-1322-main-seo-continuation.md). Current Main SHA at checkpoint: `75b49d9968be46d7c88252267602b3ff4640d475`; PR #976 merge-SHA push CI #52882952844 and Verify #52882952813 both SUCCESS for documentation/build only. #730 remains OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. No application or Production acceptance is implied. Preserve the existing route/cluster architecture, six-video method, Skill v1.0.6, public-copy freeze, all-free/local-first and no-traffic boundaries.
+
+
+## Latest Main SEO continuation — 2026-12-31 16:15 +08
+
+Continue from [the 16:09 Google guidance and commercialization checkpoint](checkpoints/2026-12-31-1609-google-commercialization-reconcile.md) and [the affiliate / qualified-lead guardrails](commercialization/affiliate-partner-shortlist-and-lead-guardrails-2026-12-31.md). PR #1003 (`53aa2f57`) and PR #1004 (`1ebc6ff9`) are merged; exact merge-SHA push CI and Verify succeeded for documentation/build only. Application / Production source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
+
+No new application implementation is authorized while #730 remains OPEN / fail-closed and #787 remains behind release and formal S1–S12 / S1′ copy clearance. #196 remains BLOCKED / UNKNOWN pending owner-side AdSense / Privacy & Messaging / certified-CMP evidence. Preserve 121 canonical routes / 26 clusters, six-video method v1.0, SEO Skill v1.0.6, 30% guide-novelty safeguard, English-first single-URL architecture, all-free/local-first and no-traffic boundaries. No partner outreach or tool-input transfer. WSL2 local execution is not claimed by this connector.
