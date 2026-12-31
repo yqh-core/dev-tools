@@ -1,3 +1,10 @@
+## Main continuation — 2026-12-31 09:54 +08
+
+- [09:54 Google and gate reconciliation](main-site-plan/checkpoints/2026-12-31-0954-google-community-reconciliation.md): corrects WSL status from newer Issue #64 (owner-local WSL2 Ubuntu 24.04; no standalone repo required), rechecks #730/#787/#196 gates, and adds Dec 29 Search Central year-end + recent Community evidence.
+- Main-only; no traffic/GSC/GA4 data, local WSL execution, application/public-copy/Production changes, partner outreach or tool-input transfer.
+
+---
+
 ## Main continuation — 2026-12-31 09:37 +08
 
 - [09:37 live reconciliation checkpoint](main-site-plan/checkpoints/2026-12-31-0937-live-reconciliation.md): live GitHub #64/#730/#787/#196 and open-PR reconciliation; official Search Central year-end / JavaScript / crawlable-link guidance; WSL repository identity correction and next Main execution gates.
