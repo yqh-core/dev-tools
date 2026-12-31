@@ -1,3 +1,9 @@
+## Latest Main continuation — 2026-12-31 12:51 +08
+
+See [the 12:51 live Main status reconciliation](checkpoints/2026-12-31-1251-main-status-reconciliation.md). PR #988 and #984 are merged; merge-SHA CI/Verify checks validate documentation/build only. Main remains gated by #730 marker parity (OPEN/fail-closed), #787 integrated persistence/privacy remediation (OPEN) and #196 AdSense/CMP owner evidence (BLOCKED/UNKNOWN). Preserve 121 canonical routes / 26 clusters, six-video method v1.0, Skill v1.0.6, 30% novelty safeguard, English-first single-URL architecture, S1–S12 / S1′ freeze and all-free/local-first. No traffic/Search Console data, WSL execution, application/public-copy/Production change or partner outreach.
+
+---
+
 ## Latest Main continuation — 2026-12-31 12:20 +08
 
 See the [JavaScript canonical / noindex source verification](checkpoints/2026-12-31-1220-js-canonical-source-verification.md). The inspected Main source/build contract already matches Google's current JavaScript SEO guidance: indexable prerendered routes receive one route-specific canonical in initial HTML; the intentionally non-indexable app shell receives a direct initial-HTML noindex directive. No code change is justified by this guidance delta alone. Main gates remain #730 OPEN/fail-closed, #787 OPEN, #196 BLOCKED/UNKNOWN. No traffic data, local WSL execution, app/public-copy/Production change or partner outreach.
