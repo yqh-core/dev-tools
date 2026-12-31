@@ -1,3 +1,14 @@
+## Latest Main SEO continuation — 2027-01-01 04:08 +08
+
+See [Awin inquiry documentation closeout](../checkpoints/2027-01-01-0408-awin-inquiry-merge-checkpoint.md). PR #1041 merged as `885b7ac9686d05083bb04732d1a5270e6d0456f0` after exact-head CI #53030424137 and Verify #53030424143 both completed SUCCESS. This is a one-file documentation-only update to the DigitalOcean publisher inquiry route (Awin advertiser profile); no application, public site, Production, tracking, form, consent or account change. Outreach remains NOT SENT. No post-merge push workflow run was present at inspection.
+
+- Official Google Search Central changelog rechecked 2027-01-01: Dec 7 sitemap `lastmod` timezone/XML and redirect-to-robots-blocked guidance is relevant; Dec 11 UGC forum/Q&A eligibility is not relevant to DigDevBox; Dec 2 AI optimization consolidation creates no separate AI-only SEO requirement.
+- Preserve Main-only scope, 121 canonical routes / 26 clusters / 116 primary keywords + 5 aliases, six-video v1.0, SEO Skill v1.0.6, 30% novelty safeguard, English-first single-URL architecture, S1–S12 / S1′ freeze and all-free/local-first.
+- #730 OPEN/fail-closed; #787 OPEN for one integrated persistence/privacy/clear-reset/EN-ZH/regression batch behind release/formal-copy gates; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence.
+- WSL remains owner-local for Main exact-SHA validation; no WSL shell execution or GitHub API quota bypass is claimed. No GSC/GA4/traffic/search-performance data accessed. Sister-site SEO remains queued.
+
+---
+
 ## Latest Main SEO continuation — 2027-01-01 04:05 +08
 
 See [Main SEO continuation checkpoint](../checkpoints/2027-01-01-main-seo-continuation.md). PR #1039 was merged as `c65cd42b1a665452a00f61d8380753decdef334a`; the checkpoint is documentation-only and does not imply application/Production acceptance. Exact PR-head CI #53029951297 and Verify #53029951384 completed SUCCESS. Keep the application/Production source baseline `63719cfc0c1caad17798a47f0c0edf954ee92c13` separate from documentation HEAD.
