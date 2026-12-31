@@ -1,3 +1,9 @@
+## Latest live continuation — 2026-12-31 13:34 +08
+
+See [13:34 Main SEO continuation and live GitHub / Google reconciliation](checkpoints/2026-12-31-1334-main-seo-continuation.md). Current Main HEAD at inspection: `7bc9da40952d271f33c2cec876cbc65ae31ffe53`; Issue #64 is current through 13:31 +08. This update fixes the plan-index lag and keeps the application/Production baseline distinct from documentation HEAD. #730 remains OPEN/fail-closed, #787 OPEN for integrated persistence/privacy remediation behind release and formal copy gates, and #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. Production Crawl last recorded 260/260 and homepage visual #627 CLOSED 8/8 remain separate acceptance scopes. Preserve 121 canonical routes / 26 clusters, six-video method v1.0, Skill v1.0.6, 30% novelty safeguard, English-first architecture, S1–S12 / S1′ freeze and all-free/local-first. No GSC/GA4/traffic data, local WSL execution, app/public-copy/Production change or partner outreach.
+
+---
+
 ## Latest live continuation — 2026-12-31 13:01 +08
 
 See [13:01 Main SEO continuation and execution reconciliation](checkpoints/2026-12-31-1301-main-seo-continuation.md). This checkpoint supersedes earlier continuation timestamps in this plan where they conflict.
