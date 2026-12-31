@@ -1,3 +1,9 @@
+## Latest Main continuation — 2026-12-31 12:20 +08
+
+See the [JavaScript canonical / noindex source verification](checkpoints/2026-12-31-1220-js-canonical-source-verification.md). The inspected Main source/build contract already matches Google's current JavaScript SEO guidance: indexable prerendered routes receive one route-specific canonical in initial HTML; the intentionally non-indexable app shell receives a direct initial-HTML noindex directive. No code change is justified by this guidance delta alone. Main gates remain #730 OPEN/fail-closed, #787 OPEN, #196 BLOCKED/UNKNOWN. No traffic data, local WSL execution, app/public-copy/Production change or partner outreach.
+
+---
+
 ## Latest Main continuation — 2026-12-31 11:25 +08
 
 See [the 11:25 shared-persistence source-map checkpoint](checkpoints/2026-12-31-1125-shared-persistence-source-map.md). Direct source review mapped the shared application, API Studio, one-time handoff and analytics-consent storage owners previously listed without exact paths. The matrix now records their stored shapes, bounded retention where source-defined, legacy migration boundaries and analytics-vs-advertising consent distinction. #730 remains OPEN/fail-closed; #787 remains OPEN for integrated clear/reset, point-of-use disclosure, EN/ZH policy and regression work; #196 remains BLOCKED/UNKNOWN pending owner-side evidence. This is documentation/source review only. Preserve 121 routes / 26 clusters, six-video method v1.0, SEO Skill v1.0.6, 30% novelty safeguard, S1–S12 / S1′ freeze and all-free/local-first. No traffic/GSC/GA4 data, local WSL execution, app/public-copy/Production change or partner outreach.
