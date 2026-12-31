@@ -2716,3 +2716,11 @@ Official source: https://developers.google.com/search/updates (checked 2026-12-3
 
 - [13:22 Main SEO continuation](main-site-plan/checkpoints/2026-12-31-1322-main-seo-continuation.md): reconciles PR #975/#976 merges and exact Main push CI/Verify success; translates Bruno/Hoppscotch competitor evidence into bounded UX principles; reaffirms #730/#787/#196 gates, owner-local WSL2 execution boundary, Google Search Central applicability and all-free/no-traffic/privacy constraints.
 - Documentation/build validation only. No application source, public copy, Production acceptance, local WSL execution, partner outreach or user-data transfer.
+
+
+## Latest Main SEO continuation — 2026-12-31 16:15 +08
+
+- [16:09 Google guidance and commercialization checkpoint](main-site-plan/checkpoints/2026-12-31-1609-google-commercialization-reconcile.md): current Search Central / Community applicability, #730/#787/#196 release gates, owner-local WSL2 boundary, and optional affiliate / qualified-lead guardrails.
+- [Affiliate partner shortlist and lead guardrails](main-site-plan/commercialization/affiliate-partner-shortlist-and-lead-guardrails-2026-12-31.md): verified DigitalOcean application click-through via Awin, Awin / impact.com CPL marketplace caveats, and user-initiated named-recipient lead consent requirements.
+- PR #1003 (`53aa2f57`) and PR #1004 (`1ebc6ff9`) are merged; exact merge-SHA push CI and Verify both completed SUCCESS for documentation/build only. Application / Production source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
+- No traffic/Search Console data, application/public-copy/Production changes, partner applications, outreach, tracking, forms or user-data transfers. Main only; sister-site SEO remains queued.
