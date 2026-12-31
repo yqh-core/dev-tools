@@ -1,3 +1,9 @@
+## Latest Main SEO continuation — 2026-12-31 16:09 +08
+
+See [16:09 Google / WSL / commercialization reconciliation](main-site-plan/checkpoints/2026-12-31-1609-google-commercialization-reconcile.md). Documentation base before this PR: `de45ad4e4ce55148a0af742635fede0ea338b3df`; application/Production source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Rechecked current Search Central docs and Dec 2026 Community examples; no new app/SEO architecture change is justified. Added an official-program shortlist for Zoho Catalyst, DigitalOcean/CJ, impact.com and Awin plus qualified-lead privacy guardrails. No traffic/GSC/GA4 inspection, WSL shell execution, application/public-copy/Production change, affiliate application, partner outreach, tracking or lead transfer. Main only; sister-site SEO remains queued.
+
+---
+
 ## Latest Main SEO continuation — 2026-12-31 15:52 +08
 
 See [15:52 exact Main / WSL / release-gate reconciliation](main-site-plan/checkpoints/2026-12-31-1552-live-reconcile.md). PR #1001 is merged as `aa9de038e48a9e01423db4e654cc61d54a60b4fe`; merge-SHA Build passed and docs-only classification skipped Main application validation, Production smoke, homepage visual and SEO crawl. Application/Production baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. WSL2 local environment is available owner-side, but this connector cannot execute the shell; no Main local acceptance is claimed. #730 remains OPEN/fail-closed, #787 OPEN behind integrated release/formal-copy gates, #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. Preserve 121 routes / 26 clusters, six-video method v1.0, SEO Skill v1.0.6, all-free/local-first, no-traffic boundary and sister-site queue. No app, public copy, Production, partner or user-data change.
