@@ -12,7 +12,7 @@
 - PR [#1007](https://github.com/yqh-core/dev-tools/pull/1007) remains OPEN / unmerged; head at this checkpoint before this documentation update: `e56fdabb9c1a202491c84c94540c6197f5c80e97`.
 - Its Build check completed SUCCESS and docs-only classifiers completed SUCCESS.
 - Product CI and Main Validation were SKIPPED by docs-only classification; API Studio validation was also SKIPPED. The Cloudflare Pages check shown in the check-run snapshot was for the separate `apistudio` Preview, not DigDevBox Main.
-- The commit status endpoint had no status contexts at the time of inspection. The required exact-head Main Verify/product validation was therefore not evidenced by this documentation-only PR. Do not merge on the basis of Build SUCCESS alone; recheck all exact-head required checks after this checkpoint changes the PR head.
+- The exact-head `ci` and `verify` workflow runs both completed SUCCESS. Within those workflows, docs-only classification intentionally SKIPPED the product `ci` job and Main Validation job; the Verify workflow's Build job itself completed SUCCESS. Therefore the documentation PR has successful workflow-level CI/Verify, but it does not claim Main application E2E, Production or Google indexing acceptance. The separate `apistudio` Preview status is not a Main-site validation gate.
 - PR #1006 is merged as documentation-only. Its merge SHA `abf8488c90839fe227dcb51cda0719df3a0f5f85` is the current documentation base for this continuation.
 
 ## WSL2 execution boundary
