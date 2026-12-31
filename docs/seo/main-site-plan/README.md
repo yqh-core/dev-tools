@@ -271,3 +271,8 @@ Continue from [the 12:39 Google AI Search guidance and execution checkpoint](che
 6. Keep commercial referrals contextual and genuinely useful. Paid links require visible disclosure and `rel="sponsored"`; qualified-lead transfer is a separate consent and contract workflow, never a repurposing of tool data.
 7. Keep the six-video methodology and Google Search Central official guidance as the research foundation. Update this index only when the authoritative plan pointer changes.
 
+
+
+## Latest Main continuation — 2026-12-31 12:11 +08
+
+See [the 12:11 Google update and execution reconciliation](checkpoints/2026-12-31-1211-google-update-reconciliation.md). Google's December 2026 core update is recorded complete on Dec 18; the Dec 29 year-end recap adds no DigDevBox-specific ranking requirement. No site-level impact inference is made and no traffic/GSC/GA4 data is accessed. #730 remains OPEN/fail-closed; #787 remains OPEN for integrated behavioral clear/reset, disclosure and EN/ZH policy regression after release/copy clearance; #196 remains BLOCKED/UNKNOWN. Preserve 121 routes / 26 clusters, six-video method v1.0, Skill v1.0.6, 30% guide-novelty safeguard, English-first architecture, all-free/local-first and S1–S12 / S1′ freeze. WSL project discovery did not identify a separate WSL repository in the current 18-repository yqh-core inventory; the owner-local WSL2 runbook remains the valid Main path, but no local shell execution is claimed. Documentation-only; no app/public-copy/Production changes, partner outreach or data transfer.
