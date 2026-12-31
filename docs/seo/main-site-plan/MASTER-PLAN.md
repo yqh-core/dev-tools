@@ -1,3 +1,9 @@
+## Latest Main SEO continuation — 2026-12-31 10:20 +08
+
+See [10:20 Google SEO Starter Guide delta](checkpoints/2026-12-31-1020-google-starter-guide.md). Current Main docs base: `1ffc103e58fd5b2ee1cf4c663d76648c2b5d6435`. Google Search Central Starter Guide last updated 2026-12-01; explicit no fixed word count, heading count/order, meta-keywords, URL-keyword optimization or E-E-A-T score. Apply people-first task value, accurate titles/snippets, contextual links and non-obstructive ads; preserve 121 canonical routes / 26 clusters, six-video methodology, Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. No traffic/GSC/GA4 data, WSL execution, application/public-copy/Production change or partner outreach. Main-only; sister sites queued.
+
+---
+
 ## Latest Main SEO continuation — 2026-12-31 09:37 +08
 
 Continue from the [09:37 live reconciliation checkpoint](checkpoints/2026-12-31-0937-live-reconciliation.md) and [Main BATCH-PLAN](BATCH-PLAN.md). Main-only; application-source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #730 OPEN/fail-closed; #787 OPEN pending integrated persistence/data-flow/clear-reset/UX/EN-ZH policy/regression work after release and formal copy clearance; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence; #64 remains source of truth. WSL-named repository search did not identify the separate environment; do not confuse `netparse-ops-lab` with a WSL runner. Preserve 121 routes / 26 clusters, six-video methodology, Skill v1.0.6, 30% novelty safeguard, S1–S12 / S1′ freeze and all-free/local-first. No traffic/Search Console data, local WSL execution, partner outreach, app/public-copy/Production or sister-site changes.
