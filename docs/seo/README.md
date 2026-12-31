@@ -1,3 +1,9 @@
+## Latest Main SEO reconciliation — 2027-01-01 02:40 +08
+
+- [02:40 Google and Main reconciliation](main-site-plan/checkpoints/2027-01-01-0240-google-main-reconciliation.md): corrects the exact Main HEAD to `ef33b481b1db3aafa487c94b91e307487d75d73c`, separates the application/Production baseline, rechecks official Search Central guidance, and preserves #730/#787/#196, WSL, all-free and no-traffic boundaries. Documentation-only; no application, Production or partner changes.
+
+---
+
 ## Latest Main SEO continuation — 2027-01-01 02:21 +08
 
 - [02:21 Google and Main continuation](main-site-plan/checkpoints/2027-01-01-0221-google-main-continuation.md): rechecks the active January 2027 core-update notice, current Search Central people-first/JS/sitemap guidance and recent Community sitemap evidence; reconciles live Main HEAD and #730/#787/#196, WSL and all-free commercialization boundaries. Main only; no traffic/GSC/GA4, app/public-copy/Production changes, partner outreach or WSL execution claim.
