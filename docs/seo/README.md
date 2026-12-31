@@ -1,3 +1,9 @@
+## Latest Main SEO continuation — 2026-12-31 14:31 +08
+
+See [14:31 Main SEO continuation](main-site-plan/checkpoints/2026-12-31-1431-main-seo-continuation.md). PR #997 merged as `b1d17e988485a33096ea234763794d81abcb4d04`; exact PR-head CI #52914991950 and Verify #52914991976 passed. This is documentation-only; application / Production source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #730 OPEN / fail-closed, #787 OPEN behind release and formal-copy gates, #196 BLOCKED / UNKNOWN pending owner-side publisher/CMP evidence. WSL2 is owner-local Ubuntu 24.04 with the Main exact-SHA runbook; no separate WSL repository or local execution is claimed. Google Search Central's latest 2026 changelog item is Dec 11; Dec 7 sitemap guidance applies, while JS canonical/noindex clarifications are Dec 15/17 2025. All-free/local-first, Main-only, no-traffic boundary and partner data restrictions remain in force.
+
+---
+
 ## Latest Main SEO continuation — 2026-12-31 13:55
 
 - [13:55 Main SEO continuation and exact GitHub / Google reconciliation](main-site-plan/checkpoints/2026-12-31-1355-main-seo-continuation.md): records the current documentation Main SHA and exact-head CI/Verify results, rechecks the official Search Central changelog and distinguishes the 2025 JavaScript canonical/noindex clarifications, and preserves #730/#787/#196 gates and WSL execution boundaries.
