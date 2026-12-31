@@ -60,6 +60,22 @@ Keep the existing sequence:
 
 The Main runbook remains `docs/operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md`. WSL2 Ubuntu 24.04 is owner-local; this GitHub connection can inspect and update repository files but cannot execute the owner's local shell. A local result must identify an exact 40-character SHA and preserve complete logs. Do not reuse the DigImg-scoped runner for Main or claim a local pass from repository documentation.
 
+## Year-end Search Central recap — 2026-12-29 (reviewed 2026-12-31)
+
+Google's official year-end recap confirms that the Search generative-AI guide was refreshed in December and points to new documentation on generative-AI controls, attribution/factuality, crawling, agentic crawlers, CDN migration and evaluating third-party SEO tools. The underlying AI-search guide itself is marked last updated 2026-12-02.
+
+Applicability to DigDevBox:
+- Google says generative-AI Search features remain grounded in core Search ranking/quality systems and draw from the Search index. A page must be indexed and eligible to appear with a snippet; technical compliance does not guarantee crawling, indexing or serving.
+- Keep the existing six-video methodology and ordinary SEO system. Prioritize helpful, reliable, people-first, non-commodity product value; crawlable pages; stable technical structure; accurate facts and accessible content.
+- Do not create an AEO/GEO parallel system, query-fanout landing pages, artificial mentions, special AI-only files/markup, forced content chunking or rewrites solely for AI systems. Google explicitly says these are not required for Google Search.
+- Agent-friendly/browser-agent readiness is exploratory, not a current Main implementation priority. Do not change robots, bot access, authentication or page structure absent a concrete user task or verified crawler issue.
+- The year-end recap mentions Google's 2 MB Googlebot fetch limit; this is a reason to retain a bounded response-size check in technical QA, not to truncate or rewrite pages speculatively. Investigate only if a real HTML response approaches the documented limit.
+
+Sources:
+- https://developers.google.com/search/blog/2026/12/thank-you-2026
+- https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- https://developers.google.com/search/blog/2026/03/crawler-blog-post
+
 ## Review outcome
 
 Documentation/research only. No product or SEO implementation change is proposed by this changelog/community delta; it reinforces the existing plan's focus on route quality, crawlable internal links, truthful sitemap metadata, differentiated task value and privacy trust.
