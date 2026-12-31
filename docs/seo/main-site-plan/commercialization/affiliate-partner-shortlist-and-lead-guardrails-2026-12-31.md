@@ -4,9 +4,9 @@
 
 ## Canonical existing documents
 
-- [Affiliate candidate review (2026-12-29)](../../../commercialization/affiliate-candidate-review-2026-12-29.md) — shortlist, fit and placement gates.
-- [Affiliate program terms recheck (2026-12-30)](../../../commercialization/affiliate-program-terms-recheck-2026-12-30.md) — official contract terms, attribution, qualification and privacy guardrails.
-- [Partner outreach preparation](../../../commercialization/partner-outreach-preparation.md) — publisher application email, direct qualified-lead inquiry email and consent safeguards.
+- [Affiliate candidate review (2026-12-29)](../../commercialization/affiliate-candidate-review-2026-12-29.md) — shortlist, fit and placement gates.
+- [Affiliate program terms recheck (2026-12-30)](../../commercialization/affiliate-program-terms-recheck-2026-12-30.md) — official contract terms, attribution, qualification and privacy guardrails.
+- [Partner outreach preparation](../../commercialization/partner-outreach-preparation.md) — publisher application email, direct qualified-lead inquiry email and consent safeguards.
 
 ## New findings checked 2026-12-31
 
