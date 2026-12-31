@@ -1,3 +1,9 @@
+## Latest Main commercialization research — 2027-01-01
+
+See [Affiliate and lead commercialization readiness](checkpoints/2027-01-01-commercialization-affiliate-lead-readiness.md). Official partner-program terms checked; free-product model retained; affiliate links only where they help a real task; lead referrals remain separately consented and must never include tool inputs. No application, outreach, tracking link, lead form or user-data transfer. Research-only; Main closeout gates remain first.
+
+---
+
 ## Latest Main continuation — 2027-01-01 01:33 +08
 
 See [01:33 Google and Main continuation](checkpoints/2027-01-01-0133-google-and-main-continuation.md). Base documentation Main SHA `282ea4bd6b47c8b97c95f01dce4bff0da89e7826`; application/Production source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. No GSC/GA4/traffic or commercial-performance data accessed. No WSL execution or API quota bypass claimed. Keep #730 fail-closed until natural deployment-transition evidence; #787 integrated and frozen-copy gated; #196 blocked pending owner-side AdSense/CMP evidence. Keep sister-site SEO queued until Main closeout. See checkpoint for current Google/Community findings and exact scope.
