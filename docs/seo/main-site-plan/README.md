@@ -1,3 +1,9 @@
+## Latest Main SEO continuation — 2026-12-31 10:53 +08
+
+See the [people-first tool-value checkpoint](checkpoints/2026-12-31-1053-people-first-tool-value.md). Google identifies interactive tools as main content when they directly complete the page's purpose. Keep SEO work centered on correct task completion, original utility, edge cases, accessibility and trustworthy data-flow disclosure, not content padding or page-count expansion. Main-only; existing release/privacy gates unchanged; no traffic data, local WSL execution, app/public-copy/Production change or partner outreach.
+
+---
+
 ## Latest Main SEO continuation — 2026-12-31 10:20 +08
 
 See the [Google SEO Starter Guide delta](checkpoints/2026-12-31-1020-google-starter-guide.md). Reconciled the 2026-12-01 Google Search Central Starter Guide with SEO Skill v1.0.6 and all six modules. No word-count, heading-count, meta-keyword, URL-keyword or E-E-A-T-score tactics; preserve people-first task value, existing 121 routes / 26 clusters, 30% guide-novelty safeguard and S1–S12 / S1′ freeze. #730/#787/#196 gates unchanged. Main-only; no traffic/Search Console data, local WSL execution, application/public-copy/Production change or partner outreach.
