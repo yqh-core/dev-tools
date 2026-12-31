@@ -1,3 +1,9 @@
+## Latest Main SEO continuation — 2026-12-31 11:10 +08
+
+See [Google ranking-principles reconciliation](checkpoints/2026-12-31-google-ranking-principles.md). The 2026-11-24 Search Central ranking section and 2026-12-01 principles page reinforce usefulness and user-first quality across classic Search and generative AI result types; they do not create a separate AI ranking system or deterministic score. Keep implementation centered on existing tools' real task value. No route expansion, AI-only schema, keyword fan-out, fixed word count or invented E-E-A-T score. Preserve all Main architecture and release/privacy gates. No traffic data, local WSL execution, application/public-copy/Production change or partner outreach.
+
+---
+
 ## Latest Main SEO continuation — 2026-12-31 10:58 +08
 
 See [JSON Formatter competitor and product-truth review](checkpoints/2026-12-31-json-formatter-competitor-research.md). A source-backed comparison of five JSON tool competitors and sampled developer feedback found a live production-copy mismatch against the current formatter implementation (JSON5 acceptance, default recursive sorting, unsafe-integer rejection and a non-existent in-component Diff action). Treat it as a protected-copy correction, not permission for a piecemeal edit. The raw-input clear/reset path remains within #787; product changes remain gated by #730 and formal S1–S12 / S1′ clearance. No new route or duplicate JSON workbench. Preserve 121 routes / 26 clusters, six-video methodology v1.0, SEO Skill v1.0.6, 30% novelty safeguard, English-first architecture and all-free/local-first. No traffic/Search Console data, app/public-copy/Production change, local WSL execution or partner outreach.

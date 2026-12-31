@@ -1,3 +1,9 @@
+## Latest Main SEO continuation — 2026-12-31 11:10 +08
+
+See [Google ranking-principles reconciliation](checkpoints/2026-12-31-google-ranking-principles.md). Current Search Central ranking principles reinforce user-first usefulness across classic and generative AI result types; no AI-only ranking tactic or score is indicated. Continue improving existing tool task completion and preserve current Main gates. No traffic data, local WSL execution, app/public-copy/Production change or partner outreach.
+
+---
+
 ## Latest Main SEO continuation — 2026-12-31 10:53 +08
 
 See the [people-first tool-value checkpoint](checkpoints/2026-12-31-1053-people-first-tool-value.md). Google identifies interactive tools as main content when they directly complete the page's purpose. Keep SEO work centered on correct task completion, original utility, edge cases, accessibility and trustworthy data-flow disclosure, not content padding or page-count expansion. Main-only; existing release/privacy gates unchanged; no traffic data, local WSL execution, app/public-copy/Production change or partner outreach.

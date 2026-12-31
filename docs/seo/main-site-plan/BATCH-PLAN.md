@@ -1,3 +1,9 @@
+## Latest Main continuation — 2026-12-31 11:10 +08
+
+See [Google ranking-principles reconciliation](checkpoints/2026-12-31-google-ranking-principles.md). Rechecked the live Search Central changelog and ranking-principles page: the consolidated ranking section was added 2026-11-24 and the principles page is updated 2026-12-01. This reinforces usefulness across classic and generative AI results, not an AI-specific ranking tactic or score. Continue improving existing tools' task completion, correctness, edge cases, recovery, accessibility and truthful data-flow disclosure. No new route, schema, word-count target or E-E-A-T score. Preserve 121 routes / 26 clusters, six-video method, Skill v1.0.6, 30% novelty safeguard, S1–S12 / S1′ freeze and all-free/local-first. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. No traffic/Search Console data, WSL execution, app/public-copy/Production change or partner outreach.
+
+---
+
 ## Latest Main continuation — 2026-12-31 10:58 +08
 
 See [JSON Formatter competitor and product-truth review](checkpoints/2026-12-31-json-formatter-competitor-research.md). Compared JSONLint, JSONFormatter.org, JSONfmt.dev, JSONSort and JSONFormat.co with the exact `/json-prettify` implementation and sampled developer feedback. Found a source-confirmed live-copy mismatch: production text says comments are rejected, keys are not sorted and large integers may lose precision, while Main source accepts JSON5, recursively sorts by default and rejects unsafe integer precision. The page also says “Diff” although the formatter component has no diff action. Record as a protected-copy correction; no public copy, app source or storage behavior changed. Clear/reset remains part of #787; product work remains gated by #730 and S1–S12 / S1′ clearance. Preserve 121 routes / 26 clusters, six-video methodology v1.0, SEO Skill v1.0.6, 30% novelty safeguard and all-free/local-first. No traffic/GSC/GA4 data or partner outreach.

@@ -1,3 +1,9 @@
+## Main SEO continuation — 2026-12-31 11:10 +08
+
+- [Google ranking-principles reconciliation](main-site-plan/checkpoints/2026-12-31-google-ranking-principles.md): official Search Central ranking principles (added 2026-11-24; page updated 2026-12-01) reinforce usefulness across classic Search and generative AI result types without creating an AI-only ranking tactic. Existing Main gates and no-traffic boundary preserved.
+
+---
+
 ## Main SEO continuation — 2026-12-31 10:58 +08
 
 - [JSON Formatter competitor and product-truth review](main-site-plan/checkpoints/2026-12-31-json-formatter-competitor-research.md): five competitor sites and qualitative community signals; source-confirmed live-copy mismatch for JSON5, key sorting, numeric precision and the “Diff” claim. Public copy remains frozen; no app change.
