@@ -1,6 +1,6 @@
-## Latest Main SEO live continuation — 2027-01-01 03:11 +08
+## Latest Main SEO post-merge reconciliation — 2027-01-01 03:16 +08
 
-- [03:11 live continuation](main-site-plan/checkpoints/2027-01-01-0311-live-continuation.md): records the exact current Main HEAD and the diverged #1033 branch/check boundaries; refreshes the active January 2027 core-update notice; preserves #730/#787/#196, all-free affiliate/lead safeguards and the WSL/API-quota boundary. No traffic, application, public-copy, Production, partner or user-data changes.
+- [03:16 post-merge reconciliation](main-site-plan/checkpoints/2027-01-01-0316-post-merge-reconciliation.md): records PR #1034 merge and exact PR/post-merge CI + Verify SUCCESS; closes superseded PR #1033; clarifies January 2027 core-update preannouncement vs rollout; refreshes Search Central JavaScript/canonical/noindex and recent Community sitemap guidance; reconciles #730/#787/#196, 18-repository WSL discovery boundary, free-first affiliate/lead safeguards and Main-before-sister-sites sequencing. Documentation-only; no traffic, application, public-copy, Production, partner or user-data changes.
 
 ---
 
