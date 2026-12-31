@@ -1,3 +1,11 @@
+## Latest Main SEO continuation — 2027-01-01 01:33 +08
+
+- [01:33 Google and Main continuation](main-site-plan/checkpoints/2027-01-01-0133-google-and-main-continuation.md): refreshes live Search Central guidance and recent Community sitemap/indexing context; reconciles #730/#787/#196 and the owner-local WSL boundary.
+- Base documentation Main SHA: `282ea4bd6b47c8b97c95f01dce4bff0da89e7826`; application/Production baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Documentation-only; no application or Production acceptance.
+- Main only; preserve 121 canonical routes / 26 clusters, 116 primary keyword records + 5 aliases, six-video v1.0, SEO Skill v1.0.6, 30% novelty safeguard, S1–S12 / S1′ freeze and all-free/local-first. No traffic/GSC/GA4, partner outreach, lead-data transfer or WSL execution claim.
+
+---
+
 ## Latest Main SEO continuation — 2027-01-01 01:20
 
 - [2027-01-01 01:20 Main closeout continuation](main-site-plan/checkpoints/2027-01-01-0120-main-closeout-continuation.md): reconciles latest Main docs HEAD and exact CI/Verify, the merged JSON workflow qualitative review, Google Search Essentials / indexing / JavaScript / spam guidance, #730/#787/#196 gates, WSL scope and all-free commercialization safeguards.
