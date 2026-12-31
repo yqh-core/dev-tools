@@ -1,3 +1,9 @@
+## Latest Main continuation — 2026-12-31 12:20 +08
+
+See [JavaScript canonical / noindex source verification](checkpoints/2026-12-31-1220-js-canonical-source-verification.md). Google's current JavaScript SEO guidance was source-checked against Main: route-specific canonical tags are inserted into prerendered initial HTML and asserted against each route; the intentionally noindex app shell has a direct initial-HTML noindex directive and no canonical/hreflang/sitemap entry. No code change is warranted by this delta. Search Central Dec 11 UGC and Dec 9 explicit-video updates do not apply; Dec 7 sitemap lastmod timezone/XML guidance remains relevant. Preserve 121 routes / 26 clusters, six-video method v1.0, Skill v1.0.6, 30% novelty safeguard, English-first single-URL, S1–S12 / S1′ freeze and all-free/local-first. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. No traffic/GSC/GA4 data, local WSL execution, application/public-copy/Production change or partner outreach.
+
+---
+
 ## Latest Main continuation — 2026-12-31 11:25 +08
 
 See [the 11:25 shared-persistence source-map checkpoint](checkpoints/2026-12-31-1125-shared-persistence-source-map.md). Direct source review mapped the shared application, API Studio, one-time handoff and analytics-consent storage owners previously listed without exact paths. The matrix now records their stored shapes, bounded retention where source-defined, legacy migration boundaries and analytics-vs-advertising consent distinction. #730 remains OPEN/fail-closed; #787 remains OPEN for integrated clear/reset, point-of-use disclosure, EN/ZH policy and regression work; #196 remains BLOCKED/UNKNOWN pending owner-side evidence. This is documentation/source review only. Preserve 121 routes / 26 clusters, six-video method v1.0, SEO Skill v1.0.6, 30% novelty safeguard, S1–S12 / S1′ freeze and all-free/local-first. No traffic/GSC/GA4 data, local WSL execution, app/public-copy/Production change or partner outreach.
