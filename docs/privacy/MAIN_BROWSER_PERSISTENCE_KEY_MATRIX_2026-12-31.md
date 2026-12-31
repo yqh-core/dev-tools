@@ -146,3 +146,41 @@ This completes owner-path mapping for the shared keys previously listed without 
 - Several “clear” controls currently clear only result state or an individual list; they must not be counted as persisted-key deletion until a reload/storage assertion proves it.
 - This matrix intentionally records “not verified” rather than inventing delete paths or retention periods.
 - Next action: review this matrix against the current Main source before implementation planning; then keep the integrated code + UX + regression + EN/ZH policy batch behind the existing #730 and formal copy-clearance gates.
+
+
+## Source-confirmed active network request paths — 2026-12-31
+
+**Status:** source-level flow map only; no live request capture, browser runtime test, provider retention evidence or Production verification is claimed.  
+**Application source baseline:** `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
+
+| User-facing task | Browser → DigDevBox | DigDevBox / edge → destination | User action and data boundary |
+|---|---|---|---|
+| WHOIS Lookup | `GET /api/whois?domain=...` via `src/tools/whois-lookup/whois-lookup.vue` and `src/composable/toolFetch.ts` | `functions/api/whois.js` calls `https://rdap.org/domain/{domain}`; fallback reads `https://data.iana.org/rdap/dns.json` and then calls the TLD's authoritative RDAP base when available. | Explicit Query/Enter action. The domain is sent to the site's Pages Function and the function makes outbound RDAP requests. Do not describe the complete path as first-party-only. The domain is also browser-persisted under `whois-lookup:domain`; persistence is separate from transmission. |
+| HTTP Status Checker | `GET /api/webstatus?url=...` via `src/tools/http-status-checker/http-status-checker.vue` and `src/composable/toolFetch.ts` | `functions/api/webstatus.js` makes server-side requests to the user-supplied target (HEAD, with GET fallback on a thrown HEAD request); redirects are handled manually and each next hop is revalidated through `functions/api/_ssrf.js`. | Explicit Check/Enter action. The submitted URL reaches DigDevBox's function and the target host receives a request from the edge. The tool returns status, selected response headers, redirect-hop diagnostics and timing; `set-cookie` is excluded. The URL is also browser-persisted under `http-status-checker:url`. |
+| On This Day | `GET /api/today` via `src/tools/today-in-history/today-in-history.vue` and `src/composable/toolFetch.ts` | `functions/api/today.js` reads its bundled static dataset; source states it has no external dependency. | Automatically requested on page mount and can be reloaded. No user-entered lookup value and no external data-provider fetch are present in this handler. |
+| API Debugger | Explicit `POST /api/apiproxy` from `src/tools/api-debugger/api-debugger.vue`; collection Runner also posts to this endpoint. JSON payload includes target URL, method, headers and body. | `functions/api/apiproxy.js` validates the target with `functions/api/_ssrf.js`, then forwards the request to the user-selected public target. Redirects are manual; cross-origin and HTTPS→HTTP redirects are not automatically followed. | Only explicit Send/Run transmits the request through the relay; passive editing, local persistence and import preview are separate. Source comments specify transient forwarding without logging/storing request/response bodies, but that statement is not independently runtime- or provider-verified here. |
+| API Studio | `src/pages/ApiStudio.page.vue` shares the API Debugger request engine and relay contract. | Same `POST /api/apiproxy` relay and SSRF guard. | Explicit Send/Run only. Do not imply that editing, saving a collection or previewing an import sends requests. |
+
+### Cross-cutting distinctions
+
+- The API relay and HTTP Status Checker share the SSRF validation module. Its source describes protocol/host/IP checks, DNS-over-HTTPS resolution, per-hop redirect checks and a 12-second timeout; this is source evidence, not a fresh security penetration test.
+- The API relay source sets request/response size limits and a local in-memory per-IP rate limiter by default; shared Durable Object rate limiting is conditional on deployment configuration. Do not claim which mode is live without owner-side Cloudflare configuration evidence.
+- The API Debugger's source-level “no logs / no request or response body storage” comment does not establish Cloudflare platform logs, provider retention or every deployed configuration. Keep those questions explicitly unknown until owner-side evidence exists.
+- API Debugger browser storage is a separate path: request URL, headers, body, environments, saved requests, history, assertions and scripts can persist locally. “Secret” masking is not encryption. A relay request is a deliberate network action; localStorage retention is not.
+- JSON Workspace share links and state exports are separate user-initiated disclosure paths. The URL fragment is reversible Base64URL, not encryption; the exported state file includes workflow inputs/settings. API Debugger export variants differ: the current-request cURL export includes full request/auth/body, saved-request cURL strips auth headers and URL userinfo but does not sanitize the body, and the Postman collection export strips auth headers.
+- `public/analytics-consent.js` loads GA4 only after explicit analytics opt-in and source-limits it to page views; it does not read tool inputs, file names, query strings or DOM text. This analytics choice is not AdSense advertising consent and is not proof of an IAB TCF CMP.
+
+### SEO / trust-copy impact (copy remains frozen)
+
+The current source-backed FAQ and EN/ZH Privacy Policy still contain broader statements than the request paths and persistence inventory support. In particular, the FAQ says the three query tools call only the site's own service, but the WHOIS function calls RDAP/IANA/authoritative RDAP endpoints and HTTP Status Checker makes an outbound request to the URL supplied by the visitor; it also does not explain the separate API Debugger/API Studio relay. The privacy policy's blanket no-storage and one-preference statements do not describe the 58 tool keys plus shared/API Studio paths, and its “services not currently deployed” list must be reconciled with the deployed analytics-consent script.
+
+This is a source-confirmed accuracy gap affecting trust and conversion, not permission to publish a partial fix. Keep the shared footer, About, FAQ, tool-level disclosures and EN/ZH Privacy Policy as one coordinated surface under Issue #787, the #730 release gate and formal S1–S12 / S1′ clearance. Do not edit public/legal copy piecemeal.
+
+### Evidence source files
+
+- `src/tools/whois-lookup/whois-lookup.vue`; `src/tools/http-status-checker/http-status-checker.vue`; `src/tools/today-in-history/today-in-history.vue`; `src/composable/toolFetch.ts`
+- `functions/api/whois.js`; `functions/api/webstatus.js`; `functions/api/today.js`; `functions/api/apiproxy.js`; `functions/api/_ssrf.js`
+- `src/tools/api-debugger/api-debugger.vue`; `src/tools/api-debugger/engine.ts`; `src/pages/ApiStudio.page.vue`
+- `src/seo/site-faqs.ts`; `src/layouts/base.layout.vue`; `src/content/legal/privacy.en.md`; `src/content/legal/privacy.zh.md`; `public/analytics-consent.js`
+
+**Next:** retain this source map as the basis for one integrated disclosure + clear/reset + source-driven regression batch after #730 and formal copy clearance. Do not claim runtime behavior from source inspection alone.
