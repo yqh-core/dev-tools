@@ -1,3 +1,10 @@
+## Main continuation — 2026-12-31 09:37 +08
+
+- [09:37 live reconciliation checkpoint](main-site-plan/checkpoints/2026-12-31-0937-live-reconciliation.md): live GitHub #64/#730/#787/#196 and open-PR reconciliation; official Search Central year-end / JavaScript / crawlable-link guidance; WSL repository identity correction and next Main execution gates.
+- No GSC/GA4/traffic/search-performance data, local WSL execution, partner outreach, application/public-copy/Production or sister-site changes.
+
+---
+
 ## Main continuation — 2026-12-31 08:15 +08
 
 - The [08:10 Main persistence-matrix continuation](main-site-plan/checkpoints/2026-12-31-0810-main-persistence-matrix-continuation.md) now includes qualitative competitor/user pain-point evidence: local-first privacy, clear data-flow disclosures, lightweight request-first workflows and import/export/Git portability.
