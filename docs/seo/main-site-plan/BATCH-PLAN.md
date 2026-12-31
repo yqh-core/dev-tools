@@ -1,3 +1,9 @@
+## Latest Main continuation — 2026-12-31 10:13 +08
+
+See [10:13 Main SEO continuation](checkpoints/2026-12-31-1013-main-seo-continuation.md). Main now points to merge commit `4dc9043c56fe297384d6ce7aeb64388e6bc7583f`; PR #978 merged the Search Central changelog applicability correction. PR #978 exact-head CI/Verify passed; post-merge checks were not yet reported at this checkpoint. Current hard gates remain #730 OPEN/fail-closed, #787 OPEN pending integrated persistence/privacy remediation and formal S1–S12 / S1′ clearance, and #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. Main WSL is owner-local WSL2 Ubuntu 24.04 with the exact-SHA runbook; this connector did not execute local WSL. No traffic/GSC/GA4/ranking/revenue data accessed. All-free/local-first, no user-input transfer, 121 canonical routes / 26 clusters, six-video method v1.0, SEO Skill v1.0.6, 30% novelty safeguard and S1–S12 / S1′ freeze preserved. Sister sites remain queued.
+
+---
+
 ## Post-PR #976 validation and execution reconciliation — 2026-12-31 10:04 +08
 
 - Main documentation HEAD at reconciliation: `509e2e89032a068a0f2df798de329a043ffaf8ad`. PR [#976](https://github.com/yqh-core/dev-tools/pull/976) is MERGED at this SHA; exact merge-SHA push CI run `52882952844` and Verify run `52882952813` are both terminal SUCCESS. The docs-only classifier means this validates repository/documentation integrity only; application validation and Production acceptance are not implied.
