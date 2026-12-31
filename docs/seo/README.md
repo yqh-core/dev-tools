@@ -1,3 +1,9 @@
+## Search Central changelog date correction — 2027-01-01 03:26 +08
+
+- [03:16 checkpoint correction](main-site-plan/checkpoints/2027-01-01-0316-post-merge-reconciliation.md): corrects the JavaScript canonicalization / `noindex` clarification dates to December 17 / 15, 2025, and separates the latest December 2026 changelog entries. The correction is source-verified against the official Search Central changelog. No application, public-copy, Production, traffic or account changes.
+
+---
+
 ## Latest Main SEO post-merge reconciliation — 2027-01-01 03:16 +08
 
 - [03:16 post-merge reconciliation](main-site-plan/checkpoints/2027-01-01-0316-post-merge-reconciliation.md): records PR #1034 merge and exact PR/post-merge CI + Verify SUCCESS; closes superseded PR #1033; clarifies January 2027 core-update preannouncement vs rollout; refreshes Search Central JavaScript/canonical/noindex and recent Community sitemap guidance; reconciles #730/#787/#196, 18-repository WSL discovery boundary, free-first affiliate/lead safeguards and Main-before-sister-sites sequencing. Documentation-only; no traffic, application, public-copy, Production, partner or user-data changes.
