@@ -1,3 +1,9 @@
+## Latest live continuation — 2026-12-31 16:41 +08
+
+See [16:41 Main SEO continuation](checkpoints/2026-12-31-1641-main-seo-continuation.md). Reconciled the exact #1007 check state, Main WSL2 runbook boundary, Google Search Central December 2026 changelog and a recent public Community indexing discussion. No new app/public-copy/route/canonical/robots/sitemap change is justified. #730 remains OPEN/fail-closed, #787 OPEN behind release/formal-copy gates, #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. Preserve Main-only scope, 121 routes / 26 clusters, six-video methodology v1.0, SEO Skill v1.0.6, 30% guide-novelty safeguard, S1–S12 / S1′ freeze, all-free/local-first, no-traffic and no-lead-data-transfer boundaries. WSL local execution remains owner-side and is not claimed by this connector. No partner outreach or account/configuration changes.
+
+---
+
 ## Latest live continuation — 2026-12-31 16:09 +08
 
 See [16:09 Google / WSL / commercialization reconciliation](checkpoints/2026-12-31-1609-google-commercialization-reconcile.md). Added [affiliate partner shortlist and qualified-lead guardrails](commercialization/affiliate-partner-shortlist-and-lead-guardrails-2026-12-31.md): Zoho Catalyst and DigitalOcean/CJ are initial contextual affiliate candidates; impact.com/Awin may expose CPL programs, subject to advertiser-specific acceptance and terms. No affiliate application or email submitted, no live link/form/tracking/CTA, and no tool-input data sharing. Current Search Central official update remains Dec 11 (UGC/forum eligibility, not applicable); Dec 7 sitemap/lastmod and crawl/indexing FAQ clarifications apply. Preserve no-traffic, no-WSL-execution-claim, #730 fail-closed, #787 release/copy gate, #196 owner-evidence gate, 121 routes / 26 clusters, S1–S12 / S1′ freeze and Main-only scope.
