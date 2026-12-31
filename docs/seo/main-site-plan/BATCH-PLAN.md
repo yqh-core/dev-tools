@@ -1,3 +1,9 @@
+## Latest live continuation — 2026-12-31 15:52 +08
+
+See [15:52 exact Main / WSL / release-gate reconciliation](checkpoints/2026-12-31-1552-live-reconcile.md). Documentation Main HEAD is `aa9de038e48a9e01423db4e654cc61d54a60b4fe` (PR #1001 merged); its Build passed, while Main validation and Production jobs were skipped by docs-only classification. Application/Production baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. WSL2 owner-local environment is recorded, but no Main shell execution is claimed. #730 OPEN/fail-closed; #787 OPEN behind integrated release/copy gates; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. No traffic/GSC/GA4 inspection, app/public-copy/Production change, partner outreach or user-input transfer. Main only; sister-site SEO queued.
+
+---
+
 ## Latest live continuation — 2026-12-31 15:30 +08
 
 See [15:30 live Main / WSL / Google reconciliation](checkpoints/2026-12-31-1530-live-reconciliation.md). Documentation Main at inspection: `ca716516f367c4e88a8f70ac8f973a4f3534b0ba` (PR #1000 merged); exact current Main push CI #52922711998 and Verify #52922712012 passed, but docs-only classification skipped application validation and Production smoke/deploy/crawl jobs. Application/Production baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. WSL2 remains owner-local Ubuntu 24.04; no shell execution is claimed. Google Search Central latest 2026 changelog item: Dec 11 UGC forum/Q&A guidance (not applicable); Dec 7 sitemap XML and timezone-qualified `lastmod` guidance applies. JS canonical/noindex clarifications are Dec 15/17 2025. Keep #730 OPEN/fail-closed, #787 OPEN behind integrated release/formal-copy gates, #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. Main only; no traffic/GSC/GA4 inspection, app/public-copy/Production change, partner outreach or user-input transfer. Sister-site SEO remains queued.
