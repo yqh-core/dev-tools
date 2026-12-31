@@ -88,13 +88,37 @@ The 58 tool keys below were reconciled against the source baseline, across 31 to
 
 ## Shared application, API Studio and consent paths — outside the 58-key count
 
-These paths must be included in the complete privacy/data-flow inventory, but are not added to the 58 tool-key total above:
+The following source paths were checked directly against the current Main source. They are separate from the 58 tool keys above; shared API Debugger keys already counted in the 58-key list are not double-counted.
 
-- Shared UI/application state: `locale`, `api-studio:theme`, `menu-tool-option:collapsed-categories`, `isMenuCollapsed`, `digdevbox:guide-seen`, `favoriteToolsName`, `recentToolsName`, and the VueUse `useDark` preference. Exact owner modules and all key write/delete paths still need to be recorded in the implementation inventory.
-- API Studio state: `api-studio:tree`, `api-studio:selected-environment`, `api-studio:request-history`, `api-studio:collection-run-history`. API Studio also reads shared API Debugger environment/saved/script keys during compatibility/migration; count shared keys once, not twice.
-- One-time API-to-Workspace handoff: `digdevbox:ws-handoff`. API Debugger writes it; JSON Workspace reads it and removes it after consumption. It is transient-by-contract, not a general retention guarantee.
-- Analytics consent: `public/analytics-consent.js` has a separate consent/cookie persistence path. It is analytics consent, not advertising consent and not proof of a Google-certified IAB TCF CMP.
+| Key / path | Exact owner | Stored shape / purpose | Retention / deletion evidence |
+|---|---|---|---|
+| `locale` | `src/App.vue` — VueUse `useStorage<string | null>` | Selected locale code; restores a valid saved choice or writes the detected/user-selected locale. | No time-based expiry or dedicated clear action identified. |
+| `menu-tool-option:collapsed-categories` | `src/components/CollapsibleToolMenu.vue` — deep VueUse storage | JSON object mapping category names to collapsed booleans. | No time-based expiry or module-wide clear action identified. Unknown categories default collapsed. |
+| `isMenuCollapsed` | `src/stores/style.store.ts` — VueUse storage | Boolean for the main navigation/sidebar collapsed state. | No time-based expiry or dedicated clear action identified. On small screens the immediate watcher writes `true`; desktop retains the saved preference. |
+| VueUse `useDark()` preference | `src/stores/style.store.ts` — library-managed default storage key | Light/dark theme preference; the application does not provide an explicit key at this call site. | Resolve the effective key against the pinned VueUse version in regression coverage; no app-authored expiry or clear action identified. |
+| `favoriteToolsName` | `src/tools/tools.store.ts` — VueUse storage | Array of favorite tool names/paths. | Individual favorite removal and reorder/update exist; no time-based expiry or clear-all control identified. |
+| `recentToolsName` | `src/tools/tools.store.ts` — VueUse storage | Array of recently used tool paths. | Capped at 12; individual removal and `clearRecentTools()` exist. This is a count cap, not a time-based expiry. |
+| `digdevbox:guide-seen` | `src/layouts/tool.layout.vue` — direct `localStorage.getItem/setItem` | Marker `'1'` after the user expands a tool guide, used to keep future guides expanded. | No time-based expiry or visible clear action identified. Storage failure is caught and does not block the tool. |
+| `api-studio:theme` | `src/api-studio-product/WorkspaceShell.vue` — VueUse storage | `'light'` / `'dark'` preference for the API Studio workspace shell. | No time-based expiry or dedicated clear action identified. This is an API Studio workspace preference, not one of the 58 Main tool keys. |
+| `api-studio:tree` | `src/pages/ApiStudio.page.vue` (`TREE_KEY`) and `src/tools/api-debugger/collection-tree.ts` | Serialized collection tree containing folders and request configuration; may include URLs, headers/auth configuration, bodies and scripts. | Persisted on tree changes; no time-based expiry or complete clear-all path established by this source pass. |
+| `api-studio:selected-environment` | `src/pages/ApiStudio.page.vue` (`STUDIO_SELECTED_ENV_KEY`) | Selected environment name for the API Studio shell; the underlying environment values remain in shared `api-debugger:env` (already counted above). | No time-based expiry or dedicated clear action identified. |
+| `api-studio:request-history` | `src/tools/api-debugger/request-history.ts` and `src/pages/ApiStudio.page.vue` | Versioned list of request snapshots with status and elapsed time. Credential-like values are sanitized by source heuristics; this is not a guarantee that all sensitive values are detected. | Maximum 50 entries and 30-day age retention; these are parser/serialization rules, not proof of a visible clear-all action. |
+| `api-studio:collection-run-history` | `src/tools/api-debugger/collection-run-history.ts` and `src/pages/ApiStudio.page.vue` | Versioned allow-listed run summaries. Source intentionally excludes request URLs, headers, bodies, response data, raw errors, scripts and environment values. | Maximum 25 runs, 30-day age retention, up to 100 result summaries per run and 512 KiB serialized storage ceiling. |
+| `digdevbox:ws-handoff` | `src/tools/api-debugger/engine.ts`; consumed by `src/tools/json-workspace/json-workspace.vue` | One-time large-response handoff from API Debugger to JSON Workspace. | Workspace removes the key after consumption. This is transient-by-contract; test failed/abandoned consumption and cleanup paths. |
+| `digdevbox.analytics-consent.v1` | `public/analytics-consent.js` | Visitor's optional analytics choice (`accepted` / `rejected`); GA4 loads only after explicit analytics opt-in. | Rejecting analytics updates the analytics consent signal and clears matching `_ga*` cookies. This is analytics consent only—not advertising consent and not proof of a Google-certified IAB TCF CMP. |
 
+### API Studio migration and network boundary
+
+- `src/pages/ApiStudio.page.vue` reads legacy `api-debugger:saved` and `api-debugger:collection-scripts` while migrating older saved requests into `api-studio:tree`. Those legacy keys are already included in the 58-key inventory; they are not additional API Studio keys.
+- API Studio reads the shared `api-debugger:env` store. The active environment selection in API Studio is separately stored as `api-studio:selected-environment`.
+- Request history has a 50-entry / 30-day bound and uses credential-like redaction heuristics. Collection-run history has a 25-run / 30-day bound and an allow-listed summary shape; do not describe it as storing full requests.
+- API Studio's explicit Send/Run actions use the first-party relay. Passive editing, persistence, import preview and export preview are separate from sending; no source change in this review alters that boundary.
+- Browser storage availability failures are caught in several API Studio paths and surfaced as in-memory-only notices. The integrated acceptance must still verify reload behavior and quota/read-only failures.
+
+### Source-map disposition
+
+This completes owner-path mapping for the shared keys previously listed without exact owners. It does **not** prove browser-runtime behavior, key deletion, absence of other persistence mechanisms, or Production data flows. The integrated clear/reset, point-of-use disclosure, bilingual policy and source-driven regression batch remains gated by #730 and formal S1–S12 / S1′ clearance.
+ 
 ## Network, URL, export and retention boundaries
 
 1. Browser-local persistence is distinct from network transmission. Do not state that every stored value is uploaded to DigDevBox.
