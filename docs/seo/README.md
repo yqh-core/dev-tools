@@ -1,3 +1,9 @@
+## Latest Main SEO continuation — 2026-12-31 15:17 +08
+
+See [15:17 Main SEO continuation and Google changelog date correction](main-site-plan/checkpoints/2026-12-31-1517-google-changelog-correction.md). PR #999 is merged as `1d4656c41f74ab3384bc98248e1a01269d18e2e0`; post-merge docs-only CI #52920578983 and Verify #52920579035 both passed. Application/Production source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Corrected the 15:14 changelog note: the latest 2026 Search Central documentation entry is Dec 11; the Dec 15/17 JavaScript noindex/canonical clarifications belong to Dec 2025. Main-only, 121 routes / 26 clusters, six-video method v1.0, Skill v1.0.6, all-free/local-first and no-traffic boundaries remain unchanged. #730/#787/#196 gates remain intact; no WSL shell execution or partner outreach claimed.
+
+---
+
 ## Latest Main SEO continuation — 2026-12-31 14:44 +08
 
 See [14:44 Main continuation and network-path map](main-site-plan/checkpoints/2026-12-31-1444-network-flow-google-guidance.md). PR #998 is the latest merged documentation checkpoint before this work; application/Production baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. The persistence matrix now maps WHOIS → RDAP/IANA, HTTP Status → visitor-supplied target, On This Day → static dataset, and API Debugger/API Studio explicit Send/Run → first-party relay → target. Source-confirmed FAQ/EN-ZH privacy-copy discrepancies remain held under #787, #730 and formal S1–S12 / S1′ clearance. Rechecked Google's Dec 29 year-end recap, AI optimization guide and recent Community sitemap discussions. Main-only, 121 routes / 26 clusters, all-free/local-first, no-traffic and WSL no-claim boundaries remain unchanged.
