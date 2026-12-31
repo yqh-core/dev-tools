@@ -1,3 +1,9 @@
+## Latest Main continuation — 2026-12-31 12:51 +08
+
+See [the 12:51 live Main status reconciliation](checkpoints/2026-12-31-1251-main-status-reconciliation.md). PR #988 and #984 are merged; merge-SHA CI/Verify checks validate documentation/build only. Main remains gated by #730 marker parity (OPEN/fail-closed), #787 integrated persistence/privacy remediation (OPEN) and #196 AdSense/CMP owner evidence (BLOCKED/UNKNOWN). Preserve 121 canonical routes / 26 clusters, six-video method v1.0, Skill v1.0.6, 30% novelty safeguard, English-first single-URL architecture, S1–S12 / S1′ freeze and all-free/local-first. No traffic/Search Console data, WSL execution, application/public-copy/Production change or partner outreach.
+
+---
+
 ## Latest Main continuation — 2026-12-31 12:39 +08
 
 See [Google Search and monetization guardrails](checkpoints/2026-12-31-1239-google-search-monetization-guardrails.md). Verified the Search Central update RSS (latest December entry Dec 11) and current JS/canonical requirements; existing Main initial-HTML canonical/noindex source contract remains correct, so no code change is warranted. Added affiliate/lead monetization guardrails: qualify paid/affiliate links with `rel="sponsored"` (or acceptable `nofollow`), distinguish Google Ads lead-form restrictions from general publisher referrals, and never transfer tool inputs. #730 OPEN/fail-closed; #787 OPEN; #196 BLOCKED/UNKNOWN. Preserve Main-only, 121 routes / 26 clusters, six-video method v1.0, Skill v1.0.6, 30% novelty safeguard, S1–S12 / S1′ freeze and all-free/local-first. No traffic data, WSL execution, public-copy/Production change or partner outreach.
