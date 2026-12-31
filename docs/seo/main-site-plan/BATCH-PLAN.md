@@ -1,3 +1,16 @@
+## Latest Main SEO continuation — 2027-01-01 04:23 +08
+
+See [Google, Community and GitHub reconciliation](checkpoints/2027-01-01-0423-google-community-reconcile.md). PR #1043 merged as `d9d281f087bba7c15047a3e71c8bfc50bdd85758`; exact PR-head CI/Verify succeeded, post-merge CI #53032859260 and Verify #53032859002 were IN_PROGRESS at checkpoint time. This is documentation-only; application/Production baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. PR #1042 closed as superseded after conflict. Preserve Main-only scope, six-video methodology v1.0, Skill v1.0.6, 121 routes / 26 clusters, 116 primary keywords + 5 aliases, 30% novelty safeguard, English-first single-URL architecture, S1–S12 / S1′ freeze and all-free/local-first.
+
+- #730 OPEN/fail-closed; wait for natural deployment-transition evidence only.
+- #787 OPEN; prepare one integrated persistence/data-flow/clear-reset/EN-ZH/disclosure/regression batch, with protected legal copy held pending clearance.
+- #196 BLOCKED/UNKNOWN; require owner-side AdSense Sites, Policy Center and certified-CMP evidence.
+- Google Search Central's Dec 7 sitemap lastmod timezone/XML guidance and Dec 2 AI guide consolidation rechecked; current AI guidance requires no llms.txt, chunking or AI-only schema. Recent Community examples reinforce that sitemap submission is a hint, not a crawl/index guarantee; do not repeatedly resubmit unchanged files.
+- 18-repository inventory reconciled; sister-site SEO remains queued. WSL local execution does not bypass GitHub REST/GraphQL API rate limits. DigImg PR #393 is DRAFT and 5 ahead / 48 behind Main, with checks pending; do not merge or reuse its repo-scoped runner for Main.
+- No GSC/GA4/traffic/ranking/search-volume/ad-performance/revenue data accessed. No application, public copy, route, Production, infrastructure, consent, AdSense account, partner outreach, tracking or user-data change.
+
+---
+
 ## Latest Main SEO continuation — 2027-01-01 04:05 +08
 
 See [Main SEO continuation checkpoint](../checkpoints/2027-01-01-main-seo-continuation.md). PR #1039 was merged as `c65cd42b1a665452a00f61d8380753decdef334a`; the checkpoint is documentation-only and does not imply application/Production acceptance. Exact PR-head CI #53029951297 and Verify #53029951384 completed SUCCESS. Keep the application/Production source baseline `63719cfc0c1caad17798a47f0c0edf954ee92c13` separate from documentation HEAD.
