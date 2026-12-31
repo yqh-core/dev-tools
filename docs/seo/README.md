@@ -1,3 +1,9 @@
+## Latest Main SEO reconciliation — 2027-01-01 02:56 +08
+
+- [02:56 Main SEO reconciliation](main-site-plan/checkpoints/2027-01-01-0256-main-seo-reconciliation.md): reconciles merged PR #1031 and exact-head/post-merge CI+Verify, current January 2027 core-update notice, Search Central AI/JS/sitemap guidance and recent Community context. Preserves #730/#787/#196, WSL execution boundary, all-free commercialization and no-traffic rules. Documentation-only; no application, public-copy, Production, partner or user-data changes.
+
+---
+
 ## Latest Main SEO reconciliation — 2027-01-01 02:40 +08
 
 - [02:40 Google and Main reconciliation](main-site-plan/checkpoints/2027-01-01-0240-google-main-reconciliation.md): corrects the exact Main HEAD to `ef33b481b1db3aafa487c94b91e307487d75d73c`, separates the application/Production baseline, rechecks official Search Central guidance, and preserves #730/#787/#196, WSL, all-free and no-traffic boundaries. Documentation-only; no application, Production or partner changes.
