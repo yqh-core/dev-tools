@@ -1,3 +1,19 @@
+## Main continuation — 2026-12-31 08:15 +08
+
+- The [08:10 Main persistence-matrix continuation](main-site-plan/checkpoints/2026-12-31-0810-main-persistence-matrix-continuation.md) now includes qualitative competitor/user pain-point evidence: local-first privacy, clear data-flow disclosures, lightweight request-first workflows and import/export/Git portability.
+- Community posts are anecdotal and do not establish market demand, rankings or conversion. Use them to generate hypotheses, then validate against source, official competitor docs and concrete task tests.
+- The [58-key browser-persistence matrix](../privacy/MAIN_BROWSER_PERSISTENCE_KEY_MATRIX_2026-12-31.md) remains the #787 source-backed remediation artifact.
+
+---
+## Latest Main continuation — 2026-12-31 08:10 +08
+
+- [08:10 Main persistence-matrix continuation](main-site-plan/checkpoints/2026-12-31-0810-main-persistence-matrix-continuation.md).
+- [58-key browser-persistence matrix](../privacy/MAIN_BROWSER_PERSISTENCE_KEY_MATRIX_2026-12-31.md): source-derived from application baseline `63719cfc0c1caad17798a47f0c0edf954ee92c13`, covering 58 keys / 31 tool modules, known retention caps, clear/reset evidence, shared state, URL/export/handoff and network boundaries.
+- #730 remains OPEN/fail-closed; #787 remains OPEN pending integrated code/UX/regression/EN-ZH policy work after release and formal copy clearance; #196 remains BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence.
+- Main-only; preserve 121 routes / 26 clusters, six-video methodology v1.0, SEO Skill v1.0.6, 30% novelty safeguard, English-first single-URL, all-free/local-first and S1–S12 / S1′ freeze.
+- No traffic/Search Console data, local WSL execution, partner outreach, tool-input transfer, application/public-copy/Production change. Sister-site SEO remains queued.
+
+---
 ## Latest Main continuation — 2026-12-31
 
 - [PR #964 Main closeout and portfolio snapshot](main-site-plan/checkpoints/2026-12-31-post-964-main-closeout.md).
