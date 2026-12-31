@@ -1,3 +1,9 @@
+## Latest Main SEO continuation — 2026-12-31 10:20 +08
+
+See the [Google SEO Starter Guide delta](checkpoints/2026-12-31-1020-google-starter-guide.md). Reconciled the 2026-12-01 Google Search Central Starter Guide with SEO Skill v1.0.6 and all six modules. No word-count, heading-count, meta-keyword, URL-keyword or E-E-A-T-score tactics; preserve people-first task value, existing 121 routes / 26 clusters, 30% guide-novelty safeguard and S1–S12 / S1′ freeze. #730/#787/#196 gates unchanged. Main-only; no traffic/Search Console data, local WSL execution, application/public-copy/Production change or partner outreach.
+
+---
+
 ## Latest Main SEO continuation — 2026-12-31
 
 See the [PR #964 Main closeout and portfolio snapshot](checkpoints/2026-12-31-post-964-main-closeout.md). Main-only; preserve 121 canonical routes / 26 clusters, six-video methodology v1.0, SEO Skill v1.0.6, 30% novelty safeguard, English-first architecture, all-free/local-first and S1–S12 / S1′ freeze. PR #963 and #964 are merged; PR #964 exact-head CI/Verify and post-merge Main CI/Verify all succeeded for documentation/build only. Main HEAD at checkpoint is `1725c41aa078f551009474b01e125a6eed67f19a`. #730 OPEN/fail-closed; #787 OPEN with expanded persistence inventory; #196 BLOCKED/UNKNOWN; #64 remains source of truth. No traffic/Search Console data, local WSL execution, partner outreach, application/public-copy/Production changes or tool-input transfer.
