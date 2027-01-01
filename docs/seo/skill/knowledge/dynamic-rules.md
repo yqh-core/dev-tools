@@ -170,3 +170,21 @@ The principles reinforce three points relevant to DigDevBox: users come first; r
 5. Continue all-free/local-first. No GSC, GA4, traffic, rankings, clicks, impressions, query-volume, advertising-performance or revenue data was accessed for this update.
 
 **Maintenance boundary:** this is a knowledge-base update only. It authorizes no application code, route, public/legal copy, canonical, robots, Sitemap, consent, ad, infrastructure or Production change. Official documentation determines policy; Community posts provide qualitative context only.
+
+
+## Google Search Central — 404/410 handling and removed URLs (rechecked 2027-01-01)
+
+The Search Central documentation changelog records a 2026-11-27 expansion of its 404 troubleshooting guidance. The current [Troubleshoot Google Search crawling errors](https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors) page was last updated 2026-12-07 UTC and gives the following operational rules:
+
+- A genuine 404 or 410 for a URL that never existed or has been permanently removed is normal; it does not by itself cause a manual action or harm the site's overall indexing/ranking. Unknown, mistyped URLs can generally remain 404.
+- Known 404/410 URLs do not reduce Google's crawl-capacity limit or meaningfully consume crawl budget. Do not treat every reported 404 as a defect or redirect target.
+- Remove permanently removed URLs from XML sitemaps. Do not block those URLs in robots.txt when Google still needs to fetch the response and observe the 404/410.
+- Do not redirect unrelated removed URLs to the homepage and do not replace them with fake placeholder pages; Google may treat these as soft 404s. Use a permanent 301 only when an equivalent replacement page exists.
+- A custom 404 page may help users discover valid destinations, but the HTTP response must remain 404. A missing page returning 200 is a soft-404 risk.
+- For soft 404s where content still exists, inspect the rendered page, critical resources and response status before changing indexability.
+
+**DigDevBox application:** retain URL-intent-based disposition and exact HTTP/canonical/sitemap evidence. Preserve legitimate 404/410 responses; restore only accidentally removed content; use a one-hop 301 only for a genuinely equivalent replacement; remove retired URLs from the sitemap; never use a homepage catch-all or robots.txt block as a shortcut. Do not infer a current defect or make bulk changes from historic reason counts. This guidance supplements the existing URL-level reconciliation workflow; it does not authorize a crawl, Search Console inspection, route change, redirect, robots, sitemap or Production mutation.
+
+**Official sources checked 2027-01-01:**
+- [Search Central documentation updates — 2026-11-27](https://developers.google.com/search/updates)
+- [Troubleshoot Google Search crawling errors](https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors) (last updated 2026-12-07 UTC).
