@@ -1,3 +1,9 @@
+## Latest Main SEO continuation — 2027-01-01 23:22 +08
+
+See [23:22 Main SEO continuation](checkpoints/2027-01-01-2322-main-seo-continuation.md). Corrects dashboard wording: January 2027 core update is preannounced/scheduled, not a confirmed rollout. Main-only, 18 connected repositories, owner-local WSL2 with no API quota bypass; #730 OPEN/fail-closed, #787 OPEN behind integrated release/formal-copy gates, #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. No traffic data or app/public-copy/Production/partner changes.
+
+---
+
 ## Latest Main SEO continuation — 2027-01-01 18:41 +08
 
 See [18:41 Main SEO continuation checkpoint](checkpoints/2027-01-01-1841-main-seo-continuation.md). This reconciles PR #1058/#1059, Google's active January 2027 core update status, 404/410 guidance, current #730/#787/#196 gates, owner-local WSL2 boundaries and all-free affiliate/lead preparation. Documentation-only; no traffic/Search Console data, application, public-copy, Production, partner or user-data changes.
