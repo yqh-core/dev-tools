@@ -2852,3 +2852,9 @@ Official source: https://developers.google.com/search/updates (checked 2026-12-3
 - [Affiliate partner shortlist and lead guardrails](main-site-plan/commercialization/affiliate-partner-shortlist-and-lead-guardrails-2026-12-31.md): verified DigitalOcean application click-through via Awin, Awin / impact.com CPL marketplace caveats, and user-initiated named-recipient lead consent requirements.
 - PR #1003 (`53aa2f57`) and PR #1004 (`1ebc6ff9`) are merged; exact merge-SHA push CI and Verify both completed SUCCESS for documentation/build only. Application / Production source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
 - No traffic/Search Console data, application/public-copy/Production changes, partner applications, outreach, tracking, forms or user-data transfers. Main only; sister-site SEO remains queued.
+
+
+## Main SEO continuation — 2027-01-01 18:24 +08
+
+- [18:24 AI Search and Main closure checkpoint](main-site-plan/checkpoints/2027-01-01-1824-ai-search-main-closure.md): current Main GitHub reconciliation, official Google AI Search guidance translated into interactive-tool quality priorities, and #730 / #787 / #196 release and trust gates.
+- PR #1056's exact Main push CI #53124897559 and Verify #53124897545 passed for a knowledge-only update. Application / Production baseline remains separate; no traffic data, application code, public copy, Production or partner changes.
