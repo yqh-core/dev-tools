@@ -1,3 +1,9 @@
+## Search Central changelog date correction — 2027-01-01
+
+- [Google changelog date correction](main-site-plan/checkpoints/2027-01-01-1753-google-changelog-date-correction.md): corrects the 17:51 checkpoint's date regression. The JavaScript canonicalization and `noindex` clarifications are dated December 17 and 15, **2025**, respectively. December 2026 updates are separate; the latest is Dec 11 UGC forum/Q&A guidance, with Dec 7 sitemap `lastmod` timezone guidance. Source-verified against the live official changelog. Documentation-only; no application, public copy, Production, traffic, consent, advertising or partner changes.
+
+---
+
 ## Search Central changelog date correction — 2027-01-01 03:26 +08
 
 - [03:16 checkpoint correction](main-site-plan/checkpoints/2027-01-01-0316-post-merge-reconciliation.md): corrects the JavaScript canonicalization / `noindex` clarification dates to December 17 / 15, 2025, and separates the latest December 2026 changelog entries. The correction is source-verified against the official Search Central changelog. No application, public-copy, Production, traffic or account changes.
