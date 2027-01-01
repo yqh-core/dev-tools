@@ -1,3 +1,9 @@
+## Latest Main SEO continuation — 2027-01-01 23:22 +08
+
+See [23:22 Main SEO continuation](checkpoints/2027-01-01-2322-main-seo-continuation.md). Clarifies that Google's January 2027 core update is preannounced, not a confirmed live rollout; preserve no-reactive-change policy. Reconciles current Main-only scope, WSL2 limits and #730/#787/#196 gates. Documentation-only; no traffic data, application, legal copy, Production, consent, ads or partner changes.
+
+---
+
 ## Latest Main SEO continuation — 2027-01-01 04:23 +08
 
 See [Google, Community and GitHub reconciliation](../checkpoints/2027-01-01-0423-google-community-reconcile.md). PR #1043 merged as `d9d281f087bba7c15047a3e71c8bfc50bdd85758`; exact PR-head CI/Verify succeeded, while post-merge push CI #53032859260 and Verify #53032859002 were still in progress at checkpoint time. Application/Production source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Reconciled all 18 connected repositories; no separate WSL environment repository identified. DigImg PR #393 remains draft/diverged (5 ahead / 48 behind) with pending checks; WSL is local execution, not a GitHub API quota bypass. #730 OPEN/fail-closed; #787 OPEN behind integrated persistence/privacy/clear-reset/EN-ZH/formal-copy gates; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. Latest Search Central changelog, January 2027 Search Status notice and Dec 29–30 Community sitemap discussions reviewed. Preserve Main-only, all-free/local-first, six-video v1.0, Skill v1.0.6, 121 routes / 26 clusters, 116 primary keywords + 5 aliases, 30% novelty safeguard, S1–S12 / S1′ freeze and no-traffic constraints.
