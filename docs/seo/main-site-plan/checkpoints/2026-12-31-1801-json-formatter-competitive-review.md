@@ -81,3 +81,22 @@ No new route, schema layer, AI-only markup, `llms.txt`, artificial content expan
 ## Decision
 
 No immediate product-code change is safe under the current gates. The review has narrowed the next existing-route opportunity to the JSON Formatter's product-truth, diagnostic usefulness, large-input behavior and browser-local data controls, while preserving JSON Workspace as the advanced workflow destination.
+
+## Community feedback signals — 2027-01-01 (qualitative, low-confidence)
+
+A small public Reddit sample was reviewed to test whether the competitor task gaps above are reflected in developer discussions. These are self-selected, mostly self-promotional posts with very low vote counts; they are **directional user-language signals, not representative research, verified customer reviews, satisfaction scores or demand estimates**.
+
+- [Online JSON formatter privacy test discussion](https://www.reddit.com/r/SideProject/comments/1xkr1qk/i_tested_8_online_json_formatters_to_see_if_they/): the author reports that formatting/validation itself stayed client-side in the tools they could test, while save/share features and third-party page dependencies were the larger privacy distinction. A reply recommends testing the idle typing/paste period and offline behavior, not only the Format button. **Implication:** describe privacy per feature and data path; verify no hidden autosave/network path, and make a clear/reset action discoverable. Do not repeat the author's unverified sample counts as general facts.
+- [Developer's daily-use JSON formatter post](https://www.reddit.com/r/SideProject/comments/1wwsmfb/i_built_a_json_formatter_for_myself_and_now_use/): the author cites clutter/banner ads, line/column error localization, quick key/value search, and retaining work in localStorage as design motivations. This is a builder's account, not an independent review. **Implication:** prioritize a clean task surface, actionable parse diagnostics and honest local-persistence controls; avoid ad placements that obstruct the editor or results.
+- [JSON formatter and comparison workflow discussion](https://www.reddit.com/r/devtools/comments/1weep1p): the author describes unreadable one-line API responses and noisy diffs caused by object-key ordering; the proposed workflow normalizes object keys while preserving array order. **Implication:** keep advanced comparison and key-order normalization in the existing Diff/JSON Workspace task family rather than bloating the focused formatter.
+- [Large JSON workflow discussion](https://www.reddit.com/r/webdev/comments/1mykwob): participants discuss testing 5 MB input and wanting 20–40 MB support; later feedback mentions nested tree navigation, TypeScript conversion and schema generation. This is a small self-selected thread, not a benchmark or proof of broad demand. **Implication:** validate responsiveness with deterministic size/depth fixtures before making any size claims; route advanced exploration to JSON Workspace.
+
+### Priority refinement (no implementation authorized)
+
+1. Trust and data control: accurate browser-local persistence disclosure plus obvious clear/reset, coordinated with #787.
+2. Error usefulness: precise line/column and reproducible malformed-input fixtures; do not claim automatic repair unless implemented.
+3. Large/deep input reliability: measure with controlled synthetic fixtures and retain safe-integer fidelity.
+4. Workflow separation: formatter stays focused; tree/query/schema/diff breadth stays in existing JSON Workspace / Diff destinations with descriptive internal links.
+5. Future ads/referrals must not obstruct the editor, copy/download controls or result visibility; preserve the free tool without requiring consent to tracking or partner clicks.
+
+No route, keyword, title, public copy, schema, application source, ad, tracking, partner or privacy setting changed. This research does not clear #730, #787 or the S1–S12 / S1′ freeze; no product-code work is authorized by this note.
