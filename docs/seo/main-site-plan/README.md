@@ -1,6 +1,6 @@
 ## Latest Main SEO continuation — 2027-01-01 17:54 +08
 
-See [Google January 2027 update reconciliation](checkpoints/2027-01-01-google-january-core-update-reconciliation.md). Official Search Status Dashboard preannouncement reviewed: January core update is scheduled for January 2027 and names freshness in longer, complex queries; announcement is not evidence that rollout has started. Preserve substantive-change-only freshness, canonical parity and current Main gates (#730/#787/#196). WSL2 remains local execution only, not an API quota bypass. Main-only, all-free/local-first, no traffic/GSC/GA4/search-performance access, no application/public-copy/Production or monetization changes.
+See [Google January 2027 update reconciliation](checkpoints/2027-01-01-google-january-core-update-reconciliation.md). Official Search Status Dashboard preannouncement reviewed: January core update is scheduled for January 2027 and names freshness in longer, complex queries; announcement is not evidence that rollout has started. Preserve substantive-change-only freshness, canonical parity and current Main gates (#730/#787/#196). WSL2 is already operational per prior owner-side evidence; do not repeat setup. It remains local execution only and does not bypass GitHub API quotas. Main-only, all-free/local-first, no traffic/GSC/GA4/search-performance access, no application/public-copy/Production or monetization changes.
 
 ---
 
