@@ -38,9 +38,9 @@
 
 ## Google Search Central update — 2027-01-01
 
-- The current Search Central changelog clarifies JavaScript canonicalization on Dec 15, 2026: the canonical in rendered HTML must agree with the original HTML; if a canonical cannot be supplied in the original HTML, do not let JavaScript introduce a conflicting one.
-- The Dec 9, 2026 clarification says JavaScript `noindex` handling is not a stable mechanism. Do not inject `noindex` with JavaScript for pages that may need indexing.
-- Keep the crawl → render → index model, pre-rendered meaningful HTML, crawlable internal links, distinct task value and accurate metadata.
+- **Date correction:** JavaScript canonicalization guidance was added on **Dec 17, 2025**, and the JavaScript `noindex` clarification on **Dec 15, 2025**. The smaller-core-updates clarification is dated **Dec 9, 2025**. These are not December 2026 updates.
+- The latest 2026 Search Central changelog entries include Dec 11 UGC Fresh Data Program eligibility clarification, Dec 7 sitemap / W3C Datetime timezone and XML sitemap guidance, and Dec 2 consolidation of generative-AI documentation into the AI optimization guide.
+- Preserve the JavaScript SEO requirements: keep canonical signals consistent between original and rendered HTML; do not rely on JavaScript-injected `noindex` as a stable indexing control; maintain the crawl → render → index model, pre-rendered meaningful HTML, crawlable internal links, distinct task value and accurate metadata.
 - Sitemap submission is a discovery hint, not an indexing guarantee. Preserve canonical-only sitemap URLs and omit `lastmod` when a reliable content modification time is unavailable; never fabricate timestamps or repeatedly resubmit unchanged sitemaps.
 - Do not introduce an AI-only SEO system, mandatory `llms.txt`, forum/Q&A routes or schema that does not describe visible page content.
 - Affiliate links and paid placements must be clearly disclosed and qualified with `rel="sponsored"` (or acceptable `nofollow`). Thin affiliate pages and scaled low-value content are not acceptable.
