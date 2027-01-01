@@ -1,3 +1,9 @@
+## Latest Main SEO continuation — 2027-01-01 18:41 +08
+
+See [18:41 Main SEO continuation checkpoint](checkpoints/2027-01-01-1841-main-seo-continuation.md). PR #1058 (Google 404/410 handling) and #1059 (January 2027 core-update status correction) are merged; #1059 exact-head CI/Verify and merge-SHA push CI/Verify all passed documentation/build checks. Latest observed documentation commit at checkpoint creation: `fa0f805c90d0eaccdddf3ba1231e3122277bab2e`; application / Production baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. Google's live dashboard currently lists the January 2027 core update ACTIVE for Ranking; do not infer site-specific impact or make reactive changes. Preserve 121 routes / 26 clusters, 116 primary keywords + 5 aliases, six-video methodology v1.0, Skill v1.0.6, 30% novelty safeguard, S1–S12 / S1′ freeze, all-free/local-first and no-traffic boundary. #730 OPEN/fail-closed; #787 OPEN behind integrated release/formal-copy gates; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. WSL2 remains owner-local; no local execution or API quota bypass claimed. Affiliate terms refreshed, but applications/outreach remain NOT SENT pending privacy and disclosure gates. No application, public-copy, Production, consent, ads or user-data changes.
+
+---
+
 ## Latest Main SEO status correction — 2027-01-01 18:34 +08
 
 - Correct the earlier Issue #64 note: Google's Search Status Dashboard currently marks the **January 2027 core update ACTIVE**, with Ranking listed as the impacted product. The dashboard page was last updated 2027-01-01 00:27 PST and shows a start time of 2026-12-16 10:00 PST. Treat the rollout as active until Google marks it complete; do not infer DigDevBox-specific impact or make reactive content changes from ranking volatility.
