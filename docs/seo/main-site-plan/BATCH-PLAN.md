@@ -1,7 +1,5 @@
 ## Latest Main SEO execution — 2027-01-01 18:12 +08
 
-## Latest Main SEO execution — 2027-01-01 18:12 +08
-
 See [18:00 Main SEO continuation](checkpoints/2027-01-01-1800-main-seo-continuation.md) and the latest Main-only reconciliation in Issue [#64](https://github.com/yqh-core/dev-tools/issues/64).
 
 - PR [#1053](https://github.com/yqh-core/dev-tools/pull/1053) merged as `af145ea6dff1eb1ab5377cf9cce99d124d68ae58`; exact PR-head CI #53123412642 and Verify #53123412637 both SUCCESS. Documentation-only; post-merge push workflows were not returned, so no merge-SHA validation, application validation, Production acceptance, fresh crawl or Google indexing is claimed.
