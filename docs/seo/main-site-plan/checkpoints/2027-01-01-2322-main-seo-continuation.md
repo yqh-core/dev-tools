@@ -46,3 +46,22 @@ The merged JSON Formatter research (#1061) supports a focused existing-route imp
 5. Keep all sister-site SEO queued until Main closeout.
 
 Documentation-only checkpoint. It does not claim application validation, Production acceptance, Google indexing, partner approval or revenue.
+
+
+## Recent Search Central Community review — 2027-01-01
+
+A focused review of recent Google Search Central Community threads (Dec 26–31, 2026) reinforces, but does not replace, official documentation:
+
+- Sitemap processing/submission is not a promise of a page crawl or index. Repeatedly resubmitting an unchanged sitemap is not a reliable acceleration mechanism.
+- Ordinary internal links and discoverability matter. Where relevant, check whether key pages are linked through crawlable HTML anchors and whether URL Inspection identifies referring pages; avoid adding redundant links just to create link volume.
+- A passing live URL test is a point-in-time access check, not proof that Google has crawled or indexed the URL.
+- Separate technical eligibility (HTTP response, robots, canonical, rendered content) from Google's later crawl scheduling and indexing selection. A missing or delayed record alone does not prove a technical block or penalty.
+- Community responses are volunteer/peer guidance and site-specific anecdotes, not binding Google policy or evidence about DigDevBox. Apply only where corroborated by official documentation and Main's own source/crawl evidence.
+
+Representative threads:
+- https://support.google.com/webmasters/thread/482827204/two-urls-remain-discovered-with-no-recorded-crawl-despite-successful-sitemap-processing
+- https://support.google.com/webmasters/thread/483275989/sitemap-still-unprocessed-after-3-months-despite-successful-live-tests-and-verified-googlebot-logs
+- https://support.google.com/webmasters/thread/483111703/29-pages-indexed-on-dec-18-now-0-of-41-why-are-9-sitemap-urls-unknown-to-google
+- https://support.google.com/webmasters/thread/465917983/should-i-constantly-submit-my-sitemap-to-google-search-console-for-every-change
+
+These discussions do not justify any DigDevBox route, sitemap, indexing-request or content change. No GSC or traffic data was accessed.
