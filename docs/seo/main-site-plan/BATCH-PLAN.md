@@ -1,3 +1,15 @@
+## Latest Main SEO status correction — 2027-01-01 18:34 +08
+
+- Correct the earlier Issue #64 note: Google's Search Status Dashboard currently marks the **January 2027 core update ACTIVE**, with Ranking listed as the impacted product. The dashboard page was last updated 2027-01-01 00:27 PST and shows a start time of 2026-12-16 10:00 PST. Treat the rollout as active until Google marks it complete; do not infer DigDevBox-specific impact or make reactive content changes from ranking volatility.
+- PR #1058 merged as `43e15442e5db927e058cd9ab9fa87847f80dcc55`. It records Google's current 404/410 handling rules in `docs/seo/skill/knowledge/dynamic-rules.md`; exact-head Verify #53125957179 and CI #53125957574 both SUCCESS. The change is knowledge-only and does not authorize URL, redirect, robots, sitemap, crawl or Production mutations. No post-merge push workflow runs were returned at this checkpoint.
+- Preserve legitimate 404/410 responses, remove permanently retired URLs from XML sitemaps, do not block those URLs in robots.txt, do not redirect unrelated URLs to the homepage, and use a 301 only for an equivalent replacement. Keep soft-404 diagnosis separate from genuine removals.
+- Keep application/Production baseline `63719cfc0c1caad17798a47f0c0edf954ee92c13` separate from documentation Main HEAD. #730 remains OPEN/fail-closed; #787 remains OPEN for the integrated source/persistence/clear-reset/EN-ZH policy/regression batch after release and formal-copy clearance; #196 remains BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence.
+- Main only; 121 canonical routes / 26 clusters / 116 primary keywords + 5 aliases; six-video methodology v1.0; SEO Growth Engineering Skill v1.0.6; English-first single-URL model; all-free/local-first; S1–S12 / S1′ freeze. Sister-site SEO remains queued.
+- WSL boundary: the connected installed-repository search did not surface a separate WSL-named repository. Existing Main WSL2 Ubuntu 24.04 remains owner-local; this session cannot execute the owner's local shell. Local WSL execution may provide local build/test capacity but does not bypass GitHub REST/GraphQL API limits or create a GitHub status check. Do not claim the newly described environment was inspected or executed until its exact repository/entrypoint is accessible.
+- No GSC, GA4, traffic, rankings, clicks, impressions, search volume, ad performance or revenue data accessed. No app source, public/legal copy, Production, consent, ads, partner outreach, tracking, lead forms or user-data transfer changed.
+
+---
+
 ## Latest Main SEO validation closeout — 2027-01-01
 
 The post-merge workflow lookup has now closed the documentation-only validation gaps for the latest three continuation PRs:
