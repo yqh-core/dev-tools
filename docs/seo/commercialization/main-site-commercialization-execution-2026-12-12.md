@@ -1,3 +1,30 @@
+## Official partner-program recheck — 2027-01-01
+
+This is a program-terms check only. It does not activate monetization, authorize partner outreach, or establish site traffic, audience size, conversion, approval or revenue.
+
+### DigitalOcean: distinguish affiliate links from registered B2B opportunities
+
+- The current official [DigitalOcean Affiliate Program](https://www.digitalocean.com/affiliates) advertises 10% of a referred new paying customer's monthly spend for 12 months.
+- The official page's actual “Become an affiliate” link resolves to the Awin merchant profile, even though nearby page copy still says CJ / Commission Junction. The current Awin profile lists a 30-day attribution period and the same 10%-for-12-months commission description. Record the link-target discrepancy rather than guessing which network account is authoritative; confirm the active network and final terms during application.
+- Separately, DigitalOcean's [Partner Terms](https://www.digitalocean.com/legal/partner-terms-and-conditions) define Channel Partner and ISV Partner tracks. Approved opportunity registrations may receive 60-day protection for Engaged Partners or 90-day protection for Strategic Partners. Registration requires prospect identity/contact details, workload/use case, estimated opportunity value and the partner's expected role. This is a B2B opportunity-registration process, not a guaranteed pay-per-lead price list; actual compensation is governed by the applicable Program Guide and approval.
+- Decision: affiliate link is the lower-friction content referral candidate. Registered B2B leads are a separate later path and must not be submitted without a lawful basis, clear notice and the prospect's explicit permission to share the named contact details with DigitalOcean.
+
+### Zoho Catalyst: current affiliate economics and constraints
+
+- The official [Catalyst Affiliate Program](https://catalyst.zoho.com/affiliate-program.html) currently advertises free enrollment, no minimum sales requirement, 15% of qualifying Catalyst invoice value for the first two years, and a 90-day cookie.
+- Commission is conditional: the referral must become a paid production customer; free sandbox use or a project that never produces an invoice does not qualify. The affiliate and referred customer must use the same data center for attribution. The published FAQ says payout can be requested after unpaid commissions reach US$100.
+- The [Affiliate Program Agreement](https://catalyst.zoho.com/affiliate-program-agreement.html) also requires clear paid-partnership disclosure and prohibits using affiliate links for the affiliate's own purchases.
+- Decision: plausible audience fit for developer tutorials / deployment use cases, but not a pay-per-lead program. Do not imply every signup earns commission.
+
+### Commercial operating boundary
+
+- Keep every DigDevBox product and feature free. Monetization is limited to clearly disclosed, relevant referrals and separately approved lead partnerships; do not insert promotional friction into the core tool workflow.
+- Never sell, export or transmit tool inputs, credentials, API requests/responses, uploaded files, browser storage, saved workspaces or code as leads. A future lead form must be separate, optional and user-initiated, with named recipient, exact purpose, minimal contact fields, explicit consent, retention/deletion terms and a revocation route.
+- No partner application, email, lead registration, tracking link, CTA, form, ad placement, consent/CMP change or third-party data transfer is made by this research checkpoint. Partner outreach remains gated by site readiness, formal disclosure/privacy clearance and partner-term review.
+- Do not fabricate traffic, audience, conversions or case studies in applications. Where an application asks for those, state that the site is in development / early-stage and provide only verified product, content and audience-scope facts.
+
+---
+
 ## Latest commercialization status — 2026-12-28 (all-free / SEO-led / future partner channels authorized but gated)
 
 - **Owner decision update:** every DigDevBox-branded product and user-facing feature remains free. Google organic Search remains the primary acquisition channel. This does not authorize subscriptions, paywalls, paid APIs, paid downloads, accounts, checkout or feature gating.
