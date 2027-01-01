@@ -141,3 +141,32 @@ The principles reinforce three points relevant to DigDevBox: users come first; r
 **DigDevBox application:** continue measuring product quality through source-backed task completion, correct outputs, edge cases, actionable errors, recovery, accessibility and truthful data-flow disclosure. Do not invent an E-E-A-T score, target word count, AI-specific ranking tactic, special schema layer or query-fanout page set. Preserve the existing route/cluster architecture and six-video methodology. No route, content, metadata, canonical, robots, Sitemap or Production change is authorized by this knowledge update.
 
 **Sources checked 2026-12-31:** [Search Central documentation updates](https://developers.google.com/search/updates); [Our principles for ranking results](https://developers.google.com/search/docs/ranking/principles-for-ranking-results); [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide); [Helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content).
+
+
+## Google Search Central — 2026 year-end review and current applicability (checked 2027-01-01)
+
+**Official sources reviewed:**
+- [Latest Search Central documentation updates](https://developers.google.com/search/updates)
+- [Thank you, 2026! — Search Central year-end recap (2026-12-29)](https://developers.google.com/search/blog/2026/12/thank-you-2026)
+- [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
+- [Troubleshoot crawling errors](https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors)
+- [Google Search Central Community — indexing and ranking FAQ](https://support.google.com/webmasters/community-guide/368537385/google-search-indexing-and-ranking-faq?hl=en)
+
+### What changed / what did not
+
+- The Dec 29 year-end recap summarizes 2026 Search and Search Central work, including the generative-AI optimization guide, attribution/factuality guidance, AI-related reporting, crawling documentation and refreshed fundamentals. It is a recap, not a new DigDevBox-specific ranking rule.
+- The live documentation changelog's latest 2026 entries remain Dec 11 (UGC Fresh Data Program), Dec 9 (explicit video file crawling) and Dec 7 (Sitemap XML / timezone-qualified W3C Datetime `lastmod`). The UGC and explicit-video changes do not apply to DigDevBox's current developer-tool product.
+- The Dec 7 Sitemap clarification remains applicable: use valid XML; when a time is included in `lastmod`, include a timezone; only report significant, verifiable page changes. Do not set `lastmod` to routine build/deploy time.
+- Google's JavaScript SEO guide reiterates the crawl → render → index processing model, crawlable `href` links, consistent original/rendered canonical URLs, caution with initial `noindex`, and the practical value of server-side/pre-rendered HTML for users and crawlers. A successful HTTP 200 or render does not guarantee indexing.
+- Google's crawling troubleshooting guide reiterates that Sitemap inclusion is a hint, not a guarantee; standard crawlable internal links and useful page content remain important. Avoid repeated unchanged Sitemap submissions, irrelevant URLs, redirect chains and low-value duplicate/parameter pages.
+- Community FAQ material is useful for interpreting common questions, but individual cases are not authoritative diagnoses or ranking evidence. Do not turn anecdotal reports into bulk site changes.
+
+### DigDevBox operating decision
+
+1. Keep the existing 121 canonical routes / 26 clusters and current keyword-to-URL map; no route expansion or parallel AI SEO layer.
+2. Preserve crawlable HTML links, canonical/source/render parity, meaningful status codes and accurate Sitemap entries.
+3. Prioritize actual task completion and product truth on existing routes. The open #787 persistence/privacy/source-to-copy reconciliation is a content-quality and trust prerequisite; do not publish piecemeal copy while its integrated acceptance and formal-copy gates remain open.
+4. Keep #730 deployment-transition marker parity fail-closed; docs-only checks are not Production acceptance.
+5. Continue all-free/local-first. No GSC, GA4, traffic, rankings, clicks, impressions, query-volume, advertising-performance or revenue data was accessed for this update.
+
+**Maintenance boundary:** this is a knowledge-base update only. It authorizes no application code, route, public/legal copy, canonical, robots, Sitemap, consent, ad, infrastructure or Production change. Official documentation determines policy; Community posts provide qualitative context only.
