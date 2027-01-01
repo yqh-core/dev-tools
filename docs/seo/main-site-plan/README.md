@@ -1,3 +1,9 @@
+## Latest Main SEO continuation — 2027-01-01 18:41 +08
+
+See [18:41 Main SEO continuation checkpoint](checkpoints/2027-01-01-1841-main-seo-continuation.md). This reconciles PR #1058/#1059, Google's active January 2027 core update status, 404/410 guidance, current #730/#787/#196 gates, owner-local WSL2 boundaries and all-free affiliate/lead preparation. Documentation-only; no traffic/Search Console data, application, public-copy, Production, partner or user-data changes.
+
+---
+
 ## Latest Main SEO continuation — 2027-01-01 18:00 +08
 
 See [18:00 Main SEO continuation](checkpoints/2027-01-01-1800-main-seo-continuation.md). PR #1052 merged as `f8558876a5fc08e868a7bb9297127d0da62eed15` after exact-head CI #53122607871 and Verify #53122607903 succeeded. Post-merge push CI/Verify were not returned at inspection; no app/Production/crawl/index acceptance is implied. Google Search Central Dec 7 sitemap/lastmod and Dec 2 AI optimization guidance rechecked; Community sitemap/URL Inspection discussions treated as anecdotal only. Main gates unchanged: #730 OPEN/fail-closed, #787 OPEN behind integrated persistence/privacy/clear-reset/EN-ZH/formal-copy gates, #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. WSL2 remains owner-local and does not bypass GitHub API quotas. Main-only, all-free/local-first, no traffic/GSC/GA4/search-performance access, no partner outreach or user-input transfer.
