@@ -1,3 +1,9 @@
+## Latest Main SEO continuation — 2027-01-01 18:10 +08
+
+See [17:36 post-merge continuation](checkpoints/2027-01-01-1736-post-merge-continuation.md). PR #1046 merged as `f123af320ac9d0a2fa60e17e9c29e5f87725117c`; exact-head CI/Verify and post-merge push CI/Verify all SUCCESS. Documentation-only; application/Production source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #730 OPEN/fail-closed; #787 OPEN behind one integrated persistence/privacy/clear-reset/EN-ZH/regression batch and formal-copy gate; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. Current Search Central changelog and qualitative Community/competitor evidence rechecked. Preserve Main-only scope, six-video v1.0, Skill v1.0.6, 121 canonical routes / 26 clusters, 116 primary keywords + 5 aliases, 30% novelty safeguard, S1–S12 / S1′ freeze and all-free/local-first. No traffic/GSC/GA4/search-performance data accessed; no app/Production/public-copy/monetization changes. WSL remains owner-local; no shell execution or API quota bypass claimed. Sister-site SEO remains queued.
+
+---
+
 ## Latest Main SEO live reconciliation — 2027-01-01 04:19 +08
 
 See [04:19 live reconciliation](../checkpoints/2027-01-01-0419-main-seo-live-reconciliation.md). PR #1041 merged as `885b7ac9686d05083bb04732d1a5270e6d0456f0`; its Awin publisher-inquiry correction is documentation-only and the inquiry remains unsent. Application/Production source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #730 OPEN/fail-closed; #787 OPEN for one integrated source/privacy/clear-reset/EN-ZH/formal-copy batch; #196 BLOCKED/UNKNOWN. WSL repo identity remains unconfirmed in the 18-repository connected inventory. Main only; all-free/local-first; no traffic/GSC/GA4/ranking/revenue data.
