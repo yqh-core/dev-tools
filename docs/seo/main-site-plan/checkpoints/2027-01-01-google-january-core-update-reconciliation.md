@@ -49,7 +49,7 @@ Requires current owner-side AdSense Sites, site-detail, Policy Center and Privac
 
 ## WSL execution boundary
 
-The Main WSL2 runbook is docs/operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md. It supports detached exact-SHA local validation with Node.js 22.16.0 and pnpm 9.11.0. WSL can avoid a hosted runner for that local execution; it does not bypass GitHub REST/GraphQL API quotas, permissions, or artifact/cache limits. The connected repository inventory contains 18 repositories and no separately named WSL repository; the existing Ubuntu WSL2 environment and DigImg-scoped digimg-wsl2 runner must remain distinct. This GitHub session cannot execute the owner's local WSL shell, so no local run is claimed.
+The Main WSL2 runbook is docs/operations/WSL2_MAIN_SITE_LOCAL_VALIDATION.md. It supports detached exact-SHA local validation with Node.js 22.16.0 and pnpm 9.11.0. WSL can avoid a hosted runner for that local execution; it does not bypass GitHub REST/GraphQL API quotas, permissions, or artifact/cache limits. The connected repository inventory contains 18 repositories and no separately named WSL repository. Existing owner-side records confirm Ubuntu 24.04.5 / WSL2 was already operational by 2026-12-20, and the DigImg-scoped digimg-wsl2-01 runner completed a real CI job on 2026-12-21; current runner availability was not rechecked here. Do not repeat first-time WSL/Chromium setup. Keep that DigImg runner repo-scoped and distinct from Main's local WSL2 runbook. This GitHub session cannot execute the owner's local WSL shell, so no new local run is claimed.
 
 ## Next execution order
 
