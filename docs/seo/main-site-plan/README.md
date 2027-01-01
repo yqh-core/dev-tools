@@ -1,3 +1,9 @@
+## Latest Main SEO continuation — 2027-01-01 17:54 +08
+
+See [Google January 2027 update reconciliation](checkpoints/2027-01-01-google-january-core-update-reconciliation.md). Official Search Status Dashboard preannouncement reviewed: January core update is scheduled for January 2027 and names freshness in longer, complex queries; announcement is not evidence that rollout has started. Preserve substantive-change-only freshness, canonical parity and current Main gates (#730/#787/#196). WSL2 is already operational per prior owner-side evidence; do not repeat setup. It remains local execution only and does not bypass GitHub API quotas. Main-only, all-free/local-first, no traffic/GSC/GA4/search-performance access, no application/public-copy/Production or monetization changes.
+
+---
+
 ## Latest Main SEO continuation — 2027-01-01 17:51 +08
 
 See [17:51 live Main reconciliation](checkpoints/2027-01-01-1751-live-main-reconciliation.md). Documentation Main HEAD `eefa76524e8880ee47902328bb4adb61b34e3865` (PR #1047) has exact push CI #53121404337 and Verify #53121404370 SUCCESS. Application / Production source baseline remains `63719cfc0c1caad17798a47f0c0edf954ee92c13`. #730 OPEN/fail-closed; #787 OPEN behind integrated persistence/privacy/clear-reset/EN-ZH/regression and formal-copy gates; #196 BLOCKED/UNKNOWN pending owner-side AdSense/CMP evidence. Google Search Central Dec 15 canonical and Dec 9 JavaScript noindex clarifications reviewed. Main only, all-free/local-first, six-video v1.0, Skill v1.0.6, 121 routes / 26 clusters, 116 primary keywords + 5 aliases, S1–S12 / S1′ freeze. No traffic/GSC/GA4/search-performance data accessed. WSL remains owner-local and does not bypass GitHub API quotas. Sister-site SEO remains queued.
