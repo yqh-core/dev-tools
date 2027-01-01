@@ -1,3 +1,17 @@
+## Latest Main SEO validation closeout — 2027-01-01
+
+The post-merge workflow lookup has now closed the documentation-only validation gaps for the latest three continuation PRs:
+
+- PR #1054 merge SHA `1ae1d803da576dd61bba0081f853bf0c6acda588`: push CI #53123961711 SUCCESS; Verify #53123961727 SUCCESS.
+- PR #1053 merge SHA `af145ea6dff1eb1ab5377cf9cce99d124d68ae58`: push CI #53123526933 SUCCESS; Verify #53123526903 SUCCESS.
+- PR #1052 merge SHA `f8558876a5fc08e868a7bb9297127d0da62eed15`: push CI #53122734779 SUCCESS; Verify #53122734880 SUCCESS.
+
+These are exact merge-SHA documentation/build checks. Docs-only classification skips application validation and does not establish a new app deployment, Production acceptance, fresh crawl, Google indexing or user outcomes. Keep the application/Production baseline separate at `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
+
+The current gates remain unchanged: #730 OPEN/fail-closed for deployment-transition marker parity; #787 OPEN for the integrated persistence/data-flow/clear-reset/point-of-use disclosure/EN-ZH policy/regression batch after release and formal-copy clearance; #196 BLOCKED/UNKNOWN pending owner-side AdSense Sites, Policy Center and Privacy & Messaging/certified-CMP evidence. Main only; sister-site SEO queued; all tools free/local-first; no traffic or Search Console performance data accessed; no partner outreach or tool-input transfer.
+
+---
+
 ## Latest Main SEO execution — 2027-01-01 18:12 +08
 
 See [18:00 Main SEO continuation](checkpoints/2027-01-01-1800-main-seo-continuation.md) and the latest Main-only reconciliation in Issue [#64](https://github.com/yqh-core/dev-tools/issues/64).
