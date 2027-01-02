@@ -94,3 +94,41 @@ Reject any partner that asks to receive tool inputs, hidden tracking or undisclo
 - No GSC, GA4, traffic, clicks, impressions, rankings, search volume, conversion, ad-performance or revenue data was accessed.
 
 **Next step:** after #730 and #787 are closed, re-check live program terms and eligibility, then obtain explicit owner approval for one candidate and one task-relevant placement. Keep the lead-sale model separate and unimplemented until a named provider and contract pass privacy/security review.
+
+
+---
+
+## 2027-01-02 regional onboarding and publisher-fit recheck
+
+**Checked:** 2027-01-02 · **Status:** RESEARCH ONLY / NO APPLICATION OR OUTREACH SENT.
+
+### Awin publisher onboarding: regional fee discrepancy
+
+The current official Awin pages are inconsistent about the publisher sign-up deposit:
+
+- Awin US FAQ says publishers pay a refundable **US$1 deposit** and describes refund timing in its publisher FAQ: https://www.awin.com/us/faqs
+- Awin GB FAQ says publisher signup is **free with no deposit or signup fee**: https://www.awin.com/gb/faqs
+- Awin's GB application-process article also says publisher applications have no deposit or joining fee: https://www.awin.com/gb/compliance-and-regulations/application-process-and-joining-fee
+
+Do not generalize either statement to a Taiwan-based applicant or assume the fee based only on the target audience. The actual signup flow and selected primary region must be checked before submission; Awin's publisher guidance says primary region refers to where most of the audience/business activity is, not simply the applicant's residence. If a fee appears, stop and verify the exact amount, refund condition and applicable publisher terms before paying.
+
+Awin's official GB FAQ also confirms that multiple websites can be managed under one publisher account with separately personalized tracking links and individual promotional-space listings. This is an account capability, **not** proof that every listed domain or every advertiser program is automatically approved. Each promotional property and advertiser's terms still need accurate disclosure and review.
+
+### CPL capability boundary
+
+Awin's US FAQ describes CPL as payment for a genuine lead action such as a completed inquiry, quote request, callback request or brochure request. This establishes that CPL is a supported network model, not that a suitable developer/DevOps advertiser is currently available or will accept DigDevBox. Check each advertiser's actual programme terms and lead-validation rules inside the approved publisher account before considering a campaign.
+
+Sources:
+- https://www.awin.com/us/faqs
+- https://www.awin.com/gb/faqs
+- https://www.awin.com/gb/compliance-and-regulations/application-process-and-joining-fee
+
+### Application readiness decision
+
+- Keep DigitalOcean/Awin and Zoho Catalyst as research candidates only; no application, account, email, link, cookie, tag or placement is created by this recheck.
+- Awin's current publisher application is an online sign-up flow. Email to `approvals@awin.com` is appropriate for application/compliance questions or an unsuccessful application, not a substitute for submitting the publisher form.
+- Do not submit invented audience or traffic figures. If a network asks for monthly audience size, leave it unknown until the owner supplies an approved figure; do not query GSC, GA4 or traffic reports to fill the field.
+- Existing email templates in `partner-outreach-preparation.md` remain the single source of truth. Adapt only after #730 and #787 close, the final region/program terms are checked, and the owner approves the named programme and final wording.
+- Qualified-lead transfer remains a separate model requiring a named recipient, minimum justified fields, explicit unbundled consent, retention/deletion terms and a partner contract. No tool input, code, credentials, file, API payload, browser storage or saved workspace may be used as a lead.
+
+**No traffic, Search Console, GA4, ranking, conversion, ad-performance or revenue data was accessed. No user data was transferred.**
