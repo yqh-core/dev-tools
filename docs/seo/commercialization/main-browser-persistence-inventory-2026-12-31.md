@@ -3,7 +3,7 @@
 ## Scope and evidence boundary
 
 - Repository: `yqh-core/dev-tools`; application-source baseline: `63719cfc0c1caad17798a47f0c0edf954ee92c13`.
-- Read-only source pass: all 134 `src/tools/**/*.vue` files, all 282 non-test `src/tools/**/*.{ts,js}` files, and all 148 non-tool `src/**/*.{vue,ts,js}` files were inspected for VueUse storage helpers and browser persistence primitives. Relevant policy, API Studio, consent and tool files were fetched directly.
+- Recursive tree/path inventory at the source baseline enumerated 566 production-code candidate paths: 134 `src/tools/**/*.vue` files, 282 non-test `src/tools/**/*.{ts,js}` files, and 148 non-tool `src/**/*.{vue,ts,js}` files. This is path coverage, not proof that every candidate's contents were read. Content-level review was bounded to the exact source files listed in this document and its dated addenda; it did not inspect all 566 candidate contents. The 58 distinct tool keys below are confirmed findings, not an exhaustive proof that no additional persistence or network paths exist.
 - This is source-level inventory, not a browser-runtime or Production verification. It does not prove every code path executes or that the listed stores are the only storage mechanisms in all dependencies.
 - No GSC, GA4, traffic, ranking, ad-performance or revenue data was accessed. No tool input was submitted or transmitted during this review.
 
@@ -183,3 +183,8 @@ The callsite queues anonymous tool/event/timestamp/session/sequence events and f
 - Preserve S1–S12 / S1′ public-copy freeze, #730 Production marker-parity gate and #196 AdSense/CMP gate.
 - No GSC, GA4 reports, traffic, ranking, ad-performance or revenue data were accessed.
 - No product code, public policy, consent settings, collector configuration, deployment or partner integration was changed.
+
+
+## 2027-01-02 scope clarification
+
+The original scope wording above has been corrected to distinguish the complete recursive path inventory from semantic source-content inspection. The 566 count describes enumerated production-code paths only; it must not be represented as 566 files whose contents were all audited. The 58 tool storage keys and separately listed shared/API Studio/consent paths are confirmed source findings. Remaining helper, callsite, endpoint, configuration and runtime coverage stays open under Issue #787 until individually evidenced. This clarification does not change any product behavior, public privacy wording, consent configuration, deployment or commercial integration.
