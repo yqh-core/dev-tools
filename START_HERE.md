@@ -1,15 +1,27 @@
-## 2026-12-11 live continuation — API Studio owner-reopened; Main 8f35f0186135
+## 2027-01-02 live continuation — all-free SEO and privacy/commercial readiness
 
-- Explicit owner instruction in the current execution request supersedes the 2026-12-03 API Studio FROZEN policy. API Studio is again the highest product priority; this does not reopen Relay/account/security gates or authorize hosted Vault, team sync, billing, Cloudflare, DNS, secrets, load testing or Production configuration changes.
-- Main HEAD at inspection: 8f35f01861355c65fac28dd29799627dba6d07b5; exact Main CI #48598331303 and Verify #48598329333 are SUCCESS.
-- The previous blocking code WIP, PR #504, is merged at 74916644d0273bbf7d86be7bd95383be92b92008. Its runtime scope was Main P2 tools, not API Studio. No API Studio code PR was opened in this run.
-- API Studio's Postman Environment v2 import/export, backup v5, auth inheritance, response inspector, assertion re-evaluation and Collection Run History are already shipped. Do not duplicate them.
-- Current source audit confirms a specific portability boundary: EnvStore.collection and its metadata are workspace-wide name/value maps; the workspace persists one root CollectionNode; importing a second Postman collection into a non-empty tree merges its items into that root. The Postman v2.1 matrix explicitly leaves Collection variable[] unsupported. This is not safely fixed by silently copying variables into the shared map: two imported collections can contain same-name, different-value variables, and merged requests would lose their original scope.
-- Next candidate is a collection-aware import/variable-scope vertical slice, beginning with a data-model decision for preserving collection identity through import/merge, request execution, Runner, backup/restore and export. Acceptance must include two collections with colliding variable names and different values, nested folders, stable IDs, disabled/secret metadata, merge/replace conflict preview, safe export, legacy migration and no Relay calls during preview. Keep pm.collectionVariables bound to the current collection context; do not extend unsupported pm.* APIs.
-- Competitor research checked 2026-12-11: Postman v12 documents separate collection/environment/global portability and explicit variable scopes; Bruno v4.4.0 highlights value-preserving OpenAPI sync, sensitive-field cues and context actions; JetBrains HTTP Client remains a strong editor/environment/run-configuration benchmark. These are workflow references, not parity requirements.
-- Production and local test boundary: this run used GitHub source/API evidence only. No local checkout/runtime was available, no local tests were run, and no live Production browser journey or fresh API Studio smoke was executed. Existing production acceptance evidence remains historical; no new Production acceptance is claimed.
-- One other docs-only PR #506 recorded the previous checkpoint against Main 974c97a; its content is stale because it still says PR #504 is active. It will be superseded by this current-Main handoff rather than merged as-is.
-- Next action: after the current repository code WIP slot is clear, implement the collection identity/scope contract as one complete code + unit + browser + guide + backup/export batch; validate on one exact head and verify the independent API Studio Production journey after merge.
+**Current Main HEAD:** `f0a3e5fc6fc5224b5b2504d81df325556e18e460` (docs-only privacy inventory checkpoint). This replaces the stale 2026-12-11 top-level handoff; historical sections below are retained as history, not current instructions.
+
+### Current authoritative Main work unit
+
+- **Issue #787 OPEN — privacy/source-of-truth inventory.** Current source review has identified browser-local persistence across JSON Formatter, JSON Workspace and API Debugger, including plaintext local credential/header storage, plus the one-time JSON Workspace handoff. The Pages Functions/relay path inventory now distinguishes user-directed RDAP, Website Status and API relay requests from local persistence and rate-limit metadata.
+- The complete source tree has a 565-file `src/` production inventory, but a complete content-level persistence/network scan is **not yet complete**. Remaining work: scan all relevant source files, map each stored value/key/record to purpose, sensitivity, clear/reset path and network destination, verify usable clear/reset behavior, add drift regression coverage, and complete formal EN/ZH policy review. Do not change protected public copy before the existing S1–S12 / S1′ review gate.
+- **Issue #730 OPEN / fail-closed.** Production build-marker parity remains a separate gate. Wait for the next natural Main deployment and perform paired probes; no dummy deployment, cache purge, Cloudflare/DNS mutation or assertion weakening.
+- **Issue #196 BLOCKED / UNKNOWN.** AdSense Sites approval, Policy Center/Regulatory-TCF status and Privacy & Messaging/certified CMP evidence require owner-side confirmation. An ads.txt file or analytics consent prompt is not proof of ad approval or advertising consent.
+- The current Main inventory and relay evidence are source-level findings only. No local WSL execution, fresh tests, complete runtime verification or new Production acceptance is claimed in this checkpoint.
+
+### All-free SEO and future revenue boundary
+
+- All tools and normal user-facing product functions remain free; Google organic Search remains the intended acquisition channel. Do not access GSC clicks/impressions/CTR/rankings, GA4, traffic, ad-performance or revenue reports.
+- Future revenue may include approved contextual advertising, disclosed task-relevant affiliate referrals and separately user-initiated CPL/CPA referrals. A lead must be submitted through a separate optional flow with a named recipient, purpose, minimum fields, explicit consent, retention/deletion and withdrawal terms.
+- Never use or transfer pasted code, JSON, files, images, EXIF, API keys, headers, request/response bodies, browser storage, histories, stream URLs or any tool-derived usage data as leads or targeting data.
+- Affiliate terms recheck PR [#1066](https://github.com/yqh-core/dev-tools/pull/1066) is merged. DigitalOcean/Awin and Zoho remain research candidates only; Awin's US/GB publisher FAQ deposit wording differs, so do not infer the applicable fee or region for this publisher. Existing [partner outreach preparation](docs/seo/commercialization/partner-outreach-preparation.md) remains the single source of truth for English drafts; do not create duplicate templates.
+- No publisher account, affiliate application, email, lead form, tracking integration, commercial placement or third-party data transfer has been created or activated. Existing outreach hold remains until #730 and #787 are cleared, exact current programme terms are rechecked, and the owner approves the named programme and final wording. Never invent audience or performance figures.
+
+### Next execution slice
+
+Continue **#787 only** as the current bounded Main work unit: finish the complete source-content persistence/network inventory and clear/reset mapping, then regression coverage and formal bilingual policy review. Use the owner's approved WSL2/local path for exhaustive scanning and runtime acceptance; this GitHub-only session cannot execute that local environment. Do not dispatch duplicate or billing-blocked Actions, and do not claim tests passed. Keep API Studio, DigImg and other sites under their own repository plans and gates; portfolio-wide commercialization status is tracked separately in the DigDevBox Design System repository.
+
 
 ---
 
