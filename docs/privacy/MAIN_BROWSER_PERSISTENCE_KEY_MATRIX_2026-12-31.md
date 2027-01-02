@@ -2,7 +2,7 @@
 
 **Status:** SOURCE-INVENTORY / DOCUMENTATION BASELINE — NOT RUNTIME-VERIFIED  
 **Repository:** `yqh-core/dev-tools`  
-**Application source baseline:** `63719cfc0c1caad17798a47f0c0edf954ee92c13`  
+**Application source baseline (initial 58-key inventory):** `63719cfc0c1caad17798a47f0c0edf954ee92c13`  
 **Tracking issue:** [#787](https://github.com/yqh-core/dev-tools/issues/787)
 
 ## Purpose and boundaries
@@ -184,3 +184,33 @@ This is a source-confirmed accuracy gap affecting trust and conversion, not perm
 - `src/seo/site-faqs.ts`; `src/layouts/base.layout.vue`; `src/content/legal/privacy.en.md`; `src/content/legal/privacy.zh.md`; `public/analytics-consent.js`
 
 **Next:** retain this source map as the basis for one integrated disclosure + clear/reset + source-driven regression batch after #730 and formal copy clearance. Do not claim runtime behavior from source inspection alone.
+
+
+## Current-source reconciliation — 2027-01-02 (bounded shared helper tranche)
+
+**Current Main source baseline:** `e68de85b60677051aefa6d084e2d2c2e652b7473`  
+**Scope:** 13 shared/helper/store/API-history source files read from this exact commit. This is not a completion claim for the 566-file production-source content scan.
+
+### Confirmed additions and distinctions
+
+| Source | Finding | Privacy / retention interpretation |
+|---|---|---|
+| `src/tools/tools.store.ts` | Persists `favoriteToolsName` and `recentToolsName` with VueUse storage. Recent paths are capped at 12; favorite entries have add/remove/reorder operations. | The count cap on recent tools is not a time-based TTL. No dedicated clear-all for favorites was found in this bounded source read. |
+| `src/composable/queryParams.ts` | `useQueryParamOrStorage` writes the selected value both to a route query parameter and to the supplied localStorage key; query value takes precedence when present. | This is a dual URL + local-storage disclosure path. Callers must be mapped individually; do not assume all query values are harmless preferences. |
+| `src/stores/style.store.ts` | Confirms `isMenuCollapsed` uses localStorage; the small-screen watcher may immediately write `true`. | Existing shared-key row remains valid. |
+| `src/composable/toolFetch.ts` | Performs caller-directed browser `fetch(resolved.url)`; it does not itself persist the input or result. It drops stale responses by request sequence but does not abort an already in-flight request. | Network behavior depends on each caller's `resolveUrl`; inventory caller and destination separately. Do not label this helper as a storage mechanism. |
+| `src/tools/api-debugger/store.ts` | Source comments and implementation confirm browser-local request/history/collection helpers, explicit sanitization for share/export paths, and that raw credential headers in the API Debugger editor state are plaintext localStorage rather than encryption-protected. | Existing API Debugger keys remain high-sensitivity local data. Masking is presentation only. Share/export sanitization is format-specific and not a blanket guarantee for request bodies or arbitrary free text. |
+| `src/tools/api-debugger/request-history.ts`, `collection-run-history.ts` | API Studio request history applies credential-like heuristics; collection-run history uses an allow-listed summary shape. | Heuristic redaction is not a guarantee of detecting every secret. Preserve the separate caps/age bounds already documented above; verify clear behavior at runtime. |
+| `src/lib/analytics.ts` | Defines `FunnelTracker` and `beaconTransport(endpoint)`, which can send tool/event/session/time/sequence records through `navigator.sendBeacon`. | The file comment claims a limited production integration, but a complete import/callsite traversal and configured endpoint resolution are not established. Treat activation, destination, retention and runtime behavior as **UNRESOLVED**; do not claim active or inactive transmission. |
+| `src/modules/tracker/tracker.services.ts` and `src/plugins/plausible.plugin.ts` | The shared Plausible service forwards only an event name; instance creation is conditional on the build-time tracker flag. | Source default is disabled, but effective Production build-time configuration is not established by this source read. |
+| `public/analytics-consent.js` and `index.html` | The analytics choice is stored under `digdevbox.analytics-consent.v1`; GA4 is source-gated on explicit analytics opt-in. The AdSense loader is a separate script surface and appears before the deferred analytics-consent script in the HTML source. | Analytics consent is not advertising consent and does not prove a certified CMP, AdSense approval, or actual ad serving. Keep #196 owner-side evidence gate unchanged. |
+
+### Source-scan and verification discipline
+
+- The recursive tree at the current baseline contains 566 production-code candidate paths and 253 test/spec paths under `src/` for the selected extensions; the tree response is not truncated.
+- Connected GitHub code search returned zero matches for known persistence/tracker terms and is not a reliable negative proof. Use the recursive tree plus exact-blob content reads; do not report “no usage” from a zero-result code-search query.
+- This tranche read 13 selected files. It does not close the 566-file content scan, prove transitive callsites, resolve every `useQueryParamOrStorage` caller, or establish runtime behavior.
+- No Cloudflare account settings, deployed bindings, secrets, request logs, provider retention settings, browser profile, live request capture, consent configuration, production deployment or public copy were changed.
+- No GSC, GA4, traffic, ranking, search-volume, ad-performance or revenue reports were accessed.
+
+**Disposition:** update the source baseline and shared-key interpretation only. Keep #787 OPEN / NOT RUNTIME-VERIFIED; continue exact-SHA source traversal and map the custom beacon call graph/endpoint before any policy conclusion. Preserve #730 fail-closed, #196 owner-side AdSense/CMP evidence, and S1–S12 / S1′ copy freeze. No commercial activation or user-data transfer.
